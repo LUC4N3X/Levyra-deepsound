@@ -84,7 +84,7 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
         val file = coverDirectory.resolve("$name.jpg")
         val marker = coverDirectory.resolve("$name.source")
         val sourceKey = digest("$COVER_VERSION|$coverUrl")
-        if (Files.isRegularFile(file) && runCatching { Files.readString(marker) }.getOrNull() == sourceKey) return@withContext file.toUri().toString()
+        if (Files.isRegularFile(file) && runCatching { Files.readString(marker) }.getOrNull() == sourceKey) return@withContext "${file.toUri()}?v=$sourceKey"
         val image = runCatchingKeepingCancellation { download(coverUrl)?.let { ImageIO.read(ByteArrayInputStream(it)) } } ?: return@withContext fallbackUrl
         val written = runCatchingKeepingCancellation {
             val cleaned = BufferedImage(image.width, image.height, BufferedImage.TYPE_INT_RGB)
@@ -99,7 +99,7 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
                 true
             }
         } ?: false
-        if (written) file.toUri().toString() else fallbackUrl
+        if (written) "${file.toUri()}?v=$sourceKey" else fallbackUrl
     }
 
     private fun download(url: String): ByteArray? {

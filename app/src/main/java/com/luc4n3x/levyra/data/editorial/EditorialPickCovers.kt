@@ -29,7 +29,8 @@ internal object EditorialPickCovers {
         val name = digest("playlist|$playlistId")
         val file = File(directory, "$name.jpg")
         val marker = File(directory, "$name.source")
-        return if (withContext(Dispatchers.IO) { current(file, marker, digest("$VERSION|$coverUrl")) }) Uri.fromFile(file).toString() else null
+        val source = digest("$VERSION|$coverUrl")
+        return if (withContext(Dispatchers.IO) { current(file, marker, source) }) versioned(file, source) else null
     }
 
     suspend fun cover(context: Context, playlistId: String, coverUrl: String, fallbackUrl: String): String {
@@ -57,7 +58,7 @@ internal object EditorialPickCovers {
         marker: File,
         sourceKey: String
     ): String {
-        if (withContext(Dispatchers.IO) { current(file, marker, sourceKey) }) return Uri.fromFile(file).toString()
+        if (withContext(Dispatchers.IO) { current(file, marker, sourceKey) }) return versioned(file, sourceKey)
         val source = load(appContext, coverUrl) ?: return fallbackUrl
         val cleaned = withContext(Dispatchers.Default) {
             val size = source.width * source.height
@@ -81,7 +82,7 @@ internal object EditorialPickCovers {
             }.onFailure { error -> Timber.w(error, "Editorial pick cover write failed") }.getOrDefault(false)
         }
         cleaned.recycle()
-        return if (written) Uri.fromFile(file).toString() else fallbackUrl
+        return if (written) versioned(file, sourceKey) else fallbackUrl
     }
 
     private suspend fun load(context: Context, url: String): Bitmap? {
@@ -95,6 +96,9 @@ internal object EditorialPickCovers {
             null
         }
     }
+
+    private fun versioned(file: File, source: String): String =
+        Uri.fromFile(file).buildUpon().appendQueryParameter("v", source).build().toString()
 
     private fun digest(value: String): String =
         MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
