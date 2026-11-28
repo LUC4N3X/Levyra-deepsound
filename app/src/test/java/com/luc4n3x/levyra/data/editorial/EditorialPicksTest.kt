@@ -16,12 +16,11 @@ class EditorialPicksTest {
         """{"methods":[{"interface":"StorageInterface.v1_0.ClearGroupMethod","group":"x"},{"interface":"TemplateListInterface.v1_0.CreateAndBindTemplateMethod","template":{"interface":"Web.TemplatesInterface.v1_0.Touch.DetailTemplateInterface.DetailTemplate","headerImageAltText":"Pick","widgets":[{"interface":"Web.TemplatesInterface.v1_0.Touch.WidgetsInterface.VisualTableWidgetElement","items":[${rows.joinToString(",")}]}]}},{"interface":"TemplateListInterface.v1_0.CreateAndBindTemplateMethod","template":{"interface":"Web.TemplatesInterface.v1_0.Touch.DetailTemplateInterface.DetailTemplate","widgets":[{"items":[${row("Other", "Prefetched", "Page", "01:00")}]}]}}]}"""
 
     @Test
-    fun coverCleanupIsMarkedOnlyWhenAllowed() {
+    fun editorialCoversAreMarkedForCleanup() {
         val cover = "https://m.media-amazon.com/images/I/cover._UX1000_.jpg"
-        val marked = EditorialPickCovers.coverUrl(cover, "https://lead.jpg", cleanupAllowed = true)
+        val marked = EditorialPickCovers.coverUrl(cover, "https://lead.jpg")
         assertEquals(cover, EditorialPickCovers.sourceOf(marked))
-        assertEquals("https://lead.jpg", EditorialPickCovers.coverUrl(cover, "https://lead.jpg", cleanupAllowed = false))
-        assertEquals("https://lead.jpg", EditorialPickCovers.coverUrl("", "https://lead.jpg", cleanupAllowed = true))
+        assertEquals("https://lead.jpg", EditorialPickCovers.coverUrl("", "https://lead.jpg"))
         assertNull(EditorialPickCovers.sourceOf(cover))
     }
 

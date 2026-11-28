@@ -115,7 +115,7 @@ object LevyraArtworkCache {
                 )
                 ImageLoader.Builder(appContext)
                     .components {
-                        if (memoryProfile.bitmapTransformationsAllowed) add(com.luc4n3x.levyra.data.editorial.EditorialCoverInterceptor())
+                        add(com.luc4n3x.levyra.data.editorial.EditorialCoverInterceptor())
                         add(ArtworkCropInterceptor(smartCropAllowed = memoryProfile.bitmapTransformationsAllowed))
                         add(ArtworkResolutionInterceptor())
                         add(LocalArtworkFetcher.Factory(appContext))
@@ -142,7 +142,7 @@ object LevyraArtworkCache {
         }
     }
 
-    internal fun memoryDeviceProfile(context: Context): ArtworkMemoryDeviceProfile {
+    private fun memoryDeviceProfile(context: Context): ArtworkMemoryDeviceProfile {
         val activityManager = context.getSystemService(ActivityManager::class.java)
         val memoryClassMb = activityManager?.memoryClass?.coerceAtLeast(64) ?: 256
         val largeMemoryClassMb = activityManager?.largeMemoryClass?.coerceAtLeast(memoryClassMb) ?: memoryClassMb

@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.editorial.EditorialPick
 import com.luc4n3x.levyra.data.editorial.EditorialPickCatalog
 import com.luc4n3x.levyra.data.editorial.EditorialPickCovers
@@ -33,7 +32,6 @@ data class EditorialPicksState(val code: String = "", val cards: List<YoutubeMus
 
 class EditorialPicksViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = EditorialPicksRepository.get(application)
-    private val cleanupAllowed = LevyraArtworkCache.memoryDeviceProfile(application).bitmapTransformationsAllowed
     private val _state = MutableStateFlow(EditorialPicksState())
     val state: StateFlow<EditorialPicksState> = _state.asStateFlow()
     private var job: Job? = null
@@ -76,7 +74,7 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
     private fun card(source: EditorialPickSource, playlist: EditorialPickPlaylist, code: String): YoutubeMusicHomeItem? {
         val lead = playlist.tracks.firstOrNull() ?: return null
         val title = editorialPickTitle(source.pick, code)
-        val cover = EditorialPickCovers.coverUrl(playlist.coverUrl, lead.artworkUrl, cleanupAllowed)
+        val cover = EditorialPickCovers.coverUrl(playlist.coverUrl, lead.artworkUrl)
         return YoutubeMusicHomeItem(
             key = source.playlistId,
             kind = YoutubeMusicHomeItemKind.Playlist,

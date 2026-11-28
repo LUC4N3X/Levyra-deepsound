@@ -11,8 +11,8 @@ import coil3.transform.Transformation
 internal object EditorialPickCovers {
     private const val MARK = "#levyra-editorial-cover"
 
-    fun coverUrl(coverUrl: String, fallbackUrl: String, cleanupAllowed: Boolean): String =
-        if (cleanupAllowed && coverUrl.startsWith("https://")) coverUrl + MARK else fallbackUrl
+    fun coverUrl(coverUrl: String, fallbackUrl: String): String =
+        if (coverUrl.startsWith("https://")) coverUrl + MARK else fallbackUrl
 
     fun sourceOf(data: String): String? = data.takeIf { it.endsWith(MARK) }?.removeSuffix(MARK)
 }
