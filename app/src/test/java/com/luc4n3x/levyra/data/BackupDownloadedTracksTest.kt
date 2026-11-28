@@ -82,7 +82,12 @@ class BackupDownloadedTracksTest {
             trackId = "track-1",
             uri = "content://media/external/audio/media/7",
             fileName = "Artist - Track.m4a"
-        ).copy(embeddedMetadata = true, downloadPreset = "automatic", downloadQuality = "best")
+        ).copy(
+            embeddedMetadata = true,
+            downloadPreset = "automatic",
+            downloadQuality = "best",
+            sponsorSegmentsJson = encodeOfflineSponsorSegments(listOf(SponsorSegment(10L, 1_000L, "intro")))
+        )
         val discovered = download(
             trackId = "",
             uri = "content://media/external/audio/media/42",
@@ -98,6 +103,13 @@ class BackupDownloadedTracksTest {
         assertEquals(backup.downloadPreset, restored.downloadPreset)
         assertEquals(backup.downloadQuality, restored.downloadQuality)
         assertTrue(restored.embeddedMetadata)
+        assertEquals(backup.sponsorSegmentsJson, restored.sponsorSegmentsJson)
+
+        val differentRecording = discovered.copy(durationMs = discovered.durationMs + 8_000L)
+        val restoredDifferent = reconcileDownloadedTracks(listOf(backup), listOf(differentRecording)) {
+            it == differentRecording.uri
+        }.single()
+        assertEquals("", restoredDifferent.sponsorSegmentsJson)
     }
 
     @Test

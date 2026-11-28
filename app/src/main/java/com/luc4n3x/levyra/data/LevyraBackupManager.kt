@@ -1933,7 +1933,7 @@ internal fun reconcileDownloadedTracks(
                 savedAt = backup.savedAt.takeIf { it > 0L } ?: available.savedAt,
                 ownership = if (exactIndex >= 0) backup.ownership else DownloadOwnership.MANUAL.name,
                 sponsorSegmentsJson = backup.sponsorSegmentsJson
-                    .takeIf { exactIndex >= 0 && it.isNotBlank() }
+                    .takeIf { it.isNotBlank() && (exactIndex >= 0 || backup.matchesRestoredRecording(available)) }
                     ?: available.sponsorSegmentsJson
             ) ?: available.copy(id = 0L)
             if (isReadable(candidate.uri)) add(candidate)
@@ -1944,6 +1944,11 @@ internal fun reconcileDownloadedTracks(
     }
     return restored.distinctBy(DownloadEntity::uri).sortedByDescending(DownloadEntity::savedAt)
 }
+
+private fun DownloadEntity.matchesRestoredRecording(available: DownloadEntity): Boolean =
+    (available.trackId.isBlank() || available.trackId == trackId) &&
+        durationMs > 0L && available.durationMs > 0L &&
+        kotlin.math.abs(durationMs - available.durationMs) <= 2_000L
 
 private fun String.restoreKey(): String = trim().lowercase(Locale.ROOT)
 
