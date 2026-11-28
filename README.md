@@ -42,11 +42,11 @@ Keep streamed tracks and local files in one library, save music for offline list
 
 ## Why Levyra
 
-I built Levyra because I was tired of keeping two players: one for streaming and one for the files on my phone. I wanted one library where a local album and a streamed single sit in the same playlist, and where my history and downloads don't depend on yet another account.
+Plenty of apps already put streams and local files in the same queue. What pushed me to write Levyra were the shortcuts underneath. Most open-source streaming clients lock downloads inside a private ExoPlayer cache, break whenever upstream player configs shift, and treat desktop as a web wrapper. I wanted to own the whole stack in Kotlin. Levyra maintains its own stream recovery in `LevyraExtractor`, runs natively on `Media3` for Android and `libVLC` for Windows and Linux, and shares one latency clock across EQ, gapless playback, synced lyrics and the visualizer.
 
-Downloads are ordinary audio files in your storage, so you can play them outside Levyra. Your device stores your library and listening stats. If you enable Last.fm or ListenBrainz scrobbling, the app sends your listening activity to that service.
+Downloaded tracks are standard tagged audio files in your storage, so any other player can open them. Your library and listening stats stay on your device with no Levyra server in between, and Last.fm or ListenBrainz scrobbling stays off unless you turn it on.
 
-You can sign in to YouTube Music to load personal mixes, import saved music, and keep linked playlists synced both ways. Sign-in is optional: Android uses Google's login page and encrypts the session with Android Keystore, while Windows and Linux pair with the Android app over an encrypted local QR link or read cookies from Firefox or Chromium. If you sign out, imported music stays in your library.
+Optional YouTube Music sign-in loads personal mixes, imports saved music, and keeps linked playlists synced both ways. Android signs in on Google's page and encrypts the session with Android Keystore; Windows and Linux pair with the Android app over an encrypted local QR link or read cookies from Firefox or Chromium. If you sign out, imported music stays in your library.
 
 ## High-quality audio
 
