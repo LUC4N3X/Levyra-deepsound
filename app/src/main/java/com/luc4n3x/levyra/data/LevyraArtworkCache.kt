@@ -115,6 +115,7 @@ object LevyraArtworkCache {
                 )
                 ImageLoader.Builder(appContext)
                     .components {
+                        if (memoryProfile.bitmapTransformationsAllowed) add(com.luc4n3x.levyra.data.editorial.EditorialCoverInterceptor())
                         add(ArtworkCropInterceptor(smartCropAllowed = memoryProfile.bitmapTransformationsAllowed))
                         add(ArtworkResolutionInterceptor())
                         add(LocalArtworkFetcher.Factory(appContext))

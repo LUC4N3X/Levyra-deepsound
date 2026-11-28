@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.editorial.EditorialPick
 import com.luc4n3x.levyra.data.editorial.EditorialPickCatalog
 import com.luc4n3x.levyra.data.editorial.EditorialPickCovers
@@ -20,7 +21,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,6 +33,7 @@ data class EditorialPicksState(val code: String = "", val cards: List<YoutubeMus
 
 class EditorialPicksViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = EditorialPicksRepository.get(application)
+    private val cleanupAllowed = LevyraArtworkCache.memoryDeviceProfile(application).bitmapTransformationsAllowed
     private val _state = MutableStateFlow(EditorialPicksState())
     val state: StateFlow<EditorialPicksState> = _state.asStateFlow()
     private var job: Job? = null
@@ -46,26 +47,22 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
         if (current.code != code) _state.value = EditorialPicksState(code)
         job = viewModelScope.launch {
             val sources = EditorialPickCatalog.sources(code)
-            publish(code, cards(sources, code, cleanCovers = false) { repository.cached(it) })
-            val fetched = cards(sources, code, cleanCovers = false) { repository.playlist(it) }
+            publish(code, cards(sources, code) { repository.cached(it) })
+            val fetched = cards(sources, code) { repository.playlist(it) }
             if (fetched.isNotEmpty()) loadedAtMs = System.currentTimeMillis()
             publish(code, fetched)
-            if (fetched.isEmpty()) return@launch
-            delay(COVER_CLEANUP_DELAY_MS)
-            publish(code, cards(sources, code, cleanCovers = true) { repository.cached(it) })
         }
     }
 
     private suspend fun cards(
         sources: List<EditorialPickSource>,
         code: String,
-        cleanCovers: Boolean,
         load: suspend (EditorialPickSource) -> EditorialPickPlaylist?
     ): List<YoutubeMusicHomeItem> = coroutineScope {
         sources.map { source ->
             async {
                 try {
-                    load(source)?.let { card(source, it, code, cleanCovers) }
+                    load(source)?.let { card(source, it, code) }
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Exception) {
@@ -76,14 +73,10 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
         }.awaitAll().filterNotNull()
     }
 
-    private suspend fun card(source: EditorialPickSource, playlist: EditorialPickPlaylist, code: String, cleanCovers: Boolean): YoutubeMusicHomeItem? {
+    private fun card(source: EditorialPickSource, playlist: EditorialPickPlaylist, code: String): YoutubeMusicHomeItem? {
         val lead = playlist.tracks.firstOrNull() ?: return null
         val title = editorialPickTitle(source.pick, code)
-        val cover = if (cleanCovers) {
-            EditorialPickCovers.cover(getApplication(), source.playlistId, playlist.coverUrl, lead.artworkUrl)
-        } else {
-            EditorialPickCovers.existing(getApplication(), source.playlistId, playlist.coverUrl) ?: lead.artworkUrl
-        }
+        val cover = EditorialPickCovers.coverUrl(playlist.coverUrl, lead.artworkUrl, cleanupAllowed)
         return YoutubeMusicHomeItem(
             key = source.playlistId,
             kind = YoutubeMusicHomeItemKind.Playlist,
@@ -101,6 +94,5 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
 
     private companion object {
         const val REFRESH_MS = 12L * 60L * 60L * 1000L
-        const val COVER_CLEANUP_DELAY_MS = 6_000L
     }
 }
