@@ -42,9 +42,9 @@ Keep streamed tracks and local files in one library, save music for offline list
 
 ## Why Levyra
 
-Plenty of apps already put streams and local files in the same queue. What pushed me to write Levyra were the shortcuts underneath. Most open-source streaming clients lock downloads inside a private ExoPlayer cache, break whenever upstream player configs shift, and treat desktop as a web wrapper. I wanted to own the whole stack in Kotlin. Levyra maintains its own stream recovery in `LevyraExtractor`, runs natively on `Media3` for Android and `libVLC` for Windows and Linux, and shares one latency clock across EQ, gapless playback, synced lyrics and the visualizer.
+I started Levyra because I wanted full control over the player I use every day on my phone and my PC. I wrote the stack natively in Kotlin, with `LevyraExtractor` for stream resolution and recovery, `Media3` on Android, `libVLC` on Windows and Linux, and one output-latency clock shared across the equalizer, gapless transitions, synced lyrics and the visualizer.
 
-Downloaded tracks are standard tagged audio files in your storage, so any other player can open them. Your library and listening stats stay on your device with no Levyra server in between, and Last.fm or ListenBrainz scrobbling stays off unless you turn it on.
+Levyra saves downloads as standard audio files with embedded tags, artwork and lyrics directly in your storage. Your library and listening stats stay on your device with no Levyra server in between, and Last.fm or ListenBrainz scrobbling stays off unless you turn it on.
 
 Optional YouTube Music sign-in loads personal mixes, imports saved music, and keeps linked playlists synced both ways. Android signs in on Google's page and encrypts the session with Android Keystore; Windows and Linux pair with the Android app over an encrypted local QR link or read cookies from Firefox or Chromium. If you sign out, imported music stays in your library.
 
