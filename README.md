@@ -49,7 +49,7 @@ Offline downloads save to your storage as **standard audio files** with embedded
 
 YouTube Music sign-in is optional. Connecting your account gives you personal mixes and **bidirectional playlist synchronization**, and if you sign out later, your imported music stays on your device. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-I built Levyra natively in **Kotlin** and **Compose Multiplatform** for Android, Windows and Linux. You can customize almost every part of the player, with ten extra Android skins, nine Player Deck styles, Studios for the theme, mini player, navigation bar and widgets, and a 10-band or parametric EQ with AutoEQ headphone profiles.
+I built Levyra natively in **Kotlin** and **Compose Multiplatform** for Android, Windows and Linux. You can customize almost every part of the player, with ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles and Studios for the theme, mini player, navigation bar and widgets.
 
 I develop Levyra independently alongside contributors who translate the app into **47 languages**, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
 
@@ -80,7 +80,7 @@ I develop Levyra independently alongside contributors who translate the app into
 <p>
   <a href="docs/assets/showcase/readme/row-03-studio.webp"><picture>
     <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-03-studio-mobile.webp?v=m3-cards-32">
-    <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods and genres and audio output and quality settings.">
+    <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods, genres and audio quality settings.">
   </picture></a>
 </p>
 
