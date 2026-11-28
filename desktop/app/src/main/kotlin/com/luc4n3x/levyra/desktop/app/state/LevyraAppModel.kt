@@ -129,9 +129,9 @@ class LevyraAppModel internal constructor(
         destinationState.value = previousDestination.value
     }
 
-    fun openDiscoveryDeck(picks: List<DiscoveryPick>) {
-        discoveryDeckController.open(picks)
+    fun openDiscoveryDeck() {
         navigate(Destination.FOR_YOU)
+        discoveryDeckController.openSession()
     }
 
     fun toggleQueue() {

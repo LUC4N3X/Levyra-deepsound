@@ -5,7 +5,14 @@ import com.luc4n3x.levyra.desktop.core.radio.SavedStation
 import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.JsonFileStore
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
+import com.luc4n3x.levyra.feature.discovery.BubbleLevel
+import com.luc4n3x.levyra.feature.discovery.DiscoveryCard
+import com.luc4n3x.levyra.feature.discovery.DiscoveryEngine
+import com.luc4n3x.levyra.feature.discovery.DiscoveryReason
+import com.luc4n3x.levyra.feature.discovery.DiscoveryReasonKind
+import com.luc4n3x.levyra.feature.discovery.DiscoverySources
 import java.nio.file.Files
+import java.nio.file.Path
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +22,7 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -32,24 +39,10 @@ class DiscoveryDeckControllerTest {
     fun tearDown() = scope.cancel()
 
     @Test
-    fun picksKeepSimilarFirstAndDropKnownExcludedAndDuplicates() {
-        val seed = track("seed", "Seed", "Someone")
-        val picks = discoveryPicks(
-            fresh = listOf(track("a", "Alpha", "One"), track("known", "Known", "Two"), track("a2", "alpha ", "one")),
-            editorial = listOf(track("b", "Beta", "Banned Band"), track("c", "Gamma", "Three")),
-            similar = listOf(DailyPick(track("d", "Delta", "Four"), seed)),
-            knownIds = setOf("known")
-        ) { it.artist == "Banned Band" }
-        assertEquals(listOf("d", "a", "c"), picks.map { it.track.id })
-        assertEquals(DiscoveryPickReason.SimilarTo, picks.first().reason)
-        assertEquals(seed, picks.first().seed)
-    }
-
-    @Test
     fun saveAddsToWeeklyPlaylistAndUndoRemovesIt() {
         val library = libraryStore()
         val controller = controller(library)
-        controller.open(listOf(pick("a"), pick("b")))
+        controller.open(listOf(card("a"), card("b")))
         controller.save()
         val weekly = library.current.playlists.single { it.id == controller.weeklyPlaylistId }
         assertEquals("levyra-discovery-2026-w48", weekly.id)
@@ -64,95 +57,48 @@ class DiscoveryDeckControllerTest {
     @Test
     fun dismissedAndSavedTracksAreNotShownAgain() {
         val library = libraryStore()
-        val dismissedFile = temporary.root.toPath().resolve("dismissed.json")
-        val first = controller(library, dismissedFile)
-        first.open(listOf(pick("a"), pick("b"), pick("c")))
+        val interactions = temporary.root.toPath().resolve("interactions.json")
+        val first = controller(library, interactions)
+        first.open(listOf(card("a"), card("b"), card("c")))
         first.dismiss()
         first.save()
         assertTrue(first.deck.value.canUndo)
-        val reopened = controller(library, dismissedFile)
-        reopened.open(listOf(pick("a"), pick("b"), pick("c")))
-        assertEquals(listOf("c"), reopened.deck.value.picks.map { it.track.id })
+        val reopened = controller(library, interactions)
+        reopened.open(listOf(card("a"), card("b"), card("c")))
+        assertEquals(listOf("c"), reopened.deck.value.deck.cards.map { it.track.id })
     }
 
     @Test
     fun undoingDismissalShowsTheCardAgainLater() {
         val library = libraryStore()
-        val dismissedFile = temporary.root.toPath().resolve("dismissed.json")
-        val controller = controller(library, dismissedFile)
-        controller.open(listOf(pick("a"), pick("b")))
+        val interactions = temporary.root.toPath().resolve("interactions.json")
+        val controller = controller(library, interactions)
+        controller.open(listOf(card("a"), card("b")))
         controller.dismiss()
         controller.undo()
         assertEquals("a", controller.deck.value.current?.track?.id)
-        controller(library, dismissedFile).apply { open(listOf(pick("a"))) }.also {
-            assertEquals("a", it.deck.value.current?.track?.id)
-        }
+        val reopened = controller(library, interactions).apply { open(listOf(card("a"))) }
+        assertEquals("a", reopened.deck.value.current?.track?.id)
     }
 
     @Test
-    fun failedSaveKeepsTheCardAndReportsIt() {
+    fun failedSaveAdvancesLikeAndroidAndReportsIt() {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val library = LibraryStore.create(paths)
         Files.createDirectories(paths.libraryFile.resolveSibling("${paths.libraryFile.fileName}.tmp"))
         val controller = controller(library)
-        controller.open(listOf(pick("a"), pick("b")))
+        controller.open(listOf(card("a"), card("b")))
         controller.save()
-        assertEquals("a", controller.deck.value.current?.track?.id)
-        assertFalse(controller.deck.value.canUndo)
-        assertEquals(DiscoveryNoticeKind.SaveFailed, controller.deck.value.notice?.kind)
-        assertTrue(library.current.playlists.none { it.id == controller.weeklyPlaylistId })
-    }
-
-    @Test
-    fun undoRemovesFromThePlaylistUsedBySave() {
-        val library = libraryStore()
-        var day = monday.plusDays(6)
-        val controller = controller(library, today = { day })
-        controller.open(listOf(pick("a"), pick("b")))
-        controller.save()
-        val savedWeek = controller.weeklyPlaylistId
-        day = day.plusDays(1)
-        controller.undo()
-        assertEquals("a", controller.deck.value.current?.track?.id)
-        assertTrue(library.current.playlists.single { it.id == savedWeek }.tracks.isEmpty())
-    }
-
-    @Test
-    fun previewCannotStartWhileASaveIsBeingWritten() {
-        var urlRequests = 0
-        val controller = DiscoveryDeckController(
-            scope = scope,
-            libraryStore = libraryStore(),
-            dismissedStore = JsonFileStore(temporary.root.toPath().resolve("held.json"), ListSerializer(String.serializer()), { emptyList() }),
-            previewUrl = { urlRequests += 1; "" },
-            playerFactory = { error("unused") },
-            pauseMain = { false },
-            resumeMain = {},
-            playFullTrack = {},
-            language = { "it" },
-            today = { monday },
-            io = kotlinx.coroutines.Dispatchers.Unconfined
-        )
-        controller.open(listOf(pick("a"), pick("b")))
-        kotlinx.coroutines.runBlocking {
-            val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
-            val writer = controller.javaClass.getDeclaredField("diskWork").apply { isAccessible = true }.get(controller)
-            @Suppress("UNCHECKED_CAST")
-            (writer as kotlinx.coroutines.channels.SendChannel<suspend () -> Unit>).send { gate.await() }
-            controller.save()
-            controller.togglePreview()
-            assertEquals(0, urlRequests)
-            assertEquals(DiscoveryPreviewStatus.Idle, controller.deck.value.previewStatus)
-            gate.complete(Unit)
-        }
         assertEquals("b", controller.deck.value.current?.track?.id)
+        assertEquals(DiscoveryNoticeKind.SaveFailed, controller.deck.value.notice?.kind)
+        assertEquals("", controller.deck.value.deck.history.single().playlistId)
+        assertTrue(library.current.playlists.none { it.id == controller.weeklyPlaylistId && it.tracks.isNotEmpty() })
     }
 
     @Test
     fun swipeDecisionForAnOlderCardIsIgnored() {
-        val library = libraryStore()
-        val controller = controller(library)
-        controller.open(listOf(pick("a"), pick("b"), pick("c")))
+        val controller = controller(libraryStore())
+        controller.open(listOf(card("a"), card("b"), card("c")))
         val draggedKey = controller.deck.value.current!!.key
         controller.save()
         controller.decide(draggedKey, save = false)
@@ -162,24 +108,48 @@ class DiscoveryDeckControllerTest {
     }
 
     @Test
+    fun legacyDesktopDismissalsStillHideTheirCards() {
+        val controller = controller(libraryStore(), legacyDismissed = listOf("title a|artist a"))
+        controller.open(listOf(card("a"), card("b")))
+        assertEquals(listOf("b"), controller.deck.value.deck.cards.map { it.track.id })
+    }
+
+    @Test
     fun undoStaysAvailableAfterTheLastCard() {
         val controller = controller(libraryStore())
-        controller.open(listOf(pick("a")))
+        controller.open(listOf(card("a")))
         controller.dismiss()
-        assertEquals(null, controller.deck.value.current)
+        assertNull(controller.deck.value.current)
         assertTrue(controller.deck.value.canUndo)
         controller.undo()
         assertEquals("a", controller.deck.value.current?.track?.id)
     }
 
     @Test
-    fun appendKeepsPositionAndSkipsKnownCards() {
-        val controller = controller(libraryStore())
-        controller.open(listOf(pick("a"), pick("b")))
-        controller.dismiss()
-        controller.append(listOf(pick("b"), pick("c")))
-        assertEquals(listOf("a", "b", "c"), controller.deck.value.picks.map { it.track.id })
-        assertEquals("b", controller.deck.value.current?.track?.id)
+    fun warmBuildsTheFeedFromTheSharedEngine() {
+        val engine = DiscoveryEngine(emptySources(regional = { (1..12).map { track("r$it", "Song $it", "Artist $it").toDiscoveryTrack() } }))
+        val controller = controller(libraryStore(), engine = engine)
+        controller.warm()
+        assertEquals(DiscoveryFeedStatus.Ready, controller.deck.value.status)
+        assertTrue(controller.deck.value.deck.cards.isNotEmpty())
+        assertTrue(controller.deck.value.deck.cards.all { it.reason.kind == DiscoveryReasonKind.Trending })
+    }
+
+    @Test
+    fun allSourcesFailingShowsTheErrorState() {
+        val engine = DiscoveryEngine(emptySources(regional = { error("offline") }, newMusic = { _, _ -> error("offline") }, similarArtist = { error("offline") }, editorial = { error("offline") }))
+        val controller = controller(libraryStore(), engine = engine)
+        controller.warm()
+        assertEquals(DiscoveryFeedStatus.Error, controller.deck.value.status)
+    }
+
+    @Test
+    fun levelChoiceIsRememberedAcrossSessions() {
+        val levelFile = temporary.root.toPath().resolve("level.json")
+        val first = controller(libraryStore(), levelFile = levelFile)
+        first.setLevel(BubbleLevel.OutOfOrbit)
+        assertEquals(BubbleLevel.OutOfOrbit, first.deck.value.request.level)
+        assertEquals(BubbleLevel.OutOfOrbit, controller(libraryStore(), levelFile = levelFile).deck.value.request.level)
     }
 
     @Test
@@ -203,24 +173,44 @@ class DiscoveryDeckControllerTest {
 
     private fun controller(
         library: LibraryStore,
-        dismissedFile: java.nio.file.Path = temporary.root.toPath().resolve("d-${System.nanoTime()}.json"),
-        today: () -> LocalDate = { monday }
-    ) =
-        DiscoveryDeckController(
-            scope = scope,
-            libraryStore = library,
-            dismissedStore = JsonFileStore(dismissedFile, ListSerializer(String.serializer()), { emptyList() }),
-            previewUrl = { "" },
-            playerFactory = { error("unused") },
-            pauseMain = { false },
-            resumeMain = {},
-            playFullTrack = {},
-            language = { "it" },
-            today = today,
-            io = Dispatchers.Unconfined
-        )
+        interactionsFile: Path = temporary.root.toPath().resolve("i-${System.nanoTime()}.json"),
+        levelFile: Path = temporary.root.toPath().resolve("l-${System.nanoTime()}.json"),
+        engine: DiscoveryEngine = DiscoveryEngine(emptySources()),
+        legacyDismissed: List<String> = emptyList()
+    ) = DiscoveryDeckController(
+        scope = scope,
+        libraryStore = library,
+        engine = engine,
+        interactionStore = JsonFileStore(interactionsFile, String.serializer(), { "" }),
+        levelStore = JsonFileStore(levelFile, String.serializer(), { "" }),
+        legacyDismissed = { legacyDismissed },
+        loadScenes = { emptyList() },
+        previewUrl = { "" },
+        playerFactory = { error("unused") },
+        pauseMain = { false },
+        resumeMain = {},
+        playTracks = { _, _ -> },
+        language = { "it" },
+        today = { monday },
+        io = Dispatchers.Unconfined
+    )
 
-    private fun pick(id: String) = DiscoveryPick(track(id, "Title $id", "Artist $id"), DiscoveryPickReason.Editorial)
+    private fun emptySources(
+        regional: suspend (String) -> List<com.luc4n3x.levyra.domain.Track> = { emptyList() },
+        newMusic: suspend (String, String) -> List<com.luc4n3x.levyra.domain.Track> = { _, _ -> emptyList() },
+        similarArtist: suspend (String) -> List<com.luc4n3x.levyra.domain.Track> = { emptyList() },
+        editorial: suspend (String) -> List<com.luc4n3x.levyra.domain.Track> = { emptyList() }
+    ) = DiscoverySources(
+        similarToTrack = { emptyList() },
+        newMusic = newMusic,
+        followedReleases = { error("offline") },
+        similarArtistTracks = similarArtist,
+        regional = regional,
+        editorial = editorial
+    )
 
-    private fun track(id: String, title: String, artist: String) = Track(id = id, title = title, artist = artist, videoUrl = "https://example.com/$id")
+    private fun card(id: String) = DiscoveryCard(track(id, "Title $id", "Artist $id").toDiscoveryTrack(), DiscoveryReason(DiscoveryReasonKind.Editorial))
+
+    private fun track(id: String, title: String, artist: String) =
+        Track(id = id, title = title, artist = artist, videoUrl = "https://example.com/$id", artworkUrl = "https://img.example/$id.jpg", durationMs = 200_000L)
 }

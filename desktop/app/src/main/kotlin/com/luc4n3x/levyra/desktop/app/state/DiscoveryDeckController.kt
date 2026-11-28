@@ -1,32 +1,47 @@
 package com.luc4n3x.levyra.desktop.app.state
 
-import com.luc4n3x.levyra.desktop.core.catalog.artistCreditMatches
-import com.luc4n3x.levyra.desktop.core.model.Track
-import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.JsonFileStore
+import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.player.AudioPlayer
 import com.luc4n3x.levyra.desktop.player.PlayerEvent
-import java.time.DayOfWeek
+import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.domain.LevyraContentLocales
+import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
+import com.luc4n3x.levyra.feature.discovery.BubbleLevel
+import com.luc4n3x.levyra.feature.discovery.DiscoveryCard
+import com.luc4n3x.levyra.feature.discovery.DiscoveryDecision
+import com.luc4n3x.levyra.feature.discovery.DiscoveryDeck
+import com.luc4n3x.levyra.feature.discovery.DiscoveryEngine
+import com.luc4n3x.levyra.feature.discovery.DiscoveryInteractionCodec
+import com.luc4n3x.levyra.feature.discovery.DiscoveryInteractions
+import com.luc4n3x.levyra.feature.discovery.DiscoveryLens
+import com.luc4n3x.levyra.feature.discovery.DiscoveryRequest
+import com.luc4n3x.levyra.feature.discovery.DiscoveryStep
+import com.luc4n3x.levyra.feature.discovery.DiscoveryTasteProfile
+import com.luc4n3x.levyra.feature.discovery.DiscoveryWeek
+import com.luc4n3x.levyra.feature.discovery.bounded
+import com.luc4n3x.levyra.feature.discovery.discoveryPrimaryArtistKey
+import com.luc4n3x.levyra.feature.discovery.discoveryTrackKey
+import com.luc4n3x.levyra.feature.discovery.recorded
+import com.luc4n3x.levyra.feature.discovery.reverted
+import com.luc4n3x.levyra.viewmodel.playbackTitleKey
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import java.time.temporal.IsoFields
-import java.time.temporal.TemporalAdjusters
 import java.util.Locale
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.completeWith
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.completeWith
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,14 +51,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import com.luc4n3x.levyra.desktop.core.model.Track as DesktopTrack
 
-enum class DiscoveryPickReason { NewRelease, Editorial, SimilarTo }
-
-data class DiscoveryPick(val track: Track, val reason: DiscoveryPickReason, val seed: Track? = null) {
-    val key: String get() = discoveryPickKey(track)
-}
-
-data class DiscoveryDeckStep(val pick: DiscoveryPick, val saved: Boolean, val playlistId: String = "")
+enum class DiscoveryFeedStatus { Idle, Loading, Ready, Empty, Error }
 
 enum class DiscoveryPreviewStatus { Idle, Loading, Playing }
 
@@ -52,76 +62,36 @@ enum class DiscoveryNoticeKind { Saved, SaveFailed, PreviewUnavailable }
 data class DiscoveryNotice(val id: Long, val kind: DiscoveryNoticeKind)
 
 data class DiscoveryDeckState(
-    val picks: List<DiscoveryPick> = emptyList(),
-    val index: Int = 0,
-    val history: List<DiscoveryDeckStep> = emptyList(),
+    val status: DiscoveryFeedStatus = DiscoveryFeedStatus.Idle,
+    val deck: DiscoveryDeck = DiscoveryDeck(),
+    val request: DiscoveryRequest = DiscoveryRequest(),
+    val scenes: List<ExploreCategory> = emptyList(),
+    val refreshing: Boolean = false,
     val previewKey: String = "",
     val previewStatus: DiscoveryPreviewStatus = DiscoveryPreviewStatus.Idle,
     val notice: DiscoveryNotice? = null
 ) {
-    val current: DiscoveryPick? get() = picks.getOrNull(index)
-    val upcoming: List<DiscoveryPick> get() = picks.drop(index + 1).take(UPCOMING)
-    val canUndo: Boolean get() = history.isNotEmpty()
+    val current: DiscoveryCard? get() = deck.current
+    val upcoming: List<DiscoveryCard> get() = deck.upcoming
+    val canUndo: Boolean get() = deck.canUndo
+    val teaser: List<DiscoveryCard> get() = listOfNotNull(current) + upcoming
 
-    fun previewStatusFor(pick: DiscoveryPick?): DiscoveryPreviewStatus =
-        if (pick != null && pick.key == previewKey) previewStatus else DiscoveryPreviewStatus.Idle
-
-    fun decided(saved: Boolean, playlistId: String = ""): DiscoveryDeckState {
-        val pick = current ?: return this
-        return copy(index = index + 1, history = (history + DiscoveryDeckStep(pick, saved, playlistId)).takeLast(MAX_HISTORY))
-    }
-
-    fun undone(): Pair<DiscoveryDeckState, DiscoveryDeckStep>? {
-        val step = history.lastOrNull() ?: return null
-        val restored = picks.indexOfFirst { it.key == step.pick.key }.takeIf { it >= 0 } ?: return null
-        return copy(index = restored, history = history.dropLast(1)) to step
-    }
-
-    fun appended(more: List<DiscoveryPick>): DiscoveryDeckState {
-        val known = picks.mapTo(HashSet()) { it.key }
-        val fresh = more.filter { known.add(it.key) }
-        return if (fresh.isEmpty()) this else copy(picks = picks + fresh)
-    }
-
-    companion object {
-        const val UPCOMING = 2
-        const val MAX_HISTORY = 30
-    }
+    fun previewStatusFor(card: DiscoveryCard?): DiscoveryPreviewStatus =
+        if (card != null && card.key == previewKey) previewStatus else DiscoveryPreviewStatus.Idle
 }
 
-fun discoveryPicks(
-    fresh: List<Track>,
-    editorial: List<Track>,
-    similar: List<DailyPick>,
-    knownIds: Set<String>,
-    excluded: (Track) -> Boolean
-): List<DiscoveryPick> {
-    val candidates = similar.map { DiscoveryPick(it.track, DiscoveryPickReason.SimilarTo, it.seed) } +
-        fresh.map { DiscoveryPick(it, DiscoveryPickReason.NewRelease) } +
-        editorial.map { DiscoveryPick(it, DiscoveryPickReason.Editorial) }
-    val seen = HashSet<String>()
-    return candidates.filter { pick ->
-        pick.track.title.isNotBlank() && pick.track.id !in knownIds && !excluded(pick.track) && seen.add(pick.key)
-    }
-}
-
-fun homeDiscoveryPicks(discover: DiscoverUiState, feed: HomeFeedState, library: LibraryData): List<DiscoveryPick> {
-    val known = (library.history.map { it.track.id } + library.favorites.map { it.id }).toHashSet()
-    val excluded = library.excludedArtists.values
-    return discoveryPicks(
-        fresh = discover.freshCurrents,
-        editorial = discover.genres.flatMap { it.tracks },
-        similar = feed.daily,
-        knownIds = known
-    ) { track -> excluded.any { artistCreditMatches(track.artist, it) } }
-}
-
-fun discoveryPickKey(track: Track): String = track.title.trim().lowercase(Locale.ROOT) + "|" + track.artist.trim().lowercase(Locale.ROOT)
-
-fun discoveryWeekId(date: LocalDate): String {
-    val year = date.get(IsoFields.WEEK_BASED_YEAR)
-    val week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)
-    return "levyra-discovery-$year-w${week.toString().padStart(2, '0')}"
+fun discoveryProfile(library: LibraryData, languageCode: String): DiscoveryTasteProfile {
+    val language = LevyraLanguageCatalog.normalize(languageCode)
+    return DiscoveryTasteProfile.from(
+        languageCode = language,
+        market = LevyraContentLocales.forLanguage(language).chartCountry,
+        recentListens = library.history.map { it.track.toDiscoveryTrack() },
+        favorites = library.favorites.map { it.toDiscoveryTrack() },
+        playlistTracks = library.playlists.asSequence().flatMap { it.tracks.asSequence() }.take(PLAYLIST_SIGNAL_LIMIT).map { it.toDiscoveryTrack() }.toList(),
+        followedArtists = library.followedArtists.map { it.title },
+        excludedArtists = library.excludedArtists.values.toList(),
+        similarArtists = emptyList()
+    )
 }
 
 fun discoveryPreviewStartMs(durationMs: Long): Long =
@@ -130,36 +100,99 @@ fun discoveryPreviewStartMs(durationMs: Long): Long =
 class DiscoveryDeckController(
     private val scope: CoroutineScope,
     private val libraryStore: LibraryStore,
-    private val dismissedStore: JsonFileStore<List<String>>,
-    private val previewUrl: suspend (Track) -> String,
+    private val engine: DiscoveryEngine,
+    private val interactionStore: JsonFileStore<String>,
+    private val levelStore: JsonFileStore<String>,
+    private val legacyDismissed: () -> List<String> = { emptyList() },
+    private val loadScenes: suspend () -> List<ExploreCategory>,
+    private val previewUrl: suspend (DesktopTrack) -> String,
     private val playerFactory: () -> AudioPlayer,
     private val pauseMain: () -> Boolean,
     private val resumeMain: () -> Unit,
-    private val playFullTrack: (Track) -> Unit,
+    private val playTracks: (List<DesktopTrack>, Int) -> Unit,
     private val language: () -> String,
     private val today: () -> LocalDate = LocalDate::now,
+    private val clock: () -> Long = System::currentTimeMillis,
     private val io: CoroutineDispatcher = Dispatchers.IO
 ) {
-    private val state = MutableStateFlow(DiscoveryDeckState())
+    private val state = MutableStateFlow(DiscoveryDeckState(request = DiscoveryRequest(level = BubbleLevel.fromStorage(levelStore.read()))))
     val deck: StateFlow<DiscoveryDeckState> = state.asStateFlow()
-    private var dismissed: List<String> = dismissedStore.read()
+    private var interactions: DiscoveryInteractions = interactionStore.read().let { raw ->
+        if (raw.isNotBlank()) DiscoveryInteractionCodec.decode(raw) else legacyDiscoveryInteractions(legacyDismissed(), clock())
+    }
     private val diskWork = serialQueue()
     private val playerWork = serialQueue()
     private var previewPlayer: AudioPlayer? = null
     private var previewJob: Job? = null
+    private var loadJob: Job? = null
+    private var moreJob: Job? = null
+    private var scenesJob: Job? = null
+    private var previewArmed = false
     private var mainPausedByPreview = false
+    private var sessionActive = false
+    private var loadedLanguage = ""
+    private var loadedAtMs = 0L
+    private var rotation = 0L
     private val noticeIds = AtomicLong()
-    private val writing = AtomicBoolean(false)
 
-    val weeklyPlaylistId: String get() = discoveryWeekId(today())
+    val weeklyPlaylistId: String get() = DiscoveryWeek.of(today()).id
 
-    fun open(picks: List<DiscoveryPick>) {
-        stopPreview()
-        state.value = DiscoveryDeckState(picks = unseen(picks))
+    fun warm() {
+        if (loadJob?.isActive == true) return
+        val code = languageCode()
+        val current = state.value
+        val stale = clock() - loadedAtMs > FEED_TTL_MS
+        val needsLoad = current.status == DiscoveryFeedStatus.Idle || current.status == DiscoveryFeedStatus.Error ||
+            code != loadedLanguage || (stale && !sessionActive)
+        if (needsLoad) load(keepVisible = current.current != null && code == loadedLanguage)
     }
 
-    fun append(picks: List<DiscoveryPick>) {
-        state.update { it.appended(unseen(picks)) }
+    fun openSession() {
+        sessionActive = true
+        warm()
+    }
+
+    fun refresh() {
+        rotation++
+        load(keepVisible = true)
+    }
+
+    fun retry() = load(keepVisible = false)
+
+    fun setLevel(level: BubbleLevel) {
+        if (state.value.request.level == level) return
+        diskWork.trySend { runCatching { levelStore.write(level.storageValue) } }
+        state.update { it.copy(request = it.request.copy(level = level)) }
+        rotation++
+        load(keepVisible = false)
+    }
+
+    fun setLens(lens: DiscoveryLens) {
+        if (state.value.request.lens == lens) return
+        state.update { it.copy(request = it.request.copy(lens = lens)) }
+        rotation++
+        load(keepVisible = false)
+    }
+
+    fun requestScenes() {
+        if (state.value.scenes.isNotEmpty() || scenesJob?.isActive == true) return
+        scenesJob = scope.launch {
+            val scenes = quietly { withContext(io) { loadScenes() } }.orEmpty()
+            state.update { it.copy(scenes = scenes) }
+        }
+    }
+
+    fun open(cards: List<DiscoveryCard>) {
+        stopPreview()
+        val saved = savedKeys()
+        val visible = cards.filterNot { interactions.seen(it.key) || it.key in saved }
+        state.update {
+            it.copy(
+                deck = DiscoveryDeck(visible),
+                status = if (visible.isEmpty()) DiscoveryFeedStatus.Empty else DiscoveryFeedStatus.Ready,
+                refreshing = false
+            )
+        }
     }
 
     fun decide(key: String, save: Boolean) {
@@ -167,65 +200,44 @@ class DiscoveryDeckController(
         if (save) save() else dismiss()
     }
 
-    fun save() {
-        val pick = state.value.current ?: return
-        if (!writing.compareAndSet(false, true)) return
-        val playlistId = weeklyPlaylistId
-        val playlistName = weeklyPlaylistName()
-        stopPreview()
-        diskWork.trySend {
-            val saved = runCatching {
-                libraryStore.ensurePlaylist(playlistId, playlistName)
-                libraryStore.addToPlaylist(playlistId, listOf(pick.track.asLibraryEntry()))
-            }.isSuccess
-            if (saved) state.update { if (it.current?.key == pick.key) it.decided(saved = true, playlistId = playlistId) else it }
-            writing.set(false)
-            notify(if (saved) DiscoveryNoticeKind.Saved else DiscoveryNoticeKind.SaveFailed)
-        }
-    }
+    fun save() = decide(DiscoveryDecision.Saved)
 
-    fun dismiss() {
-        val pick = state.value.current ?: return
-        if (writing.get()) return
-        rememberDismissed(dismissed - pick.key + pick.key)
-        stopPreview()
-        state.update { it.decided(saved = false) }
-    }
+    fun dismiss() = decide(DiscoveryDecision.Dismissed)
 
     fun undo() {
-        val (restored, step) = state.value.undone() ?: return
-        if (step.saved) {
-            if (!writing.compareAndSet(false, true)) return
-            stopPreview()
-            diskWork.trySend {
-                val removed = runCatching { libraryStore.removeFromPlaylist(step.playlistId, step.pick.track.id) }.isSuccess
-                if (removed) {
-                    state.update { current -> current.undone()?.takeIf { it.second == step }?.first?.copy(notice = current.notice) ?: current }
-                }
-                writing.set(false)
-                if (!removed) notify(DiscoveryNoticeKind.SaveFailed)
-            }
-            return
+        val (restored, step) = state.value.deck.undo() ?: return
+        state.update { it.copy(deck = restored) }
+        rememberInteractions(interactions.reverted(step))
+        if (step.decision == DiscoveryDecision.Saved && step.playlistId.isNotBlank()) {
+            val trackId = step.savedTrackId.ifBlank { step.card.track.id }
+            diskWork.trySend { runCatching { libraryStore.removeFromPlaylist(step.playlistId, trackId) } }
         }
-        if (writing.get()) return
-        stopPreview()
-        rememberDismissed(dismissed - step.pick.key)
-        state.update { restored.copy(notice = it.notice) }
+        onCardChanged()
     }
 
     fun togglePreview() {
-        val pick = state.value.current ?: return
-        if (state.value.previewStatusFor(pick) != DiscoveryPreviewStatus.Idle) stopPreview() else if (!writing.get()) startPreview(pick)
+        val card = state.value.current ?: return
+        if (state.value.previewStatusFor(card) != DiscoveryPreviewStatus.Idle) {
+            previewArmed = false
+            stopPreview()
+        } else {
+            previewArmed = true
+            startPreview(card)
+        }
     }
 
     fun playFull() {
-        val pick = state.value.current ?: return
+        val current = state.value
+        val card = current.current ?: return
+        previewArmed = false
         stopPreview()
         mainPausedByPreview = false
-        playFullTrack(pick.track)
+        playTracks((listOf(card) + current.upcoming).map { it.track.toDesktopTrack() }, 0)
     }
 
     fun close() {
+        sessionActive = false
+        previewArmed = false
         stopPreview()
         if (mainPausedByPreview) {
             mainPausedByPreview = false
@@ -243,16 +255,117 @@ class DiscoveryDeckController(
 
     fun onMainPlaybackStarted() {
         mainPausedByPreview = false
+        previewArmed = false
         stopPreview()
     }
 
-    private fun startPreview(pick: DiscoveryPick) {
+    private fun decide(decision: DiscoveryDecision) {
+        val card = state.value.current ?: return
+        val saving = decision == DiscoveryDecision.Saved
+        val week = DiscoveryWeek.of(today())
+        state.update { it.copy(deck = it.deck.decide(decision, if (saving) week.id else "", if (saving) card.track.id else "")) }
+        rememberInteractions(interactions.recorded(card, decision, clock()))
+        if (saving) {
+            val name = weeklyPlaylistName(week)
+            diskWork.trySend {
+                val added = runCatching {
+                    libraryStore.ensurePlaylist(week.id, name)
+                    libraryStore.addToPlaylist(week.id, listOf(card.track.toDesktopTrack().asLibraryEntry()))
+                }.isSuccess
+                if (added) {
+                    notify(DiscoveryNoticeKind.Saved)
+                } else {
+                    rememberInteractions(interactions.reverted(DiscoveryStep(card, decision)))
+                    state.update { current ->
+                        current.copy(deck = current.deck.copy(history = current.deck.history.map { step ->
+                            if (step.card.key == card.key && step.decision == DiscoveryDecision.Saved) step.copy(playlistId = "") else step
+                        }))
+                    }
+                    notify(DiscoveryNoticeKind.SaveFailed)
+                }
+            }
+        }
+        onCardChanged()
+    }
+
+    private fun onCardChanged() {
+        val current = state.value
+        val next = current.current
+        when {
+            next == null -> stopPreview()
+            previewArmed && sessionActive -> startPreview(next)
+            current.previewKey != next.key -> stopPreview()
+        }
+        if (current.deck.remaining <= REFILL_THRESHOLD) loadMore()
+    }
+
+    private fun load(keepVisible: Boolean) {
+        loadJob?.cancel()
+        moreJob?.cancel()
+        val code = languageCode()
+        state.update { current ->
+            if (keepVisible && current.current != null) current.copy(refreshing = true)
+            else current.copy(status = DiscoveryFeedStatus.Loading, deck = DiscoveryDeck(), refreshing = false)
+        }
+        loadJob = scope.launch {
+            try {
+                val request = state.value.request
+                val result = withContext(io) {
+                    engine.build(discoveryProfile(libraryStore.current, code), interactions.withSaved(savedKeys()), FEED_SIZE, dayRotation(), request)
+                }
+                loadedLanguage = code
+                loadedAtMs = clock()
+                val saved = savedKeys()
+                val cards = result.cards.filterNot { interactions.seen(it.key) || it.key in saved }
+                state.update { current ->
+                    when {
+                        cards.isNotEmpty() -> current.copy(status = DiscoveryFeedStatus.Ready, deck = DiscoveryDeck(cards), refreshing = false)
+                        keepVisible && current.current != null -> current.copy(refreshing = false)
+                        result.allSourcesFailed -> current.copy(status = DiscoveryFeedStatus.Error, deck = DiscoveryDeck(), refreshing = false)
+                        else -> current.copy(status = DiscoveryFeedStatus.Empty, deck = DiscoveryDeck(), refreshing = false)
+                    }
+                }
+                onCardChanged()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                state.update { current ->
+                    if (keepVisible && current.current != null) current.copy(refreshing = false)
+                    else current.copy(status = DiscoveryFeedStatus.Error, refreshing = false)
+                }
+            }
+        }
+    }
+
+    private fun loadMore() {
+        if (moreJob?.isActive == true || loadJob?.isActive == true) return
+        moreJob = scope.launch {
+            val known = state.value.deck.cards.associate { it.key to 0L }
+            val request = state.value.request
+            val code = languageCode()
+            val result = quietly {
+                withContext(io) {
+                    val seen = interactions.withSaved(savedKeys())
+                    engine.build(discoveryProfile(libraryStore.current, code), seen.copy(dismissed = seen.dismissed + known), FEED_SIZE, dayRotation() + 1, request)
+                }
+            } ?: return@launch
+            if (result.cards.isNotEmpty()) {
+                state.update { it.copy(deck = it.deck.appended(result.cards), status = DiscoveryFeedStatus.Ready) }
+            } else if (state.value.current == null && state.value.status == DiscoveryFeedStatus.Ready) {
+                state.update { it.copy(status = DiscoveryFeedStatus.Empty) }
+            }
+        }
+    }
+
+    private fun startPreview(card: DiscoveryCard) {
         previewJob?.cancel()
+        if (state.value.previewStatus != DiscoveryPreviewStatus.Idle) stopPlayer()
         if (pauseMain()) mainPausedByPreview = true
-        state.update { it.copy(previewKey = pick.key, previewStatus = DiscoveryPreviewStatus.Loading) }
+        state.update { it.copy(previewKey = card.key, previewStatus = DiscoveryPreviewStatus.Loading) }
+        val track = card.track.toDesktopTrack()
         previewJob = scope.launch {
             try {
-                val url = withContext(io) { previewUrl(pick.track) }
+                val url = withContext(io) { previewUrl(track) }
                 check(url.isNotBlank())
                 val player = onPlayer { previewPlayer ?: playerFactory().also { previewPlayer = it } }
                 val started = coroutineScope {
@@ -261,17 +374,17 @@ class DiscoveryDeckController(
                             player.events.first { it is PlayerEvent.Playing || it is PlayerEvent.Failed }
                         }
                     }
-                    onPlayer { player.play(url, discoveryPreviewStartMs(pick.track.durationMs)) }
+                    onPlayer { player.play(url, discoveryPreviewStartMs(track.durationMs)) }
                     outcome.await()
                 }
                 check(started is PlayerEvent.Playing)
-                state.update { if (it.previewKey == pick.key) it.copy(previewStatus = DiscoveryPreviewStatus.Playing) else it }
+                state.update { if (it.previewKey == card.key) it.copy(previewStatus = DiscoveryPreviewStatus.Playing) else it }
                 delay(PREVIEW_MS)
-                finishPreview(pick.key)
+                finishPreview(card.key)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                finishPreview(pick.key)
+                finishPreview(card.key)
                 notify(DiscoveryNoticeKind.PreviewUnavailable)
             }
         }
@@ -308,38 +421,61 @@ class DiscoveryDeckController(
         scope.launch(io) { for (task in queue) task() }
     }
 
-    private fun unseen(picks: List<DiscoveryPick>): List<DiscoveryPick> {
-        val hidden = dismissed.toHashSet()
-        val saved = libraryStore.current.playlists.firstOrNull { it.id == weeklyPlaylistId }?.tracks.orEmpty()
-            .mapTo(HashSet(), ::discoveryPickKey)
-        return picks.filterNot { it.key in hidden || it.key in saved }
+    private fun rememberInteractions(next: DiscoveryInteractions) {
+        interactions = next
+        val encoded = DiscoveryInteractionCodec.encode(next)
+        diskWork.trySend { runCatching { interactionStore.write(encoded) } }
     }
 
-    private fun rememberDismissed(keys: List<String>) {
-        dismissed = keys.takeLast(MAX_DISMISSED)
-        val snapshot = dismissed
-        diskWork.trySend { runCatching { dismissedStore.write(snapshot) } }
-    }
+    private fun savedKeys(): Set<String> =
+        libraryStore.current.playlists.firstOrNull { it.id == weeklyPlaylistId }?.tracks.orEmpty()
+            .mapTo(HashSet()) { discoveryTrackKey(it.toDiscoveryTrack()) }
+
+    private fun DiscoveryInteractions.withSaved(keys: Set<String>): DiscoveryInteractions =
+        if (keys.isEmpty()) this else copy(saved = keys.associateWith { 0L } + saved)
 
     private fun notify(kind: DiscoveryNoticeKind) {
         val id = noticeIds.incrementAndGet()
         state.update { it.copy(notice = DiscoveryNotice(id, kind)) }
     }
 
-    private fun weeklyPlaylistName(): String {
-        val code = language()
-        val monday = today().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    private fun languageCode(): String = LevyraLanguageCatalog.normalize(language())
+
+    private fun dayRotation(): Long = today().toEpochDay() * 7L + rotation
+
+    private fun weeklyPlaylistName(week: DiscoveryWeek): String {
+        val code = languageCode()
         val date = runCatching {
-            monday.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(code)))
-        }.getOrDefault(monday.toString())
+            week.monday.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(code)))
+        }.getOrDefault(week.monday.toString())
         return "${com.luc4n3x.levyra.ui.i18n.discoveryCopy(code).weeklyPlaylist} · $date"
     }
 
+    private suspend fun <T> quietly(block: suspend () -> T): T? = try {
+        block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
+
     private companion object {
-        const val MAX_DISMISSED = 600
+        const val FEED_SIZE = 30
+        const val REFILL_THRESHOLD = 5
+        const val FEED_TTL_MS = 6L * 60L * 60L * 1000L
         const val PREVIEW_START_TIMEOUT_MS = 12_000L
     }
 }
 
 private const val PREVIEW_MS = 30_000L
 private const val SHORT_TRACK_MS = 40_000L
+private const val PLAYLIST_SIGNAL_LIMIT = 300
+
+internal fun legacyDiscoveryInteractions(keys: List<String>, nowMs: Long): DiscoveryInteractions =
+    DiscoveryInteractions(
+        dismissed = keys.mapIndexedNotNull { index, key ->
+            val title = playbackTitleKey(key.substringBeforeLast('|'))
+            val artist = discoveryPrimaryArtistKey(key.substringAfterLast('|'))
+            if (title.isBlank() || artist.isBlank() || '|' !in key) null else "$title|$artist" to nowMs - (keys.size - index)
+        }.toMap()
+    ).bounded()

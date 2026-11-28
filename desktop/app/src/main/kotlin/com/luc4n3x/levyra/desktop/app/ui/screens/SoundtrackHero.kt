@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,6 +73,8 @@ internal fun SoundtrackHero(
     title: String,
     lead: String,
     portraitUrl: String,
+    bannerUrl: String,
+    bannerPending: Boolean,
     fallbackArtworkUrl: String,
     companionArtworkUrls: List<String>,
     playing: Boolean,
@@ -83,12 +86,14 @@ internal fun SoundtrackHero(
 ) {
     val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
     var portraitFailed by remember(portraitUrl) { mutableStateOf(false) }
-    val artworkUrl = portraitUrl.takeUnless { portraitFailed || it.isBlank() }.orEmpty().ifBlank { fallbackArtworkUrl }
+    var bannerFailed by remember(bannerUrl) { mutableStateOf(false) }
+    val wide = bannerUrl.isNotBlank() && !bannerFailed
+    val artworkUrl = if (wide) bannerUrl else portraitUrl.takeUnless { portraitFailed || it.isBlank() }.orEmpty().ifBlank { fallbackArtworkUrl }
     val portraitTint by produceState(LevyraBrand.cyan, artworkUrl) {
         value = ArtworkPalette.accentFor(artworkUrl) ?: LevyraBrand.cyan
     }
     val glow by animateColorAsState(portraitTint, tween(500))
-    val portrait = rememberArtworkRequest(artworkUrl)
+    val portrait = rememberArtworkRequest(artworkUrl.takeUnless { bannerPending }.orEmpty())
     val portraitAlpha by animateFloatAsState(if (portrait != null) 1f else 0f, tween(420))
 
     Box(modifier = modifier.fillMaxWidth().height(HeroHeight).clipToBounds()) {
@@ -116,9 +121,15 @@ internal fun SoundtrackHero(
                     model = portrait,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    alignment = BiasAlignment(0f, -0.92f),
-                    onError = { if (artworkUrl == portraitUrl) portraitFailed = true },
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxWidth(0.82f).fillMaxHeight().clipToBounds()
+                    alignment = if (wide) BiasAlignment(0.5f, -0.4f) else BiasAlignment(0f, -0.92f),
+                    onError = {
+                        when (artworkUrl) {
+                            bannerUrl -> bannerFailed = true
+                            portraitUrl -> portraitFailed = true
+                        }
+                    },
+                    modifier = (if (wide) Modifier.fillMaxSize() else Modifier.align(Alignment.CenterEnd).fillMaxHeight()
+                        .aspectRatio(PortraitAspect, matchHeightConstraintsFirst = true)).clipToBounds()
                         .graphicsLayer {
                             alpha = portraitAlpha
                             compositingStrategy = CompositingStrategy.Offscreen
@@ -126,7 +137,8 @@ internal fun SoundtrackHero(
                         .drawWithContent {
                             drawContent()
                             drawRect(
-                                Brush.horizontalGradient(0f to Color.Transparent, 0.54f to Color.Black, 1f to Color.Black),
+                                if (wide) Brush.horizontalGradient(0f to Color.Black.copy(alpha = 0.18f), 0.42f to Color.Black, 1f to Color.Black)
+                                else Brush.horizontalGradient(0f to Color.Transparent, 0.54f to Color.Black, 1f to Color.Black),
                                 blendMode = BlendMode.DstIn
                             )
                         }
@@ -250,3 +262,4 @@ private fun highlighted(text: String, highlight: String): AnnotatedString = buil
 
 private val HeroHeight = 360.dp
 private val HeroInset = 32.dp
+private const val PortraitAspect = 1.35f

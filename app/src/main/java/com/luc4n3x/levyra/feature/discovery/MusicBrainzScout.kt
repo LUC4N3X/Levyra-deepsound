@@ -1,7 +1,5 @@
 package com.luc4n3x.levyra.feature.discovery
 
-import com.luc4n3x.levyra.BuildConfig
-import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import kotlinx.coroutines.Dispatchers
@@ -9,6 +7,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 
@@ -16,7 +15,11 @@ data class ScoutArtist(val name: String, val area: String, val beginYear: Int?)
 
 data class ScoutRelease(val artist: String, val title: String, val year: Int)
 
-class MusicBrainzScout(private val clock: () -> Long = System::currentTimeMillis) {
+class MusicBrainzScout(
+    private val client: OkHttpClient,
+    private val userAgent: String,
+    private val clock: () -> Long = System::currentTimeMillis
+) {
     private val gate = Mutex()
     private var lastRequestAtMs = 0L
     private val cache = object : LinkedHashMap<String, String>(32, 0.75f, true) {
@@ -50,10 +53,10 @@ class MusicBrainzScout(private val clock: () -> Long = System::currentTimeMillis
             withContext(Dispatchers.IO) {
                 val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", "Levyra/${BuildConfig.VERSION_NAME} ( https://github.com/LUC4N3X/Levyra-deepsound )")
+                    .header("User-Agent", userAgent)
                     .header("Accept", "application/json")
                     .build()
-                LevyraHttpClientFactory.externalIntegrations().newCall(request).execute().use { response ->
+                client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) return@withContext null
                     response.body.string()
                 }

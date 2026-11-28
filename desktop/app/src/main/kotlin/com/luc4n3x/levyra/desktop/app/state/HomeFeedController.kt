@@ -44,7 +44,8 @@ class HomeFeedController(
     private val catalog: CatalogRepository,
     private val libraryStore: LibraryStore,
     private val moods: MoodsRepository,
-    private val videoChart: MusicVideoChart = MusicVideoChart(catalog)
+    private val videoChart: MusicVideoChart = MusicVideoChart(catalog),
+    private val editorialPicks: EditorialPicksService? = null
 ) {
     private val state = MutableStateFlow(HomeFeedState())
     val feed: StateFlow<HomeFeedState> = state.asStateFlow()
@@ -77,9 +78,14 @@ class HomeFeedController(
             curatedState.value = CuratedPageState()
             state.update { it.copy(curatedShelves = emptyList()) }
             curatedJob = scope.launch {
+                val picks = async { editorialPicks?.let { service -> safely { service.cards(languageTag) } }.orEmpty() }
                 val shelves = safely { moods.curatedShelves(languageTag, country) }.orEmpty()
                 synchronized(this@HomeFeedController) {
                     if (curatedRegion == locale) state.update { it.copy(curatedShelves = shelves) }
+                }
+                val withPicks = withEditorialPicks(shelves, picks.await())
+                synchronized(this@HomeFeedController) {
+                    if (curatedRegion == locale && withPicks !== shelves) state.update { it.copy(curatedShelves = withPicks) }
                 }
             }
         }

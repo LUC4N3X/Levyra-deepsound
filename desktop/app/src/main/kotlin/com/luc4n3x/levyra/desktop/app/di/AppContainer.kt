@@ -13,9 +13,10 @@ import kotlinx.coroutines.launch
 import com.luc4n3x.levyra.desktop.app.state.CatalogController
 import com.luc4n3x.levyra.desktop.app.state.DesktopUpdateController
 import com.luc4n3x.levyra.desktop.app.state.DiscoverController
+import com.luc4n3x.levyra.desktop.app.state.EditorialPicksService
+import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
 import com.luc4n3x.levyra.desktop.app.state.DiscoveryDeckController
 import com.luc4n3x.levyra.desktop.core.storage.JsonFileStore
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
 import com.luc4n3x.levyra.desktop.app.state.LocalMusicController
@@ -131,10 +132,27 @@ class AppContainer {
         paths = paths
     )
 
+    private val editorialPicks = EditorialPicksService(ExtractorHttp.client, paths.artworkCache.resolve("editorial"))
+
+    private val desktopUserAgent = "Levyra/${com.luc4n3x.levyra.desktop.app.AppInfo.version()} Desktop"
+    private val appleTokenProvider = com.luc4n3x.levyra.data.apple.AppleDeveloperTokenProvider(ExtractorHttp.client)
+    val appleCatalog = com.luc4n3x.levyra.data.apple.AppleMusicEditorialRepository(
+        baseClient = ExtractorHttp.client,
+        cacheRoot = paths.artworkCache.parent.toFile(),
+        tokenProvider = appleTokenProvider,
+        userAgent = desktopUserAgent
+    )
+    private val artistBiographies = com.luc4n3x.levyra.desktop.app.state.ArtistBiographyService(
+        lore = com.luc4n3x.levyra.data.lore.ArtistLoreRepository(null, ExtractorHttp.client, desktopUserAgent),
+        apple = appleCatalog
+    )
+
     private val catalogController = CatalogController(
         scope = scope,
         catalog = catalogRepository,
-        libraryStore = libraryStore
+        libraryStore = libraryStore,
+        editorialPicks = editorialPicks,
+        artistBiography = { name, browseId -> artistBiographies.biography(name, browseId, settingsStore.current.language.tag)?.text }
     )
 
     private val discoverController = DiscoverController(
@@ -156,7 +174,18 @@ class AppContainer {
 
     private val moodsController = MoodsController(scope, moodsRepository)
 
-    private val homeFeedController = HomeFeedController(scope, catalogRepository, libraryStore, moodsRepository)
+    private val discoverySources = com.luc4n3x.levyra.desktop.app.state.DesktopDiscoverySources(
+        catalog = catalogRepository,
+        charts = chartsRepository,
+        moods = moodsRepository,
+        apple = appleCatalog,
+        client = ExtractorHttp.client,
+        userAgent = desktopUserAgent,
+        language = { MoodsRepository.innerTubeLanguage(settingsStore.current.language.tag) },
+        contentCountry = { settingsStore.current.contentCountry }
+    )
+
+    private val homeFeedController = HomeFeedController(scope, catalogRepository, libraryStore, moodsRepository, editorialPicks = editorialPicks)
 
     private val radioController = RadioController(scope, paths)
 
@@ -184,14 +213,27 @@ class AppContainer {
         discoveryDeckController = DiscoveryDeckController(
             scope = scope,
             libraryStore = libraryStore,
-            dismissedStore = JsonFileStore(
-                file = paths.root.resolve("discovery-dismissed.json"),
-                serializer = ListSerializer(String.serializer()),
-                defaultValue = { emptyList() }
+            engine = com.luc4n3x.levyra.feature.discovery.DiscoveryEngine(discoverySources.sources()),
+            interactionStore = JsonFileStore(
+                file = paths.root.resolve("discovery-interactions.json"),
+                serializer = String.serializer(),
+                defaultValue = { "" }
             ),
+            levelStore = JsonFileStore(
+                file = paths.root.resolve("discovery-level.json"),
+                serializer = String.serializer(),
+                defaultValue = { "" }
+            ),
+            legacyDismissed = JsonFileStore(
+                file = paths.root.resolve("discovery-dismissed.json"),
+                serializer = kotlinx.serialization.builtins.ListSerializer(String.serializer()),
+                defaultValue = { emptyList() }
+            )::read,
+            loadScenes = discoverySources::scenes,
             previewUrl = { track ->
                 val settings = settingsStore.current
-                streamResolver.resolve(track, settings.audioQuality, settings.preferredCodec).url
+                val playable = if (track.videoUrl.isBlank()) catalogRepository.findPlayable(track) ?: track else track
+                streamResolver.resolve(playable, settings.audioQuality, settings.preferredCodec).url
             },
             playerFactory = ::createAudioPlayer,
             pauseMain = {
@@ -203,7 +245,7 @@ class AppContainer {
                 }
             },
             resumeMain = { if (!playbackController.state.value.isPlaying) playbackController.togglePlayPause() },
-            playFullTrack = { track -> playbackController.playTrack(downloadController.completedTrack(track) ?: track) },
+            playTracks = { tracks, start -> playbackController.playTracks(tracks.map { downloadController.completedTrack(it) ?: it }, start) },
             language = { settingsStore.current.language.tag }
         ),
         youtubeMusicAccounts = youtubeMusicAccounts,

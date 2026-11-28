@@ -1,8 +1,5 @@
 package com.luc4n3x.levyra.data.apple
 
-import android.content.Context
-import android.util.Base64
-import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -20,8 +17,8 @@ import timber.log.Timber
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-class AppleDeveloperTokenProvider private constructor(context: Context) {
-    private val client: OkHttpClient = LevyraHttpClientFactory.general(context.applicationContext)
+class AppleDeveloperTokenProvider(baseClient: OkHttpClient) {
+    private val client: OkHttpClient = baseClient
         .newBuilder()
         .connectTimeout(5, TimeUnit.SECONDS)
         .readTimeout(8, TimeUnit.SECONDS)
@@ -232,11 +229,7 @@ class AppleDeveloperTokenProvider private constructor(context: Context) {
     private fun jwtExpiration(token: String): Long? = runCatching {
         val parts = token.split('.')
         if (parts.size < 2) return@runCatching null
-        val payloadBytes = try {
-            java.util.Base64.getUrlDecoder().decode(parts[1])
-        } catch (_: Throwable) {
-            Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
-        }
+        val payloadBytes = java.util.Base64.getUrlDecoder().decode(parts[1].trimEnd('='))
         val payloadJson = JSONObject(String(payloadBytes, Charsets.UTF_8))
         val expSeconds = payloadJson.optLong("exp", 0L)
         if (expSeconds <= 0L) null else expSeconds * 1000L
@@ -258,13 +251,5 @@ class AppleDeveloperTokenProvider private constructor(context: Context) {
         private val JWT_REGEX = Regex("ey[a-zA-Z0-9_-]+\\.ey[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]+")
         private val APPLE_SCRIPT_SRC_REGEX = Regex("""(?i)<script\b[^>]*\bsrc\s*=\s*[\"']([^\"']+\.js(?:\?[^\"']*)?)[\"']""")
         private val APPLE_LEGACY_SCRIPT_REGEX = Regex("[\\\"']([^\\\"']*/assets/index[^\\\"']*\\.js)[\\\"']")
-
-        @Volatile
-        private var instance: AppleDeveloperTokenProvider? = null
-
-        fun get(context: Context): AppleDeveloperTokenProvider =
-            instance ?: synchronized(this) {
-                instance ?: AppleDeveloperTokenProvider(context.applicationContext).also { instance = it }
-            }
     }
 }

@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -120,7 +122,8 @@ fun HomeScreen(
     onOpenCuratedAll: () -> Unit,
     onOpenPodcast: () -> Unit,
     onOpenNewReleases: () -> Unit,
-    onOpenForYou: (List<com.luc4n3x.levyra.desktop.app.state.DiscoveryPick>) -> Unit,
+    discoveryDeck: com.luc4n3x.levyra.desktop.app.state.DiscoveryDeckState,
+    onOpenForYou: () -> Unit,
     onOpenCollection: (com.luc4n3x.levyra.desktop.core.model.CollectionRef) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -147,11 +150,6 @@ fun HomeScreen(
     }
     val quickPicks = remember(library.favorites, historyTracks, suggestedTracks, orbitTracks) {
         (orbitTracks + library.favorites + historyTracks + suggestedTracks.take(20)).distinctBy(::trackIdentity).take(QUICK_PICKS_LIMIT)
-    }
-    val discoveryTracks = remember(discover.freshCurrents, discover.genres, knownIds, library.excludedArtists) {
-        (discover.freshCurrents + discover.genres.flatMap { it.tracks })
-            .filterNot { track -> track.id in knownIds || excluded.any { artistCreditMatches(track.artist, it) } }
-            .distinctBy(::trackIdentity)
     }
     val dailyFallback = remember(discover.genres, knownIds, library.excludedArtists) {
         discover.genres.flatMap { it.tracks }
@@ -206,19 +204,17 @@ fun HomeScreen(
             }
         }
 
-        if (discoveryTracks.isNotEmpty()) {
-            item(key = "discovery") {
-                val copy = remember(code) { discoveryCopy(code) }
-                DiscoveryCard(
-                    title = copy.title,
-                    lead = copy.lead,
-                    start = copy.start,
-                    covers = remember(discoveryTracks) {
-                        discoveryTracks.map { it.artworkUrl }.filter(String::isNotBlank).distinct().take(3)
-                    },
-                    onStart = { onOpenForYou(com.luc4n3x.levyra.desktop.app.state.homeDiscoveryPicks(discover, feed, library)) }
-                )
-            }
+        item(key = "discovery") {
+            val copy = remember(code) { discoveryCopy(code) }
+            val music = remember(code) { com.luc4n3x.levyra.ui.i18n.smartMusicCopy(code) }
+            DiscoveryCard(
+                copy = copy,
+                music = music,
+                cards = discoveryDeck.teaser,
+                loading = discoveryDeck.status == com.luc4n3x.levyra.desktop.app.state.DiscoveryFeedStatus.Loading ||
+                    discoveryDeck.status == com.luc4n3x.levyra.desktop.app.state.DiscoveryFeedStatus.Idle,
+                onStart = onOpenForYou
+            )
         }
 
         if (feed.curatedShelves.isEmpty()) {
@@ -321,6 +317,8 @@ private fun HomeSoundtrack(
             title = shared.homeSoundtrackTodayTitle,
             lead = remember(leadArtists, shared) { shared.homeSoundtrackLead(leadArtists) },
             portraitUrl = soundtrack.portraitUrl.takeIf { soundtrackTracks.isNotEmpty() }.orEmpty(),
+            bannerUrl = soundtrack.bannerUrl.takeIf { soundtrackTracks.isNotEmpty() }.orEmpty(),
+            bannerPending = soundtrackTracks.isNotEmpty() && !soundtrack.bannerResolved,
             fallbackArtworkUrl = soundtrackQueue.firstOrNull { it.artworkUrl.isNotBlank() }?.artworkUrl.orEmpty(),
             companionArtworkUrls = companions,
             playing = heroPlaying,
@@ -470,56 +468,75 @@ private fun OverlayTile(track: Track, modifier: Modifier, onClick: () -> Unit) {
 }
 
 @Composable
-internal fun DiscoveryCard(title: String, lead: String, start: String, covers: List<String>, onStart: () -> Unit) {
+internal fun DiscoveryCard(
+    copy: com.luc4n3x.levyra.ui.i18n.DiscoveryCopy,
+    music: com.luc4n3x.levyra.ui.i18n.SmartMusicCopy,
+    cards: List<com.luc4n3x.levyra.feature.discovery.DiscoveryCard>,
+    loading: Boolean,
+    onStart: () -> Unit
+) {
     val colors = MaterialTheme.colorScheme
-    val tint by produceState(colors.primary, covers.firstOrNull()) {
-        value = covers.firstOrNull()?.let { ArtworkPalette.accentFor(it) } ?: colors.primary
+    val lead = cards.firstOrNull()
+    val leadUrl = lead?.let(::discoveryArtworkUrl).orEmpty()
+    val accent by produceState(colors.primary, leadUrl) {
+        value = leadUrl.takeIf(String::isNotBlank)?.let { ArtworkPalette.accentFor(it) } ?: colors.primary
     }
-    val top = lerp(colors.surfaceContainer, tint, 0.22f)
-    val bottom = colors.surfaceContainer
+    val action = discoveryAction(accent)
     val shape = RoundedCornerShape(32.dp)
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val lift by animateFloatAsState(if (hovered) 1f else 0f, label = "discovery-deck")
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         BoxWithConstraints(
-            Modifier.widthIn(max = 1040.dp).fillMaxWidth()
-                .clip(shape).background(Brush.verticalGradient(listOf(top, bottom)))
-                .border(1.dp, colors.outlineVariant.copy(alpha = 0.45f), shape).hoverable(interaction)
+            Modifier.widthIn(max = 1080.dp).fillMaxWidth()
+                .clip(shape)
+                .background(Brush.verticalGradient(listOf(lerp(colors.surfaceContainer, accent, 0.24f), colors.surfaceContainer)))
+                .border(1.dp, colors.outlineVariant.copy(alpha = 0.35f), shape)
+                .hoverable(interaction)
+                .clickable(onClickLabel = copy.start, role = Role.Button, onClick = onStart)
         ) {
-            val panelWidth = maxWidth
-            val compact = panelWidth < 630.dp
+            val compact = maxWidth < 680.dp
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = if (compact) 20.dp else 36.dp, vertical = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 32.dp),
+                Modifier.fillMaxWidth().padding(horizontal = if (compact) 22.dp else 40.dp, vertical = 22.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 16.dp else 36.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        title,
-                        style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
+                        copy.title,
+                        style = (if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge).copy(fontWeight = FontWeight.Black),
+                        color = colors.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    Text(lead, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                    Text(
+                        if (loading && lead == null) copy.loading else copy.lead,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
                     Row(
-                        Modifier.padding(top = 12.dp).clip(CircleShape).background(colors.surfaceContainerHigh)
-                            .clickable(role = Role.Button, onClick = onStart).padding(end = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        Modifier.padding(top = 14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            Modifier.size(52.dp).clip(CookieShape).background(colors.primaryContainer),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(LevyraIcons.Play, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(24.dp))
+                        Box(Modifier.size(56.dp).clip(CookieShape).background(action.first), contentAlignment = Alignment.Center) {
+                            if (loading && lead == null) {
+                                androidx.compose.material3.CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.5.dp, color = action.second)
+                            } else {
+                                Icon(LevyraIcons.Play, contentDescription = null, tint = action.second, modifier = Modifier.size(26.dp))
+                            }
                         }
-                        Text(start, style = MaterialTheme.typography.labelLarge, color = colors.onSurface, fontWeight = FontWeight.Bold)
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(copy.start, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface, maxLines = 1)
+                            Text(copy.swipeHint, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
-                if (covers.isNotEmpty() && panelWidth >= 360.dp) {
-                    val width = if (compact) 132.dp else (panelWidth * 0.44f).coerceAtMost(440.dp)
-                    DiscoveryArtwork(covers, tint, width, compact) { lift }
+                Box(Modifier.width(if (compact) 230.dp else 440.dp)) {
+                    if (cards.isEmpty()) { if (loading) DiscoveryLoadingStrip(colors.onSurfaceVariant) }
+                    else DiscoveryTeaserDeck(cards, accent, action, copy, music, compact) { lift }
                 }
             }
         }
@@ -527,49 +544,121 @@ internal fun DiscoveryCard(title: String, lead: String, start: String, covers: L
 }
 
 @Composable
-private fun DiscoveryArtwork(covers: List<String>, accent: Color, width: Dp, compact: Boolean, lift: () -> Float) {
-    val size = if (compact) 94.dp else 172.dp
-    val edge = MaterialTheme.colorScheme.surfaceContainer
-    val turn = remember(covers) { Animatable(0f) }
-    val moving = covers.size == 3
-    LaunchedEffect(turn, moving) {
-        if (!moving) return@LaunchedEffect
-        repeat(covers.size * 2) { step ->
-            delay(2300)
-            turn.animateTo((step + 1).toFloat(), tween(680))
-        }
-    }
-    val front by remember(turn) { derivedStateOf { turn.value.roundToInt() % covers.size } }
-    Box(Modifier.width(width).height(if (compact) 138.dp else 202.dp), contentAlignment = Alignment.Center) {
-        Box(
-            Modifier.size(size * 1.12f).graphicsLayer { rotationZ = 12f + lift() * 8f + turn.value * 12f }
-                .clip(SunnyShape).background(accent.copy(alpha = 0.32f))
-        )
-        covers.forEachIndexed { index, url ->
-            val top = index == front
-            val shape = RoundedCornerShape(28.dp)
-            Artwork(
-                url,
-                Modifier.size(size).zIndex(if (top) 1f else 0f).graphicsLayer {
-                    val offset = if (moving) {
-                        (index - turn.value + 19.5f) % 3f - 1.5f
-                    } else if (index == 0) 0f else -1f
-                    val distance = abs(offset).coerceIn(0f, 1f)
-                    val travelFraction = if (compact) 0.24f else 0.54f
-                    val movement = size * travelFraction
-                    translationX = movement.toPx() * offset
-                    translationY = (9.dp * distance - 5.dp * lift() * (1f - distance)).toPx()
-                    val scale = 1f - distance * 0.25f + lift() * (1f - distance) * 0.03f
-                    scaleX = scale
-                    scaleY = scale
-                    rotationZ = offset * 15f - 3f * (1f - distance)
-                    alpha = 1f - (abs(offset) - 1f).coerceIn(0f, 0.5f) * 2f
-                }.border(3.dp, edge, shape),
-                cornerRadius = 28.dp
-            )
+private fun discoveryAction(accent: Color): Pair<Color, Color> {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    return if (dark) lerp(accent, Color.White, 0.45f) to Color(0xFF111318) else lerp(accent, Color.Black, 0.25f) to Color.White
+}
+
+@Composable
+private fun DiscoveryLoadingStrip(tone: Color) {
+    Row(Modifier.fillMaxWidth().height(180.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        repeat(3) {
+            Box(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(22.dp)).background(tone.copy(alpha = 0.14f)))
         }
     }
 }
+
+@Composable
+private fun DiscoveryTeaserDeck(
+    cards: List<com.luc4n3x.levyra.feature.discovery.DiscoveryCard>,
+    accent: Color,
+    action: Pair<Color, Color>,
+    copy: com.luc4n3x.levyra.ui.i18n.DiscoveryCopy,
+    music: com.luc4n3x.levyra.ui.i18n.SmartMusicCopy,
+    compact: Boolean,
+    lift: () -> Float
+) {
+    val deckSize = cards.size.coerceAtMost(TeaserMaxCards)
+    val turning = deckSize >= TeaserMinCards
+    val turn = remember { Animatable(0f) }
+    LaunchedEffect(turning, deckSize) {
+        turn.snapTo(0f)
+        if (!turning) return@LaunchedEffect
+        repeat(deckSize * 2) {
+            delay(2_800L)
+            turn.animateTo(turn.value.roundToInt() + 1f, tween(850, easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f)))
+        }
+    }
+    val base by remember { derivedStateOf { kotlin.math.floor(turn.value).toInt() } }
+    val front by remember { derivedStateOf { turn.value.roundToInt() } }
+    fun cardAt(index: Int): com.luc4n3x.levyra.feature.discovery.DiscoveryCard? =
+        if (turning) cards[index.mod(deckSize)] else cards.getOrNull(index)
+    val scale = if (compact) 0.62f else 1f
+    val cover = TeaserCoverSize * scale
+    val edge = MaterialTheme.colorScheme.surfaceContainer
+    Box(Modifier.fillMaxWidth().height(TeaserHeight * scale), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(cover * 1.45f).graphicsLayer { rotationZ = 18f + 30f * turn.value + lift() * 8f }
+                .clip(SunnyShape).background(accent.copy(alpha = 0.22f))
+        )
+        val indices = if (turning) ((base - 1)..(base + 2)).toList() else cards.indices.take(3)
+        for (index in indices) {
+            val card = cardAt(index) ?: continue
+            val position = if (turning) null else listOf(0f, -1f, 1f)[index]
+            androidx.compose.runtime.key(index) {
+                Artwork(
+                    discoveryArtworkUrl(card),
+                    Modifier.zIndex(10f - abs(index - front)).size(cover).graphicsLayer {
+                        val at = position ?: (index - turn.value)
+                        translationX = (teaserSlot(at) { it.x } * scale).dp.toPx()
+                        translationY = (teaserSlot(at) { it.y } * scale - lift() * 4f).dp.toPx()
+                        rotationZ = teaserSlot(at) { it.rotation }
+                        val slotScale = teaserSlot(at) { it.scale }
+                        scaleX = slotScale
+                        scaleY = slotScale
+                        alpha = teaserSlot(at) { it.alpha }
+                    }.border(3.dp, edge, RoundedCornerShape(26.dp)),
+                    cornerRadius = 26.dp
+                )
+            }
+        }
+        val frontCard = cardAt(if (turning) front else 0)
+        if (frontCard != null) {
+            Row(
+                Modifier.align(Alignment.BottomCenter).zIndex(12f).clip(CircleShape).background(action.first)
+                    .padding(start = 10.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(LevyraIcons.Sparkle, contentDescription = null, tint = action.second, modifier = Modifier.size(14.dp))
+                androidx.compose.animation.AnimatedContent(
+                    targetState = discoveryReasonLabel(frontCard, copy, music),
+                    transitionSpec = {
+                        (androidx.compose.animation.fadeIn(tween(220, delayMillis = 60)) +
+                            androidx.compose.animation.slideInVertically(tween(220, delayMillis = 60)) { it / 3 }) togetherWith
+                            androidx.compose.animation.fadeOut(tween(140))
+                    },
+                    label = "discovery-reason"
+                ) { label ->
+                    Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = action.second, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+private class TeaserSlot(val x: Float, val y: Float, val rotation: Float, val scale: Float, val alpha: Float)
+
+private val TeaserSlots = listOf(
+    TeaserSlot(-60f, 22f, -6f, 0.58f, 0f),
+    TeaserSlot(-118f, 16f, -12f, 0.75f, 1f),
+    TeaserSlot(0f, 0f, 0f, 1f, 1f),
+    TeaserSlot(118f, 16f, 12f, 0.75f, 1f),
+    TeaserSlot(60f, 22f, 6f, 0.58f, 0f)
+)
+
+private inline fun teaserSlot(position: Float, pick: (TeaserSlot) -> Float): Float {
+    val offset = position.coerceIn(-2f, 2f) + 2f
+    val lower = kotlin.math.floor(offset).toInt().coerceAtMost(TeaserSlots.lastIndex - 1)
+    val fraction = offset - lower
+    val start = pick(TeaserSlots[lower])
+    return start + (pick(TeaserSlots[lower + 1]) - start) * fraction
+}
+
+private val TeaserCoverSize = 184.dp
+private val TeaserHeight = 236.dp
+private const val TeaserMaxCards = 6
+private const val TeaserMinCards = 3
 
 @Composable
 private fun PosterCard(track: Track, rank: Int? = null, reason: String? = null, onClick: () -> Unit) {

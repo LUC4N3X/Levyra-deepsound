@@ -261,6 +261,10 @@ fun LevyraRoot(model: LevyraAppModel) {
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                                 ) {
                                     Box(modifier = Modifier.fillMaxSize()) {
+                                        val discoveryDeck by model.discoveryDeckController.deck.collectAsState()
+                                        LaunchedEffect(destination, settings.language) {
+                                            if (destination == Destination.HOME) model.discoveryDeckController.warm()
+                                        }
                                         when (destination) {
                                             Destination.HOME -> HomeScreen(
                                                 library = library,
@@ -290,29 +294,27 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                     model.catalogController.submit(strings.homeNewReleasesQuery)
                                                     model.navigate(Destination.SEARCH)
                                                 },
+                                                discoveryDeck = discoveryDeck,
                                                 onOpenForYou = model::openDiscoveryDeck
                                             )
 
                                             Destination.FOR_YOU -> {
                                                 val deck by model.discoveryDeckController.deck.collectAsState()
-                                                val forYouPicks = remember(discover, homeFeed, library) {
-                                                    com.luc4n3x.levyra.desktop.app.state.homeDiscoveryPicks(discover, homeFeed, library)
-                                                }
-                                                LaunchedEffect(forYouPicks) { model.discoveryDeckController.append(forYouPicks) }
                                                 val weeklyId = model.discoveryDeckController.weeklyPlaylistId
                                                 DiscoveryDeckScreen(
                                                     deck = deck,
                                                     savedThisWeek = library.playlists.firstOrNull { it.id == weeklyId }?.tracks?.size ?: 0,
-                                                    loading = discover.loading || discover.feedsLoading,
                                                     onBack = model::back,
-                                                    onSave = model.discoveryDeckController::save,
-                                                    onDismiss = model.discoveryDeckController::dismiss,
                                                     onSwipe = model.discoveryDeckController::decide,
                                                     onUndo = model.discoveryDeckController::undo,
                                                     onTogglePreview = model.discoveryDeckController::togglePreview,
                                                     onPlayFull = model.discoveryDeckController::playFull,
                                                     onOpenSaved = { model.openPlaylist(weeklyId) },
-                                                    onRefresh = model::refreshDiscover,
+                                                    onRefresh = model.discoveryDeckController::refresh,
+                                                    onRetry = model.discoveryDeckController::retry,
+                                                    onLevel = model.discoveryDeckController::setLevel,
+                                                    onLens = model.discoveryDeckController::setLens,
+                                                    onLoadScenes = model.discoveryDeckController::requestScenes,
                                                     onConsumeNotice = model.discoveryDeckController::consumeNotice
                                                 )
                                             }
