@@ -19,7 +19,7 @@ class EditorialPicksTest {
     fun editorialCoversAreMarkedForCleanup() {
         val cover = "https://m.media-amazon.com/images/I/cover._UX1000_.jpg"
         val marked = EditorialPickCovers.coverUrl(cover, "https://lead.jpg")
-        assertEquals(cover, EditorialPickCovers.sourceOf(marked))
+        assertEquals(cover to "https://lead.jpg", EditorialPickCovers.sourceOf(marked))
         assertEquals("https://lead.jpg", EditorialPickCovers.coverUrl("", "https://lead.jpg"))
         assertNull(EditorialPickCovers.sourceOf(cover))
     }

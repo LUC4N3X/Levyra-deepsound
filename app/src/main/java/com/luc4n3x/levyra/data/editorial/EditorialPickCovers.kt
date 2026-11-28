@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data.editorial
 
 import android.graphics.Bitmap
 import coil3.intercept.Interceptor
+import coil3.request.ErrorResult
 import coil3.request.ImageResult
 import coil3.request.allowHardware
 import coil3.request.transformations
@@ -9,22 +10,28 @@ import coil3.size.Size
 import coil3.transform.Transformation
 
 internal object EditorialPickCovers {
-    private const val MARK = "#levyra-editorial-cover"
+    private const val MARK = "#levyra-editorial-cover:"
 
     fun coverUrl(coverUrl: String, fallbackUrl: String): String =
-        if (coverUrl.startsWith("https://")) coverUrl + MARK else fallbackUrl
+        if (coverUrl.startsWith("https://")) "$coverUrl$MARK$fallbackUrl" else fallbackUrl
 
-    fun sourceOf(data: String): String? = data.takeIf { it.endsWith(MARK) }?.removeSuffix(MARK)
+    fun sourceOf(data: String): Pair<String, String>? {
+        val index = data.indexOf(MARK)
+        if (index <= 0) return null
+        return data.substring(0, index) to data.substring(index + MARK.length)
+    }
 }
 
 internal class EditorialCoverInterceptor : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-        val source = (chain.request.data as? String)?.let(EditorialPickCovers::sourceOf) ?: return chain.proceed()
+        val (source, fallback) = (chain.request.data as? String)?.let(EditorialPickCovers::sourceOf) ?: return chain.proceed()
         val request = chain.request.newBuilder()
             .data(source)
             .transformations(EditorialBadgeRemoval(hardwareOutput = chain.request.allowHardware))
             .build()
-        return chain.withRequest(request).proceed()
+        val result = chain.withRequest(request).proceed()
+        if (result !is ErrorResult || fallback.isBlank()) return result
+        return chain.withRequest(chain.request.newBuilder().data(fallback).build()).proceed()
     }
 }
 
