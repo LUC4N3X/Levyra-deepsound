@@ -10,7 +10,7 @@
 
 **A music player for Android, Windows and Linux that plays what you stream and what you already own.**
 
-Keep streamed tracks and local files in one library, save music for offline listening, and follow synced lyrics. You don't need a Levyra account. There are no ads or telemetry.
+Play streamed tracks and local files from one library, with offline downloads and synced lyrics. You don't need a Levyra account, and there are no ads or telemetry.
 
 <p>
   <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-release-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-release-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-release-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-release.svg?v=m3-expressive-4" width="102" height="36" alt="Latest release"></picture></a>&nbsp;
@@ -24,7 +24,7 @@ Keep streamed tracks and local files in one library, save music for offline list
   <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-github-download.svg?v=m3-expressive-5" width="122" height="48" alt="Download Levyra from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-fdroid.svg?v=m3-expressive-5" width="126" height="48" alt="Get Levyra on F-Droid"></picture></a><a href="https://www.openapk.net/levyra/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-openapk.svg?v=m3-expressive-5" width="140" height="48" alt="Get Levyra on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/LUC4N3X/Levyra-deepsound"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-obtainium-download.svg?v=m3-expressive-5" width="146" height="48" alt="Install Levyra with Obtainium"></picture></a>
 </p>
 
-<p align="center"><sub>47 languages &nbsp;·&nbsp; 100% Android resource coverage &nbsp;·&nbsp; No telemetry</sub></p>
+<p align="center"><sub>Available in 47 languages &nbsp;·&nbsp; Free and open source</sub></p>
 
 <p align="center">
   <picture>
@@ -39,19 +39,19 @@ Keep streamed tracks and local files in one library, save music for offline list
 > [!IMPORTANT]
 > **Lawful use. No piracy.** I built Levyra as an independent open-source music player. I don't run a music-hosting service, and Levyra isn't affiliated with third-party providers. I don't support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online doesn't give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
 
-## Why Levyra
+## Why Levyra?
 
-I built Levyra because I was tired of keeping two players: one for streaming and one for the files on my phone. I wanted one library where a local album and a streamed single sit in the same playlist, and where my history and downloads don't depend on yet another account.
+I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. It needed fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
 
-Downloads are ordinary audio files in your storage, so you can play them outside Levyra. Your device stores your library and listening stats. If you enable Last.fm or ListenBrainz scrobbling, the app sends your listening activity to that service.
+Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** audio on JioSaavn and play optional **lossless FLAC** on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track. Availability depends on third-party websites, your region and your access rights. See [Legal](#legal).
 
-You can sign in to YouTube Music on Android to import playlists, liked songs and saved albums and get a Home feed based on your account. It's optional. You sign in on Google's own pages, and Levyra stores the session encrypted with Android Keystore. If you disconnect, the imported music stays in your library.
+Offline downloads save to your storage as **standard audio files** with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device instead of a Levyra server, and **Levyra Vault** backs everything up into one local file you can restore on Android or Desktop.
 
-## High-quality audio
+YouTube Music sign-in is optional. Connecting your account gives you personal mixes and **bidirectional playlist synchronization**, and if you sign out later, your imported music stays on your device. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-Turn on high-quality audio and Levyra can play the same recording from JioSaavn at up to 320 kbps. The app checks the performers, release and other track details, then measures the stream's bitrate. If it can't verify a match, it uses the normal source. Your queue, lyrics and history stay with the original track.
+I built Levyra natively in **Kotlin** and **Compose Multiplatform** for Android, Windows and Linux. You can customize almost every part of the player, with ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles and Studios for the theme, mini player, navigation bar and widgets.
 
-I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playback gets streams from independent third-party websites, separate from JioSaavn. The app checks for the same recording and reads the audio headers to verify the format, bit depth and sample rate. If no lossless match passes, it uses the normal source. Availability depends on those websites, the track, your region and your access rights. Checking the format doesn't establish permission to stream or download it. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
+I develop Levyra independently alongside contributors who translate the app into **47 languages**, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
 
 ---
 
@@ -59,9 +59,9 @@ I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playb
 
 <div align="center">
 
-<a href="docs/assets/showcase/levyra_street_banner_2160x810.webp"><img src="docs/assets/showcase/levyra_street_banner_2160x810.webp?v=20261102-suono-in-movimento" width="100%" alt="Levyra music player for Android and Windows" /></a>
+<a href="docs/assets/showcase/levyra_street_banner_2160x810.webp"><img src="docs/assets/showcase/levyra_street_banner_2160x810.webp?v=20261102-suono-in-movimento" width="100%" alt="Levyra music player for Android, Windows and Linux" /></a>
 
-<p><sub>A closer look at Levyra for Android. Select a row to view the cards full size.</sub></p>
+<p><sub>A closer look at Levyra for Android. Click any row to open it full size.</sub></p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-01-studio.webp"><picture>
@@ -73,28 +73,28 @@ I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playb
 <p>
   <a href="docs/assets/showcase/readme/row-02-studio.webp"><picture>
     <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-02-studio-mobile.webp?v=m3-cards-32">
-    <img src="docs/assets/showcase/readme/row-02-studio.webp?v=m3-cards-32" width="900" alt="Discover more, instant search results, artist pages, and curated playlists.">
+    <img src="docs/assets/showcase/readme/row-02-studio.webp?v=m3-cards-32" width="900" alt="Discover more, instant search results, artist pages and curated playlists.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-03-studio.webp"><picture>
     <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-03-studio-mobile.webp?v=m3-cards-32">
-    <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods and genres, and audio output and quality settings.">
+    <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods, genres and audio quality settings.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-04-studio.webp"><picture>
     <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-04-studio-mobile.webp?v=m3-cards-40">
-    <img src="docs/assets/showcase/readme/row-04-studio.webp?v=m3-cards-40" width="900" alt="Unified library, Top 100 and city charts, skin customization, and Spotify Style.">
+    <img src="docs/assets/showcase/readme/row-04-studio.webp?v=m3-cards-40" width="900" alt="Unified library, Top 100 and city charts, skin customization and Spotify Style.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-05-studio.webp"><picture>
     <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-05-studio-mobile.webp?v=m3-cards-31">
-    <img src="docs/assets/showcase/readme/row-05-studio.webp?v=m3-cards-31" width="900" alt="In-app updates, on-device listening insights, shared listening with Unison over Wi-Fi, and Your Year in Music.">
+    <img src="docs/assets/showcase/readme/row-05-studio.webp?v=m3-cards-31" width="900" alt="In-app updates, on-device listening insights, shared listening with Unison over Wi-Fi and Your Year in Music.">
   </picture></a>
 </p>
 
@@ -109,40 +109,57 @@ I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playb
 
 ## Features
 
-- **Native playback.** Play gapless albums, use crossfade, change pitch and speed, or tune the sound with a 10-band EQ and AutoEQ headphone profiles. Android uses Media3 and ExoPlayer and also has ReplayGain. Windows and Linux use libVLC.
-- **One library.** Keep local files and streamed tracks in the same playlists, favorites and queues. Queue Spaces let you keep several listening sessions without losing your place.
-- **Playlist import and export (Android).** Bring over playlists from services such as YouTube Music, Spotify, Apple Music and Deezer, or import a playlist file. Review track matches before saving, and export your playlists to files.
-- **Offline downloads.** Save tracks to your storage as standard audio files, with metadata, artwork and lyrics.
-- **Synced lyrics.** Tap a line to jump to it, adjust the timing, set an offset for Bluetooth latency, and read romanized versions of non-Latin scripts. On Android, you can also share lyrics as image cards.
-- **Share as a story (Android).** Turn the song you're playing into a 9:16 image for Instagram Stories, WhatsApp and other apps. Pick one of four templates, show or hide the progress bar, and save the image to Pictures/Levyra.
-- **Motion artwork.** See animated artwork in Now Playing. When it isn't available, the regular album cover appears. Android also has a full-screen Ambient view.
-- **Audio or video.** Switch between audio-only and full video with subtitles. SponsorBlock skips sponsored segments.
-- **Skins (Android).** Choose one of ten layouts besides Levyra Default: Nocturne 78, Prism, Torque, Ivory, Glacier, Atelier, Spotify Style, Apple Music Style, YouTube Music Style and Qobuz Style. Find them in Settings > Design > Skin.
-- **Studios.** Customize your theme, mini player and navigation bar with presets and live previews.
-- **Cover cropping (Android).** When a cover isn't square, Levyra can frame faces and the main subject instead of the center, with or without zoom. Find it in Settings > Design > Cover cropping.
-- **Older Android versions.** On Android 8 to 11, glass panels blur the content behind them. From Android 8.1, the Dynamic color option for the navigation bar and widgets takes its colors from your wallpaper.
-- **Widgets (Android).** Control playback or start song recognition from your home screen. Widget Studio lets you customize your playback widgets.
-- **System integration (Android).** Use Android Auto, lockscreen controls and a Quick Settings tile. On HyperOS 3, synced lyrics appear in the Super Island. On OriginOS, the current track appears in the Atomic Island.
-- **Unison (Android).** Listen together on devices connected to the same Wi-Fi network.
-- **Sleep timer (Android).** Stop playback after a set time or at the end of the current track.
-- **Song recognition.** Identify a song through the microphone or from audio playing on your phone. The app saves the results in a local history.
-- **Explore.** Listen to live radio, check international charts, browse by genre and mood, or find recommendations and radio based on songs and artists.
-- **Podcasts (Android).** Browse shows and episodes in a dedicated podcast library.
-- **Levyra Vault.** Back up and restore playlists, favorites, history and preferences in one local file.
-- **Private stats.** Check play counts and listening hours calculated on your device. Android also has listening recaps for different periods. Last.fm and ListenBrainz scrobbling are optional.
+### Playback & audio
+
+- Optional 320 kbps track matching and **lossless FLAC** streaming
+- Native playback with Media3 and ExoPlayer on Android and libVLC on Windows and Linux
+- Gapless playback, crossfade, **AutoMix** transitions, pitch and speed control and A-B section loop
+- 10-band graphic and parametric EQ with **AutoEQ** headphone profiles and curve import or export
+- ReplayGain, per-output audio latency offset and beat-synced FFT visualizer
+- Google Cast, Xiaomi Mi Play output switching, sleep timer and Gentle Wake alarms
+
+### Library & offline
+
+- Local files and streamed tracks in the same playlists, favorites, history and **Queue Spaces**
+- Optional YouTube Music sign-in with personal mixes and two-way playlist sync
+- Playlist import from Spotify, Apple Music, Deezer and local files, plus file export
+- Offline downloads saved as audio files with embedded cover art, tags and lyrics
+- **Levyra Vault** local backups and restores for playlists, favorites, history and settings
+
+### Lyrics & discovery
+
+- Word-by-word BetterLyrics TTML and LRCLIB synced lyrics with tap-to-seek, romanization, custom LRC and Story cards
+- Audio and video switching with subtitles, SponsorBlock, DeArrow, motion artwork and Ambient mode
+- Personalized Home, Mix Lab mixes, Swipe Samples, genres, Top 100 and city charts
+- Live radio, podcasts and in-app music news
+- Track credits, artist bios and song recognition from the microphone or device audio
+
+### Design & customization
+
+- Ten extra skins, wallpaper Dynamic color and glass blur back to Android 8
+- Nine **Player Deck** styles including the interactive Turntable platter, with cover art framed around faces
+- **Studios** to customize themes, mini player, navigation bar and widgets
+
+### System & integrations
+
+- **Unison** shared listening over local Wi-Fi
+- On-device listening stats and **Rewind** recaps, with optional Last.fm and ListenBrainz scrobbling
+- Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
+- Desktop always-on-top mini player, `levyra://` deep links, global media keys and MPRIS
+- In-app updates on Android GitHub builds and SHA-256 verified updates on Windows
 
 ## Translations
 
-Levyra is available in 47 languages, with translations contributed by volunteers. If a string reads wrong or your language is missing, you can help on Weblate.
+Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/) without any Git setup.
 
 <div align="center">
-  <picture>
+  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture>
     <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-mobile-light.svg?v=1">
     <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart-mobile.svg?v=1">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-light.svg?v=1">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart.svg?v=1">
     <img src="docs/assets/levyra-translations-chart.svg?v=1" alt="Levyra localized strings by feature across 47 languages" width="900">
-  </picture>
+  </picture></a>
 </div>
 
 <p align="center">
@@ -150,22 +167,18 @@ Levyra is available in 47 languages, with translations contributed by volunteers
 </p>
 
 <p align="center">
-  <sub><a href="https://weblate.org/">Hosted Weblate</a> provides translation hosting at no cost to the project.</sub>
+  <sub>Thanks to <a href="https://weblate.org/">Weblate</a> for hosting Levyra's translations for free.</sub>
 </p>
 
 ## Contributing
 
-If you find a bug, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) with your Levyra version, device and the steps to reproduce it. I also welcome pull requests. Start with the [contributing guide](.github/CONTRIBUTING.md). For questions and ideas, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions). Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
+Contributions are always welcome, whether you want to report a bug, translate the app, fix something small or work on a feature. Check the [contributing guide](.github/CONTRIBUTING.md) before sending a pull request, and if you're planning a larger or architectural change, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first so we can talk it through together. For ideas and questions, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions), and report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-The Android app needs Android 8.0 or later and builds with JDK 17. The Windows and Linux app lives in `desktop/` and builds with JDK 21. [desktop/README.md](desktop/README.md) has its build steps.
-
-Android uses Kotlin, Jetpack Compose and Media3. Windows and Linux use Compose Multiplatform and libVLC. Both apps share `LevyraExtractor` for stream resolution.
+The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for desktop setup and packaging, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
-
-Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [project documentation](https://levyra.dpdns.org/docs/).
 
 ## Author & credits
 
@@ -189,21 +202,16 @@ Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [
 
 ### Open-source projects
 
-- [Metrolist](https://github.com/MetrolistGroup/Metrolist): used as a reference for renderer recovery and BetterLyrics TTML parsing.
-- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor): the starting architecture for LevyraExtractor, later adapted with Levyra's own stream resolution and retry handling.
-- [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor): upstream extractor concepts and service foundations.
-- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher): open-source work used for YouTube cipher deobfuscation and PoToken generation.
-- [faraday](https://github.com/MetrolistGroup/faraday): secondary source of YouTube player configurations, checked alongside zemer-cipher.
-- [LRCLIB](https://lrclib.net/): provides the synchronized lyrics database and API.
-- [ByeDPI](https://github.com/hufrea/byedpi): local network compatibility tool used by the optional YouTube connection mode.
-- [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid): Android wrapper for the ByeDPI integration.
-- [SponsorBlock](https://github.com/ajayyy/SponsorBlock): community timestamps used to skip sponsored and other marked video segments.
-- [AutoEq](https://github.com/jaakkopasanen/AutoEq): headphone measurements and GraphicEQ profiles used by the AutoEQ catalog.
-
-FLAC playback on Android uses independent third-party websites. I don't host their audio, and listing an integration doesn't mean there is a partnership or endorsement.
+- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor) and [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) form the base of LevyraExtractor.
+- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) handles YouTube cipher deobfuscation and PoToken generation, with [faraday](https://github.com/MetrolistGroup/faraday) as a fallback config source.
+- [Metrolist](https://github.com/MetrolistGroup/Metrolist) was a reference for renderer recovery and TTML lyrics parsing.
+- [LRCLIB](https://lrclib.net/) provides line-synced lyrics, and [BetterLyrics](https://github.com/boidushya/better-lyrics) provides word-by-word TTML lyrics.
+- [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/) power segment skipping and community video titles.
+- [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements behind the AutoEQ preset catalog.
+- [ByeDPI](https://github.com/hufrea/byedpi) and its Android wrapper [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) run the optional local YouTube compatibility mode.
 
 <details>
-<summary>Project checks and mentions</summary>
+<summary>Press & project badges</summary>
 
 <p align="center">
   <a href="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound"><img src="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound/badge" alt="CodeFactor"></a>
@@ -227,7 +235,8 @@ FLAC playback on Android uses independent third-party websites. I don't host the
   <a href="https://www.opensalerno.it/levyra-musica-libera-da-account-pubblicita-e-tracciamento-un-nuovo-player-open-source-android-e">OpenSalerno</a> &nbsp;•&nbsp;
   <a href="https://techolay.net/levyra-android-ve-windows-icin-acik-kaynak-muzik-oynaticisi/">Techolay</a> &nbsp;•&nbsp;
   <a href="https://hysenlabs.com/en/projects/luc4n3x-levyra-deepsound">Hysen Labs</a> &nbsp;•&nbsp;
-  <a href="https://www.pitchhut.com/project/levyra-music-player">PitchHut</a>
+  <a href="https://www.pitchhut.com/project/levyra-music-player">PitchHut</a> &nbsp;•&nbsp;
+  <a href="https://techie.lk/levyra-youtube-music-minus-the-price-tag/">Techie.lk</a>
 </p>
 
 </details>
@@ -236,30 +245,18 @@ FLAC playback on Android uses independent third-party websites. I don't host the
 
 ## Legal
 
-<div align="center">
+I built Levyra as independent software that runs on your device. I don't operate a music-hosting service, and Levyra isn't affiliated with or endorsed by third-party providers, which can change, limit or block access at any time. Third-party artwork, visuals and editorial content come from external sources, not from a catalog hosted by me, and all rights remain with the respective rights holders. Something being publicly accessible doesn't give you permission to copy, reuse or redistribute it.
 
-<code>NO PIRACY</code> &nbsp;·&nbsp; <code>NO HOSTED MUSIC CATALOG</code> &nbsp;·&nbsp; <code>THIRD-PARTY RIGHTS RESPECTED</code>
+Streaming, downloading, conversion, export and caching don't give you rights to someone else's content. You need permission or another lawful basis, such as an applicable copyright exception, and personal or non-commercial use alone doesn't make a stream or download lawful. Follow the law and each service's terms, and support artists through licensed services, purchases or other official channels.
 
-</div>
+I don't host FLAC files or run the independent third-party websites that supply them, and I don't control their availability or access rules. Finding a stream or account credentials online doesn't establish permission to use them. FLAC integrations and experimental network tools don't authorize access to someone else's account, paid features or restricted content, or unlawful circumvention of technological protection measures, and the network tools may not restore access. Service terms, account restrictions and network rules still apply. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights) and [Technical compatibility](docs/legal/LEGAL.md#6-technical-compatibility-routing-and-regional-restrictions).
 
-I built Levyra as independent software that runs on your device. I don't operate a music-hosting service, and Levyra isn't affiliated with or endorsed by third-party providers. Those services can change, limit or block access at any time.
+Levyra requires no account and has no ads or telemetry, though online features contact third-party services under their own privacy policies and optional Last.fm or ListenBrainz scrobbling sends listening activity to those services. I release Levyra under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code, not third-party content, trademarks or services, and these notices don't restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README and doesn't remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone don't make an integration or its use lawful.
 
-Artwork, visuals and editorial content from third parties come from external sources, including the providers' public websites and services. I don't host a separate catalog of this material or claim to own it. The rights remain with the respective rights holders. Something being publicly accessible doesn't give you permission to copy, reuse or redistribute it.
-
-Streaming, downloading, conversion, export and caching don't give you rights to someone else's content. You need permission or another lawful basis, such as an applicable copyright exception. Personal or non-commercial use alone doesn't make a stream or download lawful. Follow the law and each service's terms. Please support artists through licensed services, purchases or other official channels.
-
-I don't host FLAC files or run the websites that supply them. The app gets FLAC streams from independent third-party websites. I don't control their availability or access rules. Finding a stream or account credentials online doesn't establish permission to use them. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
-
-FLAC integrations and optional network tools don't authorize access to someone else's account, paid features or restricted content, or unlawful circumvention of technological protection measures. The network tools are experimental and may not restore access. Service terms, account restrictions and network rules still apply. See [Technical compatibility](docs/legal/LEGAL.md#6-technical-compatibility-routing-and-regional-restrictions).
-
-You don't need a Levyra account, and the app has no ads or telemetry. Online features contact third-party services with their own privacy policies. If you enable Last.fm or ListenBrainz scrobbling, the app sends listening activity to that service.
-
-I release Levyra under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code, not third-party content, trademarks or services. These notices don't restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README. It doesn't remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone don't make an integration or its use lawful.
-
-If you hold rights to material distributed in Levyra or this repository and have a concern, contact me through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Don't post credentials or other secrets publicly. For vulnerabilities, use the [private security reporting process](.github/SECURITY.md).
+If you hold rights to material distributed in Levyra or this repository and have a concern, contact me through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Don't post credentials or other secrets publicly, and report vulnerabilities through the [private security reporting process](.github/SECURITY.md).
 
 ---
 
-<div align="center">
-  <sub>© 2026 LUC4N3X &nbsp;·&nbsp; Released under the GNU GPL v3.0</sub>
-</div>
+<p align="center">
+  <sub>© 2026 <a href="https://luc4n3x.pages.dev/">LUC4N3X</a> &nbsp;·&nbsp; <a href="LICENSE">GNU GPL v3.0</a> &nbsp;·&nbsp; <a href="https://levyra.dpdns.org/docs/">Documentation</a> &nbsp;·&nbsp; <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest">Releases</a></sub>
+</p>
