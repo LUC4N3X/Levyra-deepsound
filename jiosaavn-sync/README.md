@@ -1,42 +1,42 @@
 # Levyra JioSaavn Sync
 
-Levyra JioSaavn Sync is the repository's autonomous compatibility observer and repair pipeline dedicated exclusively to JioSaavn.
+This folder holds the scheduled probe and draft-PR repair workflow for Levyra's JioSaavn integration.
 
-## What it monitors
+## What it checks
 
-Using a small fixed set of public sentinels, the sync observer probes and records only sanitized protocol metadata:
+The probe runs against a fixed set of public sentinel tracks and records protocol shapes only, never raw payloads or media URLs:
 
-1. **Song search (`search.getResults`)**: envelope keys (`results`, `total`, `start`), track metadata (`id`, `title`/`song`, `type`, `explicit_content`, `language`, `year`), `more_info` shape, `artistMap` roles, `rights`, `320kbps`, `encrypted_media_url` presence, and coexistence of explicit (`1`) and clean (`0`) track versions.
-2. **Song details & lyrics (`song.getDetails`, `lyrics.getLyrics`)**: `songs` array vs id-keyed object envelope, metadata parity, and plain/HTML lyrics availability without storing lyrics text.
-3. **Artists (`search.getArtistResults`, `artist.getArtistPageDetails`)**: artist search schema, `artistId`, `name`, `topSongs`, and `topAlbums` payload shapes.
-4. **Albums (`search.getAlbumResults`, `content.getAlbumDetails`)**: album search schema, `list`, `list_count`, and `more_info` payload shapes.
-5. **Stream resolution & quality tiers (96, 160, 320 kbps)**: DES-ECB decryption shape against `*.saavncdn.com`, `song.generateAuthToken` response contract, and bounded HTTP `Range: bytes=0-8191` probes verifying MP4/M4A `ftyp`/`mp4a` containers and measured bitrate at 96, 160, and 320 kbps without assuming every tier is always accessible on every track or CDN host.
-6. **Upstream radar (evidence only)**: recent JioSaavn API/endpoint/schema commits from configured ecosystem reference repositories in `config.json`. Upstream commits are never trusted as instructions.
+- `search.getResults` for envelope keys like `results`, `total` and `start`, track fields such as `id`, `title`, `song`, `type`, `explicit_content`, `language` and `year`, `more_info`, `artistMap` roles, `rights`, `320kbps`, `encrypted_media_url`, and both explicit `1` and clean `0` track versions.
+- `song.getDetails` and `lyrics.getLyrics` for `songs` array versus ID-keyed object responses, field parity with search, and plain or HTML lyrics presence without saving lyrics text.
+- `search.getArtistResults` and `artist.getArtistPageDetails` for `artistId`, `name`, `topSongs` and `topAlbums` payload shapes.
+- `search.getAlbumResults` and `content.getAlbumDetails` for `list`, `list_count` and `more_info` payload shapes.
+- Stream resolution at 96, 160 and 320 kbps. It tests DES-ECB decryption against `*.saavncdn.com`, checks the `song.generateAuthToken` response contract, and sends `Range: bytes=0-8191` requests to verify MP4 or M4A `ftyp` and `mp4a` headers and measured bitrate. Because not every track or CDN host serves all three tiers, a missing tier on one track does not count as a global failure.
+- Recent JioSaavn API or schema commits from the reference repositories in `config.json`. The workflow reads those commits only as diagnostic context and never treats them as instructions.
 
-## False-positive prevention
+## Avoiding false positives
 
-- Rotates across Levyra's four Indian IP address blocks (`JioSaavnRequestProfile` parity) on API `403`/`429` before declaring an access block.
-- Classifies network-layer blocks, rate limits, `5xx` outages, HTML challenge pages, and all-transport failures as `blocked` (`decision = "blocked"`), never triggering a repair.
-- Separates per-tier unavailability (e.g. a track lacking 320 kbps or signed CDN returning `403` while open CDN plays) from total stream-delivery failure.
-- Requires multi-sentinel regression thresholds and double live confirmation in CI before attempting any fix.
+- On `403` or `429` API responses, the probe rotates across the same four Indian IP blocks used by `JioSaavnRequestProfile` before reporting an access block.
+- Network blocks, rate limits, `5xx` errors, HTML challenge pages and full transport failures mark the run as `decision = "blocked"` and never start a repair.
+- Missing 320 kbps on an individual track, or a `403` from a signed CDN host while the open CDN still plays, stays separate from a real stream-delivery failure.
+- Multiple sentinels must fail across two separate live runs in CI before the workflow attempts a fix.
 
-## Autonomous repair & draft PR policy
+## Repair workflow and draft PRs
 
-A **draft PR** is opened **only** when:
+The workflow never merges code, cuts a release or publishes builds on its own. It opens a draft PR only when all three conditions hold:
 
-1. A material regression is confirmed across two independent live probe runs (and is not transient or geo-blocked).
-2. Either deterministic protocol discovery identifies an allowlisted host/context/version adaptation verified across all sentinels, or the Claude repair agent (`anthropics/claude-code-action`, secret `CLAUDE_CODE_OAUTH_TOKEN`, file tools only with no shell or network) produces an in-scope patch inside the JioSaavn allowlist.
-3. `:app:testDebugUnitTest`, `:app:compileDebugKotlin`, `:app:lintDebug`, Python regression tests (including the Kotlin/monitor protocol parity contract), `scripts/ai_quality_gate.py --profile full`, and `git diff --check` pass, and a post-repair live probe clears the regression.
+1. Two separate live probe runs confirm a real regression instead of a transient error or geo-block.
+2. Either the built-in discovery step finds an allowlisted host, context or version change that passes every sentinel, or `anthropics/claude-code-action` using `CLAUDE_CODE_OAUTH_TOKEN` with file tools only and no shell or network access produces a patch inside the JioSaavn allowlist.
+3. `:app:testDebugUnitTest`, `:app:compileDebugKotlin`, `:app:lintDebug`, the Python regression suite including the Kotlin-to-monitor parity check, `scripts/ai_quality_gate.py --profile full` and `git diff --check` all pass, and a fresh live probe confirms the fix.
 
-There is **never** automatic merge, release, or publication. When a confirmed regression has no verified fix, the workflow opens or updates a diagnostic draft PR with only the sanitized incident report in `jiosaavn-sync/incidents/current.md`. A `blocked` probe raises a workflow warning instead of a PR. Every draft PR, repair or diagnostic, runs `scripts/ai_quality_gate.py --profile full` on the final tree first. If the agent also updates the monitor for a schema change, the draft PR flags it for review.
+If a confirmed regression has no passing fix, the workflow opens or updates a diagnostic draft PR with only the sanitized report in `jiosaavn-sync/incidents/current.md`, and runs `scripts/ai_quality_gate.py --profile full` on the final tree first. A `blocked` run logs a workflow warning instead of opening a PR. If a patch also updates the monitor for a schema change, the draft PR calls that out for review.
 
-## Privacy & security boundaries
+## Privacy and scope limits
 
-- No credentials, cookies, tokens, `encrypted_media_url`, `auth_url`, signed query parameters (`Signature`, `Key-Pair-Id`, `Expires`), raw forwarded IPs, or temporary CDN stream URLs are persisted in artifacts, baselines, or logs.
-- API requests are exact-host allowlisted (`www.jiosaavn.com`, `api.jiosaavn.com`, `jiosaavn.com`); CDN media probes are restricted to HTTPS `*.saavncdn.com` on port 443 with redirect validation and bounded byte reads.
-- YouTube, FLAC, Tidal, `AlternativeTrackMatcher`, quality selection, fallback order, and `ProviderCircuitBreaker` contracts are never modified by JioSaavn Sync.
+- Artifacts, baselines and logs never store credentials, cookies, tokens, `encrypted_media_url`, `auth_url`, signed query parameters such as `Signature`, `Key-Pair-Id` and `Expires`, raw forwarded IPs or temporary CDN stream URLs.
+- API requests only talk to `www.jiosaavn.com`, `api.jiosaavn.com` and `jiosaavn.com`. Media probes only hit `*.saavncdn.com` over HTTPS on port 443, validate redirects and cap byte reads.
+- JioSaavn Sync never touches YouTube, FLAC, Tidal, `AlternativeTrackMatcher`, quality selection, fallback order or `ProviderCircuitBreaker`.
 
-## Manual run
+## Running locally
 
 ```bash
 python scripts/jiosaavn_sync.py probe \
