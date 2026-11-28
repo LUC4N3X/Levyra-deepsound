@@ -150,7 +150,7 @@ I develop Levyra independently alongside contributors who translate the app into
 
 ## Translations
 
-Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/) without any Git setup.
+Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser without any Git setup.
 
 <div align="center">
   <a href="https://hosted.weblate.org/projects/levyra/android/"><picture>
@@ -164,10 +164,6 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 
 <p align="center">
   <a href="https://hosted.weblate.org/projects/levyra/android/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-weblate-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px)" srcset="docs/assets/levyra-weblate-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-weblate.svg?v=m3-sky-1" width="242" height="48" alt="Help translate Levyra on Weblate"></picture></a>
-</p>
-
-<p align="center">
-  <sub>Thanks to <a href="https://weblate.org/">Weblate</a> for hosting Levyra's translations for free.</sub>
 </p>
 
 ## Contributing
