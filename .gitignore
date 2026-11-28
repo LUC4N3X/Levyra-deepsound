@@ -27,3 +27,6 @@ skills-lock.json
 # Local build diagnostics
 /[Bb]uild log.txt
 /.report/
+
+# Local Superpowers planning artifacts
+/docs/superpowers/
