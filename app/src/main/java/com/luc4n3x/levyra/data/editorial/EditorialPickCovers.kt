@@ -9,6 +9,7 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.size.Size
 import coil3.toBitmap
+import com.luc4n3x.levyra.data.LevyraArtworkCache
 import java.io.File
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
@@ -20,16 +21,27 @@ import timber.log.Timber
 
 internal object EditorialPickCovers {
     private val cleanup = Mutex()
+    private var pixelBuffer = IntArray(0)
+
+    suspend fun existing(context: Context, playlistId: String, coverUrl: String): String? {
+        if (!coverUrl.startsWith("https://")) return null
+        val directory = File(context.applicationContext.filesDir, DIRECTORY)
+        val name = digest("playlist|$playlistId")
+        val file = File(directory, "$name.jpg")
+        val marker = File(directory, "$name.source")
+        return if (withContext(Dispatchers.IO) { current(file, marker, digest("$VERSION|$coverUrl")) }) Uri.fromFile(file).toString() else null
+    }
 
     suspend fun cover(context: Context, playlistId: String, coverUrl: String, fallbackUrl: String): String {
         if (!coverUrl.startsWith("https://")) return fallbackUrl
+        existing(context, playlistId, coverUrl)?.let { return it }
         val appContext = context.applicationContext
+        if (!LevyraArtworkCache.memoryDeviceProfile(appContext).bitmapTransformationsAllowed) return fallbackUrl
         val directory = File(appContext.filesDir, DIRECTORY)
         val name = digest("playlist|$playlistId")
         val file = File(directory, "$name.jpg")
         val marker = File(directory, "$name.source")
         val source = digest("$VERSION|$coverUrl")
-        if (withContext(Dispatchers.IO) { current(file, marker, source) }) return Uri.fromFile(file).toString()
         return cleanup.withLock { clean(appContext, coverUrl, fallbackUrl, directory, file, marker, source) }
     }
 
@@ -48,7 +60,9 @@ internal object EditorialPickCovers {
         if (withContext(Dispatchers.IO) { current(file, marker, sourceKey) }) return Uri.fromFile(file).toString()
         val source = load(appContext, coverUrl) ?: return fallbackUrl
         val cleaned = withContext(Dispatchers.Default) {
-            val pixels = IntArray(source.width * source.height)
+            val size = source.width * source.height
+            if (pixelBuffer.size < size) pixelBuffer = IntArray(size)
+            val pixels = pixelBuffer
             source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
             EditorialCoverCleanup.removeBadge(pixels, source.width, source.height)
             Bitmap.createBitmap(pixels, source.width, source.height, Bitmap.Config.ARGB_8888)
@@ -82,12 +96,11 @@ internal object EditorialPickCovers {
         }
     }
 
-
     private fun digest(value: String): String =
         MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
 
     private const val DIRECTORY = "editorial-pick-covers"
-    private const val VERSION = 5
-    private const val SIZE_PX = 1000
+    private const val VERSION = 6
+    private const val SIZE_PX = 640
     private const val JPEG_QUALITY = 90
 }

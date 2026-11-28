@@ -126,7 +126,7 @@ class DesktopDiscoverySources(
                         songs("${release.artist} ${release.title}").take(ARTIST_LIMIT)
                             .filter { candidate ->
                                 artistKey.isNotBlank() && discoveryArtistKeys(candidate.artist).contains(artistKey) &&
-                                    (playbackTitleKey(candidate.album) == albumKey || candidate.year.take(4).toIntOrNull()?.let { it in startYear..startYear + 9 } == true)
+                                    playbackTitleKey(candidate.album) == albumKey
                             }
                             .take(2)
                     }.orEmpty()

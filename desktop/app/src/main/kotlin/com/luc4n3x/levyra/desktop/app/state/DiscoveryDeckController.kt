@@ -205,13 +205,23 @@ class DiscoveryDeckController(
     fun dismiss() = decide(DiscoveryDecision.Dismissed)
 
     fun undo() {
-        val (restored, step) = state.value.deck.undo() ?: return
+        val snapshot = state.value.deck
+        val (restored, step) = snapshot.undo() ?: return
+        if (step.decision != DiscoveryDecision.Saved || step.playlistId.isBlank()) {
+            applyUndo(snapshot, restored, step)
+            return
+        }
+        val trackId = step.savedTrackId.ifBlank { step.card.track.id }
+        diskWork.trySend {
+            val removed = runCatching { libraryStore.removeFromPlaylist(step.playlistId, trackId) }.isSuccess
+            scope.launch { if (removed) applyUndo(snapshot, restored, step) else notify(DiscoveryNoticeKind.SaveFailed) }
+        }
+    }
+
+    private fun applyUndo(snapshot: DiscoveryDeck, restored: DiscoveryDeck, step: DiscoveryStep) {
+        if (state.value.deck !== snapshot) return
         state.update { it.copy(deck = restored) }
         rememberInteractions(interactions.reverted(step))
-        if (step.decision == DiscoveryDecision.Saved && step.playlistId.isNotBlank()) {
-            val trackId = step.savedTrackId.ifBlank { step.card.track.id }
-            diskWork.trySend { runCatching { libraryStore.removeFromPlaylist(step.playlistId, trackId) } }
-        }
         onCardChanged()
     }
 
@@ -303,6 +313,7 @@ class DiscoveryDeckController(
         loadJob?.cancel()
         moreJob?.cancel()
         val code = languageCode()
+        if (!keepVisible || state.value.current == null) stopPreview()
         state.update { current ->
             if (keepVisible && current.current != null) current.copy(refreshing = true)
             else current.copy(status = DiscoveryFeedStatus.Loading, deck = DiscoveryDeck(), refreshing = false)

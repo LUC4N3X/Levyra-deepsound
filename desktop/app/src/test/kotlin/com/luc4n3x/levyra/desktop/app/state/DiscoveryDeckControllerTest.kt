@@ -96,6 +96,20 @@ class DiscoveryDeckControllerTest {
     }
 
     @Test
+    fun failedUndoKeepsTheSongSavedAndReportsIt() {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val library = LibraryStore.create(paths)
+        val controller = controller(library)
+        controller.open(listOf(card("a"), card("b")))
+        controller.save()
+        Files.createDirectories(paths.libraryFile.resolveSibling("${paths.libraryFile.fileName}.tmp"))
+        controller.undo()
+        assertEquals("b", controller.deck.value.current?.track?.id)
+        assertEquals(DiscoveryNoticeKind.SaveFailed, controller.deck.value.notice?.kind)
+        assertEquals(listOf("a"), library.current.playlists.single { it.id == controller.weeklyPlaylistId }.tracks.map { it.id })
+    }
+
+    @Test
     fun swipeDecisionForAnOlderCardIsIgnored() {
         val controller = controller(libraryStore())
         controller.open(listOf(card("a"), card("b"), card("c")))
