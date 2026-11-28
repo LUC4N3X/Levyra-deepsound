@@ -24,6 +24,7 @@ Keep streamed tracks and local files in one library, save music for offline list
   <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-github-download.svg?v=m3-expressive-5" width="122" height="48" alt="Download Levyra from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-fdroid.svg?v=m3-expressive-5" width="126" height="48" alt="Get Levyra on F-Droid"></picture></a><a href="https://www.openapk.net/levyra/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-openapk.svg?v=m3-expressive-5" width="140" height="48" alt="Get Levyra on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/LUC4N3X/Levyra-deepsound"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-obtainium-download.svg?v=m3-expressive-5" width="146" height="48" alt="Install Levyra with Obtainium"></picture></a>
 </p>
 
+<p align="center"><sub>Android 8.0+ (<code>.apk</code>) &nbsp;·&nbsp; Windows x64 (<code>.msi</code>, <code>.exe</code>, <code>.zip</code>) &nbsp;·&nbsp; Linux x64 (<code>.deb</code>, <code>.rpm</code>, <code>.tar.gz</code>)</sub></p>
 <p align="center"><sub>47 languages &nbsp;·&nbsp; 100% Android resource coverage &nbsp;·&nbsp; No telemetry</sub></p>
 
 <p align="center">
@@ -45,13 +46,13 @@ I built Levyra because I was tired of keeping two players: one for streaming and
 
 Downloads are ordinary audio files in your storage, so you can play them outside Levyra. Your device stores your library and listening stats. If you enable Last.fm or ListenBrainz scrobbling, the app sends your listening activity to that service.
 
-You can sign in to YouTube Music on Android to import playlists, liked songs and saved albums and get a Home feed based on your account. It's optional. You sign in on Google's own pages, and Levyra stores the session encrypted with Android Keystore. If you disconnect, the imported music stays in your library.
+You can sign in to YouTube Music to load personal mixes, import saved music, and keep linked playlists synced both ways. Sign-in is optional: Android uses Google's login page and encrypts the session with Android Keystore, while Windows and Linux pair with the Android app over an encrypted local QR link or read cookies from Firefox or Chromium. If you sign out, imported music stays in your library.
 
 ## High-quality audio
 
 Turn on high-quality audio and Levyra can play the same recording from JioSaavn at up to 320 kbps. The app checks the performers, release and other track details, then measures the stream's bitrate. If it can't verify a match, it uses the normal source. Your queue, lyrics and history stay with the original track.
 
-I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playback gets streams from independent third-party websites, separate from JioSaavn. The app checks for the same recording and reads the audio headers to verify the format, bit depth and sample rate. If no lossless match passes, it uses the normal source. Availability depends on those websites, the track, your region and your access rights. Checking the format doesn't establish permission to stream or download it. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
+On Android and Desktop, optional FLAC playback resolves lossless streams from independent third-party websites and checks the audio headers for format, bit depth and sample rate before playing or saving them. If no lossless match passes, Levyra uses the normal source. Availability depends on those websites, the track, your region and your access rights; see [Legal](#legal) and [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
 
 ---
 
@@ -59,7 +60,7 @@ I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playb
 
 <div align="center">
 
-<a href="docs/assets/showcase/levyra_street_banner_2160x810.webp"><img src="docs/assets/showcase/levyra_street_banner_2160x810.webp?v=20261102-suono-in-movimento" width="100%" alt="Levyra music player for Android and Windows" /></a>
+<a href="docs/assets/showcase/levyra_street_banner_2160x810.webp"><img src="docs/assets/showcase/levyra_street_banner_2160x810.webp?v=20261102-suono-in-movimento" width="100%" alt="Levyra music player for Android, Windows and Linux" /></a>
 
 <p><sub>A closer look at Levyra for Android. Select a row to view the cards full size.</sub></p>
 
@@ -109,31 +110,33 @@ I don't host FLAC audio on Levyra's servers. On Android, experimental FLAC playb
 
 ## Features
 
-- **Native playback.** Play gapless albums, use crossfade, change pitch and speed, or tune the sound with a 10-band EQ and AutoEQ headphone profiles. Android uses Media3 and ExoPlayer and also has ReplayGain. Windows and Linux use libVLC.
-- **One library.** Keep local files and streamed tracks in the same playlists, favorites and queues. Queue Spaces let you keep several listening sessions without losing your place.
-- **Playlist import and export (Android).** Bring over playlists from services such as YouTube Music, Spotify, Apple Music and Deezer, or import a playlist file. Review track matches before saving, and export your playlists to files.
-- **Offline downloads.** Save tracks to your storage as standard audio files, with metadata, artwork and lyrics.
-- **Synced lyrics.** Tap a line to jump to it, adjust the timing, set an offset for Bluetooth latency, and read romanized versions of non-Latin scripts. On Android, you can also share lyrics as image cards.
-- **Share as a story (Android).** Turn the song you're playing into a 9:16 image for Instagram Stories, WhatsApp and other apps. Pick one of four templates, show or hide the progress bar, and save the image to Pictures/Levyra.
-- **Motion artwork.** See animated artwork in Now Playing. When it isn't available, the regular album cover appears. Android also has a full-screen Ambient view.
-- **Audio or video.** Switch between audio-only and full video with subtitles. SponsorBlock skips sponsored segments.
-- **Skins (Android).** Choose one of ten layouts besides Levyra Default: Nocturne 78, Prism, Torque, Ivory, Glacier, Atelier, Spotify Style, Apple Music Style, YouTube Music Style and Qobuz Style. Find them in Settings > Design > Skin.
-- **Studios.** Customize your theme, mini player and navigation bar with presets and live previews.
-- **Cover cropping (Android).** When a cover isn't square, Levyra can frame faces and the main subject instead of the center, with or without zoom. Find it in Settings > Design > Cover cropping.
-- **Older Android versions.** On Android 8 to 11, glass panels blur the content behind them. From Android 8.1, the Dynamic color option for the navigation bar and widgets takes its colors from your wallpaper.
-- **Widgets (Android).** Control playback or start song recognition from your home screen. Widget Studio lets you customize your playback widgets.
-- **System integration (Android).** Use Android Auto, lockscreen controls and a Quick Settings tile. On HyperOS 3, synced lyrics appear in the Super Island. On OriginOS, the current track appears in the Atomic Island.
-- **Unison (Android).** Listen together on devices connected to the same Wi-Fi network.
-- **Sleep timer (Android).** Stop playback after a set time or at the end of the current track.
-- **Song recognition.** Identify a song through the microphone or from audio playing on your phone. The app saves the results in a local history.
-- **Explore.** Listen to live radio, check international charts, browse by genre and mood, or find recommendations and radio based on songs and artists.
-- **Podcasts (Android).** Browse shows and episodes in a dedicated podcast library.
-- **Levyra Vault.** Back up and restore playlists, favorites, history and preferences in one local file.
-- **Private stats.** Check play counts and listening hours calculated on your device. Android also has listening recaps for different periods. Last.fm and ListenBrainz scrobbling are optional.
+### Playback and audio
+
+- **Native engines.** Gapless playback, crossfade, pitch and speed control, and ReplayGain on Android. Android uses Media3 and ExoPlayer; Windows and Linux use `libVLC`.
+- **Equalizer and visualizer.** Tune sound with a 10-band or parametric EQ, apply AutoEQ headphone profiles, and export curves as `GraphicEQ` or `ParametricEQ` files. Android also includes an optional FFT audio visualizer synced with per-output latency.
+- **Casting, timers and alarms.** Stream to Google Cast devices or switch outputs through Xiaomi Mi Play on Android. Both Android and Desktop have a sleep timer, and Android adds Gentle Wake alarms that ramp up a saved radio station or track with a built-in tone fallback.
+
+### Library, sync and offline
+
+- **One library and Queue Spaces.** Keep local files and streamed tracks in the same playlists, favorites, history and multiple saved Queue Spaces.
+- **Playlist sync and transfer.** Keep linked playlists synced both ways with YouTube Music on Android and Desktop. On Android, import playlists from Spotify, Apple Music, Deezer or local files with match review, and export playlists to files.
+- **Offline files and Levyra Vault.** Save tracks as standard tagged audio files with embedded artwork and lyrics. Levyra Vault backs up playlists, favorites, history and preferences into one local file that both Android and Desktop can restore.
+
+### Lyrics, video and discovery
+
+- **Synced lyrics.** Follow word-by-word TTML (BetterLyrics) and line-synced LRCLIB lyrics, tap a line to seek, set an output latency offset, read romanized non-Latin scripts, or paste your own LRC text. Android also exports lyric cards and 9:16 Story images.
+- **Video and motion artwork.** Switch between audio-only and full video with subtitles, SponsorBlock and DeArrow. Now Playing plays muted motion artwork without delaying audio, plus a full-screen Ambient view on Android.
+- **Explore, radio, podcasts and song ID.** Browse Top 100 and city charts, genres, moods, curated playlists, live radio, podcasts and in-app music news. On Android, identify songs through the microphone or device audio.
+
+### Design and system
+
+- **Skins, Player Deck and Studios.** Pick from ten extra Android skins (Nocturne 78, Prism, Torque, Ivory, Glacier, Atelier, Spotify Style, Apple Music Style, YouTube Music Style and Qobuz Style), nine Player Deck layouts including the interactive Turntable platter, face-aware cover cropping, and Studios for theme, mini player, navigation bar and widgets.
+- **Desktop and Android integration.** Desktop includes an always-on-top mini player, `levyra://` deep links, global media keys or MPRIS, and SHA-256 verified Windows updates. Android supports Android Auto, widgets, a Quick Settings tile, HyperOS 3 Super Island lyrics, OriginOS Atomic Island, Android 8 to 11 glass blur, and wallpaper Dynamic color.
+- **Unison and private stats.** Listen together over Wi-Fi with Unison on Android. Track play counts, listening hours and Rewind recaps locally on your device, with optional Last.fm and ListenBrainz scrobbling.
 
 ## Translations
 
-Levyra is available in 47 languages, with translations contributed by volunteers. If a string reads wrong or your language is missing, you can help on Weblate.
+Volunteers have translated Levyra into 47 languages. If a string reads wrong or your language is missing, you can help on Weblate.
 
 <div align="center">
   <picture>
@@ -157,7 +160,7 @@ Levyra is available in 47 languages, with translations contributed by volunteers
 
 If you find a bug, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) with your Levyra version, device and the steps to reproduce it. I also welcome pull requests. Start with the [contributing guide](.github/CONTRIBUTING.md). For questions and ideas, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions). Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-The Android app needs Android 8.0 or later and builds with JDK 17. The Windows and Linux app lives in `desktop/` and builds with JDK 21. [desktop/README.md](desktop/README.md) has its build steps.
+The Android app (`app/`) builds with JDK 17. The Windows and Linux app (`desktop/`) builds with JDK 21; see [desktop/README.md](desktop/README.md) for its setup and packaging steps.
 
 Android uses Kotlin, Jetpack Compose and Media3. Windows and Linux use Compose Multiplatform and libVLC. Both apps share `LevyraExtractor` for stream resolution.
 
@@ -189,18 +192,15 @@ Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [
 
 ### Open-source projects
 
-- [Metrolist](https://github.com/MetrolistGroup/Metrolist): used as a reference for renderer recovery and BetterLyrics TTML parsing.
-- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor): the starting architecture for LevyraExtractor, later adapted with Levyra's own stream resolution and retry handling.
+- [Metrolist](https://github.com/MetrolistGroup/Metrolist): reference for renderer recovery and BetterLyrics TTML parsing.
+- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor): base architecture for `LevyraExtractor`, adapted with Levyra's stream resolution and retry handling.
 - [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor): upstream extractor concepts and service foundations.
-- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher): open-source work used for YouTube cipher deobfuscation and PoToken generation.
-- [faraday](https://github.com/MetrolistGroup/faraday): secondary source of YouTube player configurations, checked alongside zemer-cipher.
-- [LRCLIB](https://lrclib.net/): provides the synchronized lyrics database and API.
-- [ByeDPI](https://github.com/hufrea/byedpi): local network compatibility tool used by the optional YouTube connection mode.
-- [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid): Android wrapper for the ByeDPI integration.
-- [SponsorBlock](https://github.com/ajayyy/SponsorBlock): community timestamps used to skip sponsored and other marked video segments.
-- [AutoEq](https://github.com/jaakkopasanen/AutoEq): headphone measurements and GraphicEQ profiles used by the AutoEQ catalog.
-
-FLAC playback on Android uses independent third-party websites. I don't host their audio, and listing an integration doesn't mean there is a partnership or endorsement.
+- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher): YouTube cipher deobfuscation and PoToken generation.
+- [faraday](https://github.com/MetrolistGroup/faraday): secondary source of YouTube player configurations alongside zemer-cipher.
+- [LRCLIB](https://lrclib.net/): synchronized lyrics database and API.
+- [ByeDPI](https://github.com/hufrea/byedpi) and [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid): local network compatibility tool and its Android wrapper for the optional YouTube connection mode.
+- [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/): community segment skipping and crowd-sourced video titles.
+- [AutoEq](https://github.com/jaakkopasanen/AutoEq): headphone measurements and GraphicEQ profiles for the AutoEQ catalog.
 
 <details>
 <summary>Project checks and mentions</summary>
