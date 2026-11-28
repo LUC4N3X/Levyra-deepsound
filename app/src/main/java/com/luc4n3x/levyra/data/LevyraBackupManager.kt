@@ -1862,6 +1862,7 @@ internal fun downloadToJson(value: DownloadEntity): JSONObject = JSONObject()
     .put("savedAt", value.savedAt)
     .put("ownership", value.ownership)
     .put("artworkUrl", value.artworkUrl)
+    .put("sponsorSegmentsJson", value.sponsorSegmentsJson)
 
 internal fun parseDownloads(array: JSONArray?): List<DownloadEntity> {
     if (array == null) return emptyList()
@@ -1885,7 +1886,10 @@ internal fun parseDownloads(array: JSONArray?): List<DownloadEntity> {
                     downloadQuality = json.optString("downloadQuality"),
                     savedAt = json.optLong("savedAt").coerceAtLeast(0L),
                     ownership = DownloadOwnership.fromStorage(json.optString("ownership")).name,
-                    artworkUrl = json.optString("artworkUrl").takeIf { it.startsWith("https://", ignoreCase = true) }.orEmpty()
+                    artworkUrl = json.optString("artworkUrl").takeIf { it.startsWith("https://", ignoreCase = true) }.orEmpty(),
+                    sponsorSegmentsJson = encodeOfflineSponsorSegments(
+                        decodeOfflineSponsorSegments(json.optString("sponsorSegmentsJson"))
+                    )
                 )
             )
         }
@@ -1927,7 +1931,10 @@ internal fun reconcileDownloadedTracks(
                 uri = available.uri,
                 mimeType = backup.mimeType.ifBlank { available.mimeType },
                 savedAt = backup.savedAt.takeIf { it > 0L } ?: available.savedAt,
-                ownership = if (exactIndex >= 0) backup.ownership else DownloadOwnership.MANUAL.name
+                ownership = if (exactIndex >= 0) backup.ownership else DownloadOwnership.MANUAL.name,
+                sponsorSegmentsJson = backup.sponsorSegmentsJson
+                    .takeIf { exactIndex >= 0 && it.isNotBlank() }
+                    ?: available.sponsorSegmentsJson
             ) ?: available.copy(id = 0L)
             if (isReadable(candidate.uri)) add(candidate)
         }

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.core.model
 
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -17,7 +18,8 @@ data class Track(
     val isrc: String = "",
     val musicVideo: Boolean = false,
     val live: Boolean = false,
-    val viewCount: Long = 0L
+    val viewCount: Long = 0L,
+    val offlineSponsorSegments: List<SponsorSegment> = emptyList()
 ) {
     val hasArtwork: Boolean get() = artworkUrl.isNotBlank()
     val isOffline: Boolean get() = offlinePath.isNotBlank()
@@ -25,7 +27,7 @@ data class Track(
     val isLocalFile: Boolean get() = offlinePath.isNotBlank() && videoUrl.isBlank()
 
     fun asLibraryEntry(): Track =
-        if (isLocalFile) this else copy(offlinePath = "", offlineMediaLabel = "")
+        if (isLocalFile) this else copy(offlinePath = "", offlineMediaLabel = "", offlineSponsorSegments = emptyList())
 
     val displaySubtitle: String
         get() = listOf(artist, album).filter { it.isNotBlank() }.joinToString(" · ")

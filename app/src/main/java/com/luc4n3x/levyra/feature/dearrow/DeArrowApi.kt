@@ -35,9 +35,13 @@ internal class DeArrowHttpResponse(
 }
 
 class DeArrowApi internal constructor(
-    private val fetcher: DeArrowHttpFetcher
+    private val fetcher: DeArrowHttpFetcher,
+    private val awaitReconnect: suspend () -> Boolean? = { null }
 ) {
-    constructor(client: OkHttpClient = defaultClient()) : this(OkHttpDeArrowFetcher(client))
+    constructor(
+        client: OkHttpClient = defaultClient(),
+        awaitReconnect: suspend () -> Boolean? = { null }
+    ) : this(OkHttpDeArrowFetcher(client), awaitReconnect)
 
     suspend fun branding(videoId: String): DeArrowBranding? = when (val outcome = brandingOutcome(videoId)) {
         is DeArrowBrandingOutcome.Resolved -> outcome.branding
@@ -50,12 +54,23 @@ class DeArrowApi internal constructor(
         }
         val url = "$BRANDING_ENDPOINT?videoID=$videoId"
 
-        for (attempt in 1..MAX_ATTEMPTS) {
+        var checkedReconnect = false
+        var attempt = 0
+        while (attempt < MAX_ATTEMPTS) {
+            attempt++
             try {
                 return@withContext fetchOnce(url)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: IOException) {
+                if (!checkedReconnect && error !is DeArrowTransientHttpException) {
+                    val reconnected = awaitReconnect()
+                    checkedReconnect = reconnected != null
+                    if (reconnected == true) {
+                        attempt--
+                        continue
+                    }
+                }
                 if (attempt >= MAX_ATTEMPTS) {
                     Timber.d(error, "DeArrow branding request failed")
                     return@withContext DeArrowBrandingOutcome.Inconclusive
@@ -71,7 +86,7 @@ class DeArrowApi internal constructor(
     private fun fetchOnce(url: String): DeArrowBrandingOutcome = fetcher.fetch(url).use { response ->
         if (response.code == 404) return DeArrowBrandingOutcome.Resolved(null)
         if (response.code == 429 || response.code in 500..599) {
-            throw IOException("Transient DeArrow HTTP ${response.code}")
+            throw DeArrowTransientHttpException(response.code)
         }
         if (response.code !in 200..299) return DeArrowBrandingOutcome.Inconclusive
         if (response.declaredLength > MAX_RESPONSE_BYTES) return DeArrowBrandingOutcome.Inconclusive
@@ -105,6 +120,8 @@ class DeArrowApi internal constructor(
             .build()
     }
 }
+
+private class DeArrowTransientHttpException(code: Int) : IOException("Transient DeArrow HTTP $code")
 
 private class OkHttpDeArrowFetcher(private val client: OkHttpClient) : DeArrowHttpFetcher {
     override fun fetch(url: String): DeArrowHttpResponse {

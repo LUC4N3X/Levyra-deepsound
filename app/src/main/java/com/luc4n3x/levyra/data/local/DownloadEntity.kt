@@ -30,5 +30,6 @@ data class DownloadEntity(
     val downloadQuality: String,
     val savedAt: Long,
     @ColumnInfo(defaultValue = "'MANUAL'") val ownership: String = DownloadOwnership.MANUAL.name,
-    @ColumnInfo(defaultValue = "''") val artworkUrl: String = ""
+    @ColumnInfo(defaultValue = "''") val artworkUrl: String = "",
+    @ColumnInfo(defaultValue = "''") val sponsorSegmentsJson: String = ""
 )

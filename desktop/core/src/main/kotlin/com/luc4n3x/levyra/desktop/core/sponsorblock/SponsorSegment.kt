@@ -1,7 +1,10 @@
 package com.luc4n3x.levyra.desktop.core.sponsorblock
 
+import kotlinx.serialization.Serializable
+
 const val SPONSOR_SEGMENT_ACTION_SKIP = "skip"
 
+@Serializable
 data class SponsorSegment(
     val startMs: Long,
     val endMs: Long,

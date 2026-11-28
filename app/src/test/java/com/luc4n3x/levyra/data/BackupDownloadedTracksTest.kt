@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data
 
 import com.luc4n3x.levyra.data.local.DownloadEntity
 import com.luc4n3x.levyra.domain.DownloadOwnership
+import com.luc4n3x.levyra.domain.SponsorSegment
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -29,7 +30,8 @@ class BackupDownloadedTracksTest {
             downloadQuality = "256k",
             savedAt = 123_456L,
             ownership = DownloadOwnership.SMART_OFFLINE.name,
-            artworkUrl = "https://lh3.googleusercontent.com/cover=w544-h544"
+            artworkUrl = "https://lh3.googleusercontent.com/cover=w544-h544",
+            sponsorSegmentsJson = encodeOfflineSponsorSegments(listOf(SponsorSegment(10L, 1_000L, "intro")))
         )
 
         val restored = parseDownloads(JSONArray().put(downloadToJson(download)))
@@ -41,10 +43,12 @@ class BackupDownloadedTracksTest {
     fun legacyBackupWithoutOwnershipRestoresAsProtectedManualDownload() {
         val legacy = downloadToJson(download("track-1", "content://downloads/1", "Track.m4a"))
         legacy.remove("ownership")
+        legacy.remove("sponsorSegmentsJson")
 
         val restored = parseDownloads(JSONArray().put(legacy)).single()
 
         assertEquals(DownloadOwnership.MANUAL.name, restored.ownership)
+        assertEquals("", restored.sponsorSegmentsJson)
     }
 
     @Test

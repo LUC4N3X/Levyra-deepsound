@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.storage
 
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -26,7 +27,8 @@ data class DownloadRecord(
     val streamIdentity: String = "",
     val error: String = "",
     val createdAt: Long = 0L,
-    val updatedAt: Long = 0L
+    val updatedAt: Long = 0L,
+    val sponsorSegments: List<SponsorSegment> = emptyList()
 ) {
     val progress: Float
         get() = if (totalBytes > 0L) {
@@ -45,7 +47,8 @@ data class DownloadRecord(
 
     fun playableTrack(): Track = track.copy(
         offlinePath = filePath,
-        offlineMediaLabel = mediaLabel
+        offlineMediaLabel = mediaLabel,
+        offlineSponsorSegments = sponsorSegments
     )
 }
 

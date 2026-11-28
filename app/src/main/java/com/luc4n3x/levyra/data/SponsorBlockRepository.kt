@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import com.luc4n3x.levyra.domain.SPONSOR_SEGMENT_ACTION_SKIP
+import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.domain.SponsorSegment
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
@@ -11,16 +12,24 @@ import java.net.URL
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.Request
 import org.json.JSONArray
+import org.json.JSONObject
 
 class SponsorBlockRepository internal constructor(
     private val fetcher: SponsorBlockHttpFetcher,
     private val clockMs: () -> Long
 ) {
     constructor() : this(UrlConnectionSponsorBlockHttpFetcher(), System::currentTimeMillis)
+
+    internal constructor(timeoutMs: Int) : this(
+        OkHttpSponsorBlockHttpFetcher(timeoutMs),
+        System::currentTimeMillis
+    )
 
     private val categories = listOf("sponsor", "selfpromo", "intro", "outro", "interaction", "music_offtopic", "preview")
     private val cache = object : java.util.LinkedHashMap<String, SponsorBlockCacheEntry>(128, 0.75f, true) {
@@ -68,6 +77,34 @@ internal const val SPONSORBLOCK_MAX_RESPONSE_BYTES = 512L * 1024L
 internal const val SPONSORBLOCK_CACHE_LIMIT = 200
 internal const val SPONSORBLOCK_NEGATIVE_TTL_MS = 2L * 60L * 1000L
 internal const val SPONSORBLOCK_POSITIVE_TTL_MS = 30L * 60L * 1000L
+private const val MAX_OFFLINE_SEGMENTS = 128
+
+internal fun encodeOfflineSponsorSegments(segments: List<SponsorSegment>): String =
+    if (segments.isEmpty()) "" else JSONArray().apply {
+        segments.take(MAX_OFFLINE_SEGMENTS).forEach { segment ->
+            put(JSONObject()
+                .put("start", segment.startMs)
+                .put("end", segment.endMs)
+                .put("category", segment.category.take(64))
+                .put("uuid", segment.uuid.take(128))
+                .put("action", segment.actionType.take(32)))
+        }
+    }.toString()
+
+internal fun decodeOfflineSponsorSegments(value: String): List<SponsorSegment> {
+    if (value.isBlank() || value.length > SPONSORBLOCK_MAX_RESPONSE_BYTES) return emptyList()
+    val segments = runCatching { JSONArray(value) }.getOrNull() ?: return emptyList()
+    return buildList {
+        for (index in 0 until minOf(segments.length(), MAX_OFFLINE_SEGMENTS)) {
+            val segment = segments.optJSONObject(index) ?: continue
+            val start = segment.optLong("start", -1)
+            val end = segment.optLong("end", -1)
+            if (start < 0 || end <= start) continue
+            add(SponsorSegment(start, end, segment.optString("category"),
+                segment.optString("uuid"), segment.optString("action")))
+        }
+    }
+}
 
 internal data class SponsorBlockCacheEntry(
     val segments: List<SponsorSegment>,
@@ -189,6 +226,20 @@ private class UrlConnectionSponsorBlockHttpFetcher : SponsorBlockHttpFetcher {
             connection.disconnect()
             throw error
         }
+    }
+}
+
+private class OkHttpSponsorBlockHttpFetcher(private val timeoutMs: Int) : SponsorBlockHttpFetcher {
+    override fun fetch(url: String): SponsorBlockHttpResponse {
+        val request = Request.Builder().url(url)
+            .header("Accept", "application/json")
+            .header("User-Agent", "LEVYRA Music Player (Android)")
+            .build()
+        val call = LevyraHttpClientFactory.externalIntegrations().newCall(request)
+        call.timeout().timeout(timeoutMs.toLong(), TimeUnit.MILLISECONDS)
+        val response = call.execute()
+        val body = response.body
+        return SponsorBlockHttpResponse(response.code, body.contentLength(), body.byteStream(), response::close)
     }
 }
 

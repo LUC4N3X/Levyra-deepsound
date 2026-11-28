@@ -12,6 +12,17 @@ import org.junit.Test
 class SponsorBlockRepositoryTest {
 
     @Test
+    fun offlineSegmentsRoundTripWithExactTimestampsAndActions() {
+        val saved = listOf(
+            SponsorSegment(2_001, 3_562, "sponsor", "segment-id"),
+            SponsorSegment(5_000, 6_123, "preview", "other-id", "mute")
+        )
+        assertEquals(saved, decodeOfflineSponsorSegments(encodeOfflineSponsorSegments(saved)))
+        assertEquals(emptyList<SponsorSegment>(), decodeOfflineSponsorSegments(""))
+        assertEquals(emptyList<SponsorSegment>(), decodeOfflineSponsorSegments("[{}]"))
+    }
+
+    @Test
     fun boundedReaderAcceptsBodyExactlyAtByteLimit() {
         val body = "éé"
         val bytes = body.toByteArray(Charsets.UTF_8)

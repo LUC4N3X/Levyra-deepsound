@@ -674,6 +674,11 @@ class PlaybackController(
     private fun startSponsorBlockWatch(track: Track) {
         clearSponsorBlockWatch()
         if (!settingsStore.current.sponsorBlock) return
+        if (track.isOffline && track.offlineSponsorSegments.isNotEmpty()) {
+            sponsorSkipTracker.bind(track.id)
+            sponsorSegments.set(track.offlineSponsorSegments)
+            return
+        }
         val videoId = Track.videoIdOf(track.videoUrl)
         if (videoId.isBlank()) return
         sponsorSkipTracker.bind(track.id)
