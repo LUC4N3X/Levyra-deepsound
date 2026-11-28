@@ -203,18 +203,16 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 
 ### Open-source projects
 
-- [Metrolist](https://github.com/MetrolistGroup/Metrolist): reference for renderer recovery and BetterLyrics TTML parsing.
-- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor): base architecture for `LevyraExtractor`, adapted with Levyra's stream resolution and retry handling.
-- [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor): upstream extractor concepts and service foundations.
-- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher): YouTube cipher deobfuscation and PoToken generation.
-- [faraday](https://github.com/MetrolistGroup/faraday): secondary source of YouTube player configurations alongside zemer-cipher.
-- [LRCLIB](https://lrclib.net/): synchronized lyrics database and API.
-- [ByeDPI](https://github.com/hufrea/byedpi) and [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid): local network compatibility tool and its Android wrapper for the optional YouTube connection mode.
-- [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/): community segment skipping and crowd-sourced video titles.
-- [AutoEq](https://github.com/jaakkopasanen/AutoEq): headphone measurements and GraphicEQ profiles for the AutoEQ catalog.
+- [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor) and [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) provide the base architecture behind LevyraExtractor.
+- [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) and [faraday](https://github.com/MetrolistGroup/faraday) handle YouTube cipher deobfuscation, PoToken generation and player configurations.
+- [Metrolist](https://github.com/MetrolistGroup/Metrolist) was a reference for renderer recovery and TTML lyrics parsing.
+- [LRCLIB](https://lrclib.net/) and [BetterLyrics](https://github.com/boidushya/better-lyrics) supply line-synced and word-by-word lyrics.
+- [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/) power community segment skipping and crowd-sourced video titles.
+- [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements and EQ curves used in the AutoEQ catalog.
+- [ByeDPI](https://github.com/hufrea/byedpi) and [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) run the optional local YouTube compatibility mode on Android.
 
 <details>
-<summary>Project checks and mentions</summary>
+<summary>Press & project badges</summary>
 
 <p align="center">
   <a href="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound"><img src="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound/badge" alt="CodeFactor"></a>
