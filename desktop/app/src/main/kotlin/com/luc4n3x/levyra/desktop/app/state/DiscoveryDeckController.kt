@@ -124,6 +124,8 @@ class DiscoveryDeckController(
     private val playerWork = serialQueue()
     private var previewPlayer: AudioPlayer? = null
     private var previewJob: Job? = null
+    @Volatile
+    private var undoPending = false
     private var loadJob: Job? = null
     private var moreJob: Job? = null
     private var scenesJob: Job? = null
@@ -205,23 +207,29 @@ class DiscoveryDeckController(
     fun dismiss() = decide(DiscoveryDecision.Dismissed)
 
     fun undo() {
-        val snapshot = state.value.deck
-        val (restored, step) = snapshot.undo() ?: return
+        if (undoPending) return
+        val step = state.value.deck.history.lastOrNull() ?: return
         if (step.decision != DiscoveryDecision.Saved || step.playlistId.isBlank()) {
-            applyUndo(snapshot, restored, step)
+            applyUndo(step)
             return
         }
+        undoPending = true
         val trackId = step.savedTrackId.ifBlank { step.card.track.id }
         diskWork.trySend {
             val removed = runCatching { libraryStore.removeFromPlaylist(step.playlistId, trackId) }.isSuccess
-            scope.launch { if (removed) applyUndo(snapshot, restored, step) else notify(DiscoveryNoticeKind.SaveFailed) }
+            scope.launch {
+                undoPending = false
+                if (removed) applyUndo(step) else notify(DiscoveryNoticeKind.SaveFailed)
+            }
         }
     }
 
-    private fun applyUndo(snapshot: DiscoveryDeck, restored: DiscoveryDeck, step: DiscoveryStep) {
-        if (state.value.deck !== snapshot) return
-        state.update { it.copy(deck = restored) }
+    private fun applyUndo(step: DiscoveryStep) {
         rememberInteractions(interactions.reverted(step))
+        state.update { current ->
+            if (current.deck.history.lastOrNull() != step) current
+            else current.deck.undo()?.let { (restored, _) -> current.copy(deck = restored) } ?: current
+        }
         onCardChanged()
     }
 
@@ -270,6 +278,7 @@ class DiscoveryDeckController(
     }
 
     private fun decide(decision: DiscoveryDecision) {
+        if (undoPending) return
         val card = state.value.current ?: return
         val saving = decision == DiscoveryDecision.Saved
         val week = DiscoveryWeek.of(today())
