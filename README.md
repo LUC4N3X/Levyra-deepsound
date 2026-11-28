@@ -41,19 +41,17 @@ Keep streamed tracks and local files in one library, save music for offline list
 
 ## Why Levyra?
 
-I started Levyra because I wanted a music player I enjoy using every day. I wanted it fast and customizable, without getting in the way.
+I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. I wanted fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
 
-Downloaded tracks save as standard audio files in your storage, and your library and listening history stay on your device. Signing in to YouTube Music is optional, and if you sign out, your imported music stays with you.
+Sound quality has been a priority since the start. Levyra can match tracks to 320 kbps JioSaavn streams after checking performers, release metadata, duration and measured bitrate. On Android and Desktop, optional lossless playback resolves FLAC streams from independent third-party websites and checks the audio headers for format, bit depth and sample rate before playing or saving them. If a match doesn't pass verification, playback falls back to the standard source and keeps your queue, synced lyrics and history tied to the original track. Availability depends on those websites, the track, your region and your access rights; see [Legal](#legal).
 
-Levyra runs natively on Android, Windows and Linux, with high-quality audio matching and layouts you can adjust to your taste.
+Offline downloads save directly to your storage as standard audio files with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device rather than on a Levyra server, and Levyra Vault backs everything up into one local file you can restore on Android or Desktop.
 
-I build it independently, with help from people who translate the app and send bug reports or ideas. There is always something left to fix or improve, and that is the part I enjoy most.
+YouTube Music sign-in is optional. When you connect your account through Android Keystore, a phone QR scan or local Firefox and Chromium cookies on Desktop, Levyra loads your personal mixes and syncs linked playlists both ways. If you sign out later, your imported music stays on your device, and on Android you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-## High-quality audio
+I built Levyra natively in Kotlin for Android, Windows and Linux, with Jetpack Compose and Media3 on mobile and Compose Multiplatform with libVLC on desktop. Startup and playback stay fast, and you can adjust both the sound and the interface in detail through a 10-band or parametric EQ, AutoEQ headphone profiles, word-by-word synced lyrics, ten extra Android skins and nine Player Deck styles.
 
-Turn on high-quality audio and Levyra can play the same recording from JioSaavn at up to 320 kbps. The app checks the performers, release and other track details, then measures the stream's bitrate. If it can't verify a match, it uses the normal source. Your queue, lyrics and history stay with the original track.
-
-On Android and Desktop, optional FLAC playback resolves lossless streams from independent third-party websites and checks the audio headers for format, bit depth and sample rate before playing or saving them. If no lossless match passes, Levyra uses the normal source. Availability depends on those websites, the track, your region and your access rights; see [Legal](#legal) and [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
+I develop Levyra independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
 
 ---
 
