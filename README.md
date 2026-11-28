@@ -43,15 +43,15 @@ Keep streamed tracks and local files in one library, save music for offline list
 
 I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. I wanted fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
 
-Sound quality has been a priority since the start. Levyra can match tracks to 320 kbps JioSaavn streams after checking performers, release metadata, duration and measured bitrate. On Android and Desktop, optional lossless playback resolves FLAC streams from independent third-party websites and checks the audio headers for format, bit depth and sample rate before playing or saving them. If a match doesn't pass verification, playback falls back to the standard source and keeps your queue, synced lyrics and history tied to the original track. Availability depends on those websites, the track, your region and your access rights; see [Legal](#legal).
+Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** JioSaavn streams and play optional **lossless FLAC** streams on Android and Desktop after verifying each track and audio stream. When a verified match isn't available, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track. Availability depends on third-party websites, your region and your access rights; see [Legal](#legal).
 
-Offline downloads save directly to your storage as standard audio files with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device rather than on a Levyra server, and Levyra Vault backs everything up into one local file you can restore on Android or Desktop.
+Offline downloads save directly to your storage as **standard audio files** with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device rather than on a Levyra server, and **Levyra Vault** backs everything up into one local file you can restore on Android or Desktop.
 
-YouTube Music sign-in is optional. When you connect your account through Android Keystore, a phone QR scan or local Firefox and Chromium cookies on Desktop, Levyra loads your personal mixes and syncs linked playlists both ways. If you sign out later, your imported music stays on your device, and on Android you can also import playlists from Spotify, Apple Music, Deezer or local files.
+YouTube Music sign-in is optional. Connecting your account unlocks your personal mixes and **bidirectional playlist synchronization**, and if you sign out later, your imported music stays on your device. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-I built Levyra natively in Kotlin for Android, Windows and Linux, with Jetpack Compose and Media3 on mobile and Compose Multiplatform with libVLC on desktop. Startup and playback stay fast, and you can adjust both the sound and the interface in detail through a 10-band or parametric EQ, AutoEQ headphone profiles, word-by-word synced lyrics, ten extra Android skins and nine Player Deck styles.
+I built Levyra natively in **Kotlin** and **Compose Multiplatform** for Android, Windows and Linux. Almost every part of the player adapts to how you listen, with ten extra Android skins, nine Player Deck styles, dedicated Studios for the theme, mini player, navigation bar and widgets, and a 10-band or parametric EQ with AutoEQ headphone profiles.
 
-I develop Levyra independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
+I develop Levyra independently alongside contributors who translate the app into **47 languages**, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
 
 ---
 
