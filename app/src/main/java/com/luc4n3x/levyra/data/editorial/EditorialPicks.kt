@@ -413,7 +413,7 @@ internal object EditorialCoverCleanup {
         val h = y1 - y0
         val sourceLeft = x0 - w - 1
         if (w < 4 || h < 4 || sourceLeft < 0) return
-        fun channel(pixel: Int, index: Int) = (pixel shr (16 - index * 8)) and 0xFF
+        fun channel(pixel: Int, index: Int) = (pixel shr 16 - index * 8) and 0xFF
         fun at(x: Int, y: Int) = pixels[y * width + x]
         fun edge(ax: Int, ay: Int, bx: Int, by: Int, index: Int) = (channel(at(ax, ay), index) + channel(at(bx, by), index)) / 2f
         val top = Array(3) { c -> FloatArray(w + 1) { i -> edge(x0 + i, y0 - 1, x0 + i, y0 - 2, c) } }
@@ -447,7 +447,7 @@ internal object EditorialCoverCleanup {
                     val grain = (channel(source, c) - boxed).coerceIn(-GRAIN_LIMIT, GRAIN_LIMIT)
                     val patch = (1 - v) * top[c][i] + v * bottom[c][i] + (1 - u) * left[c][j] + u * right[c][j] -
                         ((1 - u) * (1 - v) * top[c][0] + u * (1 - v) * top[c][w] + (1 - u) * v * bottom[c][0] + u * v * bottom[c][w])
-                    color = color or ((patch + grain).roundToInt().coerceIn(0, 255) shl (16 - c * 8))
+                    color = color or ((patch + grain).roundToInt().coerceIn(0, 255) shl 16 - c * 8)
                 }
                 output[j * (w + 1) + i] = color
             }

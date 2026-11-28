@@ -35,16 +35,20 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
     private val _state = MutableStateFlow(EditorialPicksState())
     val state: StateFlow<EditorialPicksState> = _state.asStateFlow()
     private var job: Job? = null
+    private var loadedAtMs = 0L
 
     fun load(code: String) {
         val current = _state.value
-        if (current.code == code && (job?.isActive == true || current.cards.size == EditorialPick.entries.size)) return
+        val fresh = System.currentTimeMillis() - loadedAtMs < REFRESH_MS
+        if (current.code == code && (job?.isActive == true || (current.cards.size == EditorialPick.entries.size && fresh))) return
         job?.cancel()
-        _state.value = EditorialPicksState(code)
+        if (current.code != code) _state.value = EditorialPicksState(code)
         job = viewModelScope.launch {
             val sources = EditorialPickCatalog.sources(code)
             publish(code, cards(sources, code) { repository.cached(it) })
-            publish(code, cards(sources, code) { repository.playlist(it) })
+            val fetched = cards(sources, code) { repository.playlist(it) }
+            if (fetched.isNotEmpty()) loadedAtMs = System.currentTimeMillis()
+            publish(code, fetched)
         }
     }
 
@@ -70,7 +74,7 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
     private suspend fun card(source: EditorialPickSource, playlist: EditorialPickPlaylist, code: String): YoutubeMusicHomeItem? {
         val lead = playlist.tracks.firstOrNull() ?: return null
         val title = editorialPickTitle(source.pick, code)
-        val cover = EditorialPickCovers.cover(getApplication(), playlist.coverUrl, lead.artworkUrl)
+        val cover = EditorialPickCovers.cover(getApplication(), source.playlistId, playlist.coverUrl, lead.artworkUrl)
         return YoutubeMusicHomeItem(
             key = source.playlistId,
             kind = YoutubeMusicHomeItemKind.Playlist,
@@ -84,5 +88,9 @@ class EditorialPicksViewModel(application: Application) : AndroidViewModel(appli
     private fun publish(code: String, cards: List<YoutubeMusicHomeItem>) {
         if (cards.isEmpty()) return
         _state.update { if (it.code == code) it.copy(cards = cards) else it }
+    }
+
+    private companion object {
+        const val REFRESH_MS = 12L * 60L * 60L * 1000L
     }
 }

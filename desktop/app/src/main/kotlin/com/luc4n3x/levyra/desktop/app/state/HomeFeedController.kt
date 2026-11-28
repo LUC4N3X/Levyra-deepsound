@@ -53,6 +53,7 @@ class HomeFeedController(
     private var dailyKey = ""
     private var curatedRegion: Pair<String, String>? = null
     private var curatedJob: Job? = null
+    private var picksLoadedAtMs = 0L
     private var collectionsJob: Job? = null
     private var categoryJob: Job? = null
     private val categories = mutableMapOf<String, List<MoodPlaylist>>()
@@ -83,7 +84,9 @@ class HomeFeedController(
                 synchronized(this@HomeFeedController) {
                     if (curatedRegion == locale) state.update { it.copy(curatedShelves = shelves) }
                 }
-                val withPicks = withEditorialPicks(shelves, picks.await())
+                val loadedPicks = picks.await()
+                if (loadedPicks.isNotEmpty()) picksLoadedAtMs = System.currentTimeMillis()
+                val withPicks = withEditorialPicks(shelves, loadedPicks)
                 synchronized(this@HomeFeedController) {
                     if (curatedRegion == locale && withPicks !== shelves) state.update { it.copy(curatedShelves = withPicks) }
                 }
@@ -98,6 +101,21 @@ class HomeFeedController(
             }
         }
         loadDaily()
+    }
+
+    @Synchronized
+    fun refreshEditorialPicks() {
+        val locale = curatedRegion ?: return
+        val service = editorialPicks ?: return
+        if (curatedJob?.isActive == true || System.currentTimeMillis() - picksLoadedAtMs < EDITORIAL_REFRESH_MS) return
+        curatedJob = scope.launch {
+            val picks = safely { service.cards(locale.first) }.orEmpty()
+            if (picks.isEmpty()) return@launch
+            picksLoadedAtMs = System.currentTimeMillis()
+            synchronized(this@HomeFeedController) {
+                if (curatedRegion == locale) state.update { it.copy(curatedShelves = refreshedEditorialPicks(it.curatedShelves, picks)) }
+            }
+        }
     }
 
     @Synchronized
@@ -194,6 +212,7 @@ class HomeFeedController(
 
     private companion object {
         const val SEED_COUNT = 4
+        const val EDITORIAL_REFRESH_MS = 12L * 60L * 60L * 1000L
         const val RADIO_LIMIT = 20
         const val PICKS_PER_SEED = 4
         const val SEARCH_PARALLELISM = 4

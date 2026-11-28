@@ -65,7 +65,7 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
         val playlist = playlist(source) ?: return null
         val lead = playlist.tracks.firstOrNull() ?: return null
         val title = editorialPickTitle(source.pick, languageTag)
-        return MoodPlaylist(id = source.playlistId, title = title, subtitle = editorialPickLabel(source.pick, languageTag), artworkUrl = cover(playlist.coverUrl, lead.artworkUrl))
+        return MoodPlaylist(id = source.playlistId, title = title, subtitle = editorialPickLabel(source.pick, languageTag), artworkUrl = cover(source.playlistId, playlist.coverUrl, lead.artworkUrl))
     }
 
     private suspend fun playlist(source: EditorialPickSource): EditorialPickPlaylist? = withContext(Dispatchers.IO) {
@@ -78,10 +78,13 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
         }
     }
 
-    private suspend fun cover(coverUrl: String, fallbackUrl: String): String = withContext(Dispatchers.IO) {
+    private suspend fun cover(playlistId: String, coverUrl: String, fallbackUrl: String): String = withContext(Dispatchers.IO) {
         if (!coverUrl.startsWith("https://")) return@withContext fallbackUrl
-        val file = coverDirectory.resolve(digest("$COVER_VERSION|$coverUrl") + ".jpg")
-        if (Files.isRegularFile(file)) return@withContext file.toUri().toString()
+        val name = digest("playlist|$playlistId")
+        val file = coverDirectory.resolve("$name.jpg")
+        val marker = coverDirectory.resolve("$name.source")
+        val sourceKey = digest("$COVER_VERSION|$coverUrl")
+        if (Files.isRegularFile(file) && runCatching { Files.readString(marker) }.getOrNull() == sourceKey) return@withContext file.toUri().toString()
         val image = runCatchingKeepingCancellation { download(coverUrl)?.let { ImageIO.read(ByteArrayInputStream(it)) } } ?: return@withContext fallbackUrl
         val written = runCatchingKeepingCancellation {
             val cleaned = BufferedImage(image.width, image.height, BufferedImage.TYPE_INT_RGB)
@@ -89,21 +92,14 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
             EditorialCoverCleanup.removeBadge(pixels, image.width, image.height)
             cleaned.setRGB(0, 0, image.width, image.height, pixels, 0, image.width)
             Files.createDirectories(coverDirectory)
-            pruneCovers()
             val temporary = coverDirectory.resolve(file.fileName.toString() + ".tmp")
             ImageIO.write(cleaned, "jpg", temporary.toFile()) && run {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING)
+                Files.writeString(marker, sourceKey)
                 true
             }
         } ?: false
         if (written) file.toUri().toString() else fallbackUrl
-    }
-
-    private fun pruneCovers() {
-        val cutoff = System.currentTimeMillis() - MAX_COVER_AGE_MS
-        Files.list(coverDirectory).use { files ->
-            files.filter { Files.isRegularFile(it) && Files.getLastModifiedTime(it).toMillis() < cutoff }.forEach { Files.deleteIfExists(it) }
-        }
     }
 
     private fun download(url: String): ByteArray? {
@@ -128,7 +124,6 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
     private companion object {
         const val CALL_TIMEOUT_S = 25L
         const val COVER_VERSION = 5
-        const val MAX_COVER_AGE_MS = 7L * 24L * 60L * 60L * 1000L
         const val MAX_ARTWORK_BYTES = 4L * 1024L * 1024L
     }
 }
@@ -146,6 +141,11 @@ fun withEditorialPicks(shelves: List<MoodShelf>, picks: List<MoodPlaylist>): Lis
         val kept = shelf.playlists.filterNot { isYoutubeChartVideoPlaylist(it.id) }
         shelf.copy(playlists = if (index == target) kept.toMutableList().apply { addAll(minOf(position, size), picks) } else kept)
     }
+}
+
+fun refreshedEditorialPicks(shelves: List<MoodShelf>, picks: List<MoodPlaylist>): List<MoodShelf> {
+    val byId = picks.associateBy { it.id }
+    return shelves.map { shelf -> shelf.copy(playlists = shelf.playlists.map { byId[it.id] ?: it }) }
 }
 
 private const val FALLBACK_INDEX = 2

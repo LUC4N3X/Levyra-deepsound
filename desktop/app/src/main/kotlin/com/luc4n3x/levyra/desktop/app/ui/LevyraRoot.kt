@@ -263,7 +263,10 @@ fun LevyraRoot(model: LevyraAppModel) {
                                     Box(modifier = Modifier.fillMaxSize()) {
                                         val discoveryDeck by model.discoveryDeckController.deck.collectAsState()
                                         LaunchedEffect(destination, settings.language) {
-                                            if (destination == Destination.HOME) model.discoveryDeckController.warm()
+                                            if (destination == Destination.HOME) {
+                                                model.discoveryDeckController.warm()
+                                                model.homeFeedController.refreshEditorialPicks()
+                                            }
                                         }
                                         when (destination) {
                                             Destination.HOME -> HomeScreen(

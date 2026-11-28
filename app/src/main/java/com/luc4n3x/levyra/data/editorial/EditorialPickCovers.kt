@@ -21,17 +21,31 @@ import timber.log.Timber
 internal object EditorialPickCovers {
     private val cleanup = Mutex()
 
-    suspend fun cover(context: Context, coverUrl: String, fallbackUrl: String): String {
+    suspend fun cover(context: Context, playlistId: String, coverUrl: String, fallbackUrl: String): String {
         if (!coverUrl.startsWith("https://")) return fallbackUrl
         val appContext = context.applicationContext
-        val directory = File(appContext.cacheDir, DIRECTORY)
-        val file = File(directory, digest("$VERSION|$coverUrl") + ".jpg")
-        if (withContext(Dispatchers.IO) { file.isFile && file.length() > 0L }) return Uri.fromFile(file).toString()
-        return cleanup.withLock { clean(appContext, coverUrl, fallbackUrl, directory, file) }
+        val directory = File(appContext.filesDir, DIRECTORY)
+        val name = digest("playlist|$playlistId")
+        val file = File(directory, "$name.jpg")
+        val marker = File(directory, "$name.source")
+        val source = digest("$VERSION|$coverUrl")
+        if (withContext(Dispatchers.IO) { current(file, marker, source) }) return Uri.fromFile(file).toString()
+        return cleanup.withLock { clean(appContext, coverUrl, fallbackUrl, directory, file, marker, source) }
     }
 
-    private suspend fun clean(appContext: Context, coverUrl: String, fallbackUrl: String, directory: File, file: File): String {
-        if (withContext(Dispatchers.IO) { file.isFile && file.length() > 0L }) return Uri.fromFile(file).toString()
+    private fun current(file: File, marker: File, source: String): Boolean =
+        file.isFile && file.length() > 0L && marker.isFile && runCatching { marker.readText() }.getOrNull() == source
+
+    private suspend fun clean(
+        appContext: Context,
+        coverUrl: String,
+        fallbackUrl: String,
+        directory: File,
+        file: File,
+        marker: File,
+        sourceKey: String
+    ): String {
+        if (withContext(Dispatchers.IO) { current(file, marker, sourceKey) }) return Uri.fromFile(file).toString()
         val source = load(appContext, coverUrl) ?: return fallbackUrl
         val cleaned = withContext(Dispatchers.Default) {
             val pixels = IntArray(source.width * source.height)
@@ -42,13 +56,13 @@ internal object EditorialPickCovers {
         val written = withContext(Dispatchers.IO) {
             runCatching {
                 directory.mkdirs()
-                prune(directory)
                 val temporary = File(directory, file.name + ".tmp")
                 temporary.outputStream().use { cleaned.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
                 if (!temporary.renameTo(file)) {
                     file.delete()
                     temporary.renameTo(file)
                 }
+                marker.writeText(sourceKey)
                 file.isFile
             }.onFailure { error -> Timber.w(error, "Editorial pick cover write failed") }.getOrDefault(false)
         }
@@ -68,10 +82,6 @@ internal object EditorialPickCovers {
         }
     }
 
-    private fun prune(directory: File) {
-        val cutoff = System.currentTimeMillis() - MAX_COVER_AGE_MS
-        directory.listFiles()?.filter { it.isFile && it.lastModified() < cutoff }?.forEach { it.delete() }
-    }
 
     private fun digest(value: String): String =
         MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
@@ -80,5 +90,4 @@ internal object EditorialPickCovers {
     private const val VERSION = 5
     private const val SIZE_PX = 1000
     private const val JPEG_QUALITY = 90
-    private const val MAX_COVER_AGE_MS = 7L * 24L * 60L * 60L * 1000L
 }

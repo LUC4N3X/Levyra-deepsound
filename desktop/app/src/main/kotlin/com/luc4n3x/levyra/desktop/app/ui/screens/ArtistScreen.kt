@@ -31,6 +31,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -432,6 +433,9 @@ private fun ArtistBiography(artist: ArtistDetail, title: String, strings: Levyra
             Text(title, style = MaterialTheme.typography.titleLarge)
             if (artist.viewsLabel.isNotBlank()) Text(artist.viewsLabel, style = MaterialTheme.typography.labelLarge)
             Text(artist.biography, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            if (artist.biographySource.isNotBlank()) {
+                Text(artist.biographySource, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Text(strings.readAll, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
@@ -440,7 +444,13 @@ private fun ArtistBiography(artist: ArtistDetail, title: String, strings: Levyra
             onDismissRequest = dismiss,
             title = { Text(artist.name) },
             text = { Text(artist.biography, Modifier.verticalScroll(rememberScrollState())) },
-            confirmButton = { TextButton(onClick = dismiss) { Text(strings.close) } }
+            confirmButton = { TextButton(onClick = dismiss) { Text(strings.close) } },
+            dismissButton = artist.biographySourceUrl.takeIf { it.startsWith("https://") }?.let { url ->
+                {
+                    val uriHandler = LocalUriHandler.current
+                    TextButton(onClick = { runCatching { uriHandler.openUri(url) } }) { Text(artist.biographySource.ifBlank { url }) }
+                }
+            }
         )
     }
 }

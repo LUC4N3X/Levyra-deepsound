@@ -501,43 +501,55 @@ internal fun DiscoveryCard(
                 horizontalArrangement = Arrangement.spacedBy(if (compact) 16.dp else 36.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        copy.title,
-                        style = (if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge).copy(fontWeight = FontWeight.Black),
-                        color = colors.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        if (loading && lead == null) copy.loading else copy.lead,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Row(
-                        Modifier.padding(top = 14.dp),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(Modifier.size(56.dp).clip(CookieShape).background(action.first), contentAlignment = Alignment.Center) {
-                            if (loading && lead == null) {
-                                androidx.compose.material3.CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.5.dp, color = action.second)
-                            } else {
-                                Icon(LevyraIcons.Play, contentDescription = null, tint = action.second, modifier = Modifier.size(26.dp))
-                            }
-                        }
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(copy.start, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface, maxLines = 1)
-                            Text(copy.swipeHint, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
+                DiscoveryCardIntro(copy, compact, loading && lead == null, action, Modifier.weight(1f))
                 Box(Modifier.width(if (compact) 230.dp else 440.dp)) {
                     if (cards.isEmpty()) { if (loading) DiscoveryLoadingStrip(colors.onSurfaceVariant) }
                     else DiscoveryTeaserDeck(cards, accent, action, copy, music, compact) { lift }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiscoveryCardIntro(
+    copy: com.luc4n3x.levyra.ui.i18n.DiscoveryCopy,
+    compact: Boolean,
+    waiting: Boolean,
+    action: Pair<Color, Color>,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            copy.title,
+            style = (if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge).copy(fontWeight = FontWeight.Black),
+            color = colors.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            if (waiting) copy.loading else copy.lead,
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Row(
+            Modifier.padding(top = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.size(56.dp).clip(CookieShape).background(action.first), contentAlignment = Alignment.Center) {
+                if (waiting) {
+                    androidx.compose.material3.CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.5.dp, color = action.second)
+                } else {
+                    Icon(LevyraIcons.Play, contentDescription = null, tint = action.second, modifier = Modifier.size(26.dp))
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(copy.start, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface, maxLines = 1)
+                Text(copy.swipeHint, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -624,8 +636,8 @@ private fun DiscoveryTeaserDeck(
                 androidx.compose.animation.AnimatedContent(
                     targetState = discoveryReasonLabel(frontCard, copy, music),
                     transitionSpec = {
-                        (androidx.compose.animation.fadeIn(tween(220, delayMillis = 60)) +
-                            androidx.compose.animation.slideInVertically(tween(220, delayMillis = 60)) { it / 3 }) togetherWith
+                        androidx.compose.animation.fadeIn(tween(220, delayMillis = 60)) +
+                            androidx.compose.animation.slideInVertically(tween(220, delayMillis = 60)) { it / 3 } togetherWith
                             androidx.compose.animation.fadeOut(tween(140))
                     },
                     label = "discovery-reason"

@@ -12,6 +12,14 @@ class EditorialPicksServiceTest {
     private val picks = listOf(playlist("editorial:viral:IT:B08DK7Z72X"), playlist("editorial:rising:IT:B08T9JFDLM"))
 
     @Test
+    fun refreshReplacesPickCardsInPlace() {
+        val shelves = listOf(shelf("a", "pick", "b"))
+        val refreshed = refreshedEditorialPicks(shelves, listOf(MoodPlaylist("pick", "New", "", "cover")))
+        assertEquals(listOf("a", "pick", "b"), refreshed.single().playlists.map { it.id })
+        assertEquals("cover", refreshed.single().playlists[1].artworkUrl)
+    }
+
+    @Test
     fun replacesChartVideoPlaylists() {
         val result = withEditorialPicks(listOf(shelf("trend", "PL4fGSI1pDJn4BS_9asdKGOdwGJr-5JJVu", "PL4fGSI1pDJn5BPviUFX4a3IMnAgyknC68", "mix")), picks)
         assertEquals(listOf("trend", "editorial:viral:IT:B08DK7Z72X", "editorial:rising:IT:B08T9JFDLM", "mix"), result.single().playlists.map { it.id })

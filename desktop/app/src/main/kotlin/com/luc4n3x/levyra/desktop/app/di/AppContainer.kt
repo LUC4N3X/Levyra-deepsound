@@ -132,7 +132,7 @@ class AppContainer {
         paths = paths
     )
 
-    private val editorialPicks = EditorialPicksService(ExtractorHttp.client, paths.artworkCache.resolve("editorial"))
+    private val editorialPicks = EditorialPicksService(ExtractorHttp.client, paths.root.resolve("editorial-covers"))
 
     private val desktopUserAgent = "Levyra/${com.luc4n3x.levyra.desktop.app.AppInfo.version()} Desktop"
     private val appleTokenProvider = com.luc4n3x.levyra.data.apple.AppleDeveloperTokenProvider(ExtractorHttp.client)
@@ -152,7 +152,7 @@ class AppContainer {
         catalog = catalogRepository,
         libraryStore = libraryStore,
         editorialPicks = editorialPicks,
-        artistBiography = { name, browseId -> artistBiographies.biography(name, browseId, settingsStore.current.language.tag)?.text }
+        artistBiography = { name, browseId -> artistBiographies.biography(name, browseId, settingsStore.current.language.tag) }
     )
 
     private val discoverController = DiscoverController(
