@@ -236,7 +236,8 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
   <a href="https://www.opensalerno.it/levyra-musica-libera-da-account-pubblicita-e-tracciamento-un-nuovo-player-open-source-android-e">OpenSalerno</a> &nbsp;•&nbsp;
   <a href="https://techolay.net/levyra-android-ve-windows-icin-acik-kaynak-muzik-oynaticisi/">Techolay</a> &nbsp;•&nbsp;
   <a href="https://hysenlabs.com/en/projects/luc4n3x-levyra-deepsound">Hysen Labs</a> &nbsp;•&nbsp;
-  <a href="https://www.pitchhut.com/project/levyra-music-player">PitchHut</a>
+  <a href="https://www.pitchhut.com/project/levyra-music-player">PitchHut</a> &nbsp;•&nbsp;
+  <a href="https://techie.lk/levyra-youtube-music-minus-the-price-tag/">Techie.lk</a>
 </p>
 
 </details>
