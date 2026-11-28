@@ -170,17 +170,13 @@ Volunteers have translated Levyra into 47 languages. If a string reads wrong or 
 
 ## Contributing
 
-If you find a bug, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) with your Levyra version, device and the steps to reproduce it. I also welcome pull requests. Start with the [contributing guide](.github/CONTRIBUTING.md). For questions and ideas, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions). Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
+I welcome bug reports, translations and focused pull requests. Read the [contributing guide](.github/CONTRIBUTING.md) before submitting code, and open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first if you plan a larger feature or architectural change so we can agree on the direction. Use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions) for questions or ideas, and report security issues privately through the [security policy](.github/SECURITY.md).
 
-The Android app (`app/`) builds with JDK 17. The Windows and Linux app (`desktop/`) builds with JDK 21. See [desktop/README.md](desktop/README.md) for its setup and packaging steps.
-
-Android uses Kotlin, Jetpack Compose and Media3. Windows and Linux use Compose Multiplatform and libVLC. Both apps share `LevyraExtractor` for stream resolution.
+The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for desktop setup and packaging, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
-
-Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [project documentation](https://levyra.dpdns.org/docs/).
 
 ## Author & credits
 
