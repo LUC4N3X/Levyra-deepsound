@@ -43,7 +43,7 @@ Keep streamed tracks and local files in one library, save music for offline list
 
 I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. I wanted fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
 
-Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** JioSaavn streams and play optional **lossless FLAC** streams on Android and Desktop after verifying each track and audio stream. When a verified match isn't available, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track. Availability depends on third-party websites, your region and your access rights; see [Legal](#legal).
+Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** JioSaavn streams and play optional **lossless FLAC** streams on Android and Desktop after verifying each track and audio stream. When a verified match isn't available, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track. Availability depends on third-party websites, your region and your access rights. See [Legal](#legal).
 
 Offline downloads save directly to your storage as **standard audio files** with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device rather than on a Levyra server, and **Levyra Vault** backs everything up into one local file you can restore on Android or Desktop.
 
@@ -172,7 +172,7 @@ Volunteers have translated Levyra into 47 languages. If a string reads wrong or 
 
 If you find a bug, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) with your Levyra version, device and the steps to reproduce it. I also welcome pull requests. Start with the [contributing guide](.github/CONTRIBUTING.md). For questions and ideas, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions). Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-The Android app (`app/`) builds with JDK 17. The Windows and Linux app (`desktop/`) builds with JDK 21; see [desktop/README.md](desktop/README.md) for its setup and packaging steps.
+The Android app (`app/`) builds with JDK 17. The Windows and Linux app (`desktop/`) builds with JDK 21. See [desktop/README.md](desktop/README.md) for its setup and packaging steps.
 
 Android uses Kotlin, Jetpack Compose and Media3. Windows and Linux use Compose Multiplatform and libVLC. Both apps share `LevyraExtractor` for stream resolution.
 
