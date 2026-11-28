@@ -151,16 +151,16 @@ I develop Levyra independently alongside contributors who translate the app into
 
 ## Translations
 
-Volunteers have translated Levyra into 47 languages. If a string reads wrong or your language is missing, you can help on Weblate.
+Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/) without any Git setup.
 
 <div align="center">
-  <picture>
+  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture>
     <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-mobile-light.svg?v=1">
     <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart-mobile.svg?v=1">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-light.svg?v=1">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart.svg?v=1">
     <img src="docs/assets/levyra-translations-chart.svg?v=1" alt="Levyra localized strings by feature across 47 languages" width="900">
-  </picture>
+  </picture></a>
 </div>
 
 <p align="center">
@@ -168,7 +168,7 @@ Volunteers have translated Levyra into 47 languages. If a string reads wrong or 
 </p>
 
 <p align="center">
-  <sub><a href="https://weblate.org/">Hosted Weblate</a> provides translation hosting at no cost to the project.</sub>
+  <sub>Thanks to <a href="https://weblate.org/">Weblate</a> for hosting Levyra's translations for free.</sub>
 </p>
 
 ## Contributing
