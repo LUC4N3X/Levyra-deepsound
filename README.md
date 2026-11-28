@@ -245,27 +245,15 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 
 ## Legal
 
-<div align="center">
+**Independent software.** I built Levyra as independent software that runs on your device. I don't operate a music-hosting service, and Levyra isn't affiliated with or endorsed by third-party providers, which can change, limit or block access at any time. Third-party artwork, visuals and editorial content come from external sources rather than a catalog hosted by me, and all rights remain with the respective rights holders. Something being publicly accessible doesn't give you permission to copy, reuse or redistribute it.
 
-<code>NO PIRACY</code> &nbsp;·&nbsp; <code>NO HOSTED MUSIC CATALOG</code> &nbsp;·&nbsp; <code>THIRD-PARTY RIGHTS RESPECTED</code>
+**Lawful use and copyright.** Streaming, downloading, conversion, export and caching don't give you rights to someone else's content. You need permission or another lawful basis, such as an applicable copyright exception, and personal or non-commercial use alone doesn't make a stream or download lawful. Follow the law and each service's terms, and support artists through licensed services, purchases or other official channels.
 
-</div>
+**FLAC sources and network tools.** I don't host FLAC files or run the independent third-party websites that supply them, and I don't control their availability or access rules. Finding a stream or account credentials online doesn't establish permission to use them. FLAC integrations and experimental network tools don't authorize access to someone else's account, paid features or restricted content, or unlawful circumvention of technological protection measures, and the network tools may not restore access. Service terms, account restrictions and network rules still apply. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights) and [Technical compatibility](docs/legal/LEGAL.md#6-technical-compatibility-routing-and-regional-restrictions).
 
-I built Levyra as independent software that runs on your device. I don't operate a music-hosting service, and Levyra isn't affiliated with or endorsed by third-party providers. Those services can change, limit or block access at any time.
+**Privacy, license and warranty.** Levyra requires no account and has no ads or telemetry, though online features contact third-party services under their own privacy policies and optional Last.fm or ListenBrainz scrobbling sends listening activity to those services. I release Levyra under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code rather than third-party content, trademarks or services, and these notices don't restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README and doesn't remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone don't make an integration or its use lawful.
 
-Artwork, visuals and editorial content from third parties come from external sources, including the providers' public websites and services. I don't host a separate catalog of this material or claim to own it. The rights remain with the respective rights holders. Something being publicly accessible doesn't give you permission to copy, reuse or redistribute it.
-
-Streaming, downloading, conversion, export and caching don't give you rights to someone else's content. You need permission or another lawful basis, such as an applicable copyright exception. Personal or non-commercial use alone doesn't make a stream or download lawful. Follow the law and each service's terms. Please support artists through licensed services, purchases or other official channels.
-
-I don't host FLAC files or run the websites that supply them. The app gets FLAC streams from independent third-party websites. I don't control their availability or access rules. Finding a stream or account credentials online doesn't establish permission to use them. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights).
-
-FLAC integrations and optional network tools don't authorize access to someone else's account, paid features or restricted content, or unlawful circumvention of technological protection measures. The network tools are experimental and may not restore access. Service terms, account restrictions and network rules still apply. See [Technical compatibility](docs/legal/LEGAL.md#6-technical-compatibility-routing-and-regional-restrictions).
-
-You don't need a Levyra account, and the app has no ads or telemetry. Online features contact third-party services with their own privacy policies. If you enable Last.fm or ListenBrainz scrobbling, the app sends listening activity to that service.
-
-I release Levyra under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code, not third-party content, trademarks or services. These notices don't restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README. It doesn't remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone don't make an integration or its use lawful.
-
-If you hold rights to material distributed in Levyra or this repository and have a concern, contact me through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Don't post credentials or other secrets publicly. For vulnerabilities, use the [private security reporting process](.github/SECURITY.md).
+**Rights-holder and security contact.** If you hold rights to material distributed in Levyra or this repository and have a concern, contact me through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Don't post credentials or other secrets publicly, and report vulnerabilities through the [private security reporting process](.github/SECURITY.md).
 
 ---
 
