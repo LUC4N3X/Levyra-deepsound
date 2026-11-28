@@ -1,101 +1,68 @@
 # Levyra Canvas catalog
 
-Levyra's `community-canvas` provider is an optional, read-only motion-artwork source. It maps a recording to a short looping video and sends candidate URLs through a shared matcher and URL verifier before rendering. Media must use HTTPS, an approved host, and an MP4 or HLS path.
+Levyra's `community-canvas` provider supplies optional, read-only motion artwork for Now Playing. It maps a recording to a short looping video and runs every candidate URL through a shared track matcher and URL verifier before playback. Every media URL must use HTTPS on port 443, resolve to an approved host and end in `.mp4` or `.m3u8`.
 
 ## Runtime lookup order
 
-The provider uses two repository-owned layers:
+`CommunityCanvasProvider` checks up to three layers in order:
 
-| Order | Source | Purpose |
-|:--|:--|:--|
-| 1 | `canvas-data/catalog/index/v2` | Hash-sharded index used for normal lookups |
-| 2 | `canvas-data/catalog/community-canvas.json` | Bounded compatibility snapshot used during rollout or index failure |
+| Order | Source | Role |
+|:--:|:--|:--|
+| 1 | `canvas-data/catalog/index/v2` | Hash-sharded index on the repository's `canvas-data` branch |
+| 2 | `canvas-data/catalog/community-canvas.json` | Bounded flat snapshot used only when the index is unreachable or a track has no index keys |
+| 3 | `OnDemandCanvasResolver` | Optional bounded live lookup when `CANVAS_RESOLVER_URL` and `CANVAS_CLIENT_KEY` are configured and local candidates fall below confidence |
 
-When the indexed mirror is healthy, the app never downloads the full catalog. A missing entry in a healthy index is conclusive and does not trigger the fallback file. The snapshot is consulted only when the manifest or relevant shards are unreachable or invalid. If one shard fails but another produces an exact match, Levyra keeps that result. Tracks that cannot produce an index key also query the snapshot instead of being treated as a conclusive miss.
+When the sharded index responds, the app never downloads the full catalog, and a miss in a healthy index is final for the static mirror without falling back to `community-canvas.json`. If one shard request fails while another shard returns a valid match, Levyra keeps that match. Builds without `CANVAS_RESOLVER_URL` and `CANVAS_CLIENT_KEY`, including F-Droid and local source builds, skip `OnDemandCanvasResolver` without making a network request.
 
-In automatic mode, provider priority is strictly ordered: Apple Music motion artwork first, then provider video covers, then Levyra's curated Spotify Canvas catalog, followed by static local fallback. The internal ID `community-canvas` represents this curated Spotify catalog published and sanitized by Levyra.
+In automatic motion-artwork mode, Levyra checks Apple Music motion artwork first, then provider video covers, then `community-canvas`, and finally local animated cover art. Android never fetches raw third-party catalog lists directly and reads static catalog files only from the sanitized `canvas-data` branch.
 
-Android never queries a third-party catalog directly. Levyra consumes only the sanitized Spotify catalog published by its editorial workflow, validating and republishing it under the repository-owned `canvas-data` branch. A third-party provider outage cannot redirect installed clients to an unverified branch.
+In the stacked fullscreen player, a verified Canvas plays muted edge to edge behind the transport controls through a dedicated audio-disabled Media3 player, while side-by-side and native video modes keep their normal layouts.
 
-In the stacked fullscreen player, a resolved Canvas serves as the edge-to-edge visual layer behind playback controls. The muted decorative Media3 player is reused, while static artwork remains immediate and gains a subtle motion effect when no video is ready. Side-by-side and native video modes retain their existing layout surfaces.
+## Sharded index format
 
-## Scalable sharded index
+The hash-sharded layout lets the catalog grow without enlarging the APK or parsing a large JSON catalog on the phone. For the active track, Android derives up to three lookup keys:
 
-The sharded format is designed so the catalog can scale from hundreds to millions of mappings without increasing APK size or loading large JSON files into phone memory.
-
-For the current track, Android derives at most three canonical lookup keys:
-
-- `i|<ISRC>` when a valid ISRC exists
+- `i|<ISRC>` when a valid ISRC is present
 - `t|<normalized title>|<normalized artists>|<normalized album>`
 - `a|<normalized artists>|<normalized album>`
 
-Python scripts and Android use the same artist separators, normalization rules, SHA-256 digest, and Base64 URL-safe encoding. CI runs cross-language compatibility vectors before building or publishing an index to prevent silent breaks.
+Python build scripts and the Android client share identical artist separators, text normalization, SHA-256 hashing and unpadded URL-safe Base64 encoding, verified in CI against shared test vectors before any index publish.
 
-Each key is hashed with SHA-256. The complete digest is encoded as unpadded Base64 URL-safe text and stored in a compact row. A short hexadecimal prefix selects one shard. The app fetches:
+Each key hashes with SHA-256 into an unpadded URL-safe Base64 digest, while its leading hex characters pick the shard file. A normal lookup downloads:
 
-1. One small manifest, cached for six hours
-2. Zero to three shards that can contain the current recording
-3. No other catalog data
+1. One small manifest cached for 6 hours
+2. Zero to three candidate shards matching the track's prefixes
+3. No other catalog files
 
-The manifest contains:
+The manifest carries a prefix bitset to skip 404 requests on empty shards, a `contentDigest` for the generation, an immutable `shardDirectory` such as `g8fac2af10c9a06ad/p2`, entry counts and the largest shard size. An 8-entry in-memory LRU caches downloaded shards for 6 hours under keys scoped to `contentDigest` and `shardDirectory`, so album playback reuses shards and manifest updates never mix rows across generations.
 
-- A bitset of existing prefixes to avoid unnecessary 404 requests
-- A `contentDigest` identifying the exact index generation
-- An immutable `shardDirectory` such as `g8fac2af10c9a06ad/p2`
-- Entry counts and the maximum generated shard size
+`scripts/build_community_canvas_index.py` picks a 2- to 5-character hex prefix depth so every shard stays under the 96 KiB target and within the 192 KiB hard cap. Adding more tracks creates more shards on `canvas-data` instead of bigger client downloads. Compact shard rows store only the digest, media URL, scope and optional ISRC and dimensions, and omit raw title, artist and album strings because the client verifies matches against the active track.
 
-Shards are cached in an eight-entry in-memory LRU for six hours, allowing albums and queues to reuse downloaded data. The cache key includes the content digest and immutable directory, preventing a new manifest from reusing rows from an older generation.
+## Local cover motion fallback
 
-`scripts/build_community_canvas_index.py` selects between two and five hexadecimal prefix characters. It increases depth automatically until every generated shard is below the 96 KiB target, with a hard 192 KiB publication limit. More catalog entries produce more server-side shards rather than a larger APK or full-catalog client download.
-
-The compact shard row omits title, artist, and album text. The SHA-256 lookup matches the requested recording, and candidate identity is verified against the track already playing. A row only needs the digest, media URL, scope, and optional ISRC/dimensions.
-
-## Universal local artwork fallback
-
-Levyra keeps a verified Canvas as the preferred visual. When no Canvas exists, the network is unavailable, or a selected video fails to render its first frame within six seconds, the player animates the existing album artwork locally.
-
-The fallback uses a subtle Ken Burns-style movement:
-
-- Slow scale, translation, and fractional rotation over a 12-second reversible cycle
-- Active only while the track is playing
-- Stopped immediately when playback is paused
-- Disabled in Android power-save mode and on low-RAM devices
-- Independent of network connectivity and background-data permissions
-
-It does not generate, download, or cache an additional video. It reuses the artwork already loaded in memory, adding no catalog assets or APK size overhead.
+When no Canvas matches, the device is offline or a video does not render its first frame within 6 seconds, the player animates the loaded album cover locally with a 12-second reversible pan, zoom and slight tilt cycle. The animation runs only during active playback, pauses right away when playback stops, turns off in Android Battery Saver and on low-RAM devices, and uses the bitmap already in memory without downloading or caching extra files.
 
 ## Immutable generation publishing
 
-Every content generation receives its own directory:
+Each index build writes to its own content-addressed path:
 
 ```text
 catalog/index/v2/g<first-16-hex-of-contentDigest>/p<prefixChars>/shards/<prefix>.json
 ```
 
-The manifest requires its directory generation to match its own `contentDigest`. New publications never overwrite files referenced by an older manifest. A device that cached the previous manifest can complete its cache window and retrieve matching shards.
+The manifest requires its `shardDirectory` prefix to match `contentDigest`, and new publishes commit the new shard folder and updated manifest pointer together without overwriting older generations. Clients holding a cached manifest can finish fetching shards from that generation until their 6-hour manifest TTL expires.
 
-The manifest is the only mutable pointer. It and the newly generated directory are committed in a single Git transaction. Older generation directories remain available for compatibility until clients refresh the manifest.
+## Editorial source ingestion
 
-## Repository-owned aggregation
+`catalog/community-canvas-sources.json` lists the upstream catalog inputs, currently the sanitized `spotify-editorial-canvas` feed built in GitHub Actions.
 
-Catalog sources are configured in `catalog/community-canvas-sources.json`. The current source is the sanitized Spotify Canvas catalog published by Levyra's editorial workflow.
+Inside the editorial collector workflow, the script tries its web-player Canvas resolver first and falls back to a PaxSenix-compatible request profile for unresolved track IDs. Both paths mint a short-lived token from `LEVYRA_EDITORIAL_SP_DC` inside the workflow runner and never send the cookie to Canvas endpoints or external services. No cookies or tokens ever reach published JSON, Android builds or logs. Published entries carry only track metadata, optional ISRC and an allowlisted `canvaz.scdn.co` URL. If credentials expire or both resolvers fail, the workflow keeps the previous valid catalog intact.
 
-The Spotify source is generated only in GitHub Actions. The collector tries its existing web-player Canvas resolver first, then uses a PaxSenix-compatible request profile for unresolved track IDs. Both paths use a short-lived access token derived from `LEVYRA_EDITORIAL_SP_DC` inside the trusted collector; the cookie is never sent to a Canvas endpoint or any PaxSenix-hosted service. Tokens and session cookies never enter the catalog, Android build, or logs. Published rows contain only matching text, optional ISRC, and an allowlisted `canvaz.scdn.co` MP4 URL. If authentication expires or both resolvers fail, the editorial workflow preserves the last valid catalog, and the optional source cannot block Levyra, Apple Music, or other artwork fallback paths.
+Exact duplicate rows collapse across sources, while distinct approved URLs for the same recording stay separate so the client verifier can pick a working stream. Any URL outside the host allowlist aborts the workflow run.
 
-Refreshing the Spotify source requires only a trusted workflow run without requiring an app release. Exact duplicate rows are discarded across sources. Different approved media URLs for the same recording remain separate candidates so the verifier can select a playable stream. Any media host outside the allowlist fails the run immediately.
+## Compatibility snapshot
 
-## Full build catalog and compatibility snapshot
-
-CI creates a complete normalized catalog as a temporary build input. It generates every shard but is not committed to `canvas-data`, avoiding repository file size bloat.
-
-For older Levyra builds and index failure recovery, the workflow creates `catalog/community-canvas.json`. This compatibility snapshot:
-
-- Is capped at 900 KiB, staying well below Android's response limits
-- Always contains at least 100 valid entries
-- Records `fullEntryCount` so its partial nature is explicit
-- Maintains schema version 1 for backward compatibility
-
-A compatibility snapshot looks like this:
+CI generates the full normalized catalog only as a temporary workspace file to feed shard generation and does not commit it to `canvas-data`. Alongside the sharded index, the workflow writes `catalog/community-canvas.json` under schema version 1 with a 900 KiB ceiling, a 100-entry minimum and an explicit `fullEntryCount` field:
 
 ```json
 {
@@ -124,65 +91,46 @@ A compatibility snapshot looks like this:
 
 ## Source entry schema
 
-| Field | Required | Notes |
-|:--|:--|:--|
-| `song` | yes | Recording title. Blank entries are dropped. |
-| `artist` | yes | Split with the same separators used by Android before hashing. |
-| `album` | yes | Blank entries are dropped. |
-| `url` | yes | HTTPS, port 443, allowlisted host, `.mp4` or `.m3u8`. |
-| `scope` | no | `track`, `song`, or `album`. Other values are treated as absent. |
-| `isrc` | no | Must match `^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$`. |
-| `width` / `height` | no | Positive integers, published together. |
+| Field | Required | Validation rules |
+|:--|:---:|:--|
+| `song` | yes | Non-blank recording title |
+| `artist` | yes | Split with the shared Android and Python artist separators before hashing |
+| `album` | yes | Non-blank release title |
+| `url` | yes | HTTPS on port 443, allowlisted host, `.mp4` or `.m3u8` path |
+| `scope` | no | `track`, `song` or `album`. Other values are ignored |
+| `isrc` | no | Matches `^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$` |
+| `width` / `height` | no | Positive integers published as a pair |
 
-Unknown fields are ignored. An incompatible index format must bump its version so older clients fall back safely.
+Parsers ignore unknown fields, and breaking index changes must increment the index path version so older app releases fall back cleanly.
 
-## Scope resolution
+## Scope inference
 
-An album canvas is a single video shared across a whole release, while a track canvas belongs to one recording. Scope is resolved in this order:
+An album Canvas applies across an entire release, while a track Canvas applies to one song. The builder assigns scope in three steps:
 
-1. A recognized declared `scope` is authoritative.
-2. Without a declared scope, `/Album/` and `/Song/` in the media path are used as hints.
-3. Otherwise the entry is treated as track-scoped.
+1. An explicit `track`, `song` or `album` value in `scope` wins.
+2. When `scope` is absent, `/Album/` or `/Song/` segments in the media URL path set the scope, and `/Album/` entries emit both an exact track key and an album key.
+3. All remaining entries default to track scope, except when the same media URL appears on two or more tracks from the same artist and album, which also emits an album key.
 
-A path-inferred `/Album/` entry keeps its exact track lookup and also receives an album lookup. The same URL repeated across two or more songs of the same artist and album also produces an album lookup.
+## Security and size caps
 
-## Security and resource limits
+Both `COMMUNITY_MEDIA_HOSTS` in `CommunityCanvasProvider.kt` and `ALLOWED_HOSTS` in `scripts/sync_community_canvas.py` lock media URLs to the exact host `canvaz.scdn.co`. Subdomains, userinfo credentials, query parameters, URL fragments and custom ports fail validation before publication and before playback.
 
-The normalizer and Android parser both enforce the same media-host allowlist:
+Runtime and build caps:
 
-- `COMMUNITY_MEDIA_HOSTS` in `CommunityCanvasProvider.kt`
-- `ALLOWED_HOSTS` in `scripts/sync_community_canvas.py`
+- CI ingestion caps each configured source at 256 MiB
+- `community-canvas.json` stays under 900 KiB on publish, with a 1 MiB read ceiling on Android
+- Index manifests cap at 256 KiB, and index shards cap at 192 KiB with a 96 KiB target
+- Indexed lookups time out at 4.5 seconds or less to leave room for fallback
+- Negative misses expire after 10 minutes
+- All OkHttp calls cancel immediately with their owning coroutine
 
-The only approved Canvas media destination is the exact Spotify CDN host `canvaz.scdn.co`. Subdomains, credentials, query strings, fragments, and non-standard ports are rejected before mirror validation runs.
+## Mirror workflow
 
-Other limits:
-
-- Each configured source is capped at 256 MiB during CI ingestion.
-- The published compatibility snapshot is capped at 900 KiB.
-- Android caps the legacy flat response at 1 MiB.
-- The index manifest is capped at 256 KiB.
-- Each index shard is capped at 192 KiB.
-- Indexed lookups are capped at 4.5 seconds and shorten dynamically to reserve time for catalog fallback.
-- Conclusive misses expire after 10 minutes.
-- All OkHttp network requests can be cancelled cleanly with their coroutine.
-
-## Mirror pipeline
-
-`.github/workflows/community-canvas-mirror.yml` validates pull requests without needing secrets or write permissions. Publication runs from trusted `main` code, daily at 04:37 UTC or through manual dispatch:
-
-1. Verifies Python and Android lookup compatibility vectors
-2. Loads every configured source
-3. Validates, merges, and normalizes the full collection
-4. Creates the bounded compatibility snapshot
-5. Builds the compact hash-sharded index
-6. Verifies the manifest, immutable generation path, file count, and size limits
-7. Publishes the bounded fallback, manifest, and new generation together to `canvas-data`
-
-The published branch is Levyra's authoritative runtime source. The app has no network fallback to raw source catalogs.
+`.github/workflows/community-canvas-mirror.yml` runs validation on pull requests without secrets or write permissions, and publishes from `main` daily at 04:37 UTC or via `workflow_dispatch`. Each publish run checks the Python/Android hash vectors, ingests and normalizes configured sources, writes `community-canvas.json`, builds the sharded index, verifies the manifest and shard caps, and commits the new generation and manifest atomically to `canvas-data`.
 
 ## Local commands
 
-Normalize sources, create the compatibility snapshot, and build the index:
+Normalize configured sources, write the compatibility snapshot and build the sharded index:
 
 ```bash
 python3 scripts/sync_community_canvas.py \
@@ -197,7 +145,7 @@ python3 scripts/build_community_canvas_index.py \
   --output-dir build/canvas/index
 ```
 
-Normalize a local fixture:
+Normalize a single local fixture file:
 
 ```bash
 python3 scripts/sync_community_canvas.py \
@@ -208,7 +156,7 @@ python3 scripts/sync_community_canvas.py \
   --compat-min-entries 1
 ```
 
-Run Android compatibility tests:
+Run the Android motion-artwork unit tests and release checks:
 
 ```bash
 ./gradlew --no-daemon :app:testDebugUnitTest \
