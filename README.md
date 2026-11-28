@@ -111,29 +111,42 @@ On Android and Desktop, optional FLAC playback resolves lossless streams from in
 
 ## Features
 
-### Playback and audio
+### Playback & audio
 
-- **Native engines.** Gapless playback, crossfade, pitch and speed control, and ReplayGain on Android. Android uses Media3 and ExoPlayer; Windows and Linux use `libVLC`.
-- **Equalizer and visualizer.** Tune sound with a 10-band or parametric EQ, apply AutoEQ headphone profiles, and export curves as `GraphicEQ` or `ParametricEQ` files. Android also includes an optional FFT audio visualizer synced with per-output latency.
-- **Casting, timers and alarms.** Stream to Google Cast devices or switch outputs through Xiaomi Mi Play on Android. Both Android and Desktop have a sleep timer, and Android adds Gentle Wake alarms that ramp up a saved radio station or track with a built-in tone fallback.
+- Native playback with Media3 and ExoPlayer on Android, and libVLC on Windows and Linux
+- Optional 320 kbps track matching and lossless FLAC streaming on Android and Desktop
+- Gapless playback, crossfade, AutoMix transitions, A-B section loop, and pitch and speed control
+- 10-band graphic and parametric EQ with AutoEQ headphone profiles and curve import or export
+- ReplayGain volume leveling, per-output latency offset and beat-synced FFT visualizer on Android
+- Google Cast and Xiaomi Mi Play output switching on Android
+- Sleep timer on Android and Desktop, plus Gentle Wake radio or track alarms on Android
 
-### Library, sync and offline
+### Library & offline
 
-- **One library and Queue Spaces.** Keep local files and streamed tracks in the same playlists, favorites, history and multiple saved Queue Spaces.
-- **Account and playlist sync.** Optional YouTube Music sign-in (Google login in Android Keystore, or encrypted local phone QR and Firefox/Chromium cookies on Desktop) loads personal mixes and keeps linked playlists synced both ways. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files with match review, and export playlists to files.
-- **Offline files and Levyra Vault.** Save tracks as standard tagged audio files with embedded artwork and lyrics. Levyra Vault backs up playlists, favorites, history and preferences into one local file that both Android and Desktop can restore.
+- Local files and streamed tracks in the same playlists, favorites, history and Queue Spaces
+- Optional YouTube Music sign-in via Android Keystore, phone QR or Desktop browser cookies, with two-way playlist sync
+- Playlist import from Spotify, Apple Music, Deezer and local files on Android, plus file export
+- Offline downloads saved as audio files with embedded cover art, tags and lyrics
+- Levyra Vault local backups and restores for playlists, favorites, history and settings on Android and Desktop
 
-### Lyrics, video and discovery
+### Lyrics & discovery
 
-- **Synced lyrics.** Follow word-by-word TTML (BetterLyrics) and line-synced LRCLIB lyrics, tap a line to seek, set an output latency offset, read romanized non-Latin scripts, or paste your own LRC text. Android also exports lyric cards and 9:16 Story images.
-- **Video and motion artwork.** Switch between audio-only and full video with subtitles, SponsorBlock and DeArrow. Now Playing plays muted motion artwork without delaying audio, plus a full-screen Ambient view on Android.
-- **Explore, radio, podcasts and song ID.** Browse Top 100 and city charts, genres, moods, curated playlists, live radio, podcasts and in-app music news. On Android, identify songs through the microphone or device audio.
+- Word-by-word BetterLyrics TTML and LRCLIB synced lyrics with tap-to-seek, romanization, custom LRC and Story cards
+- Instant switch between audio and video with subtitles, SponsorBlock, DeArrow, motion artwork and Ambient mode
+- Personalized Home, Mix Lab mixes, Swipe Samples, moods, genres, Top 100 and city charts
+- Live radio, podcasts and in-app music news
+- Track credits, artist bios and Android song recognition from the microphone or device audio
 
-### Design and system
+### Design & system
 
-- **Skins, Player Deck and Studios.** Pick from ten extra Android skins (Nocturne 78, Prism, Torque, Ivory, Glacier, Atelier, Spotify Style, Apple Music Style, YouTube Music Style and Qobuz Style), nine Player Deck layouts including the interactive Turntable platter, face-aware cover cropping, and Studios for theme, mini player, navigation bar and widgets.
-- **Desktop and Android integration.** Desktop includes an always-on-top mini player, `levyra://` deep links, global media keys or MPRIS, and SHA-256 verified Windows updates. Android supports Android Auto, widgets, a Quick Settings tile, HyperOS 3 Super Island lyrics, OriginOS Atomic Island, Android 8 to 11 glass blur, and wallpaper Dynamic color.
-- **Unison and private stats.** Listen together over Wi-Fi with Unison on Android. Track play counts, listening hours and Rewind recaps locally on your device, with optional Last.fm and ListenBrainz scrobbling.
+- Ten extra Android skins, wallpaper Dynamic color and glass blur back to Android 8
+- Nine Player Deck styles including the interactive Turntable platter, with automatic cover framing around faces
+- Studios on Android to customize themes, mini player, navigation bar and widgets
+- Unison shared listening over local Wi-Fi on Android
+- On-device listening stats and Rewind recaps, with optional Last.fm and ListenBrainz scrobbling
+- Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
+- Desktop always-on-top mini player, `levyra://` deep links, global media keys and MPRIS
+- In-app updates on Android GitHub builds and SHA-256 verified updates on Windows
 
 ## Translations
 
