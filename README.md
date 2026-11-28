@@ -111,39 +111,38 @@ I develop Levyra independently alongside contributors who translate the app into
 
 ### Playback & audio
 
-- Optional 320 kbps track matching and **lossless FLAC** streaming on Android and Desktop
+- Optional 320 kbps track matching and **lossless FLAC** streaming
 - Native playback with Media3 and ExoPlayer on Android and libVLC on Windows and Linux
 - Gapless playback, crossfade, **AutoMix** transitions, pitch and speed control and A-B section loop
 - 10-band graphic and parametric EQ with **AutoEQ** headphone profiles and curve import or export
-- ReplayGain volume leveling, per-output latency offset and beat-synced FFT visualizer on Android
-- Google Cast and Xiaomi Mi Play output switching on Android
-- Sleep timer on Android and Desktop, plus Gentle Wake radio or track alarms on Android
+- ReplayGain, per-output audio latency offset and beat-synced FFT visualizer
+- Google Cast, Xiaomi Mi Play output switching, sleep timer and Gentle Wake alarms
 
 ### Library & offline
 
 - Local files and streamed tracks in the same playlists, favorites, history and **Queue Spaces**
 - Optional YouTube Music sign-in with personal mixes and two-way playlist sync
-- Playlist import from Spotify, Apple Music, Deezer and local files on Android, plus file export
+- Playlist import from Spotify, Apple Music, Deezer and local files, plus file export
 - Offline downloads saved as audio files with embedded cover art, tags and lyrics
-- **Levyra Vault** local backups and restores for playlists, favorites, history and settings on Android and Desktop
+- **Levyra Vault** local backups and restores for playlists, favorites, history and settings
 
 ### Lyrics & discovery
 
 - Word-by-word BetterLyrics TTML and LRCLIB synced lyrics with tap-to-seek, romanization, custom LRC and Story cards
-- Instant switch between audio and video with subtitles, SponsorBlock, DeArrow, motion artwork and Ambient mode
-- Personalized Home, Mix Lab mixes, Swipe Samples, moods, genres, Top 100 and city charts
+- Audio and video switching with subtitles, SponsorBlock, DeArrow, motion artwork and Ambient mode
+- Personalized Home, Mix Lab mixes, Swipe Samples, genres, Top 100 and city charts
 - Live radio, podcasts and in-app music news
-- Track credits, artist bios and Android song recognition from the microphone or device audio
+- Track credits, artist bios and song recognition from the microphone or device audio
 
 ### Design & customization
 
-- Ten extra Android skins, wallpaper Dynamic color and glass blur back to Android 8
+- Ten extra skins, wallpaper Dynamic color and glass blur back to Android 8
 - Nine **Player Deck** styles including the interactive Turntable platter, with cover art framed around faces
-- **Studios** on Android to customize themes, mini player, navigation bar and widgets
+- **Studios** to customize themes, mini player, navigation bar and widgets
 
 ### System & integrations
 
-- **Unison** shared listening over local Wi-Fi on Android
+- **Unison** shared listening over local Wi-Fi
 - On-device listening stats and **Rewind** recaps, with optional Last.fm and ListenBrainz scrobbling
 - Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
 - Desktop always-on-top mini player, `levyra://` deep links, global media keys and MPRIS
