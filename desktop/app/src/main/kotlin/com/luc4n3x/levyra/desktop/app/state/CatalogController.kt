@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.desktop.core.model.SearchFilter
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -48,7 +49,9 @@ data class CollectionUiState(
 class CatalogController(
     private val scope: CoroutineScope,
     private val catalog: CatalogRepository,
-    private val libraryStore: LibraryStore
+    private val libraryStore: LibraryStore,
+    private val editorialPicks: EditorialPicksService? = null,
+    private val artistBiography: (suspend (name: String, browseId: String) -> com.luc4n3x.levyra.domain.ArtistBiography?)? = null
 ) {
     private val searchState = MutableStateFlow(SearchUiState())
     private val collectionState = MutableStateFlow(CollectionUiState())
@@ -169,7 +172,13 @@ class CatalogController(
     fun openCollection(ref: CollectionRef) {
         cancelCollectionJobs()
         collectionState.value = CollectionUiState(ref = ref, loading = true)
-        collectionJob = scope.launch { loadCollection { catalog.collection(ref) } }
+        collectionJob = scope.launch {
+            loadCollection {
+                val editorial = editorialPicks?.tracks(ref.id)
+                if (editorial == null) catalog.collection(ref)
+                else CollectionDetail(ref, CatalogPage(tracks = editorial.ifEmpty { error(COLLECTION_ERROR) }))
+            }
+        }
     }
 
     fun openArtist(name: String) {
@@ -231,13 +240,27 @@ class CatalogController(
                 page = detail.page,
                 artist = detail.artist
             )
-            val artist = detail.artist
-            if (artist != null && artist.monthlyListeners == null) {
-                val listeners = catalog.artistMonthlyListeners(artist.name)
-                currentCoroutineContext().ensureActive()
-                if (listeners != null) {
+            val artist = detail.artist ?: return
+            coroutineScope {
+                if (artist.monthlyListeners == null) launch {
+                    val listeners = catalog.artistMonthlyListeners(artist.name) ?: return@launch
                     collectionState.update { current ->
-                        if (current.ref?.id != detail.ref.id) current else current.copy(artist = artist.copy(monthlyListeners = listeners))
+                        val shown = current.artist
+                        if (current.ref?.id != detail.ref.id || shown == null) current else current.copy(artist = shown.copy(monthlyListeners = listeners))
+                    }
+                }
+                artistBiography?.let { resolve ->
+                    launch {
+                        val browseId = detail.ref.id.takeIf { it.startsWith("UC") }.orEmpty()
+                        val biography = runCatching { resolve(artist.name, browseId) }
+                            .onFailure { if (it is CancellationException) throw it }
+                            .getOrNull()?.takeIf { it.text.isNotBlank() } ?: return@launch
+                        collectionState.update { current ->
+                            val shown = current.artist
+                            if (current.ref?.id != detail.ref.id || shown == null) current else current.copy(
+                                artist = shown.copy(biography = biography.text, biographySource = biography.sourceLabel, biographySourceUrl = biography.sourceUrl)
+                            )
+                        }
                     }
                 }
             }

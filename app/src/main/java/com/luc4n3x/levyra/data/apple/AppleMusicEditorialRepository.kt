@@ -1,8 +1,5 @@
 package com.luc4n3x.levyra.data.apple
 
-import android.content.Context
-import com.luc4n3x.levyra.BuildConfig
-import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.Track
 import kotlinx.coroutines.CancellationException
@@ -59,10 +56,14 @@ internal enum class AppleCatalogCollection(val segment: String) {
     Album("album")
 }
 
-class AppleMusicEditorialRepository private constructor(context: Context) {
-    private val appContext = context.applicationContext
+class AppleMusicEditorialRepository(
+    private val baseClient: OkHttpClient,
+    private val cacheRoot: File,
+    private val tokenProvider: AppleDeveloperTokenProvider,
+    private val userAgent: String
+) {
     private val httpClient: OkHttpClient by lazy {
-        LevyraHttpClientFactory.feeds(appContext).newBuilder()
+        baseClient.newBuilder()
             .addNetworkInterceptor { chain ->
                 if (!AppleCatalogIds.isCatalogUrl(chain.request().url.toString())) throw java.io.IOException("Apple catalog redirect rejected")
                 chain.proceed(chain.request())
@@ -70,7 +71,7 @@ class AppleMusicEditorialRepository private constructor(context: Context) {
             .build()
     }
     private val catalogApiClient: OkHttpClient by lazy {
-        LevyraHttpClientFactory.feeds(appContext).newBuilder()
+        baseClient.newBuilder()
             .addNetworkInterceptor { chain ->
                 val url = chain.request().url
                 if (!url.isHttps || url.host != CATALOG_API_HOST) throw java.io.IOException("Apple catalog API redirect rejected")
@@ -78,7 +79,6 @@ class AppleMusicEditorialRepository private constructor(context: Context) {
             }
             .build()
     }
-    private val tokenProvider by lazy { AppleDeveloperTokenProvider.get(appContext) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val pages = java.util.Collections.synchronizedMap(object : LinkedHashMap<String, AppleCatalogPage>(MAX_MEMORY_PAGES, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, AppleCatalogPage>?): Boolean = size > MAX_MEMORY_PAGES
@@ -89,7 +89,7 @@ class AppleMusicEditorialRepository private constructor(context: Context) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, AppleArtistPage>?): Boolean = size > MAX_ARTIST_PAGES
     }
     private val inFlight = ConcurrentHashMap<String, Deferred<Any?>>()
-    private val cacheDirectory by lazy { File(appContext.cacheDir, CACHE_DIRECTORY) }
+    private val cacheDirectory by lazy { File(cacheRoot, CACHE_DIRECTORY) }
     private val backoff = AppleCatalogBackoff()
 
     suspend fun newMusic(storefront: String, language: String): AppleCatalogResult? = page(AppleCatalogPath.New, storefront, language)
@@ -432,7 +432,7 @@ class AppleMusicEditorialRepository private constructor(context: Context) {
             .url(url)
             .header("Accept", "text/html")
             .header("Accept-Language", Locale.getDefault().toLanguageTag())
-            .header("User-Agent", "Levyra/${BuildConfig.VERSION_NAME} Android")
+            .header("User-Agent", userAgent)
             .build()
         return httpClient.newCall(request).execute().use { response ->
             if (!AppleCatalogIds.isCatalogUrl(response.request.url.toString())) return null
@@ -504,14 +504,6 @@ class AppleMusicEditorialRepository private constructor(context: Context) {
         private const val MAX_CURATOR_ATTEMPTS = 3
         private const val CATALOG_API_HOST = "amp-api.music.apple.com"
         private const val CATALOG_API_URL = "https://$CATALOG_API_HOST"
-
-        @Volatile
-        private var instance: AppleMusicEditorialRepository? = null
-
-        fun get(context: Context): AppleMusicEditorialRepository =
-            instance ?: synchronized(this) {
-                instance ?: AppleMusicEditorialRepository(context).also { instance = it }
-            }
     }
 }
 

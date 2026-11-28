@@ -83,6 +83,12 @@ class CatalogRepository(
         return search(name, SearchFilter.ARTISTS).collections.firstOrNull { desktopArtistIdentity(it.title) == identity }
     }
 
+    suspend fun artistBanner(name: String): String {
+        val ref = findArtist(name) ?: return ""
+        val id = ref.id.takeIf { it.startsWith("UC") } ?: CatalogMapper.collectionIdOf(ref.url).takeIf { it.startsWith("UC") } ?: return ""
+        return withContext(dispatcher) { musicBrowse(id)?.let(YoutubeMusicArtistPage::banner).orEmpty() }
+    }
+
     suspend fun suggestions(query: String): List<String> = withContext(dispatcher) {
         val trimmed = query.trim()
         if (trimmed.length < 2) return@withContext emptyList()

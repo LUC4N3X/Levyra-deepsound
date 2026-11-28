@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.data.apple.get
 import android.app.Application
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel

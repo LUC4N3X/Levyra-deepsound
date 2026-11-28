@@ -386,7 +386,7 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
         val language = languageCode()
         feed.update { current ->
             if (keepVisible && current.deck.current != null) current.copy(refreshing = true)
-            else current.copy(status = DiscoveryFeedStatus.Loading, refreshing = false)
+            else current.copy(status = DiscoveryFeedStatus.Loading, deck = DiscoveryDeck(), refreshing = false)
         }
         loadJob = viewModelScope.launch {
             try {
@@ -395,9 +395,10 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
                 loadedLanguage = language
                 loadedAtMs = System.currentTimeMillis()
                 failedKeys.clear()
+                val cards = result.cards.filterNot { interactions.seen(it.key) }
                 feed.update { current ->
                     when {
-                        result.cards.isNotEmpty() -> current.copy(status = DiscoveryFeedStatus.Ready, deck = DiscoveryDeck(result.cards), refreshing = false)
+                        cards.isNotEmpty() -> current.copy(status = DiscoveryFeedStatus.Ready, deck = DiscoveryDeck(cards), refreshing = false)
                         keepVisible && current.deck.current != null -> current.copy(refreshing = false)
                         result.allSourcesFailed -> current.copy(status = DiscoveryFeedStatus.Error, deck = DiscoveryDeck(), refreshing = false)
                         else -> current.copy(status = DiscoveryFeedStatus.Empty, deck = DiscoveryDeck(), refreshing = false)
@@ -426,7 +427,7 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
             if (result.cards.isNotEmpty()) {
                 feed.update { it.copy(deck = it.deck.appended(result.cards), status = DiscoveryFeedStatus.Ready) }
                 prefetchAhead()
-            } else if (feed.value.deck.current == null) {
+            } else if (feed.value.deck.current == null && feed.value.status == DiscoveryFeedStatus.Ready) {
                 feed.update { it.copy(status = DiscoveryFeedStatus.Empty) }
             }
         }

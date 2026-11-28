@@ -39,6 +39,8 @@ import com.luc4n3x.levyra.ui.components.rememberLevyraPlayMorphShape
 import androidx.compose.ui.semantics.heading
 import com.luc4n3x.levyra.data.ArtworkPalette
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.luc4n3x.levyra.data.editorial.isYoutubeChartVideoPlaylist
+import com.luc4n3x.levyra.viewmodel.EditorialPicksViewModel
 import com.luc4n3x.levyra.viewmodel.YouTubeMusicHomeViewModel
 import com.luc4n3x.levyra.viewmodel.featuredPlaylistKey
 import com.luc4n3x.levyra.viewmodel.CuratedFeaturedPlaylist
@@ -459,13 +461,39 @@ internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHome
     val releaseMix = remember(ytHomeState.allShelves) { newReleaseMixItem(ytHomeState.allShelves) }
     val featuredItem = releaseMix ?: featuredPlaylists[featuredPlaylistKey(CuratedFeaturedPlaylist.YOUTUBE_ID, code)]
         ?.let { item -> if (item.subtitle.isBlank()) item.copy(subtitle = mixLabel) else item }
-    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, featuredItem) {
-        withFeaturedCuratedPlaylist(
-            monoPlaylistShelves(mixedState.allShelves).ifEmpty { featuredShelves }.ifEmpty { monoPlaylistShelves(ytHomeState.allShelves) },
-            featuredItem
+    val editorialPicks = viewModel<EditorialPicksViewModel>(key = "editorial-picks")
+    val editorialState by editorialPicks.state.collectAsStateWithLifecycle()
+    LaunchedEffect(code) { editorialPicks.load(code) }
+    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, featuredItem, editorialState.cards) {
+        withEditorialPicks(
+            withFeaturedCuratedPlaylist(
+                monoPlaylistShelves(mixedState.allShelves).ifEmpty { featuredShelves }.ifEmpty { monoPlaylistShelves(ytHomeState.allShelves) },
+                featuredItem
+            ),
+            editorialState.cards
         )
     }
 }
+
+internal fun withEditorialPicks(shelves: List<YoutubeMusicHomeShelf>, picks: List<YoutubeMusicHomeItem>): List<YoutubeMusicHomeShelf> {
+    if (picks.isEmpty() || shelves.isEmpty()) return shelves
+    val target = shelves.indexOfFirst { shelf -> shelf.items.any(::isChartVideoPlaylist) }
+    if (target < 0) {
+        val first = shelves.first()
+        return listOf(first.copy(items = first.items.toMutableList().apply { addAll(minOf(EditorialPicksFallbackIndex, size), picks) })) + shelves.drop(1)
+    }
+    return shelves.mapIndexed { index, shelf ->
+        val position = shelf.items.indexOfFirst(::isChartVideoPlaylist)
+        if (position < 0) return@mapIndexed shelf
+        val kept = shelf.items.filterNot(::isChartVideoPlaylist)
+        shelf.copy(items = if (index == target) kept.toMutableList().apply { addAll(minOf(position, size), picks) } else kept)
+    }
+}
+
+private fun isChartVideoPlaylist(item: YoutubeMusicHomeItem): Boolean =
+    item.playlist?.playlistId?.let(::isYoutubeChartVideoPlaylist) == true
+
+private const val EditorialPicksFallbackIndex = 2
 
 internal fun newReleaseMixItem(shelves: List<YoutubeMusicHomeShelf>): YoutubeMusicHomeItem? =
     shelves.asSequence()

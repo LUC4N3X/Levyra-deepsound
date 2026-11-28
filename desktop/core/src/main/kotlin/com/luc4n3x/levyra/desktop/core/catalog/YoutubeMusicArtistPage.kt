@@ -18,6 +18,9 @@ internal data class ArtistShelf(val renderer: JSONObject, val header: JSONObject
 }
 
 internal object YoutubeMusicArtistPage {
+    fun banner(root: JSONObject): String =
+        root.optJSONObject("header")?.optJSONObject("musicImmersiveHeaderRenderer")?.let(::artistArt).orEmpty()
+
     fun parse(root: JSONObject, ref: CollectionRef): ArtistDetail? {
         val header = root.optJSONObject("header")?.let { container ->
             listOf("musicImmersiveHeaderRenderer", "musicVisualHeaderRenderer", "musicHeaderRenderer")

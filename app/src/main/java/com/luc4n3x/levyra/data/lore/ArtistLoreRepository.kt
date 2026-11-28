@@ -1,11 +1,7 @@
 package com.luc4n3x.levyra.data.lore
 
-import android.content.Context
-import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.local.ArtistLoreDao
 import com.luc4n3x.levyra.data.local.ArtistLoreEntity
-import com.luc4n3x.levyra.data.local.LevyraDatabase
-import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.domain.ArtistBiography
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.artistIdentityKey
@@ -22,6 +18,7 @@ import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import org.json.JSONArray
@@ -32,10 +29,12 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 
-class ArtistLoreRepository(context: Context?) {
-    private val appContext = context?.applicationContext
-    private val dao: ArtistLoreDao? = appContext?.let { LevyraDatabase.get(it).artistLoreDao() }
-    private val client = LevyraHttpClientFactory.media(appContext).newBuilder()
+class ArtistLoreRepository(
+    private val dao: ArtistLoreDao?,
+    baseClient: OkHttpClient,
+    private val userAgent: String
+) {
+    private val client = baseClient.newBuilder()
         .connectTimeout(5, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
         .writeTimeout(5, java.util.concurrent.TimeUnit.SECONDS)
@@ -637,7 +636,7 @@ class ArtistLoreRepository(context: Context?) {
             .url(url)
             .header("Accept", accept)
             .header("Accept-Language", languageCode)
-            .header("User-Agent", "Levyra/${BuildConfig.VERSION_NAME} (https://github.com/LUC4N3X/Levyra-deepsound) Android")
+            .header("User-Agent", userAgent)
             .get()
             .build()
         return when (val response = client.await(request)) {
