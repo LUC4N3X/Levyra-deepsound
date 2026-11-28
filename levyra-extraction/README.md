@@ -1,20 +1,10 @@
 # Levyra extraction core
 
-This Kotlin/JVM module owns YouTube player analysis and audio client resolution
-for Levyra's extraction engine. It contains semantic discovery, URL-factory
-discovery, legacy pattern compatibility, and the existing concurrent client
-hedge with bounded recovery. Android uses these implementations through
-`YoutubePlayerJsAnalyzer` and `hedgedAudioWithRecovery`.
+`levyra-extraction` is a pure Kotlin/JVM module that handles YouTube player JavaScript analysis and hedged audio-stream resolution. It covers semantic transform discovery, URL-factory discovery, legacy pattern fallbacks and concurrent client hedging with a single bounded recovery pass. The Android app wires it in through `YoutubePlayerJsAnalyzer` and `hedgedAudioWithRecovery`.
 
-Android first consults its existing bundled and last-known-good player registry,
-synchronized from Zemer as the primary source and Faraday as the secondary
-source. Local discovery supplies candidates when no validated configuration is
-available. The registry, remote-source trust levels, and runtime verification
-remain owned by the Android decoder.
+On Android, the app checks its bundled and last-known-good player registry first, synced from Zemer as primary source and Faraday as fallback. Local JavaScript analysis runs only when no verified configuration is ready. The Android decoder owns the registry, remote-source trust rules and runtime verification.
 
-Runtime dependencies are Kotlin's standard library and the same pinned coroutines
-core already used by the Android app. Hosts own HTTP, JavaScript execution,
-configuration persistence, and playback. Native/iOS targets are not configured.
+Runtime dependencies stay limited to the Kotlin standard library and the pinned `kotlinx-coroutines-core` version shared with `:app`. Host apps own HTTP transport, JavaScript execution, config storage and media playback. The module targets Kotlin/JVM only, with no native or iOS targets.
 
 ```kotlin
 when (val analysis = YoutubePlayerAnalyzer.analyze(playerJavascript)) {
@@ -28,52 +18,26 @@ when (val analysis = YoutubePlayerAnalyzer.analyze(playerJavascript)) {
 }
 ```
 
-Candidates carry signature and `n` expressions and a ranking confidence. The
-host must verify them before use; discovery alone does not establish that a
-stream is playable. Ambiguous pairs remain separate, in deterministic priority
-order, with at most six results. Input is limited to 6,000,000 UTF-16 code units;
-the Android downloader separately enforces its existing byte limit.
+Each candidate carries signature and `n` expressions along with a confidence rank. Hosts must verify candidates before use, since finding a transform in player code does not prove a stream will play. Ambiguous pairs stay separate in deterministic priority order, capped at six results. The analyzer rejects inputs above 6,000,000 UTF-16 code units, and the Android downloader enforces its own byte limit before passing scripts in.
 
 ## Audio resolution
 
-`AudioStreamResolver.resolve` accepts ordered tiers of suspending client attempts.
-Each attempt returns a host-verified stream or `null`; `null` means inconclusive.
-The host classifies conclusive no-stream exceptions through `isNoPlayableStream`.
-URL, expiry, MIME, redirect, and transport validation stay in the host's existing
-verification path before an attempt returns a stream.
+`AudioStreamResolver.resolve` takes ordered tiers of suspending client attempts. Each attempt returns a host-verified stream or `null` when inconclusive. The host flags definitive missing-stream errors through `isNoPlayableStream`, and runs URL, expiry, MIME, redirect and transport checks before returning a stream from an attempt.
 
-The first valid stream wins unless the host passes a `StreamQuality`. Then a
-first stream ranked below `sufficientRank` opens a bounded grace window: attempts
-already in flight may replace it only with a strictly higher-ranked stream, and the
-window closes early once a sufficient stream arrives or every attempt settles.
-The grace never dispatches later tiers, and an attempt failure during the window
-keeps the stream already found. Tiers retain their input order and hedge delay;
-losing work is cancelled and joined before returning. A recovery invocation is
-allowed only after every normal attempt conclusively reports no playable stream.
-An ambiguous result, network/HTTP/verification failure, or cancellation suppresses
-that recovery. The result distinguishes `Resolved`, `NoPlayableStream`, and
-`Inconclusive`; its default diagnostic string redacts the stream payload.
+Without a `StreamQuality` policy, the first valid stream wins. When `StreamQuality` is set and the first valid stream scores below `sufficientRank`, the resolver opens a bounded grace window so in-flight attempts can replace it with a strictly higher-ranked stream. The window closes early as soon as a stream meets `sufficientRank` or all in-flight attempts finish. It never starts later tiers, and if another attempt fails during the window, the resolver keeps the stream it already found.
 
-Plans permit at most 32 normal attempts across at most 32 tiers, followed by at
-most one recovery. Oversized plans and negative hedge delays fail before making
-requests. The Android plan currently has at most eight client profiles and keeps
-its existing health ordering, hedge delay, per-client network timeouts, stream
-verification, and atomic recovery permit. Cancellation is checked before a result
-is published, including when a client returns without suspending.
+Tiers run in input order with their configured hedge delay, and the resolver cancels and joins losing attempts before returning. It runs the optional recovery step only when every normal attempt reports `isNoPlayableStream`. Any inconclusive `null`, network, HTTP or verification failure, or coroutine cancellation skips recovery. Outcomes map to `Resolved`, `NoPlayableStream` and `Inconclusive`, and diagnostic formatting redacts stream payloads by default.
 
-Run from the repository root:
+Plans allow up to 32 normal attempts across up to 32 tiers, followed by at most one recovery attempt. Plans above those limits or with negative hedge delays fail up front before running any attempt. Android configures up to eight client profiles with health-based ordering, hedge delays, per-client network timeouts, stream verification and an atomic recovery permit. The resolver checks coroutine cancellation before returning a result, even when a client completes without suspending.
+
+## Testing
+
+Run the module test suite from the repository root:
 
 ```bash
 ./gradlew -p levyra-extraction test
 ```
 
-This uses the repository's wrapper and version catalog without configuring the
-Android application or requiring an Android SDK. The tests replay synthetic
-legacy, renamed, and unsupported player shapes, preserve semantic and factory
-regressions, and exercise client competition, recovery and cancellation without
-live network requests.
+This uses the root Gradle wrapper and version catalog without configuring `:app` or needing an Android SDK. The suite replays synthetic legacy, renamed and unsupported player scripts, guards semantic and URL-factory regressions, and exercises client hedging, recovery and cancellation offline without network calls.
 
-These components provide analysis and resolution orchestration. Host clients
-still implement fetching, decoding and delivery, so this is not yet a standalone
-end-to-end YouTube extractor. Live playback and comparative performance require
-separate validation.
+`levyra-extraction` covers script analysis and client-attempt scheduling, not a full standalone YouTube extractor. HTTP fetching, JavaScript execution, decoding, live playback and performance checks live in the host app.
