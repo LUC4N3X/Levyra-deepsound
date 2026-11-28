@@ -254,9 +254,3 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 **Privacy, license and warranty.** Levyra requires no account and has no ads or telemetry, though online features contact third-party services under their own privacy policies and optional Last.fm or ListenBrainz scrobbling sends listening activity to those services. I release Levyra under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code rather than third-party content, trademarks or services, and these notices don't restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README and doesn't remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone don't make an integration or its use lawful.
 
 **Rights-holder and security contact.** If you hold rights to material distributed in Levyra or this repository and have a concern, contact me through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Don't post credentials or other secrets publicly, and report vulnerabilities through the [private security reporting process](.github/SECURITY.md).
-
----
-
-<div align="center">
-  <sub>© 2026 LUC4N3X &nbsp;·&nbsp; Released under the GNU GPL v3.0</sub>
-</div>
