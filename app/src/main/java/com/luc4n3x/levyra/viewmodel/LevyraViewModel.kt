@@ -8000,7 +8000,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             _state.update { it.copy(isPlaying = true) }
             if (current.source.equals("Offline", ignoreCase = true) &&
                 _state.value.sponsorBlockEnabled &&
-                offlineSponsorPlayback != (playbackGeneration.current() to current.streamUrl)
+                offlineSponsorPlayback != playbackGeneration.current() to current.streamUrl
             ) {
                 fetchSponsorSegments(current)
             }
