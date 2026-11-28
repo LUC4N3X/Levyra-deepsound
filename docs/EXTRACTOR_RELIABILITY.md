@@ -2,121 +2,63 @@
 
 ## Ownership and scope
 
-Android and Windows consume the source-built `third_party/LevyraExtractor`
-composite build. Android additionally owns client policy, health, token handling,
-the WebView cipher runtime and its Media3 SABR data source. Windows resolves
-extractor audio candidates and passes verified direct streams to libVLC. Download
-selection remains separate from Android's playback-only reduced-quality recovery.
-
-This change keeps those owners. It introduces no new extraction dependency,
-additional transport, JavaScript interpreter or account mechanism.
-Java production sources continue to target Java 17.
+Both Android in `:app` and Desktop in `desktop/` build against the local `third_party/LevyraExtractor` composite build, whose Java sources target Java 17. On Android, `:app` owns client selection policy, health tracking, PO Token handling, the WebView cipher runtime and Media3's `SabrDataSource`. On Desktop, `desktop:core` resolves extractor audio candidates and hands verified direct streams to `libVLC`. Offline download selection stays separate from Android's playback-only reduced-quality recovery path.
 
 ## Client recovery contract
 
-Android's normal audio hedge retains the requested quality and health ordering.
-One temporarily cooling client may receive one reduced-quality attempt only after
-every normal attempt conclusively reports no playable audio. The client must
-still be allowed by playback policy and have been suspended for an invalid stream,
-rather than a hard HTTP or access failure. Its recovery permit is consumed
-atomically, including when the recovered stream fails verification.
+Android's normal audio hedge runs at the user's requested quality in client-health order. Only after every normal attempt reports conclusive absence of playable audio can one temporarily cooling-down client run a single reduced-quality retry. To qualify, that client must remain on the active playback policy allowlist and must be in cooldown for an invalid stream URL instead of a hard HTTP or access error. The resolver consumes the recovery permit atomically even if the recovered stream later fails verification.
 
-Network, HTTP, restriction, cipher, parsing and ambiguous verification failures
-suppress this recovery. A null result is inconclusive. Cancellation settles the
-whole hedge and propagates. A successful normal result never runs recovery. Video,
-offline export and Windows candidate selection retain their existing behavior.
-An empty policy allowlist stays empty.
+Network errors, HTTP status failures, content restrictions, cipher errors, parse failures and ambiguous verification results all skip recovery. A `null` attempt result counts as inconclusive, a normal success never triggers recovery, and coroutine cancellation stops the entire hedge and propagates to the caller. Video mode, offline export and Desktop stream selection do not use this reduced-quality retry, and an empty policy allowlist stays empty.
 
-Conclusive format absence does not count as a global client-health failure for
-other videos. Existing success, latency, failure and cooldown metrics retain their
-current owner and persistence. Reduced quality is a request override; it never
-changes the user's audio preference.
+Conclusive absence of a format on one video does not penalize global client health for other videos. Reduced quality applies to that single playback request only and never alters the stored user quality setting.
 
 ## Cipher and player discovery
 
-Shared `n` transformation replaces only the selected query value, preserving
-other query parameters, path and fragment. Local Java cancellation propagates
-without starting remote fallback. Android distinguishes the decoder's own timeout
-from cancellation and thread interruption.
+Shared `n` parameter transformation updates only the target query parameter and leaves all other query parameters, the URL path and any fragment untouched. Local Java cancellation propagates right away without falling back to remote decoding, and Android separates decoder timeouts from coroutine cancellation and thread interrupts.
 
-Batch inputs are deduplicated before decoder work. The Android local decoder is
-still consulted on every batch because it owns epoch-aware caching and caller
-provenance. A shared cache hit must not bypass that contract. Partial successful
-results remain available to the existing remote fallback.
+Batch URL inputs deduplicate before running the decoder. Every batch still goes through the Android local decoder because it owns epoch-aware caching and caller provenance, while partial batch successes remain available when falling back to remote config sources.
 
-The legacy Java player-discovery helper now accepts IAS and ES6 paths, extracts
-the embed-discovered hash and downloads that exact script rather than a fixed old
-hash. Discovered script downloads are constrained to standard YouTube HTTPS player
-paths. This helper currently has no production caller: its tests are maintenance
-coverage, not evidence of new Android or Windows live-player support.
+The legacy Java player-discovery helper accepts IAS and ES6 player paths, parses the hash from the embed page and fetches that exact player script over standard YouTube HTTPS paths instead of a hardcoded hash. No production caller invokes that helper today, so its unit tests are maintenance coverage only and do not establish live player-script support on Android or Desktop.
 
-Android already uses an IAS source and its existing WebView JavaScript engine.
-The instrumented synthetic cipher test exercises ES6 arrow functions and
-`Math.pow` for both signature and `n`, including concurrent requests. It does not
-demonstrate compatibility with every current YouTube script.
+Android runs against an IAS script source inside its WebView JavaScript engine. The instrumented synthetic cipher test covers ES6 arrow functions and `Math.pow` across concurrent signature and `n` requests, and does not claim compatibility with every live YouTube player script.
 
-## SABR and UMP
+## SABR and UMP framing
 
-The shared incremental reader reuses one lazily allocated drain buffer per
-response and allocates none when consumers exhaust each part. Zero-progress bulk
-reads fall back to one-byte reads; truncation and interruption remain errors.
-Payload streams respect zero-length reads at their boundary.
+The shared incremental UMP reader reuses one lazily allocated drain buffer per response and allocates zero drain bytes when callers consume each part in full. Zero-progress bulk reads fall back to single-byte reads, truncation and thread interruption surface as errors, and part payload streams honor zero-length reads at part boundaries.
 
-Android retains its small reusable UMP buffer and part-size cap. Its reader now
-handles zero-progress bulk reads and interruption. Its existing segment assembler
-evicts one oldest header instead of clearing all active headers at capacity;
-replacing an existing header preserves other segments. Media-range overflow is
-rejected before state advances. Existing seek, continuation, redirect and endpoint
-failover ownership remains in `SabrDataSource`.
+On Android, `SabrDataSource` keeps a bounded reusable UMP buffer, enforces part-size caps, handles zero-progress bulk reads and interrupts, and rejects media-range overflows before advancing reader state. When the segment assembler hits header capacity, it evicts only the oldest header instead of wiping all active headers, and replacing one header leaves unrelated segments intact. Seek, continuation, redirect and endpoint failover stay in `SabrDataSource`.
 
-## Reproducing the allocation measurement
+## Reproducing the UMP allocation benchmark
 
-From the repository root on Windows, with Java 17:
+Run from the repository root on Windows with Java 17:
 
 ```powershell
 .\gradlew.bat -p third_party/LevyraExtractor :extractor:testClasses
 java -cp 'third_party/LevyraExtractor/extractor/build/classes/java/main;third_party/LevyraExtractor/extractor/build/classes/java/test' org.schabi.newpipe.extractor.services.youtube.sabr.UmpReaderBenchmark
 ```
 
-The standalone test-source benchmark feeds 10,000 64-byte payloads through the
-production reader. Each mode warms up five times, then reports the median of seven
-samples. `ThreadMXBean` measures allocated bytes on the current thread. The
-consumer checksum prevents elimination of observable work. No network is used.
+`UmpReaderBenchmark` streams 10,000 synthetic 64-byte payloads through the production reader offline, runs five warm-up passes per mode and reports the median across seven measured runs. `ThreadMXBean` records current-thread byte allocations, and a consumer checksum keeps the JIT from dead-code eliminating reads.
 
-Recorded on Windows, Temurin 17.0.20, comparing the same fixture before and after
-the UMP reader change:
+Results recorded on Windows with Temurin 17.0.20 on the same fixture before and after buffer reuse:
 
 | Mode | Before allocated bytes | After allocated bytes | Before median ns | After median ns |
-|---|---:|---:|---:|---:|
+|:---|---:|---:|---:|---:|
 | Consume every payload | 83,120,048 | 1,040,048 | 5,472,900 | 685,400 |
 | Discard payloads | 82,080,048 | 248,256 | 11,919,900 | 503,700 |
 
-Allocation reduction is reproducible for this fixture; elapsed time is sensitive
-to JIT, GC and host load. These are reader microbenchmark results, not startup,
-network, device-memory, audio-quality or end-to-end playback measurements.
+Byte-allocation drops are deterministic on this fixture, whereas wall-clock nanoseconds vary with JIT state, GC activity and machine load. These figures measure the standalone UMP reader loop only, not app startup, network throughput, device RAM, audio quality or end-to-end playback.
 
-## Optional Windows native check
+## Optional Windows libVLC smoke test
 
-`VlcAudioPlayerNativeSmokeTest` exercises Levyra's real Windows player with a
-generated silent PCM WAV: playback, forward seek, intentional pause, resume, stop
-and repeated close. It runs only when explicitly enabled and expects 64-bit VLC
-under `C:/Program Files/VideoLAN/VLC`. Without that opt-in it is skipped.
+`VlcAudioPlayerNativeSmokeTest` drives the Desktop `libVLC` player against a generated silent PCM WAV file across play, forward seek, pause, resume, stop and repeated close calls. The test is opt-in and expects 64-bit VLC installed at `C:/Program Files/VideoLAN/VLC`:
 
 ```powershell
 $env:LEVYRA_NATIVE_SMOKE = '1'
 .\desktop\gradlew.bat -p desktop :player:test --tests '*VlcAudioPlayerNativeSmokeTest' --rerun-tasks
 ```
 
-This local-file check does not establish online YouTube stream availability.
+Without `LEVYRA_NATIVE_SMOKE=1` Gradle skips the test. Passing this local WAV check does not verify online YouTube stream resolution.
 
-## Remaining verification limits
+## Verification boundaries
 
-The changes target defects demonstrated by Levyra's local regression tests and
-benchmarks. They do not establish general improvements in live playback reliability,
-latency or audio quality. Cross-request decoder single-flight, Windows-specific
-adaptive client recovery, compatibility across changing player script versions,
-live streaming and download reliability, sustained physical-device memory and
-online Windows playback require separate direct evidence. Synthetic byte integrity
-and format-order tests do not prove perceived audio quality or live download
-availability. Validation results for this patch belong to its pull request and
-the generated test reports.
+These regression tests and microbenchmarks cover local parser, reader and hedge invariants only. Live playback reliability, startup latency, cross-request decoder single-flight, Desktop adaptive client recovery, future YouTube player-script revisions, online download stability and sustained physical-device memory use require separate runtime measurements.
