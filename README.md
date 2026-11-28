@@ -170,7 +170,7 @@ Volunteers have translated Levyra into 47 languages. If a string reads wrong or 
 
 ## Contributing
 
-I welcome bug reports, translations and focused pull requests. Read the [contributing guide](.github/CONTRIBUTING.md) before submitting code, and open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first if you plan a larger feature or architectural change so we can agree on the direction. Use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions) for questions or ideas, and report security issues privately through the [security policy](.github/SECURITY.md).
+Contributions are always welcome, whether you want to report a bug, translate the app, fix something small or work on a feature. Check the [contributing guide](.github/CONTRIBUTING.md) before sending a pull request, and if you're planning a larger or architectural change, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first so we can talk it through together. For ideas and questions, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions), and report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
 The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for desktop setup and packaging, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
