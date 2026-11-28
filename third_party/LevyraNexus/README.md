@@ -1,14 +1,17 @@
 # Levyra Nexus
 
-Levyra Nexus is the dependency-light shared core for Levyra Android and Levyra Desktop.
+Shared Kotlin/JVM logic used by Levyra on Android and Desktop, with no platform SDK or heavy external dependencies.
 
-It contains:
+## What lives here
 
-- typed results and platform-neutral gateway contracts;
-- adaptive route health, address-family ordering and circuit breaking;
-- playback transition classification that separates natural completion, manual skips, replay and error recovery;
-- update artifact selection, staged rollout, SHA-256 validation and optional public-key signature verification.
+- Typed `LevyraResult` outcomes and platform-neutral gateway contracts
+- Route health tracking, IPv4 and IPv6 address-family ordering and circuit breaking in `LevyraRouteEngine`
+- Playback transition rules in `LevyraPlaybackCoordinator` that separate natural track completion, manual skips, replay and error recovery
+- Track and artist text normalization, script transliteration, bounded JSON and text playlist parsers, track matching and import review
+- Release asset selection, staged rollout checks, SHA-256 validation and optional public-key signature verification in `LevyraUpdateCore`
 
-The module never disables TLS verification, never installs a permissive trust manager, never forces HTTP/1.1 globally and does not collect telemetry. Platform-specific networking, package inspection and playback adapters remain in the host applications.
+## Boundaries
 
-Levyra Nexus is distributed under the repository's GPL-3.0 license.
+Levyra Nexus keeps standard TLS verification intact, installs no permissive trust managers, does not force HTTP/1.1 globally and collects no telemetry. HTTP clients, OS package inspection and media engines stay in the Android and Desktop apps.
+
+Levyra Nexus uses the repository's [GNU GPL v3.0](../../LICENSE). See [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
