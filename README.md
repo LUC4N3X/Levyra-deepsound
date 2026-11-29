@@ -18,18 +18,14 @@ Play streamed tracks and local files from one library, with offline downloads an
   <a href="https://levyra.dpdns.org/docs/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-wiki-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-wiki.svg?v=m3-expressive-4" width="92" height="36" alt="Levyra Documentation"></picture></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X/Levyra-deepsound | Trendshift" width="225" height="50"></a>
+</p>
+
 <p align="center"><b>Get Levyra</b></p>
 
 <p align="center">
   <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-github-download.svg?v=m3-expressive-5" width="122" height="48" alt="Download Levyra from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-fdroid.svg?v=m3-expressive-5" width="126" height="48" alt="Get Levyra on F-Droid"></picture></a><a href="https://www.openapk.net/levyra/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-openapk.svg?v=m3-expressive-5" width="140" height="48" alt="Get Levyra on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/LUC4N3X/Levyra-deepsound"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-obtainium-download.svg?v=m3-expressive-5" width="146" height="48" alt="Install Levyra with Obtainium"></picture></a>
-</p>
-
-<p align="center"><sub>Available in 47 languages &nbsp;·&nbsp; Free and open source</sub></p>
-
-<p align="center">
-  <picture>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X%2FLevyra-deepsound | Trendshift" width="250" height="55"/>
-  </picture>
 </p>
 
 </div>
