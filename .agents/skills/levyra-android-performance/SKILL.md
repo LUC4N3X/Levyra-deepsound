@@ -285,3 +285,7 @@ This workflow is informed by Google's `android/skills`
 reference guidance. Levyra keeps a compact, repository-native adaptation;
 current Perfetto documentation, the installed trace schema, and direct evidence
 always take precedence over copied query recipes.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for measurement protocol, emulator caveats and measured regression causes verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

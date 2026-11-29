@@ -76,3 +76,7 @@ Record the before/after command, environment-relevant differences, and timing or
 ## Validation
 
 Validate YAML structure, expressions, event filters, permissions, matrix behavior, shell quoting, paths, conditions, output propagation, artifact retention, and secret availability. Compare the workflow with the corresponding local Gradle command. For build-tooling changes, also verify the affected plugin graph, wrapper/version compatibility, and the narrowest relevant Android or Desktop build task. For performance changes, rerun the same representative build used for the baseline and report measured evidence rather than an assumed speedup. Report job-log evidence, checks not reproducible locally, and any manual release verification still required.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for Gradle daemon, quality gate, review-bot and git hygiene lessons verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

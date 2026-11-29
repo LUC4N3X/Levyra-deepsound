@@ -128,3 +128,7 @@ For affected UI, inspect compact-width renderings in English and Russian at larg
 Test recomposition-sensitive paths, state restoration, rapid navigation, background/foreground transitions, long translations, RTL, large font scale, empty/error states, edge-to-edge/IME ownership, relevant larger widths, and accessibility semantics when applicable. Run focused UI or ViewModel tests before broader Android checks.
 
 For performance work, include direct profiling/benchmark evidence when available and state clearly when performance remains code-review-only. For accessibility-sensitive changes, distinguish static semantics review from an actual TalkBack/device check. For visual-regression work, distinguish reviewed screenshot diffs from merely regenerated baselines.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for JVM/ART limits, saved-state traps, platform compatibility and localization rules verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

@@ -1,0 +1,56 @@
+# Levyra extractor field notes
+
+Verified lessons from resolver, catalog and provider work.
+
+## Local builds
+- Debug builds have no CI secrets: build with `-PlevyraFdroidBuild=true` so the
+  public InnerTube key loads moods, categories, album and playlist tracks.
+  Otherwise those screens are empty and look like regressions.
+
+## Matching and resolution
+- Catalog tracks without a videoId (Apple charts, editorial lists) go through
+  `PlaybackResolver.resolveCatalogTrackIfUnmatched`. Composer prefixes, catalog
+  numbers ("H. 8" vs "H8") and non-Latin artist names need normalization and
+  romanized comparison; only strict matches are cached.
+- Album pages that omit per-track artist or artwork must inherit the album
+  header before matching, or the artist becomes "Various Artists" and matching
+  fails.
+- Exact-artist results use browseId-verified discography only; never pad them
+  with name-based text matches.
+- With a non-English `hl`, YouTube Music may name the official artist in another
+  script. Accept a localized header when credited names linked to the same
+  browseId match the request.
+- Never put raw user text in HTTP headers: OkHttp throws on non-ASCII (a Referer
+  with a Cyrillic artist name broke every pinned-artist lookup).
+- YouTube Music explicit marks arrive as `MUSIC_EXPLICIT_BADGE`; use the shared
+  `hasExplicitBadge()` helper in every parser.
+- Monthly listeners only. Subscriber counts must never be shown as listeners
+  (`audienceIsSubscribers` renders blank).
+
+## High-quality lanes
+- JioSaavn lead-artist relaxation is deliberately narrow (creator-role lead,
+  album evidence, duration within 2 s, all expected artists credited). Do not
+  loosen it without owner input. Outside India responses can carry
+  `rights.code=1`; diagnose with `HQ_PROVIDER_*` logcat lines.
+- Lossless prefetch: a foreground request tightens the running prefetch
+  deadline instead of cancelling and restarting it.
+- Before adding a community or third-party lossless lane, run a bounded live
+  preflight (search, track, manifest) and implement only if a real stream comes
+  back. Shared-account services need explicit owner approval.
+- Live lossless tests run with `am instrument` on the device, never
+  `connectedAndroidTest`, which uninstalls the app.
+
+## Regional catalogs
+- YouTube Music mood/genre `params` are identical in every language; titles are
+  localized. Apple core genre curators exist only in the `us` storefront.
+- Apple has no `ru` new-release album shelves or city pages; storefronts with
+  fewer than three city charts fall back to `us`.
+- Russian chart titles use "Топ-25:", so chart-title parsing must not assume
+  "Top N:".
+- `mixed_for_you` needs sign-in; anonymous Home uses the moods-and-genres shelf.
+  Featured content follows the network country, not the app language.
+
+## Benchmarks
+- Do not run long live import benchmarks: YouTube Music search returns 403
+  "unusual traffic". Record traces with `PlaylistTraceRecorder` and compare with
+  `PlaylistImportTraceReplayTest`; live runs stay small (about 50 tracks).

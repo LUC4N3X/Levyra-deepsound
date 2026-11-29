@@ -37,3 +37,7 @@ Before editing, define:
 ## Validation
 
 Add migration and DAO tests covering upgrade, reads, writes, uniqueness, pruning, failure recovery, and backward compatibility as applicable. Verify that existing user data survives the migration and that unaffected personal-library features keep their current behavior.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for migration, preference-key and data-pull lessons verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

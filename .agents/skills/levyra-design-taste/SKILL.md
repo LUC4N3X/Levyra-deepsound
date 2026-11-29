@@ -221,3 +221,7 @@ Report the design rationale in terms of user hierarchy, consistency, behavior pr
 ## Provenance
 
 This Levyra-native skill was informed by the anti-template and audit-first ideas in `Leonxlnx/taste-skill` (MIT, 2026), but it is intentionally rewritten for native Compose product UI. Web-specific React, Tailwind, landing-page, SEO and marketing-page rules are not vendored into Levyra.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for owner design rulings for the Default skin, other skins and Home verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

@@ -99,3 +99,7 @@ When an Android change needs runtime verification, prefer semantic, reproducible
 ## Reporting
 
 List every command/check with its result. A blocked or skipped check is not a pass. Report manual playback, Android Auto, notification, PiP, Windows installer, update, protocol, media-key, and native VLC checks as unverified unless actually performed.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for wireless adb, DHU, emulator and release-notes procedures verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

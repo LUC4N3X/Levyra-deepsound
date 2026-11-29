@@ -34,3 +34,7 @@ description: Implement, debug, or review Levyra Desktop for Windows, including K
 ## Validation
 
 Run focused JVM tests first, then from `desktop/` run applicable tasks such as `./gradlew check` or `./gradlew assemble check`. Treat Windows installer, EXE/MSI packaging, protocol registration, tray, media keys, auto-update, single-instance behavior, and real libvlc playback as manual/native checks unless directly verified.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for desktop parity rules and platform limits verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

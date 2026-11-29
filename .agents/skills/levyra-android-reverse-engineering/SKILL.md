@@ -80,3 +80,35 @@ Apply `docs/ai/ALWAYS_ON_AGENT_GUARDS.md` and
 `docs/ai/EVIDENCE_GATED_COMPLETION.md` throughout. Keep the production-file diff
 at zero unless the active task explicitly requires a Levyra implementation
 change based on the analysis.
+
+## Owner toolchain
+
+When the runtime has the owner-installed `universal-web-api-engineer` skill,
+start there for any website, API, provider or APK question. It routes REA (MCP
+`rea`: Ghidra, jadx bridge, apktool), agent-browser, reverse-api-engineer
+(`rae` captures), jadx/apktool, frida and mitmproxy, and its CLI keeps
+evidence workspaces:
+
+1. `uwae ws find <term>` and `uwae ws init <target>` first; evidence lives in
+   `~/.re-workspace/<target>/` and is reused, never redone blindly.
+2. Tag every claim VERIFIED, OBSERVED or HYPOTHESIS; never invent endpoints.
+3. "Take X from <site>" means a stable Levyra-owned client verified live, with
+   health or drift checks, not a one-off scrape.
+
+In Levyra it counts toward the two-skill cap; pair it with this skill or
+`levyra-extractor`. Without it, use the workflow above with REA or jadx.
+
+## Clean-room rules
+
+- Extract behavior, measurements and parameters; reimplement them with public
+  APIs. Never copy decompiled code, assets, fonts or literal copy.
+- Never name a studied app or its repository in code, docs, commits, PRs or
+  review replies, and never claim that no reverse engineering happened.
+- Keep APKs, extracted trees, frames and notes outside the repository. Record
+  artifact hashes and evidence ids in the session notes.
+- Do not bypass paywalls, logins or anti-automation; stop and report instead.
+- Compose apps keep composable names in R8 `traceEventStart` strings; layouts
+  come from apktool resources; measure dp and colors at runtime on the emulator
+  when static values are ambiguous.
+- Before building on a third-party endpoint, run a bounded live preflight and
+  implement only when it returns real data.

@@ -1,0 +1,52 @@
+# Levyra device and emulator field notes
+
+Procedures that worked, and traps that cost time.
+
+## Physical phone (wireless adb)
+- Always wireless: find the phone with `adb mdns services`; IP and port change.
+  If mDNS is empty but wireless debugging is on, scan ports 30000-49999 and keep
+  the one that accepts `adb connect`.
+- Install with `--user 0`: the test phone has a Secure Folder user.
+- Git Bash: set `MSYS_NO_PATHCONV=1` for device paths; pull binaries with
+  `adb exec-out`; pull `.db-wal` with `.db`.
+- Before tapping, confirm `mCurrentFocus` is the Levyra package.
+- Never use `input keycombination` (it typed stray characters). Clear fields with
+  MOVE_END plus repeated DEL. Close the IME and confirm `mInputShown=false`
+  before any swipe, or glide typing corrupts the query.
+- Editing app SharedPreferences through `run-as`: force-stop the app first, or
+  the running process keeps its in-memory copy and overwrites the file.
+- Cleanup: restore `stay_on_while_plugged_in` 0 and `screen_off_timeout` 30000,
+  remove port forwards and temp files.
+- The `prdiagnostics` build is CI-signed and not debuggable; never install a
+  locally signed one over it. Use the debug build for logs.
+
+## Android Auto (DHU)
+- Enable Android Auto developer mode and "Start head unit server" on the
+  phone, `adb forward tcp:5277 tcp:5277`, then run `desktop-head-unit.exe` with
+  stdin fed from a file so commands (`tap x y`, `keycode back`,
+  `screenshot <path>`) can be scripted.
+- The DHU has no swipe command and the rotary does not scroll the touch grid;
+  drag with real mouse input on the DHU window.
+- First connection shows the Android Auto consent screen; only the owner
+  accepts it.
+- Debug builds appear only with "Unknown sources" enabled in Android Auto
+  developer settings.
+
+## Emulator
+- Default AVD `Levyra_Pixel8_API37`, visible window (never headless), one
+  emulator at a time, kill it when done. Drive the `.debug` package.
+- AVDs below API 31 need `-wipe-data` or stay black.
+- Landscape: `wm user-rotation lock 1`. Tablet: `wm size 1600x2560` and
+  `wm density 320`. Reset everything afterwards. Large-font checks: font scale
+  1.3 with density 480-560.
+- `uiautomator dump` can return stale XML: delete the dump first, fall back to
+  coordinates.
+- Instrumented tests that need the installed app: `am instrument` with a class
+  filter; `connectedAndroidTest` uninstalls the app.
+
+## Release notes and updates
+- `docs/RELEASE_NOTES.md` lists only what changed and was fixed; no untested
+  caveats, no emoji. The `levyra-highlights` JSON block must include every
+  language (`UpdateReleaseLocalizationTest`).
+- Local release-like builds need the public InnerTube key, a placeholder canvas
+  URL and a throwaway keystore.
