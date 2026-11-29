@@ -21,7 +21,11 @@ class LibrarySavedStateContractTest {
     fun `skin dispatcher keeps a fixed saved state layout before its early returns`() {
         val dispatcher = functionBody("internal fun LevyraLibraryScreen(")
 
-        assertEquals(3, Regex("""\brememberSaveable\b""").findAll(dispatcher).count())
+        val saveables = Regex("""\brememberSaveable\b""").findAll(dispatcher).map { it.range.first }.toList()
+        val firstSkinBranch = dispatcher.indexOf("if (com.luc4n3x.levyra.ui.theme.LevyraIsAtelier")
+        assertEquals(3, saveables.size)
+        assertTrue(firstSkinBranch > 0)
+        assertTrue(saveables.all { it < firstSkinBranch })
         assertFalse(dispatcher.contains("rememberLauncherForActivityResult"))
         assertFalse(dispatcher.contains("rememberOfflineDeleteHandler"))
         assertTrue(dispatcher.trimEnd().removeSuffix("}").trimEnd().endsWith(")"))
