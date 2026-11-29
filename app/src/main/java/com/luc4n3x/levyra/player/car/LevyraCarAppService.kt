@@ -270,7 +270,10 @@ private class LevyraLibraryCarScreen(
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraLibraryCarScreen)
+            }
         })
         load(activeTab)
     }
@@ -327,7 +330,7 @@ private class LevyraLibraryCarScreen(
                 if (parentId == activeTab) invalidate()
             }
             if (next is CarBrowseState.Loaded) {
-                CarArtwork.preload(carContext, next.items) { if (parentId == activeTab) invalidate() }
+                CarArtwork.preload(this@LevyraLibraryCarScreen, carContext, next.items) { if (parentId == activeTab) invalidate() }
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId } + CAR_TABS.map(CarTab::id))
             }
         }
@@ -401,7 +404,10 @@ private class LevyraBrowseCarScreen(
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraBrowseCarScreen)
+            }
         })
         scope.launch {
             val next = when (val result = loadChildren(browserProvider, parentId)) {
@@ -413,7 +419,7 @@ private class LevyraBrowseCarScreen(
                 invalidate()
             }
             if (next is CarBrowseState.Loaded) {
-                CarArtwork.preload(carContext, next.items) { invalidate() }
+                CarArtwork.preload(this@LevyraBrowseCarScreen, carContext, next.items) { invalidate() }
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId })
             }
         }
@@ -479,7 +485,10 @@ private class LevyraSearchCarScreen(
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraSearchCarScreen)
+            }
         })
     }
 
@@ -559,7 +568,7 @@ private class LevyraSearchCarScreen(
                 results = found
                 searching = false
                 invalidate()
-                CarArtwork.preload(carContext, found) { if (requestGeneration == generation) invalidate() }
+                CarArtwork.preload(this@LevyraSearchCarScreen, carContext, found) { if (requestGeneration == generation) invalidate() }
             }
         }
     }
@@ -608,8 +617,8 @@ private class LevyraNowPlayingCarScreen(
 private object CarArtwork {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val bitmaps = LruCache<String, Bitmap>(CAR_ARTWORK_CACHE_ENTRIES)
-    private val waiters = mutableMapOf<String, MutableSet<() -> Unit>>()
-    private val pendingRefresh = linkedSetOf<() -> Unit>()
+    private val waiters = mutableMapOf<String, MutableMap<Screen, () -> Unit>>()
+    private val pendingRefresh = linkedMapOf<Screen, () -> Unit>()
     private var refreshScheduled = false
 
     fun icon(item: MediaItem, index: Int): CarIcon? {
@@ -618,7 +627,7 @@ private object CarArtwork {
         return CarIcon.Builder(IconCompat.createWithBitmap(bitmap)).build()
     }
 
-    fun preload(context: Context, items: List<MediaItem>, onLoaded: () -> Unit) {
+    fun preload(owner: Screen, context: Context, items: List<MediaItem>, onLoaded: () -> Unit) {
         val appContext = context.applicationContext
         items.take(CAR_ARTWORK_ROWS)
             .mapNotNull { it.mediaMetadata.artworkUri?.toString() }
@@ -627,10 +636,10 @@ private object CarArtwork {
             .forEach { key ->
                 val pending = waiters[key]
                 if (pending != null) {
-                    pending += onLoaded
+                    pending[owner] = onLoaded
                     return@forEach
                 }
-                waiters[key] = linkedSetOf(onLoaded)
+                waiters[key] = linkedMapOf(owner to onLoaded)
                 scope.launch {
                     val bitmap = loadCarBitmap(SingletonImageLoader.get(appContext), appContext, key)
                     bitmap?.let { bitmaps.put(key, it) }
@@ -640,14 +649,19 @@ private object CarArtwork {
             }
     }
 
-    private fun refreshLater(callbacks: Collection<() -> Unit>) {
-        pendingRefresh += callbacks
+    fun release(owner: Screen) {
+        waiters.values.forEach { it.remove(owner) }
+        pendingRefresh.remove(owner)
+    }
+
+    private fun refreshLater(callbacks: Map<Screen, () -> Unit>) {
+        pendingRefresh.putAll(callbacks)
         if (refreshScheduled) return
         refreshScheduled = true
         scope.launch {
             delay(CAR_ARTWORK_REFRESH_MS)
             refreshScheduled = false
-            val refresh = pendingRefresh.toList()
+            val refresh = pendingRefresh.values.toList()
             pendingRefresh.clear()
             refresh.forEach { it() }
         }
