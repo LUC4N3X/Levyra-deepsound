@@ -155,6 +155,28 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun transientPreservedSnapshotKeepsTheDurableQueueOnlyWhileTransient() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("a1"), track("a2")), currentIndex = 1, positionMs = 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        val preserved = engine.restore(emptyList(), -1, 0L)
+        assertNull(engine.transientPreservedSnapshot)
+
+        engine.beginTransientPlayback(preserved, listOf(track("live")), 0)
+        engine.replaceTransient(listOf(track("live2")), 0)
+        assertEquals(listOf("a1", "a2"), engine.transientPreservedSnapshot?.tracks?.map { it.id })
+
+        engine.endTransientPlayback(engine.transientPreservedSnapshot!!)
+        assertNull(engine.transientPreservedSnapshot)
+        assertEquals(listOf("a1", "a2"), engine.state.value.tracks.map { it.id })
+
+        engine.beginTransientPlayback(engine.state.value, listOf(track("live")), 0)
+        engine.restore(emptyList(), -1, 0L)
+        assertNull(engine.transientPreservedSnapshot)
+    }
+
+    @Test
     fun mutationsDuringASwitchAreSavedToTheOutgoingSpace() = runBlocking {
         val gate = CompletableDeferred<Unit>()
         val storage = FakeQueueSpaceStorage(loadGate = gate)

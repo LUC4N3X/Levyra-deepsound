@@ -97,6 +97,120 @@ class AndroidAutoBrowserTest {
     }
 
     @Test
+    fun radioFavoritesAndOnDeviceBrowseOrExplainMissingPermission() {
+        val browser = connect()
+        try {
+            val roots = main { browser.getChildren(AndroidAutoLibrary.ID_ROOT, 0, 80, null) }.get(5, TimeUnit.SECONDS)
+            assertTrue(roots.value!!.map { it.mediaId }.containsAll(listOf(AndroidAutoLibrary.ID_RADIO_FAVORITES, AndroidAutoLibrary.ID_LOCAL)))
+            val home = main { browser.getChildren(AndroidAutoLibrary.ID_HOME, 0, 20, null) }.get(5, TimeUnit.SECONDS)
+            assertTrue(home.value!!.map { it.mediaId }.containsAll(listOf(AndroidAutoLibrary.ID_RADIO_FAVORITES, AndroidAutoLibrary.ID_LOCAL)))
+            val stations = main { browser.getChildren(AndroidAutoLibrary.ID_RADIO_FAVORITES, 0, 50, null) }.get(10, TimeUnit.SECONDS)
+            assertEquals(LibraryResult.RESULT_SUCCESS, stations.resultCode)
+            assertTrue(stations.value!!.all {
+                it.mediaMetadata.isPlayable == true && it.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION
+            })
+            val local = main { browser.getChildren(AndroidAutoLibrary.ID_LOCAL, 0, 10, null) }.get(5, TimeUnit.SECONDS)
+            val sections = listOf(AndroidAutoLibrary.ID_LOCAL_SONGS, AndroidAutoLibrary.ID_LOCAL_ALBUMS, AndroidAutoLibrary.ID_LOCAL_ARTISTS)
+            assertEquals(sections, local.value!!.map { it.mediaId })
+            sections.forEach { id ->
+                val children = main { browser.getChildren(id, 0, 20, null) }.get(18, TimeUnit.SECONDS)
+                assertTrue(
+                    "On Device must load or report the missing permission",
+                    children.resultCode == LibraryResult.RESULT_SUCCESS ||
+                        children.resultCode == androidx.media3.session.SessionError.ERROR_PERMISSION_DENIED
+                )
+            }
+        } finally { main { browser.release() } }
+    }
+
+    @Test
+    fun favoriteRadioFromAutoKeepsTheQueueAndSwitchingBackRestoresIt() {
+        val radioStore = com.luc4n3x.levyra.feature.radio.RadioStore(context)
+        val station = runBlocking {
+            val candidate = com.luc4n3x.levyra.feature.radio.customRadioStation("Auto test station", "https://radio.example.com/live.mp3", "")
+            radioStore.saveCustom(candidate)
+            radioStore.setFavorite(candidate, favorite = true, addedAt = System.currentTimeMillis())
+            candidate
+        }
+        val queue = PersistentQueueEngine.get(context)
+        val previous = queue.state.value
+        val tracks = (0..1).map { index -> Track(
+            id = "auto-radio-switch-$index", title = "Auto switch $index", artist = "Protocol test", album = "Test",
+            durationMs = 30_000, streamUrl = Uri.fromFile(File(context.cacheDir, "auto-switch-$index.m4a")).toString(), videoUrl = "",
+            thumbnailUrl = "", largeThumbnailUrl = "", source = "Download", moodTags = emptySet(),
+            energy = 50, vocal = 50, replayScore = 0, cacheScore = 100, accentStart = 0, accentEnd = 0
+        ) }
+        val browser = connect()
+        try {
+            queue.replace(tracks, 0)
+            val queueItems = main { browser.getChildren(AndroidAutoLibrary.ID_QUEUE, 0, 20, null) }.get(10, TimeUnit.SECONDS)
+            val trackItem = queueItems.value!!.first { it.mediaMetadata.title == tracks[1].title }
+            val stations = main { browser.getChildren(AndroidAutoLibrary.ID_RADIO_FAVORITES, 0, 50, null) }.get(10, TimeUnit.SECONDS)
+            val stationItem = stations.value!!.first { it.mediaMetadata.title == station.name }
+            assertEquals(MediaMetadata.MEDIA_TYPE_RADIO_STATION, stationItem.mediaMetadata.mediaType)
+
+            main { browser.setMediaItem(stationItem); browser.prepare() }
+            runBlocking { withTimeout(8_000) { queue.state.first { it.currentTrack?.id == "live-radio:${station.uuid}" } } }
+            assertTrue(queue.isTransientPlaybackActive)
+            assertEquals(tracks.map { it.id }, queue.transientPreservedSnapshot?.tracks?.map { it.id })
+            runBlocking { withTimeout(5_000) { while (radioStore.playbackStation()?.uuid != station.uuid) kotlinx.coroutines.delay(50) } }
+
+            assertEquals("live-radio:${station.uuid}", queue.state.value.currentTrack?.id)
+            assertTrue(queue.isTransientPlaybackActive)
+            main { browser.setMediaItem(trackItem); browser.prepare() }
+            runBlocking { withTimeout(8_000) { queue.state.first { it.currentTrack?.id == tracks[1].id } } }
+            assertFalse(queue.isTransientPlaybackActive)
+            assertEquals(tracks.map { it.id }, queue.state.value.tracks.map { it.id })
+            assertNull(runBlocking { radioStore.playbackStation() })
+        } finally {
+            main { browser.stop(); browser.release() }
+            runBlocking { radioStore.deleteCustom(station) }
+            queue.restoreSnapshot(previous)
+        }
+    }
+
+    @Test
+    fun onDeviceAlbumTrackPlaysWithTheWholeAlbumAsQueue() {
+        val permission = if (android.os.Build.VERSION.SDK_INT >= 33) {
+            android.Manifest.permission.READ_MEDIA_AUDIO
+        } else {
+            android.Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        instrumentation.uiAutomation.grantRuntimePermission(context.packageName, permission)
+        val library = com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository.get(context)
+        library.refreshPermission()
+        runBlocking { library.requestScan(com.luc4n3x.levyra.data.locallibrary.LocalScanMode.Full, force = true).join() }
+        val queue = PersistentQueueEngine.get(context)
+        val previous = queue.state.value
+        val browser = connect()
+        val playing = LinkedBlockingQueue<Boolean>()
+        try {
+            val albums = main { browser.getChildren(AndroidAutoLibrary.ID_LOCAL_ALBUMS, 0, 100, null) }.get(18, TimeUnit.SECONDS)
+            assertEquals(LibraryResult.RESULT_SUCCESS, albums.resultCode)
+            val album = albums.value!!.firstOrNull { it.mediaMetadata.title == "Auto Test Album" }
+            assumeTrue("Push the Auto Test Album fixture to enable this check", album != null)
+            val tracks = main { browser.getChildren(album!!.mediaId, 0, 20, null) }.get(18, TimeUnit.SECONDS).value!!
+            assertEquals(listOf("Auto Local 1", "Auto Local 2", "Auto Local 3"), tracks.map { it.mediaMetadata.title.toString() })
+            main {
+                browser.addListener(object : Player.Listener {
+                    override fun onIsPlayingChanged(isPlaying: Boolean) { if (isPlaying) playing.offer(true) }
+                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) { playing.offer(false) }
+                })
+                browser.setMediaItem(tracks[1]); browser.prepare(); browser.play()
+            }
+            assertEquals(true, playing.poll(15, TimeUnit.SECONDS))
+            assertEquals(listOf("Auto Local 1", "Auto Local 2", "Auto Local 3"), queue.state.value.tracks.map { it.title })
+            assertEquals(1, queue.state.value.currentIndex)
+            assertEquals("Auto Local 2", main { browser.mediaMetadata.title.toString() })
+            main { browser.seekToNextMediaItem() }
+            runBlocking { withTimeout(8_000) { queue.state.first { it.currentIndex == 2 } } }
+        } finally {
+            main { browser.stop(); browser.release() }
+            queue.restoreSnapshot(previous)
+        }
+    }
+
+    @Test
     fun reconnectAndRapidSearchesDoNotPublishObsoleteResults() {
         var browser = connect()
         main { browser.release() }
