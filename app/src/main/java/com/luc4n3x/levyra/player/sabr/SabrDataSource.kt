@@ -18,13 +18,21 @@ import java.io.InputStream
 internal class SabrDataSource(
     private val httpDataSourceFactory: HttpDataSource.Factory,
     private val maxRedirects: Int = MAX_REDIRECTS,
-    private val maxAlternateEndpoints: Int = GooglevideoMediaNetwork.MAX_ALTERNATE_CANDIDATES
+    private val maxAlternateEndpoints: Int = GooglevideoMediaNetwork.MAX_ALTERNATE_CANDIDATES,
+    private val audioBufferByteBudget: Long = 0L,
+    private val videoBufferByteBudget: Long = 0L
 ) : BaseDataSource(true) {
 
     class Factory(
-        private val httpDataSourceFactory: HttpDataSource.Factory
+        private val httpDataSourceFactory: HttpDataSource.Factory,
+        private val audioBufferByteBudget: Long = 0L,
+        private val videoBufferByteBudget: Long = 0L
     ) : DataSource.Factory {
-        override fun createDataSource(): DataSource = SabrDataSource(httpDataSourceFactory)
+        override fun createDataSource(): DataSource = SabrDataSource(
+            httpDataSourceFactory,
+            audioBufferByteBudget = audioBufferByteBudget,
+            videoBufferByteBudget = videoBufferByteBudget
+        )
     }
 
     private var assembler: SabrSegmentAssembler? = null
@@ -224,7 +232,9 @@ internal class SabrDataSource(
             initializedFormats = initializedFormats(current),
             alreadyBuffered = suppressedCompanionRanges(current),
             clientName = current.clientName,
-            clientVersion = current.clientVersion
+            clientVersion = current.clientVersion,
+            audioBufferByteBudget = if (current.videoTrack) 0L else audioBufferByteBudget,
+            videoBufferByteBudget = if (current.videoTrack) videoBufferByteBudget else 0L
         )
         val request = DataSpec.Builder()
             .setUri(sabrRequestEndpoint(endpoint, requestNumber))

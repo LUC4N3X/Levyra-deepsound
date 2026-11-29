@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.player.sabr
 
 import android.net.Uri
 import androidx.media3.common.C
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.TransferListener
@@ -29,14 +30,17 @@ class SabrDataSourceTest {
     private val stream = initSegment + firstSegment + secondSegment
 
     @Test
-    fun readsTheWholeStreamAcrossSeveralRequests() {
+    fun anAudioBudgetIsSentOnEachRequestAndDoesNotLimitTheResponse() {
         val factory = ScriptedHttpDataSourceFactory(
             listOf(
                 Response.media(listOf(chunk(0, 0L, initSegment), chunk(1, 1_019L, firstSegment))),
                 Response.media(listOf(chunk(0, 5_019L, secondSegment)))
             )
         )
-        val source = SabrDataSource(factory)
+        val budget = 512L
+        val source = SabrDataSource.Factory(
+            factory, audioBufferByteBudget = budget, videoBufferByteBudget = 1024L
+        ).createDataSource()
 
         val length = source.open(DataSpec(Uri.parse(spec().toUri())))
         val read = source.readFully()
@@ -45,6 +49,9 @@ class SabrDataSourceTest {
         assertEquals(stream.size.toLong(), length)
         assertArrayEquals(stream, read)
         assertEquals(2, factory.requests.size)
+        factory.requests.forEach { request ->
+            assertEquals(mapOf(74 to budget), request.bufferBudgets())
+        }
     }
 
     @Test
@@ -56,7 +63,7 @@ class SabrDataSourceTest {
                 Response.media(listOf(chunk(0, 5_019L, secondSegment)))
             )
         )
-        val source = SabrDataSource(factory)
+        val source = SabrDataSource(factory, audioBufferByteBudget = 512L)
 
         val length = source.open(
             DataSpec.Builder().setUri(Uri.parse(spec().toUri())).setPosition(position).build()
@@ -156,7 +163,8 @@ class SabrDataSourceTest {
         source.close()
 
         assertArrayEquals(stream, read)
-        assertEquals(redirect, factory.requests[1])
+        assertEquals("$redirect&rn=1", factory.requests[1].uri.toString())
+        assertTrue(factory.requests.all { it.bufferBudgets().isEmpty() })
     }
 
     @Test
@@ -197,8 +205,8 @@ class SabrDataSourceTest {
         source.close()
 
         assertArrayEquals(stream, read)
-        assertTrue(factory.requests[0].contains("sn-a"))
-        assertTrue(factory.requests[1].contains("sn-b"))
+        assertTrue(factory.requests[0].uri.toString().contains("sn-a"))
+        assertTrue(factory.requests[1].uri.toString().contains("sn-b"))
     }
 
     @Test
@@ -259,7 +267,49 @@ class SabrDataSourceTest {
         assertArrayEquals(stream, read)
     }
 
-    private fun SabrDataSource.readFully(): ByteArray {
+    @Test
+    fun aVideoBudgetDoesNotApplyToTheSuppressedCompanionAudio() {
+        val videoItag = 133
+        val video = spec().copy(
+            format = SabrFormatId(videoItag, lastModified),
+            companionAudioFormat = SabrFormatId(itag, lastModified),
+            contentLength = firstSegment.size.toLong(),
+            videoTrack = true
+        )
+        val factory = ScriptedHttpDataSourceFactory(
+            listOf(Response.media(listOf(chunk(0, 0L, firstSegment, itag = videoItag))))
+        )
+        val budget = 1024L
+        val source = SabrDataSource.Factory(
+            factory, audioBufferByteBudget = 512L, videoBufferByteBudget = budget
+        ).createDataSource()
+
+        source.open(DataSpec(Uri.parse(video.toUri())))
+        val read = source.readFully()
+        source.close()
+
+        assertArrayEquals(firstSegment, read)
+        assertEquals(mapOf(75 to budget), factory.requests.single().bufferBudgets())
+    }
+
+    private fun DataSpec.bufferBudgets(): Map<Int, Long> {
+        val body = checkNotNull(httpBody)
+        val request = ProtoReader(body, 0, body.size)
+        check(request.next() && request.field == 1)
+        val state = request.readBytesValue()
+        val abr = ProtoReader(state, 0, state.size)
+        return buildMap {
+            while (abr.next()) {
+                if (abr.field == 74 || abr.field == 75) {
+                    put(abr.field, abr.readVarintValue())
+                } else {
+                    abr.skipValue()
+                }
+            }
+        }
+    }
+
+    private fun DataSource.readFully(): ByteArray {
         val output = ArrayList<Byte>()
         val buffer = ByteArray(1_024)
         while (true) {
@@ -323,7 +373,7 @@ class SabrDataSourceTest {
     private class ScriptedHttpDataSourceFactory(
         private val responses: List<Response>
     ) : HttpDataSource.Factory {
-        val requests = ArrayList<String>()
+        val requests = ArrayList<DataSpec>()
 
         override fun createDataSource(): HttpDataSource = ScriptedHttpDataSource(this)
 
@@ -331,9 +381,9 @@ class SabrDataSourceTest {
             defaultRequestProperties: MutableMap<String, String>
         ): HttpDataSource.Factory = this
 
-        fun next(url: String): Response {
+        fun next(request: DataSpec): Response {
             val index = requests.size
-            requests += url
+            requests += request
             return responses.getOrElse(index) { Response.media(emptyList()) }
         }
     }
@@ -345,7 +395,7 @@ class SabrDataSourceTest {
         private var position = 0
 
         override fun open(dataSpec: DataSpec): Long {
-            val response = factory.next(dataSpec.uri.toString())
+            val response = factory.next(dataSpec)
             response.openFailure?.let { throw it }
             body = response.body
             position = 0

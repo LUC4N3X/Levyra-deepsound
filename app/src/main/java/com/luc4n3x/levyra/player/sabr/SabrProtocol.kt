@@ -54,6 +54,8 @@ internal object SabrMessages {
 
     private const val ABR_FIELD_PLAYER_TIME_MS = 28
     private const val ABR_FIELD_ENABLED_TRACK_TYPES = 40
+    private const val ABR_FIELD_AUDIO_BUFFER_BYTE_BUDGET = 74
+    private const val ABR_FIELD_VIDEO_BUFFER_BYTE_BUDGET = 75
 
     private const val CONTEXT_FIELD_CLIENT_INFO = 1
     private const val CLIENT_INFO_FIELD_NAME = 16
@@ -79,15 +81,21 @@ internal object SabrMessages {
         initializedFormats: List<SabrFormatId>,
         alreadyBuffered: List<SabrBufferedRange>,
         clientName: Int,
-        clientVersion: String
+        clientVersion: String,
+        audioBufferByteBudget: Long = 0L,
+        videoBufferByteBudget: Long = 0L
     ): ByteArray {
-        val request = ProtoWriter()
-            .message(
-                FIELD_CLIENT_ABR_STATE,
-                ProtoWriter()
-                    .varint(ABR_FIELD_PLAYER_TIME_MS, playerTimeMs.coerceAtLeast(0L))
-                    .varint(ABR_FIELD_ENABLED_TRACK_TYPES, enabledTrackTypes)
-            )
+        require(audioBufferByteBudget >= 0L && videoBufferByteBudget >= 0L)
+        val abrState = ProtoWriter()
+            .varint(ABR_FIELD_PLAYER_TIME_MS, playerTimeMs.coerceAtLeast(0L))
+            .varint(ABR_FIELD_ENABLED_TRACK_TYPES, enabledTrackTypes)
+        if (preferredAudio != null && audioBufferByteBudget > 0L) {
+            abrState.varint(ABR_FIELD_AUDIO_BUFFER_BYTE_BUDGET, audioBufferByteBudget)
+        }
+        if (preferredVideo != null && videoBufferByteBudget > 0L) {
+            abrState.varint(ABR_FIELD_VIDEO_BUFFER_BYTE_BUDGET, videoBufferByteBudget)
+        }
+        val request = ProtoWriter().message(FIELD_CLIENT_ABR_STATE, abrState)
         initializedFormats.forEach { request.message(FIELD_SELECTED_FORMAT_IDS, it.write()) }
         alreadyBuffered.forEach { request.message(FIELD_BUFFERED_RANGES, it.write()) }
         request.bytes(FIELD_USTREAMER_CONFIG, ustreamerConfig)

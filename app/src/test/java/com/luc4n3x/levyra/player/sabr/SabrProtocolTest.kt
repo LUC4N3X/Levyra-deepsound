@@ -133,6 +133,41 @@ class SabrProtocolTest {
     }
 
     @Test
+    fun abrBudgetsAreEncodedIndependentlyForPreferredTracks() {
+        val audio = SabrFormatId(140, 2L)
+        val video = SabrFormatId(133, 3L)
+        val audioBudget = 256L * 1024
+        val videoBudget = 1024L * 1024
+
+        fun request(preferredVideo: SabrFormatId?) = SabrMessages.playbackRequest(
+            ustreamerConfig = byteArrayOf(9),
+            playerTimeMs = 15_000L,
+            enabledTrackTypes = if (preferredVideo == null) {
+                SabrMessages.TRACK_TYPES_AUDIO_ONLY
+            } else {
+                SabrMessages.TRACK_TYPES_AUDIO_AND_VIDEO
+            },
+            preferredAudio = audio,
+            preferredVideo = preferredVideo,
+            initializedFormats = emptyList(),
+            alreadyBuffered = emptyList(),
+            clientName = 5,
+            clientVersion = "20.10.4",
+            audioBufferByteBudget = audioBudget,
+            videoBufferByteBudget = videoBudget
+        )
+
+        assertEquals(
+            mapOf(28 to 15_000L, 40 to 1L, 74 to audioBudget),
+            abrFields(request(null))
+        )
+        assertEquals(
+            mapOf(28 to 15_000L, 40 to 0L, 74 to audioBudget, 75 to videoBudget),
+            abrFields(request(video))
+        )
+    }
+
+    @Test
     fun playerTimeIsNeverNegative() {
         val body = SabrMessages.playbackRequest(
             ustreamerConfig = byteArrayOf(1),
@@ -212,7 +247,9 @@ class SabrProtocolTest {
             initializedFormats = listOf(audioFormat),
             alreadyBuffered = emptyList(),
             clientName = 5,
-            clientVersion = "20.10.4"
+            clientVersion = "20.10.4",
+            audioBufferByteBudget = 0L,
+            videoBufferByteBudget = 0L
         )
         assertEquals(
             "0a06e00100c00201120c088c0110ef949ce297e191032a03010203" +
@@ -267,6 +304,14 @@ class SabrProtocolTest {
     private fun ByteArray.toHex(): String = joinToString("") { byte ->
         val value = byte.toInt() and 0xFF
         "0123456789abcdef"[value ushr 4].toString() + "0123456789abcdef"[value and 0x0F]
+    }
+
+    private fun abrFields(body: ByteArray): Map<Int, Long> {
+        val abrState = nestedMessage(body, 1)
+        val reader = ProtoReader(abrState, 0, abrState.size)
+        return buildMap {
+            while (reader.next()) put(reader.field, reader.readVarintValue())
+        }
     }
 
     private fun topLevelFields(body: ByteArray): Set<Int> {
