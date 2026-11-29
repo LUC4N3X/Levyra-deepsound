@@ -41,7 +41,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 
 I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. It needed fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
 
-Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** audio on JioSaavn and play optional **lossless FLAC** on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track. Availability depends on third-party websites, your region and your access rights. See [Legal](#legal).
+Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** audio on JioSaavn and play optional **lossless FLAC** on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track.
 
 Offline downloads save to your storage as **standard audio files** with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device instead of a Levyra server, and **Levyra Vault** backs everything up into one local file you can restore on Android or Desktop.
 
