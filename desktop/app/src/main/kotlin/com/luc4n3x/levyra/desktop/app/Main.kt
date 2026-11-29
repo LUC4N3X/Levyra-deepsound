@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.desktop.app
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -34,11 +37,13 @@ import com.luc4n3x.levyra.desktop.app.state.PlaybackController
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.DesktopUpdateHost
 import com.luc4n3x.levyra.desktop.app.ui.LevyraRoot
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraTitleBar
 import com.luc4n3x.levyra.desktop.app.ui.components.TextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraIconPainter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
 import com.luc4n3x.levyra.desktop.app.ui.player.MiniPlayerWindow
+import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.core.model.ThemeMode
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.WindowPlacement as StoredPlacement
@@ -240,14 +245,58 @@ fun main(args: Array<String>) {
                 }
             }
 
-            DesktopUpdateHost(
-                controller = container.updateController,
-                language = settings.language,
-                themeMode = settings.themeMode,
-                enabled = settings.onboardingCompleted,
-                onInstallReady = ::quit
-            ) {
-                LevyraRoot(model = container.appModel)
+            var caption by remember { mutableStateOf<WindowsCaption?>(null) }
+            LaunchedEffect(window, windowVisible, settings.customTitleBar) {
+                val installed = caption
+                if (!settings.customTitleBar) {
+                    installed?.release()
+                    caption = null
+                } else if (installed == null && windowVisible) {
+                    caption = WindowsCaption.install(window)
+                }
+            }
+            DisposableEffect(window) {
+                onDispose { caption?.release() }
+            }
+
+            Column(modifier = Modifier.fillMaxSize()) {
+                caption?.let { activeCaption ->
+                    LevyraTheme(themeMode = settings.themeMode) {
+                        LevyraTitleBar(
+                            caption = activeCaption,
+                            searchLabel = strings.searchPlaceholder,
+                            miniPlayerLabel = strings.miniPlayer.takeIf { playback.current != null },
+                            miniPlayerActive = miniPlayerVisible,
+                            maximized = windowState.placement == WindowPlacement.Maximized,
+                            minimizeLabel = strings.windowMinimize,
+                            maximizeLabel = strings.windowMaximize,
+                            restoreLabel = strings.windowRestore,
+                            closeLabel = strings.close,
+                            onSearch = { container.appModel.navigate(Destination.SEARCH) },
+                            onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
+                            onMinimize = { windowState.isMinimized = true },
+                            onToggleMaximize = {
+                                windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
+                                    WindowPlacement.Floating
+                                } else {
+                                    WindowPlacement.Maximized
+                                }
+                            },
+                            onClose = ::closeWindow
+                        )
+                    }
+                }
+                Box(modifier = Modifier.weight(1f)) {
+                    DesktopUpdateHost(
+                        controller = container.updateController,
+                        language = settings.language,
+                        themeMode = settings.themeMode,
+                        enabled = settings.onboardingCompleted,
+                        onInstallReady = ::quit
+                    ) {
+                        LevyraRoot(model = container.appModel)
+                    }
+                }
             }
         }
 

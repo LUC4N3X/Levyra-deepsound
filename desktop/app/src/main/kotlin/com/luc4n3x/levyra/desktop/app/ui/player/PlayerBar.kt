@@ -1,5 +1,19 @@
 package com.luc4n3x.levyra.desktop.app.ui.player
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -43,8 +57,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.player.PlaybackStatus
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraSlider
+import com.luc4n3x.levyra.desktop.app.ui.components.waveformFor
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDownloadActions
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
@@ -232,21 +249,15 @@ fun PlayerBar(
                     ) {
                         PlayerIconButton(LevyraIcons.Shuffle, strings.playbackShuffle, state.queue.shuffle, onClick = onToggleShuffle)
                         PlayerIconButton(LevyraIcons.SkipPrevious, strings.playbackPrevious, false, track != null, 20.dp, onPrevious)
-                        Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(if (track != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surfaceContainerHighest)
-                                .clickable(enabled = track != null, role = Role.Button, onClick = onPlayPause),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = if (state.isPlaying) LevyraIcons.Pause else LevyraIcons.Play,
-                                contentDescription = if (state.isPlaying) strings.playbackPause else strings.playbackPlay,
-                                tint = MaterialTheme.colorScheme.background,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
+                        val loading = state.isBusy && state.status != PlaybackStatus.PAUSED
+                        PlayPauseButton(
+                            playing = state.isPlaying || loading,
+                            busy = loading,
+                            enabled = track != null,
+                            playLabel = strings.playbackPlay,
+                            pauseLabel = strings.playbackPause,
+                            onClick = onPlayPause
+                        )
                         PlayerIconButton(LevyraIcons.SkipNext, strings.playbackNext, false, track != null, 20.dp, onNext)
                         PlayerIconButton(
                             if (state.queue.repeat == RepeatMode.ONE) LevyraIcons.RepeatOne else LevyraIcons.Repeat,
@@ -259,6 +270,7 @@ fun PlayerBar(
                         playbackStateFlow = playbackStateFlow,
                         onSeek = onSeek,
                         trackId = track?.id,
+                        showWaveform = settings.waveformSeekBar,
                         modifier = Modifier.widthIn(max = 640.dp)
                     )
                 }
@@ -324,17 +336,105 @@ private fun PlayerIconButton(
     onClick: () -> Unit
 ) {
     val accent = LocalAccentColor.current
-    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(36.dp)) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val scale by animateFloatAsState(
+        targetValue = when {
+            !enabled -> 1f
+            pressed -> 0.84f
+            hovered -> 1.1f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.45f, stiffness = 700f)
+    )
+    val tint by animateColorAsState(
+        targetValue = when {
+            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.32f)
+            active -> accent
+            hovered -> MaterialTheme.colorScheme.onSurface
+            else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f)
+        },
+        animationSpec = tween(180)
+    )
+    IconButton(
+        onClick = onClick,
+        enabled = enabled,
+        interactionSource = interaction,
+        modifier = Modifier.size(36.dp).graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        }
+    ) {
         Icon(
             imageVector = icon,
             contentDescription = description,
-            tint = when {
-                !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.32f)
-                active -> accent
-                else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f)
-            },
+            tint = tint,
             modifier = Modifier.size(size)
         )
+    }
+}
+
+@Composable
+private fun PlayPauseButton(
+    playing: Boolean,
+    busy: Boolean,
+    enabled: Boolean,
+    playLabel: String,
+    pauseLabel: String,
+    onClick: () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    val accent = LocalAccentColor.current
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val scale by animateFloatAsState(
+        targetValue = when {
+            !enabled -> 1f
+            pressed -> 0.86f
+            hovered -> 1.08f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.42f, stiffness = 650f)
+    )
+    val container by animateColorAsState(
+        targetValue = if (enabled) colors.onSurface else colors.surfaceContainerHighest,
+        animationSpec = tween(220)
+    )
+    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        AnimatedVisibility(visible = busy, enter = fadeIn(tween(160)), exit = fadeOut(tween(240))) {
+            CircularProgressIndicator(modifier = Modifier.size(48.dp), color = accent, strokeWidth = 2.dp)
+        }
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+                .clip(CircleShape)
+                .background(container)
+                .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+                .semantics { contentDescription = if (playing) pauseLabel else playLabel },
+            contentAlignment = Alignment.Center
+        ) {
+            AnimatedContent(
+                targetState = playing,
+                transitionSpec = {
+                    scaleIn(initialScale = 0.3f, animationSpec = spring(dampingRatio = 0.5f, stiffness = 700f)) +
+                        fadeIn(tween(140)) togetherWith
+                        scaleOut(targetScale = 0.3f, animationSpec = tween(120)) + fadeOut(tween(100))
+                }
+            ) { showPause ->
+                Icon(
+                    imageVector = if (showPause) LevyraIcons.Pause else LevyraIcons.Play,
+                    contentDescription = null,
+                    tint = colors.background,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
     }
 }
 
@@ -343,9 +443,13 @@ private fun PlayerProgressBar(
     playbackStateFlow: kotlinx.coroutines.flow.StateFlow<PlaybackUiState>,
     onSeek: (Long) -> Unit,
     trackId: String?,
+    showWaveform: Boolean,
     modifier: Modifier = Modifier
 ) {
     val state by playbackStateFlow.collectAsState()
+    val waveform = remember(trackId, showWaveform) {
+        if (showWaveform && trackId != null) waveformFor(trackId) else null
+    }
     var dragFraction by remember(trackId) { mutableStateOf<Float?>(null) }
     val duration = state.durationMs.coerceAtLeast(0L)
     val fraction = dragFraction
@@ -372,6 +476,7 @@ private fun PlayerProgressBar(
                 dragFraction = null
             },
             enabled = trackId != null && duration > 0L,
+            waveform = waveform,
             modifier = Modifier.weight(1f)
         )
         Text(

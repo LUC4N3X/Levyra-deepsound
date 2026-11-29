@@ -168,6 +168,8 @@ data class DesktopSettings(
     val crossfadeMs: Int = 0,
     val smartCrossfade: Boolean = true,
     val globalMediaKeys: Boolean = true,
+    val customTitleBar: Boolean = true,
+    val waveformSeekBar: Boolean = false,
     val playbackSpeed: Float = DEFAULT_SPEED,
     val vlcDirectory: String = "",
     val audioOutputDeviceId: String = "",

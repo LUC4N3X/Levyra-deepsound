@@ -222,6 +222,7 @@ app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
 app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png
 app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
 desktop/app/src/main/resources/icons/levyra.png
+desktop/app/src/main/resources/icons/levyra_mark.png
 desktop/packaging/windows/levyra.ico
 fastlane/metadata/android/en-US/images/icon.png
 docs/assets/Windows.png

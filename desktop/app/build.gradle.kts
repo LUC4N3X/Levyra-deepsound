@@ -109,6 +109,7 @@ kotlin {
 val generatedComposeResources = layout.buildDirectory.dir("generated/composeResources/main")
 val prepareComposeResources = tasks.register<Sync>("prepareComposeResources") {
     from(layout.projectDirectory.file("src/main/resources/icons/levyra.png"))
+    from(layout.projectDirectory.file("src/main/resources/icons/levyra_mark.png"))
     from(layout.projectDirectory.file("../../app/src/main/res/drawable/levyra_logo.png"))
     from(layout.projectDirectory.file("../../app/src/main/res/drawable-nodpi/onboarding_levyra_brand.webp"))
     into(generatedComposeResources.map { it.dir("drawable") })

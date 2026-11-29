@@ -126,13 +126,42 @@ class PlaybackRecoveryTest {
         } finally { controller.shutdown() }
     }
 
-    private fun controller(scope: kotlinx.coroutines.CoroutineScope, player: FakePlayer, resolver: FakeResolver): PlaybackController {
+    @Test fun restoredSessionWarmsPlayerAndStreamBeforeTheFirstPlay() = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val first = controller(backgroundScope, FakePlayer(), FakeResolver(), paths)
+        try {
+            first.playTrack(track("one"))
+            runCurrent()
+        } finally { first.shutdown() }
+        val player = FakePlayer()
+        val resolver = FakeResolver()
+        var created = 0
+        val restored = controller(backgroundScope, player, resolver, paths) { created++; player }
+        try {
+            restored.restoreSession()
+            runCurrent()
+            assertEquals(1, created)
+            assertEquals(listOf("one"), resolver.resolved)
+            assertTrue(player.starts.isEmpty())
+            restored.togglePlayPause()
+            runCurrent()
+            assertEquals("https://audio.example/one", player.playingUrl)
+            assertEquals(1, created)
+        } finally { restored.shutdown() }
+    }
+
+    private fun controller(
+        scope: kotlinx.coroutines.CoroutineScope,
+        player: FakePlayer,
+        resolver: FakeResolver,
+        paths: AppPaths = AppPaths(temporary.newFolder().toPath()).prepare(),
+        factory: () -> AudioPlayer = { player }
+    ): PlaybackController {
         val settings = SettingsStore.create(paths).apply {
             update { it.copy(sponsorBlock = false, preloadNextTrack = false, autoplayRadio = false) }
         }
         return PlaybackController(scope, resolver, CatalogRepository(), settings, LibraryStore.create(paths),
-            SessionStore.create(paths), SponsorBlockRepository(), { player })
+            SessionStore.create(paths), SponsorBlockRepository(), factory)
     }
 
     private fun track(id: String) = Track(id, id, "Artist", videoUrl = Track.watchUrlOf(id), durationMs = 200_000)
@@ -140,7 +169,9 @@ class PlaybackRecoveryTest {
     private class FakeResolver : StreamResolver {
         var invalidations = 0
         var pending: CompletableDeferred<Unit>? = null
+        val resolved = mutableListOf<String>()
         override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
+            resolved += track.id
             pending?.await()
             val suffix = if (invalidations == 0) "" else "?fresh=$invalidations"
             return ResolvedAudio("https://audio.example/${track.id}$suffix", "AAC", 0, track.durationMs, "", track.title, track.artist)
