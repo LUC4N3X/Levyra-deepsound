@@ -89,6 +89,9 @@ internal object CrashReporting {
 
     fun record(event: String) = trail.record(event)
 
+    fun recordActivityCreated(restored: Boolean) =
+        record(if (restored) "activity recreated from saved state" else "activity created")
+
     fun describe(configuration: Configuration): String {
         val orientation = if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
         val night = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
