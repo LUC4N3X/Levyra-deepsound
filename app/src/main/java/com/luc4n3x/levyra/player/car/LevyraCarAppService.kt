@@ -330,7 +330,7 @@ private class LevyraLibraryCarScreen(
                 if (parentId == activeTab) invalidate()
             }
             if (next is CarBrowseState.Loaded) {
-                CarArtwork.preload(this@LevyraLibraryCarScreen, carContext, next.items) { if (parentId == activeTab) invalidate() }
+                CarArtwork.preload(this@LevyraLibraryCarScreen, carContext, next.items) { invalidate() }
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId } + CAR_TABS.map(CarTab::id))
             }
         }
