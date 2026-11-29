@@ -23,9 +23,11 @@ changes.
   field notes). The emulator ships a stub Android Auto and cannot test this.
 
 ## Transient queues
-- `PersistentQueueEngine` owns the preserved durable queue during live radio,
-  alarms and similar transient sessions (`transientPreservedSnapshot`,
-  `updateTransientPreserved`). Phone and Auto must not keep diverging copies.
+- `PersistentQueueEngine.beginTransientPlayback` saves the caller's durable
+  queue when live radio, alarms and similar transient sessions start;
+  `replaceTransient` and `endTransientPlayback` swap and restore it.
+  `LiveRadioController.liveRadioQueueSnapshot` holds the queue used when
+  leaving radio. Phone and Auto must use these owners, never diverging copies.
 - In a fresh service process the engine starts empty: call
   `queueEngine.restore(...)` when `state.value.tracks` is empty before
   `beginTransientPlayback`, or the empty snapshot overwrites the saved queue.

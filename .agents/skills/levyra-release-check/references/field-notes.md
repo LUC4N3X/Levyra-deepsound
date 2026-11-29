@@ -35,7 +35,9 @@ Procedures that worked, and traps that cost time.
 ## Emulator
 - Default AVD `Levyra_Pixel8_API37`, visible window (never headless), one
   emulator at a time, kill it when done. Drive the `.debug` package.
-- AVDs below API 31 need `-wipe-data` or stay black.
+- An AVD below API 31 that stays black may need `-wipe-data`. It erases that
+  AVD's apps and data: use it only on a disposable AVD, otherwise back it up
+  and ask the owner first.
 - Landscape: `wm user-rotation lock 1`. Tablet: `wm size 1600x2560` and
   `wm density 320`. Reset everything afterwards. Large-font checks: font scale
   1.3 with density 480-560.

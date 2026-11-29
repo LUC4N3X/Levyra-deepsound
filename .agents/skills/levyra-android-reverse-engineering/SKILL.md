@@ -107,8 +107,9 @@ In Levyra it counts toward the two-skill cap; pair it with this skill or
 - Keep APKs, extracted trees, frames and notes outside the repository. Record
   artifact hashes and evidence ids in the session notes.
 - Do not bypass paywalls, logins or anti-automation; stop and report instead.
-- Compose apps keep composable names in R8 `traceEventStart` strings; layouts
-  come from apktool resources; measure dp and colors at runtime on the emulator
-  when static values are ambiguous.
+- Compose apps keep composable names in R8 `traceEventStart` strings. apktool
+  gives only resource-backed layouts and values; Compose layout structure needs
+  compiled-code or runtime inspection, so missing XML is not missing evidence.
+  Measure dp and colors on the emulator when static values are ambiguous.
 - Before building on a third-party endpoint, run a bounded live preflight and
   implement only when it returns real data.
