@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.core.sponsorblock
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import java.util.concurrent.TimeUnit
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -31,10 +32,10 @@ class SponsorBlockRepository(
             size > CACHE_LIMIT
     }
 
-    suspend fun segmentsFor(videoId: String): List<SponsorSegment> = withContext(dispatcher) {
+    suspend fun segmentsFor(videoId: String, timeoutMillis: Long = 0L): List<SponsorSegment> = withContext(dispatcher) {
         if (videoId.isBlank()) return@withContext emptyList()
         cached(videoId)?.let { return@withContext it }
-        val response = fetch(videoId) ?: return@withContext emptyList()
+        val response = fetch(videoId, timeoutMillis) ?: return@withContext emptyList()
         when (response) {
             is SponsorBlockResponse.Empty -> publish(videoId, emptyList())
             is SponsorBlockResponse.Body -> {
@@ -44,7 +45,7 @@ class SponsorBlockRepository(
         }
     }
 
-    private suspend fun fetch(videoId: String): SponsorBlockResponse? {
+    private suspend fun fetch(videoId: String, timeoutMillis: Long): SponsorBlockResponse? {
         val categories = URLEncoder.encode(
             SKIPPABLE_CATEGORIES.joinToString(",", prefix = "[", postfix = "]") { "\"$it\"" },
             StandardCharsets.UTF_8
@@ -56,6 +57,7 @@ class SponsorBlockRepository(
             .header("Accept", "application/json")
             .build()
         val call = client.newCall(request)
+        if (timeoutMillis > 0L) call.timeout().timeout(timeoutMillis, TimeUnit.MILLISECONDS)
         val cancellationHandle = currentCoroutineContext()[Job]?.invokeOnCompletion {
             call.cancel()
         }

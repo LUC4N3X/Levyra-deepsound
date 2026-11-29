@@ -2,6 +2,8 @@ package com.luc4n3x.levyra.feature.dearrow
 
 import java.io.ByteArrayInputStream
 import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -9,6 +11,27 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DeArrowApiTest {
+
+    @Test
+    fun networkFailureResumesOnlyAfterReconnect() = runBlocking {
+        val waiting = CompletableDeferred<Unit>()
+        val reconnected = CompletableDeferred<Boolean>()
+        val fetcher = RecordingFetcher(
+            FetchAction.Throw(IOException("offline")),
+            FetchAction.Return(response(200, """{"titles":[],"thumbnails":[]}"""))
+        )
+        val api = DeArrowApi(fetcher, awaitReconnect = {
+            waiting.complete(Unit)
+            reconnected.await()
+        })
+
+        val request = async { api.branding("abcdefghijk") }
+        waiting.await()
+        assertEquals(1, fetcher.calls)
+        reconnected.complete(true)
+        assertTrue(request.await() != null)
+        assertEquals(2, fetcher.calls)
+    }
 
     @Test
     fun invalidVideoIdNeverCallsFetcher() {

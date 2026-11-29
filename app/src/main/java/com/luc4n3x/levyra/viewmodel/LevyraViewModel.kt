@@ -83,6 +83,7 @@ import com.luc4n3x.levyra.data.ReturnYoutubeDislikeRepository
 import com.luc4n3x.levyra.data.ReturnYoutubeDislikeResult
 import com.luc4n3x.levyra.data.YoutubeCommentsRepository
 import com.luc4n3x.levyra.data.SponsorBlockRepository
+import com.luc4n3x.levyra.data.decodeOfflineSponsorSegments
 import com.luc4n3x.levyra.data.SpeedDialStore
 import com.luc4n3x.levyra.data.TrackPayloadCodec
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
@@ -214,11 +215,7 @@ import com.luc4n3x.levyra.feature.search.SearchFailure
 import com.luc4n3x.levyra.feature.search.SearchSessionSnapshot
 import com.luc4n3x.levyra.feature.search.isSearchableQuery
 import com.luc4n3x.levyra.domain.PlaylistImportFailureKind
-import com.luc4n3x.levyra.feature.dearrow.DeArrowApi
-import com.luc4n3x.levyra.feature.dearrow.DeArrowRepository
-import com.luc4n3x.levyra.feature.dearrow.DEARROW_VIDEO_ID_PATTERN
-import com.luc4n3x.levyra.feature.dearrow.VideoMetadata
-import com.luc4n3x.levyra.feature.dearrow.VideoMetadataEnhancer
+import com.luc4n3x.levyra.feature.dearrow.VideoSectionMetadataController
 import com.luc4n3x.levyra.feature.recognition.LevyraRecognitionCenter
 import com.luc4n3x.levyra.data.network.LevyraNetworkController
 import com.luc4n3x.levyra.data.network.LevyraNetworkIntelligence
@@ -387,10 +384,6 @@ private const val STORY_POST_END_SLACK_MS = 1_000L
 private const val MIX_CHAPTERS_LOAD_DELAY_MS = 1_500L
 
 
-private const val MAX_DEARROW_VIDEOS = 30
-private const val DEARROW_CONCURRENCY = 4
-
-
 internal fun shouldReuseFreshCurrentsRequest(
     activeRequestLanguage: String,
     requestedLanguage: String,
@@ -461,8 +454,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             viewModelScope.launch { refreshOpenPlaylist(playlistId) }
         }
     }
-    private val deArrowRepository = lazy { DeArrowRepository(DeArrowApi()) }
-    private val videoMetadataEnhancer by lazy { VideoMetadataEnhancer(deArrowRepository.value) }
+    private val videoSectionMetadata = VideoSectionMetadataController(viewModelScope, application)
     private val levyraContext: Context get() = getApplication<Application>().applicationContext
     private val networkStore by lazy { LevyraNetworkStore(levyraContext) }
     val autoEqCatalog: StateFlow<AutoEqCatalogUiState> get() = equalizer.autoEqCatalog
@@ -739,7 +731,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     )
     private val jamSession = JamSessionController(viewModelScope, _state, preferences, jamBridge)
     private var networkTestJob: Job? = null
-    private var videoMetadataJob: Job? = null
     private var playJob: Job? = null
     private var modeSwitchJob: Job? = null
     private var audioModeOrigin: Track? = null
@@ -865,6 +856,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
     private val radio = RadioController(viewModelScope, _state, queueEngine, repository, listeningPulseStore, radioHost)
     private var sponsorSegments: List<SponsorSegment> = emptyList()
+    private var offlineSponsorPlayback: Pair<PlaybackTicket, String>? = null
     private val sponsorSkipTracker = SponsorBlockSkipOnceTracker()
     private val tabBackStack = TabBackStack()
 
@@ -1026,7 +1018,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             languageCode: String,
             requestGeneration: Long,
             publish: (List<Track>) -> Unit
-        ) = this@LevyraViewModel.enhanceVideoSection(videos, languageCode, requestGeneration, publish)
+        ) = videoSectionMetadata.enhance(videos, isCurrent = {
+            val current = _state.value
+            musicVideosRequestGeneration == requestGeneration &&
+                current.languageCode == languageCode && current.interfaceSettings.enhanceVideoMetadata
+        }, publish = publish)
     }
     private val samples = SamplesController(viewModelScope, _state, preferences, shortsRepository, shortsCache, samplesFeedHost)
     private val liveRadioHost = object : LiveRadioHost {
@@ -2125,62 +2121,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val payload = preview.request.sharedPlaylistPayload
         dismissSharedMedia()
         playlistImport.open("levyra://playlist?v=${LevyraPlaylistShareCodec.SCHEMA_VERSION}&d=$payload")
-    }
-
-    private fun enhanceVideoSection(
-        videos: List<Track>,
-        languageCode: String,
-        requestGeneration: Long,
-        publish: (List<Track>) -> Unit
-    ) {
-        if (!_state.value.interfaceSettings.enhanceVideoMetadata) {
-            videoMetadataJob?.cancel()
-            videoMetadataJob = null
-            return
-        }
-        val candidates = videos.filter { DEARROW_VIDEO_ID_PATTERN.matches(it.id) }.take(MAX_DEARROW_VIDEOS)
-        if (candidates.isEmpty()) return
-        videoMetadataJob?.cancel()
-        videoMetadataJob = viewModelScope.launch(Dispatchers.IO) {
-            val limiter = kotlinx.coroutines.sync.Semaphore(DEARROW_CONCURRENCY)
-            val enhanced = candidates.map { track ->
-                async {
-                    limiter.withPermit {
-                        val original = VideoMetadata(
-                            videoId = track.id,
-                            title = track.title,
-                            thumbnailUrl = track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }
-                        )
-                        val updated = runCatchingPreservingCancellation {
-                            videoMetadataEnhancer.enhance(original)
-                        }.getOrDefault(original)
-                        if (updated == original) null else track.id to updated
-                    }
-                }
-            }.awaitAll().filterNotNull().toMap()
-            if (enhanced.isEmpty() || !isActive) return@launch
-            withContext(Dispatchers.Main.immediate) {
-                val current = _state.value
-                if (
-                    !isActive ||
-                    musicVideosRequestGeneration != requestGeneration ||
-                    current.languageCode != languageCode ||
-                    !current.interfaceSettings.enhanceVideoMetadata
-                ) {
-                    return@withContext
-                }
-                publish(
-                    videos.map { track ->
-                        val update = enhanced[track.id] ?: return@map track
-                        track.copy(
-                            title = update.title,
-                            thumbnailUrl = update.thumbnailUrl.ifBlank { track.thumbnailUrl },
-                            largeThumbnailUrl = update.thumbnailUrl.ifBlank { track.largeThumbnailUrl }
-                        )
-                    }
-                )
-            }
-        }
     }
 
     fun startMusicRecognition() = musicRecognition.startMicrophone()
@@ -3770,8 +3710,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             refreshPageMotionArtwork()
         }
         if (previous.enhanceVideoMetadata != normalized.enhanceVideoMetadata) {
-            videoMetadataJob?.cancel()
-            videoMetadataJob = null
+            videoSectionMetadata.cancel()
             if (_state.value.exploreSamples.isNotEmpty()) {
                 ensureMusicVideosLoaded(force = true)
             }
@@ -7439,18 +7378,26 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         sponsorJob?.cancel()
         sponsorSegments = emptyList()
         sponsorSkipTracker.reset()
+        val downloaded = track.source.equals("Offline", ignoreCase = true)
         if (
             !_state.value.sponsorBlockEnabled ||
-            isLocalPlaybackTrack(track) ||
+            (!downloaded && isLocalPlaybackTrack(track)) ||
             track.isPreferredLocalSubstitute() ||
             track.id.isBlank() ||
-            track.id.startsWith("chart-")
+            (!downloaded && track.id.startsWith("chart-"))
         ) return
         sponsorSkipTracker.beginPlayback(track.id)
         val ticket = playbackGeneration.current()
+        offlineSponsorPlayback = if (downloaded) ticket to track.streamUrl else null
         sponsorJob = viewModelScope.launch {
             val result = try {
-                sponsorBlockRepository.segments(track.id)
+                if (downloaded) {
+                    withContext(Dispatchers.IO) {
+                        decodeOfflineSponsorSegments(downloadedTracksDao.byUri(track.streamUrl)?.sponsorSegmentsJson.orEmpty())
+                    }
+                } else {
+                    sponsorBlockRepository.segments(track.id)
+                }
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 emptyList()
@@ -7466,6 +7413,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             sponsorJob?.cancel()
             sponsorSegments = emptyList()
             sponsorSkipTracker.reset()
+            offlineSponsorPlayback = null
         } else {
             _state.value.currentTrack?.let { fetchSponsorSegments(it) }
         }
@@ -8051,6 +7999,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         } else {
             player.play(current, _state.value.isVideoMode, startPositionMs = resumePositionFor(current))
             _state.update { it.copy(isPlaying = true) }
+            if (current.source.equals("Offline", ignoreCase = true) &&
+                _state.value.sponsorBlockEnabled &&
+                offlineSponsorPlayback != playbackGeneration.current() to current.streamUrl
+            ) {
+                fetchSponsorSegments(current)
+            }
         }
     }
     fun pause() {
@@ -8973,9 +8927,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         chartCatalogPrimeJob?.cancel()
         homeFeed.homeSnapshotJob?.cancel()
         samples.cancelFeed()
-        videoMetadataJob?.cancel()
+        videoSectionMetadata.close()
         motionArtwork.close()
-        if (deArrowRepository.isInitialized()) deArrowRepository.value.close()
         radio.cancelLevyraMix()
         listeningSession.cancelListeningDna()
         super.onCleared()

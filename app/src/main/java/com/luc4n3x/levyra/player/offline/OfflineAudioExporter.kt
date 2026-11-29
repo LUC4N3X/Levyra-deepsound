@@ -18,6 +18,10 @@ import com.luc4n3x.levyra.data.LyricsRepository
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.hqaudio.FlacStreamInfo
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
+import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.data.SponsorBlockRepository
+import com.luc4n3x.levyra.data.encodeOfflineSponsorSegments
+import com.luc4n3x.levyra.player.GooglevideoMediaNetwork
 import com.luc4n3x.levyra.data.collections.PersonalCollectionNetworkPolicy
 import com.luc4n3x.levyra.data.collections.PersonalCollectionRepository
 import com.luc4n3x.levyra.data.collections.personalCollectionIdOf
@@ -621,10 +625,12 @@ class OfflineAudioExporter(
                     verifyAudioFile(embeddedFile.file, embeddedFile.container)
                 }
                 reportProgress(92)
+                val sponsorSegments = offlineSponsorSegments(playable)
                 val fileName = buildFileName(metadataTrack, embeddedFile.container.extension)
                 val stored = storeFinishedAudio(embeddedFile.file, track, metadataTrack, embeddedFile.container)
                 withContext(NonCancellable) {
-                    persistDownload(track, metadataTrack, fileName, stored.uri, embeddedFile.container, embeddedFile.fileMetadataEmbedded)
+                    persistDownload(track, metadataTrack, fileName, stored.uri, embeddedFile.container,
+                        embeddedFile.fileMetadataEmbedded, sponsorSegments)
                 }
                 releaseOfflineCacheSeed(playable)
                 Timber.i("Offline export completed: %s", fileName)
@@ -1544,7 +1550,27 @@ class OfflineAudioExporter(
             track.trackNumber <= 0
     }
 
-    private suspend fun persistDownload(original: Track, resolved: Track, fileName: String, uri: Uri, container: AudioContainer, embeddedMetadata: Boolean) {
+    private suspend fun offlineSponsorSegments(track: Track): String {
+        val url = track.streamUrl.toHttpUrlOrNull() ?: return ""
+        if (!url.isHttps || !GooglevideoMediaNetwork.isGooglevideoHost(url.host) ||
+            !LevyraPreferences(context).sponsorBlock()
+        ) return ""
+        val videoId = PlaybackSourceIdentity.sourceVideoId(track)
+        if (videoId.isBlank()) return ""
+        return try {
+            encodeOfflineSponsorSegments(offlineSponsorBlock.segments(videoId))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            Timber.d(error, "Offline SponsorBlock lookup failed")
+            ""
+        }
+    }
+
+    private suspend fun persistDownload(
+        original: Track, resolved: Track, fileName: String, uri: Uri, container: AudioContainer,
+        embeddedMetadata: Boolean, sponsorSegmentsJson: String = ""
+    ) {
         try {
             registerUnderVaultLock(
                 DownloadEntity(
@@ -1561,6 +1587,7 @@ class OfflineAudioExporter(
                     downloadQuality = downloadQualityKey,
                     savedAt = System.currentTimeMillis(),
                     ownership = ownership.name,
+                    sponsorSegmentsJson = sponsorSegmentsJson,
                     artworkUrl = listOf(resolved.largeThumbnailUrl, resolved.thumbnailUrl, original.largeThumbnailUrl, original.thumbnailUrl)
                         .firstOrNull { it.startsWith("https://", ignoreCase = true) }
                         .orEmpty()
@@ -2047,6 +2074,7 @@ class OfflineAudioExporter(
     }
 
     companion object {
+        private val offlineSponsorBlock by lazy { SponsorBlockRepository(timeoutMs = 2_500L) }
         fun discardPartialDownload(context: Context, taskKey: String) {
             val appContext = context.applicationContext
             val prefix = "resume-${offlineDownloadTaskFileKey(taskKey)}."

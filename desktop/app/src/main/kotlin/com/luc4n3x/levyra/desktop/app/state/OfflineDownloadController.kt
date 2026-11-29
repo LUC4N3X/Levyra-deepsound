@@ -1,8 +1,11 @@
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.core.catalog.CatalogRepository
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorHttp
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorBlockRepository
+import com.luc4n3x.levyra.desktop.core.sponsorblock.SponsorSegment
 import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.DownloadData
 import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
@@ -12,6 +15,7 @@ import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import com.luc4n3x.levyra.desktop.core.stream.ResolvedAudio
 import com.luc4n3x.levyra.desktop.core.stream.StreamResolver
 import com.luc4n3x.levyra.desktop.core.stream.StreamSourceExpiredException as ExpiredDownloadSource
+import com.luc4n3x.levyra.desktop.core.stream.YoutubeStreamNetworkPolicy
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.IOException
@@ -42,6 +46,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -54,7 +59,8 @@ class OfflineDownloadController(
     private val settingsStore: SettingsStore,
     private val store: DownloadStore,
     private val transcodeToMp3: suspend (source: Path, target: Path) -> Unit,
-    baseClient: OkHttpClient = ExtractorHttp.client
+    baseClient: OkHttpClient = ExtractorHttp.client,
+    private val sponsorBlock: SponsorBlockRepository = SponsorBlockRepository()
 ) {
     private val client = baseClient.newBuilder()
         .dns(PublicAddressDns(baseClient.dns))
@@ -91,14 +97,14 @@ class OfflineDownloadController(
         val record = if (existing == null) {
             DownloadRecord(
                 id = id,
-                track = track.copy(offlinePath = "", offlineMediaLabel = ""),
+                track = track.asLibraryEntry(),
                 status = DownloadStatus.QUEUED,
                 createdAt = now,
                 updatedAt = now
             )
         } else {
             existing.copy(
-                track = track.copy(offlinePath = "", offlineMediaLabel = ""),
+                track = track.asLibraryEntry(),
                 status = DownloadStatus.QUEUED,
                 error = "",
                 updatedAt = now
@@ -308,6 +314,7 @@ class OfflineDownloadController(
             throw IOException("Download incompleto: $sourceSize/$expectedLength byte")
         }
 
+        val sponsorSegments = offlineSponsorSegments(track, resolved)
         if (preserveSource) {
             if (sourceExtension == "flac") {
                 com.luc4n3x.levyra.desktop.core.stream.DownloadedAudioValidation.requireFlac(sourceTemporary, track.durationMs)
@@ -335,8 +342,24 @@ class OfflineDownloadController(
                 totalBytes = completedSize,
                 mediaLabel = if (preserveSource) resolved.label else MP3_MEDIA_LABEL,
                 streamIdentity = currentStreamIdentity,
+                sponsorSegments = sponsorSegments,
                 error = ""
             )
+        }
+    }
+
+    private suspend fun offlineSponsorSegments(track: Track, resolved: ResolvedAudio): List<SponsorSegment> {
+        val url = resolved.url.toHttpUrlOrNull() ?: return emptyList()
+        if (!settingsStore.current.sponsorBlock || !YoutubeStreamNetworkPolicy.isAllowedUrl(url)) return emptyList()
+        val videoId = Track.videoIdOf(track.videoUrl)
+        if (videoId.isBlank()) return emptyList()
+        return try {
+            sponsorBlock.segmentsFor(videoId, timeoutMillis = 2_500L).take(128)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            DesktopDiagnostics.background("offline sponsor segments", error)
+            emptyList()
         }
     }
 
@@ -356,7 +379,8 @@ class OfflineDownloadController(
         moveAtomically(partial, target)
         val size = Files.size(target)
         store.update(id) { it.copy(status = DownloadStatus.COMPLETED, temporaryPath = "", filePath = target.toString(),
-            bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label, error = "") }
+            bytesDownloaded = size, totalBytes = size, mediaLabel = resolved.label,
+            sponsorSegments = emptyList(), error = "") }
     }
 
     private suspend fun downloadSerial(

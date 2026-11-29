@@ -27,6 +27,7 @@ import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import coil3.disk.DiskCache
 import coil3.request.crossfade
+import com.luc4n3x.levyra.data.YoutubeAvatarFallbackInterceptor
 import com.luc4n3x.levyra.desktop.app.di.AppContainer
 import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.PlaybackController
@@ -89,6 +90,7 @@ fun main(args: Array<String>) {
 
         setSingletonImageLoaderFactory { context ->
             ImageLoader.Builder(context)
+                .components { add(YoutubeAvatarFallbackInterceptor()) }
                 .diskCache {
                     DiskCache.Builder()
                         .directory(container.paths.artworkCache.toOkioPath())

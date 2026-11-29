@@ -116,6 +116,7 @@ class AppContainer {
         catalog = catalogRepository,
         settingsStore = settingsStore,
         store = downloadStore,
+        sponsorBlock = sponsorBlockRepository,
         transcodeToMp3 = { source, target ->
             VlcMp3Transcoder.transcode(
                 source = source,

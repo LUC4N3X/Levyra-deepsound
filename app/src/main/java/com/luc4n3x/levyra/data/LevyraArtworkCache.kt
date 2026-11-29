@@ -118,6 +118,7 @@ object LevyraArtworkCache {
                         add(com.luc4n3x.levyra.data.editorial.EditorialCoverInterceptor())
                         add(ArtworkCropInterceptor(smartCropAllowed = memoryProfile.bitmapTransformationsAllowed))
                         add(ArtworkResolutionInterceptor())
+                        add(YoutubeAvatarFallbackInterceptor())
                         add(LocalArtworkFetcher.Factory(appContext))
                     }
                     .memoryCache {
