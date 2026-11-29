@@ -415,6 +415,8 @@ class AndroidAutoLibrary(
             appContext.getString(R.string.car_home_recommended_title),
             appContext.getString(R.string.car_home_recommended_subtitle)
         ),
+        radioFavoritesFolder(),
+        localFolder(),
         folder(
             ID_HOME_DRIVER,
             appContext.getString(R.string.car_home_driver_title),

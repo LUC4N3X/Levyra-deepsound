@@ -102,6 +102,8 @@ class AndroidAutoBrowserTest {
         try {
             val roots = main { browser.getChildren(AndroidAutoLibrary.ID_ROOT, 0, 80, null) }.get(5, TimeUnit.SECONDS)
             assertTrue(roots.value!!.map { it.mediaId }.containsAll(listOf(AndroidAutoLibrary.ID_RADIO_FAVORITES, AndroidAutoLibrary.ID_LOCAL)))
+            val home = main { browser.getChildren(AndroidAutoLibrary.ID_HOME, 0, 20, null) }.get(5, TimeUnit.SECONDS)
+            assertTrue(home.value!!.map { it.mediaId }.containsAll(listOf(AndroidAutoLibrary.ID_RADIO_FAVORITES, AndroidAutoLibrary.ID_LOCAL)))
             val stations = main { browser.getChildren(AndroidAutoLibrary.ID_RADIO_FAVORITES, 0, 50, null) }.get(10, TimeUnit.SECONDS)
             assertEquals(LibraryResult.RESULT_SUCCESS, stations.resultCode)
             assertTrue(stations.value!!.all {
