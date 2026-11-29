@@ -255,6 +255,9 @@ fun main(args: Array<String>) {
                     caption = WindowsCaption.install(window)
                 }
             }
+            DisposableEffect(window) {
+                onDispose { caption?.release() }
+            }
 
             Column(modifier = Modifier.fillMaxSize()) {
                 caption?.let { activeCaption ->

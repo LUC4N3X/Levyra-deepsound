@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.player.PlaybackStatus
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraSlider
@@ -248,9 +249,10 @@ fun PlayerBar(
                     ) {
                         PlayerIconButton(LevyraIcons.Shuffle, strings.playbackShuffle, state.queue.shuffle, onClick = onToggleShuffle)
                         PlayerIconButton(LevyraIcons.SkipPrevious, strings.playbackPrevious, false, track != null, 20.dp, onPrevious)
+                        val loading = state.isBusy && state.status != PlaybackStatus.PAUSED
                         PlayPauseButton(
-                            playing = state.isPlaying || state.isBusy,
-                            busy = state.isBusy,
+                            playing = state.isPlaying || loading,
+                            busy = loading,
                             enabled = track != null,
                             playLabel = strings.playbackPlay,
                             pauseLabel = strings.playbackPause,

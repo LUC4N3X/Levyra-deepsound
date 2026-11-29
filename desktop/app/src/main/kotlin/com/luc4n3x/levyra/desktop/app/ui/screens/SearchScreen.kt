@@ -64,6 +64,8 @@ import com.luc4n3x.levyra.ui.i18n.searchBrowseCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.layout.BoxWithConstraints
 
 @Composable
@@ -255,6 +257,8 @@ private fun SearchField(
     onSubmit: (String) -> Unit
 ) {
     val strings = LocalStrings.current
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { focus.requestFocus() }
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -292,7 +296,7 @@ private fun SearchField(
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { onSubmit(query) }),
-                modifier = Modifier.weight(1f).tracksTextInputFocus()
+                modifier = Modifier.weight(1f).focusRequester(focus).tracksTextInputFocus()
             )
             Button(
                 onClick = { onSubmit(query) },
