@@ -253,6 +253,10 @@ class PersistentQueueEngine internal constructor(
     val isTransientPlaybackActive: Boolean get() = transientPlaybackActive
     @Volatile private var transientPreserved: PlaybackQueueSnapshot? = null
     val transientPreservedSnapshot: PlaybackQueueSnapshot? get() = transientPreserved?.takeIf { transientPlaybackActive }
+
+    fun updateTransientPreserved(snapshot: PlaybackQueueSnapshot) {
+        if (transientPlaybackActive) transientPreserved = snapshot
+    }
     @Volatile private var feedback: RecommendationFeedback = RecommendationFeedback.Empty
     private var feedbackPublished = false
 

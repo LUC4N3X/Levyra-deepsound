@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_RETRY_DELAYS_MS
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkResolver
 import com.luc4n3x.levyra.feature.radio.RadioRepository
+import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioRetryPlan
@@ -47,6 +48,10 @@ internal class LiveRadioController(
     private val host: LiveRadioHost
 ) {
     var liveRadioQueueSnapshot: PlaybackQueueSnapshot? = null
+        set(value) {
+            field = value
+            value?.let(queueEngine::updateTransientPreserved)
+        }
     private var liveRadioPlayNextPendingIdentities: List<String> = emptyList()
     private var liveRadioRecoveryAttempt = 0
     private var liveRadioSessionRecoveries = 0
@@ -83,17 +88,18 @@ internal class LiveRadioController(
         liveRadioTriedStreams = setOf(station.preferredStreamUrl, station.alternateStreamUrl)
         liveRadioSiblingStreams = null
         liveRadioArtwork = ""
-        val externalPreserved = queueEngine.transientPreservedSnapshot
-        if (liveRadioQueueSnapshot == null && externalPreserved != null) {
-            liveRadioQueueSnapshot = externalPreserved
-            liveRadioPlayNextPendingIdentities = emptyList()
+        val enginePreserved = queueEngine.transientPreservedSnapshot
+        if (enginePreserved != null) {
+            if (liveRadioQueueSnapshot !== enginePreserved) {
+                liveRadioQueueSnapshot = enginePreserved
+                liveRadioPlayNextPendingIdentities = emptyList()
+            }
             queueEngine.replaceTransient(listOf(track), 0)
-        } else if (liveRadioQueueSnapshot == null) {
-            liveRadioQueueSnapshot = queueEngine.state.value
-            liveRadioPlayNextPendingIdentities = emptyList()
-            queueEngine.beginTransientPlayback(liveRadioQueueSnapshot!!, listOf(track), 0)
         } else {
-            queueEngine.replaceTransient(listOf(track), 0)
+            val durable = queueEngine.state.value
+            liveRadioQueueSnapshot = durable
+            liveRadioPlayNextPendingIdentities = emptyList()
+            queueEngine.beginTransientPlayback(durable, listOf(track), 0)
         }
     }
 
@@ -290,7 +296,9 @@ internal class LiveRadioController(
         host.streamRecoveryJob?.cancel()
         liveRadioArtworkJob?.cancel()
         liveRadioArtwork = ""
-        queueEngine.endTransientPlayback(preserved)
+        if (queueEngine.transientPreservedSnapshot != null && queueEngine.state.value.currentTrack?.isLiveRadio() == true) {
+            queueEngine.endTransientPlayback(preserved)
+        }
         uiState.update {
             it.copy(
                 liveRadioStation = null,

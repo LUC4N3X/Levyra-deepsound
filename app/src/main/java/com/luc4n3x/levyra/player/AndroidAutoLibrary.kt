@@ -116,6 +116,10 @@ class AndroidAutoLibrary(
                 rows.filterNotNull().drop(1).collectLatest {
                     delay(LOCAL_CHANGE_SETTLE_MS)
                     LOCAL_LIST_IDS.forEach(onChildrenChanged)
+                    localCatalogCache?.let { shown ->
+                        shown.albumsById.keys.forEach(onChildrenChanged)
+                        shown.artistsById.keys.forEach(onChildrenChanged)
+                    }
                 }
             }
         }
@@ -550,6 +554,14 @@ class AndroidAutoLibrary(
         if (queueEngine.isTransientPlaybackActive) {
             queueEngine.replaceTransient(listOf(track), 0)
         } else {
+            if (queueEngine.state.value.tracks.isEmpty()) {
+                queueEngine.restore(
+                    fallbackTracks = emptyList(),
+                    fallbackIndex = -1,
+                    fallbackPositionMs = 0L,
+                    fallbackRadioEnabled = true
+                )
+            }
             queueEngine.beginTransientPlayback(queueEngine.state.value, listOf(track), 0)
         }
         radioStore.savePlaybackStation(station)
