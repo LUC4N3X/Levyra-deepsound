@@ -60,8 +60,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -329,7 +327,7 @@ private class LevyraLibraryCarScreen(
                 if (parentId == activeTab) invalidate()
             }
             if (next is CarBrowseState.Loaded) {
-                preloadCarArtwork(carContext, next.items) { if (parentId == activeTab) invalidate() }
+                CarArtwork.preload(carContext, next.items) { if (parentId == activeTab) invalidate() }
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId } + CAR_TABS.map(CarTab::id))
             }
         }
@@ -415,7 +413,7 @@ private class LevyraBrowseCarScreen(
                 invalidate()
             }
             if (next is CarBrowseState.Loaded) {
-                preloadCarArtwork(carContext, next.items) { invalidate() }
+                CarArtwork.preload(carContext, next.items) { invalidate() }
                 prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId })
             }
         }
@@ -561,7 +559,7 @@ private class LevyraSearchCarScreen(
                 results = found
                 searching = false
                 invalidate()
-                preloadCarArtwork(carContext, found) { if (requestGeneration == generation) invalidate() }
+                CarArtwork.preload(carContext, found) { if (requestGeneration == generation) invalidate() }
             }
         }
     }
@@ -608,8 +606,11 @@ private class LevyraNowPlayingCarScreen(
 }
 
 private object CarArtwork {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val bitmaps = LruCache<String, Bitmap>(CAR_ARTWORK_CACHE_ENTRIES)
-    private val inFlight = mutableSetOf<String>()
+    private val waiters = mutableMapOf<String, MutableSet<() -> Unit>>()
+    private val pendingRefresh = linkedSetOf<() -> Unit>()
+    private var refreshScheduled = false
 
     fun icon(item: MediaItem, index: Int): CarIcon? {
         if (index >= CAR_ARTWORK_ROWS) return null
@@ -617,34 +618,44 @@ private object CarArtwork {
         return CarIcon.Builder(IconCompat.createWithBitmap(bitmap)).build()
     }
 
-    fun missing(items: List<MediaItem>): List<String> = items.take(CAR_ARTWORK_ROWS)
-        .mapNotNull { it.mediaMetadata.artworkUri?.toString() }
-        .distinct()
-        .filter { bitmaps.get(it) == null && inFlight.add(it) }
+    fun preload(context: Context, items: List<MediaItem>, onLoaded: () -> Unit) {
+        val appContext = context.applicationContext
+        items.take(CAR_ARTWORK_ROWS)
+            .mapNotNull { it.mediaMetadata.artworkUri?.toString() }
+            .distinct()
+            .filter { bitmaps.get(it) == null }
+            .forEach { key ->
+                val pending = waiters[key]
+                if (pending != null) {
+                    pending += onLoaded
+                    return@forEach
+                }
+                waiters[key] = linkedSetOf(onLoaded)
+                scope.launch {
+                    val bitmap = loadCarBitmap(SingletonImageLoader.get(appContext), appContext, key)
+                    bitmap?.let { bitmaps.put(key, it) }
+                    val waiting = waiters.remove(key).orEmpty()
+                    if (bitmap != null) refreshLater(waiting)
+                }
+            }
+    }
 
-    fun finish(keys: List<String>, loaded: List<Pair<String, Bitmap?>>): Boolean {
-        inFlight.removeAll(keys.toSet())
-        loaded.forEach { (key, bitmap) -> bitmap?.let { bitmaps.put(key, it) } }
-        return loaded.any { it.second != null }
+    private fun refreshLater(callbacks: Collection<() -> Unit>) {
+        pendingRefresh += callbacks
+        if (refreshScheduled) return
+        refreshScheduled = true
+        scope.launch {
+            delay(CAR_ARTWORK_REFRESH_MS)
+            refreshScheduled = false
+            val refresh = pendingRefresh.toList()
+            pendingRefresh.clear()
+            refresh.forEach { it() }
+        }
     }
 }
 
 private fun Row.Builder.withCarArtwork(item: MediaItem, index: Int): Row.Builder = apply {
     CarArtwork.icon(item, index)?.let { setImage(it, Row.IMAGE_TYPE_LARGE) }
-}
-
-private fun CoroutineScope.preloadCarArtwork(context: Context, items: List<MediaItem>, onLoaded: () -> Unit) {
-    val keys = CarArtwork.missing(items)
-    if (keys.isEmpty()) return
-    launch {
-        val loader = SingletonImageLoader.get(context)
-        var loaded = emptyList<Pair<String, Bitmap?>>()
-        try {
-            loaded = keys.map { key -> async { key to loadCarBitmap(loader, context, key) } }.awaitAll()
-        } finally {
-            if (CarArtwork.finish(keys, loaded)) onLoaded()
-        }
-    }
 }
 
 private suspend fun loadCarBitmap(loader: ImageLoader, context: Context, data: String): Bitmap? = try {
@@ -738,6 +749,7 @@ private const val CAR_PREFETCH_FOLDERS = 6
 private const val CAR_ARTWORK_ROWS = 20
 private const val CAR_ARTWORK_PX = 72
 private const val CAR_ARTWORK_CACHE_ENTRIES = 120
+private const val CAR_ARTWORK_REFRESH_MS = 120L
 private const val CAR_BROWSE_TIMEOUT_MS = 15_000L
 private const val CAR_SEARCH_TIMEOUT_MS = 15_000L
 private const val CAR_COMMAND_TIMEOUT_MS = 8_000L
