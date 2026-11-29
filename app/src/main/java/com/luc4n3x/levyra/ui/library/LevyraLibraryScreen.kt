@@ -76,6 +76,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -307,14 +308,6 @@ internal fun LevyraLibraryScreen(
     backEnabled: Boolean = true,
     atelierShelf: @Composable (onOpenCollection: () -> Unit) -> Unit = {}
 ) {
-    val strings = LocalLevyraStrings.current
-    val colors = MaterialTheme.colorScheme
-    val deleteOfflineDownloads = rememberOfflineDeleteHandler(viewModel)
-    val libraryRadioSkin = com.luc4n3x.levyra.ui.levyraSearchOwnsBrowse(
-        com.luc4n3x.levyra.ui.theme.LevyraIsSpotify,
-        com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic,
-        com.luc4n3x.levyra.ui.theme.LevyraIsAtelier || com.luc4n3x.levyra.ui.theme.LevyraIsQobuz || com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic
-    )
     val preparedBrowse by viewModel.browse.collectAsStateWithLifecycle()
     val browse = preparedBrowse ?: remember(
         state.favorites,
@@ -333,7 +326,8 @@ internal fun LevyraLibraryScreen(
 
     var qobuzTools by rememberSaveable { mutableStateOf(false) }
     var atelierOnShelf by rememberSaveable { mutableStateOf(true) }
-    var categoryName by rememberSaveable { mutableStateOf(LibraryCategory.Overview.name) }
+    val categoryNameState = rememberSaveable { mutableStateOf(LibraryCategory.Overview.name) }
+    var categoryName by categoryNameState
     if (com.luc4n3x.levyra.ui.theme.LevyraIsAtelier && !qobuzTools) {
         BackHandler(enabled = backEnabled && !atelierOnShelf) { atelierOnShelf = true }
         if (atelierOnShelf) {
@@ -361,6 +355,37 @@ internal fun LevyraLibraryScreen(
         return
     }
     BackHandler(enabled = backEnabled && (com.luc4n3x.levyra.ui.theme.LevyraIsQobuz || com.luc4n3x.levyra.ui.theme.LevyraIsAtelier) && qobuzTools) { qobuzTools = false }
+    LevyraLibraryBrowseScreen(
+        viewModel = viewModel,
+        state = state,
+        browse = browse,
+        categoryNameState = categoryNameState,
+        youtubeMusicAccount = youtubeMusicAccount,
+        onOpenYoutubeMusic = onOpenYoutubeMusic,
+        backEnabled = backEnabled
+    )
+}
+
+@Composable
+private fun LevyraLibraryBrowseScreen(
+    viewModel: LibraryViewModel,
+    state: LevyraUiState,
+    browse: LibraryBrowseSnapshot,
+    categoryNameState: MutableState<String>,
+    youtubeMusicAccount: com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicAccount?,
+    onOpenYoutubeMusic: () -> Unit,
+    backEnabled: Boolean
+) {
+    val strings = LocalLevyraStrings.current
+    val colors = MaterialTheme.colorScheme
+    val deleteOfflineDownloads = rememberOfflineDeleteHandler(viewModel)
+    val libraryRadioSkin = com.luc4n3x.levyra.ui.levyraSearchOwnsBrowse(
+        com.luc4n3x.levyra.ui.theme.LevyraIsSpotify,
+        com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic,
+        com.luc4n3x.levyra.ui.theme.LevyraIsAtelier || com.luc4n3x.levyra.ui.theme.LevyraIsQobuz || com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic
+    )
+    val catalog = browse.catalog
+    var categoryName by categoryNameState
     val category = LibraryCategory.entries.firstOrNull { it.name == categoryName } ?: LibraryCategory.Overview
     var layoutName by rememberSaveable { mutableStateOf(LibraryLayout.List.name) }
     val layout = LibraryLayout.entries.firstOrNull { it.name == layoutName } ?: LibraryLayout.List
