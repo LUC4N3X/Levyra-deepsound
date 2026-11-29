@@ -25,14 +25,15 @@ internal fun CrashReportsSettingsEntry() {
 
 @Composable
 internal fun DiagnosticContextEffect(state: LevyraUiState) {
-    val screen = when {
+    val overlay = when {
         state.showSettings -> "Settings"
         state.showLyrics -> "Lyrics"
         state.showQueue -> "Queue"
         state.showArtist -> "Artist"
         state.showAlbum -> "Album"
-        else -> state.selectedTab.name
+        else -> null
     }
+    val screen = overlay?.let { "$it over ${state.selectedTab.name}" } ?: state.selectedTab.name
     val skin = state.interfaceSettings.skin.name
     val palette = com.luc4n3x.levyra.ui.theme.LevyraActivePalette
     val presentation = remember(state.languageCode, state.interfaceSettings.fontPreset, state.animationsEnabled, palette) {

@@ -284,6 +284,15 @@ jobs:
             -PlevyraVersionName="${VERSION}" \
             -PlevyraVersionCode="${VERSION_CODE}"
 
+      - name: Archive R8 Mapping
+        if: steps.version.outputs.publish == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: levyra-${{ env.VERSION }}-r8-mapping
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Remove Release Signing Key
         if: always()
         shell: bash
@@ -651,6 +660,14 @@ jobs:
             -PlevyraFdroidBuild=true \
             -PlevyraVersionName="${VERSION}" \
             -PlevyraVersionCode="${VERSION_CODE}"
+
+      - name: Archive F-Droid R8 Mapping
+        uses: actions/upload-artifact@v7
+        with:
+          name: levyra-${{ env.VERSION }}-fdroid-r8-mapping
+          path: fdroid-source/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Remove Levyra Signing Key
         if: always()

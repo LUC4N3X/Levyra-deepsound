@@ -164,6 +164,54 @@ class CrashReportingTest {
         assertEquals(listOf("save", "previous", "terminate"), calls)
     }
 
+    @Test fun r8MapIdIsPrintedOnceAndFramesKeepRetraceableSourceFiles() {
+        val mapId = "874b289e0104d571b1715c3a38366ba1a7ca9e64762cc653717d4d16b3d14fb5"
+        val error = ClassCastException("pua cannot be cast to java.lang.String").apply {
+            stackTrace = arrayOf(
+                StackTraceElement("s8f", "s0", "r8-map-id-$mapId", 37),
+                StackTraceElement("yt1", "h", "r8-map-id-$mapId", 81),
+                StackTraceElement("android.view.Choreographer", "doFrame", "Choreographer.java", 1383)
+            )
+        }
+        val body = report(error = error).body
+        assertEquals(1, Regex(mapId).findAll(body).count())
+        assertTrue(body.contains("R8 map id: $mapId"))
+        assertTrue(body.contains("at s8f.s0(SourceFile:37)"))
+        assertTrue(body.contains("at yt1.h(SourceFile:81)"))
+        assertTrue(body.contains("at android.view.Choreographer.doFrame(Choreographer.java:1383)"))
+    }
+
+    @Test fun traceWithoutMapIdIsLeftUntouched() {
+        val body = report().body
+        assertFalse(body.contains("R8 map id:"))
+        assertEquals("plain", compactR8MapId("plain").text)
+    }
+
+    @Test fun trailKeepsTheNewestEventsWithRelativeAges() {
+        var now = 0L
+        val trail = CrashTrail(capacity = 3) { now }
+        assertEquals("None recorded", trail.format())
+        listOf("screen Home -> Library", "app background", "activity recreated from saved state", "app foreground")
+            .forEach { event -> trail.record(event); now += 15_000 }
+        now += 3_600_000
+        assertEquals(
+            "-1h0m app background\n-1h0m activity recreated from saved state\n-1h0m app foreground",
+            trail.format()
+        )
+        assertEquals("42s", formatCrashAge(42_999))
+        assertEquals("2m5s", formatCrashAge(125_000))
+    }
+
+    @Test fun reportCarriesRecentActivityAndRuntimeContext() {
+        val body = createCrashReport("1700000000000-1", 1_700_000_000_000, Thread("main"), IllegalStateException("failure"),
+            environment, CrashContext("Settings over Library", "Default", "state=READY", trail = "-3s screen Home -> Library",
+                runtime = "process_uptime: 4m2s"), ::redactDiagnosticText).body
+        assertTrue(body.contains("Last screen: Settings over Library"))
+        assertTrue(body.contains("Recent activity:\n-3s screen Home -> Library"))
+        assertTrue(body.contains("Runtime:\nprocess_uptime: 4m2s"))
+        assertTrue(body.indexOf("Recent activity:") < body.indexOf("state=READY"))
+    }
+
     @Test fun concurrentFatalErrorsOnlyPersistOneReportBeforeTermination() {
         val saved = AtomicInteger()
         val finished = CountDownLatch(1)

@@ -148,6 +148,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ForegroundUiPriority.boost()
         super.onCreate(savedInstanceState)
+        CrashReporting.record(if (savedInstanceState == null) "activity created" else "activity recreated from saved state")
         if (savedInstanceState == null) showPendingCrashReport()
         applyOrientationPolicy()
         configureFastImageLoader()
@@ -368,11 +369,18 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         ForegroundUiPriority.boost()
+        CrashReporting.record("app foreground")
     }
 
     override fun onStop() {
         ForegroundUiPriority.restore()
+        CrashReporting.record("app background")
         super.onStop()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        CrashReporting.record("configuration changed: ${CrashReporting.describe(newConfig)}")
     }
 
     override fun onResume() {
@@ -392,11 +400,13 @@ class MainActivity : ComponentActivity() {
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         pipMode.value = isInPictureInPictureMode
+        CrashReporting.record(if (isInPictureInPictureMode) "picture in picture on" else "picture in picture off")
         LevyraPipBridge.updatePictureInPictureMode(isInPictureInPictureMode)
         applyOrientationPolicy()
     }
 
     override fun onDestroy() {
+        CrashReporting.record(if (isChangingConfigurations) "activity destroyed for recreation" else "activity destroyed")
         updateJob?.cancel()
         LevyraPipBridge.unbind()
         super.onDestroy()

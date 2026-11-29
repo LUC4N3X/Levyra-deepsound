@@ -44,6 +44,24 @@ been made, with its capture time; otherwise it is identified as unavailable.
 Track titles, artists, media IDs and listening history are excluded from this
 context.
 
+The last screen names the open overlay together with the tab underneath it,
+for example `Settings over Library`. Recent activity keeps the newest sixteen
+events with their age at crash time: screen and skin changes, activity
+creation or recreation from saved state, foreground/background, handled
+configuration changes and picture-in-picture. Runtime adds the process uptime,
+the current configuration (font scale, size, orientation, light/dark, locale)
+and, on Android 11 and later, the reason the previous app process ended. These
+show whether a crash followed a state restore. Windows and Linux reports carry
+the same recent screen trail and the app uptime.
+
+Minified builds stamp every frame with `r8-map-id-<64 hex>`. The report prints
+that id once as `R8 map id:` and writes `SourceFile` in the frames, which saves
+about 75 characters per frame in the 6000-character GitHub link and still
+retraces. The release workflow
+archives each `mapping.txt` (GitHub and F-Droid builds) as a 90-day artifact
+named after the version; retrace a report with
+`retrace mapping.txt report.txt` from that artifact.
+
 Presentation metadata stores only language, font, animation preference and
 palette colors. The diagnostic process never opens the main process's
 single-process DataStore. Settings passes its current presentation explicitly;

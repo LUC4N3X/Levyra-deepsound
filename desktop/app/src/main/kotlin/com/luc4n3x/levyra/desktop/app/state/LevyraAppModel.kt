@@ -115,6 +115,7 @@ class LevyraAppModel internal constructor(
         if (destinationState.value == Destination.COLLECTION) {
             catalogController.clearCollectionHistory()
         }
+        com.luc4n3x.levyra.desktop.app.DesktopCrashHandler.record("screen ${destinationState.value} -> $destination")
         previousDestination.value = destinationState.value
         destinationState.value = destination
     }
@@ -126,6 +127,7 @@ class LevyraAppModel internal constructor(
             }
         }
         if (destinationState.value == Destination.FOR_YOU) discoveryDeckController.close()
+        com.luc4n3x.levyra.desktop.app.DesktopCrashHandler.record("back ${destinationState.value} -> ${previousDestination.value}")
         destinationState.value = previousDestination.value
     }
 
