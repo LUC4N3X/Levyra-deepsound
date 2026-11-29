@@ -256,6 +256,28 @@ private val SettingsGlowWarm = Color(0xFF9E7F8E)
 
 @Suppress("UNUSED_PARAMETER", "UnusedParameter")
 @Composable
+private fun DesktopWindowToggles(
+    strings: com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings,
+    settings: DesktopSettings,
+    onUpdate: ((DesktopSettings) -> DesktopSettings) -> Unit
+) {
+    if (WindowsCaption.isSupported) {
+        SettingsToggle(
+            title = strings.customTitleBar,
+            body = strings.customTitleBarBody,
+            checked = settings.customTitleBar,
+            onCheckedChange = { value -> onUpdate { it.copy(customTitleBar = value) } }
+        )
+    }
+    SettingsToggle(
+        title = strings.waveformSeekBar,
+        body = strings.waveformSeekBarBody,
+        checked = settings.waveformSeekBar,
+        onCheckedChange = { value -> onUpdate { it.copy(waveformSeekBar = value) } }
+    )
+}
+
+@Composable
 private fun SettingsPrimaryPages(
     page: SettingsPage,
     strings: com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings,
@@ -579,20 +601,7 @@ private fun SettingsPrimaryPages(
                 checked = settings.globalMediaKeys,
                 onCheckedChange = { value -> onUpdate { it.copy(globalMediaKeys = value) } }
             )
-            if (WindowsCaption.isSupported) {
-                SettingsToggle(
-                    title = strings.customTitleBar,
-                    body = strings.customTitleBarBody,
-                    checked = settings.customTitleBar,
-                    onCheckedChange = { value -> onUpdate { it.copy(customTitleBar = value) } }
-                )
-            }
-            SettingsToggle(
-                title = strings.waveformSeekBar,
-                body = strings.waveformSeekBarBody,
-                checked = settings.waveformSeekBar,
-                onCheckedChange = { value -> onUpdate { it.copy(waveformSeekBar = value) } }
-            )
+            DesktopWindowToggles(strings, settings, onUpdate)
             SettingsToggle(
                 title = strings.settingsResume,
                 body = strings.settingsResumeBody,

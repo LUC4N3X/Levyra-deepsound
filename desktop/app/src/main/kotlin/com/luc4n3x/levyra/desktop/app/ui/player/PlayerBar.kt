@@ -420,9 +420,9 @@ private fun PlayPauseButton(
             AnimatedContent(
                 targetState = playing,
                 transitionSpec = {
-                    (scaleIn(initialScale = 0.3f, animationSpec = spring(dampingRatio = 0.5f, stiffness = 700f)) +
-                        fadeIn(tween(140))) togetherWith
-                        (scaleOut(targetScale = 0.3f, animationSpec = tween(120)) + fadeOut(tween(100)))
+                    scaleIn(initialScale = 0.3f, animationSpec = spring(dampingRatio = 0.5f, stiffness = 700f)) +
+                        fadeIn(tween(140)) togetherWith
+                        scaleOut(targetScale = 0.3f, animationSpec = tween(120)) + fadeOut(tween(100))
                 }
             ) { showPause ->
                 Icon(
