@@ -284,7 +284,7 @@ class LocalLibraryRepository private constructor(context: Context) {
         }
     }.onFailure { Timber.d(it, "Levyra tag identity unavailable") }.getOrNull()
 
-    private fun contentReadable(rawUri: String): Boolean {
+    internal fun contentReadable(rawUri: String): Boolean {
         if (rawUri.isBlank()) return false
         return runCatching {
             val uri = Uri.parse(rawUri)

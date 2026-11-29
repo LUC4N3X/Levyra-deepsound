@@ -998,7 +998,9 @@ class PlaybackService : MediaLibraryService() {
         favoritesStore = FavoritesStore(this)
         resolver = PlaybackResolver.getInstance(this)
         musicRepository = YoutubeMusicRepository(this)
-        autoLibrary = AndroidAutoLibrary(this)
+        autoLibrary = AndroidAutoLibrary(this, ::hasInternetCapableNetwork) { parentId ->
+            serviceScope.launch { mediaSession?.notifyChildrenChanged(parentId, Int.MAX_VALUE, null) }
+        }
         val prefs = LevyraPreferences(this)
         val snapshot = prefs.snapshot()
         val automaticBufferProfile = AdaptivePlaybackPolicy(this).serviceBuffers()
@@ -1612,7 +1614,7 @@ class PlaybackService : MediaLibraryService() {
                 controller: MediaSession.ControllerInfo,
                 mediaItems: List<MediaItem>
             ): ListenableFuture<List<MediaItem>> {
-                return mediaItemsFuture { autoLibrary.playableItems(mediaItems) }
+                return mediaItemsFuture(controller) { autoLibrary.playableItems(mediaItems) }
             }
 
             override fun onSetMediaItems(
@@ -1622,7 +1624,7 @@ class PlaybackService : MediaLibraryService() {
                 startIndex: Int,
                 startPositionMs: Long
             ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
-                if (mediaItems.none { it.mediaId.startsWith(AndroidAutoLibrary.ID_TRACK_PREFIX) }) {
+                if (mediaItems.none { AndroidAutoLibrary.isAutoSelection(it.mediaId) }) {
                     return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
                 }
                 val future = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
@@ -1634,6 +1636,7 @@ class PlaybackService : MediaLibraryService() {
                         future.cancel(false)
                         throw cancelled
                     } catch (error: Exception) {
+                        reportAutoBrowseError(controller, error)
                         future.setException(error)
                     }
                 }
@@ -4424,6 +4427,8 @@ class PlaybackService : MediaLibraryService() {
             } catch (cancelled: CancellationException) {
                 future.cancel(false)
                 throw cancelled
+            } catch (error: AndroidAutoBrowseException) {
+                future.set(LibraryResult.ofError<T>(SessionError(error.code, error.message.orEmpty())))
             } catch (error: Exception) {
                 Timber.w("Android Auto library request failed: %s", error.javaClass.simpleName)
                 future.set(LibraryResult.ofError<T>(SessionError(
@@ -4436,17 +4441,26 @@ class PlaybackService : MediaLibraryService() {
         return future
     }
 
-    private fun mediaItemsFuture(block: suspend () -> List<MediaItem>): ListenableFuture<List<MediaItem>> {
+    private fun mediaItemsFuture(
+        controller: MediaSession.ControllerInfo,
+        block: suspend () -> List<MediaItem>
+    ): ListenableFuture<List<MediaItem>> {
         val future = SettableFuture.create<List<MediaItem>>()
         serviceScope.launch(Dispatchers.IO) {
             val items = runCatching { block() }
                 .getOrElse { error ->
                     Timber.w(error, "Android Auto media item resolve failed")
+                    withContext(Dispatchers.Main) { reportAutoBrowseError(controller, error) }
                     emptyList()
                 }
             future.set(items)
         }
         return future
+    }
+
+    private fun reportAutoBrowseError(controller: MediaSession.ControllerInfo, error: Throwable) {
+        if (error !is AndroidAutoBrowseException) return
+        mediaSession?.sendError(controller, SessionError(error.code, error.message.orEmpty()))
     }
 
     private fun paginate(items: List<MediaItem>, page: Int, pageSize: Int): List<MediaItem> {

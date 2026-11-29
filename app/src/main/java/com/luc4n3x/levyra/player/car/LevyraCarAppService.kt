@@ -1,10 +1,13 @@
 package com.luc4n3x.levyra.player.car
 
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.Looper
 import android.support.v4.media.session.MediaSessionCompat
+import android.util.LruCache
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
@@ -13,6 +16,7 @@ import androidx.car.app.Session
 import androidx.car.app.media.MediaPlaybackManager
 import androidx.car.app.media.model.MediaPlaybackTemplate
 import androidx.car.app.model.Action
+import androidx.car.app.model.CarColor
 import androidx.car.app.model.CarIcon
 import androidx.car.app.model.Header
 import androidx.car.app.model.ItemList
@@ -44,6 +48,12 @@ import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.player.AndroidAutoLibrary
 import com.luc4n3x.levyra.player.PlaybackService
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.request.allowHardware
+import coil3.toBitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -240,12 +250,12 @@ private class LevyraCarSession : Session() {
 private sealed interface CarBrowseState {
     data object Loading : CarBrowseState
     data class Loaded(val items: List<MediaItem>) : CarBrowseState
-    data object Failed : CarBrowseState
+    data class Failed(val message: String?) : CarBrowseState
 }
 
 private sealed interface CarBrowseResult {
     data class Success(val items: List<MediaItem>) : CarBrowseResult
-    data object Failure : CarBrowseResult
+    data class Failure(val message: String?) : CarBrowseResult
 }
 
 @UnstableApi
@@ -260,7 +270,10 @@ private class LevyraLibraryCarScreen(
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraLibraryCarScreen)
+            }
         })
         load(activeTab)
     }
@@ -287,8 +300,8 @@ private class LevyraLibraryCarScreen(
             .addAction(nowPlayingAction())
         val contents = when (val state = children[activeTab]) {
             null, CarBrowseState.Loading -> list.setLoading(true).build()
-            CarBrowseState.Failed -> list
-                .setSingleList(mediaItemList(emptyList(), carContext.getString(R.string.car_content_unavailable)))
+            is CarBrowseState.Failed -> list
+                .setSingleList(mediaItemList(emptyList(), state.message ?: carContext.getString(R.string.car_content_unavailable)))
                 .build()
             is CarBrowseState.Loaded -> list
                 .setSingleList(mediaItemList(state.items, carContext.getString(R.string.car_no_content)))
@@ -303,25 +316,34 @@ private class LevyraLibraryCarScreen(
     private fun load(parentId: String) {
         when (children[parentId]) {
             CarBrowseState.Loading, is CarBrowseState.Loaded -> return
-            null, CarBrowseState.Failed -> Unit
+            null, is CarBrowseState.Failed -> Unit
         }
-        children[parentId] = CarBrowseState.Loading
+        val cached = CarBrowseCache[parentId]
+        children[parentId] = cached?.let(CarBrowseState::Loaded) ?: CarBrowseState.Loading
         scope.launch {
-            children[parentId] = when (val result = loadChildren(browserProvider, parentId)) {
+            val next = when (val result = loadChildren(browserProvider, parentId)) {
                 is CarBrowseResult.Success -> CarBrowseState.Loaded(result.items)
-                CarBrowseResult.Failure -> CarBrowseState.Failed
+                is CarBrowseResult.Failure -> CarBrowseState.Failed(result.message)
             }
-            invalidate()
+            if (children[parentId] != next) {
+                children[parentId] = next
+                if (parentId == activeTab) invalidate()
+            }
+            if (next is CarBrowseState.Loaded) {
+                CarArtwork.preload(this@LevyraLibraryCarScreen, carContext, next.items) { invalidate() }
+                prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId } + CAR_TABS.map(CarTab::id))
+            }
         }
     }
 
     private fun mediaItemList(items: List<MediaItem>, emptyMessage: String): ItemList {
         val builder = ItemList.Builder().setNoItemsMessage(emptyMessage)
-        items.take(MAX_ROWS).forEach { item -> builder.addItem(mediaRow(item, items)) }
+        items.take(MAX_ROWS).forEachIndexed { index, item -> builder.addItem(mediaRow(item, items, index)) }
         return builder.build()
     }
 
-    private fun mediaRow(item: MediaItem, siblings: List<MediaItem>): Row = Row.Builder()
+    private fun mediaRow(item: MediaItem, siblings: List<MediaItem>, index: Int): Row = Row.Builder()
+        .withCarArtwork(item, index)
         .setTitle(item.mediaMetadata.title?.toString().orEmpty().ifBlank { item.mediaId })
         .apply {
             (item.mediaMetadata.subtitle ?: item.mediaMetadata.artist)?.toString()
@@ -348,6 +370,7 @@ private class LevyraLibraryCarScreen(
 
     private fun searchAction(): Action = Action.Builder()
         .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_widget_note)).build())
+        .setBackgroundColor(CarColor.PRIMARY)
         .setOnClickListener { screenManager.push(LevyraSearchCarScreen(carContext, browserProvider, playbackReady)) }
         .build()
 
@@ -377,18 +400,28 @@ private class LevyraBrowseCarScreen(
     private val title: String
 ) : Screen(carContext) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var state: CarBrowseState = CarBrowseState.Loading
+    private var state: CarBrowseState = CarBrowseCache[parentId]?.let(CarBrowseState::Loaded) ?: CarBrowseState.Loading
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraBrowseCarScreen)
+            }
         })
         scope.launch {
-            state = when (val result = loadChildren(browserProvider, parentId)) {
+            val next = when (val result = loadChildren(browserProvider, parentId)) {
                 is CarBrowseResult.Success -> CarBrowseState.Loaded(result.items)
-                CarBrowseResult.Failure -> CarBrowseState.Failed
+                is CarBrowseResult.Failure -> CarBrowseState.Failed(result.message)
             }
-            invalidate()
+            if (state != next) {
+                state = next
+                invalidate()
+            }
+            if (next is CarBrowseState.Loaded) {
+                CarArtwork.preload(this@LevyraBrowseCarScreen, carContext, next.items) { invalidate() }
+                prefetchCarFolders(browserProvider, next.items.map { it.takeIf { it.mediaMetadata.isBrowsable == true }?.mediaId })
+            }
         }
     }
 
@@ -400,13 +433,14 @@ private class LevyraBrowseCarScreen(
             .setHeader(Header.Builder().setStartHeaderAction(Action.BACK).setTitle(title).build())
         return when (val loaded = state) {
             CarBrowseState.Loading -> builder.setLoading(true).build()
-            CarBrowseState.Failed -> builder
-                .setSingleList(ItemList.Builder().setNoItemsMessage(carContext.getString(R.string.car_content_unavailable)).build())
+            is CarBrowseState.Failed -> builder
+                .setSingleList(ItemList.Builder().setNoItemsMessage(loaded.message ?: carContext.getString(R.string.car_content_unavailable)).build())
                 .build()
             is CarBrowseState.Loaded -> {
                 val list = ItemList.Builder().setNoItemsMessage(carContext.getString(R.string.car_no_content))
-                loaded.items.take(80).forEach { item ->
+                loaded.items.take(80).forEachIndexed { index, item ->
                     list.addItem(Row.Builder()
+                        .withCarArtwork(item, index)
                         .setTitle(item.mediaMetadata.title?.toString().orEmpty().ifBlank { item.mediaId })
                         .apply {
                             (item.mediaMetadata.subtitle ?: item.mediaMetadata.artist)?.toString()
@@ -451,7 +485,10 @@ private class LevyraSearchCarScreen(
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onDestroy(owner: LifecycleOwner) = scope.cancel()
+            override fun onDestroy(owner: LifecycleOwner) {
+                scope.cancel()
+                CarArtwork.release(this@LevyraSearchCarScreen)
+            }
         })
     }
 
@@ -473,8 +510,9 @@ private class LevyraSearchCarScreen(
         results?.let { items ->
             val emptyMessage = failureMessage ?: carContext.getString(R.string.car_no_results)
             val list = ItemList.Builder().setNoItemsMessage(emptyMessage)
-            items.take(80).forEach { item ->
+            items.take(80).forEachIndexed { index, item ->
                 list.addItem(Row.Builder()
+                    .withCarArtwork(item, index)
                     .setTitle(item.mediaMetadata.title?.toString().orEmpty().ifBlank { item.mediaId })
                     .apply {
                         (item.mediaMetadata.subtitle ?: item.mediaMetadata.artist)?.toString()?.takeIf(String::isNotBlank)?.let(::addText)
@@ -530,6 +568,7 @@ private class LevyraSearchCarScreen(
                 results = found
                 searching = false
                 invalidate()
+                CarArtwork.preload(this@LevyraSearchCarScreen, carContext, found) { if (requestGeneration == generation) invalidate() }
             }
         }
     }
@@ -575,6 +614,99 @@ private class LevyraNowPlayingCarScreen(
     }
 }
 
+private object CarArtwork {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val bitmaps = LruCache<String, Bitmap>(CAR_ARTWORK_CACHE_ENTRIES)
+    private val waiters = mutableMapOf<String, MutableMap<Screen, () -> Unit>>()
+    private val pendingRefresh = linkedMapOf<Screen, () -> Unit>()
+    private var refreshScheduled = false
+
+    fun icon(item: MediaItem, index: Int): CarIcon? {
+        if (index >= CAR_ARTWORK_ROWS) return null
+        val bitmap = item.mediaMetadata.artworkUri?.toString()?.let(bitmaps::get) ?: return null
+        return CarIcon.Builder(IconCompat.createWithBitmap(bitmap)).build()
+    }
+
+    fun preload(owner: Screen, context: Context, items: List<MediaItem>, onLoaded: () -> Unit) {
+        val appContext = context.applicationContext
+        items.take(CAR_ARTWORK_ROWS)
+            .mapNotNull { it.mediaMetadata.artworkUri?.toString() }
+            .distinct()
+            .filter { bitmaps.get(it) == null }
+            .forEach { key ->
+                val pending = waiters[key]
+                if (pending != null) {
+                    pending[owner] = onLoaded
+                    return@forEach
+                }
+                waiters[key] = linkedMapOf(owner to onLoaded)
+                scope.launch {
+                    val bitmap = loadCarBitmap(SingletonImageLoader.get(appContext), appContext, key)
+                    bitmap?.let { bitmaps.put(key, it) }
+                    val waiting = waiters.remove(key).orEmpty()
+                    if (bitmap != null) refreshLater(waiting)
+                }
+            }
+    }
+
+    fun release(owner: Screen) {
+        waiters.values.forEach { it.remove(owner) }
+        pendingRefresh.remove(owner)
+    }
+
+    private fun refreshLater(callbacks: Map<Screen, () -> Unit>) {
+        pendingRefresh.putAll(callbacks)
+        if (refreshScheduled) return
+        refreshScheduled = true
+        scope.launch {
+            delay(CAR_ARTWORK_REFRESH_MS)
+            refreshScheduled = false
+            val refresh = pendingRefresh.values.toList()
+            pendingRefresh.clear()
+            refresh.forEach { it() }
+        }
+    }
+}
+
+private fun Row.Builder.withCarArtwork(item: MediaItem, index: Int): Row.Builder = apply {
+    CarArtwork.icon(item, index)?.let { setImage(it, Row.IMAGE_TYPE_LARGE) }
+}
+
+private suspend fun loadCarBitmap(loader: ImageLoader, context: Context, data: String): Bitmap? = try {
+    val request = ImageRequest.Builder(context).data(data).size(CAR_ARTWORK_PX).allowHardware(false).build()
+    (loader.execute(request) as? SuccessResult)?.image?.toBitmap(CAR_ARTWORK_PX, CAR_ARTWORK_PX)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    null
+}
+
+private object CarBrowseCache {
+    private const val MAX_ENTRIES = 48
+    private val entries = object : LinkedHashMap<String, List<MediaItem>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<MediaItem>>?) = size > MAX_ENTRIES
+    }
+
+    operator fun get(parentId: String): List<MediaItem>? = entries[parentId]
+
+    operator fun set(parentId: String, items: List<MediaItem>) {
+        entries[parentId] = items
+    }
+}
+
+@UnstableApi
+private fun CoroutineScope.prefetchCarFolders(
+    browserProvider: () -> ListenableFuture<MediaBrowser>,
+    parentIds: List<String?>
+) = launch {
+    parentIds.asSequence()
+        .filterNotNull()
+        .distinct()
+        .filter { CarBrowseCache[it] == null }
+        .take(CAR_PREFETCH_FOLDERS)
+        .forEach { loadChildren(browserProvider, it) }
+}
+
 @UnstableApi
 private suspend fun loadChildren(
     browserProvider: () -> ListenableFuture<MediaBrowser>,
@@ -585,23 +717,27 @@ private suspend fun loadChildren(
         .awaitCarFuture(CAR_BROWSE_TIMEOUT_MS, cancelOnCancellation = true)
         .requireCarSuccess()
         .value?.toList().orEmpty()
+    CarBrowseCache[parentId] = items
     CarBrowseResult.Success(items)
 } catch (timeout: TimeoutCancellationException) {
     Timber.w(timeout, "Android Auto template browse timed out for $parentId")
-    CarBrowseResult.Failure
+    CarBrowseResult.Failure(null)
 } catch (cancelled: CancellationException) {
     throw cancelled
 } catch (error: Exception) {
     Timber.w(error, "Android Auto template browse failed for $parentId")
-    CarBrowseResult.Failure
+    CarBrowseResult.Failure((error as? CarLibraryException)?.userMessage)
 }
 
-private class CarLibraryException(val timedOut: Boolean) : Exception("Car library request failed")
+private class CarLibraryException(val timedOut: Boolean, val userMessage: String? = null) : Exception("Car library request failed")
 
 @UnstableApi
 private fun <T> LibraryResult<T>.requireCarSuccess(): LibraryResult<T> {
     if (resultCode != LibraryResult.RESULT_SUCCESS) {
-        throw CarLibraryException(sessionError?.extras?.getString(AndroidAutoLibrary.EXTRA_SEARCH_FAILURE) == "timeout")
+        throw CarLibraryException(
+            timedOut = sessionError?.extras?.getString(AndroidAutoLibrary.EXTRA_SEARCH_FAILURE) == "timeout",
+            userMessage = sessionError?.message?.takeIf(String::isNotBlank)
+        )
     }
     return this
 }
@@ -623,6 +759,11 @@ private suspend fun <T> ListenableFuture<T>.awaitCarFuture(timeoutMs: Long, canc
 }
 
 private const val CAR_CONNECTION_TIMEOUT_MS = 8_000L
+private const val CAR_PREFETCH_FOLDERS = 6
+private const val CAR_ARTWORK_ROWS = 20
+private const val CAR_ARTWORK_PX = 72
+private const val CAR_ARTWORK_CACHE_ENTRIES = 120
+private const val CAR_ARTWORK_REFRESH_MS = 120L
 private const val CAR_BROWSE_TIMEOUT_MS = 15_000L
 private const val CAR_SEARCH_TIMEOUT_MS = 15_000L
 private const val CAR_COMMAND_TIMEOUT_MS = 8_000L
