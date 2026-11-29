@@ -83,7 +83,12 @@ internal class LiveRadioController(
         liveRadioTriedStreams = setOf(station.preferredStreamUrl, station.alternateStreamUrl)
         liveRadioSiblingStreams = null
         liveRadioArtwork = ""
-        if (liveRadioQueueSnapshot == null) {
+        val externalPreserved = queueEngine.transientPreservedSnapshot
+        if (liveRadioQueueSnapshot == null && externalPreserved != null) {
+            liveRadioQueueSnapshot = externalPreserved
+            liveRadioPlayNextPendingIdentities = emptyList()
+            queueEngine.replaceTransient(listOf(track), 0)
+        } else if (liveRadioQueueSnapshot == null) {
             liveRadioQueueSnapshot = queueEngine.state.value
             liveRadioPlayNextPendingIdentities = emptyList()
             queueEngine.beginTransientPlayback(liveRadioQueueSnapshot!!, listOf(track), 0)

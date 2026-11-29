@@ -60,9 +60,17 @@ internal fun rememberRadioFavoriteGroups(
     sort: RadioFavoriteSort,
     languageCode: String
 ): List<RadioFavoriteGroup<RadioStation>> = remember(favorites, sort, languageCode) {
+    localizedRadioFavoriteGroups(favorites, sort, languageCode)
+}
+
+internal fun localizedRadioFavoriteGroups(
+    favorites: List<RadioStation>,
+    sort: RadioFavoriteSort,
+    languageCode: String
+): List<RadioFavoriteGroup<RadioStation>> {
     val copy = radioFavoriteSortCopy(languageCode)
     val radioStrings = LevyraLiveRadioCatalog.forCode(languageCode)
-    radioFavoriteGroups(
+    return radioFavoriteGroups(
         items = favorites,
         sort = sort,
         locale = Locale.forLanguageTag(languageCode),

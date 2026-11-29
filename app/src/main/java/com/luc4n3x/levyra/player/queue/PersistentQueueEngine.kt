@@ -251,6 +251,8 @@ class PersistentQueueEngine internal constructor(
     private val tombstones = AutoQueueTombstones()
     @Volatile private var transientPlaybackActive: Boolean = false
     val isTransientPlaybackActive: Boolean get() = transientPlaybackActive
+    @Volatile private var transientPreserved: PlaybackQueueSnapshot? = null
+    val transientPreservedSnapshot: PlaybackQueueSnapshot? get() = transientPreserved?.takeIf { transientPlaybackActive }
     @Volatile private var feedback: RecommendationFeedback = RecommendationFeedback.Empty
     private var feedbackPublished = false
 
@@ -287,6 +289,7 @@ class PersistentQueueEngine internal constructor(
         fallbackRadioEnabled: Boolean = false
     ): PlaybackQueueSnapshot = switchMutex.withLock {
         transientPlaybackActive = false
+        transientPreserved = null
         val restored = runCatching { store.load(store.activeSpaceId()) }
             .onFailure { Timber.w(it, "Persistent queue restore failed") }
             .getOrNull()
@@ -499,6 +502,7 @@ class PersistentQueueEngine internal constructor(
         positionPersistJob?.cancel()
         val durableSnapshot = preservedSnapshot.toPersistent()
         transientPlaybackActive = true
+        transientPreserved = preservedSnapshot
         synchronized(lock) { playNextIntent = null }
         scope.launch {
             persistMutex.withLock {
@@ -533,6 +537,7 @@ class PersistentQueueEngine internal constructor(
 
     fun endTransientPlayback(snapshot: PlaybackQueueSnapshot): PlaybackQueueSnapshot {
         transientPlaybackActive = false
+        transientPreserved = null
         return restoreSnapshot(snapshot)
     }
 
