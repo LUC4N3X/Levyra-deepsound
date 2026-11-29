@@ -2074,7 +2074,7 @@ class OfflineAudioExporter(
     }
 
     companion object {
-        private val offlineSponsorBlock by lazy { SponsorBlockRepository(timeoutMs = 1_500) }
+        private val offlineSponsorBlock by lazy { SponsorBlockRepository(timeoutMs = 2_500L) }
         fun discardPartialDownload(context: Context, taskKey: String) {
             val appContext = context.applicationContext
             val prefix = "resume-${offlineDownloadTaskFileKey(taskKey)}."

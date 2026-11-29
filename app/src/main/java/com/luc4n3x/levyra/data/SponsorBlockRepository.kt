@@ -8,7 +8,6 @@ import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -24,9 +23,9 @@ class SponsorBlockRepository internal constructor(
     private val fetcher: SponsorBlockHttpFetcher,
     private val clockMs: () -> Long
 ) {
-    constructor() : this(UrlConnectionSponsorBlockHttpFetcher(), System::currentTimeMillis)
+    constructor() : this(OkHttpSponsorBlockHttpFetcher(), System::currentTimeMillis)
 
-    internal constructor(timeoutMs: Int) : this(
+    internal constructor(timeoutMs: Long) : this(
         OkHttpSponsorBlockHttpFetcher(timeoutMs),
         System::currentTimeMillis
     )
@@ -203,40 +202,14 @@ internal class SponsorBlockHttpResponse(
     }
 }
 
-private class UrlConnectionSponsorBlockHttpFetcher : SponsorBlockHttpFetcher {
-    override fun fetch(url: String): SponsorBlockHttpResponse {
-        val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 9000
-            readTimeout = 11000
-            setInstanceFollowRedirects(false)
-            setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "LEVYRA Music Player (Android)")
-        }
-        return try {
-            val code = connection.responseCode
-            val body = if (code in 200..299) connection.inputStream else null
-            SponsorBlockHttpResponse(
-                code = code,
-                declaredLength = connection.contentLengthLong,
-                body = body,
-                closeAction = connection::disconnect
-            )
-        } catch (error: Throwable) {
-            connection.disconnect()
-            throw error
-        }
-    }
-}
-
-private class OkHttpSponsorBlockHttpFetcher(private val timeoutMs: Int) : SponsorBlockHttpFetcher {
+private class OkHttpSponsorBlockHttpFetcher(private val timeoutMs: Long = 0L) : SponsorBlockHttpFetcher {
     override fun fetch(url: String): SponsorBlockHttpResponse {
         val request = Request.Builder().url(url)
             .header("Accept", "application/json")
             .header("User-Agent", "LEVYRA Music Player (Android)")
             .build()
         val call = LevyraHttpClientFactory.externalIntegrations().newCall(request)
-        call.timeout().timeout(timeoutMs.toLong(), TimeUnit.MILLISECONDS)
+        if (timeoutMs > 0L) call.timeout().timeout(timeoutMs, TimeUnit.MILLISECONDS)
         val response = call.execute()
         val body = response.body
         return SponsorBlockHttpResponse(response.code, body.contentLength(), body.byteStream(), response::close)
