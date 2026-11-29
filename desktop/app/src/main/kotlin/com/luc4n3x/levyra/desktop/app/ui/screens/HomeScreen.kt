@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -66,6 +67,9 @@ import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
 import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
+import com.luc4n3x.levyra.desktop.app.ui.components.hoverLift
+import com.luc4n3x.levyra.desktop.app.ui.components.animateHoverLift
 import com.luc4n3x.levyra.desktop.app.ui.components.ExpressiveSectionHeader
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.SectionPlayButton
@@ -109,6 +113,8 @@ fun HomeScreen(
     discover: DiscoverUiState,
     soundtrack: SoundtrackUiState,
     artistPortraits: Map<String, String>,
+    artistListeners: Map<String, Long>,
+    onRequestListeners: (List<String>) -> Unit,
     feed: com.luc4n3x.levyra.desktop.app.state.HomeFeedState,
     currentTrack: Track?,
     isPlaying: Boolean,
@@ -168,7 +174,12 @@ fun HomeScreen(
             .distinctBy { it.lowercase() }
             .take(ARTIST_LIMIT)
     }
-    LaunchedEffect(trendingArtists) { if (trendingArtists.isNotEmpty()) onRequestPortraits(trendingArtists) }
+    LaunchedEffect(trendingArtists) {
+        if (trendingArtists.isNotEmpty()) {
+            onRequestPortraits(trendingArtists)
+            onRequestListeners(trendingArtists)
+        }
+    }
 
     ScrollableColumn(
         modifier = modifier.fillMaxWidth(),
@@ -271,7 +282,7 @@ fun HomeScreen(
             }
         }
 
-        homeCatalogSections(discover, feed, actions, artistPortraits, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases)
+        homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases)
     }
 }
 
@@ -361,7 +372,7 @@ private fun LazyListScope.dailyDiscovery(
                 ) {
                     items(dailyPicks, key = { "daily-${it.track.id}" }) { pick ->
                         val copy = remember(code) { discoveryCopy(code) }
-                        PosterCard(
+                        DiscoverCard(
                             pick.track,
                             reason = when {
                                 pick.seed.id != pick.track.id && pick.seed.artist.isNotBlank() ->
@@ -443,15 +454,17 @@ private fun OrbitGrid(tracks: List<Track>, onPlay: (Int) -> Unit) {
 private fun OverlayTile(track: Track, modifier: Modifier, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Box(
         modifier
             .aspectRatio(1f)
+            .hoverLift({ lift }, TileShape)
             .clip(TileShape)
             .hoverable(interaction)
             .clickable(role = Role.Button, onClick = onClick)
     ) {
         Artwork(track.artworkUrl, Modifier.fillMaxSize().graphicsLayer {
-            val scale = if (hovered) 1.04f else 1f
+            val scale = 1f + 0.07f * lift
             scaleX = scale
             scaleY = scale
         }, cornerRadius = 0.dp)
@@ -485,7 +498,7 @@ internal fun DiscoveryCard(
     val shape = RoundedCornerShape(32.dp)
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val lift by animateFloatAsState(if (hovered) 1f else 0f, label = "discovery-deck")
+    val lift by animateHoverLift(hovered)
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         BoxWithConstraints(
             Modifier.widthIn(max = 1080.dp).fillMaxWidth()
@@ -673,19 +686,116 @@ private const val TeaserMaxCards = 6
 private const val TeaserMinCards = 3
 
 @Composable
+private fun DiscoverCard(track: Track, reason: String?, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val lift by animateHoverLift(hovered)
+    val tone by produceState(Color(0xFF26262B), track.artworkUrl) {
+        value = ArtworkPalette.accentFor(track.artworkUrl) ?: value
+    }
+    val accent by animateColorAsState(tone, tween(400))
+    val shape = RoundedCornerShape(22.dp)
+    Column(
+        Modifier
+            .width(DiscoverCardWidth)
+            .graphicsLayer {
+                translationY = -6.dp.toPx() * lift
+                shadowElevation = 22.dp.toPx() * lift
+                this.shape = shape
+                clip = false
+                ambientShadowColor = accent
+                spotShadowColor = accent
+            }
+            .clip(shape)
+            .background(
+                Brush.verticalGradient(
+                    0f to lerp(accent, Color.Black, 0.35f),
+                    0.62f to lerp(accent, Color.Black, 0.72f),
+                    1f to Color(0xFF0B0B0C)
+                )
+            )
+            .border(1.dp, Color.White.copy(alpha = 0.06f + 0.10f * lift), shape)
+            .hoverable(interaction)
+            .clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
+            .padding(10.dp)
+    ) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp))) {
+            Artwork(track.artworkUrl, Modifier.fillMaxSize().graphicsLayer {
+                val scale = 1f + 0.06f * lift
+                scaleX = scale
+                scaleY = scale
+            }, cornerRadius = 0.dp)
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.35f * lift))))
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(10.dp)
+                    .size(44.dp)
+                    .graphicsLayer {
+                        val scale = 0.6f + 0.4f * lift
+                        scaleX = scale
+                        scaleY = scale
+                        alpha = lift
+                    }
+                    .clip(CircleShape)
+                    .background(Color.White),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(LevyraIcons.Play, contentDescription = null, tint = Color(0xFF111114), modifier = Modifier.size(18.dp))
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(
+            track.title,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+            color = Color.White,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 4.dp).hoverMarquee(hovered)
+        )
+        Text(
+            track.artist,
+            style = MaterialTheme.typography.bodySmall,
+            color = Color.White.copy(alpha = 0.72f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 4.dp).hoverMarquee(hovered)
+        )
+        Row(
+            Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 4.dp).height(32.dp),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (reason != null) {
+                Icon(LevyraIcons.Radio, contentDescription = null, tint = lerp(accent, Color.White, 0.55f), modifier = Modifier.padding(top = 1.dp).size(13.dp))
+                Text(
+                    reason,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.62f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun PosterCard(track: Track, rank: Int? = null, reason: String? = null, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Box(
         Modifier
             .width(212.dp)
             .height(288.dp)
+            .hoverLift({ lift }, PosterShape)
             .clip(PosterShape)
             .hoverable(interaction)
             .clickable(role = Role.Button, onClick = onClick)
     ) {
         Artwork(track.artworkUrl, Modifier.fillMaxSize().graphicsLayer {
-            val scale = if (hovered) 1.04f else 1f
+            val scale = 1f + 0.07f * lift
             scaleX = scale
             scaleY = scale
         }, cornerRadius = 0.dp)
@@ -735,6 +845,7 @@ private fun PosterCard(track: Track, rank: Int? = null, reason: String? = null, 
 internal fun CuratedCard(title: String, subtitle: String, artworkUrl: String, modifier: Modifier = Modifier.width(CuratedSize), onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Column(
         modifier.hoverable(interaction).clickable(interaction, indication = null, role = Role.Button, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -750,7 +861,8 @@ internal fun CuratedCard(title: String, subtitle: String, artworkUrl: String, mo
             Artwork(
                 artworkUrl,
                 Modifier.fillMaxSize().graphicsLayer {
-                    val scale = if (hovered) 1.03f else 1f
+                    val scale = 1f + 0.05f * lift
+                    translationY = -5.dp.toPx() * lift
                     scaleX = scale
                     scaleY = scale
                 },
@@ -780,13 +892,14 @@ internal fun VideoCard(
     }
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Column(
         Modifier.width(VideoWidth).hoverable(interaction).clickable(role = Role.Button, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Box(Modifier.width(VideoWidth).aspectRatio(16f / 9f).clip(RoundedCornerShape(22.dp))) {
+        Box(Modifier.width(VideoWidth).aspectRatio(16f / 9f).hoverLift({ lift }, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))) {
             Artwork(track.artworkUrl, Modifier.fillMaxSize().graphicsLayer {
-                val scale = if (hovered) 1.03f else 1f
+                val scale = 1f + 0.06f * lift
                 scaleX = scale
                 scaleY = scale
             }, cornerRadius = 0.dp)
@@ -807,6 +920,7 @@ internal fun VideoCard(
 private fun AlbumCard(track: Track, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Column(
         Modifier
             .width(AlbumSize)
@@ -817,7 +931,8 @@ private fun AlbumCard(track: Track, onClick: () -> Unit) {
         Artwork(
             track.artworkUrl,
             Modifier.size(AlbumSize).graphicsLayer {
-                val scale = if (hovered) 1.03f else 1f
+                val scale = 1f + 0.05f * lift
+                translationY = -5.dp.toPx() * lift
                 scaleX = scale
                 scaleY = scale
             },
@@ -829,14 +944,28 @@ private fun AlbumCard(track: Track, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ArtistBubble(name: String, portraitUrl: String, onClick: () -> Unit) {
+internal fun ArtistBubble(name: String, portraitUrl: String, onClick: () -> Unit, subtitle: String? = null) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredOrFocusedAsState()
+    val lift by animateHoverLift(hovered)
     Column(
-        Modifier.width(150.dp).clip(RoundedCornerShape(20.dp)).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
+        Modifier.width(150.dp).hoverable(interaction).clickable(interaction, indication = null, role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Artwork(portraitUrl, Modifier.size(132.dp).clip(CircleShape), cornerRadius = 66.dp, iconSize = 32.dp)
-        Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
+        Box(Modifier.size(132.dp).hoverLift({ lift }, CircleShape).clip(CircleShape)) {
+            Artwork(portraitUrl, Modifier.fillMaxSize().graphicsLayer {
+                val scale = 1f + 0.08f * lift
+                scaleX = scale
+                scaleY = scale
+            }, cornerRadius = 66.dp, iconSize = 32.dp)
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
+            if (subtitle != null) {
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 
@@ -924,6 +1053,7 @@ private fun trackIdentity(track: Track): String = buildString {
 private val Gutter: Dp = 32.dp
 private val TileShape = RoundedCornerShape(18.dp)
 private val PosterShape = RoundedCornerShape(26.dp)
+private val DiscoverCardWidth = 220.dp
 private val AlbumSize = 196.dp
 private val VideoWidth = 340.dp
 private val CuratedSize = 196.dp
@@ -942,6 +1072,7 @@ private fun LazyListScope.homeCatalogSections(
     feed: com.luc4n3x.levyra.desktop.app.state.HomeFeedState,
     actions: TrackActions,
     artistPortraits: Map<String, String>,
+    artistListeners: Map<String, Long>,
     trendingArtists: List<String>,
     code: String,
     strings: com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings,
@@ -985,7 +1116,12 @@ private fun LazyListScope.homeCatalogSections(
                     horizontalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
                     items(trendingArtists, key = { "artist-$it" }) { name ->
-                        ArtistBubble(name, artistPortraits[name.lowercase()].orEmpty(), onClick = { onOpenArtist(name) })
+                        ArtistBubble(
+                            name = name,
+                            portraitUrl = artistPortraits[name.lowercase()].orEmpty(),
+                            onClick = { onOpenArtist(name) },
+                            subtitle = artistListeners[name.lowercase()]?.let { "${formatViewCount(it, code)} ${shared.monthlyListeners}" }
+                        )
                     }
                 }
             }

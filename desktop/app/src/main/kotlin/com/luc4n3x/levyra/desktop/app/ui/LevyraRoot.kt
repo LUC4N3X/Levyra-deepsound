@@ -68,6 +68,7 @@ import com.luc4n3x.levyra.desktop.app.ui.screens.NowPlayingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.OnboardingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistSyncDialog
+import com.luc4n3x.levyra.desktop.app.ui.screens.BrowseTile
 import com.luc4n3x.levyra.desktop.app.ui.screens.SearchScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.SettingsScreen
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraMotion
@@ -108,6 +109,7 @@ fun LevyraRoot(model: LevyraAppModel) {
     val soundtrack by model.soundtrackController.soundtrack.collectAsState()
     val artistReferences by model.soundtrackController.artistReferences.collectAsState()
     val artistPortraits = remember(artistReferences) { artistReferences.mapValues { it.value.artworkUrl } }
+    val artistListeners by model.catalogController.artistListeners.collectAsState()
     val homeFeed by model.homeFeedController.feed.collectAsState()
     var localSearchResults by remember { mutableStateOf<List<Track>>(emptyList()) }
 
@@ -234,7 +236,7 @@ fun LevyraRoot(model: LevyraAppModel) {
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                     ) {
-                        val compactNavigation = navCompactOverride ?: (maxWidth < 1_100.dp)
+                        val compactNavigation = navCompactOverride ?: true
                         Column(modifier = Modifier.fillMaxSize()) {
                             Row(
                                 modifier = Modifier
@@ -282,6 +284,8 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                     discover = discover,
                                                     soundtrack = soundtrack,
                                                     artistPortraits = artistPortraits,
+                                                    artistListeners = artistListeners,
+                                                    onRequestListeners = model.catalogController::requestArtistListeners,
                                                     feed = homeFeed,
                                                     onOpenCollection = model::openCollection,
                                                     currentTrack = playback.current,
@@ -358,19 +362,41 @@ fun LevyraRoot(model: LevyraAppModel) {
 
                                                 Destination.DISCOVER -> ExploreHost(model, settings.contentCountry, actions)
 
-                                                Destination.SEARCH -> SearchScreen(
-                                                    state = search,
-                                                    recentSearches = library.recentSearches,
-                                                    contentCountry = settings.contentCountry,
-                                                    actions = actions,
-                                                    onQueryChange = model.catalogController::onQueryChange,
-                                                    onSubmit = model.catalogController::submit,
-                                                    onFilterChange = model.catalogController::setFilter,
-                                                    onLoadMore = model.catalogController::loadMoreSearch,
-                                                    onOpenCollection = model::openCollection,
-                                                    onClearRecent = model.libraryStore::clearRecentSearches,
-                                                    localResults = localSearchResults
-                                                )
+                                                Destination.SEARCH -> {
+                                                    val moods by model.moodsController.moods.collectAsState()
+                                                    LaunchedEffect(strings.languageCode, settings.contentCountry) {
+                                                        model.moodsController.load(strings.languageCode, settings.contentCountry, false)
+                                                    }
+                                                    val moodTiles = remember(moods.categories, moods.artwork) {
+                                                        moods.categories.map { BrowseTile(it.params, it.title, moods.artwork[it.params].orEmpty(), it) }
+                                                    }
+                                                    SearchScreen(
+                                                        state = search,
+                                                        recentSearches = library.recentSearches,
+                                                        contentCountry = settings.contentCountry,
+                                                        actions = actions,
+                                                        onQueryChange = model.catalogController::onQueryChange,
+                                                        onSubmit = model.catalogController::submit,
+                                                        onFilterChange = model.catalogController::setFilter,
+                                                        onLoadMore = model.catalogController::loadMoreSearch,
+                                                        onOpenCollection = model::openCollection,
+                                                        onClearRecent = model.libraryStore::clearRecentSearches,
+                                                        localResults = localSearchResults,
+                                                        artistPortraits = artistPortraits,
+                                                        onRequestPortraits = model.soundtrackController::requestPortraits,
+                                                        onOpenArtist = model::openTrendingArtist,
+                                                        artistListeners = artistListeners,
+                                                        onRequestListeners = model.catalogController::requestArtistListeners,
+                                                        moodTiles = moodTiles,
+                                                        onRequestMoodArtwork = model.moodsController::requestArtwork,
+                                                        onOpenMoodTile = { tile ->
+                                                            tile.category?.let { category ->
+                                                                model.moodsController.open(category)
+                                                                model.navigate(Destination.MOODS)
+                                                            }
+                                                        }
+                                                    )
+                                                }
 
                                                 Destination.COLLECTION -> {
                                                     val activeId = collection.ref?.id

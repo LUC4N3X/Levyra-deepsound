@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
+import com.luc4n3x.levyra.desktop.app.WindowsCaption
 import com.luc4n3x.levyra.desktop.app.ui.components.CountryPicker
 import com.luc4n3x.levyra.desktop.app.ui.components.EqualizerBars
 import com.luc4n3x.levyra.desktop.app.ui.components.LanguagePicker
@@ -577,6 +578,20 @@ private fun SettingsPrimaryPages(
                 body = strings.settingsMediaKeysBody,
                 checked = settings.globalMediaKeys,
                 onCheckedChange = { value -> onUpdate { it.copy(globalMediaKeys = value) } }
+            )
+            if (WindowsCaption.isSupported) {
+                SettingsToggle(
+                    title = strings.customTitleBar,
+                    body = strings.customTitleBarBody,
+                    checked = settings.customTitleBar,
+                    onCheckedChange = { value -> onUpdate { it.copy(customTitleBar = value) } }
+                )
+            }
+            SettingsToggle(
+                title = strings.waveformSeekBar,
+                body = strings.waveformSeekBarBody,
+                checked = settings.waveformSeekBar,
+                onCheckedChange = { value -> onUpdate { it.copy(waveformSeekBar = value) } }
             )
             SettingsToggle(
                 title = strings.settingsResume,

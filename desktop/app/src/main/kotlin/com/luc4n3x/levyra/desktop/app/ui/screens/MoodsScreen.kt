@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -58,6 +59,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.state.MoodsUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.hoverLift
+import com.luc4n3x.levyra.desktop.app.ui.components.animateHoverLift
 import com.luc4n3x.levyra.desktop.app.ui.components.ExpressiveSectionHeader
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.SectionTints
@@ -103,9 +106,7 @@ fun MoodsScreen(
         ) + state.categories.map { BrowseTile(it.params, it.title, state.artwork[it.params].orEmpty(), it) }
     }
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val columns = ((maxWidth - Gutter * 2 + TileGap) / (TileMinWidth + TileGap)).toInt().coerceIn(2, MAX_COLUMNS)
-        val palettes = remember(tiles, columns) { browsePaletteIndices(tiles.map { it.identity }, BrowsePalettes.size, columns) }
-        val rows = remember(tiles, columns) { tiles.withIndex().chunked(columns) }
+        val columns = moodBrowseColumns(maxWidth - Gutter * 2)
         ScrollableColumn(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 18.dp, bottom = 32.dp),
@@ -114,26 +115,12 @@ fun MoodsScreen(
             item(key = "moods-header") {
                 ExpressiveSectionHeader(GridIcon, SectionTints.Amber, remember(code) { searchBrowseCopy(code).browseTitle })
             }
-            items(rows, key = { row -> "moods-row-${row.first().value.identity}" }) { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TileGap)) {
-                    row.forEach { (index, tile) ->
-                        val category = tile.category
-                        if (category != null) LaunchedEffect(category.params) { onRequestArtwork(category.params) }
-                        BrowseCard(
-                            title = tile.title,
-                            artworkUrl = tile.artworkUrl,
-                            accent = BrowsePalettes[palettes[index]],
-                            modifier = Modifier.weight(1f).height(TileHeight),
-                            onClick = {
-                                when {
-                                    category != null -> onOpenCategory(category)
-                                    tile.identity == "new-releases" -> onOpenNewReleases()
-                                    else -> onOpenLocalWave()
-                                }
-                            }
-                        )
-                    }
-                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            moodBrowseRows(tiles, columns, "moods-row", onRequestArtwork) { tile ->
+                val category = tile.category
+                when {
+                    category != null -> onOpenCategory(category)
+                    tile.identity == "new-releases" -> onOpenNewReleases()
+                    else -> onOpenLocalWave()
                 }
             }
             if (state.categories.isEmpty()) {
@@ -218,7 +205,7 @@ private fun BrowseCard(title: String, artworkUrl: String, accent: Pair<Color, Co
     val (start, end) = accent
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
-    val lift by animateFloatAsState(if (hovered) 1f else 0f, label = "moods-tile-hover")
+    val lift by animateHoverLift(hovered)
     Box(
         modifier
             .graphicsLayer {
@@ -226,6 +213,7 @@ private fun BrowseCard(title: String, artworkUrl: String, accent: Pair<Color, Co
                 scaleX = scale
                 scaleY = scale
             }
+            .hoverLift({ lift }, TileShape, glow = end)
             .clip(TileShape)
             .background(Brush.linearGradient(listOf(lerp(start, Color.Black, 0.18f), lerp(end, Color.Black, 0.38f))))
             .hoverable(interaction)
@@ -300,6 +288,7 @@ private fun TiltedCover(artworkUrl: String, fallback: Color, modifier: Modifier,
 private fun PlaylistCard(playlist: MoodPlaylist, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
+    val lift by animateHoverLift(hovered)
     Column(
         Modifier
             .width(PlaylistSize)
@@ -310,7 +299,8 @@ private fun PlaylistCard(playlist: MoodPlaylist, onClick: () -> Unit) {
         Artwork(
             playlist.artworkUrl,
             Modifier.size(PlaylistSize).graphicsLayer {
-                val scale = if (hovered) 1.03f else 1f
+                val scale = 1f + 0.05f * lift
+                translationY = -5.dp.toPx() * lift
                 scaleX = scale
                 scaleY = scale
             },
@@ -323,7 +313,37 @@ private fun PlaylistCard(playlist: MoodPlaylist, onClick: () -> Unit) {
     }
 }
 
-private class BrowseTile(val identity: String, val title: String, val artworkUrl: String, val category: MoodCategory?)
+internal class BrowseTile(val identity: String, val title: String, val artworkUrl: String, val category: MoodCategory?)
+
+internal fun moodBrowseColumns(width: Dp): Int =
+    ((width + TileGap) / (TileMinWidth + TileGap)).toInt().coerceIn(2, MAX_COLUMNS)
+
+internal fun LazyListScope.moodBrowseRows(
+    tiles: List<BrowseTile>,
+    columns: Int,
+    keyPrefix: String,
+    onRequestArtwork: (String) -> Unit,
+    onClick: (BrowseTile) -> Unit
+) {
+    val palettes = browsePaletteIndices(tiles.map { it.identity }, BrowsePalettes.size, columns)
+    val rows = tiles.withIndex().chunked(columns)
+    items(rows, key = { row -> "$keyPrefix-${row.first().value.identity}" }) { row ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TileGap)) {
+            row.forEach { (index, tile) ->
+                val category = tile.category
+                if (category != null) LaunchedEffect(category.params) { onRequestArtwork(category.params) }
+                BrowseCard(
+                    title = tile.title,
+                    artworkUrl = tile.artworkUrl,
+                    accent = BrowsePalettes[palettes[index]],
+                    modifier = Modifier.weight(1f).height(TileHeight),
+                    onClick = { onClick(tile) }
+                )
+            }
+            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+        }
+    }
+}
 
 internal fun MoodPlaylist.toCollectionRef() = CollectionRef(
     id = id,

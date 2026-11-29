@@ -60,9 +60,14 @@ import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.domain.southAsianMusic
+import com.luc4n3x.levyra.ui.i18n.searchBrowseCopy
+import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.BoxWithConstraints
 
 @Composable
-fun SearchScreen(
+internal fun SearchScreen(
     state: SearchUiState,
     recentSearches: List<String>,
     contentCountry: String,
@@ -74,6 +79,14 @@ fun SearchScreen(
     onOpenCollection: (CollectionRef) -> Unit,
     onClearRecent: () -> Unit,
     localResults: List<Track>,
+    artistPortraits: Map<String, String>,
+    onRequestPortraits: (List<String>) -> Unit,
+    onOpenArtist: (String) -> Unit,
+    artistListeners: Map<String, Long>,
+    onRequestListeners: (List<String>) -> Unit,
+    moodTiles: List<BrowseTile>,
+    onRequestMoodArtwork: (String) -> Unit,
+    onOpenMoodTile: (BrowseTile) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalStrings.current
@@ -165,7 +178,14 @@ fun SearchScreen(
             state.submittedQuery.isBlank() -> SearchLanding(
                 country = contentCountry,
                 recentSearches = recentSearches,
-                accent = accent,
+                artistPortraits = artistPortraits,
+                onRequestPortraits = onRequestPortraits,
+                onOpenArtist = onOpenArtist,
+                artistListeners = artistListeners,
+                onRequestListeners = onRequestListeners,
+                moodTiles = moodTiles,
+                onRequestMoodArtwork = onRequestMoodArtwork,
+                onOpenMoodTile = onOpenMoodTile,
                 onSelect = onSubmit,
                 onClearRecent = onClearRecent,
                 modifier = Modifier.weight(1f)
@@ -289,7 +309,14 @@ private fun SearchField(
 private fun SearchLanding(
     country: String,
     recentSearches: List<String>,
-    accent: Color,
+    artistPortraits: Map<String, String>,
+    onRequestPortraits: (List<String>) -> Unit,
+    onOpenArtist: (String) -> Unit,
+    artistListeners: Map<String, Long>,
+    onRequestListeners: (List<String>) -> Unit,
+    moodTiles: List<BrowseTile>,
+    onRequestMoodArtwork: (String) -> Unit,
+    onOpenMoodTile: (BrowseTile) -> Unit,
     onSelect: (String) -> Unit,
     onClearRecent: () -> Unit,
     modifier: Modifier = Modifier
@@ -297,131 +324,54 @@ private fun SearchLanding(
     val strings = LocalStrings.current
     val regionalMusic = southAsianMusic[strings.languageCode]?.takeIf { it.country.equals(country, ignoreCase = true) }
         ?: southAsianMusic.getValue("ur").takeIf { it.country.equals(country, ignoreCase = true) }
-    val discovery = regionalMusic?.let { SearchDiscovery(it.quickSearches, it.artists, it.localTitle) }
-        ?: discoveryForCountry(country)
-    val region = chartRegionName(country, strings.languageCode)
-    val moods = listOf(
-        MoodSuggestion("🔥", strings.searchMoodTrending, discovery.quick.getOrElse(4) { "top hits" }),
-        MoodSuggestion("🏋️", strings.searchMoodWorkout, discovery.quick.getOrElse(7) { "gym workout music" }),
-        MoodSuggestion("🌙", strings.searchMoodNightDrive, discovery.quick.getOrElse(6) { "night drive" }),
-        MoodSuggestion("☁️", strings.searchMoodChill, regionalMusic?.chill ?: "chill music ${discovery.countryKeyword}"),
-        MoodSuggestion("🎉", strings.searchMoodParty, regionalMusic?.party ?: "party hits ${discovery.countryKeyword}"),
-        MoodSuggestion("💜", strings.searchMoodSad, regionalMusic?.sad ?: "sad songs ${discovery.countryKeyword}")
-    )
+    val artists = regionalMusic?.artists ?: discoveryForCountry(country).artists
+    LaunchedEffect(artists) {
+        onRequestPortraits(artists)
+        onRequestListeners(artists)
+    }
+    val shared = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode) }
+    val browseTitle = remember(strings.languageCode) { searchBrowseCopy(strings.languageCode).browseTitle }
 
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(bottom = 30.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp)
-    ) {
-        item {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                color = Color.Transparent,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.linearGradient(
-                                listOf(
-                                    accent.copy(alpha = 0.25f),
-                                    MaterialTheme.colorScheme.surfaceContainerHigh,
-                                    MaterialTheme.colorScheme.surfaceContainer
-                                )
-                            )
-                        )
-                        .padding(horizontal = 28.dp, vertical = 24.dp)
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            text = strings.searchExploreTitle,
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Text(
-                            text = strings.searchExploreSubtitle,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Surface(
-                            modifier = Modifier.padding(top = 6.dp),
-                            shape = RoundedCornerShape(999.dp),
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                        ) {
-                            Text(
-                                text = "${strings.searchRegion} $region",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = accent,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val columns = moodBrowseColumns(maxWidth)
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(top = 18.dp, bottom = 30.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (recentSearches.isNotEmpty()) {
+                item(key = "recent") {
+                    RecentSearches(
+                        recentSearches = recentSearches,
+                        onSelect = onSelect,
+                        onClear = onClearRecent
+                    )
+                }
+            }
+            item(key = "artists") {
+                Column(Modifier.padding(top = 10.dp)) {
+                    SearchSectionTitle(strings.searchPopularArtists)
+                    ShelfRow(
+                        modifier = Modifier.padding(top = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        contentPadding = PaddingValues(end = 20.dp)
+                    ) {
+                        items(artists, key = { "artist-$it" }) { artist ->
+                            ArtistBubble(
+                                name = artist,
+                                portraitUrl = artistPortraits[artist.lowercase()].orEmpty(),
+                                onClick = { onOpenArtist(artist) },
+                                subtitle = artistListeners[artist.lowercase()]?.let { "${formatViewCount(it, strings.languageCode)} ${shared.monthlyListeners}" }
                             )
                         }
                     }
                 }
             }
-        }
-
-        item {
-            SearchSectionTitle(strings.searchQuickPicks)
-            ShelfRow(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(end = 20.dp)
-            ) {
-                items(discovery.quick) { query ->
-                    QuickSearchCard(
-                        query = query,
-                        accent = accent,
-                        onClick = { onSelect(query) }
-                    )
+            if (moodTiles.isNotEmpty()) {
+                item(key = "browse-title") {
+                    Box(Modifier.padding(top = 14.dp, bottom = 2.dp)) { SearchSectionTitle(browseTitle) }
                 }
-            }
-        }
-
-        item {
-            SearchSectionTitle(strings.searchPopularArtists)
-            ShelfRow(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                contentPadding = PaddingValues(end = 20.dp)
-            ) {
-                items(discovery.artists) { artist ->
-                    ArtistSuggestionCard(
-                        artist = artist,
-                        accent = accent,
-                        onClick = { onSelect(artist) }
-                    )
-                }
-            }
-        }
-
-        item {
-            SearchSectionTitle(strings.searchMoods)
-            ShelfRow(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(end = 20.dp)
-            ) {
-                items(moods) { mood ->
-                    MoodCard(
-                        mood = mood,
-                        accent = accent,
-                        onClick = { onSelect(mood.query) }
-                    )
-                }
-            }
-        }
-
-        if (recentSearches.isNotEmpty()) {
-            item {
-                RecentSearches(
-                    recentSearches = recentSearches,
-                    onSelect = onSelect,
-                    onClear = onClearRecent
-                )
+                moodBrowseRows(moodTiles, columns, "search-browse", onRequestMoodArtwork, onOpenMoodTile)
             }
         }
     }
@@ -434,140 +384,6 @@ private fun SearchSectionTitle(title: String) {
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.SemiBold
     )
-}
-
-@Composable
-private fun QuickSearchCard(
-    query: String,
-    accent: Color,
-    onClick: () -> Unit
-) {
-    val strings = LocalStrings.current
-    Surface(
-        modifier = Modifier
-            .width(220.dp)
-            .height(100.dp)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            accent.copy(alpha = 0.15f),
-                            Color.Transparent
-                        )
-                    )
-                )
-                .padding(16.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = query,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = strings.searchTapToSearch,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = accent
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ArtistSuggestionCard(
-    artist: String,
-    accent: Color,
-    onClick: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .width(104.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp, horizontal = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(68.dp)
-                .clip(CircleShape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            accent.copy(alpha = 0.95f),
-                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.9f)
-                        )
-                    )
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = artistInitials(artist),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimary,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        Text(
-            text = artist,
-            style = MaterialTheme.typography.bodySmall,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-@Composable
-private fun MoodCard(
-    mood: MoodSuggestion,
-    accent: Color,
-    onClick: () -> Unit
-) {
-    Surface(
-        modifier = Modifier
-            .width(180.dp)
-            .height(86.dp)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(13.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(accent.copy(alpha = 0.14f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = mood.emoji, style = MaterialTheme.typography.titleLarge)
-            }
-            Text(
-                text = mood.label,
-                style = MaterialTheme.typography.titleSmall,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
 }
 
 @Composable
@@ -627,12 +443,6 @@ private data class SearchDiscovery(
     val quick: List<String>,
     val artists: List<String>,
     val countryKeyword: String
-)
-
-private data class MoodSuggestion(
-    val emoji: String,
-    val label: String,
-    val query: String
 )
 
 private fun discoveryForCountry(country: String): SearchDiscovery = when (country.trim().uppercase()) {
@@ -761,53 +571,6 @@ private fun discoveryForCountry(country: String): SearchDiscovery = when (countr
         artists = listOf("The Weeknd", "Drake", "Taylor Swift", "Billie Eilish", "SZA", "Travis Scott", "Dua Lipa", "Kendrick Lamar"),
         countryKeyword = "Global"
     )
-}
-
-private fun chartRegionName(country: String, languageCode: String): String {
-    val italian = languageCode == "it"
-    return when (country.trim().uppercase()) {
-        "IT" -> "🇮🇹 Italia"
-        "US" -> if (italian) "🇺🇸 Stati Uniti" else "🇺🇸 United States"
-        "GB" -> if (italian) "🇬🇧 Regno Unito" else "🇬🇧 United Kingdom"
-        "ES" -> "🇪🇸 España"
-        "FR" -> "🇫🇷 France"
-        "DE" -> "🇩🇪 Deutschland"
-        "BR" -> "🇧🇷 Brasil"
-        "PT" -> "🇵🇹 Portugal"
-        "NL" -> "🇳🇱 Nederland"
-        "PL" -> "🇵🇱 Polska"
-        "RO" -> "🇷🇴 România"
-        "GR" -> "🇬🇷 Ελλάδα"
-        "SE" -> "🇸🇪 Sverige"
-        "DK" -> "🇩🇰 Danmark"
-        "CZ" -> "🇨🇿 Česko"
-        "UA" -> "🇺🇦 Україна"
-        "RU" -> "🇷🇺 Россия"
-        "TR" -> "🇹🇷 Türkiye"
-        "CN" -> "🇨🇳 中国"
-        "JP" -> "🇯🇵 日本"
-        "KR" -> "🇰🇷 대한민국"
-        "IN" -> "🇮🇳 India"
-        "PK" -> "🇵🇰 پاکستان"
-        "ID" -> "🇮🇩 Indonesia"
-        "VN" -> "🇻🇳 Việt Nam"
-        "TH" -> "🇹🇭 ประเทศไทย"
-        "PH" -> "🇵🇭 Philippines"
-        "IL" -> "🇮🇱 ישראל"
-        else -> if (italian) "🌍 Internazionale" else "🌍 Global"
-    }
-}
-
-private fun artistInitials(name: String): String {
-    val parts = name
-        .replace("&", " ")
-        .split(Regex("\\s+"))
-        .filter { it.isNotBlank() }
-    return when {
-        parts.isEmpty() -> "L"
-        parts.size == 1 -> parts.first().take(2).uppercase()
-        else -> "${parts.first().first()}${parts.last().first()}".uppercase()
-    }
 }
 
 @Composable

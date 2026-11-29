@@ -66,6 +66,25 @@ class CatalogController(
     val search: StateFlow<SearchUiState> = searchState.asStateFlow()
     val collection: StateFlow<CollectionUiState> = collectionState.asStateFlow()
 
+    private val listenersState = MutableStateFlow<Map<String, Long>>(emptyMap())
+    private val requestedListeners = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    val artistListeners: StateFlow<Map<String, Long>> = listenersState.asStateFlow()
+
+    fun requestArtistListeners(names: List<String>) {
+        names.forEach { name ->
+            val key = name.lowercase()
+            if (!requestedListeners.add(key)) return@forEach
+            scope.launch {
+                val listeners = runCatchingCancellable { catalog.artistMonthlyListeners(name) }.getOrNull()
+                if (listeners == null) {
+                    requestedListeners.remove(key)
+                } else {
+                    listenersState.update { it + (key to listeners) }
+                }
+            }
+        }
+    }
+
     fun onQueryChange(value: String) {
         searchState.value = searchState.value.copy(query = value)
         suggestionJob?.cancel()

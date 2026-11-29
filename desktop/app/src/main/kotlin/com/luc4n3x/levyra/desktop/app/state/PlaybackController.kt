@@ -209,6 +209,12 @@ class PlaybackController(
                 durationMs = queue.current?.durationMs ?: 0L
             )
         }
+        val restored = queue.current ?: return
+        prefetchedTrackId = restored.id
+        prefetchJob = playerScope.launch {
+            ensurePlayer()
+            if (!restored.isLocalFile) prewarm(restored)
+        }
     }
 
     fun playTracks(tracks: List<Track>, startIndex: Int = 0) {

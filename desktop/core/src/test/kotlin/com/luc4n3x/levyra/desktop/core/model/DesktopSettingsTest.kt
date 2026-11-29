@@ -155,6 +155,8 @@ class DesktopSettingsTest {
 
         assertTrue(settings.preloadNextTrack)
         assertTrue(settings.globalMediaKeys)
+        assertTrue(settings.customTitleBar)
+        assertFalse(settings.waveformSeekBar)
         assertEquals(DesktopSettings.DEFAULT_SPEED, settings.playbackSpeed, 0.001f)
     }
 
