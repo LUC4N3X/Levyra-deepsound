@@ -71,3 +71,7 @@ Add or update focused regression coverage for relevant cases such as rapid track
 When a change materially touches playback allocation, buffering, DSP, recommendations, prefetch, decoding, or resource lifetime, prefer a sustained physical-device playback run after warm-up with several normal track transitions. Target 20–30 minutes when practical and inspect native heap plus PSS/RSS; report this as `BLOCKED`/unverified if it cannot be performed rather than claiming memory stability from unit tests alone.
 
 Run focused tests first, then applicable checks from `AGENTS.md`. Report Android Auto, notification, PiP, emulator, physical-device, real playback, and memory-stability checks as unverified unless they were actually performed.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for Android Auto templates, transient queues, Cast and background-audio lessons verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.

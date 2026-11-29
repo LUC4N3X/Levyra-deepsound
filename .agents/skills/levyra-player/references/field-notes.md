@@ -1,0 +1,55 @@
+# Levyra player field notes
+
+Verified lessons from shipped work. Load when the task touches Android Auto,
+transient queues, Cast, background playback, crossfade or service-driven track
+changes.
+
+## Android Auto
+- Current phone hosts render Levyra through the Car App templates
+  (`player/car/LevyraCarAppService.kt`), not the plain media-browser UI. A browse
+  change must be checked in both `AndroidAutoLibrary` and the template screens.
+- Car App 1.9 rejects a custom `Action` without a background color inside
+  `ListTemplate.addAction`; the host shows "unexpected error" and the app dies at
+  launch. Standard actions (`Action.MEDIA_PLAYBACK`) are ignored as floating
+  buttons on Car API 9+ hosts.
+- Template rows carry bitmaps across Binder. Keep row art small (72 px, first 20
+  rows) and cache it; never put full-size covers in a template.
+- Show the service's localized `SessionError` message in the template instead of
+  a generic "content unavailable".
+- The template browser sends the whole sibling list to `setMediaItems`;
+  `onSetMediaItems` must handle radio stations and local tracks inside a list.
+- Auto has about four root tabs: new sections must also appear inside Home.
+- Validation: DHU on the real phone (procedure in `levyra-release-check`
+  field notes). The emulator ships a stub Android Auto and cannot test this.
+
+## Transient queues
+- `PersistentQueueEngine.beginTransientPlayback` saves the caller's durable
+  queue when live radio, alarms and similar transient sessions start;
+  `replaceTransient` and `endTransientPlayback` swap and restore it.
+  `LiveRadioController.liveRadioQueueSnapshot` holds the queue used when
+  leaving radio. Phone and Auto must use these owners, never diverging copies.
+- In a fresh service process the engine starts empty: call
+  `queueEngine.restore(...)` when `state.value.tracks` is empty before
+  `beginTransientPlayback`, or the empty snapshot overwrites the saved queue.
+- Only call `replaceTransient` while transient playback is active, and end a
+  radio session only while radio is still the current track.
+
+## Media3, Cast and background rules
+- With the Cast backend, `CastPlayer` state is a cache refreshed by its own
+  listener, registered after the service's raw-player listener. Inside
+  raw-player callbacks read the callback argument or `activePlayer`, never
+  `mediaSession.player.isPlaying`. The F-Droid flavor (no Cast) cannot
+  reproduce this; validate on an upstream build.
+- Android 16+: a foreground service started from the background (alarms, timers)
+  lacks the audio-control capability, so audio focus is denied and
+  `USAGE_MEDIA` output is muted. Alarm playback uses `USAGE_ALARM` with
+  `handleAudioFocus = false`, restored afterwards.
+- Service-driven transitions (notification, media keys, lock screen, Auto) must
+  clear per-track UI state such as motion artwork in the ViewModel queue
+  collector; test "cover stuck" reports from those paths first.
+- Crossfade handoff uses the media clock and audible-start detection; emulator
+  positions are bursty, so never judge alignment from one sample.
+- For stale-playback reports collect mediaId, state, playWhenReady, isPlaying,
+  suppression reason, focus and route before claiming a fix.
+- Force a crash for crash-report tests with `adb shell am crash <main pid>`, not
+  the package name (it can hit another process).

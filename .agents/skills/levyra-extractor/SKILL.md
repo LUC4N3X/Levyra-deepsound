@@ -45,3 +45,7 @@ Map the current request path and explicitly distinguish:
 Add or update focused tests for fallback order, configuration parsing and epoch changes, invalid upstream payloads, timeout, cancellation, cache semantics, stale publication, and URL/redirect rejection when applicable.
 
 Inspect `.github/workflows/sync-player-configs.yml` for configuration changes. A successful no-change sync is not evidence that a new configuration was published.
+
+## Field notes
+
+Read `references/field-notes.md` in this skill for matching, high-quality lane, regional catalog and benchmark lessons verified on Levyra. It holds owner rulings and measured facts; current code and tests still win when they disagree.
