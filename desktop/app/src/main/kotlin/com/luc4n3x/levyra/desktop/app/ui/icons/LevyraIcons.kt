@@ -418,4 +418,113 @@ object LevyraIcons {
             circle(12f, 18.4f, 1.7f)
         }
     }
+
+    val Undo: ImageVector by lazy {
+        strokeIcon("LevyraUndo") {
+            moveTo(9f, 5f)
+            lineTo(4.5f, 9.5f)
+            lineTo(9f, 14f)
+            moveTo(4.5f, 9.5f)
+            lineTo(14f, 9.5f)
+            curveTo(17.6f, 9.5f, 20f, 11.9f, 20f, 14.75f)
+            curveTo(20f, 17.6f, 17.6f, 19f, 14f, 19f)
+            lineTo(10f, 19f)
+        }
+    }
+
+    val Globe: ImageVector by lazy {
+        strokeIcon("LevyraGlobe") {
+            circle(12f, 12f, 8.5f)
+            moveTo(3.5f, 12f)
+            lineTo(20.5f, 12f)
+            moveTo(12f, 3.5f)
+            curveTo(9.2f, 6.2f, 9.2f, 17.8f, 12f, 20.5f)
+            moveTo(12f, 3.5f)
+            curveTo(14.8f, 6.2f, 14.8f, 17.8f, 12f, 20.5f)
+        }
+    }
+
+    val Flag: ImageVector by lazy {
+        strokeIcon("LevyraFlag") {
+            moveTo(5.5f, 21f)
+            lineTo(5.5f, 4f)
+            moveTo(5.5f, 4.5f)
+            curveTo(9f, 2.5f, 12f, 6.5f, 18.5f, 4.5f)
+            lineTo(18.5f, 13.5f)
+            curveTo(12f, 15.5f, 9f, 11.5f, 5.5f, 13.5f)
+        }
+    }
+
+    val Category: ImageVector by lazy {
+        strokeIcon("LevyraCategory") {
+            moveTo(12f, 3.5f)
+            lineTo(16.5f, 10.5f)
+            lineTo(7.5f, 10.5f)
+            close()
+            circle(17f, 17f, 3.5f)
+            moveTo(4f, 13.5f)
+            lineTo(10.5f, 13.5f)
+            lineTo(10.5f, 20f)
+            lineTo(4f, 20f)
+            close()
+        }
+    }
+
+    val History: ImageVector by lazy {
+        strokeIcon("LevyraHistory") {
+            circle(12f, 12f, 8.5f)
+            moveTo(12f, 7f)
+            lineTo(12f, 12f)
+            lineTo(15.5f, 14f)
+        }
+    }
+
+    val City: ImageVector by lazy {
+        strokeIcon("LevyraCity") {
+            moveTo(3.5f, 20.5f)
+            lineTo(20.5f, 20.5f)
+            moveTo(5f, 20.5f)
+            lineTo(5f, 9f)
+            lineTo(10f, 9f)
+            lineTo(10f, 20.5f)
+            moveTo(10f, 20.5f)
+            lineTo(10f, 4f)
+            lineTo(16f, 4f)
+            lineTo(16f, 20.5f)
+            moveTo(16f, 12f)
+            lineTo(19.5f, 12f)
+            lineTo(19.5f, 20.5f)
+        }
+    }
+
+    val Sparkle: ImageVector by lazy {
+        filledIcon("LevyraSparkle") {
+            moveTo(12f, 3f)
+            curveTo(12.8f, 8.2f, 15.8f, 11.2f, 21f, 12f)
+            curveTo(15.8f, 12.8f, 12.8f, 15.8f, 12f, 21f)
+            curveTo(11.2f, 15.8f, 8.2f, 12.8f, 3f, 12f)
+            curveTo(8.2f, 11.2f, 11.2f, 8.2f, 12f, 3f)
+            close()
+        }
+    }
+
+    val ArrowLeft: ImageVector by lazy {
+        strokeIcon("LevyraArrowLeft") {
+            moveTo(19f, 12f)
+            lineTo(5f, 12f)
+            moveTo(11f, 6f)
+            lineTo(5f, 12f)
+            lineTo(11f, 18f)
+        }
+    }
+
+    val ArrowRight: ImageVector by lazy {
+        strokeIcon("LevyraArrowRight") {
+            moveTo(5f, 12f)
+            lineTo(19f, 12f)
+            moveTo(13f, 6f)
+            lineTo(19f, 12f)
+            lineTo(13f, 18f)
+        }
+    }
 }

@@ -52,6 +52,8 @@ data class CatalogPage(
 data class ArtistDetail(
     val name: String,
     val biography: String = "",
+    val biographySource: String = "",
+    val biographySourceUrl: String = "",
     val portraitUrl: String = "",
     val bannerUrl: String = "",
     val subscriberCount: Long = -1L,

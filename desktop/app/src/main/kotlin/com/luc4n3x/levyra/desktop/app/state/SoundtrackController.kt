@@ -21,6 +21,8 @@ import kotlinx.coroutines.launch
 data class SoundtrackUiState(
     val artist: String = "",
     val portraitUrl: String = "",
+    val bannerUrl: String = "",
+    val bannerResolved: Boolean = false,
     val tracks: List<Track> = emptyList(),
     val loading: Boolean = false
 )
@@ -66,6 +68,10 @@ class SoundtrackController(
                 safely { catalog.search(artist, SearchFilter.ARTISTS) }?.collections.orEmpty()
                     .firstOrNull { artistCreditMatches(it.title, artist) && it.artworkUrl.isNotBlank() }?.artworkUrl.orEmpty()
             }
+            val banner = async {
+                DesktopHeroBanners.chosen(artist)
+                    ?: if (DesktopHeroBanners.allowed(artist)) widestBanner(safely { catalog.artistBanner(artist) }.orEmpty()) else ""
+            }
             val songs = async { safely { catalog.search(artist, SearchFilter.SONGS) }?.tracks.orEmpty() }
             val tracks = songs.await().filter { soundtrackPrimaryArtist(it.artist).equals(soundtrackPrimaryArtist(artist), ignoreCase = true) }
             state.value = state.value.copy(
@@ -73,6 +79,8 @@ class SoundtrackController(
                 tracks = tracks.take(SOUNDTRACK_LEAD_LIMIT),
                 loading = false
             )
+            val wide = banner.await()
+            state.update { if (it.artist == artist) it.copy(bannerUrl = wide, bannerResolved = true) else it }
         }
     }
 
@@ -103,3 +111,6 @@ fun soundtrackPrimaryArtist(rawArtist: String): String {
 internal fun highResolutionPortrait(url: String): String =
     url.replace(Regex("=w\\d+-h\\d+[^&?/]*$"), "=w1200-h1200-l90-rj")
         .replace(Regex("=s\\d+[^&?/]*$"), "=s1200")
+
+internal fun widestBanner(url: String): String =
+    url.replace(Regex("=w\\d+-h\\d+[^&?/]*$"), "=w3840-h1600-p-l90-rj")

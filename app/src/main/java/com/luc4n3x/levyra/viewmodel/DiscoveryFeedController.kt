@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.data.apple.get
 import android.app.Application
 import com.luc4n3x.levyra.data.ChartsRepository
 import com.luc4n3x.levyra.data.LevyraPreferences
@@ -105,7 +106,12 @@ internal class DiscoveryFeedController(
             }
         )
 
-    private val discoveryScout by lazy { com.luc4n3x.levyra.feature.discovery.MusicBrainzScout() }
+    private val discoveryScout by lazy {
+        com.luc4n3x.levyra.feature.discovery.MusicBrainzScout(
+            com.luc4n3x.levyra.data.network.LevyraHttpClientFactory.externalIntegrations(),
+            "Levyra/${com.luc4n3x.levyra.BuildConfig.VERSION_NAME} ( https://github.com/LUC4N3X/Levyra-deepsound )"
+        )
+    }
     private val discoverySceneMutex = kotlinx.coroutines.sync.Mutex()
     @Volatile private var discoverySceneCache: List<com.luc4n3x.levyra.domain.ExploreCategory> = emptyList()
 

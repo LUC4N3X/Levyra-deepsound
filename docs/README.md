@@ -1,86 +1,75 @@
 # Levyra Documentation
 
-This directory is the canonical documentation hub for Levyra. Keep documents
-grouped by purpose so requirements, architecture, AI workflows, security, and
-visual assets remain easy to find and maintain.
+Index of Levyra's technical, product, legal and AI-workflow docs.
 
-## Documentation map
+## Directory layout
 
 ```text
 docs/
-├── README.md                 documentation index
-├── AGENTS.md                 instructions for documentation changes
-├── ARCHITECTURE.md           current Android and Desktop architecture
-├── project/                  product planning and active engineering work
+├── README.md                        this index
+├── AGENTS.md                        rules for editing documentation
+├── ARCHITECTURE.md                  current Android and Desktop architecture
+├── DESIGN.md                        product UI and Material 3 Expressive direction
+├── COMMUNITY_CANVAS_CATALOG.md      sharded motion-artwork catalog and mirror pipeline
+├── EXTRACTOR_RELIABILITY.md         extractor recovery rules and UMP reader benchmarks
+├── REMOTE_ANNOUNCEMENTS.md          in-app announcement feed and F-Droid gating
+├── SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md  shared links, provider router and download engine
+├── crash-reporting.md               private `:diagnostics` crash recovery and exports
+├── personal-collections.md          M3U/M3U8 and JSON personal collection formats
+├── desktop-downloads.md             Windows and Linux download and install guide
+├── THIRD_PARTY_NOTICES.md           open-source acknowledgements and license notices
+├── RELEASE_NOTES.md                 notes for the current release
+├── legal/
+│   └── LEGAL.md                     full legal notice and rights-holder contact
+├── project/                         durable specs, roadmap and active phase
 │   ├── README.md
 │   ├── SPEC.md
 │   ├── ROADMAP.md
 │   └── TASKS.md
-├── ai/                       supported AI-assisted engineering workflows
-│   ├── README.md
-│   ├── ANTIGRAVITY.md
-│   ├── CHATGPT_PROJECT_INSTRUCTIONS.md
-│   ├── CODEX_SECURITY.md
-│   ├── OPENCLAW.md
-│   ├── RTK.md
-│   └── WORKFLOW.md
-└── assets/                   README badges, previews, and documentation media
+├── ai/                              AI-assisted engineering workflows and runbooks
+├── agents/                          shared domain terms and issue-tracking notes
+├── site/                            public MkDocs documentation site
+└── assets/                          README cards, badges and screenshots
 ```
 
-## Project direction
+## Architecture and runtime guides
 
-- [`project/SPEC.md`](project/SPEC.md) defines durable owner-approved product
-  and engineering requirements.
-- [`project/ROADMAP.md`](project/ROADMAP.md) orders engineering outcomes, risks,
-  and phase exit criteria.
-- [`project/TASKS.md`](project/TASKS.md) records the current reviewable phase and
-  its direct validation evidence.
-- [`project/README.md`](project/README.md) explains how these documents work
-  together.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) covers module boundaries, playback resolution, caching, persistence and data flow across Android and Desktop.
+- [`DESIGN.md`](DESIGN.md) covers Levyra's visual language, skins, typography and motion rules.
+- [`COMMUNITY_CANVAS_CATALOG.md`](COMMUNITY_CANVAS_CATALOG.md) covers the hash-sharded Canvas index, `canvas-data` mirror workflow and `canvaz.scdn.co` host allowlist.
+- [`EXTRACTOR_RELIABILITY.md`](EXTRACTOR_RELIABILITY.md) covers single-shot client recovery, SABR/UMP framing and allocation benchmarks.
+- [`crash-reporting.md`](crash-reporting.md) covers private crash capture in `:diagnostics`, redaction and user-initiated exports.
+- [`personal-collections.md`](personal-collections.md) covers M3U, M3U8 and JSON schemas and network rules for personal HTTP/HTTPS collections.
+- [`REMOTE_ANNOUNCEMENTS.md`](REMOTE_ANNOUNCEMENTS.md) covers the remote announcement feed and why F-Droid builds disable it.
+- [`SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md`](SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md) covers incoming shared links, the provider router and the download engine.
+- [`desktop-downloads.md`](desktop-downloads.md) lists Windows and Linux packages and install steps, and [`../desktop/README.md`](../desktop/README.md) covers the Desktop app internals and packaging.
 
-## Architecture
+## Product planning and legal
 
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) describes the current implementation,
-  ownership boundaries, and major data flows.
-- [`crash-reporting.md`](crash-reporting.md) explains Android crash recovery,
-  private diagnostic exports, GitHub issue preparation and Player Focus.
-- [`personal-collections.md`](personal-collections.md) documents the supported
-  M3U/M3U8 and JSON formats for personal HTTP/HTTPS audio collections.
-- [`../desktop/README.md`](../desktop/README.md) documents the independent
-  Windows Desktop client, packaging, and runtime behavior.
+- [`project/SPEC.md`](project/SPEC.md) holds owner-approved product and engineering requirements.
+- [`project/ROADMAP.md`](project/ROADMAP.md) orders upcoming engineering phases, risks and exit checks.
+- [`project/TASKS.md`](project/TASKS.md) tracks the single active phase and its validation results.
+- [`project/README.md`](project/README.md) explains how `SPEC.md`, `ROADMAP.md` and `TASKS.md` fit together.
+- [`legal/LEGAL.md`](legal/LEGAL.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) hold the project legal notice and third-party license disclosures.
+- [`RELEASE_NOTES.md`](RELEASE_NOTES.md) holds the notes for the current release.
+- [`site/`](site/index.md) holds the public user and developer documentation published with MkDocs.
 
 ## AI-assisted engineering
 
-- [`ai/README.md`](ai/README.md) is the entry point for repository AI tooling.
-- [`ai/WORKFLOW.md`](ai/WORKFLOW.md) defines implementation, review, CI, manual
-  verification, merge, and release states.
-- [`ai/RTK.md`](ai/RTK.md) defines RTK routing, context efficiency, runtime
-  setup, raw-output fallback, and measurement.
-- [`ai/CODEX_SECURITY.md`](ai/CODEX_SECURITY.md) defines the shared threat-model,
-  validation, remediation, human-review, and revalidation workflow used by
-  Codex, Claude Code, ChatGPT Projects, and Antigravity.
-- [`ai/ANTIGRAVITY.md`](ai/ANTIGRAVITY.md) defines Antigravity workspace
-  discovery, skill loading, security routing, verification, and troubleshooting.
-- [`ai/OPENCLAW.md`](ai/OPENCLAW.md) defines OpenClaw workspace and delegation
-  guidance.
-- [`ai/CHATGPT_PROJECT_INSTRUCTIONS.md`](ai/CHATGPT_PROJECT_INSTRUCTIONS.md)
-  contains the source instructions for the Levyra ChatGPT Project.
+- [`ai/README.md`](ai/README.md) indexes all agent and AI workflow guides.
+- [`ai/WORKFLOW.md`](ai/WORKFLOW.md) tracks delivery states from implementation through review, CI, merge and release.
+- [`ai/RTK.md`](ai/RTK.md) covers RTK setup, output filtering and raw fallback.
+- [`ai/CODEX_SECURITY.md`](ai/CODEX_SECURITY.md) covers threat modeling, security review and remediation across Codex, Claude Code, ChatGPT Projects and Antigravity.
+- [`ai/ANTIGRAVITY.md`](ai/ANTIGRAVITY.md) covers workspace rules, skill routing and verification in Antigravity.
+- [`ai/OPENCLAW.md`](ai/OPENCLAW.md) covers OpenClaw workspace isolation and subagent delegation.
+- [`ai/CHATGPT_PROJECT_INSTRUCTIONS.md`](ai/CHATGPT_PROJECT_INSTRUCTIONS.md) holds the prompt text pasted into the Levyra ChatGPT Project.
 
-## Maintenance rules
+## Keeping docs in sync
 
-- Keep one canonical document for each responsibility; link instead of
-  duplicating whole sections.
-- Update `project/SPEC.md` only for approved durable requirements or non-goals.
-- Update `project/ROADMAP.md` only when priorities, outcomes, risks, or exit
-  criteria change.
-- Replace the active phase in `project/TASKS.md` rather than accumulating
-  unrelated historical work.
-- Update `ARCHITECTURE.md` when ownership, data flow, module boundaries,
-  persistence, playback, networking, or release architecture changes.
-- Update `ai/RTK.md`, `.rtk/filters.toml`, and setup scripts together when
-  context-efficiency setup or fallback changes.
-- Update `ai/CODEX_SECURITY.md`, `levyra-security-review`, and runtime routing
-  bridges together when the security workflow changes.
-- Store documentation images and generated badges under `assets/`.
-- Apply the scoped rules in [`AGENTS.md`](AGENTS.md) to every documentation
-  change.
+- Give each topic one home and link to it instead of copying sections across files.
+- Edit `project/SPEC.md` only when durable requirements or non-goals change, and edit `project/ROADMAP.md` only when phase order, risks or exit checks change.
+- Replace completed work in `project/TASKS.md` instead of turning it into a changelog.
+- Update `ARCHITECTURE.md` whenever module ownership, data flow, persistence, playback, networking or release structure changes.
+- Update `ai/RTK.md`, `.rtk/filters.toml` and the setup scripts together when RTK behavior changes.
+- Update `ai/CODEX_SECURITY.md`, `levyra-security-review` and runtime routing bridges together when security review rules change.
+- Keep images, SVGs and showcase cards under `assets/`, and follow [`AGENTS.md`](AGENTS.md) on every doc edit.

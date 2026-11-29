@@ -24,6 +24,13 @@ class ArtworkSourcesTest {
     }
 
     @Test
+    fun versionedFileUriResolvesToTheSameLocalFile() {
+        val file = Path.of(System.getProperty("java.io.tmpdir"), "editorial-cover.jpg")
+        val source = ArtworkSources.of("${file.toUri()}?v=abc123")
+        assertEquals(ArtworkSource.LocalFile(file), source)
+    }
+
+    @Test
     fun localArtworkIsNeverHandedToTheHttpClient() {
         val reference = "C:\\Users\\Luca\\AppData\\Roaming\\Levyra\\artwork\\cover.jpg"
         assertNull(reference.toHttpUrlOrNull())

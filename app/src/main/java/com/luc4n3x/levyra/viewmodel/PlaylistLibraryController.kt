@@ -1,10 +1,12 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.data.apple.get
 import android.content.Context
 import android.net.Uri
 import com.luc4n3x.levyra.data.PlaylistCoverCrop
 import com.luc4n3x.levyra.data.PlaylistStore
 import com.luc4n3x.levyra.data.SavedPlaylistsStore
+import com.luc4n3x.levyra.data.editorial.toTrack
 import com.luc4n3x.levyra.data.playlistimport.toImportIdentity
 import com.luc4n3x.levyra.data.playlistimport.withEquivalentPlaybackSource
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
@@ -505,6 +507,10 @@ internal class PlaylistLibraryController(
             openApplePlaylist(playlist, ChartsCatalog.region(uiState.value.selectedChartId).country)
             return
         }
+        com.luc4n3x.levyra.data.editorial.EditorialPickSource.parse(playlistId)?.let { source ->
+            openEditorialPick(playlist, source)
+            return
+        }
         playlistHitJob?.cancel()
         uiState.update { it.copy(playlistHitPreview = PlaylistHitPreview(hit = playlist)) }
         playlistHitJob = scope.launch {
@@ -520,6 +526,25 @@ internal class PlaylistLibraryController(
                     tracks = tracks,
                     description = detail?.description.orEmpty(),
                     stats = detail?.stats.orEmpty()
+                )
+                if (resolved == null) current else current.copy(playlistHitPreview = resolved)
+            }
+        }
+    }
+
+    private fun openEditorialPick(playlist: PlaylistHit, source: com.luc4n3x.levyra.data.editorial.EditorialPickSource) {
+        playlistHitJob?.cancel()
+        uiState.update { it.copy(playlistHitPreview = PlaylistHitPreview(hit = playlist)) }
+        playlistHitJob = scope.launch {
+            val picked = runCatchingPreservingCancellation {
+                com.luc4n3x.levyra.data.editorial.EditorialPicksRepository.get(context).playlist(source)
+            }.onFailure { Timber.w(it, "Editorial pick preview lookup failed") }.getOrNull()
+            uiState.update { current ->
+                val resolved = current.playlistHitPreview?.resolvedWith(
+                    playlistId = source.playlistId,
+                    author = playlist.author,
+                    thumbnailUrl = playlist.thumbnailUrl,
+                    tracks = picked?.tracks.orEmpty().map { it.toTrack() }
                 )
                 if (resolved == null) current else current.copy(playlistHitPreview = resolved)
             }

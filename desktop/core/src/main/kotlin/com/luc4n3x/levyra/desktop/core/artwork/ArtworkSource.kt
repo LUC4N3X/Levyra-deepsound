@@ -34,7 +34,7 @@ object ArtworkSources {
 
     private fun localPathOf(reference: String): Path? {
         if (reference.startsWith(FILE_SCHEME, ignoreCase = true)) {
-            return runCatching { Path.of(URI(reference)) }.getOrNull()
+            return runCatching { URI(reference).let { uri -> Path.of(URI(uri.scheme, uri.authority, uri.path, null, null)) } }.getOrNull()
         }
         if (hasUriScheme(reference)) return null
         return runCatching { Path.of(reference) }.getOrNull()
