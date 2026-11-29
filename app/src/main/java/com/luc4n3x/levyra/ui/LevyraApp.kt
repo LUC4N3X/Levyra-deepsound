@@ -2623,6 +2623,7 @@ fun LevyraApp(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .then(with(LevyraMotion) { tabFade(state.animationsEnabled) })
                         .windowInsetsPadding(LevyraHorizontalSafeInsets)
                 ) {
                     when (tab) {

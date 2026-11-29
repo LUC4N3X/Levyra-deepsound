@@ -1,6 +1,8 @@
 package com.luc4n3x.levyra.ui.theme
 
+import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
@@ -10,6 +12,7 @@ import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.TweenSpec
 import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -28,6 +31,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
@@ -46,6 +52,8 @@ data class LevyraSpring(
 private const val PanelRestScale = 0.98f
 private const val PageEnterScale = 0.965f
 private const val PageExitScale = 0.985f
+private const val TabEnterOffsetDivisor = 14
+private const val TabExitOffsetDivisor = 28
 private const val MiniArtworkEnterScale = 0.96f
 private const val MiniMetadataEnterDivisor = 24
 
@@ -223,14 +231,33 @@ object LevyraMotion {
 
     fun tabSwap(enabled: Boolean, direction: Int): ContentTransform =
         if (enabled) {
-            val enter = slideInHorizontally(tween(Durations.Medium + 60, easing = Easings.Emphasized)) { it * direction } +
-                fadeIn(tween(Durations.Short + 40, easing = Easings.Decelerate))
-            val exit = slideOutHorizontally(tween(Durations.Medium - 20, easing = Easings.Emphasized)) { -it * direction / 3 } +
-                fadeOut(tween(Durations.Short - 20, easing = Easings.Standard))
-            enter togetherWith exit
+            ContentTransform(
+                targetContentEnter = slideInHorizontally(tween(Durations.Medium + 60, easing = Easings.Emphasized)) { it * direction / TabEnterOffsetDivisor },
+                initialContentExit = slideOutHorizontally(tween(Durations.Quick + 10, easing = Easings.Accelerate)) { -it * direction / TabExitOffsetDivisor },
+                sizeTransform = null
+            )
         } else {
             EnterTransition.None togetherWith ExitTransition.None
         }
+
+    @Composable
+    fun AnimatedVisibilityScope.tabFade(enabled: Boolean): Modifier {
+        if (!enabled) return Modifier
+        val alpha = transition.animateFloat(
+            transitionSpec = {
+                if (targetState == EnterExitState.Visible) {
+                    tween(Durations.Short + 30, delayMillis = Durations.Instant - 40, easing = Easings.Decelerate)
+                } else {
+                    tween(Durations.Instant, easing = Easings.Standard)
+                }
+            },
+            label = "levyra-tab-fade"
+        ) { if (it == EnterExitState.Visible) 1f else 0f }
+        return Modifier.graphicsLayer {
+            this.alpha = alpha.value
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
+    }
 
     /**
      * Metadata and artwork swap for a track change. [direction] is +1 when the queue moved forward,

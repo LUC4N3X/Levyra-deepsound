@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,6 +70,7 @@ import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistSyncDialog
 import com.luc4n3x.levyra.desktop.app.ui.screens.SearchScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.SettingsScreen
+import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
@@ -268,322 +270,329 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                 model.homeFeedController.refreshEditorialPicks()
                                             }
                                         }
-                                        when (destination) {
-                                            Destination.HOME -> HomeScreen(
-                                                library = library,
-                                                discover = discover,
-                                                soundtrack = soundtrack,
-                                                artistPortraits = artistPortraits,
-                                                feed = homeFeed,
-                                                onOpenCollection = model::openCollection,
-                                                currentTrack = playback.current,
-                                                isPlaying = playback.isPlaying,
-                                                displayName = settings.displayName,
-                                                onTogglePlayback = model.playbackController::togglePlayPause,
-                                                actions = actions,
-                                                onRequestPortraits = model.soundtrackController::requestPortraits,
-                                                onOpenArtist = model::openTrendingArtist,
-                                                onOpenDiscover = { model.navigate(Destination.DISCOVER) },
-                                                onOpenMoods = {
-                                                    model.moodsController.close()
-                                                    model.navigate(Destination.MOODS)
-                                                },
-                                                onOpenCuratedAll = { model.navigate(Destination.CURATED) },
-                                                onOpenPodcast = { model.navigate(Destination.PODCAST) },
-                                                onOpenNewReleases = {
-                                                    model.catalogController.clearSearch()
-                                                    model.catalogController.setFilter(SearchFilter.ALBUMS)
-                                                    model.catalogController.onQueryChange(strings.homeNewReleasesQuery)
-                                                    model.catalogController.submit(strings.homeNewReleasesQuery)
-                                                    model.navigate(Destination.SEARCH)
-                                                },
-                                                discoveryDeck = discoveryDeck,
-                                                onOpenForYou = model::openDiscoveryDeck
-                                            )
-
-                                            Destination.FOR_YOU -> {
-                                                val deck by model.discoveryDeckController.deck.collectAsState()
-                                                val weeklyId = model.discoveryDeckController.weeklyPlaylistId
-                                                DiscoveryDeckScreen(
-                                                    deck = deck,
-                                                    savedThisWeek = library.playlists.firstOrNull { it.id == weeklyId }?.tracks?.size ?: 0,
-                                                    onBack = model::back,
-                                                    onSwipe = model.discoveryDeckController::decide,
-                                                    onUndo = model.discoveryDeckController::undo,
-                                                    onTogglePreview = model.discoveryDeckController::togglePreview,
-                                                    onPlayFull = model.discoveryDeckController::playFull,
-                                                    onOpenSaved = { model.openPlaylist(weeklyId) },
-                                                    onRefresh = model.discoveryDeckController::refresh,
-                                                    onRetry = model.discoveryDeckController::retry,
-                                                    onLevel = model.discoveryDeckController::setLevel,
-                                                    onLens = model.discoveryDeckController::setLens,
-                                                    onLoadScenes = model.discoveryDeckController::requestScenes,
-                                                    onConsumeNotice = model.discoveryDeckController::consumeNotice
+                                        AnimatedContent(
+                                            targetState = destination,
+                                            modifier = Modifier.fillMaxSize(),
+                                            transitionSpec = { LevyraMotion.destinationSwap() },
+                                            label = "desktop-destination"
+                                        ) { shown ->
+                                            when (shown) {
+                                                Destination.HOME -> HomeScreen(
+                                                    library = library,
+                                                    discover = discover,
+                                                    soundtrack = soundtrack,
+                                                    artistPortraits = artistPortraits,
+                                                    feed = homeFeed,
+                                                    onOpenCollection = model::openCollection,
+                                                    currentTrack = playback.current,
+                                                    isPlaying = playback.isPlaying,
+                                                    displayName = settings.displayName,
+                                                    onTogglePlayback = model.playbackController::togglePlayPause,
+                                                    actions = actions,
+                                                    onRequestPortraits = model.soundtrackController::requestPortraits,
+                                                    onOpenArtist = model::openTrendingArtist,
+                                                    onOpenDiscover = { model.navigate(Destination.DISCOVER) },
+                                                    onOpenMoods = {
+                                                        model.moodsController.close()
+                                                        model.navigate(Destination.MOODS)
+                                                    },
+                                                    onOpenCuratedAll = { model.navigate(Destination.CURATED) },
+                                                    onOpenPodcast = { model.navigate(Destination.PODCAST) },
+                                                    onOpenNewReleases = {
+                                                        model.catalogController.clearSearch()
+                                                        model.catalogController.setFilter(SearchFilter.ALBUMS)
+                                                        model.catalogController.onQueryChange(strings.homeNewReleasesQuery)
+                                                        model.catalogController.submit(strings.homeNewReleasesQuery)
+                                                        model.navigate(Destination.SEARCH)
+                                                    },
+                                                    discoveryDeck = discoveryDeck,
+                                                    onOpenForYou = model::openDiscoveryDeck
                                                 )
-                                            }
 
-                                            Destination.CURATED -> {
-                                                val curatedPage by model.homeFeedController.curatedPage.collectAsState()
-                                                LaunchedEffect(settings.language, settings.contentCountry) {
-                                                    model.homeFeedController.loadCuratedCollections(settings.language.tag, settings.contentCountry)
-                                                }
-                                                CuratedPlaylistsScreen(
-                                                    shelves = homeFeed.curatedShelves,
-                                                    page = curatedPage,
-                                                    onSelectCategory = model.homeFeedController::selectCuratedCategory,
-                                                    onOpen = model::openCollection,
-                                                    onBack = model::back
-                                                )
-                                            }
-
-                                            Destination.RADIO -> RadioHost(model, settings.contentCountry, playback.current?.id)
-
-                                            Destination.MOODS -> MoodsHost(model, settings.contentCountry, discover, strings.homeNewReleasesQuery)
-
-                                            Destination.PODCAST -> PodcastScreen(
-                                                controller = model.podcastController,
-                                                locale = PodcastLocale(hl = settings.language.tag, gl = settings.contentCountry),
-                                                currentTrackId = playback.current?.id,
-                                                isPlaying = playback.isPlaying,
-                                                onBack = model::back
-                                            )
-
-                                            Destination.DISCOVER -> ExploreHost(model, settings.contentCountry, actions)
-
-                                            Destination.SEARCH -> SearchScreen(
-                                                state = search,
-                                                recentSearches = library.recentSearches,
-                                                contentCountry = settings.contentCountry,
-                                                actions = actions,
-                                                onQueryChange = model.catalogController::onQueryChange,
-                                                onSubmit = model.catalogController::submit,
-                                                onFilterChange = model.catalogController::setFilter,
-                                                onLoadMore = model.catalogController::loadMoreSearch,
-                                                onOpenCollection = model::openCollection,
-                                                onClearRecent = model.libraryStore::clearRecentSearches,
-                                                localResults = localSearchResults
-                                            )
-
-                                            Destination.COLLECTION -> {
-                                                val activeId = collection.ref?.id
-                                                androidx.compose.runtime.key(activeId) {
-                                                    if (collection.ref?.kind == CollectionKind.ARTIST) {
-                                                        ArtistScreen(
-                                                            state = collection,
-                                                            library = library,
-                                                            contentCountry = settings.contentCountry,
-                                                            vlcDirectory = settings.vlcDirectory,
-                                                            motionEnabled = playback.current?.musicVideo != true,
-                                                            actions = actions,
-                                                            onBack = model::back,
-                                                            onShuffle = { tracks ->
-                                                                model.playbackController.playShuffled(
-                                                                    tracks.map { model.downloadController.completedTrack(it) ?: it }
-                                                                )
-                                                            },
-                                                            onEnqueue = { tracks ->
-                                                                model.playbackController.enqueueLast(
-                                                                    tracks.map { model.downloadController.completedTrack(it) ?: it }
-                                                                )
-                                                            },
-                                                            onDownload = model::downloadArtistTracks,
-                                                            onToggleFollow = model::toggleFollowArtist,
-                                                            onTogglePin = model::togglePinnedArtist,
-                                                            onToggleExclude = model::toggleExcludedArtist,
-                                                            onOpen = model::openCollection
-                                                        )
-                                                    } else {
-                                                        CollectionScreen(
-                                                            state = collection,
-                                                            actions = actions,
-                                                            onBack = model::back,
-                                                            onLoadMore = model.catalogController::loadMoreCollection,
-                                                            onPlayAll = { actions.onPlay(collection.page.tracks, 0) },
-                                                            onShuffleAll = {
-                                                                model.playbackController.playShuffled(
-                                                                    collection.page.tracks.map {
-                                                                        model.downloadController.completedTrack(it) ?: it
-                                                                    }
-                                                                )
-                                                            },
-                                                            onEnqueueAll = {
-                                                                model.playbackController.enqueueLast(
-                                                                    collection.page.tracks.map {
-                                                                        model.downloadController.completedTrack(it) ?: it
-                                                                    }
-                                                                )
-                                                            },
-                                                            onOpenCollection = model::openCollection
-                                                        )
-                                                    }
-                                                }
-                                            }
-
-                                            Destination.LIBRARY -> LibraryHost(
-                                                model = model,
-                                                library = library,
-                                                actions = actions
-                                            )
-
-                                            Destination.LOCAL_MUSIC -> LocalMusicScreen(
-                                                state = localMusic,
-                                                actions = actions,
-                                                onAddFolder = {
-                                                    scope.launch {
-                                                        val selected = chooseDirectory()
-                                                        if (selected.isNotBlank()) {
-                                                            model.localMusicController.addFolder(selected)
-                                                        }
-                                                    }
-                                                },
-                                                onRemoveFolder = model.localMusicController::removeFolder,
-                                                onRescan = model.localMusicController::rescan,
-                                                onForgetMissing = model.localMusicController::forgetUnavailable
-                                            )
-
-                                            Destination.PLAYLIST -> {
-                                                val playlist = library.playlists.firstOrNull { it.id == openPlaylistId }
-                                                val syncLink = library.playlistSyncs.firstOrNull { it.playlistId == openPlaylistId }
-                                                val syncingPlaylists by model.playlistSync.syncing.collectAsState()
-                                                val youtubeMusicSignedIn by model.youtubeMusicAccounts.accounts.collectAsState()
-                                                var syncDialogOpen by remember(openPlaylistId) { mutableStateOf(false) }
-                                                if (syncDialogOpen && playlist != null) {
-                                                    PlaylistSyncDialog(
-                                                        sync = model.playlistSync,
-                                                        playlist = playlist,
-                                                        link = syncLink,
-                                                        syncing = playlist.id in syncingPlaylists,
-                                                        accountName = youtubeMusicSignedIn.firstOrNull { it.active }?.name,
-                                                        languageCode = strings.languageCode,
-                                                        onSignIn = {
-                                                            syncDialogOpen = false
-                                                            model.navigate(Destination.SETTINGS)
-                                                        },
-                                                        onDismiss = { syncDialogOpen = false }
+                                                Destination.FOR_YOU -> {
+                                                    val deck by model.discoveryDeckController.deck.collectAsState()
+                                                    val weeklyId = model.discoveryDeckController.weeklyPlaylistId
+                                                    DiscoveryDeckScreen(
+                                                        deck = deck,
+                                                        savedThisWeek = library.playlists.firstOrNull { it.id == weeklyId }?.tracks?.size ?: 0,
+                                                        onBack = model::back,
+                                                        onSwipe = model.discoveryDeckController::decide,
+                                                        onUndo = model.discoveryDeckController::undo,
+                                                        onTogglePreview = model.discoveryDeckController::togglePreview,
+                                                        onPlayFull = model.discoveryDeckController::playFull,
+                                                        onOpenSaved = { model.openPlaylist(weeklyId) },
+                                                        onRefresh = model.discoveryDeckController::refresh,
+                                                        onRetry = model.discoveryDeckController::retry,
+                                                        onLevel = model.discoveryDeckController::setLevel,
+                                                        onLens = model.discoveryDeckController::setLens,
+                                                        onLoadScenes = model.discoveryDeckController::requestScenes,
+                                                        onConsumeNotice = model.discoveryDeckController::consumeNotice
                                                     )
                                                 }
-                                                PlaylistScreen(
-                                                    playlist = playlist,
-                                                    actions = actions,
-                                                    onBack = model::back,
-                                                    onPlayAll = {
-                                                        playlist?.let { actions.onPlay(it.tracks, 0) }
-                                                    },
-                                                    onShuffleAll = {
-                                                        playlist?.let {
-                                                            model.playbackController.playShuffled(
-                                                                it.tracks.map { track ->
-                                                                    model.downloadController.completedTrack(track) ?: track
-                                                                }
-                                                            )
-                                                        }
-                                                    },
-                                                    onRename = { name ->
-                                                        playlist?.let { model.libraryStore.renamePlaylist(it.id, name) }
-                                                    },
-                                                    onDelete = {
-                                                        playlist?.let { model.libraryStore.deletePlaylist(it.id) }
-                                                        model.navigate(Destination.LIBRARY)
-                                                    },
-                                                    onRemoveTrack = { trackId ->
-                                                        playlist?.let {
-                                                            model.libraryStore.removeFromPlaylist(it.id, trackId)
-                                                        }
-                                                    },
-                                                    onExport = {
-                                                        val target = playlist ?: return@PlaylistScreen
-                                                        scope.launch {
-                                                            val selected = choosePlaylistFile(
-                                                                save = true,
-                                                                suggestedName = target.name,
-                                                                overwriteTitle = strings.playlistOverwriteTitle,
-                                                                overwriteMessage = strings::formatPlaylistOverwriteConfirm
-                                                            )
-                                                            if (selected.isBlank()) return@launch
-                                                            val written = model.localMusicController
-                                                                .writePlaylistFile(
-                                                                    Path.of(selected),
-                                                                    target.name,
-                                                                    target.tracks
-                                                                )
-                                                            model.notify(
-                                                                if (written) {
-                                                                    strings.playlistExportSuccess
-                                                                } else {
-                                                                    strings.playlistExportFailed
-                                                                }
-                                                            )
-                                                        }
-                                                    },
-                                                    syncLink = syncLink,
-                                                    syncing = playlist?.id in syncingPlaylists,
-                                                    onOpenSync = { syncDialogOpen = true }
+
+                                                Destination.CURATED -> {
+                                                    val curatedPage by model.homeFeedController.curatedPage.collectAsState()
+                                                    LaunchedEffect(settings.language, settings.contentCountry) {
+                                                        model.homeFeedController.loadCuratedCollections(settings.language.tag, settings.contentCountry)
+                                                    }
+                                                    CuratedPlaylistsScreen(
+                                                        shelves = homeFeed.curatedShelves,
+                                                        page = curatedPage,
+                                                        onSelectCategory = model.homeFeedController::selectCuratedCategory,
+                                                        onOpen = model::openCollection,
+                                                        onBack = model::back
+                                                    )
+                                                }
+
+                                                Destination.RADIO -> RadioHost(model, settings.contentCountry, playback.current?.id)
+
+                                                Destination.MOODS -> MoodsHost(model, settings.contentCountry, discover, strings.homeNewReleasesQuery)
+
+                                                Destination.PODCAST -> PodcastScreen(
+                                                    controller = model.podcastController,
+                                                    locale = PodcastLocale(hl = settings.language.tag, gl = settings.contentCountry),
+                                                    currentTrackId = playback.current?.id,
+                                                    isPlaying = playback.isPlaying,
+                                                    onBack = model::back
                                                 )
-                                            }
 
-                                            Destination.NOW_PLAYING -> NowPlayingHost(
-                                                model = model,
-                                                actions = actions
-                                            )
+                                                Destination.DISCOVER -> ExploreHost(model, settings.contentCountry, actions)
 
-                                            Destination.SETTINGS -> SettingsScreen(
-                                                settings = settings,
-                                                dataDirectory = model.paths.root.toString(),
-                                                vlcStatus = vlcStatus,
-                                                appVersion = AppInfo.version(),
-                                                audioOutputDevices = audioOutputDevices,
-                                                audioOutputDeviceMissing = audioOutputDeviceMissing,
-                                                onUpdate = model::updateSettings,
-                                                onBrowseVlc = {
-                                                    scope.launch {
-                                                        val selected = chooseDirectory()
-                                                        if (selected.isNotBlank()) {
-                                                            model.updateSettings { it.copy(vlcDirectory = selected) }
-                                                        }
-                                                    }
-                                                },
-                                                onVerifyVlc = {
-                                                    scope.launch {
-                                                        vlcStatus = verifyVlc(
-                                                            settings.vlcDirectory,
-                                                            strings.settingsVlcDetected,
-                                                            strings.settingsVlcMissing
-                                                        )
-                                                    }
-                                                },
-                                                onOpenDataFolder = {
-                                                    scope.launch {
-                                                        openDirectory(model.paths.root.toString())
-                                                    }
-                                                },
-                                                onRefreshAudioOutputDevices = { createEngine ->
-                                                    model.playbackController.refreshAudioOutputDevices(createEngine)
-                                                },
-                                                youtubeMusicAccounts = model.youtubeMusicAccounts,
-                                                browserCookieImport = model.browserCookieImport,
-                                                playlistSync = model.playlistSync,
-                                                onImportPhoneBackup = {
-                                                    scope.launch {
-                                                        val selected = chooseBackupFile()
-                                                        if (selected.isBlank()) return@launch
-                                                        val restore = com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode(strings.languageCode).restoreBackup
-                                                        val outcome = withContext(Dispatchers.IO) {
-                                                            runCatching {
-                                                                val phone = java.nio.file.Files.newInputStream(Path.of(selected)).use {
-                                                                    com.luc4n3x.levyra.desktop.core.storage.PhoneLibraryImport.read(it)
-                                                                }
-                                                                model.libraryStore.importPhoneLibrary(phone)
-                                                            }
-                                                        }
-                                                        model.notify(
-                                                            outcome.fold(
-                                                                { result -> "$restore · ${result.favorites} ${strings.homeFavorites} · ${result.playlists} ${strings.homePlaylists}" },
-                                                                { "$restore · ${strings.searchNoResults}" }
+                                                Destination.SEARCH -> SearchScreen(
+                                                    state = search,
+                                                    recentSearches = library.recentSearches,
+                                                    contentCountry = settings.contentCountry,
+                                                    actions = actions,
+                                                    onQueryChange = model.catalogController::onQueryChange,
+                                                    onSubmit = model.catalogController::submit,
+                                                    onFilterChange = model.catalogController::setFilter,
+                                                    onLoadMore = model.catalogController::loadMoreSearch,
+                                                    onOpenCollection = model::openCollection,
+                                                    onClearRecent = model.libraryStore::clearRecentSearches,
+                                                    localResults = localSearchResults
+                                                )
+
+                                                Destination.COLLECTION -> {
+                                                    val activeId = collection.ref?.id
+                                                    androidx.compose.runtime.key(activeId) {
+                                                        if (collection.ref?.kind == CollectionKind.ARTIST) {
+                                                            ArtistScreen(
+                                                                state = collection,
+                                                                library = library,
+                                                                contentCountry = settings.contentCountry,
+                                                                vlcDirectory = settings.vlcDirectory,
+                                                                motionEnabled = playback.current?.musicVideo != true,
+                                                                actions = actions,
+                                                                onBack = model::back,
+                                                                onShuffle = { tracks ->
+                                                                    model.playbackController.playShuffled(
+                                                                        tracks.map { model.downloadController.completedTrack(it) ?: it }
+                                                                    )
+                                                                },
+                                                                onEnqueue = { tracks ->
+                                                                    model.playbackController.enqueueLast(
+                                                                        tracks.map { model.downloadController.completedTrack(it) ?: it }
+                                                                    )
+                                                                },
+                                                                onDownload = model::downloadArtistTracks,
+                                                                onToggleFollow = model::toggleFollowArtist,
+                                                                onTogglePin = model::togglePinnedArtist,
+                                                                onToggleExclude = model::toggleExcludedArtist,
+                                                                onOpen = model::openCollection
                                                             )
-                                                        )
+                                                        } else {
+                                                            CollectionScreen(
+                                                                state = collection,
+                                                                actions = actions,
+                                                                onBack = model::back,
+                                                                onLoadMore = model.catalogController::loadMoreCollection,
+                                                                onPlayAll = { actions.onPlay(collection.page.tracks, 0) },
+                                                                onShuffleAll = {
+                                                                    model.playbackController.playShuffled(
+                                                                        collection.page.tracks.map {
+                                                                            model.downloadController.completedTrack(it) ?: it
+                                                                        }
+                                                                    )
+                                                                },
+                                                                onEnqueueAll = {
+                                                                    model.playbackController.enqueueLast(
+                                                                        collection.page.tracks.map {
+                                                                            model.downloadController.completedTrack(it) ?: it
+                                                                        }
+                                                                    )
+                                                                },
+                                                                onOpenCollection = model::openCollection
+                                                            )
+                                                        }
                                                     }
                                                 }
-                                            )
+
+                                                Destination.LIBRARY -> LibraryHost(
+                                                    model = model,
+                                                    library = library,
+                                                    actions = actions
+                                                )
+
+                                                Destination.LOCAL_MUSIC -> LocalMusicScreen(
+                                                    state = localMusic,
+                                                    actions = actions,
+                                                    onAddFolder = {
+                                                        scope.launch {
+                                                            val selected = chooseDirectory()
+                                                            if (selected.isNotBlank()) {
+                                                                model.localMusicController.addFolder(selected)
+                                                            }
+                                                        }
+                                                    },
+                                                    onRemoveFolder = model.localMusicController::removeFolder,
+                                                    onRescan = model.localMusicController::rescan,
+                                                    onForgetMissing = model.localMusicController::forgetUnavailable
+                                                )
+
+                                                Destination.PLAYLIST -> {
+                                                    val playlist = library.playlists.firstOrNull { it.id == openPlaylistId }
+                                                    val syncLink = library.playlistSyncs.firstOrNull { it.playlistId == openPlaylistId }
+                                                    val syncingPlaylists by model.playlistSync.syncing.collectAsState()
+                                                    val youtubeMusicSignedIn by model.youtubeMusicAccounts.accounts.collectAsState()
+                                                    var syncDialogOpen by remember(openPlaylistId) { mutableStateOf(false) }
+                                                    if (syncDialogOpen && playlist != null) {
+                                                        PlaylistSyncDialog(
+                                                            sync = model.playlistSync,
+                                                            playlist = playlist,
+                                                            link = syncLink,
+                                                            syncing = playlist.id in syncingPlaylists,
+                                                            accountName = youtubeMusicSignedIn.firstOrNull { it.active }?.name,
+                                                            languageCode = strings.languageCode,
+                                                            onSignIn = {
+                                                                syncDialogOpen = false
+                                                                model.navigate(Destination.SETTINGS)
+                                                            },
+                                                            onDismiss = { syncDialogOpen = false }
+                                                        )
+                                                    }
+                                                    PlaylistScreen(
+                                                        playlist = playlist,
+                                                        actions = actions,
+                                                        onBack = model::back,
+                                                        onPlayAll = {
+                                                            playlist?.let { actions.onPlay(it.tracks, 0) }
+                                                        },
+                                                        onShuffleAll = {
+                                                            playlist?.let {
+                                                                model.playbackController.playShuffled(
+                                                                    it.tracks.map { track ->
+                                                                        model.downloadController.completedTrack(track) ?: track
+                                                                    }
+                                                                )
+                                                            }
+                                                        },
+                                                        onRename = { name ->
+                                                            playlist?.let { model.libraryStore.renamePlaylist(it.id, name) }
+                                                        },
+                                                        onDelete = {
+                                                            playlist?.let { model.libraryStore.deletePlaylist(it.id) }
+                                                            model.navigate(Destination.LIBRARY)
+                                                        },
+                                                        onRemoveTrack = { trackId ->
+                                                            playlist?.let {
+                                                                model.libraryStore.removeFromPlaylist(it.id, trackId)
+                                                            }
+                                                        },
+                                                        onExport = {
+                                                            val target = playlist ?: return@PlaylistScreen
+                                                            scope.launch {
+                                                                val selected = choosePlaylistFile(
+                                                                    save = true,
+                                                                    suggestedName = target.name,
+                                                                    overwriteTitle = strings.playlistOverwriteTitle,
+                                                                    overwriteMessage = strings::formatPlaylistOverwriteConfirm
+                                                                )
+                                                                if (selected.isBlank()) return@launch
+                                                                val written = model.localMusicController
+                                                                    .writePlaylistFile(
+                                                                        Path.of(selected),
+                                                                        target.name,
+                                                                        target.tracks
+                                                                    )
+                                                                model.notify(
+                                                                    if (written) {
+                                                                        strings.playlistExportSuccess
+                                                                    } else {
+                                                                        strings.playlistExportFailed
+                                                                    }
+                                                                )
+                                                            }
+                                                        },
+                                                        syncLink = syncLink,
+                                                        syncing = playlist?.id in syncingPlaylists,
+                                                        onOpenSync = { syncDialogOpen = true }
+                                                    )
+                                                }
+
+                                                Destination.NOW_PLAYING -> NowPlayingHost(
+                                                    model = model,
+                                                    actions = actions
+                                                )
+
+                                                Destination.SETTINGS -> SettingsScreen(
+                                                    settings = settings,
+                                                    dataDirectory = model.paths.root.toString(),
+                                                    vlcStatus = vlcStatus,
+                                                    appVersion = AppInfo.version(),
+                                                    audioOutputDevices = audioOutputDevices,
+                                                    audioOutputDeviceMissing = audioOutputDeviceMissing,
+                                                    onUpdate = model::updateSettings,
+                                                    onBrowseVlc = {
+                                                        scope.launch {
+                                                            val selected = chooseDirectory()
+                                                            if (selected.isNotBlank()) {
+                                                                model.updateSettings { it.copy(vlcDirectory = selected) }
+                                                            }
+                                                        }
+                                                    },
+                                                    onVerifyVlc = {
+                                                        scope.launch {
+                                                            vlcStatus = verifyVlc(
+                                                                settings.vlcDirectory,
+                                                                strings.settingsVlcDetected,
+                                                                strings.settingsVlcMissing
+                                                            )
+                                                        }
+                                                    },
+                                                    onOpenDataFolder = {
+                                                        scope.launch {
+                                                            openDirectory(model.paths.root.toString())
+                                                        }
+                                                    },
+                                                    onRefreshAudioOutputDevices = { createEngine ->
+                                                        model.playbackController.refreshAudioOutputDevices(createEngine)
+                                                    },
+                                                    youtubeMusicAccounts = model.youtubeMusicAccounts,
+                                                    browserCookieImport = model.browserCookieImport,
+                                                    playlistSync = model.playlistSync,
+                                                    onImportPhoneBackup = {
+                                                        scope.launch {
+                                                            val selected = chooseBackupFile()
+                                                            if (selected.isBlank()) return@launch
+                                                            val restore = com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode(strings.languageCode).restoreBackup
+                                                            val outcome = withContext(Dispatchers.IO) {
+                                                                runCatching {
+                                                                    val phone = java.nio.file.Files.newInputStream(Path.of(selected)).use {
+                                                                        com.luc4n3x.levyra.desktop.core.storage.PhoneLibraryImport.read(it)
+                                                                    }
+                                                                    model.libraryStore.importPhoneLibrary(phone)
+                                                                }
+                                                            }
+                                                            model.notify(
+                                                                outcome.fold(
+                                                                    { result -> "$restore · ${result.favorites} ${strings.homeFavorites} · ${result.playlists} ${strings.homePlaylists}" },
+                                                                    { "$restore · ${strings.searchNoResults}" }
+                                                                )
+                                                            )
+                                                        }
+                                                    }
+                                                )
+                                            }
                                         }
                                     }
                                 }
