@@ -26,7 +26,7 @@ internal fun MacrobenchmarkScope.launchLevyra() {
 internal fun MacrobenchmarkScope.launchAndExerciseLevyra() {
     launchLevyra()
     scrollCurrentScreen(times = 3)
-    val tabs = listOf("Search", "Explore", "Library", "Home")
+    val tabs = listOf("Search", "Explore", "Library", "Radio", "Home")
     val failedTabs = tabs.filter { tab ->
         runCatching {
             openTab(tab)

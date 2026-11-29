@@ -1,5 +1,11 @@
 package com.luc4n3x.levyra.desktop.app.ui.theme
 
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -139,6 +145,17 @@ object LevyraChrome {
 object LevyraMotion {
     const val HOVER_ALPHA = 0.06f
     const val SELECTED_ALPHA = 0.10f
+
+    private val emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+    private val decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+    private val accelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+
+    fun destinationSwap(): ContentTransform = ContentTransform(
+        targetContentEnter = slideInVertically(tween(260, easing = emphasized)) { it / 48 } +
+            fadeIn(tween(180, delayMillis = 50, easing = decelerate)),
+        initialContentExit = fadeOut(tween(90, easing = accelerate)),
+        sizeTransform = null
+    )
 }
 
 val LocalAccentColor = compositionLocalOf { LevyraCyan }
