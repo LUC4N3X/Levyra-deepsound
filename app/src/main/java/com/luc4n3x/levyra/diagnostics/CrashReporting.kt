@@ -1,8 +1,11 @@
 package com.luc4n3x.levyra.diagnostics
 
+import android.app.ActivityManager
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Process
+import android.os.SystemClock
 import androidx.media3.common.util.UnstableApi
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.player.PlaybackDiagnosticHistory
@@ -20,6 +23,8 @@ internal object CrashReporting {
     val presentation: CrashPresentation get() = currentContext.presentation
     private val reportScreens = AtomicInteger()
     private val sequence = AtomicInteger(Process.myPid())
+    private val trail = CrashTrail(capacity = 16, clock = SystemClock::elapsedRealtime)
+    @Volatile private var appContext: Context? = null
 
     fun store(context: Context): CrashReportStore = CrashReportStore(File(context.filesDir, "crash-reports"))
 
@@ -36,6 +41,7 @@ internal object CrashReporting {
     @Synchronized
     fun install(context: Context) {
         if (installed) return
+        appContext = context.applicationContext
         val storage = store(context)
         val environment = CrashEnvironment(
             version = BuildConfig.VERSION_NAME,
@@ -56,7 +62,11 @@ internal object CrashReporting {
                         thread = thread,
                         error = error,
                         environment = environment,
-                        context = currentContext.copy(playback = PlaybackDiagnosticHistory.snapshot()),
+                        context = currentContext.copy(
+                            playback = PlaybackDiagnosticHistory.snapshot(),
+                            trail = trail.format(),
+                            runtime = runtimeSnapshot()
+                        ),
                         redact = ::redactDiagnosticText
                     ))
                 }
@@ -71,8 +81,50 @@ internal object CrashReporting {
     }
 
     fun updateContext(screen: String, skin: String, presentation: CrashPresentation? = null) {
-        currentContext = CrashContext(screen, skin, presentation = presentation ?: currentContext.presentation)
+        val previous = currentContext
+        if (previous.screen != screen) trail.record("screen ${previous.screen} -> $screen")
+        if (previous.skin != skin && previous.skin != CrashContext().skin) trail.record("skin ${previous.skin} -> $skin")
+        currentContext = CrashContext(screen, skin, presentation = presentation ?: previous.presentation)
     }
+
+    fun record(event: String) = trail.record(event)
+
+    fun recordActivityCreated(restored: Boolean) =
+        record(if (restored) "activity recreated from saved state" else "activity created")
+
+    fun describe(configuration: Configuration): String {
+        val orientation = if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
+        val night = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        return "font_scale ${configuration.fontScale}, ${configuration.screenWidthDp}x${configuration.screenHeightDp}dp, " +
+            "sw${configuration.smallestScreenWidthDp}dp, $orientation, ${if (night) "dark" else "light"}, " +
+            "locale ${configuration.locales[0].toLanguageTag()}"
+    }
+
+    private fun runtimeSnapshot(): String = buildString {
+        appendLine("process_uptime: ${formatCrashAge(SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime())}")
+        val context = appContext ?: return@buildString
+        appendLine("configuration: ${describe(context.resources.configuration)}")
+        previousProcessExit(context)?.let { appendLine("previous_process_exit: $it") }
+    }.trimEnd()
+
+    private fun previousProcessExit(context: Context): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val currentProcess = android.app.Application.getProcessName()
+        val exit = runCatching {
+            context.getSystemService(ActivityManager::class.java)
+                .getHistoricalProcessExitReasons(context.packageName, 0, 8)
+                .firstOrNull { it.processName == currentProcess }
+        }.getOrNull() ?: return null
+        val reason = exitReasonNames[exit.reason] ?: "reason ${exit.reason}"
+        return "$reason in ${exit.processName}, ${formatCrashAge(System.currentTimeMillis() - exit.timestamp)} ago"
+    }
+
+    private val exitReasonNames = mapOf(
+        0 to "UNKNOWN", 1 to "EXIT_SELF", 2 to "SIGNALED", 3 to "LOW_MEMORY", 4 to "CRASH", 5 to "CRASH_NATIVE",
+        6 to "ANR", 7 to "INITIALIZATION_FAILURE", 8 to "PERMISSION_CHANGE", 9 to "EXCESSIVE_RESOURCE_USAGE",
+        10 to "USER_REQUESTED", 11 to "USER_STOPPED", 12 to "DEPENDENCY_DIED", 13 to "OTHER", 14 to "FREEZER",
+        15 to "PACKAGE_STATE_CHANGE", 16 to "PACKAGE_UPDATED"
+    )
 
     fun reportScreenOpened() { reportScreens.incrementAndGet() }
     fun reportScreenClosed() { reportScreens.decrementAndGet() }

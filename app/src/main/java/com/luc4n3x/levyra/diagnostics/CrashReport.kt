@@ -20,8 +20,19 @@ internal data class CrashContext(
     val screen: String = "Unavailable",
     val skin: String = "Unavailable",
     val playback: String = "Unavailable",
-    val presentation: CrashPresentation = CrashPresentation()
+    val presentation: CrashPresentation = CrashPresentation(),
+    val trail: String = "None recorded",
+    val runtime: String = "Unavailable"
 )
+
+internal data class CompactTrace(val text: String, val r8MapId: String?)
+
+private val r8MapIdPattern = Regex("""r8-map-id-([0-9a-f]{64})""")
+
+internal fun compactR8MapId(trace: String): CompactTrace {
+    val mapId = r8MapIdPattern.find(trace)?.groupValues?.get(1) ?: return CompactTrace(trace, null)
+    return CompactTrace(trace.replace("r8-map-id-$mapId", "SourceFile"), mapId)
+}
 
 internal data class CrashReport(val id: String, val title: String, val body: String, val presentation: CrashPresentation = CrashPresentation())
 
@@ -36,6 +47,7 @@ internal fun createCrashReport(
 ): CrashReport {
     val trace = LimitedTraceWriter()
     error.printStackTrace(PrintWriter(trace))
+    val compactTrace = compactR8MapId(trace.toString())
     val kind = error.javaClass.simpleName.ifBlank { error.javaClass.name }
     val title = redact("[Crash] $kind on Android ${environment.androidVersion} - Levyra ${environment.version}")
         .replace('\n', ' ').take(240)
@@ -78,13 +90,20 @@ internal fun createCrashReport(
         appendLine("Thread: ${thread.name} (id=${thread.stableId()})")
         appendLine("Last screen: ${context.screen}")
         appendLine("Skin: ${context.skin}")
+        compactTrace.r8MapId?.let { appendLine("R8 map id: $it") }
         appendLine()
         appendLine("````text")
-        appendLine(trace.toString().replace("````", "[code fence]"))
+        appendLine(compactTrace.text.replace("````", "[code fence]"))
         if (trace.truncated) appendLine("[Stack trace exceeded the 262144-character safety limit.]")
         appendLine("````")
         appendLine()
         appendLine("## Additional context")
+        appendLine("Recent activity:")
+        appendLine(context.trail)
+        appendLine()
+        appendLine("Runtime:")
+        appendLine(context.runtime)
+        appendLine()
         appendLine(context.playback)
         appendLine()
         appendLine("This report captures an uncaught Java/Kotlin exception. Native crashes, ANRs and system kills are not automatically captured.")

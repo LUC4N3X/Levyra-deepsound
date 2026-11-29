@@ -30,6 +30,31 @@ import kotlin.system.exitProcess
 
 internal object DesktopCrashHandler {
     private val handling = AtomicBoolean(false)
+    private val startedAtNanos = System.nanoTime()
+    private val trail = ArrayDeque<Pair<Long, String>>()
+
+    fun record(event: String) {
+        synchronized(trail) {
+            if (trail.size == TRAIL_CAPACITY) trail.removeFirst()
+            trail.addLast(System.nanoTime() to event)
+        }
+    }
+
+    internal fun recentActivity(nowNanos: Long = System.nanoTime()): String = synchronized(trail) {
+        if (trail.isEmpty()) "None recorded"
+        else trail.joinToString("\n") { (at, event) -> "-${formatAge(nowNanos - at)} $event" }
+    }
+
+    private fun formatAge(nanos: Long): String {
+        val seconds = nanos.coerceAtLeast(0) / 1_000_000_000
+        return when {
+            seconds < 60 -> "${seconds}s"
+            seconds < 3_600 -> "${seconds / 60}m${seconds % 60}s"
+            else -> "${seconds / 3_600}h${seconds % 3_600 / 60}m"
+        }
+    }
+
+    private const val TRAIL_CAPACITY = 16
 
     fun install() {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
@@ -63,8 +88,12 @@ internal object DesktopCrashHandler {
             appendLine("Thread: ${thread.name}")
             appendLine("OS: ${System.getProperty("os.name")} ${System.getProperty("os.version")}")
             appendLine("Java: ${System.getProperty("java.version")}")
+            appendLine("Uptime: ${formatAge(System.nanoTime() - startedAtNanos)}")
             appendLine()
             append(trace)
+            appendLine()
+            appendLine("Recent activity:")
+            appendLine(recentActivity())
         }
     }
 
