@@ -109,10 +109,11 @@ internal object CrashReporting {
 
     private fun previousProcessExit(context: Context): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val currentProcess = android.app.Application.getProcessName()
         val exit = runCatching {
             context.getSystemService(ActivityManager::class.java)
                 .getHistoricalProcessExitReasons(context.packageName, 0, 8)
-                .firstOrNull { it.processName == context.packageName || it.processName.startsWith("${context.packageName}:") }
+                .firstOrNull { it.processName == currentProcess }
         }.getOrNull() ?: return null
         val reason = exitReasonNames[exit.reason] ?: "reason ${exit.reason}"
         return "$reason in ${exit.processName}, ${formatCrashAge(System.currentTimeMillis() - exit.timestamp)} ago"
