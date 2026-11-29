@@ -19,7 +19,9 @@ Play streamed tracks and local files from one library, with offline downloads an
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X/Levyra-deepsound | Trendshift" width="225" height="50"></a>
+  <picture>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X%2FLevyra-deepsound | Trendshift" width="225" height="50"/>
+  </picture>
 </p>
 
 <p align="center"><b>Get Levyra</b></p>
