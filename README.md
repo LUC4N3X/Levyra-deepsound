@@ -18,6 +18,10 @@ Play streamed tracks and local files from one library, with offline downloads an
   <a href="https://levyra.dpdns.org/docs/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-wiki-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-wiki.svg?v=m3-expressive-4" width="92" height="36" alt="Levyra Documentation"></picture></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X/Levyra-deepsound | Trendshift" width="225" height="50"></a>
+</p>
+
 <p align="center"><b>Get Levyra</b></p>
 
 <p align="center">
@@ -200,10 +204,6 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 
 <details>
 <summary>Press & project badges</summary>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="LUC4N3X/Levyra-deepsound | Trendshift" width="250" height="55"></a>
-</p>
 
 <p align="center">
   <a href="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound"><img src="https://www.codefactor.io/repository/github/luc4n3x/levyra-deepsound/badge" alt="CodeFactor"></a>
