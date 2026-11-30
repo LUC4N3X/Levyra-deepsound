@@ -1,4 +1,4 @@
-/* EJS: Unlicense; Meriyah and Astring: MIT. See third_party/youtube-ejs/NOTICE.md. */
+/* EJS: Unlicense; Meriyah: ISC; Astring: MIT. See third_party/youtube-ejs/NOTICE.md. */
 var LevyraEjs = (() => {
   var Nt = Object.defineProperty;
   var Cn = Object.getOwnPropertyDescriptor;
