@@ -169,6 +169,12 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
+                .map { it.preferLocalAudio }
+                .distinctUntilChanged()
+                .collect { cancelTransition() }
+        }
+        playerScope.launch {
+            settingsStore.settings
                 .map { it.sponsorBlock }
                 .distinctUntilChanged()
                 .collect { enabled ->
