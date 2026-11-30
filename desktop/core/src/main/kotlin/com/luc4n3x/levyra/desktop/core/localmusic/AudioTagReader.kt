@@ -5,7 +5,7 @@ import java.nio.file.Path
 object AudioTagReader {
 
     val SUPPORTED_EXTENSIONS: Set<String> = setOf(
-        "mp3", "flac", "m4a", "m4b", "mp4", "aac", "ogg", "oga", "opus", "wav", "wma", "aiff", "aif"
+        "mp3", "flac", "m4a", "m4b", "mp4", "aac", "ogg", "oga", "opus", "wav", "wma", "aiff", "aif", "webm"
     )
 
     fun extensionOf(path: Path): String =
@@ -15,7 +15,7 @@ object AudioTagReader {
 
     fun read(path: Path): AudioTags {
         val tags = runCatching { TagFile.open(path).use(::readFrom) }.getOrNull() ?: AudioTags()
-        return tags.mergedWith(fromFileName(path))
+        return tags.mergedWith(fromFileName(path.fileName?.toString().orEmpty()))
     }
 
     private fun readFrom(file: TagFile): AudioTags {
@@ -47,8 +47,8 @@ object AudioTagReader {
         }
     }
 
-    private fun fromFileName(path: Path): AudioTags {
-        val name = path.fileName?.toString().orEmpty().substringBeforeLast('.', "")
+    internal fun fromFileName(fileName: String): AudioTags {
+        val name = fileName.substringBeforeLast('.', "")
         val cleaned = TagText.clean(name.replace('_', ' '))
         if (cleaned.isEmpty()) return AudioTags()
         val separator = cleaned.indexOf(" - ")

@@ -58,6 +58,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.withContext
 
 class AppContainer {
     val paths: AppPaths = AppPaths.default()
@@ -106,7 +107,8 @@ class AppContainer {
         libraryStore = libraryStore,
         sessionStore = sessionStore,
         sponsorBlock = sponsorBlockRepository,
-        playerFactory = ::createAudioPlayer
+        playerFactory = ::createAudioPlayer,
+        findLibraryFile = { track -> withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) } }
     )
 
     val downloadController: OfflineDownloadController = OfflineDownloadController(

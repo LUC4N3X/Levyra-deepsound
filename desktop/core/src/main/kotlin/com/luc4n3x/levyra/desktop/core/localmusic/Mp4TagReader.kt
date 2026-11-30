@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.desktop.core.localmusic
 internal object Mp4TagReader {
 
     private const val MAX_ATOM_BYTES = 24 * 1024 * 1024
+    private const val MAX_FREEFORM_BYTES = 8 * 1024
     private const val MAX_DEPTH = 8
     private val CONTAINERS = setOf("moov", "udta", "meta", "ilst", "trak", "mdia", "minf", "stbl")
 
@@ -97,11 +98,40 @@ internal object Mp4TagReader {
             val size = head.u32be(0)
             if (size < 8L || cursor + size > end) return
             val name = head.latin1(4, 4)
-            val payloadSize = (size - 8L).coerceAtMost(MAX_ATOM_BYTES.toLong()).toInt()
-            val payload = file.readAt(cursor + 8, payloadSize)
-            applyItem(name, payload, collector)
+            if (name == "----") {
+                if (size - 8L <= MAX_FREEFORM_BYTES && collector.tags.sourceVideoId.isBlank()) {
+                    val payload = file.readAt(cursor + 8, (size - 8L).toInt())
+                    collector.tags = collector.tags.copy(sourceVideoId = readSourceVideoId(payload))
+                }
+            } else {
+                val payloadSize = (size - 8L).coerceAtMost(MAX_ATOM_BYTES.toLong()).toInt()
+                val payload = file.readAt(cursor + 8, payloadSize)
+                applyItem(name, payload, collector)
+            }
             cursor += size
         }
+    }
+
+    private fun readSourceVideoId(payload: ByteArray): String {
+        var cursor = 0
+        var namespace = ""
+        var name = ""
+        var value = ""
+        while (cursor + 8 <= payload.size) {
+            val size = payload.u32be(cursor)
+            if (size < 12 || size > payload.size - cursor) return ""
+            val end = cursor + size.toInt()
+            when (payload.latin1(cursor + 4, 4)) {
+                "mean" -> namespace = payload.utf8(cursor + 12, end - cursor - 12)
+                "name" -> name = payload.utf8(cursor + 12, end - cursor - 12)
+                "data" -> if (size >= 16 && payload.u32be(cursor + 8) == 1L) {
+                    value = payload.utf8(cursor + 16, end - cursor - 16)
+                }
+            }
+            cursor = end
+        }
+        if (cursor != payload.size || namespace != "com.luc4n3x.levyra" || name != "SOURCE_URL") return ""
+        return youtubeVideoIdFromUrl(value)
     }
 
     private fun applyItem(name: String, payload: ByteArray, collector: Collector) {

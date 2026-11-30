@@ -25,7 +25,8 @@ data class AudioTags(
     val channels: Int = 0,
     val bitDepth: Int = 0,
     val codec: String = "",
-    val artwork: EmbeddedArtwork? = null
+    val artwork: EmbeddedArtwork? = null,
+    val sourceVideoId: String = ""
 ) {
     fun mergedWith(fallback: AudioTags): AudioTags = AudioTags(
         title = title.ifBlank { fallback.title },
@@ -42,7 +43,8 @@ data class AudioTags(
         channels = if (channels > 0) channels else fallback.channels,
         bitDepth = if (bitDepth > 0) bitDepth else fallback.bitDepth,
         codec = codec.ifBlank { fallback.codec },
-        artwork = artwork ?: fallback.artwork
+        artwork = artwork ?: fallback.artwork,
+        sourceVideoId = sourceVideoId.ifBlank { fallback.sourceVideoId }
     )
 }
 

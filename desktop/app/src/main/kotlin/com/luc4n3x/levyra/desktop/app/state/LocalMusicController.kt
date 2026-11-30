@@ -74,7 +74,7 @@ class LocalMusicController(
     init {
         scope.launch {
             store.data.collect { data ->
-                val index = withContext(Dispatchers.Default) { LocalLibraryIndex.of(data.tracks) }
+                val index = withContext(Dispatchers.Default) { data.index }
                 internalState.update { state ->
                     state.copy(
                         folders = data.folders,
