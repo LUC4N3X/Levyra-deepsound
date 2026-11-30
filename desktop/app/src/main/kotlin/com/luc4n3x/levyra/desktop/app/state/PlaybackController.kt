@@ -171,7 +171,7 @@ class PlaybackController(
             settingsStore.settings
                 .map { it.preferLocalAudio }
                 .distinctUntilChanged()
-                .collect { cancelTransition() }
+                .collect { cancelTransition(onlyIfIdle = true) }
         }
         playerScope.launch {
             settingsStore.settings
@@ -1072,13 +1072,14 @@ class PlaybackController(
         persistSession()
     }
 
-    private fun cancelTransition() {
+    private fun cancelTransition(onlyIfIdle: Boolean = false) {
         val companion: AudioPlayer?
         val pendingPrepare: Job?
         val activeTransition: Job?
         val eventCollector: Job?
         val wasActive: Boolean
         synchronized(transitionLock) {
+            if (onlyIfIdle && transitionActive) return
             wasActive = transitionActive
             transitionActive = false
             preparedTrackId = ""
