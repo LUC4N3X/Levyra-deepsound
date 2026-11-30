@@ -36,14 +36,43 @@ internal class DesktopYoutubeLocalDecoder(
             if (playerId != current.hash) throw YoutubeChallengeException(YoutubeChallengeFailure.STALE_CONFIGURATION)
             try {
                 val active = runtime?.takeUnless { it.isDead } ?: prepareRuntime(current.source).also { runtime = it }
-                val result = active.decodeBatch(signatures.orEmpty().distinct(), throttlingParameters.orEmpty().distinct())
-                YoutubeApiDecoder.BatchDecodeResult(result.signatures, result.nParameters)
+                decodeInBatches(active, signatures.orEmpty().distinct(), throttlingParameters.orEmpty().distinct())
             } catch (error: Exception) {
                 runtime?.close()
                 runtime = null
                 throw error
             }
         }
+    }
+
+    private suspend fun decodeInBatches(
+        active: YoutubeChallengeRuntime,
+        signatures: List<String>,
+        nParameters: List<String>
+    ): YoutubeApiDecoder.BatchDecodeResult {
+        val decodedSignatures = linkedMapOf<String, String>()
+        val decodedNs = linkedMapOf<String, String>()
+        var signatureOffset = 0
+        var nOffset = 0
+        do {
+            currentCoroutineContext().ensureActive()
+            val signatureEnd = signatureOffset + minOf(
+                YoutubeChallengeRuntime.MAX_BATCH, signatures.size - signatureOffset
+            )
+            val nEnd = nOffset + minOf(
+                YoutubeChallengeRuntime.MAX_BATCH - (signatureEnd - signatureOffset),
+                nParameters.size - nOffset
+            )
+            val result = active.decodeBatch(
+                signatures.subList(signatureOffset, signatureEnd),
+                nParameters.subList(nOffset, nEnd)
+            )
+            decodedSignatures.putAll(result.signatures)
+            decodedNs.putAll(result.nParameters)
+            signatureOffset = signatureEnd
+            nOffset = nEnd
+        } while (signatureOffset < signatures.size || nOffset < nParameters.size)
+        return YoutubeApiDecoder.BatchDecodeResult(decodedSignatures, decodedNs)
     }
 
     private suspend fun loadPlayer(): Player {
