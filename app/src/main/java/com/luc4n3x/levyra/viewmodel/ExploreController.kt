@@ -44,7 +44,7 @@ private const val EXPLORE_VIDEOS_LIMIT = 40
 private const val EXPLORE_DISCOVERY_DEEP_WARMUP_LIMIT = 6
 private const val EXPLORE_EDITORIAL_MIN_TRACKS = 10
 private const val EXPLORE_GENRE_CHART_FIRST_PAINT = 10
-private const val EXPLORE_ARTWORK_DISTINCT_ATTEMPTS = 2
+private const val EXPLORE_ARTWORK_DISTINCT_ATTEMPTS = 3
 
 internal class ExploreController(
     private val scope: CoroutineScope,
@@ -394,6 +394,9 @@ internal class ExploreController(
         if (sections.isNotEmpty()) publish { state -> state.copy(playlists = sections) }
     }
 
+    private fun artworkUsedByOtherCategories(params: String): Set<String> =
+        uiState.value.exploreCategoryArtwork.filterKeys { it != params }.values.toSet()
+
     private fun storeEditorialCategoryArtwork(params: String, artwork: String, languageCode: String) {
         if (artwork.isBlank() || uiState.value.languageCode != languageCode) return
         uiState.update { current ->
@@ -431,12 +434,11 @@ internal class ExploreController(
         if (!exploreCategoryArtworkRequests.add(requestKey)) return
         try {
             repeat(EXPLORE_ARTWORK_DISTINCT_ATTEMPTS) {
-                val used = uiState.value.exploreCategoryArtwork.filterKeys { it != params }.values.toSet()
                 val editorialArtwork = editorialChartsRepository
                     .exploreCollection(params, 1)
                     ?.artworkUrl
                     .orEmpty()
-                    .takeUnless { it in used }
+                    .takeUnless { it in artworkUsedByOtherCategories(params) }
                     .orEmpty()
                 val artwork = editorialArtwork.ifBlank {
                     exploreCategoryArtworkSemaphore.withPermit {
@@ -444,7 +446,7 @@ internal class ExploreController(
                             params = params,
                             languageCode = languageCode,
                             allowTrackFallback = allowTrackFallback,
-                            exclude = used
+                            exclude = artworkUsedByOtherCategories(params)
                         )
                     }
                 }

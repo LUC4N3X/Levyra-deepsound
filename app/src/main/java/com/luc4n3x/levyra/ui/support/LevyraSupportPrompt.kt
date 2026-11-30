@@ -104,6 +104,7 @@ internal fun LevyraSupportPromptGate(
     val scope = rememberCoroutineScope()
     var due by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var visible by rememberSaveable { mutableStateOf(false) }
+    var finishing by remember { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle, enabled) {
@@ -140,11 +141,13 @@ internal fun LevyraSupportPromptGate(
         onClosed()
     }
     val finish: () -> Unit = {
-        due = false
-        visible = false
-        scope.launch {
-            withContext(NonCancellable) { saveSupportPromptFinished(preferences) }
-            onClosed()
+        if (!finishing) {
+            finishing = true
+            scope.launch {
+                withContext(NonCancellable) { saveSupportPromptFinished(preferences) }
+                finishing = false
+                close()
+            }
         }
     }
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
