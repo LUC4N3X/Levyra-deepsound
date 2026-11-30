@@ -38,7 +38,10 @@ class LocalLibraryIndex private constructor(
         if (sourceVideoId.isNotEmpty()) {
             bySourceVideoId[sourceVideoId]?.firstNotNullOfOrNull { it.playableSource() }?.let { return it }
         }
+        return matchByMetadata(track)
+    }
 
+    private fun matchByMetadata(track: Track): LocalMediaSource? {
         val title = playbackKey(track.title)
         val artist = playbackKey(track.artist)
         if (title.isEmpty() || artist.isEmpty()) return null

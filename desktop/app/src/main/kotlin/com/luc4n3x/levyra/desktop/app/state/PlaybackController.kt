@@ -784,41 +784,10 @@ class PlaybackController(
         try {
             val companion = ensureCompanion() ?: return
             val settings = settingsStore.current
-            val libraryFile = if (next.isOffline || next.live) null else findLibraryFile(next)
-            val playable = if (libraryFile != null) next else resolveHandoffTrack(next) ?: return
-            val localSource = libraryFile ?: if (playable.isLocalFile) {
-                resolveLocalSource(playable) ?: return
-            } else {
-                null
-            }
-            val resolvedUrl: String
-            val streamLabel: String
-            val enriched: Track
-            if (localSource != null) {
-                resolvedUrl = localSource.url
-                streamLabel = localSource.label
-                enriched = playable
-            } else {
-                val resolved = try {
-                    resolver.resolve(playable, settings.audioQuality, settings.preferredCodec)
-                } catch (cancellation: CancellationException) {
-                    throw cancellation
-                } catch (error: Exception) {
-                    DesktopDiagnostics.background("handoff resolve of ${next.title}", error)
-                    return
-                }
-                resolvedUrl = resolved.url
-                streamLabel = resolved.label
-                enriched = playable.copy(
-                    title = resolved.title.ifBlank { playable.title },
-                    artist = resolved.artist.ifBlank { playable.artist },
-                    artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
-                    durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
-                )
-            }
+            val source = resolveCompanionSource(next, settings) ?: return
             currentCoroutineContext().ensureActive()
-            if (!companion.prepare(resolvedUrl, 0L)) {
-                if (libraryFile != null) synchronized(transitionLock) {
+            if (!companion.prepare(source.url, 0L)) {
+                if (source.fromLocalLibrary) synchronized(transitionLock) {
                     if (prepareJob === ownerJob) rejectedHandoffTrackId = next.id
                 }
                 return
@@ -840,8 +809,8 @@ class PlaybackController(
                 } else {
                     preparedTrackId = next.id
                     preparedTransitionMs = transitionMs
-                    preparedStreamLabel = streamLabel
-                    preparedFromLocalLibrary = libraryFile != null
+                    preparedStreamLabel = source.label
+                    preparedFromLocalLibrary = source.fromLocalLibrary
                     true
                 }
             }
@@ -849,7 +818,7 @@ class PlaybackController(
                 runCatching { companion.stop() }
                 return
             }
-            updateTrackMetadata(enriched)
+            updateTrackMetadata(source.track)
         } finally {
             synchronized(transitionLock) {
                 if (prepareJob === ownerJob) {
@@ -860,6 +829,39 @@ class PlaybackController(
                 }
             }
         }
+    }
+
+    private data class CompanionSource(
+        val url: String,
+        val label: String,
+        val track: Track,
+        val fromLocalLibrary: Boolean = false
+    )
+
+    private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
+        if (!next.isOffline && !next.live) {
+            findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
+        }
+        val playable = resolveHandoffTrack(next) ?: return null
+        if (playable.isLocalFile) {
+            val localSource = resolveLocalSource(playable) ?: return null
+            return CompanionSource(localSource.url, localSource.label, playable)
+        }
+        val resolved = try {
+            resolver.resolve(playable, settings.audioQuality, settings.preferredCodec)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            DesktopDiagnostics.background("handoff resolve of ${next.title}", error)
+            return null
+        }
+        val enriched = playable.copy(
+            title = resolved.title.ifBlank { playable.title },
+            artist = resolved.artist.ifBlank { playable.artist },
+            artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
+            durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
+        )
+        return CompanionSource(resolved.url, resolved.label, enriched)
     }
 
     private suspend fun resolveHandoffTrack(next: Track): Track? {
