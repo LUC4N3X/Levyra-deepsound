@@ -99,13 +99,7 @@ public final class YoutubeApiDecoder {
         final YoutubeJavaScriptDecoder decoder = localDecoder;
         if (decoder != null) {
             try {
-                final BatchDecodeResult result = decoder.decodeBatch(playerId,
-                        "sig".equals(paramType) ? Collections.singletonList(value) : null,
-                        "n".equals(paramType) ? Collections.singletonList(value) : null);
-                final String decodedValue = "sig".equals(paramType)
-                        ? result.getSignatures().get(value) : result.getNParameters().get(value);
-                requireTransformed(value, decodedValue, "Local decoder", paramType);
-                return decodedValue;
+                return decodeSingleLocal(decoder, playerId, paramType, value);
             } catch (final CancellationException error) {
                 throw error;
             } catch (final Exception error) {
@@ -129,21 +123,7 @@ public final class YoutubeApiDecoder {
 
             final Response response = NewPipe.getDownloader().get(url, headers, Localization.DEFAULT);
             final String responseBody = response.responseBody();
-            final JsonObject jsonResponse = JsonParser.object().from(responseBody);
-
-            if (!"result".equals(jsonResponse.getString("type"))) {
-                throw new ParsingException("API returned unexpected type: " + jsonResponse.getString("type"));
-            }
-
-            final JsonObject firstResponse = jsonResponse.getArray("responses").getObject(0);
-            if (!"result".equals(firstResponse.getString("type"))) {
-                throw new ParsingException("API response item has unexpected type: " + firstResponse.getString("type"));
-            }
-
-            final JsonObject data = firstResponse.getObject("data");
-            final String decodedValue = data.getString(value);
-
-            requireTransformed(value, decodedValue, "API", paramType);
+            final String decodedValue = parseSingleRemoteResponse(responseBody, paramType, value);
 
             DECODE_CACHE.put(cacheKey, decodedValue);
             return decodedValue;
@@ -158,6 +138,43 @@ public final class YoutubeApiDecoder {
             }
             throw failure;
         }
+    }
+
+    @Nonnull
+    private static String decodeSingleLocal(@Nonnull final YoutubeJavaScriptDecoder decoder,
+                                            @Nonnull final String playerId,
+                                            @Nonnull final String paramType,
+                                            @Nonnull final String value) throws ParsingException {
+        final BatchDecodeResult result = decoder.decodeBatch(playerId,
+                "sig".equals(paramType) ? Collections.singletonList(value) : null,
+                "n".equals(paramType) ? Collections.singletonList(value) : null);
+        final String decodedValue = "sig".equals(paramType)
+                ? result.getSignatures().get(value) : result.getNParameters().get(value);
+        requireTransformed(value, decodedValue, "Local decoder", paramType);
+        return decodedValue;
+    }
+
+    @Nonnull
+    private static String parseSingleRemoteResponse(@Nonnull final String responseBody,
+                                                   @Nonnull final String paramType,
+                                                   @Nonnull final String value)
+            throws JsonParserException, ParsingException {
+        final JsonObject jsonResponse = JsonParser.object().from(responseBody);
+
+        if (!"result".equals(jsonResponse.getString("type"))) {
+            throw new ParsingException("API returned unexpected type: " + jsonResponse.getString("type"));
+        }
+
+        final JsonObject firstResponse = jsonResponse.getArray("responses").getObject(0);
+        if (!"result".equals(firstResponse.getString("type"))) {
+            throw new ParsingException("API response item has unexpected type: " + firstResponse.getString("type"));
+        }
+
+        final JsonObject data = firstResponse.getObject("data");
+        final String decodedValue = data.getString(value);
+
+        requireTransformed(value, decodedValue, "API", paramType);
+        return decodedValue;
     }
 
     static void clearCache() {
