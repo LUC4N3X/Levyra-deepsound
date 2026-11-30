@@ -56,6 +56,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
     private val refreshGuard = Any()
     private val storedSnapshotGuard = Any()
     private val cacheFile = AtomicFile(File(appContext.filesDir, CACHE_RELATIVE_PATH))
+    private val validatorFile = File(appContext.filesDir, "$CACHE_RELATIVE_PATH.etag")
     private val httpClient = LevyraHttpClientFactory.media(appContext).newBuilder()
         .connectTimeout(4, TimeUnit.SECONDS)
         .readTimeout(8, TimeUnit.SECONDS)
@@ -212,7 +213,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                 } else {
                     remote
                 }
-                if (!persist(merged?.second ?: remoteJson)) forgetCachedCatalogResponse()
+                if (persist(merged?.second ?: remoteJson)) storeValidator(fetched.validator)
                 replaceMemorySnapshot(selected)
                 lastRefreshFailureAt = 0L
                 selected
@@ -277,7 +278,13 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                     val snapshot = runCatching {
                         response.use { current ->
                             if (!current.isSuccessful) return@use null
-                            if (skipUnchanged && current.networkResponse?.code == HTTP_NOT_MODIFIED) {
+                            val validator = current.header("ETag")
+                            if (
+                                skipUnchanged &&
+                                current.networkResponse?.code == HTTP_NOT_MODIFIED &&
+                                validator != null &&
+                                validator == storedValidator()
+                            ) {
                                 return@use RemoteCatalog.Unchanged
                             }
                             val body = current.body
@@ -287,7 +294,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                             EditorialCatalogParser.parse(
                                 body = json,
                                 loadedAt = System.currentTimeMillis(),
-                            )?.let { RemoteCatalog.Fresh(it, json) }
+                            )?.let { RemoteCatalog.Fresh(it, json, validator) }
                         }
                     }.getOrNull()
                     if (continuation.isActive) continuation.resume(snapshot)
@@ -324,10 +331,11 @@ internal class EditorialChartsRepository private constructor(context: Context) {
         }
     }
 
-    private fun forgetCachedCatalogResponse() {
+    private fun storedValidator(): String? = runCatching { validatorFile.readText() }.getOrNull()
+
+    private fun storeValidator(validator: String?) {
         runCatching {
-            val urls = httpClient.cache?.urls() ?: return
-            while (urls.hasNext()) if (urls.next() == CATALOG_URL) urls.remove()
+            if (validator.isNullOrBlank()) validatorFile.delete() else validatorFile.writeText(validator)
         }
     }
 
@@ -346,7 +354,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
     }
 
     private sealed interface RemoteCatalog {
-        class Fresh(val snapshot: CatalogSnapshot, val json: String) : RemoteCatalog
+        class Fresh(val snapshot: CatalogSnapshot, val json: String, val validator: String?) : RemoteCatalog
         data object Unchanged : RemoteCatalog
     }
 

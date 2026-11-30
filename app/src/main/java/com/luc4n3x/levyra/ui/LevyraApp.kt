@@ -2518,7 +2518,9 @@ fun LevyraApp(
                 }
             }
             val yourSoundAccent = rememberNowPlayingAccent(state.currentTrack, LevyraCyan)
+            var playerCollapseCommitted by remember { mutableStateOf(false) }
             val collapsePlayer: () -> Unit = {
+                playerCollapseCommitted = true
                 viewModel.revealPlayerReturnDetail()
                 expansionScope.launch {
                     if (state.animationsEnabled) {
@@ -2526,6 +2528,7 @@ fun LevyraApp(
                     } else {
                         playerExpansion.snapTo(0f)
                     }
+                    playerCollapseCommitted = false
                     if (state.selectedTab == LevyraTab.Player) viewModel.selectTab(backgroundTab)
                 }
             }
@@ -2559,11 +2562,15 @@ fun LevyraApp(
                         )
                     }
                 } catch (cancelled: CancellationException) {
-                    expansionScope.launch {
-                        playerExpansion.animateTo(
-                            startExpansion,
-                            playerStageSpec(playerExpansion.value, opening = true)
-                        )
+                    if (playerCollapseCommitted && startExpansion < PlayerExpansionExpanded) {
+                        collapsePlayer()
+                    } else {
+                        expansionScope.launch {
+                            playerExpansion.animateTo(
+                                startExpansion,
+                                playerStageSpec(playerExpansion.value, opening = true)
+                            )
+                        }
                     }
                     throw cancelled
                 }
