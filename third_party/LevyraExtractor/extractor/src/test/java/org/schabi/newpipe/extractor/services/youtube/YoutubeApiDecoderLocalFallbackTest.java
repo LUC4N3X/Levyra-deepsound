@@ -2,8 +2,16 @@ package org.schabi.newpipe.extractor.services.youtube;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.schabi.newpipe.extractor.NewPipe;
+import org.schabi.newpipe.extractor.downloader.CancellableCall;
+import org.schabi.newpipe.extractor.downloader.Downloader;
+import org.schabi.newpipe.extractor.downloader.Request;
+import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 
+import java.io.IOException;
+import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -108,6 +116,60 @@ class YoutubeApiDecoderLocalFallbackTest {
         assertEquals("decoded-0", YoutubeApiDecoder.decodeSignature("player", "s1"));
         generation.incrementAndGet();
         assertEquals("decoded-1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+    }
+
+    @Test
+    void singleDecodeReusesRemoteCacheOnlyAfterLocalFailure() throws Exception {
+        final Downloader previous = NewPipe.getDownloader();
+        final AtomicInteger remoteCalls = new AtomicInteger();
+        final AtomicInteger localMode = new AtomicInteger();
+        final AtomicInteger localCalls = new AtomicInteger();
+        try {
+            NewPipe.init(new Downloader() {
+                @Override
+                public Response execute(final Request request) throws IOException {
+                    if (remoteCalls.incrementAndGet() > 1) {
+                        throw new IOException("fixture network offline");
+                    }
+                    final String body = "{\"type\":\"result\",\"responses\":["
+                            + "{\"type\":\"result\",\"data\":{\"s1\":\"remote-s1\"}}]}";
+                    return new Response(200, "OK", Collections.emptyMap(),
+                            body, new byte[0], request.url());
+                }
+
+                @Override
+                public CancellableCall executeAsync(final Request request,
+                                                   final AsyncCallback callback) throws IOException {
+                    throw new IOException("async not used");
+                }
+            });
+            YoutubeApiDecoder.setLocalDecoder(new StubDecoder(0) {
+                @Override
+                public YoutubeApiDecoder.BatchDecodeResult decodeBatch(final String playerId,
+                        final List<String> signatures, final List<String> throttlingParameters) {
+                    localCalls.incrementAndGet();
+                    if (localMode.get() == 0) {
+                        throw new IllegalStateException("fixture local failure");
+                    }
+                    if (localMode.get() == 2) {
+                        throw new java.util.concurrent.CancellationException("cancelled");
+                    }
+                    return super.decodeBatch(playerId, signatures, throttlingParameters);
+                }
+            });
+
+            assertEquals("remote-s1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+            assertEquals("remote-s1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+            localMode.set(1);
+            assertEquals("decoded-s1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+            localMode.set(2);
+            assertThrows(java.util.concurrent.CancellationException.class,
+                    () -> YoutubeApiDecoder.decodeSignature("player", "s1"));
+            assertEquals(4, localCalls.get());
+            assertEquals(1, remoteCalls.get());
+        } finally {
+            NewPipe.init(previous);
+        }
     }
 
     @Test
