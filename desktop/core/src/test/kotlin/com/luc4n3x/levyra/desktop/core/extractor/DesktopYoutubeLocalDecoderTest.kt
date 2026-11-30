@@ -19,6 +19,21 @@ class DesktopYoutubeLocalDecoderTest {
         assertEquals("fedcba", decoder.decodeBatch("1234abcd", mutableListOf("abcdef"), null).signatures["abcdef"])
     }
 
+    @Test fun largeMixedBatchPreservesAllDistinctResults() {
+        val decoder = DesktopYoutubeLocalDecoder(fetch = { url, _ -> if (url.endsWith("iframe_api")) "/s/player/1234abcd/" else source })
+        val signatures = (1..70).map { "signature-$it" }
+        val nParameters = (1..70).map { "throttle-$it" }
+        val result = decoder.decodeBatch(
+            "1234abcd",
+            (signatures + signatures.first()).toMutableList(),
+            (nParameters + nParameters.first()).toMutableList()
+        )
+
+        assertEquals(signatures.associateWith { it.reversed() }, result.signatures)
+        assertEquals(nParameters.associateWith { it.reversed() }, result.nParameters)
+        assertEquals("fedcba", decoder.decodeBatch("1234abcd", mutableListOf("abcdef"), null).signatures["abcdef"])
+    }
+
     @Test fun concurrentCallersShareSourceAndRuntime() = runBlocking {
         val fetches = AtomicInteger()
         val decoder = DesktopYoutubeLocalDecoder(fetch = { url, _ ->
