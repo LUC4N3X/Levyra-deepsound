@@ -47,13 +47,70 @@ internal fun createCrashReport(
 ): CrashReport {
     val trace = LimitedTraceWriter()
     error.printStackTrace(PrintWriter(trace))
-    val compactTrace = compactR8MapId(trace.toString())
     val kind = error.javaClass.simpleName.ifBlank { error.javaClass.name }
+    return buildCrashReport(
+        id = id,
+        timestampMs = timestampMs,
+        kind = kind,
+        problem = "Levyra closed unexpectedly because of an uncaught $kind.",
+        origin = "Thread: ${thread.name} (id=${thread.stableId()})",
+        trace = trace.toString(),
+        truncated = trace.truncated,
+        footer = "This report captures an uncaught Java/Kotlin exception. ANRs and native crashes are rebuilt from the Android exit record on the next launch; system kills are not captured.",
+        environment = environment,
+        context = context,
+        redact = redact
+    )
+}
+
+internal fun createSystemExitReport(
+    id: String,
+    timestampMs: Long,
+    kind: String,
+    description: String?,
+    trace: String,
+    environment: CrashEnvironment,
+    context: CrashContext,
+    redact: (String) -> String
+): CrashReport {
+    val limited = trace.take(MAX_TRACE_CHARS)
+    val detail = description?.trim()?.takeIf { it.isNotEmpty() }?.let { " ($it)" }.orEmpty()
+    return buildCrashReport(
+        id = id,
+        timestampMs = timestampMs,
+        kind = kind,
+        problem = "Android recorded that Levyra stopped: $kind$detail.",
+        origin = "Source: Android process exit record",
+        trace = limited.ifBlank { "Android did not keep a trace for this exit." },
+        truncated = trace.length > MAX_TRACE_CHARS,
+        footer = "This report was rebuilt from the Android exit record on the next launch.",
+        environment = environment,
+        context = context,
+        redact = redact
+    )
+}
+
+private const val MAX_TRACE_CHARS = 262_144
+
+private fun buildCrashReport(
+    id: String,
+    timestampMs: Long,
+    kind: String,
+    problem: String,
+    origin: String,
+    trace: String,
+    truncated: Boolean,
+    footer: String,
+    environment: CrashEnvironment,
+    context: CrashContext,
+    redact: (String) -> String
+): CrashReport {
+    val compactTrace = compactR8MapId(trace)
     val title = redact("[Crash] $kind on Android ${environment.androidVersion} - Levyra ${environment.version}")
         .replace('\n', ' ').take(240)
     val body = buildString {
         appendLine("## Problem description")
-        appendLine("Levyra closed unexpectedly because of an uncaught $kind.")
+        appendLine(problem)
         appendLine()
         appendLine("## Platform")
         appendLine("Android")
@@ -87,14 +144,14 @@ internal fun createCrashReport(
         appendLine()
         appendLine("## Logs or error details")
         appendLine("Crash time (UTC): ${Instant.ofEpochMilli(timestampMs)}")
-        appendLine("Thread: ${thread.name} (id=${thread.stableId()})")
+        appendLine(origin)
         appendLine("Last screen: ${context.screen}")
         appendLine("Skin: ${context.skin}")
         compactTrace.r8MapId?.let { appendLine("R8 map id: $it") }
         appendLine()
         appendLine("````text")
         appendLine(compactTrace.text.replace("````", "[code fence]"))
-        if (trace.truncated) appendLine("[Stack trace exceeded the 262144-character safety limit.]")
+        if (truncated) appendLine("[Stack trace exceeded the 262144-character safety limit.]")
         appendLine("````")
         appendLine()
         appendLine("## Additional context")
@@ -106,7 +163,7 @@ internal fun createCrashReport(
         appendLine()
         appendLine(context.playback)
         appendLine()
-        appendLine("This report captures an uncaught Java/Kotlin exception. Native crashes, ANRs and system kills are not automatically captured.")
+        appendLine(footer)
         appendLine("Sensitive patterns have been removed. Please review the report before publishing it.")
     }
     return CrashReport(id, title, redact(body), context.presentation)

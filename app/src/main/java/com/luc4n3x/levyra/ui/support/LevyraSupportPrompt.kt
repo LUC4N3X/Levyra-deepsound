@@ -5,9 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +40,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -74,12 +72,25 @@ import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.StarThanksCopy
 import com.luc4n3x.levyra.ui.i18n.starThanksCopy
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 private const val SUPPORT_PROMPT_DELAY_MS = 1_200L
+
+private suspend fun saveSupportPromptFinished(preferences: LevyraPreferences) {
+    try {
+        preferences.finishSupportPrompt()
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Timber.w(error, "Unable to save support prompt choice")
+    }
+}
 
 @Composable
 internal fun LevyraSupportPromptGate(
@@ -90,8 +101,10 @@ internal fun LevyraSupportPromptGate(
 ) {
     val context = LocalContext.current.applicationContext
     val preferences = remember(context) { LevyraPreferences(context) }
+    val scope = rememberCoroutineScope()
     var due by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var visible by rememberSaveable { mutableStateOf(false) }
+    var finishing by remember { mutableStateOf(false) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle, enabled) {
@@ -127,9 +140,15 @@ internal fun LevyraSupportPromptGate(
         visible = false
         onClosed()
     }
-    val finish = {
-        preferences.finishSupportPrompt()
-        close()
+    val finish: () -> Unit = {
+        if (!finishing) {
+            finishing = true
+            scope.launch {
+                withContext(NonCancellable) { saveSupportPromptFinished(preferences) }
+                finishing = false
+                close()
+            }
+        }
     }
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
         LevyraSupportPromptDialog(
@@ -162,17 +181,10 @@ private fun LevyraSupportPromptDialog(
     val badgeScale = remember { Animatable(if (animate) 0f else 1f) }
     val heroSpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     val badgeSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    val shapeTurn = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
         if (!animate) return@LaunchedEffect
         launch { heroScale.animateTo(1f, heroSpec) }
-        launch {
-            shapeTurn.animateTo(
-                targetValue = 360f,
-                animationSpec = infiniteRepeatable(tween(durationMillis = 24_000, easing = LinearEasing))
-            )
-        }
         delay(220L)
         badgeScale.animateTo(1f, badgeSpec)
     }
@@ -222,7 +234,6 @@ private fun LevyraSupportPromptDialog(
                             .graphicsLayer {
                                 scaleX = heroScale.value
                                 scaleY = heroScale.value
-                                rotationZ = shapeTurn.value
                             }
                             .clip(MaterialShapes.Cookie12Sided.toShape())
                             .background(

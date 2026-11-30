@@ -2497,8 +2497,13 @@ fun LevyraApp(
                     }
                 }
             }
+            var playerCollapseCommitted by remember { mutableStateOf(false) }
+            LaunchedEffect(state.selectedTab) {
+                if (state.selectedTab != LevyraTab.Player) playerCollapseCommitted = false
+            }
             val settleExpansion: (Float, Boolean) -> Unit = { velocity, wasExpanded ->
                 expansionDragGeneration += 1
+                playerCollapseCommitted = false
                 val target = resolvePlayerExpansionTarget(playerExpansion.value, velocity, wasExpanded)
                 val travelPx = morphAnchors.miniCardBounds?.top?.takeIf { it > 1f } ?: expansionTravelPx
                 val releaseVelocity = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && travelPx > 0f && velocity.isFinite()) {
@@ -2519,6 +2524,7 @@ fun LevyraApp(
             }
             val yourSoundAccent = rememberNowPlayingAccent(state.currentTrack, LevyraCyan)
             val collapsePlayer: () -> Unit = {
+                playerCollapseCommitted = true
                 viewModel.revealPlayerReturnDetail()
                 expansionScope.launch {
                     if (state.animationsEnabled) {
@@ -2526,6 +2532,7 @@ fun LevyraApp(
                     } else {
                         playerExpansion.snapTo(0f)
                     }
+                    playerCollapseCommitted = false
                     if (state.selectedTab == LevyraTab.Player) viewModel.selectTab(backgroundTab)
                 }
             }
@@ -2558,16 +2565,20 @@ fun LevyraApp(
                             playerPredictiveBackExpansion(startExpansion, backEvent.progress)
                         )
                     }
-                    viewModel.revealPlayerReturnDetail()
-                    playerExpansion.animateTo(0f, playerStageSpec(playerExpansion.value, opening = false))
-                    if (state.selectedTab == LevyraTab.Player) viewModel.selectTab(backgroundTab)
                 } catch (cancelled: CancellationException) {
-                    playerExpansion.animateTo(
-                        startExpansion,
-                        playerStageSpec(playerExpansion.value, opening = true)
-                    )
+                    if (playerCollapseCommitted && startExpansion < PlayerExpansionExpanded) {
+                        collapsePlayer()
+                    } else {
+                        expansionScope.launch {
+                            playerExpansion.animateTo(
+                                startExpansion,
+                                playerStageSpec(playerExpansion.value, opening = true)
+                            )
+                        }
+                    }
                     throw cancelled
                 }
+                collapsePlayer()
             }
 
             LaunchedEffect(backgroundTab) { dockState.expand() }

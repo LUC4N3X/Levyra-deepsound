@@ -44,6 +44,7 @@ private const val EXPLORE_VIDEOS_LIMIT = 40
 private const val EXPLORE_DISCOVERY_DEEP_WARMUP_LIMIT = 6
 private const val EXPLORE_EDITORIAL_MIN_TRACKS = 10
 private const val EXPLORE_GENRE_CHART_FIRST_PAINT = 10
+private const val EXPLORE_ARTWORK_DISTINCT_ATTEMPTS = 3
 
 internal class ExploreController(
     private val scope: CoroutineScope,
@@ -233,16 +234,7 @@ internal class ExploreController(
                 )
             }
             if (results.isNotEmpty()) exploreCache[cacheKey] = results
-            val editorialArtwork = editorial?.artworkUrl.orEmpty()
-            if (editorialArtwork.isNotBlank() && uiState.value.languageCode == languageCode) {
-                uiState.update { current ->
-                    current.copy(
-                        exploreCategoryArtwork = current.exploreCategoryArtwork +
-                            (params to editorialArtwork)
-                    )
-                }
-                schedulePersistExploreDiscovery(languageCode)
-            }
+            storeEditorialCategoryArtwork(params, editorial?.artworkUrl.orEmpty(), languageCode)
             if (
                 uiState.value.exploreCategoryParams != params ||
                 uiState.value.exploreZoneId != null ||
@@ -402,6 +394,18 @@ internal class ExploreController(
         if (sections.isNotEmpty()) publish { state -> state.copy(playlists = sections) }
     }
 
+    private fun artworkUsedByOtherCategories(params: String): Set<String> =
+        uiState.value.exploreCategoryArtwork.filterKeys { it != params }.values.toSet()
+
+    private fun storeEditorialCategoryArtwork(params: String, artwork: String, languageCode: String) {
+        if (artwork.isBlank() || uiState.value.languageCode != languageCode) return
+        uiState.update { current ->
+            if (current.exploreCategoryArtwork.usedByOtherCategory(params, artwork)) current
+            else current.copy(exploreCategoryArtwork = current.exploreCategoryArtwork + (params to artwork))
+        }
+        schedulePersistExploreDiscovery(languageCode)
+    }
+
     fun ensureExploreCategoryArtwork(params: String, allowTrackFallback: Boolean) {
         if (params.isBlank() || !uiState.value.exploreCategoryArtwork[params].isNullOrBlank()) return
         val languageCode = uiState.value.languageCode
@@ -429,27 +433,38 @@ internal class ExploreController(
         val requestKey = "$languageCode:$params:$mode"
         if (!exploreCategoryArtworkRequests.add(requestKey)) return
         try {
-            val editorialArtwork = editorialChartsRepository
-                .exploreCollection(params, 1)
-                ?.artworkUrl
-                .orEmpty()
-            val artwork = editorialArtwork.ifBlank {
-                exploreCategoryArtworkSemaphore.withPermit {
-                    repository.moodCategoryArtwork(
-                        params = params,
-                        languageCode = languageCode,
-                        allowTrackFallback = allowTrackFallback
-                    )
+            repeat(EXPLORE_ARTWORK_DISTINCT_ATTEMPTS) {
+                val editorialArtwork = editorialChartsRepository
+                    .exploreCollection(params, 1)
+                    ?.artworkUrl
+                    .orEmpty()
+                    .takeUnless { it in artworkUsedByOtherCategories(params) }
+                    .orEmpty()
+                val artwork = editorialArtwork.ifBlank {
+                    exploreCategoryArtworkSemaphore.withPermit {
+                        repository.moodCategoryArtwork(
+                            params = params,
+                            languageCode = languageCode,
+                            allowTrackFallback = allowTrackFallback,
+                            exclude = artworkUsedByOtherCategories(params)
+                        )
+                    }
                 }
-            }
-            if (artwork.isNotBlank() && uiState.value.languageCode == languageCode) {
+                if (artwork.isBlank() || uiState.value.languageCode != languageCode) return
+                var stored = false
                 uiState.update { current ->
-                    if (!current.exploreCategoryArtwork[params].isNullOrBlank()) current
-                    else current.copy(
-                        exploreCategoryArtwork = current.exploreCategoryArtwork + (params to artwork)
-                    )
+                    stored = false
+                    when {
+                        !current.exploreCategoryArtwork[params].isNullOrBlank() -> current
+                        current.exploreCategoryArtwork.usedByOtherCategory(params, artwork) -> current
+                        else -> {
+                            stored = true
+                            current.copy(exploreCategoryArtwork = current.exploreCategoryArtwork + (params to artwork))
+                        }
+                    }
                 }
-                schedulePersistExploreDiscovery(languageCode)
+                if (stored) schedulePersistExploreDiscovery(languageCode)
+                if (stored || !uiState.value.exploreCategoryArtwork[params].isNullOrBlank()) return
             }
         } catch (error: CancellationException) {
             throw error
@@ -610,4 +625,12 @@ internal class ExploreController(
         }
         exploreCategoriesJob = null
     }
+}
+
+private fun Map<String, String>.usedByOtherCategory(params: String, artwork: String): Boolean =
+    any { (key, value) -> key != params && value == artwork }
+
+internal fun Map<String, String>.withDistinctArtwork(): Map<String, String> {
+    val seen = HashSet<String>()
+    return filterValues { artwork -> artwork.isBlank() || seen.add(artwork) }
 }

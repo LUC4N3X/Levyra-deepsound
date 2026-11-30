@@ -20,6 +20,29 @@ class CrashReportingTest {
         createCrashReport(id, 1_700_000_000_000, Thread("test-worker"), error, environment,
             CrashContext("Player", "Default", "state=READY"), ::redactDiagnosticText)
 
+    @Test fun systemExitReportCarriesTheAndroidTraceAndIsStoredLikeACrash() {
+        val trace = "----- pid 123 at 2026-11-30 -----\n\"main\" prio=5 tid=1 Blocked\n  at com.luc4n3x.Example.run(Example.kt:1)\n"
+        val exit = createSystemExitReport("1700000000000-7", 1_700_000_000_000, "ANR", "user request after error: Input dispatching timed out",
+            trace, environment, CrashContext(), ::redactDiagnosticText)
+        assertTrue(exit.title.startsWith("[Crash] ANR on Android 9"))
+        assertTrue(exit.body.contains("Android recorded that Levyra stopped: ANR (user request after error: Input dispatching timed out)."))
+        assertTrue(exit.body.contains("\"main\" prio=5 tid=1 Blocked"))
+        assertTrue(exit.body.contains("Source: Android process exit record"))
+        val storage = CrashReportStore(temporary.newFolder())
+        storage.save(exit)
+        assertEquals(exit, storage.claimPending())
+    }
+
+    @Test fun systemExitReportWithoutTraceSaysSoAndJavaCrashTextIsUnchanged() {
+        val exit = createSystemExitReport("1700000000000-8", 1_700_000_000_000, "NativeCrash", null, "", environment,
+            CrashContext(), ::redactDiagnosticText)
+        assertTrue(exit.body.contains("Android did not keep a trace for this exit."))
+        val crash = report()
+        assertTrue(crash.body.contains("Levyra closed unexpectedly because of an uncaught IllegalStateException."))
+        assertTrue(crash.body.contains("Thread: test-worker (id="))
+        assertTrue(crash.body.contains("ANRs and native crashes are rebuilt from the Android exit record on the next launch; system kills are not captured."))
+    }
+
     @Test fun reportSurvivesAStoreRestartAndIsOnlyOfferedOnce() {
         val directory = temporary.newFolder()
         val expected = report()

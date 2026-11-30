@@ -490,6 +490,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val player = LevyraPlayer(application.applicationContext)
     private val playbackWarmup = PlaybackWarmup(application.applicationContext)
     private val adaptivePlaybackPolicy = AdaptivePlaybackPolicy(application.applicationContext)
+    private val chartWarmupCompact: Boolean by lazy {
+        val manager = application.getSystemService(android.app.ActivityManager::class.java)
+        manager == null || manager.isLowRamDevice || manager.memoryClass <= CHART_WARMUP_COMPACT_HEAP_MB
+    }
     private val queueEngine = PersistentQueueEngine.get(application.applicationContext)
     private val localLibrary = LocalLibraryRepository.get(application.applicationContext)
     private val preferredLocalAudio = PreferredLocalAudio.get(application.applicationContext)
@@ -691,7 +695,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             playbackDiagnostics = resolver.playbackDiagnostics(),
             recognitionAvailable = LevyraRecognitionCenter.isAvailable,
             exploreCategories = startupExploreDiscovery?.categories.orEmpty(),
-            exploreCategoryArtwork = startupExploreDiscovery?.artwork.orEmpty()
+            exploreCategoryArtwork = startupExploreDiscovery?.artwork.orEmpty().withDistinctArtwork()
         )
     )
     private val equalizer = EqualizerController(viewModelScope, levyraContext, _state) { updateAudioSettings(it) }
@@ -4085,7 +4089,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 exploreZoneId = null,
                 exploreCategoryParams = null,
                 exploreCategories = exploreSnapshot?.categories.orEmpty(),
-                exploreCategoryArtwork = exploreSnapshot?.artwork.orEmpty(),
+                exploreCategoryArtwork = exploreSnapshot?.artwork.orEmpty().withDistinctArtwork(),
                 isExploreCategoriesLoading = false,
                 isExploreLoading = false,
                 exploreTracks = emptyList()
@@ -4921,7 +4925,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         chartCatalogPrimeJob?.cancel()
         chartMemoryWarmJob = viewModelScope.launch(Dispatchers.IO) {
             val languageCode = _state.value.languageCode
-            val regionIds = ChartsCatalog.regions.map { it.id }
+            val regionIds = if (chartWarmupCompact) {
+                listOf(_state.value.selectedChartId)
+            } else {
+                ChartsCatalog.regions.map { it.id }
+            }
             val stored = preferences.loadChartTracksByRegion(languageCode, regionIds)
             stored.forEach { (regionId, tracks) ->
                 val repaired = LevyraStartupCatalog.repairTracks(tracks, languageCode)
@@ -4930,7 +4938,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
             val editorial = runCatching { chartsRepository.cachedCountryCharts(50) }.getOrDefault(emptyMap())
             editorial.forEach { (regionId, tracks) ->
-                if (tracks.isNotEmpty()) {
+                if (tracks.isNotEmpty() && (!chartWarmupCompact || regionId in regionIds)) {
                     chartsByRegion.putIfAbsent(chartsCacheKey(languageCode, regionId), tracks)
                 }
             }
@@ -4945,6 +4953,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun primeAllChartRegions(languageCode: String) {
         chartCatalogPrimeJob?.cancel()
+        if (chartWarmupCompact) return
         val appContext = getApplication<Application>().applicationContext
         val concurrency = if (adaptivePlaybackPolicy.current(videoMode = false).lowRam) 1 else 2
         chartCatalogPrimeJob = viewModelScope.launch(Dispatchers.IO) {
@@ -8870,6 +8879,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         private const val RESUME_SHORTCUT_RESTORE_TIMEOUT_MS = 3_000L
         private const val CHART_CACHE_FRESH_MS = 60L * 60L * 1000L
         private const val CHART_PRIME_REGION_COUNT = 28
+        private const val CHART_WARMUP_COMPACT_HEAP_MB = 192
         private const val CHART_ARTWORK_BATCH_SIZE = 10
         private const val CATALOG_ART_TRACK_LOOKUP_TIMEOUT_MS = 2_500L
         private const val HOME_ALBUM_SEED_LIMIT = 16

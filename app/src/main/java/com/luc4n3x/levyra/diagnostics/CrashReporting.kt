@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.diagnostics
 
 import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -25,6 +26,7 @@ internal object CrashReporting {
     private val sequence = AtomicInteger(Process.myPid())
     private val trail = CrashTrail(capacity = 16, clock = SystemClock::elapsedRealtime)
     @Volatile private var appContext: Context? = null
+    @Volatile private var environment: CrashEnvironment? = null
 
     fun store(context: Context): CrashReportStore = CrashReportStore(File(context.filesDir, "crash-reports"))
 
@@ -51,6 +53,7 @@ internal object CrashReporting {
             manufacturer = Build.MANUFACTURER,
             model = Build.MODEL
         )
+        this.environment = environment
         val handler = FatalCrashHandler(
             previous = Thread.getDefaultUncaughtExceptionHandler(),
             capture = { thread, error ->
@@ -78,6 +81,55 @@ internal object CrashReporting {
         )
         Thread.setDefaultUncaughtExceptionHandler(handler)
         installed = true
+    }
+
+    fun captureSystemExits(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        val environment = environment ?: return
+        val directory = File(context.filesDir, "crash-reports")
+        val marker = File(directory, "system-exit-seen")
+        val seen = runCatching { marker.readText().trim().toLong() }.getOrNull()
+        val exits = runCatching {
+            context.getSystemService(ActivityManager::class.java)
+                .getHistoricalProcessExitReasons(context.packageName, 0, 16)
+                .filter { it.processName == context.packageName }
+        }.getOrNull().orEmpty()
+        val newest = exits.maxOfOrNull { it.timestamp } ?: return
+        val since = seen ?: (System.currentTimeMillis() - FIRST_EXIT_SCAN_WINDOW_MS)
+        val exit = exits
+            .filter { it.timestamp > since && it.reason in reportedExitReasons }
+            .maxByOrNull { it.timestamp }
+        val acknowledge = {
+            directory.mkdirs()
+            marker.writeText(newest.toString())
+        }
+        if (exit == null) {
+            acknowledge()
+            return
+        }
+        val anr = exit.reason == ApplicationExitInfo.REASON_ANR
+        val trace = if (anr) {
+            runCatching { exit.traceInputStream?.use { it.readLimited(MAX_EXIT_TRACE_BYTES).toString(Charsets.UTF_8) } }
+                .getOrNull().orEmpty()
+        } else {
+            ""
+        }
+        store(context).save(
+            createSystemExitReport(
+                id = "${exit.timestamp}-${sequence.incrementAndGet()}",
+                timestampMs = exit.timestamp,
+                kind = if (anr) "ANR" else "NativeCrash",
+                description = exit.description,
+                trace = trace,
+                environment = environment,
+                context = CrashContext(
+                    presentation = currentContext.presentation,
+                    runtime = "configuration: ${describe(context.resources.configuration)}"
+                ),
+                redact = ::redactDiagnosticText
+            )
+        )
+        acknowledge()
     }
 
     fun updateContext(screen: String, skin: String, presentation: CrashPresentation? = null) {
@@ -119,6 +171,10 @@ internal object CrashReporting {
         return "$reason in ${exit.processName}, ${formatCrashAge(System.currentTimeMillis() - exit.timestamp)} ago"
     }
 
+    private const val FIRST_EXIT_SCAN_WINDOW_MS = 3L * 24L * 60L * 60L * 1000L
+    private const val MAX_EXIT_TRACE_BYTES = 262_144
+    private val reportedExitReasons = setOf(ApplicationExitInfo.REASON_ANR, ApplicationExitInfo.REASON_CRASH_NATIVE)
+
     private val exitReasonNames = mapOf(
         0 to "UNKNOWN", 1 to "EXIT_SELF", 2 to "SIGNALED", 3 to "LOW_MEMORY", 4 to "CRASH", 5 to "CRASH_NATIVE",
         6 to "ANR", 7 to "INITIALIZATION_FAILURE", 8 to "PERMISSION_CHANGE", 9 to "EXCESSIVE_RESOURCE_USAGE",
@@ -128,4 +184,17 @@ internal object CrashReporting {
 
     fun reportScreenOpened() { reportScreens.incrementAndGet() }
     fun reportScreenClosed() { reportScreens.decrementAndGet() }
+}
+
+private fun java.io.InputStream.readLimited(limit: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(8_192)
+    var total = 0
+    while (total < limit) {
+        val read = read(buffer, 0, minOf(buffer.size, limit - total))
+        if (read < 0) break
+        out.write(buffer, 0, read)
+        total += read
+    }
+    return out.toByteArray()
 }

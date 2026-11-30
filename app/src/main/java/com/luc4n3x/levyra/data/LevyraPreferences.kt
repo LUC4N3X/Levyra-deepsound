@@ -394,8 +394,8 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         }
     }
 
-    fun finishSupportPrompt() {
-        write { it[KEY_SUPPORT_PROMPT_FINISHED] = true }
+    suspend fun finishSupportPrompt() {
+        store.commit { it[KEY_SUPPORT_PROMPT_FINISHED] = true }
     }
 
     fun tastes(): Set<String> = read { it[KEY_TASTES].orEmpty() }

@@ -32,3 +32,15 @@ Hard limits and traps found in Levyra Compose code.
   is not adapted by `LevyraBrazilianPortuguese.adapt`; provide explicit pt-BR
   values (`.forBrazil(code)`).
 - UI copy never names the provider a skin resembles.
+- `PredictiveBackHandler` cancels its coroutine on `onBackCancelled`, on a new
+  `onBackStarted` and on dispose. Never run the commit animation inside that
+  coroutine: launch the collapse and the cancel-restore in a scope that outlives
+  the gesture (`expansionScope`), or the player can freeze mid-collapse (#1400).
+- In activity-compose 1.13, `setBackEnabled(false)` only cleans up an already
+  finished job; it does not cancel an active one.
+- One-time dialogs ("already done") must `commit` their DataStore flag before
+  continuing; `edit` is async and a crash right after the tap loses it (#1397).
+- Category artwork maps (`exploreCategoryArtwork`) must stay distinct: two moods
+  can share the same first playlist. Exclude artwork already used by another
+  category when resolving, re-check inside the state update, and dedupe
+  persisted snapshots on load.
