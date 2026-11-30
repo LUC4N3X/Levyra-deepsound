@@ -8,15 +8,17 @@ import org.schabi.newpipe.extractor.downloader.Downloader;
 import org.schabi.newpipe.extractor.downloader.Request;
 import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
+import org.schabi.newpipe.extractor.localization.ContentCountry;
+import org.schabi.newpipe.extractor.localization.Localization;
 
 import java.io.IOException;
-import java.util.Collections;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -121,6 +123,8 @@ class YoutubeApiDecoderLocalFallbackTest {
     @Test
     void singleDecodeReusesRemoteCacheOnlyAfterLocalFailure() throws Exception {
         final Downloader previous = NewPipe.getDownloader();
+        final Localization previousLocalization = NewPipe.getPreferredLocalization();
+        final ContentCountry previousCountry = NewPipe.getPreferredContentCountry();
         final AtomicInteger remoteCalls = new AtomicInteger();
         final AtomicInteger localMode = new AtomicInteger();
         final AtomicInteger localCalls = new AtomicInteger();
@@ -168,7 +172,7 @@ class YoutubeApiDecoderLocalFallbackTest {
             assertEquals(4, localCalls.get());
             assertEquals(1, remoteCalls.get());
         } finally {
-            NewPipe.init(previous);
+            NewPipe.init(previous, previousLocalization, previousCountry);
         }
     }
 
