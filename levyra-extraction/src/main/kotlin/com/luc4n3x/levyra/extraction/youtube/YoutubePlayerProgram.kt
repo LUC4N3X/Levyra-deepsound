@@ -79,16 +79,26 @@ internal object YoutubePlayerProgramPreparer {
         return false
     }
 
-    private fun split(source: String, start: Int, end: Int): List<IntRange> {
-        val output = ArrayList<IntRange>()
-        var cursor = start
-        var statement = start
-        var braces = 0
-        var brackets = 0
-        var parentheses = 0
-        var regexAllowed = true
-        var firstWord = ""
-        while (cursor < end) {
+    private fun split(source: String, start: Int, end: Int): List<IntRange> = ProgramScanner(source, start, end).scan()
+
+    private class ProgramScanner(private val source: String, start: Int, private val end: Int) {
+        private val output = ArrayList<IntRange>()
+        private var cursor = start
+        private var statement = start
+        private var braces = 0
+        private var brackets = 0
+        private var parentheses = 0
+        private var regexAllowed = true
+        private var firstWord = ""
+
+        fun scan(): List<IntRange> {
+            while (cursor < end) advance()
+            if (braces != 0 || brackets != 0 || parentheses != 0) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
+            if (statement < end) output += statement until end
+            return output
+        }
+
+        private fun advance() {
             val char = source[cursor]
             when {
                 char.isWhitespace() -> cursor++
@@ -106,41 +116,44 @@ internal object YoutubePlayerProgramPreparer {
                     cursor = regexEnd(source, cursor, end)
                     regexAllowed = false
                 }
-                char.isLetter() || char == '_' || char == '$' -> {
-                    val begin = cursor++
-                    while (cursor < end && (source[cursor].isLetterOrDigit() || source[cursor] == '_' || source[cursor] == '$')) cursor++
-                    val word = source.substring(begin, cursor)
-                    if (firstWord.isEmpty()) firstWord = word
-                    regexAllowed = word in regexKeywords
-                }
-                else -> {
-                    when (char) {
-                        '{' -> braces++
-                        '}' -> braces--
-                        '(' -> parentheses++
-                        ')' -> parentheses--
-                        '[' -> brackets++
-                        ']' -> brackets--
-                    }
-                    if (braces < 0 || brackets < 0 || parentheses < 0) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
-                    cursor++
-                    if (braces == 0 && brackets == 0 && parentheses == 0 &&
-                        (char == ';' || char == '}' && firstWord in setOf("function", "class"))) {
-                        output += statement until cursor
-                        if (output.size > 30_000) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
-                        statement = cursor
-                        firstWord = ""
-                    }
-                    regexAllowed = when (char) {
-                        ')', ']', '}', '.', '_' -> false
-                        else -> !char.isDigit()
-                    }
-                }
+                char.isLetter() || char == '_' || char == '$' -> identifier()
+                else -> symbol(char)
             }
         }
-        if (braces != 0 || brackets != 0 || parentheses != 0) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
-        if (statement < end) output += statement until end
-        return output
+
+        private fun identifier() {
+            val begin = cursor++
+            while (cursor < end && (source[cursor].isLetterOrDigit() || source[cursor] == '_' || source[cursor] == '$')) cursor++
+            val word = source.substring(begin, cursor)
+            if (firstWord.isEmpty()) firstWord = word
+            regexAllowed = word in regexKeywords
+        }
+
+        private fun symbol(char: Char) {
+            when (char) {
+                '{' -> braces++
+                '}' -> braces--
+                '(' -> parentheses++
+                ')' -> parentheses--
+                '[' -> brackets++
+                ']' -> brackets--
+            }
+            if (braces < 0 || brackets < 0 || parentheses < 0) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
+            cursor++
+            if (atBoundary(char)) {
+                output += statement until cursor
+                if (output.size > 30_000) throw YoutubeChallengeException(YoutubeChallengeFailure.ANALYSIS)
+                statement = cursor
+                firstWord = ""
+            }
+            regexAllowed = when (char) {
+                ')', ']', '}', '.', '_' -> false
+                else -> !char.isDigit()
+            }
+        }
+
+        private fun atBoundary(char: Char): Boolean = braces == 0 && brackets == 0 && parentheses == 0 &&
+            (char == ';' || char == '}' && (firstWord == "function" || firstWord == "class"))
     }
 
     private fun quotedEnd(source: String, start: Int, end: Int, quote: Char): Int {

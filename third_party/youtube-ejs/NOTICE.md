@@ -1,8 +1,8 @@
 # Local YouTube solver sources
 
-The unchanged files listed in `UPSTREAM.json` come from
+The source files listed in `UPSTREAM.json` come from
 [yt-dlp/ejs](https://github.com/yt-dlp/ejs/tree/09951307c20889b03f2c1761c7ca9c17ee04db0d),
-under the Unlicense in `LICENSE`. `entry.ts` and `build.mjs` are Levyra's integration.
+under the Unlicense in `LICENSE`. The manifest records upstream and local hashes; `nsig.ts` extracts two helpers to keep function complexity bounded, preserving behavior. `entry.ts` and `build.mjs` are Levyra's integration.
 
 The bundle includes Meriyah 7.4.2 and Astring 1.9.0, both MIT-licensed. Their
 complete license texts and EJS's Unlicense are packaged with the runtime resource

@@ -32,7 +32,7 @@ Le ultime verifiche hanno inoltre corretto: espulsione di una voce ancora richie
 
 Sono stati studiati [EJS](https://github.com/yt-dlp/ejs/tree/09951307c20889b03f2c1761c7ca9c17ee04db0d), il direttore/provider JSC di [yt-dlp](https://github.com/yt-dlp/yt-dlp/tree/master/yt_dlp/extractor/youtube/jsc) e [QuickJS-NG](https://github.com/quickjs-ng/quickjs).
 
-Da EJS sono riutilizzati identificazione delle factory, supporto dei pool e consenso fra risultati riusciti: i candidati che lanciano errori vengono ignorati, risultati riusciti discordanti vengono rifiutati. Le dipendenze rimangono nel loro scope originale. I sorgenti upstream immutati, il commit e gli hash sono in `third_party/youtube-ejs/UPSTREAM.json`; licenze e ricostruzione sono in `NOTICE.md`.
+Da EJS sono riutilizzati identificazione delle factory, supporto dei pool e consenso fra risultati riusciti: i candidati che lanciano errori vengono ignorati, risultati riusciti discordanti vengono rifiutati. Le dipendenze rimangono nel loro scope originale. I sorgenti upstream, le estrazioni locali di helper, il commit e gli hash originali/locali sono in `third_party/youtube-ejs/UPSTREAM.json`; licenze e ricostruzione sono in `NOTICE.md`.
 
 La costruzione dell'AST dell'intero player è stata provata e scartata: sul player da circa 3 MB superava 128 MiB; alzando il limite arrivava al timeout di 5 secondi. La soluzione finale non costruisce quell'AST. La scansione Kotlin conserva definizioni/helper e rimuove chiamate isolate di avvio; il parser vede al massimo 128.000 caratteri selezionati.
 
@@ -61,7 +61,7 @@ Il limite nativo non include tutte le allocazioni JVM, né rappresenta un limite
 | Verifica | Esito osservato |
 |---|---|
 | Baseline condivisa originale | 75 test, 0 errori/fallimenti |
-| Modulo condiviso aggiornato | 91 test, 0 errori/fallimenti; inclusi i due vettori reali opzionali |
+| Modulo condiviso aggiornato | 92 test, 0 errori/fallimenti; inclusi i due vettori reali opzionali |
 | Extractor Java completo | 164 test, 0 errori/fallimenti |
 | Assembly JVM Desktop app/core/player | PASS sul codice finale; nessuna prova di installer Windows |
 | Integrazione decoder Desktop | 4 test superati: metadata/decode, concorrenza, cambio player, diagnostica di restrizione |
@@ -84,17 +84,17 @@ Misura su Linux x64/JDK, stesso player `f9c6b6bd` da 3.043.222 caratteri. Il vec
 
 | Misura | Prima | Dopo |
 |---|---:|---:|
-| Analisi del player, tempo trascorso | 2318.07 ms | 229.96 ms |
-| CPU del processo durante l'analisi, include JIT/GC | 2810.00 ms | 580.00 ms |
-| Creazione runtime + prima challenge | WebView non misurata | 720.83 ms |
-| CPU durante creazione/prima challenge | Non misurata | 900.00 ms |
-| Cache calda, media di 100 richieste | Non misurata | 0.14 ms |
-| Heap nativo vivo dopo caricamento | Non misurato | 9,373,827 byte |
-| RSS dell'intero worker JVM prima/dopo creazione | Non comparabile alla WebView | 234,988 → 243,532 KiB |
+| Analisi del player, tempo trascorso | 2357.66 ms | 189.57 ms |
+| CPU del processo durante l'analisi, include JIT/GC | 3030.00 ms | 540.00 ms |
+| Creazione runtime + prima challenge | WebView non misurata | 739.72 ms |
+| CPU durante creazione/prima challenge | Non misurata | 890.00 ms |
+| Cache calda, media di 100 richieste | Non misurata | 0.15 ms |
+| Heap nativo vivo dopo caricamento | Non misurato | 9,373,833 byte |
+| RSS dell'intero worker JVM prima/dopo creazione | Non comparabile alla WebView | 237,924 → 246,004 KiB |
 
-In questa osservazione il tempo di analisi diminuisce del 90.1%. I candidati forti restano due; gli altri sono ancora disponibili sul percorso di errore. I vettori `n` attesi sono `FGCrdHZnN1fPu` per `f9c6b6bd` e `9KH_qoCyDcUT2aK` per `907ce1cd`, con ingresso `rYKKd90cGmViBQaX`.
+In questa osservazione il tempo di analisi diminuisce del 92.0%. I candidati forti restano due; gli altri sono ancora disponibili sul percorso di errore. I vettori `n` attesi sono `FGCrdHZnN1fPu` per `f9c6b6bd` e `9KH_qoCyDcUT2aK` per `907ce1cd`, con ingresso `rYKKd90cGmViBQaX`.
 
-Il bundle del solver pesa 210,216 byte non compressi. Le librerie dell'AAR Android pesano: arm64 989.472 byte, armv7 726.336, x86 973.728, x86_64 982.504. Questi sono pesi degli artefatti, **non** un delta APK: R8, compressione e allineamento richiedono una build Android effettiva. Nessuna misura di CPU, RAM/PSS, batteria o latenza dell'intera app su Android/Windows viene dichiarata.
+Il bundle del solver pesa 210,222 byte non compressi. Le librerie dell'AAR Android pesano: arm64 989.472 byte, armv7 726.336, x86 973.728, x86_64 982.504. Questi sono pesi degli artefatti, **non** un delta APK: R8, compressione e allineamento richiedono una build Android effettiva. Nessuna misura di CPU, RAM/PSS, batteria o latenza dell'intera app su Android/Windows viene dichiarata.
 
 Per riprodurre i vettori registrati, fornire i player ufficiali come file locali e impostare `LEVYRA_RECORDED_PLAYER` e `LEVYRA_SECOND_RECORDED_PLAYER`; per il confronto con il vecchio analizzatore impostare anche `LEVYRA_BASELINE_EXTRACTION_JAR`. Eseguire il wrapper del repository:
 

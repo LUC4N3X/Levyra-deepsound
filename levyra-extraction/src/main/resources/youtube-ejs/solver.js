@@ -18,9 +18,9 @@ var LevyraEjs = (() => {
   var L = (t, e, n) => In(t, typeof e != "symbol" ? e + "" : e, n);
 
   // entry.ts
-  var P1 = {};
-  Ln(P1, {
-    exportsFor: () => O1
+  var B1 = {};
+  Ln(B1, {
+    exportsFor: () => V1
   });
 
   // node_modules/astring/dist/astring.mjs
@@ -1908,7 +1908,7 @@ var LevyraEjs = (() => {
   function Gn(t, e) {
     return t.index >= t.end && t.report(0), t.index--, t.column--, He(t, e);
   }
-  var xn = [
+  var rn = [
     129,
     129,
     129,
@@ -2047,7 +2047,7 @@ var LevyraEjs = (() => {
       t.tokenIndex = t.index, t.tokenColumn = t.column, t.tokenLine = t.line;
       let l = t.currentChar;
       if (l <= 126) {
-        let u = xn[l];
+        let u = rn[l];
         switch (u) {
           case 67174411:
           case 16:
@@ -2275,10 +2275,10 @@ var LevyraEjs = (() => {
   function Ge(t, e, n) {
     return (n & 255) === 110 && (e & 2050 && t.report(112), (t.destructible & 128) === 0 && (t.firstAwaitLocation ?? (t.firstAwaitLocation = { start: t.tokenStart, end: t.currentLocation })), t.destructible |= 128), n === 241771 && e & 1024 && t.report(97, "yield"), (n & 20480) === 20480 || (n & 36864) === 36864 || n == -2147483526;
   }
-  function rn(t) {
+  function xn(t) {
     return t.type === "MemberExpression" && t.property.type === "PrivateIdentifier";
   }
-  function xe(t, e, n, i) {
+  function re(t, e, n, i) {
     let o = 0;
     for (; e; ) {
       if (e.names?.has(n))
@@ -2570,7 +2570,7 @@ var LevyraEjs = (() => {
     hearts: "\u2665",
     diams: "\u2666"
   }));
-  function re(t) {
+  function xe(t) {
     return t.replaceAll(/&(?:[\da-zA-Z]+|#x[\da-fA-F]+|#\d+);/g, (e) => {
       if (e.charAt(1) === "#") {
         let i = e.charAt(2) === "x" ? parseInt(e.slice(3), 16) : parseInt(e.slice(2), 10);
@@ -2586,7 +2586,7 @@ var LevyraEjs = (() => {
     let e = t.currentChar, n = m(t), i = t.index;
     for (; n !== e; )
       t.index >= t.end && t.report(16), n === 13 ? (t.source.charCodeAt(t.index + 1) === 10 && m(t), t.column = -1, t.line++) : (n === 10 || n === 8232 || n === 8233) && (t.column = -1, t.line++), n = m(t);
-    return n !== e && t.report(16), t.tokenValue = re(t.source.slice(i, t.index)), m(t), t.options.raw && (t.tokenRaw = t.source.slice(t.tokenIndex, t.index)), 134283267;
+    return n !== e && t.report(16), t.tokenValue = xe(t.source.slice(i, t.index)), m(t), t.options.raw && (t.tokenRaw = t.source.slice(t.tokenIndex, t.index)), 134283267;
   }
   function kt(t) {
     if (t.startIndex = t.tokenIndex = t.index, t.startColumn = t.tokenColumn = t.column, t.startLine = t.tokenLine = t.line, t.index >= t.end) {
@@ -2612,9 +2612,9 @@ var LevyraEjs = (() => {
     let i = t.source.slice(t.tokenIndex, t.index), o = n ? i.replaceAll(`\r
 `, `
 `) : i;
-    t.options.raw && (t.tokenRaw = o), t.tokenValue = re(o), t.setToken(138);
+    t.options.raw && (t.tokenRaw = o), t.tokenValue = xe(o), t.setToken(138);
   }
-  function rt(t) {
+  function xt(t) {
     if (t.getToken() & 143360) {
       let { index: e } = t, n = t.currentChar;
       for (; V[n] & 32770; )
@@ -3018,7 +3018,7 @@ var LevyraEjs = (() => {
     if (f & 143360 && t.getToken() === 21)
       return me(t, e, n, i, o, c, u, f, l, s, g);
     let d = B(t, e, i, u, 0, 0, s);
-    return d = M(t, e, i, 0, 0, s, d), t.getToken() === 18 && (d = x(t, e, i, 0, s, d)), ft(t, e, d, s);
+    return d = M(t, e, i, 0, 0, s, d), t.getToken() === 18 && (d = r(t, e, i, 0, s, d)), ft(t, e, d, s);
   }
   function Ct(t, e, n, i, o, l = t.tokenStart, u = "BlockStatement") {
     let f = [];
@@ -3063,13 +3063,13 @@ var LevyraEjs = (() => {
       if (t.getToken() === 86104)
         return l || t.report(125), nt(t, e, n, i, 1, 0, 1, s, f);
       if (mt(e, t.getToken()))
-        return d = dn(t, e, i, 1, s), t.getToken() === 18 && (d = x(t, e, i, 0, s, d)), ft(t, e, d, s);
+        return d = dn(t, e, i, 1, s), t.getToken() === 18 && (d = r(t, e, i, 0, s, d)), ft(t, e, d, s);
     }
-    return t.getToken() === 67174411 ? d = ae(t, e, i, d, 1, 1, h, s) : t.getToken() === 10 ? (Jt(t, e, g), (g & 36864) === 36864 && (t.flags |= 256), d = Lt(t, e | 2048, i, t.tokenValue, d, 0, 1, 0, s)) : t.assignable = 1, d = B(t, e, i, d, 0, 0, s), d = M(t, e, i, 0, 0, s, d), t.assignable = 1, t.getToken() === 18 && (d = x(t, e, i, 0, s, d)), ft(t, e, d, s);
+    return t.getToken() === 67174411 ? d = ae(t, e, i, d, 1, 1, h, s) : t.getToken() === 10 ? (Jt(t, e, g), (g & 36864) === 36864 && (t.flags |= 256), d = Lt(t, e | 2048, i, t.tokenValue, d, 0, 1, 0, s)) : t.assignable = 1, d = B(t, e, i, d, 0, 0, s), d = M(t, e, i, 0, 0, s, d), t.assignable = 1, t.getToken() === 18 && (d = r(t, e, i, 0, s, d)), ft(t, e, d, s);
   }
   function ke(t, e, n, i, o) {
     let l = t.startIndex;
-    i !== 1074790417 && (t.assignable = 2, n = B(t, e, void 0, n, 0, 0, o), t.getToken() !== 1074790417 && (n = M(t, e, void 0, 0, 0, o, n), t.getToken() === 18 && (n = x(t, e, void 0, 0, o, n))), X(t, e | 32));
+    i !== 1074790417 && (t.assignable = 2, n = B(t, e, void 0, n, 0, 0, o), t.getToken() !== 1074790417 && (n = M(t, e, void 0, 0, 0, o, n), t.getToken() === 18 && (n = r(t, e, void 0, 0, o, n))), X(t, e | 32));
     let u = {
       type: "ExpressionStatement",
       expression: n
@@ -3156,7 +3156,7 @@ var LevyraEjs = (() => {
     let o = null;
     if ((t.flags & 1) === 0 && t.getToken() & 143360) {
       let { tokenValue: l } = t;
-      xe(t, n, l, 1) || t.report(140, l), o = O(t, e | 32);
+      re(t, n, l, 1) || t.report(140, l), o = O(t, e | 32);
     }
     return X(t, e | 32), t.finishNode({
       type: "ContinueStatement",
@@ -3169,7 +3169,7 @@ var LevyraEjs = (() => {
     let o = null;
     if ((t.flags & 1) === 0 && t.getToken() & 143360) {
       let { tokenValue: l } = t;
-      xe(t, n, l, 0) || t.report(140, l), o = O(t, e | 32);
+      re(t, n, l, 0) || t.report(140, l), o = O(t, e | 32);
     } else (e & 132) === 0 && t.report(69);
     return X(t, e | 32), t.finishNode({
       type: "BreakStatement",
@@ -3254,7 +3254,7 @@ var LevyraEjs = (() => {
       t.options.lexical && (d = At(t, e, u, f, c)), t.flags = (t.flags | 128) ^ 128, g = bt(t, e, d, i, [g], 0, f);
     } else
       g = B(t, e, i, g, 0, 0, f), g = M(t, e, i, 0, 0, f, g);
-    return t.getToken() === 18 && (g = x(t, e, i, 0, f, g)), ft(t, e, g, f);
+    return t.getToken() === 18 && (g = r(t, e, i, 0, f, g)), ft(t, e, g, f);
   }
   function Oi(t) {
     let { index: e, source: n } = t, i = e;
@@ -3478,7 +3478,7 @@ var LevyraEjs = (() => {
         right: w
       }, l);
     }
-    u && t.report(82), d || (s & 8 && t.getToken() !== 1077936155 && t.report(80, "loop"), g = M(t, e | 131072, i, 0, 0, a, g)), t.getToken() === 18 && (g = x(t, e, i, 0, a, g)), T(t, e | 32, 1074790417), t.getToken() !== 1074790417 && (f = J(t, e, i, 0, 1, t.tokenStart)), T(t, e | 32, 1074790417), t.getToken() !== 16 && (c = J(t, e, i, 0, 1, t.tokenStart)), T(t, e | 32, 16);
+    u && t.report(82), d || (s & 8 && t.getToken() !== 1077936155 && t.report(80, "loop"), g = M(t, e | 131072, i, 0, 0, a, g)), t.getToken() === 18 && (g = r(t, e, i, 0, a, g)), T(t, e | 32, 1074790417), t.getToken() !== 1074790417 && (f = J(t, e, i, 0, 1, t.tokenStart)), T(t, e | 32, 1074790417), t.getToken() !== 16 && (c = J(t, e, i, 0, 1, t.tokenStart)), T(t, e | 32, 16);
     let E = Et(t, e, n, i, o);
     return t.finishNode({
       type: "ForStatement",
@@ -3503,7 +3503,7 @@ var LevyraEjs = (() => {
         if (a || A) {
           let E = O(t, e);
           if (h === "defer")
-            t.getToken() === 8391476 ? (u = "defer", c = [xt(t, e, n)]) : t.getToken() === 209011 || t.getToken() === 18 ? (n?.addBlockName(e, h, 8, y, w), c = [
+            t.getToken() === 8391476 ? (u = "defer", c = [rt(t, e, n)]) : t.getToken() === 209011 || t.getToken() === 18 ? (n?.addBlockName(e, h, 8, y, w), c = [
               t.finishNode({
                 type: "ImportDefaultSpecifier",
                 local: E
@@ -3549,7 +3549,7 @@ var LevyraEjs = (() => {
         if (u === null && !l && N(t, e, 18))
           switch (t.getToken()) {
             case 8391476:
-              c.push(xt(t, e, n));
+              c.push(rt(t, e, n));
               break;
             case 2162700:
               je(t, e, n, c);
@@ -3560,7 +3560,7 @@ var LevyraEjs = (() => {
       } else
         switch (t.getToken()) {
           case 8391476:
-            c = [xt(t, e, n)];
+            c = [rt(t, e, n)];
             break;
           case 2162700:
             je(t, e, n, c);
@@ -3583,7 +3583,7 @@ var LevyraEjs = (() => {
     };
     return X(t, e | 32), t.finishNode(g, i);
   }
-  function xt(t, e, n) {
+  function rt(t, e, n) {
     let { tokenStart: i } = t;
     if (k(t, e), T(t, e, 77932), (t.getToken() & 134217728) === 134217728)
       throw new D(i, t.currentLocation, 30, P[t.getToken() & 255]);
@@ -3611,11 +3611,11 @@ var LevyraEjs = (() => {
       type: "Identifier",
       name: "import"
     }, n), n);
-    return i = B(t, e, void 0, i, 0, 0, n), i = M(t, e, void 0, 0, 0, n, i), t.getToken() === 18 && (i = x(t, e, void 0, 0, n, i)), ft(t, e, i, n);
+    return i = B(t, e, void 0, i, 0, 0, n), i = M(t, e, void 0, 0, 0, n, i), t.getToken() === 18 && (i = r(t, e, void 0, 0, n, i)), ft(t, e, i, n);
   }
   function nn(t, e, n, i) {
     let o = ye(t, e, n, 0, i);
-    return t.assignable = 2, o = B(t, e, n, o, 0, 0, i), o = M(t, e, n, 0, 0, i, o), t.getToken() === 18 && (o = x(t, e, n, 0, i, o)), ft(t, e, o, i);
+    return t.assignable = 2, o = B(t, e, n, o, 0, 0, i), o = M(t, e, n, 0, 0, i, o), t.getToken() === 18 && (o = r(t, e, n, 0, i, o)), ft(t, e, o, i);
   }
   function Ri(t, e, n) {
     let i = t.leadingDecorators.decorators.length ? t.leadingDecorators.start : t.tokenStart;
@@ -3722,7 +3722,7 @@ var LevyraEjs = (() => {
     let f = _(t, e, n, 2, 0, i, o, 1, l, u, e & 131072 ? 0 : 1);
     return f = B(t, e, n, f, o, 0, l), M(t, e, n, o, 0, l, f);
   }
-  function x(t, e, n, i, o, l) {
+  function r(t, e, n, i, o, l) {
     let u = [l];
     for (; N(t, e | 32, 18); )
       u.push(F(t, e, n, 1, i, t.tokenStart));
@@ -3733,7 +3733,7 @@ var LevyraEjs = (() => {
   }
   function J(t, e, n, i, o, l) {
     let u = F(t, e, n, o, i, l);
-    return t.getToken() === 18 ? x(t, e, n, i, l, u) : u;
+    return t.getToken() === 18 ? r(t, e, n, i, l, u) : u;
   }
   function M(t, e, n, i, o, l, u) {
     let f = t.getToken();
@@ -3797,7 +3797,7 @@ var LevyraEjs = (() => {
     let { tokenStart: l } = t, u = t.getToken();
     k(t, e | 32);
     let f = v(t, e, n, 0, o, 1);
-    return t.getToken() === 8391735 && t.report(33), e & 1 && u === 16863276 && (f.type === "Identifier" ? t.report(123) : rn(f) && t.report(129)), t.assignable = 2, t.finishNode({
+    return t.getToken() === 8391735 && t.report(33), e & 1 && u === 16863276 && (f.type === "Identifier" ? t.report(123) : xn(f) && t.report(129)), t.assignable = 2, t.finishNode({
       type: "UnaryExpression",
       operator: P[u & 255],
       argument: f,
@@ -4071,7 +4071,7 @@ var LevyraEjs = (() => {
       case 69271571:
         return Qi(t, e, n, l ? 0 : 1, u);
       case 67174411:
-        return ri(t, e, n, l, 1, c, s);
+        return xi(t, e, n, l, 1, c, s);
       case 86021:
       case 86022:
       case 86023:
@@ -4420,7 +4420,7 @@ var LevyraEjs = (() => {
   function K(t, e, n, i, o, l) {
     let u = 11264 | ((i & 64) === 0 ? 16896 : 0);
     e = (e | u) ^ u | (i & 8 ? 1024 : 0) | (i & 16 ? 2048 : 0) | (i & 64 ? 16384 : 0) | 256 | 32768 | 65536;
-    let f = t.createScopeIfLexical(256), c = xi(t, (e | 8192) & -524289, f, n, i, 1, o);
+    let f = t.createScopeIfLexical(256), c = ri(t, (e | 8192) & -524289, f, n, i, 1, o);
     f = f?.createChildScope(64);
     let s = qt(t, e & -655501 | 32768 | 4096, f, n, void 0, f?.parent);
     return t.finishNode({
@@ -4520,7 +4520,7 @@ var LevyraEjs = (() => {
     }, s);
     return !o && t.getToken() & 4194304 ? fn(t, e, i, d, l, u, s, y) : (t.destructible = d, y);
   }
-  function xi(t, e, n, i, o, l, u) {
+  function ri(t, e, n, i, o, l, u) {
     T(t, e, 67174411);
     let f = [];
     if (t.flags = (t.flags | 128) ^ 128, t.strictReservedRange = null, t.firstAwaitLocation = null, t.firstYieldLocation = null, t.getToken() === 16)
@@ -4548,7 +4548,7 @@ var LevyraEjs = (() => {
     let o = F(t, (e | 131072) ^ 131072, n, 1, i, t.tokenStart);
     return T(t, e, 20), o;
   }
-  function ri(t, e, n, i, o, l, u) {
+  function xi(t, e, n, i, o, l, u) {
     t.flags = (t.flags | 128) ^ 128;
     let f = t.tokenStart;
     k(t, e | 32 | 262144);
@@ -5128,12 +5128,12 @@ var LevyraEjs = (() => {
   }
   function kn(t, e) {
     let { tokenStart: n } = t;
-    rt(t);
+    xt(t);
     let i = Yt(t, e);
     if (t.getToken() === 21)
       return yn(t, e, i, n);
     for (; N(t, e, 67108877); )
-      rt(t), i = h1(t, e, i, n);
+      xt(t), i = h1(t, e, i, n);
     return i;
   }
   function h1(t, e, n, i) {
@@ -5163,7 +5163,7 @@ var LevyraEjs = (() => {
     let { tokenStart: i } = t;
     if (t.getToken() === 2162700)
       return k1(t, e, n);
-    rt(t);
+    xt(t);
     let o = null, l = Yt(t, e);
     if (t.getToken() === 21 && (l = yn(t, e, l, i)), t.getToken() === 1077936155)
       switch (ei(t, e)) {
@@ -5232,30 +5232,30 @@ var LevyraEjs = (() => {
       name: i
     }, n);
   }
-  var { version: F1 } = jn;
+  var { version: R1 } = jn;
   function ct(t, e) {
     return ci(t, e);
   }
 
   // src/utils.ts
-  function r(t, e) {
+  function x(t, e) {
     if (Array.isArray(e))
-      return Array.isArray(t) ? e.length === t.length && e.every((n, i) => r(t[i], n)) : !1;
+      return Array.isArray(t) ? e.length === t.length && e.every((n, i) => x(t[i], n)) : !1;
     if (typeof e == "object") {
       if (!t)
         return !e;
       if ("or" in e)
-        return e.or.some((n) => r(t, n));
+        return e.or.some((n) => x(t, n));
       if ("anykey" in e && Array.isArray(e.anykey)) {
         let n = Array.isArray(t) ? t : Object.values(t);
         return e.anykey.every(
           (i) => n.some(
-            (o) => r(o, i)
+            (o) => x(o, i)
           )
         );
       }
       for (let [n, i] of Object.entries(e))
-        if (!r(t[n], i))
+        if (!x(t[n], i))
           return !1;
       return !0;
     }
@@ -5344,7 +5344,7 @@ var LevyraEjs = (() => {
           i = n.elements.map(
             (o) => o && o.type === "Literal" && typeof o.value == "string" ? o.value : ""
           );
-        else if (r(n, E1)) {
+        else if (x(n, E1)) {
           let o = n, l = o.callee.object.value, u = o.arguments[0].value;
           typeof l == "string" && typeof u == "string" && (i = l.split(u));
         }
@@ -5357,42 +5357,46 @@ var LevyraEjs = (() => {
     return null;
   }
   function Tn(t, e, n) {
-    if (!r(t, w1))
+    if (!x(t, w1))
       return null;
-    let i = [];
-    if (t.type === "FunctionDeclaration")
-      t.id && t.body?.body && i.push({
-        name: t.id,
-        statements: t.body?.body
-      });
-    else if (t.type === "ExpressionStatement") {
-      if (t.expression.type !== "AssignmentExpression")
-        return null;
-      let o = t.expression.left, l = t.expression.right;
-      o && (o.type === "CallExpression" || o.type === "Identifier" || o.type === "MemberExpression") && l?.body?.body && !l.async && i.push({
-        name: o,
-        statements: l.body.body
-      });
-    } else if (t.type === "VariableDeclaration")
-      for (let o of t.declarations) {
-        let l = o.id, u = o.init;
-        l && l.type === "Identifier" && u?.body?.body && !u.async && i.push({
-          name: l,
-          statements: u.body.body
-        });
-      }
+    let i = S1(t);
     for (let { name: o, statements: l } of i) {
-      if (r(l, {
+      if (x(l, {
         anykey: [a1]
       }))
         return Ht(o);
       if (e) {
-        let u = N1(o, l, e, n);
+        let u = O1(o, l, e, n);
         if (u)
           return u;
       }
     }
     return null;
+  }
+  function S1(t) {
+    let e = [];
+    if (t.type === "FunctionDeclaration")
+      t.id && t.body?.body && e.push({
+        name: t.id,
+        statements: t.body?.body
+      });
+    else if (t.type === "ExpressionStatement") {
+      if (t.expression.type !== "AssignmentExpression")
+        return [];
+      let n = t.expression.left, i = t.expression.right;
+      n && (n.type === "CallExpression" || n.type === "Identifier" || n.type === "MemberExpression") && i?.body?.body && !i.async && e.push({
+        name: n,
+        statements: i.body.body
+      });
+    } else if (t.type === "VariableDeclaration")
+      for (let n of t.declarations) {
+        let i = n.id, o = n.init;
+        i && i.type === "Identifier" && o?.body?.body && !o.async && e.push({
+          name: i,
+          statements: o.body.body
+        });
+      }
+    return e;
   }
   function Tt(t) {
     return typeof t == "object" && t !== null && "type" in t;
@@ -5411,7 +5415,7 @@ var LevyraEjs = (() => {
     }
     return null;
   }
-  function S1(t) {
+  function A1(t) {
     let e = !1;
     function n(i) {
       if (!e) {
@@ -5428,7 +5432,7 @@ var LevyraEjs = (() => {
     }
     return n(t), e;
   }
-  function A1(t, e) {
+  function I1(t, e) {
     let n = null;
     function i(o) {
       if (!n) {
@@ -5462,18 +5466,18 @@ var LevyraEjs = (() => {
     }
     return null;
   }
-  function I1(t, e, n) {
+  function L1(t, e) {
+    let n = t[0], i = t[1];
+    return n?.type !== "Literal" || typeof n.value != "number" ? null : i?.type === "Literal" && typeof i.value == "number" && ((n.value ^ i.value) === e || n.value + i.value === e || n.value - i.value === e) ? [n.value, i.value] : n.value === e ? [n.value] : null;
+  }
+  function N1(t, e, n) {
     let i = null;
     function o(l) {
       if (!i) {
         if (l.type === "CallExpression" && wn(l.callee) === e && l.arguments?.length) {
-          let u = l.arguments[0], f = l.arguments[1];
-          if (u?.type === "Literal" && typeof u.value == "number" && f?.type === "Literal" && typeof f.value == "number" && ((u.value ^ f.value) === n || u.value + f.value === n || u.value - f.value === n)) {
-            i = [u.value, f.value];
-            return;
-          }
-          if (u?.type === "Literal" && typeof u.value == "number" && u.value === n) {
-            i = [u.value];
+          let u = L1(l.arguments, n);
+          if (u) {
+            i = u;
             return;
           }
         }
@@ -5488,7 +5492,7 @@ var LevyraEjs = (() => {
       if (o(l), i) break;
     return i;
   }
-  function L1(t, e) {
+  function D1(t, e) {
     let n = null;
     if (t.type === "VariableDeclaration") {
       for (let i of t.declarations)
@@ -5521,26 +5525,26 @@ var LevyraEjs = (() => {
     }
     return null;
   }
-  function N1(t, e, n, i) {
+  function O1(t, e, n, i) {
     let o = {
       type: "BlockStatement",
       body: e
     };
-    if (!S1(o)) return null;
-    let l = A1(o, n);
+    if (!A1(o)) return null;
+    let l = I1(o, n);
     if (!l) return null;
     if (l.isDirect)
       return Ht(t);
     if (i) {
       let u = t.type === "Identifier" ? t.name : t.type === "MemberExpression" && t.property.type === "Identifier" ? t.property.name : null;
       if (u) {
-        let f = I1(i, u, l.key);
+        let f = N1(i, u, l.key);
         if (f)
           return Ht(t, f);
       }
     }
     for (let u of e.slice(0, 5)) {
-      let f = L1(u, l.key);
+      let f = D1(u, l.key);
       if (f)
         return Ht(t, void 0, f);
     }
@@ -5571,7 +5575,7 @@ var LevyraEjs = (() => {
   }
 
   // src/yt/solver/setup.ts
-  var D1 = ct(`
+  var P1 = ct(`
 if (typeof globalThis.XMLHttpRequest === "undefined") {
     globalThis.XMLHttpRequest = { prototype: {} };
 }
@@ -5667,7 +5671,7 @@ globalThis.window.location = globalThis.location;
   }
 
   // entry.ts
-  function O1(t) {
+  function V1(t) {
     let e = En(ct(t).body);
     return ["sig", "n"].map((n) => {
       if (!e[n].length) throw Error("No solver");
@@ -5675,5 +5679,5 @@ globalThis.window.location = globalThis.location;
       return `_result.${n}=function(INPUT){const values=new Set();for(const fn of [${i}]){try{values.add(fn(INPUT));}catch(e){}}if(values.size!==1)throw Error('Missing or ambiguous solvers');return values.values().next().value;};`;
     }).join("");
   }
-  return Dn(P1);
+  return Dn(B1);
 })();

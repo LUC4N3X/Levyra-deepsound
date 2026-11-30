@@ -2,11 +2,21 @@
   "repository": "https://github.com/yt-dlp/ejs",
   "commit": "09951307c20889b03f2c1761c7ca9c17ee04db0d",
   "license": "Unlicense",
-  "source_sha256": {
+  "upstream_sha256": {
     "src/utils.ts": "0094321c6acecd3b58ae9df28fd9f3a63ce7efab637d3e3fcbb488e2d5e1a815",
     "src/types.ts": "ba963c5c4afd3a75783fc8821e2b8e2b96f2733bdfee0ee6774467ff09a388db",
     "src/yt/solver/solvers.ts": "48e311d6f89b37dcb29b9ffc4e58f493c989a0d982f328b2356b92299b1fda58",
     "src/yt/solver/nsig.ts": "e6b0a0f1cc9857c99154de2d193d4fc4a2cc99267bba403d950d6e00f093d632",
     "src/yt/solver/setup.ts": "f95cce96e30445cd8202a2671bb00d25073ad40db5cb5d1a821d60daf583b752"
-  }
+  },
+  "local_sha256": {
+    "src/utils.ts": "0094321c6acecd3b58ae9df28fd9f3a63ce7efab637d3e3fcbb488e2d5e1a815",
+    "src/types.ts": "ba963c5c4afd3a75783fc8821e2b8e2b96f2733bdfee0ee6774467ff09a388db",
+    "src/yt/solver/solvers.ts": "48e311d6f89b37dcb29b9ffc4e58f493c989a0d982f328b2356b92299b1fda58",
+    "src/yt/solver/nsig.ts": "ca638086654e0d03a1a05f29462c5369e63861e463c4b5577fd75375685d226d",
+    "src/yt/solver/setup.ts": "f95cce96e30445cd8202a2671bb00d25073ad40db5cb5d1a821d60daf583b752"
+  },
+  "adaptations": [
+    "src/yt/solver/nsig.ts: extract solverOptions and matchingNumericArgs helpers without changing selection or arithmetic semantics"
+  ]
 }

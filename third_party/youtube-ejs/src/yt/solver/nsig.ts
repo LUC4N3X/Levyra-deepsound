@@ -135,10 +135,30 @@ export function extract(
     return null;
   }
 
-  const options: {
-    name: ESTree.Expression;
-    statements: ESTree.Statement[];
-  }[] = [];
+  const options = solverOptions(node);
+
+  for (const { name, statements } of options) {
+    if (
+      matchesStructure(statements, {
+        anykey: [asdasd],
+      } as DeepPartial<ESTree.Node>)
+    ) {
+      return createSolver(name);
+    }
+    if (pool) {
+      const solver = matchPoolSolver(name, statements, pool, allStatements);
+      if (solver) {
+        return solver;
+      }
+    }
+  }
+  return null;
+}
+
+type SolverOption = { name: ESTree.Expression; statements: ESTree.Statement[] };
+
+function solverOptions(node: ESTree.Node): SolverOption[] {
+  const options: SolverOption[] = [];
 
   if (node.type === "FunctionDeclaration") {
     if (node.id && node.body?.body) {
@@ -149,7 +169,7 @@ export function extract(
     }
   } else if (node.type === "ExpressionStatement") {
     if (node.expression.type !== "AssignmentExpression") {
-      return null;
+      return [];
     }
     const name = node.expression.left;
     const fn = node.expression.right as ESTree.FunctionExpression;
@@ -179,22 +199,7 @@ export function extract(
     }
   }
 
-  for (const { name, statements } of options) {
-    if (
-      matchesStructure(statements, {
-        anykey: [asdasd],
-      } as DeepPartial<ESTree.Node>)
-    ) {
-      return createSolver(name);
-    }
-    if (pool) {
-      const solver = matchPoolSolver(name, statements, pool, allStatements);
-      if (solver) {
-        return solver;
-      }
-    }
-  }
-  return null;
+  return options;
 }
 
 function isNode(val: unknown): val is ESTree.Node {
@@ -315,6 +320,18 @@ function getCalleeName(callee: ESTree.Node): string | null {
   return null;
 }
 
+function matchingNumericArgs(args: ESTree.CallExpression["arguments"], key: number): number[] | null {
+  const a0 = args[0];
+  const a1 = args[1];
+  if (a0?.type !== "Literal" || typeof a0.value !== "number") return null;
+  if (a1?.type === "Literal" && typeof a1.value === "number") {
+    if ((a0.value ^ a1.value) === key || a0.value + a1.value === key || a0.value - a1.value === key) {
+      return [a0.value, a1.value];
+    }
+  }
+  return a0.value === key ? [a0.value] : null;
+}
+
 function findArgs(
   allStatements: ESTree.Statement[],
   name: string,
@@ -328,29 +345,9 @@ function findArgs(
       getCalleeName(node.callee) === name &&
       node.arguments?.length
     ) {
-      const a0 = node.arguments[0];
-      const a1 = node.arguments[1];
-      if (
-        a0?.type === "Literal" &&
-        typeof a0.value === "number" &&
-        a1?.type === "Literal" &&
-        typeof a1.value === "number"
-      ) {
-        if (
-          (a0.value ^ a1.value) === key ||
-          a0.value + a1.value === key ||
-          a0.value - a1.value === key
-        ) {
-          found = [a0.value, a1.value];
-          return;
-        }
-      }
-      if (
-        a0?.type === "Literal" &&
-        typeof a0.value === "number" &&
-        a0.value === key
-      ) {
-        found = [a0.value];
+      const args = matchingNumericArgs(node.arguments, key);
+      if (args) {
+        found = args;
         return;
       }
     }

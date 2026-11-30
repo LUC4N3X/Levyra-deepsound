@@ -5,6 +5,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class YoutubeChallengeRuntimeTest {
+    @Test fun resolvesNumericDispatchArgumentsInPooledFactories() = runBlocking {
+        for (pair in listOf(false, true)) {
+            val parameters = if (pair) "k,l,a,b,c" else "k,a,b,c"
+            val key = if (pair) "k^l" else "k"
+            val probe = if (pair) "F(3,3,a,b,c)" else "F(0,a,b,c)"
+            val source = fixture().replace("function F(a,b,c){", "var P='set|alr|yes'.split('|');function F($parameters){var key=$key;if(false)$probe;")
+                .replace("u.set(\"alr\",\"yes\")", "u[P[key^0]](P[key^1],P[key^2])")
+            val runtime = YoutubeChallengeRuntime.create(source)
+            try { assertEquals("fedcba", runtime.decodeBatch(listOf("abcdef"), emptyList()).signatures["abcdef"]) }
+            finally { runtime.close() }
+        }
+    }
+
     @Test fun throwingFactoryDoesNotHideAWorkingFactory() = runBlocking {
         val source = fixture().replace("})(_yt_player)", "function Bad(a,b,c){var u=new Missing(a,true);u.set(\"alr\",\"yes\");return u;} })(_yt_player)")
         val runtime = YoutubeChallengeRuntime.create(source)
