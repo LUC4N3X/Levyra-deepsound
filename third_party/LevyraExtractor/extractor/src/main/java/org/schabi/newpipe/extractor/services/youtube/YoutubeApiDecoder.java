@@ -91,7 +91,7 @@ public final class YoutubeApiDecoder {
                                  @Nonnull final String value) throws ParsingException {
         final String cacheKey = playerId + ":" + paramType + ":" + value;
         final String cachedResult = DECODE_CACHE.get(cacheKey);
-        if (cachedResult != null) {
+        if (cachedResult != null && localDecoder == null) {
             return cachedResult;
         }
 
@@ -105,7 +105,6 @@ public final class YoutubeApiDecoder {
                 final String decodedValue = "sig".equals(paramType)
                         ? result.getSignatures().get(value) : result.getNParameters().get(value);
                 requireTransformed(value, decodedValue, "Local decoder", paramType);
-                DECODE_CACHE.put(cacheKey, decodedValue);
                 return decodedValue;
             } catch (final CancellationException error) {
                 throw error;
@@ -199,7 +198,6 @@ public final class YoutubeApiDecoder {
             try {
                 final BatchDecodeResult local = decoder.decodeBatch(
                         playerId, signatures, nParameters);
-                cacheBatchResult(playerId, local, signatures, nParameters);
                 requireComplete(local.getSignatures(), signatures, "signature");
                 requireComplete(local.getNParameters(), nParameters, "n parameter");
                 return local;
@@ -237,29 +235,6 @@ public final class YoutubeApiDecoder {
             if (value.equals(result)) {
                 throw new ParsingException(
                         "Local decoder returned unchanged " + label + " for: " + value);
-            }
-        }
-    }
-
-    private static void cacheBatchResult(@Nonnull final String playerId,
-                                         @Nonnull final BatchDecodeResult result,
-                                         @Nullable final List<String> requestedSignatures,
-                                         @Nullable final List<String> requestedNParameters) {
-        cacheRequestedValues(playerId, "sig", result.getSignatures(), requestedSignatures);
-        cacheRequestedValues(playerId, "n", result.getNParameters(), requestedNParameters);
-    }
-
-    private static void cacheRequestedValues(@Nonnull final String playerId,
-                                             @Nonnull final String type,
-                                             @Nonnull final Map<String, String> decoded,
-                                             @Nullable final List<String> requested) {
-        if (requested == null) {
-            return;
-        }
-        for (final String value : requested) {
-            final String result = decoded.get(value);
-            if (result != null && !result.isEmpty() && !value.equals(result)) {
-                DECODE_CACHE.put(playerId + ':' + type + ':' + value, result);
             }
         }
     }

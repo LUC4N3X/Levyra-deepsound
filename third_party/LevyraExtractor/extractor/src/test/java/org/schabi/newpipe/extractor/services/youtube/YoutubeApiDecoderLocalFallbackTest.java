@@ -94,6 +94,23 @@ class YoutubeApiDecoderLocalFallbackTest {
     }
 
     @Test
+    void singleDecodeDoesNotBypassTheLocalDecoderGeneration() throws Exception {
+        final java.util.concurrent.atomic.AtomicInteger generation = new java.util.concurrent.atomic.AtomicInteger();
+        YoutubeApiDecoder.setLocalDecoder(new StubDecoder(0) {
+            @Override
+            public YoutubeApiDecoder.BatchDecodeResult decodeBatch(final String playerId,
+                    final List<String> signatures, final List<String> throttlingParameters) {
+                return new YoutubeApiDecoder.BatchDecodeResult(
+                        java.util.Collections.singletonMap("s1", "decoded-" + generation.get()),
+                        java.util.Collections.emptyMap());
+            }
+        });
+        assertEquals("decoded-0", YoutubeApiDecoder.decodeSignature("player", "s1"));
+        generation.incrementAndGet();
+        assertEquals("decoded-1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+    }
+
+    @Test
     void localCancellationDoesNotStartRemoteFallback() {
         final java.util.concurrent.CancellationException expected =
                 new java.util.concurrent.CancellationException("cancelled");
@@ -113,7 +130,7 @@ class YoutubeApiDecoderLocalFallbackTest {
     }
 
     @Test
-    void completeLocalBatchIsReturnedAndCached() throws Exception {
+    void completeLocalBatchKeepsCacheOwnershipInTheLocalDecoder() throws Exception {
         YoutubeApiDecoder.setLocalDecoder(new StubDecoder(0));
 
         final YoutubeApiDecoder.BatchDecodeResult result = YoutubeApiDecoder.decodeBatch(
@@ -122,18 +139,18 @@ class YoutubeApiDecoderLocalFallbackTest {
         assertEquals("decoded-s1", result.getSignatures().get("s1"));
         assertEquals("decoded-s2", result.getSignatures().get("s2"));
         assertEquals("decoded-n1", result.getNParameters().get("n1"));
-        assertEquals(3, YoutubeApiDecoder.getCacheSize());
+        assertEquals(0, YoutubeApiDecoder.getCacheSize());
     }
 
     @Test
-    void partialLocalBatchCachesValidValuesBeforeRemoteFallback() throws Exception {
+    void partialLocalBatchDoesNotPublishResultsIntoTheRemoteCache() throws Exception {
         YoutubeApiDecoder.setLocalDecoder(new StubDecoder(1));
 
         assertThrows(ParsingException.class, () -> YoutubeApiDecoder.decodeBatch(
                 "player", Arrays.asList("s1", "s2"), null));
 
-        assertEquals(1, YoutubeApiDecoder.getCacheSize());
-        assertEquals("decoded-s1", YoutubeApiDecoder.decodeSignature("player", "s1"));
+        assertEquals(0, YoutubeApiDecoder.getCacheSize());
+        assertThrows(ParsingException.class, () -> YoutubeApiDecoder.decodeSignature("player", "s1"));
     }
 
     @Test

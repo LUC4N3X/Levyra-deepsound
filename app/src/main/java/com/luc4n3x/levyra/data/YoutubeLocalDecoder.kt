@@ -8,6 +8,11 @@ import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import com.luc4n3x.levyra.extraction.youtube.YoutubeChallengeRuntime
+import com.luc4n3x.levyra.extraction.youtube.YoutubeChallengeException
+import com.luc4n3x.levyra.extraction.youtube.YoutubeChallengeFailure
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.extraction.youtube.YoutubePlayerAnalysis
 import com.luc4n3x.levyra.extraction.youtube.YoutubePlayerAnalyzer
@@ -40,6 +45,7 @@ import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.io.ByteArrayInputStream
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.util.LinkedHashMap
@@ -237,9 +243,10 @@ private class YoutubeLocalDecoderEngine(
     private val decodeCache = BoundedDecodeCache(768)
     @Volatile
     private var decodeCacheEpoch = -1L
-    private var runtime: YoutubeCipherWebRuntime? = null
+    private var runtime: YoutubeCipherRuntime? = null
     private var runtimeHash = ""
     private var runtimeConfigKey = ""
+    private var runtimeConfigIdentity = ""
     private var runtimeConfigEpoch = -1L
     private var runtimeConfigOrigin = YoutubePlayerConfigOrigin.VALIDATED
     private val lastSuccessfulDecodeAtMs = AtomicLong(0L)
@@ -393,7 +400,7 @@ private class YoutubeLocalDecoderEngine(
             player = playerSource.get(forceRefresh = false)
             config = configStore.configFor(player.configKey, refreshUnknown = false)
         }
-        val candidateConfigs = config?.let(::listOf) ?: player.analyzedConfigs
+        val candidateConfigs = candidateConfigs(player, config)
         if (candidateConfigs.isEmpty()) return
         runtimeMutex.withLock {
             ensureRuntime(player, candidateConfigs, forceReplace = false)
@@ -452,14 +459,14 @@ private class YoutubeLocalDecoderEngine(
             player = playerSource.get(forceRefresh = true)
         }
         if (player.hash != playerId) {
-            throw ParsingException("Player changed from $playerId to ${player.hash}")
+            throw ParsingException("Player changed from $playerId to ${player.hash}", YoutubeChallengeException(YoutubeChallengeFailure.STALE_CONFIGURATION))
         }
         var config = configStore.configFor(player.configKey, refreshUnknown = true)
         if (config == null) {
             player = playerSource.get(forceRefresh = false)
             config = configStore.configFor(player.configKey, refreshUnknown = false)
         }
-        val candidateConfigs = config?.let(::listOf) ?: player.analyzedConfigs
+        val candidateConfigs = candidateConfigs(player, config)
         if (candidateConfigs.isEmpty()) throw ParsingException(
             "No validated or analyzed local config for player $playerId using key ${player.configKey}"
         )
@@ -532,6 +539,19 @@ private class YoutubeLocalDecoderEngine(
         return "$epoch:$playerId:$kind:$value"
     }
 
+    private fun candidateConfigs(player: YoutubePlayerScript, config: YoutubePlayerCipherConfig?): List<YoutubePlayerCipherConfig> {
+        val existing = config?.let(::listOf) ?: player.analyzedConfigs
+        val sts = player.signatureTimestamp ?: return existing
+        return existing + YoutubePlayerCipherConfig(
+            primaryHash = player.hash,
+            signatureExpression = YoutubeChallengeRuntime.DYNAMIC_SIGNATURE,
+            nClass = null,
+            signatureTimestamp = sts,
+            nExpressionOverride = YoutubeChallengeRuntime.DYNAMIC_N,
+            origin = YoutubePlayerConfigOrigin.ANALYZED
+        )
+    }
+
     private data class YoutubeDecodedBatch(
         val signatures: Map<String, String>,
         val nValues: Map<String, String>,
@@ -540,7 +560,7 @@ private class YoutubeLocalDecoderEngine(
     )
 
     private data class SelectedYoutubeRuntime(
-        val runtime: YoutubeCipherWebRuntime,
+        val runtime: YoutubeCipherRuntime,
         val config: YoutubePlayerCipherConfig
     )
 
@@ -550,7 +570,15 @@ private class YoutubeLocalDecoderEngine(
         forceReplace: Boolean
     ): SelectedYoutubeRuntime {
         var lastFailure: Throwable? = null
-        configs.forEach { config ->
+        val candidates = sequence {
+            yieldAll(configs.filterNot { it.signatureExpression == YoutubeChallengeRuntime.DYNAMIC_SIGNATURE })
+            if (configs.any { it.signatureExpression != YoutubeChallengeRuntime.DYNAMIC_SIGNATURE }) {
+                yieldAll(YoutubePlayerJsAnalyzer.analyzeFallbackCandidates(player.hash, player.javascript))
+            }
+            yieldAll(configs.filter { it.signatureExpression == YoutubeChallengeRuntime.DYNAMIC_SIGNATURE })
+        }
+        candidates.forEach { config ->
+            if (config.identity in rejectedConfigIdentities) return@forEach
             try {
                 return SelectedYoutubeRuntime(
                     runtime = ensureRuntime(player, config, forceReplace),
@@ -560,10 +588,11 @@ private class YoutubeLocalDecoderEngine(
                 throw error
             } catch (error: Throwable) {
                 lastFailure = error
-                if (config.origin != YoutubePlayerConfigOrigin.ANALYZED) throw error
                 if (!YoutubeRendererFailureClassifier.provesAnalyzedConfigWrong(error)) throw error
                 rememberRejectedConfig(config.identity)
-                playerSource.rejectAnalyzedConfig(player.hash, config.identity)
+                if (config.origin == YoutubePlayerConfigOrigin.ANALYZED) {
+                    playerSource.rejectAnalyzedConfig(player.hash, config.identity)
+                }
             }
         }
         throw lastFailure ?: ParsingException("No player.js candidate available for ${player.hash}")
@@ -573,7 +602,7 @@ private class YoutubeLocalDecoderEngine(
         player: YoutubePlayerScript,
         config: YoutubePlayerCipherConfig,
         forceReplace: Boolean
-    ): YoutubeCipherWebRuntime {
+    ): YoutubeCipherRuntime {
         val current = runtime
         if (
             !forceReplace && current != null &&
@@ -585,7 +614,7 @@ private class YoutubeLocalDecoderEngine(
                 requestedConfigKey = player.configKey,
                 runtimeEpoch = runtimeConfigEpoch,
                 currentEpoch = configStore.epoch
-            )
+            ) && runtimeConfigIdentity == config.identity
         ) {
             return current
         }
@@ -601,8 +630,13 @@ private class YoutubeLocalDecoderEngine(
                 "Player config previously rejected by verification for ${player.hash}"
             )
         }
-        val created = YoutubeCipherWebRuntime.create(context, player, config)
-        val verification = verifyConfig(created, config)
+        val created = YoutubeCipherRuntime.create(context, player, config)
+        val verification = try {
+            verifyConfig(created, config)
+        } catch (error: Throwable) {
+            created.close()
+            throw error
+        }
         if (
             verification.provesConfigWrong ||
             config.origin == YoutubePlayerConfigOrigin.ANALYZED && verification.verdict != YoutubeConfigVerdict.ACCEPTED
@@ -626,6 +660,7 @@ private class YoutubeLocalDecoderEngine(
         runtime = created
         runtimeHash = player.hash
         runtimeConfigKey = player.configKey
+        runtimeConfigIdentity = config.identity
         runtimeConfigEpoch = configStore.epoch
         runtimeConfigOrigin = config.origin
         if (previous != null && previous !== created) previous.close()
@@ -638,7 +673,7 @@ private class YoutubeLocalDecoderEngine(
     }
 
     private suspend fun verifyConfig(
-        runtime: YoutubeCipherWebRuntime,
+        runtime: YoutubeCipherRuntime,
         config: YoutubePlayerCipherConfig
     ): YoutubeConfigVerification {
         if (verifiedConfigIdentities.size >= MAX_TRACKED_CONFIG_IDENTITIES) verifiedConfigIdentities.clear()
@@ -679,6 +714,7 @@ private class YoutubeLocalDecoderEngine(
         runtime = null
         runtimeHash = ""
         runtimeConfigKey = ""
+        runtimeConfigIdentity = ""
         runtimeConfigEpoch = -1L
         runtimeConfigOrigin = YoutubePlayerConfigOrigin.VALIDATED
         if (old != null) old.close()
@@ -1840,6 +1876,13 @@ internal object YoutubePlayerJsAnalyzer {
         return candidatesByHash.getOrPut(playerMemoKey(hash, javascript)) { computeCandidates(hash, javascript) }
     }
 
+    fun analyzeFallbackCandidates(hash: String, javascript: String): List<YoutubePlayerCipherConfig> {
+        if (!YoutubePlayerConfigParser.isValidHash(hash)) return emptyList()
+        return candidatesByHash.getOrPut("${playerMemoKey(hash, javascript)}:fallback") {
+            computeCandidates(hash, javascript, fullAnalysis = true)
+        }
+    }
+
     fun extractSignatureTimestamp(hash: String, javascript: String): Int? =
         if (YoutubePlayerConfigParser.isValidHash(hash)) {
             timestampByHash.getOrPut(playerMemoKey(hash, javascript)) { YoutubePlayerAnalyzer.extractSignatureTimestamp(javascript) }
@@ -1852,8 +1895,8 @@ internal object YoutubePlayerJsAnalyzer {
     private val candidatesByHash = PlayerAnalysisMemo<List<YoutubePlayerCipherConfig>>()
     private val timestampByHash = PlayerAnalysisMemo<Int?>()
 
-    private fun computeCandidates(hash: String, javascript: String): List<YoutubePlayerCipherConfig> {
-        val analysis = YoutubePlayerAnalyzer.analyze(javascript) as? YoutubePlayerAnalysis.Candidates
+    private fun computeCandidates(hash: String, javascript: String, fullAnalysis: Boolean = false): List<YoutubePlayerCipherConfig> {
+        val analysis = (if (fullAnalysis) YoutubePlayerAnalyzer.analyzeFallbacks(javascript) else YoutubePlayerAnalyzer.analyze(javascript)) as? YoutubePlayerAnalysis.Candidates
             ?: return emptyList()
         return analysis.transforms.map { transform ->
             YoutubePlayerCipherConfig(
@@ -1920,9 +1963,9 @@ internal object YoutubeCipherRuntimeFailurePolicy {
 
 internal class YoutubeRendererBackoffException : ParsingException("Local decoder renderer in recovery backoff")
 
-internal class YoutubeRendererFailureException(message: String) : ParsingException(message)
+internal class YoutubeRendererFailureException(message: String, cause: Throwable? = null) : ParsingException(message, cause)
 
-internal class YoutubeAnalyzedConfigFailureException(message: String) : ParsingException(message)
+internal class YoutubeAnalyzedConfigFailureException(message: String, cause: Throwable? = null) : ParsingException(message, cause)
 
 internal object YoutubeRendererFailureClassifier {
     fun countsAsRendererFailure(error: Throwable): Boolean = error is YoutubeRendererFailureException
@@ -2014,23 +2057,69 @@ internal object YoutubePlayerJsSupport {
     }
 }
 
+private interface YoutubeCipherRuntime {
+    val isDead: Boolean
+    suspend fun decodeSignature(value: String): String
+    suspend fun transformN(value: String): String
+    suspend fun close()
+
+    companion object {
+        suspend fun create(context: Context, player: YoutubePlayerScript, config: YoutubePlayerCipherConfig): YoutubeCipherRuntime {
+            try {
+                val runtime = YoutubeChallengeRuntime.create(player.javascript, config.signatureExpression, config.nExpression)
+                return YoutubeCipherNativeRuntime(runtime)
+            } catch (error: YoutubeChallengeException) {
+                if (config.signatureExpression == YoutubeChallengeRuntime.DYNAMIC_SIGNATURE &&
+                    error.failure == YoutubeChallengeFailure.ANALYSIS) {
+                    throw YoutubeAnalyzedConfigFailureException("Dynamic player analysis failed: ${error.failure}", error)
+                }
+                val browserCompatibility = error.failure == YoutubeChallengeFailure.RUNTIME && error.stage == "initialize"
+                if (error.failure != YoutubeChallengeFailure.ANALYSIS && error.failure != YoutubeChallengeFailure.UNAVAILABLE && !browserCompatibility) {
+                    throw YoutubeRendererFailureException("Native decoder failed: ${error.failure}", error)
+                }
+                Timber.d("Native decoder legacy compatibility path reason=%s", error.failure)
+                return YoutubeCipherWebRuntime.create(context, player, config)
+            }
+        }
+    }
+}
+
+private class YoutubeCipherNativeRuntime(private val runtime: YoutubeChallengeRuntime) : YoutubeCipherRuntime {
+    override val isDead: Boolean get() = runtime.isDead
+    override suspend fun close() = runtime.close()
+    override suspend fun decodeSignature(value: String): String = decode(value, signature = true)
+    override suspend fun transformN(value: String): String = decode(value, signature = false)
+
+    private suspend fun decode(value: String, signature: Boolean): String {
+        try {
+            val result = runtime.decodeBatch(if (signature) listOf(value) else emptyList(), if (signature) emptyList() else listOf(value))
+            return if (signature) result.signatures.getValue(value) else result.nParameters.getValue(value)
+        } catch (error: YoutubeChallengeException) {
+            if (error.failure == YoutubeChallengeFailure.INVALID_RESULT || error.failure == YoutubeChallengeFailure.RUNTIME) {
+                throw YoutubeAnalyzedConfigFailureException("Native transform rejected: ${error.failure}", error)
+            }
+            throw YoutubeRendererFailureException("Native transform failed: ${error.failure}", error)
+        }
+    }
+}
+
 private class YoutubeCipherWebRuntime private constructor(
     private val webView: WebView,
     private val ready: CompletableDeferred<Unit>,
     private val strictSelfTest: Boolean
-) {
+) : YoutubeCipherRuntime {
     private val waiters = ConcurrentHashMap<String, CompletableDeferred<String>>()
     private val closed = AtomicBoolean(false)
 
     @Volatile
-    var isDead: Boolean = false
+    override var isDead: Boolean = false
         private set
 
-    suspend fun decodeSignature(value: String): String = evaluate("sig", value)
+    override suspend fun decodeSignature(value: String): String = evaluate("sig", value)
 
-    suspend fun transformN(value: String): String = evaluate("n", value)
+    override suspend fun transformN(value: String): String = evaluate("n", value)
 
-    suspend fun close() {
+    override suspend fun close() {
         if (!closed.compareAndSet(false, true)) return
         isDead = true
         val error = ParsingException("Local decoder runtime closed")
@@ -2141,6 +2230,7 @@ private class YoutubeCipherWebRuntime private constructor(
 
     companion object {
         private const val JS_INTERFACE = "LevyraDecoderBridge"
+        private const val RUNTIME_ORIGIN = "https://levyra.invalid/youtube-decoder/"
         private const val READY_TIMEOUT_MS = 6_000L
         private const val EVALUATION_TIMEOUT_MS = 2_500L
 
@@ -2149,11 +2239,8 @@ private class YoutubeCipherWebRuntime private constructor(
             player: YoutubePlayerScript,
             config: YoutubePlayerCipherConfig
         ): YoutubeCipherWebRuntime {
-            val directory = withContext(Dispatchers.IO) {
-                val modified = YoutubePlayerJsSupport.injectExports(player.javascript, config)
-                val dir = File(context.cacheDir, "youtube_local_decoder").apply { mkdirs() }
-                YoutubePlayerConfigStore.writeAtomic(File(dir, "player.js"), modified)
-                dir
+            val scriptBytes = withContext(Dispatchers.Default) {
+                YoutubePlayerJsSupport.injectExports(player.javascript, config).toByteArray(StandardCharsets.UTF_8)
             }
             val runtime = withContext(Dispatchers.Main.immediate) {
                 val webView = WebView(context)
@@ -2165,24 +2252,34 @@ private class YoutubeCipherWebRuntime private constructor(
                 )
                 val bridge = Bridge(created)
                 webView.settings.javaScriptEnabled = true
-                webView.settings.allowFileAccess = true
+                webView.settings.allowFileAccess = false
                 webView.settings.allowContentAccess = false
                 webView.settings.javaScriptCanOpenWindowsAutomatically = false
                 webView.settings.setSupportMultipleWindows(false)
                 @Suppress("DEPRECATION")
-                run { webView.settings.allowFileAccessFromFileURLs = true }
+                run { webView.settings.allowFileAccessFromFileURLs = false }
                 webView.settings.blockNetworkLoads = true
                 webView.settings.domStorageEnabled = false
                 webView.addJavascriptInterface(bridge, JS_INTERFACE)
                 webView.webChromeClient = WebChromeClient()
                 webView.webViewClient = object : WebViewClient() {
+                    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                        return if (request.url.toString() == "${RUNTIME_ORIGIN}player.js") {
+                            WebResourceResponse("application/javascript", "UTF-8", ByteArrayInputStream(scriptBytes))
+                        } else {
+                            WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+                        }
+                    }
+
+                    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
+
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                         created.rendererGone("Local decoder render process gone")
                         return true
                     }
                 }
                 webView.loadDataWithBaseURL(
-                    "file://${directory.absolutePath}/",
+                    RUNTIME_ORIGIN,
                     HTML,
                     "text/html",
                     StandardCharsets.UTF_8.name(),

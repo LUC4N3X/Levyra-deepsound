@@ -38,7 +38,7 @@ The registry synchronization pipeline also consumes the independent MetrolistGro
 
 Secondary source: https://github.com/MetrolistGroup/faraday
 
-The analyzer candidate anchored on the player's URL builder (the function that writes `alr=yes`) follows the approach of the yt-dlp EJS `n` solver, as proposed for NewPipeExtractor in TeamNewPipe/NewPipeExtractor#1545. It was reimplemented as a candidate generator for Levyra's existing verified WebView runtime; no EJS or NewPipeExtractor source is vendored for it.
+The analyzer candidate anchored on the player's URL builder (the function that writes `alr=yes`) follows the approach of the yt-dlp EJS `n` solver, as proposed for NewPipeExtractor in TeamNewPipe/NewPipeExtractor#1545. The shared challenge runtime now vendors the EJS solver sources listed in `third_party/youtube-ejs/UPSTREAM.json`, under the Unlicense. Bounded AST discovery uses Meriyah 7.4.2 and Astring 1.9.0 (MIT). QuickJS-KT 1.1.0 (Apache-2.0), embedding Bellard QuickJS (MIT), executes the prepared program locally. Complete license texts ship in `levyra-extraction/src/main/resources/youtube-ejs/licenses/`. See `third_party/youtube-ejs/NOTICE.md` for provenance and reproducible bundle generation.
 
 Reference projects: https://github.com/yt-dlp/ejs (Unlicense), https://github.com/TeamNewPipe/NewPipeExtractor (GPL-3.0)
 

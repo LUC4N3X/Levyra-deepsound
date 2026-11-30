@@ -48,12 +48,23 @@ object YoutubePlayerAnalyzer {
     private val looseSts = Regex("[,{]sts\\s*:\\s*(\\d{4,8})")
     private val safeFunctionName = Regex("^[A-Za-z_$][A-Za-z0-9_$]{0,31}$")
 
-    fun analyze(javascript: String): YoutubePlayerAnalysis {
+    fun analyze(javascript: String): YoutubePlayerAnalysis = analyze(javascript, preferAnchored = true)
+
+    fun analyzeFallbacks(javascript: String): YoutubePlayerAnalysis = analyze(javascript, preferAnchored = false)
+
+    private fun analyze(javascript: String, preferAnchored: Boolean): YoutubePlayerAnalysis {
         if (javascript.length > MAX_SOURCE_LENGTH) return unavailable(YoutubePlayerAnalysis.Reason.SOURCE_TOO_LARGE)
         if (javascript.isBlank()) return unavailable(YoutubePlayerAnalysis.Reason.EMPTY_SOURCE)
         val sts = extractSignatureTimestamp(javascript)
             ?: return unavailable(YoutubePlayerAnalysis.Reason.MISSING_SIGNATURE_TIMESTAMP)
         val anchored = YoutubePlayerUrlFactoryAnalyzer.discover(javascript)
+        if (preferAnchored && anchored.signatures.isNotEmpty() && anchored.nTransforms.isNotEmpty()) {
+            return YoutubePlayerAnalysis.Candidates(sts, anchored.signatures.flatMap { signature ->
+                anchored.nTransforms.map { nExpression ->
+                    YoutubePlayerTransform(signature.expression, nExpression.expression, signature.confidence + nExpression.confidence)
+                }
+            }.take(MAX_CANDIDATES))
+        }
         val semantic = YoutubePlayerSemanticAnalyzerV2.discover(javascript)
         val signatures = anchored.signatures + mergeExpressions(
             semantic.signatures,

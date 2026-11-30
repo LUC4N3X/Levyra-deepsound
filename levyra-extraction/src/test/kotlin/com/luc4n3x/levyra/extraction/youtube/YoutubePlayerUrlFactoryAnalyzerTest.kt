@@ -45,6 +45,16 @@ class YoutubePlayerUrlFactoryAnalyzerTest {
     }
 
     @Test
+    fun completeFactoryPlanAvoidsEnumeratingLowerConfidenceCombinations() {
+        val source = playerShape + "q&&(r=ZZ(5,decodeURIComponent(s)));"
+        val candidates = (YoutubePlayerAnalyzer.analyze(source) as YoutubePlayerAnalysis.Candidates).transforms
+        assertEquals(2, candidates.size)
+        assertTrue(candidates.all { it.signatureExpression == YoutubePlayerUrlFactoryAnalyzer.factorySignatureExpression("Lt") })
+        val fallback = YoutubePlayerAnalyzer.analyzeFallbacks(source) as YoutubePlayerAnalysis.Candidates
+        assertTrue(fallback.transforms.any { it.signatureExpression == "ZZ(5,INPUT)" })
+    }
+
+    @Test
     fun es6FactoryWithDefaultParametersIsRecognised() {
         val javascript = """
             vA=function(b,W){b.WB(W)&&(b.A=!0)};

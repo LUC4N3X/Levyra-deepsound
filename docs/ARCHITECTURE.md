@@ -497,7 +497,7 @@ desktop/                      Windows and Linux client (JDK 21, Compose Multipla
 ├── core/                     StreamResolver, HQ/FLAC matching, tag readers, stores, account sync
 └── player/                   libVLC playback wrapper
 
-levyra-extraction/            Pure Kotlin/JVM YouTube JS analyzer and hedged stream resolver
+levyra-extraction/            Shared JVM YouTube analyzer, bounded JS runtime and hedged resolver
 levyra-native-audio/          Optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder module
 levyra-recognition/           Audio fingerprinting and recognition support module
 baselineprofile/              Android Baseline Profile generator
@@ -510,6 +510,24 @@ scripts/                      AI quality gate, F-Droid contract validator, playe
 ---
 
 ## 15. Verification and extension rules
+
+YouTube signature and `n` challenges share a bounded local runtime in
+`levyra-extraction` across Android and Desktop. A complete URL-factory plan avoids
+the broader semantic scan; otherwise the semantic analyzer remains available.
+A streaming preparer preserves definitions and prototype helper calls, and
+bounded EJS AST discovery handles additional factory shapes and pooled property
+names. QuickJS executes without filesystem, network, credential or native API
+bindings, with a 64 MiB allocation ceiling, 512 KiB stack ceiling, 5-second
+initialization/discovery deadline and 1.5-second batch deadline.
+
+Android retains its versioned source/configuration/provenance owners and a
+compatibility WebView for unsupported preparation shapes. That WebView serves
+the prepared script from memory under a synthetic HTTPS origin, with file,
+content and network loads disabled. Desktop installs its local adapter in
+`ExtractorRuntime`; it shares source loads and the runtime behind a mutex and
+refreshes player identity after six hours. The outer Java decoder caches remote
+results only, so local generation changes remain authoritative. Existing stream
+validation and service access restrictions remain with their current owners.
 
 Before committing or opening a pull request, run the repository quality gates:
 

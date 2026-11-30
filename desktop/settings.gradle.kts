@@ -26,3 +26,5 @@ rootProject.name = "levyra-desktop"
 include(":core")
 include(":player")
 include(":app")
+include(":levyra-extraction")
+project(":levyra-extraction").projectDir = file("../levyra-extraction")

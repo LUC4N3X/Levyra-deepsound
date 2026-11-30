@@ -7,11 +7,14 @@ val isFdroidBuild = providers.gradleProperty("levyraFdroidBuild")
     .getOrElse(false)
 
 kotlin {
-    jvmToolchain(if (isFdroidBuild) 21 else 17)
+    jvmToolchain(if (isFdroidBuild || rootProject.name == "levyra-desktop") 21 else 17)
 }
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
+    compileOnly("io.github.dokar3:quickjs-kt-jvm:1.1.0")
+    testImplementation("io.github.dokar3:quickjs-kt-jvm:1.1.0")
     testImplementation(libs.junit)
 }
 

@@ -132,6 +132,8 @@ tasks.named("compileTestKotlin") { dependsOn(prepareSharedAudioFixtures) }
 tasks.withType<Test>().configureEach { workingDir(rootProject.projectDir.parentFile) }
 
 dependencies {
+    implementation(project(":levyra-extraction"))
+    implementation("io.github.dokar3:quickjs-kt-jvm:1.1.0")
     api(libs.levyra.extractor)
     api(libs.kotlinx.coroutines.core)
     api(libs.kotlinx.serialization.json)

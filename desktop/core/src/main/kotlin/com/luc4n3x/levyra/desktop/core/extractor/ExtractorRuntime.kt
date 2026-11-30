@@ -6,10 +6,12 @@ import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.localization.ContentCountry
 import org.schabi.newpipe.extractor.localization.Localization
 import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
+import org.schabi.newpipe.extractor.services.youtube.YoutubeApiDecoder
 
 object ExtractorRuntime {
     private val current = AtomicReference<String>(null)
     private val downloader by lazy { DesktopDownloader() }
+    private val localDecoder by lazy { DesktopYoutubeLocalDecoder() }
 
     @Synchronized
     fun ensureInitialized(language: AppLanguage, countryCode: String) {
@@ -22,6 +24,7 @@ object ExtractorRuntime {
             Localization(language.tag, country),
             ContentCountry(country)
         )
+        YoutubeApiDecoder.setLocalDecoder(localDecoder)
         current.set(signature)
     }
 

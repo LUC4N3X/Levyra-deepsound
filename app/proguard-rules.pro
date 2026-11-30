@@ -40,3 +40,7 @@
 }
 
 -keep class io.github.dovecoteescapee.byedpi.core.** { *; }
+
+-keep,allowoptimization class com.dokar.quickjs.MemoryUsage {
+    public <init>(...);
+}
