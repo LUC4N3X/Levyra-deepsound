@@ -100,7 +100,7 @@ class YoutubeChallengeRuntime private constructor(private val js: QuickJs) : Aut
         const val DYNAMIC_SIGNATURE = "__levyraDynamicSig(INPUT)"
         const val DYNAMIC_N = "__levyraDynamicN(INPUT)"
         const val MEMORY_LIMIT_BYTES = 64L * 1024 * 1024
-        private const val MAX_BATCH = 64
+        const val MAX_BATCH = 64
         private const val MAX_INPUT = 2048
         private val safeN = Regex("^[A-Za-z0-9_-]{5,4096}$")
         private val bundle: String by lazy {
