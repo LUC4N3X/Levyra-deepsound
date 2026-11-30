@@ -2558,16 +2558,16 @@ fun LevyraApp(
                             playerPredictiveBackExpansion(startExpansion, backEvent.progress)
                         )
                     }
-                    viewModel.revealPlayerReturnDetail()
-                    playerExpansion.animateTo(0f, playerStageSpec(playerExpansion.value, opening = false))
-                    if (state.selectedTab == LevyraTab.Player) viewModel.selectTab(backgroundTab)
                 } catch (cancelled: CancellationException) {
-                    playerExpansion.animateTo(
-                        startExpansion,
-                        playerStageSpec(playerExpansion.value, opening = true)
-                    )
+                    expansionScope.launch {
+                        playerExpansion.animateTo(
+                            startExpansion,
+                            playerStageSpec(playerExpansion.value, opening = true)
+                        )
+                    }
                     throw cancelled
                 }
+                collapsePlayer()
             }
 
             LaunchedEffect(backgroundTab) { dockState.expand() }

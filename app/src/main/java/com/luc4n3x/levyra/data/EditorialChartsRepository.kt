@@ -185,9 +185,13 @@ internal class EditorialChartsRepository private constructor(context: Context) {
         }
         scope.async {
             val stored = usableSnapshot(System.currentTimeMillis())
-            val fetched = fetchRemoteSnapshot()
-            if (fetched != null) {
-                val (remote, remoteJson) = fetched
+            val fetched = fetchRemoteSnapshot(skipUnchanged = stored != null)
+            if (fetched === RemoteCatalog.Unchanged) {
+                lastRefreshFailureAt = System.currentTimeMillis()
+                stored
+            } else if (fetched is RemoteCatalog.Fresh) {
+                val remote = fetched.snapshot
+                val remoteJson = fetched.json
                 val merged = if (
                     remote.exploreByParams.isEmpty() &&
                     stored?.exploreByParams?.isNotEmpty() == true
@@ -208,8 +212,8 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                 } else {
                     remote
                 }
-                persist(merged?.second ?: remoteJson)
-                memorySnapshot = selected
+                if (!persist(merged?.second ?: remoteJson)) forgetCachedCatalogResponse()
+                replaceMemorySnapshot(selected)
                 lastRefreshFailureAt = 0L
                 selected
             } else {
@@ -237,7 +241,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                 unusableStoredStamp = storedStamp
                 return null
             }
-            memorySnapshot = stored
+            replaceMemorySnapshot(stored)
             return stored
         }
     }
@@ -245,17 +249,22 @@ internal class EditorialChartsRepository private constructor(context: Context) {
     private fun usableMemorySnapshot(now: Long): CatalogSnapshot? {
         val cached = memorySnapshot ?: return null
         if (cached.isUsable(now)) return cached
-        memorySnapshot = null
+        replaceMemorySnapshot(null)
         return null
     }
 
-    private suspend fun fetchRemoteSnapshot(): Pair<CatalogSnapshot, String>? =
+    private fun replaceMemorySnapshot(snapshot: CatalogSnapshot?) {
+        memorySnapshot = snapshot
+        if (artworkIndex?.first !== snapshot) artworkIndex = null
+    }
+
+    private suspend fun fetchRemoteSnapshot(skipUnchanged: Boolean): RemoteCatalog? =
         suspendCancellableCoroutine { continuation ->
             val request = Request.Builder()
                 .url(CATALOG_URL)
                 .header("Accept", "application/json")
                 .header("User-Agent", "Levyra/${BuildConfig.VERSION_NAME} Android")
-                .cacheControl(CacheControl.FORCE_NETWORK)
+                .cacheControl(CacheControl.Builder().maxAge(0, TimeUnit.SECONDS).build())
                 .build()
             val call = httpClient.newCall(request)
             continuation.invokeOnCancellation { call.cancel() }
@@ -268,6 +277,9 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                     val snapshot = runCatching {
                         response.use { current ->
                             if (!current.isSuccessful) return@use null
+                            if (skipUnchanged && current.networkResponse?.code == HTTP_NOT_MODIFIED) {
+                                return@use RemoteCatalog.Unchanged
+                            }
                             val body = current.body
                             val bytes = body.byteStream().readBounded(MAX_CATALOG_BYTES) ?: return@use null
                             if (bytes.isEmpty()) return@use null
@@ -275,7 +287,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
                             EditorialCatalogParser.parse(
                                 body = json,
                                 loadedAt = System.currentTimeMillis(),
-                            )?.let { it to json }
+                            )?.let { RemoteCatalog.Fresh(it, json) }
                         }
                     }.getOrNull()
                     if (continuation.isActive) continuation.resume(snapshot)
@@ -296,17 +308,26 @@ internal class EditorialChartsRepository private constructor(context: Context) {
         return snapshot.takeIf { it.isUsable(now) }
     }
 
-    private fun persist(body: String) {
+    private fun persist(body: String): Boolean {
         val bytes = body.toByteArray(StandardCharsets.UTF_8)
-        if (bytes.size !in 1..MAX_CATALOG_BYTES) return
-        val stream = runCatching { cacheFile.startWrite() }.getOrNull() ?: return
-        try {
+        if (bytes.size !in 1..MAX_CATALOG_BYTES) return false
+        val stream = runCatching { cacheFile.startWrite() }.getOrNull() ?: return false
+        return try {
             stream.write(bytes)
             stream.fd.sync()
             cacheFile.finishWrite(stream)
+            true
         } catch (error: Throwable) {
             cacheFile.failWrite(stream)
             Timber.w(error, "Unable to persist editorial chart catalog")
+            false
+        }
+    }
+
+    private fun forgetCachedCatalogResponse() {
+        runCatching {
+            val urls = httpClient.cache?.urls() ?: return
+            while (urls.hasNext()) if (urls.next() == CATALOG_URL) urls.remove()
         }
     }
 
@@ -324,6 +345,11 @@ internal class EditorialChartsRepository private constructor(context: Context) {
         return output.toByteArray()
     }
 
+    private sealed interface RemoteCatalog {
+        class Fresh(val snapshot: CatalogSnapshot, val json: String) : RemoteCatalog
+        data object Unchanged : RemoteCatalog
+    }
+
     companion object {
         @Volatile
         private var instance: EditorialChartsRepository? = null
@@ -339,6 +365,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
         private const val HTTP_CACHE_BYTES = 4L * 1024L * 1024L
         private const val REFRESH_RETRY_TTL_MS = 5L * 60L * 1000L
         private const val MAX_CATALOG_BYTES = 4 * 1024 * 1024
+        private const val HTTP_NOT_MODIFIED = 304
         private const val CATALOG_URL =
             "https://raw.githubusercontent.com/LUC4N3X/Levyra-deepsound/editorial-data/catalog/editorial.json"
     }

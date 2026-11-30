@@ -307,6 +307,7 @@ class MainActivity : ComponentActivity() {
     private fun showPendingCrashReport() {
         lifecycleScope.launch {
             val pending = withContext(Dispatchers.IO) {
+                runCatching { CrashReporting.captureSystemExits(this@MainActivity) }
                 runCatching { CrashReporting.store(this@MainActivity).claimPending() }.getOrNull()
             } ?: return@launch
             startActivity(

@@ -53,3 +53,15 @@ changes.
   suppression reason, focus and route before claiming a fix.
 - Force a crash for crash-report tests with `adb shell am crash <main pid>`, not
   the package name (it can hit another process).
+- Notification, media-key and Android Auto skips run through `PlaybackService`,
+  not the ViewModel. Persisted queue tracks lose `streamUrl`, so an Offline track
+  must be re-resolved from `downloaded_tracks` by track id in the service too;
+  otherwise system "next" silently restores the current track (#1398).
+- `adb shell cmd media_session dispatch next` exercises the same path as the
+  notification button; check `dumpsys media_session` title before and after.
+- HQ provider streams are AAC too (`mp4a`, 320 kbps). "AAC 48 kbps" in the
+  player means an old low-quality offline file or YouTube itag 139, not a
+  JioSaavn failure; offline tracks never go through the HQ resolver.
+- Recovery after process death (`restoreCurrentPlayback`) uses the same
+  downloaded-record lookup as the service skip path, so an `Offline` queue entry
+  whose stored `streamUrl` is not local still restores from its download.

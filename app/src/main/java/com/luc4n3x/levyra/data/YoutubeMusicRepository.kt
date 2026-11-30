@@ -557,6 +557,8 @@ internal fun bestSongMatch(
 
 private const val MAX_ALBUM_RECOMMENDATION_SEEDS = 16
 private const val ALBUM_RECOMMENDATION_CONCURRENCY = 4
+private const val MOOD_BROWSE_CONCURRENCY = 2
+private val moodBrowsePermits = Semaphore(MOOD_BROWSE_CONCURRENCY)
 private const val ALBUM_RESULTS_PER_SEED = 8
 private const val ALBUM_RESULTS_PER_FALLBACK_QUERY = 8
 private const val ALBUM_RESULT_RANK_PENALTY = 18
@@ -1516,8 +1518,10 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         limit: Int = 60
     ): List<YoutubeMusicMoodPlaylist> = withContext(Dispatchers.IO) {
         if (params.isBlank()) return@withContext emptyList()
-        val root = requestMusicBrowseRoot(languageCode, "FEmusic_moods_and_genres_category", params) ?: return@withContext emptyList()
-        parseMoodPlaylists(root).take(limit.coerceIn(1, 100))
+        moodBrowsePermits.withPermit {
+            val root = requestMusicBrowseRoot(languageCode, "FEmusic_moods_and_genres_category", params) ?: return@withPermit emptyList()
+            parseMoodPlaylists(root).take(limit.coerceIn(1, 100))
+        }
     }
 
     suspend fun moodPlaylistSections(
@@ -1525,21 +1529,24 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
         languageCode: String = LevyraLanguageCatalog.deviceDefault()
     ): List<YoutubeMusicMoodSection> = withContext(Dispatchers.IO) {
         if (params.isBlank()) return@withContext emptyList()
-        val root = requestMusicBrowseRoot(languageCode, "FEmusic_moods_and_genres_category", params) ?: return@withContext emptyList()
-        parseMoodPlaylistSections(root)
+        moodBrowsePermits.withPermit {
+            val root = requestMusicBrowseRoot(languageCode, "FEmusic_moods_and_genres_category", params) ?: return@withPermit emptyList()
+            parseMoodPlaylistSections(root)
+        }
     }
 
     suspend fun moodCategoryArtwork(
         params: String,
         languageCode: String = LevyraLanguageCatalog.deviceDefault(),
-        allowTrackFallback: Boolean = true
+        allowTrackFallback: Boolean = true,
+        exclude: Set<String> = emptySet()
     ): String = withContext(Dispatchers.IO) {
         if (params.isBlank()) return@withContext ""
 
         val shelves = moodPlaylists(params, languageCode, 8)
         shelves.asSequence()
             .map { shelf -> shelf.thumbnailUrl.trim() }
-            .firstOrNull(String::isNotBlank)
+            .firstOrNull { it.isNotBlank() && it !in exclude }
             ?.let { artwork -> return@withContext artwork }
 
         if (!allowTrackFallback) return@withContext ""
@@ -1553,7 +1560,7 @@ open class YoutubeMusicRepository(private val context: Context? = null) {
                     .orEmpty()
                     .asSequence()
                     .map { track -> track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }.trim() }
-                    .firstOrNull(String::isNotBlank)
+                    .firstOrNull { it.isNotBlank() && it !in exclude }
                     .orEmpty()
             } catch (error: CancellationException) {
                 throw error

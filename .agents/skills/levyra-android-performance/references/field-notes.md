@@ -34,3 +34,31 @@ caused real regressions.
 ## Rules
 - Never trade correctness for speed. OOM must not ship on any phone: measure
   heap with `dumpsys meminfo` when a screen loads large data.
+- Reproduce small-heap OOM reports on the emulator with `adb root`,
+  `setprop dalvik.vm.heapgrowthlimit 128m`, `setprop dalvik.vm.heapsize 128m`,
+  `adb shell stop; adb shell start`; restore 192m/576m afterwards.
+- The preferences DataStore can reach about 2 MB, mostly `chart_tracks_v2_*`
+  (about 48 KB per language and region). Every edit rewrites the whole file.
+- Cold start Java heap peak (debug, Mono, 128 MB limit) is about 85 MB used and
+  settles near 52 MB; tracks are retained across many lists (editorial, Orbit,
+  Spotlight, Compose state), not one cache.
+- Startup OOM on 96-128 MB heaps (#1399) came from a fan-out: the curated
+  "everyday" shelf launched `moodPlaylists` for every mood at once, and each
+  call held a 2.5M-char FEmusic browse JSON plus its parsed tree. Heavy browse
+  parses run behind a shared `Semaphore(2)`; never `async` one network-plus-parse
+  per item without a bound.
+- Validate low-heap fixes on a build without the update screen
+  (`-PlevyraFdroidBuild=true`), or Home never composes and the test is void.
+- Heap dumps: `am dumpheap` on the burst (about 11 s after cold start), then
+  `hprof-conv` and Eclipse MAT 1.17 headless (needs JDK 21) for the dominator
+  tree. A dump started during the burst can be killed mid-write; retry later.
+- Remote catalogs refreshed on every start use a conditional GET
+  (`CacheControl.maxAge(0)` plus the HTTP cache): a 304 keeps the stored
+  snapshot and skips the 16 MB parse.
+- An infinite `rotationZ` animation on a clipped shape inside a Dialog was the
+  prime suspect for a native RenderThread crash on teardown (#1397); keep
+  decorative dialog motion finite.
+- Native crashes and ANRs never reach the Java crash handler. On API 30+,
+  `ApplicationExitInfo` (`REASON_ANR` trace, `REASON_CRASH_NATIVE`) rebuilds
+  them as a crash report on the next launch; test with `kill -SEGV <pid>`, not
+  SIGSTOP (that ends as a force stop and spams ANR dialogs).

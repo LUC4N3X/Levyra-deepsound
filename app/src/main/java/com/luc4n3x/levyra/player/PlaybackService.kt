@@ -2394,7 +2394,8 @@ class PlaybackService : MediaLibraryService() {
         if (track.isPersonalCollectionTrack()) return resolver.resolve(track)
         if (isLocalPlaybackTrack(track)) {
             if (!isLocalPlaybackUri(track.streamUrl)) {
-                throw IOException("File offline non disponibile per ${track.title}")
+                return downloadedQueueTrack(track)
+                    ?: throw IOException("File offline non disponibile per ${track.title}")
             }
             return track.copy(videoStreamUrl = "")
         }
@@ -4184,7 +4185,7 @@ class PlaybackService : MediaLibraryService() {
                 when {
                     isLocalPlaybackUri(queueTrack.streamUrl) -> LevyraMediaItemFactory.build(queueTrack, false)
                     isLocalMediaItem(currentItem) -> currentItem
-                    else -> null
+                    else -> downloadedQueueTrack(queueTrack)?.let { LevyraMediaItemFactory.build(it, false) }
                 }
             }
             isLocalMediaItem(currentItem) -> currentItem
@@ -4352,6 +4353,29 @@ class PlaybackService : MediaLibraryService() {
 
     private fun isLocalPlaybackTrack(track: com.luc4n3x.levyra.domain.Track): Boolean =
         track.source.equals("Offline", ignoreCase = true) || isLocalPlaybackUri(track.streamUrl)
+
+    private suspend fun downloadedQueueTrack(track: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track? {
+        if (track.id.isBlank()) return null
+        return withContext(Dispatchers.IO) {
+            val entity = runCatching {
+                com.luc4n3x.levyra.data.local.LevyraDatabase.get(applicationContext).downloadedTracksDao().byTrackId(track.id)
+            }.getOrNull() ?: return@withContext null
+            val uri = Uri.parse(entity.uri.trim())
+            val readable = runCatching {
+                when (uri.scheme?.lowercase()) {
+                    "content" -> contentResolver.openFileDescriptor(uri, "r")?.use { true } ?: false
+                    "file" -> java.io.File(uri.path.orEmpty()).let { it.exists() && it.length() > 0L }
+                    else -> false
+                }
+            }.getOrDefault(false)
+            if (!readable) return@withContext null
+            track.copy(
+                streamUrl = entity.uri.trim(),
+                videoStreamUrl = "",
+                durationMs = track.durationMs.takeIf { it > 0L } ?: entity.durationMs
+            )
+        }
+    }
 
     private fun isLocalPlaybackUri(value: String): Boolean {
         if (RetiredAudioProviders.isTidalManifestUri(value)) return false
