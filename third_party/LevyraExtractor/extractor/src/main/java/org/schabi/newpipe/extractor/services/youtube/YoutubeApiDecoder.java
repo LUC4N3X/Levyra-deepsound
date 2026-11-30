@@ -115,6 +115,11 @@ public final class YoutubeApiDecoder {
             }
         }
 
+        final String remoteCachedResult = DECODE_CACHE.get(cacheKey);
+        if (remoteCachedResult != null) {
+            return remoteCachedResult;
+        }
+
         try {
             final String encodedValue = URLEncoder.encode(value, StandardCharsets.UTF_8.name());
             final String url = API_BASE_URL + "?player=" + playerId + "&" + paramType + "=" + encodedValue;
