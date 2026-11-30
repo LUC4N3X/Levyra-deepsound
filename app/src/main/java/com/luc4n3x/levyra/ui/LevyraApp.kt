@@ -2497,8 +2497,13 @@ fun LevyraApp(
                     }
                 }
             }
+            var playerCollapseCommitted by remember { mutableStateOf(false) }
+            LaunchedEffect(state.selectedTab) {
+                if (state.selectedTab != LevyraTab.Player) playerCollapseCommitted = false
+            }
             val settleExpansion: (Float, Boolean) -> Unit = { velocity, wasExpanded ->
                 expansionDragGeneration += 1
+                playerCollapseCommitted = false
                 val target = resolvePlayerExpansionTarget(playerExpansion.value, velocity, wasExpanded)
                 val travelPx = morphAnchors.miniCardBounds?.top?.takeIf { it > 1f } ?: expansionTravelPx
                 val releaseVelocity = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && travelPx > 0f && velocity.isFinite()) {
@@ -2518,7 +2523,6 @@ fun LevyraApp(
                 }
             }
             val yourSoundAccent = rememberNowPlayingAccent(state.currentTrack, LevyraCyan)
-            var playerCollapseCommitted by remember { mutableStateOf(false) }
             val collapsePlayer: () -> Unit = {
                 playerCollapseCommitted = true
                 viewModel.revealPlayerReturnDetail()
