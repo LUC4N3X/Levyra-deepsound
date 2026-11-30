@@ -8,7 +8,7 @@ const result = await build({
     bundle: true, write: false, format: 'iife', globalName: 'LevyraEjs',
     target: 'es2020', platform: 'neutral', minifyIdentifiers: true, minifySyntax: true,
     legalComments: 'inline',
-    banner: { js: '/* EJS: Unlicense; Meriyah and Astring: MIT. See third_party/youtube-ejs/NOTICE.md. */' }
+    banner: { js: '/* EJS: Unlicense; Meriyah: ISC; Astring: MIT. See third_party/youtube-ejs/NOTICE.md. */' }
 });
 await mkdir(new URL('.', output), { recursive: true });
 await writeFile(output, result.outputFiles[0].contents);
