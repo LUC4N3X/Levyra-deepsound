@@ -234,17 +234,7 @@ internal class ExploreController(
                 )
             }
             if (results.isNotEmpty()) exploreCache[cacheKey] = results
-            val editorialArtwork = editorial?.artworkUrl.orEmpty()
-            if (editorialArtwork.isNotBlank() && uiState.value.languageCode == languageCode) {
-                uiState.update { current ->
-                    if (current.exploreCategoryArtwork.usedByOtherCategory(params, editorialArtwork)) current
-                    else current.copy(
-                        exploreCategoryArtwork = current.exploreCategoryArtwork +
-                            (params to editorialArtwork)
-                    )
-                }
-                schedulePersistExploreDiscovery(languageCode)
-            }
+            storeEditorialCategoryArtwork(params, editorial?.artworkUrl.orEmpty(), languageCode)
             if (
                 uiState.value.exploreCategoryParams != params ||
                 uiState.value.exploreZoneId != null ||
@@ -402,6 +392,15 @@ internal class ExploreController(
             .getOrDefault(emptyList())
             .filter { section -> section.playlists.any { it.thumbnailUrl.isNotBlank() } }
         if (sections.isNotEmpty()) publish { state -> state.copy(playlists = sections) }
+    }
+
+    private fun storeEditorialCategoryArtwork(params: String, artwork: String, languageCode: String) {
+        if (artwork.isBlank() || uiState.value.languageCode != languageCode) return
+        uiState.update { current ->
+            if (current.exploreCategoryArtwork.usedByOtherCategory(params, artwork)) current
+            else current.copy(exploreCategoryArtwork = current.exploreCategoryArtwork + (params to artwork))
+        }
+        schedulePersistExploreDiscovery(languageCode)
     }
 
     fun ensureExploreCategoryArtwork(params: String, allowTrackFallback: Boolean) {

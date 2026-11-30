@@ -82,6 +82,16 @@ import timber.log.Timber
 
 private const val SUPPORT_PROMPT_DELAY_MS = 1_200L
 
+private suspend fun saveSupportPromptFinished(preferences: LevyraPreferences) {
+    try {
+        preferences.finishSupportPrompt()
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        Timber.w(error, "Unable to save support prompt choice")
+    }
+}
+
 @Composable
 internal fun LevyraSupportPromptGate(
     enabled: Boolean,
@@ -133,15 +143,7 @@ internal fun LevyraSupportPromptGate(
         due = false
         visible = false
         scope.launch {
-            withContext(NonCancellable) {
-                try {
-                    preferences.finishSupportPrompt()
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Exception) {
-                    Timber.w(error, "Unable to save support prompt choice")
-                }
-            }
+            withContext(NonCancellable) { saveSupportPromptFinished(preferences) }
             onClosed()
         }
     }
