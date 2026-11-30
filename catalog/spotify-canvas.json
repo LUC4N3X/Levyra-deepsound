@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T20:37:21Z",
+  "generatedAt": "2026-11-30T08:32:35Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -397,7 +397,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -602,13 +602,6 @@
       "artist": "Band Aid",
       "album": "Do They Know It’s Christmas?",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/64f434c56e904ec1ab7c72aa8b20bbf4.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1225,6 +1218,13 @@
       "artist": "Helene Fischer",
       "album": "WAS HAST DU MIT MIR GEMACHT",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/8b621dabe4b5456c84ce79b545145b51.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4630,13 +4630,6 @@
       "scope": "track"
     },
     {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Die With A Smile",
       "artist": "Lady Gaga, Bruno Mars",
       "album": "MAYHEM",
@@ -4914,13 +4907,6 @@
       "artist": "Vance Joy",
       "album": "Dream Your Life Away (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/10exVja0key0uqUkk6LJRT/video/1b039ce09dcb4121ae37198d73e24be5.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5204,6 +5190,13 @@
       "scope": "track"
     },
     {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Mal Amor",
       "artist": "Luis Alberto Posada",
       "album": "Mal Amor",
@@ -5250,13 +5243,6 @@
       "artist": "Bad Bunny",
       "album": "DeBÍ TiRAR MáS FOToS",
       "url": "https://canvaz.scdn.co/upload/artist/4q3ewBCX7sLwd24euuV69X/video/8e55d97e5a5e47c2a65bf122c1ba3377.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "El Teléfono",
-      "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6233,6 +6219,13 @@
       "scope": "track"
     },
     {
+      "song": "Weihnachtstraum",
+      "artist": "KATI K",
+      "album": "Weihnachtstraum",
+      "url": "https://canvaz.scdn.co/upload/artist/277dytbjtOXNnvRXf7Dyyv/video/da67af6f9f53435c8153645b3b42b2ae.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Gezelligheidsdier",
       "artist": "Donnie, Marco Schuitmaker",
       "album": "Gezelligheidsdier",
@@ -6611,6 +6604,13 @@
       "scope": "track"
     },
     {
+      "song": "**** ME LATER",
+      "artist": "SVRN",
+      "album": "**** ME LATER",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/f19a9f678d18453e85701b93373c7260.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "To Be Seen",
       "artist": "Shye",
       "album": "To Be Seen",
@@ -6643,6 +6643,13 @@
       "artist": "Gyakie",
       "album": "Speak",
       "url": "https://canvaz.scdn.co/upload/artist/1zO1FWFxxNUCqUuGATxZQZ/video/b73eadfddb114908a19487647eec1002.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Meriah Selamanya",
+      "artist": "Nuca",
+      "album": "EUNOIA (DELUXE)",
+      "url": "https://canvaz.scdn.co/upload/artist/5x3nSujruZLuB6xBicI6Ai/video/d248299d5185457c91f548a4afaaea0f.cnvs.mp4",
       "scope": "track"
     },
     {
