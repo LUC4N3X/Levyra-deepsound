@@ -337,6 +337,31 @@ class YoutubeLocalDecoderTest {
     }
 
     @Test
+    fun analysisMemoDistinguishesEqualHashCodePlayerSources() {
+        val first = """
+            var decoded=decodeURIComponent(cipher.s);
+            var signed=Aa(decoded);
+            query.set(signatureKey,encodeURIComponent(signed));
+            var throttle=query.get("n");
+            var rewritten=Throttle(throttle);
+            query.set("n",rewritten);
+            var cfg={signatureTimestamp:20644};
+        """.trimIndent()
+        val second = first.replace("Aa(decoded)", "BB(decoded)")
+
+        assertEquals(first.length, second.length)
+        assertEquals(first.hashCode(), second.hashCode())
+        val firstCandidates = YoutubePlayerJsAnalyzer.analyzeCandidates("a1b2c3d4", first)
+        val secondCandidates = YoutubePlayerJsAnalyzer.analyzeCandidates("a1b2c3d4", second)
+
+        assertTrue(firstCandidates.isNotEmpty())
+        assertTrue(secondCandidates.isNotEmpty())
+        assertTrue(firstCandidates.any { it.signatureExpression == "Aa(INPUT)" })
+        assertTrue(secondCandidates.any { it.signatureExpression == "BB(INPUT)" })
+        assertFalse(secondCandidates.any { it.signatureExpression == "Aa(INPUT)" })
+    }
+
+    @Test
     fun independentAnalyzerDoesNotPublishCandidatesForInvalidPlayerIdentity() {
         val javascript = """
             x&&(y=Ab(4,decodeURIComponent(z)));

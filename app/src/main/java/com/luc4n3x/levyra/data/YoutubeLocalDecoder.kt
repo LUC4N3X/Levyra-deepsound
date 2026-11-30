@@ -1847,7 +1847,7 @@ internal object YoutubePlayerJsAnalyzer {
             YoutubePlayerAnalyzer.extractSignatureTimestamp(javascript)
         }
 
-    private fun playerMemoKey(hash: String, javascript: String): String = "$hash:${javascript.length}:${javascript.hashCode()}"
+    private fun playerMemoKey(hash: String, javascript: String): String = "$hash:${sha256(javascript)}"
 
     private val candidatesByHash = PlayerAnalysisMemo<List<YoutubePlayerCipherConfig>>()
     private val timestampByHash = PlayerAnalysisMemo<Int?>()
