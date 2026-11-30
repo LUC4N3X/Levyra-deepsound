@@ -57,8 +57,8 @@ class LocalLibraryIndex private constructor(
             .filter { local ->
                 local.sourceVideoId.isNullOrBlank() &&
                     (album.isEmpty() || local.album.isBlank() || playbackKey(local.album) == album) &&
-                    (track.durationMs <= 0L || local.durationMs <= 0L ||
-                        abs(track.durationMs - local.durationMs) <= MATCH_DURATION_TOLERANCE_MS)
+                    local.durationMs > 0L &&
+                    (track.durationMs <= 0L || abs(track.durationMs - local.durationMs) <= MATCH_DURATION_TOLERANCE_MS)
             }
             .mapNotNull { it.playableSource() }
             .take(2)

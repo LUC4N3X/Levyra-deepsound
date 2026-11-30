@@ -51,9 +51,9 @@ class LocalLibraryScannerTest {
         val folder = LocalFolder(id = "f1", path = root.toString())
         val file = Files.write(root.resolve("Beyoncé - Song Live.webm"), ByteArray(16))
         val result = scanner(root).scan(listOf(folder), emptyList())
-        val local = result.tracks.single()
+        val local = result.tracks.single().copy(durationMs = 121_000L)
         val track = Track("id", "Song: Live", "Beyonce\u0301", "Album", Track.watchUrlOf("AaBbCcDdE01"), durationMs = 120_000L)
-        val index = LocalLibraryIndex.of(result.tracks)
+        val index = LocalLibraryIndex.of(listOf(local))
         assertEquals(file.toUri().toASCIIString(), index.playableMatch(track)?.url)
         assertNull(index.playableMatch(track.copy(title = "Song")))
         assertNull(index.playableMatch(track.copy(live = true)))
@@ -74,6 +74,29 @@ class LocalLibraryScannerTest {
     }
 
     @Test
+    fun untaggedFileWithoutDurationNeverMatchesByTitleAndArtist() = runTest {
+        val root = Files.createTempDirectory("levyra-untagged-no-duration")
+        val file = Files.write(root.resolve("song.m4a"), ByteArray(16))
+        val untagged = LocalTrack(
+            id = "untagged",
+            path = file.toString(),
+            title = "Song",
+            artist = "Artist",
+            fileSize = Files.size(file),
+            modifiedAtMs = Files.getLastModifiedTime(file).toMillis()
+        )
+        val track = Track("id", "Song", "Artist", videoUrl = Track.watchUrlOf("AaBbCcDdE01"), durationMs = 200_000L)
+
+        assertEquals(0L, untagged.durationMs)
+        assertNull(LocalLibraryIndex.of(listOf(untagged)).playableMatch(track))
+        assertNull(LocalLibraryIndex.of(listOf(untagged)).playableMatch(track.copy(durationMs = 0L)))
+        assertEquals(
+            file.toUri().toASCIIString(),
+            LocalLibraryIndex.of(listOf(untagged.copy(sourceVideoId = "AaBbCcDdE01"))).playableMatch(track)?.url
+        )
+    }
+
+    @Test
     fun matchesTheFullAndroidFilenameWhenMetadataIsInferredFromAnAmbiguousDelimiter() = runTest {
         val root = Files.createTempDirectory("levyra-export-filename")
         val folder = LocalFolder(id = "f1", path = root.toString())
@@ -81,9 +104,9 @@ class LocalLibraryScannerTest {
         val stem = "${track.artist} - ${track.title.take(120).trimEnd()}"
         val file = Files.write(root.resolve("$stem.m4a"), ByteArray(16))
         val result = scanner(root).scan(listOf(folder), emptyList())
-        val local = result.tracks.single()
+        val local = result.tracks.single().copy(durationMs = 180_000L)
 
-        assertEquals(file.toUri().toASCIIString(), LocalLibraryIndex.of(result.tracks).playableMatch(track)?.url)
+        assertEquals(file.toUri().toASCIIString(), LocalLibraryIndex.of(listOf(local)).playableMatch(track)?.url)
         assertNull(LocalLibraryIndex.of(listOf(local.copy(title = "Conflicting embedded title"))).playableMatch(track))
     }
 

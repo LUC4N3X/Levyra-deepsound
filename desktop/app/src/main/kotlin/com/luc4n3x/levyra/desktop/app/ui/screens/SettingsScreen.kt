@@ -589,6 +589,13 @@ private fun SettingsPrimaryPages(
                 checked = settings.preloadNextTrack,
                 onCheckedChange = { value -> onUpdate { it.copy(preloadNextTrack = value) } }
             )
+            val preferLocalAudio = com.luc4n3x.levyra.ui.i18n.preferLocalAudioCopy(strings.languageCode)
+            SettingsToggle(
+                title = preferLocalAudio.title,
+                body = preferLocalAudio.subtitle,
+                checked = settings.preferLocalAudio,
+                onCheckedChange = { value -> onUpdate { it.copy(preferLocalAudio = value) } }
+            )
             SettingsToggle(
                 title = strings.settingsSponsorBlock,
                 body = strings.settingsSponsorBlockBody,

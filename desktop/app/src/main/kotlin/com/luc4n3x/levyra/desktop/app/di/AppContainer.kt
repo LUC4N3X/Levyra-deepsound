@@ -108,7 +108,10 @@ class AppContainer {
         sessionStore = sessionStore,
         sponsorBlock = sponsorBlockRepository,
         playerFactory = ::createAudioPlayer,
-        findLibraryFile = { track -> withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) } }
+        findLibraryFile = { track ->
+            if (!settingsStore.current.preferLocalAudio) null
+            else withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) }
+        }
     )
 
     val downloadController: OfflineDownloadController = OfflineDownloadController(

@@ -283,7 +283,7 @@ class PlaybackRecoveryTest {
 
     private fun indexedCopy(track: Track): Pair<LocalLibraryIndex, String> {
         val file = temporary.newFile("Levyra music.wav").toPath()
-        val local = LocalTrack(id = "scanned", path = file.toString(), title = track.title, artist = track.artist)
+        val local = LocalTrack(id = "scanned", path = file.toString(), title = track.title, artist = track.artist, durationMs = track.durationMs)
         return LocalLibraryIndex.of(listOf(local)) to file.toUri().toASCIIString()
     }
 
