@@ -78,7 +78,8 @@ class PlaybackController(
     private val libraryStore: LibraryStore,
     private val sessionStore: SessionStore,
     private val sponsorBlock: SponsorBlockRepository,
-    private val playerFactory: () -> AudioPlayer
+    private val playerFactory: () -> AudioPlayer,
+    private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null }
 ) {
     private val internalState = MutableStateFlow(
         PlaybackUiState(
@@ -109,8 +110,13 @@ class PlaybackController(
     private var preparedTrackId: String = ""
     private var preparedTransitionMs: Long = 0L
     private var preparedStreamLabel: String = ""
+    private var preparedFromLocalLibrary = false
+    @Volatile private var playingLibraryTrackId = ""
+    @Volatile private var rejectedLibraryTrackId = ""
+    @Volatile private var rejectedHandoffTrackId = ""
     private var handoffAttemptedTrackId: String = ""
     private var transitionActive: Boolean = false
+    private var outgoingFinishedDuringTransition = false
     private var playbackJob: Job? = null
     private var eventJob: Job? = null
     private var sponsorJob: Job? = null
@@ -163,15 +169,17 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
+                .map { it.preferLocalAudio }
+                .distinctUntilChanged()
+                .collect { cancelTransition(onlyIfIdle = true) }
+        }
+        playerScope.launch {
+            settingsStore.settings
                 .map { it.sponsorBlock }
                 .distinctUntilChanged()
                 .collect { enabled ->
                     if (enabled) {
-                        internalState.value.queue.current?.let { track ->
-                            if (!track.isLocalFile) {
-                                startSponsorBlockWatch(track)
-                            }
-                        }
+                        internalState.value.queue.current?.let(::startSponsorBlockWatch)
                     } else {
                         clearSponsorBlockWatch()
                     }
@@ -290,7 +298,7 @@ class PlaybackController(
 
             PlaybackStatus.PAUSED -> {
                 if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
-                    startCurrent(current.positionMs)
+                    startCurrent(current.positionMs, recovering = rejectedLibraryTrackId == current.current?.id)
                 } else {
                     player?.resume()
                     internalState.update { state -> state.copy(status = PlaybackStatus.PLAYING) }
@@ -419,6 +427,7 @@ class PlaybackController(
         playbackGeneration.incrementAndGet()
         recoveryPending = false
         cancelTransition()
+        rejectedHandoffTrackId = ""
         clearSponsorBlockWatch()
         playbackJob?.cancel()
         player?.stop()
@@ -461,7 +470,13 @@ class PlaybackController(
     private fun startCurrent(startAtMs: Long, recovering: Boolean = false) {
         val track = internalState.value.queue.current ?: return
         val generation = playbackGeneration.incrementAndGet()
-        if (!recovering) retriedTrackId = ""
+        playingLibraryTrackId = ""
+        if (!recovering) {
+            retriedTrackId = ""
+            rejectedLibraryTrackId = rejectedHandoffTrackId.takeIf { it == track.id }.orEmpty()
+            rejectedHandoffTrackId = ""
+        }
+        val skipLibraryFile = rejectedLibraryTrackId == track.id
         recoveryPending = false
         cancelTransition()
         clearSponsorBlockWatch()
@@ -480,10 +495,10 @@ class PlaybackController(
                 streamLabel = ""
             )
         }
-        playbackJob = playerScope.launch { runPlayback(track, startAtMs, generation) }
+        playbackJob = playerScope.launch { runPlayback(track, startAtMs, generation, skipLibraryFile) }
     }
 
-    private suspend fun runPlayback(track: Track, startAtMs: Long, generation: Long) {
+    private suspend fun runPlayback(track: Track, startAtMs: Long, generation: Long, skipLibraryFile: Boolean) {
         val activePlayer = ensurePlayer()
         currentCoroutineContext().ensureActive()
         if (playbackGeneration.get() != generation) return
@@ -502,7 +517,15 @@ class PlaybackController(
                 skipAfterFailure(track)
                 return
             }
-            beginLocalPlayback(activePlayer, track, localSource, startAtMs)
+            beginLocalPlayback(activePlayer, track, localSource, startAtMs, generation)
+            return
+        }
+        val libraryFile = if (skipLibraryFile || track.isOffline || track.live) null else findLibraryFile(track)
+        currentCoroutineContext().ensureActive()
+        if (playbackGeneration.get() != generation || internalState.value.current?.id != track.id) return
+        if (libraryFile != null) {
+            playingLibraryTrackId = track.id
+            beginLocalPlayback(activePlayer, track, libraryFile, startAtMs, generation)
             return
         }
         val playable = resolvePlayable(track) ?: return
@@ -524,15 +547,13 @@ class PlaybackController(
         activePlayer: AudioPlayer,
         track: Track,
         source: LocalMediaSource,
-        startAtMs: Long
+        startAtMs: Long,
+        generation: Long
     ) {
+        if (playbackGeneration.get() != generation) return
         clearSponsorBlockWatch()
-        activePlayer.play(source.url, startAtMs)
-        val current = internalState.value
-        activePlayer.setVolume(current.volume)
-        activePlayer.setMuted(current.muted)
-        applySpeed(settingsStore.current.playbackSpeed, activePlayer)
         internalState.update { state ->
+            if (playbackGeneration.get() != generation) return@update state
             state.copy(
                 preparingTrackId = "",
                 status = PlaybackStatus.BUFFERING,
@@ -540,6 +561,13 @@ class PlaybackController(
                 durationMs = if (track.durationMs > 0L) track.durationMs else state.durationMs
             )
         }
+        if (playbackGeneration.get() != generation) return
+        activePlayer.play(source.url, startAtMs)
+        if (playbackGeneration.get() != generation) return
+        val current = internalState.value
+        activePlayer.setVolume(current.volume)
+        activePlayer.setMuted(current.muted)
+        applySpeed(settingsStore.current.playbackSpeed, activePlayer)
         libraryStore.recordPlayback(track)
         persistSession()
     }
@@ -679,7 +707,7 @@ class PlaybackController(
 
     private fun startSponsorBlockWatch(track: Track) {
         clearSponsorBlockWatch()
-        if (!settingsStore.current.sponsorBlock) return
+        if (!settingsStore.current.sponsorBlock || track.isLocalFile || playingLibraryTrackId == track.id) return
         if (track.isOffline && track.offlineSponsorSegments.isNotEmpty()) {
             sponsorSkipTracker.bind(track.id)
             sponsorSegments.set(track.offlineSponsorSegments)
@@ -742,7 +770,7 @@ class PlaybackController(
             return
         }
         val pending = synchronized(transitionLock) {
-            if (transitionActive || next.id == handoffAttemptedTrackId || prepareJob != null) {
+            if (transitionActive || next.id == handoffAttemptedTrackId || next.id == rejectedHandoffTrackId || prepareJob != null) {
                 null
             } else {
                 playerScope.launch(start = CoroutineStart.LAZY) {
@@ -762,34 +790,14 @@ class PlaybackController(
         try {
             val companion = ensureCompanion() ?: return
             val settings = settingsStore.current
-            val playable = resolveHandoffTrack(next) ?: return
-            val resolvedUrl: String
-            val streamLabel: String
-            val enriched: Track
-            if (playable.isLocalFile) {
-                val source = resolveLocalSource(playable) ?: return
-                resolvedUrl = source.url
-                streamLabel = source.label
-                enriched = playable
-            } else {
-                val resolved = try {
-                    resolver.resolve(playable, settings.audioQuality, settings.preferredCodec)
-                } catch (cancellation: CancellationException) {
-                    throw cancellation
-                } catch (error: Exception) {
-                    DesktopDiagnostics.background("handoff resolve of ${next.title}", error)
-                    return
+            val source = resolveCompanionSource(next, settings) ?: return
+            currentCoroutineContext().ensureActive()
+            if (!companion.prepare(source.url, 0L)) {
+                if (source.fromLocalLibrary) synchronized(transitionLock) {
+                    if (prepareJob === ownerJob) rejectedHandoffTrackId = next.id
                 }
-                resolvedUrl = resolved.url
-                streamLabel = resolved.label
-                enriched = playable.copy(
-                    title = resolved.title.ifBlank { playable.title },
-                    artist = resolved.artist.ifBlank { playable.artist },
-                    artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
-                    durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
-                )
+                return
             }
-            if (!companion.prepare(resolvedUrl, 0L)) return
             currentCoroutineContext().ensureActive()
             companion.setVolume(0)
             companion.setMuted(internalState.value.muted)
@@ -807,7 +815,8 @@ class PlaybackController(
                 } else {
                     preparedTrackId = next.id
                     preparedTransitionMs = transitionMs
-                    preparedStreamLabel = streamLabel
+                    preparedStreamLabel = source.label
+                    preparedFromLocalLibrary = source.fromLocalLibrary
                     true
                 }
             }
@@ -815,7 +824,7 @@ class PlaybackController(
                 runCatching { companion.stop() }
                 return
             }
-            updateTrackMetadata(enriched)
+            updateTrackMetadata(source.track)
         } finally {
             synchronized(transitionLock) {
                 if (prepareJob === ownerJob) {
@@ -826,6 +835,39 @@ class PlaybackController(
                 }
             }
         }
+    }
+
+    private data class CompanionSource(
+        val url: String,
+        val label: String,
+        val track: Track,
+        val fromLocalLibrary: Boolean = false
+    )
+
+    private suspend fun resolveCompanionSource(next: Track, settings: DesktopSettings): CompanionSource? {
+        if (!next.isOffline && !next.live) {
+            findLibraryFile(next)?.let { return CompanionSource(it.url, it.label, next, fromLocalLibrary = true) }
+        }
+        val playable = resolveHandoffTrack(next) ?: return null
+        if (playable.isLocalFile) {
+            val localSource = resolveLocalSource(playable) ?: return null
+            return CompanionSource(localSource.url, localSource.label, playable)
+        }
+        val resolved = try {
+            resolver.resolve(playable, settings.audioQuality, settings.preferredCodec)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            DesktopDiagnostics.background("handoff resolve of ${next.title}", error)
+            return null
+        }
+        val enriched = playable.copy(
+            title = resolved.title.ifBlank { playable.title },
+            artist = resolved.artist.ifBlank { playable.artist },
+            artworkUrl = resolved.artworkUrl.ifBlank { playable.artworkUrl },
+            durationMs = if (resolved.durationMs > 0L) resolved.durationMs else playable.durationMs
+        )
+        return CompanionSource(resolved.url, resolved.label, enriched)
     }
 
     private suspend fun resolveHandoffTrack(next: Track): Track? {
@@ -867,6 +909,7 @@ class PlaybackController(
                 null
             } else {
                 transitionActive = true
+                outgoingFinishedDuringTransition = transitionMs <= 0L
                 playerScope.launch(start = CoroutineStart.LAZY) {
                     runTransition(transitionMs)
                 }.also { transitionJob = it }
@@ -913,9 +956,6 @@ class PlaybackController(
         companion.setVolume(if (transitionMs > 0L) 0 else internalState.value.volume)
         if (!companion.startPrepared()) {
             abortTransition(ownerJob)
-            if (transitionMs <= 0L) {
-                next(automatic = true)
-            }
             return
         }
         if (transitionMs > 0L) {
@@ -923,8 +963,7 @@ class PlaybackController(
             for (step in 1..steps) {
                 val failureReason = incomingFailure.get()
                 if (failureReason != null || incomingFinished.get()) {
-                    abortTransition(ownerJob)
-                    messageFlow.tryEmit(failureReason ?: "Il brano successivo si è chiuso durante la transizione")
+                    abortTransition(ownerJob, failureReason ?: "Il brano successivo si è chiuso durante la transizione")
                     return
                 }
                 val fraction = step.toFloat() / steps.toFloat()
@@ -940,26 +979,29 @@ class PlaybackController(
         }
         val failureReason = incomingFailure.get()
         if (failureReason != null || incomingFinished.get()) {
-            abortTransition(ownerJob)
-            messageFlow.tryEmit(failureReason ?: "Il brano successivo si è chiuso durante la transizione")
+            abortTransition(ownerJob, failureReason ?: "Il brano successivo si è chiuso durante la transizione")
             return
         }
         completeTransition(ownerJob)
     }
 
-    private fun abortTransition(ownerJob: Job) {
+    private fun abortTransition(ownerJob: Job, reason: String? = null) {
         val companion: AudioPlayer?
-        synchronized(transitionLock) {
+        val shouldAdvance = synchronized(transitionLock) {
             if (transitionJob !== ownerJob) return
+            if (preparedFromLocalLibrary) rejectedHandoffTrackId = preparedTrackId
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
+            preparedFromLocalLibrary = false
             handoffAttemptedTrackId = ""
             companion = companionPlayer
+            outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }
         }
         runCatching { companion?.stop() }
         player?.setVolume(internalState.value.volume)
+        if (shouldAdvance) next(automatic = true) else reason?.let { messageFlow.tryEmit(it) }
     }
 
     private fun completeTransition(ownerJob: Job) {
@@ -981,6 +1023,7 @@ class PlaybackController(
                 preparedTrackId = ""
                 preparedTransitionMs = 0L
                 preparedStreamLabel = ""
+                preparedFromLocalLibrary = false
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
@@ -990,11 +1033,13 @@ class PlaybackController(
             advanced = candidate
             outgoing = player
             streamLabel = preparedStreamLabel
+            playingLibraryTrackId = if (preparedFromLocalLibrary) expected else ""
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
+            preparedFromLocalLibrary = false
             handoffAttemptedTrackId = ""
             transitionActive = false
         }
@@ -1005,6 +1050,8 @@ class PlaybackController(
         incoming.setMuted(internalState.value.muted)
         applySpeed(settingsStore.current.playbackSpeed, incoming)
         retriedTrackId = ""
+        rejectedLibraryTrackId = ""
+        rejectedHandoffTrackId = ""
         consecutiveFailures = 0
         pendingResumeMs = incoming.positionMs()
         val duration = incoming.durationMs()
@@ -1025,18 +1072,20 @@ class PlaybackController(
         persistSession()
     }
 
-    private fun cancelTransition() {
+    private fun cancelTransition(onlyIfIdle: Boolean = false) {
         val companion: AudioPlayer?
         val pendingPrepare: Job?
         val activeTransition: Job?
         val eventCollector: Job?
         val wasActive: Boolean
         synchronized(transitionLock) {
+            if (onlyIfIdle && transitionActive) return
             wasActive = transitionActive
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
             preparedStreamLabel = ""
+            preparedFromLocalLibrary = false
             handoffAttemptedTrackId = ""
             companion = companionPlayer
             pendingPrepare = prepareJob
@@ -1079,6 +1128,7 @@ class PlaybackController(
     private suspend fun prewarm(track: Track) {
         val settings = settingsStore.current
         try {
+            if (!track.isOffline && !track.live && findLibraryFile(track) != null) return
             val playable = if (track.videoUrl.isNotBlank()) {
                 track
             } else {
@@ -1222,7 +1272,7 @@ class PlaybackController(
             is PlayerEvent.Stopped -> Unit
 
             is PlayerEvent.Finished -> when {
-                transitionActive -> Unit
+                markOutgoingFinishedDuringTransition() -> Unit
 
                 internalState.value.sleepTimer.mode == SleepTimerMode.END_OF_TRACK -> {
                     cancelSleepTimer()
@@ -1250,11 +1300,23 @@ class PlaybackController(
         }
     }
 
+    private fun markOutgoingFinishedDuringTransition(): Boolean = synchronized(transitionLock) {
+        if (!transitionActive) return@synchronized false
+        outgoingFinishedDuringTransition = true
+        true
+    }
+
     private fun handleFailure(reason: String) {
         val track = internalState.value.queue.current ?: return
+        val libraryFileFailed = playingLibraryTrackId == track.id
+        if (libraryFileFailed) rejectedLibraryTrackId = track.id
         if (internalState.value.status == PlaybackStatus.PAUSED) {
-            if (!recoveryPending && !track.isLocalFile) resolver.invalidate(track)
+            if (!recoveryPending && !track.isLocalFile && !libraryFileFailed) resolver.invalidate(track)
             recoveryPending = true
+            return
+        }
+        if (libraryFileFailed) {
+            startCurrent(internalState.value.positionMs, recovering = true)
             return
         }
         if (retriedTrackId != track.id) {

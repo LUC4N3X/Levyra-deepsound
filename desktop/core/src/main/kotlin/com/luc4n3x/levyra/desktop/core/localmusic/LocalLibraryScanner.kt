@@ -64,7 +64,8 @@ class LocalLibraryScanner(
                 val unchanged = !deep &&
                     known != null &&
                     known.fileSize == size &&
-                    known.modifiedAtMs == modified
+                    known.modifiedAtMs == modified &&
+                    (known.sourceVideoId != null || AudioTagReader.extensionOf(file) != "m4a")
                 if (unchanged) {
                     scanned[key] = known.copy(available = true, folderId = folder.id)
                     reused += 1
@@ -144,7 +145,8 @@ class LocalLibraryScanner(
             codec = tags.codec,
             artworkPath = artworkPath,
             available = true,
-            addedAtMs = known?.addedAtMs?.takeIf { it > 0L } ?: nowMillis()
+            addedAtMs = known?.addedAtMs?.takeIf { it > 0L } ?: nowMillis(),
+            sourceVideoId = tags.sourceVideoId
         )
     }
 

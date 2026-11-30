@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.core.localmusic
 
+import com.luc4n3x.levyra.desktop.core.model.Track
 import java.net.URI
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
@@ -10,6 +11,21 @@ data class LocalMediaSource(
     val url: String,
     val label: String
 )
+
+internal fun youtubeVideoIdFromUrl(location: String): String {
+    val uri = runCatching { URI(location.trim()) }.getOrNull() ?: return ""
+    if (!uri.scheme.equals("https", ignoreCase = true) && !uri.scheme.equals("http", ignoreCase = true)) {
+        return ""
+    }
+    if (uri.host.orEmpty().lowercase() !in YOUTUBE_HOSTS) return ""
+    return Track.videoIdOf(location).takeIf(YOUTUBE_VIDEO_ID::matches).orEmpty()
+}
+
+private val YOUTUBE_HOSTS = setOf(
+    "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be",
+    "youtube-nocookie.com", "www.youtube-nocookie.com"
+)
+private val YOUTUBE_VIDEO_ID = Regex("[A-Za-z0-9_-]{11}")
 
 fun resolveLocalFile(raw: String): Path? {
     if (raw.isBlank()) return null

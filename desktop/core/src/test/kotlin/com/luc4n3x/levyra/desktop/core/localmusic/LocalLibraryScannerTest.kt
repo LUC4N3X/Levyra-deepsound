@@ -1,14 +1,114 @@
 package com.luc4n3x.levyra.desktop.core.localmusic
 
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.PhoneLibraryImport
+import java.io.ByteArrayOutputStream
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LocalLibraryScannerTest {
+
+    @Test
+    fun restoredPlaylistUsesTheScannedAndroidSourceIdAfterAnExistingIndexIsRefreshed() = runTest {
+        val sourceId = "AaBbCcDdE01"
+        val root = Files.createTempDirectory("levyra-exported-audio")
+        val folder = LocalFolder(id = "f1", path = root.toString())
+        val file = root.resolve("renamed download.m4a")
+        val tag = atom("----", atom("mean", ByteArray(4) + AudioTagBuilders.ascii("com.luc4n3x.levyra")) +
+            atom("name", ByteArray(4) + AudioTagBuilders.ascii("SOURCE_URL")) +
+            atom("data", AudioTagBuilders.beInt(1) + ByteArray(4) + AudioTagBuilders.ascii("https://youtu.be/$sourceId")))
+        Files.write(file, atom("ftyp", AudioTagBuilders.ascii("M4A ")) + atom("moov", atom("ilst", tag)))
+        val previous = Json.decodeFromString<LocalTrack>("""{"id":"old","path":""}""")
+            .copy(path = file.toString(), fileSize = Files.size(file), modifiedAtMs = Files.getLastModifiedTime(file).toMillis())
+        val result = scanner(root).scan(listOf(folder), listOf(previous))
+        assertEquals(1, result.updated)
+        assertEquals(sourceId, result.tracks.single().sourceVideoId)
+
+        val backup = ByteArrayOutputStream()
+        ZipOutputStream(backup).use { zip ->
+            zip.putNextEntry(ZipEntry("data/playlists.json"))
+            zip.write("""[{"name":"Road","tracks":[{"id":"original","title":"Track","artist":"Artist","videoUrl":"https://music.youtube.com/watch?v=$sourceId"}]}]""".toByteArray())
+            zip.closeEntry()
+        }
+        val track = PhoneLibraryImport.read(backup.toByteArray().inputStream()).playlists.single().tracks.single()
+        assertEquals("original", track.id)
+        assertEquals(file.toUri().toASCIIString(), LocalLibraryData(tracks = result.tracks).index.playableMatch(track)?.url)
+        assertEquals(1, scanner(root).scan(listOf(folder), result.tracks).reused)
+    }
+
+    @Test
+    fun matchesUntaggedAndroidFilenameAndSkipsConflictsAndMissingFiles() = runTest {
+        val root = Files.createTempDirectory("levyra-untagged-audio")
+        val folder = LocalFolder(id = "f1", path = root.toString())
+        val file = Files.write(root.resolve("Beyoncé - Song Live.webm"), ByteArray(16))
+        val result = scanner(root).scan(listOf(folder), emptyList())
+        val local = result.tracks.single().copy(durationMs = 121_000L)
+        val track = Track("id", "Song: Live", "Beyonce\u0301", "Album", Track.watchUrlOf("AaBbCcDdE01"), durationMs = 120_000L)
+        val index = LocalLibraryIndex.of(listOf(local))
+        assertEquals(file.toUri().toASCIIString(), index.playableMatch(track)?.url)
+        assertNull(index.playableMatch(track.copy(title = "Song")))
+        assertNull(index.playableMatch(track.copy(live = true)))
+        assertNull(index.playableMatch(track.copy(videoUrl = "https://example.com/song")))
+        assertNull(LocalLibraryIndex.of(listOf(local.copy(durationMs = 90_000L))).playableMatch(track))
+        assertNull(LocalLibraryIndex.of(listOf(local.copy(album = "Another album"))).playableMatch(track))
+        assertNull(LocalLibraryIndex.of(listOf(local.copy(sourceVideoId = "AaBbCcDdE02"))).playableMatch(track))
+
+        val other = Files.write(root.resolve("copy.webm"), ByteArray(16))
+        val duplicate = local.copy(id = "other", path = other.toString(), modifiedAtMs = Files.getLastModifiedTime(other).toMillis())
+        val ambiguous = LocalLibraryIndex.of(listOf(local, duplicate))
+        assertNull(ambiguous.playableMatch(track))
+        Files.write(file, ByteArray(32))
+        assertNull(index.playableMatch(track))
+        Files.delete(file)
+        assertNull(index.playableMatch(track))
+        assertEquals(other.toUri().toASCIIString(), ambiguous.playableMatch(track)?.url)
+    }
+
+    @Test
+    fun untaggedFileWithoutDurationNeverMatchesByTitleAndArtist() = runTest {
+        val root = Files.createTempDirectory("levyra-untagged-no-duration")
+        val file = Files.write(root.resolve("song.m4a"), ByteArray(16))
+        val untagged = LocalTrack(
+            id = "untagged",
+            path = file.toString(),
+            title = "Song",
+            artist = "Artist",
+            fileSize = Files.size(file),
+            modifiedAtMs = Files.getLastModifiedTime(file).toMillis()
+        )
+        val track = Track("id", "Song", "Artist", videoUrl = Track.watchUrlOf("AaBbCcDdE01"), durationMs = 200_000L)
+
+        assertEquals(0L, untagged.durationMs)
+        assertNull(LocalLibraryIndex.of(listOf(untagged)).playableMatch(track))
+        assertNull(LocalLibraryIndex.of(listOf(untagged)).playableMatch(track.copy(durationMs = 0L)))
+        assertEquals(
+            file.toUri().toASCIIString(),
+            LocalLibraryIndex.of(listOf(untagged.copy(sourceVideoId = "AaBbCcDdE01"))).playableMatch(track)?.url
+        )
+    }
+
+    @Test
+    fun matchesTheFullAndroidFilenameWhenMetadataIsInferredFromAnAmbiguousDelimiter() = runTest {
+        val root = Files.createTempDirectory("levyra-export-filename")
+        val folder = LocalFolder(id = "f1", path = root.toString())
+        val track = Track("id", "Track ".repeat(22) + "finale", "Artist - Duo", videoUrl = Track.watchUrlOf("AaBbCcDdE01"))
+        val stem = "${track.artist} - ${track.title.take(120).trimEnd()}"
+        val file = Files.write(root.resolve("$stem.m4a"), ByteArray(16))
+        val result = scanner(root).scan(listOf(folder), emptyList())
+        val local = result.tracks.single().copy(durationMs = 180_000L)
+
+        assertEquals(file.toUri().toASCIIString(), LocalLibraryIndex.of(listOf(local)).playableMatch(track)?.url)
+        assertNull(LocalLibraryIndex.of(listOf(local.copy(title = "Conflicting embedded title"))).playableMatch(track))
+    }
 
     @Test
     fun scanReadsTagsAndKeepsAlbumOrdering() = runTest {
@@ -148,6 +248,9 @@ class LocalLibraryScannerTest {
 
     private fun scanner(root: Path) =
         LocalLibraryScanner(LocalArtworkCache(root.resolve("art")).prepare())
+
+    private fun atom(type: String, payload: ByteArray): ByteArray =
+        AudioTagBuilders.beInt(payload.size + 8) + AudioTagBuilders.ascii(type) + payload
 
     private fun writeFlac(path: Path, title: String, track: Int, picture: Boolean = true) {
         Files.write(

@@ -1,6 +1,13 @@
 package com.luc4n3x.levyra.desktop.core.localmusic
 
+import com.luc4n3x.levyra.desktop.core.model.Track
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.attribute.BasicFileAttributes
+import java.text.Normalizer
 import java.util.Locale
+import kotlin.math.abs
 
 class LocalLibraryIndex private constructor(
     val tracks: List<LocalTrack>,
@@ -16,6 +23,65 @@ class LocalLibraryIndex private constructor(
 
     val albums: List<LocalAlbum> = buildAlbums()
     val artists: List<LocalArtist> = buildArtists()
+    private val bySourceVideoId = tracks.filter { !it.sourceVideoId.isNullOrBlank() }
+        .groupBy { it.sourceVideoId }
+    private val byTitleAndArtist = tracks.groupBy { playbackKey(it.title) to playbackKey(it.artist) }
+    private val byExportFileName by lazy {
+        tracks.filter { it.sourceVideoId.isNullOrBlank() }
+            .groupBy { playbackKey(it.fileName().substringBeforeLast('.', "")) }
+    }
+
+    fun playableMatch(track: Track): LocalMediaSource? {
+        if (track.isOffline || track.live || tracks.isEmpty()) return null
+        val sourceVideoId = youtubeVideoIdFromUrl(track.videoUrl)
+        if (sourceVideoId.isEmpty() && track.videoUrl.isNotBlank()) return null
+        if (sourceVideoId.isNotEmpty()) {
+            bySourceVideoId[sourceVideoId]?.firstNotNullOfOrNull { it.playableSource() }?.let { return it }
+        }
+        return matchByMetadata(track)
+    }
+
+    private fun matchByMetadata(track: Track): LocalMediaSource? {
+        val title = playbackKey(track.title)
+        val artist = playbackKey(track.artist)
+        if (title.isEmpty() || artist.isEmpty()) return null
+        val album = playbackKey(track.album)
+        val filenameKey = playbackKey("${androidExportPart(track.artist)} - ${androidExportPart(track.title)}")
+        val byFileName = byExportFileName[filenameKey].orEmpty().asSequence().filter { local ->
+            val inferred = AudioTagReader.fromFileName(local.fileName())
+            (local.title == inferred.title || playbackKey(local.title) == title) &&
+                (local.artist == inferred.artist || playbackKey(local.artist) == artist)
+        }
+        return (byTitleAndArtist[title to artist].orEmpty().asSequence() + byFileName)
+            .distinctBy { it.path }
+            .filter { local ->
+                local.sourceVideoId.isNullOrBlank() &&
+                    (album.isEmpty() || local.album.isBlank() || playbackKey(local.album) == album) &&
+                    local.durationMs > 0L &&
+                    (track.durationMs <= 0L || abs(track.durationMs - local.durationMs) <= MATCH_DURATION_TOLERANCE_MS)
+            }
+            .mapNotNull { it.playableSource() }
+            .take(2)
+            .toList()
+            .singleOrNull()
+    }
+
+    private fun LocalTrack.fileName(): String = runCatching { Path.of(path).fileName?.toString().orEmpty() }
+        .getOrDefault("")
+
+    private fun LocalTrack.playableSource(): LocalMediaSource? {
+        val file = runCatching { Path.of(path) }.getOrNull() ?: return null
+        if (!file.isAbsolute) return null
+        val attributes = try {
+            Files.readAttributes(file, BasicFileAttributes::class.java)
+        } catch (_: IOException) {
+            return null
+        }
+        if (!attributes.isRegularFile || !Files.isReadable(file)) return null
+        if (fileSize > 0L && attributes.size() != fileSize) return null
+        if (modifiedAtMs > 0L && attributes.lastModifiedTime().toMillis() != modifiedAtMs) return null
+        return LocalMediaSource(file.toUri().toASCIIString(), qualityLabel.ifBlank { "Local" })
+    }
 
     fun search(query: String, limit: Int = DEFAULT_SEARCH_LIMIT): List<LocalTrack> {
         val terms = query.lowercase(Locale.ROOT).split(' ').filter { it.isNotBlank() }
@@ -104,6 +170,23 @@ class LocalLibraryIndex private constructor(
 
     companion object {
         const val DEFAULT_SEARCH_LIMIT = 120
+        private const val MATCH_DURATION_TOLERANCE_MS = 3_000L
+        private const val ANDROID_FILE_NAME_PART_LIMIT = 120
+        private val FILE_NAME_RESERVED_CHARACTERS = Regex("""[\\/:*?"<>|\p{Cntrl}]+""")
+        private val WHITESPACE = Regex("\\s+")
+
+        private fun androidExportPart(value: String): String = value.trim()
+            .replace(FILE_NAME_RESERVED_CHARACTERS, " ")
+            .replace(WHITESPACE, " ")
+            .take(ANDROID_FILE_NAME_PART_LIMIT)
+            .trim('.', ' ')
+
+        private fun playbackKey(value: String): String = Normalizer.normalize(value, Normalizer.Form.NFC)
+            .replace(FILE_NAME_RESERVED_CHARACTERS, " ")
+            .replace('_', ' ')
+            .replace(WHITESPACE, " ")
+            .trim('.', ' ')
+            .lowercase(Locale.ROOT)
 
         val EMPTY = LocalLibraryIndex(emptyList(), emptyList())
 

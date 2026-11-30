@@ -35,7 +35,8 @@ data class LocalTrack(
     val codec: String = "",
     val artworkPath: String = "",
     val available: Boolean = true,
-    val addedAtMs: Long = 0L
+    val addedAtMs: Long = 0L,
+    val sourceVideoId: String? = null
 ) {
     val effectiveAlbumArtist: String
         get() = albumArtist.ifBlank { artist }
@@ -76,7 +77,9 @@ data class LocalLibraryData(
     val folders: List<LocalFolder> = emptyList(),
     val tracks: List<LocalTrack> = emptyList(),
     val lastScanAtMs: Long = 0L
-)
+) {
+    val index: LocalLibraryIndex by lazy { LocalLibraryIndex.of(tracks) }
+}
 
 data class LocalAlbum(
     val key: String,
