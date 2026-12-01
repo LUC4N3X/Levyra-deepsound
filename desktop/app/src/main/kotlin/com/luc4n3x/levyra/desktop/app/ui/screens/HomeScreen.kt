@@ -8,7 +8,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -64,6 +63,7 @@ import com.luc4n3x.levyra.desktop.app.state.DiscoverUiState
 import com.luc4n3x.levyra.desktop.app.state.SoundtrackUiState
 import com.luc4n3x.levyra.desktop.app.state.soundtrackPrimaryArtist
 import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
+import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
 import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
@@ -1026,7 +1026,7 @@ private fun TrackColumns(tracks: List<Track>, actions: TrackActions, ranked: Boo
 }
 
 private fun Modifier.hoverMarquee(active: Boolean): Modifier =
-    if (active) this.then(Modifier.basicMarquee(iterations = Int.MAX_VALUE)) else this
+    if (active) this.then(Modifier.levyraMarquee(iterations = Int.MAX_VALUE)) else this
 
 internal fun formatViewCount(views: Long, languageCode: String): String {
     if (views <= 0L) return ""

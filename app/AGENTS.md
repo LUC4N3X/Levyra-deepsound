@@ -83,7 +83,7 @@ A fresh install on a 4 GB device peaks at about 0.7-0.8 GB through setup and the
 - Never create `Regex`/`Pattern`/ICU matchers per call in normalization, matching, parsing, or per-track/per-item paths. Reuse the shared per-thread matchers (`ReusableRegex` in LevyraNexus) or precompiled immutable instances.
 - Do not run regex over whole network pages or large payloads; locate with `indexOf` and apply a short regex window, as `AppleArtistArtworkRepository` does.
 - Compute per-track derived values (fingerprints, keys, normalized titles) once per build and reuse them; do not recompute them inside nested loops or sort comparators.
-- Entrance and marquee motion must stay bounded: Home section entrance plays only for sections appearing while the list is at rest; marquees do not loop indefinitely by default.
+- Entrance and marquee motion must stay bounded: Home section entrance plays a staggered entrance for sections appearing while the list is at rest and, by owner decision (December 2026), a single short layer-only reveal for sections entering while scrolling; a section that already appeared never replays; marquees do not loop indefinitely by default.
 - New bitmap, image-analysis, capture, or blur work runs off the main thread at small fixed analysis sizes, reuses buffers, is cached by key, and is skipped entirely when its feature is off. It must not start during onboarding or first Home load unless the user enabled it.
 - Changes in these areas need a before/after fresh-install memory check on a 4 GB emulator or device (`dumpsys meminfo` PSS/RSS through onboarding and first Home). If it cannot be run, report it as `BLOCKED`, never as passing.
 

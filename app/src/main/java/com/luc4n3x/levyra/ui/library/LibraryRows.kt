@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.ui.library
 
+import com.luc4n3x.levyra.ui.rememberCardTransformSource
+import com.luc4n3x.levyra.ui.cardTransformTrigger
+import com.luc4n3x.levyra.ui.cardTransformArtwork
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -549,8 +552,9 @@ private fun LibraryPlaylistGridCard(
     modifier: Modifier
 ) {
     val strings = LocalLevyraStrings.current
-    Column(modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
-        Box {
+    val transformSource = rememberCardTransformSource(playlist.coverUrl, LevyraCardDesign.SurfaceCorner)
+    Column(modifier = modifier.cardTransformTrigger(transformSource).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
+        Box(Modifier.cardTransformArtwork(transformSource)) {
             LibraryArtwork(
                 playlist.coverUrl,
                 playlist.name,
@@ -633,8 +637,9 @@ private fun LibraryAlbumGridCard(
     onLongClick: () -> Unit,
     modifier: Modifier
 ) {
-    Column(modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
-        Box {
+    val transformSource = rememberCardTransformSource(album.artworkUrl, LevyraCardDesign.SurfaceCorner)
+    Column(modifier = modifier.cardTransformTrigger(transformSource).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
+        Box(Modifier.cardTransformArtwork(transformSource)) {
             LibraryArtwork(
                 album.artworkUrl,
                 album.title,

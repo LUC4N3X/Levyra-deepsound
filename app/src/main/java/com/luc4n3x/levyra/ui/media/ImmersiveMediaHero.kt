@@ -52,11 +52,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -228,10 +227,13 @@ internal fun ImmersiveMediaHero(
     modifier: Modifier = Modifier,
     overline: String = "",
     centered: Boolean = false,
-    artworkAspect: Float? = null
+    artworkAspect: Float? = null,
+    scroll: ImmersiveHeroScroll? = null
 ) {
     if (!wide && SkinMediaHero(title, overline, subtitle, metadata, colors, viewportWidth, topBarHeight, onSubtitleClick, actions, artwork, modifier)) return
-    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, artwork, modifier)
+    if (wide) scroll?.heroHeightPx = 0f
+    val motion = scroll.takeIf { !wide }.activeMotion()
+    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, artwork, modifier, motion)
     val heroHeight = immersiveHeroHeight(wide, viewportWidth, viewportHeight, topBarHeight)
     val gutter = immersiveMediaGutter(viewportWidth)
     if (wide) {
@@ -279,10 +281,11 @@ internal fun ImmersiveMediaHero(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(heroHeight)
+                    .immersiveHeroFrame(motion)
             ) {
-                artwork()
+                Box(modifier = Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) { artwork() }
                 val scrim = remember(colors.base) { immersiveHeroScrim(colors.base) }
-                Box(modifier = Modifier.fillMaxSize().background(scrim))
+                Box(modifier = Modifier.fillMaxSize().background(scrim).immersiveHeroDim(motion, colors.base))
                 ImmersiveMediaMetadata(
                     title = title,
                     overline = overline,
@@ -295,6 +298,7 @@ internal fun ImmersiveMediaHero(
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
                         .padding(start = gutter, end = gutter, bottom = 2.dp)
+                        .immersiveHeroTitleMotion(motion)
                 )
             }
             val tail = remember(colors.base) {
@@ -647,29 +651,23 @@ internal fun ImmersiveMediaTopBar(
     backLabel: String,
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    heroScroll: ImmersiveHeroScroll? = null
 ) {
     val collapsed by collapsedState
-    val collapse by animateFloatAsState(
+    val collapseAnimation = animateFloatAsState(
         targetValue = if (collapsed) 1f else 0f,
         animationSpec = if (animated) tween(220) else snap(),
         label = "immersive-media-topbar"
     )
+    val motion = heroScroll.activeMotion()
+    val continuous: () -> Boolean = { motion.measured() != null }
+    val collapse: Density.() -> Float = { motion.measured()?.topBarProgress(height.toPx()) ?: collapseAnimation.value }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .drawBehind {
-                if (collapse < 1f) {
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.42f * (1f - collapse)),
-                            1f to Color.Transparent
-                        )
-                    )
-                }
-                if (collapse > 0f) drawRect(colors.fieldTop.copy(alpha = collapse * 0.96f))
-            }
+            .immersiveTopBarBackground(colors.fieldTop, continuous, collapse)
     ) {
         Row(
             modifier = Modifier
@@ -690,8 +688,8 @@ internal fun ImmersiveMediaTopBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .graphicsLayer { alpha = collapse }
-                    .then(if (collapse <= 0.05f) Modifier.clearAndSetSemantics {} else Modifier)
+                    .immersiveTopBarTitle(continuous, collapse)
+                    .then(if (immersiveTopBarTitleHidden(continuous(), collapsed, collapseAnimation.value)) Modifier.clearAndSetSemantics {} else Modifier)
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

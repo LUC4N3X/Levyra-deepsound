@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.components
 
-import androidx.compose.foundation.MarqueeDefaults
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
@@ -19,10 +18,11 @@ private val MarqueeEdgeFade = 12.dp
 
 internal object LevyraMarqueeSpec {
     const val ListIterations = 3
-    const val ListDelayMillis = 1_200
-    const val PlayerIterations = 1
-    const val PlayerInitialDelayMillis = 3_000
-    val PlayerVelocity: Dp = 30.dp
+    const val ListDelayMillis = 2_000
+    const val PlayerIterations = 3
+    const val PlayerInitialDelayMillis = 2_000
+    val Velocity: Dp = 25.dp
+    val PlayerVelocity: Dp = Velocity
 }
 
 fun Modifier.levyraMarquee(
@@ -31,7 +31,7 @@ fun Modifier.levyraMarquee(
     edgeFade: Dp = MarqueeEdgeFade,
     initialDelayMillis: Int = repeatDelayMillis,
     iterations: Int = LevyraMarqueeSpec.ListIterations,
-    velocity: Dp = MarqueeDefaults.Velocity
+    velocity: Dp = LevyraMarqueeSpec.Velocity
 ): Modifier {
     if (!enabled) return this
     return this

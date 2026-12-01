@@ -45,7 +45,8 @@ private val GenreCoverShade = Brush.verticalGradient(
 private val GenreCoverPhotoGrade = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.94f) })
 private val GenreCoverTextShadow = Shadow(color = Color.Black.copy(alpha = 0.5f), offset = Offset(0f, 2f), blurRadius = 12f)
 
-internal val GenreChartCoverShape = RoundedCornerShape(16.dp)
+internal val GenreChartCoverCorner = 16.dp
+internal val GenreChartCoverShape = RoundedCornerShape(GenreChartCoverCorner)
 
 internal fun genreChartTitleScale(title: String): Float {
     val longestWord = title.split(' ', '-', '&').maxOfOrNull { it.length } ?: 0

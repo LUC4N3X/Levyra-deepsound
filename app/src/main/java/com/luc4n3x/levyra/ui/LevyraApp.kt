@@ -142,6 +142,7 @@ import com.luc4n3x.levyra.ui.media.ImmersiveBackButton
 import com.luc4n3x.levyra.ui.media.ImmersiveTopBarButtonFill
 import com.luc4n3x.levyra.ui.media.ImmersiveTopBarButtonSize
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaTopBar
+import com.luc4n3x.levyra.ui.media.rememberImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.media.animatedImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.immersiveHeroHeight
 import com.luc4n3x.levyra.ui.theme.LevyraOnAccent
@@ -2627,7 +2628,11 @@ fun LevyraApp(
                 transitionSpec = {
                     val forward = targetState.ordinal >= initialState.ordinal
                     val rtl = layoutDirection == LayoutDirection.Rtl
-                    LevyraMotion.tabSwap(state.animationsEnabled, if (forward != rtl) 1 else -1)
+                    if (state.animationsEnabled && CardTransformOrigins.prefersQuietTabSwap()) {
+                        fadeIn(tween(180)) togetherWith fadeOut(tween(140))
+                    } else {
+                        LevyraMotion.tabSwap(state.animationsEnabled, if (forward != rtl) 1 else -1)
+                    }
                 },
                 label = "levyra-page-transition"
             ) { tab ->
@@ -3640,7 +3645,7 @@ fun LevyraApp(
                 if (playlistPreviewOpen) openAlbumIdentity.takeIf { state.showAlbum }.also { lastAlbumUnderPlaylist[0] = it } else lastAlbumUnderPlaylist[0]
             }
             val playlistAboveAlbum = state.showAlbum && albumUnderPlaylist == openAlbumIdentity
-            AnimatedVisibility(visible = state.showAlbum, modifier = Modifier.zIndex(40f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.showAlbum, identity = state.albumDetail?.album?.let { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }, modifier = Modifier.zIndex(40f), enter = detailEnter, exit = pageExit) {
                 AlbumOverlay(
                     state = state,
                     onPlayAll = viewModel::playCurrentAlbum,
@@ -3678,7 +3683,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showArtist, enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.showArtist, identity = state.artistListStateKey.ifBlank { state.artistRequestName }, enter = detailEnter, exit = pageExit) {
                 val appleStorefront = remember(state.selectedChartId) { ChartsCatalog.region(state.selectedChartId).country }
                 val artistBatch = artistDownloadBatch(state.downloadBatches, state.artistProfile)
                 val artistCatalogActions = remember(viewModel, artistBatch, state.downloadedTrackIds) {
@@ -3723,12 +3728,12 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = state.openPlaylist != null, enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.openPlaylist != null, identity = state.openPlaylist?.id, enter = detailEnter, exit = pageExit) {
                 LevyraPlaylistDetailScreen(viewModel = viewModel, state = state, onOpenYoutubeMusic = { showYoutubeMusic = true })
             }
 
             val lastPlaylistHitPreview = rememberLastNonNull(state.playlistHitPreview)
-            AnimatedVisibility(visible = state.playlistHitPreview != null, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.playlistHitPreview != null, identity = state.playlistHitPreview?.hit?.let { it.playlistId.ifBlank { it.browseId } }, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = detailEnter, exit = pageExit) {
                 lastPlaylistHitPreview?.let { preview ->
                     PlaylistHitOverlay(
                         preview = preview,
@@ -3830,6 +3835,8 @@ fun LevyraApp(
             ) {
                 LevyraAmbientOverlay(state = state, viewModel = viewModel)
             }
+
+            CardTransformReturnLayer(Modifier.zIndex(60f))
 
             AnimatedVisibility(visible = showDownloadsFolder, enter = overlayEnter, exit = overlayExit) {
                 DownloadsFolderOverlay(state = state, viewModel = viewModel, onClose = { showDownloadsFolder = false })
@@ -4808,6 +4815,7 @@ private fun AlbumOverlay(
     val listState = rememberSaveable(album?.browseId, album?.title, saver = LazyListState.Saver) {
         LazyListState()
     }
+    val trackReveal = rememberLazyRevealMemory(listState)
     var addTarget by remember { mutableStateOf<Track?>(null) }
     var batchAddTargets by remember { mutableStateOf<List<Track>>(emptyList()) }
     val selection = rememberTrackSelectionState()
@@ -4919,40 +4927,42 @@ private fun AlbumOverlay(
                 contentType = { _, _ -> "album-track" }
             ) { index, track ->
                 val selectionKey = trackSelectionKey(track)
-                AlbumTrackRow(
-                    index = index,
-                    count = tracks.size,
-                    track = track,
-                    albumArtist = album?.artist.orEmpty(),
-                    stage = listStage,
-                    presentation = AlbumTrackRowPresentation(
-                        isCurrent = uiTrackMatches(state.currentTrack, track),
-                        isPlaying = state.isPlaying,
-                        isFavorite = track.id in state.favoriteIds,
-                        isDownloading = track.id in state.downloadingTrackIds,
-                        isDownloaded = track.id in state.downloadedTrackIds,
-                        downloadProgress = state.downloadProgressByTrackId[track.id],
-                        selected = selection.isSelected(selectionKey),
-                        selectionActive = selection.isActive
-                    ),
-                    actions = AlbumTrackRowActions(
-                        onLongClick = { selection.start(selectionKey) },
-                        onPlay = {
-                            if (selection.isActive) {
-                                selection.toggle(selectionKey)
-                            } else if (uiTrackMatches(state.currentTrack, track)) {
-                                onOpenPlayer()
-                            } else {
-                                onPlay(track)
-                            }
-                        },
-                        onFavorite = { onFavorite(track) },
-                        onDownload = { onDownload(track) },
-                        onAddToPlaylist = { addTarget = track },
-                        onArtist = { onOpenTrackArtist(track) }
-                    ),
-                    modifier = Modifier.padding(horizontal = gutter)
-                )
+                LazyRevealItem(listState, entrance = false, revealed = trackReveal, revealKey = "album-track-$index-${track.id}") {
+                    AlbumTrackRow(
+                        index = index,
+                        count = tracks.size,
+                        track = track,
+                        albumArtist = album?.artist.orEmpty(),
+                        stage = listStage,
+                        presentation = AlbumTrackRowPresentation(
+                            isCurrent = uiTrackMatches(state.currentTrack, track),
+                            isPlaying = state.isPlaying,
+                            isFavorite = track.id in state.favoriteIds,
+                            isDownloading = track.id in state.downloadingTrackIds,
+                            isDownloaded = track.id in state.downloadedTrackIds,
+                            downloadProgress = state.downloadProgressByTrackId[track.id],
+                            selected = selection.isSelected(selectionKey),
+                            selectionActive = selection.isActive
+                        ),
+                        actions = AlbumTrackRowActions(
+                            onLongClick = { selection.start(selectionKey) },
+                            onPlay = {
+                                if (selection.isActive) {
+                                    selection.toggle(selectionKey)
+                                } else if (uiTrackMatches(state.currentTrack, track)) {
+                                    onOpenPlayer()
+                                } else {
+                                    onPlay(track)
+                                }
+                            },
+                            onFavorite = { onFavorite(track) },
+                            onDownload = { onDownload(track) },
+                            onAddToPlaylist = { addTarget = track },
+                            onArtist = { onOpenTrackArtist(track) }
+                        ),
+                        modifier = Modifier.padding(horizontal = gutter)
+                    )
+                }
             }
             album != null && !state.albumLoading -> item(key = "album-no-tracks") {
                 Box(modifier = Modifier.padding(horizontal = gutter, vertical = 8.dp)) {
@@ -4988,6 +4998,7 @@ private fun AlbumOverlay(
                 listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > threshold
             }
         }
+        val heroScroll = rememberImmersiveHeroScroll(listState)
 
         when {
             album == null -> {
@@ -5036,6 +5047,7 @@ private fun AlbumOverlay(
                             onSubtitleClick = onOpenAlbumArtist.takeIf { album.artist.isNotBlank() },
                             centered = centeredHero,
                             artworkAspect = canvasAspect,
+                            scroll = heroScroll,
                             actions = {
                                 ImmersiveMediaActionRow(
                                     centered = centeredHero,
@@ -5149,6 +5161,7 @@ private fun AlbumOverlay(
             animated = state.animationsEnabled,
             backLabel = strings.back,
             onBack = onClose,
+            heroScroll = heroScroll,
             actions = {
                 CenteredAlbumDownloadAction(hasAlbum = album != null, centered = centeredHero, label = strings.download, enabled = tracks.isNotEmpty(), onDownload = onDownloadAlbum)
                 if (album != null) {
@@ -5380,7 +5393,8 @@ private fun AlbumArtworkLayer(
         SeamlessArtworkImage(
             url = cover,
             contentDescription = title,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            placeholderUrl = LocalCardTransformImage.current
         ) {
             Box(
                 modifier = Modifier
@@ -12657,14 +12671,16 @@ private fun ArtistHitShelfItem(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val avatarShape = rememberLevyraAvatarPressShape(pressed = pressed, animated = LocalAnimationsEnabled.current)
+    val transformSource = rememberCardTransformSource(artist.thumbnailUrl, HOME_ARTIST_ARTWORK_SIZE / 2)
     Column(
         modifier = Modifier
             .width(HOME_ARTIST_CARD_WIDTH)
+            .cardTransformTrigger(transformSource)
             .pressable(onClick = onClick, interactionSource = interaction),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(9.dp)
     ) {
-        Box(Modifier.size(HOME_ARTIST_ARTWORK_SIZE).clip(avatarShape)) {
+        Box(Modifier.size(HOME_ARTIST_ARTWORK_SIZE).cardTransformArtwork(transformSource).clip(avatarShape)) {
             StableRemoteArtwork(
                 url = artist.thumbnailUrl,
                 contentDescription = artist.name,
@@ -22469,8 +22485,10 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                     animationSpec = tween(durationMillis = 150, easing = FastOutSlowInEasing),
                     label = "homeAlbumScale"
                 )
+                val transformSource = rememberCardTransformSource(album.thumbnailUrl, LevyraHomeDesign.ArtworkCorner)
                 Column(
                     modifier = Modifier
+                        .cardTransformTrigger(transformSource)
                         .defaultRailItemMotion(railMotion, albumRowState, motionKey)
                         .graphicsLayer {
                             scaleX = scale
@@ -22489,6 +22507,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(1f)
+                            .cardTransformArtwork(transformSource)
                             .clip(artworkShape)
                             .background(Brush.linearGradient(listOf(LevyraPanel, LevyraInk)))
                     ) {

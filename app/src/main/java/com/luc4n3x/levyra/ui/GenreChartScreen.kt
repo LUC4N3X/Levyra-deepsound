@@ -61,7 +61,9 @@ import com.luc4n3x.levyra.ui.media.ImmersiveMediaActionRow
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaHero
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaPrimaryAction
+import com.luc4n3x.levyra.ui.media.ImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaTopBar
+import com.luc4n3x.levyra.ui.media.rememberImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.media.animatedImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.immersiveHeroHeight
 import com.luc4n3x.levyra.ui.media.immersiveMediaColors
@@ -169,6 +171,7 @@ internal fun GenreChartDestinationScreen(
                 listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > collapseThreshold
             }
         }
+        val heroScroll = rememberImmersiveHeroScroll(listState)
         val gutter = immersiveMediaGutter(maxWidth)
         val viewportWidth = maxWidth
         val viewportHeight = maxHeight
@@ -189,7 +192,7 @@ internal fun GenreChartDestinationScreen(
                     accent = accent,
                     artworkUrl = artworkUrl,
                     colors = colors,
-                    layout = GenreChartHeroLayout(wide, viewportWidth, viewportHeight, topBarHeight),
+                    layout = GenreChartHeroLayout(wide, viewportWidth, viewportHeight, topBarHeight, heroScroll),
                     strings = strings,
                     chart = chart,
                     actions = actions,
@@ -207,14 +210,15 @@ internal fun GenreChartDestinationScreen(
             animated = animated,
             backLabel = strings.back,
             onBack = onBack,
-            actions = {}
+            actions = {},
+            heroScroll = heroScroll
         )
     }
 }
 
 private data class GenreChartHeroModel(val title: String, val overline: String, val byline: String, val metadata: String)
 
-private data class GenreChartHeroLayout(val wide: Boolean, val width: Dp, val height: Dp, val topBarHeight: Dp)
+private data class GenreChartHeroLayout(val wide: Boolean, val width: Dp, val height: Dp, val topBarHeight: Dp, val scroll: ImmersiveHeroScroll)
 
 @Composable
 private fun GenreChartHero(
@@ -238,6 +242,7 @@ private fun GenreChartHero(
         viewportWidth = layout.width,
         viewportHeight = layout.height,
         topBarHeight = layout.topBarHeight,
+        scroll = layout.scroll,
         onSubtitleClick = null,
         actions = {
             ImmersiveMediaActionRow(
