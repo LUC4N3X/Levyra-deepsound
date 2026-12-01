@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,10 @@ private const val HomeEntranceDamping = 0.8f
 private const val HomeEntranceStiffness = 520f
 private val HomeEntranceRise = 48.dp
 private const val HomeEntranceScale = 0.94f
+private const val HomeScrollRevealDamping = 1f
+private const val HomeScrollRevealStiffness = 600f
+private val HomeScrollRevealRise = 24.dp
+private const val HomeScrollRevealScale = 0.97f
 
 private object HomeEntranceSequence {
     private var lastStartNanos = 0L
@@ -49,7 +54,7 @@ private class HomeEntranceLazyListScope(
 ) : LazyListScope by delegate {
     override fun item(key: Any?, contentType: Any?, content: @Composable LazyItemScope.() -> Unit) {
         val state = listState
-        delegate.item(key, contentType) { HomeItemEntrance(Modifier.animateItem(fadeInSpec = null), state) { content() } }
+        delegate.item(key, contentType) { LazyRevealItem(state, Modifier.animateItem(fadeInSpec = null)) { content() } }
     }
 
     override fun items(
@@ -59,29 +64,66 @@ private class HomeEntranceLazyListScope(
         itemContent: @Composable LazyItemScope.(index: Int) -> Unit
     ) {
         val state = listState
-        delegate.items(count, key, contentType) { index -> HomeItemEntrance(Modifier.animateItem(fadeInSpec = null), state) { itemContent(index) } }
+        delegate.items(count, key, contentType) { index -> LazyRevealItem(state, Modifier.animateItem(fadeInSpec = null)) { itemContent(index) } }
+    }
+}
+
+@Stable
+internal class LazyRevealMemory {
+    private val keys = HashSet<Any>()
+
+    fun seen(key: Any): Boolean = key in keys
+
+    fun markSeen(key: Any) {
+        keys += key
     }
 }
 
 @Composable
-private fun HomeItemEntrance(itemMotion: Modifier, listState: LazyListState, content: @Composable () -> Unit) {
-    if (!LocalAnimationsEnabled.current) {
+internal fun rememberLazyRevealMemory(vararg inputs: Any?): LazyRevealMemory = remember(*inputs) { LazyRevealMemory() }
+
+@Composable
+internal fun LazyRevealItem(
+    listState: LazyListState,
+    itemMotion: Modifier = Modifier,
+    entrance: Boolean = true,
+    revealed: LazyRevealMemory? = null,
+    revealKey: Any? = null,
+    content: @Composable () -> Unit
+) {
+    if (!LocalAnimationsEnabled.current || !LevyraIsDefaultSkin) {
         content()
         return
     }
-    var played by rememberSaveable { mutableStateOf(Snapshot.withoutReadObservation { listState.isScrollInProgress }) }
+    val revealedByScroll = remember { Snapshot.withoutReadObservation { listState.isScrollInProgress } }
+    val memoryKey = revealKey?.takeIf { revealed != null }
+    var played by if (memoryKey != null) {
+        remember { mutableStateOf(!revealedByScroll || revealed?.seen(memoryKey) == true) }
+    } else {
+        rememberSaveable { mutableStateOf(!entrance && !revealedByScroll) }
+    }
     val progress = remember { Animatable(if (played) 1f else 0f) }
     LaunchedEffect(Unit) {
-        if (played) return@LaunchedEffect
-        delay(HomeEntranceSequence.nextDelayMillis(System.nanoTime()))
-        progress.animateTo(1f, spring(HomeEntranceDamping, HomeEntranceStiffness))
+        if (played) {
+            if (memoryKey != null) revealed?.markSeen(memoryKey)
+            return@LaunchedEffect
+        }
+        if (revealedByScroll) {
+            progress.animateTo(1f, spring(HomeScrollRevealDamping, HomeScrollRevealStiffness))
+        } else {
+            delay(HomeEntranceSequence.nextDelayMillis(System.nanoTime()))
+            progress.animateTo(1f, spring(HomeEntranceDamping, HomeEntranceStiffness))
+        }
         played = true
+        if (memoryKey != null) revealed?.markSeen(memoryKey)
     }
+    val rise = if (revealedByScroll) HomeScrollRevealRise else HomeEntranceRise
+    val restScale = if (revealedByScroll) HomeScrollRevealScale else HomeEntranceScale
     Box(
         itemMotion.graphicsLayer {
             val value = progress.value
-            translationY = (1f - value) * HomeEntranceRise.toPx()
-            val scale = HomeEntranceScale + (1f - HomeEntranceScale) * value
+            translationY = (1f - value) * rise.toPx()
+            val scale = restScale + (1f - restScale) * value
             scaleX = scale
             scaleY = scale
             alpha = value.coerceIn(0f, 1f)

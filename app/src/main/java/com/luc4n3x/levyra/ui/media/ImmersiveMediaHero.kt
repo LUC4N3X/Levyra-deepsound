@@ -57,6 +57,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -228,10 +231,13 @@ internal fun ImmersiveMediaHero(
     modifier: Modifier = Modifier,
     overline: String = "",
     centered: Boolean = false,
-    artworkAspect: Float? = null
+    artworkAspect: Float? = null,
+    scroll: ImmersiveHeroScroll? = null
 ) {
     if (!wide && SkinMediaHero(title, overline, subtitle, metadata, colors, viewportWidth, topBarHeight, onSubtitleClick, actions, artwork, modifier)) return
-    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, artwork, modifier)
+    if (wide) scroll?.heroHeightPx = 0f
+    val motion = scroll.takeIf { !wide }.activeMotion()
+    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, artwork, modifier, motion)
     val heroHeight = immersiveHeroHeight(wide, viewportWidth, viewportHeight, topBarHeight)
     val gutter = immersiveMediaGutter(viewportWidth)
     if (wide) {
@@ -279,10 +285,11 @@ internal fun ImmersiveMediaHero(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(heroHeight)
+                    .immersiveHeroFrame(motion)
             ) {
-                artwork()
+                Box(modifier = Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) { artwork() }
                 val scrim = remember(colors.base) { immersiveHeroScrim(colors.base) }
-                Box(modifier = Modifier.fillMaxSize().background(scrim))
+                Box(modifier = Modifier.fillMaxSize().background(scrim).immersiveHeroDim(motion, colors.base))
                 ImmersiveMediaMetadata(
                     title = title,
                     overline = overline,
@@ -295,6 +302,7 @@ internal fun ImmersiveMediaHero(
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
                         .padding(start = gutter, end = gutter, bottom = 2.dp)
+                        .immersiveHeroTitleMotion(motion)
                 )
             }
             val tail = remember(colors.base) {
@@ -647,28 +655,47 @@ internal fun ImmersiveMediaTopBar(
     backLabel: String,
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    heroScroll: ImmersiveHeroScroll? = null
 ) {
     val collapsed by collapsedState
-    val collapse by animateFloatAsState(
+    val collapseAnimation = animateFloatAsState(
         targetValue = if (collapsed) 1f else 0f,
         animationSpec = if (animated) tween(220) else snap(),
         label = "immersive-media-topbar"
     )
+    val motion = heroScroll.activeMotion()
+    val collapse: Density.() -> Float = if (motion == null) {
+        { collapseAnimation.value }
+    } else {
+        { if (motion.heroHeightPx > 0f) motion.topBarProgress(height.toPx()) else collapseAnimation.value }
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
             .drawBehind {
-                if (collapse < 1f) {
+                val progress = collapse()
+                if (progress < 1f) {
                     drawRect(
                         brush = Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.42f * (1f - collapse)),
+                            0f to Color.Black.copy(alpha = 0.42f * (1f - progress)),
                             1f to Color.Transparent
                         )
                     )
                 }
-                if (collapse > 0f) drawRect(colors.fieldTop.copy(alpha = collapse * 0.96f))
+                if (progress > 0f) {
+                    val fill = colors.fieldTop.copy(alpha = progress * 0.96f)
+                    drawRect(fill)
+                    if (motion != null && motion.heroHeightPx > 0f) {
+                        val edge = ImmersiveTopBarSoftEdge.toPx()
+                        drawRect(
+                            brush = Brush.verticalGradient(0f to fill, 1f to fill.copy(alpha = 0f), startY = size.height, endY = size.height + edge),
+                            topLeft = Offset(0f, size.height),
+                            size = Size(size.width, edge)
+                        )
+                    }
+                }
             }
     ) {
         Row(
@@ -690,8 +717,12 @@ internal fun ImmersiveMediaTopBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .graphicsLayer { alpha = collapse }
-                    .then(if (collapse <= 0.05f) Modifier.clearAndSetSemantics {} else Modifier)
+                    .graphicsLayer {
+                        val progress = collapse()
+                        alpha = progress
+                        if (motion != null && motion.heroHeightPx > 0f) translationY = (1f - progress) * ImmersiveTopBarTitleRise.toPx()
+                    }
+                    .then(if (if (motion != null && motion.heroHeightPx > 0f) !collapsed else collapseAnimation.value <= 0.05f) Modifier.clearAndSetSemantics {} else Modifier)
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -702,6 +733,8 @@ internal fun ImmersiveMediaTopBar(
     }
 }
 
+private val ImmersiveTopBarSoftEdge: Dp = 20.dp
+private val ImmersiveTopBarTitleRise: Dp = 10.dp
 internal val ImmersiveTopBarButtonSize: Dp = 40.dp
 internal val ImmersiveTopBarButtonFill: Color = Color.Black.copy(alpha = 0.30f)
 

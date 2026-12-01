@@ -56,7 +56,8 @@ import com.luc4n3x.levyra.ui.i18n.defaultHomeSubtitle
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 import com.luc4n3x.levyra.viewmodel.CuratedFeaturedPlaylist
 
-private val CuratedArtShape = RoundedCornerShape(28.dp)
+private val CuratedArtCorner = 28.dp
+private val CuratedArtShape = RoundedCornerShape(CuratedArtCorner)
 private val CuratedCardWidth = 164.dp
 private val CuratedStackPeek = 16.dp
 
@@ -166,15 +167,17 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
     val palette by rememberArtworkPalette(paletteKey = "curated-${item.key}-${item.thumbnailUrl}", artworkUrl = item.thumbnailUrl, fallback = fallback)
     val backSheet = lerp(Color(palette.end), scheme.surfaceContainerHighest, 0.55f)
     val midSheet = lerp(Color(palette.start), scheme.surfaceContainerHighest, 0.25f)
+    val transformSource = rememberCardTransformSource(item.thumbnailUrl, CuratedArtCorner)
     Column(
         modifier
+            .cardTransformTrigger(transformSource)
             .levyraPressable(onClick = onClick, pressedScale = LevyraPressScale.Tile, role = Role.Button)
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().padding(top = CuratedStackPeek)) {
             CuratedSheet(backSheet, scale = 0.84f, rotation = -5f, lift = CuratedStackPeek)
             CuratedSheet(midSheet, scale = 0.92f, rotation = 4f, lift = CuratedStackPeek * 0.5f)
-            Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1f).cardTransformArtwork(transformSource).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
                 if (item.thumbnailUrl.isNotBlank() && !failed) {
                     AsyncImage(item.thumbnailUrl, null, contentScale = ContentScale.Crop, onError = { failed = true }, modifier = Modifier.fillMaxSize().then(artworkMotion))
                 }

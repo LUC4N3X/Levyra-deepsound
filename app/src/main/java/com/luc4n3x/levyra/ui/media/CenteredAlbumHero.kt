@@ -68,7 +68,8 @@ internal fun CenteredAlbumHero(
     onSubtitleClick: (() -> Unit)?,
     actions: @Composable () -> Unit,
     artwork: @Composable BoxScope.() -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    motion: ImmersiveHeroScroll? = null
 ) {
     val gutter = immersiveMediaGutter(viewportWidth)
     val heroHeight by animateDpAsState(
@@ -89,14 +90,16 @@ internal fun CenteredAlbumHero(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(heroHeight)
+                .immersiveHeroFrame(motion)
         ) {
-            artwork()
-            Box(Modifier.fillMaxSize().background(fade))
+            Box(Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) { artwork() }
+            Box(Modifier.fillMaxSize().background(fade).immersiveHeroDim(motion, colors.base))
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = gutter),
+                    .padding(horizontal = gutter)
+                    .immersiveHeroTitleMotion(motion),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(

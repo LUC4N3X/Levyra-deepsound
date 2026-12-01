@@ -95,7 +95,9 @@ import androidx.compose.material.icons.rounded.LibraryAddCheck
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaHero
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaPrimaryAction
+import com.luc4n3x.levyra.ui.media.ImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.media.ImmersiveMediaTopBar
+import com.luc4n3x.levyra.ui.media.rememberImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.media.animatedImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.immersiveHeroHeight
 import com.luc4n3x.levyra.ui.media.immersiveMediaColors
@@ -220,6 +222,7 @@ internal fun PlaylistHitOverlay(
                 listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > collapseThreshold
             }
         }
+        val heroScroll = rememberImmersiveHeroScroll(listState)
 
         ArtworkBackdropWash(
             artworkUrl = artworkUrl,
@@ -242,6 +245,7 @@ internal fun PlaylistHitOverlay(
             countLabel = countLabel,
             artworkUrl = artworkUrl,
             state = listState,
+            heroScroll = heroScroll,
             onPlay = onPlay,
             onShuffle = onShuffle,
             onDownload = onDownload,
@@ -253,7 +257,7 @@ internal fun PlaylistHitOverlay(
             saveAction = onToggleSave?.let { GlacierSaveAction(isSaved, saveLabel, saveEnabled, it) }
         )
         PlaylistHitTopBar(
-            preview, colors, collapsedState, topBarHeight, animationsEnabled,
+            preview, colors, collapsedState, topBarHeight, animationsEnabled, heroScroll,
             onClose = { if (selection.isActive) selection.exit() else onClose() },
             onLikeAll = onLikeAll,
             onSelectAll = { selection.selectAll(selectableIds) }
@@ -359,6 +363,7 @@ private fun PlaylistHitList(
     countLabel: String,
     artworkUrl: String,
     state: LazyListState,
+    heroScroll: ImmersiveHeroScroll,
     onPlay: () -> Unit,
     onShuffle: () -> Unit,
     onDownload: () -> Unit,
@@ -372,6 +377,7 @@ private fun PlaylistHitList(
     val strings = LocalLevyraStrings.current
     val tracks = preview.tracks
     val gutter = immersiveMediaGutter(viewportWidth)
+    val trackReveal = rememberLazyRevealMemory(state)
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize(),
@@ -390,6 +396,7 @@ private fun PlaylistHitList(
                 viewportWidth = viewportWidth,
                 viewportHeight = viewportHeight,
                 topBarHeight = topBarHeight,
+                scroll = heroScroll,
                 onSubtitleClick = null,
                 actions = {
                     ImmersiveMediaActionRow(
@@ -426,7 +433,8 @@ private fun PlaylistHitList(
                     SeamlessArtworkImage(
                         url = artworkUrl,
                         contentDescription = preview.hit.title,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        placeholderUrl = LocalCardTransformImage.current
                     ) {
                         Box(
                             modifier = Modifier
@@ -476,24 +484,26 @@ private fun PlaylistHitList(
             ) { _, track ->
                 val isCurrent = track.id == currentTrack?.id
                 val selectionKey = trackSelectionKey(track)
-                LibraryTrackRow(
-                    track = track,
-                    selected = selection.isSelected(selectionKey),
-                    selectionActive = selection.isActive,
-                    isCurrent = isCurrent,
-                    isPlaying = isCurrent && isPlaying,
-                    isFavorite = track.id in favoriteIds,
-                    isDownloaded = track.id in downloadedTrackIds,
-                    downloadProgress = downloadProgressByTrackId[track.id],
-                    onClick = {
-                        if (selection.isActive) selection.toggle(selectionKey) else onPlayTrack(track)
-                    },
-                    onLongClick = { selection.start(selectionKey) },
-                    onFavorite = { onFavorite(track) },
-                    onDownload = { onDownloadTrack(track) },
-                    onQueue = { onQueueTrack(track) },
-                    modifier = Modifier.padding(horizontal = gutter - LevyraCardDesign.RowHorizontalPadding)
-                )
+                LazyRevealItem(state, entrance = false, revealed = trackReveal, revealKey = "playlist-hit-track-${track.id}") {
+                    LibraryTrackRow(
+                        track = track,
+                        selected = selection.isSelected(selectionKey),
+                        selectionActive = selection.isActive,
+                        isCurrent = isCurrent,
+                        isPlaying = isCurrent && isPlaying,
+                        isFavorite = track.id in favoriteIds,
+                        isDownloaded = track.id in downloadedTrackIds,
+                        downloadProgress = downloadProgressByTrackId[track.id],
+                        onClick = {
+                            if (selection.isActive) selection.toggle(selectionKey) else onPlayTrack(track)
+                        },
+                        onLongClick = { selection.start(selectionKey) },
+                        onFavorite = { onFavorite(track) },
+                        onDownload = { onDownloadTrack(track) },
+                        onQueue = { onQueueTrack(track) },
+                        modifier = Modifier.padding(horizontal = gutter - LevyraCardDesign.RowHorizontalPadding)
+                    )
+                }
             }
         }
     }
@@ -506,6 +516,7 @@ private fun PlaylistHitTopBar(
     collapsedState: State<Boolean>,
     height: Dp,
     animationsEnabled: Boolean,
+    heroScroll: ImmersiveHeroScroll,
     onClose: () -> Unit,
     onLikeAll: () -> Unit,
     onSelectAll: () -> Unit
@@ -521,6 +532,7 @@ private fun PlaylistHitTopBar(
         animated = animationsEnabled,
         backLabel = strings.back,
         onBack = onClose,
+        heroScroll = heroScroll,
         actions = {
             Box {
                 PlayerGlassIconButton(

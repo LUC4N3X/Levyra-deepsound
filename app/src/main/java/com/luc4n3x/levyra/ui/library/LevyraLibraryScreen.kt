@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui.library
 
+import com.luc4n3x.levyra.ui.components.rememberLastNonNull
+import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import androidx.compose.material.icons.rounded.LibraryMusic
 import com.luc4n3x.levyra.ui.levyraTabContentBottomPadding
 import com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
@@ -1813,30 +1815,44 @@ private fun LevyraLibraryBrowseScreen(
             }
         }
 
-        openCollection?.let { collection ->
-            PersonalCollectionScreen(
-                collection = collection,
-                syncing = collection.id in personalCollectionSyncing,
-                state = state,
-                viewModel = viewModel,
-                collectionStrings = collectionStrings,
-                backEnabled = backEnabled,
-                onClose = { openCollectionId = null }
-            )
+        val shownCollection = rememberLastNonNull(openCollection)
+        AnimatedVisibility(
+            visible = openCollection != null,
+            enter = LevyraMotion.pageEnter(state.animationsEnabled),
+            exit = LevyraMotion.pageExit(state.animationsEnabled)
+        ) {
+            shownCollection?.let { collection ->
+                PersonalCollectionScreen(
+                    collection = collection,
+                    syncing = collection.id in personalCollectionSyncing,
+                    state = state,
+                    viewModel = viewModel,
+                    collectionStrings = collectionStrings,
+                    backEnabled = backEnabled,
+                    onClose = { openCollectionId = null }
+                )
+            }
         }
 
-        openSmartCollectionName?.let { collectionId ->
-            SmartCollectionDetail(
-                collectionId = collectionId,
-                state = state,
-                tracks = when (collectionId) {
-                    SMART_COLLECTION_RECENT -> catalog.recent
-                    SMART_COLLECTION_MOST_PLAYED -> catalog.mostPlayed
-                    else -> state.favorites
-                },
-                viewModel = viewModel,
-                onClose = { openSmartCollectionName = null }
-            )
+        val shownSmartCollection = rememberLastNonNull(openSmartCollectionName)
+        AnimatedVisibility(
+            visible = openSmartCollectionName != null,
+            enter = LevyraMotion.pageEnter(state.animationsEnabled),
+            exit = LevyraMotion.pageExit(state.animationsEnabled)
+        ) {
+            shownSmartCollection?.let { collectionId ->
+                SmartCollectionDetail(
+                    collectionId = collectionId,
+                    state = state,
+                    tracks = when (collectionId) {
+                        SMART_COLLECTION_RECENT -> catalog.recent
+                        SMART_COLLECTION_MOST_PLAYED -> catalog.mostPlayed
+                        else -> state.favorites
+                    },
+                    viewModel = viewModel,
+                    onClose = { openSmartCollectionName = null }
+                )
+            }
         }
     }
 

@@ -43,9 +43,11 @@ internal fun HomeGenreChartCarousel(
     ) {
         items(items = zones, key = { zone -> "home-genre-chart-${zone.id}" }, contentType = { "HomeGenreCharts-zones" }) { zone ->
             val cover = rememberGenreChartCover(zone)
+            val transformSource = rememberCardTransformSource(cover.artworkUrl, GenreChartCoverCorner)
             Column(
                 modifier = Modifier
                     .width(HomeGenreChartCardWidth)
+                    .cardTransformTrigger(transformSource)
                     .defaultRailItemMotion(motion, listState, "home-genre-chart-${zone.id}")
                     .levyraPressable(
                         onClick = { onOpen(zone) },
@@ -60,7 +62,7 @@ internal fun HomeGenreChartCarousel(
                     accent = genreChartCoverTone(zone),
                     artworkUrl = cover.artworkUrl,
                     kicker = kicker,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().cardTransformArtwork(transformSource)
                 )
                 run {
                     Text(

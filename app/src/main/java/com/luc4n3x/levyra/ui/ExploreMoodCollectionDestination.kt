@@ -84,22 +84,27 @@ internal fun ExploreMoodCollectionDestination(
 @Composable
 private fun ExploreGenreChartRoute(context: ExploreMoodRouteContext, zone: ExploreZone) {
     val identity = "zone:${zone.id}"
-    ExploreZoneChartDestination(
-        zone = zone,
-        chart = context.charts.tracks(identity),
-        loading = context.charts.awaiting(identity),
-        currentTrackId = context.state.currentTrack?.id,
-        isPlaying = context.state.isPlaying,
-        languageCode = context.state.languageCode,
-        strings = context.strings,
-        backEnabled = context.backEnabled,
-        bottomInset = exploreDestinationBottomInset(context.state),
-        onOpenChart = context.viewModel::openExploreZoneChart,
-        onPlay = context.viewModel::playFrom,
-        onRequestTrackArtwork = context.viewModel::ensureExploreTrackArtwork,
-        onBack = context.onBack,
-        actions = genreChartActions(context.viewModel, context.strings.offline)
-    )
+    CardTransformEntrance(identity) { returnToCard ->
+        ExploreZoneChartDestination(
+            zone = zone,
+            chart = context.charts.tracks(identity),
+            loading = context.charts.awaiting(identity),
+            currentTrackId = context.state.currentTrack?.id,
+            isPlaying = context.state.isPlaying,
+            languageCode = context.state.languageCode,
+            strings = context.strings,
+            backEnabled = context.backEnabled,
+            bottomInset = exploreDestinationBottomInset(context.state),
+            onOpenChart = context.viewModel::openExploreZoneChart,
+            onPlay = context.viewModel::playFrom,
+            onRequestTrackArtwork = context.viewModel::ensureExploreTrackArtwork,
+            onBack = {
+                returnToCard()
+                context.onBack()
+            },
+            actions = genreChartActions(context.viewModel, context.strings.offline)
+        )
+    }
 }
 
 @Composable
