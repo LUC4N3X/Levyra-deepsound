@@ -2628,7 +2628,7 @@ fun LevyraApp(
                 transitionSpec = {
                     val forward = targetState.ordinal >= initialState.ordinal
                     val rtl = layoutDirection == LayoutDirection.Rtl
-                    if (CardTransformOrigins.prefersQuietTabSwap()) {
+                    if (state.animationsEnabled && CardTransformOrigins.prefersQuietTabSwap()) {
                         fadeIn(tween(180)) togetherWith fadeOut(tween(140))
                     } else {
                         LevyraMotion.tabSwap(state.animationsEnabled, if (forward != rtl) 1 else -1)

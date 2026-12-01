@@ -40,6 +40,7 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
@@ -447,6 +448,7 @@ private fun CardMorphPage(
                         .graphicsLayer {
                             val value = progress()
                             alpha = if (value >= 1f) 0f else cardCoverAlpha(value)
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
                 )
             }

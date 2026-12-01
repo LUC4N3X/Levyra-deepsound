@@ -120,6 +120,7 @@ internal fun Modifier.immersiveTopBarTitle(continuous: () -> Boolean, progress: 
         val value = progress()
         alpha = value
         translationY = if (continuous()) (1f - value) * TopBarTitleRise.toPx() else 0f
+        compositingStrategy = CompositingStrategy.ModulateAlpha
     }
 
 private fun heroBlur(radiusPx: Float): RenderEffect? {

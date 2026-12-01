@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import kotlinx.coroutines.delay
 
 private const val HomeEntranceStepMillis = 35L
@@ -91,7 +92,7 @@ internal fun LazyRevealItem(
     revealKey: Any? = null,
     content: @Composable () -> Unit
 ) {
-    if (!LocalAnimationsEnabled.current || !LevyraIsDefaultSkin) {
+    if (!LocalAnimationsEnabled.current || !LevyraIsDefaultSkin || !LocalLevyraVisualCapabilities.current.decorativeMotion) {
         content()
         return
     }
