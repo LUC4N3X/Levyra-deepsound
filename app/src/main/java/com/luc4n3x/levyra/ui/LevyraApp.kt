@@ -1,6 +1,11 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.motion.CollectionMotionState
+import com.luc4n3x.levyra.ui.motion.LocalCollectionMotion
+import com.luc4n3x.levyra.ui.motion.collectionContainerMotion
+import com.luc4n3x.levyra.ui.motion.rememberCollectionCardSource
+import com.luc4n3x.levyra.ui.motion.rememberCollectionHeaderProgress
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
 import com.luc4n3x.levyra.ui.components.LevyraPastelAmber
 import com.luc4n3x.levyra.ui.components.LevyraPastelPeriwinkle
@@ -2374,6 +2379,7 @@ fun LevyraApp(
     )
     val livePlaybackPosition = remember(viewModel) { viewModel::livePlaybackPositionMs }
     val selectionChromeHeight = remember { mutableIntStateOf(0) }
+    val collectionMotion = remember { CollectionMotionState() }
     CompositionLocalProvider(
         LocalMusicExperiences provides MusicExperienceNavigation(
             rewind = { musicExperience = "rewind" }, health = { musicExperience = "health" }
@@ -2383,6 +2389,7 @@ fun LevyraApp(
             com.luc4n3x.levyra.ui.lyrics.rememberLyricsFontFamily(state.lyricsStudioSettings.customFontId),
         LocalLivePlaybackPosition provides livePlaybackPosition,
         LocalTrackSelectionChromeHeight provides selectionChromeHeight,
+        LocalCollectionMotion provides collectionMotion,
         LocalLevyraVisualCapabilities provides visualCapabilities,
         LocalLevyraStrings provides currentStrings,
         LocalLevyraHaptics provides rememberLevyraHaptics(state.interfaceSettings.hapticFeedback),
@@ -3640,42 +3647,44 @@ fun LevyraApp(
                 if (playlistPreviewOpen) openAlbumIdentity.takeIf { state.showAlbum }.also { lastAlbumUnderPlaylist[0] = it } else lastAlbumUnderPlaylist[0]
             }
             val playlistAboveAlbum = state.showAlbum && albumUnderPlaylist == openAlbumIdentity
-            AnimatedVisibility(visible = state.showAlbum, modifier = Modifier.zIndex(40f), enter = detailEnter, exit = pageExit) {
-                AlbumOverlay(
-                    state = state,
-                    onPlayAll = viewModel::playCurrentAlbum,
-                    onShuffleAll = viewModel::shuffleCurrentAlbum,
-                    onPlay = viewModel::playAlbumSong,
-                    onTogglePlayback = viewModel::togglePlay,
-                    onFavorite = viewModel::toggleFavorite,
-                    onToggleAlbumFavorite = viewModel::toggleCurrentAlbumFavorite,
-                    onDownload = viewModel::exportTrack,
-                    onDownloadAlbum = viewModel::exportCurrentAlbum,
-                    onRetry = { state.albumDetail?.album?.let(viewModel::openAlbum) },
-                    onTogglePinToHome = viewModel::toggleSpeedDialAlbum,
+            AnimatedVisibility(visible = state.showAlbum, modifier = Modifier.zIndex(40f), enter = EnterTransition.None, exit = ExitTransition.None) {
+                Box(Modifier.fillMaxSize().then(collectionContainerMotion(state.albumDetail?.album?.collectionMotionKey().orEmpty(), state.animationsEnabled && !detailUnderPlayer, spatialEnabled = visualCapabilities.depthTransitions))) {
+                    AlbumOverlay(
+                        state = state,
+                        onPlayAll = viewModel::playCurrentAlbum,
+                        onShuffleAll = viewModel::shuffleCurrentAlbum,
+                        onPlay = viewModel::playAlbumSong,
+                        onTogglePlayback = viewModel::togglePlay,
+                        onFavorite = viewModel::toggleFavorite,
+                        onToggleAlbumFavorite = viewModel::toggleCurrentAlbumFavorite,
+                        onDownload = viewModel::exportTrack,
+                        onDownloadAlbum = viewModel::exportCurrentAlbum,
+                        onRetry = { state.albumDetail?.album?.let(viewModel::openAlbum) },
+                        onTogglePinToHome = viewModel::toggleSpeedDialAlbum,
 
-                    onAddToPlaylist = { playlistId, track -> viewModel.addToPlaylist(playlistId, track) },
-                    onCreatePlaylistWithTrack = { name, track -> viewModel.createPlaylist(name, track) },
-                    onPlayTracksNext = viewModel::playTracksNext,
-                    onAddTracksToQueue = viewModel::addTracksToQueue,
-                    onToggleFavorites = viewModel::toggleFavorites,
-                    onDislikeTracks = viewModel::dislikeTracks,
-                    onExportTracks = { tracks -> viewModel.exportTracks(tracks, currentStrings.offline) },
-                    onAddTracksToPlaylist = viewModel::addTracksToPlaylist,
-                    onCreatePlaylistWithTracks = viewModel::createPlaylistWithTracks,
-                    onAddAlbumToPlaylist = { playlistId ->
-                        state.albumDetail?.let { detail -> viewModel.addAlbumToPlaylist(playlistId, detail.album, detail.tracks) }
-                    },
-                    onCreatePlaylistWithAlbum = { name ->
-                        state.albumDetail?.let { detail -> viewModel.createPlaylistWithAlbum(name, detail.album, detail.tracks) }
-                    },
-                    onOpenAlbumArtist = viewModel::openArtistFromAlbum,
-                    onOpenTrackArtist = viewModel::openArtist,
-                    onOpenPlayer = viewModel::openPlayerScreen,
-                    onClose = viewModel::closeAlbum,
-                    onOpenRelatedAlbum = viewModel::openAlbum,
-                    onOpenRelatedPlaylist = { playlist -> viewModel.openApplePlaylist(playlist, ChartsCatalog.region(state.selectedChartId).country) }
-                )
+                        onAddToPlaylist = { playlistId, track -> viewModel.addToPlaylist(playlistId, track) },
+                        onCreatePlaylistWithTrack = { name, track -> viewModel.createPlaylist(name, track) },
+                        onPlayTracksNext = viewModel::playTracksNext,
+                        onAddTracksToQueue = viewModel::addTracksToQueue,
+                        onToggleFavorites = viewModel::toggleFavorites,
+                        onDislikeTracks = viewModel::dislikeTracks,
+                        onExportTracks = { tracks -> viewModel.exportTracks(tracks, currentStrings.offline) },
+                        onAddTracksToPlaylist = viewModel::addTracksToPlaylist,
+                        onCreatePlaylistWithTracks = viewModel::createPlaylistWithTracks,
+                        onAddAlbumToPlaylist = { playlistId ->
+                            state.albumDetail?.let { detail -> viewModel.addAlbumToPlaylist(playlistId, detail.album, detail.tracks) }
+                        },
+                        onCreatePlaylistWithAlbum = { name ->
+                            state.albumDetail?.let { detail -> viewModel.createPlaylistWithAlbum(name, detail.album, detail.tracks) }
+                        },
+                        onOpenAlbumArtist = viewModel::openArtistFromAlbum,
+                        onOpenTrackArtist = viewModel::openArtist,
+                        onOpenPlayer = viewModel::openPlayerScreen,
+                        onClose = viewModel::closeAlbum,
+                        onOpenRelatedAlbum = viewModel::openAlbum,
+                        onOpenRelatedPlaylist = { playlist -> viewModel.openApplePlaylist(playlist, ChartsCatalog.region(state.selectedChartId).country) }
+                    )
+                }
             }
 
             AnimatedVisibility(visible = state.showArtist, enter = detailEnter, exit = pageExit) {
@@ -3728,39 +3737,41 @@ fun LevyraApp(
             }
 
             val lastPlaylistHitPreview = rememberLastNonNull(state.playlistHitPreview)
-            AnimatedVisibility(visible = state.playlistHitPreview != null, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = detailEnter, exit = pageExit) {
-                lastPlaylistHitPreview?.let { preview ->
-                    PlaylistHitOverlay(
-                        preview = preview,
-                        currentTrack = state.currentTrack,
-                        isPlaying = state.isPlaying,
-                        favoriteIds = state.favoriteIds,
-                        downloadedTrackIds = state.downloadedTrackIds,
-                        downloadProgressByTrackId = state.downloadProgressByTrackId,
-                        animationsEnabled = state.animationsEnabled,
-                        onClose = viewModel::closePlaylistHit,
-                        onPlay = { viewModel.playOpenPlaylistHit() },
-                        onShuffle = { viewModel.playOpenPlaylistHit(shuffled = true) },
-                        onDownload = viewModel::exportOpenPlaylistHit,
-                        onPlayTrack = { track -> viewModel.playOpenPlaylistHit(from = track) },
-                        onFavorite = viewModel::toggleFavorite,
-                        onDownloadTrack = viewModel::exportTrack,
-                        onQueueTrack = viewModel::addToQueue,
-                        onTogglePlayback = viewModel::togglePlay,
-                        onOpenPlayer = viewModel::openPlayerScreen,
-                        onLikeAll = { viewModel.likeAllTracks(preview.tracks) },
-                        playlists = state.playlists,
-                        onLikeTracks = viewModel::likeAllTracks,
-                        onPlayTracksNext = viewModel::playTracksNext,
-                        onAddTracksToQueue = viewModel::addTracksToQueue,
-                        onAddTracksToPlaylist = viewModel::addTracksToPlaylist,
-                        onCreatePlaylistWithTracks = viewModel::createPlaylistWithTracks,
-                        onDownloadTracks = { tracks -> viewModel.exportTracks(tracks, currentStrings.offline) },
-                        onDislikeTracks = viewModel::dislikeTracks,
-                        onTrackActions = { trackActionTarget = it },
-                        isSaved = savedPlaylists.any { it.key == preview.savedPlaylistKey },
-                        onToggleSave = viewModel::toggleSaveOpenPlaylistHit
-                    )
+            AnimatedVisibility(visible = state.playlistHitPreview != null, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = EnterTransition.None, exit = ExitTransition.None) {
+                Box(Modifier.fillMaxSize().then(collectionContainerMotion(lastPlaylistHitPreview?.hit?.collectionMotionKey().orEmpty(), state.animationsEnabled && !detailUnderPlayer, spatialEnabled = visualCapabilities.depthTransitions))) {
+                    lastPlaylistHitPreview?.let { preview ->
+                        PlaylistHitOverlay(
+                            preview = preview,
+                            currentTrack = state.currentTrack,
+                            isPlaying = state.isPlaying,
+                            favoriteIds = state.favoriteIds,
+                            downloadedTrackIds = state.downloadedTrackIds,
+                            downloadProgressByTrackId = state.downloadProgressByTrackId,
+                            animationsEnabled = state.animationsEnabled,
+                            onClose = viewModel::closePlaylistHit,
+                            onPlay = { viewModel.playOpenPlaylistHit() },
+                            onShuffle = { viewModel.playOpenPlaylistHit(shuffled = true) },
+                            onDownload = viewModel::exportOpenPlaylistHit,
+                            onPlayTrack = { track -> viewModel.playOpenPlaylistHit(from = track) },
+                            onFavorite = viewModel::toggleFavorite,
+                            onDownloadTrack = viewModel::exportTrack,
+                            onQueueTrack = viewModel::addToQueue,
+                            onTogglePlayback = viewModel::togglePlay,
+                            onOpenPlayer = viewModel::openPlayerScreen,
+                            onLikeAll = { viewModel.likeAllTracks(preview.tracks) },
+                            playlists = state.playlists,
+                            onLikeTracks = viewModel::likeAllTracks,
+                            onPlayTracksNext = viewModel::playTracksNext,
+                            onAddTracksToQueue = viewModel::addTracksToQueue,
+                            onAddTracksToPlaylist = viewModel::addTracksToPlaylist,
+                            onCreatePlaylistWithTracks = viewModel::createPlaylistWithTracks,
+                            onDownloadTracks = { tracks -> viewModel.exportTracks(tracks, currentStrings.offline) },
+                            onDislikeTracks = viewModel::dislikeTracks,
+                            onTrackActions = { trackActionTarget = it },
+                            isSaved = savedPlaylists.any { it.key == preview.savedPlaylistKey },
+                            onToggleSave = viewModel::toggleSaveOpenPlaylistHit
+                        )
+                    }
                 }
             }
 
@@ -4982,6 +4993,7 @@ private fun AlbumOverlay(
         val topBarPx = with(density) { topBarHeight.toPx() }
         val heroHeight = immersiveHeroHeight(split, maxWidth, maxHeight, topBarHeight)
         val heroPx = with(density) { heroHeight.toPx() }
+        val headerProgress = rememberCollectionHeaderProgress(listState, (heroPx - topBarPx).coerceAtLeast(1f))
         val collapsedState = remember(listState, heroPx, topBarPx) {
             derivedStateOf {
                 val threshold = (heroPx - topBarPx).coerceAtLeast(0f)
@@ -5036,6 +5048,7 @@ private fun AlbumOverlay(
                             onSubtitleClick = onOpenAlbumArtist.takeIf { album.artist.isNotBlank() },
                             centered = centeredHero,
                             artworkAspect = canvasAspect,
+                            scrollProgress = headerProgress,
                             actions = {
                                 ImmersiveMediaActionRow(
                                     centered = centeredHero,
@@ -5145,6 +5158,8 @@ private fun AlbumOverlay(
             title = album?.title.orEmpty(),
             colors = stage,
             collapsedState = collapsedState,
+            scrollProgress = headerProgress,
+            artworkUrl = cover,
             height = topBarHeight,
             animated = state.animationsEnabled,
             backLabel = strings.back,
@@ -22462,6 +22477,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                 contentType = { _, _ -> "home-album-card" }
             ) { index, album ->
                 val motionKey = "home-album-$index-${album.browseId.ifBlank { "${album.title.trim().lowercase()}|${album.artist.trim().lowercase()}" }}"
+                val source = rememberCollectionCardSource(album.collectionMotionKey())
                 val interaction = remember { MutableInteractionSource() }
                 val isPressed by interaction.collectIsPressedAsState()
                 val scale by animateFloatAsState(
@@ -22480,7 +22496,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                         .clickable(
                             interactionSource = interaction,
                             indication = null,
-                            onClick = { onOpen(album) }
+                            onClick = { source.open { onOpen(album) } }
                         ),
                     verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionTopGap)
                 ) {
@@ -22489,6 +22505,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(1f)
+                            .then(source.modifier)
                             .clip(artworkShape)
                             .background(Brush.linearGradient(listOf(LevyraPanel, LevyraInk)))
                     ) {
@@ -23900,19 +23917,20 @@ private fun PlaylistHitRow(
             },
             contentType = { _, _ -> "playlist-hit" }
         ) { _, playlist ->
+            val source = rememberCollectionCardSource(playlist.collectionMotionKey())
             val trackCount = playlist.trackCountLabel.trim()
             Column(
                 modifier = Modifier.width(164.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Box(modifier = Modifier.size(164.dp)) {
+                Box(modifier = Modifier.size(164.dp).then(source.modifier)) {
                     Box(
                         modifier = Modifier
                             .matchParentSize()
                             .clip(RoundedCornerShape(28.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                             .levyraPressable(
-                                onClick = { onOpen(playlist) },
+                                onClick = { source.open { onOpen(playlist) } },
                                 pressedScale = LevyraPressScale.Tile,
                                 role = Role.Button,
                                 onClickLabel = strings.open
@@ -24134,11 +24152,12 @@ private fun AlbumHitRow(
             key = { index, album -> "album-hit-$index-${album.browseId.ifBlank { "${album.title.trim().lowercase(Locale.ROOT)}-${album.artist.trim().lowercase(Locale.ROOT)}" }}" },
             contentType = { _, _ -> "album-hit" }
         ) { _, album ->
+            val source = rememberCollectionCardSource(album.collectionMotionKey())
             Column(
                 modifier = Modifier
                     .width(164.dp)
                     .levyraPressable(
-                        onClick = { onClick(album) },
+                        onClick = { source.open { onClick(album) } },
                         pressedScale = LevyraPressScale.Tile,
                         role = Role.Button,
                         onClickLabel = album.title
@@ -24149,6 +24168,7 @@ private fun AlbumHitRow(
                     modifier = Modifier
                         .padding(bottom = 5.dp)
                         .size(164.dp)
+                        .then(source.modifier)
                         .clip(RoundedCornerShape(28.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh),
                     contentAlignment = Alignment.Center

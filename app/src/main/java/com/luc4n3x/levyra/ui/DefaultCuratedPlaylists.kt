@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.motion.rememberCollectionCardSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -156,6 +157,7 @@ internal fun DefaultCuratedPlaylistShelf(index: Int, shelf: YoutubeMusicHomeShel
 
 @Composable
 internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotion: Modifier, modifier: Modifier, onClick: () -> Unit) {
+    val source = rememberCollectionCardSource(item.playlist?.collectionMotionKey().orEmpty())
     val scheme = MaterialTheme.colorScheme
     val newReleasesLabel = LocalLevyraStrings.current.newReleases
     val subtitle = remember(item.subtitle, item.playlist?.playlistId, newReleasesLabel) {
@@ -168,13 +170,13 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
     val midSheet = lerp(Color(palette.start), scheme.surfaceContainerHighest, 0.25f)
     Column(
         modifier
-            .levyraPressable(onClick = onClick, pressedScale = LevyraPressScale.Tile, role = Role.Button)
+            .levyraPressable(onClick = { source.open(onClick) }, pressedScale = LevyraPressScale.Tile, role = Role.Button)
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().padding(top = CuratedStackPeek)) {
             CuratedSheet(backSheet, scale = 0.84f, rotation = -5f, lift = CuratedStackPeek)
             CuratedSheet(midSheet, scale = 0.92f, rotation = 4f, lift = CuratedStackPeek * 0.5f)
-            Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1f).then(source.modifier).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
                 if (item.thumbnailUrl.isNotBlank() && !failed) {
                     AsyncImage(item.thumbnailUrl, null, contentScale = ContentScale.Crop, onError = { failed = true }, modifier = Modifier.fillMaxSize().then(artworkMotion))
                 }

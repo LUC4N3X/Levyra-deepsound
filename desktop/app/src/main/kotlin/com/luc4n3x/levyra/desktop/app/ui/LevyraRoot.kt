@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.desktop.app.ui
 
+import com.luc4n3x.levyra.ui.motion.CollectionMotionState
+import com.luc4n3x.levyra.ui.motion.LocalCollectionMotion
+import com.luc4n3x.levyra.ui.motion.collectionContainerMotion
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -199,9 +202,11 @@ fun LevyraRoot(model: LevyraAppModel) {
         )
     }
 
+    val collectionMotion = remember { CollectionMotionState() }
     LevyraTheme(themeMode = settings.themeMode) {
         CompositionLocalProvider(
             LocalStrings provides strings,
+            LocalCollectionMotion provides collectionMotion,
             LocalAccentColor provides MaterialTheme.colorScheme.primary,
             LocalLayoutDirection provides layoutDirection,
             LocalDownloadActions provides downloadActions
@@ -275,7 +280,12 @@ fun LevyraRoot(model: LevyraAppModel) {
                                         AnimatedContent(
                                             targetState = destination,
                                             modifier = Modifier.fillMaxSize(),
-                                            transitionSpec = { LevyraMotion.destinationSwap() },
+                                            transitionSpec = {
+                                                if (collection.ref?.kind != CollectionKind.ARTIST &&
+                                                    (targetState == Destination.COLLECTION || initialState == Destination.COLLECTION)) {
+                                                    LevyraMotion.collectionSwap(targetState == Destination.COLLECTION)
+                                                } else LevyraMotion.destinationSwap()
+                                            },
                                             label = "desktop-destination"
                                         ) { shown ->
                                             when (shown) {
@@ -428,6 +438,7 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                             )
                                                         } else {
                                                             CollectionScreen(
+                                                                modifier = collectionContainerMotion(collection.ref?.id.orEmpty(), enabled = true, modulateAlpha = false),
                                                                 state = collection,
                                                                 actions = actions,
                                                                 onBack = model::back,

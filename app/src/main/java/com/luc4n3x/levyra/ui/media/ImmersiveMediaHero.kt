@@ -1,5 +1,9 @@
 package com.luc4n3x.levyra.ui.media
 
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.CompositingStrategy
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 import com.luc4n3x.levyra.ui.components.LevyraShortPlayLabel
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import com.luc4n3x.levyra.ui.theme.LevyraIsNocturne
@@ -228,10 +232,24 @@ internal fun ImmersiveMediaHero(
     modifier: Modifier = Modifier,
     overline: String = "",
     centered: Boolean = false,
-    artworkAspect: Float? = null
+    artworkAspect: Float? = null,
+    scrollProgress: (() -> Float)? = null
 ) {
-    if (!wide && SkinMediaHero(title, overline, subtitle, metadata, colors, viewportWidth, topBarHeight, onSubtitleClick, actions, artwork, modifier)) return
-    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, artwork, modifier)
+    val motion = com.luc4n3x.levyra.ui.LocalAnimationsEnabled.current &&
+        com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion
+    val heroArtwork: @Composable BoxScope.() -> Unit = {
+        Box(Modifier.fillMaxSize().graphicsLayer {
+            if (motion && scrollProgress != null) {
+                val progress = scrollProgress()
+                scaleX = 1f - 0.12f * progress
+                scaleY = scaleX
+                alpha = 1f - 0.65f * progress
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
+        }, content = artwork)
+    }
+    if (!wide && SkinMediaHero(title, overline, subtitle, metadata, colors, viewportWidth, topBarHeight, onSubtitleClick, actions, heroArtwork, modifier)) return
+    if (!wide && centered) return CenteredAlbumHero(title, overline, subtitle, metadata, colors, viewportWidth, viewportHeight, artworkAspect, onSubtitleClick, actions, heroArtwork, modifier)
     val heroHeight = immersiveHeroHeight(wide, viewportWidth, viewportHeight, topBarHeight)
     val gutter = immersiveMediaGutter(viewportWidth)
     if (wide) {
@@ -257,7 +275,7 @@ internal fun ImmersiveMediaHero(
                     )
                     .clip(artworkShape)
             ) {
-                artwork()
+                heroArtwork()
             }
             Column(modifier = Modifier.weight(1f)) {
                 ImmersiveMediaMetadata(
@@ -280,7 +298,7 @@ internal fun ImmersiveMediaHero(
                     .fillMaxWidth()
                     .height(heroHeight)
             ) {
-                artwork()
+                heroArtwork()
                 val scrim = remember(colors.base) { immersiveHeroScrim(colors.base) }
                 Box(modifier = Modifier.fillMaxSize().background(scrim))
                 ImmersiveMediaMetadata(
@@ -647,7 +665,9 @@ internal fun ImmersiveMediaTopBar(
     backLabel: String,
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    scrollProgress: (() -> Float)? = null,
+    artworkUrl: String = ""
 ) {
     val collapsed by collapsedState
     val collapse by animateFloatAsState(
@@ -655,11 +675,14 @@ internal fun ImmersiveMediaTopBar(
         animationSpec = if (animated) tween(220) else snap(),
         label = "immersive-media-topbar"
     )
+    val progress: () -> Float = if (animated && scrollProgress != null) scrollProgress else { { collapse } }
+    val titleVisible by remember(progress) { derivedStateOf { progress() > 0.05f } }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
             .drawBehind {
+                val collapse = progress()
                 if (collapse < 1f) {
                     drawRect(
                         brush = Brush.verticalGradient(
@@ -680,6 +703,21 @@ internal fun ImmersiveMediaTopBar(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             ImmersiveBackButton(onClick = onBack, contentDescription = backLabel)
+            if (artworkUrl.isNotBlank()) {
+                AsyncImage(
+                    model = artworkUrl,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(34.dp).graphicsLayer {
+                        val fraction = progress()
+                        alpha = fraction
+                        scaleX = 0.75f + fraction * 0.25f
+                        scaleY = scaleX
+                        translationY = (1f - fraction) * 8.dp.toPx()
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    }.clip(RoundedCornerShape(8.dp))
+                )
+            }
             Text(
                 text = title,
                 color = colors.content,
@@ -690,8 +728,11 @@ internal fun ImmersiveMediaTopBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .graphicsLayer { alpha = collapse }
-                    .then(if (collapse <= 0.05f) Modifier.clearAndSetSemantics {} else Modifier)
+                    .graphicsLayer {
+                        alpha = progress()
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    }
+                    .then(if (!titleVisible) Modifier.clearAndSetSemantics {} else Modifier)
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

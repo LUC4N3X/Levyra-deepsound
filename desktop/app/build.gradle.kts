@@ -45,6 +45,7 @@ kotlin {
             include("com/luc4n3x/levyra/ui/i18n/**/*.kt")
             include("com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt")
             include("com/luc4n3x/levyra/ui/theme/LevyraTypeRhythm.kt")
+            include("com/luc4n3x/levyra/ui/motion/*.kt")
             include("com/luc4n3x/levyra/update/AppUpdateProgress.kt")
             include("com/luc4n3x/levyra/update/ReleaseHighlights.kt")
             include("com/luc4n3x/levyra/domain/LevyraAudio.kt")
@@ -103,6 +104,13 @@ kotlin {
             exclude("com/luc4n3x/levyra/ui/i18n/LevyraFreshDiscoveryStrings.kt")
         }
         kotlin.source(sharedAndroidSources)
+    }
+    sourceSets.named("test") {
+        val sharedMotionTests = objects.sourceDirectorySet("sharedMotionTests", "Shared collection motion tests").apply {
+            srcDir(rootProject.file("../app/src/test/java"))
+            include("com/luc4n3x/levyra/ui/motion/CollectionMotionTest.kt")
+        }
+        kotlin.source(sharedMotionTests)
     }
 }
 

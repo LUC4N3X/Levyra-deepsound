@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.motion.rememberCollectionHeaderProgress
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
@@ -215,6 +216,7 @@ internal fun PlaylistHitOverlay(
         val topBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 64.dp
         val heroHeight = immersiveHeroHeight(wide, maxWidth, maxHeight, topBarHeight)
         val collapseThreshold = with(density) { (heroHeight - topBarHeight).coerceAtLeast(0.dp).toPx() }
+        val headerProgress = rememberCollectionHeaderProgress(listState, collapseThreshold)
         val collapsedState = remember(listState, collapseThreshold) {
             derivedStateOf {
                 listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > collapseThreshold
@@ -254,6 +256,7 @@ internal fun PlaylistHitOverlay(
         )
         PlaylistHitTopBar(
             preview, colors, collapsedState, topBarHeight, animationsEnabled,
+            scrollProgress = headerProgress,
             onClose = { if (selection.isActive) selection.exit() else onClose() },
             onLikeAll = onLikeAll,
             onSelectAll = { selection.selectAll(selectableIds) }
@@ -390,6 +393,12 @@ private fun PlaylistHitList(
                 viewportWidth = viewportWidth,
                 viewportHeight = viewportHeight,
                 topBarHeight = topBarHeight,
+                scrollProgress = rememberCollectionHeaderProgress(
+                    state,
+                    with(LocalDensity.current) {
+                        (immersiveHeroHeight(wide, viewportWidth, viewportHeight, topBarHeight) - topBarHeight).coerceAtLeast(1.dp).toPx()
+                    }
+                ),
                 onSubtitleClick = null,
                 actions = {
                     ImmersiveMediaActionRow(
@@ -508,7 +517,8 @@ private fun PlaylistHitTopBar(
     animationsEnabled: Boolean,
     onClose: () -> Unit,
     onLikeAll: () -> Unit,
-    onSelectAll: () -> Unit
+    onSelectAll: () -> Unit,
+    scrollProgress: () -> Float
 ) {
     val strings = LocalLevyraStrings.current
     val context = LocalContext.current
@@ -517,6 +527,8 @@ private fun PlaylistHitTopBar(
         title = preview.hit.title,
         colors = colors,
         collapsedState = collapsedState,
+        scrollProgress = scrollProgress,
+        artworkUrl = preview.hit.thumbnailUrl,
         height = height,
         animated = animationsEnabled,
         backLabel = strings.back,

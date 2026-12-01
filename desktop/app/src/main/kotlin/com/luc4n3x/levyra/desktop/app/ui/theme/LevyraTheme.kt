@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.ui.theme
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -168,6 +170,13 @@ object LevyraMotion {
     private val emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     private val decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
     private val accelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+
+    fun collectionSwap(opening: Boolean): ContentTransform = ContentTransform(
+        targetContentEnter = if (opening) EnterTransition.None else fadeIn(tween(160, easing = decelerate)),
+        initialContentExit = if (opening) fadeOut(tween(380, easing = emphasized), targetAlpha = 0.6f) else ExitTransition.None,
+        targetContentZIndex = if (opening) 1f else 0f,
+        sizeTransform = null
+    )
 
     fun destinationSwap(): ContentTransform = ContentTransform(
         targetContentEnter = slideInVertically(tween(260, easing = emphasized)) { it / 48 } +

@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.motion.rememberCollectionCardSource
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
@@ -102,7 +104,8 @@ internal data class SearchCardModel(
     val subtitle: String,
     val badge: String,
     val artworkUrl: String,
-    val playlist: Boolean
+    val playlist: Boolean,
+    val motionKey: String = ""
 )
 
 internal data class SearchCardAction(val icon: ImageVector, val label: String, val onClick: () -> Unit)
@@ -132,7 +135,8 @@ internal fun AlbumHit.searchCardModel(albumLabel: String, singleLabel: String): 
         subtitle = year.ifBlank { artist },
         badge = badge,
         artworkUrl = thumbnailUrl,
-        playlist = false
+        playlist = false,
+        motionKey = collectionMotionKey()
     )
 }
 
@@ -142,7 +146,8 @@ internal fun PlaylistHit.searchCardModel(): SearchCardModel = SearchCardModel(
     subtitle = listOf(author, trackCountLabel).filter(String::isNotBlank).joinToString(" · "),
     badge = "",
     artworkUrl = thumbnailUrl,
-    playlist = true
+    playlist = true,
+    motionKey = collectionMotionKey()
 )
 
 @Composable
@@ -332,13 +337,16 @@ internal fun SearchCard(
     actions: List<SearchCardAction> = emptyList(),
     onClick: () -> Unit
 ) {
+    val source = rememberCollectionCardSource(card.motionKey)
+    val cardModifier = modifier.then(source.modifier)
+    val open = { source.open(onClick) }
     when (currentSearchCardStyle) {
-        SearchCardStyle.Expressive -> ExpressiveSearchCard(card, actions, modifier, onClick)
-        SearchCardStyle.Prism -> PrismSearchCard(card, actions, modifier, onClick)
-        SearchCardStyle.Torque -> TorqueSearchCard(card, actions, modifier, onClick)
-        SearchCardStyle.Nocturne -> NocturneSearchCard(card, actions, modifier, onClick)
-        SearchCardStyle.Ivory -> IvorySearchCard(card, actions, modifier, onClick)
-        SearchCardStyle.Spotify -> SpotifySearchCard(card, actions, modifier, onClick)
+        SearchCardStyle.Expressive -> ExpressiveSearchCard(card, actions, cardModifier, open)
+        SearchCardStyle.Prism -> PrismSearchCard(card, actions, cardModifier, open)
+        SearchCardStyle.Torque -> TorqueSearchCard(card, actions, cardModifier, open)
+        SearchCardStyle.Nocturne -> NocturneSearchCard(card, actions, cardModifier, open)
+        SearchCardStyle.Ivory -> IvorySearchCard(card, actions, cardModifier, open)
+        SearchCardStyle.Spotify -> SpotifySearchCard(card, actions, cardModifier, open)
     }
 }
 

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.components
 
+import com.luc4n3x.levyra.ui.motion.rememberCollectionCardSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -38,6 +39,7 @@ fun CollectionCard(
     modifier: Modifier = Modifier
 ) {
     val circular = ref.kind == CollectionKind.ARTIST
+    val source = rememberCollectionCardSource(ref.id)
     val accent = LocalAccentColor.current
     val (interactionSource, hovered) = rememberHoverState(ref.id)
     val focused by interactionSource.collectIsFocusedAsState()
@@ -58,7 +60,7 @@ fun CollectionCard(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick
+                onClick = { if (circular) onClick() else source.open(onClick) }
             )
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -66,7 +68,7 @@ fun CollectionCard(
         Box {
             Artwork(
                 url = ref.artworkUrl,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f).then(source.modifier),
                 cornerRadius = if (circular) 999.dp else 10.dp,
                 iconSize = 32.dp
             )

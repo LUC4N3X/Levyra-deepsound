@@ -1,5 +1,16 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import com.luc4n3x.levyra.ui.motion.rememberCollectionHeaderProgress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,133 +62,160 @@ fun CollectionScreen(
 ) {
     val strings = LocalStrings.current
     val tracks = state.page.tracks
+    val listState = remember(state.ref?.id) { LazyListState() }
+    val collapseDistance = with(LocalDensity.current) { 200.dp.toPx() }
+    val headerProgress = rememberCollectionHeaderProgress(listState, collapseDistance)
+    val titleVisible by remember(headerProgress) { derivedStateOf { headerProgress() > 0.5f } }
 
-    ScrollableColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = LevyraIcons.ChevronLeft,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
+    Box(modifier.fillMaxSize()) {
+        ScrollableColumn(
+            modifier = Modifier.fillMaxSize().padding(top = 68.dp),
+            state = listState,
+            contentPadding = PaddingValues(start = 28.dp, end = 28.dp, top = 4.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (state.error.isNotBlank()) {
+                item {
+                    ErrorBanner(
+                        message = state.error,
+                        actionLabel = strings.close,
+                        onAction = onBack
                     )
                 }
-                Text(
-                    text = state.ref?.title.orEmpty(),
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
-        }
 
-        if (state.error.isNotBlank()) {
-            item {
-                ErrorBanner(
-                    message = state.error,
-                    actionLabel = strings.close,
-                    onAction = onBack
-                )
-            }
-        }
-
-        state.ref?.let { ref ->
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(20.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Artwork(
-                        url = ref.artworkUrl,
-                        modifier = Modifier.size(160.dp),
-                        cornerRadius = 16.dp,
-                        iconSize = 40.dp
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            text = ref.title,
-                            style = MaterialTheme.typography.headlineMedium,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+            state.ref?.let { ref ->
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(20.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Artwork(
+                            url = ref.artworkUrl,
+                            modifier = Modifier.size(160.dp).graphicsLayer {
+                                val progress = headerProgress()
+                                scaleX = 1f - 0.12f * progress
+                                scaleY = scaleX
+                                alpha = 1f - 0.65f * progress
+                                compositingStrategy = CompositingStrategy.Auto
+                            },
+                            cornerRadius = 16.dp,
+                            iconSize = 40.dp
                         )
-                        if (ref.subtitle.isNotBlank()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = ref.subtitle,
-                                style = MaterialTheme.typography.bodyLarge,
+                                text = ref.title,
+                                style = MaterialTheme.typography.headlineMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (ref.subtitle.isNotBlank()) {
+                                Text(
+                                    text = ref.subtitle,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Text(
+                                text = "${tracks.size} ${strings.playlistTracks}",
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                        }
-                        Text(
-                            text = "${tracks.size} ${strings.playlistTracks}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Button(onClick = onPlayAll, enabled = tracks.isNotEmpty()) {
-                                Text(strings.playAll)
-                            }
-                            OutlinedButton(onClick = onShuffleAll, enabled = tracks.isNotEmpty()) {
-                                Text(strings.shufflePlay)
-                            }
-                            OutlinedButton(onClick = onEnqueueAll, enabled = tracks.isNotEmpty()) {
-                                Text(strings.addToQueue)
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Button(onClick = onPlayAll, enabled = tracks.isNotEmpty()) {
+                                    Text(strings.playAll)
+                                }
+                                OutlinedButton(onClick = onShuffleAll, enabled = tracks.isNotEmpty()) {
+                                    Text(strings.shufflePlay)
+                                }
+                                OutlinedButton(onClick = onEnqueueAll, enabled = tracks.isNotEmpty()) {
+                                    Text(strings.addToQueue)
+                                }
                             }
                         }
                     }
                 }
             }
-        }
 
-        if (state.page.collections.isNotEmpty()) {
-            item {
-                ShelfRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items(state.page.collections, key = { it.id }) { ref ->
-                        CollectionCard(
-                            ref = ref,
-                            onClick = { onOpenCollection(ref) },
-                            modifier = Modifier.width(168.dp)
-                        )
+            if (state.page.collections.isNotEmpty()) {
+                item {
+                    ShelfRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        items(state.page.collections, key = { it.id }) { ref ->
+                            CollectionCard(
+                                ref = ref,
+                                onClick = { onOpenCollection(ref) },
+                                modifier = Modifier.width(168.dp)
+                            )
+                        }
                     }
                 }
             }
-        }
 
-        when {
-            state.loading -> item { LoadingRow(label = strings.loading) }
-            tracks.isEmpty() && state.error.isBlank() -> item {
-                EmptyState(icon = LevyraIcons.Disc, title = strings.playlistEmpty)
+            when {
+                state.loading -> item { LoadingRow(label = strings.loading) }
+                tracks.isEmpty() && state.error.isBlank() -> item {
+                    EmptyState(icon = LevyraIcons.Disc, title = strings.playlistEmpty)
+                }
+            }
+
+            itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
+                TrackRow(
+                    track = track,
+                    isCurrent = track.id == actions.currentTrackId,
+                    isFavorite = actions.isFavorite(track),
+                    onPlay = { actions.onPlay(tracks, index) },
+                    onPlayNext = { actions.onPlayNext(track) },
+                    onEnqueue = { actions.onEnqueue(track) },
+                    onToggleFavorite = { actions.onToggleFavorite(track) },
+                    onAddToPlaylist = { actions.onAddToPlaylist(track) },
+                    position = index + 1
+                )
+            }
+
+            if (state.canLoadMore) {
+                item {
+                    TextButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth()) {
+                        Text(strings.loadMore)
+                    }
+                }
+            }
+
+            if (state.loadingMore) {
+                item { LoadingRow(label = strings.loading) }
             }
         }
-
-        itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
-            TrackRow(
-                track = track,
-                isCurrent = track.id == actions.currentTrackId,
-                isFavorite = actions.isFavorite(track),
-                onPlay = { actions.onPlay(tracks, index) },
-                onPlayNext = { actions.onPlayNext(track) },
-                onEnqueue = { actions.onEnqueue(track) },
-                onToggleFavorite = { actions.onToggleFavorite(track) },
-                onAddToPlaylist = { actions.onAddToPlaylist(track) },
-                position = index + 1
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                .padding(horizontal = 28.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(LevyraIcons.ChevronLeft, contentDescription = strings.close)
+            }
+            Artwork(
+                url = state.ref?.artworkUrl.orEmpty(),
+                modifier = Modifier.size(36.dp).graphicsLayer {
+                    val progress = headerProgress()
+                    alpha = progress
+                    scaleX = 0.75f + progress * 0.25f
+                    scaleY = scaleX
+                    compositingStrategy = CompositingStrategy.Auto
+                },
+                cornerRadius = 8.dp
             )
-        }
-
-        if (state.canLoadMore) {
-            item {
-                TextButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth()) {
-                    Text(strings.loadMore)
-                }
-            }
-        }
-
-        if (state.loadingMore) {
-            item { LoadingRow(label = strings.loading) }
+            Text(
+                text = state.ref?.title.orEmpty(),
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).graphicsLayer {
+                    alpha = headerProgress()
+                    compositingStrategy = CompositingStrategy.Auto
+                }.then(if (titleVisible) Modifier else Modifier.clearAndSetSemantics {})
+            )
         }
     }
 }
