@@ -126,6 +126,8 @@ import com.luc4n3x.levyra.feature.systemintegration.levyraIslandAdapters
 import com.luc4n3x.levyra.feature.systemintegration.levyraIslandPlayerState
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
+import com.luc4n3x.levyra.feature.radio.liveRadioSongTitleAndArtist
 import com.luc4n3x.levyra.feature.radio.liveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.radio.nextLiveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.cast.RemotePlaybackBackendProvider
@@ -151,6 +153,7 @@ import com.luc4n3x.levyra.player.enhanced.EnhancedAudioMetrics
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioProcessor
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioSourceFormatListener
 import com.luc4n3x.levyra.player.visualizer.SpectrumClockPublisher
+import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
 import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import com.luc4n3x.levyra.widget.LevyraWidgetCenter
 import com.luc4n3x.levyra.widget.studio.WidgetStudioPlaybackSync
@@ -651,6 +654,9 @@ class PlaybackService : MediaLibraryService() {
     private var pausedByRouteLossAtMs: Long? = null
     private var liveRadioPausedAtMs = C.TIME_UNSET
     private var liveRadioReconnectJob: Job? = null
+    private var liveRadioSkipTrackIds: Set<String> = emptySet()
+    private var liveRadioSessionMediaId = ""
+    private var liveRadioSessionSong: Pair<String, String>? = null
     private var lastTransitionMediaId: String? = null
     private val romMediaCapabilities by lazy { detectLevyraRomMediaCapabilities() }
     private var romMediaId = ""
@@ -1713,7 +1719,7 @@ class PlaybackService : MediaLibraryService() {
                         override fun onEvents(player: Player, events: Player.Events) = listener.onEvents(player, events)
                         override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) = listener.onTimelineChanged(timeline, reason)
                         override fun onTracksChanged(tracks: androidx.media3.common.Tracks) = listener.onTracksChanged(tracks)
-                        override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) = listener.onMediaMetadataChanged(mediaMetadata)
+                        override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) = listener.onMediaMetadataChanged(getMediaMetadata())
                         override fun onPlaylistMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) = listener.onPlaylistMetadataChanged(mediaMetadata)
                         override fun onIsLoadingChanged(isLoading: Boolean) = listener.onIsLoadingChanged(isLoading)
                         override fun onPlaybackStateChanged(playbackState: Int) = listener.onPlaybackStateChanged(playbackState)
@@ -1776,6 +1782,35 @@ class PlaybackService : MediaLibraryService() {
                 return isLiveRadioMediaItem(currentMediaItem) || super.isCurrentMediaItemLive()
             }
 
+            override fun getMediaMetadata(): androidx.media3.common.MediaMetadata {
+                val base = super.getMediaMetadata()
+                val song = liveRadioSessionSong ?: return base
+                if (currentMediaItem?.mediaId != liveRadioSessionMediaId) return base
+                return base.buildUpon()
+                    .setTitle(song.first)
+                    .setDisplayTitle(song.first)
+                    .setArtist(song.second)
+                    .setSubtitle(song.second)
+                    .setAlbumTitle(base.title)
+                    .build()
+            }
+
+            fun publishLiveRadioSessionState() {
+                if (!isLiveRadioMediaItem(currentMediaItem)) return
+                val metadata = mediaMetadata
+                val commands = availableCommands
+                val events = Player.Events(
+                    androidx.media3.common.FlagSet.Builder()
+                        .addAll(Player.EVENT_MEDIA_METADATA_CHANGED, Player.EVENT_AVAILABLE_COMMANDS_CHANGED)
+                        .build()
+                )
+                commandListeners.values.toList().forEach { listener ->
+                    listener.onMediaMetadataChanged(metadata)
+                    listener.onAvailableCommandsChanged(commands)
+                    listener.onEvents(this, events)
+                }
+            }
+
             override fun getAvailableCommands(): androidx.media3.common.Player.Commands {
                 val commands = super.getAvailableCommands().buildUpon()
                 if (isCurrentMediaItemSeekable) {
@@ -1822,7 +1857,10 @@ class PlaybackService : MediaLibraryService() {
             override fun seekToPreviousMediaItem() = seekRemoteOrLocal(forward = false, allowRewind = false)
 
             private fun seekRemoteOrLocal(forward: Boolean, allowRewind: Boolean = true) {
-                if (isLiveRadioMediaItem(currentMediaItem)) return
+                if (isLiveRadioMediaItem(currentMediaItem)) {
+                    if (sessionPlayer.deviceInfo.playbackType != DeviceInfo.PLAYBACK_TYPE_REMOTE) skipLiveRadioStation(forward)
+                    return
+                }
                 if (sessionPlayer.deviceInfo.playbackType != DeviceInfo.PLAYBACK_TYPE_REMOTE) {
                     skipQueue(forward, respectRepeatOne = false, allowRewind = allowRewind)
                     return
@@ -1852,6 +1890,30 @@ class PlaybackService : MediaLibraryService() {
             .build()
             .also(systemActions::attach)
             .also(studioWidgetSync::attach)
+        serviceScope.launch {
+            autoLibrary.radioSkipTrackIds().collect { ids ->
+                liveRadioSkipTrackIds = ids
+                forwardingPlayer.publishLiveRadioSessionState()
+            }
+        }
+        serviceScope.launch {
+            _liveRadioMetadataFlow.collect { metadata ->
+                val item = forwardingPlayer.currentMediaItem
+                val station = item?.mediaMetadata?.title?.toString().orEmpty()
+                val nowPlaying = if (isLiveRadioMediaItem(item)) {
+                    liveRadioNowPlaying(
+                        metadata = metadata,
+                        stationName = station,
+                        advertisementLabel = LevyraLiveRadioCatalog.advertisement(LevyraPreferences(this@PlaybackService).languageCode())
+                    )
+                } else {
+                    ""
+                }
+                liveRadioSessionMediaId = item?.mediaId.orEmpty()
+                liveRadioSessionSong = nowPlaying.takeIf { it.isNotBlank() }?.let { liveRadioSongTitleAndArtist(it, station) }
+                forwardingPlayer.publishLiveRadioSessionState()
+            }
+        }
 
         setMediaNotificationProvider(DefaultMediaNotificationProvider(this))
         NotificationManagerCompat.from(this).deleteNotificationChannel(RETIRED_PLAYBACK_LIVE_UPDATE_CHANNEL_ID)
@@ -1964,18 +2026,46 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun canSkipToPreviousTrack(): Boolean {
-        if (isLiveRadioMediaItem(mediaSession?.player?.currentMediaItem ?: activePlayer?.currentMediaItem)) return false
+        val item = mediaSession?.player?.currentMediaItem ?: activePlayer?.currentMediaItem
+        if (isLiveRadioMediaItem(item)) return canSkipLiveRadioStation(item)
         return queueEngine.state.value.currentTrack != null
     }
 
     private fun canSkipToNextTrack(): Boolean {
-        if (isLiveRadioMediaItem(mediaSession?.player?.currentMediaItem ?: activePlayer?.currentMediaItem)) return false
+        val item = mediaSession?.player?.currentMediaItem ?: activePlayer?.currentMediaItem
+        if (isLiveRadioMediaItem(item)) return canSkipLiveRadioStation(item)
         val snapshot = queueEngine.state.value
         if (snapshot.currentTrack == null) return false
         return snapshot.currentIndex < snapshot.tracks.lastIndex ||
             snapshot.shuffleEnabled ||
             snapshot.repeatMode != com.luc4n3x.levyra.domain.RepeatMode.Off ||
             snapshot.radioEnabled
+    }
+
+    private fun canSkipLiveRadioStation(item: MediaItem?): Boolean =
+        item?.mediaId in liveRadioSkipTrackIds &&
+            mediaSession?.player?.deviceInfo?.playbackType != DeviceInfo.PLAYBACK_TYPE_REMOTE
+
+    private fun skipLiveRadioStation(forward: Boolean) {
+        val player = activePlayer ?: return
+        val playingId = player.currentMediaItem?.mediaId ?: return
+        val currentId = queueEngine.state.value.currentTrack?.takeIf { it.isLiveRadio() }?.id ?: playingId
+        queueSkipJob?.cancel()
+        queueSkipJob = serviceScope.launch {
+            val next = try {
+                autoLibrary.adjacentRadioStation(currentId, forward)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Timber.w("Live radio station skip failed: %s", error.javaClass.simpleName)
+                null
+            } ?: return@launch
+            if (player.currentMediaItem?.mediaId != playingId) return@launch
+            val play = player.playWhenReady
+            player.setMediaItem(next)
+            player.prepare()
+            if (play) player.play()
+        }
     }
 
     private fun skipQueue(

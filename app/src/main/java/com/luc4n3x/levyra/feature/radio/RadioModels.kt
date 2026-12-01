@@ -446,3 +446,18 @@ internal fun liveRadioNowPlaying(
     normalizeRadioName(metadata.title) == normalizeRadioName(stationName) -> ""
     else -> metadata.title
 }
+
+internal fun liveRadioSongTitleAndArtist(nowPlaying: String, stationName: String): Pair<String, String> {
+    val parts = nowPlaying.split(liveRadioTitleSeparator, limit = 2).map(String::trim)
+    return if (parts.size == 2 && parts.all(String::isNotEmpty)) parts[1] to parts[0] else nowPlaying to stationName
+}
+
+internal fun adjacentLiveRadioStation(
+    stations: List<RadioStation>,
+    currentTrackId: String,
+    forward: Boolean
+): RadioStation? {
+    val index = stations.indexOfFirst { it.uuid == currentTrackId.removePrefix("live-radio:") }
+    if (index < 0 || stations.size < 2) return null
+    return stations[(index + if (forward) 1 else -1).mod(stations.size)]
+}

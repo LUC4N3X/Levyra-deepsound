@@ -302,6 +302,32 @@ class RadioModelsTest {
         assertEquals("Pubblicità", LevyraLiveRadioCatalog.advertisement("it"))
     }
 
+    @Test
+    fun sessionMetadataSplitsSongFromArtistAndFallsBackToStation() {
+        assertEquals("Song" to "Artist", liveRadioSongTitleAndArtist("Artist - Song", "KX Radio"))
+        assertEquals("Song - Live" to "Artist", liveRadioSongTitleAndArtist("Artist - Song - Live", "KX Radio"))
+        assertEquals("Ad" to "KX Radio", liveRadioSongTitleAndArtist("Ad", "KX Radio"))
+        assertEquals("Morning Show" to "KX Radio", liveRadioSongTitleAndArtist("Morning Show", "KX Radio"))
+        assertEquals("AC-DC" to "KX Radio", liveRadioSongTitleAndArtist("AC-DC", "KX Radio"))
+    }
+
+    @Test
+    fun adjacentStationWrapsAroundTheFavoriteList() {
+        val stations = listOf(station("a"), station("b"), station("c"))
+
+        assertEquals("b", adjacentLiveRadioStation(stations, "live-radio:a", forward = true)?.uuid)
+        assertEquals("a", adjacentLiveRadioStation(stations, "live-radio:c", forward = true)?.uuid)
+        assertEquals("c", adjacentLiveRadioStation(stations, "live-radio:a", forward = false)?.uuid)
+        assertEquals("b", adjacentLiveRadioStation(stations, "live-radio:c", forward = false)?.uuid)
+    }
+
+    @Test
+    fun adjacentStationNeedsTheCurrentStationAndAnotherOne() {
+        assertEquals(null, adjacentLiveRadioStation(listOf(station("a"), station("b")), "live-radio:x", forward = true))
+        assertEquals(null, adjacentLiveRadioStation(listOf(station("a")), "live-radio:a", forward = true))
+        assertEquals(null, adjacentLiveRadioStation(emptyList(), "live-radio:a", forward = false))
+    }
+
     private fun station(
         uuid: String,
         name: String = "Test Radio",
