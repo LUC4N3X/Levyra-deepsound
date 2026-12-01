@@ -114,6 +114,7 @@ import com.luc4n3x.levyra.domain.Track
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_SOURCE
+import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkResolver
 import com.luc4n3x.levyra.feature.radio.LiveRadioPlaylistDataSource
 import com.luc4n3x.levyra.feature.radio.LiveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.systemintegration.OPLUS_LYRIC_INFO_KEY
@@ -127,6 +128,7 @@ import com.luc4n3x.levyra.feature.systemintegration.levyraIslandPlayerState
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
+import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupTrack
 import com.luc4n3x.levyra.feature.radio.liveRadioSongTitleAndArtist
 import com.luc4n3x.levyra.feature.radio.liveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.radio.nextLiveRadioStreamMetadata
@@ -376,6 +378,14 @@ class PlaybackService : MediaLibraryService() {
 
         private val _liveRadioMetadataFlow = MutableStateFlow(LiveRadioStreamMetadata())
         internal val liveRadioMetadataFlow: StateFlow<LiveRadioStreamMetadata> = _liveRadioMetadataFlow.asStateFlow()
+
+        private val _liveRadioSongArtworkFlow = MutableStateFlow<Pair<String, String>?>(null)
+        internal val liveRadioSongArtworkFlow: StateFlow<Pair<String, String>?> = _liveRadioSongArtworkFlow.asStateFlow()
+        private val liveRadioSongArtworkEnabled = MutableStateFlow(true)
+
+        internal fun setLiveRadioSongArtworkEnabled(enabled: Boolean) {
+            liveRadioSongArtworkEnabled.value = enabled
+        }
 
         private val _enhancedAudioMetricsFlow = MutableStateFlow(EnhancedAudioMetrics())
         val enhancedAudioMetricsFlow: StateFlow<EnhancedAudioMetrics> = _enhancedAudioMetricsFlow.asStateFlow()
@@ -657,6 +667,10 @@ class PlaybackService : MediaLibraryService() {
     private var liveRadioSkipTrackIds: Set<String> = emptySet()
     private var liveRadioSessionMediaId = ""
     private var liveRadioSessionSong: Pair<String, String>? = null
+    private var liveRadioSessionArtwork: String? = null
+    private var liveRadioSongArtworkKey: Triple<String, Pair<String, String>?, Boolean>? = null
+    private var liveRadioSongArtworkJob: Job? = null
+    private val liveRadioSongArtworkRepository by lazy { com.luc4n3x.levyra.data.OfficialArtworkRepository(applicationContext) }
     private var lastTransitionMediaId: String? = null
     private val romMediaCapabilities by lazy { detectLevyraRomMediaCapabilities() }
     private var romMediaId = ""
@@ -894,6 +908,44 @@ class PlaybackService : MediaLibraryService() {
         if (mediaId == romMediaId) return
         romMediaId = mediaId
         romMediaGeneration = (romMediaGeneration + 1L).coerceAtLeast(1L)
+    }
+
+    private fun refreshLiveRadioStationLogo(trackId: String) {
+        serviceScope.launch {
+            val artwork = try {
+                val station = autoLibrary.favoriteRadioStation(trackId) ?: return@launch
+                LiveRadioArtworkResolver.playerArtwork(this@PlaybackService, station)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                null
+            } ?: return@launch
+            publishLiveRadioArtworkInternal(trackId, artwork)
+        }
+    }
+
+    private fun refreshLiveRadioSongArtwork(mediaId: String, song: Pair<String, String>, publish: () -> Unit) {
+        liveRadioSongArtworkJob = serviceScope.launch {
+            val country = com.luc4n3x.levyra.domain.ChartsCatalog
+                .defaultRegionForLanguage(LevyraPreferences(this@PlaybackService).languageCode()).country
+            for (candidate in listOf(song, song.second to song.first)) {
+                val artwork = try {
+                    liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(candidate.first, candidate.second), country)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    null
+                }
+                val url = artwork?.largeThumbnailUrl?.ifBlank { artwork.thumbnailUrl }.orEmpty()
+                if (url.isBlank()) continue
+                if (liveRadioSessionMediaId != mediaId || liveRadioSessionSong != song) return@launch
+                liveRadioSessionSong = candidate
+                liveRadioSessionArtwork = url
+                _liveRadioSongArtworkFlow.value = mediaId to url
+                publish()
+                return@launch
+            }
+        }
     }
 
     private fun publishLiveRadioArtworkInternal(trackId: String, artworkUri: String) {
@@ -1211,6 +1263,9 @@ class PlaybackService : MediaLibraryService() {
                     _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
                     liveRadioPausedAtMs = C.TIME_UNSET
                     liveRadioReconnectJob?.cancel()
+                    if (isLiveRadioMediaItem(mediaItem) && mediaItem?.mediaMetadata?.artworkUri?.scheme != "file") {
+                        refreshLiveRadioStationLogo(mediaItem?.mediaId.orEmpty())
+                    }
                 }
                 updateRomMediaGeneration(mediaItem)
                 RuntimeHooks.player(
@@ -1792,6 +1847,17 @@ class PlaybackService : MediaLibraryService() {
                     .setArtist(song.second)
                     .setSubtitle(song.second)
                     .setAlbumTitle(base.title)
+                    .apply {
+                        liveRadioSessionArtwork?.let { artwork ->
+                            setArtworkData(null, null)
+                            setArtworkUri(Uri.parse(artwork))
+                            setExtras(
+                                Bundle(base.extras ?: Bundle.EMPTY).apply {
+                                    putStringArrayList(EXTRA_ARTWORK_FALLBACKS, arrayListOf(artwork))
+                                }
+                            )
+                        }
+                    }
                     .build()
             }
 
@@ -1897,7 +1963,8 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         serviceScope.launch {
-            _liveRadioMetadataFlow.collect { metadata ->
+            liveRadioSongArtworkEnabled.value = LevyraPreferences(this@PlaybackService).liveRadioSongArtwork()
+            kotlinx.coroutines.flow.combine(_liveRadioMetadataFlow, liveRadioSongArtworkEnabled, ::Pair).collect { (metadata, artworkEnabled) ->
                 val item = forwardingPlayer.currentMediaItem
                 val station = item?.mediaMetadata?.title?.toString().orEmpty()
                 val nowPlaying = if (isLiveRadioMediaItem(item)) {
@@ -1910,7 +1977,18 @@ class PlaybackService : MediaLibraryService() {
                     ""
                 }
                 liveRadioSessionMediaId = item?.mediaId.orEmpty()
-                liveRadioSessionSong = nowPlaying.takeIf { it.isNotBlank() }?.let { liveRadioSongTitleAndArtist(it, station) }
+                val song = nowPlaying.takeIf { it.isNotBlank() }?.let { liveRadioSongTitleAndArtist(it, station) }
+                val artworkKey = Triple(liveRadioSessionMediaId, song, artworkEnabled)
+                if (artworkKey != liveRadioSongArtworkKey) {
+                    liveRadioSongArtworkKey = artworkKey
+                    liveRadioSessionArtwork = null
+                    _liveRadioSongArtworkFlow.value = null
+                    liveRadioSongArtworkJob?.cancel()
+                    liveRadioSessionSong = song
+                    if (artworkEnabled && song != null && song.second != station) {
+                        refreshLiveRadioSongArtwork(liveRadioSessionMediaId, song) { forwardingPlayer.publishLiveRadioSessionState() }
+                    }
+                }
                 forwardingPlayer.publishLiveRadioSessionState()
             }
         }
@@ -3645,6 +3723,7 @@ class PlaybackService : MediaLibraryService() {
         sleepTimer.cancel()
         _sleepTimerStateFlow.value = PlaybackSleepTimerState.Disabled
         _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
+        _liveRadioSongArtworkFlow.value = null
         _remotePlaybackStateFlow.value = RemotePlaybackState()
         if (!appExitRequested) mediaSession?.player?.let { queueEngine.updatePosition(it.currentPosition) }
         releasePlaybackWakeLock()

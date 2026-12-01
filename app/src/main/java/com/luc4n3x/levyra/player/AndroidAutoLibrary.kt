@@ -520,6 +520,9 @@ class AndroidAutoLibrary(
         if (favorites.size < 2) emptySet() else favorites.mapTo(HashSet()) { "live-radio:${it.uuid}" }
     }
 
+    suspend fun favoriteRadioStation(trackId: String): RadioStation? =
+        radioStore.favorites().firstOrNull { "live-radio:${it.uuid}" == trackId }
+
     suspend fun adjacentRadioStation(currentTrackId: String, forward: Boolean): MediaItem? = withContext(Dispatchers.IO) {
         val favorites = radioStore.favorites()
         val ordered = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())

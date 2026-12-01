@@ -484,6 +484,12 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write { it[KEY_PREFER_LOCAL_AUDIO] = value }
     }
 
+    fun liveRadioSongArtwork(): Boolean = read { it[KEY_LIVE_RADIO_SONG_ARTWORK] ?: true }
+
+    fun setLiveRadioSongArtwork(value: Boolean) {
+        write { it[KEY_LIVE_RADIO_SONG_ARTWORK] = value }
+    }
+
     fun lyricsTranslationEnabled(): Boolean = read { it[KEY_LYRICS_TRANSLATION] ?: false }
 
     fun setLyricsTranslationEnabled(value: Boolean) {
@@ -1709,6 +1715,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_SPONSORBLOCK = booleanPreferencesKey("sponsorblock_enabled")
         val KEY_SKIP_SILENCE = booleanPreferencesKey("skip_silence")
         val KEY_PREFER_LOCAL_AUDIO = booleanPreferencesKey("prefer_local_audio")
+        val KEY_LIVE_RADIO_SONG_ARTWORK = booleanPreferencesKey("live_radio_song_artwork")
         val KEY_AUTOMATION_BT_RESUME = booleanPreferencesKey("automation_bluetooth_resume")
         val KEY_AUTOMATION_PAUSE_ON_MUTE = booleanPreferencesKey("automation_pause_on_mute")
         val KEY_AUTOMATION_AUTO_DOWNLOAD_FAVORITES = booleanPreferencesKey("automation_auto_download_favorites")

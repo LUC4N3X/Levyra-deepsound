@@ -452,6 +452,26 @@ internal fun liveRadioSongTitleAndArtist(nowPlaying: String, stationName: String
     return if (parts.size == 2 && parts.all(String::isNotEmpty)) parts[1] to parts[0] else nowPlaying to stationName
 }
 
+internal fun liveRadioSongLookupTrack(title: String, artist: String): Track = Track(
+    id = "live-radio-song:$artist|$title",
+    title = title,
+    artist = artist,
+    album = "",
+    durationMs = 0L,
+    streamUrl = "",
+    videoUrl = "",
+    thumbnailUrl = "",
+    largeThumbnailUrl = "",
+    source = LIVE_RADIO_SOURCE,
+    moodTags = emptySet(),
+    energy = 50,
+    vocal = 50,
+    replayScore = 0,
+    cacheScore = 0,
+    accentStart = 0,
+    accentEnd = 0
+)
+
 internal fun adjacentLiveRadioStation(
     stations: List<RadioStation>,
     currentTrackId: String,

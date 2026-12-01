@@ -113,11 +113,10 @@ private class LevyraCarSession : Session() {
         if (browserFuture == null && lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) {
             connectPlayback(resetAttempts = true)
         }
-        return if (intent.action in SHOW_PLAYBACK_ACTIONS) {
-            LevyraNowPlayingCarScreen(carContext, ::browser, ::playbackReady)
-        } else {
-            LevyraLibraryCarScreen(carContext, ::browser, ::playbackReady)
-        }
+        val library = LevyraLibraryCarScreen(carContext, ::browser, ::playbackReady)
+        if (intent.action !in SHOW_PLAYBACK_ACTIONS) return library
+        carContext.getCarService(ScreenManager::class.java).push(library)
+        return LevyraNowPlayingCarScreen(carContext, ::browser, ::playbackReady)
     }
 
     override fun onNewIntent(intent: Intent) {

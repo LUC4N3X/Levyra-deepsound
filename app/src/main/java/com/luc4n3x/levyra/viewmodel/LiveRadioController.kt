@@ -84,6 +84,23 @@ internal class LiveRadioController(
         }
     }
 
+    private fun songArtworkOr(trackId: String, artwork: String): String =
+        PlaybackService.liveRadioSongArtworkFlow.value?.takeIf { it.first == trackId }?.second ?: artwork
+
+    fun observeSongArtwork() {
+        scope.launch {
+            PlaybackService.liveRadioSongArtworkFlow.collect { songArtwork ->
+                uiState.update { current ->
+                    val station = current.liveRadioStation ?: return@update current
+                    val track = current.currentTrack?.takeIf { it.id == "live-radio:${station.uuid}" } ?: return@update current
+                    val artwork = songArtwork?.takeIf { it.first == track.id }?.second ?: liveRadioArtwork.ifBlank { station.safeFaviconUrl }
+                    if (track.largeThumbnailUrl == artwork) current
+                    else current.copy(currentTrack = track.copy(thumbnailUrl = artwork, largeThumbnailUrl = artwork))
+                }
+            }
+        }
+    }
+
     fun observeServiceStationChanges() {
         scope.launch {
             queueEngine.state.map { it.currentTrack }.distinctUntilChangedBy { it?.id }.collect { track ->
@@ -158,7 +175,8 @@ internal class LiveRadioController(
                     current
                 } else {
                     published = true
-                    current.copy(currentTrack = activeTrack.copy(thumbnailUrl = artwork, largeThumbnailUrl = artwork))
+                    val shown = songArtworkOr(trackId, artwork)
+                    current.copy(currentTrack = activeTrack.copy(thumbnailUrl = shown, largeThumbnailUrl = shown))
                 }
             }
             if (!published) return@launch
@@ -197,7 +215,7 @@ internal class LiveRadioController(
                 stopLiveRadioRecovery()
                 return@launch
             }
-            val replacement = station.toTrack(recovery.streamUrl, liveRadioArtwork)
+            val replacement = station.toTrack(recovery.streamUrl, songArtworkOr("live-radio:${station.uuid}", liveRadioArtwork))
             queueEngine.replaceTransient(listOf(replacement), 0)
             player.replaceSource(
                 track = replacement,
@@ -256,7 +274,7 @@ internal class LiveRadioController(
             }
             liveRadioTriedStreams = liveRadioTriedStreams + next
             liveRadioRecoveryAttempt = 0
-            val replacement = station.toTrack(next, liveRadioArtwork)
+            val replacement = station.toTrack(next, songArtworkOr("live-radio:${station.uuid}", liveRadioArtwork))
             queueEngine.replaceTransient(listOf(replacement), 0)
             player.play(replacement, videoMode = false, startPositionMs = 0L)
             uiState.update {
