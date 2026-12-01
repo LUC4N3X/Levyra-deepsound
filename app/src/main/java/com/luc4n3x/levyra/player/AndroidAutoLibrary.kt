@@ -523,11 +523,14 @@ class AndroidAutoLibrary(
     suspend fun favoriteRadioStation(trackId: String): RadioStation? =
         radioStore.favorites().firstOrNull { "live-radio:${it.uuid}" == trackId }
 
-    suspend fun adjacentRadioStation(currentTrackId: String, forward: Boolean): MediaItem? = withContext(Dispatchers.IO) {
+    suspend fun adjacentRadioStation(currentTrackId: String, forward: Boolean): RadioStation? = withContext(Dispatchers.IO) {
         val favorites = radioStore.favorites()
         val ordered = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())
             .flatMap { it.items }
-        val station = adjacentLiveRadioStation(ordered, currentTrackId, forward) ?: return@withContext null
+        adjacentLiveRadioStation(ordered, currentTrackId, forward)
+    }
+
+    suspend fun playableRadioStation(station: RadioStation): MediaItem = withContext(Dispatchers.IO) {
         playableRadio(ID_RADIO_STATION_PREFIX + station.uuid)
     }
 

@@ -200,7 +200,7 @@ private fun PlayerArtworkHeroSurface(
         val songCover = songArtwork?.takeIf { track.isLiveRadio() && it.first == track.id }?.second
         if (songCover != null) {
             SeamlessArtworkImage(url = songCover, modifier = Modifier.fillMaxSize()) {
-                InstantArtworkPlaceholder(modifier = Modifier.fillMaxSize())
+                LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)
             }
         } else if (track.isLiveRadio()) {
             LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)

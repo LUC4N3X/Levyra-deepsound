@@ -97,7 +97,14 @@ internal class LiveRadioController(
                         current
                     } else {
                         adopted = true
-                        current.copy(currentTrack = track, liveRadioStation = station, liveRadioNowPlaying = "")
+                        current.copy(
+                            currentTrack = track,
+                            liveRadioStation = station,
+                            liveRadioNowPlaying = "",
+                            isResolving = false,
+                            liveRadioReconnectAttempt = 0,
+                            playerError = null
+                        )
                     }
                 }
                 if (!adopted) return@collect

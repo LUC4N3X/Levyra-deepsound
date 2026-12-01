@@ -929,15 +929,19 @@ class PlaybackService : MediaLibraryService() {
             val country = com.luc4n3x.levyra.domain.ChartsCatalog
                 .defaultRegionForLanguage(LevyraPreferences(this@PlaybackService).languageCode()).country
             for (candidate in listOf(song, song.second to song.first)) {
-                val artwork = try {
-                    liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(candidate.first, candidate.second), country)
+                val url = try {
+                    withContext(Dispatchers.IO) {
+                        val artwork = liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(candidate.first, candidate.second), country)
+                        artwork?.largeThumbnailUrl?.ifBlank { artwork.thumbnailUrl }
+                            ?.takeIf(String::isNotBlank)
+                            ?.let { LiveRadioArtworkResolver.storeSongArtwork(this@PlaybackService, it) }
+                    }
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {
                     null
                 }
-                val url = artwork?.largeThumbnailUrl?.ifBlank { artwork.thumbnailUrl }.orEmpty()
-                if (url.isBlank()) continue
+                if (url.isNullOrBlank()) continue
                 if (liveRadioSessionMediaId != mediaId || liveRadioSessionSong != song) return@launch
                 liveRadioSessionSong = candidate
                 liveRadioSessionArtwork = url
@@ -1853,7 +1857,13 @@ class PlaybackService : MediaLibraryService() {
                             setArtworkUri(Uri.parse(artwork))
                             setExtras(
                                 Bundle(base.extras ?: Bundle.EMPTY).apply {
-                                    putStringArrayList(EXTRA_ARTWORK_FALLBACKS, arrayListOf(artwork))
+                                    putStringArrayList(
+                                        EXTRA_ARTWORK_FALLBACKS,
+                                        arrayListOf(artwork).apply {
+                                            addAll(base.extras?.getStringArrayList(EXTRA_ARTWORK_FALLBACKS).orEmpty())
+                                            base.artworkUri?.toString()?.let(::add)
+                                        }
+                                    )
                                 }
                             )
                         }
@@ -2130,7 +2140,7 @@ class PlaybackService : MediaLibraryService() {
         val currentId = queueEngine.state.value.currentTrack?.takeIf { it.isLiveRadio() }?.id ?: playingId
         queueSkipJob?.cancel()
         queueSkipJob = serviceScope.launch {
-            val next = try {
+            val station = try {
                 autoLibrary.adjacentRadioStation(currentId, forward)
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -2139,10 +2149,18 @@ class PlaybackService : MediaLibraryService() {
                 null
             } ?: return@launch
             if (player.currentMediaItem?.mediaId != playingId) return@launch
-            val play = player.playWhenReady
-            player.setMediaItem(next)
-            player.prepare()
-            if (play) player.play()
+            withContext(kotlinx.coroutines.NonCancellable) {
+                val next = try {
+                    autoLibrary.playableRadioStation(station)
+                } catch (error: Exception) {
+                    Timber.w("Live radio station skip failed: %s", error.javaClass.simpleName)
+                    return@withContext
+                }
+                val play = player.playWhenReady
+                player.setMediaItem(next)
+                player.prepare()
+                if (play) player.play()
+            }
         }
     }
 
