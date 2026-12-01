@@ -197,13 +197,13 @@ private fun PlayerArtworkHeroSurface(
             .background(Color.Black.copy(alpha = 0.24f), artworkShape)
     ) {
         val songArtwork by com.luc4n3x.levyra.player.PlaybackService.liveRadioSongArtworkFlow.collectAsState()
-        val songCover = songArtwork?.let { it.first == track.id && it.second == track.largeThumbnailUrl } == true
-        if (track.isLiveRadio() && !songCover) {
-            LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)
-        } else if (songCover) {
-            SeamlessArtworkImage(url = artworkUrl, modifier = Modifier.fillMaxSize()) {
+        val songCover = songArtwork?.takeIf { track.isLiveRadio() && it.first == track.id }?.second
+        if (songCover != null) {
+            SeamlessArtworkImage(url = songCover, modifier = Modifier.fillMaxSize()) {
                 InstantArtworkPlaceholder(modifier = Modifier.fillMaxSize())
             }
+        } else if (track.isLiveRadio()) {
+            LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)
         } else {
             MotionArtworkLayer(
                 artwork = motionArtwork,
