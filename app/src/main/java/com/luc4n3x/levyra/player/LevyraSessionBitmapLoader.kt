@@ -66,7 +66,7 @@ internal fun sessionArtworkModels(
     val (local, remote) = fallbacks.partition(::isLocalArtworkModel)
     val urls = (local + listOfNotNull(artworkUri) + remote)
         .distinct()
-        .filter { !liveRadio || RadioUrlPolicy.isAllowed(it) }
+        .filter { !liveRadio || RadioUrlPolicy.isAllowed(it) || isLiveRadioCachedLogo(it) }
     return listOfNotNull(artworkData) + urls
 }
 
@@ -269,3 +269,6 @@ internal class LevyraSessionBitmapLoader(
         }
     }
 }
+
+internal fun isLiveRadioCachedLogo(model: String): Boolean =
+    model.startsWith("file:/") && "/cache/live-radio-artwork/" in model && ".." !in model

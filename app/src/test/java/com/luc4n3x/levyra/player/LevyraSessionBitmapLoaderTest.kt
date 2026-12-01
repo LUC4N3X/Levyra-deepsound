@@ -89,6 +89,13 @@ class LevyraSessionBitmapLoaderTest {
     }
 
     @Test
+    fun cachedRadioLogoIsKeptForLiveRadio() {
+        val logo = "file:///data/user/0/com.luc4n3x.levyra/cache/live-radio-artwork/abc"
+
+        assertEquals(listOf<Any>(logo), sessionArtworkModels(null, logo, emptyList(), liveRadio = true))
+    }
+
+    @Test
     fun transientFailureRetriesOnABoundedSchedule() {
         var attempts = 0
 
