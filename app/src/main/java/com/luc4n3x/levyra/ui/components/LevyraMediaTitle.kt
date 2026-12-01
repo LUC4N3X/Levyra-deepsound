@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.components
 
-import androidx.compose.foundation.MarqueeDefaults
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -66,7 +65,7 @@ internal fun LevyraMediaTitle(
     repeatDelayMillis: Int = LevyraMarqueeSpec.ListDelayMillis,
     initialDelayMillis: Int = repeatDelayMillis,
     iterations: Int = LevyraMarqueeSpec.ListIterations,
-    velocity: Dp = MarqueeDefaults.Velocity
+    velocity: Dp = LevyraMarqueeSpec.Velocity
 ) {
     val animationsEnabled = LocalAnimationsEnabled.current
     val strings = LocalLevyraStrings.current

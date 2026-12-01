@@ -8,16 +8,16 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
 import kotlinx.coroutines.delay
@@ -96,41 +96,44 @@ internal fun LazyRevealItem(
         return
     }
     val revealedByScroll = remember { Snapshot.withoutReadObservation { listState.isScrollInProgress } }
+    val style = if (revealedByScroll) ScrollRevealStyle else EntranceRevealStyle
     val memoryKey = revealKey?.takeIf { revealed != null }
-    var played by if (memoryKey != null) {
+    val played = rememberRevealPlayed(entrance, revealedByScroll, revealed, memoryKey)
+    val progress = remember { Animatable(if (played.value) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (!played.value) {
+            if (style.staggered) delay(HomeEntranceSequence.nextDelayMillis(System.nanoTime()))
+            progress.animateTo(1f, spring(style.damping, style.stiffness))
+            played.value = true
+        }
+        if (memoryKey != null) revealed?.markSeen(memoryKey)
+    }
+    Box(itemMotion.revealMotion(progress, style)) { content() }
+}
+
+private class RevealStyle(val rise: Dp, val restScale: Float, val damping: Float, val stiffness: Float, val staggered: Boolean)
+
+private val EntranceRevealStyle = RevealStyle(HomeEntranceRise, HomeEntranceScale, HomeEntranceDamping, HomeEntranceStiffness, staggered = true)
+private val ScrollRevealStyle = RevealStyle(HomeScrollRevealRise, HomeScrollRevealScale, HomeScrollRevealDamping, HomeScrollRevealStiffness, staggered = false)
+
+@Composable
+private fun rememberRevealPlayed(entrance: Boolean, revealedByScroll: Boolean, revealed: LazyRevealMemory?, memoryKey: Any?): MutableState<Boolean> =
+    if (memoryKey != null) {
         remember { mutableStateOf(!revealedByScroll || revealed?.seen(memoryKey) == true) }
     } else {
         rememberSaveable { mutableStateOf(!entrance && !revealedByScroll) }
     }
-    val progress = remember { Animatable(if (played) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        if (played) {
-            if (memoryKey != null) revealed?.markSeen(memoryKey)
-            return@LaunchedEffect
-        }
-        if (revealedByScroll) {
-            progress.animateTo(1f, spring(HomeScrollRevealDamping, HomeScrollRevealStiffness))
-        } else {
-            delay(HomeEntranceSequence.nextDelayMillis(System.nanoTime()))
-            progress.animateTo(1f, spring(HomeEntranceDamping, HomeEntranceStiffness))
-        }
-        played = true
-        if (memoryKey != null) revealed?.markSeen(memoryKey)
+
+private fun Modifier.revealMotion(progress: Animatable<Float, *>, style: RevealStyle): Modifier =
+    graphicsLayer {
+        val value = progress.value
+        translationY = (1f - value) * style.rise.toPx()
+        val scale = style.restScale + (1f - style.restScale) * value
+        scaleX = scale
+        scaleY = scale
+        alpha = value.coerceIn(0f, 1f)
+        compositingStrategy = CompositingStrategy.ModulateAlpha
     }
-    val rise = if (revealedByScroll) HomeScrollRevealRise else HomeEntranceRise
-    val restScale = if (revealedByScroll) HomeScrollRevealScale else HomeEntranceScale
-    Box(
-        itemMotion.graphicsLayer {
-            val value = progress.value
-            translationY = (1f - value) * rise.toPx()
-            val scale = restScale + (1f - restScale) * value
-            scaleX = scale
-            scaleY = scale
-            alpha = value.coerceIn(0f, 1f)
-            compositingStrategy = CompositingStrategy.ModulateAlpha
-        }
-    ) { content() }
-}
 
 @Composable
 internal fun discussableResonanceTracks(

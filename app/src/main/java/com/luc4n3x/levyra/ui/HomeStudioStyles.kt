@@ -10,7 +10,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import com.luc4n3x.levyra.ui.components.LevyraMorphShape
 import androidx.graphics.shapes.Morph
@@ -2259,7 +2258,7 @@ private fun MxVinylShelf(spec: HomeStyleSpec, items: List<StudioShelfItem>) {
                         style = MaterialTheme.typography.titleSmallEmphasized,
                         color = LevyraText,
                         maxLines = 1,
-                        modifier = Modifier.basicMarquee()
+                        modifier = Modifier.levyraMarquee()
                     )
                     Text(
                         text = item.subtitle,
@@ -3218,7 +3217,7 @@ private fun MxOrganic(spec: HomeStyleSpec, items: List<StudioShelfItem>, isPlayi
                             style = MaterialTheme.typography.titleSmallEmphasized,
                             color = studioTitleColor(item),
                             maxLines = 1,
-                            modifier = Modifier.basicMarquee(),
+                            modifier = Modifier.levyraMarquee(),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -3283,7 +3282,7 @@ private fun MxMorphCarousel(spec: HomeStyleSpec, items: List<StudioShelfItem>, i
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .graphicsLayer { alpha = 0.45f + 0.55f * focus() }
-                        .basicMarquee()
+                        .levyraMarquee()
                 )
                 Text(
                     text = item.subtitle,
@@ -3333,7 +3332,7 @@ private fun MxTonalTiles(spec: HomeStyleSpec, items: List<StudioShelfItem>, isPl
                                     style = MaterialTheme.typography.labelLargeEmphasized,
                                     color = studioTitleColor(item),
                                     maxLines = 1,
-                                    modifier = Modifier.basicMarquee()
+                                    modifier = Modifier.levyraMarquee()
                                 )
                                 Text(
                                     text = item.subtitle,
@@ -4036,7 +4035,7 @@ private fun MxSegmentedList(
                             style = MaterialTheme.typography.titleMediumEmphasized,
                             color = LevyraText,
                             maxLines = 1,
-                            modifier = Modifier.basicMarquee()
+                            modifier = Modifier.levyraMarquee()
                         )
                         Text(
                             text = item.subtitle,
@@ -4254,7 +4253,7 @@ internal fun MxCollectionFan(title: String, collections: List<StudioCollection>,
                         style = MaterialTheme.typography.titleLargeEmphasized,
                         color = LevyraText,
                         maxLines = 1,
-                        modifier = Modifier.basicMarquee()
+                        modifier = Modifier.levyraMarquee()
                     )
                     if (collection.subtitle.isNotBlank()) {
                         Text(

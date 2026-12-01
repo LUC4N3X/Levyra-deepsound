@@ -52,14 +52,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -665,38 +661,13 @@ internal fun ImmersiveMediaTopBar(
         label = "immersive-media-topbar"
     )
     val motion = heroScroll.activeMotion()
-    val collapse: Density.() -> Float = if (motion == null) {
-        { collapseAnimation.value }
-    } else {
-        { if (motion.heroHeightPx > 0f) motion.topBarProgress(height.toPx()) else collapseAnimation.value }
-    }
+    val continuous: () -> Boolean = { motion.measured() != null }
+    val collapse: Density.() -> Float = { motion.measured()?.topBarProgress(height.toPx()) ?: collapseAnimation.value }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .drawBehind {
-                val progress = collapse()
-                if (progress < 1f) {
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.42f * (1f - progress)),
-                            1f to Color.Transparent
-                        )
-                    )
-                }
-                if (progress > 0f) {
-                    val fill = colors.fieldTop.copy(alpha = progress * 0.96f)
-                    drawRect(fill)
-                    if (motion != null && motion.heroHeightPx > 0f) {
-                        val edge = ImmersiveTopBarSoftEdge.toPx()
-                        drawRect(
-                            brush = Brush.verticalGradient(0f to fill, 1f to fill.copy(alpha = 0f), startY = size.height, endY = size.height + edge),
-                            topLeft = Offset(0f, size.height),
-                            size = Size(size.width, edge)
-                        )
-                    }
-                }
-            }
+            .immersiveTopBarBackground(colors.fieldTop, continuous, collapse)
     ) {
         Row(
             modifier = Modifier
@@ -717,12 +688,8 @@ internal fun ImmersiveMediaTopBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .graphicsLayer {
-                        val progress = collapse()
-                        alpha = progress
-                        if (motion != null && motion.heroHeightPx > 0f) translationY = (1f - progress) * ImmersiveTopBarTitleRise.toPx()
-                    }
-                    .then(if (if (motion != null && motion.heroHeightPx > 0f) !collapsed else collapseAnimation.value <= 0.05f) Modifier.clearAndSetSemantics {} else Modifier)
+                    .immersiveTopBarTitle(continuous, collapse)
+                    .then(if (immersiveTopBarTitleHidden(continuous(), collapsed, collapseAnimation.value)) Modifier.clearAndSetSemantics {} else Modifier)
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -733,8 +700,6 @@ internal fun ImmersiveMediaTopBar(
     }
 }
 
-private val ImmersiveTopBarSoftEdge: Dp = 20.dp
-private val ImmersiveTopBarTitleRise: Dp = 10.dp
 internal val ImmersiveTopBarButtonSize: Dp = 40.dp
 internal val ImmersiveTopBarButtonFill: Color = Color.Black.copy(alpha = 0.30f)
 
