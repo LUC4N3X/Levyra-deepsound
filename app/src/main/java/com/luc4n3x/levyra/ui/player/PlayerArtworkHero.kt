@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -195,7 +196,13 @@ private fun PlayerArtworkHeroSurface(
             .clip(artworkShape)
             .background(Color.Black.copy(alpha = 0.24f), artworkShape)
     ) {
-        if (track.isLiveRadio()) {
+        val songArtwork by com.luc4n3x.levyra.player.PlaybackService.liveRadioSongArtworkFlow.collectAsState()
+        val songCover = songArtwork?.takeIf { track.isLiveRadio() && it.first == track.id }?.second
+        if (songCover != null) {
+            SeamlessArtworkImage(url = songCover, modifier = Modifier.fillMaxSize()) {
+                LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)
+            }
+        } else if (track.isLiveRadio()) {
             LiveRadioLogoArtwork(track = track, artworkUrl = artworkUrl)
         } else {
             MotionArtworkLayer(

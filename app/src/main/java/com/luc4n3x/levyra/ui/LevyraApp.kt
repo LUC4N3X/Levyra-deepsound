@@ -20438,6 +20438,7 @@ private fun SettingsOverlay(
                                 )
                             }
                             item { PreferLocalAudioSettingsPanel() }
+                            item { com.luc4n3x.levyra.ui.settings.LiveRadioSongArtworkSettingsPanel() }
                             item { DeviceIntegrationSettingsPanel() }
                             item {
                                 SettingsButton(

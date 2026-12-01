@@ -21,6 +21,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -78,6 +80,40 @@ internal class LiveRadioController(
                         if (current.liveRadioStation?.uuid == station.uuid) current.copy(liveRadioNowPlaying = nowPlaying) else current
                     }
                 }
+            }
+        }
+    }
+
+    fun observeServiceStationChanges() {
+        scope.launch {
+            queueEngine.state.map { it.currentTrack }.distinctUntilChangedBy { it?.id }.collect { track ->
+                val previous = uiState.value.liveRadioStation ?: return@collect
+                if (track == null || !track.isLiveRadio() || track.id == "live-radio:${previous.uuid}") return@collect
+                val station = liveRadioRepository.favorites().firstOrNull { track.id == "live-radio:${it.uuid}" }
+                    ?: return@collect
+                var adopted = false
+                uiState.update { current ->
+                    if (current.liveRadioStation?.uuid != previous.uuid) {
+                        current
+                    } else {
+                        adopted = true
+                        current.copy(
+                            currentTrack = track,
+                            liveRadioStation = station,
+                            liveRadioNowPlaying = "",
+                            isResolving = false,
+                            liveRadioReconnectAttempt = 0,
+                            playerError = null
+                        )
+                    }
+                }
+                if (!adopted) return@collect
+                liveRadioRecoveryAttempt = 0
+                liveRadioSessionRecoveries = 0
+                liveRadioTriedStreams = setOf(station.preferredStreamUrl, station.alternateStreamUrl)
+                liveRadioSiblingStreams = null
+                liveRadioArtwork = ""
+                refreshLiveRadioArtwork(station, track.id)
             }
         }
     }

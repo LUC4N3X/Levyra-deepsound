@@ -19,6 +19,12 @@ changes.
 - The template browser sends the whole sibling list to `setMediaItems`;
   `onSetMediaItems` must handle radio stations and local tracks inside a list.
 - Auto has about four root tabs: new sections must also appear inside Home.
+- ExoPlayer lets `MediaItem` metadata win over ICY stream titles, so the
+  session only ever showed the station. The service's forwarding player
+  overlays `liveRadioMetadataFlow` in `getMediaMetadata()`. Next/previous on a
+  station walks the favorite stations in Auto order
+  (`AndroidAutoLibrary.adjacentRadioStation`) and is advertised only when the
+  station is a favorite and another one exists.
 - Validation: DHU on the real phone (procedure in `levyra-release-check`
   field notes). The emulator ships a stub Android Auto and cannot test this.
 

@@ -90,6 +90,8 @@ internal object LiveRadioArtworkResolver {
         return withContext(Dispatchers.IO) { storeArtwork(appContext, discovered) }
     }
 
+    fun storeSongArtwork(context: Context, url: String): String? = storeArtwork(context.applicationContext, url)
+
     private fun storeArtwork(context: Context, url: String): String? {
         if (!RadioUrlPolicy.isAllowed(url)) return null
         return try {

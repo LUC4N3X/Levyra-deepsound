@@ -1646,6 +1646,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         liveRadio.observeNowPlaying()
+        liveRadio.observeServiceStationChanges()
         viewModelScope.launch {
             try {
                 val pins = speedDialStore.load()

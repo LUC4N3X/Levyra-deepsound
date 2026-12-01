@@ -35,6 +35,7 @@ import com.luc4n3x.levyra.domain.SmartMusicProfile
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.RadioStore
+import com.luc4n3x.levyra.feature.radio.adjacentLiveRadioStation
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
@@ -50,6 +51,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -57,6 +59,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -511,6 +514,24 @@ class AndroidAutoLibrary(
         if (favorites.isEmpty()) return emptyList()
         val groups = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())
         return groups.flatMap { group -> group.items.map { stationItem(it, group.title) } }
+    }
+
+    fun radioSkipTrackIds(): Flow<Set<String>> = radioStore.observeFavorites().map { favorites ->
+        if (favorites.size < 2) emptySet() else favorites.mapTo(HashSet()) { "live-radio:${it.uuid}" }
+    }
+
+    suspend fun favoriteRadioStation(trackId: String): RadioStation? =
+        radioStore.favorites().firstOrNull { "live-radio:${it.uuid}" == trackId }
+
+    suspend fun adjacentRadioStation(currentTrackId: String, forward: Boolean): RadioStation? = withContext(Dispatchers.IO) {
+        val favorites = radioStore.favorites()
+        val ordered = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())
+            .flatMap { it.items }
+        adjacentLiveRadioStation(ordered, currentTrackId, forward)
+    }
+
+    suspend fun playableRadioStation(station: RadioStation): MediaItem = withContext(Dispatchers.IO) {
+        playableRadio(ID_RADIO_STATION_PREFIX + station.uuid)
     }
 
     private fun stationItem(station: RadioStation, groupTitle: String?): MediaItem {
