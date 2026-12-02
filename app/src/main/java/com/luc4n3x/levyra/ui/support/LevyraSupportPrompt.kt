@@ -254,7 +254,6 @@ private fun LevyraSupportPromptDialog(
                         shape = MaterialShapes.Sunny.toShape(),
                         color = colors.tertiary,
                         contentColor = colors.onTertiary,
-                        shadowElevation = 4.dp,
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .padding(end = 12.dp, bottom = 12.dp)

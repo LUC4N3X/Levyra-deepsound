@@ -7,6 +7,7 @@ import com.luc4n3x.levyra.desktop.core.model.CollectionDetail
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.CollectionRef
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
+import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -198,6 +199,11 @@ class CatalogController(
                 else CollectionDetail(ref, CatalogPage(tracks = editorial.ifEmpty { error(COLLECTION_ERROR) }))
             }
         }
+    }
+
+    fun showTracks(ref: CollectionRef, tracks: List<Track>) {
+        cancelCollectionJobs()
+        collectionState.value = CollectionUiState(ref = ref, page = CatalogPage(tracks = tracks))
     }
 
     fun openArtist(name: String) {

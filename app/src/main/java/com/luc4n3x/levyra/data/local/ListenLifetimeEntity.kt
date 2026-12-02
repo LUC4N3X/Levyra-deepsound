@@ -29,6 +29,12 @@ data class ListenLifetimeArtistEntity(
     val lastPlayedAt: Long
 )
 
+data class ListenLifetimeArtistTotal(
+    val name: String,
+    val listenedMs: Long,
+    val countedPlays: Int
+)
+
 data class ListenLifetimeLastPlayed(
     val trackKey: String,
     val lastPlayedAt: Long

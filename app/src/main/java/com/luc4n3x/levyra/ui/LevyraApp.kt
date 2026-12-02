@@ -8783,12 +8783,9 @@ private fun HomeScreen(
         soundtrackArtistPool,
         state.currentTrack?.id
     ) {
-        fun hasArtistPortrait(candidate: HomeSpotlightCandidate): Boolean {
-            return soundtrackArtistPool.any { artist ->
-                homeSoundtrackMatchesArtist(candidate.track, artist.first, artist.second) &&
-                    homeArtistPortraitUrlEligible(artist.third)
-            }
-        }
+        val portraitArtists = HomeSoundtrackArtistKeys.fromPortraitPool(soundtrackArtistPool)
+        fun hasArtistPortrait(candidate: HomeSpotlightCandidate): Boolean =
+            portraitArtists.containsTrackArtist(candidate.track)
         spotlightCandidates.firstOrNull {
             it.track.id == stableSpotlightId && hasArtistPortrait(it)
         }
@@ -10300,12 +10297,9 @@ private fun selectStudioSpotlightCandidate(
     soundtrackArtistPool: List<Triple<String, String, String>>,
     currentTrackId: String?
 ): HomeSpotlightCandidate? {
-    fun hasArtistPortrait(candidate: HomeSpotlightCandidate): Boolean {
-        return soundtrackArtistPool.any { artist ->
-            homeSoundtrackMatchesArtist(candidate.track, artist.first, artist.second) &&
-                homeArtistPortraitUrlEligible(artist.third)
-        }
-    }
+    val portraitArtists = HomeSoundtrackArtistKeys.fromPortraitPool(soundtrackArtistPool)
+    fun hasArtistPortrait(candidate: HomeSpotlightCandidate): Boolean =
+        portraitArtists.containsTrackArtist(candidate.track)
     return spotlightCandidates.firstOrNull {
         it.track.id == stableSpotlightId && hasArtistPortrait(it)
     }
@@ -24502,6 +24496,7 @@ internal fun MiniPlayerToggleButton(
 ) {
     val strings = LocalLevyraStrings.current
     val morphShape = rememberLevyraPlayMorphShape(playing = isPlaying, animated = animated)
+    val ringWaves = isPlaying && animated && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val ringTrack = Color.White.copy(alpha = 0.14f)
     val ringStroke = with(LocalDensity.current) { Stroke(width = MiniPlayerRingStroke.toPx(), cap = StrokeCap.Round) }
     Box(
@@ -24534,7 +24529,7 @@ internal fun MiniPlayerToggleButton(
                 trackColor = ringTrack,
                 stroke = ringStroke,
                 trackStroke = ringStroke,
-                amplitude = { if (isPlaying && animated) 1f else 0f }
+                amplitude = { if (ringWaves) 1f else 0f }
             )
         }
         Box(

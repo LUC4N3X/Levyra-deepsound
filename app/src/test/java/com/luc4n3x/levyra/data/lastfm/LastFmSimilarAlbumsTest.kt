@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data.lastfm
 
 import org.junit.Assert.assertEquals
+import java.nio.file.Files
 import org.junit.Test
 
 class LastFmSimilarAlbumsTest {
@@ -33,5 +34,18 @@ class LastFmSimilarAlbumsTest {
 
         assertEquals(listOf(a1, b1, a2), interleaveSimilarAlbums(listOf(listOf(a1, a2), listOf(b1, a1)), limit = 10))
         assertEquals(listOf(a1, b1), interleaveSimilarAlbums(listOf(listOf(a1, a2), listOf(b1)), limit = 2))
+    }
+
+    @Test
+    fun diskCacheKeepsOnlyTheNewestFreshFiles() {
+        val dir = Files.createTempDirectory("similar-cache").toFile()
+        val now = 10_000_000L
+        (0 until 5).forEach { index -> java.io.File(dir, "$index.json").apply { writeText("{}"); setLastModified(now - index * 1_000L) } }
+        java.io.File(dir, "old.json").apply { writeText("{}"); setLastModified(now - 50_000L) }
+
+        pruneDiskCache(dir, maxFiles = 3, ttlMs = 40_000L, now = now)
+
+        assertEquals(setOf("0.json", "1.json", "2.json"), dir.list()!!.toSet())
+        dir.deleteRecursively()
     }
 }

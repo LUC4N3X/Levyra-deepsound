@@ -299,6 +299,11 @@ internal fun miniArtworkShape(shape: MiniArtworkShape): Shape = when (shape) {
     MiniArtworkShape.Square -> RoundedCornerShape(12)
 }
 
+internal fun miniArtworkShapeIsConvex(shape: MiniArtworkShape): Boolean = when (shape) {
+    MiniArtworkShape.Cookie, MiniArtworkShape.Clover -> false
+    MiniArtworkShape.Circle, MiniArtworkShape.Rounded, MiniArtworkShape.Square -> true
+}
+
 private fun miniTitleStyle(typography: MiniTypography, compact: Boolean): TextStyle {
     val base = if (compact) 14f else 15f
     return when (typography) {
@@ -1081,7 +1086,7 @@ private fun MiniStyledArtwork(
     Box(
         modifier = modifier
             .then(
-                if (style == MiniPlayerStyle.ArtworkFocus) {
+                if (style == MiniPlayerStyle.ArtworkFocus && miniArtworkShapeIsConvex(tuning.artworkShape)) {
                     Modifier.shadow(
                         elevation = 10.dp,
                         shape = shape,

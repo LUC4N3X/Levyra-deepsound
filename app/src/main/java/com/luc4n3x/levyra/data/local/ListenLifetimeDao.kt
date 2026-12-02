@@ -186,6 +186,13 @@ interface ListenLifetimeDao {
     )
     suspend fun topArtists(limit: Int): List<ListenLifetimeArtistEntity>
 
+    @Query(
+        "SELECT trim(name) AS name, SUM(listenedMs) AS listenedMs, SUM(countedPlays) AS countedPlays " +
+            "FROM listen_lifetime_artists WHERE trim(name) != '' GROUP BY lower(trim(name)) " +
+            "ORDER BY listenedMs DESC, countedPlays DESC LIMIT :limit"
+    )
+    suspend fun topArtistTotals(limit: Int): List<ListenLifetimeArtistTotal>
+
     @Query("SELECT * FROM listen_lifetime_artists WHERE artistKey = :artistKey LIMIT 1")
     suspend fun artistByKey(artistKey: String): ListenLifetimeArtistEntity?
 

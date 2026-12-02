@@ -28,29 +28,75 @@ class LastFmGenreChartsTest {
     }
 
     @Test
-    fun parsesTopTracksInRankOrderWithDurations() {
-        val page = LastFmGenreChartParser.parseTopTracks(topTracksBody) as LastFmChartPage.Found
+    fun parsesRecordedTagPagesIntoFiftyRankedTracks() {
+        val rock = LastFmGenreChartParser.parseTagPage(fixture("tag-rock-tracks.html")) as LastFmChartPage.Found
+        val hipHop = LastFmGenreChartParser.parseTagPage(fixture("tag-hip-hop-tracks.html")) as LastFmChartPage.Found
 
-        assertEquals(listOf("Thinkin Bout You", "Pink + White"), page.entries.map { it.title })
-        assertEquals("Frank Ocean", page.entries.first().artist)
-        assertEquals(200_000L, page.entries.first().durationMs)
-        assertEquals(0L, page.entries.last().durationMs)
+        assertEquals(50, rock.entries.size)
+        assertEquals((1..50).toList(), rock.entries.map { it.rank })
+        assertEquals(LastFmChartEntry(1, "Everlong", "Foo Fighters", 0L), rock.entries.first())
+        assertEquals("Lover, You Should've Come Over", rock.entries[2].title)
+        assertEquals(50, hipHop.entries.size)
+        assertTrue(hipHop.entries.all { it.title.isNotBlank() && it.artist.isNotBlank() && !it.title.contains("&#") })
     }
 
     @Test
-    fun skipsEntriesWithoutTitleOrArtist() {
-        val body = """{"tracks":{"track":[{"name":"","artist":{"name":"A"}},{"name":"Song","artist":{}}]}}"""
+    fun fallsBackToVisibleCellsWhenPlayButtonDataDisappears() {
+        val stripped = fixture("tag-rock-tracks.html")
+            .replace(Regex("data-track-name=\"[^\"]*\""), "")
+            .replace(Regex("data-artist-name=\"[^\"]*\""), "")
 
-        val page = LastFmGenreChartParser.parseTopTracks(body) as LastFmChartPage.Found
+        val page = LastFmGenreChartParser.parseTagPage(stripped) as LastFmChartPage.Found
 
-        assertTrue(page.entries.isEmpty())
+        assertEquals(50, page.entries.size)
+        assertEquals("Everlong" to "Foo Fighters", page.entries.first().title to page.entries.first().artist)
     }
 
     @Test
-    fun distinguishesRateLimitFromOtherErrors() {
-        assertEquals(LastFmChartPage.RateLimited, LastFmGenreChartParser.parseTopTracks("""{"error":29,"message":"Rate"}"""))
-        assertTrue(LastFmGenreChartParser.parseTopTracks("""{"error":6,"message":"Missing"}""") is LastFmChartPage.Failed)
-        assertTrue(LastFmGenreChartParser.parseTopTracks("<html>") is LastFmChartPage.Failed)
+    fun usesPageOffsetWhenRankCellIsMissing() {
+        val unranked = fixture("tag-rock-tracks.html").replace(Regex("class=\"chartlist-index\">\\s*\\d+"), "class=\"chartlist-index\">")
+
+        val page = LastFmGenreChartParser.parseTagPage(unranked, rankOffset = 50) as LastFmChartPage.Found
+
+        assertEquals(51, page.entries.first().rank)
+        assertEquals(100, page.entries.last().rank)
+    }
+
+    @Test
+    fun reportsChallengeAndRedesignedPagesAsFailures() {
+        assertEquals(LastFmChartPage.Failed("challenge"), LastFmGenreChartParser.parseTagPage(fixture("challenge.html")))
+        assertEquals(LastFmChartPage.Failed("no chart rows"), LastFmGenreChartParser.parseTagPage("<html><body><div>new layout</div></body></html>"))
+        assertEquals(LastFmChartPage.Failed("no chart rows"), LastFmGenreChartParser.parseTagPage(""))
+    }
+
+    @Test
+    fun parsesDeezerGenreChartFallback() {
+        val body = """{"data":[
+            {"position":2,"title":"Song B (Remastered)","title_short":"Song B","duration":200,"artist":{"name":"Band"}},
+            {"position":1,"title":"Song A","title_short":"","duration":0,"artist":{"name":"Singer"}},
+            {"position":3,"title":"","artist":{"name":"Nobody"}}
+        ],"total":3}"""
+
+        val page = DeezerGenreChart.parse(body) as LastFmChartPage.Found
+
+        assertEquals(listOf("Song A", "Song B"), page.entries.map { it.title })
+        assertEquals(listOf(0L, 200_000L), page.entries.map { it.durationMs })
+        assertTrue(DeezerGenreChart.parse("""{"error":{"type":"DataException","code":800}}""") is LastFmChartPage.Failed)
+        assertTrue(DeezerGenreChart.parse("<html>") is LastFmChartPage.Failed)
+        assertEquals(152, DeezerGenreChart.genreId("rock"))
+        assertNull(DeezerGenreChart.genreId("lo-fi"))
+    }
+
+    @Test
+    fun tagPageRequestCarriesBrowserHeadersAndPage() {
+        val first = lastFmTagPageRequest("hip-hop", 1)
+        val second = lastFmTagPageRequest("lo-fi", 2)
+
+        assertEquals("https://www.last.fm/tag/hip-hop/tracks", first.url.toString())
+        assertEquals("https://www.last.fm/tag/lo-fi/tracks?page=2", second.url.toString())
+        assertEquals("text/html", first.header("Accept"))
+        assertNotNull(first.header("Accept-Language"))
+        assertTrue(first.header("User-Agent").orEmpty().startsWith("Mozilla/5.0"))
     }
 
     @Test
@@ -124,10 +170,6 @@ class LastFmGenreChartsTest {
     private fun entry(rank: Int, title: String, artist: String, durationMs: Long = 0L) =
         LastFmChartEntry(rank = rank, title = title, artist = artist, durationMs = durationMs)
 
-    private val topTracksBody = """
-        {"tracks":{"track":[
-          {"name":"Pink + White","duration":"0","artist":{"name":"Frank Ocean"},"@attr":{"rank":"2"}},
-          {"name":"Thinkin Bout You","duration":"200","artist":{"name":"Frank Ocean"},"@attr":{"rank":"1"}}
-        ],"@attr":{"tag":"rnb","page":"1"}}}
-    """.trimIndent()
+    private fun fixture(name: String): String =
+        requireNotNull(javaClass.classLoader?.getResource("lastfm/$name")) { name }.readText()
 }

@@ -27,7 +27,56 @@ class HomeSoundtrackHeroTest {
         assertFalse(homeSoundtrackMatchesArtist(track("x", "Macan"), primary, ""))
     }
 
-    private fun track(id: String, artist: String): Track = Track(
+    @Test
+    fun `artist keys agree with the pairwise matcher`() {
+        val tracks = listOf(
+            track("a", "Miyagi & Andy Panda"),
+            track("b", "Lazza feat. Sfera"),
+            track("c", "Unknown", browseIds = listOf("UCbrowse")),
+            track("d", "")
+        )
+        val pool = listOf(
+            Triple("Miyagi", "", "https://example.com/m.jpg"),
+            Triple("lazza", "", "https://example.com/l.jpg"),
+            Triple("Someone", "ucBROWSE", "https://example.com/s.jpg"),
+            Triple("Macan", "", "https://example.com/x.jpg"),
+            Triple("", "", "https://example.com/blank.jpg"),
+            Triple("Andy Panda", "", "http://example.com/insecure.jpg")
+        )
+        val trackKeys = HomeSoundtrackArtistKeys.fromTracks(tracks)
+        pool.forEach { (name, browseId, _) ->
+            assertEquals(
+                tracks.any { homeSoundtrackMatchesArtist(it, name, browseId) },
+                trackKeys.containsArtist(name, browseId)
+            )
+        }
+        val portraitKeys = HomeSoundtrackArtistKeys.fromPortraitPool(pool)
+        tracks.forEach { track ->
+            assertEquals(
+                pool.any { (name, browseId, url) ->
+                    homeSoundtrackMatchesArtist(track, name, browseId) && homeArtistPortraitUrlEligible(url)
+                },
+                portraitKeys.containsTrackArtist(track)
+            )
+        }
+    }
+
+    @Test
+    fun `companions skip the hero and keep the portrait order`() {
+        val tracks = listOf(track("a", "Tananai"), track("b", "Lazza"), track("c", "883"))
+        val pool = listOf(
+            Triple("Tananai", "", "https://example.com/t.jpg"),
+            Triple("Lazza", "", "https://example.com/l.jpg"),
+            Triple("883", "", "https://example.com/8.jpg"),
+            Triple("Macan", "", "https://example.com/m.jpg")
+        )
+        assertEquals(
+            listOf("https://example.com/l.jpg", "https://example.com/8.jpg"),
+            homeSoundtrackCompanions(tracks, pool, "Tananai")
+        )
+    }
+
+    private fun track(id: String, artist: String, browseIds: List<String> = emptyList()): Track = Track(
         id = id,
         title = "Track $id",
         artist = artist,
@@ -44,6 +93,7 @@ class HomeSoundtrackHeroTest {
         replayScore = 50,
         cacheScore = 0,
         accentStart = 0,
-        accentEnd = 0
+        accentEnd = 0,
+        artistBrowseIds = browseIds
     )
 }

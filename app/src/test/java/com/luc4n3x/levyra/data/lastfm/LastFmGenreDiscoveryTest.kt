@@ -121,6 +121,84 @@ class LastFmGenreDiscoveryTest {
     }
 
     @Test
+    fun artistsPageReadsTheRankedArtistNames() {
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(fixture("tag-rock-artists.html"))
+        )
+    }
+
+    @Test
+    fun albumsPageReadsTitleArtistAndCover() {
+        val albums = requireNotNull(LastFmGenreDiscoveryParser.parseAlbumsPage(fixture("tag-rock-albums.html")))
+        assertEquals(listOf("All We Know Is Falling", "Stadium Arcadium", "Viva la Vida or Death and All His Friends"), albums.map { it.title })
+        assertEquals(listOf("Paramore", "Red Hot Chili Peppers", "Coldplay"), albums.map { it.artist })
+        assertTrue(albums.all { it.imageUrl.startsWith("https://lastfm-img.freetls.fastly.net/") })
+    }
+
+    @Test
+    fun wikiPageReadsTheCleanDescription() {
+        val about = requireNotNull(LastFmGenreDiscoveryParser.parseWikiPage(fixture("tag-rock-wiki.html")))
+        assertTrue(about, about.startsWith("Rock music is a type of music"))
+        assertFalse(about, about.contains("<"))
+        assertEquals("", LastFmGenreDiscoveryParser.parseWikiPage("<html><body>no wiki yet</body></html>"))
+    }
+
+    @Test
+    fun challengeOrEmptyPagesAreUnavailableNotEmpty() {
+        val challenge = fixture("challenge.html")
+        assertEquals(null, LastFmGenreDiscoveryParser.parseArtistsPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseAlbumsPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseWikiPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseArtistsPage("<html><body></body></html>"))
+    }
+
+    @Test
+    fun redesignedPagesStillParseThroughFallbackStrategies() {
+        val artists = fixture("tag-rock-artists.html").replace("big-artist-list-title", "artist-heading-v2")
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(artists)
+        )
+        val bareArtists = artists.replace("itemtype=\"http://schema.org/MusicGroup\"", "")
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(bareArtists)
+        )
+        val albums = fixture("tag-rock-albums.html")
+            .replace("resource-list--release-list-item-wrap", "album-card-v2")
+            .replace("resource-list--release-list-item-name", "album-card-title")
+            .replace("resource-list--release-list-item-artist", "album-card-by")
+        assertEquals(
+            listOf("Paramore", "Red Hot Chili Peppers", "Coldplay"),
+            LastFmGenreDiscoveryParser.parseAlbumsPage(albums)?.map { it.artist }
+        )
+        val wiki = """<html><head><meta property="og:description" content="Rock music is a type of music."></head><body></body></html>"""
+        assertEquals("Rock music is a type of music.", LastFmGenreDiscoveryParser.parseWikiPage(wiki))
+    }
+
+    @Test
+    fun similarArtistsPageReadsTheSimilarNames() {
+        val item = { name: String, path: String ->
+            """<li class="similar-artists-item-wrap" itemscope itemtype="http://schema.org/MusicGroup"><h3 class="similar-artists-item-name" itemprop="name">
+                <a href="/music/$path" itemprop="url" class="link-block-target">$name</a></h3></li>"""
+        }
+        val html = "<html><head><title>Similar | Last.fm</title></head><body><ol>" + item("Band One", "Band+One") + item("Duo &amp; Co", "Duo+%26+Co") + "</ol></body></html>"
+        assertEquals(listOf("Band One", "Duo & Co"), LastFmGenreDiscoveryParser.parseSimilarArtistsPage(html))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseSimilarArtistsPage(fixture("challenge.html")))
+        assertEquals("/music/AC%2FDC/+albums", lastFmArtistPageRequest("AC/DC", "+albums").url.encodedPath)
+    }
+
+    @Test
+    fun wikiLinksKeepTheirWords() {
+        val html = """<html><body><div class="wiki-content">Jazz grew from <a href="/tag/blues">blues</a> and <a href="/tag/ragtime">ragtime</a>.</div></body></html>"""
+        assertEquals("Jazz grew from blues and ragtime.", LastFmGenreDiscoveryParser.parseWikiPage(html))
+    }
+
+    private fun fixture(name: String): String =
+        requireNotNull(javaClass.classLoader?.getResource("lastfm/$name")) { name }.readText()
+
+    @Test
     fun memoryCacheIsBoundedAndKeepsRecentEntries() {
         val cache = lastFmMemoryCache<Int>(2)
         cache["a"] = 1

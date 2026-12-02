@@ -44,7 +44,7 @@ class HomeFeedController(
     private val catalog: CatalogRepository,
     private val libraryStore: LibraryStore,
     private val moods: MoodsRepository,
-    private val videoChart: MusicVideoChart = MusicVideoChart(catalog),
+    private val videoChart: MusicVideoChart = MusicVideoChart(),
     private val editorialPicks: EditorialPicksService? = null
 ) {
     private val state = MutableStateFlow(HomeFeedState())

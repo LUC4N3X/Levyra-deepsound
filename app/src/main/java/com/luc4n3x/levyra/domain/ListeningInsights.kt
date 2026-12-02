@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
 enum class ListeningInsightsPeriod {
     Day,
@@ -61,7 +62,24 @@ data class ListeningInsightsArtist(
     val listenedMs: Long = 0L,
     val plays: Int = 0,
     val trackCount: Int = 0
-)
+) {
+    val identityKey: String get() = name.trim().lowercase(Locale.ROOT)
+}
+
+fun mergeInsightsTopArtists(artists: List<ListeningInsightsArtist>): List<ListeningInsightsArtist> =
+    artists
+        .filter { it.identityKey.isNotEmpty() }
+        .groupBy { it.identityKey }
+        .values
+        .map { aliases ->
+            aliases.first().copy(
+                name = aliases.first().name.trim(),
+                listenedMs = aliases.sumOf { it.listenedMs },
+                plays = aliases.sumOf { it.plays },
+                trackCount = aliases.sumOf { it.trackCount }
+            )
+        }
+        .sortedWith(compareByDescending<ListeningInsightsArtist> { it.listenedMs }.thenByDescending { it.plays })
 
 @Immutable
 data class ListeningInsightsHistoryItem(

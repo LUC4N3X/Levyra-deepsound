@@ -1,7 +1,7 @@
 package com.luc4n3x.levyra.data.lastfm
 
 import android.content.Context
-import com.luc4n3x.levyra.BuildConfig
+import com.luc4n3x.levyra.data.hqaudio.AlternativeTrackText
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +17,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.File
+import java.net.URLDecoder
 import java.security.MessageDigest
 import java.util.Locale
 
@@ -39,6 +40,9 @@ internal sealed interface LastFmTagPage<out T> {
 internal object LastFmGenreDiscoveryParser {
     private const val RATE_LIMIT_ERROR = 29
     private const val PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
+    private const val ALBUM_ITEM_SPAN = 8_000
+    private const val WIKI_SPAN = 40_000
+    private const val META_SPAN = 4_000
     private val anchor = Regex("<a\\b[^>]*>.*?</a>\\.?", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
     private val tag = Regex("<[^>]+>")
     private val spaces = Regex("[ \\t\\x0B\\f]+")
@@ -73,6 +77,85 @@ internal object LastFmGenreDiscoveryParser {
             val image = largestImage(item.optJSONArray("image")) ?: return@mapNotNull null
             LastFmDiscoveryAlbum(title, artist, image)
         }.distinctBy { "${it.artist.lowercase(Locale.ROOT)}|${it.title.lowercase(Locale.ROOT)}" }
+    }
+
+    private class Probe(val marker: String, val pattern: Regex, val span: Int)
+
+    private val artistStrategies = listOf(
+        Probe("big-artist-list-title", Regex("big-artist-list-title\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 800),
+        Probe("itemtype=\"http://schema.org/MusicGroup\"", Regex("itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 3_000),
+        Probe("href=\"/music/", Regex("href=\"/music/([^\"/?#]+)\"[^>]*class=\"link-block-target\""), 400)
+    )
+    private val albumItemMarkers = listOf("resource-list--release-list-item-wrap", "itemtype=\"http://schema.org/MusicAlbum\"")
+    private val albumNameStrategies = listOf(
+        Regex("class=\"resource-list--release-list-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
+        Regex("itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>")
+    )
+    private val albumArtistStrategies = listOf(
+        Regex("class=\"resource-list--release-list-item-artist\"[\\s\\S]*?<a\\b[^>]*>([^<]+)</a>"),
+        Regex("itemprop=\"byArtist\"[\\s\\S]*?<a\\b[^>]*>([^<]+)</a>"),
+        Regex("href=\"/music/([^\"/?#]+)/[^\"/?#]+\"")
+    )
+    private val albumImage = Regex("<img[^>]*src=\"(https://[^\"]+)\"")
+    private val wikiContent = Regex("^<div class=\"wiki-content\"[^>]*>([\\s\\S]*?)</div>")
+    private val metaContent = Regex("^[^>]*content=\"([^\"]*)\"")
+    private val metaMarkers = listOf("property=\"og:description\"", "name=\"description\"")
+    private val anchorTag = Regex("</?a\\b[^>]*>", RegexOption.IGNORE_CASE)
+
+    private val similarArtistStrategies = listOf(
+        Probe("similar-artists-item-name", Regex("similar-artists-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 800)
+    ) + artistStrategies.drop(1)
+
+    fun parseArtistsPage(html: String): List<String>? = artistsFrom(html, artistStrategies)
+
+    fun parseSimilarArtistsPage(html: String): List<String>? = artistsFrom(html, similarArtistStrategies)
+
+    private fun artistsFrom(html: String, strategies: List<Probe>): List<String>? {
+        if (isLastFmChallenge(html)) return null
+        return strategies.firstNotNullOfOrNull { strategy ->
+            lastFmHtmlWindows(html, strategy.marker, strategy.span)
+                .mapNotNull { window -> strategy.pattern.find(window)?.let { capture(strategy.pattern, it) } }
+                .filter(::isRealName)
+                .distinctBy { it.lowercase(Locale.ROOT) }
+                .toList()
+                .takeIf { it.isNotEmpty() }
+        }
+    }
+
+    fun parseAlbumsPage(html: String): List<LastFmDiscoveryAlbum>? {
+        if (isLastFmChallenge(html)) return null
+        return albumItemMarkers.firstNotNullOfOrNull { marker ->
+            lastFmHtmlWindows(html, marker, ALBUM_ITEM_SPAN, "</li>").mapNotNull { item ->
+                val title = firstValue(item, albumNameStrategies) ?: return@mapNotNull null
+                val artist = firstValue(item, albumArtistStrategies) ?: return@mapNotNull null
+                val image = albumImage.find(item)?.groupValues?.get(1)?.takeUnless { it.contains(PLACEHOLDER_IMAGE) } ?: return@mapNotNull null
+                LastFmDiscoveryAlbum(title, artist, image)
+            }.distinctBy { "${it.artist.lowercase(Locale.ROOT)}|${it.title.lowercase(Locale.ROOT)}" }
+                .toList()
+                .takeIf { it.isNotEmpty() }
+        }
+    }
+
+    fun parseWikiPage(html: String, maxChars: Int = 600): String? {
+        if (isLastFmChallenge(html)) return null
+        val wiki = lastFmHtmlWindows(html, "<div class=\"wiki-content\"", WIKI_SPAN, "</div>").firstOrNull()
+            ?.let { wikiContent.find(it)?.groupValues?.get(1) }
+            ?.takeIf(String::isNotBlank)
+        val content = wiki ?: metaMarkers.firstNotNullOfOrNull { marker ->
+            lastFmHtmlWindows(html, marker, META_SPAN).firstOrNull()?.let { metaContent.find(it.substring(marker.length))?.groupValues?.get(1) }?.takeIf(String::isNotBlank)
+        } ?: return ""
+        return cleanAbout(AlternativeTrackText.decodeHtmlEntities(anchorTag.replace(content, "")), maxChars)
+    }
+
+    private fun firstValue(item: String, strategies: List<Regex>): String? =
+        strategies.firstNotNullOfOrNull { strategy -> strategy.find(item)?.let { capture(strategy, it) }?.takeIf(::isRealName) }
+
+    private fun decode(value: String): String = AlternativeTrackText.decodeHtmlEntities(value).trim()
+
+    private fun capture(strategy: Regex, match: MatchResult): String {
+        val raw = match.groupValues[1]
+        val text = if (strategy.pattern.contains("href=")) runCatching { URLDecoder.decode(raw, Charsets.UTF_8.name()) }.getOrDefault(raw) else raw
+        return decode(text)
     }
 
     fun cleanAbout(summary: String, maxChars: Int): String {
@@ -154,10 +237,7 @@ internal fun mergeLastFmDiscovery(
     )
 }
 
-class LastFmGenreDiscoveryRepository(
-    context: Context,
-    private val apiKey: String = BuildConfig.LASTFM_API_KEY
-) {
+class LastFmGenreDiscoveryRepository(context: Context) {
     private val appContext = context.applicationContext
     private val httpClient: OkHttpClient by lazy { LevyraHttpClientFactory.feeds(appContext) }
     private val cacheDir: File by lazy { File(appContext.cacheDir, CACHE_DIRECTORY) }
@@ -171,7 +251,7 @@ class LastFmGenreDiscoveryRepository(
 
     suspend fun discovery(tags: List<String>, languageCode: String): LastFmGenreDiscovery? = withContext(Dispatchers.IO) {
         val cleanTags = normalizedTags(tags)
-        if (cleanTags.isEmpty() || apiKey.isBlank()) return@withContext null
+        if (cleanTags.isEmpty()) return@withContext null
         val key = cacheKey(cleanTags, languageCode)
         val stored = readCache(key)
         if (stored != null && System.currentTimeMillis() - stored.savedAtMs in 0 until CACHE_TTL_MS) {
@@ -180,13 +260,9 @@ class LastFmGenreDiscoveryRepository(
         val lang = lastFmLanguage(languageCode)
         val primary = cleanTags.first()
         val (about, artists, albums) = coroutineScope {
-            val about = async { request("tag.getinfo", primary, mapOf("lang" to lang), LastFmGenreDiscoveryParser::parseAbout) }
-            val artists = cleanTags.map { tag ->
-                async { request("tag.gettopartists", tag, mapOf("limit" to PER_TAG_LIMIT.toString()), LastFmGenreDiscoveryParser::parseTopArtists) }
-            }
-            val albums = cleanTags.map { tag ->
-                async { request("tag.gettopalbums", tag, mapOf("limit" to PER_TAG_LIMIT.toString()), LastFmGenreDiscoveryParser::parseTopAlbums) }
-            }
+            val about = async { wiki(primary, lang) }
+            val artists = cleanTags.map { tag -> async { page(tag, "artists")?.let(LastFmGenreDiscoveryParser::parseArtistsPage) } }
+            val albums = cleanTags.map { tag -> async { page(tag, "albums")?.let(LastFmGenreDiscoveryParser::parseAlbumsPage) } }
             Triple(about.await(), artists.awaitAll(), albums.awaitAll())
         }
         val merged = mergeLastFmDiscovery(about, artists, albums, stored?.discovery, SECTION_LIMIT)
@@ -194,12 +270,31 @@ class LastFmGenreDiscoveryRepository(
         merged.discovery.takeUnless { it.isEmpty } ?: stored?.discovery
     }
 
-    private suspend fun <T> request(
-        method: String,
-        tag: String,
-        extra: Map<String, String>,
-        parse: (String) -> LastFmTagPage<T>
-    ): T? = lastFmGet(httpClient, apiKey, mapOf("method" to method, "tag" to tag) + extra, parse)
+    suspend fun topArtists(tags: List<String>, languageCode: String): List<String> = withContext(Dispatchers.IO) {
+        val cleanTags = normalizedTags(tags)
+        if (cleanTags.isEmpty()) return@withContext emptyList()
+        val key = cacheKey(cleanTags, languageCode)
+        val artistsKey = "$key#artists"
+        val stored = listOf(artistsKey, key).mapNotNull(::readCache).filter { it.discovery.artists.isNotEmpty() }
+        stored.firstOrNull { System.currentTimeMillis() - it.savedAtMs in 0 until CACHE_TTL_MS }?.let { return@withContext it.discovery.artists }
+        val lists = coroutineScope {
+            cleanTags.map { tag -> async { page(tag, "artists", prefixBytes = ARTISTS_PAGE_PREFIX)?.let(LastFmGenreDiscoveryParser::parseArtistsPage) } }.awaitAll()
+        }
+        val artists = interleaveDistinct(lists.map { it.orEmpty() }, SECTION_LIMIT)
+        if (artists.isNotEmpty()) writeCache(artistsKey, Stored(System.currentTimeMillis(), LastFmGenreDiscovery("", artists, emptyList())))
+        artists.ifEmpty { stored.firstOrNull()?.discovery?.artists.orEmpty() }
+    }
+
+    private suspend fun page(tag: String, section: String, language: String = "", prefixBytes: Long = 0L): String? =
+        fetchLastFmHtml(httpClient, lastFmTagPageRequest(tag, 1, section, language), prefixBytes)
+
+    private suspend fun wiki(tag: String, language: String): String? {
+        val localized = language.takeIf { it in LAST_FM_SITE_LANGUAGES }
+            ?.let { page(tag, "wiki", it) }
+            ?.let(LastFmGenreDiscoveryParser::parseWikiPage)
+            ?.takeIf(String::isNotBlank)
+        return localized ?: page(tag, "wiki")?.let(LastFmGenreDiscoveryParser::parseWikiPage)
+    }
 
     private fun normalizedTags(tags: List<String>): List<String> =
         tags.map { it.trim().lowercase(Locale.ROOT) }.filter { it.isNotBlank() }.distinct()
@@ -261,11 +356,12 @@ class LastFmGenreDiscoveryRepository(
     private companion object {
         const val CACHE_DIRECTORY = "lastfm-genre-discovery"
         const val CACHE_TTL_MS = 24L * 60L * 60L * 1000L
-        const val PER_TAG_LIMIT = 30
         const val SECTION_LIMIT = 20
+        const val ARTISTS_PAGE_PREFIX = 96L * 1024L
     }
 }
 
+private val LAST_FM_SITE_LANGUAGES = setOf("de", "es", "fr", "it", "ja", "pl", "pt", "ru", "sv", "tr", "zh")
 private const val LAST_FM_API_URL = "https://ws.audioscrobbler.com/2.0/"
 private const val LAST_FM_MAX_RESPONSE_CHARS = 2 * 1024 * 1024
 

@@ -87,23 +87,20 @@ class MoodsRepository(
         val home = async { curatedHome(languageTag, country) }
         val mixedShelves = mixed.await()
         val homeShelves = home.await()
-        val source = mixedShelves.filter { it.playlistOnly }
-            .ifEmpty { homeShelves.filter { it.browseId == ROOT_BROWSE_ID && it.playlistOnly } }
-            .ifEmpty { homeShelves.filter { it.playlistOnly } }
-            .ifEmpty { homeShelves }
+        fun usable(shelves: List<MoodShelf>) =
+            shelves.map { shelf -> shelf.copy(playlists = shelf.playlists.filterNot { it.id == NEW_RELEASE_MIX_ID }) }.filter { it.playlists.isNotEmpty() }
+        val source = usable(mixedShelves.filter { it.playlistOnly })
+            .ifEmpty { usable(homeShelves.filter { it.browseId == ROOT_BROWSE_ID && it.playlistOnly }) }
+            .ifEmpty { usable(homeShelves.filter { it.playlistOnly }) }
+            .ifEmpty { usable(homeShelves) }
         if (source.isEmpty()) return@withContext emptyList()
-        val featured = homeShelves.asSequence()
-            .filter { it.browseId.startsWith("FEmusic_new_releases") }
-            .flatMap { it.playlists.asSequence() }
-            .firstOrNull { it.artworkUrl.isNotBlank() }
-            ?: music.browse(languageTag, country, "VL$FEATURED_PLAYLIST_ID", "")?.let { MoodsParser.featuredPlaylist(it, FEATURED_PLAYLIST_ID) }
-        val ordered = MoodsParser.orderCurated(source, featured)
-        val lead = ordered.first()
+        val ordered = MoodsParser.orderCurated(source)
+        val lead = ordered.firstOrNull() ?: return@withContext emptyList()
         val missing = FEATURED_SHELF_SIZE - lead.playlists.size
         if (missing <= 0) return@withContext ordered
         val used = lead.playlists.mapTo(HashSet()) { it.id }
-        val additions = homeShelves.asSequence().flatMap { it.playlists.asSequence() }
-            .filter { it.artworkUrl.isNotBlank() && used.add(it.id) }.take(missing).toList()
+        val additions = homeShelves.asSequence().filterNot { it.browseId.startsWith("FEmusic_new_releases") }.flatMap { it.playlists.asSequence() }
+            .filter { it.artworkUrl.isNotBlank() && it.id != NEW_RELEASE_MIX_ID && used.add(it.id) }.take(missing).toList()
         val decadePicks = if (additions.size < missing) {
             MoodsParser.decadePlaylists(shelves(DECADES_PARAMS, languageTag, country))
                 .filter { used.add(it.id) }.take(missing - additions.size)
@@ -164,7 +161,7 @@ class MoodsRepository(
         private const val EXPLORE_BROWSE_ID = "FEmusic_explore"
         private const val FEATURED_PAGES = 3
         private const val FEATURED_SHELF_SIZE = 7
-        private const val FEATURED_PLAYLIST_ID = "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA"
+        private const val NEW_RELEASE_MIX_ID = "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA"
         private val EVERYDAY_PARAMS = listOf(
             "ggMPOg1uXzIxYkNac21YZ2Z0", "ggMPOg1uX0NvNGNhWThMYWRh",
             "ggMPOg1uX1JOQWZFeDByc2Jm", "ggMPOg1uX1MxaFQ3Z0JMZkN4",
@@ -234,30 +231,11 @@ internal object MoodsParser {
     fun playlists(root: JSONObject): List<MoodPlaylist> =
         objects(root, setOf("musicTwoRowItemRenderer")).mapNotNull(::playlist).distinctBy { it.id }
 
-    fun orderCurated(shelves: List<MoodShelf>, featured: MoodPlaylist?): List<MoodShelf> {
-        val ordered = shelves.map { shelf ->
+    fun orderCurated(shelves: List<MoodShelf>): List<MoodShelf> =
+        shelves.map { shelf ->
             val chart = shelf.playlists.firstOrNull { it.title.contains("Trending 20", ignoreCase = true) }
             if (chart == null) shelf else shelf.copy(playlists = listOf(chart) + shelf.playlists.filterNot { it.id == chart.id })
         }
-        if (featured == null) return ordered
-        if (ordered.any { shelf -> shelf.playlists.any { it.id == featured.id } }) {
-            if (featured.artworkUrl.isBlank()) return ordered
-            return ordered.map { shelf ->
-                shelf.copy(playlists = shelf.playlists.map { if (it.id == featured.id) it.copy(artworkUrl = featured.artworkUrl) else it })
-            }
-        }
-        return ordered.mapIndexed { index, shelf ->
-            if (index != 0) shelf else shelf.copy(playlists = shelf.playlists.take(1) + featured + shelf.playlists.drop(1))
-        }
-    }
-
-    fun featuredPlaylist(root: JSONObject, id: String): MoodPlaylist? =
-        objects(root, setOf("musicDetailHeaderRenderer", "musicResponsiveHeaderRenderer"))
-            .firstNotNullOfOrNull { header ->
-                header.text("title").takeIf(String::isNotBlank)?.let { title ->
-                    MoodPlaylist(id, title, header.text("subtitle"), desktopArtistArtworkUrl(bestThumbnail(header), 544))
-                }
-            }
 
     fun continuation(root: JSONObject): String? =
         listOf("nextContinuationData" to "continuation", "reloadContinuationData" to "continuation", "continuationCommand" to "token")

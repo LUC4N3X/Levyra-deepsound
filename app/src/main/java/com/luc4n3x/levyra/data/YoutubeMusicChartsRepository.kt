@@ -7,6 +7,7 @@ import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
 import com.luc4n3x.levyra.domain.LevyraContentLocales
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.parseCompactViewCount
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -163,6 +164,45 @@ internal class YoutubeMusicChartsRepository(context: Context) {
             }
     }
 
+    suspend fun topMusicVideos(country: String, limit: Int): List<Track> = withContext(Dispatchers.IO) {
+        val request = chartRequest(country, limit)
+        val local = musicVideoChart(request)
+        if (local.isNotEmpty() || request.country == VIDEO_FALLBACK_COUNTRY) return@withContext local
+        musicVideoChart(request.copy(country = VIDEO_FALLBACK_COUNTRY))
+    }
+
+    private suspend fun musicVideoChart(request: ChartRequest): List<Track> {
+        val payload = JSONObject()
+            .put("context", clientContext(VIDEO_CHART_TITLE_LANGUAGE, request.country))
+            .put("browseId", "FEmusic_charts")
+            .put("formData", JSONObject().put("selectedValues", JSONArray().put(request.country)))
+        val body = postBrowse(payload, "https://music.youtube.com/charts") ?: return emptyList()
+        val playlistId = YoutubeMusicChartPageParser.topMusicVideosPlaylistId(body)
+        if (playlistId.isBlank()) return emptyList()
+        val tracks = try {
+            fetchPlaylistTracks(playlistId, request)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Throwable) {
+            Timber.w(error, "YouTube music video chart failed for %s", request.country)
+            emptyList()
+        }
+        val chart = tracks.filter { it.id.isNotBlank() && it.title.isNotBlank() && it.videoUrl.isNotBlank() }
+            .distinctBy { it.id }
+            .take(request.limit)
+        return withViewCounts(chart, request.country)
+    }
+
+    private suspend fun withViewCounts(tracks: List<Track>, country: String): List<Track> {
+        if (tracks.isEmpty()) return tracks
+        val payload = JSONObject()
+            .put("context", clientContext(VIDEO_CHART_TITLE_LANGUAGE, country))
+            .put("videoIds", JSONArray(tracks.map { it.id }))
+        val body = postBrowse(payload, "https://music.youtube.com/charts", QUEUE_ENDPOINT) ?: return tracks
+        val views = YoutubeMusicChartPageParser.queueViewCounts(body)
+        return tracks.map { track -> views[track.id]?.let { track.copy(youtubeViewCount = it) } ?: track }
+    }
+
     suspend fun topArtists(country: String, languageCode: String): List<com.luc4n3x.levyra.domain.ArtistHit> = withContext(Dispatchers.IO) {
         val payload = JSONObject()
             .put("context", clientContext(languageCode, country))
@@ -196,11 +236,11 @@ internal class YoutubeMusicChartsRepository(context: Context) {
         )
     }
 
-    private suspend fun postBrowse(payload: JSONObject, referer: String): String? =
+    private suspend fun postBrowse(payload: JSONObject, referer: String, endpoint: String = BROWSE_ENDPOINT): String? =
         suspendCancellableCoroutine { continuation ->
             val requestBody = payload.toString().toRequestBody(JSON_MEDIA_TYPE)
             val builder = Request.Builder()
-                .url("https://music.youtube.com/youtubei/v1/browse?key=${BuildConfig.YOUTUBE_INNERTUBE_API_KEY}&prettyPrint=false")
+                .url("https://music.youtube.com/youtubei/v1/$endpoint?key=${BuildConfig.YOUTUBE_INNERTUBE_API_KEY}&prettyPrint=false")
                 .post(requestBody)
                 .header("Accept", "application/json")
                 .header("Content-Type", "application/json")
@@ -252,6 +292,10 @@ internal class YoutubeMusicChartsRepository(context: Context) {
 
     private companion object {
         const val DEFAULT_COUNTRY = "IT"
+        const val VIDEO_FALLBACK_COUNTRY = "US"
+        const val VIDEO_CHART_TITLE_LANGUAGE = "en"
+        const val BROWSE_ENDPOINT = "browse"
+        const val QUEUE_ENDPOINT = "music/get_queue"
         const val CLIENT_VERSION = "1.20260423.01.00"
         const val PLAYLIST_STORE_NAME = "levyra_youtube_music_charts"
         const val PLAYLIST_ID_TTL_MS = 7L * 24L * 60L * 60L * 1000L
@@ -292,6 +336,38 @@ internal object YoutubeMusicChartPageParser {
             if (playlistIds.isNotEmpty()) return playlistIds.first()
         }
         return ""
+    }
+
+    fun topMusicVideosPlaylistId(body: String): String {
+        val root = runCatching { JSONObject(body) }.getOrNull() ?: return ""
+        val cards = mutableListOf<JSONObject>()
+        collectObjectsByKey(root, "musicTwoRowItemRenderer", cards)
+        return cards.firstNotNullOfOrNull { card ->
+            val title = card.optJSONObject("title")?.optJSONArray("runs")?.let { runs ->
+                (0 until runs.length()).joinToString("") { runs.optJSONObject(it)?.optString("text").orEmpty() }
+            }.orEmpty()
+            playlistBrowseId(card).takeIf { title.startsWith(TOP_MUSIC_VIDEOS_TITLE, ignoreCase = true) && it.isNotBlank() }
+        }.orEmpty()
+    }
+
+    private const val TOP_MUSIC_VIDEOS_TITLE = "Top 100 Music Videos"
+
+    fun queueViewCounts(body: String): Map<String, Long> {
+        val root = runCatching { JSONObject(body) }.getOrNull() ?: return emptyMap()
+        val rows = mutableListOf<JSONObject>()
+        collectObjectsByKey(root, "playlistPanelVideoRenderer", rows)
+        return rows.mapNotNull { row ->
+            val videoId = row.optString("videoId").takeIf(String::isNotBlank) ?: return@mapNotNull null
+            val byline = row.optJSONObject("longBylineText")?.optJSONArray("runs")?.let { runs ->
+                (0 until runs.length()).joinToString("") { runs.optJSONObject(it)?.optString("text").orEmpty() }
+            }.orEmpty()
+            val views = byline.split('•').map(String::trim)
+                .firstOrNull { it.endsWith(" views", ignoreCase = true) || it.endsWith(" view", ignoreCase = true) }
+                ?.let(::parseCompactViewCount)
+                ?.takeIf { it >= 0L }
+                ?: return@mapNotNull null
+            videoId to views
+        }.toMap()
     }
 
     private fun playlistBrowseId(value: Any?): String {

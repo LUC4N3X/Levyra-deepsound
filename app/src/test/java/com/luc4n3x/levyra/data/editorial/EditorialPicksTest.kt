@@ -127,6 +127,20 @@ class EditorialPicksTest {
     }
 
     @Test
+    fun happyUsesTheLocalPlaylistElseTheUnitedStatesOne() {
+        fun happy(code: String) = EditorialPickCatalog.sources(code).single { it.pick == EditorialPick.Happy }
+        assertEquals(EditorialPick.Happy, EditorialPickCatalog.sources("it").first().pick)
+        assertEquals("B0861C388S", happy("fr").asin)
+        assertEquals(EditorialTerritory.GB, happy("en").territory)
+        listOf("it", "de", "ja", "pt-BR", "hi", "ru").forEach { code ->
+            assertEquals(code, EditorialTerritory.US, happy(code).territory)
+            assertEquals(code, "B0861VPZ6D", happy(code).asin)
+        }
+        assertEquals(EditorialTerritory.GB, EditorialPickCatalog.sources("ru").single { it.pick == EditorialPick.Viral }.territory)
+        assertEquals(happy("it"), EditorialPickSource.parse(happy("it").playlistId))
+    }
+
+    @Test
     fun playlistIdRoundTripsAndRejectsForeignIds() {
         val source = EditorialPickCatalog.sources("de").first()
         assertEquals(source, EditorialPickSource.parse(source.playlistId))

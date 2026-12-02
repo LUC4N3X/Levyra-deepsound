@@ -131,6 +131,7 @@ fun HomeScreen(
     discoveryDeck: com.luc4n3x.levyra.desktop.app.state.DiscoveryDeckState,
     onOpenForYou: () -> Unit,
     onOpenCollection: (com.luc4n3x.levyra.desktop.core.model.CollectionRef) -> Unit,
+    onOpenTracks: (com.luc4n3x.levyra.desktop.core.model.CollectionRef, List<Track>) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalStrings.current
@@ -282,7 +283,7 @@ fun HomeScreen(
             }
         }
 
-        homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases)
+        homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
     }
 }
 
@@ -1080,7 +1081,8 @@ private fun LazyListScope.homeCatalogSections(
     subtitles: HomeSectionSubtitles,
     onOpenArtist: (String) -> Unit,
     onOpenDiscover: () -> Unit,
-    onOpenNewReleases: () -> Unit
+    onOpenNewReleases: () -> Unit,
+    onOpenTracks: (com.luc4n3x.levyra.desktop.core.model.CollectionRef, List<Track>) -> Unit
 ) {
     if (discover.freshCurrents.isNotEmpty()) {
         item(key = "albums") {
@@ -1139,12 +1141,27 @@ private fun LazyListScope.homeCatalogSections(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     items(discover.genres, key = { "genre-${it.id}" }) { shelf ->
+                        val artworkUrl = shelf.tracks.firstOrNull { it.hasArtwork }?.artworkUrl.orEmpty()
                         GenreCard(
                             title = shelf.title,
                             badge = copy.title,
                             artists = shelf.tracks.map { soundtrackPrimaryArtist(it.artist) }.distinct().take(4).joinToString(", "),
-                            artworkUrl = shelf.tracks.firstOrNull { it.hasArtwork }?.artworkUrl.orEmpty(),
-                            onClick = { if (shelf.tracks.isNotEmpty()) actions.onPlay(shelf.tracks, 0) }
+                            artworkUrl = artworkUrl,
+                            onClick = {
+                                if (shelf.tracks.isNotEmpty()) {
+                                    onOpenTracks(
+                                        com.luc4n3x.levyra.desktop.core.model.CollectionRef(
+                                            id = "genre-${shelf.id}",
+                                            title = "${shelf.title} ${copy.title}",
+                                            artworkUrl = artworkUrl,
+                                            url = "",
+                                            kind = com.luc4n3x.levyra.desktop.core.model.CollectionKind.PLAYLIST,
+                                            itemCount = shelf.tracks.size.toLong()
+                                        ),
+                                        shelf.tracks
+                                    )
+                                }
+                            }
                         )
                     }
                 }

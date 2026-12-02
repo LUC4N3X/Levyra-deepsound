@@ -54,7 +54,6 @@ import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.HOME_SUBTITLE_CURATED_PLAYLISTS
 import com.luc4n3x.levyra.ui.i18n.defaultHomeSubtitle
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
-import com.luc4n3x.levyra.viewmodel.CuratedFeaturedPlaylist
 
 private val CuratedArtCorner = 28.dp
 private val CuratedArtShape = RoundedCornerShape(CuratedArtCorner)
@@ -158,10 +157,7 @@ internal fun DefaultCuratedPlaylistShelf(index: Int, shelf: YoutubeMusicHomeShel
 @Composable
 internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotion: Modifier, modifier: Modifier, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val newReleasesLabel = LocalLevyraStrings.current.newReleases
-    val subtitle = remember(item.subtitle, item.playlist?.playlistId, newReleasesLabel) {
-        if (item.playlist?.playlistId == CuratedFeaturedPlaylist.YOUTUBE_ID) newReleasesLabel else monoWithoutYoutube(item.subtitle)
-    }
+    val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     var failed by remember(item.thumbnailUrl) { mutableStateOf(false) }
     val fallback = remember(scheme.primary, scheme.tertiary) { ArtworkPalette(scheme.primary.toArgb(), scheme.tertiary.toArgb()) }
     val palette by rememberArtworkPalette(paletteKey = "curated-${item.key}-${item.thumbnailUrl}", artworkUrl = item.thumbnailUrl, fallback = fallback)
