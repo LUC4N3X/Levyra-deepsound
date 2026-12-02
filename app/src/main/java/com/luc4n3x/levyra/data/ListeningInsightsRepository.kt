@@ -242,7 +242,7 @@ class ListeningInsightsRepository(context: Context) {
         range: ListeningInsightsRange
     ): List<ListeningInsightsArtist> {
         if (isAllTime) {
-            return mergeInsightsTopArtists(lifetimeDao.topArtists(ARTIST_MERGE_POOL).map { row ->
+            return mergeInsightsTopArtists(lifetimeDao.topArtistTotals(ARTIST_MERGE_POOL).map { row ->
                 ListeningInsightsArtist(
                     name = row.name,
                     artworkUrl = "",

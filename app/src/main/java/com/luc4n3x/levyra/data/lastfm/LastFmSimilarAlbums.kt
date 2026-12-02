@@ -28,6 +28,13 @@ internal fun interleaveSimilarAlbums(perArtist: List<List<LastFmDiscoveryAlbum>>
     return result
 }
 
+internal fun pruneDiskCache(directory: File, maxFiles: Int, ttlMs: Long, now: Long = System.currentTimeMillis()) {
+    val files = directory.listFiles { file -> file.isFile }?.sortedByDescending(File::lastModified) ?: return
+    files.forEachIndexed { index, file ->
+        if (index >= maxFiles || now - file.lastModified() !in 0 until ttlMs) file.delete()
+    }
+}
+
 class LastFmSimilarAlbumsRepository(context: Context) {
     private val appContext = context.applicationContext
     private val httpClient: OkHttpClient by lazy { LevyraHttpClientFactory.feeds(appContext) }
@@ -97,6 +104,7 @@ class LastFmSimilarAlbumsRepository(context: Context) {
                 target.delete()
                 temporary.renameTo(target)
             }
+            pruneDiskCache(cacheDir, DISK_CACHE_FILES, CACHE_TTL_MS)
         }
     }
 
@@ -107,6 +115,7 @@ class LastFmSimilarAlbumsRepository(context: Context) {
         const val ALBUMS_PER_ARTIST = 2
         const val ALBUM_LIMIT = 15
         const val MEMORY_LIMIT = 32
+        const val DISK_CACHE_FILES = 64
         const val SIMILAR_PAGE_PREFIX = 112L * 1024L
         const val ALBUMS_PAGE_PREFIX = 64L * 1024L
     }
