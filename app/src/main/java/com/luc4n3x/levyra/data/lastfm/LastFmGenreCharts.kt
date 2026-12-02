@@ -115,21 +115,33 @@ internal fun lastFmTagPageRequest(tag: String, page: Int, section: String = "tra
         .addPathSegment(section)
         .apply { if (page > 1) addQueryParameter("page", page.toString()) }
         .build()
-    return Request.Builder().url(url)
-        .header("User-Agent", CHART_PAGE_USER_AGENT)
-        .header("Accept", "text/html")
-        .header("Accept-Language", "en-US,en;q=0.9")
-        .get()
-        .build()
+    return lastFmPageRequest(url)
 }
+
+internal fun lastFmArtistPageRequest(artist: String, section: String): Request =
+    lastFmPageRequest(LAST_FM_SITE_URL.toHttpUrl().newBuilder().addPathSegment("music").addPathSegment(artist).addPathSegment(section).build())
+
+private fun lastFmPageRequest(url: okhttp3.HttpUrl): Request = Request.Builder().url(url)
+    .header("User-Agent", CHART_PAGE_USER_AGENT)
+    .header("Accept", "text/html")
+    .header("Accept-Language", "en-US,en;q=0.9")
+    .get()
+    .build()
 
 internal fun deezerGenreChartRequest(genreId: Int, limit: Int): Request =
     Request.Builder().url("$DEEZER_CHART_URL$genreId/tracks?limit=$limit").get().build()
 
-internal suspend fun fetchLastFmHtml(httpClient: OkHttpClient, request: Request): String? = try {
+internal suspend fun fetchLastFmHtml(httpClient: OkHttpClient, request: Request, prefixBytes: Long = 0L): String? = try {
     runInterruptible {
         httpClient.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) null else response.body.string().takeIf { it.length <= MAX_CHART_RESPONSE_CHARS }
+            when {
+                !response.isSuccessful -> null
+                prefixBytes > 0L -> response.body.source().let { source ->
+                    source.request(prefixBytes)
+                    source.buffer.readUtf8(minOf(source.buffer.size, prefixBytes))
+                }
+                else -> response.body.string().takeIf { it.length <= MAX_CHART_RESPONSE_CHARS }
+            }
         }
     }
 } catch (error: CancellationException) {

@@ -75,6 +75,7 @@ Home opens without freezing on phones with little memory, the genre charts and t
 - Listening insights could crash when the same artist was saved twice. The two entries are now merged into one (#1422)
 - Genre top 50 charts, the artists under the Genre hits cards and the genre panel in Explore were empty after Last.fm put its genre data behind a paid plan
 - Trending music videos could make phones with little memory run out of it
+- Similar albums on album pages were empty for the same reason. They load from Last.fm artist pages again and are kept for a day, so they show at once the next time
 - Genre descriptions in Explore dropped the words that were links
 - The update screen showed generic text instead of the highlights of the release
 

@@ -178,6 +178,18 @@ class LastFmGenreDiscoveryTest {
     }
 
     @Test
+    fun similarArtistsPageReadsTheSimilarNames() {
+        val item = { name: String, path: String ->
+            """<li class="similar-artists-item-wrap" itemscope itemtype="http://schema.org/MusicGroup"><h3 class="similar-artists-item-name" itemprop="name">
+                <a href="/music/$path" itemprop="url" class="link-block-target">$name</a></h3></li>"""
+        }
+        val html = "<html><head><title>Similar | Last.fm</title></head><body><ol>" + item("Band One", "Band+One") + item("Duo &amp; Co", "Duo+%26+Co") + "</ol></body></html>"
+        assertEquals(listOf("Band One", "Duo & Co"), LastFmGenreDiscoveryParser.parseSimilarArtistsPage(html))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseSimilarArtistsPage(fixture("challenge.html")))
+        assertEquals("/music/AC%2FDC/+albums", lastFmArtistPageRequest("AC/DC", "+albums").url.encodedPath)
+    }
+
+    @Test
     fun wikiLinksKeepTheirWords() {
         val html = """<html><body><div class="wiki-content">Jazz grew from <a href="/tag/blues">blues</a> and <a href="/tag/ragtime">ragtime</a>.</div></body></html>"""
         assertEquals("Jazz grew from blues and ragtime.", LastFmGenreDiscoveryParser.parseWikiPage(html))

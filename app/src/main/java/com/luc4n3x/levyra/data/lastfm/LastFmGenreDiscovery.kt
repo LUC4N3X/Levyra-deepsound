@@ -102,9 +102,17 @@ internal object LastFmGenreDiscoveryParser {
     private val metaMarkers = listOf("property=\"og:description\"", "name=\"description\"")
     private val anchorTag = Regex("</?a\\b[^>]*>", RegexOption.IGNORE_CASE)
 
-    fun parseArtistsPage(html: String): List<String>? {
+    private val similarArtistStrategies = listOf(
+        Probe("similar-artists-item-name", Regex("similar-artists-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 800)
+    ) + artistStrategies.drop(1)
+
+    fun parseArtistsPage(html: String): List<String>? = artistsFrom(html, artistStrategies)
+
+    fun parseSimilarArtistsPage(html: String): List<String>? = artistsFrom(html, similarArtistStrategies)
+
+    private fun artistsFrom(html: String, strategies: List<Probe>): List<String>? {
         if (isLastFmChallenge(html)) return null
-        return artistStrategies.firstNotNullOfOrNull { strategy ->
+        return strategies.firstNotNullOfOrNull { strategy ->
             lastFmHtmlWindows(html, strategy.marker, strategy.span)
                 .mapNotNull { window -> strategy.pattern.find(window)?.let { capture(strategy.pattern, it) } }
                 .filter(::isRealName)
@@ -270,15 +278,15 @@ class LastFmGenreDiscoveryRepository(context: Context) {
         val stored = listOf(artistsKey, key).mapNotNull(::readCache).filter { it.discovery.artists.isNotEmpty() }
         stored.firstOrNull { System.currentTimeMillis() - it.savedAtMs in 0 until CACHE_TTL_MS }?.let { return@withContext it.discovery.artists }
         val lists = coroutineScope {
-            cleanTags.map { tag -> async { page(tag, "artists")?.let(LastFmGenreDiscoveryParser::parseArtistsPage) } }.awaitAll()
+            cleanTags.map { tag -> async { page(tag, "artists", prefixBytes = ARTISTS_PAGE_PREFIX)?.let(LastFmGenreDiscoveryParser::parseArtistsPage) } }.awaitAll()
         }
         val artists = interleaveDistinct(lists.map { it.orEmpty() }, SECTION_LIMIT)
         if (artists.isNotEmpty()) writeCache(artistsKey, Stored(System.currentTimeMillis(), LastFmGenreDiscovery("", artists, emptyList())))
         artists.ifEmpty { stored.firstOrNull()?.discovery?.artists.orEmpty() }
     }
 
-    private suspend fun page(tag: String, section: String, language: String = ""): String? =
-        fetchLastFmHtml(httpClient, lastFmTagPageRequest(tag, 1, section, language))
+    private suspend fun page(tag: String, section: String, language: String = "", prefixBytes: Long = 0L): String? =
+        fetchLastFmHtml(httpClient, lastFmTagPageRequest(tag, 1, section, language), prefixBytes)
 
     private suspend fun wiki(tag: String, language: String): String? {
         val localized = language.takeIf { it in LAST_FM_SITE_LANGUAGES }
@@ -349,6 +357,7 @@ class LastFmGenreDiscoveryRepository(context: Context) {
         const val CACHE_DIRECTORY = "lastfm-genre-discovery"
         const val CACHE_TTL_MS = 24L * 60L * 60L * 1000L
         const val SECTION_LIMIT = 20
+        const val ARTISTS_PAGE_PREFIX = 96L * 1024L
     }
 }
 
