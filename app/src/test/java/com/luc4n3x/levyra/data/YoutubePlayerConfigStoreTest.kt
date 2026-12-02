@@ -2,12 +2,17 @@ package com.luc4n3x.levyra.data
 
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
+import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.ResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
+import okio.ForwardingSource
+import okio.buffer
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -87,6 +92,41 @@ class YoutubePlayerConfigStoreTest {
     fun unsuccessfulHttpDoesNotReplaceLastKnownGood() {
         assertRejectedResponseKeepsLastKnownGood(ok(newerRemoteTable).copyWithCode(503))
         assertRejectedResponseKeepsLastKnownGood(ok(newerRemoteTable).copyWithCode(404))
+    }
+
+    @Test
+    fun oversizedStreamingConfigStopsReadingAndKeepsLastKnownGood() = runBlocking {
+        seedLastKnownGood()
+        val limit = 512_000
+        var bytesRead = 0L
+        var closed = false
+        val input = object : ForwardingSource(Buffer().write(ByteArray(600_000))) {
+            override fun read(sink: Buffer, byteCount: Long): Long =
+                super.read(sink, byteCount).also { if (it > 0) bytesRead += it }
+
+            override fun close() {
+                closed = true
+                super.close()
+            }
+        }.buffer()
+        val store = store({ request ->
+            Response.Builder()
+                .request(request)
+                .protocol(Protocol.HTTP_1_1)
+                .code(200)
+                .message("test")
+                .body(object : ResponseBody() {
+                    override fun contentType(): MediaType = "application/json".toMediaType()
+                    override fun contentLength(): Long = -1L
+                    override fun source() = input
+                })
+                .build()
+        })
+
+        assertFalse(store.refresh(force = true, reason = "test"))
+        assertEquals(remoteTable, remoteFile.readText())
+        assertTrue(closed)
+        assertTrue("Read $bytesRead bytes", bytesRead in (limit + 1L)..(limit + 8_192L))
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.data
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -466,7 +467,7 @@ class YoutubeLocalDecoderTest {
     fun outerTimeoutCallerCancellationAndConfigErrorsAreNotRendererFailures() {
         val classifier = YoutubeRendererFailureClassifier
         val outerTimeout = runCatching {
-            runBlocking { withTimeout(1L) { delay(50L) } }
+            runBlocking { withTimeout(1L) { awaitCancellation() } }
         }.exceptionOrNull()
 
         assertNotNull(outerTimeout)
@@ -481,7 +482,7 @@ class YoutubeLocalDecoderTest {
     fun onlyExplicitValidationFailuresRejectAnalyzedConfig() {
         val classifier = YoutubeRendererFailureClassifier
         val outerTimeout = runCatching {
-            runBlocking { withTimeout(1L) { delay(50L) } }
+            runBlocking { withTimeout(1L) { awaitCancellation() } }
         }.exceptionOrNull()
 
         assertNotNull(outerTimeout)

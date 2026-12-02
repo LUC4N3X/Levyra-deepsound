@@ -2,7 +2,6 @@ package org.schabi.newpipe.extractor.services.youtube.sabr;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -130,7 +129,7 @@ public final class SabrStreamingResponseReader {
                             + MAX_MEDIA_PAYLOAD_BYTES);
                 }
                 if (type == mediaProtocol.getHeaderPartType()) {
-                    final byte[] payload = readPayloadBytes(payloadStream, size);
+                    final byte[] payload = UmpReader.readExactly(payloadStream, size);
                     controlPayloadBytes[0] += payload.length;
                     // small (just the header) -> keep so the decoder records it (observeHeader).
                     controlParts.add(new UmpPart(type, payload.length, payload));
@@ -165,7 +164,7 @@ public final class SabrStreamingResponseReader {
                                         + mediaBytes);
                     }
                 } else if (type == mediaProtocol.getEndPartType()) {
-                    final byte[] payload = readPayloadBytes(payloadStream, size);
+                    final byte[] payload = UmpReader.readExactly(payloadStream, size);
                     controlPayloadBytes[0] += payload.length;
                     final SabrMediaSegment segment = collector.onMediaEnd(payload);
                     controlParts.add(new UmpPart(type, payload.length, payload));
@@ -185,7 +184,7 @@ public final class SabrStreamingResponseReader {
                         }
                     }
                 } else {
-                    final byte[] payload = readPayloadBytes(payloadStream, size);
+                    final byte[] payload = UmpReader.readExactly(payloadStream, size);
                     controlPayloadBytes[0] += payload.length;
                     controlParts.add(new UmpPart(type, payload.length, payload));
                 }
@@ -205,24 +204,6 @@ public final class SabrStreamingResponseReader {
         return new Result(decoded, segments, segmentCount[0], mediaPayloadBytes[0],
                 mediaPartPayloadBytes[0], controlPayloadBytes[0], totalPayloadBytes[0],
                 maxPartBytes[0], maxMediaPartPayloadBytes[0], maxSegmentBytes[0]);
-    }
-
-    @Nonnull
-    private static byte[] readPayloadBytes(@Nonnull final InputStream input, final int size)
-            throws IOException, SabrProtocolException {
-        final ByteArrayOutputStream output = new ByteArrayOutputStream(size);
-        final byte[] buffer = new byte[8192];
-        int remaining = size;
-        while (remaining > 0) {
-            final int read = input.read(buffer, 0, Math.min(buffer.length, remaining));
-            if (read < 0) {
-                throw new SabrRecoverableException(
-                        "Unexpected EOF while reading UMP part data");
-            }
-            output.write(buffer, 0, read);
-            remaining -= read;
-        }
-        return output.toByteArray();
     }
 
     private static boolean isMalformedMediaHeader(@Nonnull final byte[] payload,

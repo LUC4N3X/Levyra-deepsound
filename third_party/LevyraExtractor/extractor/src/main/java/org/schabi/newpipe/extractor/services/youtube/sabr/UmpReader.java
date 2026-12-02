@@ -12,6 +12,7 @@ import java.util.List;
  */
 public final class UmpReader {
     static final int MAX_UMP_PART_BYTES = 64 * 1024 * 1024;
+    private static final int READ_CHUNK_BYTES = 8192;
 
     private UmpReader() {
     }
@@ -87,7 +88,7 @@ public final class UmpReader {
             final BoundedInputStream payload = new BoundedInputStream(in, size);
             final boolean keepGoing = consumer.accept(type, size, payload);
             if (payload.remaining > 0) {
-                if (drainBuffer == null) drainBuffer = new byte[8192];
+                if (drainBuffer == null) drainBuffer = new byte[READ_CHUNK_BYTES];
                 payload.drain(drainBuffer);
             }
             if (!keepGoing) {
@@ -130,7 +131,7 @@ public final class UmpReader {
     }
 
     @Nonnull
-    private static byte[] readExactly(@Nonnull final InputStream in, final int length)
+    static byte[] readExactly(@Nonnull final InputStream in, final int length)
             throws SabrProtocolException, IOException {
         if (length < 0) {
             throw new SabrProtocolException("Invalid UMP part length");
@@ -140,7 +141,7 @@ public final class UmpReader {
         int offset = 0;
         while (offset < length) {
             throwIfInterrupted();
-            final int read = in.read(result, offset, length - offset);
+            final int read = in.read(result, offset, Math.min(READ_CHUNK_BYTES, length - offset));
             if (read < 0) {
                 throw new EOFException("Unexpected EOF while reading UMP part data");
             }

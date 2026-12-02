@@ -9,9 +9,8 @@ import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.localization.Localization;
 
 import java.io.ByteArrayInputStream;
+import java.io.EOFException;
 import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -125,13 +124,9 @@ class Pr299HardeningTest {
     }
 
     @Test
-    void truncatedControlPayloadUsesRecoverableFailure() throws Exception {
-        final Method method = SabrStreamingResponseReader.class.getDeclaredMethod(
-                "readPayloadBytes", java.io.InputStream.class, int.class);
-        method.setAccessible(true);
-        final InvocationTargetException thrown = assertThrows(
-                InvocationTargetException.class,
-                () -> method.invoke(null, new ByteArrayInputStream(new byte[]{1}), 2));
-        assertTrue(thrown.getCause() instanceof SabrRecoverableException);
+    void streamingResponseRejectsTruncatedControlPayload() {
+        final byte[] response = {SabrResponseDecoder.NEXT_REQUEST_POLICY, 2, 1};
+        assertThrows(EOFException.class,
+                () -> SabrStreamingResponseReader.read(new ByteArrayInputStream(response)));
     }
 }

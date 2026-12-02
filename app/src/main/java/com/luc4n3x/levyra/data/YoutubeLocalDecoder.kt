@@ -2302,28 +2302,32 @@ private suspend fun OkHttpClient.awaitText(request: Request, maxBytes: Int): You
             }
 
             override fun onResponse(call: Call, response: Response) {
-                response.use {
-                    if (!continuation.isActive) return
-                    runCatching {
+                runCatching {
+                    response.use {
+                        if (!continuation.isActive) return
                         val body = response.body
                         val declaredLength = body.contentLength()
                         if (declaredLength > maxBytes) {
                             throw IOException("Response exceeded $maxBytes bytes")
                         }
-                        val bytes = body.bytes()
-                        if (bytes.size > maxBytes) {
+                        val source = body.source()
+                        if (source.request(maxBytes.toLong() + 1L)) {
                             throw IOException("Response exceeded $maxBytes bytes")
+                        }
+                        val bytesRead = source.buffer.size
+                        if (declaredLength != -1L && declaredLength != bytesRead) {
+                            throw IOException("Response length was $bytesRead bytes, expected $declaredLength")
                         }
                         YoutubeHttpTextResponse(
                             code = response.code,
-                            body = String(bytes, StandardCharsets.UTF_8),
+                            body = source.readString(bytesRead, StandardCharsets.UTF_8),
                             etag = response.header("ETag").orEmpty()
                         )
-                    }.onSuccess { result ->
-                        if (continuation.isActive) runCatching { continuation.resume(result) }
-                    }.onFailure { error ->
-                        if (continuation.isActive) runCatching { continuation.resumeWithException(error) }
                     }
+                }.onSuccess { result ->
+                    if (continuation.isActive) runCatching { continuation.resume(result) }
+                }.onFailure { error ->
+                    if (continuation.isActive) runCatching { continuation.resumeWithException(error) }
                 }
             }
         })
