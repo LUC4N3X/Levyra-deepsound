@@ -40,6 +40,19 @@ class YoutubeMusicChartPageParserTest {
         assertEquals("", YoutubeMusicChartPageParser.topMusicVideosPlaylistId("not json"))
     }
 
+    @Test
+    fun readsViewCountsFromTheQueueBylineAndIgnoresLikes() {
+        val body = """
+            {"queueDatas":[
+              {"content":{"playlistPanelVideoRenderer":{"videoId":"a","longBylineText":{"runs":[{"text":"Band"},{"text":" • "},{"text":"1.4B views"},{"text":" • "},{"text":"9M likes"}]}}}},
+              {"content":{"playlistPanelVideoRenderer":{"videoId":"b","longBylineText":{"runs":[{"text":"Solo • 17K likes"}]}}}},
+              {"content":{"playlistPanelVideoRenderer":{"videoId":"c","longBylineText":{"runs":[{"text":"Duo • 1 view"}]}}}}
+            ]}
+        """.trimIndent()
+        assertEquals(mapOf("a" to 1_400_000_000L, "c" to 1L), YoutubeMusicChartPageParser.queueViewCounts(body))
+        assertEquals(emptyMap<String, Long>(), YoutubeMusicChartPageParser.queueViewCounts("not json"))
+    }
+
     private fun videoCard(title: String, browseId: String): String = """
         {"musicTwoRowItemRenderer":{
           "title":{"runs":[{"text":"$title"}]},

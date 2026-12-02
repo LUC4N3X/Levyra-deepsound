@@ -121,6 +121,42 @@ class LastFmGenreDiscoveryTest {
     }
 
     @Test
+    fun artistsPageReadsTheRankedArtistNames() {
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(fixture("tag-rock-artists.html"))
+        )
+    }
+
+    @Test
+    fun albumsPageReadsTitleArtistAndCover() {
+        val albums = requireNotNull(LastFmGenreDiscoveryParser.parseAlbumsPage(fixture("tag-rock-albums.html")))
+        assertEquals(listOf("All We Know Is Falling", "Stadium Arcadium", "Viva la Vida or Death and All His Friends"), albums.map { it.title })
+        assertEquals(listOf("Paramore", "Red Hot Chili Peppers", "Coldplay"), albums.map { it.artist })
+        assertTrue(albums.all { it.imageUrl.startsWith("https://lastfm-img.freetls.fastly.net/") })
+    }
+
+    @Test
+    fun wikiPageReadsTheCleanDescription() {
+        val about = requireNotNull(LastFmGenreDiscoveryParser.parseWikiPage(fixture("tag-rock-wiki.html")))
+        assertTrue(about, about.startsWith("Rock music is a type of music"))
+        assertFalse(about, about.contains("<"))
+        assertEquals("", LastFmGenreDiscoveryParser.parseWikiPage("<html><body>no wiki yet</body></html>"))
+    }
+
+    @Test
+    fun challengeOrEmptyPagesAreUnavailableNotEmpty() {
+        val challenge = fixture("challenge.html")
+        assertEquals(null, LastFmGenreDiscoveryParser.parseArtistsPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseAlbumsPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseWikiPage(challenge))
+        assertEquals(null, LastFmGenreDiscoveryParser.parseArtistsPage("<html><body></body></html>"))
+    }
+
+    private fun fixture(name: String): String =
+        requireNotNull(javaClass.classLoader?.getResource("lastfm/$name")) { name }.readText()
+
+    @Test
     fun memoryCacheIsBoundedAndKeepsRecentEntries() {
         val cache = lastFmMemoryCache<Int>(2)
         cache["a"] = 1

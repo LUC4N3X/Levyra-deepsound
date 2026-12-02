@@ -98,10 +98,12 @@ internal object DeezerGenreChart {
     }
 }
 
-internal fun lastFmTagPageRequest(tag: String, page: Int): Request {
-    val url = LAST_FM_TAG_URL.toHttpUrl().newBuilder()
+internal fun lastFmTagPageRequest(tag: String, page: Int, section: String = "tracks", language: String = ""): Request {
+    val url = LAST_FM_SITE_URL.toHttpUrl().newBuilder()
+        .apply { if (language.isNotBlank()) addPathSegment(language) }
+        .addPathSegment("tag")
         .addPathSegment(tag)
-        .addPathSegment("tracks")
+        .addPathSegment(section)
         .apply { if (page > 1) addQueryParameter("page", page.toString()) }
         .build()
     return Request.Builder().url(url)
@@ -114,6 +116,19 @@ internal fun lastFmTagPageRequest(tag: String, page: Int): Request {
 
 internal fun deezerGenreChartRequest(genreId: Int, limit: Int): Request =
     Request.Builder().url("$DEEZER_CHART_URL$genreId/tracks?limit=$limit").get().build()
+
+internal suspend fun fetchLastFmHtml(httpClient: OkHttpClient, request: Request): String? = try {
+    runInterruptible {
+        httpClient.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) null else response.body.string().takeIf { it.length <= MAX_CHART_RESPONSE_CHARS }
+        }
+    }
+} catch (error: CancellationException) {
+    throw error
+} catch (error: Throwable) {
+    Timber.w(error, "Last.fm page failed: %s", request.url.encodedPath)
+    null
+}
 
 internal suspend fun fetchChartPage(
     httpClient: OkHttpClient,
@@ -136,7 +151,7 @@ internal suspend fun fetchChartPage(
     LastFmChartPage.Failed(error.javaClass.simpleName)
 }
 
-private const val LAST_FM_TAG_URL = "https://www.last.fm/tag"
+private const val LAST_FM_SITE_URL = "https://www.last.fm"
 private const val DEEZER_CHART_URL = "https://api.deezer.com/chart/"
 private const val CHART_PAGE_USER_AGENT =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

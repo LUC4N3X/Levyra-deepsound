@@ -112,7 +112,7 @@ internal fun rememberGenreChartCover(zone: ExploreZone): GenreChartCoverData {
                 GenreChartLastFmSource.artists[cacheKey] = stored
                 artists = stored
             }
-            repository.discovery(tags, strings.code)?.artists.orEmpty()
+            repository.topArtists(tags, strings.code)
         } catch (error: CancellationException) {
             throw error
         } catch (error: Throwable) {
