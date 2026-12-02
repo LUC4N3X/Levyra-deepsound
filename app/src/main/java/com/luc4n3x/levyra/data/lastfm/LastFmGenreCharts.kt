@@ -99,13 +99,13 @@ internal object DeezerGenreChart {
 internal fun lastFmHtmlWindows(html: String, marker: String, span: Int, end: String? = null): Sequence<String> =
     generateSequence(html.indexOf(marker).takeIf { it >= 0 }) { from -> html.indexOf(marker, from + marker.length).takeIf { it >= 0 } }
         .map { start ->
-            val limit = minOf(html.length, start + span)
-            val stop = if (end == null) limit else html.indexOf(end, start).takeIf { it in start until limit }?.plus(end.length) ?: limit
-            html.substring(start, minOf(stop, html.length))
+            val window = html.substring(start, minOf(html.length, start + span))
+            val stop = if (end == null) -1 else window.indexOf(end)
+            if (stop < 0) window else window.substring(0, stop + end.orEmpty().length)
         }
 
 internal fun isLastFmChallenge(html: String): Boolean =
-    lastFmHtmlWindows(html, "<title", CHALLENGE_TITLE_SPAN).firstOrNull()?.contains("Client Challenge", ignoreCase = true) == true
+    lastFmHtmlWindows(html, "<title", CHALLENGE_TITLE_SPAN, "</title>").firstOrNull()?.contains("Client Challenge", ignoreCase = true) == true
 
 internal fun lastFmTagPageRequest(tag: String, page: Int, section: String = "tracks", language: String = ""): Request {
     val url = LAST_FM_SITE_URL.toHttpUrl().newBuilder()

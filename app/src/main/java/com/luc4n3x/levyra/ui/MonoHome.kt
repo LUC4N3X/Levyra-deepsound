@@ -458,9 +458,9 @@ internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHome
     LaunchedEffect(code) { editorialPicks.load(code) }
     return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards) {
         withEditorialPicks(
-            withoutNewReleaseMix(
-                monoPlaylistShelves(mixedState.allShelves).ifEmpty { featuredShelves }.ifEmpty { monoPlaylistShelves(ytHomeState.allShelves) }
-            ),
+            withoutNewReleaseMix(monoPlaylistShelves(mixedState.allShelves))
+                .ifEmpty { withoutNewReleaseMix(featuredShelves) }
+                .ifEmpty { withoutNewReleaseMix(monoPlaylistShelves(ytHomeState.allShelves)) },
             editorialState.cards
         )
     }

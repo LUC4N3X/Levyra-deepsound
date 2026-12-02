@@ -87,12 +87,14 @@ class MoodsRepository(
         val home = async { curatedHome(languageTag, country) }
         val mixedShelves = mixed.await()
         val homeShelves = home.await()
-        val source = mixedShelves.filter { it.playlistOnly }
-            .ifEmpty { homeShelves.filter { it.browseId == ROOT_BROWSE_ID && it.playlistOnly } }
-            .ifEmpty { homeShelves.filter { it.playlistOnly } }
-            .ifEmpty { homeShelves }
+        fun usable(shelves: List<MoodShelf>) =
+            shelves.map { shelf -> shelf.copy(playlists = shelf.playlists.filterNot { it.id == NEW_RELEASE_MIX_ID }) }.filter { it.playlists.isNotEmpty() }
+        val source = usable(mixedShelves.filter { it.playlistOnly })
+            .ifEmpty { usable(homeShelves.filter { it.browseId == ROOT_BROWSE_ID && it.playlistOnly }) }
+            .ifEmpty { usable(homeShelves.filter { it.playlistOnly }) }
+            .ifEmpty { usable(homeShelves) }
         if (source.isEmpty()) return@withContext emptyList()
-        val ordered = MoodsParser.orderCurated(source.map { shelf -> shelf.copy(playlists = shelf.playlists.filterNot { it.id == NEW_RELEASE_MIX_ID }) }.filter { it.playlists.isNotEmpty() })
+        val ordered = MoodsParser.orderCurated(source)
         val lead = ordered.firstOrNull() ?: return@withContext emptyList()
         val missing = FEATURED_SHELF_SIZE - lead.playlists.size
         if (missing <= 0) return@withContext ordered
