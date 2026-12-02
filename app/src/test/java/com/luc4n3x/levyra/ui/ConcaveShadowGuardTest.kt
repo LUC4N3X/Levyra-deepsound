@@ -60,7 +60,7 @@ class ConcaveShadowGuardTest {
 
     private fun definitionIsConcave(lines: List<String>, index: Int, name: String): Boolean {
         val definition = Regex("""\bval\s+$name\b[^=]*=(.*)""")
-        for (line in (index downTo (index - LOOKBACK).coerceAtLeast(0))) {
+        for (line in index downTo (index - LOOKBACK).coerceAtLeast(0)) {
             val match = definition.find(lines[line]) ?: continue
             return concaveShape.containsMatchIn(match.groupValues[1])
         }

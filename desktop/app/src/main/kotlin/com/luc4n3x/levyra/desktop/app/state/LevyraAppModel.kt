@@ -154,6 +154,16 @@ class LevyraAppModel internal constructor(
         navigate(Destination.COLLECTION)
     }
 
+    fun openTrackList(ref: CollectionRef, tracks: List<Track>) {
+        if (destinationState.value == Destination.COLLECTION) {
+            catalogController.pushCollectionHistory()
+        } else {
+            catalogController.clearCollectionHistory()
+        }
+        catalogController.showTracks(ref, tracks)
+        navigate(Destination.COLLECTION)
+    }
+
     fun openTrendingArtist(name: String) {
         val cached = soundtrackController.artistReferences.value[name.lowercase()]
         if (cached != null) {

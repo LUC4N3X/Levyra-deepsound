@@ -41,8 +41,6 @@ internal sealed interface LastFmChartPage {
 }
 
 internal object LastFmGenreChartParser {
-    private val challengeTitle = Regex("<title[^>]*>\\s*Client Challenge", RegexOption.IGNORE_CASE)
-    private val chartRow = Regex("<tr\\b[^>]*?chartlist-row[\\s\\S]*?</tr>")
     private val rankCell = Regex("class=\"chartlist-index\"[^>]*>\\s*(\\d+)")
     private val trackName = Regex("data-track-name=\"([^\"]*)\"")
     private val artistName = Regex("data-artist-name=\"([^\"]*)\"")
@@ -50,8 +48,8 @@ internal object LastFmGenreChartParser {
     private val artistCellTitle = Regex("class=\"chartlist-artist\"[^>]*>\\s*<a\\b[^>]*?\\btitle=\"([^\"]*)\"")
 
     fun parseTagPage(body: String, rankOffset: Int = 0): LastFmChartPage {
-        if (challengeTitle.containsMatchIn(body)) return LastFmChartPage.Failed("challenge")
-        val rows = chartRow.findAll(body).map { it.value }.toList()
+        if (isLastFmChallenge(body)) return LastFmChartPage.Failed("challenge")
+        val rows = lastFmHtmlWindows(body, "<tr", CHART_ROW_SPAN, "</tr>").filter { it.contains("chartlist-row") }.toList()
         if (rows.isEmpty()) return LastFmChartPage.Failed("no chart rows")
         val entries = rows.mapIndexedNotNull { index, row ->
             val title = firstValue(row, trackName, nameCellTitle) ?: return@mapIndexedNotNull null
@@ -97,6 +95,17 @@ internal object DeezerGenreChart {
         return LastFmChartPage.Found(entries.sortedBy { it.rank })
     }
 }
+
+internal fun lastFmHtmlWindows(html: String, marker: String, span: Int, end: String? = null): Sequence<String> =
+    generateSequence(html.indexOf(marker).takeIf { it >= 0 }) { from -> html.indexOf(marker, from + marker.length).takeIf { it >= 0 } }
+        .map { start ->
+            val limit = minOf(html.length, start + span)
+            val stop = if (end == null) limit else html.indexOf(end, start).takeIf { it in start until limit }?.plus(end.length) ?: limit
+            html.substring(start, minOf(stop, html.length))
+        }
+
+internal fun isLastFmChallenge(html: String): Boolean =
+    lastFmHtmlWindows(html, "<title", CHALLENGE_TITLE_SPAN).firstOrNull()?.contains("Client Challenge", ignoreCase = true) == true
 
 internal fun lastFmTagPageRequest(tag: String, page: Int, section: String = "tracks", language: String = ""): Request {
     val url = LAST_FM_SITE_URL.toHttpUrl().newBuilder()
@@ -156,6 +165,8 @@ private const val DEEZER_CHART_URL = "https://api.deezer.com/chart/"
 private const val CHART_PAGE_USER_AGENT =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 private const val MAX_CHART_RESPONSE_CHARS = 2 * 1024 * 1024
+private const val CHART_ROW_SPAN = 16_000
+private const val CHALLENGE_TITLE_SPAN = 200
 
 internal object LastFmGenreTags {
     private val zoneTags = mapOf(

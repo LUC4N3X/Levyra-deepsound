@@ -288,6 +288,7 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                     onRequestListeners = model.catalogController::requestArtistListeners,
                                                     feed = homeFeed,
                                                     onOpenCollection = model::openCollection,
+                                                    onOpenTracks = model::openTrackList,
                                                     currentTrack = playback.current,
                                                     isPlaying = playback.isPlaying,
                                                     displayName = settings.displayName,

@@ -42,8 +42,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.luc4n3x.levyra.data.editorial.isYoutubeChartVideoPlaylist
 import com.luc4n3x.levyra.viewmodel.EditorialPicksViewModel
 import com.luc4n3x.levyra.viewmodel.YouTubeMusicHomeViewModel
-import com.luc4n3x.levyra.viewmodel.featuredPlaylistKey
-import com.luc4n3x.levyra.viewmodel.CuratedFeaturedPlaylist
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItemKind
@@ -455,20 +453,13 @@ internal fun rememberCuratedPlaylistShelves(code: String): List<YoutubeMusicHome
     LaunchedEffect(featuredShelves.isEmpty(), ytHomeState.pages, ytHomeState.loading, ytHomeState.loadingMore) {
         if (featuredShelves.isEmpty() && ytHomeState.canLoadMore && ytHomeState.pages < MonoFeaturedPageLimit) ytHome.loadMore()
     }
-    LaunchedEffect(code) { mixedHome.requestFeaturedPlaylist(CuratedFeaturedPlaylist.YOUTUBE_ID, code) }
-    val featuredPlaylists by mixedHome.featuredPlaylists.collectAsStateWithLifecycle()
-    val mixLabel = LocalLevyraStrings.current.mix
-    val releaseMix = remember(ytHomeState.allShelves) { newReleaseMixItem(ytHomeState.allShelves) }
-    val featuredItem = releaseMix ?: featuredPlaylists[featuredPlaylistKey(CuratedFeaturedPlaylist.YOUTUBE_ID, code)]
-        ?.let { item -> if (item.subtitle.isBlank()) item.copy(subtitle = mixLabel) else item }
     val editorialPicks = viewModel<EditorialPicksViewModel>(key = "editorial-picks")
     val editorialState by editorialPicks.state.collectAsStateWithLifecycle()
     LaunchedEffect(code) { editorialPicks.load(code) }
-    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, featuredItem, editorialState.cards) {
+    return remember(mixedState.allShelves, featuredShelves, ytHomeState.allShelves, editorialState.cards) {
         withEditorialPicks(
-            withFeaturedCuratedPlaylist(
-                monoPlaylistShelves(mixedState.allShelves).ifEmpty { featuredShelves }.ifEmpty { monoPlaylistShelves(ytHomeState.allShelves) },
-                featuredItem
+            withoutNewReleaseMix(
+                monoPlaylistShelves(mixedState.allShelves).ifEmpty { featuredShelves }.ifEmpty { monoPlaylistShelves(ytHomeState.allShelves) }
             ),
             editorialState.cards
         )
@@ -495,26 +486,11 @@ private fun isChartVideoPlaylist(item: YoutubeMusicHomeItem): Boolean =
 
 private const val EditorialPicksFallbackIndex = 2
 
-internal fun newReleaseMixItem(shelves: List<YoutubeMusicHomeShelf>): YoutubeMusicHomeItem? =
-    shelves.asSequence()
-        .filter { it.headerBrowseId.startsWith("FEmusic_new_releases") }
-        .flatMap { it.items.asSequence() }
-        .firstOrNull { it.kind == YoutubeMusicHomeItemKind.Playlist && it.playlist != null && it.thumbnailUrl.isNotBlank() }
+internal fun withoutNewReleaseMix(source: List<YoutubeMusicHomeShelf>): List<YoutubeMusicHomeShelf> =
+    source.map { shelf -> trendingChartFirst(shelf.copy(items = shelf.items.filterNot { it.playlist?.playlistId == NewReleaseMixPlaylistId })) }
+        .filter { it.items.isNotEmpty() }
 
-internal fun withFeaturedCuratedPlaylist(source: List<YoutubeMusicHomeShelf>, featured: YoutubeMusicHomeItem?): List<YoutubeMusicHomeShelf> {
-    val shelves = source.map(::trendingChartFirst)
-    val first = shelves.firstOrNull() ?: return shelves
-    if (featured == null) return shelves
-    val featuredId = featured.playlist?.playlistId
-    if (shelves.any { shelf -> shelf.items.any { it.playlist?.playlistId == featuredId } }) {
-        if (featured.thumbnailUrl.isBlank()) return shelves
-        return shelves.map { shelf ->
-            shelf.copy(items = shelf.items.map { item -> if (item.playlist?.playlistId == featuredId) item.copy(thumbnailUrl = featured.thumbnailUrl, playlist = item.playlist?.copy(thumbnailUrl = featured.thumbnailUrl)) else item })
-        }
-    }
-    val items = first.items.toMutableList().apply { add(minOf(1, size), featured) }
-    return listOf(first.copy(items = items)) + shelves.drop(1)
-}
+private const val NewReleaseMixPlaylistId = "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA"
 
 private fun trendingChartFirst(shelf: YoutubeMusicHomeShelf): YoutubeMusicHomeShelf {
     val index = shelf.items.indexOfFirst { it.title.contains(TrendingChartTitle, ignoreCase = true) }

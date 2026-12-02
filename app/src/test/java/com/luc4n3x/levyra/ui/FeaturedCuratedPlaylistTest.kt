@@ -9,36 +9,26 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class FeaturedCuratedPlaylistTest {
-    private fun item(id: String) = YoutubeMusicHomeItem(
-        key = id, kind = YoutubeMusicHomeItemKind.Playlist, title = id, subtitle = "", thumbnailUrl = "",
-        playlist = PlaylistHit(title = id, author = "", thumbnailUrl = "", playlistId = id)
+    private val mixId = "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA"
+
+    private fun item(id: String, title: String = id) = YoutubeMusicHomeItem(
+        key = id, kind = YoutubeMusicHomeItemKind.Playlist, title = title, subtitle = "", thumbnailUrl = "",
+        playlist = PlaylistHit(title = title, author = "", thumbnailUrl = "", playlistId = id)
     )
 
-    private fun shelf(vararg ids: String) =
-        YoutubeMusicHomeShelf("s", "Shelf", "", "", YoutubeMusicHomeShelfStyle.Cards, ids.map(::item))
+    private fun shelf(vararg items: YoutubeMusicHomeItem) =
+        YoutubeMusicHomeShelf("s", "Shelf", "", "", YoutubeMusicHomeShelfStyle.Cards, items.toList())
 
     @Test
-    fun insertsFeaturedPlaylistInSecondPosition() {
-        val result = withFeaturedCuratedPlaylist(listOf(shelf("a", "b", "c"), shelf("d")), item("f"))
-        assertEquals(listOf("a", "f", "b", "c"), result.first().items.map { it.key })
-        assertEquals(listOf("d"), result[1].items.map { it.key })
+    fun dropsTheNewReleaseMixAndEmptiedShelves() {
+        val result = withoutNewReleaseMix(listOf(shelf(item("a"), item(mixId), item("b")), shelf(item(mixId))))
+        assertEquals(listOf(listOf("a", "b")), result.map { shelf -> shelf.items.map { it.key } })
     }
 
     @Test
-    fun skipsDuplicatesAndMissingData() {
-        val shelves = listOf(shelf("a", "f"))
-        assertEquals(shelves, withFeaturedCuratedPlaylist(shelves, item("f")))
-        assertEquals(shelves, withFeaturedCuratedPlaylist(shelves, null))
-        assertEquals(emptyList<YoutubeMusicHomeShelf>(), withFeaturedCuratedPlaylist(emptyList(), item("f")))
-    }
-
-    @Test
-    fun existingPlaylistTakesTheLiveCoverInPlace() {
-        val live = item("f").copy(thumbnailUrl = "https://music.youtube.com/image/mixart?r=new")
-        val result = withFeaturedCuratedPlaylist(listOf(shelf("a"), shelf("b", "f")), live)
-        assertEquals(listOf("b", "f"), result[1].items.map { it.key })
-        assertEquals(live.thumbnailUrl, result[1].items[1].thumbnailUrl)
-        assertEquals(live.thumbnailUrl, result[1].items[1].playlist?.thumbnailUrl)
-        assertEquals("", result[0].items[0].thumbnailUrl)
+    fun keepsTrendingChartFirst() {
+        val result = withoutNewReleaseMix(listOf(shelf(item("a"), item("chart", "Trending 20 Italy"))))
+        assertEquals(listOf("chart", "a"), result.single().items.map { it.key })
+        assertEquals(emptyList<YoutubeMusicHomeShelf>(), withoutNewReleaseMix(emptyList()))
     }
 }

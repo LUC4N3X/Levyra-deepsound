@@ -40,6 +40,9 @@ internal sealed interface LastFmTagPage<out T> {
 internal object LastFmGenreDiscoveryParser {
     private const val RATE_LIMIT_ERROR = 29
     private const val PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
+    private const val ALBUM_ITEM_SPAN = 8_000
+    private const val WIKI_SPAN = 40_000
+    private const val META_SPAN = 4_000
     private val anchor = Regex("<a\\b[^>]*>.*?</a>\\.?", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
     private val tag = Regex("<[^>]+>")
     private val spaces = Regex("[ \\t\\x0B\\f]+")
@@ -76,16 +79,14 @@ internal object LastFmGenreDiscoveryParser {
         }.distinctBy { "${it.artist.lowercase(Locale.ROOT)}|${it.title.lowercase(Locale.ROOT)}" }
     }
 
-    private val challenge = Regex("<title[^>]*>\\s*Client Challenge", RegexOption.IGNORE_CASE)
+    private class Probe(val marker: String, val pattern: Regex, val span: Int)
+
     private val artistStrategies = listOf(
-        Regex("class=\"big-artist-list-title\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
-        Regex("itemtype=\"http://schema.org/MusicGroup\"[\\s\\S]*?itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
-        Regex("<a\\s+href=\"/music/([^\"/?#]+)\"[^>]*class=\"link-block-target\"")
+        Probe("big-artist-list-title", Regex("big-artist-list-title\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 800),
+        Probe("itemtype=\"http://schema.org/MusicGroup\"", Regex("itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"), 3_000),
+        Probe("href=\"/music/", Regex("href=\"/music/([^\"/?#]+)\"[^>]*class=\"link-block-target\""), 400)
     )
-    private val albumItemStrategies = listOf(
-        Regex("<li[^>]*class=\"[^\"]*resource-list--release-list-item-wrap[\\s\\S]*?</li>"),
-        Regex("<li[^>]*itemtype=\"http://schema.org/MusicAlbum\"[\\s\\S]*?</li>")
-    )
+    private val albumItemMarkers = listOf("resource-list--release-list-item-wrap", "itemtype=\"http://schema.org/MusicAlbum\"")
     private val albumNameStrategies = listOf(
         Regex("class=\"resource-list--release-list-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
         Regex("itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>")
@@ -96,16 +97,16 @@ internal object LastFmGenreDiscoveryParser {
         Regex("href=\"/music/([^\"/?#]+)/[^\"/?#]+\"")
     )
     private val albumImage = Regex("<img[^>]*src=\"(https://[^\"]+)\"")
-    private val wikiStrategies = listOf(
-        Regex("<div class=\"wiki-content\"[^>]*>([\\s\\S]*?)</div>"),
-        Regex("<meta[^>]*property=\"og:description\"[^>]*content=\"([^\"]*)\""),
-        Regex("<meta[^>]*name=\"description\"[^>]*content=\"([^\"]*)\"")
-    )
+    private val wikiContent = Regex("^<div class=\"wiki-content\"[^>]*>([\\s\\S]*?)</div>")
+    private val metaContent = Regex("^[^>]*content=\"([^\"]*)\"")
+    private val metaMarkers = listOf("property=\"og:description\"", "name=\"description\"")
+    private val anchorTag = Regex("</?a\\b[^>]*>", RegexOption.IGNORE_CASE)
 
     fun parseArtistsPage(html: String): List<String>? {
-        if (challenge.containsMatchIn(html)) return null
+        if (isLastFmChallenge(html)) return null
         return artistStrategies.firstNotNullOfOrNull { strategy ->
-            strategy.findAll(html).map { capture(strategy, it) }
+            lastFmHtmlWindows(html, strategy.marker, strategy.span)
+                .mapNotNull { window -> strategy.pattern.find(window)?.let { capture(strategy.pattern, it) } }
                 .filter(::isRealName)
                 .distinctBy { it.lowercase(Locale.ROOT) }
                 .toList()
@@ -114,10 +115,9 @@ internal object LastFmGenreDiscoveryParser {
     }
 
     fun parseAlbumsPage(html: String): List<LastFmDiscoveryAlbum>? {
-        if (challenge.containsMatchIn(html)) return null
-        return albumItemStrategies.firstNotNullOfOrNull { itemStrategy ->
-            itemStrategy.findAll(html).mapNotNull { match ->
-                val item = match.value
+        if (isLastFmChallenge(html)) return null
+        return albumItemMarkers.firstNotNullOfOrNull { marker ->
+            lastFmHtmlWindows(html, marker, ALBUM_ITEM_SPAN, "</li>").mapNotNull { item ->
                 val title = firstValue(item, albumNameStrategies) ?: return@mapNotNull null
                 val artist = firstValue(item, albumArtistStrategies) ?: return@mapNotNull null
                 val image = albumImage.find(item)?.groupValues?.get(1)?.takeUnless { it.contains(PLACEHOLDER_IMAGE) } ?: return@mapNotNull null
@@ -129,9 +129,14 @@ internal object LastFmGenreDiscoveryParser {
     }
 
     fun parseWikiPage(html: String, maxChars: Int = 600): String? {
-        if (challenge.containsMatchIn(html)) return null
-        val content = wikiStrategies.firstNotNullOfOrNull { it.find(html)?.groupValues?.get(1)?.takeIf(String::isNotBlank) } ?: return ""
-        return cleanAbout(AlternativeTrackText.decodeHtmlEntities(content), maxChars)
+        if (isLastFmChallenge(html)) return null
+        val wiki = lastFmHtmlWindows(html, "<div class=\"wiki-content\"", WIKI_SPAN, "</div>").firstOrNull()
+            ?.let { wikiContent.find(it)?.groupValues?.get(1) }
+            ?.takeIf(String::isNotBlank)
+        val content = wiki ?: metaMarkers.firstNotNullOfOrNull { marker ->
+            lastFmHtmlWindows(html, marker, META_SPAN).firstOrNull()?.let { metaContent.find(it.substring(marker.length))?.groupValues?.get(1) }?.takeIf(String::isNotBlank)
+        } ?: return ""
+        return cleanAbout(AlternativeTrackText.decodeHtmlEntities(anchorTag.replace(content, "")), maxChars)
     }
 
     private fun firstValue(item: String, strategies: List<Regex>): String? =
@@ -260,14 +265,16 @@ class LastFmGenreDiscoveryRepository(context: Context) {
     suspend fun topArtists(tags: List<String>, languageCode: String): List<String> = withContext(Dispatchers.IO) {
         val cleanTags = normalizedTags(tags)
         if (cleanTags.isEmpty()) return@withContext emptyList()
-        val stored = readCache(cacheKey(cleanTags, languageCode))
-        if (stored != null && System.currentTimeMillis() - stored.savedAtMs in 0 until CACHE_TTL_MS && stored.discovery.artists.isNotEmpty()) {
-            return@withContext stored.discovery.artists
-        }
+        val key = cacheKey(cleanTags, languageCode)
+        val artistsKey = "$key#artists"
+        val stored = listOf(artistsKey, key).mapNotNull(::readCache).filter { it.discovery.artists.isNotEmpty() }
+        stored.firstOrNull { System.currentTimeMillis() - it.savedAtMs in 0 until CACHE_TTL_MS }?.let { return@withContext it.discovery.artists }
         val lists = coroutineScope {
             cleanTags.map { tag -> async { page(tag, "artists")?.let(LastFmGenreDiscoveryParser::parseArtistsPage) } }.awaitAll()
         }
-        interleaveDistinct(lists.map { it.orEmpty() }, SECTION_LIMIT).ifEmpty { stored?.discovery?.artists.orEmpty() }
+        val artists = interleaveDistinct(lists.map { it.orEmpty() }, SECTION_LIMIT)
+        if (artists.isNotEmpty()) writeCache(artistsKey, Stored(System.currentTimeMillis(), LastFmGenreDiscovery("", artists, emptyList())))
+        artists.ifEmpty { stored.firstOrNull()?.discovery?.artists.orEmpty() }
     }
 
     private suspend fun page(tag: String, section: String, language: String = ""): String? =

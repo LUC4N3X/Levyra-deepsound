@@ -177,6 +177,12 @@ class LastFmGenreDiscoveryTest {
         assertEquals("Rock music is a type of music.", LastFmGenreDiscoveryParser.parseWikiPage(wiki))
     }
 
+    @Test
+    fun wikiLinksKeepTheirWords() {
+        val html = """<html><body><div class="wiki-content">Jazz grew from <a href="/tag/blues">blues</a> and <a href="/tag/ragtime">ragtime</a>.</div></body></html>"""
+        assertEquals("Jazz grew from blues and ragtime.", LastFmGenreDiscoveryParser.parseWikiPage(html))
+    }
+
     private fun fixture(name: String): String =
         requireNotNull(javaClass.classLoader?.getResource("lastfm/$name")) { name }.readText()
 

@@ -38,4 +38,16 @@ class InsightsTopArtistsMergeTest {
         assertEquals(listOf("Ébène", "Lead"), merged.map { it.name })
         assertEquals(700_000L, merged.first().listenedMs)
     }
+
+    @Test
+    fun mergingBeforeTheLimitFillsEveryPlaceAndKeepsRowsBelowTheCutoff() {
+        val rows = (1..11).map { rank -> ListeningInsightsArtist(name = "Artist $rank", listenedMs = 1_000_000L - rank * 10_000L, plays = 1) } +
+            ListeningInsightsArtist(name = "artist 1", listenedMs = 5_000L, plays = 1)
+
+        val top = mergeInsightsTopArtists(rows).take(10)
+
+        assertEquals(10, top.map { it.identityKey }.toSet().size)
+        assertEquals(995_000L, top.first().listenedMs)
+        assertEquals("Artist 10", top.last().name)
+    }
 }

@@ -107,6 +107,7 @@ internal fun MiniPlayer(
     val liveRadio = track.isLiveRadio()
     val animated = model.animated
     val microMotion = LocalLevyraVisualCapabilities.current.microMotion
+    val spinAllowed = microMotion && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val gesturesEnabled = model.gesturesEnabled
     val strings = LocalLevyraStrings.current
     val radioStrings = com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog.forCode(strings.code)
@@ -228,7 +229,7 @@ internal fun MiniPlayer(
                         ) {
                             MiniPlayerSpinningArtwork(
                                 track = shownTrack,
-                                spinning = current && isPlaying && animated && microMotion,
+                                spinning = current && isPlaying && animated && spinAllowed,
                                 shape = artworkShape
                             )
                         }

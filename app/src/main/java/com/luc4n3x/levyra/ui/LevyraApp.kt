@@ -24496,6 +24496,7 @@ internal fun MiniPlayerToggleButton(
 ) {
     val strings = LocalLevyraStrings.current
     val morphShape = rememberLevyraPlayMorphShape(playing = isPlaying, animated = animated)
+    val ringWaves = isPlaying && animated && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val ringTrack = Color.White.copy(alpha = 0.14f)
     val ringStroke = with(LocalDensity.current) { Stroke(width = MiniPlayerRingStroke.toPx(), cap = StrokeCap.Round) }
     Box(
@@ -24528,7 +24529,7 @@ internal fun MiniPlayerToggleButton(
                 trackColor = ringTrack,
                 stroke = ringStroke,
                 trackStroke = ringStroke,
-                amplitude = { if (isPlaying && animated) 1f else 0f }
+                amplitude = { if (ringWaves) 1f else 0f }
             )
         }
         Box(

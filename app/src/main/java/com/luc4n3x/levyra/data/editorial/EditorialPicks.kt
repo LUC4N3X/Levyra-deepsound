@@ -15,6 +15,7 @@ import org.json.JSONObject
 import org.json.JSONTokener
 
 internal enum class EditorialPick(val key: String) {
+    Happy("happy"),
     Viral("viral"),
     Fresh("fresh"),
     Rising("rising"),
@@ -29,7 +30,8 @@ internal enum class EditorialTerritory(val domain: String, val region: String, v
     ES("music.amazon.es", "eu", "es_ES", "EUR"),
     JP("music.amazon.co.jp", "fe", "ja_JP", "JPY"),
     BR("music.amazon.com.br", "na", "pt_BR", "BRL"),
-    IN("music.amazon.in", "eu", "en_IN", "INR")
+    IN("music.amazon.in", "eu", "en_IN", "INR"),
+    US("music.amazon.com", "na", "en_US", "USD")
 }
 
 internal data class EditorialPickSource(val pick: EditorialPick, val territory: EditorialTerritory, val asin: String) {
@@ -53,6 +55,11 @@ internal data class EditorialPickSource(val pick: EditorialPick, val territory: 
 
 internal object EditorialPickCatalog {
     private val asins: Map<EditorialPick, Map<EditorialTerritory, String>> = mapOf(
+        EditorialPick.Happy to mapOf(
+            EditorialTerritory.GB to "B01H7CFRNI",
+            EditorialTerritory.FR to "B0861C388S",
+            EditorialTerritory.US to "B0861VPZ6D"
+        ),
         EditorialPick.Viral to mapOf(
             EditorialTerritory.IT to "B08DK7Z72X",
             EditorialTerritory.GB to "B08FX7CVHR",
@@ -95,7 +102,10 @@ internal object EditorialPickCatalog {
 
     fun isAsin(value: String): Boolean = asinPattern.matches(value)
 
-    fun territory(languageCode: String): EditorialTerritory = when (LevyraLanguageCatalog.normalize(languageCode)) {
+    fun territory(languageCode: String): EditorialTerritory = localTerritory(languageCode) ?: EditorialTerritory.GB
+
+    private fun localTerritory(languageCode: String): EditorialTerritory? = when (LevyraLanguageCatalog.normalize(languageCode)) {
+        "en" -> EditorialTerritory.GB
         "it" -> EditorialTerritory.IT
         "de" -> EditorialTerritory.DE
         "fr" -> EditorialTerritory.FR
@@ -103,16 +113,15 @@ internal object EditorialPickCatalog {
         "ja" -> EditorialTerritory.JP
         "pt", LevyraLanguageCatalog.BRAZILIAN_PORTUGUESE -> EditorialTerritory.BR
         "hi", "bn", "ta", "te", "mr", "gu" -> EditorialTerritory.IN
-        else -> EditorialTerritory.GB
+        else -> null
     }
 
     fun sources(languageCode: String): List<EditorialPickSource> {
-        val territory = territory(languageCode)
+        val local = localTerritory(languageCode)
         return EditorialPick.entries.map { pick ->
             val byTerritory = asins.getValue(pick)
-            val local = byTerritory[territory]
-            if (local != null) EditorialPickSource(pick, territory, local)
-            else EditorialPickSource(pick, EditorialTerritory.GB, byTerritory.getValue(EditorialTerritory.GB))
+            val home = listOfNotNull(local, EditorialTerritory.US, EditorialTerritory.GB).first(byTerritory::containsKey)
+            EditorialPickSource(pick, home, byTerritory.getValue(home))
         }
     }
 }

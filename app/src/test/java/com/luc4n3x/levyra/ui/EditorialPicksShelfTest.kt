@@ -46,6 +46,7 @@ class EditorialPicksShelfTest {
             }
         }
         assertEquals("Virali adesso", com.luc4n3x.levyra.ui.i18n.editorialPickTitle(com.luc4n3x.levyra.data.editorial.EditorialPick.Viral, "it"))
+        assertEquals("Di buon umore", com.luc4n3x.levyra.ui.i18n.editorialPickTitle(com.luc4n3x.levyra.data.editorial.EditorialPick.Happy, "it"))
     }
 
     @Test

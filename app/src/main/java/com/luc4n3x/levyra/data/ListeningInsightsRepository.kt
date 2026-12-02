@@ -242,7 +242,7 @@ class ListeningInsightsRepository(context: Context) {
         range: ListeningInsightsRange
     ): List<ListeningInsightsArtist> {
         if (isAllTime) {
-            return mergeInsightsTopArtists(lifetimeDao.topArtists(TOP_LIMIT).map { row ->
+            return mergeInsightsTopArtists(lifetimeDao.topArtists(ARTIST_MERGE_POOL).map { row ->
                 ListeningInsightsArtist(
                     name = row.name,
                     artworkUrl = "",
@@ -250,12 +250,12 @@ class ListeningInsightsRepository(context: Context) {
                     plays = row.countedPlays,
                     trackCount = 0
                 )
-            })
+            }).take(TOP_LIMIT)
         }
         return mergeInsightsTopArtists(eventsDao.insightsTopArtists(
             range.fromMs,
             range.toMs,
-            TOP_LIMIT,
+            ARTIST_MERGE_POOL,
             ListenPlayPolicy.MIN_EVENT_MS,
             ListenPlayPolicy.COUNTED_PLAY_MS,
             ListenPlayPolicy.SHORT_TRACK_COMPLETION_NUMERATOR,
@@ -268,7 +268,7 @@ class ListeningInsightsRepository(context: Context) {
                 plays = row.countedPlays.toInt(),
                 trackCount = row.trackCount.toInt()
             )
-        })
+        }).take(TOP_LIMIT)
     }
 
     private suspend fun resolveLifetimeSnapshot(isAllTime: Boolean): LifetimeSnapshot? {
@@ -444,6 +444,7 @@ class ListeningInsightsRepository(context: Context) {
     companion object {
         const val HISTORY_PAGE_SIZE = 60
         private const val TOP_LIMIT = 10
+        private const val ARTIST_MERGE_POOL = 50
         private const val MAX_QUERY_LENGTH = 80
         private const val DISCOVERY_REFERENCE_MS = 30L * 24L * 60L * 60L * 1000L
     }
