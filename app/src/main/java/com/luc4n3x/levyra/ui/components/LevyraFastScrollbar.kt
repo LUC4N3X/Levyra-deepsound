@@ -41,7 +41,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -470,7 +469,6 @@ private fun ScrollbarLabel(
                 translationX = (1f - value) * slidePx
                 transformOrigin = TransformOrigin(1f, 0.5f)
             }
-            .shadow(6.dp, shape)
             .background(colors.primaryContainer, shape),
         contentAlignment = Alignment.Center
     ) {

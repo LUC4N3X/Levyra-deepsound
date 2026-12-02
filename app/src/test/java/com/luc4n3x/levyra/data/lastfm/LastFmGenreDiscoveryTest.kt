@@ -153,6 +153,30 @@ class LastFmGenreDiscoveryTest {
         assertEquals(null, LastFmGenreDiscoveryParser.parseArtistsPage("<html><body></body></html>"))
     }
 
+    @Test
+    fun redesignedPagesStillParseThroughFallbackStrategies() {
+        val artists = fixture("tag-rock-artists.html").replace("big-artist-list-title", "artist-heading-v2")
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(artists)
+        )
+        val bareArtists = artists.replace("itemtype=\"http://schema.org/MusicGroup\"", "")
+        assertEquals(
+            listOf("Radiohead", "Paramore", "Linkin Park", "My Chemical Romance"),
+            LastFmGenreDiscoveryParser.parseArtistsPage(bareArtists)
+        )
+        val albums = fixture("tag-rock-albums.html")
+            .replace("resource-list--release-list-item-wrap", "album-card-v2")
+            .replace("resource-list--release-list-item-name", "album-card-title")
+            .replace("resource-list--release-list-item-artist", "album-card-by")
+        assertEquals(
+            listOf("Paramore", "Red Hot Chili Peppers", "Coldplay"),
+            LastFmGenreDiscoveryParser.parseAlbumsPage(albums)?.map { it.artist }
+        )
+        val wiki = """<html><head><meta property="og:description" content="Rock music is a type of music."></head><body></body></html>"""
+        assertEquals("Rock music is a type of music.", LastFmGenreDiscoveryParser.parseWikiPage(wiki))
+    }
+
     private fun fixture(name: String): String =
         requireNotNull(javaClass.classLoader?.getResource("lastfm/$name")) { name }.readText()
 

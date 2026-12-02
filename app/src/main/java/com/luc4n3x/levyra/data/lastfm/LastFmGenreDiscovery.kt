@@ -17,6 +17,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.File
+import java.net.URLDecoder
 import java.security.MessageDigest
 import java.util.Locale
 
@@ -76,42 +77,73 @@ internal object LastFmGenreDiscoveryParser {
     }
 
     private val challenge = Regex("<title[^>]*>\\s*Client Challenge", RegexOption.IGNORE_CASE)
-    private val artistTitle = Regex("class=\"big-artist-list-title\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>")
-    private val albumItem = Regex("<li[^>]*class=\"[^\"]*resource-list--release-list-item-wrap[\\s\\S]*?</li>")
-    private val albumName = Regex("class=\"resource-list--release-list-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>")
-    private val albumArtist = Regex("class=\"resource-list--release-list-item-artist\"[\\s\\S]*?<a\\b[^>]*>([^<]+)</a>")
+    private val artistStrategies = listOf(
+        Regex("class=\"big-artist-list-title\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
+        Regex("itemtype=\"http://schema.org/MusicGroup\"[\\s\\S]*?itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
+        Regex("<a\\s+href=\"/music/([^\"/?#]+)\"[^>]*class=\"link-block-target\"")
+    )
+    private val albumItemStrategies = listOf(
+        Regex("<li[^>]*class=\"[^\"]*resource-list--release-list-item-wrap[\\s\\S]*?</li>"),
+        Regex("<li[^>]*itemtype=\"http://schema.org/MusicAlbum\"[\\s\\S]*?</li>")
+    )
+    private val albumNameStrategies = listOf(
+        Regex("class=\"resource-list--release-list-item-name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>"),
+        Regex("itemprop=\"name\"[^>]*>\\s*<a\\b[^>]*>([^<]+)</a>")
+    )
+    private val albumArtistStrategies = listOf(
+        Regex("class=\"resource-list--release-list-item-artist\"[\\s\\S]*?<a\\b[^>]*>([^<]+)</a>"),
+        Regex("itemprop=\"byArtist\"[\\s\\S]*?<a\\b[^>]*>([^<]+)</a>"),
+        Regex("href=\"/music/([^\"/?#]+)/[^\"/?#]+\"")
+    )
     private val albumImage = Regex("<img[^>]*src=\"(https://[^\"]+)\"")
-    private val wikiContent = Regex("<div class=\"wiki-content\"[^>]*>([\\s\\S]*?)</div>")
+    private val wikiStrategies = listOf(
+        Regex("<div class=\"wiki-content\"[^>]*>([\\s\\S]*?)</div>"),
+        Regex("<meta[^>]*property=\"og:description\"[^>]*content=\"([^\"]*)\""),
+        Regex("<meta[^>]*name=\"description\"[^>]*content=\"([^\"]*)\"")
+    )
 
     fun parseArtistsPage(html: String): List<String>? {
         if (challenge.containsMatchIn(html)) return null
-        return artistTitle.findAll(html).map { decode(it.groupValues[1]) }
-            .filter(::isRealName)
-            .distinctBy { it.lowercase(Locale.ROOT) }
-            .toList()
-            .takeIf { it.isNotEmpty() }
+        return artistStrategies.firstNotNullOfOrNull { strategy ->
+            strategy.findAll(html).map { capture(strategy, it) }
+                .filter(::isRealName)
+                .distinctBy { it.lowercase(Locale.ROOT) }
+                .toList()
+                .takeIf { it.isNotEmpty() }
+        }
     }
 
     fun parseAlbumsPage(html: String): List<LastFmDiscoveryAlbum>? {
         if (challenge.containsMatchIn(html)) return null
-        return albumItem.findAll(html).mapNotNull { match ->
-            val item = match.value
-            val title = albumName.find(item)?.groupValues?.get(1)?.let(::decode)?.takeIf(::isRealName) ?: return@mapNotNull null
-            val artist = albumArtist.find(item)?.groupValues?.get(1)?.let(::decode)?.takeIf(::isRealName) ?: return@mapNotNull null
-            val image = albumImage.find(item)?.groupValues?.get(1)?.takeUnless { it.contains(PLACEHOLDER_IMAGE) } ?: return@mapNotNull null
-            LastFmDiscoveryAlbum(title, artist, image)
-        }.distinctBy { "${it.artist.lowercase(Locale.ROOT)}|${it.title.lowercase(Locale.ROOT)}" }
-            .toList()
-            .takeIf { it.isNotEmpty() }
+        return albumItemStrategies.firstNotNullOfOrNull { itemStrategy ->
+            itemStrategy.findAll(html).mapNotNull { match ->
+                val item = match.value
+                val title = firstValue(item, albumNameStrategies) ?: return@mapNotNull null
+                val artist = firstValue(item, albumArtistStrategies) ?: return@mapNotNull null
+                val image = albumImage.find(item)?.groupValues?.get(1)?.takeUnless { it.contains(PLACEHOLDER_IMAGE) } ?: return@mapNotNull null
+                LastFmDiscoveryAlbum(title, artist, image)
+            }.distinctBy { "${it.artist.lowercase(Locale.ROOT)}|${it.title.lowercase(Locale.ROOT)}" }
+                .toList()
+                .takeIf { it.isNotEmpty() }
+        }
     }
 
     fun parseWikiPage(html: String, maxChars: Int = 600): String? {
         if (challenge.containsMatchIn(html)) return null
-        val content = wikiContent.find(html)?.groupValues?.get(1) ?: return ""
+        val content = wikiStrategies.firstNotNullOfOrNull { it.find(html)?.groupValues?.get(1)?.takeIf(String::isNotBlank) } ?: return ""
         return cleanAbout(AlternativeTrackText.decodeHtmlEntities(content), maxChars)
     }
 
+    private fun firstValue(item: String, strategies: List<Regex>): String? =
+        strategies.firstNotNullOfOrNull { strategy -> strategy.find(item)?.let { capture(strategy, it) }?.takeIf(::isRealName) }
+
     private fun decode(value: String): String = AlternativeTrackText.decodeHtmlEntities(value).trim()
+
+    private fun capture(strategy: Regex, match: MatchResult): String {
+        val raw = match.groupValues[1]
+        val text = if (strategy.pattern.contains("href=")) runCatching { URLDecoder.decode(raw, Charsets.UTF_8.name()) }.getOrDefault(raw) else raw
+        return decode(text)
+    }
 
     fun cleanAbout(summary: String, maxChars: Int): String {
         val text = tag.replace(anchor.replace(summary, ""), "")

@@ -87,7 +87,7 @@
         </provider>
 
         <provider
-            android:name="androidx.core.content.FileProvider"
+            android:name=".diagnostics.ShareFileProvider"
             android:authorities="${applicationId}.share-files"
             android:process=":diagnostics"
             android:exported="false"
