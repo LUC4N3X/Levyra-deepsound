@@ -79,6 +79,21 @@ internal object YoutubeMusicArtistPage {
             type to release
         }
 
+    fun chartVideos(root: JSONObject): List<Track> =
+        artistObjects(root, "musicResponsiveListItemRenderer")
+            .mapNotNull { row -> track(row, "", videos = false, includeMusicVideos = true)?.copy(musicVideo = true) }
+            .distinctBy { it.id }
+
+    fun topMusicVideosPlaylistId(root: JSONObject): String =
+        artistObjects(root, "musicTwoRowItemRenderer").firstNotNullOfOrNull { card ->
+            val browseId = card.optJSONObject("navigationEndpoint")?.optJSONObject("browseEndpoint")?.optString("browseId").orEmpty()
+            browseId.removePrefix("VL").takeIf {
+                browseId.startsWith("VL") && it.isNotBlank() && artistText(card, "title").startsWith(TOP_MUSIC_VIDEOS_TITLE, ignoreCase = true)
+            }
+        }.orEmpty()
+
+    private const val TOP_MUSIC_VIDEOS_TITLE = "Top 100 Music Videos"
+
     fun tracks(root: JSONObject, artist: String, videos: Boolean): List<Track> {
         val renderer = if (videos) "musicTwoRowItemRenderer" else "musicResponsiveListItemRenderer"
         return artistObjects(root, renderer).mapNotNull { row -> track(row, artist, videos) }.distinctBy { it.id }

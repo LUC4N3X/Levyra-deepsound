@@ -163,6 +163,34 @@ internal class YoutubeMusicChartsRepository(context: Context) {
             }
     }
 
+    suspend fun topMusicVideos(country: String, limit: Int): List<Track> = withContext(Dispatchers.IO) {
+        val request = chartRequest(country, limit)
+        val local = musicVideoChart(request)
+        if (local.isNotEmpty() || request.country == VIDEO_FALLBACK_COUNTRY) return@withContext local
+        musicVideoChart(request.copy(country = VIDEO_FALLBACK_COUNTRY))
+    }
+
+    private suspend fun musicVideoChart(request: ChartRequest): List<Track> {
+        val payload = JSONObject()
+            .put("context", clientContext(VIDEO_CHART_TITLE_LANGUAGE, request.country))
+            .put("browseId", "FEmusic_charts")
+            .put("formData", JSONObject().put("selectedValues", JSONArray().put(request.country)))
+        val body = postBrowse(payload, "https://music.youtube.com/charts") ?: return emptyList()
+        val playlistId = YoutubeMusicChartPageParser.topMusicVideosPlaylistId(body)
+        if (playlistId.isBlank()) return emptyList()
+        val tracks = try {
+            fetchPlaylistTracks(playlistId, request)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Throwable) {
+            Timber.w(error, "YouTube music video chart failed for %s", request.country)
+            emptyList()
+        }
+        return tracks.filter { it.id.isNotBlank() && it.title.isNotBlank() && it.videoUrl.isNotBlank() }
+            .distinctBy { it.id }
+            .take(request.limit)
+    }
+
     suspend fun topArtists(country: String, languageCode: String): List<com.luc4n3x.levyra.domain.ArtistHit> = withContext(Dispatchers.IO) {
         val payload = JSONObject()
             .put("context", clientContext(languageCode, country))
@@ -252,6 +280,8 @@ internal class YoutubeMusicChartsRepository(context: Context) {
 
     private companion object {
         const val DEFAULT_COUNTRY = "IT"
+        const val VIDEO_FALLBACK_COUNTRY = "US"
+        const val VIDEO_CHART_TITLE_LANGUAGE = "en"
         const val CLIENT_VERSION = "1.20260423.01.00"
         const val PLAYLIST_STORE_NAME = "levyra_youtube_music_charts"
         const val PLAYLIST_ID_TTL_MS = 7L * 24L * 60L * 60L * 1000L
@@ -293,6 +323,20 @@ internal object YoutubeMusicChartPageParser {
         }
         return ""
     }
+
+    fun topMusicVideosPlaylistId(body: String): String {
+        val root = runCatching { JSONObject(body) }.getOrNull() ?: return ""
+        val cards = mutableListOf<JSONObject>()
+        collectObjectsByKey(root, "musicTwoRowItemRenderer", cards)
+        return cards.firstNotNullOfOrNull { card ->
+            val title = card.optJSONObject("title")?.optJSONArray("runs")?.let { runs ->
+                (0 until runs.length()).joinToString("") { runs.optJSONObject(it)?.optString("text").orEmpty() }
+            }.orEmpty()
+            playlistBrowseId(card).takeIf { title.startsWith(TOP_MUSIC_VIDEOS_TITLE, ignoreCase = true) && it.isNotBlank() }
+        }.orEmpty()
+    }
+
+    private const val TOP_MUSIC_VIDEOS_TITLE = "Top 100 Music Videos"
 
     private fun playlistBrowseId(value: Any?): String {
         val endpoints = mutableListOf<JSONObject>()

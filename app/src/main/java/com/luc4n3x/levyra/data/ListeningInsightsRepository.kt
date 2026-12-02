@@ -14,6 +14,7 @@ import com.luc4n3x.levyra.domain.ListeningInsightsRange
 import com.luc4n3x.levyra.domain.ListeningInsightsRanges
 import com.luc4n3x.levyra.domain.ListeningInsightsSnapshot
 import com.luc4n3x.levyra.domain.ListeningInsightsTrack
+import com.luc4n3x.levyra.domain.mergeInsightsTopArtists
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -241,7 +242,7 @@ class ListeningInsightsRepository(context: Context) {
         range: ListeningInsightsRange
     ): List<ListeningInsightsArtist> {
         if (isAllTime) {
-            return lifetimeDao.topArtists(TOP_LIMIT).map { row ->
+            return mergeInsightsTopArtists(lifetimeDao.topArtists(TOP_LIMIT).map { row ->
                 ListeningInsightsArtist(
                     name = row.name,
                     artworkUrl = "",
@@ -249,9 +250,9 @@ class ListeningInsightsRepository(context: Context) {
                     plays = row.countedPlays,
                     trackCount = 0
                 )
-            }
+            })
         }
-        return eventsDao.insightsTopArtists(
+        return mergeInsightsTopArtists(eventsDao.insightsTopArtists(
             range.fromMs,
             range.toMs,
             TOP_LIMIT,
@@ -267,7 +268,7 @@ class ListeningInsightsRepository(context: Context) {
                 plays = row.countedPlays.toInt(),
                 trackCount = row.trackCount.toInt()
             )
-        }
+        })
     }
 
     private suspend fun resolveLifetimeSnapshot(isAllTime: Boolean): LifetimeSnapshot? {

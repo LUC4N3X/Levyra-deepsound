@@ -1,9 +1,9 @@
 package com.luc4n3x.levyra.data.lastfm
 
 import android.content.Context
-import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.TrackJson
 import com.luc4n3x.levyra.data.YoutubeMusicDecades
+import com.luc4n3x.levyra.data.hqaudio.AlternativeTrackText
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.data.spotify.SpotifyYouTubeMatcher
 import com.luc4n3x.levyra.domain.ExploreCategory
@@ -41,27 +41,106 @@ internal sealed interface LastFmChartPage {
 }
 
 internal object LastFmGenreChartParser {
-    private const val RATE_LIMIT_ERROR = 29
+    private val challengeTitle = Regex("<title[^>]*>\\s*Client Challenge", RegexOption.IGNORE_CASE)
+    private val chartRow = Regex("<tr\\b[^>]*?chartlist-row[\\s\\S]*?</tr>")
+    private val rankCell = Regex("class=\"chartlist-index\"[^>]*>\\s*(\\d+)")
+    private val trackName = Regex("data-track-name=\"([^\"]*)\"")
+    private val artistName = Regex("data-artist-name=\"([^\"]*)\"")
+    private val nameCellTitle = Regex("class=\"chartlist-name\"[^>]*>\\s*<a\\b[^>]*?\\btitle=\"([^\"]*)\"")
+    private val artistCellTitle = Regex("class=\"chartlist-artist\"[^>]*>\\s*<a\\b[^>]*?\\btitle=\"([^\"]*)\"")
 
-    fun parseTopTracks(body: String): LastFmChartPage {
-        val root = runCatching { JSONObject(body) }.getOrNull() ?: return LastFmChartPage.Failed("malformed")
-        if (root.has("error")) {
-            val code = root.optInt("error")
-            return if (code == RATE_LIMIT_ERROR) LastFmChartPage.RateLimited else LastFmChartPage.Failed("error $code")
+    fun parseTagPage(body: String, rankOffset: Int = 0): LastFmChartPage {
+        if (challengeTitle.containsMatchIn(body)) return LastFmChartPage.Failed("challenge")
+        val rows = chartRow.findAll(body).map { it.value }.toList()
+        if (rows.isEmpty()) return LastFmChartPage.Failed("no chart rows")
+        val entries = rows.mapIndexedNotNull { index, row ->
+            val title = firstValue(row, trackName, nameCellTitle) ?: return@mapIndexedNotNull null
+            val artist = firstValue(row, artistName, artistCellTitle) ?: return@mapIndexedNotNull null
+            val rank = rankCell.find(row)?.groupValues?.get(1)?.toIntOrNull() ?: (rankOffset + index + 1)
+            LastFmChartEntry(rank = rank, title = title, artist = artist, durationMs = 0L)
         }
-        val items = root.optJSONObject("tracks")?.optJSONArray("track") ?: return LastFmChartPage.Found(emptyList())
+        if (entries.isEmpty()) return LastFmChartPage.Failed("unreadable chart rows")
+        return LastFmChartPage.Found(entries.sortedBy { it.rank })
+    }
+
+    private fun firstValue(row: String, vararg patterns: Regex): String? = patterns.firstNotNullOfOrNull { pattern ->
+        pattern.find(row)?.groupValues?.get(1)
+            ?.let(AlternativeTrackText::decodeHtmlEntities)
+            ?.trim()
+            ?.takeIf { it.isNotBlank() }
+    }
+}
+
+internal object DeezerGenreChart {
+    private val genreIds = mapOf(
+        "pop" to 132, "hip-hop" to 116, "rap" to 116, "reggaeton" to 122, "rock" to 152,
+        "dance" to 113, "house" to 113, "rnb" to 165, "alternative" to 85, "indie" to 85,
+        "electronic" to 106, "folk" to 466, "reggae" to 144, "jazz" to 129, "country" to 84,
+        "classical" to 98, "metal" to 464, "soul" to 169, "funk" to 169, "blues" to 153,
+        "latin" to 197, "afrobeats" to 2, "amapiano" to 2, "k-pop" to 16
+    )
+
+    fun genreId(tag: String): Int? = genreIds[tag]
+
+    fun parse(body: String): LastFmChartPage {
+        val root = runCatching { JSONObject(body) }.getOrNull() ?: return LastFmChartPage.Failed("malformed")
+        root.optJSONObject("error")?.let { error -> return LastFmChartPage.Failed("error ${error.optInt("code")}") }
+        val items = root.optJSONArray("data") ?: return LastFmChartPage.Failed("no data")
         val entries = (0 until items.length()).mapNotNull { index ->
             val item = items.optJSONObject(index) ?: return@mapNotNull null
-            val title = item.optString("name").trim()
+            val title = item.optString("title_short").ifBlank { item.optString("title") }.trim()
             val artist = item.optJSONObject("artist")?.optString("name").orEmpty().trim()
             if (title.isBlank() || artist.isBlank()) return@mapNotNull null
-            val rank = item.optJSONObject("@attr")?.optString("rank")?.toIntOrNull() ?: (index + 1)
-            val seconds = item.optString("duration").toLongOrNull()?.takeIf { it in 1L..3_600L } ?: 0L
-            LastFmChartEntry(rank = rank, title = title, artist = artist, durationMs = seconds * 1_000L)
+            val seconds = item.optLong("duration").takeIf { it in 1L..3_600L } ?: 0L
+            LastFmChartEntry(rank = item.optInt("position", index + 1), title = title, artist = artist, durationMs = seconds * 1_000L)
         }
         return LastFmChartPage.Found(entries.sortedBy { it.rank })
     }
 }
+
+internal fun lastFmTagPageRequest(tag: String, page: Int): Request {
+    val url = LAST_FM_TAG_URL.toHttpUrl().newBuilder()
+        .addPathSegment(tag)
+        .addPathSegment("tracks")
+        .apply { if (page > 1) addQueryParameter("page", page.toString()) }
+        .build()
+    return Request.Builder().url(url)
+        .header("User-Agent", CHART_PAGE_USER_AGENT)
+        .header("Accept", "text/html")
+        .header("Accept-Language", "en-US,en;q=0.9")
+        .get()
+        .build()
+}
+
+internal fun deezerGenreChartRequest(genreId: Int, limit: Int): Request =
+    Request.Builder().url("$DEEZER_CHART_URL$genreId/tracks?limit=$limit").get().build()
+
+internal suspend fun fetchChartPage(
+    httpClient: OkHttpClient,
+    request: Request,
+    parse: (String) -> LastFmChartPage
+): LastFmChartPage = try {
+    runInterruptible {
+        httpClient.newCall(request).execute().use { response ->
+            when {
+                response.code == 429 -> LastFmChartPage.RateLimited
+                !response.isSuccessful -> LastFmChartPage.Failed("http ${response.code}")
+                else -> response.body.string().takeIf { it.length <= MAX_CHART_RESPONSE_CHARS }?.let(parse)
+                    ?: LastFmChartPage.Failed("oversized")
+            }
+        }
+    }
+} catch (error: CancellationException) {
+    throw error
+} catch (error: Throwable) {
+    LastFmChartPage.Failed(error.javaClass.simpleName)
+}
+
+private const val LAST_FM_TAG_URL = "https://www.last.fm/tag"
+private const val DEEZER_CHART_URL = "https://api.deezer.com/chart/"
+private const val CHART_PAGE_USER_AGENT =
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+private const val MAX_CHART_RESPONSE_CHARS = 2 * 1024 * 1024
 
 internal object LastFmGenreTags {
     private val zoneTags = mapOf(
@@ -213,10 +292,7 @@ internal fun <V> lastFmMemoryCache(maxEntries: Int = LAST_FM_MEMORY_ENTRIES): Mu
     })
 private const val MIN_MATCH_SCORE = 0.82
 
-class LastFmGenreChartRepository(
-    context: Context,
-    private val apiKey: String = BuildConfig.LASTFM_API_KEY
-) {
+class LastFmGenreChartRepository(context: Context) {
     private val appContext = context.applicationContext
     private val httpClient: OkHttpClient by lazy { LevyraHttpClientFactory.feeds(appContext) }
     private val cacheDir: File by lazy { File(appContext.cacheDir, CACHE_DIRECTORY) }
@@ -235,14 +311,15 @@ class LastFmGenreChartRepository(
         onProgress: (List<Track>) -> Unit = {}
     ): List<Track> = withContext(Dispatchers.IO) {
         val cleanTags = normalizedTags(tags)
-        if (cleanTags.isEmpty() || apiKey.isBlank()) return@withContext emptyList()
+        if (cleanTags.isEmpty()) return@withContext emptyList()
         val key = cacheKey(cleanTags, languageCode)
         val stored = readCache(key)
         if (stored != null && System.currentTimeMillis() - stored.savedAtMs in 0 until CACHE_TTL_MS) {
             return@withContext stored.tracks
         }
+        val pages = if (cleanTags.size * TAG_PAGE_SIZE >= CANDIDATE_POOL) 1 else 2
         val charts = coroutineScope {
-            cleanTags.map { tag -> async { fetchTopTracks(tag, CANDIDATES_PER_TAG) } }.awaitAll()
+            cleanTags.map { tag -> async { fetchTopTracks(tag, pages) } }.awaitAll()
         }
         val candidates = interleaveLastFmCharts(charts, CANDIDATE_POOL)
         if (candidates.isEmpty()) return@withContext stored?.tracks.orEmpty()
@@ -284,34 +361,25 @@ class LastFmGenreChartRepository(
         return matched.values.take(CHART_SIZE)
     }
 
-    private suspend fun fetchTopTracks(tag: String, limit: Int): List<LastFmChartEntry> {
-        val url = LAST_FM_URL.toHttpUrl().newBuilder()
-            .addQueryParameter("method", "tag.gettoptracks")
-            .addQueryParameter("tag", tag)
-            .addQueryParameter("limit", limit.toString())
-            .addQueryParameter("api_key", apiKey)
-            .addQueryParameter("format", "json")
-            .build()
-        val body = try {
-            runInterruptible {
-                httpClient.newCall(Request.Builder().url(url).get().build()).execute().use { response ->
-                    response.body.string().takeIf { it.length <= MAX_RESPONSE_CHARS }
-                }
+    private suspend fun fetchTopTracks(tag: String, pages: Int): List<LastFmChartEntry> {
+        val entries = ArrayList<LastFmChartEntry>()
+        for (page in 1..pages) {
+            val offset = (page - 1) * TAG_PAGE_SIZE
+            val result = fetchChartPage(httpClient, lastFmTagPageRequest(tag, page)) { body ->
+                LastFmGenreChartParser.parseTagPage(body, offset)
             }
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Throwable) {
-            Timber.w(error, "Last.fm tag chart request failed for %s", tag)
-            null
-        } ?: return emptyList()
-        return when (val page = LastFmGenreChartParser.parseTopTracks(body)) {
-            is LastFmChartPage.Found -> page.entries
-            LastFmChartPage.RateLimited -> {
-                Timber.w("Last.fm rate limited tag chart for %s", tag)
-                emptyList()
+            if (result !is LastFmChartPage.Found || result.entries.isEmpty()) {
+                Timber.w("Last.fm tag page %d unavailable for %s: %s", page, tag, result)
+                break
             }
-            is LastFmChartPage.Failed -> {
-                Timber.w("Last.fm tag chart failed for %s: %s", tag, page.reason)
+            entries += result.entries
+        }
+        if (entries.isNotEmpty()) return entries
+        val genreId = DeezerGenreChart.genreId(tag) ?: return emptyList()
+        return when (val fallback = fetchChartPage(httpClient, deezerGenreChartRequest(genreId, TAG_PAGE_SIZE), DeezerGenreChart::parse)) {
+            is LastFmChartPage.Found -> fallback.entries
+            else -> {
+                Timber.w("Deezer genre chart fallback unavailable for %s: %s", tag, fallback)
                 emptyList()
             }
         }
@@ -360,14 +428,12 @@ class LastFmGenreChartRepository(
     }
 
     private companion object {
-        const val LAST_FM_URL = "https://ws.audioscrobbler.com/2.0/"
         const val CACHE_DIRECTORY = "lastfm-genre-charts"
         const val CACHE_TTL_MS = 24L * 60L * 60L * 1000L
         const val CHART_SIZE = 50
-        const val CANDIDATES_PER_TAG = 60
+        const val TAG_PAGE_SIZE = 50
         const val CANDIDATE_POOL = 75
         const val MATCH_CONCURRENCY = 5
         const val MIN_CACHEABLE_TRACKS = 12
-        const val MAX_RESPONSE_CHARS = 2 * 1024 * 1024
     }
 }

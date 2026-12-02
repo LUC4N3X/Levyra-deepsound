@@ -21,6 +21,33 @@ class YoutubeMusicChartPageParserTest {
     }
 
     @Test
+    fun picksTheTopHundredMusicVideosPlaylistFromTheVideoShelf() {
+        val page = """
+            {"contents":{"musicCarouselShelfRenderer":{"contents":[
+              ${videoCard("Trending 20 Italy", "VLOLAK5uy_trending")},
+              ${videoCard("Daily Top Music Videos - Italy", "VLPL_daily")},
+              ${videoCard("Top 100 Music Videos Italy", "VLPL_top_videos")}
+            ]}}}
+        """.trimIndent()
+        assertEquals("PL_top_videos", YoutubeMusicChartPageParser.topMusicVideosPlaylistId(page))
+    }
+
+    @Test
+    fun countryWithoutVideoChartReturnsEmpty() {
+        val page = """{"contents":{"musicCarouselShelfRenderer":{"contents":[${videoCard("Top artists", "VLPL_artists")}]}}}"""
+        assertEquals("", YoutubeMusicChartPageParser.topMusicVideosPlaylistId(page))
+        assertEquals("", YoutubeMusicChartPageParser.topMusicVideosPlaylistId("""{"responseContext":{}}"""))
+        assertEquals("", YoutubeMusicChartPageParser.topMusicVideosPlaylistId("not json"))
+    }
+
+    private fun videoCard(title: String, browseId: String): String = """
+        {"musicTwoRowItemRenderer":{
+          "title":{"runs":[{"text":"$title"}]},
+          "navigationEndpoint":{"browseEndpoint":{"browseId":"$browseId"}}
+        }}
+    """.trimIndent()
+
+    @Test
     fun malformedOrUnsupportedPayloadReturnsEmpty() {
         assertEquals("", YoutubeMusicChartPageParser.firstPlaylistId("not json"))
         assertEquals("", YoutubeMusicChartPageParser.firstPlaylistId("""{"contents":{}}"""))

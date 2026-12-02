@@ -16,11 +16,12 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import java.util.Locale
 
+private val homeSoundtrackArtistSeparators = listOf(",", " & ", " feat. ", " feat ", " featuring ", " x ")
+
 internal fun homeSoundtrackPrimaryArtist(rawArtist: String): String {
     var value = rawArtist.trim()
     if (value.isBlank()) return value
-    val separators = listOf(",", " & ", " feat. ", " feat ", " featuring ", " x ")
-    separators.forEach { separator ->
+    homeSoundtrackArtistSeparators.forEach { separator ->
         val index = value.indexOf(separator, ignoreCase = true)
         if (index > 0) value = value.substring(0, index).trim()
     }
@@ -40,14 +41,53 @@ internal fun homeSoundtrackCompanions(
     heroArtistName: String
 ): List<String> {
     val heroKey = heroArtistName.trim().lowercase(Locale.ROOT)
+    val trackArtists = HomeSoundtrackArtistKeys.fromTracks(tracks)
     return artistPool.asSequence()
         .filter { artist -> homeArtistPortraitUrlEligible(artist.third) }
         .filter { artist -> homeSoundtrackPrimaryArtist(artist.first).lowercase(Locale.ROOT) != heroKey }
-        .filter { artist -> tracks.any { track -> homeSoundtrackMatchesArtist(track, artist.first, artist.second) } }
+        .filter { artist -> trackArtists.containsArtist(artist.first, artist.second) }
         .distinctBy { artist -> homeSoundtrackPrimaryArtist(artist.first).lowercase(Locale.ROOT) }
         .map { artist -> artist.third.trim() }
         .take(HOME_HERO_COMPANION_LIMIT)
         .toList()
+}
+
+internal class HomeSoundtrackArtistKeys private constructor(
+    private val browseIds: Set<String>,
+    private val names: Set<String>
+) {
+    fun containsArtist(artistName: String, browseId: String): Boolean {
+        if (artistName.isBlank()) return false
+        if (browseId.isNotBlank() && browseId.lowercase(Locale.ROOT) in browseIds) return true
+        return artistName.trim().lowercase(Locale.ROOT) in names
+    }
+
+    fun containsTrackArtist(track: Track): Boolean =
+        track.artistBrowseIds.any { it.lowercase(Locale.ROOT) in browseIds } ||
+            homeSoundtrackPrimaryArtist(track.artist).lowercase(Locale.ROOT) in names
+
+    companion object {
+        fun fromTracks(tracks: List<Track>): HomeSoundtrackArtistKeys {
+            val browseIds = HashSet<String>()
+            val names = HashSet<String>()
+            tracks.forEach { track ->
+                track.artistBrowseIds.forEach { browseIds += it.lowercase(Locale.ROOT) }
+                names += homeSoundtrackPrimaryArtist(track.artist).lowercase(Locale.ROOT)
+            }
+            return HomeSoundtrackArtistKeys(browseIds, names)
+        }
+
+        fun fromPortraitPool(artistPool: List<Triple<String, String, String>>): HomeSoundtrackArtistKeys {
+            val browseIds = HashSet<String>()
+            val names = HashSet<String>()
+            artistPool.forEach { (name, browseId, portraitUrl) ->
+                if (name.isBlank() || !homeArtistPortraitUrlEligible(portraitUrl)) return@forEach
+                if (browseId.isNotBlank()) browseIds += browseId.lowercase(Locale.ROOT)
+                names += name.trim().lowercase(Locale.ROOT)
+            }
+            return HomeSoundtrackArtistKeys(browseIds, names)
+        }
+    }
 }
 
 internal fun homeSoundtrackArtists(tracks: List<Track>, heroTrack: Track): List<String> {

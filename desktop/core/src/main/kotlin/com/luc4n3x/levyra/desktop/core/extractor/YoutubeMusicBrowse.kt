@@ -7,7 +7,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 
 internal class YoutubeMusicBrowse(private val client: OkHttpClient = ExtractorHttp.client) {
-    fun browse(languageTag: String, country: String, browseId: String, params: String, continuation: String = "", visitorData: String = ""): JSONObject? {
+    fun browse(languageTag: String, country: String, browseId: String, params: String, continuation: String = "", visitorData: String = "", formData: JSONObject? = null): JSONObject? {
         val client = JSONObject()
             .put("clientName", "WEB_REMIX")
             .put("clientVersion", CLIENT_VERSION)
@@ -18,6 +18,7 @@ internal class YoutubeMusicBrowse(private val client: OkHttpClient = ExtractorHt
         val payload = JSONObject().put("context", JSONObject().put("client", client))
         if (continuation.isNotBlank()) payload.put("continuation", continuation) else payload.put("browseId", browseId)
         if (continuation.isBlank() && params.isNotBlank()) payload.put("params", params)
+        if (continuation.isBlank() && formData != null) payload.put("formData", formData)
         val request = Request.Builder()
             .url(BROWSE_URL)
             .post(payload.toString().toRequestBody(JSON))
