@@ -62,3 +62,18 @@ caused real regressions.
   `ApplicationExitInfo` (`REASON_ANR` trace, `REASON_CRASH_NATIVE`) rebuilds
   them as a crash report on the next launch; test with `kill -SEGV <pid>`, not
   SIGSTOP (that ends as a force stop and spams ANR dialogs).
+- Heavy-library OOM (#1431, 256 MB heap): `LevyraPersonalOrbit.build` scored
+  every fallback candidate against every taste seed with two `intersect` sets
+  per pair. With 3,000 favorites one cold minute allocated 9.5 GB, burned about
+  4 cores and peaked at 181 MB live on a 192 MB heap. Score through a seed index
+  (artist to seeds, album and mood counts), never a candidate x seed loop.
+  Same R8 build and data after the fix: 3.8 GB allocated and 92 s CPU (was
+  9.6 GB and 232 s).
+- Metadata batches must keep list identity for untouched collections. A fresh
+  `map` copy of favorites or playlists makes Home rebuild its derived state and
+  rewrites every playlist row in Room.
+- Reproduce library-size bugs on the `google_apis` (userdebug) AVD: `adb root`,
+  pull `levyra.db`, inflate `favorite_tracks`, `playlist_tracks` and
+  `playback_queue_items` with Python `sqlite3`, push it back with the app uid
+  and `restorecon`. `am dumpheap` then works on the signed release APK, and
+  `retrace` from cmdline-tools decodes thread dumps with the release mapping.

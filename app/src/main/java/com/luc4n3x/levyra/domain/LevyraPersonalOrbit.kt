@@ -77,11 +77,35 @@ object LevyraPersonalOrbit {
         val artistSet: Set<String> = artists.toSet()
     }
 
-    private data class NormalizedTasteSeed(
-        val artists: Set<String>,
-        val album: String,
-        val moodTags: Set<String>
-    )
+    private class TasteIndex(seeds: List<Track>) {
+        val isEmpty: Boolean = seeds.isEmpty()
+        private val seedsByArtist = HashMap<String, MutableList<Int>>()
+        private val albumCounts = HashMap<String, Int>()
+        private val moodCounts = HashMap<String, Int>()
+
+        init {
+            seeds.forEachIndexed { seedIndex, seed ->
+                normalizedArtists(seed.artist).toSet().forEach { artist ->
+                    seedsByArtist.getOrPut(artist) { ArrayList(1) }.add(seedIndex)
+                }
+                albumCounts.merge(normalizedMusicTitle(seed.album), 1, Int::plus)
+                seed.moodTags.mapTo(HashSet()) { it.lowercase(Locale.ROOT) }.forEach { mood ->
+                    moodCounts.merge(mood, 1, Int::plus)
+                }
+            }
+        }
+
+        fun artistHits(artists: Set<String>): Int {
+            if (artists.size == 1) return seedsByArtist[artists.first()]?.size ?: 0
+            val matchingSeeds = HashSet<Int>()
+            artists.forEach { artist -> seedsByArtist[artist]?.let(matchingSeeds::addAll) }
+            return matchingSeeds.size
+        }
+
+        fun albumHits(album: String): Int = if (album.isBlank()) 0 else albumCounts[album] ?: 0
+
+        fun moodHits(moods: Set<String>): Int = moods.sumOf { mood -> moodCounts[mood] ?: 0 }
+    }
 
     private data class RankedTrack(
         val track: Track,
@@ -138,32 +162,26 @@ object LevyraPersonalOrbit {
         })
         val restoredOrbit = viable(cachedOrbit).filterNot(excluded)
         val favoritesPool = viable(favorites)
-        val fallbackTracks = viable(donorPool).filterNot(excluded)
         val discoveryPool = viable(discoveries).filterNot(excluded)
-        val tasteSeeds = distinctRecordings(playbackHistory + favoritesPool + restoredOrbit)
-        val normalizedTasteSeeds = tasteSeeds.map { seed ->
-            NormalizedTasteSeed(
-                artists = normalizedArtists(seed.artist).toSet(),
-                album = normalizedMusicTitle(seed.album),
-                moodTags = seed.moodTags.map { it.lowercase(Locale.ROOT) }.toSet()
-            )
-        }
 
-        val orderedFallback = fallbackTracks
-            .map { candidate ->
-                RankedTrack(
-                    track = candidate,
-                    affinity = tasteAffinity(candidate, normalizedTasteSeeds, normalizedLanguage),
-                    metadata = recordingMetadataScore(candidate),
-                    title = normalizedMusicTitle(candidate.title)
+        fun orderedFallback(): List<Track> {
+            val tasteIndex = TasteIndex(distinctRecordings(playbackHistory + favoritesPool + restoredOrbit))
+            return viable(donorPool).filterNot(excluded)
+                .map { candidate ->
+                    RankedTrack(
+                        track = candidate,
+                        affinity = tasteAffinity(candidate, tasteIndex, normalizedLanguage),
+                        metadata = recordingMetadataScore(candidate),
+                        title = normalizedMusicTitle(candidate.title)
+                    )
+                }
+                .sortedWith(
+                    compareByDescending<RankedTrack> { it.affinity }
+                        .thenByDescending { it.metadata }
+                        .thenBy { it.title }
                 )
-            }
-            .sortedWith(
-                compareByDescending<RankedTrack> { it.affinity }
-                    .thenByDescending { it.metadata }
-                    .thenBy { it.title }
-            )
-            .map(RankedTrack::track)
+                .map(RankedTrack::track)
+        }
 
         val selected = ArrayList<Track>(max)
         val selectedFingerprints = ArrayList<RecordingFingerprint>(max)
@@ -200,21 +218,24 @@ object LevyraPersonalOrbit {
                 .take(discoveryReserve)
         )
         addTracks(restoredOrbit)
-        addTracks(orderedFallback) {
-            isLanguagePreferred(it, normalizedLanguage) && hasSquareAlbumArtwork(it)
+        if (selected.size < max) {
+            val fallback = orderedFallback()
+            addTracks(fallback) {
+                isLanguagePreferred(it, normalizedLanguage) && hasSquareAlbumArtwork(it)
+            }
+            addTracks(fallback) {
+                !isClearlyForeignForLanguage(it, normalizedLanguage) && hasSquareAlbumArtwork(it)
+            }
+            addTracks(fallback) { hasSquareAlbumArtwork(it) }
+            addTracks(fallback) {
+                isLanguagePreferred(it, normalizedLanguage) && hasAnyArtwork(it)
+            }
+            addTracks(fallback) {
+                !isClearlyForeignForLanguage(it, normalizedLanguage) && hasAnyArtwork(it)
+            }
+            addTracks(fallback) { hasAnyArtwork(it) }
+            addTracks(fallback)
         }
-        addTracks(orderedFallback) {
-            !isClearlyForeignForLanguage(it, normalizedLanguage) && hasSquareAlbumArtwork(it)
-        }
-        addTracks(orderedFallback) { hasSquareAlbumArtwork(it) }
-        addTracks(orderedFallback) {
-            isLanguagePreferred(it, normalizedLanguage) && hasAnyArtwork(it)
-        }
-        addTracks(orderedFallback) {
-            !isClearlyForeignForLanguage(it, normalizedLanguage) && hasAnyArtwork(it)
-        }
-        addTracks(orderedFallback) { hasAnyArtwork(it) }
-        addTracks(orderedFallback)
         return distinctRecordings(selected).take(max)
     }
 
@@ -564,18 +585,15 @@ object LevyraPersonalOrbit {
 
     private fun tasteAffinity(
         track: Track,
-        seeds: List<NormalizedTasteSeed>,
+        seeds: TasteIndex,
         languageCode: String
     ): Int {
-        if (seeds.isEmpty()) {
+        if (seeds.isEmpty) {
             return (if (isLanguagePreferred(track, languageCode)) 80 else 0) + recordingMetadataScore(track)
         }
-        val candidateArtists = normalizedArtists(track.artist).toSet()
-        val candidateAlbum = normalizedMusicTitle(track.album)
-        val candidateMoods = track.moodTags.map { it.lowercase(Locale.ROOT) }.toSet()
-        val artistHits = seeds.count { seed -> candidateArtists.intersect(seed.artists).isNotEmpty() }
-        val albumHits = seeds.count { seed -> seed.album == candidateAlbum && candidateAlbum.isNotBlank() }
-        val moodHits = seeds.sumOf { seed -> candidateMoods.intersect(seed.moodTags).size }
+        val artistHits = seeds.artistHits(normalizedArtists(track.artist).toSet())
+        val albumHits = seeds.albumHits(normalizedMusicTitle(track.album))
+        val moodHits = seeds.moodHits(track.moodTags.mapTo(HashSet()) { it.lowercase(Locale.ROOT) })
         return artistHits * 180 + albumHits * 70 + moodHits * 18 +
             (if (isLanguagePreferred(track, languageCode)) 55 else 0) +
             recordingMetadataScore(track)
