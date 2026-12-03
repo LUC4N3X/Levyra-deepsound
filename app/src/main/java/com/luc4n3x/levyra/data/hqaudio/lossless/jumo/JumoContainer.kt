@@ -19,7 +19,7 @@ internal object JumoContainer {
         val totalSamples: Long,
         val channels: Int
     ) {
-        val totalAudioBytes: Long = table.sumOf { it.byteLength } + (if (kind == "flac") header.size.toLong() else 0L)
+        val totalAudioBytes: Long = table.sumOf { it.byteLength } + if (kind == "flac") header.size.toLong() else 0L
     }
 
     data class FrameInfo(val size: Long, val flags: Int, val iv: ByteArray)

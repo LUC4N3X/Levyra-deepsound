@@ -63,20 +63,26 @@ internal object JumoBase64Url {
         val out = ByteArrayOutputStream(outLen)
         var i = 0
         while (i < len) {
-            val c0 = if (clean[i].code < 128) DECODE_TABLE[clean[i++].code] else -1
-            val c1 = if (i < len && clean[i].code < 128) DECODE_TABLE[clean[i++].code] else 0
-            val c2 = if (i < len && clean[i].code < 128) DECODE_TABLE[clean[i++].code] else -1
-            val c3 = if (i < len && clean[i].code < 128) DECODE_TABLE[clean[i++].code] else -1
+            val c0 = sextetAt(clean, i)?.also { i++ } ?: -1
+            val c1 = sextetAt(clean, i)?.also { i++ } ?: 0
+            val c2 = sextetAt(clean, i)?.also { i++ } ?: -1
+            val c3 = sextetAt(clean, i)?.also { i++ } ?: -1
             if (c0 == -1 || c1 == -1) break
-            out.write((c0 shl 2) or (c1 ushr 4))
-            if (c2 != -1) {
-                out.write(((c1 and 0x0F) shl 4) or (c2 ushr 2))
-                if (c3 != -1) {
-                    out.write(((c2 and 0x03) shl 6) or c3)
-                }
-            }
+            writeGroup(out, c0, c1, c2, c3)
         }
         return out.toByteArray()
+    }
+
+    private fun sextetAt(clean: String, index: Int): Int? =
+        if (index < clean.length && clean[index].code < 128) DECODE_TABLE[clean[index].code] else null
+
+    private fun writeGroup(out: ByteArrayOutputStream, c0: Int, c1: Int, c2: Int, c3: Int) {
+        out.write((c0 shl 2) or (c1 ushr 4))
+        if (c2 == -1) return
+        out.write(((c1 and 0x0F) shl 4) or (c2 ushr 2))
+        if (c3 != -1) {
+            out.write(((c2 and 0x03) shl 6) or c3)
+        }
     }
 }
 

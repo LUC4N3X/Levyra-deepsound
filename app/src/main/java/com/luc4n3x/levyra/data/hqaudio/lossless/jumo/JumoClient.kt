@@ -60,7 +60,7 @@ internal class JumoClient(
                 val retryAfterHeader = headers["retry-after"]
                 val retryAfterSec = retryAfterHeader?.toLongOrNull()
                 val waitSeconds = retryAfterSec?.coerceAtMost(2L) ?: minOf(2L, 1L shl attempt)
-                val clampedWaitMs = (waitSeconds.coerceIn(MIN_RETRY_SECONDS, 2L)) * 1_000L
+                val clampedWaitMs = waitSeconds.coerceIn(MIN_RETRY_SECONDS, 2L) * 1_000L
                 delay(clampedWaitMs)
                 continue
             }

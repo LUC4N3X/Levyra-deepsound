@@ -17,8 +17,6 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.mockito.Mockito.mock
-import org.mockito.Mockito.`when`
 
 class JumoAudioProviderTest {
 
@@ -65,7 +63,7 @@ class JumoAudioProviderTest {
           {
             "id": "9140024",
             "fetchUrls": {
-              "6": "https://jumo-dl.pages.dev/wydmcqpplrfjrstcj?p=synthetic_descriptor"
+              "6": "https://jumo-dl.pages.dev/ozkawvklxavyyqcr?p=synthetic_descriptor"
             }
           }
         ]

@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.data.hqaudio.lossless.jumo
 
-import com.luc4n3x.levyra.domain.Track
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -44,7 +43,7 @@ internal class JumoDownloader(
                 val decrypted = JumoContainer.decryptSegment(segmentBytes, spec.contentKey, layout)
                 output.write(decrypted)
 
-                val currentProgress = (12 + ((index + 1).toDouble() / totalSegments) * 70.0).toInt().coerceIn(12, 82)
+                val currentProgress = (12 + (index + 1).toDouble() / totalSegments * 70.0).toInt().coerceIn(12, 82)
                 progress(currentProgress)
             }
             output.flush()
