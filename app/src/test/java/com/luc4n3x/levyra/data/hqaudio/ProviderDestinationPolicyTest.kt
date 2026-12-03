@@ -24,6 +24,15 @@ class ProviderDestinationPolicyTest {
     }
 
     @Test
+    fun jumoAndQobuzCdnHostsAreAllowedOnHttps() {
+        assertTrue(ProviderDestinationPolicy.allows("https://jumo-dl.pages.dev/vsyhquegcdmjivbfyqnl".toHttpUrl()))
+        assertTrue(ProviderDestinationPolicy.allows("https://streaming-qobuz-std.akamaized.net/file".toHttpUrl()))
+        assertTrue(ProviderDestinationPolicy.allows("https://static.qobuz.com/audio".toHttpUrl()))
+        assertFalse(ProviderDestinationPolicy.allows("http://jumo-dl.pages.dev/vsyhquegcdmjivbfyqnl".toHttpUrl()))
+        assertFalse(ProviderDestinationPolicy.allows("https://jumo-dl.pages.dev.evil.example/".toHttpUrl()))
+    }
+
+    @Test
     fun localPlaintextAndLookalikeHostsAreRejected() {
         assertFalse(ProviderDestinationPolicy.allows("http://www.jiosaavn.com/api.php".toHttpUrl()))
         assertFalse(ProviderDestinationPolicy.allows("https://127.0.0.1/".toHttpUrl()))

@@ -36,6 +36,21 @@ class VerifiedLosslessDownloadTest {
     }
 
     @Test
+    fun verifiedJumoFlacIsRecognizedAsLosslessAndAllowedOffline() {
+        val url = "jumo://stream?id=jumo%3Aalb1%3Atrk1%3A6%3A123"
+        val manifest = normalManifest()
+        val jumoTrack = playbackTrack(url, manifest.copy(
+            selectedAudioUrl = url,
+            alternativeSource = AlternativeAudioSource("jumo", "alb1:trk1", 900, AlternativeMatchVerdict.EXACT, 100),
+            streams = listOf(manifest.streams.first().copy(url = url, codec = "flac", mimeType = "audio/flac", container = "flac"))
+        ))
+        assertTrue(jumoTrack.hasVerifiedJumoSource())
+        assertTrue(jumoTrack.hasVerifiedLosslessSource())
+        assertTrue(isAllowedOfflineExportSource(jumoTrack))
+        assertFalse(jumoTrack.copy(streamUrl = "https://evil.example/stream").hasVerifiedJumoSource())
+    }
+
+    @Test
     fun mismatchedUrlAndLossyCodecCannotBePublishedAsFlac() {
         val track = flac()
         assertFalse(track.copy(streamUrl = "https://other.example/file").hasVerifiedLosslessSource())

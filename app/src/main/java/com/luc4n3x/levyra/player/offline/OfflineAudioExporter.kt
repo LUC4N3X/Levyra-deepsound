@@ -72,6 +72,9 @@ import okhttp3.OkHttpClient
 import okhttp3.Response
 import okhttp3.HttpUrl
 import okhttp3.Request
+import com.luc4n3x.levyra.data.hqaudio.HighQualityProviderHttpClient
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoDownloader
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamRegistry
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalDashManifest
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalNetwork
 import java.io.DataInputStream
@@ -393,6 +396,7 @@ internal fun isSupportedOfflineSource(contentType: String, url: String): Boolean
 }
 
 private const val TIDAL_VERIFICATION_FAILURE = "TIDAL FLAC download failed verification"
+private const val JUMO_VERIFICATION_FAILURE = "Jumo FLAC download failed verification"
 
 internal fun isUnsupportedOfflineAudioSource(error: Throwable): Boolean {
     var current: Throwable? = error
@@ -401,7 +405,8 @@ internal fun isUnsupportedOfflineAudioSource(error: Throwable): Boolean {
         if (
             message.contains("Offline export requires an M4A audio source", ignoreCase = true) ||
             message.contains("Offline export received a non-audio MP4 source", ignoreCase = true) ||
-            message.contains(TIDAL_VERIFICATION_FAILURE, ignoreCase = true)
+            message.contains(TIDAL_VERIFICATION_FAILURE, ignoreCase = true) ||
+            message.contains(JUMO_VERIFICATION_FAILURE, ignoreCase = true)
         ) {
             return true
         }
@@ -836,6 +841,7 @@ class OfflineAudioExporter(
     private suspend fun downloadAudioAttempt(track: Track, workspace: File, useRange: Boolean): DownloadedAudio {
         reportProgress(12)
         if (track.hasVerifiedTidalDashSource()) return downloadTidalDash(track, workspace)
+        if (track.hasVerifiedJumoSource()) return downloadJumo(track, workspace)
         val sourceUrl = stripAudioRangeParameters(track.streamUrl)
         val probe = probeAudio(sourceUrl)
         val expectedLength = probe.contentLength
@@ -1914,6 +1920,35 @@ class OfflineAudioExporter(
         if (info == null || !info.durationMatches(expectedSeconds)) {
             discardPartial(partial, resumeIdentitySidecar(partial))
             throw IOException(TIDAL_VERIFICATION_FAILURE)
+        }
+        return DownloadedAudio(partial, container, requiresAudioExtraction = false)
+    }
+
+    private suspend fun downloadJumo(track: Track, workspace: File): DownloadedAudio {
+        val spec = JumoStreamRegistry.getFromUri(track.streamUrl)
+            ?: throw IOException("Jumo stream unavailable")
+        val container = AudioContainer(spec.container, spec.mimeType, false)
+        val partial = resumablePartialFile(workspace, container)
+        discardPartial(partial, resumeIdentitySidecar(partial))
+        ensureStorageAvailable(workspace, spec.contentLength, 0L, requiresAudioExtraction = false)
+        try {
+            withContext(Dispatchers.IO) {
+                JumoDownloader(HighQualityProviderHttpClient.downloadClient()).download(spec, partial, consumed = { rateLimiter.consume(it) }) { pct ->
+                    reportProgress(pct)
+                }
+            }
+        } catch (error: Throwable) {
+            discardPartial(partial, resumeIdentitySidecar(partial))
+            throw error
+        }
+        if (spec.isLossless) {
+            val header = ByteArray(FLAC_STREAMINFO_HEADER_BYTES)
+            withContext(Dispatchers.IO) { DataInputStream(partial.inputStream()).use { it.readFully(header) } }
+            val info = FlacStreamInfo.parse(header)
+            if (info == null || (spec.durationSeconds > 0 && !info.durationMatches(spec.durationSeconds))) {
+                discardPartial(partial, resumeIdentitySidecar(partial))
+                throw IOException(JUMO_VERIFICATION_FAILURE)
+            }
         }
         return DownloadedAudio(partial, container, requiresAudioExtraction = false)
     }
