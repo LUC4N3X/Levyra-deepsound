@@ -31,6 +31,7 @@ class DesktopJumoStream internal constructor(private val client: () -> OkHttpCli
     private val lock = Any()
     private val sessions = LinkedHashMap<String, String>()
     private var server: HttpServer? = null
+    private var serverWorkers: ThreadPoolExecutor? = null
     private val prefetch = Executors.newFixedThreadPool(2) { task -> Thread(task, "levyra-jumo-prefetch").apply { isDaemon = true } }
     @Volatile
     private var cachedSegment: Triple<String, Int, ByteArray>? = null
@@ -47,19 +48,33 @@ class DesktopJumoStream internal constructor(private val client: () -> OkHttpCli
 
     suspend fun download(jumoUrl: String, output: Path, onProgress: (written: Long, total: Long) -> Unit) {
         val spec = JumoStreamRegistry.getFromUri(jumoUrl) ?: throw StreamSourceExpiredException()
-        try {
-            JumoDownloader(client()).download(spec, output.toFile()) { onProgress(Files.size(output), spec.contentLength) }
-            if (spec.isLossless) DownloadedAudioValidation.requireFlac(output, spec.durationSeconds * 1000L)
-        } catch (failure: Throwable) {
-            Files.deleteIfExists(output)
-            throw failure
+        JumoDownloader(client()).download(spec, output.toFile(), resume = true) { onProgress(Files.size(output), spec.contentLength) }
+        if (spec.isLossless) {
+            try {
+                DownloadedAudioValidation.requireFlac(output, spec.durationSeconds * 1000L)
+            } catch (failure: Throwable) {
+                Files.deleteIfExists(output)
+                throw failure
+            }
         }
+    }
+
+    fun close() = synchronized(lock) {
+        server?.stop(0)
+        server = null
+        serverWorkers?.shutdownNow()
+        serverWorkers = null
+        prefetch.shutdownNow()
+        sessions.clear()
+        cachedSegment = null
     }
 
     private fun start(): HttpServer {
         val created = HttpServer.create(InetSocketAddress(InetAddress.getByName(LOOPBACK), 0), 16)
-        created.executor = ThreadPoolExecutor(4, 4, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(32),
+        val workers = ThreadPoolExecutor(4, 4, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(32),
             { task -> Thread(task, "levyra-jumo-stream").apply { isDaemon = true } }, ThreadPoolExecutor.AbortPolicy())
+        created.executor = workers
+        serverWorkers = workers
         created.createContext(PATH, ::handle)
         created.start()
         return created

@@ -16,6 +16,7 @@ internal class JumoDownloader(
         spec: JumoStreamSpec,
         destinationFile: File,
         consumed: suspend (Int) -> Unit = {},
+        resume: Boolean = false,
         progress: suspend (Int) -> Unit
     ): File {
         val totalSegments = spec.segmentCount
@@ -26,12 +27,17 @@ internal class JumoDownloader(
             throw IOException("Jumo manifest lists $totalSegments segments but init table has ${spec.initInfo.table.size}")
         }
 
-        FileOutputStream(destinationFile).use { output ->
-            if (spec.isLossless) {
+        val headerBytes = if (spec.isLossless) spec.initInfo.header.size.toLong() else 0L
+        val firstSegment = if (resume) completedJumoSegments(spec.initInfo.table.map { it.byteLength }, headerBytes, destinationFile.length()) else 0
+        if (firstSegment > 0) {
+            java.io.RandomAccessFile(destinationFile, "rw").use { it.setLength(segmentBoundary(spec, headerBytes, firstSegment)) }
+        }
+        FileOutputStream(destinationFile, firstSegment > 0).use { output ->
+            if (firstSegment == 0 && spec.isLossless) {
                 output.write(spec.initInfo.header)
             }
 
-            for (index in 0 until totalSegments) {
+            for (index in firstSegment until totalSegments) {
                 currentCoroutineContext().ensureActive()
 
                 val segmentBytes = fetchSegmentWithRetry(spec, index)
@@ -58,8 +64,7 @@ internal class JumoDownloader(
             destinationFile.delete()
             throw IOException("Jumo download produced an empty file")
         }
-        val expectedBytes = (if (spec.isLossless) spec.initInfo.header.size.toLong() else 0L) +
-            spec.initInfo.table.sumOf { it.byteLength }
+        val expectedBytes = segmentBoundary(spec, headerBytes, totalSegments)
         if (destinationFile.length() != expectedBytes) {
             destinationFile.delete()
             throw IOException("Jumo download size ${destinationFile.length()} differs from expected $expectedBytes")
@@ -67,6 +72,9 @@ internal class JumoDownloader(
 
         return destinationFile
     }
+
+    private fun segmentBoundary(spec: JumoStreamSpec, headerBytes: Long, segments: Int): Long =
+        headerBytes + spec.initInfo.table.take(segments).sumOf { it.byteLength }
 
     private suspend fun fetchSegmentWithRetry(spec: JumoStreamSpec, index: Int, maxAttempts: Int = 3): ByteArray {
         val segmentUrl = spec.segmentUrl(index + 1)
@@ -93,4 +101,14 @@ internal class JumoDownloader(
         }
         throw lastError ?: IOException("Failed to download segment ${index + 1}")
     }
+}
+
+internal fun completedJumoSegments(segmentLengths: List<Long>, headerBytes: Long, existingBytes: Long): Int {
+    if (existingBytes <= headerBytes) return 0
+    var written = headerBytes
+    segmentLengths.forEachIndexed { index, length ->
+        if (written + length > existingBytes) return index
+        written += length
+    }
+    return segmentLengths.size
 }

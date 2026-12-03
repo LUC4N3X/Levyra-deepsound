@@ -308,6 +308,7 @@ class AppContainer {
         updateController.shutdown()
         downloadController.shutdown()
         playbackController.shutdown()
+        com.luc4n3x.levyra.desktop.core.stream.DesktopJumoStream.shared.close()
         scope.cancel()
     }
 
