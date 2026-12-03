@@ -66,7 +66,7 @@ function makeExpressiveChip({ key, description, display, vw, mw, mobile = false,
   const spec = chipSpecs[key];
   const [bg, fg] = spec[light ? 'light' : 'dark'];
   const w = mobile ? mw : vw;
-  const h = mobile ? 32 : 36;
+  const h = mobile ? 26 : 36;
   const body = roundedCornersPath(0, 0, vw, 36, spec.corners);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${vw} 36" role="img" aria-label="${escapeXml(description)}">
   <title>${escapeXml(description)}</title>
@@ -149,8 +149,8 @@ function makeExpressiveStoreButton({ key, iconKey = key, title, label, vw, mw, p
   const [bg, fg] = storePalettes[key][light ? 'light' : 'dark'];
   const tile = mobile && mobileTile;
   const viewWidth = tile ? 136 : vw;
-  const w = tile ? viewWidth : mobile ? mw : vw;
-  const h = mobile && !tile ? 43 : 48;
+  const w = tile ? 116 : mobile ? mw : vw;
+  const h = tile ? 41 : mobile ? 43 : 48;
   const left = tile ? 2 : padLeft;
   const right = tile ? 2 : padRight;
   const shapeW = viewWidth - left - right;
@@ -188,17 +188,17 @@ for (const light of [false, true]) {
     writes.push(
       writeFile(
         resolve(assetsDir, `levyra-release${suffix}`),
-        makeExpressiveChip({ key: 'LATEST', description: `Latest Levyra release ${releaseVersion}`, display: releaseVersion, vw: 102, mw: 92, mobile, light }),
+        makeExpressiveChip({ key: 'LATEST', description: `Latest Levyra release ${releaseVersion}`, display: releaseVersion, vw: 102, mw: 74, mobile, light }),
         'utf8',
       ),
       writeFile(
         resolve(assetsDir, `levyra-license${suffix}`),
-        makeExpressiveChip({ key: 'LICENSE', description: 'Levyra license GPL-3.0', display: 'GPL-3.0', vw: 112, mw: 101, mobile, light }),
+        makeExpressiveChip({ key: 'LICENSE', description: 'Levyra license GPL-3.0', display: 'GPL-3.0', vw: 112, mw: 80, mobile, light }),
         'utf8',
       ),
       writeFile(
         resolve(assetsDir, `levyra-wiki${suffix}`),
-        makeExpressiveChip({ key: 'DOCS', description: 'Read Levyra documentation', display: 'Docs', vw: 92, mw: 83, mobile, light }),
+        makeExpressiveChip({ key: 'DOCS', description: 'Read Levyra documentation', display: 'Docs', vw: 92, mw: 66, mobile, light }),
         'utf8',
       ),
       writeFile(
