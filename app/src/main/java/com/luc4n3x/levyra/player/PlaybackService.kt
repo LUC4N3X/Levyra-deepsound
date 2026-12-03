@@ -147,6 +147,9 @@ import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.player.queue.withRestoredSkipSelection
 import com.luc4n3x.levyra.player.queue.manualSkipWrappedToOrigin
+import com.luc4n3x.levyra.data.hqaudio.HighQualityProviderHttpClient
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamSpec
+import com.luc4n3x.levyra.player.jumo.JumoDataSource
 import com.luc4n3x.levyra.player.sabr.SabrDataSource
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
@@ -1156,6 +1159,7 @@ class PlaybackService : MediaLibraryService() {
             upstreamFactory,
             localDataSourceFactory,
             SabrDataSource.Factory(baseHttpFactory),
+            JumoDataSource.Factory(HighQualityProviderHttpClient::downloadClient),
             liveRadioDataSourceFactory,
             personalCollectionDataSourceFactory
         ).apply {
@@ -4796,6 +4800,7 @@ private class LevyraMediaSourceFactory(
     private val uncachedDataSourceFactory: DataSource.Factory,
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
+    private val jumoDataSourceFactory: DataSource.Factory,
     private val liveRadioDataSourceFactory: DataSource.Factory,
     private val personalCollectionDataSourceFactory: (String) -> DataSource.Factory
 ) : MediaSource.Factory {
@@ -4874,6 +4879,7 @@ private class LevyraMediaSourceFactory(
                 dataSourceFactory = if (isStreamOnlyMediaItem(mediaItem)) uncachedDataSourceFactory else dataSourceFactory,
                 localDataSourceFactory = localDataSourceFactory,
                 sabrDataSourceFactory = sabrDataSourceFactory,
+                jumoDataSourceFactory = jumoDataSourceFactory,
                 subtitleDataSourceFactory = subtitleDataSourceFactory,
                 subtitleUris = subtitleUris
             )
@@ -4884,6 +4890,7 @@ private class LevyraMediaSourceFactory(
         drmSessionManagerProvider?.let { factory.setDrmSessionManagerProvider(it) }
         val item = if (
             SabrStreamSpec.isSabrUri(localUri?.toString().orEmpty()) ||
+            JumoStreamSpec.isJumoUri(localUri?.toString().orEmpty()) ||
             localUri?.scheme.orEmpty().lowercase() == "content" ||
             localUri?.scheme.orEmpty().lowercase() == "file"
         ) {
@@ -4903,6 +4910,7 @@ private class LevyraRoutingDataSourceFactory(
     private val dataSourceFactory: DataSource.Factory,
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
+    private val jumoDataSourceFactory: DataSource.Factory,
     private val subtitleDataSourceFactory: DataSource.Factory,
     private val subtitleUris: Set<Uri>
 ) : DataSource.Factory {
@@ -4910,6 +4918,7 @@ private class LevyraRoutingDataSourceFactory(
         dataSourceFactory = dataSourceFactory,
         localDataSourceFactory = localDataSourceFactory,
         sabrDataSourceFactory = sabrDataSourceFactory,
+        jumoDataSourceFactory = jumoDataSourceFactory,
         subtitleDataSourceFactory = subtitleDataSourceFactory,
         subtitleUris = subtitleUris
     )
@@ -4920,6 +4929,7 @@ private class LevyraRoutingDataSource(
     private val dataSourceFactory: DataSource.Factory,
     private val localDataSourceFactory: DataSource.Factory,
     private val sabrDataSourceFactory: DataSource.Factory,
+    private val jumoDataSourceFactory: DataSource.Factory,
     private val subtitleDataSourceFactory: DataSource.Factory,
     private val subtitleUris: Set<Uri>
 ) : DataSource {
@@ -4947,6 +4957,7 @@ private class LevyraRoutingDataSource(
         val factory = when {
             uri in subtitleUris -> subtitleDataSourceFactory
             SabrStreamSpec.isSabrUri(uri.toString()) -> sabrDataSourceFactory
+            JumoStreamSpec.isJumoUri(uri.toString()) -> jumoDataSourceFactory
             scheme == "content" || scheme == "file" -> localDataSourceFactory
             else -> dataSourceFactory
         }

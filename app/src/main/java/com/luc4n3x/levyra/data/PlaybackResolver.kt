@@ -30,6 +30,7 @@ import com.luc4n3x.levyra.data.hqaudio.SharedPreferencesMappingStorage
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JioSaavnAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.domain.DownloadQualitySource
 import com.luc4n3x.levyra.domain.DownloadQualityUnavailableException
@@ -407,7 +408,10 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val sourceMatchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val highQualityPlayback = HighQualityPlaybackCoordinator(
         HighQualityAudioResolver(
-            providers = highQualityProviders(OkHttpProviderExchange(HighQualityProviderHttpClient::client)),
+            providers = highQualityProviders(
+                OkHttpProviderExchange(HighQualityProviderHttpClient::client),
+                HighQualityProviderHttpClient::client
+            ),
             mappingStore = HighQualityMappingStore(SharedPreferencesMappingStorage(context)),
             scope = resolveScope
         )
@@ -418,7 +422,10 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     private val highQualityDownloadDelegate = lazy {
         HighQualityPlaybackCoordinator(HighQualityAudioResolver(
-            providers = highQualityProviders(OkHttpProviderExchange(HighQualityProviderHttpClient::downloadClient)).filter {
+            providers = highQualityProviders(
+                OkHttpProviderExchange(HighQualityProviderHttpClient::downloadClient),
+                HighQualityProviderHttpClient::downloadClient
+            ).filter {
                 it.lossless && it.id != RetiredAudioProviders.QOBUZ_ID
             },
             mappingStore = HighQualityMappingStore(SharedPreferencesMappingStorage(context)),
@@ -430,9 +437,13 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
     private val highQualityDownloads by highQualityDownloadDelegate
 
-    private fun highQualityProviders(exchange: ProviderHttpExchange): List<HighQualityAudioProvider> = buildList {
+    private fun highQualityProviders(
+        exchange: ProviderHttpExchange,
+        clientProvider: () -> OkHttpClient
+    ): List<HighQualityAudioProvider> = buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             add(TidalAudioProvider(java.io.File(context.cacheDir, "tidal-manifests")))
+            add(JumoAudioProvider(clientProvider))
             add(KuwoAudioProvider(exchange))
             add(ArcodAudioProvider(exchange))
         }
