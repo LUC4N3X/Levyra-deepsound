@@ -74,7 +74,7 @@ internal fun ProgressiveTopBlur(
     SideEffect { glass.sampling = blur != null && step > 0 }
     if (step == 0) return
     val canvas = homeCanvasColor(LevyraIsLight)
-    val veil = if (LevyraIsLight || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) canvas else lerp(canvas, Color.Black, TopBlurVeilDarken)
+    val veil = if (LevyraIsLight) canvas else lerp(canvas, Color.Black, TopBlurVeilDarken)
     Box(
         modifier.graphicsLayer {
             alpha = progress()
@@ -112,9 +112,9 @@ internal fun ProgressiveTopBlur(
                 .drawWithCache {
                     val wash = if (blur != null) {
                         Brush.verticalGradient(
-                            0f to veil.copy(alpha = 0.9f),
-                            0.3f to veil.copy(alpha = 0.6f),
-                            0.6f to veil.copy(alpha = 0.3f),
+                            0f to veil.copy(alpha = 0.92f),
+                            0.45f to veil.copy(alpha = 0.7f),
+                            0.75f to veil.copy(alpha = 0.25f),
                             1f to veil.copy(alpha = 0f)
                         )
                     } else {
@@ -140,15 +140,14 @@ private fun topBlurFade(color: Color, alpha: Float, opaqueUntil: Float, clearAt:
 private class TopBlurLayer(val radiusShare: Float, val opaqueUntil: Float?, val clearAt: Float?)
 
 private val TopBlurLayers = listOf(
-    TopBlurLayer(radiusShare = 0.2f, opaqueUntil = null, clearAt = null),
-    TopBlurLayer(radiusShare = 0.5f, opaqueUntil = 0.5f, clearAt = 0.85f),
-    TopBlurLayer(radiusShare = 1f, opaqueUntil = 0.28f, clearAt = 0.62f)
+    TopBlurLayer(radiusShare = 0.35f, opaqueUntil = null, clearAt = null),
+    TopBlurLayer(radiusShare = 1f, opaqueUntil = 0.6f, clearAt = 0.9f)
 )
 
-internal val TopBlurFadeHeight = 40.dp
-internal val TopBlurBandHeight = 96.dp
+internal val TopBlurFadeHeight = 20.dp
+internal val TopBlurBandHeight = 60.dp
 private val TopBlurDistance = 140.dp
-private val TopBlurMaxRadius = 44.dp
+private val TopBlurMaxRadius = 56.dp
 private const val TopBlurSteps = 5
 private const val TopBlurTrackedItems = 8
-private const val TopBlurVeilDarken = 0.55f
+private const val TopBlurVeilDarken = 0.7f
