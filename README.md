@@ -13,9 +13,9 @@
 Play streamed tracks and local files from one library, with offline downloads and synced lyrics. You don't need a Levyra account, and there are no ads or telemetry.
 
 <p>
-  <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-release-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-release-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-release-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-release.svg?v=m3-expressive-4" width="102" height="36" alt="Latest release"></picture></a>&nbsp;
-  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-license-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-license-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-license-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-license.svg?v=m3-expressive-4" width="112" height="36" alt="GPL-3.0 License"></picture></a>&nbsp;
-  <a href="https://levyra.dpdns.org/docs/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px)" srcset="docs/assets/levyra-wiki-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-wiki-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-wiki.svg?v=m3-expressive-4" width="92" height="36" alt="Levyra Documentation"></picture></a>
+  <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-release-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-release-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-release-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-release.svg?v=m3-expressive-4" alt="Latest release"></picture></a>&nbsp;
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-license-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-license-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-license-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-license.svg?v=m3-expressive-4" alt="GPL-3.0 License"></picture></a>&nbsp;
+  <a href="https://levyra.dpdns.org/docs/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-wiki-mobile-light.svg?v=m3-expressive-4"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-wiki-mobile.svg?v=m3-expressive-4"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-wiki-light.svg?v=m3-expressive-4"><img src="docs/assets/levyra-wiki.svg?v=m3-expressive-4" alt="Levyra Documentation"></picture></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 <p align="center"><b>Get Levyra</b></p>
 
 <p align="center">
-  <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-github-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-github-download.svg?v=m3-expressive-5" width="122" height="48" alt="Download Levyra from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-fdroid-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-fdroid.svg?v=m3-expressive-5" width="126" height="48" alt="Get Levyra on F-Droid"></picture></a><a href="https://www.openapk.net/levyra/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-openapk-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-openapk.svg?v=m3-expressive-5" width="140" height="48" alt="Get Levyra on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/LUC4N3X/Levyra-deepsound"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile-light.svg?v=m3-expressive-5"><source media="(max-width: 600px)" srcset="docs/assets/levyra-obtainium-download-mobile.svg?v=m3-expressive-5"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-obtainium-download.svg?v=m3-expressive-5" width="146" height="48" alt="Install Levyra with Obtainium"></picture></a>
+  <a href="https://github.com/LUC4N3X/Levyra-deepsound/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-mobile-light.svg?v=m3-mobile-grid-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-github-download-mobile.svg?v=m3-mobile-grid-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-github-download.svg?v=m3-expressive-5" alt="Download Levyra from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-mobile-light.svg?v=m3-mobile-grid-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-fdroid-mobile.svg?v=m3-mobile-grid-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-fdroid.svg?v=m3-expressive-5" alt="Get Levyra on F-Droid"></picture></a><picture><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/readme-desktop-row-break.svg"><img src="docs/assets/readme-mobile-inline-spacer.svg" alt=""></picture><a href="https://www.openapk.net/levyra/com.luc4n3x.levyra/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-mobile-light.svg?v=m3-mobile-grid-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-openapk-mobile.svg?v=m3-mobile-grid-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-openapk.svg?v=m3-expressive-5" alt="Get Levyra on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/LUC4N3X/Levyra-deepsound"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-mobile-light.svg?v=m3-mobile-grid-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-obtainium-download-mobile.svg?v=m3-mobile-grid-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/levyra-obtainium-download.svg?v=m3-expressive-5" alt="Install Levyra with Obtainium"></picture></a>
 </p>
 
 </div>
@@ -62,42 +62,42 @@ I develop Levyra independently alongside contributors who translate the app into
 
 <p>
   <a href="docs/assets/showcase/readme/row-01-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-01-studio-mobile.webp?v=m3-cards-23">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-01-studio-mobile.webp?v=m3-cards-23">
     <img src="docs/assets/showcase/readme/row-01-studio.webp?v=m3-cards-23" width="900" alt="Levyra for Android: personalized home built from your plays, gapless playback and word-by-word live lyrics. No ads or tracking.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-02-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-02-studio-mobile.webp?v=m3-cards-32">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-02-studio-mobile.webp?v=m3-cards-32">
     <img src="docs/assets/showcase/readme/row-02-studio.webp?v=m3-cards-32" width="900" alt="Discover more, instant search results, artist pages and curated playlists.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-03-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-03-studio-mobile.webp?v=m3-cards-32">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-03-studio-mobile.webp?v=m3-cards-32">
     <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods, genres and audio quality settings.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-04-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-04-studio-mobile.webp?v=m3-cards-40">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-04-studio-mobile.webp?v=m3-cards-40">
     <img src="docs/assets/showcase/readme/row-04-studio.webp?v=m3-cards-40" width="900" alt="Unified library, Top 100 and city charts, skin customization and Spotify Style.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/row-05-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/row-05-studio-mobile.webp?v=m3-cards-31">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-05-studio-mobile.webp?v=m3-cards-31">
     <img src="docs/assets/showcase/readme/row-05-studio.webp?v=m3-cards-31" width="900" alt="In-app updates, on-device listening insights, shared listening with Unison over Wi-Fi and Your Year in Music.">
   </picture></a>
 </p>
 
 <p>
   <a href="docs/assets/showcase/readme/desktop-studio.webp"><picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-3">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-3">
     <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-3" width="900" alt="Levyra Desktop app for Windows and Linux.">
   </picture></a>
 </p>
@@ -151,8 +151,8 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 
 <div align="center">
   <a href="https://hosted.weblate.org/projects/levyra/android/"><picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-mobile-light.svg?v=1">
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart-mobile.svg?v=1">
+    <source media="(max-width: 640px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-mobile-light.svg?v=1">
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart-mobile.svg?v=1">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-light.svg?v=1">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart.svg?v=1">
     <img src="docs/assets/levyra-translations-chart.svg?v=1" alt="Levyra localized strings by feature across 47 languages" width="900">
@@ -160,7 +160,7 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 </div>
 
 <p align="center">
-  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-weblate-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px)" srcset="docs/assets/levyra-weblate-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-weblate.svg?v=m3-sky-1" width="242" height="48" alt="Help translate Levyra on Weblate"></picture></a>
+  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-weblate-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-weblate.svg?v=m3-sky-1" alt="Help translate Levyra on Weblate"></picture></a>
 </p>
 
 ## Contributing
@@ -179,8 +179,8 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 
 <p>
   <a href="https://luc4n3x.pages.dev/"><picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=1">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=1">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=1">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=1">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-light.webp?v=1">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author.webp?v=1">
     <img src="docs/assets/levyra-studio-author.webp?v=1" width="660" alt="LUC4N3X, creator and maintainer of Levyra">
@@ -188,7 +188,7 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 </p>
 
 <p align="center">
-  <a href="https://github.com/LUC4N3X"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-author-github-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px)" srcset="docs/assets/levyra-author-github-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-author-github-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-author-github.svg?v=m3-sky-1" width="120" height="48" alt="LUC4N3X on GitHub"></picture></a><a href="https://luc4n3x.pages.dev/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="docs/assets/levyra-author-website-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px)" srcset="docs/assets/levyra-author-website-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-author-website-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-author-website.svg?v=m3-sky-1" width="128" height="48" alt="LUC4N3X Website"></picture></a>
+  <a href="https://github.com/LUC4N3X"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-author-github-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-author-github-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-author-github-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-author-github.svg?v=m3-sky-1" alt="LUC4N3X on GitHub"></picture></a><a href="https://luc4n3x.pages.dev/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-author-website-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-author-website-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-author-website-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-author-website.svg?v=m3-sky-1" alt="LUC4N3X Website"></picture></a>
 </p>
 
 </div>

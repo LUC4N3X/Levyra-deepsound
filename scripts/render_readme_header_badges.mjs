@@ -145,15 +145,19 @@ function makeWeblateButton({ mobile = false, light = false }) {
 `;
 }
 
-function makeExpressiveStoreButton({ key, iconKey = key, title, label, vw, mw, padLeft, padRight, corners, mobile = false, light = false }) {
+function makeExpressiveStoreButton({ key, iconKey = key, title, label, vw, mw, padLeft, padRight, corners, mobile = false, light = false, mobileTile = false }) {
   const [bg, fg] = storePalettes[key][light ? 'light' : 'dark'];
-  const w = mobile ? mw : vw;
-  const h = mobile ? 43 : 48;
-  const shapeW = vw - padLeft - padRight;
-  const body = roundedCornersPath(padLeft, 0, shapeW, 48, corners);
-  const iconCx = padLeft + 28;
-  const textX = padLeft + 48;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${vw} 48" role="img" aria-label="${escapeXml(title)}">
+  const tile = mobile && mobileTile;
+  const viewWidth = tile ? 136 : vw;
+  const w = tile ? viewWidth : mobile ? mw : vw;
+  const h = mobile && !tile ? 43 : 48;
+  const left = tile ? 2 : padLeft;
+  const right = tile ? 2 : padRight;
+  const shapeW = viewWidth - left - right;
+  const body = roundedCornersPath(left, 0, shapeW, 48, tile ? [16, 16, 16, 16] : corners);
+  const iconCx = tile ? 28 : left + 28;
+  const textX = tile ? 48 : left + 48;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${viewWidth} 48" role="img" aria-label="${escapeXml(title)}">
   <title>${escapeXml(title)}</title>
   <path d="${body}" fill="${bg}"/>
   <g transform="translate(${iconCx} 24)" style="color:${fg}">
@@ -199,22 +203,22 @@ for (const light of [false, true]) {
       ),
       writeFile(
         resolve(assetsDir, `levyra-github-download${suffix}`),
-        makeExpressiveStoreButton({ key: 'github', title: 'Download Levyra from GitHub Releases', label: 'GitHub', vw: 122, mw: 110, padLeft: 0, padRight: 1.5, corners: [24, 9, 9, 24], mobile, light }),
+        makeExpressiveStoreButton({ key: 'github', title: 'Download Levyra from GitHub Releases', label: 'GitHub', vw: 122, mw: 110, padLeft: 0, padRight: 1.5, corners: [24, 9, 9, 24], mobile, light, mobileTile: true }),
         'utf8',
       ),
       writeFile(
         resolve(assetsDir, `levyra-fdroid${suffix}`),
-        makeExpressiveStoreButton({ key: 'fdroid', title: 'Get Levyra on F-Droid', label: 'F-Droid', vw: 126, mw: 114, padLeft: 1.5, padRight: 1.5, corners: [9, 9, 9, 9], mobile, light }),
+        makeExpressiveStoreButton({ key: 'fdroid', title: 'Get Levyra on F-Droid', label: 'F-Droid', vw: 126, mw: 114, padLeft: 1.5, padRight: 1.5, corners: [9, 9, 9, 9], mobile, light, mobileTile: true }),
         'utf8',
       ),
       writeFile(
         resolve(assetsDir, `levyra-openapk${suffix}`),
-        makeExpressiveStoreButton({ key: 'openapk', title: 'Get Levyra on OpenAPK', label: 'OpenAPK', vw: 140, mw: 127, padLeft: 1.5, padRight: 1.5, corners: [9, 9, 9, 9], mobile, light }),
+        makeExpressiveStoreButton({ key: 'openapk', title: 'Get Levyra on OpenAPK', label: 'OpenAPK', vw: 140, mw: 127, padLeft: 1.5, padRight: 1.5, corners: [9, 9, 9, 9], mobile, light, mobileTile: true }),
         'utf8',
       ),
       writeFile(
         resolve(assetsDir, `levyra-obtainium-download${suffix}`),
-        makeExpressiveStoreButton({ key: 'obtainium', title: 'Install Levyra with Obtainium', label: 'Obtainium', vw: 146, mw: 132, padLeft: 1.5, padRight: 0, corners: [9, 24, 24, 9], mobile, light }),
+        makeExpressiveStoreButton({ key: 'obtainium', title: 'Install Levyra with Obtainium', label: 'Obtainium', vw: 146, mw: 132, padLeft: 1.5, padRight: 0, corners: [9, 24, 24, 9], mobile, light, mobileTile: true }),
         'utf8',
       ),
       writeFile(
