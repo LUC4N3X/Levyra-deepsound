@@ -8949,6 +8949,7 @@ private fun HomeScreen(
         }
     }
     val homePullRevealPx = with(LocalDensity.current) { (statusBarTop + PullToRefreshDefaults.PositionalThreshold + 20.dp).toPx() }
+    val homeGlass = rememberTopBlurGlass()
     Box(modifier = Modifier.fillMaxSize()) {
         LevyraHomeAtmosphere(
             isLight = LevyraIsLight,
@@ -8966,7 +8967,8 @@ private fun HomeScreen(
                             translationY = homePullState.distanceFraction.coerceAtLeast(0f) * homePullRevealPx
                         }
                     } else Modifier
-                ),
+                )
+                .glassBackdropSource(homeGlass),
             contentPadding = PaddingValues(
                 top = statusBarTop + homeTopPadding,
                 bottom = homeBottomInset
@@ -9593,16 +9595,11 @@ private fun HomeScreen(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
-        HomeStatusBarScrim(
-            listState = homeListState,
-            height = statusBarTop,
-            canvas = homeCanvasColor(LevyraIsLight)
-        )
+        ProgressiveTopBlur(homeGlass, homeListState, Modifier.fillMaxWidth().height(statusBarTop + TopBlurBandHeight), followFirstItem = true)
         HomeCollapsedTopBar(
             listState = homeListState,
             statusBarTop = statusBarTop,
             userName = state.userName,
-            canvas = homeCanvasColor(LevyraIsLight),
             onSearch = viewModel::openSearch
         )
     }
@@ -10389,6 +10386,7 @@ private fun StudioHomeContent(
         val shownOrder = if (LevyraIsSpotify) homeRenderOrder.filter(spotifyFilter::accepts) else homeRenderOrder
         val homeLocalAnimations = LocalAnimationsEnabled.current && studioLayout.motion != HomeMotion.Reduced
         val portrait = rememberStudioHomePortraitScroll(homeListState, homeStyle)
+        val homeGlass = rememberTopBlurGlass()
         CompositionLocalProvider(
             LocalHomeCompactDensity provides compactHome,
             LocalAnimationsEnabled provides homeLocalAnimations
@@ -10411,7 +10409,8 @@ private fun StudioHomeContent(
                     modifier = Modifier
                         .fillMaxSize()
                         .nestedScroll(portrait.connection)
-                        .pullToRefresh(isRefreshing = homeRefreshing, state = homePullState, onRefresh = onPullRefresh),
+                        .pullToRefresh(isRefreshing = homeRefreshing, state = homePullState, onRefresh = onPullRefresh)
+                        .glassBackdropSource(homeGlass),
                     contentPadding = PaddingValues(
                         top = statusBarTop + homeTopPadding,
                         bottom = homeBottomInset
@@ -10420,6 +10419,7 @@ private fun StudioHomeContent(
                 ) {
                     homeEntrance(this, homeListState).studioHomeFilteredSections(c, flowShortcutTracks, statusBarTop, homeTopPadding, spotifyFilter, shownOrder, youtubeMusicHome, homeRadio, homeDiscovery, LevyraIsSpotify)
                 }
+                ProgressiveTopBlur(homeGlass, homeListState, Modifier.fillMaxWidth().height(statusBarTop + TopBlurBandHeight), followFirstItem = true)
                 if (LevyraIsSpotify) {
                     SpotifyHomeFilterBar(
                         name = state.userName,
@@ -10442,11 +10442,6 @@ private fun StudioHomeContent(
                         .padding(top = statusBarTop),
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-                HomeStatusBarScrim(
-                    listState = homeListState,
-                    height = statusBarTop,
-                    canvas = homeCanvasColor(LevyraIsLight)
                 )
             }
         }
@@ -12086,32 +12081,6 @@ private const val HOME_HERO_COMPANION_STAGGER_MS = 70L
 @Composable
 internal fun homeHeroChipBadgeShape(): Shape = MaterialShapes.Cookie6Sided.toShape()
 
-@Composable
-private fun HomeStatusBarScrim(listState: LazyListState, height: Dp, canvas: Color) {
-    if (height <= 0.dp) return
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(height + 12.dp)
-            .graphicsLayer {
-                alpha = if (listState.firstVisibleItemIndex > 0) {
-                    1f
-                } else {
-                    (listState.firstVisibleItemScrollOffset / HOME_STATUS_SCRIM_FADE_DISTANCE.toPx()).coerceIn(0f, 1f)
-                }
-            }
-            .background(
-                Brush.verticalGradient(
-                    colorStops = arrayOf(
-                        0f to canvas.copy(alpha = 0.94f),
-                        0.72f to canvas.copy(alpha = 0.86f),
-                        1f to canvas.copy(alpha = 0f)
-                    )
-                )
-            )
-    )
-}
-
 private const val HomeChartPodiumSize = 10
 
 internal fun chartRowsPerColumn(trackCount: Int): Int = when {
@@ -12127,7 +12096,6 @@ private val HOME_HERO_FADE_LENGTH = 360.dp
 private val HOME_HERO_DISSOLVE_LENGTH = 140.dp
 private val HOME_HERO_TOP_FADE = 72.dp
 private val HOME_HERO_HEADER_SCRIM_TAIL = 72.dp
-private val HOME_STATUS_SCRIM_FADE_DISTANCE = 96.dp
 
 internal fun Modifier.homeHeroBleed(bleed: Dp): Modifier = layout { measurable, constraints ->
     val bleedPx = bleed.roundToPx().coerceAtLeast(0)
@@ -18972,7 +18940,6 @@ private fun SettingsOverlay(
     val settingsGlass = rememberGlassBackdropState(settingsFrost && rememberGlassBlurAllowed())
     val settingsSearchFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     var settingsSearchFocusTitle by remember { mutableStateOf<String?>(null) }
-    val settingsScope = rememberCoroutineScope()
     Box(
         modifier = Modifier
         .fillMaxSize()
@@ -20471,24 +20438,7 @@ private fun SettingsOverlay(
             }
         }
         if (settingsFrost) {
-            val barMeta = categories.firstOrNull { it.id == activeCategory }
-            com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(
-                glass = settingsGlass,
-                listState = settingsListStates.getOrPut(activeCategory) { LazyListState() },
-                title = barMeta?.title ?: strings.settings,
-                icon = barMeta?.icon ?: Icons.Rounded.Settings
-            ) {
-                if (activeCategory == null && !LevyraIsAtelier) {
-                    IconButton(onClick = {
-                        settingsScope.launch {
-                            settingsListStates.getOrPut(null) { LazyListState() }.animateScrollToItem(SettingsSearchFieldIndex)
-                            settingsSearchFocus.requestFocus()
-                        }
-                    }) {
-                        Icon(Icons.Rounded.Search, contentDescription = strings.settingsSearchPlaceholder, tint = MaterialTheme.colorScheme.onSurface)
-                    }
-                }
-            }
+            com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(settingsGlass, settingsListStates.getOrPut(activeCategory) { LazyListState() })
         }
     }
 }
@@ -24915,11 +24865,7 @@ private fun ExploreScreen(
                     )
                 }
             }
-            if (LevyraIsDefaultSkin) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(exploreGlass, listState, strings.exploreTitle, androidx.compose.material.icons.Icons.Rounded.Explore, com.luc4n3x.levyra.ui.components.LevyraPastelLavender) {
-                androidx.compose.material3.IconButton(onClick = viewModel::openSearch) {
-                    androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Search, contentDescription = strings.search, tint = MaterialTheme.colorScheme.onSurface)
-                }
-            }
+            if (LevyraIsDefaultSkin) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(exploreGlass, listState)
         }
 
         ExploreOverlays(

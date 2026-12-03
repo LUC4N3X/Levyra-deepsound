@@ -95,7 +95,7 @@ internal fun LevyraHomeAtmosphere(
         com.luc4n3x.levyra.ui.theme.PrismAtmosphere(modifier)
         return
     }
-    if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne) {
+    if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) {
         Box(modifier.fillMaxSize().background(LevyraBlack))
         return
     }

@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -21,8 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -68,7 +65,6 @@ internal fun HomeCollapsedTopBar(
     listState: LazyListState,
     statusBarTop: Dp,
     userName: String,
-    canvas: Color,
     onSearch: () -> Unit
 ) {
     val strings = LocalLevyraStrings.current
@@ -91,37 +87,14 @@ internal fun HomeCollapsedTopBar(
     )
     if (reveal <= 0f) return
     val title = remember(strings, userName, greetingHour) { strings.formatGreeting(userName, greetingHour) }
-    val solidShare = (statusBarTop + barHeight) / (statusBarTop + barHeight + HOME_COLLAPSED_BAR_FADE)
-    val washAccent = com.luc4n3x.levyra.ui.components.levyraUtilityColors(com.luc4n3x.levyra.ui.components.LevyraUtilitySeed).accent
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(statusBarTop + barHeight + HOME_COLLAPSED_BAR_FADE)
-            .graphicsLayer { alpha = reveal }
-            .background(
-                Brush.verticalGradient(
-                    colorStops = arrayOf(
-                        0f to canvas,
-                        solidShare to canvas,
-                        1f to canvas.copy(alpha = 0f)
-                    )
-                )
-            )
-            .then(
-                if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
-                    Modifier.background(
-                        Brush.verticalGradient(
-                            colorStops = arrayOf(
-                                0f to washAccent.copy(alpha = 0.20f),
-                                solidShare to washAccent.copy(alpha = 0.12f),
-                                1f to Color.Transparent
-                            )
-                        )
-                    )
-                } else {
-                    Modifier
-                }
-            )
+            .height(statusBarTop + barHeight)
+            .graphicsLayer {
+                alpha = reveal
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
     ) {
         Row(
             modifier = Modifier
@@ -155,5 +128,4 @@ internal fun HomeCollapsedTopBar(
 }
 
 private val HOME_COLLAPSED_BAR_PADDING = 8.dp
-private val HOME_COLLAPSED_BAR_FADE = 20.dp
 private val HOME_COLLAPSED_BAR_SLIDE = 12.dp

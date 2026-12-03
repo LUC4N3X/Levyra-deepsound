@@ -85,8 +85,8 @@ object LevyraThemes {
         id = LEVYRA_AURA,
         label = "Levyra Aura",
         emoji = "✦",
-        black = Color(0xFF121212),
-        ink = Color(0xFF181818),
+        black = Color(0xFF0F1418),
+        ink = Color(0xFF0F1418),
         panel = Color(0xFF242424),
         panelSoft = Color(0xFF2E2E2E),
         cyan = Color(0xFF0A84FF),
@@ -565,6 +565,9 @@ val LevyraActivePalette: LevyraPalette
 
 val LevyraBlack: Color
     get() = activePaletteState.value.black
+
+internal val LevyraFlatCanvas: Boolean
+    get() = activePaletteState.value.id == LevyraThemes.LEVYRA_AURA
 
 val LevyraInk: Color
     get() = activePaletteState.value.ink

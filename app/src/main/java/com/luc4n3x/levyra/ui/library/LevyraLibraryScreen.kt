@@ -1708,21 +1708,7 @@ private fun LevyraLibraryBrowseScreen(
             }
         }
 
-        if (libraryFrost) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(
-            glass = libraryGlass,
-            listState = listState,
-            title = if (category == LibraryCategory.Overview) strings.libraryTitle else category.libraryLabel(strings),
-            icon = androidx.compose.material.icons.Icons.Rounded.LibraryMusic
-        ) {
-            IconButton(onClick = {
-                collectionScope.launch {
-                    if (state.animationsEnabled) listState.animateScrollToItem(0) else listState.scrollToItem(0)
-                    focusLibrarySearch = true
-                }
-            }) {
-                Icon(Icons.Rounded.Search, contentDescription = strings.search, tint = colors.onSurface)
-            }
-        }
+        if (libraryFrost) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(libraryGlass, listState)
 
         if (category == LibraryCategory.Device && localAlphabetIndex.visible) {
             LocalLibraryAlphabetRail(
