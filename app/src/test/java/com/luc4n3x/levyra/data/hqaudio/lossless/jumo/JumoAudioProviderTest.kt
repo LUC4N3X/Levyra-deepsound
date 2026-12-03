@@ -165,6 +165,91 @@ class JumoAudioProviderTest {
     }
 
     @Test
+    fun resolveStreamPagesThroughLargeAlbumUntilTrackIsFound() = runBlocking {
+        val firstPageItems = (1..50).joinToString(",") { """{"id":"filler$it","fetchUrls":{}}""" }
+        val firstPage = """{"tracks":{"total":51,"items":[$firstPageItems]}}"""
+        val requestedOffsets = mutableListOf<String?>()
+        val http = mockClient { req ->
+            val url = req.url.toString()
+            when {
+                url.contains(JumoClient.REGIONS_PATH) -> jsonResponse(req, """{"default":"US"}""")
+                url.contains(JumoClient.ALBUM_PATH) -> {
+                    val offset = req.url.queryParameter("track_offset")
+                    requestedOffsets += offset
+                    if (offset == "0") jsonResponse(req, firstPage) else jsonResponse(req, albumJson)
+                }
+                url.contains(JumoClient.FETCH_PATH) -> jsonResponse(req, descriptorJson)
+                url.contains("streaming-qobuz-sec.akamaized.net") && url.contains("s=0") -> {
+                    Response.Builder()
+                        .request(req)
+                        .protocol(Protocol.HTTP_1_1)
+                        .code(200)
+                        .message("OK")
+                        .body(initBytes.toResponseBody("application/octet-stream".toMediaType()))
+                        .build()
+                }
+                else -> jsonResponse(req, "{}", 404)
+            }
+        }
+
+        val candidate = AlternativeTrackCandidate(
+            providerId = "jumo",
+            providerTrackId = "0886443927087:9140024",
+            title = "One More Time",
+            primaryArtists = listOf("Daft Punk"),
+            featuredArtists = emptyList(),
+            album = "Discovery",
+            durationSeconds = 320,
+            explicit = false,
+            isrc = "GBDUW0000053"
+        )
+
+        val outcome = JumoAudioProvider(http).resolveStream(candidate)
+        assertTrue(outcome is ProviderStreamOutcome.Resolved)
+        assertEquals(listOf("0", "50"), requestedOffsets)
+    }
+
+    @Test
+    fun searchKeepsTrackPerformerOverAlbumArtist() = runBlocking {
+        val json = """
+        {
+          "tracks": {
+            "items": [
+              {
+                "id": "1",
+                "title": "Guest Song",
+                "duration": 200,
+                "performer": { "name": "Guest Singer" },
+                "album": { "id": "a1", "title": "Tribute", "artist": { "name": "Album Owner" } }
+              },
+              {
+                "id": "2",
+                "title": "Owner Song",
+                "duration": 210,
+                "performer": { "name": "" },
+                "album": { "id": "a1", "title": "Tribute", "artist": { "name": "Album Owner" } }
+              }
+            ]
+          }
+        }
+        """.trimIndent()
+        val http = mockClient { req ->
+            val url = req.url.toString()
+            when {
+                url.contains(JumoClient.REGIONS_PATH) -> jsonResponse(req, """{"default":"US"}""")
+                url.contains(JumoClient.SEARCH_PATH) -> jsonResponse(req, json)
+                else -> jsonResponse(req, "{}", 404)
+            }
+        }
+
+        val outcome = JumoAudioProvider(http).search("Tribute", 1)
+        assertTrue(outcome is ProviderSearchOutcome.Found)
+        val byId = (outcome as ProviderSearchOutcome.Found).candidates.associateBy { it.providerTrackId }
+        assertEquals(listOf("Guest Singer"), byId.getValue("a1:1").primaryArtists)
+        assertEquals(listOf("Album Owner"), byId.getValue("a1:2").primaryArtists)
+    }
+
+    @Test
     fun previewStreamIsRejected() = runBlocking {
         val previewDescriptor = """
         {

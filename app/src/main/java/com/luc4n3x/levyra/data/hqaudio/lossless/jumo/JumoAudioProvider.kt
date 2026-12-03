@@ -197,15 +197,29 @@ internal class JumoAudioProvider(
         format: String,
         permit: ProviderCircuitBreaker.Permit
     ): ManifestLookup {
-        val albumUrl = "${JumoClient.ORIGIN}${JumoClient.ALBUM_PATH}?album_id=${URLEncoder.encode(albumId, "UTF-8")}&region=$region&track_offset=0&track_limit=50&get_track_urls=true&format_id=$format"
-        val albumResp = apiGetOrNull(albumUrl) ?: return ManifestLookup.Missing
-        when (albumResp.status) {
-            429 -> return ManifestLookup.Blocked(recordRateLimited(permit))
-            403 -> return ManifestLookup.Blocked(recordForbidden(permit))
-            200 -> Unit
-            else -> return ManifestLookup.Missing
+        var offset = 0
+        var fetchUrl: String? = null
+        for (pageIndex in 0 until ALBUM_MAX_PAGES) {
+            val albumUrl = "${JumoClient.ORIGIN}${JumoClient.ALBUM_PATH}?album_id=${URLEncoder.encode(albumId, "UTF-8")}&region=$region&track_offset=$offset&track_limit=$ALBUM_PAGE_SIZE&get_track_urls=true&format_id=$format"
+            val albumResp = apiGetOrNull(albumUrl) ?: return ManifestLookup.Missing
+            when (albumResp.status) {
+                429 -> return ManifestLookup.Blocked(recordRateLimited(permit))
+                403 -> return ManifestLookup.Blocked(recordForbidden(permit))
+                200 -> Unit
+                else -> return ManifestLookup.Missing
+            }
+            val albumPage = parseAlbumTrackPage(albumResp.body, trackId, format) ?: return ManifestLookup.Missing
+            if (albumPage.containsTrack) {
+                fetchUrl = albumPage.fetchUrl
+                break
+            }
+            offset += albumPage.itemCount
+            val exhausted = albumPage.itemCount == 0 ||
+                (albumPage.total >= 0 && offset >= albumPage.total) ||
+                (albumPage.total < 0 && albumPage.itemCount < ALBUM_PAGE_SIZE)
+            if (exhausted) break
         }
-        val fetchUrl = parseAlbumTrackFetchUrl(albumResp.body, trackId, format) ?: return ManifestLookup.Missing
+        if (fetchUrl == null) return ManifestLookup.Missing
 
         val descriptorResp = apiGetOrNull(fetchUrl) ?: return ManifestLookup.Missing
         if (descriptorResp.status == 429) return ManifestLookup.Blocked(recordRateLimited(permit))
@@ -466,39 +480,36 @@ internal class JumoAudioProvider(
         if (rawArtist.isBlank()) return null
 
         val artistParts = FEATURING_CREDIT.split(rawArtist, limit = 2)
-        val primaryArtist = if (artistParts.size == 1 && isCreditedAlbumArtist(albumArtistName)) {
-            albumArtistName
-        } else {
-            artistParts.first().trim()
-        }
+        val primaryArtist = artistParts.first().trim()
         val featuredArtists = artistParts.drop(1).map { it.trim() }.filter { it.isNotEmpty() }
         return primaryArtist to featuredArtists
     }
-
-    private fun isCreditedAlbumArtist(name: String): Boolean =
-        name.isNotBlank() && !name.equals("Various Artists", ignoreCase = true)
 
     private fun releaseYear(albumObj: JSONObject): Int =
         albumObj.optString("release_date_original").take(4).toIntOrNull()
             ?: albumObj.optInt("year", 0).takeIf { it > 0 } ?: 0
 
-    private fun parseAlbumTrackFetchUrl(body: String, wantedTrackId: String, format: String): String? {
+    private class AlbumTrackPage(
+        val containsTrack: Boolean,
+        val fetchUrl: String?,
+        val itemCount: Int,
+        val total: Int
+    )
+
+    private fun parseAlbumTrackPage(body: String, wantedTrackId: String, format: String): AlbumTrackPage? {
         val root = runCatching { JSONObject(body) }.getOrNull() ?: return null
         val tracksObj = root.optJSONObject("tracks") ?: return null
         val items = tracksObj.optJSONArray("items") ?: return null
+        val total = tracksObj.optInt("total", -1)
 
         for (i in 0 until items.length()) {
             val item = items.optJSONObject(i) ?: continue
-            val id = item.optString("id")
-            if (id == wantedTrackId) {
-                val fetchUrls = item.optJSONObject("fetchUrls")
-                val url = fetchUrls?.optString(format)?.trim()
-                if (!url.isNullOrBlank()) {
-                    return url
-                }
+            if (item.optString("id") == wantedTrackId) {
+                val url = item.optJSONObject("fetchUrls")?.optString(format)?.trim()
+                return AlbumTrackPage(true, url?.takeIf { it.isNotBlank() }, items.length(), total)
             }
         }
-        return null
+        return AlbumTrackPage(false, null, items.length(), total)
     }
 
     internal data class Manifest(
@@ -535,6 +546,8 @@ internal class JumoAudioProvider(
         const val CIRCUIT = "jumo-qobuz"
         const val STREAM_TTL_MS = 5L * 60L * 60L * 1_000L
         private val STREAM_FORMATS = listOf("6", "27", "7", "5")
+        private const val ALBUM_PAGE_SIZE = 50
+        private const val ALBUM_MAX_PAGES = 10
         private const val REGION_TTL_MS = 10L * 60L * 1_000L
         private const val REGION_TIMEOUT_MS = 1_500L
         private val FEATURING_CREDIT = Regex("\\s+(?:feat\\.?|ft\\.?|featuring)\\s+", RegexOption.IGNORE_CASE)
