@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data.hqaudio.lossless.jumo
 
+import java.io.IOException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,6 +37,17 @@ class JumoContainerTest {
         assertEquals(1, layout.frames[2].flags)
         assertEquals(18L, layout.frames[0].size)
         assertEquals(66, layout.mdatEnd - layout.dataStart)
+    }
+
+    @Test(expected = IOException::class)
+    fun parseSegmentRejectsDataOffsetOutsideMedia() {
+        val segment = media1Bytes.copyOf()
+        val offsetAt = String(segment, Charsets.ISO_8859_1).indexOf("uuid") - 4 + 28
+        segment[offsetAt] = 0xC0.toByte()
+        segment[offsetAt + 1] = 0
+        segment[offsetAt + 2] = 0
+        segment[offsetAt + 3] = 0
+        JumoContainer.parseSegment(segment)
     }
 
     @Test

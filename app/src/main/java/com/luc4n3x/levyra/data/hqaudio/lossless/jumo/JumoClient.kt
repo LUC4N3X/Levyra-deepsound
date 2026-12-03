@@ -13,8 +13,50 @@ import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.ResponseBody
 
 data class JumoApiResponse(val status: Int, val body: String)
+
+internal const val JUMO_MAX_API_BYTES = 8L * 1024L * 1024L
+internal const val JUMO_MAX_SEGMENT_BYTES = 32L * 1024L * 1024L
+
+internal fun ResponseBody.readJumoBounded(limit: Long): ByteArray {
+    val source = source()
+    if (source.request(limit + 1)) throw IOException("Jumo response exceeds $limit bytes")
+    return source.buffer.readByteArray()
+}
+
+internal suspend fun OkHttpClient.executeJumo(
+    request: Request,
+    limit: Long
+): Triple<Int, ByteArray, Map<String, String>> = suspendCancellableCoroutine { continuation ->
+    val call = newCall(request)
+    continuation.invokeOnCancellation { call.cancel() }
+    call.enqueue(object : Callback {
+        override fun onFailure(call: Call, e: IOException) {
+            if (continuation.isActive) continuation.resumeWithException(e)
+        }
+
+        override fun onResponse(call: Call, response: Response) {
+            val result = runCatching {
+                response.use { res ->
+                    val code = res.code
+                    val body = res.body.readJumoBounded(limit)
+                    val headerMap = HashMap<String, String>()
+                    for (name in res.headers.names()) {
+                        headerMap[name.lowercase()] = res.headers[name].orEmpty()
+                    }
+                    Triple(code, body, headerMap)
+                }
+            }
+            if (!continuation.isActive) return
+            result.fold(
+                onSuccess = { continuation.resume(it) },
+                onFailure = { continuation.resumeWithException(it) }
+            )
+        }
+    })
+}
 
 internal class JumoClient(
     private val httpClientProvider: () -> OkHttpClient,
@@ -45,7 +87,7 @@ internal class JumoClient(
 
             addContextHeaders(requestBuilder, pathname, nonce, seq)
 
-            val (code, rawBody, headers) = executeRequest(requestBuilder.build())
+            val (code, rawBody, headers) = httpClientProvider().executeJumo(requestBuilder.build(), JUMO_MAX_API_BYTES)
 
             var bodyBytes = rawBody
             if ((code == 429 || code == 503) && bodyBytes.isNotEmpty()) {
@@ -78,7 +120,7 @@ internal class JumoClient(
             .get()
             .header("User-Agent", BROWSER_USER_AGENT)
             .build()
-        val (_, bytes, _) = executeRequest(request)
+        val (_, bytes, _) = httpClientProvider().executeJumo(request, JUMO_MAX_SEGMENT_BYTES)
         return bytes
     }
 
@@ -154,35 +196,6 @@ internal class JumoClient(
         return plain
     }
 
-    private suspend fun executeRequest(request: Request): Triple<Int, ByteArray, Map<String, String>> =
-        suspendCancellableCoroutine { continuation ->
-            val call = httpClientProvider().newCall(request)
-            continuation.invokeOnCancellation { call.cancel() }
-            call.enqueue(object : Callback {
-                override fun onFailure(call: Call, e: IOException) {
-                    if (continuation.isActive) continuation.resumeWithException(e)
-                }
-
-                override fun onResponse(call: Call, response: Response) {
-                    val result = runCatching {
-                        response.use { res ->
-                            val code = res.code
-                            val body = res.body.bytes()
-                            val headerMap = HashMap<String, String>()
-                            for (name in res.headers.names()) {
-                                headerMap[name.lowercase()] = res.headers[name].orEmpty()
-                            }
-                            Triple(code, body, headerMap)
-                        }
-                    }
-                    if (!continuation.isActive) return
-                    result.fold(
-                        onSuccess = { continuation.resume(it) },
-                        onFailure = { continuation.resumeWithException(it) }
-                    )
-                }
-            })
-        }
 
     companion object {
         const val ORIGIN = "https://jumo-dl.pages.dev"

@@ -47,7 +47,6 @@ class JumoLosslessLiveTest {
         val http = testHttpClient()
         val provider = JumoAudioProvider(http)
 
-        // 1. Search for a standard track
         val searchOutcome = withTimeout(30_000) {
             provider.search("Daft Punk One More Time", 1)
         }
@@ -59,7 +58,6 @@ class JumoLosslessLiveTest {
             ?: candidates.first()
         assertNotNull(candidate)
 
-        // 2. Resolve stream
         val resolveOutcome = withTimeout(30_000) {
             provider.resolveStream(candidate)
         }
@@ -67,7 +65,6 @@ class JumoLosslessLiveTest {
         val stream = (resolveOutcome as ProviderStreamOutcome.Resolved).stream
         assertTrue("Stream URL should use jumo scheme", stream.url.startsWith("jumo://stream"))
 
-        // 3. Play progressive stream via ExoPlayer and JumoDataSource on Android main thread
         val error = AtomicReference<String?>()
         var ownedPlayer: ExoPlayer? = null
         lateinit var player: ExoPlayer
@@ -107,7 +104,6 @@ class JumoLosslessLiveTest {
                     }
             }
 
-            // Wait for playback to begin and advance
             val deadline = SystemClock.elapsedRealtime() + 45_000
             var position = 0L
             var playing = false
@@ -129,14 +125,12 @@ class JumoLosslessLiveTest {
             assertTrue("Playback should be active and advancing past 2s", position >= 2_000 && playing)
             assertEquals(MimeTypes.AUDIO_FLAC, mime)
 
-            // 4. Test Pause
             instrumentation.runOnMainSync { player.pause() }
             SystemClock.sleep(300)
             instrumentation.runOnMainSync {
                 assertTrue("Player should be paused", !player.isPlaying)
             }
 
-            // 5. Test Seek Forward (to 30s) and Resume
             instrumentation.runOnMainSync {
                 player.seekTo(30_000)
                 player.play()
@@ -153,7 +147,6 @@ class JumoLosslessLiveTest {
             check(error.get() == null) { "Media3 Error after forward seek: ${error.get()}" }
             assertTrue("Player should resume playback after forward seek past 30s", seekResumed)
 
-            // 6. Test Seek Backward (to 5s)
             instrumentation.runOnMainSync {
                 player.seekTo(5_000)
             }
@@ -175,7 +168,6 @@ class JumoLosslessLiveTest {
             }
         }
 
-        // 7. Test Download pipeline via JumoDownloader
         val spec = JumoStreamRegistry.getFromUri(stream.url)
         assertNotNull("Spec should be retrievable from registry via URI", spec)
 
@@ -197,7 +189,6 @@ class JumoLosslessLiveTest {
             assertTrue("Observed progress should advance: $observedProgress%", observedProgress > 0)
             assertTrue("Downloaded file should have positive size", outputFile.length() > 500_000)
 
-            // Verify FLAC magic header ("fLaC")
             val magic = ByteArray(4)
             FileInputStream(outputFile).use { it.read(magic) }
             assertEquals("fLaC", String(magic, Charsets.US_ASCII))

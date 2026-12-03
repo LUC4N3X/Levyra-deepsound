@@ -177,7 +177,15 @@ internal object JumoCrypto {
     fun gunzip(data: ByteArray): ByteArray {
         ByteArrayInputStream(data).use { bis ->
             GZIPInputStream(bis).use { gis ->
-                return gis.readBytes()
+                val out = ByteArrayOutputStream()
+                val buffer = ByteArray(8 * 1024)
+                while (true) {
+                    val read = gis.read(buffer)
+                    if (read < 0) break
+                    if (out.size() + read > JUMO_MAX_API_BYTES) throw IOException("Jumo payload expands beyond limit")
+                    out.write(buffer, 0, read)
+                }
+                return out.toByteArray()
             }
         }
     }

@@ -93,6 +93,9 @@ internal object JumoContainer {
         }
 
         val dataOffset = readUInt32BigEndian(segment, payloadStart + 4)
+        if (dataOffset > (mdatEnd - uuidBox.start).toLong()) {
+            throw IOException("Jumo segment data offset out of range")
+        }
         val entrySize = segment[payloadStart + 8].toInt() and 0xFF
         val frameCount = ((segment[payloadStart + 9].toInt() and 0xFF) shl 16) or
             ((segment[payloadStart + 10].toInt() and 0xFF) shl 8) or
@@ -125,7 +128,7 @@ internal object JumoContainer {
         var position = layout.dataStart
         for (frame in layout.frames) {
             val frameSize = frame.size.toInt()
-            if (position + frameSize > segment.size) {
+            if (frameSize < 0 || position + frameSize > segment.size) {
                 throw IOException("Jumo frame overruns segment")
             }
             if (frame.flags == 0) {

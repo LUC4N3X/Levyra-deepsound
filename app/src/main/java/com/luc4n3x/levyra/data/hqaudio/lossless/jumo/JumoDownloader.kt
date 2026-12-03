@@ -3,8 +3,8 @@ package com.luc4n3x.levyra.data.hqaudio.lossless.jumo
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -15,11 +15,15 @@ internal class JumoDownloader(
     suspend fun download(
         spec: JumoStreamSpec,
         destinationFile: File,
+        consumed: suspend (Int) -> Unit = {},
         progress: suspend (Int) -> Unit
     ): File {
         val totalSegments = spec.segmentCount
         if (totalSegments <= 0) {
             throw IOException("Jumo stream carries no segments")
+        }
+        if (totalSegments != spec.initInfo.table.size) {
+            throw IOException("Jumo manifest lists $totalSegments segments but init table has ${spec.initInfo.table.size}")
         }
 
         FileOutputStream(destinationFile).use { output ->
@@ -31,6 +35,7 @@ internal class JumoDownloader(
                 currentCoroutineContext().ensureActive()
 
                 val segmentBytes = fetchSegmentWithRetry(spec, index)
+                consumed(segmentBytes.size)
                 val layout = JumoContainer.parseSegment(segmentBytes)
                 val mdatBytes = (layout.mdatEnd - layout.dataStart).toLong()
 
@@ -53,11 +58,17 @@ internal class JumoDownloader(
             destinationFile.delete()
             throw IOException("Jumo download produced an empty file")
         }
+        val expectedBytes = (if (spec.isLossless) spec.initInfo.header.size.toLong() else 0L) +
+            spec.initInfo.table.sumOf { it.byteLength }
+        if (destinationFile.length() != expectedBytes) {
+            destinationFile.delete()
+            throw IOException("Jumo download size ${destinationFile.length()} differs from expected $expectedBytes")
+        }
 
         return destinationFile
     }
 
-    private fun fetchSegmentWithRetry(spec: JumoStreamSpec, index: Int, maxAttempts: Int = 3): ByteArray {
+    private suspend fun fetchSegmentWithRetry(spec: JumoStreamSpec, index: Int, maxAttempts: Int = 3): ByteArray {
         val segmentUrl = spec.segmentUrl(index + 1)
         val request = Request.Builder()
             .url(segmentUrl)
@@ -68,22 +79,15 @@ internal class JumoDownloader(
         var lastError: IOException? = null
         for (attempt in 1..maxAttempts) {
             try {
-                val call = httpClient.newCall(request)
-                call.execute().use { response ->
-                    if (!response.isSuccessful) {
-                        throw IOException("Jumo segment ${index + 1} HTTP ${response.code}")
-                    }
-                    return response.body.bytes()
+                val (code, body, _) = httpClient.executeJumo(request, JUMO_MAX_SEGMENT_BYTES)
+                if (code !in 200..299) {
+                    throw IOException("Jumo segment ${index + 1} HTTP $code")
                 }
+                return body
             } catch (e: IOException) {
                 lastError = e
                 if (attempt < maxAttempts) {
-                    try {
-                        Thread.sleep(300L * attempt)
-                    } catch (ie: InterruptedException) {
-                        Thread.currentThread().interrupt()
-                        throw IOException("Segment download interrupted", ie)
-                    }
+                    delay(300L * attempt)
                 }
             }
         }

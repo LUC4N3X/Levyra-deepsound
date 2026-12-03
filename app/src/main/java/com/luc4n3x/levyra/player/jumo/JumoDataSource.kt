@@ -6,9 +6,12 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JUMO_MAX_SEGMENT_BYTES
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoContainer
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamRegistry
 import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoStreamSpec
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.executeJumo
+import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.readJumoBounded
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -198,22 +201,32 @@ internal class JumoDataSource(
         return fetchAndDecryptSegmentSynchronously(stream, index)
     }
 
-    private fun fetchAndDecryptSegmentSynchronously(stream: JumoStreamSpec, index: Int): ByteArray {
-        val segmentUrl = stream.segmentUrl(index + 1)
-        val request = Request.Builder()
-            .url(segmentUrl)
+    private fun segmentRequest(stream: JumoStreamSpec, index: Int): Request =
+        Request.Builder()
+            .url(stream.segmentUrl(index + 1))
             .get()
             .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36")
             .build()
 
-        val call = httpClient.newCall(request)
-        val rawSegment = call.execute().use { response ->
+    private fun fetchAndDecryptSegmentSynchronously(stream: JumoStreamSpec, index: Int): ByteArray {
+        val rawSegment = httpClient.newCall(segmentRequest(stream, index)).execute().use { response ->
             if (!response.isSuccessful) {
                 throw IOException("Jumo CDN segment ${index + 1} failed: HTTP ${response.code}")
             }
-            response.body.bytes()
+            response.body.readJumoBounded(JUMO_MAX_SEGMENT_BYTES)
         }
+        return verifyAndDecrypt(stream, index, rawSegment)
+    }
 
+    private suspend fun fetchAndDecryptSegment(stream: JumoStreamSpec, index: Int): ByteArray {
+        val (code, rawSegment, _) = httpClient.executeJumo(segmentRequest(stream, index), JUMO_MAX_SEGMENT_BYTES)
+        if (code !in 200..299) {
+            throw IOException("Jumo CDN segment ${index + 1} failed: HTTP $code")
+        }
+        return verifyAndDecrypt(stream, index, rawSegment)
+    }
+
+    private fun verifyAndDecrypt(stream: JumoStreamSpec, index: Int, rawSegment: ByteArray): ByteArray {
         val layout = JumoContainer.parseSegment(rawSegment)
         val mdatBytes = (layout.mdatEnd - layout.dataStart).toLong()
         if (index < stream.initInfo.table.size && mdatBytes != stream.initInfo.table[index].byteLength) {
@@ -236,7 +249,7 @@ internal class JumoDataSource(
                 if (alreadyPrefetched) continue
 
                 try {
-                    val decrypted = fetchAndDecryptSegmentSynchronously(stream, idx)
+                    val decrypted = fetchAndDecryptSegment(stream, idx)
                     if (isActive) {
                         synchronized(prefetchLock) {
                             if (prefetchedSegments.size >= MAX_PREFETCH_BUFFER) {

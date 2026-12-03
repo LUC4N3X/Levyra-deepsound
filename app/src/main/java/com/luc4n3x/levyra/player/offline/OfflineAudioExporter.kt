@@ -1933,7 +1933,7 @@ class OfflineAudioExporter(
         ensureStorageAvailable(workspace, spec.contentLength, 0L, requiresAudioExtraction = false)
         try {
             withContext(Dispatchers.IO) {
-                JumoDownloader(HighQualityProviderHttpClient.downloadClient()).download(spec, partial) { pct ->
+                JumoDownloader(HighQualityProviderHttpClient.downloadClient()).download(spec, partial, consumed = { rateLimiter.consume(it) }) { pct ->
                     reportProgress(pct)
                 }
             }

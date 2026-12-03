@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data.hqaudio.lossless.jumo
 
+import com.luc4n3x.levyra.data.hqaudio.HighQualityAudioResolver
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
@@ -52,14 +53,13 @@ internal data class JumoStreamSpec(
 }
 
 internal object JumoStreamRegistry {
-    private const val MAX_REGISTRY_ENTRIES = 32
+    private const val MAX_REGISTRY_ENTRIES = HighQualityAudioResolver.MAX_CACHED_STREAMS * 2
     private val entries = ConcurrentHashMap<String, JumoStreamSpec>()
 
     fun register(spec: JumoStreamSpec): String {
         cleanupExpired()
         if (entries.size >= MAX_REGISTRY_ENTRIES) {
-            val oldest = entries.keys().toList().firstOrNull()
-            if (oldest != null) entries.remove(oldest)
+            entries.entries.minByOrNull { it.value.expiresAtMs }?.let { entries.remove(it.key, it.value) }
         }
         entries[spec.manifestId] = spec
         val encodedId = runCatching { URLEncoder.encode(spec.manifestId, "UTF-8") }.getOrDefault(spec.manifestId)
