@@ -26,8 +26,20 @@ import kotlin.math.ceil
 internal fun rememberTopBlurGlass(): GlassBackdropState =
     rememberGlassBackdropState(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && rememberGlassBlurAllowed())
 
-internal fun topBlurProgress(firstVisibleItemIndex: Int, firstVisibleItemScrollOffset: Int, distancePx: Float): Float =
-    if (firstVisibleItemIndex > 0) 1f else (firstVisibleItemScrollOffset / distancePx.coerceAtLeast(1f)).coerceIn(0f, 1f)
+internal fun topBlurProgress(
+    firstVisibleItemIndex: Int,
+    firstVisibleItemScrollOffset: Int,
+    distancePx: Float,
+    leadingItemSize: (Int) -> Int? = { null }
+): Float {
+    val distance = distancePx.coerceAtLeast(1f)
+    var scrolled = firstVisibleItemScrollOffset.toFloat()
+    for (index in 0 until firstVisibleItemIndex) {
+        scrolled += leadingItemSize(index) ?: return 1f
+        if (scrolled >= distance) return 1f
+    }
+    return (scrolled / distance).coerceIn(0f, 1f)
+}
 
 internal fun topBlurStep(progress: Float): Int =
     ceil(progress.coerceIn(0f, 1f) * TopBlurSteps).toInt()
@@ -35,9 +47,12 @@ internal fun topBlurStep(progress: Float): Int =
 internal fun topBlurSolidShare(heightPx: Float, fadePx: Float): Float =
     if (heightPx <= 0f) 0f else (1f - fadePx / heightPx).coerceIn(0f, 1f)
 
-private fun LazyListState.topBlurProgress(minDistancePx: Float, followFirstItem: Boolean): Float {
-    val firstItem = if (followFirstItem) layoutInfo.visibleItemsInfo.firstOrNull()?.size?.toFloat() ?: 0f else 0f
-    return topBlurProgress(firstVisibleItemIndex, firstVisibleItemScrollOffset, maxOf(minDistancePx, firstItem))
+private fun LazyListState.topBlurProgress(minDistancePx: Float, followFirstItem: Boolean, leadingSizes: MutableMap<Int, Int>): Float {
+    layoutInfo.visibleItemsInfo.forEach { item ->
+        if (item.index < TopBlurTrackedItems) leadingSizes[item.index] = item.size
+    }
+    val firstItem = if (followFirstItem) leadingSizes[0]?.toFloat() ?: 0f else 0f
+    return topBlurProgress(firstVisibleItemIndex, firstVisibleItemScrollOffset, maxOf(minDistancePx, firstItem), leadingSizes::get)
 }
 
 @Composable
@@ -50,7 +65,9 @@ internal fun ProgressiveTopBlur(
 ) {
     val distance = with(LocalDensity.current) { TopBlurDistance.toPx() }
     val progress = remember(listState, distance, followFirstItem) {
-        { listState.topBlurProgress(distance, followFirstItem) }
+        val leadingSizes = HashMap<Int, Int>()
+        val read: () -> Float = { listState.topBlurProgress(distance, followFirstItem, leadingSizes) }
+        read
     }
     val step by remember(progress) { derivedStateOf { topBlurStep(progress()) } }
     val blur = glass.takeIf { it.enabled && !it.legacy && it.layer != null }
@@ -133,4 +150,5 @@ internal val TopBlurBandHeight = 96.dp
 private val TopBlurDistance = 140.dp
 private val TopBlurMaxRadius = 44.dp
 private const val TopBlurSteps = 5
+private const val TopBlurTrackedItems = 8
 private const val TopBlurVeilDarken = 0.55f

@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -34,6 +35,7 @@ fun ScrollableColumn(
     content: LazyListScope.() -> Unit
 ) {
     val veil = MaterialTheme.colorScheme.surfaceContainerLowest
+    val leadingSizes = remember(state) { HashMap<Int, Int>() }
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
@@ -50,8 +52,7 @@ fun ScrollableColumn(
                 )
                 onDrawWithContent {
                     drawContent()
-                    val progress = if (state.firstVisibleItemIndex > 0) 1f
-                    else (state.firstVisibleItemScrollOffset / fullAt).coerceIn(0f, 1f)
+                    val progress = state.topVeilProgress(fullAt, leadingSizes)
                     if (progress > 0f) drawRect(brush = brush, size = veilSize, alpha = progress)
                 }
             },
@@ -69,3 +70,22 @@ fun ScrollableColumn(
         )
     }
 }
+
+internal fun LazyListState.topVeilProgress(fullAtPx: Float, leadingSizes: MutableMap<Int, Int>): Float {
+    layoutInfo.visibleItemsInfo.forEach { item ->
+        if (item.index < TopVeilTrackedItems) leadingSizes[item.index] = item.size
+    }
+    return topVeilProgress(firstVisibleItemIndex, firstVisibleItemScrollOffset, fullAtPx, leadingSizes::get)
+}
+
+internal fun topVeilProgress(firstVisibleItemIndex: Int, firstVisibleItemScrollOffset: Int, fullAtPx: Float, leadingItemSize: (Int) -> Int?): Float {
+    val distance = fullAtPx.coerceAtLeast(1f)
+    var scrolled = firstVisibleItemScrollOffset.toFloat()
+    for (index in 0 until firstVisibleItemIndex) {
+        scrolled += leadingItemSize(index) ?: return 1f
+        if (scrolled >= distance) return 1f
+    }
+    return (scrolled / distance).coerceIn(0f, 1f)
+}
+
+private const val TopVeilTrackedItems = 8

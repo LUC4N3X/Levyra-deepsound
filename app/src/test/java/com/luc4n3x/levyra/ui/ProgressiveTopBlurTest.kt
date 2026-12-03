@@ -17,6 +17,15 @@ class ProgressiveTopBlurTest {
     }
 
     @Test
+    fun `progress stays continuous past a short first item`() {
+        val sizes = mapOf(0 to 2, 1 to 60)
+        assertEquals(2f / 140f, topBlurProgress(1, 0, 140f, sizes::get), 0.0001f)
+        assertEquals(32f / 140f, topBlurProgress(1, 30, 140f, sizes::get), 0.0001f)
+        assertEquals(72f / 140f, topBlurProgress(2, 10, 140f, sizes::get), 0.0001f)
+        assertEquals(1f, topBlurProgress(3, 0, 140f, sizes::get), 0f)
+    }
+
+    @Test
     fun `blur radius steps stay off at rest and quantize scroll`() {
         assertEquals(0, topBlurStep(0f))
         assertEquals(1, topBlurStep(0.01f))
