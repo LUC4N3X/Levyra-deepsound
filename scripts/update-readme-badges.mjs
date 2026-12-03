@@ -169,16 +169,16 @@ function makeRoundedCornersPath(x, y, w, h, [tl, tr, br, bl]) {
 
 function makeInfoBadge({ label, value, icon, mobile = false, light = false }) {
   const meta = {
-    LATEST: { description: `Latest Levyra release ${value}`, display: value, w: 102, mw: 92, corners: [18, 7, 18, 7], xform: 'translate(11.4 8.4) scale(0.80)', dark: ['#F6D2E0', '#5A2238'], light: ['#FCE4EE', '#5A2238'] },
-    LICENSE: { description: 'Levyra license GPL-3.0', display: 'GPL-3.0', w: 112, mw: 101, corners: [18, 18, 18, 18], xform: 'translate(11.5 8.5) scale(0.79)', dark: ['#CBEFE0', '#144230'], light: ['#DCF6EB', '#144230'] },
-    DOCS: { description: 'Read Levyra documentation', display: 'Docs', w: 92, mw: 83, corners: [7, 18, 7, 18], xform: 'translate(10.8 7.8) scale(0.85)', dark: ['#FAE3B4', '#4B3409'], light: ['#FDF0CF', '#4B3409'] }
+    LATEST: { description: `Latest Levyra release ${value}`, display: value, w: 102, mw: 74, corners: [18, 7, 18, 7], xform: 'translate(11.4 8.4) scale(0.80)', dark: ['#F6D2E0', '#5A2238'], light: ['#FCE4EE', '#5A2238'] },
+    LICENSE: { description: 'Levyra license GPL-3.0', display: 'GPL-3.0', w: 112, mw: 80, corners: [18, 18, 18, 18], xform: 'translate(11.5 8.5) scale(0.79)', dark: ['#CBEFE0', '#144230'], light: ['#DCF6EB', '#144230'] },
+    DOCS: { description: 'Read Levyra documentation', display: 'Docs', w: 92, mw: 66, corners: [7, 18, 7, 18], xform: 'translate(10.8 7.8) scale(0.85)', dark: ['#FAE3B4', '#4B3409'], light: ['#FDF0CF', '#4B3409'] }
   }
   const entry = meta[label]
   if (!entry) throw new Error(`Unknown information badge ${label}`)
   const [bg, fg] = entry[light ? 'light' : 'dark']
   const vw = entry.w
   const w = mobile ? entry.mw : vw
-  const h = mobile ? 32 : 36
+  const h = mobile ? 26 : 36
   const body = makeRoundedCornersPath(0, 0, vw, 36, entry.corners)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${vw} 36" role="img" aria-label="${escapeXml(entry.description)}">
   <title>${escapeXml(entry.description)}</title>
