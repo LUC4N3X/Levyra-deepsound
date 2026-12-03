@@ -259,16 +259,7 @@ internal fun ListeningInsightsScreen(
                 )
             }
         }
-        if (frost) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(
-            glass = glass,
-            listState = listState,
-            title = strings.listeningInsights,
-            icon = Icons.Rounded.Insights
-        ) {
-            IconButton(onClick = onOpenRecap) {
-                Icon(Icons.Rounded.History, contentDescription = strings.openRecap, tint = MaterialTheme.colorScheme.onSurface)
-            }
-        }
+        if (frost) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(glass, listState)
         if (receiptVisible) {
             ListeningReceiptSheet(
                 state = state,

@@ -310,12 +310,7 @@ internal fun LevyraThemeStudioOverlay(
             }
         }
         if (frost) {
-            LevyraScrolledTopBar(
-                glass = glass,
-                listState = listState,
-                title = strings.themeStudio,
-                icon = Icons.Rounded.Palette
-            )
+            LevyraScrolledTopBar(glass, listState)
         }
     }
 

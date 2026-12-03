@@ -223,9 +223,7 @@ internal fun DefaultRadioScreen(
             ) { openEditor(null) }
             defaultRadioFooter(state, radioStrings, libraryCopy.partialSearch, libraryCopy.error(CustomRadioError.Limit), strings.exploreSamplesRetry, viewModel::retry, viewModel::loadMore)
         }
-        com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(radioGlass, listState, title, Icons.Rounded.Radio, com.luc4n3x.levyra.ui.components.LevyraPastelAmber) {
-            IconButton(onClick = { openEditor(null) }) { Icon(Icons.Rounded.Add, contentDescription = libraryCopy.add, tint = MaterialTheme.colorScheme.onSurface) }
-        }
+        com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(radioGlass, listState)
     }
 
     if (editorOpen) CustomRadioDialog(
