@@ -718,8 +718,14 @@ class PersistentQueueEngine internal constructor(
         current.copy(tracks = nextTracks, generation = current.generation + 1L)
     }
 
-    fun updateTrackMetadata(track: Track): PlaybackQueueSnapshot = mutate(immediatePersist = true) { current ->
+    fun updateTrackMetadata(track: Track): PlaybackQueueSnapshot {
         val identity = playbackQueueIdentity(track)
+        val snapshot = _state.value
+        if (snapshot.tracks.none { playbackQueueIdentity(it) == identity }) return snapshot
+        return updateQueuedTrackMetadata(track, identity)
+    }
+
+    private fun updateQueuedTrackMetadata(track: Track, identity: String): PlaybackQueueSnapshot = mutate(immediatePersist = true) { current ->
         var changed = false
         val updatedTracks = current.tracks.map { existing ->
             if (playbackQueueIdentity(existing) != identity) {

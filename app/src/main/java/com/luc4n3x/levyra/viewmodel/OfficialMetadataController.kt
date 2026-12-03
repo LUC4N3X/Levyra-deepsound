@@ -250,9 +250,8 @@ internal class OfficialMetadataController(
         var persistedOrbit: List<Track> = emptyList()
         var persistedHomeAlbums: List<AlbumHit> = emptyList()
         var persistedFavorites: List<Track> = emptyList()
-        var persistedPlaylists: List<Playlist> = emptyList()
+        var playlistTrackUpdates: Map<String, List<Track>> = emptyMap()
         var shouldPersistFavorites = false
-        var shouldPersistPlaylists = false
         var languageCode = uiState.value.languageCode
         var searchArtworkPatch: ((SearchResults) -> SearchResults)? = null
         uiState.update { current ->
@@ -284,6 +283,13 @@ internal class OfficialMetadataController(
                     canonicalAlbumUrl = enriched.canonicalAlbumUrl.ifBlank { item.canonicalAlbumUrl },
                     moodTags = (item.moodTags + enriched.moodTags).filter { it.isNotBlank() }.toSet()
                 )
+            }
+
+            fun withTracksArtwork(items: List<Track>): List<Track> = items.mapPreservingIdentity(::withArtwork)
+
+            fun withPlaylistArtwork(playlist: Playlist): Playlist {
+                val tracks = withTracksArtwork(playlist.tracks)
+                return if (tracks === playlist.tracks) playlist else playlist.copy(tracks = tracks)
             }
 
             fun normalizedMetadataText(value: String): String =
@@ -343,32 +349,32 @@ internal class OfficialMetadataController(
             }
 
             val currentTrack = current.currentTrack?.let(::withArtwork)
-            val recentSearches = current.recentSearches.map(::withArtwork)
-            val cachedOrbit = current.personalOrbitTracks.map(::withArtwork)
-            val tracks = current.tracks.map(::withArtwork)
-            val queue = current.queue.map(::withArtwork)
-            val searchResults = current.searchResults.map(::withArtwork)
-            val favorites = current.favorites.map(::withArtwork)
-            val charts = current.charts.map(::withArtwork)
-            val quickPickSeeds = current.quickPickSeeds.map(::withArtwork)
+            val recentSearches = withTracksArtwork(current.recentSearches)
+            val cachedOrbit = withTracksArtwork(current.personalOrbitTracks)
+            val tracks = withTracksArtwork(current.tracks)
+            val queue = withTracksArtwork(current.queue)
+            val searchResults = withTracksArtwork(current.searchResults)
+            val favorites = withTracksArtwork(current.favorites)
+            val charts = withTracksArtwork(current.charts)
+            val quickPickSeeds = withTracksArtwork(current.quickPickSeeds)
             val homeAlbums = current.homeAlbums
-                .map(::withAlbumMetadata)
-                .distinctBy(::albumRecommendationDeduplicationKey)
-            val homeSections = current.homeSections.map { section ->
-                section.copy(tracks = section.tracks.map(::withArtwork))
+                .mapPreservingIdentity(::withAlbumMetadata)
+                .let { albums ->
+                    val distinct = albums.distinctBy(::albumRecommendationDeduplicationKey)
+                    if (albums === current.homeAlbums && distinct.size == albums.size) albums else distinct
+                }
+            val homeSections = current.homeSections.mapPreservingIdentity { section ->
+                val sectionTracks = withTracksArtwork(section.tracks)
+                if (sectionTracks === section.tracks) section else section.copy(tracks = sectionTracks)
             }
-            val exploreTracks = current.exploreTracks.map(::withArtwork)
-            val exploreFreshTracks = current.exploreFreshTracks.map(::withArtwork)
-            val exploreWorldFreshTracks = current.exploreWorldFreshTracks.map(::withArtwork)
-            val exploreVideos = current.exploreVideos.map(::withArtwork)
-            val exploreSamples = current.exploreSamples.map(::withArtwork)
-            val recentListens = current.recentListens.map(::withArtwork)
-            val playlists = current.playlists.map { playlist ->
-                playlist.copy(tracks = playlist.tracks.map(::withArtwork))
-            }
-            val openPlaylist = current.openPlaylist?.let { playlist ->
-                playlist.copy(tracks = playlist.tracks.map(::withArtwork))
-            }
+            val exploreTracks = withTracksArtwork(current.exploreTracks)
+            val exploreFreshTracks = withTracksArtwork(current.exploreFreshTracks)
+            val exploreWorldFreshTracks = withTracksArtwork(current.exploreWorldFreshTracks)
+            val exploreVideos = withTracksArtwork(current.exploreVideos)
+            val exploreSamples = withTracksArtwork(current.exploreSamples)
+            val recentListens = withTracksArtwork(current.recentListens)
+            val playlists = current.playlists.mapPreservingIdentity(::withPlaylistArtwork)
+            val openPlaylist = current.openPlaylist?.let(::withPlaylistArtwork)
             val patchSearchArtwork: (SearchResults) -> SearchResults = { results ->
                 results.copy(
                     topTrack = results.topTrack?.let(::withArtwork),
@@ -393,7 +399,7 @@ internal class OfficialMetadataController(
                     videos = profile.videos.map(::withArtwork)
                 )
             }
-            val orbit = LevyraPersonalOrbit.build(
+            val rebuiltOrbit = LevyraPersonalOrbit.build(
                 currentTrack = currentTrack,
                 recentSearches = recentSearches,
                 favorites = favorites,
@@ -406,17 +412,16 @@ internal class OfficialMetadataController(
                 discoveries = host.smartOrbitDiscoveries,
                 excluded = orbitExclusion
             )
+            val orbit = if (rebuiltOrbit == current.personalOrbitTracks) current.personalOrbitTracks else rebuiltOrbit
             persistedHistory = recentSearches
             persistedOrbit = orbit
             persistedHomeAlbums = homeAlbums
             persistedFavorites = favorites
-            persistedPlaylists = (playlists + listOfNotNull(openPlaylist)).distinctBy { it.id }
-            shouldPersistFavorites = current.favorites.any {
-                LevyraPersonalOrbit.identityKey(it) in enrichedByKey.keys
-            }
-            shouldPersistPlaylists = persistedPlaylists.any { playlist ->
-                playlist.tracks.any { LevyraPersonalOrbit.identityKey(it) in enrichedByKey.keys }
-            }
+            shouldPersistFavorites = favorites !== current.favorites
+            playlistTrackUpdates = changedPlaylistTracks(
+                before = current.playlists + listOfNotNull(current.openPlaylist),
+                after = playlists + listOfNotNull(openPlaylist)
+            )
             languageCode = current.languageCode
             current.copy(
                 currentTrack = currentTrack,
@@ -466,7 +471,7 @@ internal class OfficialMetadataController(
             preferences.savePersonalOrbitTracks(persistedOrbit, languageCode)
             preferences.saveHomeAlbums(persistedHomeAlbums, languageCode)
             if (shouldPersistFavorites) favoritesStore.saveSuspending(persistedFavorites)
-            if (shouldPersistPlaylists) playlistStore.updateTrackMetadata(persistedPlaylists)
+            if (playlistTrackUpdates.isNotEmpty()) playlistStore.updateTrackMetadata(playlistTrackUpdates)
             if (artworkTracks.isNotEmpty()) {
                 LevyraArtworkCache.cachePersistent(appContext, artworkTracks, artworkTracks.size)
             }
@@ -479,6 +484,27 @@ internal class OfficialMetadataController(
             )
         }
     }
+}
+
+internal inline fun <T> List<T>.mapPreservingIdentity(transform: (T) -> T): List<T> {
+    var result: MutableList<T>? = null
+    forEachIndexed { index, item ->
+        val updated = transform(item)
+        if (result == null && updated !== item) result = toMutableList()
+        result?.set(index, updated)
+    }
+    return result ?: this
+}
+
+internal fun changedPlaylistTracks(before: List<Playlist>, after: List<Playlist>): Map<String, List<Track>> {
+    val updates = LinkedHashMap<String, MutableList<Track>>()
+    before.zip(after).forEach { (old, new) ->
+        if (old === new) return@forEach
+        old.tracks.zip(new.tracks).forEach { (oldTrack, newTrack) ->
+            if (oldTrack !== newTrack) updates.getOrPut(new.id) { ArrayList() }.add(newTrack)
+        }
+    }
+    return updates
 }
 
 internal fun needsOfficialMetadata(track: Track): Boolean {

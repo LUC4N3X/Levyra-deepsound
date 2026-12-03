@@ -450,13 +450,13 @@ class PlaylistStore(context: Context) {
         dao.reorderTracks(playlistId, orderedIds)
     }
 
-    suspend fun updateTrackMetadata(playlists: List<Playlist>) = withContext(Dispatchers.IO) {
+    suspend fun updateTrackMetadata(tracksByPlaylistId: Map<String, List<Track>>) = withContext(Dispatchers.IO) {
         runCatching {
-            playlists.distinctBy { it.id }.forEach { playlist ->
-                val latestById = playlist.tracks.associateBy { it.id }
-                val updates = dao.tracksOf(playlist.id).mapNotNull { stored ->
+            tracksByPlaylistId.forEach { (playlistId, tracks) ->
+                val latestById = tracks.associateBy { it.id }
+                val updates = dao.tracksOf(playlistId).mapNotNull { stored ->
                     latestById[stored.trackId]?.toPlaylistTrackEntity(
-                        playlistId = playlist.id,
+                        playlistId = playlistId,
                         position = stored.position,
                         addedAt = stored.addedAt,
                         entryId = stored.entryId
