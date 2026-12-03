@@ -522,7 +522,12 @@
     "d7b06172": { "sig": "nC(8,1544,INPUT)", "nClass": "kl", "sts": 20788, "aliases": ["cfc42089"] },
     "6509f6ab": { "sig": "mC(8,1544,INPUT)", "nClass": "kl", "sts": 20788, "aliases": ["a7e2cc22"] },
     "bb1da828": { "sig": "kl(8,1544,INPUT)", "nClass": "jl", "sts": 20788, "aliases": ["7d9254bf"] },
+    "05692067": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": [] },
     "144d6b91": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": ["74513560"] },
-    "05692067": { "sig": "Ea(8,1544,INPUT)", "nClass": "Ca", "sts": 20788, "aliases": [] }
+    "378d9bb2": { "sig": "mn(26,8738,INPUT)", "nClass": "wn", "sts": 20789, "aliases": ["e671cd2d"] },
+    "7a64099f": { "sig": "mn(26,8738,INPUT)", "nClass": "wn", "sts": 20789, "aliases": ["d15135c2"] },
+    "a8a2a618": { "sig": "Ka(26,8738,INPUT)", "nClass": "Ja", "sts": 20789, "aliases": ["cc815c41"] },
+    "e68c4230": { "sig": "fh(26,8738,INPUT)", "nClass": "eh", "sts": 20789, "aliases": ["a68f836a"] },
+    "81440408": { "sig": "dEa(1,5671,INPUT)", "nClass": "mi", "sts": 20790, "aliases": ["db42851b"] }
   }
 }
