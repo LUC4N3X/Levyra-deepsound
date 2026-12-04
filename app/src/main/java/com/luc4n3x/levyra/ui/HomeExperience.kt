@@ -79,6 +79,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraCardDesign
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 import kotlin.math.min
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.foundation.layout.Row
@@ -427,152 +428,173 @@ internal fun HomeChartPodium(
     ) { index ->
         val track = tracks[index]
         val active = track.id == currentId
-        val shape = if (LevyraIsDefaultSkin) LevyraHomeDesign.ArtworkShape else MaterialTheme.shapes.extraLarge
         if (LevyraIsDefaultSkin) {
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .levyraPressable(onClick = { onPlay(track) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
-            ) {
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .graphicsLayer {
-                            val mask = carouselItemDrawInfo.maskRect
-                            this.shape = MaskedWidthShape(mask.left, mask.width, shape)
-                            clip = true
-                        }
-                ) {
-                    CoverImage(
-                        track = track,
-                        modifier = Modifier.fillMaxSize().graphicsLayer {
-                            if (podiumMotion) {
-                                val info = carouselItemDrawInfo
-                                scaleX = PODIUM_PARALLAX_ZOOM
-                                scaleY = PODIUM_PARALLAX_ZOOM
-                                translationX = (info.maskRect.center.x - size.width / 2f) * PODIUM_PARALLAX_FOLLOW
-                            }
-                        },
-                        highRes = true
-                    )
-                    PodiumRankBadge(
-                        rank = index + 1,
-                        active = active,
-                        isPlaying = isPlaying,
-                        fill = podiumTone.accent,
-                        ink = podiumTone.onAccent,
-                        modifier = Modifier
-                            .align(Alignment.TopStart)
-                            .graphicsLayer { translationX = carouselItemDrawInfo.maskRect.left }
-                    )
-                }
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(DefaultPodiumCaptionHeight)
-                        .graphicsLayer {
-                            val info = carouselItemDrawInfo
-                            translationX = info.maskRect.left
-                            alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
-                                .coerceIn(0f, 1f)
-                        }
-                        .padding(start = 4.dp, end = 8.dp, top = 8.dp)
-                ) {
-                    LevyraMediaTitle(
-                        text = track.title, explicit = track.explicit,
-                        color = if (active) podiumTone.accent else MaterialTheme.colorScheme.onSurface,
-                        style = LevyraType.cardTitle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = track.artist,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = LevyraType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-            return@HorizontalMultiBrowseCarousel
+            DefaultPodiumItem(track, index, active, isPlaying, podiumMotion, podiumTone.accent, podiumTone.onAccent, onPlay)
+        } else {
+            ClassicPodiumItem(track, index, active, isPlaying, podiumMotion, onPlay)
         }
+    }
+}
+
+private fun Modifier.podiumParallax(scope: CarouselItemScope, enabled: Boolean): Modifier =
+    if (!enabled) this else graphicsLayer {
+        val info = scope.carouselItemDrawInfo
+        scaleX = PODIUM_PARALLAX_ZOOM
+        scaleY = PODIUM_PARALLAX_ZOOM
+        translationX = (info.maskRect.center.x - size.width / 2f) * PODIUM_PARALLAX_FOLLOW
+    }
+
+@Composable
+private fun CarouselItemScope.DefaultPodiumItem(
+    track: Track,
+    index: Int,
+    active: Boolean,
+    isPlaying: Boolean,
+    podiumMotion: Boolean,
+    accent: Color,
+    onAccent: Color,
+    onPlay: (Track) -> Unit
+) {
+    val shape = LevyraHomeDesign.ArtworkShape
+    Column(
+        Modifier
+            .fillMaxSize()
+            .levyraPressable(onClick = { onPlay(track) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+    ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .maskClip(shape)
-                .levyraPressable(onClick = { onPlay(track) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .graphicsLayer {
+                    val mask = carouselItemDrawInfo.maskRect
+                    this.shape = MaskedWidthShape(mask.left, mask.width, shape)
+                    clip = true
+                }
         ) {
             CoverImage(
                 track = track,
-                modifier = Modifier.fillMaxSize().graphicsLayer {
-                    if (podiumMotion) {
-                        val info = carouselItemDrawInfo
-                        scaleX = PODIUM_PARALLAX_ZOOM
-                        scaleY = PODIUM_PARALLAX_ZOOM
-                        translationX = (info.maskRect.center.x - size.width / 2f) * PODIUM_PARALLAX_FOLLOW
-                    }
-                },
+                modifier = Modifier.fillMaxSize().podiumParallax(this@DefaultPodiumItem, podiumMotion),
                 highRes = true
             )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(PodiumScrim)
-            )
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .graphicsLayer {
-                        val info = carouselItemDrawInfo
-                        translationX = info.maskRect.left
-                        alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
-                            .coerceIn(0f, 1f)
-                    }
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                LevyraMediaTitle(
-                    text = track.title, explicit = track.explicit,
-                    color = if (active) PodiumActiveInk else Color.White,
-                    style = LevyraType.cardTitle.copy(fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.ExtraBold),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = track.artist,
-                    color = Color.White.copy(alpha = 0.76f),
-                    style = LevyraType.caption,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Row(
+            PodiumRankBadge(
+                rank = index + 1,
+                active = active,
+                isPlaying = isPlaying,
+                fill = accent,
+                ink = onAccent,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .graphicsLayer { translationX = carouselItemDrawInfo.maskRect.left }
-                    .padding(10.dp)
-                    .clip(CircleShape)
-                    .background(if (LevyraIsDefaultSkin) podiumTone.accent else Color.Black.copy(alpha = 0.46f))
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                if (active) {
-                    LevyraPlayingIndicator(
-                        playing = isPlaying,
-                        color = PodiumActiveInk,
-                        size = 12.dp
-                    )
+            )
+        }
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .height(DefaultPodiumCaptionHeight)
+                .graphicsLayer {
+                    val info = carouselItemDrawInfo
+                    translationX = info.maskRect.left
+                    alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
+                        .coerceIn(0f, 1f)
                 }
-                Text(
-                    text = "#${index + 1}",
-                    color = if (LevyraIsDefaultSkin) podiumTone.onAccent else Color.White,
-                    style = LevyraType.overline.copy(fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 0.4.sp),
-                    maxLines = 1
+                .padding(start = 4.dp, end = 8.dp, top = 8.dp)
+        ) {
+            LevyraMediaTitle(
+                text = track.title, explicit = track.explicit,
+                color = if (active) accent else MaterialTheme.colorScheme.onSurface,
+                style = LevyraType.cardTitle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = track.artist,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = LevyraType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun CarouselItemScope.ClassicPodiumItem(
+    track: Track,
+    index: Int,
+    active: Boolean,
+    isPlaying: Boolean,
+    podiumMotion: Boolean,
+    onPlay: (Track) -> Unit
+) {
+    val shape = MaterialTheme.shapes.extraLarge
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .maskClip(shape)
+            .levyraPressable(onClick = { onPlay(track) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+    ) {
+        CoverImage(
+            track = track,
+            modifier = Modifier.fillMaxSize().podiumParallax(this@ClassicPodiumItem, podiumMotion),
+            highRes = true
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(PodiumScrim)
+        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .graphicsLayer {
+                    val info = carouselItemDrawInfo
+                    translationX = info.maskRect.left
+                    alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
+                        .coerceIn(0f, 1f)
+                }
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            LevyraMediaTitle(
+                text = track.title, explicit = track.explicit,
+                color = if (active) PodiumActiveInk else Color.White,
+                style = LevyraType.cardTitle.copy(fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.ExtraBold),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = track.artist,
+                color = Color.White.copy(alpha = 0.76f),
+                style = LevyraType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .graphicsLayer { translationX = carouselItemDrawInfo.maskRect.left }
+                .padding(10.dp)
+                .clip(CircleShape)
+                .background(Color.Black.copy(alpha = 0.46f))
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (active) {
+                LevyraPlayingIndicator(
+                    playing = isPlaying,
+                    color = PodiumActiveInk,
+                    size = 12.dp
                 )
             }
+            Text(
+                text = "#${index + 1}",
+                color = Color.White,
+                style = LevyraType.overline.copy(fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 0.4.sp),
+                maxLines = 1
+            )
         }
     }
 }

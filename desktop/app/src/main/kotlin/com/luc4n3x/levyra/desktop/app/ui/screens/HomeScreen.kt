@@ -1,8 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
-import androidx.compose.animation.togetherWith
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
@@ -38,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -47,8 +44,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
@@ -57,14 +52,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
-import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.state.DiscoverUiState
 import com.luc4n3x.levyra.desktop.app.state.SoundtrackUiState
 import com.luc4n3x.levyra.desktop.app.state.soundtrackPrimaryArtist
 import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
-import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
@@ -82,7 +74,6 @@ import com.luc4n3x.levyra.desktop.app.ui.components.horizontalShelfBleed
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraLogoPainter
 import androidx.compose.foundation.lazy.LazyListScope
 import com.luc4n3x.levyra.ui.i18n.HomeSectionSubtitles
-import com.luc4n3x.levyra.desktop.app.ui.components.rememberArtworkRequest
 import com.luc4n3x.levyra.desktop.app.state.DailyPick
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
@@ -101,9 +92,7 @@ import com.luc4n3x.levyra.ui.i18n.homeTrendingVideoShelfTitle
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.abs
-import kotlin.math.roundToInt
 import kotlin.random.Random
-import kotlinx.coroutines.delay
 import com.luc4n3x.levyra.ui.i18n.speedDialCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 
@@ -183,7 +172,7 @@ fun HomeScreen(
     }
 
     ScrollableColumn(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().then(homePageGlow(currentTrack?.artworkUrl)),
         contentPadding = PaddingValues(start = Gutter, end = Gutter, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(28.dp)
     ) {
@@ -518,7 +507,7 @@ internal fun DiscoveryCard(
                 DiscoveryCardIntro(copy, compact, loading && lead == null, action, Modifier.weight(1f))
                 Box(Modifier.width(if (compact) 230.dp else 440.dp)) {
                     if (cards.isEmpty()) { if (loading) DiscoveryLoadingStrip(colors.onSurfaceVariant) }
-                    else DiscoveryTeaserDeck(cards, accent, action, copy, music, compact) { lift }
+                    else DiscoveryStack(cards, action, copy, music, compact, { lift }, onStart)
                 }
             }
         }
@@ -583,108 +572,6 @@ private fun DiscoveryLoadingStrip(tone: Color) {
         }
     }
 }
-
-@Composable
-private fun DiscoveryTeaserDeck(
-    cards: List<com.luc4n3x.levyra.feature.discovery.DiscoveryCard>,
-    accent: Color,
-    action: Pair<Color, Color>,
-    copy: com.luc4n3x.levyra.ui.i18n.DiscoveryCopy,
-    music: com.luc4n3x.levyra.ui.i18n.SmartMusicCopy,
-    compact: Boolean,
-    lift: () -> Float
-) {
-    val deckSize = cards.size.coerceAtMost(TeaserMaxCards)
-    val turning = deckSize >= TeaserMinCards
-    val turn = remember { Animatable(0f) }
-    LaunchedEffect(turning, deckSize) {
-        turn.snapTo(0f)
-        if (!turning) return@LaunchedEffect
-        repeat(deckSize * 2) {
-            delay(2_800L)
-            turn.animateTo(turn.value.roundToInt() + 1f, tween(850, easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f)))
-        }
-    }
-    val base by remember { derivedStateOf { kotlin.math.floor(turn.value).toInt() } }
-    val front by remember { derivedStateOf { turn.value.roundToInt() } }
-    fun cardAt(index: Int): com.luc4n3x.levyra.feature.discovery.DiscoveryCard? =
-        if (turning) cards[index.mod(deckSize)] else cards.getOrNull(index)
-    val scale = if (compact) 0.62f else 1f
-    val cover = TeaserCoverSize * scale
-    val edge = MaterialTheme.colorScheme.surfaceContainer
-    Box(Modifier.fillMaxWidth().height(TeaserHeight * scale), contentAlignment = Alignment.Center) {
-        Box(
-            Modifier.size(cover * 1.45f).graphicsLayer { rotationZ = 18f + 30f * turn.value + lift() * 8f }
-                .clip(SunnyShape).background(accent.copy(alpha = 0.22f))
-        )
-        val indices = if (turning) ((base - 1)..(base + 2)).toList() else cards.indices.take(3)
-        for (index in indices) {
-            val card = cardAt(index) ?: continue
-            val position = if (turning) null else listOf(0f, -1f, 1f)[index]
-            androidx.compose.runtime.key(index) {
-                Artwork(
-                    discoveryArtworkUrl(card),
-                    Modifier.zIndex(10f - abs(index - front)).size(cover).graphicsLayer {
-                        val at = position ?: (index - turn.value)
-                        translationX = (teaserSlot(at) { it.x } * scale).dp.toPx()
-                        translationY = (teaserSlot(at) { it.y } * scale - lift() * 4f).dp.toPx()
-                        rotationZ = teaserSlot(at) { it.rotation }
-                        val slotScale = teaserSlot(at) { it.scale }
-                        scaleX = slotScale
-                        scaleY = slotScale
-                        alpha = teaserSlot(at) { it.alpha }
-                    }.border(3.dp, edge, RoundedCornerShape(26.dp)),
-                    cornerRadius = 26.dp
-                )
-            }
-        }
-        val frontCard = cardAt(if (turning) front else 0)
-        if (frontCard != null) {
-            Row(
-                Modifier.align(Alignment.BottomCenter).zIndex(12f).clip(CircleShape).background(action.first)
-                    .padding(start = 10.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(LevyraIcons.Sparkle, contentDescription = null, tint = action.second, modifier = Modifier.size(14.dp))
-                androidx.compose.animation.AnimatedContent(
-                    targetState = discoveryReasonLabel(frontCard, copy, music),
-                    transitionSpec = {
-                        androidx.compose.animation.fadeIn(tween(220, delayMillis = 60)) +
-                            androidx.compose.animation.slideInVertically(tween(220, delayMillis = 60)) { it / 3 } togetherWith
-                            androidx.compose.animation.fadeOut(tween(140))
-                    },
-                    label = "discovery-reason"
-                ) { label ->
-                    Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = action.second, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
-        }
-    }
-}
-
-private class TeaserSlot(val x: Float, val y: Float, val rotation: Float, val scale: Float, val alpha: Float)
-
-private val TeaserSlots = listOf(
-    TeaserSlot(-60f, 22f, -6f, 0.58f, 0f),
-    TeaserSlot(-118f, 16f, -12f, 0.75f, 1f),
-    TeaserSlot(0f, 0f, 0f, 1f, 1f),
-    TeaserSlot(118f, 16f, 12f, 0.75f, 1f),
-    TeaserSlot(60f, 22f, 6f, 0.58f, 0f)
-)
-
-private inline fun teaserSlot(position: Float, pick: (TeaserSlot) -> Float): Float {
-    val offset = position.coerceIn(-2f, 2f) + 2f
-    val lower = kotlin.math.floor(offset).toInt().coerceAtMost(TeaserSlots.lastIndex - 1)
-    val fraction = offset - lower
-    val start = pick(TeaserSlots[lower])
-    return start + (pick(TeaserSlots[lower + 1]) - start) * fraction
-}
-
-private val TeaserCoverSize = 184.dp
-private val TeaserHeight = 236.dp
-private const val TeaserMaxCards = 6
-private const val TeaserMinCards = 3
 
 @Composable
 private fun DiscoverCard(track: Track, reason: String?, onClick: () -> Unit) {
@@ -971,30 +858,6 @@ internal fun ArtistBubble(name: String, portraitUrl: String, onClick: () -> Unit
 }
 
 @Composable
-private fun GenreCard(title: String, badge: String, artists: String, artworkUrl: String, onClick: () -> Unit) {
-    val request = rememberArtworkRequest(artworkUrl)
-    Column(Modifier.width(280.dp).clickable(role = Role.Button, onClick = onClick), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-            if (request != null) {
-                AsyncImage(
-                    model = request,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    colorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }),
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
-            Column(Modifier.align(Alignment.BottomCenter).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(badge, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = LevyraBrand.soft)
-            }
-        }
-        Text(artists, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
 private fun TrackColumns(tracks: List<Track>, actions: TrackActions, ranked: Boolean, startIndex: Int = 0) {
     val pages = remember(tracks, startIndex) { tracks.drop(startIndex).chunked(ROWS_PER_COLUMN) }
     ShelfRow(
@@ -1142,9 +1005,9 @@ private fun LazyListScope.homeCatalogSections(
                 ) {
                     items(discover.genres, key = { "genre-${it.id}" }) { shelf ->
                         val artworkUrl = shelf.tracks.firstOrNull { it.hasArtwork }?.artworkUrl.orEmpty()
-                        GenreCard(
+                        GenreTopTile(
                             title = shelf.title,
-                            badge = copy.title,
+                            kicker = copy.title,
                             artists = shelf.tracks.map { soundtrackPrimaryArtist(it.artist) }.distinct().take(4).joinToString(", "),
                             artworkUrl = artworkUrl,
                             onClick = {
