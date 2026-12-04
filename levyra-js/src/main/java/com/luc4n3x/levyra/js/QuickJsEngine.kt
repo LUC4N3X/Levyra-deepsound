@@ -31,9 +31,9 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
     val isClosed: Boolean get() = closed.get()
 
     suspend fun evaluate(source: String, fileName: String, timeoutMs: Long): String? {
-        val token = evaluationTokens.incrementAndGet()
-        return submit(cancelToken = token) {
-            QuickJsNative.eval(requireHandle(), token, source.toByteArray(StandardCharsets.UTF_8), fileName, timeoutMs)
+        val evaluationId = evaluationTokens.incrementAndGet()
+        return submit(cancelToken = evaluationId) {
+            QuickJsNative.eval(requireHandle(), evaluationId, source.toByteArray(StandardCharsets.UTF_8), fileName, timeoutMs)
                 ?.toString(StandardCharsets.UTF_8)
         }
     }

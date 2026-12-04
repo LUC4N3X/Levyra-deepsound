@@ -52,6 +52,7 @@ SAFE_DYNAMIC_SECRET_MARKERS = (
     "$env",
     "secrets.",
 )
+UNQUOTED_CODE_EXPRESSION_RE = re.compile(r"[(\[;]|->")
 SAFE_SYNTHETIC_VALUE_RE = re.compile(
     r"(?:^|[_-])(?:dummy|example|placeholder|redacted|test)(?:[_-]|$)"
 )
@@ -209,7 +210,9 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
             assigned = match.group(2).lower()
             is_dynamic = any(marker in assigned for marker in SAFE_DYNAMIC_SECRET_MARKERS)
             is_synthetic = SAFE_SYNTHETIC_VALUE_RE.search(assigned) is not None
-            if not is_dynamic and not is_synthetic:
+            quoted = value[match.end(1):].lstrip().startswith(("\"", "'"))
+            is_code_expression = not quoted and UNQUOTED_CODE_EXPRESSION_RE.search(assigned) is not None
+            if not is_dynamic and not is_synthetic and not is_code_expression:
                 findings.append(f"{source}:{line_number}: possible committed credential")
     return findings
 

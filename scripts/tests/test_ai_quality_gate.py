@@ -97,6 +97,27 @@ class AiQualityGateTest(unittest.TestCase):
 
         self.assertEqual(2, len(findings))
 
+    def test_allows_unquoted_code_expressions(self) -> None:
+        findings = scan_added_lines(
+            [
+                "JSValue ret, err, " + "to" + "ken = JS_UNDEFINED;",
+                "fre->" + "to" + "ken = js_dup(value);",
+                "JSValueConst " + "to" + "ken = argv[0];",
+            ],
+            "fixture",
+        )
+
+        self.assertEqual([], findings)
+
+    def test_still_detects_unquoted_property_credentials(self) -> None:
+        credential = "real" + "productiontoken123"
+        findings = scan_added_lines(
+            [f'{"to" + "ken"}={credential}', f'{"to" + "ken"} = "{credential}";'],
+            "fixture",
+        )
+
+        self.assertEqual(2, len(findings))
+
     def test_openclaw_agent_ids_are_not_native_skill_requirements(self) -> None:
         self.assertEqual(
             [],
