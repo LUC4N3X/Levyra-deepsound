@@ -36,7 +36,7 @@ private val starThanksCopies = mapOf(
     ),
     "fr" to StarThanksCopy(
         "Levyra est gratuite",
-        "Chaque mise à jour demande beaucoup de temps et de travail. Je ne te demande pas d'argent : si tu veux me dire merci, laisse-moi une étoile sur GitHub. Si c'est déjà fait, merci infiniment. Bonne écoute.",
+        "Chaque mise à jour demande beaucoup de temps et de travail. Je ne vous demande pas d'argent : si vous souhaitez me dire merci, laissez-moi une étoile sur GitHub. Si c'est déjà fait, merci infiniment. Bonne écoute.",
         "Laisser une étoile",
         "C'est déjà fait, merci",
         "Logo de Levyra",
@@ -52,7 +52,7 @@ private val starThanksCopies = mapOf(
     ),
     "pt" to StarThanksCopy(
         "O Levyra é gratuito",
-        "Cada atualização leva muito tempo e dá muito trabalho. Não te peço dinheiro: se me quiseres agradecer, deixa-me uma estrela no GitHub. Se já deixaste, muito obrigado. Aproveita a música.",
+        "Cada atualização leva muito tempo e dá muito trabalho. Não lhe peço dinheiro: se me quiser agradecer, deixe-me uma estrela no GitHub. Se já deixou, muito obrigado. Aproveite a música.",
         "Deixar uma estrela",
         "Já deixei a minha estrela",
         "Logótipo do Levyra",
@@ -212,7 +212,7 @@ private val starThanksCopies = mapOf(
     ),
     "ru" to StarThanksCopy(
         "Levyra бесплатна",
-        "Каждое обновление отнимает много времени и сил. Я не прошу денег: если хочешь сказать спасибо, поставь звезду на GitHub. Если звезда уже стоит, огромное спасибо. Приятного прослушивания.",
+        "Каждое обновление отнимает много времени и сил. Я не прошу денег: если хотите сказать спасибо, поставьте звезду на GitHub. Если звезда уже стоит, огромное спасибо. Приятного прослушивания.",
         "Поставить звезду",
         "Уже стоит, спасибо",
         "Логотип Levyra",

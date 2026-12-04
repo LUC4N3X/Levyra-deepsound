@@ -334,7 +334,7 @@ fun smartListeningCopyForCode(code: String): LevyraSmartListeningCopy = when (tr
         "Retomar pela manhã",
         "Guarda faixa, posição e fila para retomar ao acordar",
         "Associar convite ao «Despertar suave»",
-        "Bom dia. Queres retomar a tua música?",
+        "Bom dia. Quer retomar a sua música?",
         "Retomar",
         "Agora não"
     )

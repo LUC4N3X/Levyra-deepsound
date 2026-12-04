@@ -32,7 +32,7 @@ private val homeSoundtrackBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "fr" to homeSoundtrack(
         "RADIO", "Ma bande-son", "Commence avec {artists}",
-        "Une radio qui grandit à chaque écoute.", ", ", " et ", "Ton son du jour"
+        "Une radio qui grandit à chaque écoute.", ", ", " et ", "Votre son du jour"
     ),
     "de" to homeSoundtrack(
         "RADIO", "Mein Soundtrack", "Startet mit {artists}",
@@ -40,7 +40,7 @@ private val homeSoundtrackBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "pt" to homeSoundtrack(
         "RÁDIO", "A minha banda sonora", "Começa com {artists}",
-        "Uma rádio que cresce a cada música.", ", ", " e ", "O teu som de hoje"
+        "Uma rádio que cresce a cada música.", ", ", " e ", "O seu som de hoje"
     ),
     "pt-BR" to homeSoundtrack(
         "RÁDIO", "Minha trilha sonora", "Começa com {artists}",
@@ -128,7 +128,7 @@ private val homeSoundtrackBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "ru" to homeSoundtrack(
         "РАДИО", "Мой саундтрек", "Для начала: {artists}",
-        "Радио, которое растёт с каждым прослушиванием.", ", ", " и ", "Твой звук на сегодня"
+        "Радио, которое растёт с каждым прослушиванием.", ", ", " и ", "Ваш звук на сегодня"
     ),
     "tr" to homeSoundtrack(
         "RADYO", "Film müziğim", "{artists} ile başlıyor",
