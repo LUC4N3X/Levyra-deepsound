@@ -6,7 +6,17 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.data.network.YoutubeStreamClientIdentityRegistry
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 import com.luc4n3x.levyra.domain.PlaybackDeliveryMethod
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.data.network.LevyraNetworkConfiguration
@@ -27,8 +37,18 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 private const val PROBE_LIMIT_BYTES = 65_536
+private const val PLAYBACK_TIMEOUT_MS = 20_000L
 
-private class BenchmarkSample(val phase: String, val resolveMs: Long, val resolved: Boolean, val playable: Boolean?, val firstByteMs: Long?)
+private class BenchmarkSample(
+    val phase: String,
+    val resolveMs: Long,
+    val resolved: Boolean,
+    val playable: Boolean?,
+    val firstByteMs: Long?,
+    val audioStartMs: Long? = null
+)
+
+private class PlaybackStart(val audioStartMs: Long?, val detail: String)
 
 private class ByteProbe(val playable: Boolean, val firstByteMs: Long?, val detail: String)
 
@@ -42,6 +62,8 @@ internal fun percentile(sorted: List<Long>, fraction: Double): Long? {
 class YoutubeEngineBenchmark {
     private var benchmarkProxy: Proxy? = null
     private var coldOnly = false
+    private var measurePlayback = false
+    private lateinit var appContext: android.content.Context
     private val samples = java.util.Collections.synchronizedList(mutableListOf<BenchmarkSample>())
     private var ids = listOf(
         "fJ9rUzIMcZQ", "kJQP7kiw5Fk", "hTWKbfoikeg", "YQHsXMglC9A",
@@ -54,6 +76,8 @@ class YoutubeEngineBenchmark {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("ytEngineBenchmark") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        appContext = context
+        measurePlayback = args.getString("benchmarkPlayback") == "true"
         args.getString("benchmarkIds")?.split(',')?.map(String::trim)?.filter { it.length == 11 }?.takeIf { it.isNotEmpty() }?.let {
             ids = it
             coldOnly = true
@@ -145,11 +169,27 @@ class YoutubeEngineBenchmark {
         } else {
             null
         }
-        samples += BenchmarkSample(phase, resolveMs, resolved = true, playable = byteProbe?.playable, firstByteMs = byteProbe?.firstByteMs)
-        val ok = byteProbe?.playable?.toString() ?: "unverified"
+        val playback = if (measurePlayback && verifyBytes && delivery != PlaybackDeliveryMethod.SABR && result.streamUrl.startsWith("https://")) {
+            startPlayback(result.streamUrl, manifest?.provenance?.userAgent.orEmpty())
+        } else {
+            null
+        }
+        val playable = when {
+            playback != null -> playback.audioStartMs != null
+            else -> byteProbe?.playable
+        }
+        samples += BenchmarkSample(
+            phase,
+            resolveMs,
+            resolved = true,
+            playable = playable,
+            firstByteMs = byteProbe?.firstByteMs,
+            audioStartMs = playback?.audioStartMs?.let { it + resolveMs }
+        )
+        val ok = playable?.toString() ?: "unverified"
         report(
             "$phase id=$id ok=$ok resolved=true resolveMs=$resolveMs delivery=$delivery client=$client " +
-                "itag=${selected?.itag} probe=${byteProbe?.detail ?: "skipped"}"
+                "itag=${selected?.itag} probe=${byteProbe?.detail ?: "skipped"} playback=${playback?.detail ?: "skipped"}"
         )
     }
 
@@ -158,13 +198,55 @@ class YoutubeEngineBenchmark {
         if (phaseSamples.isEmpty()) return
         val resolve = phaseSamples.map { it.resolveMs }.sorted()
         val firstByte = phaseSamples.mapNotNull { it.firstByteMs }.sorted()
+        val audioStart = phaseSamples.mapNotNull { it.audioStartMs }.sorted()
         fun stats(values: List<Long>) = listOf(0.5, 0.9, 0.95, 0.99).joinToString("/") { "${percentile(values, it) ?: "-"}" }
         report(
             "phase=$phase n=${phaseSamples.size} resolved=${phaseSamples.count { it.resolved }} " +
                 "playable=${phaseSamples.count { it.playable == true }} failed=${phaseSamples.count { it.playable == false }} " +
                 "unverified=${phaseSamples.count { it.playable == null }} resolveMs_p50/p90/p95/p99=${stats(resolve)} " +
-                "firstByteMs_n=${firstByte.size} p50/p90/p95/p99=${stats(firstByte)}"
+                "firstByteMs_n=${firstByte.size} p50/p90/p95/p99=${stats(firstByte)} " +
+                "timeToAudioMs_n=${audioStart.size} p50/p90/p95/p99=${stats(audioStart)}"
         )
+    }
+
+    private suspend fun startPlayback(url: String, userAgent: String): PlaybackStart {
+        val headers = YoutubeStreamClientIdentityRegistry.find(url)?.mediaRequestHeaders()
+            ?: userAgent.takeIf(String::isNotBlank)?.let { mapOf("User-Agent" to it) }.orEmpty()
+        val audioStarted = CompletableDeferred<Long>()
+        val started = SystemClock.elapsedRealtime()
+        val player = withContext(Dispatchers.Main) {
+            val dataSource = OkHttpDataSource.Factory(LevyraHttpClientFactory.streaming(appContext))
+                .setDefaultRequestProperties(headers)
+            ExoPlayer.Builder(appContext)
+                .setMediaSourceFactory(DefaultMediaSourceFactory(dataSource))
+                .build()
+                .apply {
+                    volume = 0f
+                    addAnalyticsListener(object : AnalyticsListener {
+                        override fun onAudioPositionAdvancing(eventTime: AnalyticsListener.EventTime, playoutStartSystemTimeMs: Long) {
+                            audioStarted.complete(SystemClock.elapsedRealtime() - started)
+                        }
+                    })
+                    addListener(object : Player.Listener {
+                        override fun onPlayerError(error: PlaybackException) {
+                            audioStarted.completeExceptionally(error)
+                        }
+                    })
+                    setMediaItem(MediaItem.fromUri(url))
+                    playWhenReady = true
+                    prepare()
+                }
+        }
+        return try {
+            val elapsed = withTimeoutOrNull(PLAYBACK_TIMEOUT_MS) { runCatching { audioStarted.await() } }
+            when {
+                elapsed == null -> PlaybackStart(null, "timeout")
+                elapsed.isSuccess -> PlaybackStart(elapsed.getOrThrow(), "audio${elapsed.getOrThrow()}ms")
+                else -> PlaybackStart(null, "error:${(elapsed.exceptionOrNull() as? PlaybackException)?.errorCodeName ?: elapsed.exceptionOrNull()?.javaClass?.simpleName}")
+            }
+        } finally {
+            withContext(Dispatchers.Main) { player.release() }
+        }
     }
 
     private suspend fun probe(url: String, userAgent: String): ByteProbe = withContext(Dispatchers.IO) {
