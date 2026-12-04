@@ -108,10 +108,10 @@ private val localLibraryBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "pt" to localLibrary(
         "No dispositivo", "A música guardada neste telefone, indexada pelo Levyra.", "Pastas", "Análise rápida",
-        "Análise completa", "Reconstruir as transferências Levyra", "A analisar a tua música…",
+        "Análise completa", "Reconstruir as transferências Levyra", "A analisar a sua música…",
         "Biblioteca já atualizada", "%1\$d novas · %2\$d atualizadas · %3\$d indisponíveis",
         "Ainda não há música neste dispositivo.",
-        "O Levyra precisa de acesso aos teus ficheiros de áudio para criar a biblioteca local.", "Permitir acesso",
+        "O Levyra precisa de acesso aos seus ficheiros de áudio para criar a biblioteca local.", "Permitir acesso",
         "Artista desconhecido", "Álbum desconhecido", "Ocultar esta pasta", "Mostrar esta pasta",
         "Este ficheiro não está disponível agora.", "Cópias duplicadas ocultas"
     ),
@@ -296,7 +296,7 @@ private val localLibraryBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "ru" to localLibrary(
         "На устройстве", "Музыка, сохранённая на этом телефоне, проиндексированная Levyra.", "Папки",
-        "Быстрое сканирование", "Полное сканирование", "Пересобрать загрузки Levyra", "Сканирую твою музыку…",
+        "Быстрое сканирование", "Полное сканирование", "Пересобрать загрузки Levyra", "Сканирую вашу музыку…",
         "Медиатека уже обновлена", "%1\$d новых · %2\$d обновлённых · %3\$d недоступных",
         "На этом устройстве музыка пока не найдена.",
         "Levyra нужен доступ к аудиофайлам, чтобы собрать локальную медиатеку.", "Разрешить доступ",
@@ -476,7 +476,7 @@ private val localScanFailedMessages = mapOf(
     "es" to "No se pudo analizar tu música.",
     "fr" to "Impossible d’analyser votre musique.",
     "de" to "Deine Musik konnte nicht gescannt werden.",
-    "pt" to "Não foi possível analisar a tua música.",
+    "pt" to "Não foi possível analisar a sua música.",
     "nl" to "Je muziek kon niet worden gescand.",
     "pl" to "Nie udało się przeskanować muzyki.",
     "ro" to "Muzica nu a putut fi scanată.",

@@ -135,7 +135,7 @@ private val smartOfflineTranslations: Map<String, List<String>> = mapOf(
         "Aktualisiert am {date}"
     ),
     "pt" to listOf(
-        "Mantém offline a música que mais ouves",
+        "Mantenha offline a música que mais ouve",
         "Ativar Smart Offline",
         "Atualiza uma coleção separada das transferências manuais",
         "Limite de armazenamento",
@@ -151,7 +151,7 @@ private val smartOfflineTranslations: Map<String, List<String>> = mapOf(
         "Ignorar músicas destas playlists",
         "Separar por vírgulas",
         "Atualizar Smart Offline",
-        "Atualizar a coleção com base nas tuas audições",
+        "Atualizar a coleção com base nas suas audições",
         "Ainda não atualizado",
         "Protegido como transferência manual",
         "Atualizado em {date}"

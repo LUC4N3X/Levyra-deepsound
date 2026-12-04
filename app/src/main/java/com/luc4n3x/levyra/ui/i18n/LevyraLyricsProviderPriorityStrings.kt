@@ -132,8 +132,8 @@ private val lyricsProviderPriorityBundles: Map<String, Map<String, String>> = ma
     ),
     "pt" to lyricsProviderPriority(
         "Fornecedores de letras",
-        "Reordena e ativa as fontes usadas para as letras automáticas. A tua ordem decide qual fornecedor é tentado primeiro.",
-        "Usa as setas para mudar a ordem",
+        "Reordene e ative as fontes usadas para as letras automáticas. A sua ordem decide qual fornecedor é tentado primeiro.",
+        "Use as setas para mudar a ordem",
         "Ativado",
         "Desativado",
         "Mover para cima",

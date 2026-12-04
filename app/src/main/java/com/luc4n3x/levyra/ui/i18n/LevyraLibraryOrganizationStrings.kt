@@ -110,11 +110,11 @@ private val organizationBundles: Map<String, Map<String, String>> = mapOf(
         "Ecrã Ambient", "Brilho", "Escurecimento automático", "Deslocação de píxeis",
         "Blackout de proximidade",
         "Mostrar a letra", "Mostrar Canvas", "Nada em reprodução",
-        "Redescobrir", "Favoritos que não ouves há algum tempo",
+        "Redescobrir", "Favoritos que não ouve há algum tempo",
         "Não recomendar este artista", "Recomendar novamente", "Artistas excluídos",
         "Ainda não há artistas excluídos.",
         "Etiquetas", "Nova etiqueta", "Nome da etiqueta", "Editar etiquetas", "Filtrar por etiqueta",
-        "Podes atribuir até 8 etiquetas.",
+        "Pode atribuir até 8 etiquetas.",
         "Ocultar da biblioteca", "Mostrar na biblioteca", "Playlists ocultas",
         "Não há playlists ocultas."
     ),

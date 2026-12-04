@@ -91,7 +91,7 @@ private val ambientModeBundles: Map<String, Map<String, String>> = mapOf(
         "Echtes Schwarz", "Reiner schwarzer Hintergrund für OLED-Displays"
     ),
     "pt" to ambientMode(
-        "Esquema em espera", "Escolhe o que o ecrã em espera mostra",
+        "Esquema em espera", "Escolha o que o ecrã em espera mostra",
         "Minimal", "Capa", "Spotlight", "Letra",
         "Mostrar relógio", "Hora grande acima do conteúdo",
         "Mostrar título e artista", "Título e artista sob a capa",

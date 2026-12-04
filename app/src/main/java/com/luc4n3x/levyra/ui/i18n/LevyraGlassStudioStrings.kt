@@ -71,7 +71,7 @@ internal fun LevyraStrings.glassStudioCopy(): GlassStudioCopy = when (translatio
         refraction = "Refração ligeira",
         refractionSubtitle = "As margens das barras flutuantes curvam o fundo (Android 13+)",
         performanceNote = "Segue o Desempenho visual: em dispositivos limitados e com poupança de bateria os efeitos avançados são desativados.",
-        disabledNote = "Ativa o Liquid Glass nas definições da interface para usar estes controlos.",
+        disabledNote = "Ative o Liquid Glass nas definições da interface para usar estes controlos.",
         reset = "Repor"
     )
     "ja" -> GlassStudioCopy(

@@ -158,23 +158,23 @@ private val mixLabBundles: Map<String, Map<String, String>> = mapOf(
         "Wähle weniger Künstler oder keine, um genug Titel zu erhalten"
     ),
     "pt" to mixlab(
-        "Mix Lab", "Cria um mix a partir do que realmente ouves", "Ajusta o teu mix",
+        "Mix Lab", "Crie um mix a partir do que realmente ouve", "Ajuste o seu mix",
         "Familiaridade", "Favoritos", "Descoberta",
         "Antiguidade", "Clássicos", "Novidades",
         "Duração", "Curtas", "Médias", "Longas", "Qualquer",
         "Número de faixas",
-        "Géneros", "Apenas dos géneros que escolheres",
-        "Artistas", "Apenas dos artistas que escolheres",
-        "Ambiente", "Baseado nas tuas etiquetas reais de género e ambiente",
+        "Géneros", "Apenas dos géneros que escolher",
+        "Artistas", "Apenas dos artistas que escolher",
+        "Ambiente", "Baseado nas suas etiquetas reais de género e ambiente",
         "Predefinições", "Relax", "Treino", "Noite", "Redescobrir", "Novidades",
         "Gerar", "Regenerar", "Ajustar parâmetros",
-        "A criar o teu mix…",
+        "A criar o seu mix…",
         "Pré-visualização", "{count} faixas", "{count} artistas", "{percent}% familiares", "{percent}% descoberta",
         "Reproduzir", "Baralhar", "Adicionar à fila", "Guardar como playlist",
         "Guardar mix como playlist", "Nome da playlist", "Guardar", "Cancelar",
-        "Guardada nas tuas playlists", "Não foi possível guardar a playlist", "Tentar novamente",
-        "Não há faixas suficientes para este mix", "Tenta alargar géneros, artistas ou ambiente, ou reduz o número de faixas.", "Tentar novamente",
-        "Escolhe menos artistas, ou nenhum, para ter faixas suficientes"
+        "Guardada nas suas playlists", "Não foi possível guardar a playlist", "Tentar novamente",
+        "Não há faixas suficientes para este mix", "Tente alargar géneros, artistas ou ambiente, ou reduza o número de faixas.", "Tentar novamente",
+        "Escolha menos artistas, ou nenhum, para ter faixas suficientes"
     ),
     "nl" to mixlab(
         "Mix Lab", "Maak een mix van wat je echt luistert", "Stel je mix af",
@@ -557,23 +557,23 @@ private val mixLabBundles: Map<String, Map<String, String>> = mapOf(
         "Вибери менше виконавців або жодного, щоб мати достатньо пісень"
     ),
     "ru" to mixlab(
-        "Mix Lab", "Создай микс из того, что ты действительно слушаешь", "Настрой свой микс",
+        "Mix Lab", "Создайте микс из того, что вы действительно слушаете", "Настройте свой микс",
         "Знакомость", "Избранное", "Открытие",
         "Актуальность", "Классика", "Новое",
         "Длительность", "Короткие", "Средние", "Длинные", "Любые",
         "Количество треков",
         "Жанры", "Только из выбранных жанров",
         "Исполнители", "Только из выбранных исполнителей",
-        "Настроение", "На основе твоих реальных тегов жанра и настроения",
+        "Настроение", "На основе ваших реальных тегов жанра и настроения",
         "Пресеты", "Расслабление", "Тренировка", "Поздний вечер", "Переоткрытие", "Новые находки",
         "Сгенерировать", "Сгенерировать заново", "Настроить параметры",
         "Создание микса…",
         "Предпросмотр", "{count} треков", "{count} исполнителей", "{percent}% знакомых", "{percent}% открытий",
         "Играть", "Перемешать", "Добавить в очередь", "Сохранить как плейлист",
         "Сохранить микс как плейлист", "Название плейлиста", "Сохранить", "Отмена",
-        "Сохранено в твоих плейлистах", "Не удалось сохранить плейлист", "Повторить",
-        "Недостаточно песен для этого микса", "Попробуй расширить жанры, исполнителей или настроение либо уменьшить количество треков.", "Повторить",
-        "Выбери меньше исполнителей или ни одного, чтобы песен хватило"
+        "Сохранено в ваших плейлистах", "Не удалось сохранить плейлист", "Повторить",
+        "Недостаточно песен для этого микса", "Попробуйте расширить жанры, исполнителей или настроение либо уменьшить количество треков.", "Повторить",
+        "Выберите меньше исполнителей или ни одного, чтобы песен хватило"
     ),
     "tr" to mixlab(
         "Mix Lab", "Gerçekten dinlediklerinizden bir mix oluşturun", "Mixinizi ayarlayın",

@@ -74,7 +74,7 @@ private val videoQualityBundles: Map<String, Map<String, String>> = mapOf(
         "Automatique",
         "S'adapte à votre connexion",
         "Source vidéo",
-        "Choisis la vidéo associée à ce titre",
+        "Choisissez la vidéo associée à ce titre",
         "Officielle",
         "Aucune autre vidéo correspondante",
         "Options vidéo"
@@ -96,7 +96,7 @@ private val videoQualityBundles: Map<String, Map<String, String>> = mapOf(
         "Automática",
         "Ajusta-se à sua ligação",
         "Fonte do vídeo",
-        "Escolhe o vídeo que acompanha esta música",
+        "Escolha o vídeo que acompanha esta música",
         "Oficial",
         "Não há outros vídeos correspondentes",
         "Opções de vídeo"

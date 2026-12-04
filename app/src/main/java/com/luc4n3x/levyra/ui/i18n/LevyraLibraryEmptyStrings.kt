@@ -18,7 +18,7 @@ private val libraryEmptyCopies = mapOf(
     "en" to listOf("No albums yet", "Save an album and it lands here.", "No artists yet", "Follow an artist to keep them close."),
     "it" to listOf("Ancora nessun album", "Salva un album e lo ritrovi qui.", "Ancora nessun artista", "Segui un artista per averlo sempre a portata."),
     "es" to listOf("Aún no hay álbumes", "Guarda un álbum y aparecerá aquí.", "Aún no hay artistas", "Sigue a un artista para tenerlo cerca."),
-    "fr" to listOf("Aucun album pour l’instant", "Enregistre un album et il apparaîtra ici.", "Aucun artiste pour l’instant", "Suis un artiste pour le garder à portée."),
+    "fr" to listOf("Aucun album pour l’instant", "Enregistrez un album et il apparaîtra ici.", "Aucun artiste pour l’instant", "Suivez un artiste pour le garder à portée."),
     "de" to listOf("Noch keine Alben", "Speichere ein Album und es landet hier.", "Noch keine Künstler", "Folge Künstlern, um sie hier zu haben."),
     "pt" to listOf("Ainda não há álbuns", "Guarde um álbum e ele aparece aqui.", "Ainda não há artistas", "Siga um artista para o ter sempre por perto."),
     "nl" to listOf("Nog geen albums", "Bewaar een album en het verschijnt hier.", "Nog geen artiesten", "Volg een artiest om hem dichtbij te houden."),

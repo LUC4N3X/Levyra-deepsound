@@ -29,7 +29,7 @@ private val profileBundles: Map<String, Map<String, String>> = mapOf(
         "Quitar foto de perfil", "No se pudo usar esta foto"
     ),
     "fr" to profile(
-        "Photo de profil", "Affichée à côté de ton nom sur l'accueil", "Touche pour choisir une autre photo",
+        "Photo de profil", "Affichée à côté de votre nom sur l'accueil", "Touchez pour choisir une autre photo",
         "Supprimer la photo de profil", "Impossible d'utiliser cette photo"
     ),
     "de" to profile(
@@ -37,7 +37,7 @@ private val profileBundles: Map<String, Map<String, String>> = mapOf(
         "Profilbild entfernen", "Dieses Foto kann nicht verwendet werden"
     ),
     "pt" to profile(
-        "Foto de perfil", "Aparece junto ao teu nome no Início", "Toca para escolher outra foto",
+        "Foto de perfil", "Aparece junto ao seu nome no Início", "Toque para escolher outra foto",
         "Remover foto de perfil", "Não foi possível usar esta foto"
     ),
     "nl" to profile(
@@ -121,7 +121,7 @@ private val profileBundles: Map<String, Map<String, String>> = mapOf(
         "Видалити фото профілю", "Не вдалося використати це фото"
     ),
     "ru" to profile(
-        "Фото профиля", "Показывается рядом с твоим именем на главной", "Нажми, чтобы выбрать другое фото",
+        "Фото профиля", "Показывается рядом с вашим именем на главной", "Нажмите, чтобы выбрать другое фото",
         "Удалить фото профиля", "Не удалось использовать это фото"
     ),
     "tr" to profile(
