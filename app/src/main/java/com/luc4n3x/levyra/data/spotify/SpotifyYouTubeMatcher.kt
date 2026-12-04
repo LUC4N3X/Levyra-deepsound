@@ -94,6 +94,28 @@ internal object SpotifyYouTubeMatcher {
 
     fun findPlayableMatch(catalogTrack: Track, candidates: List<Track>): SpotifyYouTubeMatch? {
         findBestMatch(catalogTrack, candidates)?.let { return it }
+        return findSameWorkMatch(catalogTrack, candidates) ?: findRemasterRecordingMatch(catalogTrack, candidates)
+    }
+
+    private fun findRemasterRecordingMatch(catalogTrack: Track, candidates: List<Track>): SpotifyYouTubeMatch? {
+        val catalog = catalogTrack.copy(title = withoutRemasterLabel(catalogTrack.title))
+        return candidates
+            .mapNotNull { candidate ->
+                val stripped = candidate.copy(title = withoutRemasterLabel(candidate.title))
+                if (catalog.title == catalogTrack.title && stripped.title == candidate.title) return@mapNotNull null
+                evidence(catalog, stripped)
+                    ?.takeIf(::isSameRecording)
+                    ?.let { SpotifyYouTubeMatch(candidate, it.total) }
+            }
+            .maxByOrNull { it.confidence }
+    }
+
+    private fun withoutRemasterLabel(title: String): String = versionDescriptor.replace(title) { match ->
+        val label = match.groupValues[1].ifBlank { match.groupValues[2] }
+        if (MusicIdentityText.title("Track ($label)").markers == setOf(TrackVersionMarker.REMASTER)) "" else match.value
+    }.trim()
+
+    private fun findSameWorkMatch(catalogTrack: Track, candidates: List<Track>): SpotifyYouTubeMatch? {
         return candidates
             .mapNotNull { candidate ->
                 evidence(catalogTrack, candidate)
