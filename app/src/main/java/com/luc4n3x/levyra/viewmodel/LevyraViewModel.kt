@@ -6710,16 +6710,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val track = requestedTrack.withoutPreferredLocalStream()
         val requestId = request.id
         val requestedVideoMode = _state.value.isVideoMode
-        if (!track.isPersonalCollectionTrack() && (
-                track.streamUrl.startsWith("content://", ignoreCase = true) ||
-                    track.streamUrl.startsWith("file://", ignoreCase = true)
-            )) {
-            if (!isCurrentPlaybackRequest(requestId)) return
-            if (isUnavailableLocalTrack(track)) {
-                handleUnavailableLocalTrack(track)
-            } else {
-                startPlayback(track.copy(videoStreamUrl = ""), request)
-            }
+        if (isDirectLocalUri(track)) {
+            if (isCurrentPlaybackRequest(requestId)) startDirectLocalPlayback(track, request)
             return
         }
         val playableTrack = if (requestedVideoMode && !isYoutubeShortTrack(track) && !track.isStoryPost()) {
@@ -6752,6 +6744,20 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             if (error is CancellationException) throw error
             if (!isCurrentPlaybackRequest(requestId)) return
             publishResolveFailure(track, error, requestId, autoRetryWhenOffline)
+        }
+    }
+
+    private fun isDirectLocalUri(track: Track): Boolean =
+        !track.isPersonalCollectionTrack() && (
+            track.streamUrl.startsWith("content://", ignoreCase = true) ||
+                track.streamUrl.startsWith("file://", ignoreCase = true)
+            )
+
+    private fun startDirectLocalPlayback(track: Track, request: PlaybackResolveRequest) {
+        if (isUnavailableLocalTrack(track)) {
+            handleUnavailableLocalTrack(track)
+        } else {
+            startPlayback(track.copy(videoStreamUrl = ""), request)
         }
     }
 

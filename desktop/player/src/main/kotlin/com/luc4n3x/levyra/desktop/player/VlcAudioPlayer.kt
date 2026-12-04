@@ -128,91 +128,93 @@ class VlcAudioPlayer private constructor(
 
     override val events: SharedFlow<PlayerEvent> = eventFlow.asSharedFlow()
 
-    init {
-        bindPlayerEvents()
+    private val playerEventListener = object : MediaPlayerEventAdapter() {
+        override fun opening(mediaPlayer: MediaPlayer) {
+            if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
+            if (
+                replacementGuard.shouldSuppressTerminalEvent() &&
+                !eventTargetsLoadedMedia(mediaPlayer, allowUnknownMrl = false)
+            ) return
+            replacementGuard.opened()
+            emit(PlayerEvent.Opening)
+        }
+
+        override fun buffering(mediaPlayer: MediaPlayer, newCache: Float) {
+            if (shouldIgnoreReplacementEvent(mediaPlayer)) return
+            emit(PlayerEvent.Buffering(newCache))
+        }
+
+        override fun playing(mediaPlayer: MediaPlayer) {
+            if (shouldIgnoreReplacementEvent(mediaPlayer)) return
+            replacementGuard.opened()
+            playbackStarted = true
+            mediaPlayer.submit {
+                if (!released.get() && mediaPlayer === this@VlcAudioPlayer.mediaPlayer) {
+                    if (headphoneOutput == null) {
+                        mediaPlayer.audio().setVolume(selectedVolume)
+                        mediaPlayer.audio().setMute(selectedMuted)
+                    }
+                    mediaPlayer.controls().setRate(selectedSpeed)
+                }
+            }
+            emit(PlayerEvent.Playing)
+        }
+
+        override fun paused(mediaPlayer: MediaPlayer) {
+            if (shouldIgnoreReplacementEvent(mediaPlayer)) return
+            emit(PlayerEvent.Paused)
+        }
+
+        override fun stopped(mediaPlayer: MediaPlayer) {
+            if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
+            if (replacementGuard.shouldSuppressTerminalEvent()) return
+            emit(PlayerEvent.Stopped)
+        }
+
+        override fun finished(mediaPlayer: MediaPlayer) {
+            if (shouldIgnoreTerminalEvent(mediaPlayer)) return
+            val finishedUrl = loadedUrl
+            val failure = streamBridge?.failureReason(finishedUrl)
+            loadedUrl = ""
+            requestedPaused = false
+            playbackStarted = false
+            closeBridgeSession(finishedUrl)
+            emit(if (failure == null) PlayerEvent.Finished else PlayerEvent.Failed(failure))
+        }
+
+        override fun error(mediaPlayer: MediaPlayer) {
+            if (shouldIgnoreTerminalEvent(mediaPlayer)) return
+            val failedUrl = loadedUrl
+            val reason = streamBridge?.failureReason(failedUrl)
+                ?: if (playbackStarted || streamBridge?.didOpenUpstream(failedUrl) == true) {
+                    "VLC_DEMUX_FAILED"
+                } else {
+                    "VLC_OPEN_FAILED"
+                }
+            loadedUrl = ""
+            requestedPaused = false
+            playbackStarted = false
+            closeBridgeSession(failedUrl)
+            emit(PlayerEvent.Failed(reason))
+        }
+
+        override fun timeChanged(mediaPlayer: MediaPlayer, newTime: Long) {
+            if (shouldIgnoreReplacementEvent(mediaPlayer)) return
+            publishTimeChanged(newTime.coerceAtLeast(0L))
+        }
+
+        override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
+            if (shouldIgnoreReplacementEvent(mediaPlayer)) return
+            emit(PlayerEvent.LengthChanged(newLength.coerceAtLeast(0L)))
+        }
     }
 
     private fun bindPlayerEvents() {
-        mediaPlayer.events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
-            override fun opening(mediaPlayer: MediaPlayer) {
-                if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
-                if (
-                    replacementGuard.shouldSuppressTerminalEvent() &&
-                    !eventTargetsLoadedMedia(mediaPlayer, allowUnknownMrl = false)
-                ) return
-                replacementGuard.opened()
-                emit(PlayerEvent.Opening)
-            }
+        mediaPlayer.events().addMediaPlayerEventListener(playerEventListener)
+    }
 
-            override fun buffering(mediaPlayer: MediaPlayer, newCache: Float) {
-                if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                emit(PlayerEvent.Buffering(newCache))
-            }
-
-            override fun playing(mediaPlayer: MediaPlayer) {
-                if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                replacementGuard.opened()
-                playbackStarted = true
-                mediaPlayer.submit {
-                    if (!released.get() && mediaPlayer === this@VlcAudioPlayer.mediaPlayer) {
-                        if (headphoneOutput == null) {
-                            mediaPlayer.audio().setVolume(selectedVolume)
-                            mediaPlayer.audio().setMute(selectedMuted)
-                        }
-                        mediaPlayer.controls().setRate(selectedSpeed)
-                    }
-                }
-                emit(PlayerEvent.Playing)
-            }
-
-            override fun paused(mediaPlayer: MediaPlayer) {
-                if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                emit(PlayerEvent.Paused)
-            }
-
-            override fun stopped(mediaPlayer: MediaPlayer) {
-                if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
-                if (replacementGuard.shouldSuppressTerminalEvent()) return
-                emit(PlayerEvent.Stopped)
-            }
-
-            override fun finished(mediaPlayer: MediaPlayer) {
-                if (shouldIgnoreTerminalEvent(mediaPlayer)) return
-                val finishedUrl = loadedUrl
-                val failure = streamBridge?.failureReason(finishedUrl)
-                loadedUrl = ""
-                requestedPaused = false
-                playbackStarted = false
-                closeBridgeSession(finishedUrl)
-                emit(if (failure == null) PlayerEvent.Finished else PlayerEvent.Failed(failure))
-            }
-
-            override fun error(mediaPlayer: MediaPlayer) {
-                if (shouldIgnoreTerminalEvent(mediaPlayer)) return
-                val failedUrl = loadedUrl
-                val reason = streamBridge?.failureReason(failedUrl)
-                    ?: if (playbackStarted || streamBridge?.didOpenUpstream(failedUrl) == true) {
-                        "VLC_DEMUX_FAILED"
-                    } else {
-                        "VLC_OPEN_FAILED"
-                    }
-                loadedUrl = ""
-                requestedPaused = false
-                playbackStarted = false
-                closeBridgeSession(failedUrl)
-                emit(PlayerEvent.Failed(reason))
-            }
-
-            override fun timeChanged(mediaPlayer: MediaPlayer, newTime: Long) {
-                if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                publishTimeChanged(newTime.coerceAtLeast(0L))
-            }
-
-            override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
-                if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                emit(PlayerEvent.LengthChanged(newLength.coerceAtLeast(0L)))
-            }
-        })
+    init {
+        bindPlayerEvents()
     }
 
     @Synchronized

@@ -84,6 +84,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -544,24 +545,7 @@ internal fun AudioSettingsPanel(
                 }
 
                 item { AudioSectionLabel(strings.audioSectionSpatial) }
-                item {
-                    AudioToggleRow(
-                        title = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.title(strings.code),
-                        subtitle = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.subtitle(strings.code),
-                        checked = audioSettings.headphoneSpatializationEnabled,
-                        onCheckedChange = onHeadphoneSpatialization
-                    )
-                }
-                if (!audioSettings.headphoneSpatializationEnabled) item {
-                    AudioSliderRow(
-                        title = strings.virtualizer,
-                        valueLabel = "${audioSettings.virtualizer}%",
-                        value = audioSettings.virtualizer.toFloat(),
-                        range = 0f..100f,
-                        icon = true,
-                        onValue = { onVirtualizer(it.roundToInt()) }
-                    )
-                }
+                spatialAudioItems(audioSettings, strings, onHeadphoneSpatialization, onVirtualizer)
 
                 item { AudioSectionLabel(strings.audioSectionEnhancement) }
                 item {
@@ -3104,3 +3088,30 @@ private fun AutoEqExportAction(audioSettings: LevyraAudioSettings) {
 }
 
 private const val EQUALIZER_EXPORT_DEFAULT_NAME = "Levyra EQ"
+
+private fun LazyListScope.spatialAudioItems(
+    audioSettings: LevyraAudioSettings,
+    strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings,
+    onHeadphoneSpatialization: (Boolean) -> Unit,
+    onVirtualizer: (Int) -> Unit
+) {
+    item {
+        AudioToggleRow(
+            title = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.title(strings.code),
+            subtitle = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.subtitle(strings.code),
+            checked = audioSettings.headphoneSpatializationEnabled,
+            onCheckedChange = onHeadphoneSpatialization
+        )
+    }
+    if (audioSettings.headphoneSpatializationEnabled) return
+    item {
+        AudioSliderRow(
+            title = strings.virtualizer,
+            valueLabel = "${audioSettings.virtualizer}%",
+            value = audioSettings.virtualizer.toFloat(),
+            range = 0f..100f,
+            icon = true,
+            onValue = { onVirtualizer(it.roundToInt()) }
+        )
+    }
+}

@@ -178,18 +178,7 @@ class LocalLibraryRepository private constructor(context: Context) {
         val changeVersion = scanner.changeToken(volumes)
         val excluded = _status.value.excludedFolders
         val tokenKey = changeVersion?.let { "$it|${excluded.sorted().joinToString(",")}" }
-        val previousToken = preferences.getString(KEY_CHANGE_TOKEN, null)
-        val deepTagIndexCurrent =
-            preferences.getInt(KEY_DEEP_TAG_INDEX_VERSION, 0) >= DEEP_TAG_INDEX_VERSION
-        if (
-            mode == LocalScanMode.Quick &&
-            !force &&
-            tokenKey != null &&
-            tokenKey == previousToken &&
-            deepTagIndexCurrent &&
-            dao.pendingDeepTagCount(LOCAL_DEEP_TAG_VERSION) == 0 &&
-            dao.count() > 0
-        ) {
+        if (mode == LocalScanMode.Quick && !force && quickScanUnchanged(tokenKey)) {
             return LocalScanResult(mode = mode, skippedUnchanged = true, finishedAt = now)
         }
         val scanned = scanner.scan(volumes)
@@ -234,6 +223,41 @@ class LocalLibraryRepository private constructor(context: Context) {
             fullScan = mode != LocalScanMode.Quick,
             now = now
         )
+        if (!publishScanRows(mode, now, excluded, plan, candidates)) {
+            return LocalScanResult(mode = mode, failed = true, finishedAt = now)
+        }
+        val restored = if (mode == LocalScanMode.RebuildLevyra) rebuildLevyraDownloads() else 0
+        preferences.edit()
+            .putString(KEY_CHANGE_TOKEN, tokenKey.takeIf { _status.value.excludedFolders == excluded })
+            .putLong(KEY_LAST_SCAN_AT, now)
+            .putInt(KEY_DEEP_TAG_INDEX_VERSION, DEEP_TAG_INDEX_VERSION)
+            .apply()
+        return LocalScanResult(
+            mode = mode,
+            added = plan.inserts.size,
+            updated = plan.updates.size - plan.movedCount,
+            missing = plan.missingIds.size,
+            removed = plan.deleteIds.size,
+            moved = plan.movedCount,
+            restoredDownloads = restored,
+            finishedAt = System.currentTimeMillis()
+        )
+    }
+
+    private suspend fun quickScanUnchanged(tokenKey: String?): Boolean =
+        tokenKey != null &&
+            tokenKey == preferences.getString(KEY_CHANGE_TOKEN, null) &&
+            preferences.getInt(KEY_DEEP_TAG_INDEX_VERSION, 0) >= DEEP_TAG_INDEX_VERSION &&
+            dao.pendingDeepTagCount(LOCAL_DEEP_TAG_VERSION) == 0 &&
+            dao.count() > 0
+
+    private suspend fun publishScanRows(
+        mode: LocalScanMode,
+        now: Long,
+        excluded: Set<String>,
+        plan: LocalLibraryPlan,
+        candidates: List<LocalMediaEntity>
+    ): Boolean {
         val candidatesByIdentity = candidates.associateBy { it.identityKey }
         val enrichmentSeeds = HashMap<String, LocalMediaEntity>()
         var essentialPublished = false
@@ -268,23 +292,7 @@ class LocalLibraryRepository private constructor(context: Context) {
                 }
             }
         )
-        if (!essentialPublished) return LocalScanResult(mode = mode, failed = true, finishedAt = now)
-        val restored = if (mode == LocalScanMode.RebuildLevyra) rebuildLevyraDownloads() else 0
-        preferences.edit()
-            .putString(KEY_CHANGE_TOKEN, tokenKey.takeIf { _status.value.excludedFolders == excluded })
-            .putLong(KEY_LAST_SCAN_AT, now)
-            .putInt(KEY_DEEP_TAG_INDEX_VERSION, DEEP_TAG_INDEX_VERSION)
-            .apply()
-        return LocalScanResult(
-            mode = mode,
-            added = plan.inserts.size,
-            updated = plan.updates.size - plan.movedCount,
-            missing = plan.missingIds.size,
-            removed = plan.deleteIds.size,
-            moved = plan.movedCount,
-            restoredDownloads = restored,
-            finishedAt = System.currentTimeMillis()
-        )
+        return essentialPublished
     }
 
     private suspend fun rebuildLevyraDownloads(): Int {

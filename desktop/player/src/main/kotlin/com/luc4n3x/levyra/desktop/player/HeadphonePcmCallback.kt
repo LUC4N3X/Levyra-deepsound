@@ -35,6 +35,10 @@ internal class HeadphonePcmCallback(
     private var resetPending = false
     private var draining = false
     private var tailRemaining = 0
+    private var outFrames = 0
+    private var outOffset = 0
+    private var outDue = 0L
+    private var outGeneration = -1L
 
     @Volatile private var closed = false
     @Volatile private var paused = false
@@ -139,89 +143,14 @@ internal class HeadphonePcmCallback(
     }
 
     private fun runOutput() {
-        var frames = 0
-        var frameOffset = 0
-        var dueNanos = 0L
-        var generation = -1L
         try {
             while (!closed) {
-                synchronized(lock) {
-                    if (generation != epoch) {
-                        frames = 0
-                        generation = epoch
-                    }
-                    if (resetPending) {
-                        renderer.reset()
-                        resetPending = false
-                    }
-                    if (paused) {
-                        lock.wait()
-                    } else if (frames == 0) {
-                        if (queued > 0) {
-                            val block = blocks[readIndex]
-                            frames = block.frames
-                            dueNanos = block.dueNanos
-                            block.samples.copyInto(input, 0, 0, frames * 2)
-                            readIndex = (readIndex + 1) % QUEUE_BLOCKS
-                            queued--
-                            lock.notifyAll()
-                        } else if (draining && tailRemaining > 0) {
-                            frames = min(BLOCK_FRAMES, tailRemaining)
-                            tailRemaining -= frames
-                            input.fill(0f, 0, frames * 2)
-                            dueNanos = nanoTime()
-                        } else {
-                            if (draining && (output?.queuedFrames ?: 0) == 0) {
-                                draining = false
-                                lock.notifyAll()
-                            }
-                            lock.wait(if (draining) 2L else 0L)
-                        }
-                        frameOffset = 0
-                        for (frame in 0 until frames) {
-                            renderer.process(input[frame * 2], input[frame * 2 + 1])
-                            rendered[frame * 2] = renderer.left
-                            rendered[frame * 2 + 1] = renderer.right
-                        }
-                    }
-                }
-                if (closed || paused || frames == 0) continue
-                if (output == null) {
-                    val opened = openOutput()
-                    synchronized(outputLock) {
-                        if (closed) opened.close() else {
-                            output = opened
-                            if (paused) opened.pause()
-                        }
-                    }
-                }
-                var writtenFrames = 0
-                synchronized(outputLock) {
-                    val sink = output
-                    if (!closed && !paused && generation == epoch && sink != null) {
-                        val queuedNanos = sink.queuedFrames.toLong() * NANOS_PER_SECOND / SAMPLE_RATE
-                        val nextDue = dueNanos + frameOffset.toLong() * NANOS_PER_SECOND / SAMPLE_RATE
-                        if (nextDue <= nanoTime() + queuedNanos) {
-                            val count = min(frames - frameOffset, sink.writableFrames)
-                            val scale = if (muted) 0f else gain
-                            for (sample in 0 until count * 2) {
-                                val value = rendered[frameOffset * 2 + sample] * scale
-                                val pcm = if (value.isFinite()) {
-                                    (value.coerceIn(-1f, 1f) * 32767f).roundToInt()
-                                } else 0
-                                bytes[sample * 2] = pcm.toByte()
-                                bytes[sample * 2 + 1] = (pcm shr 8).toByte()
-                            }
-                            if (count > 0) {
-                                val written = sink.write(bytes, 0, count * FRAME_BYTES)
-                                check(written >= 0 && written % FRAME_BYTES == 0 && written <= count * FRAME_BYTES)
-                                writtenFrames = written / FRAME_BYTES
-                            }
-                        }
-                    }
-                }
-                frameOffset += writtenFrames
-                if (frameOffset == frames) frames = 0
+                synchronized(lock) { prepareBlockLocked() }
+                if (closed || paused || outFrames == 0) continue
+                if (output == null) attachOutput()
+                val writtenFrames = writePendingFrames()
+                outOffset += writtenFrames
+                if (outOffset == outFrames) outFrames = 0
                 if (writtenFrames == 0) synchronized(lock) { if (!closed) lock.wait(2L) }
             }
         } catch (error: Throwable) {
@@ -231,6 +160,81 @@ internal class HeadphonePcmCallback(
                 runCatching { output?.close() }
                 output = null
             }
+        }
+    }
+
+    private fun prepareBlockLocked() {
+        if (outGeneration != epoch) {
+            outFrames = 0
+            outGeneration = epoch
+        }
+        if (resetPending) {
+            renderer.reset()
+            resetPending = false
+        }
+        if (paused) lock.wait() else if (outFrames == 0) nextBlockLocked()
+    }
+
+    private fun nextBlockLocked() {
+        if (queued > 0) {
+            val block = blocks[readIndex]
+            outFrames = block.frames
+            outDue = block.dueNanos
+            block.samples.copyInto(input, 0, 0, outFrames * 2)
+            readIndex = (readIndex + 1) % QUEUE_BLOCKS
+            queued--
+            lock.notifyAll()
+        } else if (draining && tailRemaining > 0) {
+            outFrames = min(BLOCK_FRAMES, tailRemaining)
+            tailRemaining -= outFrames
+            input.fill(0f, 0, outFrames * 2)
+            outDue = nanoTime()
+        } else {
+            if (draining && (output?.queuedFrames ?: 0) == 0) {
+                draining = false
+                lock.notifyAll()
+            }
+            lock.wait(if (draining) 2L else 0L)
+        }
+        outOffset = 0
+        for (frame in 0 until outFrames) {
+            renderer.process(input[frame * 2], input[frame * 2 + 1])
+            rendered[frame * 2] = renderer.left
+            rendered[frame * 2 + 1] = renderer.right
+        }
+    }
+
+    private fun attachOutput() {
+        val opened = openOutput()
+        synchronized(outputLock) {
+            if (closed) opened.close() else {
+                output = opened
+                if (paused) opened.pause()
+            }
+        }
+    }
+
+    private fun writePendingFrames(): Int = synchronized(outputLock) {
+        val sink = output
+        if (closed || paused || outGeneration != epoch || sink == null) return 0
+        val queuedNanos = sink.queuedFrames.toLong() * NANOS_PER_SECOND / SAMPLE_RATE
+        val nextDue = outDue + outOffset.toLong() * NANOS_PER_SECOND / SAMPLE_RATE
+        if (nextDue > nanoTime() + queuedNanos) return 0
+        val count = min(outFrames - outOffset, sink.writableFrames)
+        if (count <= 0) return 0
+        encodePcm(count)
+        val written = sink.write(bytes, 0, count * FRAME_BYTES)
+        check(written >= 0 && written % FRAME_BYTES == 0 && written <= count * FRAME_BYTES)
+        written / FRAME_BYTES
+    }
+
+    private fun encodePcm(count: Int) {
+        val scale = if (muted) 0f else gain
+        for (sample in 0 until count * 2) {
+            val value = rendered[outOffset * 2 + sample] * scale
+            val pcm = if (value.isFinite()) (value.coerceIn(-1f, 1f) * 32767f).roundToInt() else 0
+            bytes[sample * 2] = pcm.toByte()
+            bytes[sample * 2 + 1] = (pcm shr 8).toByte()
         }
     }
 

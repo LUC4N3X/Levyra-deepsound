@@ -39,38 +39,46 @@ class HeadphoneAudioProcessor : AudioProcessor {
         if (!inputBuffer.hasRemaining()) return
         if (inputBuffer === buffer) buffer = AudioProcessor.EMPTY_BUFFER
         if (inputFormat.channelCount > 2 || renderer == null) {
-            val target = replaceBuffer(inputBuffer.remaining())
-            target.put(inputBuffer).flip()
+            replaceBuffer(inputBuffer.remaining()).put(inputBuffer).flip()
             return
         }
         val bytesPerSample = if (inputFormat.encoding == C.ENCODING_PCM_FLOAT) 4 else 2
         val frameBytes = bytesPerSample * inputFormat.channelCount
         val frames = (pendingBytes + inputBuffer.remaining()) / frameBytes
         val target = replaceBuffer(frames * bytesPerSample * 2)
-        if (!enabled && wet == 0f && inputFormat.channelCount == 2 && pendingBytes == 0 &&
-            inputBuffer.remaining() % frameBytes == 0) {
+        if (canPassThrough(inputBuffer, frameBytes)) {
             target.put(inputBuffer).flip()
             return
         }
         while (inputBuffer.hasRemaining()) {
             frame[pendingBytes++] = inputBuffer.get()
-            if (pendingBytes != frameBytes) continue
-            pendingBytes = 0
-            if (!enabled && wet == 0f) {
-                target.put(frame, 0, bytesPerSample)
-                target.put(frame, if (inputFormat.channelCount == 1) 0 else bytesPerSample, bytesPerSample)
-            } else {
-                val left = sample(0, bytesPerSample)
-                val right = if (inputFormat.channelCount == 1) left else sample(bytesPerSample, bytesPerSample)
-                writeFrame(target, left, right, bytesPerSample)
+            if (pendingBytes == frameBytes) {
+                pendingBytes = 0
+                processFrame(target, bytesPerSample)
             }
         }
         target.flip()
     }
 
+    private fun canPassThrough(inputBuffer: ByteBuffer, frameBytes: Int): Boolean =
+        !enabled && wet == 0f && inputFormat.channelCount == 2 && pendingBytes == 0 &&
+            inputBuffer.remaining() % frameBytes == 0
+
+    private fun processFrame(target: ByteBuffer, bytesPerSample: Int) {
+        val mono = inputFormat.channelCount == 1
+        if (!enabled && wet == 0f) {
+            target.put(frame, 0, bytesPerSample)
+            target.put(frame, if (mono) 0 else bytesPerSample, bytesPerSample)
+        } else {
+            val left = sample(0, bytesPerSample)
+            val right = if (mono) left else sample(bytesPerSample, bytesPerSample)
+            writeFrame(target, left, right, bytesPerSample)
+        }
+    }
+
     private fun sample(offset: Int, bytes: Int): Float {
         var bits = 0
-        for (index in 0 until bytes) bits = bits or ((frame[offset + index].toInt() and 255) shl (index * 8))
+        for (index in 0 until bytes) bits = bits or ((frame[offset + index].toInt() and 255) shl index * 8)
         return if (bytes == 4) Float.fromBits(bits) else bits.toShort() / 32768f
     }
 
