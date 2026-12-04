@@ -605,6 +605,12 @@ private class YoutubeLocalDecoderEngine(
         }
         val created = createCipherRuntime(player, config)
         val verification = verifyConfig(created, config)
+        if (created is YoutubeCipherQuickJsRuntime && created.isDead) {
+            created.close()
+            throw YoutubeRendererFailureException(
+                "QuickJS verification failed for ${player.hash}; WebView decides the config"
+            )
+        }
         if (
             verification.provesConfigWrong ||
             config.origin == YoutubePlayerConfigOrigin.ANALYZED && verification.verdict != YoutubeConfigVerdict.ACCEPTED
@@ -639,7 +645,7 @@ private class YoutubeLocalDecoderEngine(
         config: YoutubePlayerCipherConfig
     ): YoutubeCipherRuntime {
         var quickJsFailed = false
-        if (quickJsFallbacks.get() < MAX_QUICKJS_FALLBACKS && QuickJsEngine.isAvailable) {
+        if (quickJsFallbacks.get() < MAX_QUICKJS_FALLBACKS && QuickJsEngine.isAvailable && config.identity !in quickJsRejectedConfigs) {
             val started = SystemClock.elapsedRealtime()
             try {
                 return YoutubeCipherQuickJsRuntime.create(player, config).also {
@@ -2049,9 +2055,14 @@ private interface YoutubeCipherRuntime {
 }
 
 private val quickJsFallbacks = AtomicLong(0L)
+private val quickJsRejectedConfigs: MutableSet<String> = ConcurrentHashMap.newKeySet()
+private const val MAX_QUICKJS_REJECTED_CONFIGS = 64
 private const val MAX_QUICKJS_FALLBACKS = 2L
 
-private class YoutubeCipherQuickJsRuntime private constructor(private val engine: QuickJsEngine) : YoutubeCipherRuntime {
+private class YoutubeCipherQuickJsRuntime private constructor(
+    private val engine: QuickJsEngine,
+    private val configIdentity: String
+) : YoutubeCipherRuntime {
     @Volatile
     override var isDead: Boolean = false
         private set
@@ -2076,18 +2087,23 @@ private class YoutubeCipherQuickJsRuntime private constructor(private val engine
         } catch (error: QuickJsException) {
             if (error.corruptsRuntime) isDead = true
             if (error.corruptsRuntime && error.kind != "closed") quickJsFallbacks.set(MAX_QUICKJS_FALLBACKS)
-            if (error.kind == "script") throw YoutubeAnalyzedConfigFailureException(error.message.orEmpty())
+            if (error.kind == "script") handOverToWebView("QuickJS script error")
             throw YoutubeRendererFailureException(error.message.orEmpty())
         }
         if (kind == "sig" && !YoutubePlayerJsSupport.isValidSignatureTransform(value, output)) {
-            isDead = true
-            throw YoutubeAnalyzedConfigFailureException("Invalid local signature result")
+            handOverToWebView("Invalid QuickJS signature result")
         }
         if (kind == "n" && !YoutubePlayerJsSupport.isValidNTransform(value, output)) {
-            isDead = true
-            throw YoutubeAnalyzedConfigFailureException("Invalid local n-transform result")
+            handOverToWebView("Invalid QuickJS n-transform result")
         }
         return output
+    }
+
+    private fun handOverToWebView(reason: String): Nothing {
+        isDead = true
+        if (quickJsRejectedConfigs.size >= MAX_QUICKJS_REJECTED_CONFIGS) quickJsRejectedConfigs.clear()
+        quickJsRejectedConfigs += configIdentity
+        throw YoutubeRendererFailureException(reason)
     }
 
     companion object {
@@ -2111,7 +2127,7 @@ private class YoutubeCipherQuickJsRuntime private constructor(private val engine
                         "Local decoder exports unavailable sig=$signatureAvailable sigValid=$signatureValidated n=$nAvailable nValid=$nValidated"
                     )
                 }
-                return YoutubeCipherQuickJsRuntime(engine)
+                return YoutubeCipherQuickJsRuntime(engine, config.identity)
             } catch (error: Throwable) {
                 engine.close()
                 throw error

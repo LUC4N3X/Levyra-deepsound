@@ -53,6 +53,19 @@ class QuickJsEngineTest {
     }
 
     @Test
+    fun timeoutWhileConvertingAThrownValueIsReportedAsTimeout() = runBlocking {
+        val engine = engine()
+        try {
+            val error = runCatching {
+                engine.evaluate("throw { toString() { for (;;) {} } }", "throw.js", 200)
+            }.exceptionOrNull()
+            assertTrue("$error", error is QuickJsException && error.kind == "timeout" && error.corruptsRuntime)
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun resultConversionOutOfMemoryIsReportedAsOom() = runBlocking {
         val engine = engine()
         try {

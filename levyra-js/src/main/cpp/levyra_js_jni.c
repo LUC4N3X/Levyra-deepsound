@@ -134,7 +134,7 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
 
     jbyteArray result = NULL;
     if (JS_IsException(value)) {
-        throw_failure(env, engine, interruption_kind(engine), NULL);
+        throw_failure(env, engine, "script", NULL);
     } else if (!JS_IsUndefined(value) && !JS_IsNull(value)) {
         size_t text_length = 0;
         const char *text = JS_ToCStringLen(engine->context, &text_length, value);
@@ -142,8 +142,7 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
             result = to_bytes(env, text, text_length);
             JS_FreeCString(engine->context, text);
         } else {
-            const char *kind = interruption_kind(engine);
-            throw_failure(env, engine, strcmp(kind, "script") == 0 ? "oom" : kind, "result conversion failed");
+            throw_failure(env, engine, "oom", "result conversion failed");
         }
     }
     JS_FreeValue(engine->context, value);
@@ -155,7 +154,8 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
 static void throw_failure(JNIEnv *env, LevyraJsEngine *engine, const char *fallback_kind, const char *fallback_message) {
     JSValue error = JS_GetException(engine->context);
     const char *message = JS_ToCString(engine->context, error);
-    const char *kind = message != NULL ? interruption_kind(engine) : fallback_kind;
+    const char *interrupted = interruption_kind(engine);
+    const char *kind = strcmp(interrupted, "script") != 0 ? interrupted : (message != NULL ? "script" : fallback_kind);
     if (!engine->timed_out && message != NULL && strstr(message, "out of memory") != NULL) kind = "oom";
     if (!engine->timed_out && message != NULL && strstr(message, "Maximum call stack size exceeded") != NULL) kind = "stack";
     throw_java(env, kind, message != NULL ? message : fallback_message);
