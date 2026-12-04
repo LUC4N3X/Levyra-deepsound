@@ -280,7 +280,7 @@ class LocalLibraryRepository private constructor(context: Context) {
                 val tags = LocalDeepTagReader.readForIndex(appContext, row)
                 when {
                     !localFileStillMatches(row, fileWasReadable) -> row
-                    tags == null -> row.copy(deepTagVersion = LOCAL_DEEP_TAG_VERSION)
+                    tags == null -> row.copy(deepTagVersion = LOCAL_DEEP_TAG_FAILED_VERSION)
                     else -> row.withDeepTags(tags)
                 }
             },

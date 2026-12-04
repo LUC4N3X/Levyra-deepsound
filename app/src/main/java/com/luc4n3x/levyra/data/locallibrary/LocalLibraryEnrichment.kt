@@ -8,6 +8,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 
 internal const val LOCAL_DEEP_TAG_VERSION = 1
+internal const val LOCAL_DEEP_TAG_FAILED_VERSION = -1
 
 internal suspend fun <T> publishAndEnrichLocalRows(
     publishEssential: suspend () -> List<T>,
