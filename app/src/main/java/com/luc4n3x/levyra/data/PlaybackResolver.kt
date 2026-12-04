@@ -315,7 +315,8 @@ internal class YoutubeRateLimitCooldown(
     }
 
     @Synchronized
-    fun onSuccess() {
+    fun onSuccess(requestScope: String) {
+        if (scope != requestScope) return
         untilMs = 0L
         nextBackoffMs = minBackoffMs
     }
@@ -3510,7 +3511,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             rememberClientIdentity(stream.manifest)
             playbackSecurity.resetFailureState()
-            youtubeRateLimit.onSuccess()
+            youtubeRateLimit.onSuccess(rateLimitScope)
             val latency = elapsedMs(startedAt)
             recordClientSuccess(profile, latency)
             RuntimeHooks.resolver(
@@ -3529,7 +3530,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             throw error
         } catch (error: Throwable) {
             currentCoroutineContext().ensureActive()
-            if (error is YoutubePlayerRequestException && error.httpCode == 429) {
+            if (error is YoutubePlayerRequestException && error.httpCode == 429 && rateLimitScope == activeNetworkKey()) {
                 youtubeRateLimit.onRateLimited(error.retryAfter, rateLimitScope)
             }
             val latency = elapsedMs(startedAt)

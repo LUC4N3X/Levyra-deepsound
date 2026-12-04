@@ -214,38 +214,36 @@ class YoutubeEngineBenchmark {
             ?: userAgent.takeIf(String::isNotBlank)?.let { mapOf("User-Agent" to it) }.orEmpty()
         val audioStarted = CompletableDeferred<Long>()
         val started = SystemClock.elapsedRealtime()
-        val player = withContext(Dispatchers.Main) {
+        return withContext(Dispatchers.Main) {
             val dataSource = OkHttpDataSource.Factory(LevyraHttpClientFactory.streaming(appContext))
                 .setDefaultRequestProperties(headers)
-            ExoPlayer.Builder(appContext)
+            val player = ExoPlayer.Builder(appContext)
                 .setMediaSourceFactory(DefaultMediaSourceFactory(dataSource))
                 .build()
-                .apply {
-                    volume = 0f
-                    addAnalyticsListener(object : AnalyticsListener {
-                        override fun onAudioPositionAdvancing(eventTime: AnalyticsListener.EventTime, playoutStartSystemTimeMs: Long) {
-                            audioStarted.complete(SystemClock.elapsedRealtime() - started)
-                        }
-                    })
-                    addListener(object : Player.Listener {
-                        override fun onPlayerError(error: PlaybackException) {
-                            audioStarted.completeExceptionally(error)
-                        }
-                    })
-                    setMediaItem(MediaItem.fromUri(url))
-                    playWhenReady = true
-                    prepare()
+            try {
+                player.volume = 0f
+                player.addAnalyticsListener(object : AnalyticsListener {
+                    override fun onAudioPositionAdvancing(eventTime: AnalyticsListener.EventTime, playoutStartSystemTimeMs: Long) {
+                        audioStarted.complete(SystemClock.elapsedRealtime() - started)
+                    }
+                })
+                player.addListener(object : Player.Listener {
+                    override fun onPlayerError(error: PlaybackException) {
+                        audioStarted.completeExceptionally(error)
+                    }
+                })
+                player.setMediaItem(MediaItem.fromUri(url))
+                player.playWhenReady = true
+                player.prepare()
+                try {
+                    val elapsed = withTimeoutOrNull(PLAYBACK_TIMEOUT_MS) { audioStarted.await() }
+                    if (elapsed == null) PlaybackStart(null, "timeout") else PlaybackStart(elapsed, "audio${elapsed}ms")
+                } catch (error: PlaybackException) {
+                    PlaybackStart(null, "error:${error.errorCodeName}")
                 }
-        }
-        return try {
-            val elapsed = withTimeoutOrNull(PLAYBACK_TIMEOUT_MS) { runCatching { audioStarted.await() } }
-            when {
-                elapsed == null -> PlaybackStart(null, "timeout")
-                elapsed.isSuccess -> PlaybackStart(elapsed.getOrThrow(), "audio${elapsed.getOrThrow()}ms")
-                else -> PlaybackStart(null, "error:${(elapsed.exceptionOrNull() as? PlaybackException)?.errorCodeName ?: elapsed.exceptionOrNull()?.javaClass?.simpleName}")
+            } finally {
+                player.release()
             }
-        } finally {
-            withContext(Dispatchers.Main) { player.release() }
         }
     }
 
