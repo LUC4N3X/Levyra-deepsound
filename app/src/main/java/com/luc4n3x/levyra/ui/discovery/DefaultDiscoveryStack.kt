@@ -2,12 +2,8 @@ package com.luc4n3x.levyra.ui.discovery
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.runtime.State
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -36,7 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -71,7 +67,8 @@ private val HandOpenDistance = 96.dp
 private const val HAND_TILT_DEGREES = 11f
 private const val HAND_SPREAD_PRESSED = 1.45f
 private const val HAND_SWAY_DEGREES = 1.6f
-private const val HAND_SWAY_MILLIS = 3200
+private const val HAND_SWAY_MILLIS = 1600
+private const val HAND_SWAY_CYCLES = 2
 private const val HAND_DRAG_FOLLOW = 0.35f
 
 private class HandSlot(val index: Int, val side: Float)
@@ -146,14 +143,19 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
 
 @Composable
 private fun rememberHandSway(animationsEnabled: Boolean): State<Float> {
-    if (!animationsEnabled) return remember { mutableStateOf(0f) }
-    val transition = rememberInfiniteTransition(label = "discovery-hand-sway")
-    return transition.animateFloat(
-        initialValue = -1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(HAND_SWAY_MILLIS, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "discovery-hand-sway-value"
-    )
+    val sway = remember { Animatable(0f) }
+    LaunchedEffect(animationsEnabled) {
+        if (!animationsEnabled) {
+            sway.snapTo(0f)
+            return@LaunchedEffect
+        }
+        repeat(HAND_SWAY_CYCLES) {
+            sway.animateTo(1f, tween(HAND_SWAY_MILLIS, easing = FastOutSlowInEasing))
+            sway.animateTo(-1f, tween(HAND_SWAY_MILLIS, easing = FastOutSlowInEasing))
+        }
+        sway.animateTo(0f, tween(HAND_SWAY_MILLIS, easing = FastOutSlowInEasing))
+    }
+    return sway.asState()
 }
 
 @Composable
@@ -172,7 +174,7 @@ private fun DiscoveryHand(model: DiscoveryTeaserModel, spread: State<Float>, swa
                             val open = spread.value + abs(drag.value) / HandOpenDistance.toPx() * 0.4f
                             translationX = slot.side * 22.dp.toPx() * open
                             translationY = if (front) -4.dp.toPx() * (open - 1f) else 4.dp.toPx()
-                            rotationZ = slot.side * HAND_TILT_DEGREES * open + sway.value * HAND_SWAY_DEGREES * (if (front) 0.6f else 1f)
+                            rotationZ = slot.side * HAND_TILT_DEGREES * open + if (front) sway.value * HAND_SWAY_DEGREES * 0.6f else sway.value * HAND_SWAY_DEGREES
                             shadowElevation = if (front) 10.dp.toPx() else 2.dp.toPx()
                             shape = RoundedCornerShape(HandCoverCorner)
                             clip = true

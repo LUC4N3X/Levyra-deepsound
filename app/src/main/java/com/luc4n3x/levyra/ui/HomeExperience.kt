@@ -135,6 +135,7 @@ private fun DefaultPageGlow(isLight: Boolean, modifier: Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawBehind {
                 drawRect(DefaultPageCanvasDark)
                 val height = min(size.height, DefaultPageGlowHeight.toPx())
