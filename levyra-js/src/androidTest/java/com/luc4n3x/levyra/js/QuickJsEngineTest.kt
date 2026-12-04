@@ -41,6 +41,18 @@ class QuickJsEngineTest {
     }
 
     @Test
+    fun nonAsciiErrorMessagesReachKotlinSafely() = runBlocking {
+        val engine = engine()
+        try {
+            val error = runCatching { engine.evaluate("throw new Error('città 🎵')", "a.js", 1_000) }.exceptionOrNull()
+            assertTrue(error is QuickJsException && error.kind == "script" && error.message.orEmpty().contains("citt"))
+            assertEquals("2", engine.evaluate("1 + 1", "b.js", 1_000))
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun infiniteLoopStopsAtTheDeadline() = runBlocking {
         val engine = engine()
         try {
