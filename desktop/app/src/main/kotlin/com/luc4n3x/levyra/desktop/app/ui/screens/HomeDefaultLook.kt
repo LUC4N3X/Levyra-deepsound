@@ -90,9 +90,8 @@ internal fun homePageGlow(artworkUrl: String?): Modifier {
 }
 
 private fun homeGlowColor(accent: Color, light: Boolean, canvas: Color): Color {
-    if (light) return lerp(accent, canvas, 0.78f)
-    val luminance = 0.299f * accent.red + 0.587f * accent.green + 0.114f * accent.blue
-    return lerp(accent, Color.Black, 0.35f + 0.45f * luminance)
+    if (light) return lerp(accent, canvas, 0.85f)
+    return Color(accent.red * HomeGlowDarkFactor, accent.green * HomeGlowDarkFactor, accent.blue * HomeGlowDarkFactor)
 }
 
 private fun homeGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
@@ -102,6 +101,7 @@ private fun homeGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
     }
 
 private const val HomeGlowFadeMillis = 500
+private const val HomeGlowDarkFactor = 0.3f
 private const val HomeGlowSteps = 24
 private const val HomeGlowSlope = 0.4663f
 private val HomeGlowHeight = 640.dp

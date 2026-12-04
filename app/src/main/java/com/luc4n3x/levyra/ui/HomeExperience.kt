@@ -159,9 +159,8 @@ private fun DefaultPageGlow(isLight: Boolean, accent: Color, modifier: Modifier)
 }
 
 private fun defaultPageGlowColor(accent: Color, isLight: Boolean, canvas: Color): Color {
-    if (isLight) return lerp(accent, canvas, 0.78f)
-    val luminance = 0.299f * accent.red + 0.587f * accent.green + 0.114f * accent.blue
-    return lerp(accent, Color.Black, 0.35f + 0.45f * luminance)
+    if (isLight) return lerp(accent, canvas, 0.85f)
+    return Color(accent.red * DefaultPageGlowDarkFactor, accent.green * DefaultPageGlowDarkFactor, accent.blue * DefaultPageGlowDarkFactor)
 }
 
 private fun defaultPageGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
@@ -171,9 +170,10 @@ private fun defaultPageGlowStops(from: Color, to: Color): Array<Pair<Float, Colo
     }
 
 private const val DefaultPageGlowFadeMillis = 500
+private const val DefaultPageGlowDarkFactor = 0.3f
 private const val DefaultPageGlowSteps = 24
 private const val DefaultPageGlowSlope = 0.4663f
-private val DefaultPageGlowHeight = 560.dp
+private val DefaultPageGlowHeight = 480.dp
 
 private fun DrawScope.drawHomeBackdrop(
     canvas: Color,
