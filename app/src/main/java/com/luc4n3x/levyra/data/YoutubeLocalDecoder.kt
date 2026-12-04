@@ -645,7 +645,9 @@ private class YoutubeLocalDecoderEngine(
                     quickJsFallbacks.set(0)
                     Timber.i("Local decoder runtime=quickjs readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
                 }
-            } catch (error: QuickJsException) {
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
                 quickJsFallbacks.incrementAndGet()
                 Timber.w(error, "Local decoder QuickJS runtime failed, using WebView for %s", player.hash)
             }

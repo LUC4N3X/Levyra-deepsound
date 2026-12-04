@@ -119,7 +119,7 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
         const char *message = JS_ToCString(engine->context, error);
         const char *kind = engine->timed_out ? "timeout" : atomic_load(&engine->cancelled) ? "cancelled" : "script";
         if (!engine->timed_out && message != NULL && strstr(message, "out of memory") != NULL) kind = "oom";
-        if (!engine->timed_out && message != NULL && strstr(message, "stack overflow") != NULL) kind = "stack";
+        if (!engine->timed_out && message != NULL && strstr(message, "Maximum call stack size exceeded") != NULL) kind = "stack";
         throw_java(env, kind, message);
         if (message != NULL) JS_FreeCString(engine->context, message);
         JS_FreeValue(engine->context, error);
