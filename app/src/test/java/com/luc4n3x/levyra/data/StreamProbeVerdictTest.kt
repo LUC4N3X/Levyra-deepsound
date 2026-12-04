@@ -114,6 +114,16 @@ class StreamProbeVerdictTest {
         assertEquals(StreamProbeVerdict.Inconclusive, probes.recall("https://c", SCOPE))
     }
 
+    @Test
+    fun probeReadsTheStreamTailWhenContentLengthIsKnown() {
+        val base = "https://rr1---sn-test.googlevideo.com/videoplayback?itag=251"
+        assertEquals("bytes=5948518-5956709", streamProbeRange("$base&clen=5956710"))
+        assertEquals("bytes=0-8191", streamProbeRange("$base&clen=8192"))
+        assertEquals("bytes=0-8191", streamProbeRange(base))
+        assertEquals("bytes=0-8191", streamProbeRange("$base&clen=unknown"))
+        assertEquals("bytes=0-8191", streamProbeRange("not a url"))
+    }
+
     private companion object {
         const val SCOPE = "1:1:1"
     }

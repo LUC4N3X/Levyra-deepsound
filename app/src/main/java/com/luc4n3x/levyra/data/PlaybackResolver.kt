@@ -82,6 +82,7 @@ import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExt
 import timber.log.Timber
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -238,6 +239,17 @@ internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleB
     val type = contentType.lowercase()
     if (type.contains("text/html") || type.contains("application/json")) return StreamProbeVerdict.Rejected
     return if (sampleBytes > 0) StreamProbeVerdict.Confirmed else StreamProbeVerdict.Rejected
+}
+
+private const val STREAM_PROBE_BYTES = 8_192L
+
+internal fun streamProbeRange(url: String): String {
+    val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
+    return if (length != null && length > STREAM_PROBE_BYTES) {
+        "bytes=${length - STREAM_PROBE_BYTES}-${length - 1}"
+    } else {
+        "bytes=0-${STREAM_PROBE_BYTES - 1}"
+    }
 }
 
 internal fun streamProbeFailureVerdict(error: Throwable): StreamProbeVerdict = when (error) {
@@ -3388,7 +3400,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val requestBuilder = Request.Builder()
             .url(url)
             .get()
-            .header("Range", "bytes=0-8191")
+            .header("Range", streamProbeRange(url))
             .header("Accept", "*/*")
             .header("Accept-Encoding", "identity")
         val headers = identity?.mediaRequestHeaders().orEmpty()
