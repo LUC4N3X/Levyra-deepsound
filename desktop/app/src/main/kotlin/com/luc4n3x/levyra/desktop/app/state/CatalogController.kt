@@ -42,7 +42,9 @@ data class CollectionUiState(
     val artist: ArtistDetail? = null,
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
-    val error: String = ""
+    val error: String = "",
+    val description: String = "",
+    val metadata: String = ""
 ) {
     val canLoadMore: Boolean get() = page.cursor != null && !loadingMore && !loading
 }
@@ -263,7 +265,9 @@ class CatalogController(
             collectionState.value = CollectionUiState(
                 ref = detail.ref,
                 page = detail.page,
-                artist = detail.artist
+                artist = detail.artist,
+                description = detail.description,
+                metadata = detail.metadata
             )
             val artist = detail.artist ?: return
             coroutineScope {

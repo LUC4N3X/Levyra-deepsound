@@ -223,41 +223,44 @@ internal fun PlaylistHitOverlay(
             }
         }
         val heroScroll = rememberImmersiveHeroScroll(listState)
+        val glass = rememberTopBlurGlass()
 
-        ArtworkBackdropWash(
-            artworkUrl = artworkUrl,
-            tint = colors.fieldTop,
-            base = colors.base,
-            modifier = Modifier.fillMaxSize()
-        )
-        PlaylistHitList(
-            preview = preview,
-            currentTrack = currentTrack,
-            isPlaying = isPlaying,
-            favoriteIds = favoriteIds,
-            downloadedTrackIds = downloadedTrackIds,
-            downloadProgressByTrackId = downloadProgressByTrackId,
-            colors = colors,
-            wide = wide,
-            viewportWidth = maxWidth,
-            viewportHeight = maxHeight,
-            topBarHeight = topBarHeight,
-            countLabel = countLabel,
-            artworkUrl = artworkUrl,
-            state = listState,
-            heroScroll = heroScroll,
-            onPlay = onPlay,
-            onShuffle = onShuffle,
-            onDownload = onDownload,
-            onPlayTrack = onPlayTrack,
-            onFavorite = onFavorite,
-            onDownloadTrack = onDownloadTrack,
-            onQueueTrack = onQueueTrack,
-            selection = selection,
-            saveAction = onToggleSave?.let { GlacierSaveAction(isSaved, saveLabel, saveEnabled, it) }
-        )
+        Box(modifier = Modifier.fillMaxSize().glassBackdropSource(glass)) {
+            ArtworkBackdropWash(
+                artworkUrl = artworkUrl,
+                tint = colors.fieldTop,
+                base = colors.base,
+                modifier = Modifier.fillMaxSize()
+            )
+            PlaylistHitList(
+                preview = preview,
+                currentTrack = currentTrack,
+                isPlaying = isPlaying,
+                favoriteIds = favoriteIds,
+                downloadedTrackIds = downloadedTrackIds,
+                downloadProgressByTrackId = downloadProgressByTrackId,
+                colors = colors,
+                wide = wide,
+                viewportWidth = this@BoxWithConstraints.maxWidth,
+                viewportHeight = this@BoxWithConstraints.maxHeight,
+                topBarHeight = topBarHeight,
+                countLabel = countLabel,
+                artworkUrl = artworkUrl,
+                state = listState,
+                heroScroll = heroScroll,
+                onPlay = onPlay,
+                onShuffle = onShuffle,
+                onDownload = onDownload,
+                onPlayTrack = onPlayTrack,
+                onFavorite = onFavorite,
+                onDownloadTrack = onDownloadTrack,
+                onQueueTrack = onQueueTrack,
+                selection = selection,
+                saveAction = onToggleSave?.let { GlacierSaveAction(isSaved, saveLabel, saveEnabled, it) }
+            )
+        }
         PlaylistHitTopBar(
-            preview, colors, collapsedState, topBarHeight, animationsEnabled, heroScroll,
+            preview, colors, collapsedState, topBarHeight, animationsEnabled, heroScroll, glass,
             onClose = { if (selection.isActive) selection.exit() else onClose() },
             onLikeAll = onLikeAll,
             onSelectAll = { selection.selectAll(selectableIds) }
@@ -397,6 +400,7 @@ private fun PlaylistHitList(
                 viewportHeight = viewportHeight,
                 topBarHeight = topBarHeight,
                 scroll = heroScroll,
+                artworkUrl = artworkUrl,
                 onSubtitleClick = null,
                 actions = {
                     ImmersiveMediaActionRow(
@@ -453,7 +457,7 @@ private fun PlaylistHitList(
                     text = preview.description,
                     color = listColors.contentMuted,
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = if (wide) TextAlign.Start else TextAlign.Center,
+                    textAlign = if (wide || com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) TextAlign.Start else TextAlign.Center,
                     maxLines = if (expanded) Int.MAX_VALUE else 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
@@ -517,6 +521,7 @@ private fun PlaylistHitTopBar(
     height: Dp,
     animationsEnabled: Boolean,
     heroScroll: ImmersiveHeroScroll,
+    glass: GlassBackdropState,
     onClose: () -> Unit,
     onLikeAll: () -> Unit,
     onSelectAll: () -> Unit
@@ -533,6 +538,8 @@ private fun PlaylistHitTopBar(
         backLabel = strings.back,
         onBack = onClose,
         heroScroll = heroScroll,
+        glass = glass,
+        artworkUrl = preview.hit.thumbnailUrl,
         actions = {
             Box {
                 PlayerGlassIconButton(

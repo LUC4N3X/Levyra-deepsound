@@ -175,32 +175,35 @@ internal fun GenreChartDestinationScreen(
         val gutter = immersiveMediaGutter(maxWidth)
         val viewportWidth = maxWidth
         val viewportHeight = maxHeight
-        ArtworkBackdropWash(
-            artworkUrl = artworkUrl,
-            tint = colors.fieldTop,
-            base = colors.base,
-            modifier = Modifier.fillMaxSize()
-        )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = bottomInset)
-        ) {
-            item(key = "genre-chart-hero", contentType = "genre-chart-hero") {
-                GenreChartHero(
-                    hero = GenreChartHeroModel(genreTitle, copy.title, byline, if (chart.isEmpty()) "" else strings.formatTrackCount(chart.size)),
-                    accent = accent,
-                    artworkUrl = artworkUrl,
-                    colors = colors,
-                    layout = GenreChartHeroLayout(wide, viewportWidth, viewportHeight, topBarHeight, heroScroll),
-                    strings = strings,
-                    chart = chart,
-                    actions = actions,
-                    onPlayAll = onPlayAll
-                )
+        val glass = rememberTopBlurGlass()
+        Box(modifier = Modifier.fillMaxSize().glassBackdropSource(glass)) {
+            ArtworkBackdropWash(
+                artworkUrl = artworkUrl,
+                tint = colors.fieldTop,
+                base = colors.base,
+                modifier = Modifier.fillMaxSize()
+            )
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = bottomInset)
+            ) {
+                item(key = "genre-chart-hero", contentType = "genre-chart-hero") {
+                    GenreChartHero(
+                        hero = GenreChartHeroModel(genreTitle, copy.title, byline, if (chart.isEmpty()) "" else strings.formatTrackCount(chart.size)),
+                        accent = accent,
+                        artworkUrl = artworkUrl,
+                        colors = colors,
+                        layout = GenreChartHeroLayout(wide, viewportWidth, viewportHeight, topBarHeight, heroScroll),
+                        strings = strings,
+                        chart = chart,
+                        actions = actions,
+                        onPlayAll = onPlayAll
+                    )
+                }
+                genreChartRows(chart, colors, currentTrackId, isPlaying, gutter, onPlayTrack, onRequestTrackArtwork)
+                genreChartFooter(chart, loading, colors, gutter, strings.exploreEmpty, copy.credit)
             }
-            genreChartRows(chart, colors, currentTrackId, isPlaying, gutter, onPlayTrack, onRequestTrackArtwork)
-            genreChartFooter(chart, loading, colors, gutter, strings.exploreEmpty, copy.credit)
         }
         ImmersiveMediaTopBar(
             title = genreTitle,
@@ -211,7 +214,9 @@ internal fun GenreChartDestinationScreen(
             backLabel = strings.back,
             onBack = onBack,
             actions = {},
-            heroScroll = heroScroll
+            heroScroll = heroScroll,
+            glass = glass,
+            artworkUrl = artworkUrl
         )
     }
 }
@@ -243,6 +248,7 @@ private fun GenreChartHero(
         viewportHeight = layout.height,
         topBarHeight = layout.topBarHeight,
         scroll = layout.scroll,
+        artworkUrl = artworkUrl,
         onSubtitleClick = null,
         actions = {
             ImmersiveMediaActionRow(

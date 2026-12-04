@@ -69,12 +69,25 @@ internal fun ProgressiveTopBlur(
         val read: () -> Float = { listState.topBlurProgress(distance, followFirstItem, leadingSizes) }
         read
     }
-    val step by remember(progress) { derivedStateOf { topBlurStep(progress()) } }
-    val blur = glass.takeIf { it.enabled && !it.legacy && it.layer != null }
-    SideEffect { glass.sampling = blur != null && step > 0 }
-    if (step == 0) return
     val canvas = homeCanvasColor(LevyraIsLight)
     val veil = if (LevyraIsLight || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) canvas else lerp(canvas, Color.Black, TopBlurVeilDarken)
+    ProgressiveTopBlurLayer(glass, progress, canvas, veil, modifier, fadeHeight, TopBlurScreenVeil)
+}
+
+@Composable
+internal fun ProgressiveTopBlurLayer(
+    glass: GlassBackdropState?,
+    progress: () -> Float,
+    canvas: Color,
+    veil: Color,
+    modifier: Modifier = Modifier,
+    fadeHeight: Dp = TopBlurFadeHeight,
+    veilStrength: Float = 1f
+) {
+    val step by remember(progress) { derivedStateOf { topBlurStep(progress()) } }
+    val blur = glass?.takeIf { it.enabled && !it.legacy && it.layer != null }
+    SideEffect { glass?.sampling = blur != null && step > 0 }
+    if (step == 0) return
     Box(
         modifier.graphicsLayer {
             alpha = progress()
@@ -112,13 +125,13 @@ internal fun ProgressiveTopBlur(
                 .drawWithCache {
                     val wash = if (blur != null) {
                         Brush.verticalGradient(
-                            0f to veil.copy(alpha = 0.9f),
-                            0.3f to veil.copy(alpha = 0.6f),
-                            0.6f to veil.copy(alpha = 0.3f),
+                            0f to veil.copy(alpha = 0.9f * veilStrength),
+                            0.3f to veil.copy(alpha = 0.6f * veilStrength),
+                            0.6f to veil.copy(alpha = 0.3f * veilStrength),
                             1f to veil.copy(alpha = 0f)
                         )
                     } else {
-                        topBlurFade(veil, 0.94f, topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
+                        topBlurFade(veil, 0.94f * veilStrength.coerceAtLeast(TopBlurFallbackMinVeil), topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
                     }
                     onDrawBehind { drawRect(wash) }
                 }
@@ -148,7 +161,9 @@ private val TopBlurLayers = listOf(
 internal val TopBlurFadeHeight = 40.dp
 internal val TopBlurBandHeight = 96.dp
 private val TopBlurDistance = 140.dp
-private val TopBlurMaxRadius = 44.dp
+private val TopBlurMaxRadius = 16.dp
 private const val TopBlurSteps = 5
 private const val TopBlurTrackedItems = 8
 private const val TopBlurVeilDarken = 0.55f
+private const val TopBlurFallbackMinVeil = 0.8f
+private const val TopBlurScreenVeil = 0.65f

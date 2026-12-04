@@ -448,6 +448,7 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                                         }
                                                                     )
                                                                 },
+                                                                onDownloadAll = { model.downloadArtistTracks(collection.page.tracks) },
                                                                 onOpenCollection = model::openCollection
                                                             )
                                                         }

@@ -52,9 +52,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.luc4n3x.levyra.ui.GlassBackdropState
+import com.luc4n3x.levyra.ui.ProgressiveTopBlurLayer
+import com.luc4n3x.levyra.ui.TopBlurFadeHeight
+import com.luc4n3x.levyra.ui.artwork.SeamlessArtworkImage
+import com.luc4n3x.levyra.ui.artwork.SoftArtworkBand
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -228,7 +241,8 @@ internal fun ImmersiveMediaHero(
     overline: String = "",
     centered: Boolean = false,
     artworkAspect: Float? = null,
-    scroll: ImmersiveHeroScroll? = null
+    scroll: ImmersiveHeroScroll? = null,
+    artworkUrl: String = ""
 ) {
     if (!wide && SkinMediaHero(title, overline, subtitle, metadata, colors, viewportWidth, topBarHeight, onSubtitleClick, actions, artwork, modifier)) return
     if (wide) scroll?.heroHeightPx = 0f
@@ -283,8 +297,14 @@ internal fun ImmersiveMediaHero(
                     .height(heroHeight)
                     .immersiveHeroFrame(motion)
             ) {
-                Box(modifier = Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) { artwork() }
-                val scrim = remember(colors.base) { immersiveHeroScrim(colors.base) }
+                val blurBand = LevyraIsDefaultSkin && artworkUrl.isNotBlank()
+                Box(modifier = Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) {
+                    artwork()
+                    if (blurBand) {
+                        SoftArtworkBand(artworkUrl, ImmersiveHeroBandStart, ImmersiveHeroBandSolid, Modifier.matchParentSize())
+                    }
+                }
+                val scrim = remember(colors.base, blurBand) { immersiveHeroScrim(colors.base, blurBand) }
                 Box(modifier = Modifier.fillMaxSize().background(scrim).immersiveHeroDim(motion, colors.base))
                 ImmersiveMediaMetadata(
                     title = title,
@@ -327,19 +347,31 @@ internal fun ImmersiveMediaHero(
     }
 }
 
+private const val ImmersiveHeroBandStart = 0.44f
+private const val ImmersiveHeroBandSolid = 0.80f
 private val ImmersiveMediaMinimumGutter: Dp = 20.dp
 private val ImmersiveMediaContentMaxWidth: Dp = 680.dp
 
 internal fun immersiveMediaGutter(width: Dp): Dp =
     max(ImmersiveMediaMinimumGutter, (width - ImmersiveMediaContentMaxWidth) / 2)
 
-private fun immersiveHeroScrim(base: Color): Brush = Brush.verticalGradient(
-    0f to Color.Transparent,
-    0.36f to Color.Transparent,
-    0.58f to base.copy(alpha = 0.50f),
-    0.80f to base.copy(alpha = 0.88f),
-    1f to base
-)
+private fun immersiveHeroScrim(base: Color, blurBand: Boolean): Brush = if (blurBand) {
+    Brush.verticalGradient(
+        0f to Color.Transparent,
+        0.48f to Color.Transparent,
+        0.70f to base.copy(alpha = 0.28f),
+        0.88f to base.copy(alpha = 0.72f),
+        1f to base
+    )
+} else {
+    Brush.verticalGradient(
+        0f to Color.Transparent,
+        0.36f to Color.Transparent,
+        0.58f to base.copy(alpha = 0.50f),
+        0.80f to base.copy(alpha = 0.88f),
+        1f to base
+    )
+}
 
 @Composable
 private fun ImmersiveMediaMetadata(
@@ -497,22 +529,32 @@ private fun ImmersiveMediaPlayButton(
     colors: ImmersiveMediaColors,
     modifier: Modifier = Modifier
 ) {
+    val compact = LevyraIsDefaultSkin
+    val actionHeight = immersiveActionHeight()
     val interaction = remember { MutableInteractionSource() }
     val corner = levyraExpressiveCorner(
         interactionSource = interaction,
-        rest = ImmersiveMediaActionHeight / 2,
+        rest = actionHeight / 2,
         pressed = ImmersiveMediaPressedCorner,
         label = "immersive-play-corner"
     )
     val shape = RoundedCornerShape(corner)
-    val fill = if (primary.enabled) colors.actionStart else colors.secondaryFill
-    val content = if (primary.enabled) colors.actionContent else colors.contentMuted
+    val fill = when {
+        !primary.enabled -> colors.secondaryFill
+        compact -> colors.content.copy(alpha = 0.94f)
+        else -> colors.actionStart
+    }
+    val content = when {
+        !primary.enabled -> colors.contentMuted
+        compact -> colors.base
+        else -> colors.actionContent
+    }
     BoxWithConstraints(modifier = modifier) {
         val showLabel = maxWidth >= ImmersiveMediaPlayLabelMinWidth
         Row(
             modifier = Modifier
-                .widthIn(min = ImmersiveMediaActionHeight, max = 220.dp)
-                .height(ImmersiveMediaActionHeight)
+                .widthIn(min = actionHeight, max = 220.dp)
+                .height(actionHeight)
                 .clip(shape)
                 .background(fill)
                 .levyraPressable(
@@ -527,7 +569,7 @@ private fun ImmersiveMediaPlayButton(
                     if (!showLabel) contentDescription = primary.contentDescription
                 }
                 .padding(horizontal = if (showLabel) 0.dp else 16.dp)
-                .padding(start = if (showLabel) 22.dp else 0.dp, end = if (showLabel) 26.dp else 0.dp),
+                .padding(start = if (showLabel) (if (compact) 18.dp else 22.dp) else 0.dp, end = if (showLabel) (if (compact) 22.dp else 26.dp) else 0.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -541,14 +583,14 @@ private fun ImmersiveMediaPlayButton(
                     imageVector = primary.icon,
                     contentDescription = null,
                     tint = content,
-                    modifier = Modifier.size(26.dp)
+                    modifier = Modifier.size(if (compact) 22.dp else 26.dp)
                 )
             }
             if (showLabel) {
                 Text(
                     text = primaryActionText(primary),
                     color = content,
-                    fontSize = 16.sp,
+                    fontSize = if (compact) 15.sp else 16.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.2).sp,
                     maxLines = 1,
@@ -566,16 +608,17 @@ private fun ImmersiveMediaShuffleButton(
     colors: ImmersiveMediaColors,
     onClick: () -> Unit
 ) {
+    val actionHeight = immersiveActionHeight()
     val interaction = remember { MutableInteractionSource() }
     val corner = levyraExpressiveCorner(
         interactionSource = interaction,
-        rest = ImmersiveMediaActionHeight / 2,
+        rest = actionHeight / 2,
         pressed = ImmersiveMediaPressedCorner,
         label = "immersive-shuffle-corner"
     )
     Box(
         modifier = Modifier
-            .size(ImmersiveMediaActionHeight)
+            .size(actionHeight)
             .clip(RoundedCornerShape(corner))
             .background(colors.secondaryFill)
             .levyraPressable(
@@ -638,6 +681,10 @@ internal fun ImmersiveMediaQuietAction(
 }
 
 private val ImmersiveMediaActionHeight: Dp = 56.dp
+private val ImmersiveMediaCompactActionHeight: Dp = 48.dp
+
+private fun immersiveActionHeight(): Dp =
+    if (LevyraIsDefaultSkin) ImmersiveMediaCompactActionHeight else ImmersiveMediaActionHeight
 private val ImmersiveMediaPressedCorner: Dp = 16.dp
 private val ImmersiveMediaPlayLabelMinWidth: Dp = 136.dp
 
@@ -652,7 +699,9 @@ internal fun ImmersiveMediaTopBar(
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
     modifier: Modifier = Modifier,
-    heroScroll: ImmersiveHeroScroll? = null
+    heroScroll: ImmersiveHeroScroll? = null,
+    glass: GlassBackdropState? = null,
+    artworkUrl: String = ""
 ) {
     val collapsed by collapsedState
     val collapseAnimation = animateFloatAsState(
@@ -661,6 +710,14 @@ internal fun ImmersiveMediaTopBar(
         label = "immersive-media-topbar"
     )
     val motion = heroScroll.activeMotion()
+    if (LevyraIsDefaultSkin) {
+        val heightPx = with(LocalDensity.current) { height.toPx() }
+        val progress: () -> Float = remember(motion, heightPx, collapseAnimation) {
+            { motion.measured()?.topBarProgress(heightPx) ?: collapseAnimation.value }
+        }
+        ImmersiveBlurTopBar(title, colors, height, progress, glass, artworkUrl, backLabel, onBack, actions, modifier)
+        return
+    }
     val continuous: () -> Boolean = { motion.measured() != null }
     val collapse: Density.() -> Float = { motion.measured()?.topBarProgress(height.toPx()) ?: collapseAnimation.value }
     Box(
@@ -716,6 +773,115 @@ internal fun ImmersiveBackButton(onClick: () -> Unit, contentDescription: String
         LevyraBackButton(onClick = onClick, contentDescription = contentDescription)
     }
 }
+
+@Composable
+private fun ImmersiveBlurTopBar(
+    title: String,
+    colors: ImmersiveMediaColors,
+    height: Dp,
+    progress: () -> Float,
+    glass: GlassBackdropState?,
+    artworkUrl: String,
+    backLabel: String,
+    onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit,
+    modifier: Modifier
+) {
+    Box(modifier = modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .semantics {
+                    heading()
+                    contentDescription = title
+                }
+                .drawBehind {
+                    val shade = 1f - progress()
+                    if (shade > 0f) {
+                        drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.42f * shade), 1f to Color.Transparent))
+                    }
+                }
+        )
+        ProgressiveTopBlurLayer(
+            glass = glass,
+            progress = progress,
+            canvas = colors.base,
+            veil = colors.base,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height + TopBlurFadeHeight),
+            veilStrength = ImmersiveTopBarVeilStrength
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .statusBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ImmersiveTopBarPill(artworkUrl, progress, backLabel, onBack)
+            Spacer(modifier = Modifier.weight(1f))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                content = actions
+            )
+        }
+    }
+}
+
+@Composable
+private fun ImmersiveTopBarPill(
+    artworkUrl: String,
+    progress: () -> Float,
+    backLabel: String,
+    onBack: () -> Unit
+) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    Row(
+        modifier = Modifier
+            .height(ImmersiveTopBarButtonSize)
+            .drawBehind {
+                val reach = size.height + (size.width - size.height) * progress()
+                drawRoundRect(
+                    color = ImmersiveTopBarButtonFill,
+                    topLeft = Offset(if (rtl) size.width - reach else 0f, 0f),
+                    size = Size(reach, size.height),
+                    cornerRadius = CornerRadius(size.height / 2f)
+                )
+            },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        LevyraBackButton(
+            onClick = onBack,
+            contentDescription = backLabel,
+            size = ImmersiveTopBarButtonSize,
+            colors = IconButtonDefaults.iconButtonColors(containerColor = Color.Transparent, contentColor = Color.White)
+        )
+        if (artworkUrl.isNotBlank()) {
+            SeamlessArtworkImage(
+                url = artworkUrl,
+                modifier = Modifier
+                    .padding(end = 4.dp)
+                    .size(ImmersiveTopBarArtworkSize)
+                    .graphicsLayer {
+                        val value = progress()
+                        alpha = value
+                        scaleX = 0.72f + 0.28f * value
+                        scaleY = scaleX
+                        shape = ImmersiveTopBarArtworkShape
+                        clip = true
+                    }
+            ) {}
+        }
+    }
+}
+
+private const val ImmersiveTopBarVeilStrength = 0.35f
+private val ImmersiveTopBarArtworkSize: Dp = 32.dp
+private val ImmersiveTopBarArtworkShape = RoundedCornerShape(12.dp)
 
 @Composable
 private fun SkinMediaHero(
