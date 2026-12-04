@@ -21,16 +21,28 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
 private const val PROBE_LIMIT_BYTES = 65_536
 
+private class BenchmarkSample(val phase: String, val resolveMs: Long, val resolved: Boolean, val playable: Boolean?, val firstByteMs: Long?)
+
+private class ByteProbe(val playable: Boolean, val firstByteMs: Long?, val detail: String)
+
+internal fun percentile(sorted: List<Long>, fraction: Double): Long? {
+    if (sorted.isEmpty()) return null
+    val rank = kotlin.math.ceil(fraction * sorted.size).toInt().coerceIn(1, sorted.size)
+    return sorted[rank - 1]
+}
+
 @RunWith(AndroidJUnit4::class)
 class YoutubeEngineBenchmark {
     private var benchmarkProxy: Proxy? = null
     private var coldOnly = false
+    private val samples = java.util.Collections.synchronizedList(mutableListOf<BenchmarkSample>())
     private var ids = listOf(
         "fJ9rUzIMcZQ", "kJQP7kiw5Fk", "hTWKbfoikeg", "YQHsXMglC9A",
         "09R8_2nJtjg", "RgKAFK5djSk", "JGwWNGJdvx8", "OPf0YbXqDm0",
@@ -47,13 +59,16 @@ class YoutubeEngineBenchmark {
             coldOnly = true
         }
         val originalSettings = LevyraNetworkConfiguration.current()
-        val requestedProxy = args.getString("benchmarkProxy")?.takeIf { it.contains(':') }
+        val requestedProxy = args.getString("benchmarkProxy")?.trim()?.takeIf(String::isNotEmpty)
+        val proxyParts = requestedProxy?.split(':', limit = 2)
+        check(requestedProxy == null || (proxyParts?.size == 2 && proxyParts[1].toIntOrNull() in 1..65_535)) {
+            "benchmarkProxy must be host:port, got $requestedProxy"
+        }
         assumeTrue(
             "benchmarkProxy cannot be applied while a proxy password is set",
             requestedProxy == null || !LevyraNetworkConfiguration.hasProxyPassword()
         )
-        benchmarkProxy = requestedProxy?.let { value ->
-            val (host, port) = value.split(':', limit = 2)
+        benchmarkProxy = proxyParts?.let { (host, port) ->
             LevyraNetworkConfiguration.apply(
                 originalSettings.copy(
                     proxyMode = LevyraProxyMode.Http,
@@ -63,6 +78,11 @@ class YoutubeEngineBenchmark {
                 ),
                 ""
             )
+            val applied = LevyraNetworkConfiguration.current()
+            assertEquals(LevyraProxyMode.Http, applied.proxyMode)
+            assertEquals(host, applied.proxyHost)
+            assertEquals(port.toInt(), applied.proxyPort)
+            report("proxy applied=$host:$port generation=${LevyraNetworkConfiguration.generation}")
             Proxy(Proxy.Type.HTTP, InetSocketAddress(host, port.toInt()))
         }
         try {
@@ -97,6 +117,7 @@ class YoutubeEngineBenchmark {
             }
         }
 
+        listOf("cold", "warm", "burst").forEach(::reportPhase)
         val memory = Debug.MemoryInfo().also(Debug::getMemoryInfo)
         report(
             "summary cpuMs=${Process.getElapsedCpuTime() - cpuStart} " +
@@ -111,6 +132,7 @@ class YoutubeEngineBenchmark {
         val resolveMs = SystemClock.elapsedRealtime() - started
         val result = resolved.getOrNull()
         if (result == null) {
+            samples += BenchmarkSample(phase, resolveMs, resolved = false, playable = false, firstByteMs = null)
             report("$phase id=$id ok=false resolveMs=$resolveMs error=${resolved.exceptionOrNull()?.javaClass?.simpleName}:${resolved.exceptionOrNull()?.message?.take(120)}")
             return
         }
@@ -121,12 +143,31 @@ class YoutubeEngineBenchmark {
         val byteProbe = if (verifyBytes && delivery != PlaybackDeliveryMethod.SABR && result.streamUrl.startsWith("https://")) {
             probe(result.streamUrl, manifest?.provenance?.userAgent.orEmpty())
         } else {
-            "skipped"
+            null
         }
-        report("$phase id=$id ok=true resolveMs=$resolveMs delivery=$delivery client=$client itag=${selected?.itag} probe=$byteProbe")
+        samples += BenchmarkSample(phase, resolveMs, resolved = true, playable = byteProbe?.playable, firstByteMs = byteProbe?.firstByteMs)
+        val ok = byteProbe?.playable?.toString() ?: "unverified"
+        report(
+            "$phase id=$id ok=$ok resolved=true resolveMs=$resolveMs delivery=$delivery client=$client " +
+                "itag=${selected?.itag} probe=${byteProbe?.detail ?: "skipped"}"
+        )
     }
 
-    private suspend fun probe(url: String, userAgent: String): String = withContext(Dispatchers.IO) {
+    private fun reportPhase(phase: String) {
+        val phaseSamples = synchronized(samples) { samples.filter { it.phase == phase } }
+        if (phaseSamples.isEmpty()) return
+        val resolve = phaseSamples.map { it.resolveMs }.sorted()
+        val firstByte = phaseSamples.mapNotNull { it.firstByteMs }.sorted()
+        fun stats(values: List<Long>) = listOf(0.5, 0.9, 0.95, 0.99).joinToString("/") { "${percentile(values, it) ?: "-"}" }
+        report(
+            "phase=$phase n=${phaseSamples.size} resolved=${phaseSamples.count { it.resolved }} " +
+                "playable=${phaseSamples.count { it.playable == true }} failed=${phaseSamples.count { it.playable == false }} " +
+                "unverified=${phaseSamples.count { it.playable == null }} resolveMs_p50/p90/p95/p99=${stats(resolve)} " +
+                "firstByteMs_n=${firstByte.size} p50/p90/p95/p99=${stats(firstByte)}"
+        )
+    }
+
+    private suspend fun probe(url: String, userAgent: String): ByteProbe = withContext(Dispatchers.IO) {
         val started = SystemClock.elapsedRealtime()
         runCatching {
             val connection = (benchmarkProxy?.let { URL(url).openConnection(it) } ?: URL(url).openConnection()) as HttpURLConnection
@@ -138,6 +179,7 @@ class YoutubeEngineBenchmark {
             if (headers == null && userAgent.isNotBlank()) connection.setRequestProperty("User-Agent", userAgent)
             try {
                 val code = connection.responseCode
+                val firstByteMs = SystemClock.elapsedRealtime() - started
                 val bytes = if (code in 200..299) connection.inputStream.use { stream ->
                     val buffer = ByteArray(PROBE_LIMIT_BYTES)
                     var total = 0
@@ -148,11 +190,13 @@ class YoutubeEngineBenchmark {
                     }
                     total
                 } else 0
-                "code$code/${bytes}B/${SystemClock.elapsedRealtime() - started}ms"
+                val type = connection.contentType.orEmpty().lowercase()
+                val playable = code in 200..299 && bytes > 0 && !type.startsWith("text/") && !type.contains("json")
+                ByteProbe(playable, firstByteMs.takeIf { playable }, "code$code/${bytes}B/${SystemClock.elapsedRealtime() - started}ms")
             } finally {
                 connection.disconnect()
             }
-        }.getOrElse { "error:${it.javaClass.simpleName}" }
+        }.getOrElse { ByteProbe(playable = false, firstByteMs = null, detail = "error:${it.javaClass.simpleName}") }
     }
 
     private fun track(id: String) = Track(

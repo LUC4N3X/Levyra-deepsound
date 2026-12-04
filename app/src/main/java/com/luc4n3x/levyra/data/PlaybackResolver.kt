@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.SystemClock
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
 import com.luc4n3x.levyra.data.collections.PersonalCollectionRepository
@@ -239,27 +240,41 @@ internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleB
     return if (sampleBytes > 0) StreamProbeVerdict.Confirmed else StreamProbeVerdict.Rejected
 }
 
+internal fun streamProbeFailureVerdict(error: Throwable): StreamProbeVerdict = when (error) {
+    is java.net.UnknownServiceException, is javax.net.ssl.SSLPeerUnverifiedException -> StreamProbeVerdict.Rejected
+    is javax.net.ssl.SSLHandshakeException ->
+        if (error.cause is java.security.cert.CertificateException) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
+    is java.io.IOException -> StreamProbeVerdict.Inconclusive
+    else -> StreamProbeVerdict.Rejected
+}
+
 internal class RecentStreamProbes(
     private val ttlMs: Long = 60_000L,
     private val maxEntries: Int = 64,
-    private val clock: () -> Long = System::currentTimeMillis
+    private val clock: () -> Long = SystemClock::elapsedRealtime
 ) {
-    private val verdicts = object : LinkedHashMap<String, Pair<StreamProbeVerdict, Long>>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<StreamProbeVerdict, Long>>?): Boolean =
-            size > maxEntries
+    private class Entry(val verdict: StreamProbeVerdict, val scope: String, val at: Long)
+
+    private val verdicts = object : LinkedHashMap<String, Entry>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Entry>?): Boolean = size > maxEntries
     }
 
     @Synchronized
-    fun remember(url: String, verdict: StreamProbeVerdict) {
-        if (verdict == StreamProbeVerdict.Rejected) verdicts.remove(url) else verdicts[url] = verdict to clock()
+    fun remember(url: String, verdict: StreamProbeVerdict, scope: String) {
+        if (verdict == StreamProbeVerdict.Rejected) verdicts.remove(url) else verdicts[url] = Entry(verdict, scope, clock())
     }
 
     @Synchronized
-    fun recall(url: String): StreamProbeVerdict? {
-        val (verdict, at) = verdicts[url] ?: return null
-        if (clock() - at <= ttlMs) return verdict
+    fun recall(url: String, scope: String): StreamProbeVerdict? {
+        val entry = verdicts[url] ?: return null
+        if (entry.scope == scope && clock() - entry.at in 0..ttlMs) return entry.verdict
         verdicts.remove(url)
         return null
+    }
+
+    @Synchronized
+    fun forget(url: String) {
+        verdicts.remove(url)
     }
 }
 
@@ -833,6 +848,8 @@ class PlaybackResolver private constructor(private val context: Context) {
         val recovery = resilienceEngine.recoveryPlan(reason)
         val provenance = track.playbackManifest?.provenance
         val attributedUrl = attributedPlaybackUrl(track, isVideoMode, failedUrl)
+        recentStreamProbes.forget(track.streamUrl)
+        attributedUrl?.let(recentStreamProbes::forget)
         quarantinePlaybackFailureTargets(track, failureKind, attributedUrl, recovery.quarantineMs, now)
         applyPlaybackRecoveryActions(track, isVideoMode, isOfflineExport, reason, lower, recovery)
 
@@ -3317,7 +3334,8 @@ class PlaybackResolver private constructor(private val context: Context) {
             YoutubeStreamCapability.isTrustedGoogleVideoMedia(url) &&
             url.containsQueryParameter("pot")
         ) return StreamProbeVerdict.Confirmed
-        recentStreamProbes.recall(url)?.let { return it }
+        val probeScope = streamProbeScope()
+        recentStreamProbes.recall(url, probeScope)?.let { return it }
         val requestBuilder = Request.Builder()
             .url(url)
             .get()
@@ -3331,7 +3349,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             headers.forEach { (name, value) -> requestBuilder.header(name, value) }
         }
         val request = requestBuilder.build()
-        val verdict = runCatchingPreservingCancellation {
+        val verdict = try {
             currentStreamProbeClient().newCall(request).execute().use { response ->
                 val contentType = response.header("Content-Type").orEmpty()
                 val headerVerdict = classifyStreamProbeResponse(response.code, contentType, sampleBytes = 1)
@@ -3341,10 +3359,19 @@ class PlaybackResolver private constructor(private val context: Context) {
                     classifyStreamProbeResponse(response.code, contentType, response.peekBody(32L).bytes().size)
                 }
             }
-        }.getOrDefault(StreamProbeVerdict.Inconclusive)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            streamProbeFailureVerdict(error)
+        }
         currentCoroutineContext().ensureActive()
-        recentStreamProbes.remember(url, verdict)
+        recentStreamProbes.remember(url, verdict, probeScope)
         return verdict
+    }
+
+    private fun streamProbeScope(): String {
+        val network = runCatching { connectivityManager?.activeNetwork?.networkHandle }.getOrNull() ?: 0L
+        return "${LevyraNetworkConfiguration.generation}:${resolverGeneration.get()}:$network"
     }
 
     private fun currentStreamProbeClient(): OkHttpClient {
