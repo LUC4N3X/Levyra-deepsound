@@ -5000,6 +5000,7 @@ private fun AlbumOverlay(
             }
         }
         val heroScroll = rememberImmersiveHeroScroll(listState)
+        val albumGlass = rememberTopBlurGlass()
 
         when {
             album == null -> {
@@ -5022,134 +5023,137 @@ private fun AlbumOverlay(
             }
             else -> {
                 val gutter = albumContentGutter(maxWidth)
-                AlbumArtworkWash(
-                    visible = !centeredHero,
-                    artworkUrl = cover,
-                    tint = stage.fieldTop,
-                    base = stage.base,
-                    modifier = Modifier.fillMaxSize()
-                )
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = if (appleTail != null) 0.dp else selection.listBottomPadding(albumBottomInset))
-                ) {
-                    item(key = "album-hero", contentType = "album-hero") {
-                        ImmersiveMediaHero(
-                            title = album.title,
-                            overline = albumOverline,
-                            subtitle = album.artist,
-                            metadata = albumMetadata,
-                            colors = stage,
-                            wide = split,
-                            viewportWidth = maxWidth,
-                            viewportHeight = maxHeight,
-                            topBarHeight = topBarHeight,
-                            onSubtitleClick = onOpenAlbumArtist.takeIf { album.artist.isNotBlank() },
-                            centered = centeredHero,
-                            artworkAspect = canvasAspect,
-                            scroll = heroScroll,
-                            actions = {
-                                ImmersiveMediaActionRow(
-                                    centered = centeredHero,
-                                    primary = ImmersiveMediaPrimaryAction(
-                                        enabled = tracks.isNotEmpty() || trackLoadFailed,
-                                        label = when {
-                                            trackLoadFailed -> strings.exploreSamplesRetry
-                                            albumIsPlaying -> strings.pause
-                                            else -> strings.play
-                                        },
-                                        contentDescription = when {
-                                            trackLoadFailed -> strings.exploreSamplesRetry
-                                            albumIsPlaying -> strings.pause
-                                            else -> strings.play
-                                        },
-                                        icon = when {
-                                            trackLoadFailed -> Icons.Rounded.Refresh
-                                            albumIsPlaying -> Icons.Rounded.Pause
-                                            else -> Icons.Rounded.PlayArrow
-                                        },
-                                        loading = albumIsResolving,
-                                        onClick = when {
-                                            trackLoadFailed -> onRetry
-                                            albumIsActive -> onTogglePlayback
-                                            else -> onPlayAll
+                Box(modifier = Modifier.fillMaxSize().glassBackdropSource(albumGlass)) {
+                    AlbumArtworkWash(
+                        visible = !centeredHero,
+                        artworkUrl = cover,
+                        tint = stage.fieldTop,
+                        base = stage.base,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = if (appleTail != null) 0.dp else selection.listBottomPadding(albumBottomInset))
+                    ) {
+                        item(key = "album-hero", contentType = "album-hero") {
+                            ImmersiveMediaHero(
+                                title = album.title,
+                                overline = albumOverline,
+                                subtitle = album.artist,
+                                metadata = albumMetadata,
+                                colors = stage,
+                                wide = split,
+                                viewportWidth = this@BoxWithConstraints.maxWidth,
+                                viewportHeight = this@BoxWithConstraints.maxHeight,
+                                topBarHeight = topBarHeight,
+                                onSubtitleClick = onOpenAlbumArtist.takeIf { album.artist.isNotBlank() },
+                                centered = centeredHero,
+                                artworkAspect = canvasAspect,
+                                scroll = heroScroll,
+                                artworkUrl = cover,
+                                actions = {
+                                    ImmersiveMediaActionRow(
+                                        centered = centeredHero,
+                                        primary = ImmersiveMediaPrimaryAction(
+                                            enabled = tracks.isNotEmpty() || trackLoadFailed,
+                                            label = when {
+                                                trackLoadFailed -> strings.exploreSamplesRetry
+                                                albumIsPlaying -> strings.pause
+                                                else -> strings.play
+                                            },
+                                            contentDescription = when {
+                                                trackLoadFailed -> strings.exploreSamplesRetry
+                                                albumIsPlaying -> strings.pause
+                                                else -> strings.play
+                                            },
+                                            icon = when {
+                                                trackLoadFailed -> Icons.Rounded.Refresh
+                                                albumIsPlaying -> Icons.Rounded.Pause
+                                                else -> Icons.Rounded.PlayArrow
+                                            },
+                                            loading = albumIsResolving,
+                                            onClick = when {
+                                                trackLoadFailed -> onRetry
+                                                albumIsActive -> onTogglePlayback
+                                                else -> onPlayAll
+                                            }
+                                        ),
+                                        shuffleLabel = strings.shuffle,
+                                        downloadLabel = strings.download,
+                                        colors = stage,
+                                        shuffleEnabled = tracks.size > 1 && !trackLoadFailed,
+                                        downloadEnabled = tracks.isNotEmpty(),
+                                        onShuffle = onShuffleAll,
+                                        onDownload = onDownloadAlbum,
+                                        secondary = {
+                                            ImmersiveMediaQuietAction(
+                                                icon = if (albumSaved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                                                label = if (albumSaved) strings.removeFromFavorites else strings.addToFavorites,
+                                                enabled = tracks.isNotEmpty(),
+                                                colors = stage,
+                                                active = albumSaved,
+                                                activeTint = LevyraPink,
+                                                toggleable = true,
+                                                onClick = onToggleAlbumFavorite
+                                            )
                                         }
-                                    ),
-                                    shuffleLabel = strings.shuffle,
-                                    downloadLabel = strings.download,
-                                    colors = stage,
-                                    shuffleEnabled = tracks.size > 1 && !trackLoadFailed,
-                                    downloadEnabled = tracks.isNotEmpty(),
-                                    onShuffle = onShuffleAll,
-                                    onDownload = onDownloadAlbum,
-                                    secondary = {
-                                        ImmersiveMediaQuietAction(
-                                            icon = if (albumSaved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                            label = if (albumSaved) strings.removeFromFavorites else strings.addToFavorites,
-                                            enabled = tracks.isNotEmpty(),
-                                            colors = stage,
-                                            active = albumSaved,
-                                            activeTint = LevyraPink,
-                                            toggleable = true,
-                                            onClick = onToggleAlbumFavorite
+                                    )
+                                },
+                                artwork = {
+                                    AlbumArtworkLayer(
+                                        cover = cover,
+                                        title = album.title,
+                                        motionArtwork = state.albumMotionArtwork,
+                                        motionEnabled = motionEnabled,
+                                        canvasQuality = state.interfaceSettings.canvasQuality,
+                                        staticMotion = !centeredHero,
+                                        onVideoAspect = { canvasAspect = it },
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            )
+                        }
+                        if (description.isNotBlank()) {
+                            item(key = "album-description", contentType = "album-description") {
+                                val canToggleDescription = albumDescriptionExpanded || albumDescriptionOverflows
+                                Column(
+                                    modifier = Modifier
+                                        .padding(start = gutter, end = gutter, top = 4.dp, bottom = 16.dp)
+                                        .fillMaxWidth()
+                                        .clip(LevyraPlayerDesign.ShapeSm)
+                                        .clickable(enabled = canToggleDescription, role = Role.Button) {
+                                            albumDescriptionExpanded = !albumDescriptionExpanded
+                                        }
+                                        .padding(horizontal = LevyraPlayerDesign.SpaceXs, vertical = LevyraPlayerDesign.SpaceSm),
+                                    verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceXs)
+                                ) {
+                                    Text(
+                                        text = description,
+                                        color = listStage.contentMuted,
+                                        fontSize = 14.sp,
+                                        lineHeight = 21.sp,
+                                        letterSpacing = (-0.1).sp,
+                                        maxLines = if (albumDescriptionExpanded) Int.MAX_VALUE else 3,
+                                        overflow = TextOverflow.Ellipsis,
+                                        onTextLayout = { result ->
+                                            if (!albumDescriptionExpanded) {
+                                                albumDescriptionOverflows = result.hasVisualOverflow
+                                            }
+                                        }
+                                    )
+                                    if (canToggleDescription) {
+                                        ArtistTonalPill(
+                                            text = if (albumDescriptionExpanded) strings.showLess else strings.readAll,
+                                            icon = if (albumDescriptionExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                                            onClick = { albumDescriptionExpanded = !albumDescriptionExpanded }
                                         )
                                     }
-                                )
-                            },
-                            artwork = {
-                                AlbumArtworkLayer(
-                                    cover = cover,
-                                    title = album.title,
-                                    motionArtwork = state.albumMotionArtwork,
-                                    motionEnabled = motionEnabled,
-                                    canvasQuality = state.interfaceSettings.canvasQuality,
-                                    staticMotion = !centeredHero,
-                                    onVideoAspect = { canvasAspect = it },
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                            }
-                        )
-                    }
-                    if (description.isNotBlank()) {
-                        item(key = "album-description", contentType = "album-description") {
-                            val canToggleDescription = albumDescriptionExpanded || albumDescriptionOverflows
-                            Column(
-                                modifier = Modifier
-                                    .padding(start = gutter, end = gutter, top = 4.dp, bottom = 16.dp)
-                                    .fillMaxWidth()
-                                    .clip(LevyraPlayerDesign.ShapeSm)
-                                    .clickable(enabled = canToggleDescription, role = Role.Button) {
-                                        albumDescriptionExpanded = !albumDescriptionExpanded
-                                    }
-                                    .padding(horizontal = LevyraPlayerDesign.SpaceXs, vertical = LevyraPlayerDesign.SpaceSm),
-                                verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceXs)
-                            ) {
-                                Text(
-                                    text = description,
-                                    color = listStage.contentMuted,
-                                    fontSize = 14.sp,
-                                    lineHeight = 21.sp,
-                                    letterSpacing = (-0.1).sp,
-                                    maxLines = if (albumDescriptionExpanded) Int.MAX_VALUE else 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    onTextLayout = { result ->
-                                        if (!albumDescriptionExpanded) {
-                                            albumDescriptionOverflows = result.hasVisualOverflow
-                                        }
-                                    }
-                                )
-                                if (canToggleDescription) {
-                                    ArtistTonalPill(
-                                        text = if (albumDescriptionExpanded) strings.showLess else strings.readAll,
-                                        icon = if (albumDescriptionExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-                                        onClick = { albumDescriptionExpanded = !albumDescriptionExpanded }
-                                    )
                                 }
                             }
                         }
+                        albumTrackItems(gutter)
                     }
-                    albumTrackItems(gutter)
                 }
             }
         }
@@ -5163,6 +5167,8 @@ private fun AlbumOverlay(
             backLabel = strings.back,
             onBack = onClose,
             heroScroll = heroScroll,
+            glass = albumGlass,
+            artworkUrl = cover,
             actions = {
                 CenteredAlbumDownloadAction(hasAlbum = album != null, centered = centeredHero, label = strings.download, enabled = tracks.isNotEmpty(), onDownload = onDownloadAlbum)
                 if (album != null) {

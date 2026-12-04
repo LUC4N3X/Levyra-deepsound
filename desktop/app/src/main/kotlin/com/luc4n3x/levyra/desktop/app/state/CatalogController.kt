@@ -42,7 +42,9 @@ data class CollectionUiState(
     val artist: ArtistDetail? = null,
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
-    val error: String = ""
+    val error: String = "",
+    val description: String = "",
+    val metadata: String = ""
 ) {
     val canLoadMore: Boolean get() = page.cursor != null && !loadingMore && !loading
 }
@@ -228,6 +230,33 @@ class CatalogController(
         }
     }
 
+    fun loadAllCollectionTracks(onLoaded: (List<Track>) -> Unit) {
+        val snapshot = collectionState.value
+        val ref = snapshot.ref ?: return
+        scope.launch {
+            var page = snapshot.page
+            try {
+                var fetched = 0
+                while (fetched < MAX_COLLECTION_PAGES) {
+                    val cursor = page.cursor ?: break
+                    page = page.mergedWith(catalog.collectionMore(ref, cursor))
+                    fetched++
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                if (collectionState.value.ref?.url == ref.url) {
+                    collectionState.value = collectionState.value.copy(error = error.message ?: LOAD_ERROR)
+                }
+                return@launch
+            }
+            if (collectionState.value.ref?.url == ref.url) {
+                collectionState.value = collectionState.value.copy(page = page)
+            }
+            onLoaded(page.tracks)
+        }
+    }
+
     fun loadMoreCollection() {
         val current = collectionState.value
         val ref = current.ref ?: return
@@ -263,7 +292,9 @@ class CatalogController(
             collectionState.value = CollectionUiState(
                 ref = detail.ref,
                 page = detail.page,
-                artist = detail.artist
+                artist = detail.artist,
+                description = detail.description,
+                metadata = detail.metadata
             )
             val artist = detail.artist ?: return
             coroutineScope {
@@ -321,6 +352,7 @@ class CatalogController(
         const val SUGGESTION_DEBOUNCE_MS = 260L
         const val SEARCH_ERROR = "Ricerca non riuscita"
         const val LOAD_ERROR = "Caricamento non riuscito"
+        const val MAX_COLLECTION_PAGES = 100
         const val COLLECTION_ERROR = "Contenuto non disponibile"
     }
 }

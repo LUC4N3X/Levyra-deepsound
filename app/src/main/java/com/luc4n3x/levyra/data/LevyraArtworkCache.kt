@@ -143,7 +143,7 @@ object LevyraArtworkCache {
         }
     }
 
-    private fun memoryDeviceProfile(context: Context): ArtworkMemoryDeviceProfile {
+    internal fun memoryDeviceProfile(context: Context): ArtworkMemoryDeviceProfile {
         val activityManager = context.getSystemService(ActivityManager::class.java)
         val memoryClassMb = activityManager?.memoryClass?.coerceAtLeast(64) ?: 256
         val largeMemoryClassMb = activityManager?.largeMemoryClass?.coerceAtLeast(memoryClassMb) ?: memoryClassMb

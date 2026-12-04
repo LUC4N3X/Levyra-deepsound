@@ -217,18 +217,27 @@ class CatalogRepository(
         )
     }
 
-    private fun fetchPlaylistDetail(ref: CollectionRef): CollectionDetail {
+    private suspend fun fetchPlaylistDetail(ref: CollectionRef): CollectionDetail = coroutineScope {
+        val header = async {
+            runCatching { musicBrowse("VL" + CatalogMapper.collectionIdOf(ref.url).removePrefix("VL"))?.let(CollectionHeaderParser::parse) }.getOrNull()
+        }
         val info = PlaylistInfo.getInfo(service, ref.url)
         val page = CatalogMapper.toPage(info.relatedItems.orEmpty(), info.nextPage, null)
         val artwork = ref.artworkUrl.ifBlank { info.thumbnailUrl.orEmpty() }
-        return CollectionDetail(
+        val localized = header.await()
+        CollectionDetail(
             ref = ref.copy(
-                title = info.name.orEmpty().ifBlank { ref.title },
+                title = localized?.title.orEmpty()
+                    .ifBlank { ref.title.takeUnless { it == ref.url }.orEmpty() }
+                    .ifBlank { info.name.orEmpty() }
+                    .ifBlank { ref.title },
                 subtitle = CatalogMapper.cleanArtist(info.uploaderName.orEmpty()).ifBlank { ref.subtitle },
                 artworkUrl = artwork.ifBlank { page.tracks.firstOrNull()?.artworkUrl.orEmpty() },
                 itemCount = info.streamCount.coerceAtLeast(0L).takeIf { it > 0 } ?: page.tracks.size.toLong()
             ),
-            page = page
+            page = page,
+            description = localized?.description.orEmpty(),
+            metadata = localized?.metadata.orEmpty()
         )
     }
 
