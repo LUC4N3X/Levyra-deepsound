@@ -30,7 +30,8 @@ private const val PROBE_LIMIT_BYTES = 65_536
 @RunWith(AndroidJUnit4::class)
 class YoutubeEngineBenchmark {
     private var benchmarkProxy: Proxy? = null
-    private val ids = listOf(
+    private var coldOnly = false
+    private var ids = listOf(
         "fJ9rUzIMcZQ", "kJQP7kiw5Fk", "hTWKbfoikeg", "YQHsXMglC9A",
         "09R8_2nJtjg", "RgKAFK5djSk", "JGwWNGJdvx8", "OPf0YbXqDm0",
         "60ItHLz5WEA", "CevxZvSJLk8", "lp-EO5I60KA", "2Vv-BfVoq4g"
@@ -41,6 +42,10 @@ class YoutubeEngineBenchmark {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("ytEngineBenchmark") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        args.getString("benchmarkIds")?.split(',')?.map(String::trim)?.filter { it.length == 11 }?.takeIf { it.isNotEmpty() }?.let {
+            ids = it
+            coldOnly = true
+        }
         val originalSettings = LevyraNetworkConfiguration.current()
         val proxyOverridable = !LevyraNetworkConfiguration.hasProxyPassword()
         benchmarkProxy = args.getString("benchmarkProxy")?.takeIf { proxyOverridable && it.contains(':') }?.let { value ->
@@ -81,9 +86,11 @@ class YoutubeEngineBenchmark {
         )
 
         ids.forEach { id -> measure(resolver, "cold", id) }
-        ids.forEach { id -> measure(resolver, "warm", id) }
-        coroutineScope {
-            ids.take(6).map { id -> async { measure(resolver, "burst", id, verifyBytes = false) } }.awaitAll()
+        if (!coldOnly) {
+            ids.forEach { id -> measure(resolver, "warm", id) }
+            coroutineScope {
+                ids.take(6).map { id -> async { measure(resolver, "burst", id, verifyBytes = false) } }.awaitAll()
+            }
         }
 
         val memory = Debug.MemoryInfo().also(Debug::getMemoryInfo)
