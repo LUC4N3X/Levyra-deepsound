@@ -157,7 +157,7 @@ internal fun Top100Card(label: String, date: String, global: Boolean, slot: Int,
 private val VinylCardWidth: Dp = 264.dp
 
 @Composable
-internal fun Top100VinylCard(label: String, date: String, global: Boolean, slot: Int, onClick: () -> Unit, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
+internal fun Top100VinylCard(label: String, date: String, mark: String, global: Boolean, slot: Int, onClick: () -> Unit, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
     val tones = remember(global, slot) {
         val hue = if (global) SEED_HUE else SEED_HUE + (slot + 1) * (360f / HUE_SLOTS)
         Triple(hsb(SEED_HUE, 0.30f, 0.13f), hsb(SEED_HUE, 0.30f, 0.17f), hsb(hue, 0.36f, 0.82f))
@@ -172,7 +172,7 @@ internal fun Top100VinylCard(label: String, date: String, global: Boolean, slot:
         Column(Modifier.fillMaxHeight().fillMaxWidth(ChartVinylSleeve).padding(start = 18.dp, top = 18.dp, end = 12.dp, bottom = 16.dp)) {
             Text(date, color = tones.third, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp, maxLines = 1)
             Spacer(Modifier.weight(1f))
-            Text("TOP", color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp, maxLines = 1)
+            Text(mark.uppercase(), color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp, maxLines = 1)
             Text("100", color = Color.White, fontSize = 50.sp, lineHeight = 50.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp, maxLines = 1)
             Text(label, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

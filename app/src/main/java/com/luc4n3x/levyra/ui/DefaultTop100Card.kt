@@ -41,7 +41,7 @@ private fun defaultVinylTones(global: Boolean, slot: Int): DefaultVinylTones {
 }
 
 @Composable
-internal fun DefaultTop100Card(label: String, date: String, global: Boolean, slot: Int, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
+internal fun DefaultTop100Card(label: String, date: String, mark: String, global: Boolean, slot: Int, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
     val tones = remember(global, slot) { defaultVinylTones(global, slot) }
     Box(modifier.clip(DefaultTop100Shape).chartVinyl(tones.base, tones.sleeve, tones.label, travel)) {
         Column(
@@ -52,7 +52,7 @@ internal fun DefaultTop100Card(label: String, date: String, global: Boolean, slo
         ) {
             Text(date, color = tones.label, fontSize = fixedSp(10f), fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp, maxLines = 1)
             Spacer(Modifier.weight(1f))
-            Text("TOP", color = Color.White.copy(alpha = 0.6f), fontSize = fixedSp(12f), fontWeight = FontWeight.Black, letterSpacing = 3.sp, maxLines = 1)
+            Text(mark.uppercase(), color = Color.White.copy(alpha = 0.6f), fontSize = fixedSp(12f), fontWeight = FontWeight.Black, letterSpacing = 3.sp, maxLines = 1)
             Text(
                 "100",
                 color = Color.White,

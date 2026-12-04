@@ -31,14 +31,98 @@ internal enum class CityLandmark(val keys: List<String>) {
     BigBen(listOf("london", "londra", "londres", "londen")),
     EmpireState(listOf("new york", "nueva york", "nyc", "new york city")),
     Palms(listOf("los angeles", "hollywood")),
-    Beach(listOf("miami")),
+    Beach(listOf("miami", "vice city")),
     TokyoTower(listOf("tokyo", "tokio")),
     GoldenGate(listOf("san francisco")),
     Chicago(listOf("chicago")),
     TvTower(listOf("berlin", "berlino")),
     Sagrada(listOf("barcelona", "barcellona", "barcelone")),
     Opera(listOf("sydney")),
-    Needle(listOf("seattle"));
+    Needle(listOf("seattle")),
+    Accra(listOf("accra")),
+    Almaty(listOf("almaty", "alma ata")),
+    Atlanta(listOf("atlanta")),
+    Auckland(listOf("auckland")),
+    Austin(listOf("austin")),
+    Bangkok(listOf("bangkok")),
+    Beijing(listOf("beijing", "pechino", "pekin", "peking")),
+    Bengaluru(listOf("bengaluru", "bangalore")),
+    Birmingham(listOf("birmingham")),
+    Bogota(listOf("bogota")),
+    Bordeaux(listOf("bordeaux", "burdeos")),
+    Brisbane(listOf("brisbane")),
+    Budapest(listOf("budapest")),
+    BuenosAires(listOf("buenos aires")),
+    Busan(listOf("busan", "pusan")),
+    Calgary(listOf("calgary")),
+    CapeTown(listOf("cape town", "citta del capo", "ciudad del cabo", "kapstadt", "le cap")),
+    Chengdu(listOf("chengdu")),
+    Cologne(listOf("cologne", "koln", "colonia")),
+    Copenhagen(listOf("copenhagen", "copenaghen", "kobenhavn", "copenhague", "kopenhagen")),
+    Dallas(listOf("dallas")),
+    Delhi(listOf("delhi")),
+    Dubai(listOf("dubai")),
+    Dublin(listOf("dublin", "dublino")),
+    Durban(listOf("durban")),
+    Edmonton(listOf("edmonton")),
+    Frankfurt(listOf("frankfurt", "francoforte", "francfort", "frankfort")),
+    Fukuoka(listOf("fukuoka")),
+    Glasgow(listOf("glasgow")),
+    Guadalajara(listOf("guadalajara")),
+    Guatemala(listOf("guatemala")),
+    Hamburg(listOf("hamburg", "amburgo", "hamburgo", "hambourg")),
+    Houston(listOf("houston")),
+    Istanbul(listOf("istanbul", "estambul")),
+    Jakarta(listOf("jakarta", "giacarta", "yakarta")),
+    Johannesburg(listOf("johannesburg", "johannesburgo")),
+    Kingston(listOf("kingston")),
+    KualaLumpur(listOf("kuala lumpur")),
+    Kyiv(listOf("kyiv", "kiev", "kiew", "kijow")),
+    Kyoto(listOf("kyoto")),
+    Lagos(listOf("lagos")),
+    Lima(listOf("lima")),
+    Liverpool(listOf("liverpool")),
+    Lyon(listOf("lyon", "lione")),
+    Madrid(listOf("madrid")),
+    Manchester(listOf("manchester")),
+    Manila(listOf("manila", "manille")),
+    Marseille(listOf("marseille", "marsiglia", "marsella")),
+    Medellin(listOf("medellin")),
+    Melbourne(listOf("melbourne")),
+    MexicoCity(listOf("mexico city", "ciudad de mexico", "citta del messico", "mexiko stadt", "cdmx")),
+    Monterrey(listOf("monterrey")),
+    Montreal(listOf("montreal")),
+    Mumbai(listOf("mumbai", "bombay")),
+    Munich(listOf("munich", "munchen", "monaco di baviera", "munique")),
+    Nagoya(listOf("nagoya")),
+    Naha(listOf("naha", "okinawa")),
+    Nairobi(listOf("nairobi")),
+    Nashville(listOf("nashville")),
+    Osaka(listOf("osaka")),
+    Ottawa(listOf("ottawa")),
+    Prague(listOf("prague", "praga", "praha", "prag")),
+    Quebec(listOf("quebec")),
+    Rio(listOf("rio de janeiro", "rio")),
+    Riyadh(listOf("riyadh", "riad", "riyad")),
+    SanJose(listOf("san jose")),
+    SanJuan(listOf("san juan")),
+    Santiago(listOf("santiago")),
+    SantoDomingo(listOf("santo domingo")),
+    Sapporo(listOf("sapporo")),
+    Sendai(listOf("sendai")),
+    Seoul(listOf("seoul", "seul")),
+    Shanghai(listOf("shanghai", "shangai", "schanghai", "xangai")),
+    SaoPaulo(listOf("sao paulo", "san paolo")),
+    Taipei(listOf("taipei")),
+    TelAviv(listOf("tel aviv")),
+    Toronto(listOf("toronto")),
+    Vancouver(listOf("vancouver")),
+    Vienna(listOf("vienna", "wien", "viena", "vienne")),
+    Warsaw(listOf("warsaw", "varsavia", "warszawa", "varsovia", "varsovie", "warschau")),
+    Washington(listOf("washington")),
+    Winnipeg(listOf("winnipeg")),
+    Wuhan(listOf("wuhan")),
+    Zurich(listOf("zurich", "zurigo"));
 
     companion object {
         private val marks = Regex("\\p{M}+")
@@ -52,12 +136,13 @@ internal enum class CityLandmark(val keys: List<String>) {
     }
 }
 
-private class CitySketch(val width: Float, val height: Float) {
+internal class CitySketch(val width: Float, val height: Float) {
     val back = Path()
     val body = Path()
     val detail = Path()
     val cables = Path()
     var water = 0f
+    val ground: Float get() = if (water > 0f) water else 1f
 
     fun x(value: Float) = value * width
     fun y(value: Float) = value * height
@@ -149,13 +234,97 @@ private fun CitySketch.draw(landmark: CityLandmark) {
         CityLandmark.Sagrada -> sagrada()
         CityLandmark.Opera -> opera()
         CityLandmark.Needle -> needle()
+        CityLandmark.Accra -> accra()
+        CityLandmark.Almaty -> almaty()
+        CityLandmark.Atlanta -> atlanta()
+        CityLandmark.Auckland -> auckland()
+        CityLandmark.Austin -> austin()
+        CityLandmark.Bangkok -> bangkok()
+        CityLandmark.Beijing -> beijing()
+        CityLandmark.Bengaluru -> bengaluru()
+        CityLandmark.Birmingham -> birmingham()
+        CityLandmark.Bogota -> bogota()
+        CityLandmark.Bordeaux -> bordeaux()
+        CityLandmark.Brisbane -> brisbane()
+        CityLandmark.Budapest -> budapest()
+        CityLandmark.BuenosAires -> buenosAires()
+        CityLandmark.Busan -> busan()
+        CityLandmark.Calgary -> calgary()
+        CityLandmark.CapeTown -> capeTown()
+        CityLandmark.Chengdu -> chengdu()
+        CityLandmark.Cologne -> cologne()
+        CityLandmark.Copenhagen -> copenhagen()
+        CityLandmark.Dallas -> dallas()
+        CityLandmark.Delhi -> delhi()
+        CityLandmark.Dubai -> dubai()
+        CityLandmark.Dublin -> dublin()
+        CityLandmark.Durban -> durban()
+        CityLandmark.Edmonton -> edmonton()
+        CityLandmark.Frankfurt -> frankfurt()
+        CityLandmark.Fukuoka -> fukuoka()
+        CityLandmark.Glasgow -> glasgow()
+        CityLandmark.Guadalajara -> guadalajara()
+        CityLandmark.Guatemala -> guatemala()
+        CityLandmark.Hamburg -> hamburg()
+        CityLandmark.Houston -> houston()
+        CityLandmark.Istanbul -> istanbul()
+        CityLandmark.Jakarta -> jakarta()
+        CityLandmark.Johannesburg -> johannesburg()
+        CityLandmark.Kingston -> kingston()
+        CityLandmark.KualaLumpur -> kualaLumpur()
+        CityLandmark.Kyiv -> kyiv()
+        CityLandmark.Kyoto -> kyoto()
+        CityLandmark.Lagos -> lagos()
+        CityLandmark.Lima -> lima()
+        CityLandmark.Liverpool -> liverpool()
+        CityLandmark.Lyon -> lyon()
+        CityLandmark.Madrid -> madrid()
+        CityLandmark.Manchester -> manchester()
+        CityLandmark.Manila -> manila()
+        CityLandmark.Marseille -> marseille()
+        CityLandmark.Medellin -> medellin()
+        CityLandmark.Melbourne -> melbourne()
+        CityLandmark.MexicoCity -> mexicoCity()
+        CityLandmark.Monterrey -> monterrey()
+        CityLandmark.Montreal -> montreal()
+        CityLandmark.Mumbai -> mumbai()
+        CityLandmark.Munich -> munich()
+        CityLandmark.Nagoya -> nagoya()
+        CityLandmark.Naha -> naha()
+        CityLandmark.Nairobi -> nairobi()
+        CityLandmark.Nashville -> nashville()
+        CityLandmark.Osaka -> osaka()
+        CityLandmark.Ottawa -> ottawa()
+        CityLandmark.Prague -> prague()
+        CityLandmark.Quebec -> quebec()
+        CityLandmark.Rio -> rio()
+        CityLandmark.Riyadh -> riyadh()
+        CityLandmark.SanJose -> sanJose()
+        CityLandmark.SanJuan -> sanJuan()
+        CityLandmark.Santiago -> santiago()
+        CityLandmark.SantoDomingo -> santoDomingo()
+        CityLandmark.Sapporo -> sapporo()
+        CityLandmark.Sendai -> sendai()
+        CityLandmark.Seoul -> seoul()
+        CityLandmark.Shanghai -> shanghai()
+        CityLandmark.SaoPaulo -> saoPaulo()
+        CityLandmark.Taipei -> taipei()
+        CityLandmark.TelAviv -> telAviv()
+        CityLandmark.Toronto -> toronto()
+        CityLandmark.Vancouver -> vancouver()
+        CityLandmark.Vienna -> vienna()
+        CityLandmark.Warsaw -> warsaw()
+        CityLandmark.Washington -> washington()
+        CityLandmark.Winnipeg -> winnipeg()
+        CityLandmark.Wuhan -> wuhan()
+        CityLandmark.Zurich -> zurich()
     }
 }
 
-private fun CitySketch.lowCity(vararg blocks: Float) {
+internal fun CitySketch.lowCity(vararg blocks: Float) {
     var index = 0
     while (index < blocks.size) {
-        rect(back, blocks[index], blocks[index + 1], blocks[index + 2], 1f)
+        rect(back, blocks[index], blocks[index + 1], blocks[index + 2], ground)
         index += 3
     }
 }
@@ -383,7 +552,7 @@ private fun CitySketch.frond(cx: Float, cy: Float, dx: Float, dy: Float) {
     body.close()
 }
 
-private fun CitySketch.palm(base: Float, top: Float, lean: Float, ground: Float) {
+internal fun CitySketch.palm(base: Float, top: Float, lean: Float, ground: Float) {
     body.moveTo(x(base - 0.012f), y(ground))
     body.quadraticTo(x(base + lean * 0.3f), y((ground + top) / 2f), x(base + lean - 0.008f), y(top))
     body.lineTo(x(base + lean + 0.008f), y(top))

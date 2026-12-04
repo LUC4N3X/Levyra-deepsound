@@ -84,6 +84,7 @@ import com.luc4n3x.levyra.ui.i18n.DailyTop100Copy
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.cityChartsCopy
 import com.luc4n3x.levyra.ui.i18n.dailyTop100Copy
+import com.luc4n3x.levyra.ui.i18n.dailyTop100Mark
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 import com.luc4n3x.levyra.viewmodel.DailyChartRef
 import com.luc4n3x.levyra.viewmodel.DailyTop100ChartUiState
@@ -121,6 +122,7 @@ internal fun ExploreDailyTop100(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { dailyTop100Copy(strings.code) }
+    val mark = remember(strings.code) { dailyTop100Mark(strings.code) }
     LaunchedEffect(storefront, strings.code) {
         viewModel.load(storefront, strings.code)
     }
@@ -196,7 +198,7 @@ internal fun ExploreDailyTop100(
                     }
                     if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
                         DefaultTop100Card(
-                            label, date, chart.global, slots[index],
+                            label, date, mark, chart.global, slots[index],
                             Modifier.size(DefaultTop100Width, Top100CoverSize)
                                 .semantics(mergeDescendants = true) { contentDescription = "${copy.title}, $label" }
                                 .levyraPressable(onClick = { viewModel.open(DailyChartRef.Country(chart)) }, role = Role.Button, pressedScale = LevyraPressScale.Tile),

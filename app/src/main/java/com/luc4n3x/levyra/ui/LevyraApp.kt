@@ -24833,11 +24833,7 @@ private fun ExploreScreen(
             )
         }
     } else null
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(if (LevyraIsDefaultSkin) LevyraInk else Color.Transparent)
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         if (LevyraIsAtelier) {
             AtelierExploreEntry(state, viewModel, freshTracks, listState, exploreBottomInset, editorialContent)
         } else if (LevyraIsMono) {

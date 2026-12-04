@@ -60,6 +60,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.news.NewsStory
 import com.luc4n3x.levyra.ui.i18n.dailyTop100Copy
+import com.luc4n3x.levyra.ui.i18n.dailyTop100Mark
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import com.luc4n3x.levyra.ui.i18n.exploreEditorialCopy
 import java.time.LocalDate
@@ -85,6 +86,7 @@ fun ExploreScreen(
     val locale = remember(code) { Locale.forLanguageTag(code) }
     val editorial = remember(code) { exploreEditorialCopy(code) }
     val top100 = remember(code) { dailyTop100Copy(code) }
+    val top100Mark = remember(code) { dailyTop100Mark(code) }
     val newRelease = remember(code) { discoveryCopy(code).reasonNewRelease }
     val allLabel = remember(code) { SharedStrings.forCode(code).all }
     LaunchedEffect(contentCountry, code) { onLoad(contentCountry, code) }
@@ -172,7 +174,7 @@ fun ExploreScreen(
                         items(state.daily.size, key = { "top100-${state.daily[it].playlistId}" }) { index ->
                             val chart = state.daily[index]
                             val label = if (chart.global) top100.global else chart.label
-                            Top100VinylCard(label, chartDay, chart.global, dailySlots[index], onClick = {
+                            Top100VinylCard(label, chartDay, top100Mark, chart.global, dailySlots[index], onClick = {
                                 onOpenChart(OpenChart(chart.playlistId, label, "Top 100", chart.global, city = false, slot = dailySlots[index]), "")
                             }, travel = { chartRow.itemTravel(index) })
                         }
