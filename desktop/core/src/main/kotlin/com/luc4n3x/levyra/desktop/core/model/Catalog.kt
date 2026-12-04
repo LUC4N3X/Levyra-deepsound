@@ -80,5 +80,7 @@ data class ArtistDetail(
 data class CollectionDetail(
     val ref: CollectionRef,
     val page: CatalogPage,
-    val artist: ArtistDetail? = null
+    val artist: ArtistDetail? = null,
+    val description: String = "",
+    val metadata: String = ""
 )

@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.ArtworkHeaderBackdrop
 import com.luc4n3x.levyra.desktop.app.ui.components.EmptyState
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
@@ -91,90 +92,92 @@ fun PlaylistScreen(
         }
 
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(20.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Artwork(
-                    url = playlist.artworkUrl,
-                    modifier = Modifier.size(160.dp),
-                    cornerRadius = 16.dp,
-                    iconSize = 40.dp
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (renaming) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            OutlinedTextField(
-                                value = draftName,
-                                onValueChange = { draftName = it },
-                                singleLine = true,
-                                label = { Text(strings.playlistName) },
-                                modifier = Modifier.tracksTextInputFocus()
-                            )
-                            Button(
-                                onClick = {
-                                    onRename(draftName)
-                                    renaming = false
-                                },
-                                enabled = draftName.isNotBlank()
-                            ) {
-                                Text(strings.save)
-                            }
-                        }
-                    } else {
-                        Text(
-                            text = playlist.name,
-                            style = MaterialTheme.typography.headlineMedium,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    Text(
-                        text = "${playlist.tracks.size} ${strings.playlistTracks}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+            ArtworkHeaderBackdrop(playlist.artworkUrl, Modifier.padding(vertical = 8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Artwork(
+                        url = playlist.artworkUrl,
+                        modifier = Modifier.size(160.dp),
+                        cornerRadius = 16.dp,
+                        iconSize = 40.dp
                     )
-                    if (syncLink != null) {
-                        val syncCopy = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode).playlistSyncCopy }
-                        Text(
-                            text = listOfNotNull(
-                                syncCopy[PlaylistSyncText.Linked],
-                                when {
-                                    syncing -> syncCopy[PlaylistSyncText.Syncing]
-                                    syncLink.lastError.isNotBlank() -> null
-                                    syncLink.lastSyncedAt > 0L -> syncCopy.format(PlaylistSyncText.LastSynced, time = desktopSyncTime(syncLink.lastSyncedAt, strings.languageCode))
-                                    else -> syncCopy[PlaylistSyncText.NotSynced]
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (renaming) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                OutlinedTextField(
+                                    value = draftName,
+                                    onValueChange = { draftName = it },
+                                    singleLine = true,
+                                    label = { Text(strings.playlistName) },
+                                    modifier = Modifier.tracksTextInputFocus()
+                                )
+                                Button(
+                                    onClick = {
+                                        onRename(draftName)
+                                        renaming = false
+                                    },
+                                    enabled = draftName.isNotBlank()
+                                ) {
+                                    Text(strings.save)
                                 }
-                            ).joinToString(" · "),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (syncLink.lastError.isNotBlank() && !syncing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                            }
+                        } else {
+                            Text(
+                                text = playlist.name,
+                                style = MaterialTheme.typography.headlineMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Text(
+                            text = "${playlist.tracks.size} ${strings.playlistTracks}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    }
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Button(onClick = onPlayAll, enabled = playlist.tracks.isNotEmpty()) {
-                            Text(strings.playAll)
+                        if (syncLink != null) {
+                            val syncCopy = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode).playlistSyncCopy }
+                            Text(
+                                text = listOfNotNull(
+                                    syncCopy[PlaylistSyncText.Linked],
+                                    when {
+                                        syncing -> syncCopy[PlaylistSyncText.Syncing]
+                                        syncLink.lastError.isNotBlank() -> null
+                                        syncLink.lastSyncedAt > 0L -> syncCopy.format(PlaylistSyncText.LastSynced, time = desktopSyncTime(syncLink.lastSyncedAt, strings.languageCode))
+                                        else -> syncCopy[PlaylistSyncText.NotSynced]
+                                    }
+                                ).joinToString(" · "),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (syncLink.lastError.isNotBlank() && !syncing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                            )
                         }
-                        OutlinedButton(onClick = onShuffleAll, enabled = playlist.tracks.isNotEmpty()) {
-                            Text(strings.shufflePlay)
-                        }
-                        OutlinedButton(onClick = { renaming = !renaming }) {
-                            Text(strings.playlistRename)
-                        }
-                        OutlinedButton(onClick = onExport, enabled = playlist.tracks.isNotEmpty()) {
-                            Text(strings.playlistExport)
-                        }
-                        OutlinedButton(onClick = onOpenSync) {
-                            Text(remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode).playlistSyncCopy[PlaylistSyncText.MenuAction] })
-                        }
-                        OutlinedButton(onClick = onDelete) {
-                            Text(strings.playlistDelete)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(onClick = onPlayAll, enabled = playlist.tracks.isNotEmpty()) {
+                                Text(strings.playAll)
+                            }
+                            OutlinedButton(onClick = onShuffleAll, enabled = playlist.tracks.isNotEmpty()) {
+                                Text(strings.shufflePlay)
+                            }
+                            OutlinedButton(onClick = { renaming = !renaming }) {
+                                Text(strings.playlistRename)
+                            }
+                            OutlinedButton(onClick = onExport, enabled = playlist.tracks.isNotEmpty()) {
+                                Text(strings.playlistExport)
+                            }
+                            OutlinedButton(onClick = onOpenSync) {
+                                Text(remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode).playlistSyncCopy[PlaylistSyncText.MenuAction] })
+                            }
+                            OutlinedButton(onClick = onDelete) {
+                                Text(strings.playlistDelete)
+                            }
                         }
                     }
                 }

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.media
 
+import android.os.Build
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -29,6 +30,7 @@ import kotlin.math.roundToInt
 internal class ImmersiveHeroScroll(private val listState: LazyListState) {
     internal var heroHeightPx = 0f
     internal var blur = false
+    internal val blurEffects = HashMap<Int, RenderEffect>()
 
     fun offsetPx(): Float =
         if (listState.firstVisibleItemIndex > 0) Float.POSITIVE_INFINITY else listState.firstVisibleItemScrollOffset.toFloat()
@@ -75,7 +77,7 @@ internal fun Modifier.immersiveHeroArtworkMotion(scroll: ImmersiveHeroScroll?): 
         translationY = offset * HERO_PARALLAX
         scaleX = zoom
         scaleY = zoom
-        renderEffect = if (scroll.blur) heroBlur(fraction * HeroMaxBlur.toPx()) else null
+        renderEffect = if (scroll.blur) scroll.heroBlur(fraction, HeroMaxBlur.toPx()) else null
     }
 
 internal fun Modifier.immersiveHeroDim(scroll: ImmersiveHeroScroll?, base: Color): Modifier =
@@ -87,7 +89,7 @@ internal fun Modifier.immersiveHeroDim(scroll: ImmersiveHeroScroll?, base: Color
 internal fun Modifier.immersiveHeroTitleMotion(scroll: ImmersiveHeroScroll?): Modifier =
     if (scroll == null) this else graphicsLayer {
         val fraction = scroll.heroFraction()
-        alpha = 1f - (fraction * HERO_TITLE_FADE_RATE).coerceAtMost(1f)
+        alpha = 1f - ((fraction - HERO_TITLE_FADE_START) / (1f - HERO_TITLE_FADE_START)).coerceIn(0f, 1f)
         translationY = -fraction * HeroTitleLift.toPx()
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
@@ -123,15 +125,23 @@ internal fun Modifier.immersiveTopBarTitle(continuous: () -> Boolean, progress: 
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
 
-private fun heroBlur(radiusPx: Float): RenderEffect? {
-    val radius = radiusPx.roundToInt().toFloat()
-    return if (radius < 1f) null else BlurEffect(radius, radius, TileMode.Clamp)
+private fun ImmersiveHeroScroll.heroBlur(fraction: Float, maxRadiusPx: Float): RenderEffect? {
+    val step = kotlin.math.ceil(fraction.coerceIn(0f, 1f) * HERO_BLUR_STEPS).toInt()
+    if (step == 0) return null
+    val radius = (blurRadiusCap(maxRadiusPx) * step / HERO_BLUR_STEPS).roundToInt()
+    if (radius < 1) return null
+    return blurEffects.getOrPut(radius) { BlurEffect(radius.toFloat(), radius.toFloat(), TileMode.Clamp) }
 }
 
+internal fun blurRadiusCap(radiusPx: Float, sdk: Int = Build.VERSION.SDK_INT): Float =
+    if (sdk <= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) radiusPx.coerceAtMost(SINGLE_PASS_BLUR_PX) else radiusPx
+
+private const val HERO_BLUR_STEPS = 6
+private const val SINGLE_PASS_BLUR_PX = 54f
 private const val HERO_PARALLAX = 0.45f
 private const val HERO_ZOOM = 0.06f
 private const val HERO_MAX_DIM = 0.6f
-private const val HERO_TITLE_FADE_RATE = 1.6f
+private const val HERO_TITLE_FADE_START = 0.72f
 private const val TOP_BAR_HANDOFF_SPAN = 0.9f
 private val HeroMaxBlur = 24.dp
 private val HeroTitleLift = 24.dp

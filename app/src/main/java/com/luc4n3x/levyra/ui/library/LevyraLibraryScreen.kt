@@ -2130,240 +2130,243 @@ internal fun LevyraPlaylistDetailScreen(
                     playlistListState.firstVisibleItemScrollOffset > collapseThreshold
             }
         }
+        val playlistGlass = com.luc4n3x.levyra.ui.rememberTopBlurGlass()
 
-        ArtworkBackdropWash(
-            artworkUrl = heroArtworkUrl,
-            tint = colors.fieldTop,
-            base = colors.base,
-            modifier = Modifier.fillMaxSize()
-        )
-        LazyColumn(
-            state = playlistListState,
-            modifier = Modifier.fillMaxSize().then(if (searchActive) Modifier.imePadding() else Modifier),
-            contentPadding = PaddingValues(
-                bottom = if (selectionActive) 220.dp else levyraTabContentBottomPadding(state.currentTrack != null)
+        Box(modifier = Modifier.fillMaxSize().glassBackdropSource(playlistGlass)) {
+            ArtworkBackdropWash(
+                artworkUrl = heroArtworkUrl,
+                tint = colors.fieldTop,
+                base = colors.base,
+                modifier = Modifier.fillMaxSize()
             )
-        ) {
-            if (reorderMode) {
-                item(key = "playlist-detail-reorder-hint") {
-                    Text(
-                        text = strings.dragToReorder,
-                        color = colors.contentMuted,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(start = gutter, end = gutter, top = topBarHeight + 8.dp, bottom = 12.dp)
-                    )
-                }
-            } else {
-                item(key = "playlist-detail-header", contentType = "playlist-detail-hero") {
-                    ImmersiveMediaHero(
-                        title = playlist.name,
-                        overline = strings.speedDialCopy().playlist,
-                        subtitle = "",
-                        metadata = heroMetadata,
-                        colors = colors,
-                        wide = wide,
-                        viewportWidth = maxWidth,
-                        viewportHeight = maxHeight,
-                        topBarHeight = topBarHeight,
-                        onSubtitleClick = null,
-                        actions = {
-                            ImmersiveMediaActionRow(
-                                primary = ImmersiveMediaPrimaryAction(
-                                    enabled = playableTracks.isNotEmpty(),
-                                    label = strings.play,
-                                    contentDescription = strings.playAll,
-                                    icon = Icons.Rounded.PlayArrow,
-                                    onClick = { viewModel.playPlaylistItems(playlist.id, arrangeItems = playInDisplayOrder) }
-                                ),
-                                shuffleLabel = strings.shuffle,
-                                downloadLabel = strings.downloadPlaylist,
-                                colors = colors,
-                                shuffleEnabled = playableTracks.size > 1,
-                                downloadEnabled = playableTracks.isNotEmpty(),
-                                onShuffle = { viewModel.playPlaylistItems(playlist.id, shuffle = true) },
-                                onDownload = { viewModel.exportTracks(playableTracks, strings.offline) }
-                            )
-                        },
-                        artwork = {
-                            PlaylistCoverArt(
-                                coverMode = playlist.coverMode,
-                                coverUrl = playlist.coverUrl,
-                                tracks = playlist.tracks,
-                                contentDescription = playlist.name,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-                    )
-                }
-                if (syncLink != null) {
-                    item(key = "playlist-detail-sync") {
-                        PlaylistSyncStatusChip(
-                            link = syncLink,
-                            syncing = playlist.id in syncingIds,
-                            contentColor = colors.content,
-                            onClick = { viewModel.playlistSync.open(playlist) },
-                            modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
+            LazyColumn(
+                state = playlistListState,
+                modifier = Modifier.fillMaxSize().then(if (searchActive) Modifier.imePadding() else Modifier),
+                contentPadding = PaddingValues(
+                    bottom = if (selectionActive) 220.dp else levyraTabContentBottomPadding(state.currentTrack != null)
+                )
+            ) {
+                if (reorderMode) {
+                    item(key = "playlist-detail-reorder-hint") {
+                        Text(
+                            text = strings.dragToReorder,
+                            color = colors.contentMuted,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.padding(start = gutter, end = gutter, top = topBarHeight + 8.dp, bottom = 12.dp)
                         )
                     }
-                }
-                if (playlist.tags.isNotEmpty()) {
-                    item(key = "playlist-detail-organization") {
-                        PlaylistTagsLine(
-                            playlist = playlist,
-                            contentColor = colors.content,
-                            onEditTags = { tagEditorOpen = true },
-                            modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
-                        )
-                    }
-                }
-                item(key = "playlist-detail-search") {
-                    AnimatedVisibility(visible = searchActive, enter = fadeIn(), exit = fadeOut()) {
-                        OutlinedTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = gutter, end = gutter, bottom = 8.dp),
-                            singleLine = true,
-                            shape = RoundedCornerShape(LevyraCardDesign.EditorialCorner),
-                            placeholder = { Text(strings.searchPlaceholder) },
-                            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                            trailingIcon = if (query.isNotBlank()) {
-                                { IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = strings.clear) } }
-                            } else null
-                        )
-                    }
-                }
-                if (orderedItems.size > 1) {
-                    item(key = "playlist-detail-sort") {
-                        PlaylistTrackSortControl(
-                            sort = trackSort,
+                } else {
+                    item(key = "playlist-detail-header", contentType = "playlist-detail-hero") {
+                        ImmersiveMediaHero(
+                            title = playlist.name,
+                            overline = strings.speedDialCopy().playlist,
+                            subtitle = "",
+                            metadata = heroMetadata,
                             colors = colors,
-                            onSort = { trackSort = it },
-                            modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
+                            wide = wide,
+                            viewportWidth = this@BoxWithConstraints.maxWidth,
+                            viewportHeight = this@BoxWithConstraints.maxHeight,
+                            topBarHeight = topBarHeight,
+                            onSubtitleClick = null,
+                            actions = {
+                                ImmersiveMediaActionRow(
+                                    primary = ImmersiveMediaPrimaryAction(
+                                        enabled = playableTracks.isNotEmpty(),
+                                        label = strings.play,
+                                        contentDescription = strings.playAll,
+                                        icon = Icons.Rounded.PlayArrow,
+                                        onClick = { viewModel.playPlaylistItems(playlist.id, arrangeItems = playInDisplayOrder) }
+                                    ),
+                                    shuffleLabel = strings.shuffle,
+                                    downloadLabel = strings.downloadPlaylist,
+                                    colors = colors,
+                                    shuffleEnabled = playableTracks.size > 1,
+                                    downloadEnabled = playableTracks.isNotEmpty(),
+                                    onShuffle = { viewModel.playPlaylistItems(playlist.id, shuffle = true) },
+                                    onDownload = { viewModel.exportTracks(playableTracks, strings.offline) }
+                                )
+                            },
+                            artwork = {
+                                PlaylistCoverArt(
+                                    coverMode = playlist.coverMode,
+                                    coverUrl = playlist.coverUrl,
+                                    tracks = playlist.tracks,
+                                    contentDescription = playlist.name,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
                         )
                     }
-                }
-            }
-
-            val rowPadding = Modifier.padding(horizontal = gutter - LevyraCardDesign.RowHorizontalPadding)
-            if (orderedItems.isEmpty()) {
-                item {
-                    Box(modifier = Modifier.padding(horizontal = gutter)) {
-                        LibraryEmpty(Icons.AutoMirrored.Rounded.QueueMusic, strings.playlistEmpty)
-                    }
-                }
-            } else if (reorderMode) {
-                items(orderedItems, key = { "reorder-${it.key}" }, contentType = { "LevyraLibraryScreen-orderedItems" }) { item ->
-                    val entryKey = item.key
-                    val index = orderedItems.indexOfFirst { it.key == entryKey }
-                    if (index < 0) return@items
-                    val isDragging = draggedEntryKey == entryKey
-                    val presentation = playlistItemReorderPresentation(item, albumCopy.albumLabel)
-                    PlaylistReorderRow(
-                        dragKey = entryKey,
-                        artworkUrl = presentation.artworkUrl,
-                        title = presentation.title,
-                        subtitle = presentation.subtitle,
-                        state = PlaylistReorderRowState(
-                            index = index,
-                            count = orderedItems.size,
-                            isDragging = isDragging,
-                            dragOffsetY = if (isDragging) dragOffsetY else 0f
-                        ),
-                        actions = PlaylistReorderRowActions(
-                            onMoveUp = {
-                                if (index > 0) {
-                                    orderedItems = orderedItems.move(index, index - 1)
-                                    haptics.perform(LevyraHapticAction.Reorder)
-                                }
-                            },
-                            onMoveDown = {
-                                if (index in 0 until orderedItems.lastIndex) {
-                                    orderedItems = orderedItems.move(index, index + 1)
-                                    haptics.perform(LevyraHapticAction.Reorder)
-                                }
-                            },
-                            onDragStart = {
-                                draggedEntryKey = entryKey
-                                dragOffsetY = 0f
-                            },
-                            onDrag = drag@{ deltaY ->
-                                if (draggedEntryKey != entryKey) return@drag
-                                dragOffsetY += deltaY
-                            },
-                            onDragEnd = {
-                                draggedEntryKey = null
-                                dragOffsetY = 0f
-                            }
-                        ),
-                        modifier = Modifier
-                            .animateItem()
-                            .padding(horizontal = gutter, vertical = 4.dp)
-                    )
-                }
-            } else if (visibleItems.isEmpty()) {
-                item(key = "playlist-search-empty") {
-                    Box(modifier = Modifier.padding(horizontal = gutter)) {
-                        LibraryEmpty(Icons.Rounded.Search, playlistProCopy.noSearchResults)
-                    }
-                }
-            } else {
-                items(visibleItems, key = { "playlist-item-${it.key}" }, contentType = { "LevyraLibraryScreen-visibleItems" }) { item ->
-                    val key = item.key
-                    val toggleSelection = { selectedKeys = togglePlaylistTrackSelection(selectedKeys, key) }
-                    val startSelection = {
-                        selectionMode = true
-                        selectedKeys = togglePlaylistTrackSelection(selectedKeys, key)
-                    }
-                    when (item) {
-                        is PlaylistItem.Song -> {
-                            val track = item.track
-                            LibraryTrackRow(
-                                track = track,
-                                selected = key in selectedKeys,
-                                selectionActive = selectionActive,
-                                isCurrent = track.id == state.currentTrack?.id,
-                                isPlaying = state.isPlaying && track.id == state.currentTrack?.id,
-                                isFavorite = track.id in state.favoriteIds,
-                                isDownloaded = libraryDownloadForTrack(track, state.downloads) != null,
-                                downloadProgress = downloadProgressFor(track, state),
-                                onClick = {
-                                    if (selectionActive) toggleSelection()
-                                    else viewModel.playPlaylistItems(playlist.id, key, arrangeItems = playInDisplayOrder)
-                                },
-                                onLongClick = startSelection,
-                                onFavorite = { viewModel.toggleFavorite(track) },
-                                onDownload = { viewModel.exportTrack(track) },
-                                onRemoveFromPlaylist = { itemsToRemove = listOf(item) },
-                                onChangeMatch = { changeMatchTrack = track },
-                                modifier = Modifier.animateItem().then(rowPadding)
+                    if (syncLink != null) {
+                        item(key = "playlist-detail-sync") {
+                            PlaylistSyncStatusChip(
+                                link = syncLink,
+                                syncing = playlist.id in syncingIds,
+                                contentColor = colors.content,
+                                onClick = { viewModel.playlistSync.open(playlist) },
+                                modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
                             )
                         }
-                        is PlaylistItem.Album -> {
-                            val entry = item.entry
-                            val currentId = state.currentTrack?.id
-                            val containsCurrent = remember(entry, currentId) {
-                                currentId != null && entry.tracks.any { it.id == currentId }
-                            }
-                            PlaylistAlbumRow(
-                                entry = entry,
-                                selected = key in selectedKeys,
-                                selectionActive = selectionActive,
-                                isCurrent = containsCurrent,
-                                isPlaying = containsCurrent && state.isPlaying,
-                                actions = PlaylistAlbumRowActions(
-                                    onPlay = { viewModel.playPlaylistItems(playlist.id, key, arrangeItems = playInDisplayOrder) },
-                                    onOpenAlbum = { viewModel.openPlaylistAlbum(entry) },
-                                    onLongClick = startSelection,
-                                    onPlayNext = { viewModel.playTracksNext(entry.tracks) },
-                                    onAddToQueue = { viewModel.addTracksToQueue(entry.tracks) },
-                                    onRemove = { itemsToRemove = listOf(item) }
-                                ),
-                                onSelectionToggle = toggleSelection,
-                                modifier = Modifier.animateItem().then(rowPadding)
+                    }
+                    if (playlist.tags.isNotEmpty()) {
+                        item(key = "playlist-detail-organization") {
+                            PlaylistTagsLine(
+                                playlist = playlist,
+                                contentColor = colors.content,
+                                onEditTags = { tagEditorOpen = true },
+                                modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
                             )
+                        }
+                    }
+                    item(key = "playlist-detail-search") {
+                        AnimatedVisibility(visible = searchActive, enter = fadeIn(), exit = fadeOut()) {
+                            OutlinedTextField(
+                                value = query,
+                                onValueChange = { query = it },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = gutter, end = gutter, bottom = 8.dp),
+                                singleLine = true,
+                                shape = RoundedCornerShape(LevyraCardDesign.EditorialCorner),
+                                placeholder = { Text(strings.searchPlaceholder) },
+                                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                                trailingIcon = if (query.isNotBlank()) {
+                                    { IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = strings.clear) } }
+                                } else null
+                            )
+                        }
+                    }
+                    if (orderedItems.size > 1) {
+                        item(key = "playlist-detail-sort") {
+                            PlaylistTrackSortControl(
+                                sort = trackSort,
+                                colors = colors,
+                                onSort = { trackSort = it },
+                                modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
+                            )
+                        }
+                    }
+                }
+
+                val rowPadding = Modifier.padding(horizontal = gutter - LevyraCardDesign.RowHorizontalPadding)
+                if (orderedItems.isEmpty()) {
+                    item {
+                        Box(modifier = Modifier.padding(horizontal = gutter)) {
+                            LibraryEmpty(Icons.AutoMirrored.Rounded.QueueMusic, strings.playlistEmpty)
+                        }
+                    }
+                } else if (reorderMode) {
+                    items(orderedItems, key = { "reorder-${it.key}" }, contentType = { "LevyraLibraryScreen-orderedItems" }) { item ->
+                        val entryKey = item.key
+                        val index = orderedItems.indexOfFirst { it.key == entryKey }
+                        if (index < 0) return@items
+                        val isDragging = draggedEntryKey == entryKey
+                        val presentation = playlistItemReorderPresentation(item, albumCopy.albumLabel)
+                        PlaylistReorderRow(
+                            dragKey = entryKey,
+                            artworkUrl = presentation.artworkUrl,
+                            title = presentation.title,
+                            subtitle = presentation.subtitle,
+                            state = PlaylistReorderRowState(
+                                index = index,
+                                count = orderedItems.size,
+                                isDragging = isDragging,
+                                dragOffsetY = if (isDragging) dragOffsetY else 0f
+                            ),
+                            actions = PlaylistReorderRowActions(
+                                onMoveUp = {
+                                    if (index > 0) {
+                                        orderedItems = orderedItems.move(index, index - 1)
+                                        haptics.perform(LevyraHapticAction.Reorder)
+                                    }
+                                },
+                                onMoveDown = {
+                                    if (index in 0 until orderedItems.lastIndex) {
+                                        orderedItems = orderedItems.move(index, index + 1)
+                                        haptics.perform(LevyraHapticAction.Reorder)
+                                    }
+                                },
+                                onDragStart = {
+                                    draggedEntryKey = entryKey
+                                    dragOffsetY = 0f
+                                },
+                                onDrag = drag@{ deltaY ->
+                                    if (draggedEntryKey != entryKey) return@drag
+                                    dragOffsetY += deltaY
+                                },
+                                onDragEnd = {
+                                    draggedEntryKey = null
+                                    dragOffsetY = 0f
+                                }
+                            ),
+                            modifier = Modifier
+                                .animateItem()
+                                .padding(horizontal = gutter, vertical = 4.dp)
+                        )
+                    }
+                } else if (visibleItems.isEmpty()) {
+                    item(key = "playlist-search-empty") {
+                        Box(modifier = Modifier.padding(horizontal = gutter)) {
+                            LibraryEmpty(Icons.Rounded.Search, playlistProCopy.noSearchResults)
+                        }
+                    }
+                } else {
+                    items(visibleItems, key = { "playlist-item-${it.key}" }, contentType = { "LevyraLibraryScreen-visibleItems" }) { item ->
+                        val key = item.key
+                        val toggleSelection = { selectedKeys = togglePlaylistTrackSelection(selectedKeys, key) }
+                        val startSelection = {
+                            selectionMode = true
+                            selectedKeys = togglePlaylistTrackSelection(selectedKeys, key)
+                        }
+                        when (item) {
+                            is PlaylistItem.Song -> {
+                                val track = item.track
+                                LibraryTrackRow(
+                                    track = track,
+                                    selected = key in selectedKeys,
+                                    selectionActive = selectionActive,
+                                    isCurrent = track.id == state.currentTrack?.id,
+                                    isPlaying = state.isPlaying && track.id == state.currentTrack?.id,
+                                    isFavorite = track.id in state.favoriteIds,
+                                    isDownloaded = libraryDownloadForTrack(track, state.downloads) != null,
+                                    downloadProgress = downloadProgressFor(track, state),
+                                    onClick = {
+                                        if (selectionActive) toggleSelection()
+                                        else viewModel.playPlaylistItems(playlist.id, key, arrangeItems = playInDisplayOrder)
+                                    },
+                                    onLongClick = startSelection,
+                                    onFavorite = { viewModel.toggleFavorite(track) },
+                                    onDownload = { viewModel.exportTrack(track) },
+                                    onRemoveFromPlaylist = { itemsToRemove = listOf(item) },
+                                    onChangeMatch = { changeMatchTrack = track },
+                                    modifier = Modifier.animateItem().then(rowPadding)
+                                )
+                            }
+                            is PlaylistItem.Album -> {
+                                val entry = item.entry
+                                val currentId = state.currentTrack?.id
+                                val containsCurrent = remember(entry, currentId) {
+                                    currentId != null && entry.tracks.any { it.id == currentId }
+                                }
+                                PlaylistAlbumRow(
+                                    entry = entry,
+                                    selected = key in selectedKeys,
+                                    selectionActive = selectionActive,
+                                    isCurrent = containsCurrent,
+                                    isPlaying = containsCurrent && state.isPlaying,
+                                    actions = PlaylistAlbumRowActions(
+                                        onPlay = { viewModel.playPlaylistItems(playlist.id, key, arrangeItems = playInDisplayOrder) },
+                                        onOpenAlbum = { viewModel.openPlaylistAlbum(entry) },
+                                        onLongClick = startSelection,
+                                        onPlayNext = { viewModel.playTracksNext(entry.tracks) },
+                                        onAddToQueue = { viewModel.addTracksToQueue(entry.tracks) },
+                                        onRemove = { itemsToRemove = listOf(item) }
+                                    ),
+                                    onSelectionToggle = toggleSelection,
+                                    modifier = Modifier.animateItem().then(rowPadding)
+                                )
+                            }
                         }
                     }
                 }
@@ -2378,6 +2381,8 @@ internal fun LevyraPlaylistDetailScreen(
             animated = state.animationsEnabled,
             backLabel = strings.back,
             onBack = closeOrExitMode,
+            glass = playlistGlass,
+            artworkUrl = heroArtworkUrl,
             actions = {
                 PlaylistDetailTopActions(
                     playlist = playlist,
