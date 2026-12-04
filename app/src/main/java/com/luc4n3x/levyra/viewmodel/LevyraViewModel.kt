@@ -1616,6 +1616,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         player.onError = { errorMsg ->
+            Timber.w("Player error: %s", errorMsg)
             val current = _state.value.currentTrack
             val liveRadioStation = _state.value.liveRadioStation
             if (current != null && current.isPreferredLocalSubstitute()) {
@@ -5843,6 +5844,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
 
     private fun cleanPlaybackError(error: Throwable): String {
+        Timber.w(error, "Playback failed")
         if (error is com.luc4n3x.levyra.data.collections.PersonalCollectionUnavailableException) {
             return com.luc4n3x.levyra.ui.i18n.LevyraPersonalCollectionCatalog.forCode(_state.value.languageCode)
                 .error(com.luc4n3x.levyra.data.collections.CollectionSyncError.NotFound)

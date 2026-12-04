@@ -191,6 +191,26 @@ internal fun supportsOfflineExport(manifest: ResolvedPlaybackManifest): Boolean 
     return manifest.supportsMp4AudioExport() || isMuxedMp4ExportUrl(manifest.selectedAudioUrl)
 }
 
+internal fun rebaseResolvedTrack(original: Track, resolved: Track): Track {
+    val artworkSafe = LevyraPersonalOrbit.preferAlbumArtwork(original, resolved)
+    return artworkSafe.copy(
+        streamUrl = resolved.streamUrl,
+        videoStreamUrl = resolved.videoStreamUrl,
+        videoSubtitleTracks = resolved.videoSubtitleTracks,
+        videoUrl = resolved.videoUrl.ifBlank { original.videoUrl },
+        durationMs = resolved.durationMs.takeIf { it > 0L } ?: original.durationMs,
+        source = resolved.source,
+        youtubeLoudnessDb = resolved.youtubeLoudnessDb ?: original.youtubeLoudnessDb,
+        youtubePerceptualLoudnessDb = resolved.youtubePerceptualLoudnessDb ?: original.youtubePerceptualLoudnessDb,
+        youtubeLikeCount = resolved.youtubeLikeCount.takeIf { it >= 0L } ?: original.youtubeLikeCount,
+        youtubeViewCount = resolved.youtubeViewCount.takeIf { it >= 0L } ?: original.youtubeViewCount,
+        playbackManifest = resolved.playbackManifest
+    )
+}
+
+internal fun cachedPlaybackFor(requested: Track, cached: Track): Track =
+    if (cached.id == requested.id) cached else rebaseResolvedTrack(requested, cached)
+
 internal fun preserveEditorialArtwork(presented: Track, resolved: Track): Track {
     val artworkLocked = presented.source.equals("Levyra Editorial", ignoreCase = true) ||
         EDITORIAL_ARTWORK_LOCK_TAG in presented.moodTags
@@ -756,7 +776,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             return null
         }
         RuntimeHooks.cache(RuntimeSignal.CACHE_HIT)
-        return hit.track
+        return cachedPlaybackFor(track, hit.track)
     }
 
     fun invalidate(track: Track, isVideoMode: Boolean = false, offlineExport: Boolean = false) {
@@ -2614,23 +2634,6 @@ class PlaybackResolver private constructor(private val context: Context) {
             youtubeLoudnessDb = manifest.loudnessDb ?: youtubeLoudnessDb,
             youtubePerceptualLoudnessDb = manifest.perceptualLoudnessDb ?: youtubePerceptualLoudnessDb,
             playbackManifest = manifest
-        )
-    }
-
-    private fun rebaseResolvedTrack(original: Track, resolved: Track): Track {
-        val artworkSafe = LevyraPersonalOrbit.preferAlbumArtwork(original, resolved)
-        return artworkSafe.copy(
-            streamUrl = resolved.streamUrl,
-            videoStreamUrl = resolved.videoStreamUrl,
-            videoSubtitleTracks = resolved.videoSubtitleTracks,
-            videoUrl = resolved.videoUrl.ifBlank { original.videoUrl },
-            durationMs = resolved.durationMs.takeIf { it > 0L } ?: original.durationMs,
-            source = resolved.source,
-            youtubeLoudnessDb = resolved.youtubeLoudnessDb ?: original.youtubeLoudnessDb,
-            youtubePerceptualLoudnessDb = resolved.youtubePerceptualLoudnessDb ?: original.youtubePerceptualLoudnessDb,
-            youtubeLikeCount = resolved.youtubeLikeCount.takeIf { it >= 0L } ?: original.youtubeLikeCount,
-            youtubeViewCount = resolved.youtubeViewCount.takeIf { it >= 0L } ?: original.youtubeViewCount,
-            playbackManifest = resolved.playbackManifest
         )
     }
 
