@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -47,6 +49,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.state.CollectionUiState
@@ -188,8 +191,6 @@ private fun CollectionHero(
 ) {
     val strings = LocalStrings.current
     val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
-    val content = MaterialTheme.colorScheme.onSurface
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val request = rememberArtworkRequest(ref.artworkUrl)
     BoxWithConstraints(modifier = Modifier.fillMaxWidth().clipToBounds().background(canvas)) {
         val coverSize = (maxWidth * CoverShare).coerceIn(CoverMinSize, CoverMaxSize)
@@ -230,55 +231,86 @@ private fun CollectionHero(
         ) {
             Icon(LevyraIcons.ChevronLeft, contentDescription = strings.close, modifier = Modifier.size(22.dp))
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = CollectionGutter, end = CollectionGutter, top = 84.dp, bottom = 28.dp),
-            horizontalArrangement = Arrangement.spacedBy(32.dp),
-            verticalAlignment = Alignment.Bottom
-        ) {
+        val heroPadding = Modifier
+            .fillMaxWidth()
+            .padding(start = CollectionGutter, end = CollectionGutter, top = 84.dp, bottom = 28.dp)
+        val cover = @Composable { size: Dp ->
             Artwork(
                 url = ref.artworkUrl,
-                modifier = Modifier.size(coverSize).shadow(28.dp, RoundedCornerShape(20.dp)),
+                modifier = Modifier.size(size).shadow(28.dp, RoundedCornerShape(20.dp)),
                 cornerRadius = 20.dp,
                 iconSize = 56.dp
             )
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = ref.title,
-                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                    color = content,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (ref.subtitle.isNotBlank()) {
-                    Text(text = ref.subtitle, style = MaterialTheme.typography.titleMedium, color = content.copy(alpha = 0.86f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Text(text = metadata, style = MaterialTheme.typography.bodyMedium, color = muted)
-                Row(
-                    modifier = Modifier.padding(top = 14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Button(
-                        onClick = onPlayAll,
-                        enabled = enabled,
-                        modifier = Modifier.height(48.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = content.copy(alpha = 0.94f), contentColor = canvas),
-                        contentPadding = PaddingValues(start = 20.dp, end = 26.dp)
-                    ) {
-                        Icon(LevyraIcons.Play, contentDescription = null, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(strings.playAll, style = MaterialTheme.typography.titleSmall)
-                    }
-                    HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, enabled, onShuffleAll)
-                    HeroIconButton(LevyraIcons.Queue, strings.addToQueue, enabled, onEnqueueAll)
-                    HeroIconButton(OfflineIcons.Download, strings.downloadAction, enabled, onDownloadAll)
-                }
+        }
+        val actions = HeroActions(enabled, onPlayAll, onShuffleAll, onEnqueueAll, onDownloadAll)
+        if (maxWidth < StackedHeroWidth) {
+            Column(modifier = heroPadding, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                cover(coverSize.coerceAtMost(this@BoxWithConstraints.maxWidth - CollectionGutter * 2))
+                CollectionHeroDetails(ref, metadata, actions, canvas, Modifier.fillMaxWidth())
             }
+        } else {
+            Row(
+                modifier = heroPadding,
+                horizontalArrangement = Arrangement.spacedBy(32.dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                cover(coverSize)
+                CollectionHeroDetails(ref, metadata, actions, canvas, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+private class HeroActions(
+    val enabled: Boolean,
+    val onPlay: () -> Unit,
+    val onShuffle: () -> Unit,
+    val onEnqueue: () -> Unit,
+    val onDownload: () -> Unit
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CollectionHeroDetails(
+    ref: CollectionRef,
+    metadata: String,
+    actions: HeroActions,
+    canvas: Color,
+    modifier: Modifier
+) {
+    val strings = LocalStrings.current
+    val content = MaterialTheme.colorScheme.onSurface
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = ref.title,
+            style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+            color = content,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (ref.subtitle.isNotBlank()) {
+            Text(text = ref.subtitle, style = MaterialTheme.typography.titleMedium, color = content.copy(alpha = 0.86f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text(text = metadata, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowRow(
+            modifier = Modifier.padding(top = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Button(
+                onClick = actions.onPlay,
+                enabled = actions.enabled,
+                modifier = Modifier.height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = content.copy(alpha = 0.94f), contentColor = canvas),
+                contentPadding = PaddingValues(start = 20.dp, end = 26.dp)
+            ) {
+                Icon(LevyraIcons.Play, contentDescription = null, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(strings.playAll, style = MaterialTheme.typography.titleSmall)
+            }
+            HeroIconButton(LevyraIcons.Shuffle, strings.shufflePlay, actions.enabled, actions.onShuffle)
+            HeroIconButton(LevyraIcons.Queue, strings.addToQueue, actions.enabled, actions.onEnqueue)
+            HeroIconButton(OfflineIcons.Download, strings.downloadAction, actions.enabled, actions.onDownload)
         }
     }
 }
@@ -317,6 +349,7 @@ private fun HeroIconButton(icon: ImageVector, label: String, enabled: Boolean, o
 }
 
 private val CollectionGutter = 28.dp
+private val StackedHeroWidth = 720.dp
 private val CoverMinSize = 184.dp
 private val CoverMaxSize = 264.dp
 private val BackdropBlur = 90.dp

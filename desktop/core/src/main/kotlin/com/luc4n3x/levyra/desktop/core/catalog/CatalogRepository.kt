@@ -227,7 +227,10 @@ class CatalogRepository(
         val localized = header.await()
         CollectionDetail(
             ref = ref.copy(
-                title = localized?.title.orEmpty().ifBlank { ref.title }.ifBlank { info.name.orEmpty() },
+                title = localized?.title.orEmpty()
+                    .ifBlank { ref.title.takeUnless { it == ref.url }.orEmpty() }
+                    .ifBlank { info.name.orEmpty() }
+                    .ifBlank { ref.title },
                 subtitle = CatalogMapper.cleanArtist(info.uploaderName.orEmpty()).ifBlank { ref.subtitle },
                 artworkUrl = artwork.ifBlank { page.tracks.firstOrNull()?.artworkUrl.orEmpty() },
                 itemCount = info.streamCount.coerceAtLeast(0L).takeIf { it > 0 } ?: page.tracks.size.toLong()

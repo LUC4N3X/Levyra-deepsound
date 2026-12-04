@@ -79,7 +79,7 @@ private fun runningMeanPass(
         }
         for (index in 0 until length) {
             target[origin + index * step] =
-                ((alpha / window) shl 24) or ((red / window) shl 16) or ((green / window) shl 8) or (blue / window)
+                (alpha / window shl 24) or (red / window shl 16) or (green / window shl 8) or blue / window
             val outgoing = at(index - radius)
             val incoming = at(index + radius + 1)
             alpha += (incoming ushr 24) - (outgoing ushr 24)
@@ -99,6 +99,10 @@ internal fun SoftArtworkBand(
 ) {
     if (artworkUrl.isBlank()) return
     val context = LocalContext.current
+    val transformationsAllowed = remember(context) {
+        LevyraArtworkCache.memoryDeviceProfile(context).bitmapTransformationsAllowed
+    }
+    if (!transformationsAllowed) return
     val request = remember(artworkUrl) {
         ImageRequest.Builder(context)
             .data(LevyraArtworkCache.small(artworkUrl))

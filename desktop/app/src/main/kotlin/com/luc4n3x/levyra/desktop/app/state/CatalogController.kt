@@ -230,6 +230,32 @@ class CatalogController(
         }
     }
 
+    fun loadAllCollectionTracks(onLoaded: (List<Track>) -> Unit) {
+        val ref = collectionState.value.ref ?: return
+        scope.launch {
+            var page = collectionState.value.page
+            try {
+                var fetched = 0
+                while (fetched < MAX_COLLECTION_PAGES) {
+                    val cursor = page.cursor ?: break
+                    page = page.mergedWith(catalog.collectionMore(ref, cursor))
+                    fetched++
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                if (collectionState.value.ref?.url == ref.url) {
+                    collectionState.value = collectionState.value.copy(error = error.message ?: LOAD_ERROR)
+                }
+                return@launch
+            }
+            if (collectionState.value.ref?.url == ref.url) {
+                collectionState.value = collectionState.value.copy(page = page)
+            }
+            onLoaded(page.tracks)
+        }
+    }
+
     fun loadMoreCollection() {
         val current = collectionState.value
         val ref = current.ref ?: return
@@ -325,6 +351,7 @@ class CatalogController(
         const val SUGGESTION_DEBOUNCE_MS = 260L
         const val SEARCH_ERROR = "Ricerca non riuscita"
         const val LOAD_ERROR = "Caricamento non riuscito"
+        const val MAX_COLLECTION_PAGES = 100
         const val COLLECTION_ERROR = "Contenuto non disponibile"
     }
 }

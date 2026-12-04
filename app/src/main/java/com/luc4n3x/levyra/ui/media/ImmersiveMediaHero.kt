@@ -80,6 +80,7 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
@@ -520,6 +521,30 @@ internal fun ImmersiveMediaActionRow(
     }
 }
 
+private class ImmersivePlayStyle(
+    val fill: Color,
+    val content: Color,
+    val labelStart: Dp,
+    val labelEnd: Dp,
+    val iconSize: Dp,
+    val fontSize: TextUnit
+)
+
+private fun immersivePlayStyle(enabled: Boolean, compact: Boolean, colors: ImmersiveMediaColors): ImmersivePlayStyle {
+    val (fill, content) = when {
+        !enabled -> colors.secondaryFill to colors.contentMuted
+        compact -> colors.content.copy(alpha = 0.94f) to colors.base
+        else -> colors.actionStart to colors.actionContent
+    }
+    return if (compact) {
+        ImmersivePlayStyle(fill, content, labelStart = 18.dp, labelEnd = 22.dp, iconSize = 22.dp, fontSize = 15.sp)
+    } else {
+        ImmersivePlayStyle(fill, content, labelStart = 22.dp, labelEnd = 26.dp, iconSize = 26.dp, fontSize = 16.sp)
+    }
+}
+
+private val ImmersivePlayIconPadding = 16.dp
+
 private fun primaryActionText(primary: ImmersiveMediaPrimaryAction): String =
     if (primary.icon == Icons.Rounded.PlayArrow) LevyraShortPlayLabel else primary.label
 
@@ -529,7 +554,7 @@ private fun ImmersiveMediaPlayButton(
     colors: ImmersiveMediaColors,
     modifier: Modifier = Modifier
 ) {
-    val compact = LevyraIsDefaultSkin
+    val style = immersivePlayStyle(primary.enabled, LevyraIsDefaultSkin, colors)
     val actionHeight = immersiveActionHeight()
     val interaction = remember { MutableInteractionSource() }
     val corner = levyraExpressiveCorner(
@@ -539,16 +564,7 @@ private fun ImmersiveMediaPlayButton(
         label = "immersive-play-corner"
     )
     val shape = RoundedCornerShape(corner)
-    val fill = when {
-        !primary.enabled -> colors.secondaryFill
-        compact -> colors.content.copy(alpha = 0.94f)
-        else -> colors.actionStart
-    }
-    val content = when {
-        !primary.enabled -> colors.contentMuted
-        compact -> colors.base
-        else -> colors.actionContent
-    }
+    val content = style.content
     BoxWithConstraints(modifier = modifier) {
         val showLabel = maxWidth >= ImmersiveMediaPlayLabelMinWidth
         Row(
@@ -556,7 +572,7 @@ private fun ImmersiveMediaPlayButton(
                 .widthIn(min = actionHeight, max = 220.dp)
                 .height(actionHeight)
                 .clip(shape)
-                .background(fill)
+                .background(style.fill)
                 .levyraPressable(
                     onClick = primary.onClick,
                     enabled = primary.enabled && !primary.loading,
@@ -568,8 +584,10 @@ private fun ImmersiveMediaPlayButton(
                 .semantics(mergeDescendants = true) {
                     if (!showLabel) contentDescription = primary.contentDescription
                 }
-                .padding(horizontal = if (showLabel) 0.dp else 16.dp)
-                .padding(start = if (showLabel) (if (compact) 18.dp else 22.dp) else 0.dp, end = if (showLabel) (if (compact) 22.dp else 26.dp) else 0.dp),
+                .padding(
+                    start = if (showLabel) style.labelStart else ImmersivePlayIconPadding,
+                    end = if (showLabel) style.labelEnd else ImmersivePlayIconPadding
+                ),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -583,14 +601,14 @@ private fun ImmersiveMediaPlayButton(
                     imageVector = primary.icon,
                     contentDescription = null,
                     tint = content,
-                    modifier = Modifier.size(if (compact) 22.dp else 26.dp)
+                    modifier = Modifier.size(style.iconSize)
                 )
             }
             if (showLabel) {
                 Text(
                     text = primaryActionText(primary),
                     color = content,
-                    fontSize = if (compact) 15.sp else 16.sp,
+                    fontSize = style.fontSize,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.2).sp,
                     maxLines = 1,
