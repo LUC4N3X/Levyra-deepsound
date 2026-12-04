@@ -20,8 +20,8 @@ static int64_t monotonic_ns(void) {
     return (int64_t) now.tv_sec * 1000000000LL + now.tv_nsec;
 }
 
-static int interrupt_handler(JSRuntime *runtime, void *opaque) {
-    (void) runtime;
+static int interrupt_handler(JSContext *context, void *opaque) {
+    (void) context;
     LevyraJsEngine *engine = opaque;
     if (atomic_load(&engine->cancelled)) return 1;
     if (engine->deadline_ns > 0 && monotonic_ns() > engine->deadline_ns) {
