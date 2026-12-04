@@ -604,7 +604,12 @@ private class YoutubeLocalDecoderEngine(
             )
         }
         val created = createCipherRuntime(player, config)
-        val verification = verifyConfig(created, config)
+        val verification = try {
+            verifyConfig(created, config)
+        } catch (error: Throwable) {
+            created.close()
+            throw error
+        }
         if (created is YoutubeCipherQuickJsRuntime && created.isDead) {
             created.close()
             throw YoutubeRendererFailureException(
