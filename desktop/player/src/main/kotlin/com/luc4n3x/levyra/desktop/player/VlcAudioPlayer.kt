@@ -221,6 +221,7 @@ class VlcAudioPlayer private constructor(
     override fun play(url: String, startAtMs: Long) {
         if (released.get()) return
         beginMediaReplacement()
+        recoverFailedHeadphoneOutput()
         val playbackUrl = playbackLocation(url) ?: return
         loadedUrl = playbackUrl
         requestedPaused = false
@@ -242,6 +243,7 @@ class VlcAudioPlayer private constructor(
     override fun prepare(url: String, startAtMs: Long): Boolean {
         if (released.get()) return false
         beginMediaReplacement()
+        recoverFailedHeadphoneOutput()
         val playbackUrl = playbackLocation(url) ?: return false
         loadedUrl = playbackUrl
         requestedPaused = true
@@ -574,6 +576,10 @@ class VlcAudioPlayer private constructor(
             closeBridgeSession(previousUrl)
         }
         if (previousBridgeUrl != previousUrl) closeBridgeSession(previousBridgeUrl)
+    }
+
+    private fun recoverFailedHeadphoneOutput() {
+        if (headphoneSpatializationEnabled && headphoneOutput?.isClosed == true) configureHeadphoneOutput()
     }
 
     private fun configureHeadphoneOutput() {

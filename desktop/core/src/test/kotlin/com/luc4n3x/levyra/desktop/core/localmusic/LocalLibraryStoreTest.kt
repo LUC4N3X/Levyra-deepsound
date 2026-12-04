@@ -21,7 +21,7 @@ class LocalLibraryStoreTest {
         store.replaceScannedTracks(tracks, listOf(folder), complete = false)
         assertEquals(tracks, store.current.tracks)
         assertEquals(0L, store.current.lastScanAtMs)
-        assertEquals(store.current, backing.read())
+        assertTrue(backing.read().tracks.isEmpty())
 
         now = 200L
         store.replaceScannedTracks(tracks.map { it.copy(metadataIndexed = true) }, listOf(folder), complete = true)

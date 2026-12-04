@@ -41,6 +41,7 @@ internal class HeadphonePcmCallback(
     private var outGeneration = -1L
 
     @Volatile private var closed = false
+    val isClosed: Boolean get() = closed
     @Volatile private var paused = false
     @Volatile private var gain = 1f
     @Volatile private var muted = false

@@ -6710,7 +6710,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val track = requestedTrack.withoutPreferredLocalStream()
         val requestId = request.id
         val requestedVideoMode = _state.value.isVideoMode
-        if (isDirectLocalUri(track)) {
+        if (!requestedVideoMode && isDirectLocalUri(track)) {
             if (isCurrentPlaybackRequest(requestId)) startDirectLocalPlayback(track, request)
             return
         }

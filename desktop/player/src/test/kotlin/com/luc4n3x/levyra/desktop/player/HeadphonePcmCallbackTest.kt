@@ -125,6 +125,7 @@ class HeadphonePcmCallbackTest {
             await { failures.get() == 1 && !callback.isWorkerAlive }
             callback.submit(FloatArray(128), 64)
             assertEquals(1, failures.get())
+            assertTrue(callback.isClosed)
         } finally { callback.close() }
     }
 
