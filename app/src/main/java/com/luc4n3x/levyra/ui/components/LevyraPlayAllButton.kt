@@ -57,7 +57,7 @@ internal fun LevyraPlayAllButton(
         return
     }
     if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
-        LevyraPlayAllIconButton(onClick = onClick, modifier = modifier, size = PlayAllTouchTarget, enabled = enabled, contentDescription = label)
+        LevyraPlayAllIconButton(onClick = onClick, modifier = modifier, size = DefaultPlayAllVisualSize, enabled = enabled, contentDescription = label)
         return
     }
     val colors = MaterialTheme.colorScheme
@@ -171,6 +171,7 @@ private fun PlayAllDisc(size: Dp, pressed: Boolean, animated: Boolean) {
 }
 
 private val PlayAllTouchTarget = 48.dp
+private val DefaultPlayAllVisualSize = 40.dp
 private const val DisabledPlayAllAlpha = 0.38f
 private val PlayAllVisualHeight = 34.dp
 private val PlayAllDiscSize = 26.dp

@@ -198,7 +198,7 @@ private fun DiscoveryHomeSection(
     }
 }
 
-private class DiscoveryTeaserModel(
+internal class DiscoveryTeaserModel(
     val cards: List<DiscoveryCard>,
     val loading: Boolean,
     val copy: DiscoveryCopy,
@@ -260,6 +260,10 @@ private fun DiscoveryLeadLine(model: DiscoveryTeaserModel, color: Color, style: 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun OriginalDiscoveryTeaser(model: DiscoveryTeaserModel, spec: HomeStyleSpec, animationsEnabled: Boolean) {
+    if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
+        DefaultDiscoveryStack(model, spec.inset, animationsEnabled)
+        return
+    }
     val scheme = MaterialTheme.colorScheme
     val isLight = LevyraIsLight
     val accent = discoveryAccent(model.lead)

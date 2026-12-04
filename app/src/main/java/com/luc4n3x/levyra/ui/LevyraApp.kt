@@ -40,6 +40,7 @@ import androidx.graphics.shapes.RoundedPolygon
 import com.luc4n3x.levyra.ui.components.levyraCookieLandingShape
 import com.luc4n3x.levyra.ui.components.levyraGroupedGridShape
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
+import com.luc4n3x.levyra.ui.components.LevyraGroupedOuterCorner
 import com.luc4n3x.levyra.ui.components.rememberLevyraAvatarPressShape
 import androidx.compose.foundation.text.BasicText
 import com.luc4n3x.levyra.ui.components.LevyraFilterPill
@@ -1025,7 +1026,10 @@ private val HOME_DENSE_SHELF_MAX_WIDTH = 338.dp
 private val HOME_DENSE_SHELF_END_PADDING = 38.dp
 private val HOME_VIDEO_CARD_WIDTH_FRACTION = 0.84f
 private val HOME_VIDEO_CARD_MAX_WIDTH = 420.dp
+private val DEFAULT_HOME_VIDEO_CARD_MAX_WIDTH = 280.dp
 private val HOME_ALBUM_CARD_WIDTH = 154.dp
+private val DefaultHomeTrackThumbSize = 52.dp
+private const val DefaultGroupedRowAlpha = 0.5f
 private val HOME_ARTIST_CARD_WIDTH = 112.dp
 private val HOME_ARTIST_ARTWORK_SIZE = 104.dp
 private val LevyraTabBarHeight = 76.dp
@@ -1526,6 +1530,7 @@ private fun ChartMarketHeader(
                 ),
             verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap, Alignment.CenterVertically)
         ) {
+            if (LevyraIsDefaultSkin) subtitle?.let { com.luc4n3x.levyra.ui.components.LevyraSectionOverline(it) }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1565,7 +1570,7 @@ private fun ChartMarketHeader(
                     }
                 }
             }
-            subtitle?.let { Text(it, color = LevyraMuted, style = LevyraType.caption, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            if (!LevyraIsDefaultSkin) subtitle?.let { Text(it, color = LevyraMuted, style = LevyraType.caption, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         } } },
         action = if (onPlayAll != null) { { LevyraSectionPlayAll(onClick = onPlayAll) } } else null
     )
@@ -1785,7 +1790,7 @@ internal fun HomeTrackRow(
         leadingContent?.invoke()
         Box(
             modifier = Modifier
-                .size(LevyraHomeDesign.TrackThumbSize)
+                .size(if (LevyraIsDefaultSkin) DefaultHomeTrackThumbSize else LevyraHomeDesign.TrackThumbSize)
                 .clip(LevyraHomeDesign.ThumbShape)
                 .background(LevyraPanel),
             contentAlignment = Alignment.Center
@@ -1929,9 +1934,14 @@ private fun HomeTrackColumnsShelf(
                 medallionKey = medallionKey
             )
         }
+        if (LevyraIsDefaultSkin) {
+            DefaultQuickPickCards(distinctTracks, currentId, isPlaying, isResolving, onPlay, onTrackActions)
+            return@Column
+        }
         LazyRow(
             state = lazyListState,
             modifier = Modifier.fillMaxWidth(),
+            flingBehavior = if (LevyraIsDefaultSkin) androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior(lazyListState) else androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior(),
             horizontalArrangement = Arrangement.spacedBy(LevyraHomeDesign.TrackColumnGap),
             contentPadding = PaddingValues(
                 start = LevyraHomeDesign.HorizontalInset,
@@ -1955,9 +1965,7 @@ private fun HomeTrackColumnsShelf(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(levyraGroupedListShape(rowIndex, col.size))
-                                .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.62f))
-                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                                .homeGroupedRowSurface(rowIndex, col.size, PaddingValues(horizontal = 8.dp, vertical = 2.dp), highlighted = isCurrent)
                         ) {
                             HomeTrackRow(
                                 track = track,
@@ -1974,6 +1982,19 @@ private fun HomeTrackColumnsShelf(
         }
     }
 }
+
+@Composable
+private fun Modifier.homeGroupedRowSurface(index: Int, count: Int, padding: PaddingValues, highlighted: Boolean = false): Modifier =
+    if (LevyraIsDefaultSkin) {
+        val scheme = MaterialTheme.colorScheme
+        clip(if (highlighted) RoundedCornerShape(LevyraGroupedOuterCorner) else levyraGroupedListShape(index, count))
+            .background(if (highlighted) scheme.secondaryContainer else scheme.surfaceContainerHigh.copy(alpha = DefaultGroupedRowAlpha))
+            .padding(padding)
+    } else {
+        clip(levyraGroupedListShape(index, count))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.62f))
+            .padding(padding)
+    }
 
 @Composable
 internal fun EmptyState(text: String) {
@@ -9556,9 +9577,7 @@ private fun HomeScreen(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(levyraGroupedListShape(itemIndex, chunk.size))
-                                                .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.62f))
-                                                .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
+                                                .homeGroupedRowSurface(itemIndex, chunk.size, PaddingValues(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp))
                                         ) {
                                         ChartRow(
                                             rank = rank,
@@ -11399,8 +11418,7 @@ private fun LazyListScope.homeGenreChartsSection(
             zones = zones,
             kicker = copy.title,
             contentPadding = PaddingValues(horizontal = HomeHorizontalInset),
-            onOpen = onOpen,
-            modifier = Modifier.padding(top = 10.dp)
+            onOpen = onOpen
         )
     }
 }
@@ -11543,9 +11561,7 @@ private fun LazyListScope.homeStudioSectionCharts(c: StudioHomeContext) {
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(levyraGroupedListShape(itemIndex, chunk.size))
-                                                .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.62f))
-                                                .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
+                                                .homeGroupedRowSurface(itemIndex, chunk.size, PaddingValues(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp))
                                         ) {
                                         ChartRow(
                                             rank = rank,
@@ -11778,6 +11794,7 @@ private fun PersonalListeningShelf(
                                 isResolving = isResolving && track.id == currentId,
                                 onPlay = { onPlay(track) },
                                 onActions = { onTrackActions(track) },
+                                nucleus = LevyraIsDefaultSkin && pageRows.size == DEFAULT_ORBIT_NUCLEUS_ROWS && rowIndex == 1 && columnIndex == 1,
                                 modifier = Modifier.weight(1f).defaultOrbitTileMotion(orbitMotion && paged, pagerState, pageIndex, rowIndex * HOME_PERSONAL_ORBIT_GRID_COLUMNS + columnIndex)
                             )
                         }
@@ -11917,6 +11934,7 @@ private fun HomeOrbitHeader(
                     }
                 }
                 Column {
+                    if (initial == null) defaultHomeSubtitle(HOME_SUBTITLE_ORBIT, "")?.let { com.luc4n3x.levyra.ui.components.LevyraSectionOverline(it) }
                     if (initial != null) {
                         Text(
                             text = displayName.uppercase(),
@@ -11931,14 +11949,13 @@ private fun HomeOrbitHeader(
                     Text(
                         text = strings.personalOrbitTitle,
                         color = LevyraText,
-                        fontSize = LevyraHomeDesign.OrbitHeaderTitleSize,
-                        lineHeight = LevyraTypeRhythm.lineHeight(LevyraHomeDesign.OrbitHeaderTitleSize),
+                        fontSize = if (initial == null) LevyraType.sectionTitle.fontSize else LevyraHomeDesign.OrbitHeaderTitleSize,
+                        lineHeight = if (initial == null) LevyraType.sectionTitle.lineHeight else LevyraTypeRhythm.lineHeight(LevyraHomeDesign.OrbitHeaderTitleSize),
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.semantics { heading() }
                     )
-                    if (initial == null) defaultHomeSubtitle(HOME_SUBTITLE_ORBIT, "")?.let { Text(it, color = LevyraMuted, style = LevyraType.caption, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 }
             }
         },
@@ -11947,6 +11964,8 @@ private fun HomeOrbitHeader(
         } else null
     )
 }
+
+private const val DEFAULT_ORBIT_NUCLEUS_ROWS = 3
 
 @Composable
 private fun PersonalOrbitTile(
@@ -11957,9 +11976,14 @@ private fun PersonalOrbitTile(
     isResolving: Boolean,
     onPlay: () -> Unit,
     onActions: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    nucleus: Boolean = false
 ) {
     val strings = LocalLevyraStrings.current
+    if (nucleus) {
+        DefaultOrbitNucleusTile(shape, track, isCurrent, isPlaying, isResolving, onPlay, onActions, modifier)
+        return
+    }
 
     Box(
         modifier = modifier
@@ -11979,7 +12003,7 @@ private fun PersonalOrbitTile(
             modifier = Modifier.fillMaxSize(),
             highRes = true
         )
-        if (!LevyraIsDefaultSkin) Box(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.45f)
@@ -11993,9 +12017,7 @@ private fun PersonalOrbitTile(
                     )
                 )
         )
-        if (LevyraIsDefaultSkin) {
-            DefaultOrbitTileCaption(track, isCurrent, Modifier.align(Alignment.BottomStart))
-        } else LevyraMediaTitle(
+        LevyraMediaTitle(
             text = track.title, explicit = track.explicit,
             initialDelayMillis = 1_600 + (track.id.hashCode() and 3) * 700,
             color = if (isCurrent && !(LevyraIsPrism && LevyraIsLight)) LevyraCyan else Color.White,
@@ -13056,7 +13078,7 @@ private fun HomeMusicVideoShelf(
         HomeSectionInset { HomeSectionHeader(title, defaultHomeSubtitle(HOME_SUBTITLE_VIDEOS, title), medallionKey = HOME_SUBTITLE_VIDEOS) }
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val videoCardWidth = remember(maxWidth) {
-                (maxWidth * HOME_VIDEO_CARD_WIDTH_FRACTION).coerceAtMost(HOME_VIDEO_CARD_MAX_WIDTH)
+                (maxWidth * HOME_VIDEO_CARD_WIDTH_FRACTION).coerceAtMost(if (LevyraIsDefaultSkin) DEFAULT_HOME_VIDEO_CARD_MAX_WIDTH else HOME_VIDEO_CARD_MAX_WIDTH)
             }
             val rowState = rememberLazyListState()
             val railMotion = defaultRailMotionEnabled()
@@ -22369,9 +22391,13 @@ private fun SectionHeaderAction(title: String, onPlayAll: () -> Unit) {
 }
 
 @Composable
+private fun rememberHomeAlbumCardWidth(availableWidth: Dp): Dp =
+    if (LevyraIsDefaultSkin) LevyraHomeDesign.ArtworkCardWidth else rememberShelfItemWidth(availableWidth, HOME_ALBUM_CARD_WIDTH)
+
+@Composable
 private fun HomeAlbumLoadingRow() {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val cardWidth = rememberShelfItemWidth(maxWidth, HOME_ALBUM_CARD_WIDTH)
+        val cardWidth = rememberHomeAlbumCardWidth(maxWidth)
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(LevyraHomeDesign.ShelfItemGap),
             contentPadding = PaddingValues(start = HomeHorizontalInset, end = HomeHorizontalShelfEndPadding)
@@ -22415,7 +22441,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
     if (albums.isEmpty()) return
     val effectiveAnimationsEnabled = animationsEnabled && LocalAnimationsEnabled.current
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val cardWidth = rememberShelfItemWidth(maxWidth, HOME_ALBUM_CARD_WIDTH)
+        val cardWidth = rememberHomeAlbumCardWidth(maxWidth)
         val albumRowState = rememberLazyListState()
         val railMotion = defaultRailMotionEnabled()
         LazyRow(

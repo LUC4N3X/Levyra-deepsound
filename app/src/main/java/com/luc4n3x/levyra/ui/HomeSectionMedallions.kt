@@ -109,9 +109,9 @@ private val homeSectionMedallions: Map<Int, HomeSectionMedallion> by lazy {
 internal fun HomeSectionMedallionBadge(medallion: HomeSectionMedallion, modifier: Modifier = Modifier) {
     val tone = levyraUtilityColors(medallion.seed)
     Box(
-        modifier.size(40.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(tone.accent),
+        modifier.size(if (LevyraIsDefaultSkin) 32.dp else 40.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(tone.accent),
         contentAlignment = Alignment.Center
     ) {
-        Icon(medallion.icon, contentDescription = null, tint = tone.onAccent, modifier = Modifier.size(20.dp))
+        Icon(medallion.icon, contentDescription = null, tint = tone.onAccent, modifier = Modifier.size(if (LevyraIsDefaultSkin) 16.dp else 20.dp))
     }
 }
