@@ -2075,7 +2075,7 @@ private class YoutubeCipherQuickJsRuntime private constructor(private val engine
             ).orEmpty()
         } catch (error: QuickJsException) {
             if (error.corruptsRuntime) isDead = true
-            if (error.corruptsRuntime && error.kind != "closed") quickJsFallbacks.incrementAndGet()
+            if (error.corruptsRuntime && error.kind != "closed") quickJsFallbacks.set(MAX_QUICKJS_FALLBACKS)
             if (error.kind == "script") throw YoutubeAnalyzedConfigFailureException(error.message.orEmpty())
             throw YoutubeRendererFailureException(error.message.orEmpty())
         }

@@ -214,7 +214,10 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
             is_synthetic = SAFE_SYNTHETIC_VALUE_RE.search(assigned) is not None
             quoted = value[match.end(1):].lstrip().startswith(("\"", "'"))
             is_code_expression = (
-                literals_need_quotes and not quoted and UNQUOTED_CODE_EXPRESSION_RE.search(assigned) is not None
+                literals_need_quotes
+                and not quoted
+                and not any(mark in value[: match.start()] for mark in "\"'")
+                and UNQUOTED_CODE_EXPRESSION_RE.search(assigned) is not None
             )
             if not is_dynamic and not is_synthetic and not is_code_expression:
                 findings.append(f"{source}:{line_number}: possible committed credential")

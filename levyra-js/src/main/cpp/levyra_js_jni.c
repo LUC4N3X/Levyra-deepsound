@@ -44,8 +44,17 @@ static void throw_java(JNIEnv *env, const char *kind, const char *message) {
     if (type == NULL) return;
     jmethodID constructor = (*env)->GetMethodID(env, type, "<init>", "(Ljava/lang/String;Ljava/lang/String;)V");
     if (constructor == NULL) return;
+    char ascii[512];
+    size_t length = 0;
+    for (const char *cursor = message; cursor != NULL && *cursor != '\0' && length < sizeof(ascii) - 1; cursor++) {
+        unsigned char byte = (unsigned char) *cursor;
+        ascii[length++] = byte < 0x80 ? (char) byte : '?';
+    }
+    ascii[length] = '\0';
     jstring java_kind = (*env)->NewStringUTF(env, kind);
-    jstring java_message = (*env)->NewStringUTF(env, message != NULL ? message : "");
+    if (java_kind == NULL) return;
+    jstring java_message = (*env)->NewStringUTF(env, ascii);
+    if (java_message == NULL) return;
     jobject error = (*env)->NewObject(env, type, constructor, java_kind, java_message);
     if (error != NULL) (*env)->Throw(env, (jthrowable) error);
 }

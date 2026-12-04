@@ -135,6 +135,15 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertTrue(findings[0].startswith("scripts/deploy.sh:1:"))
         self.assertTrue(findings[1].startswith("levyra-js/src/main/cpp/bridge.c:2:"))
 
+    def test_still_detects_credentials_inside_string_literals(self) -> None:
+        credential = "real" + "productionpassword123"
+        findings = scan_added_lines(
+            [f'String config = "{"pass" + "word"}={credential};";'],
+            "app/src/main/java/App.java",
+        )
+
+        self.assertEqual(1, len(findings))
+
     def test_openclaw_agent_ids_are_not_native_skill_requirements(self) -> None:
         self.assertEqual(
             [],
