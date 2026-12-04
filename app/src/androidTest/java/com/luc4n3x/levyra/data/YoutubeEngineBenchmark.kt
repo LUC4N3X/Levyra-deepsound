@@ -19,6 +19,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 import com.luc4n3x.levyra.domain.PlaybackDeliveryMethod
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.network.LevyraNetworkConfiguration
 import com.luc4n3x.levyra.domain.LevyraProxyMode
 import java.net.HttpURLConnection
@@ -62,6 +63,7 @@ internal fun percentile(sorted: List<Long>, fraction: Double): Long? {
 class YoutubeEngineBenchmark {
     private var benchmarkProxy: Proxy? = null
     private var coldOnly = false
+    private var coldPhase = "cold"
     private var measurePlayback = false
     private lateinit var appContext: android.content.Context
     private val samples = java.util.Collections.synchronizedList(mutableListOf<BenchmarkSample>())
@@ -78,6 +80,7 @@ class YoutubeEngineBenchmark {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         appContext = context
         measurePlayback = args.getString("benchmarkPlayback") == "true"
+        coldPhase = if (args.getString("benchmarkKeepPersisted") == "true") "restored" else "cold"
         args.getString("benchmarkIds")?.split(',')?.map(String::trim)?.filter { it.length == 11 }?.takeIf { it.isNotEmpty() }?.let {
             ids = it
             coldOnly = true
@@ -133,7 +136,10 @@ class YoutubeEngineBenchmark {
                 "error=${decoderResult.exceptionOrNull()?.javaClass?.simpleName}"
         )
 
-        ids.forEach { id -> measure(resolver, "cold", id) }
+        if (coldPhase == "cold") {
+            report("persisted matches cleared=${LevyraDatabase.get(context).playbackSourceMatchDao().deleteOnlineMatches()}")
+        }
+        ids.forEach { id -> measure(resolver, coldPhase, id) }
         if (!coldOnly) {
             ids.forEach { id -> measure(resolver, "warm", id) }
             coroutineScope {
@@ -141,7 +147,7 @@ class YoutubeEngineBenchmark {
             }
         }
 
-        listOf("cold", "warm", "burst").forEach(::reportPhase)
+        listOf(coldPhase, "warm", "burst").forEach(::reportPhase)
         val memory = Debug.MemoryInfo().also(Debug::getMemoryInfo)
         report(
             "summary cpuMs=${Process.getElapsedCpuTime() - cpuStart} " +
