@@ -53,6 +53,19 @@ class QuickJsEngineTest {
     }
 
     @Test
+    fun resultConversionOutOfMemoryIsReportedAsOom() = runBlocking {
+        val engine = engine()
+        try {
+            val error = runCatching {
+                engine.evaluate("({ toString() { return 'x'.repeat(100000000) } })", "convert.js", 5_000)
+            }.exceptionOrNull()
+            assertTrue("$error", error is QuickJsException && error.kind == "oom" && error.corruptsRuntime)
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun infiniteLoopStopsAtTheDeadline() = runBlocking {
         val engine = engine()
         try {
