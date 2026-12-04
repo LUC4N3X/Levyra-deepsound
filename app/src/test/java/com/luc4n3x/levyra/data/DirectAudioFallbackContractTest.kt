@@ -12,9 +12,10 @@ class DirectAudioFallbackContractTest {
         val function = resolver.indexOf("private suspend fun resolveWithInnerTubeOnce")
         val candidates = resolver.indexOf("val audioCandidates = buildList", function)
         val loop = resolver.indexOf("for ((format, _, label) in audioCandidates)", candidates)
-        val strictProbe = resolver.indexOf("!verifyDirectAudioUrlFast(", loop)
+        val strictProbe = resolver.indexOf("verifyDirectAudioUrlFast(", loop)
         val identity = resolver.indexOf("identity = clientIdentity", strictProbe)
         val strictValidation = resolver.indexOf("trustAttestedGoogleVideo = false", identity)
+        val rejection = resolver.indexOf("== StreamProbeVerdict.Rejected", strictValidation)
         val assignment = resolver.indexOf("bestAudioUrl = url", loop)
 
         assertTrue(function >= 0)
@@ -23,7 +24,8 @@ class DirectAudioFallbackContractTest {
         assertTrue(strictProbe > loop)
         assertTrue(identity > strictProbe)
         assertTrue(strictValidation > identity)
-        assertTrue(assignment > strictValidation)
+        assertTrue(rejection > strictValidation)
+        assertTrue(assignment > rejection)
     }
 
     @Test
@@ -38,8 +40,9 @@ class DirectAudioFallbackContractTest {
 
         assertTrue(
             normalizedProbe.contains(
-                "if (!isVideoMode && !preferMp4Audio && !verifyDirectAudioUrlFast( " +
-                    "url, identity = clientIdentity, trustAttestedGoogleVideo = false ) ) continue"
+                "if (!isVideoMode && !preferMp4Audio && verifyDirectAudioUrlFast( " +
+                    "url, identity = clientIdentity, trustAttestedGoogleVideo = false ) " +
+                    "== StreamProbeVerdict.Rejected ) continue"
             )
         )
         assertTrue(resolver.contains("trustAttestedGoogleVideo: Boolean = true"))

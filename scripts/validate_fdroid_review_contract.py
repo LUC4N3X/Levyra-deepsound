@@ -64,6 +64,8 @@ RUNTIME_DEPENDENCY_CALL = re.compile(
     r"^\s*(?:implementation|api|releaseImplementation|runtimeOnly|coreLibraryDesugaring)\s*\("
 )
 LIBS_ACCESSOR = re.compile(r"\blibs\.([A-Za-z0-9_.]+)")
+PROJECT_DEPENDENCY = re.compile(r'\bproject\(\s*"(:[A-Za-z0-9_.:-]+)"\s*\)')
+FDROID_SOURCE_MODULES = frozenset({":levyra-audio-dsp"})
 CATALOG_LIBRARY = re.compile(r'^([A-Za-z0-9_.-]+)\s*=\s*\{(.*)\}\s*$')
 CATALOG_GROUP = re.compile(r'\bgroup\s*=\s*"([^"]+)"')
 CATALOG_NAME = re.compile(r'\bname\s*=\s*"([^"]+)"')
@@ -89,8 +91,11 @@ def _fdroid_runtime_aliases(build: str) -> tuple[list[tuple[int, str]], list[str
             continue
 
         match = LIBS_ACCESSOR.search(line)
+        module = PROJECT_DEPENDENCY.search(line)
         if match:
             aliases.append((line_number, match.group(1)))
+        elif module and module.group(1) in FDROID_SOURCE_MODULES:
+            continue
         else:
             malformed.append(
                 f"line {line_number}: F-Droid runtime dependency must use a reviewed libs.* alias: {line.strip()}"

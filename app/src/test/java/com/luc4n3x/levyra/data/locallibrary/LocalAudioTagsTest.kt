@@ -4,10 +4,28 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.charset.StandardCharsets
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LocalAudioTagsTest {
+
+    @Test
+    fun aSuccessfulTaglessFileGetsAnIndexVersionAndAnUnreadableFileStaysPending() {
+        val file = File.createTempFile("levyra-empty-tags", ".mp3")
+        try {
+            file.writeBytes(ByteArray(16))
+            val tags = requireNotNull(LocalDeepTagReader.readForIndex(file))
+            val row = scanned().toLocalMediaEntity("", 1L)
+            assertEquals(LocalDeepTags(), tags)
+            assertEquals(0, row.deepTagVersion)
+            assertEquals(LOCAL_DEEP_TAG_VERSION, row.withDeepTags(tags).deepTagVersion)
+            file.delete()
+            assertNull(LocalDeepTagReader.readForIndex(file))
+        } finally {
+            file.delete()
+        }
+    }
 
     @Test
     fun fullTagSearchIncludesCreditsCommentsAndCustomTags() {

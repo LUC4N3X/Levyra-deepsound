@@ -92,6 +92,7 @@ enum class DetailReturnTarget {
 data class LocalLibraryUiState(
     val permissionGranted: Boolean = false,
     val scanning: Boolean = false,
+    val enriching: Boolean = false,
     val lastScanAt: Long = 0L,
     val message: String = "",
     val excludedFolders: Set<String> = emptySet(),

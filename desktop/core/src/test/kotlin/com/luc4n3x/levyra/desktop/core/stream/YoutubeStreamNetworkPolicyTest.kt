@@ -5,6 +5,7 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -48,7 +49,44 @@ class YoutubeStreamNetworkPolicyTest {
                 isAllowed = { it.host == "127.0.0.1" }
             )
 
-            assertFalse(verified)
+            assertEquals(StreamProbeVerdict.Rejected, verified)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun probeTransportFailureIsInconclusiveNotRejected() {
+        val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
+        val port = server.address.port
+        server.stop(0)
+        val verdict = probeDirectAudioUrlFast(
+            url = "http://127.0.0.1:$port/audio",
+            client = OkHttpClient.Builder().connectTimeout(500, java.util.concurrent.TimeUnit.MILLISECONDS).build(),
+            isFresh = { true },
+            isAllowed = { it.host == "127.0.0.1" }
+        )
+
+        assertEquals(StreamProbeVerdict.Inconclusive, verdict)
+    }
+
+    @Test
+    fun probeServerRejectionIsRejected() {
+        val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
+        server.createContext("/audio") { exchange ->
+            exchange.sendResponseHeaders(403, -1)
+            exchange.close()
+        }
+        server.start()
+        try {
+            val verdict = probeDirectAudioUrlFast(
+                url = "http://127.0.0.1:${server.address.port}/audio",
+                client = OkHttpClient.Builder().followRedirects(false).build(),
+                isFresh = { true },
+                isAllowed = { it.host == "127.0.0.1" }
+            )
+
+            assertEquals(StreamProbeVerdict.Rejected, verdict)
         } finally {
             server.stop(0)
         }

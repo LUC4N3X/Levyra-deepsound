@@ -13,6 +13,7 @@ import java.nio.ByteOrder
 import java.nio.charset.Charset
 import java.nio.charset.StandardCharsets
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
 
 data class LocalTagEdits(
     val title: String,
@@ -68,29 +69,39 @@ internal object LocalDeepTagReader {
     private const val FLAC_PICTURE_BLOCK = 6
     const val MAX_LYRICS_CHARS = 128 * 1024
 
-    fun read(context: Context, row: LocalMediaEntity): LocalDeepTags {
+    fun read(context: Context, row: LocalMediaEntity): LocalDeepTags = readForIndex(context, row) ?: LocalDeepTags()
+
+    fun readForIndex(context: Context, row: LocalMediaEntity): LocalDeepTags? {
         val path = row.filePath.trim()
         if (path.isNotEmpty()) {
             val file = File(path)
             if (file.isFile && file.canRead() && file.length() > 0L) {
-                runCatching {
-                    RandomAccessTagSource(RandomAccessFile(file, "r")).use(::readSource)
-                }.getOrNull()?.let { return it }
+                readForIndex(file)?.let { return it }
             }
         }
-        val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull() ?: return LocalDeepTags()
-        if (!uri.scheme.equals("content", ignoreCase = true)) return LocalDeepTags()
-        return runCatching {
+        val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull() ?: return null
+        if (!uri.scheme.equals("content", ignoreCase = true)) return null
+        return try {
             val descriptor = context.contentResolver.openFileDescriptor(uri, "r")
-                ?: return@runCatching LocalDeepTags()
+                ?: return null
             ChannelTagSource(ParcelFileDescriptor.AutoCloseInputStream(descriptor)).use(::readSource)
-        }.getOrDefault(LocalDeepTags())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
     }
 
     internal fun read(file: File): LocalDeepTags =
-        runCatching {
-            RandomAccessTagSource(RandomAccessFile(file, "r")).use(::readSource)
-        }.getOrDefault(LocalDeepTags())
+        readForIndex(file) ?: LocalDeepTags()
+
+    internal fun readForIndex(file: File): LocalDeepTags? = try {
+        RandomAccessTagSource(RandomAccessFile(file, "r")).use(::readSource)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
 
     internal fun readTagMap(file: File): Map<String, String> =
         runCatching {
@@ -896,6 +907,7 @@ internal object LocalDeepTagReader {
 }
 
 internal fun LocalMediaEntity.withDeepTags(tags: LocalDeepTags): LocalMediaEntity = copy(
+    deepTagVersion = LOCAL_DEEP_TAG_VERSION,
     composer = cleanMediaStoreText(tags.composer),
     lyricist = cleanMediaStoreText(tags.lyricist),
     comment = tags.comment.trim().take(4_096),
@@ -921,6 +933,7 @@ internal fun LocalMediaEntity.withDeepTags(tags: LocalDeepTags): LocalMediaEntit
 )
 
 internal fun LocalMediaEntity.withDeepTagsFrom(previous: LocalMediaEntity): LocalMediaEntity = copy(
+    deepTagVersion = previous.deepTagVersion,
     composer = previous.composer,
     lyricist = previous.lyricist,
     comment = previous.comment,

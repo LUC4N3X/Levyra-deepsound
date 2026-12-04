@@ -24,6 +24,31 @@ import org.junit.rules.TemporaryFolder
 class PlaybackRecoveryTest {
     @get:Rule val temporary = TemporaryFolder()
 
+    @Test fun headphonePreferenceAppliesToNewPlayersAndCancelsPreparedAudioWhenChanged() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val settings = SettingsStore.create(paths).apply {
+            update { it.copy(headphoneSpatializationEnabled = true, sponsorBlock = false, autoplayRadio = false) }
+        }
+        val companion = FakePlayer()
+        val player = FakePlayer(companion)
+        val controller = PlaybackController(backgroundScope, FakeResolver(), CatalogRepository(), settings,
+            LibraryStore.create(paths), SessionStore.create(paths), SponsorBlockRepository(), { player })
+        try {
+            controller.playTracks(listOf(track("AaBbCcDdE01"), track("AaBbCcDdE02")))
+            runCurrent()
+            assertTrue(player.headphoneEnabled)
+            player.events.emit(PlayerEvent.Playing)
+            player.events.emit(PlayerEvent.TimeChanged(198_000))
+            runCurrent()
+            assertTrue(companion.headphoneEnabled)
+            assertNotNull(companion.preparedUrl)
+            settings.update { it.copy(headphoneSpatializationEnabled = false) }
+            runCurrent()
+            assertFalse(player.headphoneEnabled)
+            assertFalse(companion.headphoneEnabled)
+        } finally { controller.shutdown() }
+    }
+
     @Test fun matchedPlaylistFilePreservesIdentityAndFallsBackOnFailureWhilePaused() = runTest {
         val player = FakePlayer()
         val resolver = FakeResolver()
@@ -308,6 +333,7 @@ class PlaybackRecoveryTest {
         var playingUrl: String? = null
         var preparedUrl: String? = null
         var canStartPrepared = true
+        var headphoneEnabled = false
         override fun play(url: String, startAtMs: Long) { starts += url to startAtMs; playingUrl = url }
         override fun prepare(url: String, startAtMs: Long): Boolean {
             preparedUrl = url
@@ -328,6 +354,7 @@ class PlaybackRecoveryTest {
         override fun setVolume(volume: Int) = Unit
         override fun setMuted(muted: Boolean) = Unit
         override fun applyEqualizer(enabled: Boolean, preamp: Float, amps: List<Float>) = Unit
+        override fun applyHeadphoneSpatialization(enabled: Boolean) { headphoneEnabled = enabled }
         override fun outputDevices() = emptyList<AudioOutputDevice>()
         override fun applyOutputDevice(deviceId: String) = Unit
         override fun setSpeed(speed: Float) = true

@@ -368,6 +368,16 @@ In non-F-Droid builds compiled with `levyraNativeAudio=true`, `:levyra-native-au
 
 ### 9.2 `PlaybackService` and notifications
 
+The optional headphone-space mode uses `levyra-audio-dsp/`, a pure Kotlin/JVM
+renderer shared by Android and Desktop. A symmetric pair of frontal SADIE II
+HRIRs is convolved with stereo PCM using bounded reusable histories. The Android
+`HeadphoneAudioProcessor` sits after EQ and before dynamics, supports fragmented
+PCM16/float input, duplicates mono into two ear channels in the PCM chain, ramps
+effect changes and drains the finite response at end of stream. This opt-in mode
+defaults off, replaces the existing mid/side widening while active, blocks
+compressed offload and persists through preferences and backup. Listening results
+depend on headphones and the listener; it does not claim individual HRTF matching.
+
 `PlaybackService` owns the audible `ExoPlayer`, its EQ, spatial, limiter and PCM audio processors, audio focus and `MediaSession`. UI screens never hold an audible player. Muted motion artwork in Now Playing uses a separate audio-disabled player scoped to the mounted composable and released on disposal.
 
 Transport controls, seek bar, lock screen, Quick Settings media player and Android Auto all run through Media3's single `DefaultMediaNotificationProvider` `MediaStyle` notification, and startup cleans up the retired `levyra_playback_live_update` channel. On Android 16+, foreground download workers attach Live Update progress chips and batch counters to one active download notification at a time.
@@ -389,6 +399,17 @@ Near the end of an audio-mode track, `PlaybackService` prepares the next queue i
 ## 10. Persistent queue, offline downloads and local storage
 
 ### 10.1 Persistent queue and Queue Spaces
+
+Local scans publish essential identities and playable URIs before deep tags.
+Android persists a `deepTagVersion` marker in Room so interrupted or failed tag
+reads remain pending; successful empty tags count as indexed. Enrichment uses two
+workers and batches of at most 128, with file/version and current-row checks
+before publication. Desktop publishes an essential snapshot before metadata and
+artwork reads, retaining a `metadataIndexed` marker and guarding publications
+against changed folder selections. Incomplete enumeration never proves a file
+missing. Explicit content/file playback from the Android ViewModel bypasses
+online source resolution and network warmup, while the existing service and queue
+remain authoritative for playback intent and recovery.
 
 Room persists ordered queue items, active index, playback position, shuffle and repeat modes and reconstruction metadata independently from Home refresh, so playback state survives process death. Users can also snapshot and switch multiple named **Queue Spaces** via `QueueSpaceNames`, and queue identity changes cancel stale precache jobs.
 

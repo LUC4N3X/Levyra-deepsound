@@ -7,6 +7,15 @@ import org.junit.Test
 
 class DesktopSettingsTest {
     @Test
+    fun headphoneModeDefaultsOffAndRoundTripsInExistingSettingsJson() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertFalse(json.decodeFromString(DesktopSettings.serializer(), "{}").headphoneSpatializationEnabled)
+        val enabled = DesktopSettings(headphoneSpatializationEnabled = true)
+        assertTrue(json.decodeFromString(DesktopSettings.serializer(),
+            json.encodeToString(DesktopSettings.serializer(), enabled)).headphoneSpatializationEnabled)
+    }
+
+    @Test
     fun languageChangesChartCountryAndPreservesContentCountry() {
         val original = DesktopSettings(language = AppLanguage.ITALIAN, contentCountry = "IT")
         assertEquals("IT", original.effectiveChartCountry)

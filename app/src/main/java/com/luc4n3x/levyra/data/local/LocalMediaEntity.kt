@@ -54,5 +54,6 @@ data class LocalMediaEntity(
     val isLevyraDownload: Boolean,
     val available: Boolean,
     val missingSince: Long,
-    val lastSeenAt: Long
+    val lastSeenAt: Long,
+    @ColumnInfo(defaultValue = "0") val deepTagVersion: Int = 0
 )

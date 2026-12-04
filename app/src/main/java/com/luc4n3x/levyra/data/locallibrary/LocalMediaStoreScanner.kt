@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
+import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import java.util.Locale
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.ensureActive
@@ -45,6 +46,17 @@ internal class LocalMediaStoreScanner(private val context: Context) {
         return results
     }
 
+    fun fileVersionMatches(row: LocalMediaEntity): Boolean = runCatching {
+        context.contentResolver.query(
+            Uri.parse(row.contentUri),
+            arrayOf(MediaStore.Audio.Media.SIZE, MediaStore.Audio.Media.DATE_MODIFIED),
+            null, null, null
+        )?.use { cursor ->
+            cursor.moveToFirst() && cursor.getLong(0) == row.sizeBytes &&
+                cursor.getLong(1) == row.dateModifiedMs / 1_000L
+        } == true
+    }.getOrDefault(false)
+
     private suspend fun queryVolume(volume: String): List<ScannedLocalAudio>? {
         val collection = collectionFor(volume)
         val (selection, args) = selection()
@@ -57,7 +69,7 @@ internal class LocalMediaStoreScanner(private val context: Context) {
             null
         } catch (unavailable: IllegalArgumentException) {
             Timber.w(unavailable, "Local media volume unavailable")
-            emptyList()
+            null
         }
     }
 
