@@ -33,16 +33,10 @@ def main():
         data += np.asarray([near, far], dtype="<f4").tobytes()
     encoded = base64.b64encode(data).decode()
     chunks = [encoded[index:index + 100] for index in range(0, len(encoded), 100)]
-    source = "package com.luc4n3x.levyra.audio
-
-internal const val SADIE_D1_FRONT_RESPONSE =
-"
-    source += " +
-".join(f'    "{chunk}"' for chunk in chunks) + "
-"
+    source = "package com.luc4n3x.levyra.audio\n\ninternal const val SADIE_D1_FRONT_RESPONSE =\n"
+    source += " +\n".join(f'    "{chunk}"' for chunk in chunks) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(source, encoding="utf-8", newline="
-")
+    args.output.write_text(source, encoding="utf-8", newline="\n")
     print(f"{args.output}: {len(data)} bytes; SHA256 {hashlib.sha256(data).hexdigest()}")
 
 
