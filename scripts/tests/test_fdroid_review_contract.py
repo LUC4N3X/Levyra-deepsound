@@ -52,6 +52,15 @@ class FdroidReviewContractTest(unittest.TestCase):
         violations = self.violations_after(relative, mutated)
         self.assertTrue(any("unreviewed F-Droid runtime dependency" in item for item in violations))
 
+    def test_unreviewed_source_module_requires_review(self) -> None:
+        relative = "app/build.gradle.kts"
+        mutated = self.source(relative).replace(
+            '    implementation(project(":levyra-audio-dsp"))\n',
+            '    implementation(project(":levyra-audio-dsp"))\n    implementation(project(":unreviewed"))\n',
+        )
+        violations = self.violations_after(relative, mutated)
+        self.assertTrue(any('project(":unreviewed")' in item for item in violations))
+
     def test_reviewed_dependency_coordinate_cannot_be_repointed(self) -> None:
         relative = "gradle/libs.versions.toml"
         mutated = self.source(relative).replace(

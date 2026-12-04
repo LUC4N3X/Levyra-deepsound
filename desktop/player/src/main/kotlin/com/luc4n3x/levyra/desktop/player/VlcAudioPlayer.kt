@@ -74,10 +74,12 @@ internal class MediaReplacementGuard {
 
 class VlcAudioPlayer private constructor(
     private val sharedFactory: SharedMediaPlayerFactory,
-    val nativePath: String
+    val nativePath: String,
+    private val openPcmOutput: (String) -> PcmOutput = JavaSoundPcmOutput::open
 ) : AudioPlayer {
 
-    private val mediaPlayer: MediaPlayer = sharedFactory.factory.mediaPlayers().newMediaPlayer()
+    @Volatile
+    private var mediaPlayer: MediaPlayer = sharedFactory.factory.mediaPlayers().newMediaPlayer()
     private val released = AtomicBoolean(false)
     private val replacementGuard = MediaReplacementGuard()
     private val bridgeLock = Any()
@@ -110,11 +112,30 @@ class VlcAudioPlayer private constructor(
     @Volatile
     private var appliedOutputDeviceId: String? = null
 
+    @Volatile
+    private var headphoneSpatializationEnabled = false
+
+    @Volatile
+    private var headphoneOutput: HeadphonePcmCallback? = null
+
+    @Volatile
+    private var outputGeneration = 0L
+
+    @Volatile private var selectedVolume = 100
+    @Volatile private var selectedMuted = false
+    @Volatile private var selectedSpeed = DesktopSettings.DEFAULT_SPEED
+    private var selectedEqualizer = com.luc4n3x.levyra.desktop.core.model.EqualizerSettings()
+
     override val events: SharedFlow<PlayerEvent> = eventFlow.asSharedFlow()
 
     init {
+        bindPlayerEvents()
+    }
+
+    private fun bindPlayerEvents() {
         mediaPlayer.events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
             override fun opening(mediaPlayer: MediaPlayer) {
+                if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
                 if (
                     replacementGuard.shouldSuppressTerminalEvent() &&
                     !eventTargetsLoadedMedia(mediaPlayer, allowUnknownMrl = false)
@@ -131,18 +152,26 @@ class VlcAudioPlayer private constructor(
             override fun playing(mediaPlayer: MediaPlayer) {
                 if (shouldIgnoreReplacementEvent(mediaPlayer)) return
                 replacementGuard.opened()
-                requestedPaused = false
                 playbackStarted = true
+                mediaPlayer.submit {
+                    if (!released.get() && mediaPlayer === this@VlcAudioPlayer.mediaPlayer) {
+                        if (headphoneOutput == null) {
+                            mediaPlayer.audio().setVolume(selectedVolume)
+                            mediaPlayer.audio().setMute(selectedMuted)
+                        }
+                        mediaPlayer.controls().setRate(selectedSpeed)
+                    }
+                }
                 emit(PlayerEvent.Playing)
             }
 
             override fun paused(mediaPlayer: MediaPlayer) {
                 if (shouldIgnoreReplacementEvent(mediaPlayer)) return
-                requestedPaused = true
                 emit(PlayerEvent.Paused)
             }
 
             override fun stopped(mediaPlayer: MediaPlayer) {
+                if (mediaPlayer !== this@VlcAudioPlayer.mediaPlayer) return
                 if (replacementGuard.shouldSuppressTerminalEvent()) return
                 emit(PlayerEvent.Stopped)
             }
@@ -186,6 +215,7 @@ class VlcAudioPlayer private constructor(
         })
     }
 
+    @Synchronized
     override fun play(url: String, startAtMs: Long) {
         if (released.get()) return
         beginMediaReplacement()
@@ -193,6 +223,7 @@ class VlcAudioPlayer private constructor(
         loadedUrl = playbackUrl
         requestedPaused = false
         playbackStarted = false
+        headphoneOutput?.resumeOutput()
         resetTimeThrottle(startAtMs)
         pushOutputDevice()
         val started = runCatching {
@@ -205,6 +236,7 @@ class VlcAudioPlayer private constructor(
         }
     }
 
+    @Synchronized
     override fun prepare(url: String, startAtMs: Long): Boolean {
         if (released.get()) return false
         beginMediaReplacement()
@@ -212,6 +244,7 @@ class VlcAudioPlayer private constructor(
         loadedUrl = playbackUrl
         requestedPaused = true
         playbackStarted = false
+        headphoneOutput?.pauseOutput()
         resetTimeThrottle(startAtMs)
         pushOutputDevice()
         val started = runCatching {
@@ -225,8 +258,10 @@ class VlcAudioPlayer private constructor(
         return started
     }
 
+    @Synchronized
     override fun startPrepared(): Boolean {
         if (released.get()) return false
+        headphoneOutput?.resumeOutput()
         val started = runCatching {
             mediaPlayer.controls().start()
         }.getOrDefault(false)
@@ -242,12 +277,14 @@ class VlcAudioPlayer private constructor(
         return started
     }
 
+    @Synchronized
     override fun createCompanion(): AudioPlayer? {
         if (released.get()) return null
         val retained = sharedFactory.retain() ?: return null
         return runCatching {
-            VlcAudioPlayer(retained, nativePath).also { companion ->
+            VlcAudioPlayer(retained, nativePath, openPcmOutput).also { companion ->
                 companion.applyOutputDevice(selectedOutputDeviceId)
+                companion.applyHeadphoneSpatialization(headphoneSpatializationEnabled)
             }
         }.getOrElse {
             retained.release()
@@ -270,47 +307,67 @@ class VlcAudioPlayer private constructor(
         }
     }.toTypedArray()
 
+    @Synchronized
     override fun resume() {
         if (released.get()) return
         requestedPaused = false
+        headphoneOutput?.resumeOutput()
         mediaPlayer.controls().setPause(false)
     }
 
+    @Synchronized
     override fun pause() {
         if (released.get()) return
         requestedPaused = true
+        headphoneOutput?.pauseOutput()
         mediaPlayer.controls().setPause(true)
     }
 
+    @Synchronized
     override fun stop() {
         if (released.get()) return
         val stoppedUrl = loadedUrl
         loadedUrl = ""
         requestedPaused = false
         playbackStarted = false
+        headphoneOutput?.flushOutput()
         mediaPlayer.controls().stop()
         closeBridgeSession(stoppedUrl)
     }
 
+    @Synchronized
     override fun seekTo(positionMs: Long) {
         if (released.get()) return
         if (!mediaPlayer.status().isSeekable) return
         resetTimeThrottle(positionMs)
+        headphoneOutput?.flushOutput()
         mediaPlayer.controls().setTime(positionMs.coerceAtLeast(0L))
     }
 
+    @Synchronized
     override fun setVolume(volume: Int) {
         if (released.get()) return
-        mediaPlayer.audio().setVolume(volume.coerceIn(0, 100))
+        selectedVolume = volume.coerceIn(0, 100)
+        val callback = headphoneOutput
+        if (callback == null) mediaPlayer.audio().setVolume(selectedVolume)
+        else callback.applyVolume(selectedVolume, selectedMuted)
     }
 
+    @Synchronized
     override fun setMuted(muted: Boolean) {
         if (released.get()) return
-        mediaPlayer.audio().setMute(muted)
+        selectedMuted = muted
+        val callback = headphoneOutput
+        if (callback == null) mediaPlayer.audio().setMute(muted)
+        else callback.applyVolume(selectedVolume, selectedMuted)
     }
 
+    @Synchronized
     override fun applyEqualizer(enabled: Boolean, preamp: Float, amps: List<Float>) {
         if (released.get()) return
+        selectedEqualizer = com.luc4n3x.levyra.desktop.core.model.EqualizerSettings(
+            enabled = enabled, preamp = preamp, amps = amps.toList()
+        )
         if (!enabled) {
             runCatching { mediaPlayer.audio().setEqualizer(null) }
             return
@@ -326,8 +383,10 @@ class VlcAudioPlayer private constructor(
         }
     }
 
+    @Synchronized
     override fun outputDevices(): List<AudioOutputDevice> {
         if (released.get()) return emptyList()
+        if (headphoneSpatializationEnabled) return JavaSoundPcmOutput.devices()
         val devices = runCatching {
             sharedFactory.factory.audio().audioOutputs().flatMap { output ->
                 output.devices.map { device ->
@@ -342,37 +401,60 @@ class VlcAudioPlayer private constructor(
         return AudioOutputDevice.sanitize(devices)
     }
 
+    @Synchronized
     override fun applyOutputDevice(deviceId: String) {
         if (released.get()) return
         val target = deviceId.trim()
         if (selectedOutputDeviceId == target && appliedOutputDeviceId == target) return
         selectedOutputDeviceId = target
         if (loadedUrl.isBlank()) {
+            configureHeadphoneOutput()
             pushOutputDevice()
             return
         }
         restartLoadedMediaForOutputChange()
     }
 
+    @Synchronized
+    override fun applyHeadphoneSpatialization(enabled: Boolean) {
+        if (released.get() || headphoneSpatializationEnabled == enabled) return
+        headphoneSpatializationEnabled = enabled
+        if (loadedUrl.isBlank()) {
+            configureHeadphoneOutput()
+            pushOutputDevice()
+        } else {
+            restartLoadedMediaForOutputChange()
+        }
+    }
+
+    @Synchronized
     override fun setSpeed(speed: Float): Boolean {
         if (released.get()) return false
+        selectedSpeed = DesktopSettings.normalizeSpeed(speed)
         return runCatching {
-            mediaPlayer.controls().setRate(DesktopSettings.normalizeSpeed(speed))
+            mediaPlayer.controls().setRate(selectedSpeed)
         }.getOrDefault(false)
     }
 
+    @Synchronized
     override fun positionMs(): Long = if (released.get()) 0L else mediaPlayer.status().time().coerceAtLeast(0L)
 
+    @Synchronized
     override fun durationMs(): Long = if (released.get()) 0L else mediaPlayer.status().length().coerceAtLeast(0L)
 
+    @Synchronized
     override fun isPlaying(): Boolean = !released.get() && mediaPlayer.status().isPlaying
 
+    @Synchronized
     override fun close() {
         if (!released.compareAndSet(false, true)) return
         replacementGuard.begin()
         val closingUrl = loadedUrl
         loadedUrl = ""
         closeBridgeSession(closingUrl)
+        outputGeneration++
+        headphoneOutput?.close()
+        headphoneOutput = null
         runCatching { mediaPlayer.release() }
         val closingBridge = synchronized(bridgeLock) {
             streamBridge.also { streamBridge = null }
@@ -391,7 +473,9 @@ class VlcAudioPlayer private constructor(
         val resumePaused = requestedPaused
         replacementGuard.begin()
         playbackStarted = false
+        headphoneOutput?.flushOutput()
         runCatching { mediaPlayer.controls().stop() }
+        configureHeadphoneOutput()
         pushOutputDevice()
         resetTimeThrottle(resumeAtMs)
         val restarted = runCatching {
@@ -401,6 +485,12 @@ class VlcAudioPlayer private constructor(
                 mediaPlayer.media().play(url, *mediaOptions(url, resumeAtMs))
             }
         }.getOrDefault(false)
+        if (restarted) {
+            if (resumePaused && resumeAtMs > 0) mediaPlayer.controls().setTime(resumeAtMs)
+            setVolume(selectedVolume)
+            setMuted(selectedMuted)
+            mediaPlayer.controls().setRate(selectedSpeed)
+        }
         if (!restarted) {
             loadedUrl = ""
             requestedPaused = false
@@ -429,6 +519,10 @@ class VlcAudioPlayer private constructor(
 
     private fun pushOutputDevice() {
         if (released.get()) return
+        if (headphoneSpatializationEnabled) {
+            appliedOutputDeviceId = selectedOutputDeviceId
+            return
+        }
         val selection = AudioOutputDevice.fromPersistedId(selectedOutputDeviceId)
         runCatching {
             mediaPlayer.audio().setOutputDevice(
@@ -467,6 +561,7 @@ class VlcAudioPlayer private constructor(
     private fun beginMediaReplacement() {
         val previousUrl = loadedUrl
         val previousBridgeUrl = activeBridgeUrl
+        headphoneOutput?.flushOutput()
         if (previousUrl.isNotBlank()) {
             replacementGuard.begin()
             loadedUrl = ""
@@ -479,14 +574,47 @@ class VlcAudioPlayer private constructor(
         if (previousBridgeUrl != previousUrl) closeBridgeSession(previousBridgeUrl)
     }
 
+    private fun configureHeadphoneOutput() {
+        outputGeneration++
+        val generation = outputGeneration
+        if (headphoneOutput != null) {
+            replacementGuard.begin()
+            headphoneOutput?.close()
+            headphoneOutput = null
+            val previousPlayer = mediaPlayer
+            mediaPlayer = sharedFactory.factory.mediaPlayers().newMediaPlayer()
+            previousPlayer.release()
+            bindPlayerEvents()
+            val equalizer = selectedEqualizer
+            applyEqualizer(equalizer.enabled, equalizer.preamp, equalizer.amps)
+            appliedOutputDeviceId = null
+        }
+        if (headphoneSpatializationEnabled) {
+            val deviceId = selectedOutputDeviceId
+            val callback = HeadphonePcmCallback(
+                openOutput = { openPcmOutput(deviceId) },
+                onFailure = {
+                    if (!released.get() && outputGeneration == generation && loadedUrl.isNotBlank()) {
+                        emit(PlayerEvent.Failed("HEADPHONE_OUTPUT_FAILED"))
+                    }
+                }
+            )
+            if (requestedPaused) callback.pauseOutput()
+            headphoneOutput = callback
+            callback.applyVolume(selectedVolume, selectedMuted)
+            mediaPlayer.audio().callback("S16N", HeadphonePcmCallback.SAMPLE_RATE, 2, callback, true)
+        }
+    }
+
     private fun shouldIgnoreTerminalEvent(eventPlayer: MediaPlayer): Boolean {
+        if (eventPlayer !== mediaPlayer) return true
         if (released.get() || loadedUrl.isBlank()) return true
         if (eventTargetsLoadedMedia(eventPlayer)) return false
         return replacementGuard.shouldSuppressTerminalEvent()
     }
 
     private fun shouldIgnoreReplacementEvent(eventPlayer: MediaPlayer): Boolean =
-        loadedUrl.isBlank() || replacementGuard.shouldSuppressTerminalEvent() &&
+        eventPlayer !== mediaPlayer || loadedUrl.isBlank() || replacementGuard.shouldSuppressTerminalEvent() &&
             !eventTargetsLoadedMedia(eventPlayer, allowUnknownMrl = false)
 
     private fun eventTargetsLoadedMedia(
@@ -560,7 +688,17 @@ class VlcAudioPlayer private constructor(
             "--quiet"
         )
 
-        fun create(preferredDirectory: String = "", bundledDirectory: Path? = null): VlcAudioPlayer {
+        fun create(preferredDirectory: String = "", bundledDirectory: Path? = null): VlcAudioPlayer =
+            createPlayer(preferredDirectory, bundledDirectory, JavaSoundPcmOutput::open)
+
+        internal fun createWithPcmOutput(openPcmOutput: (String) -> PcmOutput): VlcAudioPlayer =
+            createPlayer("", null, openPcmOutput)
+
+        private fun createPlayer(
+            preferredDirectory: String,
+            bundledDirectory: Path?,
+            openPcmOutput: (String) -> PcmOutput
+        ): VlcAudioPlayer {
             val discovery = VlcNativeLocator.discover(preferredDirectory, bundledDirectory)
             if (!discovery.available) {
                 throw AudioPlayerUnavailableException(
@@ -583,7 +721,7 @@ class VlcAudioPlayer private constructor(
             }
             val sharedFactory = SharedMediaPlayerFactory.create(factory)
             return try {
-                VlcAudioPlayer(sharedFactory, discovery.path)
+                VlcAudioPlayer(sharedFactory, discovery.path, openPcmOutput)
             } catch (error: Throwable) {
                 sharedFactory.release()
                 throw AudioPlayerUnavailableException(

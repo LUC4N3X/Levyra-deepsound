@@ -3047,6 +3047,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun setPlaybackBuffer(value: PlaybackBufferSettings) = playbackPreferences.setPlaybackBuffer(value)
 
     fun setVirtualizer(value: Int) = playbackPreferences.setVirtualizer(value)
+    fun setHeadphoneSpatializationEnabled(value: Boolean) = playbackPreferences.setHeadphoneSpatializationEnabled(value)
 
     fun setCrossfadeSeconds(seconds: Int) = playbackPreferences.setCrossfadeSeconds(seconds)
 
@@ -4159,6 +4160,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                         localLibrary = current.localLibrary.copy(
                             permissionGranted = status.permissionGranted,
                             scanning = status.scanning,
+                            enriching = status.enriching,
                             lastScanAt = status.lastScanAt,
                             excludedFolders = status.excludedFolders,
                             message = localScanMessage(status)
@@ -6611,7 +6613,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val request = PlaybackResolveRequest(requestId, startPaused)
         playJob?.cancel()
         cancelBackgroundWarmups(cancelList = true)
-        resolver.warmNetwork()
+        val localPlayback = isLocalPlaybackTrack(track)
+        if (!localPlayback) resolver.warmNetwork()
         _state.update {
             it.copy(
                 isResolving = true,
@@ -6623,14 +6626,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 bufferedPositionMs = 0L,
                 durationMs = track.durationMs,
                 motionArtwork = null,
-                motionArtworkLoading = it.animationsEnabled && !it.isVideoMode
+                motionArtworkLoading = it.animationsEnabled && !it.isVideoMode && !localPlayback
             )
         }
-        lyricsController.fetch(track)
-        lyricsController.prefetchAround(track)
-        refreshMotionArtworkAround(track)
         playJob = viewModelScope.launch {
             resolveAndStartPlayback(track, request, autoRetryWhenOffline)
+        }
+        lyricsController.fetch(track)
+        if (!localPlayback) {
+            lyricsController.prefetchAround(track)
+            refreshMotionArtworkAround(track)
         }
     }
 
@@ -6705,6 +6710,18 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val track = requestedTrack.withoutPreferredLocalStream()
         val requestId = request.id
         val requestedVideoMode = _state.value.isVideoMode
+        if (!track.isPersonalCollectionTrack() && (
+                track.streamUrl.startsWith("content://", ignoreCase = true) ||
+                    track.streamUrl.startsWith("file://", ignoreCase = true)
+            )) {
+            if (!isCurrentPlaybackRequest(requestId)) return
+            if (isUnavailableLocalTrack(track)) {
+                handleUnavailableLocalTrack(track)
+            } else {
+                startPlayback(track.copy(videoStreamUrl = ""), request)
+            }
+            return
+        }
         val playableTrack = if (requestedVideoMode && !isYoutubeShortTrack(track) && !track.isStoryPost()) {
             videoController.preferredVideoPlaybackTrack(track)
         } else {

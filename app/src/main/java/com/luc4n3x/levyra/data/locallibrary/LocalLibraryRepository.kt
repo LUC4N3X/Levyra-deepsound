@@ -48,7 +48,8 @@ data class LocalLibraryStatus(
     val runningMode: LocalScanMode? = null,
     val lastResult: LocalScanResult? = null,
     val lastScanAt: Long = 0L,
-    val excludedFolders: Set<String> = emptySet()
+    val excludedFolders: Set<String> = emptySet(),
+    val enriching: Boolean = false
 )
 
 class LocalLibraryRepository private constructor(context: Context) {
@@ -141,22 +142,30 @@ class LocalLibraryRepository private constructor(context: Context) {
     }
 
     private suspend fun runScan(mode: LocalScanMode, force: Boolean) = scanMutex.withLock {
-        _status.update { it.copy(scanning = true, runningMode = mode) }
-        val result = try {
-            performScan(mode, force)
+        _status.update { it.copy(scanning = true, enriching = false, runningMode = mode) }
+        var result: LocalScanResult? = null
+        try {
+            result = performScan(mode, force)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             Timber.w(error, "Local library scan failed")
-            LocalScanResult(mode = mode, failed = true, finishedAt = System.currentTimeMillis())
+            result = LocalScanResult(mode = mode, failed = true, finishedAt = System.currentTimeMillis())
         } finally {
-            _status.update { it.copy(scanning = false, runningMode = null) }
-        }
-        _status.update { current ->
-            current.copy(
-                lastResult = result,
-                lastScanAt = if (result.failed || result.permissionDenied) current.lastScanAt else result.finishedAt
-            )
+            val completed = result
+            _status.update { current ->
+                current.copy(
+                    scanning = false,
+                    enriching = false,
+                    runningMode = null,
+                    lastResult = completed,
+                    lastScanAt = if (completed == null || completed.failed || completed.permissionDenied) {
+                        current.lastScanAt
+                    } else {
+                        completed.finishedAt
+                    }
+                )
+            }
         }
     }
 
@@ -178,6 +187,7 @@ class LocalLibraryRepository private constructor(context: Context) {
             tokenKey != null &&
             tokenKey == previousToken &&
             deepTagIndexCurrent &&
+            dao.pendingDeepTagCount(LOCAL_DEEP_TAG_VERSION) == 0 &&
             dao.count() > 0
         ) {
             return LocalScanResult(mode = mode, skippedUnchanged = true, finishedAt = now)
@@ -211,10 +221,10 @@ class LocalLibraryRepository private constructor(context: Context) {
                 val unchanged = previous != null &&
                     previous.sizeBytes == row.sizeBytes &&
                     previous.dateModifiedMs == row.dateModifiedMs
-                if (mode == LocalScanMode.Quick && unchanged && previous.fullTagSearchText.isNotBlank()) {
+                if (unchanged) {
                     row.withDeepTagsFrom(previous)
                 } else {
-                    row.withDeepTags(LocalDeepTagReader.read(appContext, row))
+                    row
                 }
             }
         val plan = planLocalLibraryReconcile(
@@ -224,12 +234,44 @@ class LocalLibraryRepository private constructor(context: Context) {
             fullScan = mode != LocalScanMode.Quick,
             now = now
         )
-        if (!plan.isEmpty) {
-            dao.apply(plan.inserts, plan.updates, plan.missingIds, plan.deleteIds, now)
-        }
+        val candidatesByIdentity = candidates.associateBy { it.identityKey }
+        val enrichmentSeeds = HashMap<String, LocalMediaEntity>()
+        var essentialPublished = false
+        publishAndEnrichLocalRows(
+            publishEssential = {
+                if (_status.value.excludedFolders != excluded) return@publishAndEnrichLocalRows emptyList()
+                if (!plan.isEmpty) dao.apply(plan.inserts, plan.updates, plan.missingIds, plan.deleteIds, now)
+                essentialPublished = true
+                dao.all().filter { row ->
+                    row.available && row.identityKey in candidatesByIdentity &&
+                        (mode != LocalScanMode.Quick || row.deepTagVersion < LOCAL_DEEP_TAG_VERSION)
+                }.also { rows ->
+                    rows.forEach { enrichmentSeeds[it.identityKey] = it }
+                    _status.update { it.copy(enriching = rows.isNotEmpty()) }
+                }
+            },
+            enrich = { row ->
+                val fileWasReadable = row.filePath.takeIf { it.isNotBlank() }?.let(::File)
+                    ?.let { it.isFile && it.canRead() } == true
+                val tags = LocalDeepTagReader.readForIndex(appContext, row)
+                if (tags != null && localFileStillMatches(row, fileWasReadable)) row.withDeepTags(tags) else row
+            },
+            publishEnriched = { rows ->
+                database.withTransaction {
+                    val currentExcluded = _status.value.excludedFolders
+                    val updates = rows.filter { row ->
+                        canPublishLocalEnrichment(
+                            enrichmentSeeds[row.identityKey], dao.byIdentityKey(row.identityKey), row, currentExcluded
+                        )
+                    }
+                    if (updates.isNotEmpty()) dao.updateAll(updates)
+                }
+            }
+        )
+        if (!essentialPublished) return LocalScanResult(mode = mode, failed = true, finishedAt = now)
         val restored = if (mode == LocalScanMode.RebuildLevyra) rebuildLevyraDownloads() else 0
         preferences.edit()
-            .putString(KEY_CHANGE_TOKEN, tokenKey)
+            .putString(KEY_CHANGE_TOKEN, tokenKey.takeIf { _status.value.excludedFolders == excluded })
             .putLong(KEY_LAST_SCAN_AT, now)
             .putInt(KEY_DEEP_TAG_INDEX_VERSION, DEEP_TAG_INDEX_VERSION)
             .apply()
@@ -283,6 +325,15 @@ class LocalLibraryRepository private constructor(context: Context) {
             }
         }
     }.onFailure { Timber.d(it, "Levyra tag identity unavailable") }.getOrNull()
+
+    private fun localFileStillMatches(row: LocalMediaEntity, fileWasReadable: Boolean): Boolean {
+        val file = row.filePath.takeIf { it.isNotBlank() }?.let(::File)
+        if (fileWasReadable && (file == null || !file.isFile || !file.canRead())) return false
+        if (file?.isFile == true) {
+            return file.length() == row.sizeBytes && file.lastModified() / 1_000L == row.dateModifiedMs / 1_000L
+        }
+        return scanner.fileVersionMatches(row)
+    }
 
     internal fun contentReadable(rawUri: String): Boolean {
         if (rawUri.isBlank()) return false

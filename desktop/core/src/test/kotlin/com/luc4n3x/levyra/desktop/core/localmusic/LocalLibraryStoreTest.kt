@@ -10,6 +10,45 @@ import org.junit.Test
 class LocalLibraryStoreTest {
 
     @Test
+    fun essentialPublicationPreservesCompletionTimeUntilTheScanFinishes() {
+        val root = Files.createTempDirectory("levyra-essential-store")
+        val backing = JsonFileStore(root.resolve("localmusic.json"), LocalLibraryData.serializer(), { LocalLibraryData() })
+        var now = 100L
+        val store = LocalLibraryStore(backing, nowMillis = { now })
+        val folder = requireNotNull(store.addFolder(root.resolve("Music").toString()))
+        val tracks = listOf(LocalTrack("track", root.resolve("Music/song.flac").toString()))
+
+        store.replaceScannedTracks(tracks, listOf(folder), complete = false)
+        assertEquals(tracks, store.current.tracks)
+        assertEquals(0L, store.current.lastScanAtMs)
+        assertEquals(store.current, backing.read())
+
+        now = 200L
+        store.replaceScannedTracks(tracks.map { it.copy(metadataIndexed = true) }, listOf(folder), complete = true)
+        assertEquals(200L, store.current.lastScanAtMs)
+        assertTrue(store.current.tracks.single().metadataIndexed)
+        assertEquals(store.current, backing.read())
+    }
+
+    @Test
+    fun publicationsFromAChangedFolderSelectionCannotRestoreRemovedTracks() {
+        val root = Files.createTempDirectory("levyra-stale-scan-store")
+        val backing = JsonFileStore(root.resolve("localmusic.json"), LocalLibraryData.serializer(), { LocalLibraryData() })
+        val store = LocalLibraryStore(backing, nowMillis = { 100L })
+        val folder = requireNotNull(store.addFolder(root.resolve("Music").toString()))
+        val tracks = listOf(LocalTrack("track", root.resolve("Music/song.flac").toString(), folderId = folder.id))
+        store.replaceScannedTracks(tracks, listOf(folder), complete = false)
+        store.removeFolder(folder.id)
+        val current = store.current
+
+        store.replaceScannedTracks(tracks, listOf(folder), complete = false)
+        store.replaceScannedTracks(tracks, listOf(folder), complete = true)
+
+        assertEquals(current, store.current)
+        assertEquals(current, backing.read())
+    }
+
+    @Test
     fun removingParentFolderPreservesTracksCoveredByRemainingChildFolder() {
         val root = Files.createTempDirectory("levyra-local-store")
         val parent = root.resolve("Music")

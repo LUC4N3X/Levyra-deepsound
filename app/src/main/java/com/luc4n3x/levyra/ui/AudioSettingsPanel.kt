@@ -246,6 +246,7 @@ internal fun AudioSettingsPanel(
     onBandLevel: (Int, Int) -> Unit,
     onBassBoost: (Int) -> Unit,
     onVirtualizer: (Int) -> Unit,
+    onHeadphoneSpatialization: (Boolean) -> Unit = {},
     onPreamp: (Float) -> Unit,
     onLimiter: (Boolean) -> Unit,
     onEnhancedAudio: (Boolean) -> Unit = {},
@@ -544,6 +545,14 @@ internal fun AudioSettingsPanel(
 
                 item { AudioSectionLabel(strings.audioSectionSpatial) }
                 item {
+                    AudioToggleRow(
+                        title = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.title(strings.code),
+                        subtitle = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.subtitle(strings.code),
+                        checked = audioSettings.headphoneSpatializationEnabled,
+                        onCheckedChange = onHeadphoneSpatialization
+                    )
+                }
+                if (!audioSettings.headphoneSpatializationEnabled) item {
                     AudioSliderRow(
                         title = strings.virtualizer,
                         valueLabel = "${audioSettings.virtualizer}%",

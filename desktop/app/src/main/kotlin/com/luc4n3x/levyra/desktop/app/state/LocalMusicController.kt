@@ -133,7 +133,7 @@ class LocalMusicController(
     private suspend fun runScan(deep: Boolean) {
         val folders = store.current.folders
         if (folders.isEmpty()) {
-            store.replaceTracks(emptyList())
+            withContext(Dispatchers.IO) { store.replaceScannedTracks(emptyList(), folders, complete = true) }
             internalState.update { it.copy(scanning = false, progress = LocalScanProgress()) }
             return
         }
@@ -147,10 +147,11 @@ class LocalMusicController(
                     deep = deep,
                     onProgress = { progress ->
                         internalState.update { it.copy(progress = progress) }
-                    }
+                    },
+                    onEssential = { tracks -> store.replaceScannedTracks(tracks, folders, complete = false) }
                 )
             }
-            store.replaceTracks(result.tracks)
+            withContext(Dispatchers.IO) { store.replaceScannedTracks(result.tracks, folders, complete = true) }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {

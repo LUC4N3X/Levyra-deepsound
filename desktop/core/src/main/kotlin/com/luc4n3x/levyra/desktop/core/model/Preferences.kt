@@ -174,6 +174,7 @@ data class DesktopSettings(
     val playbackSpeed: Float = DEFAULT_SPEED,
     val vlcDirectory: String = "",
     val audioOutputDeviceId: String = "",
+    val headphoneSpatializationEnabled: Boolean = false,
     val equalizer: EqualizerSettings = EqualizerSettings(),
     val chartCountry: String = "",
     val outputLatencyOffsetMs: Int = 0

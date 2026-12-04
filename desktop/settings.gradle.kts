@@ -26,3 +26,5 @@ rootProject.name = "levyra-desktop"
 include(":core")
 include(":player")
 include(":app")
+include(":levyra-audio-dsp")
+project(":levyra-audio-dsp").projectDir = file("../levyra-audio-dsp")

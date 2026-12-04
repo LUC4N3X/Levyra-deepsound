@@ -186,7 +186,8 @@ data class LevyraAudioSettings(
     val smartResumeMinPauseSeconds: Int = SmartResumeCurve.DEFAULT_PAUSE_SECONDS,
     val adaptiveListeningEnabled: Boolean = false,
     val adaptiveListeningSensitivity: AdaptiveSensitivity = AdaptiveSensitivity.BALANCED,
-    val adaptiveListeningMaxBoostDb: Float = AdaptiveListeningLimits.DEFAULT_BOOST_DB
+    val adaptiveListeningMaxBoostDb: Float = AdaptiveListeningLimits.DEFAULT_BOOST_DB,
+    val headphoneSpatializationEnabled: Boolean = false
 ) {
     val effectiveReplayGainMode: ReplayGainMode
         get() = if (replayGainMode == ReplayGainMode.OFF && replayGainEnabled) ReplayGainMode.SMART else replayGainMode

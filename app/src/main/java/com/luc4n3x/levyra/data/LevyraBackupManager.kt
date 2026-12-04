@@ -2000,6 +2000,7 @@ internal fun backupAudioSettingsToJson(value: LevyraAudioSettings): JSONObject =
     .put("bandLevels", JSONArray(value.bandLevels))
     .put("bassBoost", value.bassBoost)
     .put("virtualizer", value.virtualizer)
+    .put("headphoneSpatializationEnabled", value.headphoneSpatializationEnabled)
     .put("preampDb", value.preampDb.toDouble())
     .put("limiterEnabled", value.limiterEnabled)
     .put("crossfadeSeconds", value.crossfadeSeconds)
@@ -2096,6 +2097,7 @@ internal fun backupAudioSettingsFromJson(json: JSONObject?): LevyraAudioSettings
         bandLevels = levels,
         bassBoost = json.optInt("bassBoost"),
         virtualizer = json.optInt("virtualizer"),
+        headphoneSpatializationEnabled = json.optBoolean("headphoneSpatializationEnabled", false),
         preampDb = json.optDouble("preampDb", 0.0).toFloat(),
         limiterEnabled = json.optBoolean("limiterEnabled", true),
         crossfadeSeconds = json.optInt("crossfadeSeconds"),

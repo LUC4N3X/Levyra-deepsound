@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.localmusic
 
 import java.nio.file.Path
+import kotlinx.coroutines.CancellationException
 
 object AudioTagReader {
 
@@ -14,8 +15,15 @@ object AudioTagReader {
     fun isSupported(path: Path): Boolean = extensionOf(path) in SUPPORTED_EXTENSIONS
 
     fun read(path: Path): AudioTags {
-        val tags = runCatching { TagFile.open(path).use(::readFrom) }.getOrNull() ?: AudioTags()
-        return tags.mergedWith(fromFileName(path.fileName?.toString().orEmpty()))
+        return readForIndex(path) ?: fromFileName(path.fileName?.toString().orEmpty())
+    }
+
+    fun readForIndex(path: Path): AudioTags? = try {
+        TagFile.open(path).use(::readFrom).mergedWith(fromFileName(path.fileName?.toString().orEmpty()))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
     }
 
     private fun readFrom(file: TagFile): AudioTags {

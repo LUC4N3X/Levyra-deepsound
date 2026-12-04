@@ -36,7 +36,8 @@ data class LocalTrack(
     val artworkPath: String = "",
     val available: Boolean = true,
     val addedAtMs: Long = 0L,
-    val sourceVideoId: String? = null
+    val sourceVideoId: String? = null,
+    val metadataIndexed: Boolean = false
 ) {
     val effectiveAlbumArtist: String
         get() = albumArtist.ifBlank { artist }

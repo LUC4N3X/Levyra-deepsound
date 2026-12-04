@@ -19,6 +19,9 @@ interface LocalMediaDao {
     @Query("SELECT COUNT(*) FROM local_media")
     suspend fun count(): Int
 
+    @Query("SELECT COUNT(*) FROM local_media WHERE available = 1 AND deepTagVersion < :version")
+    suspend fun pendingDeepTagCount(version: Int): Int
+
     @Query("SELECT * FROM local_media WHERE identityKey = :identityKey LIMIT 1")
     suspend fun byIdentityKey(identityKey: String): LocalMediaEntity?
 

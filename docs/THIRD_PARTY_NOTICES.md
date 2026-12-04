@@ -12,6 +12,17 @@ Levyra is licensed under the GNU General Public License v3.0. Third-party librar
 
 ## Core Open-Source References
 
+### SADIE II headphone responses
+
+The optional headphone-space renderer bundles a small modified subset of the
+SADIE II D1 (Neumann KU100) HRIR measurements. Copyright 2018 University of York;
+measured by Cal Armstrong, Lewis Thresh and Gavin Kearney, AudioLab.
+[Dataset](https://www.york.ac.uk/sadie-project/database.html),
+[paper](https://doi.org/10.3390/app8112029). Licensed under Apache License 2.0.
+See [coefficient provenance and modifications](../levyra-audio-dsp/NOTICE.md) and
+[full license](../levyra-audio-dsp/LICENSE-SADIE-II.txt), both also included in the
+shared module resources shipped with the application.
+
 | Project | URL | Role | Notice |
 |:---|:---|:---|:---|
 | LevyraExtractor | https://github.com/LUC4N3X/LevyraExtractor | Primary extractor playback core used by Levyra resolver logic | GPL-3.0 derivative source and upstream notices must be preserved |

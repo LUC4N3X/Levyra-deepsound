@@ -215,6 +215,7 @@ class PlaybackService : MediaLibraryService() {
     private var lastMemoryRecycleElapsedMs = 0L
     private var transitionPlayer: ExoPlayer? = null
     private var transitionNormalization: NormalizationAudioProcessor? = null
+    private var transitionHeadphoneProcessor: HeadphoneAudioProcessor? = null
     private var abandonedTransitionKey: String? = null
     private var currentAudioSettings = LevyraAudioSettings()
     private var requestedAudioSettings = LevyraAudioSettings()
@@ -232,6 +233,7 @@ class PlaybackService : MediaLibraryService() {
     private val equalizerProcessor = LevyraEqualizerAudioProcessor()
     private val parametricEqualizerProcessor = LevyraParametricEqualizerAudioProcessor()
     private val spatialAudioProcessor = StereoSpatialAudioProcessor()
+    private val headphoneAudioProcessor = HeadphoneAudioProcessor()
     private val nightListeningProcessor = NightListeningAudioProcessor()
     private val sleepTimbreProcessor = SleepTimbreAudioProcessor()
     private val adaptiveGainProcessor = AdaptiveGainAudioProcessor(meterOutput = true)
@@ -722,7 +724,9 @@ class PlaybackService : MediaLibraryService() {
         equalizerProcessor.bassBoost = normalized.bassBoost
         equalizerProcessor.preampDb = normalized.preampDb
         parametricEqualizerProcessor.setConfiguration(parametricEnabled, normalized.activeParametricProfile)
-        spatialAudioProcessor.strength = if (normalized.equalizerEnabled || parametricEnabled) normalized.virtualizer else 0
+        spatialAudioProcessor.strength = if (!normalized.headphoneSpatializationEnabled && (normalized.equalizerEnabled || parametricEnabled)) normalized.virtualizer else 0
+        headphoneAudioProcessor.enabled = normalized.headphoneSpatializationEnabled
+        transitionHeadphoneProcessor?.enabled = normalized.headphoneSpatializationEnabled
         limiterProcessor.enabled = truePeakLimiterRequired(normalized, parametricEnabled, audioNormalization)
         updateQueueTransitionSettings(normalized, audioNormalization)
         activePlayer?.currentMediaItem?.let { mediaItem ->
@@ -1183,6 +1187,7 @@ class PlaybackService : MediaLibraryService() {
                             equalizerProcessor,
                             parametricEqualizerProcessor,
                             spatialAudioProcessor,
+                            headphoneAudioProcessor,
                             nightListeningProcessor,
                             sleepTimbreProcessor,
                             adaptiveGainProcessor,
@@ -2930,12 +2935,14 @@ class PlaybackService : MediaLibraryService() {
             setConfiguration(parametricActive, currentAudioSettings.activeParametricProfile)
         }
         val spatial = StereoSpatialAudioProcessor().apply {
-            strength = if (currentAudioSettings.equalizerEnabled || parametricActive) {
+            strength = if (!currentAudioSettings.headphoneSpatializationEnabled && (currentAudioSettings.equalizerEnabled || parametricActive)) {
                 currentAudioSettings.virtualizer
             } else {
                 0
             }
         }
+        val headphone = HeadphoneAudioProcessor().apply { enabled = currentAudioSettings.headphoneSpatializationEnabled }
+        transitionHeadphoneProcessor = headphone
         val nightListening = NightListeningAudioProcessor().apply {
             setConfiguration(
                 currentAudioSettings.nightListeningEnabled,
@@ -2976,6 +2983,7 @@ class PlaybackService : MediaLibraryService() {
                         equalizer,
                         parametricEqualizer,
                         spatial,
+                        headphone,
                         nightListening,
                         AdaptiveGainAudioProcessor(meterOutput = false),
                         limiter,
@@ -3651,6 +3659,7 @@ class PlaybackService : MediaLibraryService() {
         if (expected != null && player !== expected) return
         transitionPlayer = null
         transitionNormalization = null
+        transitionHeadphoneProcessor = null
         runCatching { player.pause() }
             .onFailure { Timber.w(it, "Queue crossfade secondary pause failed") }
         runCatching { player.clearMediaItems() }
