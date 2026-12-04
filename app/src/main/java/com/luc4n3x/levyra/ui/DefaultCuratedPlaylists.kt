@@ -57,7 +57,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 
 private val CuratedArtCorner = 28.dp
 private val CuratedArtShape = RoundedCornerShape(CuratedArtCorner)
-private val CuratedCardWidth = 164.dp
+private val CuratedCardWidth = com.luc4n3x.levyra.ui.theme.LevyraHomeDesign.ArtworkCardWidth
 private val CuratedStackPeek = 16.dp
 
 internal fun defaultHomeOwnsCuratedPlaylists(): Boolean = defaultHomeUsesNewReleases(true)
@@ -171,8 +171,8 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().padding(top = CuratedStackPeek)) {
-            CuratedSheet(backSheet, scale = 0.84f, rotation = -5f, lift = CuratedStackPeek)
-            CuratedSheet(midSheet, scale = 0.92f, rotation = 4f, lift = CuratedStackPeek * 0.5f)
+            CuratedSheet(backSheet, scale = 0.84f, rotation = 0f, lift = CuratedStackPeek)
+            CuratedSheet(midSheet, scale = 0.92f, rotation = 0f, lift = CuratedStackPeek * 0.5f)
             Box(Modifier.fillMaxWidth().aspectRatio(1f).cardTransformArtwork(transformSource).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
                 if (item.thumbnailUrl.isNotBlank() && !failed) {
                     AsyncImage(item.thumbnailUrl, null, contentScale = ContentScale.Crop, onError = { failed = true }, modifier = Modifier.fillMaxSize().then(artworkMotion))

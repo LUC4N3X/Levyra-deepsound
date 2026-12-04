@@ -1073,7 +1073,6 @@ internal fun HomeEditorialSpotlight(
             overlineHighlight = greeting?.second,
             title = strings.homeSoundtrackTodayTitle,
             lead = soundtrackLead,
-            companions = visibleCompanionArtworkUrls,
             playing = isCurrent && isPlaying,
             resolving = isResolving,
             playLabel = if (isCurrent && isPlaying) strings.pause else strings.playNow,

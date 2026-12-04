@@ -43,6 +43,8 @@ import com.luc4n3x.levyra.ui.theme.LevyraMuted
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.LevyraType
 
+internal val LocalLevyraSectionOverline = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 private val SectionHeaderMinHeight = 48.dp
 private val SectionActionVisualHeight = 34.dp
 private val SectionActionRestCorner = 17.dp
@@ -85,6 +87,8 @@ internal fun LevyraSectionHeader(
                     ),
                 verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap, Alignment.CenterVertically)
             ) {
+                val overline = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current && detail.isNotEmpty()
+                if (overline) LevyraSectionOverline(detail, subtitleColor)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val torque = com.luc4n3x.levyra.ui.theme.LevyraIsTorque
                     if (torque) {
@@ -112,7 +116,7 @@ internal fun LevyraSectionHeader(
                         )
                     }
                 }
-                if (detail.isNotEmpty()) {
+                if (detail.isNotEmpty() && !overline) {
                     Text(
                         text = detail,
                         color = subtitleColor,
@@ -127,6 +131,18 @@ internal fun LevyraSectionHeader(
     )
 }
 
+@Composable
+internal fun LevyraSectionOverline(text: String, color: Color = LevyraMuted) {
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    Text(
+        text = remember(text, locale) { text.uppercase(locale) },
+        color = color,
+        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @Composable () -> Unit) {
@@ -135,12 +151,13 @@ private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @C
         return
     }
     val tone = levyraUtilityColors(seed)
+    val light = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
     Row(verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.foundation.layout.Box(
-            Modifier.size(40.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(tone.accent),
+            Modifier.size(if (light) 32.dp else 40.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(tone.accent),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, contentDescription = null, tint = tone.onAccent, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = tone.onAccent, modifier = Modifier.size(if (light) 16.dp else 20.dp))
         }
         androidx.compose.foundation.layout.Spacer(Modifier.size(14.dp))
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { content() }

@@ -6,6 +6,11 @@ import com.luc4n3x.levyra.ui.components.levyraMarquee
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -145,9 +150,14 @@ internal fun DailyDiscoveryShelf(inset: Dp, style: HomeStyle? = null, spec: Home
     val ivoryMotion = ivoryRailMotionEnabled()
     val monoMotion = glacierRailMotionEnabled()
     val playAll = { handle.onPlayDaily(cards, cards.first()) }
+    val density = LocalDensity.current
+    val containerWidthPx = LocalWindowInfo.current.containerSize.width
+    val defaultCardWidth = remember(containerWidthPx, density, inset) {
+        (with(density) { containerWidthPx.toDp() } - inset * 2 - DefaultDailyCardPeek).coerceIn(DefaultDailyCardMinWidth, DefaultDailyCardMaxWidth)
+    }
     Column(Modifier.fillMaxWidth().padding(top = dailyTopGap(look, spec))) {
         if (style != null && spec != null) {
-            Box(Modifier.padding(bottom = 12.dp)) { StudioSectionHeader(style, spec, copy.dailyTitle, false, onPlayAll = playAll, subtitle = defaultHomeSubtitle(HOME_SUBTITLE_DAILY_DISCOVER, ""), medallionKey = HOME_SUBTITLE_DAILY_DISCOVER) }
+            Box(Modifier.padding(bottom = if (look == DailyLook.Default) 6.dp else 12.dp)) { StudioSectionHeader(style, spec, copy.dailyTitle, false, onPlayAll = playAll, subtitle = defaultHomeSubtitle(HOME_SUBTITLE_DAILY_DISCOVER, ""), medallionKey = HOME_SUBTITLE_DAILY_DISCOVER) }
         } else when (look) {
             DailyLook.Prism -> PrismShelfHeader(copy.dailyTitle, inset)
             DailyLook.Mono -> MonoSectionHeader(copy.dailyTitle, Modifier.padding(bottom = MonoDesign.headerToContent))
@@ -156,6 +166,7 @@ internal fun DailyDiscoveryShelf(inset: Dp, style: HomeStyle? = null, spec: Home
         }
         LazyRow(
             state = rowState,
+            flingBehavior = if (look == DailyLook.Default) rememberSnapFlingBehavior(rowState) else ScrollableDefaults.flingBehavior(),
             contentPadding = PaddingValues(horizontal = inset),
             horizontalArrangement = Arrangement.spacedBy(dailyCardGap(look))
         ) {
@@ -169,7 +180,7 @@ internal fun DailyDiscoveryShelf(inset: Dp, style: HomeStyle? = null, spec: Home
                     .glacierRailItemMotion(monoMotion, rowState, key)
                 Box(motion) {
                     when (look) {
-                        DailyLook.Default -> DefaultDailyCard(card, reason, Modifier.defaultRailParallax(defaultMotion, rowState, key), onPlay)
+                        DailyLook.Default -> DefaultDailyCard(card, reason, defaultCardWidth, Modifier.defaultRailParallax(defaultMotion, rowState, key), onPlay)
                         DailyLook.Nocturne -> NocturneDailyCard(card, reason, onPlay)
                         DailyLook.Prism -> PrismDailyCard(card, reason, onPlay)
                         DailyLook.Torque -> TorqueDailyCard(card, reason, onPlay)
@@ -188,7 +199,8 @@ private fun dailyTopGap(look: DailyLook, spec: HomeStyleSpec?): Dp = when (look)
     DailyLook.Torque, DailyLook.Ivory -> 8.dp
     DailyLook.Mono -> MonoDesign.sectionGap
     DailyLook.Atelier -> 0.dp
-    DailyLook.Default, DailyLook.Nocturne -> spec?.sectionGap ?: 24.dp
+    DailyLook.Default -> spec?.sectionGap?.plus(10.dp) ?: 24.dp
+    DailyLook.Nocturne -> spec?.sectionGap ?: 24.dp
 }
 
 private fun dailyCardGap(look: DailyLook): Dp = when (look) {
@@ -237,84 +249,75 @@ private fun DailyReasonText(reason: String, color: Color, modifier: Modifier = M
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun DefaultDailyCard(card: DiscoveryCard, reason: String, artworkMotion: Modifier, onPlay: () -> Unit) {
+private fun DefaultDailyCard(card: DiscoveryCard, reason: String, width: Dp, artworkMotion: Modifier, onPlay: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
-    val corner = levyraExpressiveCorner(interaction, rest = 32.dp, pressed = 44.dp, label = "daily-card-corner")
+    val corner = levyraExpressiveCorner(interaction, rest = DefaultDailyCardCorner, pressed = DefaultDailyCardPressedCorner, label = "daily-card-corner")
     val fallback = remember(scheme.primary, scheme.tertiary) { ArtworkPalette(scheme.primary.toArgb(), scheme.tertiary.toArgb()) }
     val palette by rememberArtworkPalette(paletteKey = "daily-${card.key}", artworkUrl = card.track.thumbnailUrl, fallback = fallback)
     val tint = Color(palette.start)
-    val scrim = lerp(tint, Color.Black, 0.72f)
-    val play = lerp(tint, Color.White, 0.55f)
+    val base = lerp(tint, Color.Black, 0.55f)
+    val play = lerp(tint, Color.White, 0.6f)
     val marquee = LocalAnimationsEnabled.current
+    val locale = LocalConfiguration.current.locales[0]
+    val title = remember(card.track.title, locale) { card.track.title.uppercase(locale) }
     Box(
         Modifier
-            .size(width = 212.dp, height = 276.dp)
+            .width(width)
+            .aspectRatio(1f)
             .clip(RoundedCornerShape(corner))
-            .background(scrim)
+            .background(base)
             .levyraPressable(onClick = onPlay, interactionSource = interaction, pressedScale = LevyraPressScale.Tile, role = Role.Button)
             .semantics(mergeDescendants = true) { contentDescription = "${card.track.title}, ${card.track.artist}. $reason" }
     ) {
         CoverImage(track = card.track, modifier = Modifier.fillMaxSize().then(artworkMotion), highRes = true)
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.verticalGradient(
-                    0f to scrim.copy(alpha = 0.42f),
-                    0.28f to Color.Transparent,
-                    0.52f to Color.Transparent,
-                    1f to scrim.copy(alpha = 0.96f)
-                )
-            )
-        )
-        Row(
-            Modifier
-                .align(Alignment.TopStart)
-                .padding(12.dp)
-                .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.34f))
-                .padding(start = 8.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)
-                .clearAndSetSemantics { },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        Box(Modifier.fillMaxSize().background(DefaultDailyScrim))
+        Column(
+            Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 16.dp).clearAndSetSemantics { },
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Icon(Icons.Rounded.AutoAwesome, null, tint = play, modifier = Modifier.size(13.dp))
             Text(
-                reason,
-                color = Color.White,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                modifier = Modifier.levyraMarquee(marquee, DAILY_TEXT_MARQUEE_DELAY, initialDelayMillis = 1600)
+                title, color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                maxLines = 1, overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().levyraMarquee(marquee, DAILY_TEXT_MARQUEE_DELAY, initialDelayMillis = 3000)
+            )
+            Text(
+                card.track.artist, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1, overflow = TextOverflow.Ellipsis
             )
         }
         Row(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, bottom = 14.dp),
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 12.dp, bottom = 12.dp).clearAndSetSemantics { },
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(Modifier.weight(1f).clearAndSetSemantics { }) {
-                Text(
-                    card.track.title, color = Color.White, style = MaterialTheme.typography.titleMediumEmphasized,
-                    maxLines = 1, overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().levyraMarquee(marquee, DAILY_TEXT_MARQUEE_DELAY, initialDelayMillis = 3000)
-                )
-                Text(
-                    card.track.artist, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1, overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().levyraMarquee(marquee, DAILY_TEXT_MARQUEE_DELAY, initialDelayMillis = 4400)
-                )
-            }
+            Icon(Icons.Rounded.AutoAwesome, null, tint = play, modifier = Modifier.size(14.dp))
+            Text(
+                reason, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelLarge,
+                maxLines = 1, overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 6.dp, end = 12.dp).levyraMarquee(marquee, DAILY_TEXT_MARQUEE_DELAY, initialDelayMillis = 1600)
+            )
             Box(
-                Modifier.padding(start = 8.dp).size(48.dp)
-                    .clip(MaterialShapes.Cookie9Sided.toShape())
-                    .background(play),
+                Modifier.size(48.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(play),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.PlayArrow, null, tint = scrim, modifier = Modifier.size(26.dp))
+                Icon(Icons.Rounded.PlayArrow, null, tint = base, modifier = Modifier.size(26.dp))
             }
         }
     }
 }
+
+private val DefaultDailyCardPeek = 40.dp
+private val DefaultDailyCardMinWidth = 240.dp
+private val DefaultDailyCardMaxWidth = 380.dp
+private val DefaultDailyCardCorner = 28.dp
+private val DefaultDailyCardPressedCorner = 36.dp
+private val DefaultDailyScrim = Brush.verticalGradient(
+    0f to Color.Black.copy(alpha = 0.66f),
+    0.22f to Color.Black.copy(alpha = 0.5f),
+    0.42f to Color.Transparent,
+    0.62f to Color.Transparent,
+    1f to Color.Black.copy(alpha = 0.7f)
+)
 
 @Composable
 private fun NocturneDailyCard(card: DiscoveryCard, reason: String, onPlay: () -> Unit) {
