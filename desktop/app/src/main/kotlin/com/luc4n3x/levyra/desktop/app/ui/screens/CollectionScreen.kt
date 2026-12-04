@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -190,7 +191,7 @@ private fun CollectionHero(
     val content = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val request = rememberArtworkRequest(ref.artworkUrl)
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth().background(canvas)) {
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth().clipToBounds().background(canvas)) {
         val coverSize = (maxWidth * CoverShare).coerceIn(CoverMinSize, CoverMaxSize)
         if (request != null) {
             AsyncImage(
