@@ -58,7 +58,7 @@ private val autoEqBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "fr" to autoEqStrings(
         "Importer un profil AutoEQ",
-        "Colle un profil GraphicEQ ou ouvre un fichier texte",
+        "Collez un profil GraphicEQ ou ouvrez un fichier texte",
         "Ouvrir un fichier",
         "Appliquer",
         "Enregistrer comme préréglage",
@@ -80,7 +80,7 @@ private val autoEqBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "pt" to autoEqStrings(
         "Importar perfil AutoEQ",
-        "Cola um perfil GraphicEQ ou abre um ficheiro de texto",
+        "Cole um perfil GraphicEQ ou abra um ficheiro de texto",
         "Abrir ficheiro",
         "Aplicar",
         "Guardar como predefinição",

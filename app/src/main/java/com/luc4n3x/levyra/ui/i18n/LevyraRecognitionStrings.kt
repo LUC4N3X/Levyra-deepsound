@@ -48,7 +48,7 @@ private val recognitionBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "fr" to mapOf(
         "recognitionTitle" to "Reconnaissance",
-        "recognitionSubtitle" to "Identifie ce qui joue autour de toi",
+        "recognitionSubtitle" to "Identifiez ce qui joue autour de vous",
         "recognitionListenMicrophone" to "Écouter avec le micro",
         "recognitionListenDevice" to "Écouter cet appareil",
         "recognitionCancelAction" to "Annuler",
@@ -78,7 +78,7 @@ private val recognitionBundles: Map<String, Map<String, String>> = mapOf(
     ),
     "pt" to mapOf(
         "recognitionTitle" to "Reconhecimento",
-        "recognitionSubtitle" to "Identifica o que está a tocar à tua volta",
+        "recognitionSubtitle" to "Identifique o que está a tocar à sua volta",
         "recognitionListenMicrophone" to "Ouvir pelo microfone",
         "recognitionListenDevice" to "Ouvir este dispositivo",
         "recognitionCancelAction" to "Cancelar",

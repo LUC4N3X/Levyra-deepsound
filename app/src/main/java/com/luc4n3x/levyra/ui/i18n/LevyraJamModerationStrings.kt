@@ -125,14 +125,14 @@ private val jamModerationBundles: Map<String, Map<String, String>> = mapOf(
         "Noch keine Gäste", "Du", "Einladung teilen"
     ),
     "pt" to jamModeration(
-        "Controlos do anfitrião", "Aprovar novos convidados", "Cada convidado espera a tua aprovação antes de entrar",
+        "Controlos do anfitrião", "Aprovar novos convidados", "Cada convidado espera a sua aprovação antes de entrar",
         "À espera para entrar", "Aprovar", "Recusar", "Remover", "Bloquear",
         "Convidados bloqueados", "Limpar lista de bloqueados", "Bloquear sessão",
         "Com a sessão bloqueada ninguém pode entrar", "Bloqueada",
-        "À espera que o anfitrião te deixe entrar", "O anfitrião recusou o teu pedido",
-        "O anfitrião bloqueou-te neste Unison", "A sessão está bloqueada",
-        "A sessão está cheia", "O anfitrião removeu-te do Unison",
-        "Ainda sem convidados", "Tu", "Partilhar convite"
+        "À espera que o anfitrião lhe permita entrar", "O anfitrião recusou o seu pedido",
+        "O anfitrião bloqueou o seu acesso a este Unison", "A sessão está bloqueada",
+        "A sessão está cheia", "Foi removido do Unison pelo anfitrião",
+        "Ainda sem convidados", "Você", "Partilhar convite"
     ),
     "nl" to jamModeration(
         "Hostbediening", "Nieuwe gasten goedkeuren", "Elke gast wacht op jouw goedkeuring voordat hij meedoet",
@@ -215,14 +215,14 @@ private val jamModerationBundles: Map<String, Map<String, String>> = mapOf(
         "Поки що немає гостей", "Ти", "Поділитися запрошенням"
     ),
     "ru" to jamModeration(
-        "Управление хостом", "Одобрять новых гостей", "Каждый гость ждёт твоего одобрения перед входом",
+        "Управление хостом", "Одобрять новых гостей", "Каждый гость ждёт вашего одобрения перед входом",
         "Ожидают входа", "Одобрить", "Отклонить", "Удалить", "Заблокировать",
         "Заблокированные гости", "Очистить список блокировок", "Заблокировать сессию",
         "При заблокированной сессии никто новый не войдёт", "Заблокирована",
-        "Ждёшь, пока хост тебя впустит", "Хост отклонил твой запрос",
-        "Хост заблокировал тебя в этом Unison", "Сессия заблокирована",
-        "Сессия заполнена", "Хост удалил тебя из Unison",
-        "Гостей пока нет", "Ты", "Поделиться приглашением"
+        "Ожидание, пока хост вас впустит", "Хост отклонил ваш запрос",
+        "Хост заблокировал вас в этом Unison", "Сессия заблокирована",
+        "Сессия заполнена", "Хост удалил вас из Unison",
+        "Гостей пока нет", "Вы", "Поделиться приглашением"
     ),
     "tr" to jamModeration(
         "Sunucu kontrolleri", "Yeni misafirleri onayla", "Her misafir katılmadan önce onayını bekler",

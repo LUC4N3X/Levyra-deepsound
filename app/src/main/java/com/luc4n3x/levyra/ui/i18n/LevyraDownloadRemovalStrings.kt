@@ -9,7 +9,7 @@ internal object LevyraDownloadRemovalStrings {
         "es" to "¿Quieres quitar esta canción de tus descargas?",
         "fr" to "Retirer ce titre de vos téléchargements ?",
         "de" to "Diesen Titel aus deinen Downloads entfernen?",
-        "pt" to "Remover esta música das tuas transferências?",
+        "pt" to "Remover esta música das suas transferências?",
         "nl" to "Dit nummer uit je downloads verwijderen?",
         "pl" to "Usunąć ten utwór z pobranych?",
         "ro" to "Elimini această melodie din descărcări?",

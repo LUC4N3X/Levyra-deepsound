@@ -218,12 +218,12 @@ internal object LevyraPersonalCollectionCatalog {
         ),
         "pt" to listOf(
             "Coleções", "Coleções pessoais", "Ainda não há coleções",
-            "Ouve e transfere a tua própria música a partir de um servidor web com listas M3U ou JSON.",
+            "Ouça e transfira a sua própria música a partir de um servidor web com listas M3U ou JSON.",
             "Adicionar coleção", "Nova coleção", "Ficheiro de lista", "M3U, M3U8 ou JSON guardado neste dispositivo",
-            "Ligação da lista", "Importa do teu servidor e mantém-na atualizada", "URL da lista",
+            "Ligação da lista", "Importe do seu servidor e mantenha-a atualizada", "URL da lista",
             "Utilizador (opcional)", "Palavra-passe (opcional)",
-            "O Levyra liga-se apenas ao teu servidor. Ligações e palavras-passe ficam neste dispositivo.",
-            "Permitir HTTP sem encriptação", "Usa apenas com servidores de confiança, como um na tua rede doméstica.",
+            "O Levyra liga-se apenas ao seu servidor. Ligações e palavras-passe ficam neste dispositivo.",
+            "Permitir HTTP sem encriptação", "Use apenas com servidores de confiança, como um na sua rede doméstica.",
             "Continuar", "A ler a lista…", "Nome da coleção", "Entradas ignoradas: {n}", "Duplicados unidos: {n}",
             "Faixas por HTTP: {n}", "Atualizar automaticamente", "Procura alterações cerca de duas vezes por dia quando online",
             "Importar", "Transferir tudo", "Atualizar", "A atualizar…", "Definições da coleção", "Remover coleção",
@@ -231,7 +231,7 @@ internal object LevyraPersonalCollectionCatalog {
             "Eliminar transferências", "Eliminar {n} músicas transferidas deste dispositivo?", "Atualizada {date}", "Offline: {n}",
             "Importada de um ficheiro", "A mostrar a cópia guardada", "Já está atualizada", "{added} adicionadas · {removed} removidas",
             "Esta coleção não tem faixas", "Esta faixa só pode ser ouvida em streaming", "O servidor não enviou um ficheiro de áudio",
-            "Não é possível contactar o servidor. Verifica a ligação.", "O servidor demorou demasiado a responder.",
+            "Não é possível contactar o servidor. Verifique a ligação.", "O servidor demorou demasiado a responder.",
             "Acesso negado. Verifica o utilizador e a palavra-passe.", "A lista não foi encontrada no servidor.",
             "O servidor respondeu com um erro.", "A ligação segura falhou. O certificado não é fidedigno.",
             "Esta ligação usa HTTP sem encriptação. Permite HTTP para continuar.",
@@ -239,8 +239,8 @@ internal object LevyraPersonalCollectionCatalog {
             "A lista é demasiado grande.", "A ligação abriu uma página web, não uma lista.", "A lista está vazia.",
             "É um manifesto de streaming HLS, não uma lista de música.", "Não é uma lista M3U ou JSON válida.",
             "Nenhuma faixa reproduzível. Caminhos relativos precisam de uma ligação da lista ou de um baseUrl.",
-            "Não foi possível guardar a coleção.", "Algo correu mal. Tenta novamente.",
-            "Permitir acesso à rede local", "O Levyra precisa desta permissão para aceder a servidores da tua rede doméstica.", "Permitir"
+            "Não foi possível guardar a coleção.", "Algo correu mal. Tente novamente.",
+            "Permitir acesso à rede local", "O Levyra precisa desta permissão para aceder a servidores da sua rede doméstica.", "Permitir"
         ),
         "nl" to listOf(
             "Collecties", "Persoonlijke collecties", "Nog geen collecties",

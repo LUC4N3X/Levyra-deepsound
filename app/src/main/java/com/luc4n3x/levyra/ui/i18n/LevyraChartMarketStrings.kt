@@ -32,16 +32,16 @@ private val chartMarketBundles: Map<String, Map<String, String>> = mapOf(
         "Sugeridos", "Tu región", "Todos los países", "Ningún país coincide con «{query}»"
     ),
     "fr" to chartMarket(
-        "Top {count} {country}", "Changer de pays", "Choisis un classement", "Rechercher un pays",
-        "Suggestions", "Ta région", "Tous les pays", "Aucun pays ne correspond à « {query} »"
+        "Top {count} {country}", "Changer de pays", "Choisissez un classement", "Rechercher un pays",
+        "Suggestions", "Votre région", "Tous les pays", "Aucun pays ne correspond à « {query} »"
     ),
     "de" to chartMarket(
         "Top {count} {country}", "Land ändern", "Wähle eine Chartliste", "Land suchen",
         "Vorschläge", "Deine Region", "Alle Länder", "Kein Land passt zu „{query}“"
     ),
     "pt" to chartMarket(
-        "Top {count} {country}", "Mudar de país", "Escolhe uma tabela", "Pesquisar país",
-        "Sugeridos", "A tua região", "Todos os países", "Nenhum país corresponde a “{query}”"
+        "Top {count} {country}", "Mudar de país", "Escolha uma tabela", "Pesquisar país",
+        "Sugeridos", "A sua região", "Todos os países", "Nenhum país corresponde a “{query}”"
     ),
     "nl" to chartMarket(
         "Top {count} {country}", "Land wijzigen", "Kies een hitlijst", "Land zoeken",
@@ -124,8 +124,8 @@ private val chartMarketBundles: Map<String, Map<String, String>> = mapOf(
         "Рекомендовані", "Твій регіон", "Усі країни", "Немає країн за запитом «{query}»"
     ),
     "ru" to chartMarket(
-        "Топ-{count} {country}", "Сменить страну", "Выбери чарт", "Поиск страны",
-        "Рекомендуемые", "Твой регион", "Все страны", "Нет стран по запросу «{query}»"
+        "Топ-{count} {country}", "Сменить страну", "Выберите чарт", "Поиск страны",
+        "Рекомендуемые", "Ваш регион", "Все страны", "Нет стран по запросу «{query}»"
     ),
     "tr" to chartMarket(
         "{country} İlk {count}", "Ülkeyi değiştir", "Bir liste seç", "Ülke ara",

@@ -135,7 +135,7 @@ object LevyraContentLocales {
         return when (language) {
             "it" -> "Esplora artisti"
             "es" -> "Explora artistas"
-            "fr" -> "Explore les artistes"
+            "fr" -> "Explorez les artistes"
             "de" -> "Künstler entdecken"
             "pt", "pt-BR" -> "Explorar artistas"
             "nl" -> "Ontdek artiesten"
@@ -146,7 +146,7 @@ object LevyraContentLocales {
             "da" -> "Udforsk kunstnere"
             "cs" -> "Objevuj interprety"
             "uk" -> "Досліджуй артистів"
-            "ru" -> "Открой для себя исполнителей"
+            "ru" -> "Откройте для себя исполнителей"
             "tr" -> "Sanatçıları keşfet"
             "ar" -> "استكشف الفنانين"
             "zh" -> "探索歌手"
@@ -340,7 +340,7 @@ object LevyraContentLocales {
                 chartRegionId = "fr",
                 chartCountry = "fr",
                 quick = "Sélections rapides",
-                local = "France dans ton orbite",
+                local = "France dans votre orbite",
                 energy = "Énergie immédiate",
                 homeQueries = listOf("top hits France 2026", "rap français 2026", "pop française 2026", "chansons françaises 2026"),
                 tasteQueries = mapOf(
@@ -410,7 +410,7 @@ object LevyraContentLocales {
                 chartRegionId = "pt",
                 chartCountry = "pt",
                 quick = "Escolhas rápidas",
-                local = "Portugal na tua órbita",
+                local = "Portugal na sua órbita",
                 energy = "Energia imediata",
                 homeQueries = listOf("hits Portugal 2026", "rap português 2026", "pop português 2026", "música portuguesa 2026"),
                 tasteQueries = mapOf(
@@ -600,7 +600,7 @@ object LevyraContentLocales {
                 chartRegionId = "ru",
                 chartCountry = "ru",
                 quick = "Быстрый выбор",
-                local = "Россия в твоей орбите",
+                local = "Россия в вашей орбите",
                 energy = "Мгновенная энергия",
                 localMusic = "русские хиты 2026",
                 rap = "русский рэп 2026",

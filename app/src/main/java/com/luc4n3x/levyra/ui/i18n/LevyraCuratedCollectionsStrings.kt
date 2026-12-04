@@ -13,7 +13,7 @@ private val curatedCollectionsCopies = mapOf(
     "en" to CuratedCollectionsCopy("Decades", "Music through the decades", "For every moment", "Playlists for your day", "More playlists", "By mood, genre and decade"),
     "it" to CuratedCollectionsCopy("Decenni", "La musica dei decenni", "Per ogni momento", "Playlist per la giornata", "Altre playlist", "Per mood, genere e decennio"),
     "es" to CuratedCollectionsCopy("Décadas", "Música de cada década", "Para cada momento", "Playlists para tu día", "Más playlists", "Por ánimo, género y década"),
-    "fr" to CuratedCollectionsCopy("Décennies", "La musique des décennies", "Pour chaque moment", "Playlists pour ta journée", "Plus de playlists", "Par humeur, genre et décennie"),
+    "fr" to CuratedCollectionsCopy("Décennies", "La musique des décennies", "Pour chaque moment", "Playlists pour votre journée", "Plus de playlists", "Par humeur, genre et décennie"),
     "de" to CuratedCollectionsCopy("Jahrzehnte", "Musik der Jahrzehnte", "Für jeden Moment", "Playlists für deinen Tag", "Mehr Playlists", "Nach Stimmung, Genre, Jahrzehnt"),
     "pt" to CuratedCollectionsCopy("Décadas", "Música de várias décadas", "Para cada momento", "Playlists para o seu dia", "Mais playlists", "Por humor, género e década"),
     "pt-BR" to CuratedCollectionsCopy("Décadas", "Música de cada década", "Pra cada momento", "Playlists pro seu dia", "Mais playlists", "Por humor, gênero e década"),

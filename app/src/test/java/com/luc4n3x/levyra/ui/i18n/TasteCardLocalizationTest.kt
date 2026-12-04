@@ -29,7 +29,7 @@ class TasteCardLocalizationTest {
     @Test
     fun brazilianPortugueseUsesItsOwnCopy() {
         assertEquals("Seu som", tasteCardCopy("pt-BR").yourSound)
-        assertEquals("O teu som", tasteCardCopy("pt").yourSound)
+        assertEquals("O seu som", tasteCardCopy("pt").yourSound)
     }
 
     @Test

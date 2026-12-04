@@ -143,10 +143,10 @@ private val networkBundles: Map<String, Map<String, String>> = mapOf(
         "networkTestTls" to "Échec TLS",
         "networkTestInvalid" to "Configuration invalide",
         "networkTestUnknown" to "Erreur réseau inconnue",
-        "networkErrorProxyHost" to "Saisis un hôte de proxy valide",
+        "networkErrorProxyHost" to "Saisissez un hôte de proxy valide",
         "networkErrorProxyPort" to "Le port doit être compris entre 1 et 65535",
-        "networkErrorProxyCredentials" to "Saisis le nom d'utilisateur et le mot de passe du proxy",
-        "networkErrorDohUrl" to "Saisis une URL DoH HTTPS valide",
+        "networkErrorProxyCredentials" to "Saisissez le nom d'utilisateur et le mot de passe du proxy",
+        "networkErrorDohUrl" to "Saisissez une URL DoH HTTPS valide",
         "networkApplied" to "Configuration réseau mise à jour"
     ),
     "de" to mapOf(
@@ -217,10 +217,10 @@ private val networkBundles: Map<String, Map<String, String>> = mapOf(
         "networkTestTls" to "Falha TLS",
         "networkTestInvalid" to "Configuração inválida",
         "networkTestUnknown" to "Erro de rede desconhecido",
-        "networkErrorProxyHost" to "Introduz um anfitrião de proxy válido",
+        "networkErrorProxyHost" to "Introduza um anfitrião de proxy válido",
         "networkErrorProxyPort" to "A porta tem de estar entre 1 e 65535",
-        "networkErrorProxyCredentials" to "Introduz o nome de utilizador e a palavra-passe do proxy",
-        "networkErrorDohUrl" to "Introduz um URL DoH HTTPS válido",
+        "networkErrorProxyCredentials" to "Introduza o nome de utilizador e a palavra-passe do proxy",
+        "networkErrorDohUrl" to "Introduza um URL DoH HTTPS válido",
         "networkApplied" to "Configuração de rede atualizada"
     ),
     "nl" to mapOf(

@@ -96,13 +96,13 @@ private val playlistStudioBundles: Map<String, Map<String, String>> = mapOf(
         "Änderungen verwerfen?", "Deine Änderungen an dieser Playlist gehen verloren.", "Verwerfen", "Weiter bearbeiten"
     ),
     "pt" to studio(
-        "Playlist Studio", "Nova playlist", "Editar playlist", "Abrir no Playlist Studio", "Dá um nome à playlist", "Adiciona um nome para guardar",
+        "Playlist Studio", "Nova playlist", "Editar playlist", "Abrir no Playlist Studio", "Dá um nome à playlist", "Adicione um nome para guardar",
         "Capa", "Atual", "Automática", "Artwork", "Mosaico", "Destaque", "Sinal", "Foto", "Escolher o artwork",
         "Adicionar músicas", "Pesquisar na biblioteca", "Na playlist",
         "Alterações guardadas", "Alterações por guardar", "A guardar…", "Não foi possível guardar a playlist", "Tentar novamente",
         "{title} removida", "{title} movida", "Anular",
-        "Começa com algumas músicas", "Adiciona músicas dos favoritos, histórico e playlists. Podes reordená-las a qualquer momento.",
-        "A tua biblioteca ainda está vazia. Marca músicas como favoritas ou ouve música para a preencher.", "A reunir a tua biblioteca…",
+        "Começa com algumas músicas", "Adicione músicas dos favoritos, histórico e playlists. Pode reordená-las a qualquer momento.",
+        "A sua biblioteca ainda está vazia. Marque músicas como favoritas ou ouça música para a preencher.", "A reunir a sua biblioteca…",
         "Descartar alterações?", "As alterações a esta playlist serão perdidas.", "Descartar", "Continuar a editar"
     ),
     "nl" to studio(

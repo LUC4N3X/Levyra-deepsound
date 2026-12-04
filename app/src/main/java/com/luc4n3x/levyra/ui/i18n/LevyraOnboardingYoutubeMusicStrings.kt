@@ -120,23 +120,23 @@ internal object LevyraOnboardingYoutubeMusicStrings {
             "Neu: YouTube Music verbinden"
         ),
         "pt" to OnboardingYoutubeMusicCopy(
-            "A tua música, também aqui",
-            "Liga o YouTube Music para recuperar as tuas playlists, músicas de que gostas e a tua biblioteca.",
+            "A sua música, também aqui",
+            "Ligue o YouTube Music para recuperar as suas playlists, músicas de que gosta e a sua biblioteca.",
             "Totalmente opcional",
-            "O Levyra funciona sem conta. Podes ligá-la mais tarde nas Definições.",
+            "O Levyra funciona sem conta. Pode ligá-la mais tarde nas Definições.",
             "Início de sessão com a Google",
             "Inicias sessão na página da Google, não num formulário do Levyra. A sessão fica encriptada neste dispositivo.",
             "Ligar YouTube Music",
             "Continuar sem conta",
             "Conta ligada",
-            "Explora e importa as tuas playlists e músicas favoritas quando quiseres.",
+            "Explore e importe as suas playlists e músicas favoritas quando quiser.",
             "Iniciar sessão no YouTube Music",
             "A verificar a conta…",
             "Tentar novamente",
-            "Não foi possível contactar o YouTube Music. Verifica a ligação e tenta novamente.",
-            "O início de sessão não foi concluído. Tenta novamente ou continua sem conta.",
-            "Não foi possível ligar. Tenta novamente ou continua sem conta.",
-            "Novidade: liga o YouTube Music"
+            "Não foi possível contactar o YouTube Music. Verifique a ligação e tente novamente.",
+            "O início de sessão não foi concluído. Tente novamente ou continue sem conta.",
+            "Não foi possível ligar. Tente novamente ou continue sem conta.",
+            "Novidade: ligue o YouTube Music"
         ),
         "nl" to OnboardingYoutubeMusicCopy(
             "Jouw muziek, ook hier",

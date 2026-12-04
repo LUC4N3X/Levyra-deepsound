@@ -65,7 +65,7 @@ internal fun crossfadeLabCopy(code: String): CrossfadeLabCopy = when (translatio
         off = "Crossfade desativado",
         fixedDuration = "Duração fixa",
         adaptiveDuration = "O AutoMix adapta a duração",
-        gaplessRequired = "Ativa a reprodução sem pausas para usar o crossfade",
+        gaplessRequired = "Ative a reprodução sem pausas para usar o crossfade",
         sameReleasePolicy = "Faixas consecutivas do mesmo álbum continuam sem pausas"
     )
     "ur" -> CrossfadeLabCopy(

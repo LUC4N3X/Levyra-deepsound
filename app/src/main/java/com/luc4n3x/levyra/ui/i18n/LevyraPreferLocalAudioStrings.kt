@@ -46,7 +46,7 @@ private val preferLocalAudioCopies: Map<String, PreferLocalAudioCopy> = mapOf(
     "pt" to PreferLocalAudioCopy(
         "Preferir áudio local",
         "Reproduz a música correspondente a partir do dispositivo antes do streaming. Em caso de dúvida, o Levyra usa streaming.",
-        "Permite o acesso aos ficheiros de áudio para usar cópias locais"
+        "Permita o acesso aos ficheiros de áudio para usar cópias locais"
     ),
     "nl" to PreferLocalAudioCopy(
         "Lokale audio voorrang geven",
