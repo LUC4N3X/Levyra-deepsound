@@ -24856,6 +24856,7 @@ private fun ExploreScreen(
             ) { addToPlaylistTarget = it }
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
+            if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),

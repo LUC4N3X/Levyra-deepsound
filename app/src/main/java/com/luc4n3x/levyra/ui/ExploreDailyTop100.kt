@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -145,7 +146,10 @@ internal fun ExploreDailyTop100(
                     leadingSeed = com.luc4n3x.levyra.ui.components.LevyraPastelAmber
                 )
             }
+            val chartRow = rememberLazyListState()
+            val roll = LocalAnimationsEnabled.current
             LazyRow(
+                state = chartRow,
                 contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -193,9 +197,10 @@ internal fun ExploreDailyTop100(
                     if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
                         DefaultTop100Card(
                             label, date, chart.global, slots[index],
-                            Modifier.size(Top100CoverSize)
+                            Modifier.size(DefaultTop100Width, Top100CoverSize)
                                 .semantics(mergeDescendants = true) { contentDescription = "${copy.title}, $label" }
-                                .levyraPressable(onClick = { viewModel.open(DailyChartRef.Country(chart)) }, role = Role.Button, pressedScale = LevyraPressScale.Tile)
+                                .levyraPressable(onClick = { viewModel.open(DailyChartRef.Country(chart)) }, role = Role.Button, pressedScale = LevyraPressScale.Tile),
+                            travel = if (roll) {{ chartRow.itemTravel(index) }} else NoChartTravel
                         )
                         return@itemsIndexed
                     }
@@ -477,7 +482,7 @@ private fun Top100Hero(
             .background(palette.canvas)
     ) {
         if (skylineSeed != null) {
-            Spacer(Modifier.align(Alignment.TopCenter).statusBarsPadding().fillMaxWidth().then(Modifier.size(width = Dp.Unspecified, height = Top100HeroSkylineHeight)).citySkyline(skylineSeed, palette, glyph))
+            Spacer(Modifier.align(Alignment.TopCenter).statusBarsPadding().fillMaxWidth().then(Modifier.size(width = Dp.Unspecified, height = Top100HeroSkylineHeight)).cityArt(label, skylineSeed, palette, glyph))
         } else {
             Top100Glyph(glyph, rotation, palette.glyph, 260.dp, Modifier.align(Alignment.TopEnd).offset(x = 72.dp, y = 8.dp))
         }
