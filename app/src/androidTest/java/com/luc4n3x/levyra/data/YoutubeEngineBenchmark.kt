@@ -9,11 +9,11 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
+import com.luc4n3x.levyra.player.LevyraYoutubeDataSource
+import com.luc4n3x.levyra.player.PlaybackNetworkStack
 import com.luc4n3x.levyra.data.network.YoutubeStreamClientIdentityRegistry
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
@@ -170,7 +170,7 @@ class YoutubeEngineBenchmark {
             null
         }
         val playback = if (measurePlayback && verifyBytes && delivery != PlaybackDeliveryMethod.SABR && result.streamUrl.startsWith("https://")) {
-            startPlayback(result.streamUrl, manifest?.provenance?.userAgent.orEmpty())
+            startPlayback(result.streamUrl)
         } else {
             null
         }
@@ -209,14 +209,14 @@ class YoutubeEngineBenchmark {
         )
     }
 
-    private suspend fun startPlayback(url: String, userAgent: String): PlaybackStart {
-        val headers = YoutubeStreamClientIdentityRegistry.find(url)?.mediaRequestHeaders()
-            ?: userAgent.takeIf(String::isNotBlank)?.let { mapOf("User-Agent" to it) }.orEmpty()
+    private suspend fun startPlayback(url: String): PlaybackStart {
         val audioStarted = CompletableDeferred<Long>()
         val started = SystemClock.elapsedRealtime()
         return withContext(Dispatchers.Main) {
-            val dataSource = OkHttpDataSource.Factory(LevyraHttpClientFactory.streaming(appContext))
-                .setDefaultRequestProperties(headers)
+            val dataSource = LevyraYoutubeDataSource.Factory(
+                PlaybackNetworkStack.playbackFactory(appContext)
+                    .setDefaultRequestProperties(mapOf("Accept" to "*/*", "Accept-Encoding" to "identity"))
+            )
             val player = ExoPlayer.Builder(appContext)
                 .setMediaSourceFactory(DefaultMediaSourceFactory(dataSource))
                 .build()
