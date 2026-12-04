@@ -65,43 +65,10 @@ import kotlin.math.min
 @Composable
 internal fun homePageGlow(): Modifier {
     if (MaterialTheme.colorScheme.surfaceContainerLowest.luminance() > 0.5f) return Modifier
-    return Modifier.drawBehind {
-        drawRect(HomeCanvasDark)
-        val height = min(size.height, HomeGlowHeight.toPx())
-        if (size.width <= 0f || height <= 0f) return@drawBehind
-        drawRect(
-            brush = Brush.linearGradient(
-                colorStops = homeGlowStops(HomeTopTint, HomeCanvasDark),
-                start = Offset(0f, 0f),
-                end = Offset(min(size.width, height) * 0.6f, height * 0.35f)
-            ),
-            size = Size(size.width, height)
-        )
-        val pool = HomePoolRadius.toPx()
-        drawRect(
-            brush = Brush.radialGradient(
-                colorStops = homeGlowStops(HomeSideTint, HomeSideTint.copy(alpha = 0f)),
-                center = Offset(0f, HomePoolCenter.toPx()),
-                radius = pool
-            ),
-            size = Size(min(size.width, pool), height)
-        )
-    }
+    return Modifier.drawBehind { drawRect(HomeCanvasDark) }
 }
 
-private fun homeGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
-    Array(HomeGlowSteps + 1) { index ->
-        val t = index / HomeGlowSteps.toFloat()
-        t to lerp(from, to, t * t * (3f - 2f * t))
-    }
-
-private val HomeCanvasDark = Color(0xFF0F1417)
-private val HomeTopTint = Color(0xFF121E27)
-private val HomeSideTint = Color(0xFF1C2524)
-private const val HomeGlowSteps = 24
-private val HomeGlowHeight = 480.dp
-private val HomePoolCenter = 250.dp
-private val HomePoolRadius = 250.dp
+private val HomeCanvasDark = Color(0xFF131619)
 
 @Composable
 internal fun GenreTopTile(title: String, kicker: String, artists: String, artworkUrl: String, onClick: () -> Unit) {

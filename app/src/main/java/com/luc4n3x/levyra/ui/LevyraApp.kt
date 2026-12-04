@@ -12683,17 +12683,19 @@ private fun ArtistHitShelfItem(
                 highRes = true
             )
         }
-        Text(
-            text = artist.name,
-            color = LevyraText,
-            style = LevyraType.cardTitle,
-            textAlign = TextAlign.Center,
-            maxLines = if (LocalAnimationsEnabled.current) 1 else 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().levyraMarquee(LocalAnimationsEnabled.current, ARTIST_NAME_MARQUEE_DELAY)
-        )
-        if (audience.isNotBlank() || reserveAudience) {
-            ArtistAudienceText(text = audience, modifier = Modifier.fillMaxWidth().offset(y = (-5).dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = artist.name,
+                color = LevyraText,
+                style = LevyraType.cardTitle,
+                textAlign = TextAlign.Center,
+                maxLines = if (LocalAnimationsEnabled.current) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().levyraMarquee(LocalAnimationsEnabled.current, ARTIST_NAME_MARQUEE_DELAY)
+            )
+            if (audience.isNotBlank() || reserveAudience) {
+                ArtistAudienceText(text = audience, modifier = Modifier.fillMaxWidth())
+            }
         }
     }
 }

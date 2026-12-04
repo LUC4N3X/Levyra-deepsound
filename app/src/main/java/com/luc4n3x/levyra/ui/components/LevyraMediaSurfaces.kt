@@ -103,7 +103,7 @@ internal fun LevyraCardCaption(
     val titleStyle = LevyraType.cardTitle
     val subtitleStyle = LevyraType.caption
     val minHeight = if (reserveTitleLines) {
-        levyraCaptionHeight(titleLines)
+        levyraCaptionHeight(effectiveLines)
     } else {
         0.dp
     }
