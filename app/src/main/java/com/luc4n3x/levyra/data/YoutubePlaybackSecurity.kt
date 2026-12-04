@@ -72,7 +72,8 @@ internal class YoutubePlayerRequestException(
     val httpCode: Int?,
     message: String,
     val playabilityScope: YoutubeClientFailureScope? = null,
-    val noPlayableStream: Boolean = false
+    val noPlayableStream: Boolean = false,
+    val retryAfter: String? = null
 ) : IllegalStateException(message)
 
 internal class YoutubePoTokenRuntimeUnavailableException(

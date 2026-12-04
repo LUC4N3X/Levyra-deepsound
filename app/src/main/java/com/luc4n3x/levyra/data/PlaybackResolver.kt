@@ -278,6 +278,49 @@ internal class RecentStreamProbes(
     }
 }
 
+internal fun parseRetryAfterMs(value: String?, nowWallMs: Long = System.currentTimeMillis()): Long? {
+    val text = value?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    text.toLongOrNull()?.let { seconds -> return if (seconds >= 0L) seconds.coerceAtMost(86_400L) * 1_000L else null }
+    return runCatching {
+        java.time.ZonedDateTime.parse(text, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() - nowWallMs
+    }.getOrNull()?.coerceAtLeast(0L)
+}
+
+internal class YoutubeRateLimitCooldown(
+    private val clock: () -> Long = SystemClock::elapsedRealtime,
+    private val minBackoffMs: Long = 5_000L,
+    private val maxBackoffMs: Long = 300_000L
+) {
+    private var untilMs = 0L
+    private var nextBackoffMs = minBackoffMs
+    private var scope = ""
+
+    @Synchronized
+    fun remainingMs(currentScope: String): Long {
+        if (scope != currentScope) return 0L
+        return (untilMs - clock()).coerceIn(0L, maxBackoffMs)
+    }
+
+    @Synchronized
+    fun onRateLimited(retryAfter: String?, currentScope: String) {
+        if (scope != currentScope) {
+            scope = currentScope
+            untilMs = 0L
+            nextBackoffMs = minBackoffMs
+        }
+        val waitMs = maxOf(nextBackoffMs, parseRetryAfterMs(retryAfter) ?: 0L).coerceAtMost(maxBackoffMs)
+        untilMs = maxOf(untilMs, clock() + waitMs)
+        nextBackoffMs = (nextBackoffMs * 2L).coerceAtMost(maxBackoffMs)
+    }
+
+    @Synchronized
+    fun onSuccess() {
+        untilMs = 0L
+        nextBackoffMs = minBackoffMs
+    }
+}
+
 internal fun needsCatalogYoutubeIdentity(track: Track): Boolean =
     !track.isPersonalCollectionTrack() && !track.source.equals("Offline", ignoreCase = true) && track.streamUrl.isBlank() &&
         PlaybackSourceIdentity.sourceVideoId(track).isBlank()
@@ -453,6 +496,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val resolveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val singleFlight = PlaybackSingleFlight<String, Track>(resolveScope)
     private val recentStreamProbes = RecentStreamProbes()
+    private val youtubeRateLimit = YoutubeRateLimitCooldown()
     private val clientHealth = ConcurrentHashMap<String, ClientHealth>()
     private val failedPlaybackUrls = ConcurrentHashMap<String, Long>()
     private val failedPlaybackUrlsMutationLock = Any()
@@ -2339,7 +2383,11 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun executeYoutubeJson(request: Request, label: String): JSONObject {
         return youtubeHttpClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {
-                throw YoutubePlayerRequestException(response.code, "$label HTTP ${response.code}")
+                throw YoutubePlayerRequestException(
+                    response.code,
+                    "$label HTTP ${response.code}",
+                    retryAfter = response.header("Retry-After")
+                )
             }
             val responseText = readBoundedYoutubeJsonBody(response.body)
             runCatching { JSONObject(responseText) }
@@ -3369,9 +3417,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         return verdict
     }
 
-    private fun streamProbeScope(): String {
+    private fun streamProbeScope(): String = "${resolverGeneration.get()}:${activeNetworkKey()}"
+
+    private fun activeNetworkKey(): String {
         val network = runCatching { connectivityManager?.activeNetwork?.networkHandle }.getOrNull() ?: 0L
-        return "${LevyraNetworkConfiguration.generation}:${resolverGeneration.get()}:$network"
+        return "${LevyraNetworkConfiguration.generation}:$network"
     }
 
     private fun currentStreamProbeClient(): OkHttpClient {
@@ -3442,6 +3492,10 @@ class PlaybackResolver private constructor(private val context: Context) {
         val mode = if (isVideoMode) "video" else if (preferMp4Audio) "offline" else "audio"
         val diagnosticMode = if (isVideoMode) RuntimeSignal.MODE_VIDEO else RuntimeSignal.MODE_AUDIO
         var diagnosticAttempt = 1
+        val rateLimitScope = activeNetworkKey()
+        youtubeRateLimit.remainingMs(rateLimitScope).takeIf { it > 0L }?.let { remainingMs ->
+            throw YoutubePlayerRequestException(429, "HTTP 429 cooldown ${remainingMs}ms", retryAfter = null)
+        }
         resilienceEngine.recordAttempt(profile.label, mode)
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         return try {
@@ -3456,6 +3510,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             rememberClientIdentity(stream.manifest)
             playbackSecurity.resetFailureState()
+            youtubeRateLimit.onSuccess()
             val latency = elapsedMs(startedAt)
             recordClientSuccess(profile, latency)
             RuntimeHooks.resolver(
@@ -3474,6 +3529,9 @@ class PlaybackResolver private constructor(private val context: Context) {
             throw error
         } catch (error: Throwable) {
             currentCoroutineContext().ensureActive()
+            if (error is YoutubePlayerRequestException && error.httpCode == 429) {
+                youtubeRateLimit.onRateLimited(error.retryAfter, rateLimitScope)
+            }
             val latency = elapsedMs(startedAt)
             val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
             RuntimeHooks.resolver(
@@ -3566,7 +3624,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         youtubeHttpClient.newCall(request).execute().use responseUse@{ response ->
             val responseText = response.body.string()
             if (!response.isSuccessful) {
-                throw YoutubePlayerRequestException(response.code, "HTTP ${response.code}")
+                throw YoutubePlayerRequestException(response.code, "HTTP ${response.code}", retryAfter = response.header("Retry-After"))
             }
             val root = JSONObject(responseText)
             root.optJSONObject("responseContext")
