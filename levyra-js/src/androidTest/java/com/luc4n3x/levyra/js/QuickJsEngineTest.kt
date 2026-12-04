@@ -110,6 +110,22 @@ class QuickJsEngineTest {
     }
 
     @Test
+    fun cancellingRunningThenQueuedEvaluationStopsTheRunningOne() = runBlocking {
+        val engine = engine()
+        try {
+            val running = async { engine.evaluate("for (;;) {}", "spin.js", 0) }
+            delay(50)
+            val queued = async { engine.evaluate("1", "queued.js", 0) }
+            delay(20)
+            running.cancel()
+            queued.cancel()
+            assertEquals("2", withTimeoutOrNull(2_000) { engine.evaluate("1 + 1", "after.js", 1_000) })
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun resultConversionStaysUnderTheDeadline() = runBlocking {
         val engine = engine()
         try {

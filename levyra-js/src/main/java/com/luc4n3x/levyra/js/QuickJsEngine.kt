@@ -26,6 +26,7 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
     private val handleLock = Any()
     private val closed = AtomicBoolean(false)
     private val evaluationTokens = AtomicLong(0L)
+    private val runningToken = AtomicLong(NO_CANCEL_TOKEN)
     private var handle = 0L
 
     val isClosed: Boolean get() = closed.get()
@@ -63,8 +64,10 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
         suspendCancellableCoroutine { continuation ->
             val task = try {
                 executor.submit {
-                    val result = runCatching(block)
-                    if (continuation.isActive) {
+                    runningToken.set(cancelToken)
+                    val result = if (continuation.isActive) runCatching(block) else null
+                    runningToken.set(NO_CANCEL_TOKEN)
+                    if (result != null && continuation.isActive) {
                         result.fold(continuation::resume, continuation::resumeWithException)
                     }
                 }
@@ -74,7 +77,7 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
             }
             continuation.invokeOnCancellation {
                 task.cancel(false)
-                if (cancelToken != NO_CANCEL_TOKEN) synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle, cancelToken) }
+                if (cancelToken != NO_CANCEL_TOKEN && runningToken.get() == cancelToken) synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle, cancelToken) }
             }
         }
 

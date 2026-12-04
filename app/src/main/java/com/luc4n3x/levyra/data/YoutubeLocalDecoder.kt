@@ -638,22 +638,23 @@ private class YoutubeLocalDecoderEngine(
         player: YoutubePlayerScript,
         config: YoutubePlayerCipherConfig
     ): YoutubeCipherRuntime {
+        var quickJsFailed = false
         if (quickJsFallbacks.get() < MAX_QUICKJS_FALLBACKS && QuickJsEngine.isAvailable) {
             val started = SystemClock.elapsedRealtime()
             try {
                 return YoutubeCipherQuickJsRuntime.create(player, config).also {
-                    quickJsFallbacks.set(0)
                     Timber.i("Local decoder runtime=quickjs readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
                 }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                quickJsFallbacks.incrementAndGet()
+                quickJsFailed = true
                 Timber.w(error, "Local decoder QuickJS runtime failed, using WebView for %s", player.hash)
             }
         }
         val started = SystemClock.elapsedRealtime()
         return YoutubeCipherWebRuntime.create(context, player, config).also {
+            if (quickJsFailed) quickJsFallbacks.incrementAndGet()
             Timber.i("Local decoder runtime=webview readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
         }
     }
@@ -2074,6 +2075,7 @@ private class YoutubeCipherQuickJsRuntime private constructor(private val engine
             ).orEmpty()
         } catch (error: QuickJsException) {
             if (error.corruptsRuntime) isDead = true
+            if (error.corruptsRuntime && error.kind != "closed") quickJsFallbacks.incrementAndGet()
             if (error.kind == "script") throw YoutubeAnalyzedConfigFailureException(error.message.orEmpty())
             throw YoutubeRendererFailureException(error.message.orEmpty())
         }
