@@ -213,6 +213,14 @@ class SpotifyYouTubeMatcherTest {
     }
 
     @Test
+    fun remasterFallbackRejectsAnotherSongWithAContainedTitle() {
+        val catalog = sampleTrack("editorial-blue", "Blue (Remastered)", "Artist", durationMs = 200_000L)
+        val otherSong = sampleTrack("ytbluemoon1", "Blue Moon", "Artist", durationMs = 200_000L)
+
+        assertEquals(null, SpotifyYouTubeMatcher.findPlayableMatch(catalog, listOf(otherSong)))
+    }
+
+    @Test
     fun differentNamedRemixesAreNotTheSameRecording() {
         val first = sampleTrack("sp:remix", "Levitating (The Blessed Madonna Remix)", "Dua Lipa")
         val second = sampleTrack("yt:remix", "Levitating (Don Diablo Remix)", "Dua Lipa")

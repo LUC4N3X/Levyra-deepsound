@@ -33,6 +33,7 @@ internal object SpotifyYouTubeMatcher {
     private const val SAME_RECORDING_TITLE_THRESHOLD = 0.6
     private const val SAME_RECORDING_MAX_DRIFT_MS = 3_000L
     private const val ROMANIZED_ARTIST_THRESHOLD = 0.85
+    private const val SAME_TITLE_AFTER_REMASTER = 0.98
     private val workPrefix = Regex("^([^:\\d]{2,40}):\\s+(.*\\p{L}.*)$")
     private val catalogNumberSpacing = Regex("\\b(\\p{L}{1,4}) (?=\\d)")
     private val workTitleSignature = Regex(
@@ -104,7 +105,7 @@ internal object SpotifyYouTubeMatcher {
                 val stripped = candidate.copy(title = withoutRemasterLabel(candidate.title))
                 if (catalog.title == catalogTrack.title && stripped.title == candidate.title) return@mapNotNull null
                 evidence(catalog, stripped)
-                    ?.takeIf(::isSameRecording)
+                    ?.takeIf { it.title >= SAME_TITLE_AFTER_REMASTER && isSameRecording(it) }
                     ?.let { SpotifyYouTubeMatch(candidate, it.total) }
             }
             .maxByOrNull { it.confidence }
