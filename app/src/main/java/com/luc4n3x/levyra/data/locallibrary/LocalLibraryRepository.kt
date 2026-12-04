@@ -278,7 +278,11 @@ class LocalLibraryRepository private constructor(context: Context) {
                 val fileWasReadable = row.filePath.takeIf { it.isNotBlank() }?.let(::File)
                     ?.let { it.isFile && it.canRead() } == true
                 val tags = LocalDeepTagReader.readForIndex(appContext, row)
-                if (tags != null && localFileStillMatches(row, fileWasReadable)) row.withDeepTags(tags) else row
+                when {
+                    !localFileStillMatches(row, fileWasReadable) -> row
+                    tags == null -> row.copy(deepTagVersion = LOCAL_DEEP_TAG_VERSION)
+                    else -> row.withDeepTags(tags)
+                }
             },
             publishEnriched = { rows ->
                 database.withTransaction {

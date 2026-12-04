@@ -205,8 +205,10 @@ class PlaybackController(
             val active = if (createEngine) ensurePlayer() else player
             if (active == null) return@launch
             val devices = runCatching { active.outputDevices() }.getOrDefault(emptyList())
-            outputDevicesState.value = devices
-            outputDeviceMissingState.value = isSelectedOutputDeviceMissing(devices)
+            if (devices.isNotEmpty() || settingsStore.current.headphoneSpatializationEnabled) {
+                outputDevicesState.value = devices
+                outputDeviceMissingState.value = isSelectedOutputDeviceMissing(devices)
+            }
         }
     }
 
