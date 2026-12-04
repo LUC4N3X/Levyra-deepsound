@@ -231,9 +231,10 @@ class CatalogController(
     }
 
     fun loadAllCollectionTracks(onLoaded: (List<Track>) -> Unit) {
-        val ref = collectionState.value.ref ?: return
+        val snapshot = collectionState.value
+        val ref = snapshot.ref ?: return
         scope.launch {
-            var page = collectionState.value.page
+            var page = snapshot.page
             try {
                 var fetched = 0
                 while (fetched < MAX_COLLECTION_PAGES) {
