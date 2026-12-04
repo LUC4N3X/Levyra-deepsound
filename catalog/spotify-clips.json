@@ -108,16 +108,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/89641d1362bf53f9de686489784e69fa85b8eb64"
   },
   {
-   "id": "levyra-bf764a2e9df488757e01",
-   "genre": "rap",
-   "title": "pop it",
-   "artist": "Gunna",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273280adcd77284ed590f9a4d7b",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2hlmm7s2ICUX0LVIhVFlZQ/video/ddcfb1b11d77420b9c518aeb23a4e9cf.cnvs.mp4",
-   "spotifyTrackId": "3LVkyYg0PSo8XInTPKKhZM",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1fe46dbd2cd41fe2a87af7e1adf1f7f0bc7a0514"
-  },
-  {
    "id": "levyra-614a6b579daf062b331a",
    "genre": "rap",
    "title": "Spinnin (feat. 21 Savage)",
@@ -126,6 +116,36 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/12d5c7d9a9774bf381744083bd2e9061.cnvs.mp4",
    "spotifyTrackId": "6u82jr3MnmUbG1th452h4u",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/969ce86881fa0439ec6fc653f5c58d92d41eb8d7"
+  },
+  {
+   "id": "levyra-ee8afc5cbcbe4d2ec468",
+   "genre": "rap",
+   "title": "Verified",
+   "artist": "BossMan Dlow",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273977e836da2a36e00eb77b009",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/b982a381f3ff4a179bf767bb8d1d6456.cnvs.mp4",
+   "spotifyTrackId": "6sN3ciK5LdnwUjb15gYuVC",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a5f01b6cbe77bba472f6e2deba08af8bd5b5c9e"
+  },
+  {
+   "id": "levyra-872bdc6ddbb3aa169745",
+   "genre": "rap",
+   "title": "How Bad (Feat. Camo!)",
+   "artist": "Lil Yachty, Victor Victor Presents, Camo!",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27329e6adb196d7cf1c52d0228a",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6qiKUAYtRUe7XBgIJC0dCs/video/ac0e44878faf4d42b24b5ae3dc31a896.cnvs.mp4",
+   "spotifyTrackId": "6KbaWbiG6QlV4sDynWbCfc",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8ca7d006bb72389a433740da37f0afdf088000a3"
+  },
+  {
+   "id": "levyra-bf764a2e9df488757e01",
+   "genre": "rap",
+   "title": "pop it",
+   "artist": "Gunna",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273280adcd77284ed590f9a4d7b",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2hlmm7s2ICUX0LVIhVFlZQ/video/ddcfb1b11d77420b9c518aeb23a4e9cf.cnvs.mp4",
+   "spotifyTrackId": "3LVkyYg0PSo8XInTPKKhZM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1fe46dbd2cd41fe2a87af7e1adf1f7f0bc7a0514"
   },
   {
    "id": "levyra-76acd42168220223e619",
@@ -138,16 +158,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/af91aa77ade8bf0808c922d6d5d558e5b0bb5bd3"
   },
   {
-   "id": "levyra-3bee63aa6d6615dcf5c7",
-   "genre": "rap",
-   "title": "Airbender",
-   "artist": "Anderson .Paak, Cordae",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9c1b191c7e4b2f85e6431e8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/a2b2e239f2f646a29a38e050fb19f272.cnvs.mp4",
-   "spotifyTrackId": "4xBSR1MvDskoAGOwQERjX8",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a42c89887b97eed11534f95757e49ad6723d46dd"
-  },
-  {
    "id": "levyra-0bc9a0fea4151fafdf42",
    "genre": "rap",
    "title": "OK",
@@ -158,14 +168,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/52fc64d38f83ab81a04581072f16f40b494b8b30"
   },
   {
-   "id": "levyra-340cb0f6a70bf53d2df2",
+   "id": "levyra-3bee63aa6d6615dcf5c7",
    "genre": "rap",
-   "title": "Left Wrist",
-   "artist": "BossMan Dlow",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27332829cf1f6a5314dbdd562c9",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/dcd560d9bfe2476cbe57f3b16e7966ce.cnvs.mp4",
-   "spotifyTrackId": "0gcAyqZDuk9KzKHMYDibtj",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/37ef1f793f424dc1e9d6c64ab8d6b224047fcabe"
+   "title": "Airbender",
+   "artist": "Anderson .Paak, Cordae",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9c1b191c7e4b2f85e6431e8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/a2b2e239f2f646a29a38e050fb19f272.cnvs.mp4",
+   "spotifyTrackId": "4xBSR1MvDskoAGOwQERjX8",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a42c89887b97eed11534f95757e49ad6723d46dd"
   },
   {
    "id": "levyra-8290b419d0d47e479de0",
@@ -178,44 +188,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f2d372269eb1766f50bbc25858c0da5d86cd25d8"
   },
   {
-   "id": "levyra-b4764e53d446e09200fd",
+   "id": "levyra-d13778ee3dabba187cc2",
    "genre": "rap",
-   "title": "WTF GOIN (feat. 21 Savage)",
-   "artist": "Belly Gang Kushington, 21 Savage",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d3e3be06cf0c3a421f20f50a",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7oHPIc7BYAIUhYFF6hSggI/video/323def72c44b409bb5a932e68999f939.cnvs.mp4",
-   "spotifyTrackId": "0a5qYlqZgVqynD4lsGwvPT",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/28d5ae6b804656d5c5c025b5746ef93fb627da8e"
+   "title": "WELCOME (feat. Eminem)",
+   "artist": "IDK, Eminem, J Dilla",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273281138c415d56cd82514bbb6",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6aiFCgyKNwF9Rv5TOxnE8E/video/d80a18eb6ebb4ba487da109d0cb36f2f.cnvs.mp4",
+   "spotifyTrackId": "5xYS6MQKWWdMYg63hrwIiM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1aa84ee1c9d4d7eccf021f382033457989dd894f"
   },
   {
-   "id": "levyra-dcdece3479160a695707",
-   "genre": "rap",
-   "title": "Just Might Go (feat. Travis Scott)",
-   "artist": "Yung Miami, Travis Scott",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9e691ff80a06c85b60b4059",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84ba2d0bed024f8496d9ca07df9613a5.cnvs.mp4",
-   "spotifyTrackId": "4b4XGnysKKSNZk2UqItJX1",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/62119da2cdb5fbba2d4f0531a5d0a5e5d935aa74"
-  },
-  {
-   "id": "levyra-a1c0f2eff00f5aa12307",
-   "genre": "rap",
-   "title": "GASS (feat. Travis Scott)",
-   "artist": "Nemzzz, Travis Scott",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733adc10de85a4d8d677dcdb55",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/e5aca87f074c4df49014e80fa30d726d.cnvs.mp4",
-   "spotifyTrackId": "4TtFvGGps7haO0XbmhVz2y",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5954e27022cf8541ae0f4619187a5d4c7bd23be3"
-  },
-  {
-   "id": "levyra-9d11ddcc734563dd2b16",
+   "id": "levyra-0ee5e632b9891a6bb317",
    "genre": "latino",
-   "title": "Bichote",
-   "artist": "Anuel AA",
+   "title": "Sexo Nama",
+   "artist": "Anuel AA, De La Rose",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b7519fda13f6480f2e016ada",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/c0c09853acc2487382ca8a603e9c02e5.cnvs.mp4",
-   "spotifyTrackId": "6S1w1u1J8fldyPXuje4AGw",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f09a238f9c82d60535c98a59fea68c4a065efbda"
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/8e32fdd90d204293bb57cb998ee53735.cnvs.mp4",
+   "spotifyTrackId": "0quNm8c3QIzX86qnIXp5in",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/d7040a640eeedbb6788d8cc907cb4edacd0ca626"
   },
   {
    "id": "levyra-171c6a5ef36524a3c25c",
@@ -236,6 +226,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7iK8PXO48WeuP03g8YR51W/video/9c042d54904049888d3db7cc85b3767d.cnvs.mp4",
    "spotifyTrackId": "55iSVA6k6fDtFMK98XKy7w",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f46fc634268aa4ef93824c3c912758bdee59fc56"
+  },
+  {
+   "id": "levyra-50aab389fb33465c4d99",
+   "genre": "latino",
+   "title": "DtMF",
+   "artist": "Bad Bunny",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273bbd45c8d36e0e045ef640411",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4q3ewBCX7sLwd24euuV69X/video/c47c377d4a334d86a5cbb3b6726339ef.cnvs.mp4",
+   "spotifyTrackId": "3sK8wGT43QFpWrvNQsrQya",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e41ce6b82410d81c08baacca2a7169e5ace4287d"
   },
   {
    "id": "levyra-2bcdb330c786e94ac540",
@@ -278,16 +278,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9147ccc474ca1547ec11aa6d9f051406570b3761"
   },
   {
-   "id": "levyra-11f7902f962b37b4a6c7",
-   "genre": "latino",
-   "title": "AGUA",
-   "artist": "Maluma, Shakira",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273096bdd6426d2702847397470",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/857edd092aa546f1ac39f9eb00cafd6f.cnvs.mp4",
-   "spotifyTrackId": "5UIyNcyxW33PXKyf86GJW9",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/46f01dbb34accd06f3460ba8302cefc198403ed2"
-  },
-  {
    "id": "levyra-fb4e7f84849e1a7e2950",
    "genre": "latino",
    "title": "PARADIXE - REMIX",
@@ -306,6 +296,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/39bZ07EI9Jd9alGi9VBj02/video/3afd0410cdbf4827a9ad16907f298050.cnvs.mp4",
    "spotifyTrackId": "0mOmaf2ZmkCyE5D8HBq52S",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f019a1cf907470aa881ab082324214f77dcc130d"
+  },
+  {
+   "id": "levyra-3a8ac053adf261557dea",
+   "genre": "latino",
+   "title": "Mi Gran Amor",
+   "artist": "Luis Miguel",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f1a2e8a82c262954849578f9",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/816d576e89af41448c64d39413847ada.cnvs.mp4",
+   "spotifyTrackId": "7wwu8ZYoChhwrsyrUQMzoW",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/eab67891d955abe2c0b40f13ba2881f97957ee91"
   },
   {
    "id": "levyra-c48f11422b9013c5e654",
@@ -378,16 +378,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3a79a4f1d10cd3ae82548b2a476bf54201226e22"
   },
   {
-   "id": "levyra-50aab389fb33465c4d99",
-   "genre": "latino",
-   "title": "DtMF",
-   "artist": "Bad Bunny",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273bbd45c8d36e0e045ef640411",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4q3ewBCX7sLwd24euuV69X/video/c47c377d4a334d86a5cbb3b6726339ef.cnvs.mp4",
-   "spotifyTrackId": "3sK8wGT43QFpWrvNQsrQya",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e41ce6b82410d81c08baacca2a7169e5ace4287d"
-  },
-  {
    "id": "levyra-586d3cf7a86a294a66de",
    "genre": "latino",
    "title": "MAÑA",
@@ -396,6 +386,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NlNru2YcUz6RbnpYGQz26/video/aea84cdafc3345f9ace465bacdd83528.cnvs.mp4",
    "spotifyTrackId": "1Cu21QoqwsiM1l8Z8cvFVA",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/51b51bee964c447d475833271ea5ab7ebf94f795"
+  },
+  {
+   "id": "levyra-11f7902f962b37b4a6c7",
+   "genre": "latino",
+   "title": "AGUA",
+   "artist": "Maluma, Shakira",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273096bdd6426d2702847397470",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/857edd092aa546f1ac39f9eb00cafd6f.cnvs.mp4",
+   "spotifyTrackId": "5UIyNcyxW33PXKyf86GJW9",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/46f01dbb34accd06f3460ba8302cefc198403ed2"
   },
   {
    "id": "levyra-7f65d534653de0f6921f",
@@ -408,16 +408,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/de2036e6b20e4c21c690b77ab0c159434d98733c"
   },
   {
-   "id": "levyra-e16adab9cefd08cbac9a",
-   "genre": "latino",
-   "title": "LA VILLA",
-   "artist": "Ryan Castro, Kapo, Gangsta",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27326d18a5ac713d07e5ac3bb63",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/368d230bca144750b74e69d2bff8f1dc.cnvs.mp4",
-   "spotifyTrackId": "6YkGw5op7PeyP2gmMMMrfJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/392bfb76700d6c81ff514fab5a095273e2642d50"
-  },
-  {
    "id": "levyra-52a0af711f7f66637228",
    "genre": "latino",
    "title": "El Árbol",
@@ -428,44 +418,34 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/6561ccdd6050ab7c335466c496cee8b3351251a1"
   },
   {
-   "id": "levyra-4077b07dcf53d9bcee82",
+   "id": "levyra-713f4f11af7ff4882787",
    "genre": "latino",
-   "title": "Dardos",
-   "artist": "Romeo Santos, Prince Royce",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27391750ed467a5ecc14beaa03f",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/bc1d655757a54dca91b90436ae03418e.cnvs.mp4",
-   "spotifyTrackId": "5SudOD9R1Of6CsJVWZy6CQ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/935d83355ec71683f8028749208d0e966018d6af"
+   "title": "ATRAVESAO",
+   "artist": "Rey Quinto, Peso Pluma",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2730b70237f762198c2ae219fa9",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/5adfc692bc204a758731f025f13fc03e.cnvs.mp4",
+   "spotifyTrackId": "6U7pLc5fR5ksO2Ljl7Bgjo",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ccd5fd4bf45767c95a3f13da81ce3bfa8a69ee8b"
   },
   {
-   "id": "levyra-7499051b615d228010f1",
-   "genre": "latino",
-   "title": "Arroz Con Huevo",
-   "artist": "Hamilton, Sech",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273115e35f5ad4c84a4ca442d7b",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2Gke7HMz6MgNWSX71pBMyX/video/927555d4a71c46bf8fba4de4df15d758.cnvs.mp4",
-   "spotifyTrackId": "5GjViexqfPyAJOQlhOZoTR",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b2c3d28b8865afca5a49944d5bbcdf69e7e331fb"
+   "id": "levyra-02e8bec5d2203e4d84eb",
+   "genre": "reggaeton",
+   "title": "EoO",
+   "artist": "Bad Bunny",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273bbd45c8d36e0e045ef640411",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4q3ewBCX7sLwd24euuV69X/video/8e55d97e5a5e47c2a65bf122c1ba3377.cnvs.mp4",
+   "spotifyTrackId": "6J5kc12BW5HuP3d7C3vvx8",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/273838848cd631b92cce79f1e22d154860a5975b"
   },
   {
-   "id": "levyra-9a03c782fc5e1d98569e",
-   "genre": "latino",
-   "title": "COMO FUERA",
-   "artist": "Manuel Turizo, J Balvin",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ea4c0336e887bd10e6703059",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0tmwSHipWxN12fsoLcFU3B/video/cd31ce5618bb47a1b2d10cbd6d714605.cnvs.mp4",
-   "spotifyTrackId": "6WRtH6rqypQWqfFjsiIkPp",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0e222a89258e4984436315a58f11ab55dc0429d0"
-  },
-  {
-   "id": "levyra-0c55fb3e8ec3a722c15a",
-   "genre": "latino",
-   "title": "Ahí",
-   "artist": "KAROL G, Drake",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27321deb742375f88edfb2e7368",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/790FomKkXshlbRYZFtlgla/video/17e5ae6270c4453097a858232eef5ce8.cnvs.mp4",
-   "spotifyTrackId": "6DoUDG1GJrJf6eGQLUBBnm",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7f67f197ecda1a1f60e9a0207569656682d67ddc"
+   "id": "levyra-2d8876fd7013094573a0",
+   "genre": "reggaeton",
+   "title": "CANDELA",
+   "artist": "YOVNGCHIMI, Rauw Alejandro",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738d051ffa4542231ebba42595",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4aSlfXDn9R60UlbZEboBUy/video/58f37de8ec46424194a43ef82350e1b6.cnvs.mp4",
+   "spotifyTrackId": "3Ax3SHv0xfaaB2pcwDxiVD",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a47ac0dc19f8d0c884442323df8760844ee6c721"
   },
   {
    "id": "levyra-c6895fd7e38cf54612f1",
@@ -478,14 +458,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9b25c6ea64fdb6c8ce48195f352fdb98dd09418d"
   },
   {
-   "id": "levyra-b02d6735ba7a732a451b",
+   "id": "levyra-9d11ddcc734563dd2b16",
    "genre": "reggaeton",
-   "title": "Donde Hubo Fuego Cenizas Quedan",
+   "title": "Bichote",
    "artist": "Anuel AA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f7e1e401bfc22ce7839fa800",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/8c7386290b8e49439fa87e2face04e3d.cnvs.mp4",
-   "spotifyTrackId": "2ffXkUDtPJ29jZulZjPqqJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/89ef3fbf84faa855f2ae46c9341cb2f957f431c5"
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b7519fda13f6480f2e016ada",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/c0c09853acc2487382ca8a603e9c02e5.cnvs.mp4",
+   "spotifyTrackId": "6S1w1u1J8fldyPXuje4AGw",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f09a238f9c82d60535c98a59fea68c4a065efbda"
   },
   {
    "id": "levyra-ffbd3de26ac480a0fd39",
@@ -638,36 +618,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c13105dcd6e2392cec6fd7a4a7816546375486bd"
   },
   {
-   "id": "levyra-35b98b076667a584e04c",
-   "genre": "reggaeton",
-   "title": "Balenciaga",
-   "artist": "El Malilla, Luis R Conriquez",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f967dcb9a134973865315e61",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6BV37tKh6pY97mnNdTCzly/video/22ae07a2320a4abe9aaae6a50d14f8b0.cnvs.mp4",
-   "spotifyTrackId": "4VGFK69hVzkQ4K5qR4ypdF",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0262129c7acc9b244992cd999b74f1c9874a4460"
-  },
-  {
-   "id": "levyra-4bedaec047b01b13acfc",
-   "genre": "reggaeton",
-   "title": "SE PUSO FEO",
-   "artist": "Feid, Divino, Baby Ranks",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27355ab7b349735d19c43d7aea0",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2LRoIwlKmHjgvigdNGBHNo/video/5bd95bbb72114956b2d734809f8dc548.cnvs.mp4",
-   "spotifyTrackId": "6r2FMcPFa2sthCwAd0328y",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e37aea54645ad5b2c35df39865c23e9ecdbd6a4a"
-  },
-  {
-   "id": "levyra-cbd2102fda24fc44509a",
-   "genre": "reggaeton",
-   "title": "Una Aventura",
-   "artist": "Ozuna",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734eb2c37b5fc56c16b1c45e0f",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/e3be4b4b534e46029adbf52fd1b5d9a3.cnvs.mp4",
-   "spotifyTrackId": "6P5OklKnFLlyc5sZiQwCrA",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/122b8ea35873d3aa1704f8f63e08122d3421458c"
-  },
-  {
    "id": "levyra-11fa46dd463b509c5b20",
    "genre": "rnb",
    "title": "So Good (feat. Kendrick Lamar)",
@@ -778,6 +728,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/4ae828c0a82ded8a67ae6de3cfc1f3fc40634729"
   },
   {
+   "id": "levyra-4c2f2716d4079ebdc95a",
+   "genre": "rnb",
+   "title": "Won't Force You",
+   "artist": "Jai'Len Josey",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c9056688226b48159cebda17",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1BAN8UUSAMDeNfP1Wo5WWr/video/3bda97cf4e894ef3ac8faa569d30767c.cnvs.mp4",
+   "spotifyTrackId": "4c7awiaRsAal1uZXPDbpBr",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c3d6c7ea9e5257994c15982e7363c4fe573bb8b3"
+  },
+  {
    "id": "levyra-ffabdcd2de5829feaca4",
    "genre": "rnb",
    "title": "Juicy",
@@ -826,26 +786,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/24Cf1irKt7kcewb9OOkPum/video/d9c04ab70711423fb0de293700b2e57a.cnvs.mp4",
    "spotifyTrackId": "63CcTfHILsttIHnUjUUbv2",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/88302730cd51e391f132c2c32eee1e06f95480cd"
-  },
-  {
-   "id": "levyra-575770b411bfd4577052",
-   "genre": "rnb",
-   "title": "Talking Dirty",
-   "artist": "Chlöe, Timbaland",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738044ca65f0b347711fcb047c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/dd1a53d8831b434e9375b5547e37bed1.cnvs.mp4",
-   "spotifyTrackId": "0TvgV79xVI0t2022ABkxS4",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/792cea03ca97d2a670c8d84e1549efe4b14c49a2"
-  },
-  {
-   "id": "levyra-f9a71f9112bed106a64d",
-   "genre": "rnb",
-   "title": "MORNING DEW (DONK)",
-   "artist": "Beyoncé",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27329803857f9f242ab9fdcfe40",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6vWDO969PvNqNYHIOW5v0m/video/3037091f534140429b2e18d2d9175b2e.cnvs.mp4",
-   "spotifyTrackId": "4ZYlzwjjAJrflwWg4DJTlT",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c324c3d34b3b6ff0f2e8aace561f3e2d724ad37a"
   },
   {
    "id": "levyra-c1333472cb11910e3d74",
@@ -1118,26 +1058,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a08c9cc2067783637d060abdaded62fb362107"
   },
   {
-   "id": "levyra-a5e395fbdff4292b0bc9",
-   "genre": "house",
-   "title": "Don't Play Around (from GTAVI: The Album)",
-   "artist": "CHRIS STASSY, KETTAMA, Grand Theft Auto VI",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273de4260ebd45b2a5bfe5803fe",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3BxjasMelf9pKaE4f7Y0So/video/b140c81021074b8c9f47bc4282a2eecd.cnvs.mp4",
-   "spotifyTrackId": "1H8KYXECpmJPpt01Nb97h9",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e81867d912c2f8d85006457039039d45e4fee5a8"
-  },
-  {
-   "id": "levyra-b63a53d8c125be64e169",
-   "genre": "house",
-   "title": "Break Ya Neck",
-   "artist": "MPH, IRAH",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737ad9ef75b57196521f4f775d",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2ihNpZNPbbQ6eQ6usuTcMm/video/f3db3a4c728a452d89d799f3d0257964.cnvs.mp4",
-   "spotifyTrackId": "65f7oyUrmKCKtb9cErD0Bp",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b1b5fe26e423bfa661521fdb13ab4eb05ef8a891"
-  },
-  {
    "id": "levyra-31f7331c61b3c2818099",
    "genre": "house",
    "title": "Be Free",
@@ -1158,6 +1078,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fd189f5844b7719596336c352790affe59511c7f"
   },
   {
+   "id": "levyra-b63a53d8c125be64e169",
+   "genre": "house",
+   "title": "Break Ya Neck",
+   "artist": "MPH, IRAH",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737ad9ef75b57196521f4f775d",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2ihNpZNPbbQ6eQ6usuTcMm/video/f3db3a4c728a452d89d799f3d0257964.cnvs.mp4",
+   "spotifyTrackId": "65f7oyUrmKCKtb9cErD0Bp",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b1b5fe26e423bfa661521fdb13ab4eb05ef8a891"
+  },
+  {
    "id": "levyra-db7a74f68ac31eebf9ed",
    "genre": "house",
    "title": "Butterflies",
@@ -1166,6 +1096,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/0903bf0cbe224fa3921bf5667d3517c4.cnvs.mp4",
    "spotifyTrackId": "5Rt6sNo8sARFYCUQSgflPm",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e18f77ed64b0fcb3ae58d3cc98518199d54dcef2"
+  },
+  {
+   "id": "levyra-a5e395fbdff4292b0bc9",
+   "genre": "house",
+   "title": "Don't Play Around (from GTAVI: The Album)",
+   "artist": "CHRIS STASSY, KETTAMA, Grand Theft Auto VI",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273de4260ebd45b2a5bfe5803fe",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3BxjasMelf9pKaE4f7Y0So/video/b140c81021074b8c9f47bc4282a2eecd.cnvs.mp4",
+   "spotifyTrackId": "1H8KYXECpmJPpt01Nb97h9",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e81867d912c2f8d85006457039039d45e4fee5a8"
   },
   {
    "id": "levyra-fc3726389c6f850fc92b",
@@ -1178,14 +1118,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a869696986f89d9c6315aae9cdec2847caffab5"
   },
   {
-   "id": "levyra-294554f4d398486f6f10",
+   "id": "levyra-55e5b5d7e5262282c8b8",
    "genre": "house",
-   "title": "Do It Again",
-   "artist": "Eli Brown",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273decd0bda96edaf4a762e8f2c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5lVNSw2GPci8kebrAQpZqU/video/a5e13f6c30f642ce93c6ba2105addb11.cnvs.mp4",
-   "spotifyTrackId": "1d9Cd2ZDTo1YWrWrjzoFCc",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/84f60048aa91ce4ace4fa8e4c9c8fa398e5b10ea"
+   "title": "Waiting",
+   "artist": "GRiZ, A Little Sound",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734d49a3b5d1d05215a21dd1d0",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/25oLRSUjJk4YHNUsQXk7Ut/video/e21c25742d4b46e48cd5ba4a62a12d73.cnvs.mp4",
+   "spotifyTrackId": "4i0zhaZWHfXBFkVqWNCzCT",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5e575ccecab475e49f1a6d0f7bb9c19eafc23a64"
   },
   {
    "id": "levyra-94d388d42e38f2168625",
@@ -1208,14 +1148,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/784563e3558d61d364a9dd2385b566d625f23f92"
   },
   {
-   "id": "levyra-81685e7f636b0006cced",
+   "id": "levyra-934fa1cc9e1791f149df",
    "genre": "house",
-   "title": "Paradise",
-   "artist": "Cloonee, Chris Lake, Aliyah's Interlude",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273db55471474bf07ce39347d86",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/d025f457c6d94fb3af2afa7846e96242.cnvs.mp4",
-   "spotifyTrackId": "4TCzyYDyqYbLlNC1Z8Ewiu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8d7735e69f570cf363bf279a8ee08e65a80e2b3c"
+   "title": "fine lil shiii",
+   "artist": "Jackie Hollander, coop",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273547e2ac72095185f605d6d84",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5ykY9Uweo3gl5VFpb6z6pQ/video/58a2ba087139488d913c200fea5e82fa.cnvs.mp4",
+   "spotifyTrackId": "106q4adDEY7C6uuthKmx1d",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/379ee33971a262057241ef95a4c2e2b7ef27d608"
   },
   {
    "id": "levyra-b6661a69556830f6be94",
@@ -1228,24 +1168,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b1bdcdbc1f5682bdd1a19e4310d16b91a82240e6"
   },
   {
-   "id": "levyra-f8937d0350c3c77886b2",
+   "id": "levyra-294554f4d398486f6f10",
    "genre": "house",
-   "title": "Everything Started Changing (feat. CLOVES)",
-   "artist": "Gorgon City, CLOVES",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273094feaba9f8738971b5b26f7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/1af28fd5d0f2425191a4243ce948a88b.cnvs.mp4",
-   "spotifyTrackId": "4ZRvdi2lE8YHtkOuIL9doO",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/bdae9deb01c17dbca71c5fc07741bd669176a33a"
+   "title": "Do It Again",
+   "artist": "Eli Brown",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273decd0bda96edaf4a762e8f2c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5lVNSw2GPci8kebrAQpZqU/video/a5e13f6c30f642ce93c6ba2105addb11.cnvs.mp4",
+   "spotifyTrackId": "1d9Cd2ZDTo1YWrWrjzoFCc",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/84f60048aa91ce4ace4fa8e4c9c8fa398e5b10ea"
   },
   {
-   "id": "levyra-735769278fb2d5e17760",
+   "id": "levyra-73e9a103b817bc737a22",
    "genre": "house",
-   "title": "Mantra",
-   "artist": "Shygirl",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273386f243bc8f40a2669ba7aa6",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3M3wTTCDwicRubwMyHyEDy/video/c38eae6eecd34306824d579d14dcaf4b.cnvs.mp4",
-   "spotifyTrackId": "2C03kn5yuBbreti2ZcO1og",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3b7281ae5da34a147e3b2424ed8fc8c66de28231"
+   "title": "I Need A Breather",
+   "artist": "Hannah Laing, rhys from the sticks",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736ed69e877048ff20eb7f61a7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/6biZwcpTrRgxJYQoEKPw5V/video/03cd0edb3c4442ed9f613bac36ce0cae.cnvs.mp4",
+   "spotifyTrackId": "0hbrfNfj6RkVOktOzBGRwb",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/25d139c2673e6d167bc2c6e63368c7087af5b17c"
   },
   {
    "id": "levyra-8fc6066473e24a3116ff",
@@ -1258,6 +1198,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c8791d8dd9130b0ae84656f79eb4e29da68d34e2"
   },
   {
+   "id": "levyra-f8937d0350c3c77886b2",
+   "genre": "house",
+   "title": "Everything Started Changing (feat. CLOVES)",
+   "artist": "Gorgon City, CLOVES",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273094feaba9f8738971b5b26f7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/1af28fd5d0f2425191a4243ce948a88b.cnvs.mp4",
+   "spotifyTrackId": "4ZRvdi2lE8YHtkOuIL9doO",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/bdae9deb01c17dbca71c5fc07741bd669176a33a"
+  },
+  {
    "id": "levyra-05d7c4c9ccc305fd0e37",
    "genre": "house",
    "title": "Woops",
@@ -1268,24 +1218,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5b2a7072d13ff2515a2d35caf9873ef4c3b241b9"
   },
   {
-   "id": "levyra-9185970eaffc60358c0d",
+   "id": "levyra-81685e7f636b0006cced",
    "genre": "house",
-   "title": "Eternity (feat. Emi Grace)",
-   "artist": "Levity, Emi Grace",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27368969ba1b4004b1cd15aef66",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1PbO7aQiVeKbGp8GYWDL9C/video/05bcbc4e38d3476dbc26f21df540ca65.cnvs.mp4",
-   "spotifyTrackId": "6CwEB6vhbFxiX5JaOzpWM5",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8764124aa9debfc5b592095a34da415140560a9d"
+   "title": "Paradise",
+   "artist": "Cloonee, Chris Lake, Aliyah's Interlude",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273db55471474bf07ce39347d86",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/d025f457c6d94fb3af2afa7846e96242.cnvs.mp4",
+   "spotifyTrackId": "4TCzyYDyqYbLlNC1Z8Ewiu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8d7735e69f570cf363bf279a8ee08e65a80e2b3c"
   },
   {
-   "id": "levyra-28371cebaa4bd46852a8",
+   "id": "levyra-280d63aefb1137dd58e4",
    "genre": "house",
-   "title": "B.O.B.",
-   "artist": "Subtronics, Crankdat",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e382ad75dd0c26c42e275234",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3NJ94iuAmmMjbszODYT6pO/video/8500691de80a40b4923544c787d638b8.cnvs.mp4",
-   "spotifyTrackId": "4eu2C1zMf5wjOlbhBtua5n",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7efa98e541e42c96cedbf122e68ece89416a14b1"
+   "title": "Last All Night",
+   "artist": "Juicy Romance, Azzecca",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736d349b405561c4062a54edef",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/55RZaB7LJnx3sXeyVJXB2e/video/6d99b7179bfc44078bce815da5259693.cnvs.mp4",
+   "spotifyTrackId": "1iUNHk3lN8EZMIhcB68uAc",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e32f6d0a5173a3910d50eca7d754347be2d3d4ec"
   },
   {
    "id": "levyra-b70985ef9be074ab0365",
@@ -1308,16 +1258,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c2b94dc2dffe8e2feafe4220b95f1338961d587"
   },
   {
-   "id": "levyra-489e43086f3186b1e220",
-   "genre": "house",
-   "title": "Personal (feat. Nafe Smallz)",
-   "artist": "Jaden Thompson, Rampa, Nafe Smallz",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735b1539b806f7caa4db5fbd82",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0mdzsyApmam6OqNr4Z3vKQ/video/096ade355a2146649305ffddbe89bc1d.cnvs.mp4",
-   "spotifyTrackId": "0w9xwYUoS5kAN9Nqq2YgAi",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5f2dfeb75b36751bb40047ca1f78b7d85faa5d70"
-  },
-  {
    "id": "levyra-757ed7e599f860ee884a",
    "genre": "house",
    "title": "PEOPLE IN THE PLACE",
@@ -1328,44 +1268,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/986fba3883d688c58ddb5534da975f407052ede3"
   },
   {
-   "id": "levyra-1ef947211972a26ebee4",
+   "id": "levyra-28371cebaa4bd46852a8",
    "genre": "house",
-   "title": "Can I Ride",
-   "artist": "SIDEPIECE, 95 South",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ad34f97cb6c9164d8163fc11",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5czbzNZZfWpyFgZyfT3Mkk/video/3e6375d890714bcea12927616b737e6c.cnvs.mp4",
-   "spotifyTrackId": "3gXGtYT41b4FXYctdxMwCI",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3c47fca533b230cb036e80fc693673b5530884af"
+   "title": "B.O.B.",
+   "artist": "Subtronics, Crankdat",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e382ad75dd0c26c42e275234",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3NJ94iuAmmMjbszODYT6pO/video/8500691de80a40b4923544c787d638b8.cnvs.mp4",
+   "spotifyTrackId": "4eu2C1zMf5wjOlbhBtua5n",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7efa98e541e42c96cedbf122e68ece89416a14b1"
   },
   {
-   "id": "levyra-a5842faa56e0b19be593",
-   "genre": "house",
-   "title": "Fight For Love",
-   "artist": "Alesso, Kaitlin Aragon",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734e071647c9612c26d5f591f4",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4AVFqumd2ogHFlRbKIjp1t/video/15fd3bdd59974cbbaedc84cb67a7c0c5.cnvs.mp4",
-   "spotifyTrackId": "3Ke6mheKxEbsfuP2p0W2Kz",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/62c1313ebb5b51f8e7ac041ca0c3def574a03509"
-  },
-  {
-   "id": "levyra-0d219238795bf93e0ba3",
-   "genre": "house",
-   "title": "Voodoo",
-   "artist": "Funk Tribu",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27312de5f2425cdbcd89140cc6a",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1vK8NnrPlBlF34LaiFX1SK/video/e0eaa079465143dcaa2715509a61d49e.cnvs.mp4",
-   "spotifyTrackId": "75OhFRdm605ZpAyi5PaWvu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1a9b4bd3010136839ae798c7bf36bb9a5b57f588"
-  },
-  {
-   "id": "levyra-cdca44e00eb371c4efe1",
+   "id": "levyra-f8cba19325b3e79683d9",
    "genre": "edm",
-   "title": "RITUAL",
-   "artist": "LEVEL UP",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1d25199a68cac94df3386a0",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ZpDxqXS6HAvoZyCzQfKRb/video/6db60423b3e143aa8e5de1857983570f.cnvs.mp4",
-   "spotifyTrackId": "6YWDDf2iAmrQzzw9sNdfeA",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a236905092694411cdcc9439a64bd2cb59bceee0"
+   "title": "Trail Mix",
+   "artist": "Subtronics",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27390214a8f35ff75353cebfc71",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3NJ94iuAmmMjbszODYT6pO/video/08c2fbf5cbf94c69b03161d1ed998f9e.cnvs.mp4",
+   "spotifyTrackId": "2StEpMsVd9I95pSCJvcIF4",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ea962af889f507d4f41307487c2c298c3011c690"
   },
   {
    "id": "levyra-043f02114c98158771d4",
@@ -1386,6 +1306,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/75YeSAKC6xPhgkjnltCmGB/video/a6bb47ca01f645e68edc85be21e6afcf.cnvs.mp4",
    "spotifyTrackId": "1XvfDsyFAQ6JSs8TXqUgDT",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3e16008c979fa6127082a5abad507ab416903ad8"
+  },
+  {
+   "id": "levyra-48f785abd4ab7a93d57e",
+   "genre": "edm",
+   "title": "SCHEME",
+   "artist": "IVORY, VRG",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b5ad3d34a9dff79e1e2d4c39",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0sACyypRn7jYbvuybT4flG/video/0b0941e4a4d146f78314682def98de2e.cnvs.mp4",
+   "spotifyTrackId": "0j37GeBcaPihGTdjilwURJ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/65fa19a04871c22c3a548683fc7f9f010941e7e1"
   },
   {
    "id": "levyra-f0a017b150b34e551c60",
@@ -1418,6 +1348,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/86cec551d97e4f63bae36e5de3708285173e0ca6"
   },
   {
+   "id": "levyra-896b73d9023e395b21a2",
+   "genre": "edm",
+   "title": "Whoopsie!",
+   "artist": "Subtronics, HOL!",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27390214a8f35ff75353cebfc71",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3NJ94iuAmmMjbszODYT6pO/video/0181c08ec9b14de3b3fa7a2a4a0d7c07.cnvs.mp4",
+   "spotifyTrackId": "24iIYvZu3j2ww66ox9edUt",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e342e30646da38a6803d5bded3c53df491ef3ee8"
+  },
+  {
    "id": "levyra-b58cdafe5e781535b98e",
    "genre": "edm",
    "title": "Hot!",
@@ -1426,6 +1366,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3T0BepBNnd3kw2m10rh8yW/video/6f93e0fbd9cc4a3bba49e08c616bf605.cnvs.mp4",
    "spotifyTrackId": "4pyjcYvCGWM8BIyPjhrkgf",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d585fc8f57c10aad53640c67c08ed31cc9607ab"
+  },
+  {
+   "id": "levyra-cdca44e00eb371c4efe1",
+   "genre": "edm",
+   "title": "RITUAL",
+   "artist": "LEVEL UP",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1d25199a68cac94df3386a0",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ZpDxqXS6HAvoZyCzQfKRb/video/6db60423b3e143aa8e5de1857983570f.cnvs.mp4",
+   "spotifyTrackId": "6YWDDf2iAmrQzzw9sNdfeA",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a236905092694411cdcc9439a64bd2cb59bceee0"
   },
   {
    "id": "levyra-4a4312e9d3bde41a8925",
@@ -1438,34 +1388,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/6c2814c105d8921b1adfeea7040b9f87e4a43c07"
   },
   {
-   "id": "levyra-1bb83f158eb2a8103d64",
+   "id": "levyra-866d730e64413d6d4235",
    "genre": "edm",
-   "title": "Siren Call",
-   "artist": "COSTA, Linney",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9cf45fc5532356f9563f396",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0QQK3NmM52eLrCMyPFdeVX/video/5afd67907b414d34b1a949d8e74f6c6d.cnvs.mp4",
-   "spotifyTrackId": "2hFOCvwpyhRuLf5WQJV1Uh",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ce56db59afb52b135298085c03d3038e535ca352"
+   "title": "CANT STOP",
+   "artist": "Asper",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27356abec7ed22bdd519e2a85da",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2AzND8PuroJtDBQ3S2OiJI/video/59c28f21e7db45ca9f011023d433f6ee.cnvs.mp4",
+   "spotifyTrackId": "2KqUBMpzB2njELfGZgPApK",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c040b8c021cb17288d77c9cc8b1a7f834e836452"
   },
   {
-   "id": "levyra-f8cba19325b3e79683d9",
+   "id": "levyra-c093ef32b297daabdd1e",
    "genre": "edm",
-   "title": "Trail Mix",
-   "artist": "Subtronics",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27390214a8f35ff75353cebfc71",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3NJ94iuAmmMjbszODYT6pO/video/08c2fbf5cbf94c69b03161d1ed998f9e.cnvs.mp4",
-   "spotifyTrackId": "2StEpMsVd9I95pSCJvcIF4",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ea962af889f507d4f41307487c2c298c3011c690"
-  },
-  {
-   "id": "levyra-6b8c213ea63e9f3a7ad7",
-   "genre": "edm",
-   "title": "Crazy",
-   "artist": "Effin, Jkyl & Hyde",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736b1b9654044e6a9b4eb503a2",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6l0u1oM2imxw0isrGcXpmH/video/1edeafcd954e48bc8c22befcb2a7131b.cnvs.mp4",
-   "spotifyTrackId": "3t4No2YWNcNIxJO4mRPOti",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5e5691677995053a8c1eb4e04b3693a00202b029"
+   "title": "Overdose",
+   "artist": "Cyclops, Gabriel Eli",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c7071b4e1f04cdb39cc2c741",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1vOTVnnyLvVTeuwrZLghCN/video/2ca1af3c451d4be290c98dade26a6e8b.cnvs.mp4",
+   "spotifyTrackId": "5HMeIf8vdAJrEu8DHTZzlI",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a99f8fcf2f60ff60104beee7bec19c5e6e0249fa"
   },
   {
    "id": "levyra-b05febd44a5bc0e986d1",
@@ -1478,14 +1418,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/93f5bb2e3139ebc9e61ab15746a6534408ff2406"
   },
   {
-   "id": "levyra-cc436cc3902ab659d22c",
+   "id": "levyra-037277e21aa51607bf9f",
    "genre": "edm",
-   "title": "Final Bonk",
-   "artist": "Cyclops, TYNAN",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f32c640e68948a39233ef16",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1vOTVnnyLvVTeuwrZLghCN/video/cd6ff9ee937c4d32a478c4961706f208.cnvs.mp4",
-   "spotifyTrackId": "73NKwK7CHB0GXovxk24aOu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/da1ac8fa9219e307e6ffb44d537da803734fad1d"
+   "title": "CONTROL",
+   "artist": "Black Tiger Sex Machine",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e8a56466206b3412d9da6438",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0o9qzOHuHkGZ3xMFKpMFkC/video/75b5707e8ca845a58a959dd2cb744626.cnvs.mp4",
+   "spotifyTrackId": "3eREyvAYPg9CnyRLVaHBYg",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/6bd1b6b00af2cf5ed2f2e6b2e4ecafeb4a4c5512"
   },
   {
    "id": "levyra-f162935961c439d4cb59",
@@ -1496,6 +1436,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/37PZXblQTqpEWGdjctNcGP/video/bbaa985ff7da42c6a0be474b2e13d8ea.cnvs.mp4",
    "spotifyTrackId": "0fj7LbbOaTu22hoemvDFSc",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/91c9ef20364d8607fd722da42f0c5541f976effa"
+  },
+  {
+   "id": "levyra-6026292872cd75fd2e04",
+   "genre": "edm",
+   "title": "Spectacula",
+   "artist": "Boogie T",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27315b2ceef9ab3d88c0a45fa24",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4zlw0jXUzd4dRcqI3Y1OiY/video/9fef1ad337d447938bc49ad4c3d3b5c1.cnvs.mp4",
+   "spotifyTrackId": "7oBMCYgPuKjCG9oYLNVyf2",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c59e132eb0e78206b543cbdc1de668ebfbfc9260"
   },
   {
    "id": "levyra-ae4557ccb1b9160e8665",
@@ -1518,14 +1468,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/93037d151c09aa62ce67d53c5f939a7293aaaa41"
   },
   {
-   "id": "levyra-f1c4dd4bacb388d2ba14",
+   "id": "levyra-1bb83f158eb2a8103d64",
    "genre": "edm",
-   "title": "HYPERDRIVE",
-   "artist": "Chassi, FONZO, Soul Valient",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27341744d59ba143afd9eff91e9",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3uSdOouuT7NoUXdDSeJnky/video/7fa35756d53a4579ae5709a38611f78e.cnvs.mp4",
-   "spotifyTrackId": "0hnhGFZ1chTEc3IqsM5lIi",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e7bd11e7dcd60cabe1c614a85ee00fd28ab0a025"
+   "title": "Siren Call",
+   "artist": "COSTA, Linney",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9cf45fc5532356f9563f396",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0QQK3NmM52eLrCMyPFdeVX/video/5afd67907b414d34b1a949d8e74f6c6d.cnvs.mp4",
+   "spotifyTrackId": "2hFOCvwpyhRuLf5WQJV1Uh",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ce56db59afb52b135298085c03d3038e535ca352"
   },
   {
    "id": "levyra-915dc40bbb544871b6c3",
@@ -1568,6 +1518,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/794c9eccd4c3cd4613607e9b6109aadbf8c92c57"
   },
   {
+   "id": "levyra-2a9e6298b46549ffe918",
+   "genre": "uk-rap",
+   "title": "G6",
+   "artist": "Finessekid, TR Gobrazy",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27370d484d20269d3792d75020a",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3V0BdWlUGoiNckM4Ivt8HL/video/2d49f418da29499dbf8e4d4b3a522486.cnvs.mp4",
+   "spotifyTrackId": "7lVlAJvTphJLINWmzEZdpX",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8a636bc0d405c20a61cbbb42e58ddeac3b22df91"
+  },
+  {
    "id": "levyra-ce3ea964f27095fc4b0f",
    "genre": "uk-rap",
    "title": "Currency",
@@ -1596,6 +1556,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/7c8f012e24744f53aa48508b0c3a097d.cnvs.mp4",
    "spotifyTrackId": "6WQdgvBYA6YKDq2cc8YicD",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c853b0ea03658e4444eedf895f21ad2336515519"
+  },
+  {
+   "id": "levyra-a1c0f2eff00f5aa12307",
+   "genre": "uk-rap",
+   "title": "GASS (feat. Travis Scott)",
+   "artist": "Nemzzz, Travis Scott",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733adc10de85a4d8d677dcdb55",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/e5aca87f074c4df49014e80fa30d726d.cnvs.mp4",
+   "spotifyTrackId": "4TtFvGGps7haO0XbmhVz2y",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5954e27022cf8541ae0f4619187a5d4c7bd23be3"
   },
   {
    "id": "levyra-f300813b1db0bc8a43b0",
@@ -1658,34 +1628,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/05db18b1669621ed4f975c701dea4c38acd49584"
   },
   {
-   "id": "levyra-5a32251ad25cbceb636c",
+   "id": "levyra-8239be26c856564dd119",
    "genre": "uk-rap",
-   "title": "SOUND OF THE SOUTH",
-   "artist": "BexBlu, Paul Stephan",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735f97acca06a56259639a87d8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5pXt1B1htTEbkBbQrgNbhy/video/c2d6d7f4329d44a4acf8e1cb9b2e1d5c.cnvs.mp4",
-   "spotifyTrackId": "1F20jGNfCjT1qjuuE9lBkw",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aed005904d81579384ff86ebbf20497a6fa8341d"
-  },
-  {
-   "id": "levyra-a76247a42b66eadb5ba2",
-   "genre": "pop",
-   "title": "Babydoll",
-   "artist": "Jamie Miller",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273762978a11f6ddee8c55781e7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2LkkwxA19J8C52wPQl5bG6/video/98b4811250354783939283092543b25e.cnvs.mp4",
-   "spotifyTrackId": "1o9mAOmNm3wT2NdyGV1Ard",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aaf6fc2f4516963243325a71453dd8582cb4dacf"
-  },
-  {
-   "id": "levyra-87392f19701e72d494af",
-   "genre": "pop",
-   "title": "Nicole Kidman",
-   "artist": "ADÉLA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qanRMyA5bNuTvz1dK45OP/video/c1ab4e08e1a7494693778e0e495a6310.cnvs.mp4",
-   "spotifyTrackId": "70cHKK8bHAfJrOGVnfRG9J",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/68bc3cb0611cfe6569ce56eeb025359233168a69"
+   "title": "ON SIGHT",
+   "artist": "TeeboFG",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d4393a06e6d4a53d7d1eaa76",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7edFyKusasb7yyeTkBqVsI/video/100ed5b019d8466683652b07c23f652d.cnvs.mp4",
+   "spotifyTrackId": "737YacjYuynKJMtqaj5ZXV",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/621e3c5f7f12e172c11b479c967b55b0f42028a8"
   },
   {
    "id": "levyra-87fa47e9d8e9fca7fcd1",
@@ -1698,14 +1648,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/724b097d9dc53e0541de27d199adfe3f610944ba"
   },
   {
-   "id": "levyra-1f30749c0b882ea2e6a2",
+   "id": "levyra-87392f19701e72d494af",
    "genre": "pop",
-   "title": "Earrings",
-   "artist": "Malcolm Todd",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732c1f34ecc1929fb59908aad1",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/3d584bb39862422d8ff8104ff3528d6e.cnvs.mp4",
-   "spotifyTrackId": "0eAuGrXyGFYwur9ARUe7LJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/20a1469df9f65a51878811bbe49979c418abc1b7"
+   "title": "Nicole Kidman",
+   "artist": "ADÉLA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qanRMyA5bNuTvz1dK45OP/video/c1ab4e08e1a7494693778e0e495a6310.cnvs.mp4",
+   "spotifyTrackId": "70cHKK8bHAfJrOGVnfRG9J",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/68bc3cb0611cfe6569ce56eeb025359233168a69"
   },
   {
    "id": "levyra-94a0ae5f5159114196ae",
@@ -1728,6 +1678,26 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7559346825a2233855b5fc77e84a954606de3444"
   },
   {
+   "id": "levyra-a76247a42b66eadb5ba2",
+   "genre": "pop",
+   "title": "Babydoll",
+   "artist": "Jamie Miller",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273762978a11f6ddee8c55781e7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2LkkwxA19J8C52wPQl5bG6/video/98b4811250354783939283092543b25e.cnvs.mp4",
+   "spotifyTrackId": "1o9mAOmNm3wT2NdyGV1Ard",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aaf6fc2f4516963243325a71453dd8582cb4dacf"
+  },
+  {
+   "id": "levyra-1f30749c0b882ea2e6a2",
+   "genre": "pop",
+   "title": "Earrings",
+   "artist": "Malcolm Todd",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732c1f34ecc1929fb59908aad1",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/3d584bb39862422d8ff8104ff3528d6e.cnvs.mp4",
+   "spotifyTrackId": "0eAuGrXyGFYwur9ARUe7LJ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/20a1469df9f65a51878811bbe49979c418abc1b7"
+  },
+  {
    "id": "levyra-57dbc6a310c2daaa8007",
    "genre": "pop",
    "title": "Great Expectation",
@@ -1736,6 +1706,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/03877583cb194e8aaa8cb60f90e239ee.cnvs.mp4",
    "spotifyTrackId": "7ujApz6iFP3PmKIDGcaGbe",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f82f2f3e714a66934fc309e357cbf249ad045f62"
+  },
+  {
+   "id": "levyra-15e33322095520a93dc0",
+   "genre": "pop",
+   "title": "Coming Up Roses",
+   "artist": "Harry Styles",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27374959140f550b11049c18a38",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/90cd2d10f13c4e18b7d9a73a6d6449f2.cnvs.mp4",
+   "spotifyTrackId": "0QPdjsMOUhwouq1NS3HwfQ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/03a64c71a3d7477335cd39a069e0e175e65798b6"
   },
   {
    "id": "levyra-d8a22a0fcf92f6eb6e63",
@@ -1758,14 +1738,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5d0d70b6e20a0684330a71d3161b59b1fd184a0e"
   },
   {
-   "id": "levyra-15e33322095520a93dc0",
+   "id": "levyra-d435dcc11ecede330b4c",
    "genre": "pop",
-   "title": "Coming Up Roses",
-   "artist": "Harry Styles",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27374959140f550b11049c18a38",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/90cd2d10f13c4e18b7d9a73a6d6449f2.cnvs.mp4",
-   "spotifyTrackId": "0QPdjsMOUhwouq1NS3HwfQ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/03a64c71a3d7477335cd39a069e0e175e65798b6"
+   "title": "Man I Need",
+   "artist": "Olivia Dean",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e3d69e17dde129037a1f09e2",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
+   "spotifyTrackId": "1qbmS6ep2hbBRaEZFpn7BX",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a36635f94b4e44e6e4f5b7edb3f501d458812d9"
   },
   {
    "id": "levyra-947b3ea8e8e1170f2b90",
@@ -1778,14 +1758,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ad3f225321f11467402cc47e09f9ea1195f3de91"
   },
   {
-   "id": "levyra-d435dcc11ecede330b4c",
+   "id": "levyra-25a9f073d9fcc194991a",
    "genre": "pop",
-   "title": "Man I Need",
-   "artist": "Olivia Dean",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e3d69e17dde129037a1f09e2",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
-   "spotifyTrackId": "1qbmS6ep2hbBRaEZFpn7BX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a36635f94b4e44e6e4f5b7edb3f501d458812d9"
+   "title": "Patient Zero",
+   "artist": "Taylor Swift",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cf3de6b538d8b1ed73a4d5d1",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/06HL4z0CvFAxyc27GXpf02/video/10defaa509bf4beda73c165aafc4d448.cnvs.mp4",
+   "spotifyTrackId": "11hcBLPtbMp4aQI6zGQLub",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3b622221c4b4a6c28ef70ed256b47ef825108142"
   },
   {
    "id": "levyra-5f6205bd8000e74f189a",
@@ -1798,64 +1778,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/98af5b6b77831ad55b6d1129148745705a311973"
   },
   {
-   "id": "levyra-25a9f073d9fcc194991a",
+   "id": "levyra-39228380a299cdb6e006",
    "genre": "pop",
-   "title": "Patient Zero",
-   "artist": "Taylor Swift",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cf3de6b538d8b1ed73a4d5d1",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/06HL4z0CvFAxyc27GXpf02/video/10defaa509bf4beda73c165aafc4d448.cnvs.mp4",
-   "spotifyTrackId": "11hcBLPtbMp4aQI6zGQLub",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3b622221c4b4a6c28ef70ed256b47ef825108142"
-  },
-  {
-   "id": "levyra-a09ee4c8e4b21b8395ff",
-   "genre": "pop",
-   "title": "Dai Dai",
-   "artist": "Shakira, Burna Boy",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27303cadf1b3fe324c1dc710ed4",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/40342929494d4f448a79497cd6b44b89.cnvs.mp4",
-   "spotifyTrackId": "0kosUz0jePvjiz4ctmR6wL",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a6955a6725dcf614e9915396987847ea0b509580"
-  },
-  {
-   "id": "levyra-12eb9e67b5102ba19ea6",
-   "genre": "pop",
-   "title": "expectations (feat. Chappell Roan)",
-   "artist": "Olivia Rodrigo, Chappell Roan",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273706ab55cf3e8cb64efb0ccba",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1McMsnEElThX1knmY4oliG/video/00804033512b4268aa55944df1b6e4e0.cnvs.mp4",
-   "spotifyTrackId": "3XmwAZpIMNpTJy8faw3ajD",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/cc5b59142bd150799f61068e522f8aaa120d28c9"
-  },
-  {
-   "id": "levyra-433fe2e76c87f33281f7",
-   "genre": "pop",
-   "title": "Ain't In LA",
-   "artist": "ADÉLA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b176fc721e1faba78b1ef35b",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qanRMyA5bNuTvz1dK45OP/video/c831bf9986144a6ab3af772e7071188d.cnvs.mp4",
-   "spotifyTrackId": "02HyFYmpzt02VJ8k0CqxKj",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a3d0119e3182fbb19636c2a44737fa3e0b71f939"
-  },
-  {
-   "id": "levyra-de417e7ab179fedcba91",
-   "genre": "pop",
-   "title": "brand new chanel$",
-   "artist": "Slayyyter",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733103722365f06b955e03d7a8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/b3325e4bc8584b9380c55345e8dd1fa9.cnvs.mp4",
-   "spotifyTrackId": "3FZoov0ORtnr8TznSNI1y2",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e7adcb7738b065e09c2681133c76aed911e7bc77"
-  },
-  {
-   "id": "levyra-e39eff315ad902e4c96f",
-   "genre": "pop",
-   "title": "Animal",
-   "artist": "KATSEYE",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739e8d48f27391ce383862b8e8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/11429bb997bc4d8e8d0f8940faddbc31.cnvs.mp4",
-   "spotifyTrackId": "3ouNEk0tv5TTi8VWMe1xbX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/65040556453e4f1c76bcefebf54a718521588331"
+   "title": "stupid song",
+   "artist": "Olivia Rodrigo",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/46a4663163214209ba58767ec8f47213.cnvs.mp4",
+   "spotifyTrackId": "4LfCY65LvojKjWEnU7fNN4",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/894b272aa0422aeebe856825b55e5c736a9bc5ee"
   },
   {
    "id": "levyra-e89c4d1334870464d2f2",
@@ -1868,14 +1798,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/6c85f9e4507e93478ee4adb7782f1a35a9d0e1ce"
   },
   {
-   "id": "levyra-79f90bb7d60cd13b8121",
+   "id": "levyra-de417e7ab179fedcba91",
    "genre": "pop",
-   "title": "WHERE IS MY HUSBAND!",
-   "artist": "RAYE",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736ac3c7938191585c53c8180d",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f3a17ad81c6143de8e1967de8c799b1d.cnvs.mp4",
-   "spotifyTrackId": "55lijDD6OAjLFFUHU9tcDm",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0194ff4186a1f53bff2cdf6d7660289ca8eb0e7e"
+   "title": "brand new chanel$",
+   "artist": "Slayyyter",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733103722365f06b955e03d7a8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/b3325e4bc8584b9380c55345e8dd1fa9.cnvs.mp4",
+   "spotifyTrackId": "3FZoov0ORtnr8TznSNI1y2",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e7adcb7738b065e09c2681133c76aed911e7bc77"
+  },
+  {
+   "id": "levyra-433fe2e76c87f33281f7",
+   "genre": "pop",
+   "title": "Ain't In LA",
+   "artist": "ADÉLA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b176fc721e1faba78b1ef35b",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qanRMyA5bNuTvz1dK45OP/video/c831bf9986144a6ab3af772e7071188d.cnvs.mp4",
+   "spotifyTrackId": "02HyFYmpzt02VJ8k0CqxKj",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a3d0119e3182fbb19636c2a44737fa3e0b71f939"
   },
   {
    "id": "levyra-a8841d0bccaf81ff893f",
@@ -1896,6 +1836,26 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5NhgsV7qPWHZqYEMKzbYvo/video/d51a1bcae8e849d1bfd848d3d275031e.cnvs.mp4",
    "spotifyTrackId": "6QKpHmO41jkd9pTp0FfmHs",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7600d81f153683eb1265f92aa5567cc313658481"
+  },
+  {
+   "id": "levyra-a09ee4c8e4b21b8395ff",
+   "genre": "pop",
+   "title": "Dai Dai",
+   "artist": "Shakira, Burna Boy",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27303cadf1b3fe324c1dc710ed4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/40342929494d4f448a79497cd6b44b89.cnvs.mp4",
+   "spotifyTrackId": "0kosUz0jePvjiz4ctmR6wL",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a6955a6725dcf614e9915396987847ea0b509580"
+  },
+  {
+   "id": "levyra-79f90bb7d60cd13b8121",
+   "genre": "pop",
+   "title": "WHERE IS MY HUSBAND!",
+   "artist": "RAYE",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736ac3c7938191585c53c8180d",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f3a17ad81c6143de8e1967de8c799b1d.cnvs.mp4",
+   "spotifyTrackId": "55lijDD6OAjLFFUHU9tcDm",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0194ff4186a1f53bff2cdf6d7660289ca8eb0e7e"
   },
   {
    "id": "levyra-534e99479c7275c52e1b",
@@ -1984,7 +1944,8 @@
    "artist": "Davido, JAZZWRLD, GL_Ceejay",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27306a99d1efeda0e4566bbfb92",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/d525052bc00d48d0a834bdf3b19a1fd9.cnvs.mp4",
-   "spotifyTrackId": "1TglprKNjHw9rmTNgVZpUu"
+   "spotifyTrackId": "1TglprKNjHw9rmTNgVZpUu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/92a7b98e86337680adf4428c97e0d08bfe65d010"
   },
   {
    "id": "levyra-23257c0645ed759893ad",
@@ -1993,7 +1954,8 @@
    "artist": "Asake",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d9cd09fb89c473c2e6ce70b1",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/b48d2387db1547e1a967913929ea3cf8.cnvs.mp4",
-   "spotifyTrackId": "5u4rozuOBse9MgrAzGspQy"
+   "spotifyTrackId": "5u4rozuOBse9MgrAzGspQy",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7a976cbff8095069a54320253413ce2927bcca48"
   },
   {
    "id": "levyra-1fcd207ea633d86759bc",
@@ -2002,7 +1964,8 @@
    "artist": "DJ Maphorisa, DJ Tunez, Wizkid, Mavo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739259bc2bba7b8c89fa5b204c",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/daae2c35b0e74f329b563aa408349eff.cnvs.mp4",
-   "spotifyTrackId": "12jMMRyPNMTNp3CRmdWMve"
+   "spotifyTrackId": "12jMMRyPNMTNp3CRmdWMve",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7a94a25ac1061900c2ad47c3d0f6f2209df22870"
   },
   {
    "id": "levyra-57b6a99d47caa77d7d15",
@@ -2011,7 +1974,8 @@
    "artist": "Kweku Smoke",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fbc6fdde9efef4a8786e6a9b",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7AP5AMBQvTzTBB7IUSVLzO/video/e174f9be40c348669355a3cc4edc558a.cnvs.mp4",
-   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e"
+   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/15d9d697145f77d422d6be778a4fbe606e8e8236"
   },
   {
    "id": "levyra-156dd3c1062f6de46d31",
@@ -2275,13 +2239,31 @@
    "spotifyTrackId": "1hXVB56zx5oM7KUJsFRTxy"
   },
   {
-   "id": "levyra-4dc79056af0236941502",
+   "id": "levyra-1b2169aa8b9cc30f75c7",
    "genre": "fr-rap",
-   "title": "No Bonjour",
-   "artist": "Franglish",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273da717f6949f9e87165363d00",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/600284642aac404d83fc45af3751cd79.cnvs.mp4",
-   "spotifyTrackId": "5ujjATR8Sz4wSnibGw67nj"
+   "title": "Tout lewé",
+   "artist": "Bouss",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27384529020ece11541f62d3a67",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/22ed905254254363ab75c8fd9b18e1f7.cnvs.mp4",
+   "spotifyTrackId": "69I30UbOlSvSR4ditDfTj4"
+  },
+  {
+   "id": "levyra-297ad0ab4530180463a9",
+   "genre": "fr-rap",
+   "title": "Criminel",
+   "artist": "Mous-K, SDM",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735f1e5dcd729c0290ab357581",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0PpU8PcCrKiciHAMoUxASX/video/b604b5fb5bbe45738d991feab04218ac.cnvs.mp4",
+   "spotifyTrackId": "4SOQn0syuFMNrIjoJ5zqdZ"
+  },
+  {
+   "id": "levyra-ade01c8f5a75bbab9340",
+   "genre": "fr-rap",
+   "title": "Bébé Lion",
+   "artist": "Kaaris, LA B7",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737dfc421e288f9cb557a1524e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ntQKIMIgESKpKoNXVBvQg/video/01ad2efc8ddf4d80865c26f2dfcac1fd.cnvs.mp4",
+   "spotifyTrackId": "6bCEd2aEw9S8oYFGnqlQsN"
   },
   {
    "id": "levyra-145fa5485f94a24542f3",
@@ -2293,31 +2275,40 @@
    "spotifyTrackId": "3x2bi0JFnZnuPYrAGIw76J"
   },
   {
-   "id": "levyra-02b3aac32a6c548c252f",
+   "id": "levyra-d7ef8536ab8d0223e9da",
    "genre": "fr-rap",
-   "title": "QTS",
-   "artist": "Zed",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2730b901e21090b0d29c2de6bbd",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4reog9Hn84AuUWvGX5a2Yq/video/12a49cbdbece43f4bbf8097f024f81df.cnvs.mp4",
-   "spotifyTrackId": "2UwNwYYwq3uTojH89zx87t"
+   "title": "Ça t'oublie quand tu cannes",
+   "artist": "Jul",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a3fd3672cd284a9eec06e1d6",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/97a39140adce4f8bb6d0757151cda380.cnvs.mp4",
+   "spotifyTrackId": "0feHdEVKmJLZsXyNfxRbPy"
   },
   {
-   "id": "levyra-0a1daea5b6cfbdf0891e",
+   "id": "levyra-038fd67ea96520aa1e8f",
    "genre": "fr-rap",
-   "title": "Pour toi",
-   "artist": "Rim'K",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27306ea76ac4bb788de0fb6f50c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2eh8cEKZk4VeruUrGq748D/video/11efbdab7a894262bad7e6cda7927d88.cnvs.mp4",
-   "spotifyTrackId": "0iXXFPi9ORcwAQKTGtN1tT"
+   "title": "SOYONS FOUS",
+   "artist": "CfBeats, Lybro",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27321e7828a8f66466ac12611d5",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1WaY1ml0a8ktdo6DRBEVbR/video/0859fd4c7c4741d994accd10c5bf76a1.cnvs.mp4",
+   "spotifyTrackId": "1XD8H7JT2b6816qRPzrta9"
   },
   {
-   "id": "levyra-f0cc03d52569c7f54766",
+   "id": "levyra-4dc79056af0236941502",
    "genre": "fr-rap",
-   "title": "M'approcher du soleil",
-   "artist": "Zamdane",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27395e64abdcfdeb1650b3c61d4",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5CtPAGoxpJ4yLJLx6CSrO8/video/9ae763ce8c9340e1bfd69278c9f28ed1.cnvs.mp4",
-   "spotifyTrackId": "1nISBwT64oCRLFdrOuFFla"
+   "title": "No Bonjour",
+   "artist": "Franglish",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273da717f6949f9e87165363d00",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/600284642aac404d83fc45af3751cd79.cnvs.mp4",
+   "spotifyTrackId": "5ujjATR8Sz4wSnibGw67nj"
+  },
+  {
+   "id": "levyra-a8ba5989ae746a8619f7",
+   "genre": "fr-rap",
+   "title": "Koh Lanta",
+   "artist": "Slkrack",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273aed69055482ffd0461268d5b",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/10puYSSj5YS2rMO7euRJ85/video/c6083244fe274b27a128fca81e02d2c9.cnvs.mp4",
+   "spotifyTrackId": "0CsQHJaLW5o1hwdNcayksW"
   },
   {
    "id": "levyra-f159e0481e882f33f34d",
@@ -2329,31 +2320,13 @@
    "spotifyTrackId": "2dDhr3PT5uudbXpEr7WwSY"
   },
   {
-   "id": "levyra-0a45d10fb154abfde0d6",
+   "id": "levyra-02b3aac32a6c548c252f",
    "genre": "fr-rap",
-   "title": "À CŒUR OUVERT",
-   "artist": "Mig",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dbc630b2bc774272700c3af7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3mKyKC4BjNrNJSSBSrNy0a/video/d6b9ee568bd0452db96ceac14648ddb8.cnvs.mp4",
-   "spotifyTrackId": "5F9HZLlpjPSkE26zePG6de"
-  },
-  {
-   "id": "levyra-99164d65c773c9ef2e28",
-   "genre": "fr-rap",
-   "title": "Pas loupé",
-   "artist": "ISK",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f45e1061076c79cd739056f7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1HH5TlkjRt2FG8dpkWNm5j/video/1f8d9dac5cf74f8eb02921e6ec528826.cnvs.mp4",
-   "spotifyTrackId": "2XVt4ZhuYyVluWcai6b1oY"
-  },
-  {
-   "id": "levyra-e16c9d30821c06c9dfad",
-   "genre": "fr-rap",
-   "title": "Comète",
-   "artist": "Moha MMZ",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c6c53f299314244f4e7de890",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/13fQpdj4xMKM4gbQUcB00T/video/e67f36de2927480385c1ea95f60907b5.cnvs.mp4",
-   "spotifyTrackId": "4RogLQ5R9FaPQ00hClx1FH"
+   "title": "QTS",
+   "artist": "Zed",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2730b901e21090b0d29c2de6bbd",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4reog9Hn84AuUWvGX5a2Yq/video/12a49cbdbece43f4bbf8097f024f81df.cnvs.mp4",
+   "spotifyTrackId": "2UwNwYYwq3uTojH89zx87t"
   },
   {
    "id": "levyra-1dfa4b7cbb4d078bd727",
@@ -2365,184 +2338,112 @@
    "spotifyTrackId": "1cUQ8R5ulPGoijhaU6RAYM"
   },
   {
-   "id": "levyra-3698fb7692b7fd64d420",
+   "id": "levyra-f0cc03d52569c7f54766",
    "genre": "fr-rap",
-   "title": "LE FROID",
-   "artist": "Metah",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b9119871969c11b7f7db7e2d",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0Dr1nbwa1KW5wHYUCsrnAF/video/f78920e765cb4d218e82a02f97c5ab79.cnvs.mp4",
-   "spotifyTrackId": "7rYftfrw7hZG1Bd21owk6J"
+   "title": "M'approcher du soleil",
+   "artist": "Zamdane",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27395e64abdcfdeb1650b3c61d4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5CtPAGoxpJ4yLJLx6CSrO8/video/9ae763ce8c9340e1bfd69278c9f28ed1.cnvs.mp4",
+   "spotifyTrackId": "1nISBwT64oCRLFdrOuFFla"
   },
   {
-   "id": "levyra-066922fd002a3163fb56",
-   "genre": "fr-rap",
-   "title": "Quotidien du bendo",
-   "artist": "Leto",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9c6c014a437c609418be425",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/8c3de32f5dd24b6c88bca289d3f73417.cnvs.mp4",
-   "spotifyTrackId": "610azyMA9SLUG0xk6cy5cR"
-  },
-  {
-   "id": "levyra-f79b3ffce434edf615fe",
-   "genre": "fr-rap",
-   "title": "Ténèbres",
-   "artist": "Gambino",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cdc40d47047315e94cf46479",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5Wf0eeUkR6rRAre6L7H7jW/video/2c51c45330d84182b5d50b9dc2d0837b.cnvs.mp4",
-   "spotifyTrackId": "6KRvKowTrY85ULmO5y7mwU"
-  },
-  {
-   "id": "levyra-6c04e1400a43f0263b65",
-   "genre": "fr-rap",
-   "title": "Code source",
-   "artist": "Vin's, Youssef Swatt's",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27374bf2619a4e52e7da67ee30c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/bfe279f4e1e24e92992a49912265414e.cnvs.mp4",
-   "spotifyTrackId": "70sXYnKnczSvqpS0SxyKvb"
-  },
-  {
-   "id": "levyra-67fd59d28d9c541beb15",
-   "genre": "fr-rap",
-   "title": "N9NE (feat. Zed)",
-   "artist": "twinsmatic, Zed",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27366817f32ae4df6152a2b2808",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3gYoYSbWPhxA0zY9lZ4Ldv/video/2151ccd2215a489bad3b8c3bbfd38e51.cnvs.mp4",
-   "spotifyTrackId": "1SLmb979kVp8OFczr0uwEz"
-  },
-  {
-   "id": "levyra-243fdd81ebbc2f989ba8",
+   "id": "levyra-a977b357100752e8cff3",
    "genre": "de-rap",
-   "title": "GPS",
-   "artist": "benno!, badmómzjay",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27305414ab6f3b54eefc1517ae2",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1EZIni3W4CmC2bTy75Q053/video/5ce8fbf861a2471f9a5a9949121abd7f.cnvs.mp4",
-   "spotifyTrackId": "5eYChxZMYjv9DXkVCbIzo9"
+   "title": "Blick böse",
+   "artist": "Paula Hartmann, Sosa La M",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b2281e195f6a36a4ee598d67",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3Fl31gc0mEUC2H0JWL1vic/video/3af915e7ba374e2aa71330d7fe925940.cnvs.mp4",
+   "spotifyTrackId": "1ZYKXNREkJjnEVX4tQZOLy"
   },
   {
-   "id": "levyra-24a1c729aacb9cdcda8e",
+   "id": "levyra-9d38273ba7776e6c11f6",
    "genre": "de-rap",
-   "title": "NICHTS",
-   "artist": "Sido, SANTOS",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e964b4a0485a5b131c2074d3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/129238309c51467baf5ea6707d431b9e.cnvs.mp4",
-   "spotifyTrackId": "2LNlDZOgKiGSgevcCdO6sw"
+   "title": "Toxische Frauen",
+   "artist": "Mucco",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27319b0967b0f99924f864ca25b",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0AfMiUTAbsDPQSCXmBva4y/video/f25c34c92a0649d596fbce75fa2cc223.cnvs.mp4",
+   "spotifyTrackId": "4Ejy6IsMu6l33ONB0HzkDx"
   },
   {
-   "id": "levyra-54ae499d8939bf581ae0",
+   "id": "levyra-7d5c474ea1b7a346b237",
    "genre": "de-rap",
-   "title": "NARBEN",
-   "artist": "Sido, Kontra K",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e964b4a0485a5b131c2074d3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/8864d4093ec14c34889cb1d5f6ed3156.cnvs.mp4",
-   "spotifyTrackId": "7vgAsquMoxfYzyEhMgGwb1"
+   "title": "Late Night",
+   "artist": "Dante YN",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dc2a4129a86463d847b5ade2",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7oIvDwKGV2SuH4HJl0CKPp/video/6f22772294ef4199888674d898104fd3.cnvs.mp4",
+   "spotifyTrackId": "4mbVZ2c9eEZElK2IK5AB9b"
   },
   {
-   "id": "levyra-b195d9f9559bdff93976",
+   "id": "levyra-9ebc261b847acfbbb699",
    "genre": "de-rap",
-   "title": "MAHALE",
-   "artist": "KALIM, Nizi19, CANEY030",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731857b38cf2bfe6d751b00cb0",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2NJWI8byqTSqDaJRnqJY2z/video/081620c4c5df49318ff144ef1e875e2e.cnvs.mp4",
-   "spotifyTrackId": "1SZxBejHesHRKSQ25p8B4Q"
+   "title": "CARD DECKS",
+   "artist": "tosha",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27395d702bb3ca2bf2528cb8b12",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5jkiK9die380dtxct1EnEQ/video/48fcd48c2870464c8a0ba63f94cd9004.cnvs.mp4",
+   "spotifyTrackId": "7ploXwW6XBRiJAjdLmTTTI"
   },
   {
-   "id": "levyra-8b6d094683a76af30bde",
+   "id": "levyra-d8de6e4ffb2c94844322",
    "genre": "de-rap",
-   "title": "YUKON",
-   "artist": "PaulK, reezy",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a35b00bff6cb3ace741d8997",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/721tVsXwxU1C96H1BQM5P6/video/b9a7d9bf30904bc9a0c12fb673c27c25.cnvs.mp4",
-   "spotifyTrackId": "15aZzz29xWvydeWD0gcWaZ"
+   "title": "läufer'fahrer'handy.wav",
+   "artist": "LENNSKO",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273747b02b5aaccf8c7417a44f7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0WyJfrWjsny9mSxops8ksX/video/5bf34101063a4cb098846ca73f4a25cd.cnvs.mp4",
+   "spotifyTrackId": "4K2KuvoOgfoxpVRrGLuvfu"
   },
   {
-   "id": "levyra-977a98b4e85784791abd",
+   "id": "levyra-8754268d099fcd0fa539",
    "genre": "de-rap",
-   "title": "SWIMMING POOL",
-   "artist": "Pajel, BILLA JOE",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273dcfce2ea7a7c4e245b790919",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1bpI6QDUqmfKmV0Tlhj0Jm/video/fc5822c5a1e74e3caf8fd3eef4f75ecc.cnvs.mp4",
-   "spotifyTrackId": "2AKFaVG7U3HKsbPhreDegC"
+   "title": "Normale Frankfurterin",
+   "artist": "OG LU",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731f90d8ed9d7c496226d03a16",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6PHq9kP7J6k8Ot7MuKVx0W/video/cdafffe92bf54776b2f61944b73f7ecc.cnvs.mp4",
+   "spotifyTrackId": "2ooRTE7ZxYE3r1CV7xD8kl"
   },
   {
-   "id": "levyra-705ab05ee4f952d8010f",
+   "id": "levyra-40d474f9b74c0bcc4aa5",
    "genre": "de-rap",
-   "title": "WAS LOS",
-   "artist": "Veysel, AVIE",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735fb7a59d07d7bb5c53b207ec",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4VuARVJiWGsH2msKTdsKdQ/video/950d4f713cb349759d7253dd4e6c2194.cnvs.mp4",
-   "spotifyTrackId": "5W3EOp2JYEhK2NIZFNZ20W"
+   "title": "wholegɑng",
+   "artist": "gwuapo, oddworld",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27367e8c086b5c7375fb09f2adf",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/541v9CXcXK7uAPLSdD9vb5/video/bc2fdff902cd4ff580f5261aa278a978.cnvs.mp4",
+   "spotifyTrackId": "6jYdUxFnRlYBeROKjJRr31"
   },
   {
-   "id": "levyra-0a8986b1a00a8bdf1f5d",
+   "id": "levyra-a2c88f1a22d5290c9447",
    "genre": "de-rap",
-   "title": "VOLLES MAGAZIN II",
-   "artist": "PA Sports",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273264530eccb97ea2afbd4d6c9",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qMezKrAKRh2Z2uR3fCqHt/video/884f5ac495344cbc8c83afaf27140047.cnvs.mp4",
-   "spotifyTrackId": "4wL5cqQQpM1BBdtOmGm3nu"
+   "title": "Tilt !",
+   "artist": "Peter Fox, 2nd Movement",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cff1b9e23dff488813bf5b9c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/c8588094a1e648f6833f33c8d0bc8a8f.cnvs.mp4",
+   "spotifyTrackId": "2MG43BjnZcOxPGmMq2W58C"
   },
   {
-   "id": "levyra-13db045009b01737fa4e",
+   "id": "levyra-5aecb09db68eb038bf6f",
    "genre": "de-rap",
-   "title": "EL PISTOLERO",
-   "artist": "Bobbyezz",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273185c947a7f905e3e313b391f",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5hV6TRKQwmvIWKTlsob1z8/video/64750be5bf894074ad0d8ea89de2f91d.cnvs.mp4",
-   "spotifyTrackId": "5yphy7pag4ucQy0hPoIDw4"
+   "title": "COCAINE",
+   "artist": "Chavéz, SOTT",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273158d95c522115327edb7bcb3",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4FaDdabaWjiD1Me3mtvozR/video/dcc6439c386248f59e87c46e9593122d.cnvs.mp4",
+   "spotifyTrackId": "1ij44eib2rPXlFbGmOUO5u"
   },
   {
-   "id": "levyra-80d358cd8bb03e90cca5",
+   "id": "levyra-e2962571d7dd460377a3",
    "genre": "de-rap",
-   "title": "CIRCLE",
-   "artist": "SOUZA SIX",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733e434367385a3363aaa16900",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/23qpXYp5gsVL7qDhRK1DcH/video/d42e221fc43148218377b80c9135dc78.cnvs.mp4",
-   "spotifyTrackId": "1Sn9Vy2CYbdcrLCVf78Tri"
+   "title": "2 KurmanG's",
+   "artist": "Sipo, Delil",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735c5a4b27829b57dd2e5884b8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1vLew3o8JIJ9XTCRkOCCbb/video/3d789f4a9dbc4abcb37f453ba33c574a.cnvs.mp4",
+   "spotifyTrackId": "33mjksim60toMR6VEy3vuc"
   },
   {
-   "id": "levyra-5c525cb7921cabd3d0d2",
+   "id": "levyra-67ed2e5dd7ef1a5e1d33",
    "genre": "de-rap",
-   "title": "Zapzarap",
-   "artist": "102 Boyz, Chapo102, Stacks102",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738f2f2ad08da944b673052fb2",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/78TTCmh2koperK5NBn7DgR/video/f479c80b99be4b92b1422bd9fc60bb66.cnvs.mp4",
-   "spotifyTrackId": "4gW3vK22y6ZZpt5JjfkgRA"
-  },
-  {
-   "id": "levyra-78c23dfb5538f70f51aa",
-   "genre": "de-rap",
-   "title": "ALO YOGA",
-   "artist": "AYCA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738babf3c5fe899d1227a8393a",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1TTuqb5JjZomJNoG2nyjYr/video/f1db15c12c294a38ac33cc0ced489afe.cnvs.mp4",
-   "spotifyTrackId": "3PVKK6mIxXeCp1Owjwqiim"
-  },
-  {
-   "id": "levyra-e8f6acbb8ab8fbedcfd0",
-   "genre": "de-rap",
-   "title": "immerstyle",
-   "artist": "Filow, yani5000",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c66e74e43e5eb365ef6b468f",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0BRUlYcw8Rr4MGHe8kRgTv/video/b14caef3bd084f8099e3a776adb55aca.cnvs.mp4",
-   "spotifyTrackId": "76RVGPmgXxPkXJM98NRRjx"
-  },
-  {
-   "id": "levyra-a0cd113e2cc862c9778a",
-   "genre": "de-rap",
-   "title": "SCHIEFE LAGE",
-   "artist": "PAPKE, nocashfromparents",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27349126e093a076930abc5fa26",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2MrPCoNGJoi0LlO2FKWASe/video/98a6eb9e19a54fc7ac8e55865b59e702.cnvs.mp4",
-   "spotifyTrackId": "4v7N6ihPaAXnEEv1jssJiF"
-  },
-  {
-   "id": "levyra-b72e37e887734764031f",
-   "genre": "de-rap",
-   "title": "Chosen One",
-   "artist": "Miss Marla",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733c5ebdff615b0fc8c9b7f62f",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3MtJzCQCzp6r1oEqAifuDJ/video/259625cb3ab144e29a9de22d3935abde.cnvs.mp4",
-   "spotifyTrackId": "1VjovxoyZdVnH7dNqEJjUC"
+   "title": "Sonne scheint",
+   "artist": "RAPK, LIYAN",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737c401e00f5821df7f1870771",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/a9f07569186b4dda9b69410843c107f3.cnvs.mp4",
+   "spotifyTrackId": "6Bg9mWnZJw5DknPmxRAm5R"
   }
  ]
 }
