@@ -52,6 +52,8 @@ SAFE_DYNAMIC_SECRET_MARKERS = (
     "$env",
     "secrets.",
 )
+UNQUOTED_CODE_EXPRESSION_RE = re.compile(r"[(\[;]|->")
+QUOTED_LITERAL_SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".h", ".hpp", ".java", ".kt"}
 SAFE_SYNTHETIC_VALUE_RE = re.compile(
     r"(?:^|[_-])(?:dummy|example|placeholder|redacted|test)(?:[_-]|$)"
 )
@@ -188,6 +190,7 @@ def forbidden_path_findings(paths: Iterable[str], allowlist: set[str]) -> list[s
 
 def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
     findings: list[str] = []
+    literals_need_quotes = Path(source).suffix.lower() in QUOTED_LITERAL_SOURCE_SUFFIXES
     for line_number, line in enumerate(lines, start=1):
         value = line.strip()
         if value.startswith(("+++", "---")):
@@ -209,7 +212,14 @@ def scan_added_lines(lines: Iterable[str], source: str) -> list[str]:
             assigned = match.group(2).lower()
             is_dynamic = any(marker in assigned for marker in SAFE_DYNAMIC_SECRET_MARKERS)
             is_synthetic = SAFE_SYNTHETIC_VALUE_RE.search(assigned) is not None
-            if not is_dynamic and not is_synthetic:
+            quoted = value[match.end(1):].lstrip().startswith(("\"", "'"))
+            is_code_expression = (
+                literals_need_quotes
+                and not quoted
+                and not any(mark in value[: match.start()] for mark in "\"'")
+                and UNQUOTED_CODE_EXPRESSION_RE.search(assigned) is not None
+            )
+            if not is_dynamic and not is_synthetic and not is_code_expression:
                 findings.append(f"{source}:{line_number}: possible committed credential")
     return findings
 
@@ -229,12 +239,18 @@ def collect_patch(base_commit: str) -> str:
 
 
 def scan_patch(patch: str) -> list[str]:
-    added = [
-        line[1:]
-        for line in patch.splitlines()
-        if line.startswith("+") and not line.startswith("+++")
-    ]
-    return scan_added_lines(added, "git-diff")
+    findings: list[str] = []
+    source = "git-diff"
+    added: list[str] = []
+    for line in patch.splitlines():
+        if line.startswith("+++ "):
+            findings.extend(scan_added_lines(added, source))
+            source = line[6:] if line.startswith("+++ b/") else "git-diff"
+            added = []
+        elif line.startswith("+"):
+            added.append(line[1:])
+    findings.extend(scan_added_lines(added, source))
+    return findings
 
 
 def scan_untracked(paths: Iterable[str], allowlist: set[str] | None = None) -> list[str]:

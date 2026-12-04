@@ -14,6 +14,7 @@ SOURCE_SUFFIXES = {
     ".c", ".cc", ".cpp", ".cs", ".go", ".h", ".hpp", ".java", ".js", ".jsx",
     ".kt", ".kts", ".py", ".rs", ".sh", ".swift", ".ts", ".tsx", ".ps1",
 }
+VENDORED_PREFIXES = ("third_party/quickjs-ng/",)
 COMMENT_RE = re.compile(r"^\s*(?://+|#|/\*+|\*+)\s*(.+?)\s*(?:\*/)?$")
 SLOP_RE = re.compile(
     r"^(?:step\s*\d+\b|now\s+(?:we|let'?s)\b|here\s+we\b|"
@@ -39,7 +40,7 @@ def scan_diff(diff: str) -> list[str]:
             continue
         if line.startswith("+") and not line.startswith("+++"):
             added_line += 1
-            if Path(current).suffix.lower() not in SOURCE_SUFFIXES:
+            if current.startswith(VENDORED_PREFIXES) or Path(current).suffix.lower() not in SOURCE_SUFFIXES:
                 continue
             body = line[1:]
             match = COMMENT_RE.match(body)
