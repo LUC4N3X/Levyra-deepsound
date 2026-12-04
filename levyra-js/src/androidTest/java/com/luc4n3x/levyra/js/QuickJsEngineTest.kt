@@ -94,6 +94,39 @@ class QuickJsEngineTest {
     }
 
     @Test
+    fun cancellingQueuedEvaluationLeavesRunningOneAlone() = runBlocking {
+        val engine = engine()
+        try {
+            val running = async { engine.evaluate("var t = Date.now(); while (Date.now() - t < 300) {} 'done'", "busy.js", 5_000) }
+            delay(50)
+            val queued = async { engine.evaluate("1", "queued.js", 5_000) }
+            delay(20)
+            queued.cancel()
+            assertEquals("done", running.await())
+            assertEquals("2", engine.evaluate("1 + 1", "after.js", 1_000))
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
+    fun resultConversionStaysUnderTheDeadline() = runBlocking {
+        val engine = engine()
+        try {
+            val started = System.nanoTime()
+            try {
+                engine.evaluate("({ toString() { for (;;) {} } })", "convert.js", 200)
+                fail("conversion escaped the deadline")
+            } catch (error: QuickJsException) {
+                assertEquals("timeout", error.kind)
+            }
+            assertTrue((System.nanoTime() - started) / 1_000_000 < 2_000)
+        } finally {
+            engine.close()
+        }
+    }
+
+    @Test
     fun closedEngineRejectsWorkAndCloseIsIdempotent() = runBlocking {
         val engine = engine()
         val pending = async { runCatching { engine.evaluate("for (;;) {}", "loop.js", 5_000) }.exceptionOrNull() }

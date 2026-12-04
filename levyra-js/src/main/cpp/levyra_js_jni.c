@@ -10,7 +10,9 @@ typedef struct {
     JSRuntime *runtime;
     JSContext *context;
     int64_t deadline_ns;
-    atomic_int cancelled;
+    int64_t active_token;
+    atomic_llong cancelled_token;
+    atomic_int closing;
     int timed_out;
 } LevyraJsEngine;
 
@@ -23,12 +25,18 @@ static int64_t monotonic_ns(void) {
 static int interrupt_handler(JSContext *context, void *opaque) {
     (void) context;
     LevyraJsEngine *engine = opaque;
-    if (atomic_load(&engine->cancelled)) return 1;
+    if (atomic_load(&engine->closing) || (engine->active_token != 0 && atomic_load(&engine->cancelled_token) == engine->active_token)) return 1;
     if (engine->deadline_ns > 0 && monotonic_ns() > engine->deadline_ns) {
         engine->timed_out = 1;
         return 1;
     }
     return 0;
+}
+
+static const char *interruption_kind(LevyraJsEngine *engine) {
+    if (engine->timed_out) return "timeout";
+    if (atomic_load(&engine->closing) || (engine->active_token != 0 && atomic_load(&engine->cancelled_token) == engine->active_token)) return "cancelled";
+    return "script";
 }
 
 static void throw_java(JNIEnv *env, const char *kind, const char *message) {
@@ -80,6 +88,7 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
     JNIEnv *env,
     jclass type,
     jlong handle,
+    jlong token,
     jbyteArray source,
     jstring file_name,
     jlong timeout_ms
@@ -106,10 +115,9 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
 
     JS_UpdateStackTop(engine->runtime);
     engine->timed_out = 0;
-    atomic_store(&engine->cancelled, 0);
+    engine->active_token = token;
     engine->deadline_ns = timeout_ms > 0 ? monotonic_ns() + (int64_t) timeout_ms * 1000000LL : 0;
     JSValue value = JS_Eval(engine->context, code, (size_t) length, name, JS_EVAL_TYPE_GLOBAL);
-    engine->deadline_ns = 0;
     (*env)->ReleaseStringUTFChars(env, file_name, name);
     free(code);
 
@@ -117,7 +125,7 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
     if (JS_IsException(value)) {
         JSValue error = JS_GetException(engine->context);
         const char *message = JS_ToCString(engine->context, error);
-        const char *kind = engine->timed_out ? "timeout" : atomic_load(&engine->cancelled) ? "cancelled" : "script";
+        const char *kind = interruption_kind(engine);
         if (!engine->timed_out && message != NULL && strstr(message, "out of memory") != NULL) kind = "oom";
         if (!engine->timed_out && message != NULL && strstr(message, "Maximum call stack size exceeded") != NULL) kind = "stack";
         throw_java(env, kind, message);
@@ -132,19 +140,26 @@ Java_com_luc4n3x_levyra_js_QuickJsNative_eval(
         } else {
             JSValue error = JS_GetException(engine->context);
             JS_FreeValue(engine->context, error);
-            throw_java(env, "script", "result conversion failed");
+            throw_java(env, interruption_kind(engine), "result conversion failed");
         }
     }
     JS_FreeValue(engine->context, value);
+    engine->deadline_ns = 0;
+    engine->active_token = 0;
     return result;
 }
 
 JNIEXPORT void JNICALL
-Java_com_luc4n3x_levyra_js_QuickJsNative_cancel(JNIEnv *env, jclass type, jlong handle) {
+Java_com_luc4n3x_levyra_js_QuickJsNative_cancel(JNIEnv *env, jclass type, jlong handle, jlong token) {
     (void) env;
     (void) type;
     LevyraJsEngine *engine = (LevyraJsEngine *) (intptr_t) handle;
-    if (engine != NULL) atomic_store(&engine->cancelled, 1);
+    if (engine == NULL) return;
+    if (token <= 0) {
+        atomic_store(&engine->closing, 1);
+    } else {
+        atomic_store(&engine->cancelled_token, token);
+    }
 }
 
 JNIEXPORT jlong JNICALL

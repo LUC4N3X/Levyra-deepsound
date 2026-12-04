@@ -5,6 +5,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -15,8 +16,8 @@ class QuickJsException(val kind: String, message: String) : RuntimeException("Qu
 
 internal object QuickJsNative {
     @JvmStatic external fun create(memoryLimit: Long, stackLimit: Long): Long
-    @JvmStatic external fun eval(handle: Long, source: ByteArray, fileName: String, timeoutMs: Long): ByteArray?
-    @JvmStatic external fun cancel(handle: Long)
+    @JvmStatic external fun eval(handle: Long, token: Long, source: ByteArray, fileName: String, timeoutMs: Long): ByteArray?
+    @JvmStatic external fun cancel(handle: Long, token: Long)
     @JvmStatic external fun memoryUsed(handle: Long): Long
     @JvmStatic external fun destroy(handle: Long)
 }
@@ -24,21 +25,24 @@ internal object QuickJsNative {
 class QuickJsEngine private constructor(private val executor: ExecutorService) {
     private val handleLock = Any()
     private val closed = AtomicBoolean(false)
+    private val evaluationTokens = AtomicLong(0L)
     private var handle = 0L
 
     val isClosed: Boolean get() = closed.get()
 
-    suspend fun evaluate(source: String, fileName: String, timeoutMs: Long): String? =
-        submit(cancelOnAbort = true) {
-            QuickJsNative.eval(requireHandle(), source.toByteArray(StandardCharsets.UTF_8), fileName, timeoutMs)
+    suspend fun evaluate(source: String, fileName: String, timeoutMs: Long): String? {
+        val token = evaluationTokens.incrementAndGet()
+        return submit(cancelToken = token) {
+            QuickJsNative.eval(requireHandle(), token, source.toByteArray(StandardCharsets.UTF_8), fileName, timeoutMs)
                 ?.toString(StandardCharsets.UTF_8)
         }
+    }
 
-    suspend fun memoryUsedBytes(): Long = submit(cancelOnAbort = false) { QuickJsNative.memoryUsed(requireHandle()) }
+    suspend fun memoryUsedBytes(): Long = submit(cancelToken = NO_CANCEL_TOKEN) { QuickJsNative.memoryUsed(requireHandle()) }
 
     fun close() {
         if (!closed.compareAndSet(false, true)) return
-        synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle) }
+        synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle, CANCEL_ALL_TOKEN) }
         runCatching {
             executor.execute {
                 synchronized(handleLock) {
@@ -55,7 +59,7 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
         handle
     }
 
-    private suspend fun <T> submit(cancelOnAbort: Boolean, block: () -> T): T =
+    private suspend fun <T> submit(cancelToken: Long, block: () -> T): T =
         suspendCancellableCoroutine { continuation ->
             val task = try {
                 executor.submit {
@@ -70,12 +74,14 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
             }
             continuation.invokeOnCancellation {
                 task.cancel(false)
-                if (cancelOnAbort) synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle) }
+                if (cancelToken != NO_CANCEL_TOKEN) synchronized(handleLock) { if (handle != 0L) QuickJsNative.cancel(handle, cancelToken) }
             }
         }
 
     companion object {
         private const val THREAD_STACK_BYTES = 16L * 1024L * 1024L
+        private const val NO_CANCEL_TOKEN = -1L
+        private const val CANCEL_ALL_TOKEN = 0L
         private val libraryLoaded: Result<Unit> by lazy { runCatching { System.loadLibrary("levyrajs") } }
 
         val isAvailable: Boolean get() = libraryLoaded.isSuccess
@@ -88,7 +94,7 @@ class QuickJsEngine private constructor(private val executor: ExecutorService) {
             }
             val engine = QuickJsEngine(executor)
             try {
-                engine.submit(cancelOnAbort = false) {
+                engine.submit(cancelToken = NO_CANCEL_TOKEN) {
                     val created = QuickJsNative.create(memoryLimitBytes, stackLimitBytes)
                     synchronized(engine.handleLock) { engine.handle = created }
                 }
