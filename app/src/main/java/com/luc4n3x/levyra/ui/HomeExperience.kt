@@ -64,6 +64,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -417,6 +418,7 @@ internal fun HomeChartPodium(
     val carouselState = rememberCarouselState { tracks.size }
     val podiumMotion = defaultRailMotionEnabled()
     val podiumTone = com.luc4n3x.levyra.ui.components.levyraUtilityColors(com.luc4n3x.levyra.ui.components.LevyraUtilitySeed)
+    val captionHeight = DefaultPodiumCaptionHeight * LocalDensity.current.fontScale.coerceAtLeast(1f)
     HorizontalMultiBrowseCarousel(
         state = carouselState,
         preferredItemWidth = if (LevyraIsDefaultSkin) LevyraHomeDesign.ArtworkCardWidth else PodiumPreferredWidth,
@@ -424,12 +426,12 @@ internal fun HomeChartPodium(
         contentPadding = contentPadding,
         modifier = modifier
             .fillMaxWidth()
-            .height(if (LevyraIsDefaultSkin) LevyraHomeDesign.ArtworkCardWidth + DefaultPodiumCaptionHeight else PodiumCarouselHeight)
+            .height(if (LevyraIsDefaultSkin) LevyraHomeDesign.ArtworkCardWidth + captionHeight else PodiumCarouselHeight)
     ) { index ->
         val track = tracks[index]
         val active = track.id == currentId
         if (LevyraIsDefaultSkin) {
-            DefaultPodiumItem(track, index, active, isPlaying, podiumMotion, podiumTone.accent, podiumTone.onAccent, onPlay)
+            DefaultPodiumItem(track, index, active, isPlaying, podiumMotion, podiumTone.accent, podiumTone.onAccent, captionHeight, onPlay)
         } else {
             ClassicPodiumItem(track, index, active, isPlaying, podiumMotion, onPlay)
         }
@@ -453,6 +455,7 @@ private fun CarouselItemScope.DefaultPodiumItem(
     podiumMotion: Boolean,
     accent: Color,
     onAccent: Color,
+    captionHeight: Dp,
     onPlay: (Track) -> Unit
 ) {
     val shape = LevyraHomeDesign.ArtworkShape
@@ -490,7 +493,7 @@ private fun CarouselItemScope.DefaultPodiumItem(
         Column(
             Modifier
                 .fillMaxWidth()
-                .height(DefaultPodiumCaptionHeight)
+                .height(captionHeight)
                 .graphicsLayer {
                     val info = carouselItemDrawInfo
                     translationX = info.maskRect.left
