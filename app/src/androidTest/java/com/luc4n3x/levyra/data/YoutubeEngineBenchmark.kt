@@ -47,8 +47,12 @@ class YoutubeEngineBenchmark {
             coldOnly = true
         }
         val originalSettings = LevyraNetworkConfiguration.current()
-        val proxyOverridable = !LevyraNetworkConfiguration.hasProxyPassword()
-        benchmarkProxy = args.getString("benchmarkProxy")?.takeIf { proxyOverridable && it.contains(':') }?.let { value ->
+        val requestedProxy = args.getString("benchmarkProxy")?.takeIf { it.contains(':') }
+        assumeTrue(
+            "benchmarkProxy cannot be applied while a proxy password is set",
+            requestedProxy == null || !LevyraNetworkConfiguration.hasProxyPassword()
+        )
+        benchmarkProxy = requestedProxy?.let { value ->
             val (host, port) = value.split(':', limit = 2)
             LevyraNetworkConfiguration.apply(
                 originalSettings.copy(
