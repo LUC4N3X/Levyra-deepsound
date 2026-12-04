@@ -43,6 +43,8 @@ import com.luc4n3x.levyra.ui.theme.LevyraMuted
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.LevyraType
 
+internal val LocalLevyraSectionOverline = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 private val SectionHeaderMinHeight = 48.dp
 private val SectionActionVisualHeight = 34.dp
 private val SectionActionRestCorner = 17.dp
@@ -85,7 +87,7 @@ internal fun LevyraSectionHeader(
                     ),
                 verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap, Alignment.CenterVertically)
             ) {
-                val overline = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && detail.isNotEmpty()
+                val overline = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current && detail.isNotEmpty()
                 if (overline) LevyraSectionOverline(detail, subtitleColor)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val torque = com.luc4n3x.levyra.ui.theme.LevyraIsTorque

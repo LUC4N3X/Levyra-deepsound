@@ -962,6 +962,20 @@ abstract class LevyraDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_34_33 = object : Migration(34, 33) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `local_media_v33` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `identityKey` TEXT NOT NULL, `contentUri` TEXT NOT NULL, `volumeName` TEXT NOT NULL, `mediaStoreId` INTEGER NOT NULL, `filePath` TEXT NOT NULL, `relativePath` TEXT NOT NULL, `displayName` TEXT NOT NULL, `folderKey` TEXT NOT NULL, `folderName` TEXT NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `album` TEXT NOT NULL, `albumArtist` TEXT NOT NULL, `genre` TEXT NOT NULL, `composer` TEXT NOT NULL DEFAULT '', `lyricist` TEXT NOT NULL DEFAULT '', `comment` TEXT NOT NULL DEFAULT '', `copyright` TEXT NOT NULL DEFAULT '', `customTags` TEXT NOT NULL DEFAULT '', `fullTagSearchText` TEXT NOT NULL DEFAULT '', `year` INTEGER NOT NULL, `trackNumber` INTEGER NOT NULL, `discNumber` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `mimeType` TEXT NOT NULL, `bitrate` INTEGER NOT NULL, `sizeBytes` INTEGER NOT NULL, `dateAddedMs` INTEGER NOT NULL, `dateModifiedMs` INTEGER NOT NULL, `albumId` INTEGER NOT NULL, `albumKey` TEXT NOT NULL, `artistKey` TEXT NOT NULL, `contentFingerprint` TEXT NOT NULL, `levyraTrackId` TEXT NOT NULL, `isLevyraDownload` INTEGER NOT NULL, `available` INTEGER NOT NULL, `missingSince` INTEGER NOT NULL, `lastSeenAt` INTEGER NOT NULL)")
+                db.execSQL("INSERT INTO `local_media_v33` (`id`, `identityKey`, `contentUri`, `volumeName`, `mediaStoreId`, `filePath`, `relativePath`, `displayName`, `folderKey`, `folderName`, `title`, `artist`, `album`, `albumArtist`, `genre`, `composer`, `lyricist`, `comment`, `copyright`, `customTags`, `fullTagSearchText`, `year`, `trackNumber`, `discNumber`, `durationMs`, `mimeType`, `bitrate`, `sizeBytes`, `dateAddedMs`, `dateModifiedMs`, `albumId`, `albumKey`, `artistKey`, `contentFingerprint`, `levyraTrackId`, `isLevyraDownload`, `available`, `missingSince`, `lastSeenAt`) SELECT `id`, `identityKey`, `contentUri`, `volumeName`, `mediaStoreId`, `filePath`, `relativePath`, `displayName`, `folderKey`, `folderName`, `title`, `artist`, `album`, `albumArtist`, `genre`, `composer`, `lyricist`, `comment`, `copyright`, `customTags`, `fullTagSearchText`, `year`, `trackNumber`, `discNumber`, `durationMs`, `mimeType`, `bitrate`, `sizeBytes`, `dateAddedMs`, `dateModifiedMs`, `albumId`, `albumKey`, `artistKey`, `contentFingerprint`, `levyraTrackId`, `isLevyraDownload`, `available`, `missingSince`, `lastSeenAt` FROM `local_media`")
+                db.execSQL("DROP TABLE `local_media`")
+                db.execSQL("ALTER TABLE `local_media_v33` RENAME TO `local_media`")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_local_media_identityKey` ON `local_media` (`identityKey`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_local_media_contentUri` ON `local_media` (`contentUri`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_local_media_folderKey` ON `local_media` (`folderKey`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_local_media_albumKey` ON `local_media` (`albumKey`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_local_media_artistKey` ON `local_media` (`artistKey`)")
+            }
+        }
+
         internal val MIGRATIONS: Array<Migration> = arrayOf(
             MIGRATION_1_2,
             MIGRATION_2_3,
@@ -994,7 +1008,8 @@ abstract class LevyraDatabase : RoomDatabase() {
             MIGRATION_29_30,
             MIGRATION_30_31,
             MIGRATION_31_32,
-            MIGRATION_32_33
+            MIGRATION_32_33,
+            MIGRATION_34_33
         )
 
         fun get(context: Context): LevyraDatabase {

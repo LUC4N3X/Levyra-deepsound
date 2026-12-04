@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
@@ -160,6 +161,7 @@ private fun StackSheet(card: com.luc4n3x.levyra.feature.discovery.DiscoveryCard?
                 scaleY = scale
                 translationY = -StackPeek.toPx() * step - size.height * (1f - scale) / 2f
                 alpha = 1f - 0.25f * step
+                compositingStrategy = CompositingStrategy.ModulateAlpha
             }
             .clip(shape)
     ) {

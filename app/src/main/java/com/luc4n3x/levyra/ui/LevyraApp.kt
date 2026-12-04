@@ -549,6 +549,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import com.luc4n3x.levyra.ui.components.LocalLevyraSectionOverline
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
@@ -8977,6 +8978,7 @@ private fun HomeScreen(
     }
     val homePullRevealPx = with(LocalDensity.current) { (statusBarTop + PullToRefreshDefaults.PositionalThreshold + 20.dp).toPx() }
     val homeGlass = rememberTopBlurGlass()
+    CompositionLocalProvider(LocalLevyraSectionOverline provides true) {
     Box(modifier = Modifier.fillMaxSize()) {
         LevyraHomeAtmosphere(
             isLight = LevyraIsLight,
@@ -9627,6 +9629,7 @@ private fun HomeScreen(
             userName = state.userName,
             onSearch = viewModel::openSearch
         )
+    }
     }
 
     if (chartMarketSheetOpen) {

@@ -69,8 +69,9 @@ import kotlin.math.min
 internal fun homePageGlow(artworkUrl: String?): Modifier {
     val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
     val light = canvas.luminance() > 0.5f
-    val accent by produceState(MaterialTheme.colorScheme.primary, artworkUrl) {
-        artworkUrl?.takeIf(String::isNotBlank)?.let { ArtworkPalette.accentFor(it) }?.let { value = it }
+    val fallback = MaterialTheme.colorScheme.primary
+    val accent by produceState(fallback, artworkUrl, fallback) {
+        value = artworkUrl?.takeIf(String::isNotBlank)?.let { ArtworkPalette.accentFor(it) } ?: fallback
     }
     val target = remember(accent, light, canvas) { homeGlowColor(accent, light, canvas) }
     val glow by animateColorAsState(target, tween(HomeGlowFadeMillis), label = "home-page-glow")
@@ -180,7 +181,7 @@ internal fun DiscoveryStack(
                     scaleX = 1f - 0.06f * step
                     scaleY = 1f - 0.06f * step
                     translationY = -peekPx * step - fan * 6f
-                    rotationZ = fan * (if (depth == 1) -2f else 2f)
+                    rotationZ = if (depth == 1) -2f * fan else 2f * fan
                     alpha = 1f - 0.18f * step
                 },
                 cornerRadius = StackCorner
