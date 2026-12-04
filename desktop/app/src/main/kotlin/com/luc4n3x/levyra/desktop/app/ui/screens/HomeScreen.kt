@@ -172,7 +172,7 @@ fun HomeScreen(
     }
 
     ScrollableColumn(
-        modifier = modifier.fillMaxWidth().then(homePageGlow(currentTrack?.artworkUrl)),
+        modifier = modifier.fillMaxWidth().then(homePageGlow()),
         contentPadding = PaddingValues(start = Gutter, end = Gutter, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(28.dp)
     ) {

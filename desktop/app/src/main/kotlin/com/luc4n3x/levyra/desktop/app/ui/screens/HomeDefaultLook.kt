@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -27,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -57,7 +55,6 @@ import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.rememberArtworkRequest
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
-import com.luc4n3x.levyra.desktop.app.ui.theme.ArtworkPalette
 import com.luc4n3x.levyra.feature.discovery.DiscoveryCard
 import com.luc4n3x.levyra.ui.i18n.DiscoveryCopy
 import com.luc4n3x.levyra.ui.i18n.SmartMusicCopy
@@ -66,32 +63,30 @@ import kotlin.math.abs
 import kotlin.math.min
 
 @Composable
-internal fun homePageGlow(artworkUrl: String?): Modifier {
-    val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
-    val light = canvas.luminance() > 0.5f
-    val fallback = MaterialTheme.colorScheme.primary
-    val accent by produceState(fallback, artworkUrl, fallback) {
-        value = artworkUrl?.takeIf(String::isNotBlank)?.let { ArtworkPalette.accentFor(it) } ?: fallback
-    }
-    val target = remember(accent, light, canvas) { homeGlowColor(accent, light, canvas) }
-    val glow by animateColorAsState(target, tween(HomeGlowFadeMillis), label = "home-page-glow")
+internal fun homePageGlow(): Modifier {
+    if (MaterialTheme.colorScheme.surfaceContainerLowest.luminance() > 0.5f) return Modifier
     return Modifier.drawBehind {
+        drawRect(HomeCanvasDark)
         val height = min(size.height, HomeGlowHeight.toPx())
         if (size.width <= 0f || height <= 0f) return@drawBehind
         drawRect(
             brush = Brush.linearGradient(
-                colorStops = homeGlowStops(glow, canvas),
+                colorStops = homeGlowStops(HomeTopTint, HomeCanvasDark),
                 start = Offset(0f, 0f),
-                end = Offset(height * HomeGlowSlope, height)
+                end = Offset(min(size.width, height) * 0.6f, height * 0.35f)
             ),
             size = Size(size.width, height)
         )
+        val pool = HomePoolRadius.toPx()
+        drawRect(
+            brush = Brush.radialGradient(
+                colorStops = homeGlowStops(HomeSideTint, HomeSideTint.copy(alpha = 0f)),
+                center = Offset(0f, HomePoolCenter.toPx()),
+                radius = pool
+            ),
+            size = Size(min(size.width, pool), height)
+        )
     }
-}
-
-private fun homeGlowColor(accent: Color, light: Boolean, canvas: Color): Color {
-    if (light) return lerp(accent, canvas, 0.85f)
-    return Color(accent.red * HomeGlowDarkFactor, accent.green * HomeGlowDarkFactor, accent.blue * HomeGlowDarkFactor)
 }
 
 private fun homeGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
@@ -100,11 +95,13 @@ private fun homeGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
         t to lerp(from, to, t * t * (3f - 2f * t))
     }
 
-private const val HomeGlowFadeMillis = 500
-private const val HomeGlowDarkFactor = 0.3f
+private val HomeCanvasDark = Color(0xFF0F1417)
+private val HomeTopTint = Color(0xFF121E27)
+private val HomeSideTint = Color(0xFF1C2524)
 private const val HomeGlowSteps = 24
-private const val HomeGlowSlope = 0.4663f
-private val HomeGlowHeight = 640.dp
+private val HomeGlowHeight = 480.dp
+private val HomePoolCenter = 250.dp
+private val HomePoolRadius = 250.dp
 
 @Composable
 internal fun GenreTopTile(title: String, kicker: String, artists: String, artworkUrl: String, onClick: () -> Unit) {

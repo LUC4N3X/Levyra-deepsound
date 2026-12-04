@@ -1,7 +1,4 @@
 package com.luc4n3x.levyra.ui
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.material.icons.rounded.Podcasts
@@ -108,7 +105,7 @@ internal fun LevyraHomeAtmosphere(
         return
     }
     if (LevyraIsDefaultSkin) {
-        DefaultPageGlow(isLight = isLight, accent = accent, modifier = modifier)
+        DefaultPageGlow(isLight = isLight, modifier = modifier)
         return
     }
     if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) {
@@ -130,37 +127,37 @@ internal fun LevyraHomeAtmosphere(
 }
 
 @Composable
-private fun DefaultPageGlow(isLight: Boolean, accent: Color, modifier: Modifier) {
-    val canvas = homeCanvasColor(isLight)
-    val target = remember(accent, isLight, canvas) { defaultPageGlowColor(accent, isLight, canvas) }
-    val glow by animateColorAsState(
-        target,
-        if (LocalAnimationsEnabled.current) tween(DefaultPageGlowFadeMillis) else snap(),
-        label = "default-page-glow"
-    )
+private fun DefaultPageGlow(isLight: Boolean, modifier: Modifier) {
+    if (isLight) {
+        Box(modifier.fillMaxSize().background(homeCanvasColor(true)))
+        return
+    }
     Box(
         modifier = modifier
             .fillMaxSize()
             .drawBehind {
-                drawRect(canvas)
+                drawRect(DefaultPageCanvasDark)
                 val height = min(size.height, DefaultPageGlowHeight.toPx())
                 if (size.width <= 0f || height <= 0f) return@drawBehind
-                val reach = height * DefaultPageGlowSlope
                 drawRect(
                     brush = Brush.linearGradient(
-                        colorStops = defaultPageGlowStops(glow, canvas),
+                        colorStops = defaultPageGlowStops(DefaultPageTopTint, DefaultPageCanvasDark),
                         start = Offset(0f, 0f),
-                        end = Offset(reach, height)
+                        end = Offset(min(size.width, height) * 0.6f, height * 0.35f)
                     ),
                     size = Size(size.width, height)
                 )
+                val pool = DefaultPagePoolRadius.toPx()
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colorStops = defaultPageGlowStops(DefaultPageSideTint, DefaultPageSideTint.copy(alpha = 0f)),
+                        center = Offset(0f, DefaultPagePoolCenter.toPx()),
+                        radius = pool
+                    ),
+                    size = Size(min(size.width, pool), height)
+                )
             }
     )
-}
-
-private fun defaultPageGlowColor(accent: Color, isLight: Boolean, canvas: Color): Color {
-    if (isLight) return lerp(accent, canvas, 0.85f)
-    return Color(accent.red * DefaultPageGlowDarkFactor, accent.green * DefaultPageGlowDarkFactor, accent.blue * DefaultPageGlowDarkFactor)
 }
 
 private fun defaultPageGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
@@ -169,11 +166,13 @@ private fun defaultPageGlowStops(from: Color, to: Color): Array<Pair<Float, Colo
         t to lerp(from, to, t * t * (3f - 2f * t))
     }
 
-private const val DefaultPageGlowFadeMillis = 500
-private const val DefaultPageGlowDarkFactor = 0.3f
+private val DefaultPageCanvasDark = Color(0xFF0F1417)
+private val DefaultPageTopTint = Color(0xFF121E27)
+private val DefaultPageSideTint = Color(0xFF1C2524)
 private const val DefaultPageGlowSteps = 24
-private const val DefaultPageGlowSlope = 0.4663f
 private val DefaultPageGlowHeight = 480.dp
+private val DefaultPagePoolCenter = 250.dp
+private val DefaultPagePoolRadius = 250.dp
 
 private fun DrawScope.drawHomeBackdrop(
     canvas: Color,
@@ -496,6 +495,7 @@ private fun CarouselItemScope.DefaultPodiumItem(
                     translationX = info.maskRect.left
                     alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
                         .coerceIn(0f, 1f)
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .padding(start = 4.dp, end = 8.dp, top = 8.dp)
         ) {
@@ -552,6 +552,7 @@ private fun CarouselItemScope.ClassicPodiumItem(
                     translationX = info.maskRect.left
                     alpha = ((info.size - info.minSize) / (info.maxSize - info.minSize).coerceAtLeast(1f))
                         .coerceIn(0f, 1f)
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
