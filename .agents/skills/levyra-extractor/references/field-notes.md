@@ -70,3 +70,12 @@ Verified lessons from resolver, catalog and provider work.
 - Pass the request's network scope to `YoutubeRateLimitCooldown`. A late
   response from the previous network must not reset or replace the current
   cooldown.
+
+## QuickJS cipher runtime
+- QuickJS-NG `JSInterruptHandler` takes `JSContext *`, and stack overflow
+  reports `RangeError: Maximum call stack size exceeded`. Classify by that text.
+- Cancellation is per evaluation (token). Never reset a shared cancel flag at
+  eval start, and keep the deadline active until the result string is converted.
+- The PO token runtime still loads WebView. Moving the cipher to QuickJS saves
+  about 200 ms of prewarm but is memory-neutral: app PSS rises by roughly what
+  the renderer loses.
