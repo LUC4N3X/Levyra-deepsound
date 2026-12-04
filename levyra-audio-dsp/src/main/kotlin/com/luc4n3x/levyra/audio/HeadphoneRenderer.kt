@@ -92,9 +92,7 @@ class HeadphoneRenderer(val sampleRate: Int) {
         val far: FloatArray
 
         init {
-            val bytes = requireNotNull(HeadphoneRenderer::class.java.getResourceAsStream("sadie-d1-front.f32")) {
-                "Missing headphone response resource"
-            }.use { it.readBytes() }
+            val bytes = java.util.Base64.getDecoder().decode(SADIE_D1_FRONT_RESPONSE)
             val data = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             require(data.int == 0x3152484c)
             rate = data.int

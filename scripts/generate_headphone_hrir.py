@@ -1,4 +1,5 @@
 import argparse
+import base64
 import hashlib
 from pathlib import Path
 import struct
@@ -30,8 +31,18 @@ def main():
         far = (left[1] + right[0]) * 0.5
         data = b"LHR1" + struct.pack("<II", rate, len(near))
         data += np.asarray([near, far], dtype="<f4").tobytes()
+    encoded = base64.b64encode(data).decode()
+    chunks = [encoded[index:index + 100] for index in range(0, len(encoded), 100)]
+    source = "package com.luc4n3x.levyra.audio
+
+internal const val SADIE_D1_FRONT_RESPONSE =
+"
+    source += " +
+".join(f'    "{chunk}"' for chunk in chunks) + "
+"
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(data)
+    args.output.write_text(source, encoding="utf-8", newline="
+")
     print(f"{args.output}: {len(data)} bytes; SHA256 {hashlib.sha256(data).hexdigest()}")
 
 

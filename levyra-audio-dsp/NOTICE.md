@@ -1,6 +1,6 @@
 # Headphone virtual speakers
 
-The bundled `sadie-d1-front.f32` derives from the SADIE II Database, subject D1
+The bundled `SADIE_D1_FRONT_RESPONSE` coefficients derive from the SADIE II Database, subject D1
 (Neumann KU100), measured by Cal Armstrong, Lewis Thresh and Gavin Kearney,
 University of York AudioLab. Copyright 2018 University of York.
 
@@ -19,8 +19,8 @@ Levyra selects the 48 kHz, 256-tap diffuse-field-equalized HRIRs at azimuth
 averaged to create a symmetric virtual loudspeaker pair. No headphone-specific
 equalization is applied. These are modified data, not the complete dataset.
 
-Reproduce the coefficient resource using Python with numpy and h5py:
+Reproduce the coefficient source using Python with numpy and h5py:
 
 ```text
-python scripts/generate_headphone_hrir.py D1_48K_24bit_256tap_FIR_SOFA.sofa levyra-audio-dsp/src/main/resources/com/luc4n3x/levyra/audio/sadie-d1-front.f32
+python scripts/generate_headphone_hrir.py D1_48K_24bit_256tap_FIR_SOFA.sofa levyra-audio-dsp/src/main/kotlin/com/luc4n3x/levyra/audio/SadieD1FrontResponse.kt
 ```

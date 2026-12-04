@@ -12,6 +12,7 @@ class HeadphoneAudioProcessor : AudioProcessor {
     private var inputFormat = AudioFormat.NOT_SET
     private var pendingFormat = AudioFormat.NOT_SET
     private var renderer: HeadphoneRenderer? = null
+    private var compatible = false
     private val frame = ByteArray(8)
     private var pendingBytes = 0
     private var wet = 0f
@@ -38,7 +39,7 @@ class HeadphoneAudioProcessor : AudioProcessor {
         check(inputFormat != AudioFormat.NOT_SET)
         if (!inputBuffer.hasRemaining()) return
         if (inputBuffer === buffer) buffer = AudioProcessor.EMPTY_BUFFER
-        if (inputFormat.channelCount > 2 || renderer == null) {
+        if (!compatible) {
             replaceBuffer(inputBuffer.remaining()).put(inputBuffer).flip()
             return
         }
@@ -50,6 +51,7 @@ class HeadphoneAudioProcessor : AudioProcessor {
             target.put(inputBuffer).flip()
             return
         }
+        if ((enabled || wet > 0f) && renderer == null) renderer = HeadphoneRenderer(inputFormat.sampleRate)
         while (inputBuffer.hasRemaining()) {
             frame[pendingBytes++] = inputBuffer.get()
             if (pendingBytes == frameBytes) {
@@ -66,7 +68,7 @@ class HeadphoneAudioProcessor : AudioProcessor {
 
     private fun processFrame(target: ByteBuffer, bytesPerSample: Int) {
         val mono = inputFormat.channelCount == 1
-        if (!enabled && wet == 0f) {
+        if (renderer == null || !enabled && wet == 0f) {
             target.put(frame, 0, bytesPerSample)
             target.put(frame, if (mono) 0 else bytesPerSample, bytesPerSample)
         } else {
@@ -130,9 +132,8 @@ class HeadphoneAudioProcessor : AudioProcessor {
         if (pendingFormat != AudioFormat.NOT_SET) {
             val previousRate = inputFormat.sampleRate
             inputFormat = pendingFormat
-            renderer = if (inputFormat.channelCount <= 2 && inputFormat.sampleRate in 8_000..192_000) {
-                renderer?.takeIf { previousRate == inputFormat.sampleRate } ?: HeadphoneRenderer(inputFormat.sampleRate)
-            } else null
+            compatible = inputFormat.channelCount <= 2 && inputFormat.sampleRate in 8_000..192_000
+            if (!compatible || previousRate != inputFormat.sampleRate) renderer = null
         }
         renderer?.reset()
     }
@@ -142,6 +143,7 @@ class HeadphoneAudioProcessor : AudioProcessor {
         flush(AudioProcessor.StreamMetadata.DEFAULT)
         inputFormat = AudioFormat.NOT_SET
         renderer = null
+        compatible = false
         buffer = AudioProcessor.EMPTY_BUFFER
     }
 }
