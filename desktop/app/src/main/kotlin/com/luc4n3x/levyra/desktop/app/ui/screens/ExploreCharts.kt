@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -52,6 +53,12 @@ import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackRow
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
+import com.luc4n3x.levyra.ui.ChartVinylSleeve
+import com.luc4n3x.levyra.ui.NoChartTravel
+import com.luc4n3x.levyra.ui.cityRise
+import com.luc4n3x.levyra.ui.CityLandmark
+import com.luc4n3x.levyra.ui.chartVinyl
+import com.luc4n3x.levyra.ui.cityLandmark
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -147,8 +154,33 @@ internal fun Top100Card(label: String, date: String, global: Boolean, slot: Int,
     }
 }
 
+private val VinylCardWidth: Dp = 264.dp
+
 @Composable
-internal fun CityChartCard(badge: String, name: String, slot: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun Top100VinylCard(label: String, date: String, mark: String, global: Boolean, slot: Int, onClick: () -> Unit, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
+    val tones = remember(global, slot) {
+        val hue = if (global) SEED_HUE else SEED_HUE + (slot + 1) * (360f / HUE_SLOTS)
+        Triple(hsb(SEED_HUE, 0.30f, 0.13f), hsb(SEED_HUE, 0.30f, 0.17f), hsb(hue, 0.36f, 0.82f))
+    }
+    Box(
+        modifier
+            .size(VinylCardWidth, ChartCardSize)
+            .clip(RoundedCornerShape(ChartCorner))
+            .chartVinyl(tones.first, tones.second, tones.third, travel)
+            .clickable(role = Role.Button, onClick = onClick)
+    ) {
+        Column(Modifier.fillMaxHeight().fillMaxWidth(ChartVinylSleeve).padding(start = 18.dp, top = 18.dp, end = 12.dp, bottom = 16.dp)) {
+            Text(date, color = tones.third, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp, maxLines = 1)
+            Spacer(Modifier.weight(1f))
+            Text(mark.uppercase(), color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp, maxLines = 1)
+            Text("100", color = Color.White, fontSize = 50.sp, lineHeight = 50.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp, maxLines = 1)
+            Text(label, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+internal fun CityChartCard(badge: String, name: String, slot: Int, onClick: () -> Unit, modifier: Modifier = Modifier, travel: () -> Float = NoChartTravel) {
     val palette = remember(slot) { chartPalette(false, slot) }
     val marker = markers[slot % markers.size]
     Column(
@@ -171,7 +203,9 @@ internal fun CityChartCard(badge: String, name: String, slot: Int, onClick: () -
                 modifier = Modifier.padding(top = 2.dp)
             )
         }
-        Spacer(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp).citySkyline(name.hashCode(), palette, marker))
+        val landmark = remember(name) { CityLandmark.match(name) }
+        val art = if (landmark != null) Modifier.cityLandmark(landmark, palette.canvas, palette.accent, travel) else Modifier.citySkyline(name.hashCode(), palette, marker)
+        Spacer(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp).cityRise(travel).then(art))
     }
 }
 
