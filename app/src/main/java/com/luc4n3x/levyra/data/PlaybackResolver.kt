@@ -3330,11 +3330,13 @@ class PlaybackResolver private constructor(private val context: Context) {
         val request = requestBuilder.build()
         val verdict = runCatchingPreservingCancellation {
             currentStreamProbeClient().newCall(request).execute().use { response ->
-                classifyStreamProbeResponse(
-                    code = response.code,
-                    contentType = response.header("Content-Type").orEmpty(),
-                    sampleBytes = response.peekBody(32L).bytes().size
-                )
+                val contentType = response.header("Content-Type").orEmpty()
+                val headerVerdict = classifyStreamProbeResponse(response.code, contentType, sampleBytes = 1)
+                if (headerVerdict == StreamProbeVerdict.Rejected) {
+                    headerVerdict
+                } else {
+                    classifyStreamProbeResponse(response.code, contentType, response.peekBody(32L).bytes().size)
+                }
             }
         }.getOrDefault(StreamProbeVerdict.Inconclusive)
         currentCoroutineContext().ensureActive()

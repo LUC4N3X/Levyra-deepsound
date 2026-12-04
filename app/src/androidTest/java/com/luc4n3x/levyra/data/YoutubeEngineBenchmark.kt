@@ -25,6 +25,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
+private const val PROBE_LIMIT_BYTES = 65_536
+
 @RunWith(AndroidJUnit4::class)
 class YoutubeEngineBenchmark {
     private var benchmarkProxy: Proxy? = null
@@ -39,10 +41,12 @@ class YoutubeEngineBenchmark {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("ytEngineBenchmark") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        benchmarkProxy = args.getString("benchmarkProxy")?.takeIf { it.contains(':') }?.let { value ->
+        val originalSettings = LevyraNetworkConfiguration.current()
+        val proxyOverridable = !LevyraNetworkConfiguration.hasProxyPassword()
+        benchmarkProxy = args.getString("benchmarkProxy")?.takeIf { proxyOverridable && it.contains(':') }?.let { value ->
             val (host, port) = value.split(':', limit = 2)
             LevyraNetworkConfiguration.apply(
-                LevyraNetworkConfiguration.current().copy(
+                originalSettings.copy(
                     proxyMode = LevyraProxyMode.Http,
                     proxyHost = host,
                     proxyPort = port.toInt(),
@@ -52,6 +56,15 @@ class YoutubeEngineBenchmark {
             )
             Proxy(Proxy.Type.HTTP, InetSocketAddress(host, port.toInt()))
         }
+        try {
+            runBenchmark(context)
+        } finally {
+            if (benchmarkProxy != null) LevyraNetworkConfiguration.apply(originalSettings, "")
+            benchmarkProxy = null
+        }
+    }
+
+    private suspend fun runBenchmark(context: android.content.Context) {
         val resolver = PlaybackResolver.getInstance(context)
         val cpuStart = Process.getElapsedCpuTime()
         val rxStart = android.net.TrafficStats.getUidRxBytes(Process.myUid())
@@ -108,13 +121,22 @@ class YoutubeEngineBenchmark {
             val connection = (benchmarkProxy?.let { URL(url).openConnection(it) } ?: URL(url).openConnection()) as HttpURLConnection
             connection.connectTimeout = 8_000
             connection.readTimeout = 8_000
-            connection.setRequestProperty("Range", "bytes=0-65535")
+            connection.setRequestProperty("Range", "bytes=0-${PROBE_LIMIT_BYTES - 1}")
             val headers = YoutubeStreamClientIdentityRegistry.find(url)?.mediaRequestHeaders()
             headers?.forEach { (name, value) -> connection.setRequestProperty(name, value) }
             if (headers == null && userAgent.isNotBlank()) connection.setRequestProperty("User-Agent", userAgent)
             try {
                 val code = connection.responseCode
-                val bytes = if (code in 200..299) connection.inputStream.use { it.readBytes().size } else 0
+                val bytes = if (code in 200..299) connection.inputStream.use { stream ->
+                    val buffer = ByteArray(PROBE_LIMIT_BYTES)
+                    var total = 0
+                    while (total < buffer.size) {
+                        val read = stream.read(buffer, total, buffer.size - total)
+                        if (read < 0) break
+                        total += read
+                    }
+                    total
+                } else 0
                 "code$code/${bytes}B/${SystemClock.elapsedRealtime() - started}ms"
             } finally {
                 connection.disconnect()
