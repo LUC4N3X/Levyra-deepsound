@@ -27,6 +27,8 @@ interface AudioPlayer : AutoCloseable {
 
     fun applyEqualizer(enabled: Boolean, preamp: Float, amps: List<Float>)
 
+    fun applyHeadphoneSpatialization(enabled: Boolean)
+
     fun outputDevices(): List<AudioOutputDevice>
 
     fun applyOutputDevice(deviceId: String)

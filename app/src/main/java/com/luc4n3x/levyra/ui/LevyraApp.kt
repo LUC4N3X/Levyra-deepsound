@@ -3445,6 +3445,7 @@ fun LevyraApp(
                     onBandLevel = viewModel::setEqualizerBand,
                     onBassBoost = viewModel::setBassBoost,
                     onVirtualizer = viewModel::setVirtualizer,
+                    onHeadphoneSpatialization = viewModel::setHeadphoneSpatializationEnabled,
                     onPreamp = viewModel::setPreampDb,
                     onLimiter = viewModel::setLimiterEnabled,
                     onEnhancedAudio = viewModel::setEnhancedAudioEnabled,

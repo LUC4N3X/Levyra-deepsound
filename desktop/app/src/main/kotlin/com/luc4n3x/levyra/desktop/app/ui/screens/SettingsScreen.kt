@@ -389,6 +389,12 @@ private fun SettingsPrimaryPages(
     if (page == SettingsPage.AUDIO) {
         SettingsSection(title = strings.settingsAudio) {
             val shared = SharedStrings.forCode(settings.language.tag)
+            SettingsToggle(
+                title = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.title(settings.language.tag),
+                body = com.luc4n3x.levyra.ui.i18n.HeadphoneAudioStrings.subtitle(settings.language.tag),
+                checked = settings.headphoneSpatializationEnabled,
+                onCheckedChange = { value -> onUpdate { it.copy(headphoneSpatializationEnabled = value) } }
+            )
             ChoiceRow(
                 title = shared.alternativeAudioTitle,
                 selected = settings.highQualityAudioMode,

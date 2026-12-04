@@ -4,6 +4,7 @@ plugins {
 
 dependencies {
     api(project(":core"))
+    implementation(project(":levyra-audio-dsp"))
     api(libs.vlcj)
     implementation(libs.jna)
     implementation(libs.jna.platform)

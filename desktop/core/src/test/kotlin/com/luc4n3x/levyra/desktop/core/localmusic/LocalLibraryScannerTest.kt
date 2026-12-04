@@ -7,6 +7,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -16,6 +17,146 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LocalLibraryScannerTest {
+
+    @Test
+    fun cancellationKeepsEssentialRowsPendingAndTheNextScanCompletesThem() = runTest {
+        val root = Files.createTempDirectory("levyra-cancel-scan")
+        val file = Files.write(root.resolve("Local song.flac"), byteArrayOf(1, 2, 3))
+        val folders = listOf(LocalFolder("folder", root.toString()))
+        var essential = emptyList<LocalTrack>()
+        val interrupted = LocalLibraryScanner(LocalArtworkCache(root.resolve("art")).prepare(), readTags = {
+            throw CancellationException("cancelled")
+        })
+        try {
+            interrupted.scan(folders, emptyList(), onEssential = { essential = it })
+            error("Cancellation was swallowed")
+        } catch (_: CancellationException) {
+            assertEquals(file.toString(), essential.single().path)
+            assertFalse(essential.single().metadataIndexed)
+        }
+
+        val resumed = scanner(root).scan(folders, essential)
+        assertTrue(resumed.tracks.single().metadataIndexed)
+        assertEquals(essential.single().id, resumed.tracks.single().id)
+        assertEquals(1, scanner(root).scan(folders, resumed.tracks).reused)
+    }
+
+    @Test
+    fun unreadableTagsRemainPendingWhileSuccessfulEmptyTagsAreIndexed() = runTest {
+        val root = Files.createTempDirectory("levyra-retry-tags")
+        Files.write(root.resolve("Artist - Untagged.flac"), byteArrayOf(1, 2, 3))
+        val folders = listOf(LocalFolder("folder", root.toString()))
+        val unreadable = LocalLibraryScanner(LocalArtworkCache(root.resolve("art")).prepare(), readTags = { null })
+            .scan(folders, emptyList())
+        assertEquals(1, unreadable.failed)
+        assertFalse(unreadable.tracks.single().metadataIndexed)
+        assertTrue(unreadable.tracks.single().available)
+
+        val successful = scanner(root).scan(folders, unreadable.tracks)
+        assertTrue(successful.tracks.single().metadataIndexed)
+        assertEquals("Untagged", successful.tracks.single().title)
+        assertEquals(1, scanner(root).scan(folders, successful.tracks).reused)
+        assertNull(AudioTagReader.readForIndex(root.resolve("missing.flac")))
+    }
+
+    @Test
+    fun replacedFilesPublishFreshEssentialMetadataAndRejectTagsReadBeforeAnotherReplacement() = runTest {
+        val root = Files.createTempDirectory("levyra-replaced-tags")
+        val file = Files.write(root.resolve("New artist - New title.flac"), byteArrayOf(1, 2, 3))
+        val previous = LocalTrack(
+            id = "kept-id", path = file.toString(), fileSize = 1L, modifiedAtMs = 1L,
+            title = "Old title", artist = "Old artist", sourceVideoId = "AaBbCcDdE01", metadataIndexed = true,
+            addedAtMs = 42L
+        )
+        var essential = emptyList<LocalTrack>()
+        val result = LocalLibraryScanner(LocalArtworkCache(root.resolve("art")).prepare(), readTags = {
+            Files.write(it, byteArrayOf(4, 5, 6, 7))
+            AudioTags(title = "Stale read", sourceVideoId = "AaBbCcDdE02")
+        }).scan(listOf(LocalFolder("folder", root.toString())), listOf(previous), onEssential = { essential = it })
+
+        val row = essential.single()
+        assertEquals("kept-id", row.id)
+        assertEquals(42L, row.addedAtMs)
+        assertEquals("New title", row.title)
+        assertEquals("New artist", row.artist)
+        assertNull(row.sourceVideoId)
+        assertFalse(row.metadataIndexed)
+        assertEquals(row, result.tracks.single())
+        assertEquals(1, result.failed)
+    }
+
+    @Test
+    fun anEnumeratedFileWhoseAttributesBecomeUnavailableIsNotMarkedMissing() = runTest {
+        val root = Files.createTempDirectory("levyra-missing-attributes")
+        val file = Files.write(root.resolve("Song.flac"), byteArrayOf(1, 2, 3))
+        val previous = LocalTrack(id = "kept-id", path = file.toString(), title = "Kept title")
+        val result = scanner(root).scan(
+            listOf(LocalFolder("folder", root.toString())), listOf(previous),
+            onProgress = { if (it.processed == 0) Files.delete(file) }
+        )
+        assertEquals(1, result.failed)
+        assertEquals(0, result.missing)
+        assertEquals(previous, result.tracks.single())
+    }
+
+    @Test
+    fun aDirectoryBeyondTheEnumerationDepthDoesNotMakeKnownTracksMissing() = runTest {
+        val root = Files.createTempDirectory("levyra-scan-depth")
+        val deep = (1..13).fold(root) { path, _ -> path.resolve("nested") }
+        Files.createDirectories(deep)
+        val file = Files.write(deep.resolve("Song.flac"), byteArrayOf(1, 2, 3))
+        val previous = LocalTrack(id = "kept-id", path = file.toString())
+
+        val result = scanner(root).scan(listOf(LocalFolder("folder", root.toString())), listOf(previous))
+
+        assertEquals(0, result.missing)
+        assertEquals(previous, result.tracks.single())
+    }
+
+    @Test
+    fun essentialFilesArePlayableBeforeTheFirstTagReadAndCanResumeAfterInterruption() = runTest {
+        val root = Files.createTempDirectory("levyra-essential")
+        val file = Files.write(root.resolve("Local song.flac"), byteArrayOf(1, 2, 3))
+        val folder = LocalFolder(id = "folder", path = root.toString())
+        var essential = emptyList<LocalTrack>()
+        val progress = mutableListOf<LocalScanProgress>()
+        var reads = 0
+        val scanner = LocalLibraryScanner(
+            LocalArtworkCache(root.resolve("art")).prepare(),
+            readTags = {
+                assertEquals(file.toString(), essential.single().path)
+                assertTrue(essential.single().available)
+                assertTrue(progress.last().enriching)
+                reads++
+                AudioTagReader.read(it)
+            }
+        )
+        val result = scanner.scan(listOf(folder), emptyList(), onProgress = { progress += it }, onEssential = { essential = it })
+        assertEquals(1, reads)
+        assertEquals(essential.single().id, result.tracks.single().id)
+        assertTrue(result.tracks.single().metadataIndexed)
+        assertTrue(progress.any { !it.enriching })
+        assertEquals(1, progress.last().processed)
+        assertEquals(1, progress.last().total)
+    }
+
+    @Test
+    fun essentialRowsFromAnInterruptedScanStillReadTagsNextTime() = runTest {
+        val root = Files.createTempDirectory("levyra-resume-essential")
+        val file = Files.write(root.resolve("Local song.flac"), byteArrayOf(1, 2, 3))
+        var reads = 0
+        val scanner = LocalLibraryScanner(
+            LocalArtworkCache(root.resolve("art")).prepare(),
+            readTags = { reads++; AudioTagReader.read(it) }
+        )
+        val row = LocalTrack(
+            id = LocalMusicIdentity.hashOf(file.toString()), path = file.toString(),
+            fileSize = Files.size(file), modifiedAtMs = Files.getLastModifiedTime(file).toMillis(),
+            metadataIndexed = false
+        )
+        scanner.scan(listOf(LocalFolder("folder", root.toString())), listOf(row))
+        assertEquals(1, reads)
+    }
 
     @Test
     fun restoredPlaylistUsesTheScannedAndroidSourceIdAfterAnExistingIndexIsRefreshed() = runTest {

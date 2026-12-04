@@ -196,6 +196,31 @@ class SpotifyYouTubeMatcherTest {
     }
 
     @Test
+    fun playbackAcceptsRemasterLabelOnlyForTheSameRecording() {
+        val catalog = sampleTrack("editorial-wonderwall", "Wonderwall (Remastered)", "Oasis", durationMs = 259_000L)
+        val sameLength = sampleTrack("ytwonderwal", "Wonderwall", "Oasis", durationMs = 259_000L)
+        val otherLength = sampleTrack("ytwonderliv", "Wonderwall", "Oasis", durationMs = 275_000L)
+        val otherArtist = sampleTrack("ytwondercov", "Wonderwall", "Cover Band", durationMs = 259_000L)
+        val live = sampleTrack("ytwonderlv2", "Wonderwall (Live)", "Oasis", durationMs = 259_000L)
+
+        assertEquals("ytwonderwal", SpotifyYouTubeMatcher.findPlayableMatch(catalog, listOf(otherLength, otherArtist, live, sameLength))?.candidate?.id)
+        assertEquals(null, SpotifyYouTubeMatcher.findPlayableMatch(catalog, listOf(otherLength, otherArtist, live)))
+        assertEquals(
+            "ytwonderwal",
+            SpotifyYouTubeMatcher.findPlayableMatch(catalog.copy(title = "Wonderwall - Remastered 2014"), listOf(sameLength))?.candidate?.id
+        )
+        assertEquals(0.0, SpotifyYouTubeMatcher.scoreMatch(catalog, sameLength), 0.0)
+    }
+
+    @Test
+    fun remasterFallbackRejectsAnotherSongWithAContainedTitle() {
+        val catalog = sampleTrack("editorial-blue", "Blue (Remastered)", "Artist", durationMs = 200_000L)
+        val otherSong = sampleTrack("ytbluemoon1", "Blue Moon", "Artist", durationMs = 200_000L)
+
+        assertEquals(null, SpotifyYouTubeMatcher.findPlayableMatch(catalog, listOf(otherSong)))
+    }
+
+    @Test
     fun differentNamedRemixesAreNotTheSameRecording() {
         val first = sampleTrack("sp:remix", "Levitating (The Blessed Madonna Remix)", "Dua Lipa")
         val second = sampleTrack("yt:remix", "Levitating (Don Diablo Remix)", "Dua Lipa")

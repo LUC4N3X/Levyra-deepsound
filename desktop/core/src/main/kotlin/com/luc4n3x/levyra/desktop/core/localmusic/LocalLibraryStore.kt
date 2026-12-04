@@ -54,15 +54,22 @@ class LocalLibraryStore(
         data.copy(tracks = tracks, lastScanAtMs = nowMillis())
     }
 
+    fun replaceScannedTracks(tracks: List<LocalTrack>, folders: List<LocalFolder>, complete: Boolean) = mutate(persist = complete) { data ->
+        if (data.folders != folders) data else data.copy(
+            tracks = tracks,
+            lastScanAtMs = if (complete) nowMillis() else data.lastScanAtMs
+        )
+    }
+
     fun forgetUnavailable() = mutate { data ->
         data.copy(tracks = data.tracks.filter { it.available })
     }
 
     @Synchronized
-    private fun mutate(transform: (LocalLibraryData) -> LocalLibraryData) {
+    private fun mutate(persist: Boolean = true, transform: (LocalLibraryData) -> LocalLibraryData) {
         val updated = transform(state.value)
         if (updated == state.value) return
-        store.write(updated)
+        if (persist) store.write(updated)
         state.value = updated
     }
 

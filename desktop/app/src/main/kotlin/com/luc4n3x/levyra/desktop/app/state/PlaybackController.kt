@@ -169,6 +169,19 @@ class PlaybackController(
         }
         playerScope.launch {
             settingsStore.settings
+                .map { it.headphoneSpatializationEnabled }
+                .distinctUntilChanged()
+                .collect { enabled ->
+                    cancelTransition()
+                    player?.applyHeadphoneSpatialization(enabled)
+                    companionPlayer?.applyHeadphoneSpatialization(enabled)
+                    outputDevicesState.value = emptyList()
+                    outputDeviceMissingState.value = false
+                    refreshAudioOutputDevices()
+                }
+        }
+        playerScope.launch {
+            settingsStore.settings
                 .map { it.preferLocalAudio }
                 .distinctUntilChanged()
                 .collect { cancelTransition(onlyIfIdle = true) }
@@ -192,7 +205,7 @@ class PlaybackController(
             val active = if (createEngine) ensurePlayer() else player
             if (active == null) return@launch
             val devices = runCatching { active.outputDevices() }.getOrDefault(emptyList())
-            if (devices.isNotEmpty()) {
+            if (devices.isNotEmpty() || settingsStore.current.headphoneSpatializationEnabled) {
                 outputDevicesState.value = devices
                 outputDeviceMissingState.value = isSelectedOutputDeviceMissing(devices)
             }
@@ -890,6 +903,7 @@ class PlaybackController(
     private fun ensureCompanion(): AudioPlayer? {
         companionPlayer?.let { return it }
         val created = runCatching { player?.createCompanion() }.getOrNull() ?: return null
+        created.applyHeadphoneSpatialization(settingsStore.current.headphoneSpatializationEnabled)
         companionPlayer = created
         return created
     }
@@ -1227,6 +1241,7 @@ class PlaybackController(
             startOutputDeviceWatch()
             val equalizer = settingsStore.current.equalizer
             created.applyEqualizer(equalizer.enabled, equalizer.preamp, equalizer.amps)
+            created.applyHeadphoneSpatialization(settingsStore.current.headphoneSpatializationEnabled)
             created.applyOutputDevice(settingsStore.current.audioOutputDeviceId)
             applySpeed(settingsStore.current.playbackSpeed, created)
             internalState.update { state -> state.copy(unavailableReason = "") }
@@ -1338,7 +1353,7 @@ class PlaybackController(
                 val active = player
                 if (active != null) {
                     val devices = runCatching { active.outputDevices() }.getOrDefault(emptyList())
-                    if (devices.isNotEmpty()) {
+                    if (devices.isNotEmpty() || settingsStore.current.headphoneSpatializationEnabled) {
                         outputDevicesState.value = devices
                         val wasMissing = outputDeviceMissingState.value
                         val missing = isSelectedOutputDeviceMissing(devices)

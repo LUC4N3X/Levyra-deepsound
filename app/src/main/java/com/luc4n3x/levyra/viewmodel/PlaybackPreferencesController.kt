@@ -100,6 +100,10 @@ internal class PlaybackPreferencesController(
         updateAudioSettings(settings.copy(equalizerEnabled = !settings.parametricEqualizerEnabled, virtualizer = value))
     }
 
+    fun setHeadphoneSpatializationEnabled(value: Boolean) {
+        updateAudioSettings(uiState.value.audioSettings.copy(headphoneSpatializationEnabled = value))
+    }
+
     fun setCrossfadeSeconds(seconds: Int) {
         updateAudioSettings(uiState.value.audioSettings.copy(crossfadeSeconds = seconds))
     }

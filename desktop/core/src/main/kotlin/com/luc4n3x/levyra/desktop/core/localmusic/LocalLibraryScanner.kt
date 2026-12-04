@@ -10,7 +10,8 @@ import kotlinx.coroutines.ensureActive
 data class LocalScanProgress(
     val processed: Int = 0,
     val total: Int = 0,
-    val currentDirectory: String = ""
+    val currentDirectory: String = "",
+    val enriching: Boolean = false
 )
 
 data class LocalScanResult(
@@ -24,7 +25,7 @@ data class LocalScanResult(
 
 class LocalLibraryScanner(
     private val artwork: LocalArtworkCache,
-    private val readTags: (Path) -> AudioTags = AudioTagReader::read,
+    private val readTags: (Path) -> AudioTags? = AudioTagReader::readForIndex,
     private val nowMillis: () -> Long = System::currentTimeMillis
 ) {
 
@@ -32,7 +33,8 @@ class LocalLibraryScanner(
         folders: List<LocalFolder>,
         existing: List<LocalTrack>,
         deep: Boolean = false,
-        onProgress: (LocalScanProgress) -> Unit = {}
+        onProgress: (LocalScanProgress) -> Unit = {},
+        onEssential: suspend (List<LocalTrack>) -> Unit = {}
     ): LocalScanResult {
         artwork.clearDirectoryCache()
         val previous = existing.associateBy { LocalMusicIdentity.normalizePathKey(it.path) }
@@ -46,6 +48,7 @@ class LocalLibraryScanner(
         onProgress(LocalScanProgress(processed = 0, total = files.size))
 
         val scanned = LinkedHashMap<String, LocalTrack>(files.size.coerceAtLeast(16))
+        val pending = ArrayList<Pair<LocalFolder, Path>>()
         var added = 0
         var updated = 0
         var reused = 0
@@ -65,18 +68,25 @@ class LocalLibraryScanner(
                     known != null &&
                     known.fileSize == size &&
                     known.modifiedAtMs == modified &&
-                    (known.sourceVideoId != null || AudioTagReader.extensionOf(file) != "m4a")
+                    known.metadataIndexed
                 if (unchanged) {
                     scanned[key] = known.copy(available = true, folderId = folder.id)
                     reused += 1
                 } else {
-                    val entry = runCatching { read(folder, file, size, modified, known) }.getOrNull()
-                    if (entry == null) {
-                        failed += 1
-                    } else {
-                        scanned[key] = entry
-                        if (known == null) added += 1 else updated += 1
-                    }
+                    val matchingFile = known?.takeIf { it.fileSize == size && it.modifiedAtMs == modified }
+                    val fallback = AudioTagReader.fromFileName(file.fileName.toString())
+                    scanned[key] = (matchingFile ?: LocalTrack(
+                        id = known?.id ?: LocalMusicIdentity.hashOf(file.toString()),
+                        path = file.toString(),
+                        title = fallback.title,
+                        artist = fallback.artist,
+                        addedAtMs = known?.addedAtMs?.takeIf { it > 0L } ?: nowMillis()
+                    )).copy(
+                        folderId = folder.id, fileSize = size, modifiedAtMs = modified,
+                        available = true, metadataIndexed = false
+                    )
+                    pending += folder to file
+                    if (known == null) added += 1 else updated += 1
                 }
             }
             if (index % PROGRESS_STEP == 0 || index == files.lastIndex) {
@@ -90,11 +100,54 @@ class LocalLibraryScanner(
             }
         }
 
+        val visible = LinkedHashMap(previous).apply { putAll(scanned) }
+        onEssential(visible.values.toList())
+        if (pending.isNotEmpty()) onProgress(LocalScanProgress(total = pending.size, enriching = true))
+        var lastPublication = System.nanoTime()
+        pending.forEachIndexed { index, (folder, file) ->
+            coroutineContext.ensureActive()
+            val key = LocalMusicIdentity.normalizePathKey(file.toString())
+            val seed = scanned.getValue(key)
+            val entry = try {
+                read(folder, file, seed.fileSize, seed.modifiedAtMs, seed)?.takeIf {
+                    Files.size(file) == seed.fileSize &&
+                        Files.getLastModifiedTime(file).toMillis() == seed.modifiedAtMs
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+            coroutineContext.ensureActive()
+            if (entry != null) {
+                scanned[key] = entry
+                visible[key] = entry
+            } else {
+                failed++
+            }
+            if ((index + 1) % 128 == 0 && System.nanoTime() - lastPublication >= 250_000_000L) {
+                onEssential(visible.values.toList())
+                lastPublication = System.nanoTime()
+            }
+            if (index % PROGRESS_STEP == 0 || index == pending.lastIndex) {
+                onProgress(
+                    LocalScanProgress(
+                        processed = index + 1,
+                        total = pending.size,
+                        currentDirectory = file.parent?.fileName?.toString().orEmpty(),
+                        enriching = true
+                    )
+                )
+            }
+        }
+
         var missing = 0
         previous.forEach { (key, track) ->
             if (scanned.containsKey(key)) return@forEach
             val owner = folders.firstOrNull { folder -> LocalMusicIdentity.isWithin(track.path, folder.path) }
-            if (owner == null || owner.id in incompleteFolderIds) {
+            val conclusivelyAbsent = owner != null && owner.id !in incompleteFolderIds && key !in seenPaths &&
+                runCatching { Files.notExists(Path.of(track.path)) }.getOrDefault(false)
+            if (owner == null || owner.id in incompleteFolderIds || key in seenPaths || !conclusivelyAbsent) {
                 scanned[key] = track
                 return@forEach
             }
@@ -118,13 +171,13 @@ class LocalLibraryScanner(
         size: Long,
         modified: Long,
         known: LocalTrack?
-    ): LocalTrack {
-        val tags = readTags(file)
+    ): LocalTrack? {
+        val tags = readTags(file) ?: return null
         val artworkPath = tags.artwork?.let(artwork::store).orEmpty().ifBlank {
             file.parent?.let(artwork::folderCover).orEmpty()
         }
         return LocalTrack(
-            id = LocalMusicIdentity.hashOf(file.toString()),
+            id = known?.id ?: LocalMusicIdentity.hashOf(file.toString()),
             path = file.toString(),
             folderId = folder.id,
             fileSize = size,
@@ -146,7 +199,8 @@ class LocalLibraryScanner(
             artworkPath = artworkPath,
             available = true,
             addedAtMs = known?.addedAtMs?.takeIf { it > 0L } ?: nowMillis(),
-            sourceVideoId = tags.sourceVideoId
+            sourceVideoId = tags.sourceVideoId,
+            metadataIndexed = true
         )
     }
 
@@ -160,10 +214,14 @@ class LocalLibraryScanner(
         if (!Files.isDirectory(root)) return false
         val remaining = (MAX_FILES - target.size).toLong()
         val scanContext = coroutineContext
+        var reachedDepthLimit = false
         return try {
             Files.walk(root, MAX_DEPTH).use { stream ->
                 stream.filter {
                     scanContext.ensureActive()
+                    if (root.relativize(it).nameCount >= MAX_DEPTH && Files.isDirectory(it)) {
+                        reachedDepthLimit = true
+                    }
                     Files.isRegularFile(it)
                 }
                     .filter(AudioTagReader::isSupported)
@@ -173,7 +231,7 @@ class LocalLibraryScanner(
             }
             val reachedLimit = target.size > MAX_FILES
             if (reachedLimit) target.removeAt(target.lastIndex)
-            !reachedLimit
+            !reachedLimit && !reachedDepthLimit
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {
