@@ -210,6 +210,39 @@ internal suspend fun <T> withinPlaybackResolveBudget(timeoutMs: Long, block: sus
     return outcome.getOrThrow()
 }
 
+internal enum class StreamProbeVerdict { Confirmed, Rejected, Inconclusive }
+
+internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleBytes: Int): StreamProbeVerdict {
+    if (code !in 200..299) return StreamProbeVerdict.Rejected
+    val type = contentType.lowercase()
+    if (type.contains("text/html") || type.contains("application/json")) return StreamProbeVerdict.Rejected
+    return if (sampleBytes > 0) StreamProbeVerdict.Confirmed else StreamProbeVerdict.Rejected
+}
+
+internal class RecentStreamProbes(
+    private val ttlMs: Long = 60_000L,
+    private val maxEntries: Int = 64,
+    private val clock: () -> Long = System::currentTimeMillis
+) {
+    private val verdicts = object : LinkedHashMap<String, Pair<StreamProbeVerdict, Long>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<StreamProbeVerdict, Long>>?): Boolean =
+            size > maxEntries
+    }
+
+    @Synchronized
+    fun remember(url: String, verdict: StreamProbeVerdict) {
+        if (verdict == StreamProbeVerdict.Rejected) verdicts.remove(url) else verdicts[url] = verdict to clock()
+    }
+
+    @Synchronized
+    fun recall(url: String): StreamProbeVerdict? {
+        val (verdict, at) = verdicts[url] ?: return null
+        if (clock() - at <= ttlMs) return verdict
+        verdicts.remove(url)
+        return null
+    }
+}
+
 internal fun needsCatalogYoutubeIdentity(track: Track): Boolean =
     !track.isPersonalCollectionTrack() && !track.source.equals("Offline", ignoreCase = true) && track.streamUrl.isBlank() &&
         PlaybackSourceIdentity.sourceVideoId(track).isBlank()
@@ -384,6 +417,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val resolverGeneration = AtomicLong(System.currentTimeMillis().coerceAtLeast(1L))
     private val resolveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val singleFlight = PlaybackSingleFlight<String, Track>(resolveScope)
+    private val recentStreamProbes = RecentStreamProbes()
     private val clientHealth = ConcurrentHashMap<String, ClientHealth>()
     private val failedPlaybackUrls = ConcurrentHashMap<String, Long>()
     private val failedPlaybackUrlsMutationLock = Any()
@@ -2200,7 +2234,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         identity: YoutubeStreamClientIdentity
     ): Triple<JSONObject, String, Int>? {
         for (candidate in candidates) {
-            if (verifyDirectAudioUrlFast(candidate.second, identity = identity)) return candidate
+            if (verifyDirectAudioUrlFast(candidate.second, identity = identity) != StreamProbeVerdict.Rejected) return candidate
         }
         return null
     }
@@ -3259,7 +3293,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             errors += "$label: stream audio non supportato"
             return false
         }
-        if (!verifyDirectAudioUrlFast(stream.url)) {
+        if (verifyDirectAudioUrlFast(stream.url) == StreamProbeVerdict.Rejected) {
             errors += "$label: stream diretto non confermato"
             return false
         }
@@ -3270,14 +3304,17 @@ class PlaybackResolver private constructor(private val context: Context) {
         url: String,
         identity: YoutubeStreamClientIdentity? = YoutubeStreamClientIdentityRegistry.find(url),
         trustAttestedGoogleVideo: Boolean = true
-    ): Boolean {
-        if (url.isBlank() || !streamStillFresh(url) || !isDirectAudioUrl(url)) return false
-        if (SabrStreamSpec.isSabrUri(url)) return SabrStreamSpec.parse(url) != null
+    ): StreamProbeVerdict {
+        if (url.isBlank() || !streamStillFresh(url) || !isDirectAudioUrl(url)) return StreamProbeVerdict.Rejected
+        if (SabrStreamSpec.isSabrUri(url)) {
+            return if (SabrStreamSpec.parse(url) != null) StreamProbeVerdict.Confirmed else StreamProbeVerdict.Rejected
+        }
         if (
             trustAttestedGoogleVideo &&
             YoutubeStreamCapability.isTrustedGoogleVideoMedia(url) &&
             url.containsQueryParameter("pot")
-        ) return true
+        ) return StreamProbeVerdict.Confirmed
+        recentStreamProbes.recall(url)?.let { return it }
         val requestBuilder = Request.Builder()
             .url(url)
             .get()
@@ -3291,18 +3328,18 @@ class PlaybackResolver private constructor(private val context: Context) {
             headers.forEach { (name, value) -> requestBuilder.header(name, value) }
         }
         val request = requestBuilder.build()
-        val result = runCatchingPreservingCancellation {
+        val verdict = runCatchingPreservingCancellation {
             currentStreamProbeClient().newCall(request).execute().use { response ->
-                if (response.code == 403 || response.code == 404 || response.code == 410 || response.code == 416 || response.code == 429) return@use false
-                if (response.code !in 200..299 && response.code != 206) return@use false
-                val contentType = response.header("Content-Type").orEmpty().lowercase()
-                if (contentType.contains("text/html") || contentType.contains("application/json")) return@use false
-                val sample = response.peekBody(32L).bytes()
-                sample.isNotEmpty()
+                classifyStreamProbeResponse(
+                    code = response.code,
+                    contentType = response.header("Content-Type").orEmpty(),
+                    sampleBytes = response.peekBody(32L).bytes().size
+                )
             }
-        }.getOrDefault(false)
+        }.getOrDefault(StreamProbeVerdict.Inconclusive)
         currentCoroutineContext().ensureActive()
-        return result
+        recentStreamProbes.remember(url, verdict)
+        return verdict
     }
 
     private fun currentStreamProbeClient(): OkHttpClient {
@@ -3565,11 +3602,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                 )
                 if (url.isBlank() || isPlaybackUrlBlocked(url) || !streamStillFresh(url)) continue
                 if (!isVideoMode && !preferMp4Audio &&
-                    !verifyDirectAudioUrlFast(
+                    verifyDirectAudioUrlFast(
                         url,
                         identity = clientIdentity,
                         trustAttestedGoogleVideo = false
-                    )
+                    ) == StreamProbeVerdict.Rejected
                 ) continue
                 bestAudioUrl = url
                 bestAudioLabel = label
