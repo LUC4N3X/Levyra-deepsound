@@ -56,8 +56,9 @@ Verified lessons from resolver, catalog and provider work.
   `PlaylistImportTraceReplayTest`; live runs stay small (about 50 tracks).
 - `YoutubeEngineBenchmark` "cold" must clear `playback_source_matches`; the
   Room store restores full manifests, so clearing only `levyra_stream_cache`
-  still yields 10 ms resolves. Use `-e benchmarkKeepPersisted true` to measure
-  the restored path on purpose.
+  still yields 10 ms resolves. `PlaybackResolver` restores `levyra_stream_cache`
+  when it is created, so delete that prefs file before the process starts. Use
+  `-e benchmarkKeepPersisted true` to measure the restored path on purpose.
 - Count a track as playable only after Media3 advances audio through
   `LevyraYoutubeDataSource`. A bounded byte probe is not enough.
 

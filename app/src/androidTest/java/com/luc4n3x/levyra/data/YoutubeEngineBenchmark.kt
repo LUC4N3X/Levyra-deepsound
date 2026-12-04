@@ -182,7 +182,8 @@ class YoutubeEngineBenchmark {
         }
         val playable = when {
             playback != null -> playback.audioStartMs != null
-            else -> byteProbe?.playable
+            byteProbe?.playable == false -> false
+            else -> null
         }
         samples += BenchmarkSample(
             phase,
