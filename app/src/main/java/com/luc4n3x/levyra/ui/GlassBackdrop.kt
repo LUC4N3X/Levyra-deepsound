@@ -3,8 +3,6 @@ package com.luc4n3x.levyra.ui
 import android.app.ActivityManager
 import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.Shader as AndroidShader
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -115,14 +113,14 @@ private val legacyBlurSupported: Boolean
 
 internal enum class GlassBackdropQuality(val resolutionScale: Float) {
     Native(1f),
-    Balanced(0.75f),
-    Efficient(0.5f)
+    Efficient(0.5f),
+    Compact(1f / 3f)
 }
 
 internal fun resolveGlassBackdropQuality(blurRadiusDp: Float): GlassBackdropQuality = when {
-    blurRadiusDp <= 12f -> GlassBackdropQuality.Native
-    blurRadiusDp <= 18f -> GlassBackdropQuality.Balanced
-    else -> GlassBackdropQuality.Efficient
+    blurRadiusDp <= 8f -> GlassBackdropQuality.Native
+    blurRadiusDp <= 16f -> GlassBackdropQuality.Efficient
+    else -> GlassBackdropQuality.Compact
 }
 
 internal fun glassBackdropLayerDimension(nativePixels: Float, resolutionScale: Float): Int =
@@ -384,6 +382,7 @@ fun Modifier.glassFrost(
                 val dy = state.sourceOrigin.y - panelOrigin.y + marginPx
                 if (groundColor.alpha > 0f) drawRect(groundColor)
                 frost.renderEffect = frame.effect
+                frost.colorFilter = frame.saturationFilter
                 frost.record(size = frame.layerSize) {
                     scale(resolutionScale, pivot = Offset.Zero) {
                         translate(dx, dy) {
@@ -460,6 +459,8 @@ private fun DrawScope.drawLegacyFrost(frost: ImageBitmap, scale: Float, offset: 
 private class GlassFrostFrame {
     var effect: androidx.compose.ui.graphics.RenderEffect? = null
         private set
+    var saturationFilter: androidx.compose.ui.graphics.ColorFilter? = null
+        private set
     var marginPx: Float = 0f
         private set
     var layerSize: IntSize = IntSize(1, 1)
@@ -498,9 +499,15 @@ private class GlassFrostFrame {
             glassBackdropLayerDimension(scope.size.width + marginPx * 2f, resolutionScale),
             glassBackdropLayerDimension(scope.size.height + marginPx * 2f, resolutionScale)
         )
+        saturationFilter = if (saturation != 1f) {
+            androidx.compose.ui.graphics.ColorFilter.colorMatrix(
+                androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(saturation) }
+            )
+        } else {
+            null
+        }
         effect = glassFrostEffect(
             blurPx = blurNativePx * resolutionScale,
-            saturation = saturation,
             lens = lens,
             panelSize = scope.size,
             marginPx = marginPx,
@@ -534,7 +541,6 @@ internal fun glassLensGeometry(
 @RequiresApi(Build.VERSION_CODES.S)
 private fun glassFrostEffect(
     blurPx: Float,
-    saturation: Float,
     lens: GlassLensGeometry?,
     panelSize: Size,
     marginPx: Float,
@@ -550,17 +556,7 @@ private fun glassFrostEffect(
         lensEffect != null -> AndroidRenderEffect.createBlurEffect(blurPx, blurPx, lensEffect, AndroidShader.TileMode.CLAMP)
         else -> AndroidRenderEffect.createBlurEffect(blurPx, blurPx, AndroidShader.TileMode.CLAMP)
     }
-    val vibrant = if (saturation != 1f) {
-        val filter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(saturation) })
-        if (blur != null) {
-            AndroidRenderEffect.createColorFilterEffect(filter, blur)
-        } else {
-            AndroidRenderEffect.createColorFilterEffect(filter)
-        }
-    } else {
-        blur
-    }
-    return (vibrant ?: AndroidRenderEffect.createOffsetEffect(0f, 0f)).asComposeRenderEffect()
+    return (blur ?: AndroidRenderEffect.createOffsetEffect(0f, 0f)).asComposeRenderEffect()
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
