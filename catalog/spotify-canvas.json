@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:55:24Z",
+  "generatedAt": "2026-12-05T07:55:36Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -339,9 +339,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -397,7 +397,7 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "The Art of Loving",
+      "album": "Man I Need",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
@@ -418,7 +418,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -465,9 +465,9 @@
       "scope": "track"
     },
     {
-      "song": "Deck The Hall",
+      "song": "Deck The Hall - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
@@ -584,13 +584,6 @@
       "scope": "track"
     },
     {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "Man I Need",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Do They Know It's Christmas? - 1984 Version",
       "artist": "Band Aid",
       "album": "Do They Know It’s Christmas?",
@@ -630,13 +623,6 @@
       "artist": "sombr",
       "album": "My Body Isn't Ready",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/39e83efadaca4f59b862c6bcdf37d859.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -790,7 +776,7 @@
       "song": "CONQUISTADOR",
       "artist": "Gonzy, Sech",
       "album": "CONQUISTADOR",
-      "url": "https://canvaz.scdn.co/upload/artist/4ixNZvQuuzCDxBsxO9zE6L/video/cbd33d33398b40c19accf2831bbcb52a.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/4ixNZvQuuzCDxBsxO9zE6L/video/2dae01dd0ec04b9aa290e88172c93d76.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -2450,13 +2436,6 @@
       "artist": "Anis Don Demina",
       "album": "Superman (feat. Pontus)",
       "url": "https://canvaz.scdn.co/upload/artist/3WnmyxLdTHKN83h75tcb8P/video/4c1f84d123e44aafa23dbc24da6316da.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4644,6 +4623,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "DtMF",
       "artist": "Bad Bunny",
       "album": "DeBÍ TiRAR MáS FOToS",
@@ -4844,6 +4830,13 @@
       "artist": "Benson Boone",
       "album": "Fireworks & Rollerblades",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/8b17e71fc5e74649b76d8c44dee621bc.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5157,7 +5150,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -5234,7 +5227,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -5918,6 +5911,13 @@
       "scope": "track"
     },
     {
+      "song": "WHAT I DO",
+      "artist": "F3miii",
+      "album": "WHAT I DO",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/3805c6c0d5e54092a1c3795155d721aa.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "But I Do",
       "artist": "Balu Brigada",
       "album": "Portal (The Otherside)",
@@ -5953,13 +5953,6 @@
       "scope": "track"
     },
     {
-      "song": "Streets",
-      "artist": "Gabzy",
-      "album": "Streets",
-      "url": "https://canvaz.scdn.co/upload/artist/2sEUjEtnqBphiYquoNfV62/video/dea5b885628945f4913cb37e27a27b30.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Corvetto",
       "artist": "Pinguini Tattici Nucleari",
       "album": "Replay",
@@ -5977,7 +5970,7 @@
       "song": "Cambierò il finale",
       "artist": "Nicolò Filippucci",
       "album": "Cambierò il finale",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/7977e4480d4d4e06b9f3b1eabc1ce8a0.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/5v11UeQ72AbrburRA8fkMi/video/5aba7f194e3f4bffa28dcfae559f1d9c.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6058,6 +6051,13 @@
       "scope": "track"
     },
     {
+      "song": "Mil y una noches 2",
+      "artist": "Maki, María Artés",
+      "album": "Mil y una noches 2",
+      "url": "https://canvaz.scdn.co/upload/artist/4gI6T5h1UQPf5hA3FdJULt/video/2c200633841f43dc9a66a641338d7ec4.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Mi Gran Amor",
       "artist": "Luis Miguel",
       "album": "Mi Gran Amor",
@@ -6118,13 +6118,6 @@
       "artist": "Ambre",
       "album": "Victoria",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/4e25b708fe204a2a82bb2d5e733a0efa.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Tout lewé",
-      "artist": "Bouss",
-      "album": "J'peux pas reculer",
-      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/35f61af825f2433a8738996df4005588.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6517,6 +6510,13 @@
       "artist": "Ferhat Göçer",
       "album": "Yeryüzü Cehennemi",
       "url": "https://canvaz.scdn.co/upload/artist/13jj3uGldU7cSQLaFkf2Zm/video/bb8b8b82c09b459499be3a0b47239cbd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Geçmişi Araladım",
+      "artist": "Gökhan Namlı, Bilal Sonses",
+      "album": "Geçmişi Araladım",
+      "url": "https://canvaz.scdn.co/upload/artist/6iBdV6h17D1kOnK9lFyWo3/video/ecc110b36fea4b79a1e1aed25b9bc1d6.cnvs.mp4",
       "scope": "track"
     },
     {
