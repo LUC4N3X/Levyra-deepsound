@@ -141,8 +141,7 @@ desktop/app/build/compose/binaries/main-release/
 ```text
 app/                 Android client
 desktop/             Windows Desktop client
-baselineprofile/     Android baseline profile definitions
-levyra-recognition/  Audio recognition module
+modules/             Gradle modules: extraction, js, audio-dsp, native-audio, recognition, baselineprofile
 docs/                Project documentation and website
 scripts/             Build, CI, and validation tools
 ```

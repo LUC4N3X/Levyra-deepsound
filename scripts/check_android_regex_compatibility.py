@@ -9,7 +9,7 @@ from pathlib import Path
 
 SOURCE_ROOTS = (
     Path("app/src/main"),
-    Path("levyra-extraction/src/main"),
+    Path("modules/extraction/src/main"),
     Path("third_party/LevyraNexus/src/main"),
 )
 SOURCE_SUFFIXES = {".kt", ".java"}

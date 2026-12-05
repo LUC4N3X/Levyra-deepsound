@@ -164,7 +164,7 @@ def classify_changes(paths: Iterable[str]) -> ChangeKinds:
     )
     return ChangeKinds(
         android=root_gradle_changed
-        or any(path.startswith(("app/", "levyra-extraction/")) for path in normalized),
+        or any(path.startswith(("app/", "modules/extraction/")) for path in normalized),
         desktop=any(path.startswith("desktop/") for path in normalized),
         extractor=root_gradle_changed
         or any(path.startswith("third_party/LevyraExtractor/") for path in normalized),
@@ -416,7 +416,7 @@ def build_commands(
                 (
                     GateCommand(
                         "Run extraction core tests",
-                        (wrapper, "-p", "levyra-extraction", "--no-daemon", "test"),
+                        (wrapper, "-p", "modules/extraction", "--no-daemon", "test"),
                         timeout_seconds=600,
                     ),
                     GateCommand(

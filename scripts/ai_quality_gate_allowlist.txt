@@ -1,7 +1,7 @@
 # Exact repository-relative binary or generated paths explicitly approved by
 # the owner may be listed here, one per line. Keep this empty by default.
 
-levyra-audio-dsp/src/main/resources/com/luc4n3x/levyra/audio/sadie-d1-front.f32
+modules/audio-dsp/src/main/resources/com/luc4n3x/levyra/audio/sadie-d1-front.f32
 docs/assets/showcase/readme/row-01-expressive.webp
 docs/assets/showcase/readme/row-01-expressive-mobile.webp
 docs/assets/showcase/readme/row-02-expressive.webp

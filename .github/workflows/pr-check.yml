@@ -111,7 +111,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Prepare CI Release Signing
         shell: bash
@@ -190,13 +190,13 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Extractor Unit Tests
         run: ./gradlew -p third_party/LevyraExtractor :extractor:test --console=plain --warning-mode summary
 
       - name: Extraction Core Unit Tests
-        run: ./gradlew -p levyra-extraction test --console=plain --warning-mode summary
+        run: ./gradlew -p modules/extraction test --console=plain --warning-mode summary
 
       - name: Android and Native Audio Unit Tests
         run: ./gradlew :app:testDebugUnitTest :levyra-native-audio:testDebugUnitTest -Pkotlin.daemon.jvmargs=-Xmx8g --console=plain --warning-mode summary
@@ -208,8 +208,8 @@ jobs:
           name: pr-check-test-reports-${{ github.run_number }}
           path: |
             app/build/reports
-            levyra-native-audio/build/reports
-            levyra-extraction/build/reports
+            modules/native-audio/build/reports
+            modules/extraction/build/reports
             third_party/LevyraExtractor/**/build/reports
           if-no-files-found: ignore
 
@@ -263,7 +263,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Run F-Droid Regression Tests
         run: |
@@ -343,7 +343,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Prepare CI Release Signing
         shell: bash
@@ -456,7 +456,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Prepare CI Release Signing
         shell: bash
@@ -548,7 +548,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: F-Droid Release Compile
         shell: bash

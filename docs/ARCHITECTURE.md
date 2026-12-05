@@ -287,9 +287,9 @@ Base URL
 
 Candidates are ranked before JavaScript runs, so only the chosen format pays the transform cost.
 
-`levyra-extraction/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p levyra-extraction test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
+`modules/extraction/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p modules/extraction test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
 
-`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [levyra-extraction/README.md](../levyra-extraction/README.md).
+`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [modules/extraction/README.md](../modules/extraction/README.md).
 
 ### 6.6 High-quality 320 kbps and lossless FLAC matching
 
@@ -368,7 +368,7 @@ In non-F-Droid builds compiled with `levyraNativeAudio=true`, `:levyra-native-au
 
 ### 9.2 `PlaybackService` and notifications
 
-The optional headphone-space mode uses `levyra-audio-dsp/`, a pure Kotlin/JVM
+The optional headphone-space mode uses `modules/audio-dsp/`, a pure Kotlin/JVM
 renderer shared by Android and Desktop. A symmetric pair of frontal SADIE II
 HRIRs is convolved with stereo PCM using bounded reusable histories. The Android
 `HeadphoneAudioProcessor` sits after EQ and before dynamics, supports fragmented
@@ -518,13 +518,18 @@ desktop/                      Windows and Linux client (JDK 21, Compose Multipla
 ├── core/                     StreamResolver, HQ/FLAC matching, tag readers, stores, account sync
 └── player/                   libVLC playback wrapper
 
-levyra-extraction/            Pure Kotlin/JVM YouTube JS analyzer and hedged stream resolver
-levyra-native-audio/          Optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder module
-levyra-recognition/           Audio fingerprinting and recognition support module
-baselineprofile/              Android Baseline Profile generator
+modules/                      Gradle library modules (project names keep the levyra- prefix)
+├── extraction/               :levyra-extraction, pure Kotlin/JVM YouTube JS analyzer and hedged stream resolver
+├── js/                       :levyra-js, QuickJS-NG bridge for player script execution
+├── audio-dsp/                :levyra-audio-dsp, pure Kotlin/JVM headphone-space DSP shared with desktop
+├── native-audio/             :levyra-native-audio, optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder
+├── recognition/              :levyra-recognition, audio fingerprinting and recognition support
+└── automix-native/           AutoMix ONNX Runtime build and model export scripts
+
+modules/baselineprofile/      Android Baseline Profile generator (:baselineprofile)
 third_party/LevyraExtractor/  Downstream NewPipe/PipePipe multi-client stream extractor
 third_party/LevyraNexus/      Shared Kotlin/JVM contracts, route health, playlist matchers, update core
-jiosaavn-sync/                Scheduled live JioSaavn protocol probe and draft-PR repair workflow
+tools/jiosaavn-sync/          Scheduled live JioSaavn protocol probe and draft-PR repair workflow
 scripts/                      AI quality gate, F-Droid contract validator, player-config sync, SVG/asset tools
 ```
 
@@ -544,7 +549,7 @@ Android and module verification commands:
 
 ```bash
 ./gradlew --no-daemon :app:lintRelease :app:testReleaseUnitTest :app:assembleRelease
-./gradlew --no-daemon -p levyra-extraction test
+./gradlew --no-daemon -p modules/extraction test
 ./gradlew --no-daemon -p desktop test
 ```
 
