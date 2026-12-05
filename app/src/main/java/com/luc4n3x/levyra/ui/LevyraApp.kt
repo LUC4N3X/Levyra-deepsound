@@ -8988,8 +8988,7 @@ private fun HomeScreen(
         LevyraHomeAtmosphere(
             isLight = LevyraIsLight,
             accent = rememberNowPlayingAccent(state.currentTrack, LevyraCyan),
-            modifier = Modifier.fillMaxSize(),
-            homeGlow = true
+            modifier = Modifier.fillMaxSize()
         )
         LazyColumn(
             state = homeListState,
