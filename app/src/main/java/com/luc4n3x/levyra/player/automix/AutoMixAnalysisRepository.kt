@@ -16,6 +16,7 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -45,13 +46,18 @@ class AutoMixAnalysisRepository(
     fun cached(key: String): TrackAnalysis? = AutoMixAnalysisStore.get(appContext, key)
 
     fun retain(keys: Set<String>) {
-        inFlight.forEach { (key, job) -> if (key !in keys) job.cancel() }
+        inFlight.forEach { (key, job) ->
+            if (key !in keys) {
+                job.cancel()
+                inFlight.remove(key, job)
+            }
+        }
     }
 
     fun request(key: String, mediaItem: MediaItem, durationMs: Long): Deferred<TrackAnalysis?> {
         cached(key)?.takeIf { it.neural || modelProvider() == null }?.let { return CompletableDeferred(it) }
-        return inFlight.computeIfAbsent(key) {
-            scope.async(worker) {
+        return checkNotNull(inFlight.compute(key) { _, existing ->
+            existing?.takeUnless { it.isCancelled } ?: scope.async(worker) {
                 try {
                     updateStatus { it.copy(analyzing = it.analyzing + key) }
                     analyze(key, mediaItem, durationMs)?.also { analysis ->
@@ -66,10 +72,10 @@ class AutoMixAnalysisRepository(
                     null
                 } finally {
                     updateStatus { it.copy(analyzing = it.analyzing - key) }
-                    inFlight.remove(key)
+                    inFlight.remove(key, coroutineContext.job)
                 }
             }
-        }
+        })
     }
 
     private suspend fun analyze(key: String, mediaItem: MediaItem, durationMs: Long): TrackAnalysis? {
