@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -59,6 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel as composeViewModel
 import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteGroup
+import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.levyraPressable
@@ -92,7 +94,7 @@ internal fun AppleMusicRadioScreen(viewModel: LevyraViewModel, state: LevyraUiSt
     val libraryCopy = remember(state.languageCode) { radioLibraryCopy(state.languageCode) }
     val stations = radioState.stations
     val grid = remember(radioState.favorites, stations) { appleRadioGrid(radioState.favorites, stations) }
-    val favoriteGroups = rememberRadioFavoriteGroups(radioState.favorites, radioState.favoriteSort, state.languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(radioState.favorites, radioState.favoriteSort, radioState.favoriteOrder, state.languageCode)
     val live = remember(stations, grid) { stations.filterNot { station -> grid.any { it.uuid == station.uuid } }.take(AppleRadioLiveLimit) }
     val popular = remember(stations, live, grid) { stations.filterNot { s -> live.any { it.uuid == s.uuid } || grid.any { it.uuid == s.uuid } }.take(AppleRadioRailLimit) }
     val country = stations.firstOrNull()?.country.orEmpty()
@@ -100,9 +102,19 @@ internal fun AppleMusicRadioScreen(viewModel: LevyraViewModel, state: LevyraUiSt
     var countryPickerOpen by remember { mutableStateOf(false) }
     val searching = radioState.query.isNotBlank()
     val countryLabel = radioState.selectedCountryCode?.let { code -> localizedCountryName(code, state.languageCode).ifBlank { code } } ?: radioStrings.worldwide
+    val reorderFavorites = radio::setFavoriteOrder.takeIf { radioState.favoriteSort == RadioFavoriteSort.Custom }
+    val listState = rememberLazyListState()
+    val favoriteRows = rememberRadioFavoriteReorder(
+        stations = favoriteGroups.firstOrNull()?.items.orEmpty(),
+        listState = listState,
+        onReorder = reorderFavorites.takeIf { radioState.stationListMode },
+        vertical = true,
+        keyOf = ::appleRadioFavoriteRowKey
+    )
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(AppleMusicDesign.background),
+        state = listState,
         contentPadding = PaddingValues(
             top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 12.dp,
             bottom = bottomInset + 24.dp
@@ -138,7 +150,7 @@ internal fun AppleMusicRadioScreen(viewModel: LevyraViewModel, state: LevyraUiSt
         if (popular.isNotEmpty()) item(key = "apple-radio-popular") {
             AppleRadioRail(if (country.isBlank()) radioStrings.worldwide else radioStrings.popularIn(country), popular, play)
         }
-        appleRadioFavorites(radioState, favoriteGroups, libraryCopy.favorites, state.languageCode, radio, play)
+        appleRadioFavorites(radioState, favoriteGroups, favoriteRows, reorderFavorites, libraryCopy.favorites, state.languageCode, radio, play)
     }
     if (countryPickerOpen) {
         RadioDirectoryDialog(
@@ -161,6 +173,8 @@ internal fun AppleMusicRadioScreen(viewModel: LevyraViewModel, state: LevyraUiSt
 private fun androidx.compose.foundation.lazy.LazyListScope.appleRadioFavorites(
     radioState: com.luc4n3x.levyra.feature.radio.LiveRadioUiState,
     groups: List<RadioFavoriteGroup<RadioStation>>,
+    favoriteRows: RadioFavoriteReorder,
+    onReorder: ((List<String>) -> Unit)?,
     title: String,
     languageCode: String,
     radio: LiveRadioViewModel,
@@ -191,11 +205,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.appleRadioFavorites(
             }
         }
         if (listMode) {
-            items(group.items, key = { "apple-radio-favorite-row-${it.uuid}" }, contentType = { "AppleMusicRadio-favorites" }) { station ->
-                AppleRadioResultRow(station) { play(station) }
+            val rows = if (favoriteRows.enabled) favoriteRows.stations else group.items
+            items(rows, key = ::appleRadioFavoriteRowKey, contentType = { "AppleMusicRadio-favorites" }) { station ->
+                RadioFavoriteReorderItem(favoriteRows, station) { AppleRadioResultRow(station) { play(station) } }
             }
         } else {
-            item(key = "apple-radio-favorites-${group.key}") { AppleRadioRail(null, group.items, play) }
+            item(key = "apple-radio-favorites-${group.key}") { AppleRadioRail(null, group.items, play, onReorder) }
         }
     }
 }
@@ -358,17 +373,29 @@ private fun AppleRadioLiveCard(station: RadioStation, liveLabel: String, onClick
 }
 
 @Composable
-private fun AppleRadioRail(title: String?, stations: List<RadioStation>, onPlay: (RadioStation) -> Unit) {
+private fun AppleRadioRail(
+    title: String?,
+    stations: List<RadioStation>,
+    onPlay: (RadioStation) -> Unit,
+    onReorder: ((List<String>) -> Unit)? = null
+) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         title?.let { AppleRadioSectionTitle(it) }
-        LazyRow(contentPadding = PaddingValues(horizontal = AppleMusicDesign.gutter), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(stations, key = { "rail-$title-${it.uuid}" }, contentType = { "AppleMusicRadio-stations" }) { station ->
-                Column(Modifier.width(AppleRadioRailWidth), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    AppleRadioLogoTile(station, Modifier.fillMaxWidth()) { onPlay(station) }
-                    Text(station.name, color = AppleMusicDesign.label, style = MaterialTheme.typography.bodyMedium, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(station.country, color = AppleMusicDesign.secondaryLabel, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+        RadioFavoriteLazyRow(
+            stations = stations,
+            onReorder = onReorder,
+            contentPadding = PaddingValues(horizontal = AppleMusicDesign.gutter),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            itemKey = { station -> "rail-$title-${station.uuid}" },
+            contentType = "AppleMusicRadio-stations"
+        ) { _, station ->
+            Column(Modifier.width(AppleRadioRailWidth), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                AppleRadioLogoTile(station, Modifier.fillMaxWidth()) { onPlay(station) }
+                Text(station.name, color = AppleMusicDesign.label, style = MaterialTheme.typography.bodyMedium, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(station.country, color = AppleMusicDesign.secondaryLabel, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
 }
+
+private fun appleRadioFavoriteRowKey(station: RadioStation) = "apple-radio-favorite-row-${station.uuid}"

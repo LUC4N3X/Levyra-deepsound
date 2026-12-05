@@ -43,7 +43,7 @@ class RadioFavoriteSortTest {
             station("it-1", "Radio Alfa", countryCode = "it"),
             station("named", "Named Only", country = "Atlantis")
         )
-        val groups = radioFavoriteGroups(favorites, RadioFavoriteSort.Country, Locale.ENGLISH, labels, ::facts)
+        val groups = radioFavoriteGroups(favorites, RadioFavoriteSort.Country, Locale.ENGLISH, labels, facts = ::facts)
         assertEquals(listOf("Atlantis", "France", "Italy", "Unknown country"), groups.map { it.title })
         assertEquals(listOf("it-1", "it-2"), groups[2].items.map { it.uuid })
         assertEquals(listOf("none"), groups.last().items.map { it.uuid })
@@ -60,11 +60,26 @@ class RadioFavoriteSortTest {
             station("unknown-tags", "E", tags = listOf("italia", "90s")),
             station("classic-rock", "F", tags = listOf("classic rock"))
         )
-        val groups = radioFavoriteGroups(favorites, RadioFavoriteSort.Genre, Locale.ENGLISH, labels, ::facts)
+        val groups = radioFavoriteGroups(favorites, RadioFavoriteSort.Genre, Locale.ENGLISH, labels, facts = ::facts)
         assertEquals(listOf("HipHop", "Pop", "Rock", "Other"), groups.map { it.title })
         assertEquals(listOf("pop-rock"), groups[1].items.map { it.uuid })
         assertEquals(listOf("rock-pop", "classic-rock"), groups[2].items.map { it.uuid })
         assertEquals(listOf("untagged", "unknown-tags"), groups.last().items.map { it.uuid })
+    }
+
+    @Test
+    fun customOrderFollowsSavedPositionsAndShowsNewFavoritesFirst() {
+        val favorites = listOf(station("new", "New", addedAt = 40), station("a", "A", addedAt = 30), station("b", "B", addedAt = 20), station("c", "C", addedAt = 10))
+        val groups = radioFavoriteGroups(favorites, RadioFavoriteSort.Custom, Locale.ENGLISH, labels, listOf("c", "gone", "a", "b"), ::facts)
+        assertEquals(listOf("new", "c", "a", "b"), groups.single().items.map { it.uuid })
+        assertEquals(listOf("new", "a", "b", "c"), ids(RadioFavoriteSort.Custom, favorites))
+        assertEquals(listOf("new", "a", "b", "c"), radioFavoriteGroups(favorites, RadioFavoriteSort.Newest, Locale.ENGLISH, labels, listOf("c", "a"), ::facts).single().items.map { it.uuid })
+    }
+
+    @Test
+    fun savedCustomOrderKeepsOnlyCurrentFavoritesOnce() {
+        assertEquals(listOf("b", "a"), customRadioFavoriteOrder(listOf("a", "b"), listOf("b", "gone", "a", "b")))
+        assertEquals(emptyList<String>(), customRadioFavoriteOrder(emptyList(), listOf("a")))
     }
 
     @Test
@@ -79,16 +94,16 @@ class RadioFavoriteSortTest {
     fun ungroupedSortsHaveNoHeaderAndEmptyFavoritesHaveNoGroups() {
         val favorites = listOf(station("a", "A"))
         RadioFavoriteSort.entries.filter { it != RadioFavoriteSort.Country && it != RadioFavoriteSort.Genre }.forEach { sort ->
-            assertNull(radioFavoriteGroups(favorites, sort, Locale.ENGLISH, labels, ::facts).single().title)
+            assertNull(radioFavoriteGroups(favorites, sort, Locale.ENGLISH, labels, facts = ::facts).single().title)
         }
         RadioFavoriteSort.entries.forEach { sort ->
-            assertTrue(radioFavoriteGroups(emptyList<RadioStation>(), sort, Locale.ENGLISH, labels, ::facts).isEmpty())
+            assertTrue(radioFavoriteGroups(emptyList<RadioStation>(), sort, Locale.ENGLISH, labels, facts = ::facts).isEmpty())
         }
     }
 
     @Test
     fun persistedIdsAreStableAndUnknownIdsFallBackToDefault() {
-        assertEquals(listOf("newest", "oldest", "name_asc", "name_desc", "country", "genre"), RadioFavoriteSort.entries.map { it.id })
+        assertEquals(listOf("newest", "oldest", "name_asc", "name_desc", "country", "genre", "custom"), RadioFavoriteSort.entries.map { it.id })
         RadioFavoriteSort.entries.forEach { assertEquals(it, RadioFavoriteSort.fromId(it.id)) }
         assertEquals(RadioFavoriteSort.Default, RadioFavoriteSort.fromId(null))
         assertEquals(RadioFavoriteSort.Default, RadioFavoriteSort.fromId("NameAscending"))
@@ -108,10 +123,10 @@ class RadioFavoriteSortTest {
     }
 
     private fun ids(sort: RadioFavoriteSort, favorites: List<RadioStation>) =
-        radioFavoriteGroups(favorites, sort, Locale.ENGLISH, labels, ::facts).flatMap { group -> group.items.map { it.uuid } }
+        radioFavoriteGroups(favorites, sort, Locale.ENGLISH, labels, facts = ::facts).flatMap { group -> group.items.map { it.uuid } }
 
     private fun facts(station: RadioStation) =
-        RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt)
+        RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt, station.uuid)
 
     private fun station(
         uuid: String,

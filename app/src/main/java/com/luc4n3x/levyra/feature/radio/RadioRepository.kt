@@ -194,6 +194,12 @@ internal class RadioRepository(
 
     suspend fun setFavoriteSort(sort: RadioFavoriteSort) = store.setFavoriteSort(sort)
 
+    fun observeFavoriteOrder() = store.observeFavoriteOrder()
+
+    suspend fun favoriteOrder() = store.favoriteOrder()
+
+    suspend fun setFavoriteOrder(ids: List<String>) = store.setFavoriteOrder(ids)
+
     suspend fun recordRecent(station: RadioStation): List<RadioStation> = store.recordRecent(station, now())
 
     suspend fun cachedCatalog(languageCode: String): CachedRadioCatalog? = store.cachedCatalog(languageCode)

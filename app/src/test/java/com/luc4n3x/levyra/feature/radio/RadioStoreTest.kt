@@ -152,8 +152,8 @@ class RadioStoreTest {
         store.setFavorite(added, true, 9_000)
         val favorites = store.favorites()
         val labels = RadioFavoriteGroupLabels({ "" }, { it.name }, "Unknown", "Other")
-        val newest = radioFavoriteGroups(favorites, RadioFavoriteSort.Newest, Locale.ENGLISH, labels, ::facts).single().items
-        val oldest = radioFavoriteGroups(favorites, RadioFavoriteSort.Oldest, Locale.ENGLISH, labels, ::facts).single().items
+        val newest = radioFavoriteGroups(favorites, RadioFavoriteSort.Newest, Locale.ENGLISH, labels, facts = ::facts).single().items
+        val oldest = radioFavoriteGroups(favorites, RadioFavoriteSort.Oldest, Locale.ENGLISH, labels, facts = ::facts).single().items
         assertEquals(listOf(added.uuid, "legacy-1", "legacy-2", "legacy-3"), newest.map { it.uuid })
         assertEquals(listOf("legacy-3", "legacy-2", "legacy-1", added.uuid), oldest.map { it.uuid })
         assertEquals(favorites, newest)
@@ -181,8 +181,29 @@ class RadioStoreTest {
         assertEquals(listOf(RadioFavoriteSort.Newest, RadioFavoriteSort.NameDescending), observed.await())
     }
 
+    @Test
+    fun favoriteOrderSurvivesStoreRecreationAndForgetsRemovedOrReaddedFavorites() = runBlocking {
+        val preferences = MemoryRadioPreferences()
+        val store = RadioStore(preferences)
+        val (first, second, third) = listOf("first", "second", "third").map { customRadioStation(it, "https://radio.example/$it", "") }
+        listOf(first, second, third).forEachIndexed { index, station ->
+            store.saveCustom(station)
+            store.setFavorite(station, true, index + 1L)
+        }
+        store.setFavoriteOrder(listOf(first.uuid, third.uuid, "unknown", second.uuid))
+        assertEquals(listOf(first.uuid, third.uuid, second.uuid), RadioStore(preferences).observeFavoriteOrder().first())
+        store.setFavorite(third, false, 10)
+        assertEquals(listOf(first.uuid, second.uuid), RadioStore(preferences).favoriteOrder())
+        store.setFavorite(third, true, 11)
+        store.setFavorite(first, false, 12)
+        store.setFavorite(first, true, 13)
+        assertEquals(listOf(second.uuid), RadioStore(preferences).favoriteOrder())
+        preferences.edit().putString("favorite_order", "not json").commit()
+        assertEquals(emptyList<String>(), RadioStore(preferences).favoriteOrder())
+    }
+
     private fun facts(station: RadioStation) =
-        RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt)
+        RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt, station.uuid)
 }
 
 internal class MemoryRadioPreferences : SharedPreferences {

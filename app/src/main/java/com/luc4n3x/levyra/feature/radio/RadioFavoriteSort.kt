@@ -11,7 +11,8 @@ internal enum class RadioFavoriteSort(val id: String) {
     NameAscending("name_asc"),
     NameDescending("name_desc"),
     Country("country"),
-    Genre("genre");
+    Genre("genre"),
+    Custom("custom");
 
     companion object {
         val Default = Newest
@@ -25,7 +26,8 @@ internal data class RadioFavoriteFacts(
     val countryCode: String,
     val country: String,
     val tags: List<String>,
-    val addedAt: Long
+    val addedAt: Long,
+    val id: String
 )
 
 internal data class RadioFavoriteGroup<T>(val key: String, val title: String?, val items: List<T>)
@@ -42,6 +44,7 @@ internal fun <T> radioFavoriteGroups(
     sort: RadioFavoriteSort,
     locale: Locale,
     labels: RadioFavoriteGroupLabels,
+    customOrder: List<String> = emptyList(),
     facts: (T) -> RadioFavoriteFacts
 ): List<RadioFavoriteGroup<T>> {
     if (items.isEmpty()) return emptyList()
@@ -61,7 +64,16 @@ internal fun <T> radioFavoriteGroups(
         RadioFavoriteSort.Genre -> grouped(sort, entries, collator, byName, labels.otherGenre) { favorite ->
             primaryRadioGenre(favorite.tags)?.let(labels.genreName)
         }
+        RadioFavoriteSort.Custom -> {
+            val positions = customOrder.withIndex().associate { (position, id) -> id to position }
+            listOf(ungrouped(sort, entries.sortedWith(compareBy<RankedFavorite<T>> { positions[it.facts.id] ?: -1 }.thenBy { it.index })))
+        }
     }
+}
+
+internal fun customRadioFavoriteOrder(favoriteIds: List<String>, movedIds: List<String>): List<String> {
+    val saved = favoriteIds.toSet()
+    return movedIds.filter(saved::contains).distinct()
 }
 
 internal fun primaryRadioGenre(tags: List<String>): RadioCategory? {

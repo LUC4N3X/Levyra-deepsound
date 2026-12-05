@@ -10,6 +10,7 @@ internal data class RadioFavoriteSortCopy(
     val nameDescending: String,
     val country: String,
     val genre: String,
+    val custom: String,
     val otherGenre: String,
     val unknownCountry: String
 ) {
@@ -20,6 +21,7 @@ internal data class RadioFavoriteSortCopy(
         RadioFavoriteSort.NameDescending -> nameDescending
         RadioFavoriteSort.Country -> country
         RadioFavoriteSort.Genre -> genre
+        RadioFavoriteSort.Custom -> custom
     }
 }
 
@@ -91,6 +93,7 @@ internal fun radioFavoriteSortCopy(code: String): RadioFavoriteSortCopy {
         nameDescending = sort.getValue("librarySortDescending"),
         country = words.country,
         genre = words.genre,
+        custom = sort.getValue("librarySortCustomOrder"),
         otherGenre = words.otherGenre,
         unknownCountry = words.unknownCountry
     )

@@ -8,6 +8,7 @@ import com.luc4n3x.levyra.desktop.core.storage.AppPaths
 import com.luc4n3x.levyra.desktop.core.storage.JsonFileStore
 import com.luc4n3x.levyra.feature.radio.RadioCategory
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
+import com.luc4n3x.levyra.feature.radio.customRadioFavoriteOrder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -17,6 +18,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 
@@ -28,7 +31,8 @@ internal data class RadioUiState(
     val favorites: List<SavedStation> = emptyList(),
     val loading: Boolean = false,
     val failed: Boolean = false,
-    val favoriteSort: RadioFavoriteSort = RadioFavoriteSort.Default
+    val favoriteSort: RadioFavoriteSort = RadioFavoriteSort.Default,
+    val favoriteOrder: List<String> = emptyList()
 )
 
 internal class RadioController(
@@ -47,9 +51,17 @@ internal class RadioController(
         serializer = String.serializer(),
         defaultValue = { RadioFavoriteSort.Default.id }
     )
-    private val state = MutableStateFlow(RadioUiState(favorites = store.read(), favoriteSort = RadioFavoriteSort.fromId(sortStore.read())))
+    private val orderStore = JsonFileStore(
+        file = paths.root.resolve("radio-order.json"),
+        serializer = ListSerializer(String.serializer()),
+        defaultValue = { emptyList() }
+    )
+    private val state = MutableStateFlow(
+        RadioUiState(favorites = store.read(), favoriteSort = RadioFavoriteSort.fromId(sortStore.read()), favoriteOrder = orderStore.read())
+    )
     val radio: StateFlow<RadioUiState> = state.asStateFlow()
     private var job: Job? = null
+    private val favoritesWrite = Mutex()
 
     fun open(country: String) {
         val region = country.trim().uppercase().take(2)
@@ -80,8 +92,26 @@ internal class RadioController(
         } else {
             listOf(station.copy(addedAt = now())) + current
         }
-        state.update { it.copy(favorites = updated) }
-        scope.launch { runCatching { store.write(updated) } }
+        val order = state.value.favoriteOrder.filterNot { it == station.uuid }
+        state.update { it.copy(favorites = updated, favoriteOrder = order) }
+        persistFavorites()
+    }
+
+    fun setFavoriteOrder(ids: List<String>) {
+        val order = customRadioFavoriteOrder(state.value.favorites.map { it.uuid }, ids)
+        if (state.value.favoriteOrder == order) return
+        state.update { it.copy(favoriteOrder = order) }
+        persistFavorites()
+    }
+
+    private fun persistFavorites() {
+        scope.launch {
+            favoritesWrite.withLock {
+                val latest = state.value
+                runCatching { store.write(latest.favorites) }
+                runCatching { orderStore.write(latest.favoriteOrder) }
+            }
+        }
     }
 
     fun setFavoriteSort(sort: RadioFavoriteSort) {

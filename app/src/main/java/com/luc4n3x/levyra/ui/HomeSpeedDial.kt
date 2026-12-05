@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -44,7 +43,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -117,7 +115,7 @@ internal fun HomeSpeedDialStrip(
     val listState = rememberLazyListState()
     val pinKeys = remember(pins) { pins.map { it.key } }
     val pinsByKey = remember(pins) { pins.associateBy { it.key } }
-    val reorder = remember(listState) { SpeedDialReorderState(listState) }
+    val reorder = remember(listState) { LazyListReorderState(listState) }
     LaunchedEffect(pinKeys) { reorder.reconcile() }
     val displayedPins = remember(reorder.localOrder, pinKeys, pinsByKey) {
         reorder.displayedKeys(pinKeys).mapNotNull(pinsByKey::get)
@@ -257,88 +255,6 @@ private fun SpeedDialPinMenu(
             }
         )
     }
-}
-
-private class SpeedDialReorderState(private val listState: LazyListState) {
-    var localOrder by mutableStateOf<List<String>?>(null)
-        private set
-    var draggingKey by mutableStateOf<String?>(null)
-        private set
-    private val offsetState = mutableFloatStateOf(0f)
-
-    fun displayedKeys(pinKeys: List<String>): List<String> {
-        val local = localOrder ?: return pinKeys
-        return if (sameMembers(local, pinKeys)) local else pinKeys
-    }
-
-    fun reconcile() {
-        if (draggingKey == null) localOrder = null
-    }
-
-    fun start(key: String, keys: List<String>) {
-        localOrder = keys
-        draggingKey = key
-        offsetState.floatValue = 0f
-    }
-
-    fun drag(deltaX: Float, edgePx: Float, stepPx: Float): Boolean {
-        val key = draggingKey ?: return false
-        offsetState.floatValue += deltaX
-        val layout = listState.layoutInfo
-        val item = layout.visibleItemsInfo.firstOrNull { it.key == key } ?: return false
-        val left = item.offset + offsetState.floatValue
-        val center = left + item.size / 2f
-        val target = layout.visibleItemsInfo.firstOrNull {
-            it.key != key && center >= it.offset && center <= it.offset + it.size
-        }
-        var swapped = false
-        val keys = localOrder
-        if (target != null && keys != null) {
-            val from = keys.indexOf(key)
-            val to = keys.indexOf(target.key)
-            if (from >= 0 && to >= 0) {
-                if (from == listState.firstVisibleItemIndex || to == listState.firstVisibleItemIndex) {
-                    listState.requestScrollToItem(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
-                }
-                localOrder = keys.toMutableList().apply { add(to, removeAt(from)) }
-                offsetState.floatValue += item.offset - target.offset
-                swapped = true
-            }
-        }
-        val right = left + item.size
-        val scroll = when {
-            right > layout.viewportEndOffset - edgePx -> stepPx
-            left < layout.viewportStartOffset + edgePx -> -stepPx
-            else -> 0f
-        }
-        if (scroll != 0f) offsetState.floatValue += listState.dispatchRawDelta(scroll)
-        return swapped
-    }
-
-    fun screenOffsetFor(key: String, rtl: Boolean): Float {
-        val logical = if (draggingKey == key) offsetState.floatValue else 0f
-        return if (rtl) -logical else logical
-    }
-
-    fun dragOnScreen(deltaX: Float, rtl: Boolean, edgePx: Float, stepPx: Float): Boolean =
-        drag(if (rtl) -deltaX else deltaX, edgePx, stepPx)
-
-    fun orderToPersist(key: String, moved: Boolean, completed: Boolean, persisted: List<String>): List<String>? {
-        val finalOrder = finish(key, completed) ?: return null
-        return finalOrder.takeIf { completed && moved && it != persisted }
-    }
-
-    fun finish(key: String, completed: Boolean): List<String>? {
-        if (draggingKey != key) return null
-        draggingKey = null
-        offsetState.floatValue = 0f
-        val result = localOrder
-        if (!completed) localOrder = null
-        return result
-    }
-
-    private fun sameMembers(first: List<String>, second: List<String>): Boolean =
-        first.size == second.size && first.toSet() == second.toSet()
 }
 
 @Composable

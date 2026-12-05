@@ -81,6 +81,7 @@ import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioCategory
 import com.luc4n3x.levyra.feature.radio.RadioDirectoryEntry
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteGroup
+import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
@@ -124,7 +125,7 @@ internal fun AtelierRadioScreen(
     val radioStrings = remember(languageCode) { LevyraLiveRadioCatalog.forCode(languageCode) }
     val libraryCopy = remember(languageCode) { radioLibraryCopy(languageCode) }
     val favoriteIds = remember(state.favorites) { state.favoriteIds }
-    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, state.favoriteOrder, languageCode)
     var countryPickerOpen by remember { mutableStateOf(false) }
     var languagePickerOpen by remember { mutableStateOf(false) }
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -207,10 +208,15 @@ internal fun AtelierRadioScreen(
                     item(key = "atelier-radio-presets-$section-${group.key}", contentType = "atelier-radio-presets") {
                         Column {
                             group.title?.let { RadioFavoriteGroupHeader(it, AtelierDesign.textSecondary, AtelierDesign.gutter) }
-                            LazyRow(contentPadding = AtelierRowPadding, horizontalArrangement = Arrangement.spacedBy(AtelierDesign.itemGap)) {
-                                itemsIndexed(group.items, key = { _, station -> "$section-${station.uuid}" }, contentType = { _, _ -> "atelier-radio-preset" }) { index, station ->
-                                    AtelierRadioPreset(index + 1, station, currentStationId == station.uuid && isPlaying) { tuneAndPlay(station) }
-                                }
+                            RadioFavoriteLazyRow(
+                                stations = group.items,
+                                onReorder = viewModel::setFavoriteOrder.takeIf { section == "favorites" && state.favoriteSort == RadioFavoriteSort.Custom },
+                                contentPadding = AtelierRowPadding,
+                                horizontalArrangement = Arrangement.spacedBy(AtelierDesign.itemGap),
+                                itemKey = { station -> "$section-${station.uuid}" },
+                                contentType = "atelier-radio-preset"
+                            ) { index, station ->
+                                AtelierRadioPreset(index + 1, station, currentStationId == station.uuid && isPlaying) { tuneAndPlay(station) }
                             }
                         }
                     }

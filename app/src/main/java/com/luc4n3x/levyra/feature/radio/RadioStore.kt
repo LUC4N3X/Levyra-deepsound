@@ -31,6 +31,20 @@ internal class RadioStore(private val preferences: SharedPreferences) {
         preferences.edit().putString(KEY_FAVORITE_SORT, sort.id).commit()
     }
 
+    fun observeFavoriteOrder() = observe(KEY_FAVORITE_ORDER) { decodeIds(preferences.getString(KEY_FAVORITE_ORDER, null)) }
+
+    suspend fun favoriteOrder(): List<String> = withContext(Dispatchers.IO) {
+        decodeIds(preferences.getString(KEY_FAVORITE_ORDER, null))
+    }
+
+    suspend fun setFavoriteOrder(ids: List<String>) = withContext(Dispatchers.IO) {
+        mutex.withLock {
+            val favoriteIds = decode(preferences.getString(KEY_FAVORITES, null)).map(RadioStation::uuid)
+            val order = customRadioFavoriteOrder(favoriteIds, ids)
+            if (!preferences.edit().putString(KEY_FAVORITE_ORDER, encodeIds(order)).commit()) throw CustomRadioException(CustomRadioError.Storage)
+        }
+    }
+
     private fun observeStations(key: String) = observe(key) { decode(preferences.getString(key, null)) }
 
     private fun <T> observe(key: String, read: () -> T) = callbackFlow {
@@ -125,7 +139,9 @@ internal class RadioStore(private val preferences: SharedPreferences) {
             current.removeAll { it.uuid.equals(station.uuid, true) }
             if (favorite && saved != null) current.add(0, saved.copy(lastPlayedAt = 0L, addedAt = addedAt.coerceAtLeast(0L)))
             val result = current.take(MAX_FAVORITES)
-            if (!preferences.edit().putString(KEY_FAVORITES, encode(result)).commit()) throw CustomRadioException(CustomRadioError.Storage)
+            val order = decodeIds(preferences.getString(KEY_FAVORITE_ORDER, null)).filterNot { it.equals(station.uuid, true) }
+            val editor = preferences.edit().putString(KEY_FAVORITES, encode(result)).putString(KEY_FAVORITE_ORDER, encodeIds(order))
+            if (!editor.commit()) throw CustomRadioException(CustomRadioError.Storage)
             result
         }
     }
@@ -165,6 +181,13 @@ internal class RadioStore(private val preferences: SharedPreferences) {
     private fun encode(stations: List<RadioStation>): String = JSONArray().apply {
         stations.forEach { put(it.toJson()) }
     }.toString()
+
+    private fun encodeIds(ids: List<String>): String = JSONArray(ids).toString()
+
+    private fun decodeIds(raw: String?): List<String> = runCatching {
+        val array = JSONArray(raw.orEmpty())
+        List(minOf(array.length(), MAX_DECODED_STATIONS)) { index -> array.optString(index).trim() }.filter(String::isNotBlank)
+    }.getOrDefault(emptyList())
 
     private fun decode(raw: String?): List<RadioStation> = runCatching {
         val array = JSONArray(raw.orEmpty())
@@ -233,6 +256,7 @@ internal class RadioStore(private val preferences: SharedPreferences) {
         const val PREFERENCES = "levyra_live_radio"
         const val KEY_FAVORITES = "favorites"
         const val KEY_FAVORITE_SORT = "favorite_sort"
+        const val KEY_FAVORITE_ORDER = "favorite_order"
         const val KEY_CUSTOM = "custom_stations"
         const val MAX_CUSTOM = 200
         const val KEY_RECENT = "recent"

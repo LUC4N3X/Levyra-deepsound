@@ -41,7 +41,8 @@ internal data class LiveRadioUiState(
     val showingCachedCatalog: Boolean = false,
     val error: String? = null,
     val stationListMode: Boolean = false,
-    val favoriteSort: RadioFavoriteSort = RadioFavoriteSort.Default
+    val favoriteSort: RadioFavoriteSort = RadioFavoriteSort.Default,
+    val favoriteOrder: List<String> = emptyList()
 ) {
     val favoriteIds: Set<String> get() = favorites.mapTo(hashSetOf()) { it.uuid.lowercase(Locale.ROOT) }
 }
@@ -63,6 +64,7 @@ internal class LiveRadioViewModel(
         viewModelScope.launch { repository.observeCustomStations().collect { stations -> _state.update { it.copy(customStations = stations) } } }
         viewModelScope.launch { repository.observeRecent().collect { stations -> _state.update { it.copy(recent = stations) } } }
         viewModelScope.launch { repository.observeFavoriteSort().collect { sort -> _state.update { it.copy(favoriteSort = sort) } } }
+        viewModelScope.launch { repository.observeFavoriteOrder().collect { order -> _state.update { it.copy(favoriteOrder = order) } } }
     }
 
     fun activate(levyraLanguageCode: String) {
@@ -252,6 +254,23 @@ internal class LiveRadioViewModel(
         if (_state.value.favoriteSort == sort) return
         _state.update { it.copy(favoriteSort = sort) }
         viewModelScope.launch { repository.setFavoriteSort(sort) }
+    }
+
+    fun setFavoriteOrder(ids: List<String>) {
+        if (_state.value.favoriteOrder == ids) return
+        _state.update { it.copy(favoriteOrder = ids) }
+        viewModelScope.launch {
+            favoritesMutex.withLock {
+                try {
+                    repository.setFavoriteOrder(ids)
+                } catch (cancelled: CancellationException) { throw cancelled
+                } catch (error: Exception) {
+                    val saved = repository.favoriteOrder()
+                    _state.update { it.copy(favoriteOrder = saved) }
+                    publishCustomFailure(error)
+                }
+            }
+        }
     }
 
     fun toggleFavorite(station: RadioStation) {
