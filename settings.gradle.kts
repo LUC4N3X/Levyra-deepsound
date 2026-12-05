@@ -34,6 +34,12 @@ includeBuild("third_party/LevyraNexus") {
     }
 }
 
+includeBuild("third_party/LevyraAutoMix") {
+    dependencySubstitution {
+        substitute(module("com.github.LUC4N3X:LevyraAutoMix")).using(project(":"))
+    }
+}
+
 rootProject.name = "Levyra"
 include(":app")
 include(":baselineprofile")

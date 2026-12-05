@@ -1,10 +1,14 @@
 package com.luc4n3x.levyra.viewmodel
 
+import com.luc4n3x.levyra.automix.plan.MixIntensity
 import com.luc4n3x.levyra.data.apple.get
+import com.luc4n3x.levyra.domain.PlaybackTransitionMode
 import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.SECTION_LOOP_POLL_MS
 import com.luc4n3x.levyra.player.SectionLoopState
 import com.luc4n3x.levyra.player.advance
+import com.luc4n3x.levyra.player.automix.AutoMixAnalysisStore
+import com.luc4n3x.levyra.player.automix.AutoMixNeural
 import com.luc4n3x.levyra.player.belongsTo
 import com.luc4n3x.levyra.player.sectionLoopPollDelayMs
 import com.luc4n3x.levyra.player.sectionLoopRestartTarget
@@ -469,6 +473,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     val showMixChapters: StateFlow<Boolean> = _showMixChapters.asStateFlow()
     private val _showSmartAudioProfiles = MutableStateFlow(false)
     val showSmartAudioProfiles: StateFlow<Boolean> = _showSmartAudioProfiles.asStateFlow()
+    private val _showAutoMixStudio = MutableStateFlow(false)
+    val showAutoMixStudio: StateFlow<Boolean> = _showAutoMixStudio.asStateFlow()
     private val jamBridge = object : JamPlayerBridge {
         override fun snapshot(): JamPlaybackSnapshot = jamPlaybackSnapshot()
 
@@ -3071,6 +3077,51 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun setPitch(value: Float) = playbackPreferences.setPitch(value)
 
     fun setGaplessEnabled(value: Boolean) = playbackPreferences.setGaplessEnabled(value)
+
+    fun setTransitionMode(mode: PlaybackTransitionMode) = playbackPreferences.setTransitionMode(mode)
+
+    fun setAutoMixAutomatic(value: Boolean) = playbackPreferences.setAutoMixAutomatic(value)
+
+    fun setAutoMixIntensity(value: MixIntensity) = playbackPreferences.setAutoMixIntensity(value)
+
+    fun setAutoMixSmartLoop(value: Boolean) = playbackPreferences.setAutoMixSmartLoop(value)
+
+    fun setAutoMixHarmonic(value: Boolean) = playbackPreferences.setAutoMixHarmonic(value)
+
+    private var autoMixModelJob: Job? = null
+
+    fun refreshAutoMixModel() {
+        viewModelScope.launch(Dispatchers.IO) { AutoMixNeural.refresh(getApplication()) }
+    }
+
+    fun downloadAutoMixModel() {
+        if (autoMixModelJob?.isActive == true) return
+        autoMixModelJob = viewModelScope.launch { AutoMixNeural.download(getApplication()) }
+    }
+
+    fun cancelAutoMixModelDownload() {
+        autoMixModelJob?.cancel()
+    }
+
+    fun deleteAutoMixModel() {
+        autoMixModelJob?.cancel()
+        viewModelScope.launch(Dispatchers.IO) { AutoMixNeural.delete(getApplication()) }
+    }
+
+    fun openAutoMixStudio() {
+        _showAutoMixStudio.value = true
+    }
+
+    fun closeAutoMixStudio() {
+        _showAutoMixStudio.value = false
+    }
+
+    fun clearAutoMixAnalysis(onCleared: () -> Unit) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { AutoMixAnalysisStore.clear(getApplication()) }
+            onCleared()
+        }
+    }
 
     fun setPreloadNextTrack(value: Boolean) {
         updateAudioSettings(_state.value.audioSettings.copy(preloadNextTrack = value))

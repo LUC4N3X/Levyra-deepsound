@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.domain
 
+import com.luc4n3x.levyra.automix.plan.MixIntensity
+
 enum class ReplayGainMode(val storageValue: String) {
     OFF("off"),
     TRACK("track"),
@@ -156,6 +158,11 @@ data class LevyraAudioSettings(
     val limiterEnabled: Boolean = true,
     val crossfadeSeconds: Int = 0,
     val djSoftMode: Boolean = false,
+    val autoMixEnabled: Boolean = false,
+    val autoMixAutomatic: Boolean = true,
+    val autoMixIntensity: MixIntensity = MixIntensity.BALANCED,
+    val autoMixSmartLoop: Boolean = true,
+    val autoMixHarmonic: Boolean = true,
     val replayGainEnabled: Boolean = false,
     val replayGainMode: ReplayGainMode = ReplayGainMode.OFF,
     val replayGainPreampDb: Float = 0f,
@@ -348,3 +355,26 @@ val ADVANCED_QUEUE_PREFETCH_OPTIONS: List<Int> = listOf(ADVANCED_QUEUE_PREFETCH_
 
 fun normalizeAdvancedQueuePrefetchTracks(value: Int): Int =
     if (value in ADVANCED_QUEUE_PREFETCH_OFF..ADVANCED_QUEUE_PREFETCH_MAX) value else ADVANCED_QUEUE_PREFETCH_OFF
+
+enum class PlaybackTransitionMode { OFF, GAPLESS, CROSSFADE, AUTOMIX }
+
+private const val DEFAULT_CROSSFADE_SECONDS = 6
+
+val LevyraAudioSettings.transitionMode: PlaybackTransitionMode
+    get() = when {
+        autoMixEnabled -> PlaybackTransitionMode.AUTOMIX
+        gaplessEnabled && crossfadeSeconds > 0 -> PlaybackTransitionMode.CROSSFADE
+        gaplessEnabled -> PlaybackTransitionMode.GAPLESS
+        else -> PlaybackTransitionMode.OFF
+    }
+
+fun LevyraAudioSettings.withTransitionMode(mode: PlaybackTransitionMode): LevyraAudioSettings = when (mode) {
+    PlaybackTransitionMode.OFF -> copy(autoMixEnabled = false, gaplessEnabled = false, crossfadeSeconds = 0)
+    PlaybackTransitionMode.GAPLESS -> copy(autoMixEnabled = false, gaplessEnabled = true, crossfadeSeconds = 0)
+    PlaybackTransitionMode.CROSSFADE -> copy(
+        autoMixEnabled = false,
+        gaplessEnabled = true,
+        crossfadeSeconds = crossfadeSeconds.takeIf { it > 0 } ?: DEFAULT_CROSSFADE_SECONDS
+    )
+    PlaybackTransitionMode.AUTOMIX -> copy(autoMixEnabled = true)
+}

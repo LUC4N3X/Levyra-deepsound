@@ -198,6 +198,7 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 - [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor) and [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) form the base of LevyraExtractor.
 - [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) handles YouTube cipher deobfuscation and PoToken generation, with [faraday](https://github.com/MetrolistGroup/faraday) as a fallback config source.
 - [Metrolist](https://github.com/MetrolistGroup/Metrolist) was a reference for renderer recovery and TTML lyrics parsing.
+- [BitChord](https://github.com/kushagrasinghx/BitChord) inspired AutoMix. I wrote Levyra's mix engine myself, using [Beat This!](https://github.com/CPJKU/beat_this) to find beats and downbeats and [ONNX Runtime](https://github.com/microsoft/onnxruntime) to run that model on the device.
 - [LRCLIB](https://lrclib.net/) provides line-synced lyrics, and [BetterLyrics](https://github.com/boidushya/better-lyrics) provides word-by-word TTML lyrics.
 - [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/) power segment skipping and community video titles.
 - [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements behind the AutoEQ preset catalog.
