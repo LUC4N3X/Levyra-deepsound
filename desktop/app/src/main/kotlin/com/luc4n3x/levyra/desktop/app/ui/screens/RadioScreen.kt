@@ -306,7 +306,10 @@ private fun StationGrid(
         val columns = if (maxWidth > 900.dp) 2 else 1
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             rows.chunked(columns).forEachIndexed { rowIndex, chunk ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.zIndex(if (chunk.any { it.saved.uuid == reorder.dragging }) 1f else 0f),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     chunk.forEachIndexed { offset, row ->
                         val cell = Modifier.weight(1f)
                         StationRow(

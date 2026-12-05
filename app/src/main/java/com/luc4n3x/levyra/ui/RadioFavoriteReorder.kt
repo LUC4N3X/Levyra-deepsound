@@ -25,6 +25,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
@@ -148,7 +149,10 @@ internal fun LazyItemScope.RadioFavoriteReorderItem(
             .zIndex(if (dragging) 1f else 0f)
             .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
             .radioFavoriteDrag(reorder, key) { lift }
-            .semantics { customActions = actions }
+            .semantics(mergeDescendants = true) {
+                contentDescription = station.name
+                customActions = actions
+            }
     ) {
         content()
     }

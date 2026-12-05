@@ -14,4 +14,11 @@ class RadioFavoriteReorderTest {
         assertNull(movedRadioFavoriteKeys(keys, "c", 1))
         assertNull(movedRadioFavoriteKeys(keys, "missing", 1))
     }
+
+    @Test
+    fun draggedRowLandsWhereLayoutPlacesItWhenSizesDiffer() {
+        assertEquals(150, reorderLandingOffset(targetOffset = 120, targetSize = 60, draggedSize = 30, forward = true))
+        assertEquals(120, reorderLandingOffset(targetOffset = 120, targetSize = 60, draggedSize = 30, forward = false))
+        assertEquals(120, reorderLandingOffset(targetOffset = 120, targetSize = 60, draggedSize = 60, forward = true))
+    }
 }

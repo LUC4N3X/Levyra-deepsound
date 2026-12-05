@@ -48,7 +48,7 @@ internal class LazyListReorderState(private val listState: LazyListState) {
                     listState.requestScrollToItem(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
                 }
                 localOrder = keys.toMutableList().apply { add(to, removeAt(from)) }
-                offsetState.floatValue += item.offset - target.offset
+                offsetState.floatValue += item.offset - reorderLandingOffset(target.offset, target.size, item.size, forward = to > from)
                 swapped = true
             }
         }
@@ -87,3 +87,6 @@ internal class LazyListReorderState(private val listState: LazyListState) {
     private fun sameMembers(first: List<String>, second: List<String>): Boolean =
         first.size == second.size && first.toSet() == second.toSet()
 }
+
+internal fun reorderLandingOffset(targetOffset: Int, targetSize: Int, draggedSize: Int, forward: Boolean): Int =
+    if (forward) targetOffset + targetSize - draggedSize else targetOffset

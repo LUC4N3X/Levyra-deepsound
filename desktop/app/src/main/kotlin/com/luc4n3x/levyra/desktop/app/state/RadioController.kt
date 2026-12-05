@@ -18,6 +18,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 
@@ -59,6 +61,7 @@ internal class RadioController(
     )
     val radio: StateFlow<RadioUiState> = state.asStateFlow()
     private var job: Job? = null
+    private val favoritesWrite = Mutex()
 
     fun open(country: String) {
         val region = country.trim().uppercase().take(2)
@@ -91,17 +94,24 @@ internal class RadioController(
         }
         val order = state.value.favoriteOrder.filterNot { it == station.uuid }
         state.update { it.copy(favorites = updated, favoriteOrder = order) }
-        scope.launch {
-            runCatching { store.write(updated) }
-            runCatching { orderStore.write(order) }
-        }
+        persistFavorites()
     }
 
     fun setFavoriteOrder(ids: List<String>) {
         val order = customRadioFavoriteOrder(state.value.favorites.map { it.uuid }, ids)
         if (state.value.favoriteOrder == order) return
         state.update { it.copy(favoriteOrder = order) }
-        scope.launch { runCatching { orderStore.write(order) } }
+        persistFavorites()
+    }
+
+    private fun persistFavorites() {
+        scope.launch {
+            favoritesWrite.withLock {
+                val latest = state.value
+                runCatching { store.write(latest.favorites) }
+                runCatching { orderStore.write(latest.favoriteOrder) }
+            }
+        }
     }
 
     fun setFavoriteSort(sort: RadioFavoriteSort) {
