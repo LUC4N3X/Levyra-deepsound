@@ -592,9 +592,7 @@ private class YoutubeLocalDecoderEngine(
                 currentEpoch = configStore.epoch
             )
         ) {
-            if (current is YoutubeCipherWebRuntime && quickJsEligible(config)) {
-                scheduleQuickJsUpgrade(current, player, config)
-            }
+            scheduleQuickJsUpgrade(current, player, config)
             return current
         }
         if (current?.isDead == true) {
@@ -688,6 +686,7 @@ private class YoutubeLocalDecoderEngine(
         player: YoutubePlayerScript,
         config: YoutubePlayerCipherConfig
     ) {
+        if (webRuntime !is YoutubeCipherWebRuntime || !quickJsEligible(config)) return
         if (!quickJsUpgradeInFlight.compareAndSet(false, true)) return
         upgradeScope.launch {
             try {
