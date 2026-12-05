@@ -27,7 +27,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import javax.imageio.ImageIO
@@ -38,6 +40,7 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
     private val client = EditorialPicksClient(this.http)
     private val memory = ConcurrentHashMap<String, EditorialPickPlaylist>()
     private val locks = ConcurrentHashMap<String, Mutex>()
+    private val fetchPermit = Semaphore(1)
 
     suspend fun cards(languageTag: String): List<MoodPlaylist> = coroutineScope {
         EditorialPickCatalog.sources(languageTag).map { source ->
@@ -72,7 +75,7 @@ class EditorialPicksService(http: OkHttpClient, private val coverDirectory: Path
         locks.getOrPut(source.cacheKey) { Mutex() }.withLock {
             val cached = memory[source.cacheKey]
             if (cached?.isFresh() == true) return@withLock cached
-            val fetched = runCatchingKeepingCancellation { client.fetch(source) }
+            val fetched = fetchPermit.withPermit { runCatchingKeepingCancellation { client.fetch(source) } }
             if (fetched == null || fetched.tracks.isEmpty()) return@withLock cached
             EditorialPickPlaylist(System.currentTimeMillis(), fetched.tracks, fetched.coverUrl).also { memory[source.cacheKey] = it }
         }

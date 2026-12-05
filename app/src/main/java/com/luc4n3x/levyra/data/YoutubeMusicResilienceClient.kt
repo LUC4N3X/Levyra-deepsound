@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import com.luc4n3x.levyra.data.editorial.bytesWithin
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.data.network.YoutubeRegionProfile
 import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
@@ -188,19 +189,20 @@ internal class YoutubeMusicResilienceClient(
 
         try {
             if (leader.get()) {
-                try {
-                    val root = cached(requestKey)
-                        ?: performRequest(kind, languageCode, browseId, params, continuation, query)
-                    if (root != null) {
-                        cache(
-                            requestKey,
-                            root,
-                            if (continuation.isBlank()) DEFAULT_CACHE_TTL_MS else CONTINUATION_CACHE_TTL_MS
-                        )
-                    }
-                    shared.complete(root?.toString())
+                return try {
+                    val response = cachedResponse(requestKey)
+                        ?: performRequest(kind, languageCode, browseId, params, continuation, query)?.also {
+                            cache(
+                                requestKey,
+                                it.payload,
+                                if (continuation.isBlank()) DEFAULT_CACHE_TTL_MS else CONTINUATION_CACHE_TTL_MS
+                            )
+                        }
+                    shared.complete(response?.payload)
+                    response?.root
                 } catch (error: Exception) {
                     shared.completeExceptionally(error)
+                    null
                 }
             }
             return shared.await(TOTAL_REQUEST_BUDGET_MS)?.let(::JSONObject)
@@ -222,7 +224,7 @@ internal class YoutubeMusicResilienceClient(
         params: String,
         continuation: String,
         query: String
-    ): JSONObject? {
+    ): YoutubeMusicParsedResponse? {
         val deadline = monotonicClock() + TOTAL_REQUEST_BUDGET_MS
         val affectsProfileHealth = kind != YoutubeMusicRequestKind.SEARCH_SUGGESTIONS
         val orderedProfiles = orderedProfiles(clock()).let { candidates ->
@@ -306,7 +308,7 @@ internal class YoutubeMusicResilienceClient(
                 }
                 continue
             }
-            if (!isUseful(kind, root)) {
+            if (!isUseful(kind, root, response.body)) {
                 if (affectsProfileHealth) {
                     if (isRequestScopedDenial(response.code, response.body)) {
                         deferredDenials += YoutubeMusicDeferredFailure(
@@ -337,7 +339,7 @@ internal class YoutubeMusicResilienceClient(
             if (affectsProfileHealth) {
                 recordSuccess(profile, response.latencyMs, clock())
             }
-            return root
+            return YoutubeMusicParsedResponse(root, response.body)
         }
 
         if (affectsProfileHealth) {
@@ -483,9 +485,8 @@ internal class YoutubeMusicResilienceClient(
             reason.contains("login", ignoreCase = true)
     }
 
-    private fun isUseful(kind: YoutubeMusicRequestKind, root: JSONObject): Boolean {
+    private fun isUseful(kind: YoutubeMusicRequestKind, root: JSONObject, raw: String): Boolean {
         if (root.has("error")) return false
-        val raw = root.toString()
         return when (kind) {
             YoutubeMusicRequestKind.SEARCH -> SEARCH_MARKERS.any(raw::contains)
             YoutubeMusicRequestKind.SEARCH_SUGGESTIONS -> SEARCH_SUGGESTION_MARKERS.any(raw::contains)
@@ -507,7 +508,9 @@ internal class YoutubeMusicResilienceClient(
         }
     }
 
-    private fun cached(key: String): JSONObject? = synchronized(cacheLock) {
+    private fun cached(key: String): JSONObject? = cachedResponse(key)?.root
+
+    private fun cachedResponse(key: String): YoutubeMusicParsedResponse? = synchronized(cacheLock) {
         val entry = responseCache[key] ?: return@synchronized null
         if (clock() >= entry.expiresAtMs) {
             responseCache.remove(key)
@@ -519,11 +522,11 @@ internal class YoutubeMusicResilienceClient(
             responseCache.remove(key)
             responseCacheBytes -= entry.sizeBytes
         }
-        parsed
+        parsed?.let { YoutubeMusicParsedResponse(it, entry.payload) }
     }
 
-    private fun cache(key: String, root: JSONObject, ttlMs: Long) = synchronized(cacheLock) {
-        val payload = root.toString()
+    private fun cache(key: String, payload: String, ttlMs: Long) = synchronized(cacheLock) {
+        if (payload.length > MAX_SINGLE_CACHE_ENTRY_BYTES) return@synchronized
         val sizeBytes = payload.toByteArray(StandardCharsets.UTF_8).size.toLong()
         if (sizeBytes > MAX_SINGLE_CACHE_ENTRY_BYTES) return@synchronized
 
@@ -686,6 +689,8 @@ private data class YoutubeMusicDeferredFailure(
     val now: Long
 )
 
+private class YoutubeMusicParsedResponse(val root: JSONObject, val payload: String)
+
 private class YoutubeMusicInFlightRequest {
     private val references = AtomicInteger(1)
     private val completed = CountDownLatch(1)
@@ -765,14 +770,20 @@ private class OkHttpYoutubeMusicTransport(context: Context?) : YoutubeMusicTrans
         val cancellation = watchPlaybackCancellation(call::cancel)
         return try {
             call.execute().use { response ->
+                val body = response.body.bytesWithin(MAX_RESPONSE_BYTES)
+                    ?: throw IOException("YouTube Music response exceeds $MAX_RESPONSE_BYTES bytes")
                 YoutubeMusicTransportResponse(
                     code = response.code,
-                    body = response.body.string(),
+                    body = body.toString(StandardCharsets.UTF_8),
                     latencyMs = ((System.nanoTime() - startedAt) / 1_000_000L).coerceAtLeast(1L)
                 )
             }
         } finally {
             cancellation.close()
         }
+    }
+
+    private companion object {
+        const val MAX_RESPONSE_BYTES = 6L * 1024L * 1024L
     }
 }

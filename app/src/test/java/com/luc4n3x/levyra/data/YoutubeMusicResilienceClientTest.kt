@@ -372,6 +372,39 @@ class YoutubeMusicResilienceClientTest {
     }
 
     @Test
+    fun successfulConcurrentRequestsShareOneResponseWithSeparateTrees() {
+        val calls = AtomicInteger()
+        val firstEntered = CountDownLatch(1)
+        val releaseFirst = CountDownLatch(1)
+        val client = client { _ ->
+            calls.incrementAndGet()
+            firstEntered.countDown()
+            releaseFirst.await(5, TimeUnit.SECONDS)
+            YoutubeMusicTransportResponse(200, validSearch(), 10L)
+        }
+        val executor = Executors.newFixedThreadPool(2)
+
+        try {
+            val leader = executor.submit<JSONObject?> { client.search("same shared query", "it") }
+            assertTrue(firstEntered.await(5, TimeUnit.SECONDS))
+            val waiter = executor.submit<JSONObject?> { client.search("same shared query", "it") }
+            assertTrue(awaitCondition { client.inFlightReferenceCounts().any { it == 2 } })
+            releaseFirst.countDown()
+
+            val leaderRoot = leader.get(5, TimeUnit.SECONDS)
+            val waiterRoot = waiter.get(5, TimeUnit.SECONDS)
+            assertNotNull(leaderRoot)
+            assertNotNull(waiterRoot)
+            assertTrue(leaderRoot !== waiterRoot)
+            assertEquals(leaderRoot.toString(), waiterRoot.toString())
+            assertEquals(1, calls.get())
+        } finally {
+            releaseFirst.countDown()
+            executor.shutdownNow()
+        }
+    }
+
+    @Test
     fun fallbackChainHonorsOneOverallDeadline() {
         var now = 1_700_000_000_000L
         val timeouts = mutableListOf<Long>()

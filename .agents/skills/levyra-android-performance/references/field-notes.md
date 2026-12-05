@@ -47,6 +47,17 @@ caused real regressions.
   call held a 2.5M-char FEmusic browse JSON plus its parsed tree. Heavy browse
   parses run behind a shared `Semaphore(2)`; never `async` one network-plus-parse
   per item without a bound.
+- Home OOM on 128 MB heaps (#1455, #1459) had three sources. Editorial picks
+  fetched every Amazon page at once (3-6 MB each, about 20 MB with its string
+  and tree); fetches now share a `Semaphore(1)` on Android and desktop. The
+  InnerTube client serialized each parsed tree back to a string three times
+  (cache, in-flight sharing, marker scan); it now keeps the raw body. A
+  generic-client fallback returned an 8.9M-char page with no music renderers
+  (about 48 MB on one thread); InnerTube bodies above 6 MiB now fail that
+  attempt and the next profile runs.
+- `dumpsys meminfo` Heap Alloc near the limit without an OOM is normal GC
+  headroom, not retained memory. Judge fixes on OOM/crash counts over several
+  runs and on reachable size in a heap dump.
 - Validate low-heap fixes on a build without the update screen
   (`-PlevyraFdroidBuild=true`), or Home never composes and the test is void.
 - Heap dumps: `am dumpheap` on the burst (about 11 s after cold start), then
