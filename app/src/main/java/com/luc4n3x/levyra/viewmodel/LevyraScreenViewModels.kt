@@ -574,7 +574,7 @@ class LibraryViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::li
     fun openPlaylist(playlistId: String) = root.openPlaylist(playlistId)
     fun openPlaylistStudio(playlistId: String? = null) = root.openPlaylistStudio(playlistId)
     fun pauseDownload(taskKey: String) = root.pauseDownload(taskKey)
-    fun playDownloaded(download: DownloadedTrack) = root.playDownloaded(download)
+    fun playDownloaded(download: DownloadedTrack, downloads: List<DownloadedTrack>) = root.playDownloaded(download, downloads)
     fun playDownloads(downloads: List<DownloadedTrack>, shuffled: Boolean) = root.playDownloads(downloads, shuffled)
     val offlineTransfers: StateFlow<com.luc4n3x.levyra.domain.OfflineTransferState> get() = root.offlineTransfers
     fun playFrom(list: List<Track>, track: Track, loopOnCompletion: Boolean = false) = root.playFrom(list, track, loopOnCompletion)

@@ -7185,7 +7185,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun ensureExploreCategoryArtwork(params: String, allowTrackFallback: Boolean) =
         explore.ensureExploreCategoryArtwork(params, allowTrackFallback)
 
-    fun playDownloaded(download: DownloadedTrack) = offlineDownloads.playDownloaded(download)
+    fun playDownloaded(download: DownloadedTrack, downloads: List<DownloadedTrack> = emptyList()) =
+        offlineDownloads.playDownloaded(download, downloads)
 
     fun playDownloads(downloads: List<DownloadedTrack>, shuffled: Boolean) =
         offlineDownloads.playDownloads(downloads, shuffled)

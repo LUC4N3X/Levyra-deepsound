@@ -14,7 +14,7 @@ object PrefetchPlanner {
             queue.repeat == RepeatMode.ALL -> queue.items.firstOrNull()
             else -> null
         } ?: return null
-        if (candidate.id == queue.current?.id) return null
+        if (candidate.playbackQueueKey == queue.current?.playbackQueueKey) return null
         return candidate
     }
 

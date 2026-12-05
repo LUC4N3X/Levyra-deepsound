@@ -34,6 +34,7 @@ import com.luc4n3x.levyra.player.offline.DownloadQualityProbe
 import com.luc4n3x.levyra.player.offline.OfflineAudioExporter
 import com.luc4n3x.levyra.player.offline.work.OfflineDownloadBatchRef
 import com.luc4n3x.levyra.player.offline.work.OfflineExportWorker
+import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.artistCatalogCopy
 import com.luc4n3x.levyra.ui.i18n.smartOfflineCopy
@@ -747,12 +748,24 @@ internal class OfflineDownloadsController(
         return raw.ifBlank { "unknown-${track.hashCode()}" }
     }
 
-    fun playDownloaded(download: DownloadedTrack) {
+    fun playDownloaded(download: DownloadedTrack, downloads: List<DownloadedTrack>) {
         if (download.uri.isBlank()) {
             uiState.update { it.copy(playerError = "File offline non disponibile") }
             return
         }
-        host.playOfflineQueue(listOf(offlinePlaybackTrack(download)), 0)
+        val selected = offlinePlaybackTrack(download)
+        val selectedIdentity = playbackQueueIdentity(selected)
+        val tracks = downloads.asSequence()
+            .filter { it.uri.isNotBlank() && it.title.isNotBlank() }
+            .map(::offlinePlaybackTrack)
+            .distinctBy(::playbackQueueIdentity)
+            .toList()
+        val startIndex = tracks.indexOfFirst { playbackQueueIdentity(it) == selectedIdentity }
+        if (startIndex >= 0) {
+            host.playOfflineQueue(tracks, startIndex)
+        } else {
+            host.playOfflineQueue(listOf(selected), 0)
+        }
     }
 
     fun playDownloads(downloads: List<DownloadedTrack>, shuffled: Boolean) {

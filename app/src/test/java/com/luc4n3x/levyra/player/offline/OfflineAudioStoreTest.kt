@@ -262,7 +262,7 @@ class OfflineAudioStoreTest {
         val builder = controller
             .substringAfter("private fun offlinePlaybackTrack(download: DownloadedTrack): Track =")
             .substringBefore("source = \"Offline\"")
-        assertTrue(controller.contains("host.playOfflineQueue(listOf(offlinePlaybackTrack(download)), 0)"))
+        assertTrue(controller.contains("val selected = offlinePlaybackTrack(download)"))
         assertTrue(controller.contains("downloads.filter { it.uri.isNotBlank() }.map(::offlinePlaybackTrack)"))
         assertTrue(builder.contains("thumbnailUrl = downloadArtworkModel(download.uri, download.artworkUrl),"))
         assertFalse(builder.contains("thumbnailUrl = \"\""))

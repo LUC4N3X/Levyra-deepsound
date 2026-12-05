@@ -27,6 +27,7 @@ import com.luc4n3x.levyra.desktop.player.PlayerEvent
 import com.luc4n3x.levyra.desktop.player.PlayerQueue
 import com.luc4n3x.levyra.desktop.player.PrefetchPlanner
 import com.luc4n3x.levyra.desktop.player.RepeatMode
+import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicLong
@@ -670,10 +671,11 @@ class PlaybackController(
 
     private fun updateTrackMetadata(track: Track) {
         val queue = internalState.value.queue
-        val position = queue.items.indexOfFirst { it.id == track.id }
+        val key = track.playbackQueueKey
+        val position = queue.items.indexOfFirst { it.playbackQueueKey == key }
         if (position < 0) return
         val items = queue.items.toMutableList().apply { set(position, track) }
-        val original = queue.original.map { if (it.id == track.id) track else it }
+        val original = queue.original.map { if (it.playbackQueueKey == key) track else it }
         internalState.update { state -> state.copy(queue = queue.copy(items = items, original = original)) }
     }
 
@@ -738,7 +740,7 @@ class PlaybackController(
                 DesktopDiagnostics.background("sponsor segments of ${track.title}", error)
                 return@launch
             }
-            if (segments.isNotEmpty() && internalState.value.queue.current?.id == track.id) {
+            if (segments.isNotEmpty() && internalState.value.queue.current?.playbackQueueKey == track.playbackQueueKey) {
                 sponsorSegments.set(segments)
             }
         }
@@ -768,7 +770,8 @@ class PlaybackController(
         if (current.sleepTimer.mode == SleepTimerMode.END_OF_TRACK) return
         val playing = current.queue.current ?: return
         val next = PrefetchPlanner.handoffTrack(current.queue) ?: return
-        if (next.id == preparedTrackId) {
+        val nextKey = next.playbackQueueKey
+        if (nextKey == preparedTrackId) {
             maybeStartCrossfade(current.positionMs, current.durationMs)
             return
         }
@@ -783,13 +786,13 @@ class PlaybackController(
             return
         }
         val pending = synchronized(transitionLock) {
-            if (transitionActive || next.id == handoffAttemptedTrackId || next.id == rejectedHandoffTrackId || prepareJob != null) {
+            if (transitionActive || nextKey == handoffAttemptedTrackId || next.id == rejectedHandoffTrackId || prepareJob != null) {
                 null
             } else {
                 playerScope.launch(start = CoroutineStart.LAZY) {
                     prepareCompanion(next, transitionMs)
                 }.also { job ->
-                    handoffAttemptedTrackId = next.id
+                    handoffAttemptedTrackId = nextKey
                     prepareJob = job
                 }
             }
@@ -799,6 +802,7 @@ class PlaybackController(
 
     private suspend fun prepareCompanion(next: Track, transitionMs: Long) {
         val ownerJob = currentCoroutineContext()[Job]
+        val nextKey = next.playbackQueueKey
         var published = false
         try {
             val companion = ensureCompanion() ?: return
@@ -822,11 +826,11 @@ class PlaybackController(
                 if (
                     prepareJob !== ownerJob ||
                     transitionActive ||
-                    PrefetchPlanner.handoffTrack(internalState.value.queue)?.id != next.id
+                    PrefetchPlanner.handoffTrack(internalState.value.queue)?.playbackQueueKey != nextKey
                 ) {
                     false
                 } else {
-                    preparedTrackId = next.id
+                    preparedTrackId = nextKey
                     preparedTransitionMs = transitionMs
                     preparedStreamLabel = source.label
                     preparedFromLocalLibrary = source.fromLocalLibrary
@@ -842,7 +846,7 @@ class PlaybackController(
             synchronized(transitionLock) {
                 if (prepareJob === ownerJob) {
                     prepareJob = null
-                    if (!published && handoffAttemptedTrackId == next.id) {
+                    if (!published && handoffAttemptedTrackId == nextKey) {
                         handoffAttemptedTrackId = ""
                     }
                 }
@@ -1032,7 +1036,7 @@ class PlaybackController(
             }
             val expected = preparedTrackId
             val candidate = internalState.value.queue.advance(automatic = true)
-            if (candidate == null || candidate.current?.id != expected) {
+            if (candidate == null || candidate.current?.playbackQueueKey != expected) {
                 transitionActive = false
                 preparedTrackId = ""
                 preparedTransitionMs = 0L
@@ -1047,7 +1051,7 @@ class PlaybackController(
             advanced = candidate
             outgoing = player
             streamLabel = preparedStreamLabel
-            playingLibraryTrackId = if (preparedFromLocalLibrary) expected else ""
+            playingLibraryTrackId = if (preparedFromLocalLibrary) candidate.current?.id.orEmpty() else ""
             player = incoming
             companionPlayer = outgoing
             preparedTrackId = ""
