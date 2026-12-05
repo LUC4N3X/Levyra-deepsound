@@ -46,7 +46,7 @@ internal data class AudioOffloadInputs(
             return AudioOffloadInputs(
                 preference = normalized.audioOffloadPreference,
                 aaudioOutputActive = normalized.aaudioOutputEnabled && aaudioOutputSupported,
-                crossfadeActive = normalized.gaplessEnabled && normalized.crossfadeSeconds > 0,
+                crossfadeActive = normalized.autoMixEnabled || (normalized.gaplessEnabled && normalized.crossfadeSeconds > 0),
                 dspActive = normalized.equalizerEnabled || parametricActive || enhancedAudioRequiresPcmProcessing ||
                     normalized.nightListeningEnabled || normalized.adaptiveListeningEnabled || normalized.headphoneSpatializationEnabled ||
                     sleepTimbreSofteningActive ||

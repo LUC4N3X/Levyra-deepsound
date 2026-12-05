@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.domain.PlaybackTransitionMode
+import com.luc4n3x.levyra.domain.transitionMode
+import com.luc4n3x.levyra.ui.i18n.autoMixCopy
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.PI
@@ -264,6 +267,7 @@ internal fun AudioSettingsPanel(
     onAaudioOutput: (Boolean) -> Unit,
     onAudioOffloadPreference: (AudioOffloadPreference) -> Unit = {},
     spectrumVisualizer: SpectrumVisualizerControls? = null,
+    autoMix: AutoMixControls? = null,
     onPlaybackBuffer: (PlaybackBufferSettings) -> Unit,
     onResetEqualizer: () -> Unit,
     onApplyAutoEq: (AutoEqImporter.ImportedProfile) -> Unit,
@@ -290,6 +294,7 @@ internal fun AudioSettingsPanel(
     val parametricProfileCopy = strings.parametricProfileCopy()
     val outputState = rememberLevyraAudioOutputState()
     val bufferCopy = playbackBufferCopy(strings.code)
+    val autoMixCopy = remember(strings.code) { autoMixCopy(strings.code) }
     val blocker = remember { MutableInteractionSource() }
     val equalizerEnabled = audioSettings.equalizerEnabled
     var showAutoEqImport by remember { mutableStateOf(false) }
@@ -619,13 +624,15 @@ internal fun AudioSettingsPanel(
                 }
 
                 if (panelTab == AudioPanelTab.PLAYBACK) {
-                item { AudioSectionLabel(strings.audioSectionPlayback) }
+                item { AudioSectionLabel(autoMix?.let { autoMixCopy.transitions } ?: strings.audioSectionPlayback) }
+                autoMix?.let { controls -> autoMixTransitionItems(audioSettings, autoMixCopy, controls) }
+                if (autoMix == null || audioSettings.transitionMode == PlaybackTransitionMode.CROSSFADE) {
                 item {
                     AudioSliderRow(
                         title = strings.crossfade,
                         valueLabel = "${audioSettings.crossfadeSeconds}s",
                         value = audioSettings.crossfadeSeconds.toFloat(),
-                        range = 0f..12f,
+                        range = if (autoMix == null) 0f..12f else 1f..12f,
                         onValue = { onCrossfade(it.roundToInt()) }
                     )
                 }
@@ -645,6 +652,8 @@ internal fun AudioSettingsPanel(
                         onCheckedChange = onDjSoft
                     )
                 }
+                }
+                if (autoMix == null) {
                 item {
                     AudioToggleRow(
                         title = strings.gapless,
@@ -653,6 +662,8 @@ internal fun AudioSettingsPanel(
                         onCheckedChange = onGapless
                     )
                 }
+                }
+                if (autoMix != null) item { AudioSectionLabel(strings.audioSectionPlayback) }
                 item {
                     AudioToggleRow(
                         title = strings.preloadNextTrack,
@@ -1640,7 +1651,7 @@ private fun AudioPanelTabs(
 }
 
 @Composable
-private fun AudioCard(content: @Composable () -> Unit) {
+internal fun AudioCard(content: @Composable () -> Unit) {
     Surface(
         color = AudioCardSurface,
         shape = CardShape,
@@ -1929,7 +1940,7 @@ private fun AudioEqualizerSwitchRow(
 }
 
 @Composable
-private fun AudioCardHeader(title: String, trailing: String) {
+internal fun AudioCardHeader(title: String, trailing: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1980,7 +1991,7 @@ private fun AudioEfficiencyRow(
 }
 
 @Composable
-private fun AudioToggleRow(
+internal fun AudioToggleRow(
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -2254,7 +2265,7 @@ internal fun audioSegmentWidths(naturalWidths: List<Int>, availableWidth: Int, g
 }
 
 @Composable
-private fun AudioQualityRow(
+internal fun AudioQualityRow(
     selected: String,
     labels: List<Pair<String, String>>,
     gutter: Dp = AudioPanelGutter,
@@ -2647,7 +2658,7 @@ private fun AudioLevelSlider(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AudioActionButton(
+internal fun AudioActionButton(
     label: String,
     icon: ImageVector,
     primary: Boolean,

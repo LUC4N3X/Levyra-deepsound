@@ -71,3 +71,18 @@ changes.
 - Recovery after process death (`restoreCurrentPlayback`) uses the same
   downloaded-record lookup as the service skip path, so an `Offline` queue entry
   whose stored `streamUrl` is not local still restores from its download.
+
+## AutoMix (#1305)
+
+- A Kotlin `finally` block that calls a suspend function is copied onto every
+  exit path. In a long transition coroutine this pushed the method past ART's
+  compiler instruction limit, so it ran interpreted. Keep cleanup in a short
+  wrapper and move the body to its own function.
+- In a Media3 Transformer analyzer `BaseAudioProcessor`, the input buffer can be
+  the processor's own output buffer. `replaceOutputBuffer` then clears it and
+  `put` throws "The source buffer is this buffer". Copy the input into a
+  reusable array before calling `replaceOutputBuffer`.
+- A user seek inside the AutoMix planning window must cancel the pending
+  transition so it is planned again from the new position. AutoMix's own
+  seeks happen on the secondary player, or while
+  `isQueueTransitionInProgress` is set, so the guard ignores them.
