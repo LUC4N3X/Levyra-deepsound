@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.data.editorial
 
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -198,5 +201,13 @@ class EditorialPicksTest {
         assertEquals("", track.streamUrl)
         assertEquals("", track.videoUrl)
         assertEquals(track.id, EditorialPlaylistTrack("song", "ARTIST", "x", 0L, "").toTrack().id)
+    }
+
+    @Test
+    fun responseBodiesAboveTheLimitAreRejectedWithOrWithoutContentLength() {
+        assertEquals("abcd", "abcd".toResponseBody().bytesWithin(4)?.decodeToString())
+        assertNull("abcde".toResponseBody().bytesWithin(4))
+        assertEquals("abcd", Buffer().writeUtf8("abcd").asResponseBody(contentLength = -1L).bytesWithin(4)?.decodeToString())
+        assertNull(Buffer().writeUtf8("abcde").asResponseBody(contentLength = -1L).bytesWithin(4))
     }
 }

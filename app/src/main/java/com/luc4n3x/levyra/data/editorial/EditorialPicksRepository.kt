@@ -11,7 +11,9 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -23,6 +25,7 @@ internal class EditorialPicksRepository private constructor(context: Context) {
     private val cacheDir: File by lazy { File(appContext.cacheDir, CACHE_DIRECTORY) }
     private val memory = ConcurrentHashMap<String, EditorialPickPlaylist>()
     private val locks = ConcurrentHashMap<String, Mutex>()
+    private val fetchPermit = Semaphore(1)
 
     suspend fun cached(source: EditorialPickSource): EditorialPickPlaylist? =
         withContext(Dispatchers.IO) { read(source.cacheKey) }
@@ -33,7 +36,7 @@ internal class EditorialPicksRepository private constructor(context: Context) {
             val cached = read(key)
             if (cached?.isFresh() == true) return@withLock cached
             val fetched = try {
-                client.fetch(source)
+                fetchPermit.withPermit { client.fetch(source) }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
