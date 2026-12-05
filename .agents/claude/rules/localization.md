@@ -2,6 +2,7 @@
 paths:
   - "app/src/main/java/com/luc4n3x/levyra/ui/i18n/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/ui/**/*.kt"
+  - "skins/*/src/main/java/**/*.kt"
 ---
 
 # Localization

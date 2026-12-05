@@ -67,7 +67,7 @@ The transport is a deck console: a recessed carbon tray with mechanical keys tha
 
 ## Tests
 
-`app/src/test/java/com/luc4n3x/levyra/ui/atelier/AtelierShelfModelTest.kt` covers shelf grouping and ordering, slot continuity across the front position, hit testing, groove tracking, clock ordering and ambient tone contrast.
+`skins/atelier/src/test/java/com/luc4n3x/levyra/ui/atelier/AtelierShelfModelTest.kt` covers shelf grouping and ordering, slot continuity across the front position, hit testing, groove tracking, clock ordering and ambient tone contrast.
 
 ## Validation status
 

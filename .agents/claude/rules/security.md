@@ -2,8 +2,9 @@
 paths:
   - "app/src/main/java/com/luc4n3x/levyra/data/network/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/security/**/*.kt"
-  - "app/src/main/java/com/luc4n3x/levyra/data/Youtube*.kt"
+  - "providers/youtube/android/src/main/java/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
   - "app/src/main/AndroidManifest.xml"
   - "desktop/src/**/*.kt"
   - ".github/workflows/**/*.yml"

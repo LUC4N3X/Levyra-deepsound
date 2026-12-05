@@ -11,7 +11,7 @@ on:
       - "app/src/main/java/com/luc4n3x/levyra/data/EditorialChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/ChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/ChartOfficialArtworkResolver.kt"
-      - "app/src/main/java/com/luc4n3x/levyra/data/YoutubeMusicChartsRepository.kt"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeMusicChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt"
       - "app/src/main/java/com/luc4n3x/levyra/viewmodel/LevyraViewModel.kt"
       - "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"

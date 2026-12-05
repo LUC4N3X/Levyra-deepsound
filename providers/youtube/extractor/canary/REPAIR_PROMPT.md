@@ -36,8 +36,8 @@ You may edit only these production areas:
 - `providers/youtube/extractor/extractor/src/main/**`
 - `providers/youtube/extractor/extractor/src/test/**`
 - `app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt`
+- `providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt`
+- `providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt`
 - `app/src/test/java/com/luc4n3x/levyra/data/**`
 
 Do **not** edit:

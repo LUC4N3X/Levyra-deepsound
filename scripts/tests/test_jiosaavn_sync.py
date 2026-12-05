@@ -820,8 +820,8 @@ class TestClassifierAndDeterministicFix(unittest.TestCase):
     def test_deterministic_fixer_only_applies_proven_allowlisted_alternatives(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            kt_rel = "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
-            kt_test_rel = "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt"
+            kt_rel = "providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
+            kt_test_rel = "providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt"
             cfg_rel = "providers/jiosaavn/sync/config.json"
             lyrics_rel = "app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt"
             for rel in (kt_rel, kt_test_rel, cfg_rel, lyrics_rel):
@@ -945,7 +945,7 @@ class TestRepositoryContracts(unittest.TestCase):
     def test_monitor_protocol_matches_android_client(self) -> None:
         api = json.loads((REPO_ROOT / "providers" / "jiosaavn" / "sync" / "config.json").read_text(encoding="utf-8"))["api"]
         endpoints = (
-            REPO_ROOT / "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
+            REPO_ROOT / "providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
         ).read_text(encoding="utf-8")
         lyrics = (
             REPO_ROOT / "app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt"

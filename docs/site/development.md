@@ -139,9 +139,12 @@ desktop/app/build/compose/binaries/main-release/
 ## Repository map
 
 ```text
-app/                 Android client
-desktop/             Windows Desktop client
-modules/             Gradle modules: extraction, js, audio-dsp, native-audio, recognition, baselineprofile
+app/                 Android client shell and shared screens
+providers/           One folder per music service (youtube, jiosaavn, apple, spotify, qobuz, tidal, lastfm)
+skins/               One folder per skin
+modules/             Shared engines: audio-dsp, native-audio, recognition, baselineprofile, nexus, automix
+desktop/             Windows and Linux Desktop client
+vendor/              Vendored third-party sources (QuickJS-NG)
 docs/                Project documentation and website
 scripts/             Build, CI, and validation tools
 ```

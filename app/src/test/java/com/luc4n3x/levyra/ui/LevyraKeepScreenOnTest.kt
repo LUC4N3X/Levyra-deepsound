@@ -1,12 +1,12 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.core.LevyraSourceRoots
 import com.luc4n3x.levyra.domain.LevyraInterfaceSettings
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class LevyraKeepScreenOnTest {
     private fun uiState(
@@ -52,14 +52,10 @@ class LevyraKeepScreenOnTest {
 
     @Test
     fun windowFlagHasExactlyOneOwner() {
-        val root = listOf(
-            File("src/main/java/com/luc4n3x/levyra"),
-            File("app/src/main/java/com/luc4n3x/levyra")
-        ).first { it.isDirectory }
-        val writers = root.walkTopDown()
-            .filter { it.isFile && it.extension == "kt" && "FLAG_KEEP_SCREEN_ON" in it.readText() }
+        val writers = LevyraSourceRoots.kotlinFiles()
+            .map { it.toFile() }
+            .filter { "FLAG_KEEP_SCREEN_ON" in it.readText() }
             .map { it.name }
-            .toList()
         assertEquals(listOf("LevyraKeepScreenOn.kt"), writers)
     }
 }

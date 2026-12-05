@@ -1,10 +1,10 @@
 package com.luc4n3x.levyra.ui.player
 
+import com.luc4n3x.levyra.core.LevyraSourceRoots
 import com.luc4n3x.levyra.domain.PlayerVisualMode
 import com.luc4n3x.levyra.ui.LevyraPlayerPane
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -66,12 +66,5 @@ class VelvetIsolationTest {
         assertTrue(source("ui/player/PlayerDeckFlow.kt").readText().contains("FlowTrackShift"))
     }
 
-    private fun source(path: String): File {
-        val file = listOf(
-            File("src/main/java/com/luc4n3x/levyra/$path"),
-            File("app/src/main/java/com/luc4n3x/levyra/$path")
-        ).firstOrNull { it.isFile }
-        assertNotNull("missing $path", file)
-        return requireNotNull(file)
-    }
+    private fun source(path: String): File = LevyraSourceRoots.sourceFile(path).toFile()
 }

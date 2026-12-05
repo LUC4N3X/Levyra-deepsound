@@ -358,17 +358,17 @@ jobs:
           lyrics_repo = "app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt"
           config_rel = "providers/jiosaavn/sync/config.json"
           allowed_exact = {
-              "app/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt",
+              "providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt",
               lyrics_repo,
-              "app/src/test/java/com/luc4n3x/levyra/data/JioSaavnLyricsTest.kt",
-              "app/src/test/java/com/luc4n3x/levyra/data/network/JioSaavnNetworkIsolationTest.kt",
+              "providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/JioSaavnLyricsTest.kt",
+              "providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/network/JioSaavnNetworkIsolationTest.kt",
               config_rel,
               "scripts/jiosaavn_sync.py",
               "scripts/tests/test_jiosaavn_sync.py",
           }
           allowed_prefixes = (
-              "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/",
-              "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/",
+              "providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/",
+              "providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/",
           )
           disallowed = [
               p for p in changed
@@ -439,7 +439,7 @@ jobs:
                       disallowed.append(f"{config_rel}:non_protocol_change")
 
           prod_changed = any(
-              p.startswith("app/src/main/") for p in changed
+              p.startswith(("app/src/main/", "providers/jiosaavn/android/src/main/")) for p in changed
           )
           print(f"changed_count={len(changed)}")
           monitor_changed = any(

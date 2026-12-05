@@ -62,6 +62,8 @@ ROOT_GRADLE_FILES = {
     "gradle.properties",
     "settings.gradle.kts",
 }
+ANDROID_SOURCE_PREFIXES = ("app/", "providers/youtube/player-analysis/", "skins/")
+ANDROID_PROVIDER_SOURCE = re.compile(r"^providers/[^/]+/android/")
 
 
 @dataclass(frozen=True)
@@ -164,7 +166,7 @@ def classify_changes(paths: Iterable[str]) -> ChangeKinds:
     )
     return ChangeKinds(
         android=root_gradle_changed
-        or any(path.startswith(("app/", "providers/youtube/player-analysis/")) for path in normalized),
+        or any(path.startswith(ANDROID_SOURCE_PREFIXES) or ANDROID_PROVIDER_SOURCE.match(path) for path in normalized),
         desktop=any(path.startswith("desktop/") for path in normalized),
         extractor=root_gradle_changed
         or any(path.startswith("providers/youtube/extractor/") for path in normalized),
@@ -280,6 +282,15 @@ def scan_untracked(paths: Iterable[str], allowlist: set[str] | None = None) -> l
     return findings
 
 
+NUMSTAT_BRACE_RENAME = re.compile(r"\{([^{}]*) => ([^{}]*)\}")
+
+
+def numstat_destination(path: str) -> str:
+    if NUMSTAT_BRACE_RENAME.search(path):
+        return NUMSTAT_BRACE_RENAME.sub(r"\2", path).replace("//", "/")
+    return path.split(" => ", 1)[-1]
+
+
 def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
     findings: list[str] = []
     for args in (
@@ -293,7 +304,7 @@ def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
         for line in result.stdout.splitlines():
             parts = line.split("\t", 2)
             if len(parts) == 3 and parts[0] == "-" and parts[1] == "-":
-                path = parts[2].replace("\\", "/")
+                path = numstat_destination(parts[2].replace("\\", "/"))
                 if path not in allowlist:
                     findings.append(f"binary change requires an allowlist entry: {path}")
     return sorted(set(findings))

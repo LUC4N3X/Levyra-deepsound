@@ -1,9 +1,9 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.core.LevyraSourceRoots
 import com.luc4n3x.levyra.domain.MiniArtworkShape
 import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.io.path.extension
 import kotlin.io.path.invariantSeparatorsPathString
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -67,11 +67,8 @@ class ConcaveShadowGuardTest {
         return false
     }
 
-    private fun uiSources(): List<Path> {
-        val root = sequenceOf(Path.of("app/src/main/java/com/luc4n3x/levyra/ui"), Path.of("src/main/java/com/luc4n3x/levyra/ui"))
-            .firstOrNull(Files::isDirectory) ?: error("ui sources not found")
-        return Files.walk(root).use { paths -> paths.filter { it.extension == "kt" }.toList() }
-    }
+    private fun uiSources(): List<Path> =
+        LevyraSourceRoots.kotlinFiles("ui").also { check(it.isNotEmpty()) { "ui sources not found" } }
 
     private companion object {
         const val WINDOW = 6

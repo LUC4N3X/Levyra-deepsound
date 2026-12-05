@@ -52,7 +52,7 @@ shallower reasoning, validation, or review.
 
 ## Repository map
 
-- `app/`: Android client; apply `app/AGENTS.md`.
+- `app/`, `providers/<service>/android/`, `skins/<skin>/`: Android client and its source roots; apply `app/AGENTS.md`.
 - `desktop/`: Windows client; apply `desktop/AGENTS.md`.
 - `.github/`: CI/release automation; apply `.github/AGENTS.md`.
 - `docs/`: documentation; apply `docs/AGENTS.md`.

@@ -29,15 +29,15 @@ Implement the smallest root-cause fix that restores Levyra's JioSaavn integratio
 
 You may edit only these JioSaavn files and tests:
 
-- `app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnAudioProvider.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnMediaToken.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnPayloadParser.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnRequestProfile.kt`
-- `app/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnAudioProvider.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnMediaToken.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnPayloadParser.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnRequestProfile.kt`
+- `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt`
 - `app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt`
 - `app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/**`
-- `app/src/test/java/com/luc4n3x/levyra/data/JioSaavnLyricsTest.kt`
+- `providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/JioSaavnLyricsTest.kt`
 
 Do **not** edit:
 

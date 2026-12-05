@@ -505,31 +505,50 @@ HTTP requests, Room and JSON storage, MediaStore and `.part` transfers, tag pars
 ### 14.2 Repository layout
 
 ```text
-app/                          Android client (Kotlin, Jetpack Compose, Media3, Room)
-├── data/                     Repositories, PlaybackResolver, hqaudio, youtubemusic, Room DAOs
+app/                          Android client shell (Kotlin, Jetpack Compose, Media3, Room)
+├── data/                     Repositories, PlaybackResolver, hqaudio core, Room DAOs
 ├── domain/                   Immutable domain models, MixLab, language and locale catalogs
 ├── feature/                  Feature-scoped modules (radio, discovery)
 ├── player/                   PlaybackService, crossfade/AutoMix, audio processors, offline export
-├── ui/                       Compose screens, 10 extra skins, Player Deck, Studios, 47-language i18n
+├── ui/                       Shared Compose screens, Player Deck, Studios, 47-language i18n
 └── viewmodel/                Root and screen-projected ViewModels and controllers
+
+providers/                    One folder per music service; android/ is an extra :app source root
+├── youtube/
+│   ├── android/              YouTube and YouTube Music clients, PoToken, playback security, SABR
+│   ├── extractor/            Downstream NewPipe/PipePipe multi-client stream extractor (included build)
+│   ├── player-analysis/      :levyra-extraction, pure Kotlin/JVM player JS analyzer and hedged resolver
+│   └── js-runtime/           :levyra-js, QuickJS-NG bridge for player script execution
+├── jiosaavn/
+│   ├── android/              JioSaavn lossless lane, payload parser and lyrics
+│   └── sync/                 Scheduled live protocol probe and draft-PR repair workflow
+├── apple/android/            Apple Music catalog, editorial, metadata matching and artwork
+├── spotify/android/          Spotify search, charts, clips and YouTube matching
+├── qobuz/android/            Qobuz catalog, editorial and magazine
+├── tidal/android/            Tidal lossless lane, DASH FLAC and video covers
+└── lastfm/android/           Last.fm genre charts, similar albums, library and site playlists
+
+skins/                        One folder per skin; src/main/java is an extra :app source root
+├── default/  atelier/  mono/  prism/  torque/  ivory/  nocturne78/
+└── apple-music-style/  spotify-style/  youtube-music-style/  qobuz-style/
+
+modules/                      Shared engines and Gradle library modules
+├── audio-dsp/                :levyra-audio-dsp, pure Kotlin/JVM headphone-space DSP shared with desktop
+├── native-audio/             :levyra-native-audio, optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder
+├── recognition/              :levyra-recognition, audio fingerprinting and recognition support
+├── baselineprofile/          :baselineprofile, Android Baseline Profile generator
+├── nexus/                    Shared Kotlin/JVM contracts, route health, playlist matchers, update core
+├── automix/                  AutoMix engine shared by Android and desktop (included build)
+└── automix-native/           AutoMix ONNX Runtime build and model export scripts
 
 desktop/                      Windows and Linux client (JDK 21, Compose Multiplatform)
 ├── app/                      UI screens, mini player, OS media keys / MPRIS, MSI updater
 ├── core/                     StreamResolver, HQ/FLAC matching, tag readers, stores, account sync
 └── player/                   libVLC playback wrapper
 
-modules/                      Gradle library modules (project names keep the levyra- prefix)
-├── extraction/               :levyra-extraction, pure Kotlin/JVM YouTube JS analyzer and hedged stream resolver
-├── js/                       :levyra-js, QuickJS-NG bridge for player script execution
-├── audio-dsp/                :levyra-audio-dsp, pure Kotlin/JVM headphone-space DSP shared with desktop
-├── native-audio/             :levyra-native-audio, optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder
-├── recognition/              :levyra-recognition, audio fingerprinting and recognition support
-└── automix-native/           AutoMix ONNX Runtime build and model export scripts
-
-modules/baselineprofile/      Android Baseline Profile generator (:baselineprofile)
-providers/youtube/extractor/  Downstream NewPipe/PipePipe multi-client stream extractor
-modules/nexus/      Shared Kotlin/JVM contracts, route health, playlist matchers, update core
-providers/jiosaavn/sync/      Scheduled live JioSaavn protocol probe and draft-PR repair workflow
+vendor/quickjs-ng/            Vendored QuickJS-NG amalgamation
+tools/levyra-editorial/       Editorial catalog service
+config/  catalog/             Remote playback policy and catalog data read from main by installed apps
 scripts/                      AI quality gate, F-Droid contract validator, player-config sync, SVG/asset tools
 ```
 
