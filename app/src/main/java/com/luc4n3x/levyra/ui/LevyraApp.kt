@@ -24538,30 +24538,6 @@ internal fun MiniPlayerToggleButton(
 }
 
 @Composable
-internal fun MiniPlayerSpinningArtwork(track: Track, spinning: Boolean, shape: Shape) {
-    val rotation = remember { Animatable(0f) }
-    LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
-        while (true) {
-            val start = rotation.value % 360f
-            rotation.snapTo(start)
-            rotation.animateTo(
-                targetValue = start + 360f,
-                animationSpec = tween(durationMillis = MiniPlayerSpinMillis, easing = LinearEasing)
-            )
-        }
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .graphicsLayer { rotationZ = rotation.value }
-            .clip(shape)
-    ) {
-        CoverImage(track, Modifier.fillMaxSize())
-    }
-}
-
-@Composable
 internal fun PlayerRoundIconButton(
     icon: ImageVector,
     contentDescription: String?,

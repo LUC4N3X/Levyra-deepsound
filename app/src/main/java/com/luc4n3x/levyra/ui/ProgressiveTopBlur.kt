@@ -127,7 +127,7 @@ internal fun ProgressiveTopBlurLayer(
                             1f to veil.copy(alpha = 0f)
                         )
                     } else {
-                        topBlurFade(veil, 0.94f * veilStrength.coerceAtLeast(TopBlurFallbackMinVeil), topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
+                        topBlurFade(canvas, 1f, topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
                     }
                     onDrawBehind { drawRect(wash) }
                 }
@@ -155,5 +155,4 @@ private const val TopBlurOpaqueUntil = 0.32f
 private const val TopBlurClearAt = 0.9f
 private const val TopBlurTrackedItems = 8
 private const val TopBlurVeilDarken = 0.55f
-private const val TopBlurFallbackMinVeil = 0.8f
 private const val TopBlurScreenVeil = 0.65f
