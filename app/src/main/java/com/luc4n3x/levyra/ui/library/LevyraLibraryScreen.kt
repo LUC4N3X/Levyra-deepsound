@@ -1689,7 +1689,7 @@ private fun LevyraLibraryBrowseScreen(
                                 ).filter(String::isNotBlank).joinToString(" · "),
                                 onClick = {
                                     if (selectionActive) selectedKeys = selectedKeys.toggle(key)
-                                    else viewModel.playDownloaded(item.download)
+                                    else viewModel.playDownloaded(item.download, visibleOffline.map { it.download })
                                 },
                                 onLongClick = { selectedKeys = selectedKeys.toggle(key) },
                                 onFavorite = { viewModel.toggleFavorite(track) },

@@ -313,7 +313,17 @@ fun LibraryScreen(
                         record = record,
                         shape = LibraryShapes.grouped(index, 0, orderedDownloads.size, 1),
                         isCurrent = record.track.id == actions.currentTrackId,
-                        onPlay = { if (record.isPlayable) actions.onPlay(listOf(record.playableTrack()), 0) },
+                        onPlay = {
+                            if (record.isPlayable) {
+                                val selectedTrackId = record.track.id
+                                val tracks = orderedDownloads.asSequence()
+                                    .filter { it.isPlayable && (it.id == record.id || it.track.id != selectedTrackId) }
+                                    .map(DownloadRecord::playableTrack)
+                                    .distinctBy { it.id }
+                                    .toList()
+                                actions.onPlay(tracks, tracks.indexOfFirst { it.id == selectedTrackId })
+                            }
+                        },
                         onCancel = { onCancelDownload(record.id) },
                         onRetry = { onRetryDownload(record.id) },
                         onDelete = { onDeleteDownload(record.id) }

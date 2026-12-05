@@ -150,7 +150,7 @@ internal fun DownloadsFolderOverlay(
                         position = LevyraConnectedPosition.of(downloadIndex, state.downloads.size),
                         style = downloadsStyle,
                         accent = downloadsAccent,
-                        onPlay = { viewModel.playDownloaded(download) },
+                        onPlay = { viewModel.playDownloaded(download, state.downloads) },
                         onDelete = { viewModel.deleteDownload(download) }
                     )
                 }
