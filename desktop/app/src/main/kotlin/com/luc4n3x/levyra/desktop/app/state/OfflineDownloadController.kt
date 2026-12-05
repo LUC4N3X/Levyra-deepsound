@@ -84,6 +84,7 @@ class OfflineDownloadController(
     fun recordFor(track: Track): DownloadRecord? = store.record(downloadId(track))
 
     fun completedTrack(track: Track): Track? {
+        if (track.isOffline) return null
         val record = recordFor(track) ?: return null
         return record.takeIf { it.isPlayable && Files.isRegularFile(Path.of(it.filePath)) }?.playableTrack()
     }

@@ -1386,7 +1386,13 @@ internal fun stableShuffleOrder(tracks: List<Track>, currentIndex: Int, generati
     return listOf(current) + rest
 }
 
+internal fun Track.offlineQueueFileUri(): String? = streamUrl.takeIf {
+    videoUrl.isBlank() && source.equals("Offline", ignoreCase = true) &&
+        (it.startsWith("content://", ignoreCase = true) || it.startsWith("file://", ignoreCase = true))
+}
+
 internal fun playbackQueueIdentity(track: Track): String {
+    track.offlineQueueFileUri()?.let { return "offline:$it" }
     val videoId = YOUTUBE_VIDEO_ID_PATTERN
         .find(track.videoUrl)
         ?.groupValues

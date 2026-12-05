@@ -27,6 +27,14 @@ import org.schabi.newpipe.extractor.stream.StreamInfo
 
 internal enum class StreamProbeVerdict { Confirmed, Rejected, Inconclusive }
 
+internal fun streamProbeFailureVerdict(error: Throwable): StreamProbeVerdict = when (error) {
+    is java.net.UnknownServiceException, is javax.net.ssl.SSLPeerUnverifiedException -> StreamProbeVerdict.Rejected
+    is javax.net.ssl.SSLHandshakeException ->
+        if (error.cause is java.security.cert.CertificateException) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
+    is java.io.IOException -> StreamProbeVerdict.Inconclusive
+    else -> StreamProbeVerdict.Rejected
+}
+
 internal enum class CandidateResolutionFailure {
     RESOLVE_FAILED,
     STREAM_EXPIRED,
@@ -251,8 +259,8 @@ internal fun probeDirectAudioUrlFast(
             client.newCall(request).execute()
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (_: Exception) {
-            return StreamProbeVerdict.Inconclusive
+        } catch (error: Exception) {
+            return streamProbeFailureVerdict(error)
         }
         response.use {
             if (it.code in PROBE_REJECT_CODES) return StreamProbeVerdict.Rejected

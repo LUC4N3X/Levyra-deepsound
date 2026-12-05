@@ -84,40 +84,36 @@ internal fun ProgressiveTopBlurLayer(
     fadeHeight: Dp = TopBlurFadeHeight,
     veilStrength: Float = 1f
 ) {
-    val step by remember(progress) { derivedStateOf { topBlurStep(progress()) } }
+    val visible by remember(progress) { derivedStateOf { topBlurStep(progress()) > 0 } }
     val blur = glass?.takeIf { it.enabled && !it.legacy && it.layer != null }
-    SideEffect { glass?.sampling = blur != null && step > 0 }
-    if (step == 0) return
+    SideEffect { glass?.sampling = blur != null && visible }
+    if (!visible) return
     Box(
         modifier.graphicsLayer {
             alpha = progress()
-            compositingStrategy = if (blur != null) CompositingStrategy.Offscreen else CompositingStrategy.ModulateAlpha
+            compositingStrategy = CompositingStrategy.ModulateAlpha
         }
     ) {
         if (blur != null) {
-            val radius = TopBlurMaxRadius * (step.toFloat() / TopBlurSteps)
-            TopBlurLayers.forEach { layer ->
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                        .drawWithCache {
-                            val solid = topBlurSolidShare(size.height, fadeHeight.toPx())
-                            val mask = topBlurFade(Color.Black, 1f, layer.opaqueUntil ?: solid, layer.clearAt ?: 1f)
-                            onDrawWithContent {
-                                drawContent()
-                                drawRect(mask, blendMode = BlendMode.DstIn)
-                            }
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithCache {
+                        val mask = topBlurFade(Color.Black, 1f, TopBlurOpaqueUntil, TopBlurClearAt)
+                        onDrawWithContent {
+                            drawContent()
+                            drawRect(mask, blendMode = BlendMode.DstIn)
                         }
-                        .glassFrost(
-                            state = blur,
-                            blurRadius = radius * layer.radiusShare,
-                            groundColor = canvas,
-                            onDrawFrosted = {},
-                            onDrawFallback = {}
-                        )
-                )
-            }
+                    }
+                    .glassFrost(
+                        state = blur,
+                        blurRadius = TopBlurMaxRadius,
+                        groundColor = canvas,
+                        onDrawFrosted = {},
+                        onDrawFallback = {}
+                    )
+            )
         }
         Box(
             Modifier
@@ -131,7 +127,7 @@ internal fun ProgressiveTopBlurLayer(
                             1f to veil.copy(alpha = 0f)
                         )
                     } else {
-                        topBlurFade(veil, 0.94f * veilStrength.coerceAtLeast(TopBlurFallbackMinVeil), topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
+                        topBlurFade(canvas, 1f, topBlurSolidShare(size.height, fadeHeight.toPx()), 1f)
                     }
                     onDrawBehind { drawRect(wash) }
                 }
@@ -150,20 +146,13 @@ private fun topBlurFade(color: Color, alpha: Float, opaqueUntil: Float, clearAt:
     )
 }
 
-private class TopBlurLayer(val radiusShare: Float, val opaqueUntil: Float?, val clearAt: Float?)
-
-private val TopBlurLayers = listOf(
-    TopBlurLayer(radiusShare = 0.2f, opaqueUntil = null, clearAt = null),
-    TopBlurLayer(radiusShare = 0.5f, opaqueUntil = 0.5f, clearAt = 0.85f),
-    TopBlurLayer(radiusShare = 1f, opaqueUntil = 0.28f, clearAt = 0.62f)
-)
-
 internal val TopBlurFadeHeight = 40.dp
 internal val TopBlurBandHeight = 96.dp
 private val TopBlurDistance = 140.dp
 private val TopBlurMaxRadius = 16.dp
 private const val TopBlurSteps = 5
+private const val TopBlurOpaqueUntil = 0.32f
+private const val TopBlurClearAt = 0.9f
 private const val TopBlurTrackedItems = 8
 private const val TopBlurVeilDarken = 0.55f
-private const val TopBlurFallbackMinVeil = 0.8f
 private const val TopBlurScreenVeil = 0.65f

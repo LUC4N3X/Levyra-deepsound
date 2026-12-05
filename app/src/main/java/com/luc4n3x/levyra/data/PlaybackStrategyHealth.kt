@@ -53,6 +53,7 @@ internal data class PlaybackStrategyStats(
 
 private const val SCORE_GAP_THRESHOLD = 25.0
 private const val SCORE_DEMOTION_WINDOW_MS = 10L * 60L * 1_000L
+private const val MAX_SCORE_DEMOTION_DOUBLINGS = 5
 private const val HARD_FAILURE_STREAK_THRESHOLD = 3
 private const val BASE_QUARANTINE_MS = 5L * 60L * 1_000L
 private const val MAX_QUARANTINE_MS = 30L * 60L * 1_000L
@@ -91,7 +92,8 @@ internal fun <T : Enum<T>> orderPlaybackStrategiesByHealth(
             strategy,
             stats.circuitAt(nowMs),
             stats.score,
-            recentlyFailed = stats.failures > 0 && nowMs - stats.lastFailureAtMs < SCORE_DEMOTION_WINDOW_MS
+            recentlyFailed = stats.failures > 0 &&
+                nowMs - stats.lastFailureAtMs < scoreDemotionWindowMs(stats.consecutiveFailures)
         )
     }
     if (retryStaleDemotions) {
@@ -182,6 +184,9 @@ internal fun playbackStrategyStatsAfterRuntimeFailure(
         )
     )
 }
+
+private fun scoreDemotionWindowMs(consecutiveFailures: Int): Long =
+    SCORE_DEMOTION_WINDOW_MS shl (consecutiveFailures - 1).coerceIn(0, MAX_SCORE_DEMOTION_DOUBLINGS)
 
 private fun playbackQuarantineCooldownMs(consecutiveFailures: Int): Long {
     val overflow = (consecutiveFailures - HARD_FAILURE_STREAK_THRESHOLD).coerceIn(0, 6)

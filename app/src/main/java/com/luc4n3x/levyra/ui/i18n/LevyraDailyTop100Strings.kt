@@ -61,3 +61,27 @@ private val dailyTop100Copies = mapOf(
 internal fun dailyTop100Copy(code: String): DailyTop100Copy = localizedValueOrEnglish(dailyTop100Copies, code)
 
 internal fun dailyTop100LocalizationCodes(): Set<String> = dailyTop100Copies.keys
+
+private val dailyTop100Marks = mapOf(
+    "en" to "Top",
+    "sv" to "Topp",
+    "nb" to "Topp",
+    "sr" to "Топ",
+    "bg" to "Топ",
+    "uk" to "Топ",
+    "ru" to "Топ",
+    "kk" to "Топ",
+    "ar" to "أفضل",
+    "fa" to "برتر",
+    "ja" to "トップ",
+    "hi" to "टॉप",
+    "bn" to "সেরা",
+    "he" to "טופ",
+    "ur" to "سرفہرست",
+    "ta" to "முதல்",
+    "te" to "టాప్",
+    "mr" to "टॉप",
+    "gu" to "ટોચના"
+)
+
+internal fun dailyTop100Mark(code: String): String = localizedValueOrEnglish(dailyTop100Marks, code)

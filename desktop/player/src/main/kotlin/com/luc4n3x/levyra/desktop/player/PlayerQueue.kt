@@ -3,6 +3,9 @@ package com.luc4n3x.levyra.desktop.player
 import com.luc4n3x.levyra.desktop.core.model.Track
 import kotlin.random.Random
 
+val Track.playbackQueueKey: String
+    get() = if (isOffline) "offline:$offlinePath" else id
+
 data class PlayerQueue(
     val items: List<Track> = emptyList(),
     val original: List<Track> = emptyList(),
@@ -31,7 +34,7 @@ data class PlayerQueue(
         }
 
     fun replace(tracks: List<Track>, startIndex: Int = 0, random: Random = Random.Default): PlayerQueue {
-        val unique = tracks.distinctBy { it.id }
+        val unique = tracks.distinctBy { it.playbackQueueKey }
         if (unique.isEmpty()) return copy(items = emptyList(), original = emptyList(), index = -1)
         val safeStart = startIndex.coerceIn(0, unique.lastIndex)
         return if (shuffle) {
@@ -48,15 +51,16 @@ data class PlayerQueue(
         if (items.isEmpty()) return copy(shuffle = enabled)
         val playing = current ?: return copy(shuffle = enabled)
         return if (enabled) {
-            val rest = items.filter { it.id != playing.id }.shuffled(random)
+            val rest = items.filter { it.playbackQueueKey != playing.playbackQueueKey }.shuffled(random)
             copy(
                 shuffle = true,
                 items = listOf(playing) + rest,
                 index = 0
             )
         } else {
-            val restored = original.filter { track -> items.any { it.id == track.id } }
-            val restoredIndex = restored.indexOfFirst { it.id == playing.id }
+            val remainingKeys = items.mapTo(hashSetOf()) { it.playbackQueueKey }
+            val restored = original.filter { it.playbackQueueKey in remainingKeys }
+            val restoredIndex = restored.indexOfFirst { it.playbackQueueKey == playing.playbackQueueKey }
             copy(
                 shuffle = false,
                 items = restored,
@@ -98,7 +102,8 @@ data class PlayerQueue(
     }
 
     fun enqueueNext(tracks: List<Track>): PlayerQueue {
-        val additions = tracks.distinctBy { it.id }.filterNot { track -> items.any { it.id == track.id } }
+        val additions = tracks.distinctBy { it.playbackQueueKey }
+            .filterNot { track -> items.any { it.playbackQueueKey == track.playbackQueueKey } }
         if (additions.isEmpty()) return this
         if (items.isEmpty()) return replace(additions)
         val insertAt = (index + 1).coerceIn(0, items.size)
@@ -109,7 +114,8 @@ data class PlayerQueue(
     }
 
     fun enqueueLast(tracks: List<Track>): PlayerQueue {
-        val additions = tracks.distinctBy { it.id }.filterNot { track -> items.any { it.id == track.id } }
+        val additions = tracks.distinctBy { it.playbackQueueKey }
+            .filterNot { track -> items.any { it.playbackQueueKey == track.playbackQueueKey } }
         if (additions.isEmpty()) return this
         if (items.isEmpty()) return replace(additions)
         return copy(items = items + additions, original = original + additions)
@@ -119,7 +125,7 @@ data class PlayerQueue(
         if (position !in items.indices) return this
         val removed = items[position]
         val updatedItems = items.toMutableList().apply { removeAt(position) }
-        val updatedOriginal = original.filterNot { it.id == removed.id }
+        val updatedOriginal = original.filterNot { it.playbackQueueKey == removed.playbackQueueKey }
         if (updatedItems.isEmpty()) {
             return copy(items = emptyList(), original = emptyList(), index = -1)
         }
@@ -134,10 +140,10 @@ data class PlayerQueue(
     fun trimPlayed(maxSize: Int): PlayerQueue {
         if (maxSize <= 0 || items.size <= maxSize || index <= 0) return this
         val excess = (items.size - maxSize).coerceAtMost(index)
-        val dropped = items.take(excess).map { it.id }.toSet()
+        val dropped = items.take(excess).mapTo(hashSetOf()) { it.playbackQueueKey }
         return copy(
             items = items.drop(excess),
-            original = original.filterNot { it.id in dropped },
+            original = original.filterNot { it.playbackQueueKey in dropped },
             index = index - excess
         )
     }

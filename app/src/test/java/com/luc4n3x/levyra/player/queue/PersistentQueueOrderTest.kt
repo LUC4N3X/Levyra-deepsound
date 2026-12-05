@@ -39,6 +39,24 @@ class PersistentQueueOrderTest {
     }
 
     @Test
+    fun storedDownloadsOfTheSameRecordingKeepDistinctQueueIdentities() {
+        val first = track(2).copy(source = "Offline", videoUrl = "", streamUrl = "content://media/external/audio/42")
+        val second = first.copy(streamUrl = "file:///downloads/song.flac")
+
+        assertNotEquals(playbackQueueIdentity(first), playbackQueueIdentity(second))
+        assertEquals(playbackQueueIdentity(first), playbackQueueIdentity(first.queueStoredCopy()))
+        assertEquals(playbackQueueIdentity(second), playbackQueueIdentity(second.queueStoredCopy()))
+    }
+
+    @Test
+    fun downloadedSubstitutionKeepsTheOriginalRecordingIdentity() {
+        val original = track(2).copy(videoUrl = "https://www.youtube.com/watch?v=abc123def45")
+        val substitute = original.copy(source = "Offline", streamUrl = "content://media/external/audio/42")
+
+        assertEquals(playbackQueueIdentity(original), playbackQueueIdentity(substitute))
+    }
+
+    @Test
     fun resolvedHandoffKeepsQueueIdentityWhenResolverAddsCanonicalId() {
         val unresolved = track(4).copy(
             id = "",

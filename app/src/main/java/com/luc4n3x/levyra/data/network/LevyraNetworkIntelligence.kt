@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.nexus.network.LevyraRoute
 import com.luc4n3x.levyra.nexus.network.LevyraRouteEngine
 import com.luc4n3x.levyra.nexus.network.LevyraRouteFailure
 import com.luc4n3x.levyra.nexus.network.LevyraTransport
+import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.runtime.RuntimeHooks
 import com.luc4n3x.levyra.runtime.RuntimeSignal
 import java.io.IOException
@@ -30,8 +31,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.Call
+import okhttp3.Connection
 import okhttp3.Dns
 import okhttp3.EventListener
+import okhttp3.Handshake
 import okhttp3.Protocol
 import okhttp3.Response
 
@@ -176,7 +179,18 @@ internal object LevyraNetworkIntelligence {
             callStartedAtNanos = System.nanoTime()
         }
 
+        override fun dnsStart(call: Call, domainName: String) = markTimeline(call, "dns.start")
+
+        override fun dnsEnd(call: Call, domainName: String, inetAddressList: List<InetAddress>) = markTimeline(call, "dns.end")
+
+        override fun secureConnectStart(call: Call) = markTimeline(call, "tls.start")
+
+        override fun secureConnectEnd(call: Call, handshake: Handshake?) = markTimeline(call, "tls.end")
+
+        override fun connectionAcquired(call: Call, connection: Connection) = markTimeline(call, "conn")
+
         override fun connectStart(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy) {
+            markTimeline(call, "tcp.start")
             connectAttempts.incrementAndGet()
             connectStartedAt[key(inetSocketAddress)] = System.nanoTime()
         }
@@ -234,6 +248,7 @@ internal object LevyraNetworkIntelligence {
         }
 
         override fun responseHeadersEnd(call: Call, response: Response) {
+            markTimeline(call, "headers.${response.code}")
             val count = responseCount.incrementAndGet()
             val totalLatency = callElapsedMs()
             RuntimeHooks.network(
@@ -320,6 +335,19 @@ internal object LevyraNetworkIntelligence {
             val startedAt = callStartedAtNanos
             if (startedAt <= 0L) return 1L
             return ((System.nanoTime() - startedAt) / 1_000_000L).coerceAtLeast(1L)
+        }
+
+        private fun markTimeline(call: Call, event: String) {
+            val host = call.request().url.host
+            val label = when {
+                host.endsWith("googlevideo.com") -> "gv"
+                host == "music.youtube.com" -> "ytm"
+                host.endsWith("youtube.com") || host.endsWith("googleapis.com") -> "yt"
+                host.endsWith("saavncdn.com") -> "jsv"
+                host.endsWith("saavn.com") -> "jsvapi"
+                else -> return
+            }
+            PlaybackStartTimeline.shared.mark("net.$label.$event")
         }
 
         private fun key(address: InetSocketAddress): String =

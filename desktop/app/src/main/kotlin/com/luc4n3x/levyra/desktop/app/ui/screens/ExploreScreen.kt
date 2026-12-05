@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.luc4n3x.levyra.ui.itemTravel
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -58,6 +60,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.news.NewsStory
 import com.luc4n3x.levyra.ui.i18n.dailyTop100Copy
+import com.luc4n3x.levyra.ui.i18n.dailyTop100Mark
 import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import com.luc4n3x.levyra.ui.i18n.exploreEditorialCopy
 import java.time.LocalDate
@@ -83,6 +86,7 @@ fun ExploreScreen(
     val locale = remember(code) { Locale.forLanguageTag(code) }
     val editorial = remember(code) { exploreEditorialCopy(code) }
     val top100 = remember(code) { dailyTop100Copy(code) }
+    val top100Mark = remember(code) { dailyTop100Mark(code) }
     val newRelease = remember(code) { discoveryCopy(code).reasonNewRelease }
     val allLabel = remember(code) { SharedStrings.forCode(code).all }
     LaunchedEffect(contentCountry, code) { onLoad(contentCountry, code) }
@@ -160,17 +164,19 @@ fun ExploreScreen(
             item(key = "top100") {
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     ExpressiveSectionHeader(LevyraIcons.Chart, SectionTints.Amber, top100.title, top100.subtitle)
+                    val chartRow = rememberLazyListState()
                     ShelfRow(
                         modifier = Modifier.horizontalShelfBleed(32.dp),
                         contentPadding = PaddingValues(horizontal = 32.dp),
+                        state = chartRow,
                         horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         items(state.daily.size, key = { "top100-${state.daily[it].playlistId}" }) { index ->
                             val chart = state.daily[index]
                             val label = if (chart.global) top100.global else chart.label
-                            Top100Card(label, chartDay, chart.global, dailySlots[index], onClick = {
+                            Top100VinylCard(label, chartDay, top100Mark, chart.global, dailySlots[index], onClick = {
                                 onOpenChart(OpenChart(chart.playlistId, label, "Top 100", chart.global, city = false, slot = dailySlots[index]), "")
-                            })
+                            }, travel = { chartRow.itemTravel(index) })
                         }
                     }
                 }
@@ -180,16 +186,18 @@ fun ExploreScreen(
             item(key = "cities") {
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     ExpressiveSectionHeader(LevyraIcons.Radio, SectionTints.Sky, cityCopy.title, cityCopy.subtitle)
+                    val cityRow = rememberLazyListState()
                     ShelfRow(
                         modifier = Modifier.horizontalShelfBleed(32.dp),
                         contentPadding = PaddingValues(horizontal = 32.dp),
+                        state = cityRow,
                         horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         items(state.cities.size, key = { "city-${state.cities[it].playlistId}" }) { index ->
                             val city = state.cities[index]
                             CityChartCard(city.badge, city.name, citySlots[index], onClick = {
                                 onOpenChart(OpenChart(city.playlistId, city.name, city.badge, global = false, city = true, slot = citySlots[index]), city.storefront)
-                            })
+                            }, travel = { cityRow.itemTravel(index) })
                         }
                     }
                 }

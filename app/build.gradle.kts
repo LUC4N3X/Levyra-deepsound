@@ -324,6 +324,7 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     if (!isFdroidBuild) implementation(project(":levyra-native-audio"))
     implementation(project(":levyra-audio-dsp"))
+    implementation(project(":levyra-js"))
     implementation(libs.androidx.media3.exoplayer.hls)
     implementation(libs.androidx.media3.exoplayer.dash)
     implementation(libs.androidx.media3.session)

@@ -29,6 +29,20 @@ diff --git a/docs/note.md b/docs/note.md
 """
         self.assertEqual([], scan_diff(diff))
 
+    def test_ignores_vendored_upstream_sources_only(self) -> None:
+        diff = """diff --git a/third_party/quickjs-ng/quickjs.c b/third_party/quickjs-ng/quickjs.c
++++ b/third_party/quickjs-ng/quickjs.c
+@@ -1,0 +1,1 @@
++// Step 6 means the loader needs to be aware of resources
+diff --git a/third_party/LevyraExtractor/Bridge.kt b/third_party/LevyraExtractor/Bridge.kt
++++ b/third_party/LevyraExtractor/Bridge.kt
+@@ -1,0 +1,1 @@
++// Step 2: call the bridge
+"""
+        findings = scan_diff(diff)
+        self.assertEqual(1, len(findings))
+        self.assertIn("third_party/LevyraExtractor/Bridge.kt", findings[0])
+
 
 if __name__ == "__main__":
     unittest.main()

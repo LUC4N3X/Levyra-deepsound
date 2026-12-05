@@ -12687,17 +12687,19 @@ private fun ArtistHitShelfItem(
                 highRes = true
             )
         }
-        Text(
-            text = artist.name,
-            color = LevyraText,
-            style = LevyraType.cardTitle,
-            textAlign = TextAlign.Center,
-            maxLines = if (LocalAnimationsEnabled.current) 1 else 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().levyraMarquee(LocalAnimationsEnabled.current, ARTIST_NAME_MARQUEE_DELAY)
-        )
-        if (audience.isNotBlank() || reserveAudience) {
-            ArtistAudienceText(text = audience, modifier = Modifier.fillMaxWidth().offset(y = (-5).dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = artist.name,
+                color = LevyraText,
+                style = LevyraType.cardTitle,
+                textAlign = TextAlign.Center,
+                maxLines = if (LocalAnimationsEnabled.current) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().levyraMarquee(LocalAnimationsEnabled.current, ARTIST_NAME_MARQUEE_DELAY)
+            )
+            if (audience.isNotBlank() || reserveAudience) {
+                ArtistAudienceText(text = audience, modifier = Modifier.fillMaxWidth())
+            }
         }
     }
 }
@@ -24540,30 +24542,6 @@ internal fun MiniPlayerToggleButton(
 }
 
 @Composable
-internal fun MiniPlayerSpinningArtwork(track: Track, spinning: Boolean, shape: Shape) {
-    val rotation = remember { Animatable(0f) }
-    LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
-        while (true) {
-            val start = rotation.value % 360f
-            rotation.snapTo(start)
-            rotation.animateTo(
-                targetValue = start + 360f,
-                animationSpec = tween(durationMillis = MiniPlayerSpinMillis, easing = LinearEasing)
-            )
-        }
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .graphicsLayer { rotationZ = rotation.value }
-            .clip(shape)
-    ) {
-        CoverImage(track, Modifier.fillMaxSize())
-    }
-}
-
-@Composable
 internal fun PlayerRoundIconButton(
     icon: ImageVector,
     contentDescription: String?,
@@ -24837,11 +24815,7 @@ private fun ExploreScreen(
             )
         }
     } else null
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(if (LevyraIsDefaultSkin) LevyraInk else Color.Transparent)
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         if (LevyraIsAtelier) {
             AtelierExploreEntry(state, viewModel, freshTracks, listState, exploreBottomInset, editorialContent)
         } else if (LevyraIsMono) {
@@ -24860,6 +24834,7 @@ private fun ExploreScreen(
             ) { addToPlaylistTarget = it }
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
+            if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),

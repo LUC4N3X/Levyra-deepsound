@@ -54,3 +54,28 @@ Verified lessons from resolver, catalog and provider work.
 - Do not run long live import benchmarks: YouTube Music search returns 403
   "unusual traffic". Record traces with `PlaylistTraceRecorder` and compare with
   `PlaylistImportTraceReplayTest`; live runs stay small (about 50 tracks).
+- `YoutubeEngineBenchmark` "cold" must clear `playback_source_matches`; the
+  Room store restores full manifests, so clearing only `levyra_stream_cache`
+  still yields 10 ms resolves. `PlaybackResolver` restores `levyra_stream_cache`
+  when it is created, so delete that prefs file before the process starts. Use
+  `-e benchmarkKeepPersisted true` to measure the restored path on purpose.
+- Count a track as playable only after Media3 advances audio through
+  `LevyraYoutubeDataSource`. A bounded byte probe is not enough.
+
+## Stream verification
+- IOS-client https URLs without a GVS PO token answer 206 for the first
+  ~1 MB and 403 for anything later, including `bytes=0-`, which is what
+  ExoPlayer requests. The Android probe therefore reads the last 8 KB when the
+  URL carries `clen`; desktop already probes at 1 MiB.
+- Pass the request's network scope to `YoutubeRateLimitCooldown`. A late
+  response from the previous network must not reset or replace the current
+  cooldown.
+
+## QuickJS cipher runtime
+- QuickJS-NG `JSInterruptHandler` takes `JSContext *`, and stack overflow
+  reports `RangeError: Maximum call stack size exceeded`. Classify by that text.
+- Cancellation is per evaluation (token). Never reset a shared cancel flag at
+  eval start, and keep the deadline active until the result string is converted.
+- The PO token runtime still loads WebView. Moving the cipher to QuickJS saves
+  about 200 ms of prewarm but is memory-neutral: app PSS rises by roughly what
+  the renderer loses.

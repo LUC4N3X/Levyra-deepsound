@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.automix.plan.MixIntensity
 import com.luc4n3x.levyra.data.apple.get
 import com.luc4n3x.levyra.domain.PlaybackTransitionMode
+import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.SECTION_LOOP_POLL_MS
 import com.luc4n3x.levyra.player.SectionLoopState
 import com.luc4n3x.levyra.player.advance
@@ -352,6 +353,7 @@ private const val FRESH_DISCOVERY_LOG_TAG = "FreshDiscovery"
 private const val ONBOARDING_ARTWORK_PARALLELISM = 4
 private const val ONBOARDING_ARTWORK_TIMEOUT_MS = 10_000L
 private const val HOME_PULL_REFRESH_TIMEOUT_MS = 12_000L
+private const val QUEUE_PREFETCH_START_DEFER_MS = 4_000L
 private const val SIMILAR_SONGS_DEBOUNCE_MS = 400L
 private const val RELATED_CANDIDATE_CACHE_SEEDS = 6
 
@@ -6664,6 +6666,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val engagementVideoId = youtubeEngagementVideoId(track)
         val requestId = playbackGeneration.begin(playbackIdentity(track)).generation
         val request = PlaybackResolveRequest(requestId, startPaused)
+        PlaybackStartTimeline.shared.begin(track.id, if (startPaused) "restore" else "play")
         playJob?.cancel()
         cancelBackgroundWarmups(cancelList = true)
         val localPlayback = isLocalPlaybackTrack(track)
@@ -6783,13 +6786,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             ?: resolver.cached(selectedTrack, requestedVideoMode)
         if (instant != null) {
             if (!isCurrentPlaybackRequest(requestId)) return
+            PlaybackStartTimeline.shared.mark("vm.cache.hit")
             startPlayback(preserveNativeSampleClip(track, preserveEditorialArtwork(track, instant)), request)
             prefetchAround(instant)
             return
         }
         player.stop()
         try {
+            PlaybackStartTimeline.shared.mark("vm.resolve.start")
             val playable = resolveForPlayback(selectedTrack)
+            PlaybackStartTimeline.shared.mark("vm.resolve.done")
             if (!isCurrentPlaybackRequest(requestId)) return
             startPlayback(preserveNativeSampleClip(track, playable), request)
             prefetchAround(playable)
@@ -6823,6 +6829,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         requestId: Long,
         autoRetryWhenOffline: Boolean
     ) {
+        PlaybackStartTimeline.shared.finish("resolve-failed")
         val retryWhenOnline = autoRetryWhenOffline && !hasInternetCapableNetwork()
         player.stop()
         _state.update {
@@ -7229,7 +7236,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun ensureExploreCategoryArtwork(params: String, allowTrackFallback: Boolean) =
         explore.ensureExploreCategoryArtwork(params, allowTrackFallback)
 
-    fun playDownloaded(download: DownloadedTrack) = offlineDownloads.playDownloaded(download)
+    fun playDownloaded(download: DownloadedTrack, downloads: List<DownloadedTrack> = emptyList()) =
+        offlineDownloads.playDownloaded(download, downloads)
 
     fun playDownloads(downloads: List<DownloadedTrack>, shuffled: Boolean) =
         offlineDownloads.playDownloads(downloads, shuffled)
@@ -7255,6 +7263,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (selectedIndex >= 0) queueEngine.updateTrackAt(selectedIndex, playable)
         repository.replace(playable)
         val resumeMs = resumePositionFor(playable)
+        PlaybackStartTimeline.shared.mark("vm.handoff")
         player.play(playable, _state.value.isVideoMode, startPositionMs = resumeMs)
         if (startPaused) player.pause()
         queueEngine.updatePosition(resumeMs)
@@ -7603,6 +7612,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val repeatsSingleTrack = queueSnapshot.repeatMode == RepeatMode.One
         val generation = queueSnapshot.generation
         prefetchJob = viewModelScope.launch(Dispatchers.IO) {
+            withTimeoutOrNull(QUEUE_PREFETCH_START_DEFER_MS) { player.itemReady.first { it } }
             val plan = adaptivePlaybackPolicy.current(_state.value.isVideoMode)
             val upcoming = if (repeatsSingleTrack) emptyList() else queueEngine.upcoming(plan.resolveCount)
             val candidates = upcoming

@@ -8,6 +8,7 @@ from scripts.ai_quality_gate import (
     forbidden_path_findings,
     gradle_wrapper,
     scan_added_lines,
+    scan_patch,
 )
 from scripts.validate_agent_config import missing_skill_references
 from scripts.validate_codex_hooks import main as validate_codex_hooks
@@ -96,6 +97,52 @@ class AiQualityGateTest(unittest.TestCase):
         )
 
         self.assertEqual(2, len(findings))
+
+    def test_allows_unquoted_code_expressions(self) -> None:
+        findings = scan_added_lines(
+            [
+                "JSValue ret, err, " + "to" + "ken = JS_UNDEFINED;",
+                "fre->" + "to" + "ken = js_dup(value);",
+                "JSValueConst " + "to" + "ken = argv[0];",
+            ],
+            "third_party/engine/engine.c",
+        )
+
+        self.assertEqual([], findings)
+
+    def test_still_detects_unquoted_property_credentials(self) -> None:
+        credential = "real" + "productiontoken123"
+        findings = scan_added_lines(
+            [f'{"to" + "ken"}={credential}', f'{"to" + "ken"} = "{credential}";'],
+            "fixture",
+        )
+
+        self.assertEqual(2, len(findings))
+
+    def test_code_expression_exemption_is_limited_to_quoted_literal_languages(self) -> None:
+        credential = "real" + "productiontoken123"
+        patch = (
+            "+++ b/scripts/deploy.sh\n"
+            f'+{"pass" + "word"}={credential};\n'
+            "+++ b/levyra-js/src/main/cpp/bridge.c\n"
+            f'+{"to" + "ken"} = js_dup(value);\n'
+            f'+{"to" + "ken"} = "{credential}";\n'
+        )
+
+        findings = scan_patch(patch)
+
+        self.assertEqual(2, len(findings))
+        self.assertTrue(findings[0].startswith("scripts/deploy.sh:1:"))
+        self.assertTrue(findings[1].startswith("levyra-js/src/main/cpp/bridge.c:2:"))
+
+    def test_still_detects_credentials_inside_string_literals(self) -> None:
+        credential = "real" + "productionpassword123"
+        findings = scan_added_lines(
+            [f'String config = "{"pass" + "word"}={credential};";'],
+            "app/src/main/java/App.java",
+        )
+
+        self.assertEqual(1, len(findings))
 
     def test_openclaw_agent_ids_are_not_native_skill_requirements(self) -> None:
         self.assertEqual(

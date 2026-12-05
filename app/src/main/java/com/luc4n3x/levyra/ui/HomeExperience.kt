@@ -133,48 +133,10 @@ private fun DefaultPageGlow(isLight: Boolean, modifier: Modifier) {
         Box(modifier.fillMaxSize().background(homeCanvasColor(true)))
         return
     }
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawBehind {
-                drawRect(DefaultPageCanvasDark)
-                val height = min(size.height, DefaultPageGlowHeight.toPx())
-                if (size.width <= 0f || height <= 0f) return@drawBehind
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colorStops = defaultPageGlowStops(DefaultPageTopTint, DefaultPageCanvasDark),
-                        start = Offset(0f, 0f),
-                        end = Offset(min(size.width, height) * 0.6f, height * 0.35f)
-                    ),
-                    size = Size(size.width, height)
-                )
-                val pool = DefaultPagePoolRadius.toPx()
-                drawRect(
-                    brush = Brush.radialGradient(
-                        colorStops = defaultPageGlowStops(DefaultPageSideTint, DefaultPageSideTint.copy(alpha = 0f)),
-                        center = Offset(0f, DefaultPagePoolCenter.toPx()),
-                        radius = pool
-                    ),
-                    size = Size(min(size.width, pool), height)
-                )
-            }
-    )
+    Box(modifier.fillMaxSize().background(DefaultPageCanvasDark))
 }
 
-private fun defaultPageGlowStops(from: Color, to: Color): Array<Pair<Float, Color>> =
-    Array(DefaultPageGlowSteps + 1) { index ->
-        val t = index / DefaultPageGlowSteps.toFloat()
-        t to lerp(from, to, t * t * (3f - 2f * t))
-    }
-
-private val DefaultPageCanvasDark = Color(0xFF0F1417)
-private val DefaultPageTopTint = Color(0xFF121E27)
-private val DefaultPageSideTint = Color(0xFF1C2524)
-private const val DefaultPageGlowSteps = 24
-private val DefaultPageGlowHeight = 480.dp
-private val DefaultPagePoolCenter = 250.dp
-private val DefaultPagePoolRadius = 250.dp
+private val DefaultPageCanvasDark = Color(0xFF131619)
 
 private fun DrawScope.drawHomeBackdrop(
     canvas: Color,

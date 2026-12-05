@@ -65,7 +65,7 @@ RUNTIME_DEPENDENCY_CALL = re.compile(
 )
 LIBS_ACCESSOR = re.compile(r"\blibs\.([A-Za-z0-9_.]+)")
 PROJECT_DEPENDENCY = re.compile(r'\bproject\(\s*"(:[A-Za-z0-9_.:-]+)"\s*\)')
-FDROID_SOURCE_MODULES = frozenset({":levyra-audio-dsp"})
+FDROID_SOURCE_MODULES = frozenset({":levyra-audio-dsp", ":levyra-js"})
 CATALOG_LIBRARY = re.compile(r'^([A-Za-z0-9_.-]+)\s*=\s*\{(.*)\}\s*$')
 CATALOG_GROUP = re.compile(r'\bgroup\s*=\s*"([^"]+)"')
 CATALOG_NAME = re.compile(r'\bname\s*=\s*"([^"]+)"')

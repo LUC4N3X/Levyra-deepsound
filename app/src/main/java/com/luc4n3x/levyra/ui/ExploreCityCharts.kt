@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -123,7 +124,10 @@ internal fun ExploreCityCharts(
                     )
                 }
                 val markers = coverShapes()
+                val cityRow = rememberLazyListState()
+                val drift = LocalAnimationsEnabled.current
                 LazyRow(
+                    state = cityRow,
                     contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -141,7 +145,8 @@ internal fun ExploreCityCharts(
                                 chart = chart,
                                 palette = rememberTop100Palette(global = false, slot = slots[index]),
                                 marker = markers[slots[index] % 4],
-                                modifier = Modifier.size(Top100CoverSize).then(tap)
+                                modifier = Modifier.size(Top100CoverSize).then(tap),
+                                travel = if (drift) {{ cityRow.itemTravel(index) }} else NoChartTravel
                             )
                         }
                     }
@@ -157,7 +162,8 @@ private fun CityChartCover(
     chart: AppleCityChart,
     palette: Top100Palette,
     marker: Shape,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    travel: () -> Float = NoChartTravel
 ) {
     val seed = chart.name.hashCode()
     Column(
@@ -192,7 +198,8 @@ private fun CityChartCover(
                 .fillMaxWidth()
                 .weight(1f)
                 .padding(top = 6.dp)
-                .citySkyline(seed, palette, marker)
+                .cityRise(travel)
+                .cityArt(chart.name, seed, palette, marker, travel)
         )
     }
 }
@@ -289,4 +296,9 @@ private fun skylineRow(
         }
         x += w + unit * 0.7f
     }
+}
+
+internal fun Modifier.cityArt(name: String, seed: Int, palette: Top100Palette, marker: Shape, travel: () -> Float = NoChartTravel): Modifier {
+    val landmark = CityLandmark.match(name)
+    return if (landmark != null) cityLandmark(landmark, palette.canvas, palette.accent, travel) else citySkyline(seed, palette, marker)
 }

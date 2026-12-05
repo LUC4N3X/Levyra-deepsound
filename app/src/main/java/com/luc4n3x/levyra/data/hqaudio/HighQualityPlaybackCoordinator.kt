@@ -12,8 +12,13 @@ import com.luc4n3x.levyra.domain.PlaybackStreamKind
 import com.luc4n3x.levyra.domain.PlaybackStreamProvenance
 import com.luc4n3x.levyra.domain.ResolvedPlaybackManifest
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.player.PlaybackStartTimeline
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.selects.select
@@ -68,10 +73,45 @@ class HighQualityPlaybackCoordinator(
         provenance: () -> PlaybackStreamProvenance,
         resolveNormal: suspend () -> Track
     ): Track {
+        val normalScope = CoroutineScope(currentCoroutineContext().minusKey(Job) + Job())
+        val normalTask = normalScope.async(start = CoroutineStart.LAZY) {
+            runCatchingPreservingCancellation { resolveNormal() }
+        }
+        try {
+            return resolveRacingNormal(track, query, provenance, normalTask)
+        } finally {
+            normalScope.cancel()
+        }
+    }
+
+    private suspend fun awaitUpfront(
+        pending: Deferred<HighQualityResolution>,
+        normalTask: Deferred<Result<Track>>
+    ): HighQualityResolution {
+        val graceMs = minOf(AUTOMATIC_GRACE_MS, waitBudgetMs(resolver.mode, 0L, true))
+        val headStartMs = minOf(graceMs, NORMAL_HEAD_START_MS)
+        val first = resolver.await(pending, headStartMs)
+        return when {
+            pending.isCompleted -> resolver.await(pending, 0L)
+            graceMs <= headStartMs -> first
+            else -> {
+                PlaybackStartTimeline.shared.mark("hq.normal.early")
+                normalTask.start()
+                resolver.await(pending, graceMs - headStartMs)
+            }
+        }
+    }
+
+    private suspend fun resolveRacingNormal(
+        track: Track,
+        query: AlternativeTrackQuery,
+        provenance: () -> PlaybackStreamProvenance,
+        normalTask: Deferred<Result<Track>>
+    ): Track {
         val startedAt = clock()
         val background = currentCoroutineContext()[HighQualityBackgroundLookup] != null
         val upfront = query.takeIf { it.durationMs > 0L }?.let { resolver.begin(identityKey(track), it, background) }
-        val initialResolution = upfront?.let { resolver.await(it, minOf(AUTOMATIC_GRACE_MS, waitBudgetMs(resolver.mode, 0L, true))) }
+        val initialResolution = upfront?.let { awaitUpfront(it, normalTask) }
         if (initialResolution is HighQualityResolution.Selected &&
             (initialResolution.stream.tier == AudioQualityTier.KBPS_320 || initialResolution.stream.tier.lossless) &&
             acceptsStream(initialResolution.stream, null, true)
@@ -79,10 +119,10 @@ class HighQualityPlaybackCoordinator(
             HighQualityAudioDiagnostics.selected(initialResolution.stream, initialResolution.evaluation, clock() - startedAt)
             return applyStream(track, null, initialResolution, provenance())
         }
-        val normal = if (resolver.mode.lossless && upfront != null) {
-            resolveNormalOrReadyAlternative(track, upfront, startedAt, provenance, resolveNormal)
+        val normal = if (upfront != null) {
+            resolveNormalOrReadyAlternative(track, upfront, startedAt, provenance, normalTask)
         } else {
-            runCatchingPreservingCancellation { resolveNormal() }
+            normalTask.await()
         }
         val normalTrack = normal.getOrNull()
         if (normalTrack != null && hasPreferredAlternative(normalTrack)) return normalTrack
@@ -121,9 +161,9 @@ class HighQualityPlaybackCoordinator(
         pending: Deferred<HighQualityResolution>,
         startedAt: Long,
         provenance: () -> PlaybackStreamProvenance,
-        resolveNormal: suspend () -> Track
+        normal: Deferred<Result<Track>>
     ): Result<Track> = coroutineScope {
-        val normal = async { runCatchingPreservingCancellation { resolveNormal() } }
+        normal.start()
         val alternative = async { resolver.await(pending, HighQualityAudioResolver.LOOKUP_BUDGET_MS) }
         try {
             select {
@@ -321,6 +361,7 @@ class HighQualityPlaybackCoordinator(
         const val DOWNLOAD_LANE_BUDGET_MS = 30_000L
         const val AUTOMATIC_WAIT_MS = 2_500L
         const val AUTOMATIC_GRACE_MS = 1_200L
+        const val NORMAL_HEAD_START_MS = 450L
         const val PREFER_320_WAIT_MS = 8_500L
         const val SOURCE_LABEL = "Levyra HQ"
         private const val DATA_SAVER_AUDIO_QUALITY = "Low"

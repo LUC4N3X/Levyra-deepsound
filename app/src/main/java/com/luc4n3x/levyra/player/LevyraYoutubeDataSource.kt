@@ -22,6 +22,7 @@ class LevyraYoutubeDataSource private constructor(
     private var activeUri: Uri? = null
     private var bytesReadSinceOpen = 0L
     private var readRetries = 0
+    private var firstByteMarked = false
 
     companion object {
         private val requestNumber = AtomicLong(1L)
@@ -44,7 +45,9 @@ class LevyraYoutubeDataSource private constructor(
         activeUri = dataSpec.uri
         bytesReadSinceOpen = 0L
         readRetries = 0
-        return openDelegate(dataSpec)
+        firstByteMarked = false
+        PlaybackStartTimeline.shared.mark("ds.open@${dataSpec.position / 1024}k")
+        return openDelegate(dataSpec).also { PlaybackStartTimeline.shared.mark("ds.opened") }
     }
 
     private fun openDelegate(dataSpec: DataSpec): Long {
@@ -106,7 +109,13 @@ class LevyraYoutubeDataSource private constructor(
         while (true) {
             try {
                 val read = delegate.read(buffer, offset, length)
-                if (read > 0) bytesReadSinceOpen += read
+                if (read > 0) {
+                    bytesReadSinceOpen += read
+                    if (!firstByteMarked) {
+                        firstByteMarked = true
+                        PlaybackStartTimeline.shared.markOnce("ds.first.byte")
+                    }
+                }
                 return read
             } catch (error: IOException) {
                 val recoverable = isRecoverableStreamEnd(error) || isTransientStreamTransportFailure(error)

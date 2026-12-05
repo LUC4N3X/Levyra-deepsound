@@ -24,6 +24,7 @@ import com.luc4n3x.levyra.domain.classifyVideoStall
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
+import com.luc4n3x.levyra.player.queue.offlineQueueFileUri
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -153,7 +157,13 @@ class LevyraPlayer(context: Context) {
     private val sponsorSkipTracker = SponsorBlockSkipOnceTracker()
     private var lastSeekAtMs: Long? = null
     private var lastQualitySwitchAtMs: Long? = null
-    private var itemReachedReady = false
+    private val itemReadyState = MutableStateFlow(false)
+    val itemReady: StateFlow<Boolean> = itemReadyState.asStateFlow()
+    private var itemReachedReady: Boolean
+        get() = itemReadyState.value
+        set(value) {
+            itemReadyState.value = value
+        }
     private var lastPlaybackState = Player.STATE_IDLE
 
     private val videoRenderListener = object : Player.Listener {
@@ -200,9 +210,11 @@ class LevyraPlayer(context: Context) {
                 override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                     val queueTrack = queueEngine.state.value.currentTrack ?: return
                     if (mediaItem?.mediaId != LevyraMediaItemFactory.metadataOnly(queueTrack).mediaId) return
+                    val playingUri = mediaItem.localConfiguration?.uri?.toString().orEmpty()
+                    val queuedFileUri = queueTrack.offlineQueueFileUri()
+                    if (queuedFileUri != null && playingUri.isNotBlank() && playingUri != queuedFileUri) return
                     loadedVideoMode = mediaItem.mediaMetadata.extras
                         ?.getBoolean(PlaybackService.EXTRA_VIDEO_MODE, false) == true
-                    val playingUri = mediaItem.localConfiguration?.uri?.toString().orEmpty()
                     loadedTrack = when {
                         playingUri.isBlank() -> queueTrack
                         loadedVideoMode -> queueTrack.copy(videoStreamUrl = playingUri)
@@ -434,7 +446,7 @@ class LevyraPlayer(context: Context) {
         recoveryInFlight = false
         recoveryAttempts = 0
         applyPlaybackParameters(active)
-        val sameTrack = loadedTrack?.id == track.id
+        val sameTrack = isLoadedTrack(track)
         if (!sameTrack || loadedStreamIdentity != identity || loadedVideoMode != videoMode) {
             replaceSource(
                 track = track,
@@ -500,7 +512,7 @@ class LevyraPlayer(context: Context) {
         val recoveryReplacement = recoveryInFlight
         recoveryInFlight = false
         if (!recoveryReplacement) recoveryAttempts = 0
-        val sameTrack = loadedTrack?.id == track.id
+        val sameTrack = isLoadedTrack(track)
         lastQualitySwitchAtMs = qualitySwitchTimestamp(
             sameTrack = sameTrack,
             previousVideoMode = loadedVideoMode,
@@ -803,6 +815,10 @@ class LevyraPlayer(context: Context) {
         videoFrameWatchdogJob = null
         cancelLiveRadioStallWatchdog()
     }
+
+    private fun isLoadedTrack(track: Track): Boolean = loadedTrack?.let {
+        it.id == track.id && it.offlineQueueFileUri() == track.offlineQueueFileUri()
+    } == true
 
     private fun streamIdentity(track: Track, videoMode: Boolean): String {
         return buildString {

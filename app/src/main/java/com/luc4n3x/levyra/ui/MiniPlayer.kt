@@ -1,5 +1,11 @@
 package com.luc4n3x.levyra.ui
 
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import androidx.compose.runtime.getValue
 import com.luc4n3x.levyra.ui.player.*
@@ -49,6 +55,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -85,6 +92,10 @@ internal val MiniPlayerToggleRing = 54.dp
 internal val MiniPlayerToggleCore = 36.dp
 internal val MiniPlayerRingStroke = 3.dp
 internal const val MiniPlayerSpinMillis = 14_000
+internal const val MiniPlayerSpinStepMillis = 33L
+
+internal fun miniPlayerSpinAngle(start: Float, elapsedMillis: Long): Float =
+    (start + elapsedMillis * 360f / MiniPlayerSpinMillis) % 360f
 private val MiniPlayerTrayTop = 4.dp
 private val MiniPlayerTrayBottom = 10.dp
 private val MiniPlayerCardGutter = 12.dp
@@ -352,4 +363,28 @@ private fun rememberMiniAccents(track: Track, fixedAccents: PlayerAccentPair?, a
         label = "mini-accent-end"
     )
     return PlayerAccentPair(accentStart, accentEnd)
+}
+
+@Composable
+internal fun MiniPlayerSpinningArtwork(track: Track, spinning: Boolean, shape: Shape) {
+    val rotation = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(spinning) {
+        val motionScale = coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
+        if (!spinning || motionScale <= 0f) return@LaunchedEffect
+        val start = rotation.floatValue
+        val startMillis = withFrameMillis { it }
+        while (true) {
+            val now = withFrameMillis { it }
+            rotation.floatValue = miniPlayerSpinAngle(start, ((now - startMillis) / motionScale).toLong())
+            delay(MiniPlayerSpinStepMillis)
+        }
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .graphicsLayer { rotationZ = rotation.floatValue }
+            .clip(shape)
+    ) {
+        CoverImage(track, Modifier.fillMaxSize())
+    }
 }

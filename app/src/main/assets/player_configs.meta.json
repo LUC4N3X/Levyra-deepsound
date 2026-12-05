@@ -68,26 +68,26 @@
     "SINGLE_SOURCE_PRIMARY": 12
   },
   "decision": "UPDATED",
-  "generatedAt": "2026-12-04T19:55:43Z",
+  "generatedAt": "2026-12-05T04:46:18Z",
   "playerCount": 528,
   "schema": 1,
   "source": "MIXED",
   "sources": {
     "faraday": {
-      "contentHash": "1dd94c7525a473925c76bb50ce6e0635fa2a77f2faceb053e3c98c9198472496",
+      "contentHash": "121ab963448ee6173cad2c4e1a8c1412d0cf9436725200ac9c8a5688ff5aa04e",
       "detail": "",
-      "fetchedAt": "2026-12-04T19:55:43Z",
+      "fetchedAt": "2026-12-05T04:46:18Z",
       "playerCount": 567,
-      "registryUpdatedAt": "2026-12-04T18:47:34.413Z",
+      "registryUpdatedAt": "2026-12-05T03:47:44.487Z",
       "role": "secondary",
       "source": "faraday",
       "status": "ok"
     },
     "zemer": {
-      "contentHash": "916b5f1be20779f6737269ffc4bf9995fe6350cbc3520a5b5cd59b0e9b4f02e0",
+      "contentHash": "f5c0c1b8b470bc9aa00d2f2b93eeec97ee205ed6c674ada94fe5efdf79329779",
       "detail": "",
-      "fetchedAt": "2026-12-04T19:55:43Z",
-      "playerCount": 688,
+      "fetchedAt": "2026-12-05T04:46:18Z",
+      "playerCount": 690,
       "registryUpdatedAt": null,
       "role": "primary",
       "source": "zemer",

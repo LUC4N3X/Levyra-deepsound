@@ -39,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -201,6 +202,11 @@ class MainActivity : ComponentActivity() {
                         this@MainActivity,
                         activityUiState.startupAnimation && activityUiState.animationsEnabled
                     )
+                }
+                LaunchedEffect(Unit) {
+                    withFrameNanos { }
+                    withFrameNanos { }
+                    window.setBackgroundDrawable(null)
                 }
                 var previousLanguageCode by remember { mutableStateOf(activityUiState.languageCode) }
 

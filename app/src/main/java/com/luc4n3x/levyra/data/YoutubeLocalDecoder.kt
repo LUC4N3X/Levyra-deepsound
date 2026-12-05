@@ -9,6 +9,8 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
+import com.luc4n3x.levyra.js.QuickJsEngine
+import com.luc4n3x.levyra.js.QuickJsException
 import com.luc4n3x.levyra.extraction.youtube.YoutubePlayerAnalysis
 import com.luc4n3x.levyra.extraction.youtube.YoutubePlayerAnalyzer
 import kotlinx.coroutines.CancellationException
@@ -18,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -237,7 +240,7 @@ private class YoutubeLocalDecoderEngine(
     private val decodeCache = BoundedDecodeCache(768)
     @Volatile
     private var decodeCacheEpoch = -1L
-    private var runtime: YoutubeCipherWebRuntime? = null
+    private var runtime: YoutubeCipherRuntime? = null
     private var runtimeHash = ""
     private var runtimeConfigKey = ""
     private var runtimeConfigEpoch = -1L
@@ -246,6 +249,8 @@ private class YoutubeLocalDecoderEngine(
     private val rendererRecovery = YoutubeRendererRecoveryPolicy()
     private val verifiedConfigIdentities = ConcurrentHashMap.newKeySet<String>()
     private val rejectedConfigIdentities = ConcurrentHashMap.newKeySet<String>()
+    private val upgradeScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val quickJsUpgradeInFlight = AtomicBoolean(false)
 
     @Volatile
     private var lastSuccessfulDecodePlayerHash = ""
@@ -540,7 +545,7 @@ private class YoutubeLocalDecoderEngine(
     )
 
     private data class SelectedYoutubeRuntime(
-        val runtime: YoutubeCipherWebRuntime,
+        val runtime: YoutubeCipherRuntime,
         val config: YoutubePlayerCipherConfig
     )
 
@@ -573,7 +578,7 @@ private class YoutubeLocalDecoderEngine(
         player: YoutubePlayerScript,
         config: YoutubePlayerCipherConfig,
         forceReplace: Boolean
-    ): YoutubeCipherWebRuntime {
+    ): YoutubeCipherRuntime {
         val current = runtime
         if (
             !forceReplace && current != null &&
@@ -587,6 +592,7 @@ private class YoutubeLocalDecoderEngine(
                 currentEpoch = configStore.epoch
             )
         ) {
+            scheduleQuickJsUpgrade(current, player, config)
             return current
         }
         if (current?.isDead == true) {
@@ -601,8 +607,19 @@ private class YoutubeLocalDecoderEngine(
                 "Player config previously rejected by verification for ${player.hash}"
             )
         }
-        val created = YoutubeCipherWebRuntime.create(context, player, config)
-        val verification = verifyConfig(created, config)
+        val created = createCipherRuntime(player, config)
+        val verification = try {
+            verifyConfig(created, config)
+        } catch (error: Throwable) {
+            created.close()
+            throw error
+        }
+        if (created is YoutubeCipherQuickJsRuntime && created.isDead) {
+            created.close()
+            throw YoutubeRendererFailureException(
+                "QuickJS verification failed for ${player.hash}; WebView decides the config"
+            )
+        }
         if (
             verification.provesConfigWrong ||
             config.origin == YoutubePlayerConfigOrigin.ANALYZED && verification.verdict != YoutubeConfigVerdict.ACCEPTED
@@ -632,13 +649,105 @@ private class YoutubeLocalDecoderEngine(
         return created
     }
 
+    private fun quickJsEligible(config: YoutubePlayerCipherConfig): Boolean =
+        QuickJsEngine.isAvailable && quickJsCircuit.allows() && config.identity !in quickJsRejectedConfigs
+
+    private suspend fun createQuickJsRuntime(
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ): YoutubeCipherQuickJsRuntime? {
+        val started = SystemClock.elapsedRealtime()
+        return try {
+            YoutubeCipherQuickJsRuntime.create(player, config).also {
+                Timber.i("Local decoder runtime=quickjs readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            quickJsCircuit.onFailure()
+            Timber.w(error, "Local decoder QuickJS runtime failed for %s", player.hash)
+            null
+        }
+    }
+
+    private suspend fun createCipherRuntime(
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ): YoutubeCipherRuntime {
+        if (quickJsEligible(config)) createQuickJsRuntime(player, config)?.let { return it }
+        val started = SystemClock.elapsedRealtime()
+        return YoutubeCipherWebRuntime.create(context, player, config).also {
+            Timber.i("Local decoder runtime=webview readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
+        }
+    }
+
+    private fun scheduleQuickJsUpgrade(
+        webRuntime: YoutubeCipherRuntime,
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ) {
+        if (webRuntime !is YoutubeCipherWebRuntime || !quickJsEligible(config)) return
+        if (!quickJsUpgradeInFlight.compareAndSet(false, true)) return
+        upgradeScope.launch {
+            try {
+                upgradeToQuickJs(webRuntime, player, config)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Timber.w(error, "Local decoder QuickJS upgrade failed for %s", player.hash)
+            } finally {
+                quickJsUpgradeInFlight.set(false)
+            }
+        }
+    }
+
+    private suspend fun upgradeToQuickJs(
+        webRuntime: YoutubeCipherRuntime,
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ) {
+        val candidate = createQuickJsRuntime(player, config) ?: return
+        var adopted = false
+        try {
+            val candidateOutputs = cipherProbeOutputs(candidate)
+            if (candidateOutputs == null) {
+                quickJsCircuit.onFailure()
+                return
+            }
+            val referenceOutputs = cipherProbeOutputs(webRuntime) ?: return
+            if (referenceOutputs != candidateOutputs) {
+                rememberQuickJsRejectedConfig(config.identity)
+                Timber.w("Local decoder QuickJS disagrees with WebView for %s", player.hash)
+                return
+            }
+            runtimeMutex.withLock {
+                if (runtime !== webRuntime) return@withLock
+                runtime = candidate
+                adopted = true
+                webRuntime.close()
+                Timber.i("Local decoder runtime upgraded webview->quickjs hash=%s", player.hash)
+            }
+        } finally {
+            if (!adopted) candidate.close()
+        }
+    }
+
+    private suspend fun cipherProbeOutputs(runtime: YoutubeCipherRuntime): List<String>? = try {
+        YoutubePlayerConfigVerifier.SIGNATURE_PROBES.map { runtime.decodeSignature(it) } +
+            YoutubePlayerConfigVerifier.THROTTLING_PROBES.map { runtime.transformN(it) }
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Throwable) {
+        null
+    }
+
     private fun rememberRejectedConfig(identity: String) {
         if (rejectedConfigIdentities.size >= MAX_TRACKED_CONFIG_IDENTITIES) rejectedConfigIdentities.clear()
         rejectedConfigIdentities += identity
     }
 
     private suspend fun verifyConfig(
-        runtime: YoutubeCipherWebRuntime,
+        runtime: YoutubeCipherRuntime,
         config: YoutubePlayerCipherConfig
     ): YoutubeConfigVerification {
         if (verifiedConfigIdentities.size >= MAX_TRACKED_CONFIG_IDENTITIES) verifiedConfigIdentities.clear()
@@ -675,6 +784,7 @@ private class YoutubeLocalDecoderEngine(
     }
 
     private suspend fun invalidateRuntimeLocked() {
+        upgradeScope.coroutineContext.cancelChildren()
         val old = runtime
         runtime = null
         runtimeHash = ""
@@ -2014,23 +2124,171 @@ internal object YoutubePlayerJsSupport {
     }
 }
 
+private interface YoutubeCipherRuntime {
+    val isDead: Boolean
+    suspend fun decodeSignature(value: String): String
+    suspend fun transformN(value: String): String
+    suspend fun close()
+}
+
+internal class YoutubeQuickJsCircuit(private val clockMs: () -> Long) {
+    private var failures = 0
+    private var reopenAtMs = 0L
+
+    @Synchronized
+    fun allows(): Boolean = clockMs() >= reopenAtMs
+
+    @Synchronized
+    fun onFailure() {
+        failures = (failures + 1).coerceAtMost(BACKOFF_MS.size)
+        reopenAtMs = clockMs() + BACKOFF_MS[failures - 1]
+    }
+
+    @Synchronized
+    fun onSuccess() {
+        failures = 0
+        reopenAtMs = 0L
+    }
+
+    private companion object {
+        val BACKOFF_MS = longArrayOf(30_000L, 120_000L, 600_000L, 1_800_000L)
+    }
+}
+
+private val quickJsCircuit = YoutubeQuickJsCircuit(SystemClock::elapsedRealtime)
+private val quickJsRejectedConfigs: MutableSet<String> = ConcurrentHashMap.newKeySet()
+private const val MAX_QUICKJS_REJECTED_CONFIGS = 64
+
+private fun rememberQuickJsRejectedConfig(identity: String) {
+    if (quickJsRejectedConfigs.size >= MAX_QUICKJS_REJECTED_CONFIGS) quickJsRejectedConfigs.clear()
+    quickJsRejectedConfigs += identity
+}
+
+private class YoutubeCipherQuickJsRuntime private constructor(
+    private val engine: QuickJsEngine,
+    private val configIdentity: String
+) : YoutubeCipherRuntime {
+    @Volatile
+    override var isDead: Boolean = false
+        private set
+
+    override suspend fun decodeSignature(value: String): String = evaluate("sig", value)
+
+    override suspend fun transformN(value: String): String = evaluate("n", value)
+
+    override suspend fun close() {
+        isDead = true
+        engine.close()
+    }
+
+    private suspend fun evaluate(kind: String, value: String): String {
+        if (isDead || engine.isClosed) throw YoutubeRendererFailureException("Local decoder runtime unavailable")
+        val output = try {
+            engine.evaluate(
+                "globalThis.__levyraDecode(${JSONObject.quote(kind)},${JSONObject.quote(value)})",
+                "decode.js",
+                EVALUATION_TIMEOUT_MS
+            ).orEmpty()
+        } catch (error: QuickJsException) {
+            if (error.corruptsRuntime) isDead = true
+            if (error.corruptsRuntime && error.kind != "closed") quickJsCircuit.onFailure()
+            if (error.kind == "script") handOverToWebView("QuickJS script error")
+            throw YoutubeRendererFailureException(error.message.orEmpty())
+        }
+        if (kind == "sig" && !YoutubePlayerJsSupport.isValidSignatureTransform(value, output)) {
+            handOverToWebView("Invalid QuickJS signature result")
+        }
+        if (kind == "n" && !YoutubePlayerJsSupport.isValidNTransform(value, output)) {
+            handOverToWebView("Invalid QuickJS n-transform result")
+        }
+        quickJsCircuit.onSuccess()
+        return output
+    }
+
+    private fun handOverToWebView(reason: String): Nothing {
+        isDead = true
+        rememberQuickJsRejectedConfig(configIdentity)
+        throw YoutubeRendererFailureException(reason)
+    }
+
+    companion object {
+        private const val MEMORY_LIMIT_BYTES = 128L * 1024L * 1024L
+        private const val STACK_LIMIT_BYTES = 8L * 1024L * 1024L
+        private const val READY_TIMEOUT_MS = 6_000L
+        private const val EVALUATION_TIMEOUT_MS = 2_500L
+
+        suspend fun create(player: YoutubePlayerScript, config: YoutubePlayerCipherConfig): YoutubeCipherQuickJsRuntime {
+            val modified = withContext(Dispatchers.Default) { YoutubePlayerJsSupport.injectExports(player.javascript, config) }
+            val engine = QuickJsEngine.create(MEMORY_LIMIT_BYTES, STACK_LIMIT_BYTES, "levyra-cipher-js")
+            try {
+                engine.evaluate(PRELUDE, "prelude.js", READY_TIMEOUT_MS)
+                engine.evaluate(modified, "player.js", READY_TIMEOUT_MS)
+                val ready = engine.evaluate("globalThis.__levyraReadyState()", "ready.js", READY_TIMEOUT_MS).orEmpty()
+                val (signatureAvailable, signatureValidated, nAvailable, nValidated) =
+                    ready.split(',').map { it == "1" }.takeIf { it.size == 4 } ?: listOf(false, false, false, false)
+                val strictSelfTest = config.origin == YoutubePlayerConfigOrigin.ANALYZED
+                if (!signatureAvailable || !nAvailable || !nValidated || (strictSelfTest && !signatureValidated)) {
+                    throw YoutubeAnalyzedConfigFailureException(
+                        "Local decoder exports unavailable sig=$signatureAvailable sigValid=$signatureValidated n=$nAvailable nValid=$nValidated"
+                    )
+                }
+                return YoutubeCipherQuickJsRuntime(engine, config.identity)
+            } catch (error: Throwable) {
+                engine.close()
+                throw error
+            }
+        }
+
+        private val PRELUDE = """
+            var __levyraGlobal=globalThis;
+            __levyraGlobal.window=__levyraGlobal;
+            __levyraGlobal.self=__levyraGlobal;
+            if(typeof __levyraGlobal.document==='undefined')__levyraGlobal.document={};
+            if(typeof __levyraGlobal.navigator==='undefined')__levyraGlobal.navigator={userAgent:'Mozilla/5.0'};
+            if(typeof __levyraGlobal.location==='undefined')__levyraGlobal.location={hash:'',host:'www.youtube.com',hostname:'www.youtube.com',href:'https://www.youtube.com/watch?v=levyra',origin:'https://www.youtube.com',pathname:'/watch',port:'',protocol:'https:',search:'?v=levyra'};
+            if(typeof __levyraGlobal.XMLHttpRequest==='undefined'){__levyraGlobal.XMLHttpRequest=function(){};__levyraGlobal.XMLHttpRequest.prototype={};}
+            __levyraGlobal.__levyraValidTransform=function(input,result){
+              return typeof result==='string'&&result!==input&&result.length>=5&&/^[A-Za-z0-9_-]+${'$'}/.test(result);
+            };
+            __levyraGlobal.__levyraReadyState=function(){
+              var sigAvailable=typeof __levyraGlobal.__levyraSig==='function';
+              var nAvailable=typeof __levyraGlobal.__levyraN==='function';
+              var sigValidated=false;
+              var nValidated=false;
+              if(sigAvailable){try{var sigProbe='abcdefghijklmnopqrstuvwxyz';sigValidated=__levyraGlobal.__levyraValidTransform(sigProbe,String(__levyraGlobal.__levyraSig(sigProbe)));}catch(error){sigValidated=false;}}
+              if(nAvailable){try{var probe='KdrqFlzJXl9EcCwlmEy';nValidated=__levyraGlobal.__levyraValidTransform(probe,String(__levyraGlobal.__levyraN(probe)));}catch(error){nValidated=false;}}
+              return [sigAvailable,sigValidated,nAvailable,nValidated].map(function(v){return v?'1':'0';}).join(',');
+            };
+            __levyraGlobal.__levyraDecode=function(kind,input){
+              var fn=kind==='sig'?__levyraGlobal.__levyraSig:__levyraGlobal.__levyraN;
+              if(typeof fn!=='function')throw new Error('decoder function unavailable: '+kind);
+              var result=fn(input);
+              if(result===null||result===undefined||String(result).length===0)throw new Error('empty decoder result: '+kind);
+              result=String(result);
+              if(kind==='n'&&!__levyraGlobal.__levyraValidTransform(input,result))throw new Error('invalid n-transform result');
+              return result;
+            };
+        """.trimIndent()
+    }
+}
+
 private class YoutubeCipherWebRuntime private constructor(
     private val webView: WebView,
     private val ready: CompletableDeferred<Unit>,
     private val strictSelfTest: Boolean
-) {
+) : YoutubeCipherRuntime {
     private val waiters = ConcurrentHashMap<String, CompletableDeferred<String>>()
     private val closed = AtomicBoolean(false)
 
     @Volatile
-    var isDead: Boolean = false
+    override var isDead: Boolean = false
         private set
 
-    suspend fun decodeSignature(value: String): String = evaluate("sig", value)
+    override suspend fun decodeSignature(value: String): String = evaluate("sig", value)
 
-    suspend fun transformN(value: String): String = evaluate("n", value)
+    override suspend fun transformN(value: String): String = evaluate("n", value)
 
-    suspend fun close() {
+    override suspend fun close() {
         if (!closed.compareAndSet(false, true)) return
         isDead = true
         val error = ParsingException("Local decoder runtime closed")

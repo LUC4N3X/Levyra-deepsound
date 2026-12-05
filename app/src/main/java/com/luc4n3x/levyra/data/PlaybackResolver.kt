@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.SystemClock
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
 import com.luc4n3x.levyra.data.collections.PersonalCollectionRepository
@@ -46,6 +47,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.hasReusableVideoPlaybackPayload
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.player.PlaybackCacheHintStore
+import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.playbackCacheReadSpec
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
@@ -81,6 +83,7 @@ import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExt
 import timber.log.Timber
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -239,27 +242,96 @@ internal fun classifyStreamProbeResponse(code: Int, contentType: String, sampleB
     return if (sampleBytes > 0) StreamProbeVerdict.Confirmed else StreamProbeVerdict.Rejected
 }
 
+private const val STREAM_PROBE_BYTES = 8_192L
+
+internal fun streamProbeRange(url: String): String {
+    val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
+    return if (length != null && length > STREAM_PROBE_BYTES) {
+        "bytes=${length - STREAM_PROBE_BYTES}-${length - 1}"
+    } else {
+        "bytes=0-${STREAM_PROBE_BYTES - 1}"
+    }
+}
+
+internal fun streamProbeFailureVerdict(error: Throwable): StreamProbeVerdict = when (error) {
+    is java.net.UnknownServiceException, is javax.net.ssl.SSLPeerUnverifiedException -> StreamProbeVerdict.Rejected
+    is javax.net.ssl.SSLHandshakeException ->
+        if (error.cause is java.security.cert.CertificateException) StreamProbeVerdict.Rejected else StreamProbeVerdict.Inconclusive
+    is java.io.IOException -> StreamProbeVerdict.Inconclusive
+    else -> StreamProbeVerdict.Rejected
+}
+
 internal class RecentStreamProbes(
     private val ttlMs: Long = 60_000L,
     private val maxEntries: Int = 64,
-    private val clock: () -> Long = System::currentTimeMillis
+    private val clock: () -> Long = SystemClock::elapsedRealtime
 ) {
-    private val verdicts = object : LinkedHashMap<String, Pair<StreamProbeVerdict, Long>>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<StreamProbeVerdict, Long>>?): Boolean =
-            size > maxEntries
+    private class Entry(val verdict: StreamProbeVerdict, val scope: String, val at: Long)
+
+    private val verdicts = object : LinkedHashMap<String, Entry>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Entry>?): Boolean = size > maxEntries
     }
 
     @Synchronized
-    fun remember(url: String, verdict: StreamProbeVerdict) {
-        if (verdict == StreamProbeVerdict.Rejected) verdicts.remove(url) else verdicts[url] = verdict to clock()
+    fun remember(url: String, verdict: StreamProbeVerdict, scope: String) {
+        if (verdict == StreamProbeVerdict.Rejected) verdicts.remove(url) else verdicts[url] = Entry(verdict, scope, clock())
     }
 
     @Synchronized
-    fun recall(url: String): StreamProbeVerdict? {
-        val (verdict, at) = verdicts[url] ?: return null
-        if (clock() - at <= ttlMs) return verdict
+    fun recall(url: String, scope: String): StreamProbeVerdict? {
+        val entry = verdicts[url] ?: return null
+        if (entry.scope == scope && clock() - entry.at in 0..ttlMs) return entry.verdict
         verdicts.remove(url)
         return null
+    }
+
+    @Synchronized
+    fun forget(url: String) {
+        verdicts.remove(url)
+    }
+}
+
+internal fun parseRetryAfterMs(value: String?, nowWallMs: Long = System.currentTimeMillis()): Long? {
+    val text = value?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    text.toLongOrNull()?.let { seconds -> return if (seconds >= 0L) seconds.coerceAtMost(86_400L) * 1_000L else null }
+    return runCatching {
+        java.time.ZonedDateTime.parse(text, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() - nowWallMs
+    }.getOrNull()?.coerceAtLeast(0L)
+}
+
+internal class YoutubeRateLimitCooldown(
+    private val clock: () -> Long = SystemClock::elapsedRealtime,
+    private val minBackoffMs: Long = 5_000L,
+    private val maxBackoffMs: Long = 300_000L
+) {
+    private var untilMs = 0L
+    private var nextBackoffMs = minBackoffMs
+    private var scope = ""
+
+    @Synchronized
+    fun remainingMs(currentScope: String): Long {
+        if (scope != currentScope) return 0L
+        return (untilMs - clock()).coerceIn(0L, maxBackoffMs)
+    }
+
+    @Synchronized
+    fun onRateLimited(retryAfter: String?, currentScope: String) {
+        if (scope != currentScope) {
+            scope = currentScope
+            untilMs = 0L
+            nextBackoffMs = minBackoffMs
+        }
+        val waitMs = maxOf(nextBackoffMs, parseRetryAfterMs(retryAfter) ?: 0L).coerceAtMost(maxBackoffMs)
+        untilMs = maxOf(untilMs, clock() + waitMs)
+        nextBackoffMs = (nextBackoffMs * 2L).coerceAtMost(maxBackoffMs)
+    }
+
+    @Synchronized
+    fun onSuccess(requestScope: String) {
+        if (scope != requestScope) return
+        untilMs = 0L
+        nextBackoffMs = minBackoffMs
     }
 }
 
@@ -438,6 +510,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val resolveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val singleFlight = PlaybackSingleFlight<String, Track>(resolveScope)
     private val recentStreamProbes = RecentStreamProbes()
+    private val youtubeRateLimit = YoutubeRateLimitCooldown()
     private val clientHealth = ConcurrentHashMap<String, ClientHealth>()
     private val failedPlaybackUrls = ConcurrentHashMap<String, Long>()
     private val failedPlaybackUrlsMutationLock = Any()
@@ -833,6 +906,8 @@ class PlaybackResolver private constructor(private val context: Context) {
         val recovery = resilienceEngine.recoveryPlan(reason)
         val provenance = track.playbackManifest?.provenance
         val attributedUrl = attributedPlaybackUrl(track, isVideoMode, failedUrl)
+        recentStreamProbes.forget(track.streamUrl)
+        attributedUrl?.let(recentStreamProbes::forget)
         quarantinePlaybackFailureTargets(track, failureKind, attributedUrl, recovery.quarantineMs, now)
         applyPlaybackRecoveryActions(track, isVideoMode, isOfflineExport, reason, lower, recovery)
 
@@ -1282,7 +1357,9 @@ class PlaybackResolver private constructor(private val context: Context) {
                 .queryFor(requestTrack, isVideoMode, selectedAudioQuality)
                 ?.takeIf { hasInternetCapableNetwork() }
             if (alternativeQuery == null) {
-                resolveForPlayback(resolveCatalogIdentityWithinBudget(requestTrack), isVideoMode)
+                val identityTrack = resolveCatalogIdentityWithinBudget(requestTrack)
+                PlaybackStartTimeline.shared.mark("resolver.identity")
+                resolveForPlayback(identityTrack, isVideoMode)
             } else {
                 highQualityPlayback.resolve(requestTrack, alternativeQuery, ::basePlaybackProvenance) {
                     resolveForPlayback(resolveCatalogIdentityWithinBudget(requestTrack), isVideoMode)
@@ -1437,7 +1514,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         }?.let { return@coroutineScope track }
         if (!preferMp4Audio) {
             val cacheLookupTrack = if (reuseProvidedStream) track else track.copy(streamUrl = "", videoStreamUrl = "")
-            cached(cacheLookupTrack, isVideoMode, audioQuality)?.let { return@coroutineScope it }
+            cached(cacheLookupTrack, isVideoMode, audioQuality)?.let {
+                PlaybackStartTimeline.shared.mark("resolver.cache.hit")
+                return@coroutineScope it
+            }
+            PlaybackStartTimeline.shared.mark("resolver.cache.miss")
         }
 
         if (!hasInternetCapableNetwork()) {
@@ -1627,8 +1708,10 @@ class PlaybackResolver private constructor(private val context: Context) {
             if (attemptIndex > 0) RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
+            PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.start")
             val resolved = attemptAudioStrategy(strategy, track, audioQuality, errors, expectedGeneration)
             val elapsedMs = System.currentTimeMillis() - startedAt
+            PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.${if (resolved != null) "ok" else "fail"}")
             if (resolved != null) {
                 strategyHealth.recordSuccess(AUDIO_HEALTH_MODE, strategy.name, elapsedMs)
                 RuntimeHooks.resolver(
@@ -2322,7 +2405,11 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun executeYoutubeJson(request: Request, label: String): JSONObject {
         return youtubeHttpClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {
-                throw YoutubePlayerRequestException(response.code, "$label HTTP ${response.code}")
+                throw YoutubePlayerRequestException(
+                    response.code,
+                    "$label HTTP ${response.code}",
+                    retryAfter = response.header("Retry-After")
+                )
             }
             val responseText = readBoundedYoutubeJsonBody(response.body)
             runCatching { JSONObject(responseText) }
@@ -3317,11 +3404,16 @@ class PlaybackResolver private constructor(private val context: Context) {
             YoutubeStreamCapability.isTrustedGoogleVideoMedia(url) &&
             url.containsQueryParameter("pot")
         ) return StreamProbeVerdict.Confirmed
-        recentStreamProbes.recall(url)?.let { return it }
+        val probeScope = streamProbeScope()
+        recentStreamProbes.recall(url, probeScope)?.let {
+            PlaybackStartTimeline.shared.mark("probe.cached.${it.name}")
+            return it
+        }
+        PlaybackStartTimeline.shared.mark("probe.start")
         val requestBuilder = Request.Builder()
             .url(url)
             .get()
-            .header("Range", "bytes=0-8191")
+            .header("Range", streamProbeRange(url))
             .header("Accept", "*/*")
             .header("Accept-Encoding", "identity")
         val headers = identity?.mediaRequestHeaders().orEmpty()
@@ -3331,7 +3423,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             headers.forEach { (name, value) -> requestBuilder.header(name, value) }
         }
         val request = requestBuilder.build()
-        val verdict = runCatchingPreservingCancellation {
+        val verdict = try {
             currentStreamProbeClient().newCall(request).execute().use { response ->
                 val contentType = response.header("Content-Type").orEmpty()
                 val headerVerdict = classifyStreamProbeResponse(response.code, contentType, sampleBytes = 1)
@@ -3341,10 +3433,22 @@ class PlaybackResolver private constructor(private val context: Context) {
                     classifyStreamProbeResponse(response.code, contentType, response.peekBody(32L).bytes().size)
                 }
             }
-        }.getOrDefault(StreamProbeVerdict.Inconclusive)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            streamProbeFailureVerdict(error)
+        }
         currentCoroutineContext().ensureActive()
-        recentStreamProbes.remember(url, verdict)
+        PlaybackStartTimeline.shared.mark("probe.${verdict.name}")
+        recentStreamProbes.remember(url, verdict, probeScope)
         return verdict
+    }
+
+    private fun streamProbeScope(): String = "${resolverGeneration.get()}:${activeNetworkKey()}"
+
+    private fun activeNetworkKey(): String {
+        val network = runCatching { connectivityManager?.activeNetwork?.networkHandle }.getOrNull() ?: 0L
+        return "${LevyraNetworkConfiguration.generation}:$network"
     }
 
     private fun currentStreamProbeClient(): OkHttpClient {
@@ -3415,6 +3519,10 @@ class PlaybackResolver private constructor(private val context: Context) {
         val mode = if (isVideoMode) "video" else if (preferMp4Audio) "offline" else "audio"
         val diagnosticMode = if (isVideoMode) RuntimeSignal.MODE_VIDEO else RuntimeSignal.MODE_AUDIO
         var diagnosticAttempt = 1
+        val rateLimitScope = activeNetworkKey()
+        youtubeRateLimit.remainingMs(rateLimitScope).takeIf { it > 0L }?.let { remainingMs ->
+            throw YoutubePlayerRequestException(429, "HTTP 429 cooldown ${remainingMs}ms", retryAfter = null)
+        }
         resilienceEngine.recordAttempt(profile.label, mode)
         RuntimeHooks.hot(RuntimeSignal.HOT_RESOLVER_ATTEMPT)
         return try {
@@ -3429,6 +3537,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             rememberClientIdentity(stream.manifest)
             playbackSecurity.resetFailureState()
+            youtubeRateLimit.onSuccess(rateLimitScope)
             val latency = elapsedMs(startedAt)
             recordClientSuccess(profile, latency)
             RuntimeHooks.resolver(
@@ -3447,6 +3556,9 @@ class PlaybackResolver private constructor(private val context: Context) {
             throw error
         } catch (error: Throwable) {
             currentCoroutineContext().ensureActive()
+            if (error is YoutubePlayerRequestException && error.httpCode == 429 && rateLimitScope == activeNetworkKey()) {
+                youtubeRateLimit.onRateLimited(error.retryAfter, rateLimitScope)
+            }
             val latency = elapsedMs(startedAt)
             val failureKind = classifyPlaybackFailureReason(error.message.orEmpty())
             RuntimeHooks.resolver(
@@ -3536,10 +3648,12 @@ class PlaybackResolver private constructor(private val context: Context) {
             resolutionStartedAtMs = resolutionStartedAtMs
         )
 
+        PlaybackStartTimeline.shared.mark("innertube.${profile.clientName}.request")
         youtubeHttpClient.newCall(request).execute().use responseUse@{ response ->
             val responseText = response.body.string()
+            PlaybackStartTimeline.shared.mark("innertube.${profile.clientName}.body")
             if (!response.isSuccessful) {
-                throw YoutubePlayerRequestException(response.code, "HTTP ${response.code}")
+                throw YoutubePlayerRequestException(response.code, "HTTP ${response.code}", retryAfter = response.header("Retry-After"))
             }
             val root = JSONObject(responseText)
             root.optJSONObject("responseContext")

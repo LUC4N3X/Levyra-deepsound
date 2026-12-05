@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.ui.components
 
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.FrameRateCategory
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlendMode
@@ -10,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
@@ -48,6 +50,7 @@ fun Modifier.levyraMarquee(
                 placeable.place(-edgePx, 0)
             }
         }
+        .preferredFrameRate(FrameRateCategory.Normal)
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithCache {
             val edgeFraction = if (size.width > 0f) (edgeFade.toPx() / size.width).coerceIn(0f, 0.5f) else 0f
@@ -65,3 +68,6 @@ fun Modifier.levyraMarquee(
         .basicMarquee(iterations = iterations, repeatDelayMillis = repeatDelayMillis, initialDelayMillis = initialDelayMillis, velocity = velocity)
         .padding(horizontal = edgeFade)
 }
+
+internal fun Modifier.decorativeFrameRate(): Modifier =
+    preferredFrameRate(FrameRateCategory.Normal).graphicsLayer {}

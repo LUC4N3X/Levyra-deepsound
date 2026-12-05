@@ -453,7 +453,11 @@ private fun openAtelierLibraryEntry(viewModel: LibraryViewModel, entry: AtelierL
         is AtelierLibraryEntry.AlbumEntry -> viewModel.openAlbum(entry.album.toAlbumHit())
         is AtelierLibraryEntry.ArtistEntry -> viewModel.openArtistReference(entry.artist.name, entry.artist.browseId, entry.artist.artworkUrl)
         is AtelierLibraryEntry.SongEntry -> viewModel.playFrom(snapshot?.songs.orEmpty().ifEmpty { listOf(entry.track) }, entry.track)
-        is AtelierLibraryEntry.OfflineEntry -> viewModel.playDownloaded(entry.item.download)
+        is AtelierLibraryEntry.OfflineEntry -> {
+            val downloads = snapshot?.entries.orEmpty().filterIsInstance<AtelierLibraryEntry.OfflineEntry>()
+                .map { it.item.download }
+            viewModel.playDownloaded(entry.item.download, downloads)
+        }
     }
 }
 

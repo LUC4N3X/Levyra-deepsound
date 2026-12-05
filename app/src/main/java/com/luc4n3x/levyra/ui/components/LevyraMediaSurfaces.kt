@@ -43,7 +43,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 @Composable
 internal fun Modifier.levyraMarquee(enabled: Boolean = true, iterations: Int = LevyraMarqueeSpec.ListIterations): Modifier =
     if (enabled && LocalAnimationsEnabled.current) {
-        basicMarquee(
+        decorativeFrameRate().basicMarquee(
             iterations = iterations,
             repeatDelayMillis = LevyraMarqueeSpec.ListDelayMillis,
             initialDelayMillis = LevyraMarqueeSpec.ListDelayMillis,
@@ -103,7 +103,7 @@ internal fun LevyraCardCaption(
     val titleStyle = LevyraType.cardTitle
     val subtitleStyle = LevyraType.caption
     val minHeight = if (reserveTitleLines) {
-        levyraCaptionHeight(titleLines)
+        levyraCaptionHeight(effectiveLines)
     } else {
         0.dp
     }
