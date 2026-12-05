@@ -193,10 +193,10 @@ jobs:
           key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Extractor Unit Tests
-        run: ./gradlew -p third_party/LevyraExtractor :extractor:test --console=plain --warning-mode summary
+        run: ./gradlew -p providers/youtube/extractor :extractor:test --console=plain --warning-mode summary
 
       - name: Extraction Core Unit Tests
-        run: ./gradlew -p modules/extraction test --console=plain --warning-mode summary
+        run: ./gradlew -p providers/youtube/player-analysis test --console=plain --warning-mode summary
 
       - name: Android and Native Audio Unit Tests
         run: ./gradlew :app:testDebugUnitTest :levyra-native-audio:testDebugUnitTest -Pkotlin.daemon.jvmargs=-Xmx8g --console=plain --warning-mode summary
@@ -209,8 +209,8 @@ jobs:
           path: |
             app/build/reports
             modules/native-audio/build/reports
-            modules/extraction/build/reports
-            third_party/LevyraExtractor/**/build/reports
+            providers/youtube/player-analysis/build/reports
+            providers/youtube/extractor/**/build/reports
           if-no-files-found: ignore
 
   fdroid-regression:

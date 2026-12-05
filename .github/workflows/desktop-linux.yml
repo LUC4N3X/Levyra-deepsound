@@ -19,7 +19,9 @@ on:
       - "app/src/main/java/com/luc4n3x/levyra/player/offline/TidalDashFlac.kt"
       - "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/test/resources/**"
-      - "third_party/**"
+      - "providers/youtube/extractor/**"
+      - "modules/nexus/**"
+      - "modules/automix/**"
       - ".github/workflows/desktop-linux.yml"
   push:
     branches: [main]

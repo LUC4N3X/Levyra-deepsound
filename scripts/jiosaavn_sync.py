@@ -2319,7 +2319,7 @@ def apply_deterministic_protocol_fix(
     )
     _sync_protocol_mirrors(
         repo_root / "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt",
-        repo_root / "tools/jiosaavn-sync/config.json",
+        repo_root / "providers/jiosaavn/sync/config.json",
         new_host,
         new_ctx,
         new_media,

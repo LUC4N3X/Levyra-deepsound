@@ -8,7 +8,7 @@ paths:
   - "app/src/main/java/com/luc4n3x/levyra/data/security/**/*.kt"
   - ".github/workflows/nightly-extractor-check.yml"
   - ".github/workflows/sync-player-configs.yml"
-  - "third_party/**/*"
+  - "providers/youtube/**/*"
 ---
 
 # Extractor and Network

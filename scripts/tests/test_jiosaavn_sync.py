@@ -670,7 +670,7 @@ class TestStreamQualityAndSchemas(unittest.TestCase):
         mocked_probe.assert_not_called()
 
     def test_mixed_outage_excludes_blocked_tracks_from_global_320_loss(self) -> None:
-        config = json.loads((REPO_ROOT / "tools" / "jiosaavn-sync" / "config.json").read_text(encoding="utf-8"))
+        config = json.loads((REPO_ROOT / "providers" / "jiosaavn" / "sync" / "config.json").read_text(encoding="utf-8"))
         base_obs = _healthy_observation()
         mixed_obs = _healthy_observation()
         mixed_obs["tracks"][0] = _track_entry(
@@ -748,7 +748,7 @@ class TestStreamQualityAndSchemas(unittest.TestCase):
 
 class TestClassifierAndDeterministicFix(unittest.TestCase):
     def setUp(self) -> None:
-        self.config = json.loads((REPO_ROOT / "tools" / "jiosaavn-sync" / "config.json").read_text(encoding="utf-8"))
+        self.config = json.loads((REPO_ROOT / "providers" / "jiosaavn" / "sync" / "config.json").read_text(encoding="utf-8"))
 
     def test_bootstrap_when_baseline_missing(self) -> None:
         decision = js._classify({"schema": 1, "observation": None}, _healthy_observation(), self.config)
@@ -822,7 +822,7 @@ class TestClassifierAndDeterministicFix(unittest.TestCase):
             root = Path(tmp)
             kt_rel = "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
             kt_test_rel = "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt"
-            cfg_rel = "tools/jiosaavn-sync/config.json"
+            cfg_rel = "providers/jiosaavn/sync/config.json"
             lyrics_rel = "app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt"
             for rel in (kt_rel, kt_test_rel, cfg_rel, lyrics_rel):
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -943,7 +943,7 @@ class TestRepositoryContracts(unittest.TestCase):
         self.assertIn("validate_fix.outcome == 'success'", wf)
 
     def test_monitor_protocol_matches_android_client(self) -> None:
-        api = json.loads((REPO_ROOT / "tools" / "jiosaavn-sync" / "config.json").read_text(encoding="utf-8"))["api"]
+        api = json.loads((REPO_ROOT / "providers" / "jiosaavn" / "sync" / "config.json").read_text(encoding="utf-8"))["api"]
         endpoints = (
             REPO_ROOT / "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
         ).read_text(encoding="utf-8")
@@ -968,7 +968,7 @@ class TestRepositoryContracts(unittest.TestCase):
         self.assertEqual({api["client_context"]}, lyrics_contexts)
 
     def test_baseline_is_present_valid_and_free_of_secrets(self) -> None:
-        baseline_path = REPO_ROOT / "tools" / "jiosaavn-sync" / "baseline.json"
+        baseline_path = REPO_ROOT / "providers" / "jiosaavn" / "sync" / "baseline.json"
         self.assertTrue(baseline_path.is_file())
         raw = baseline_path.read_text(encoding="utf-8")
         self.assertNotIn("https://", raw)

@@ -9,8 +9,8 @@ from pathlib import Path
 
 SOURCE_ROOTS = (
     Path("app/src/main"),
-    Path("modules/extraction/src/main"),
-    Path("third_party/LevyraNexus/src/main"),
+    Path("providers/youtube/player-analysis/src/main"),
+    Path("modules/nexus/src/main"),
 )
 SOURCE_SUFFIXES = {".kt", ".java"}
 INLINE_FLAGS = re.compile(r"\(\?([idmsuxU-]+)(?::|\))")

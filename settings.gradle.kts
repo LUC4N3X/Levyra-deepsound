@@ -22,19 +22,19 @@ dependencyResolutionManagement {
     }
 }
 
-includeBuild("third_party/LevyraExtractor") {
+includeBuild("providers/youtube/extractor") {
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraExtractor")).using(project(":"))
     }
 }
 
-includeBuild("third_party/LevyraNexus") {
+includeBuild("modules/nexus") {
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraNexus")).using(project(":"))
     }
 }
 
-includeBuild("third_party/LevyraAutoMix") {
+includeBuild("modules/automix") {
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraAutoMix")).using(project(":"))
     }
@@ -51,7 +51,7 @@ include(":levyra-js")
 
 project(":levyra-recognition").projectDir = file("modules/recognition")
 project(":levyra-native-audio").projectDir = file("modules/native-audio")
-project(":levyra-extraction").projectDir = file("modules/extraction")
+project(":levyra-extraction").projectDir = file("providers/youtube/player-analysis")
 project(":levyra-audio-dsp").projectDir = file("modules/audio-dsp")
-project(":levyra-js").projectDir = file("modules/js")
+project(":levyra-js").projectDir = file("providers/youtube/js-runtime")
 project(":baselineprofile").projectDir = file("modules/baselineprofile")

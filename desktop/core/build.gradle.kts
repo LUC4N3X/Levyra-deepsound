@@ -101,8 +101,8 @@ val prepareSharedAudioFixtures = tasks.register("prepareSharedAudioFixtures") {
 
 kotlin {
     sourceSets.named("main") {
-        kotlin.srcDir(rootProject.file("../third_party/LevyraNexus/src/main/kotlin"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraAutoMix/src/main/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/nexus/src/main/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/automix/src/main/kotlin"))
         kotlin.srcDir(sharedAudioSources)
         val sharedCatalogSources = objects.sourceDirectorySet("sharedCatalogSources", "Shared catalog rules").apply {
             srcDir(androidSourceRoot)
@@ -116,8 +116,8 @@ kotlin {
     }
     sourceSets.named("test") {
         resources.srcDir(rootProject.file("../app/src/test/resources"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraNexus/src/test/kotlin"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraAutoMix/src/test/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/nexus/src/test/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/automix/src/test/kotlin"))
         val sharedAudioTests = objects.sourceDirectorySet("sharedAudioTests", "Shared audio regression tests").apply {
             srcDir(rootProject.file("../app/src/test/java"))
             include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")

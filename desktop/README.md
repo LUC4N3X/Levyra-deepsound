@@ -2,7 +2,7 @@
 
 Levyra's shared desktop client for Windows and Linux, written in Kotlin with Compose Multiplatform.
 
-It shares the Android project's YouTube extractor (`third_party/LevyraExtractor`), reuses the same localization catalog, and plays audio through libvlc.
+It shares the Android project's YouTube extractor (`providers/youtube/extractor`), reuses the same localization catalog, and plays audio through libvlc.
 
 ## Features
 

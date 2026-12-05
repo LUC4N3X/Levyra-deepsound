@@ -66,8 +66,8 @@ graph TD
     end
 
     subgraph Shared["Shared JVM modules"]
-        EXTRACTOR["third_party/LevyraExtractor"]
-        NEXUS["third_party/LevyraNexus"]
+        EXTRACTOR["providers/youtube/extractor"]
+        NEXUS["modules/nexus"]
         EXTCORE["levyra-extraction"]
     end
 
@@ -287,9 +287,9 @@ Base URL
 
 Candidates are ranked before JavaScript runs, so only the chosen format pays the transform cost.
 
-`modules/extraction/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p modules/extraction test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
+`providers/youtube/player-analysis/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p providers/youtube/player-analysis test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
 
-`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [modules/extraction/README.md](../modules/extraction/README.md).
+`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [providers/youtube/player-analysis/README.md](../providers/youtube/player-analysis/README.md).
 
 ### 6.6 High-quality 320 kbps and lossless FLAC matching
 
@@ -297,7 +297,7 @@ Candidates are ranked before JavaScript runs, so only the chosen format pays the
 
 - `HighQualityAudioResolver` and `HighQualityProviderLane` run bounded lookups with per-provider circuit breaking in `ProviderCircuitBreaker`, track quarantine and persistent match caching in `HighQualityMappingStore`.
 - `AlternativeTrackMatcher` checks title, primary and featured performers, remix and live markers, album metadata and duration before accepting a candidate.
-- `JioSaavnAudioProvider` resolves up to 320 kbps MP4 and M4A streams, decrypts media URLs and verifies container headers and measured bitrate through `ProviderStreamValidator`. A scheduled CI monitor in `jiosaavn-sync/` probes live JioSaavn endpoints for schema drift.
+- `JioSaavnAudioProvider` resolves up to 320 kbps MP4 and M4A streams, decrypts media URLs and verifies container headers and measured bitrate through `ProviderStreamValidator`. A scheduled CI monitor in `providers/jiosaavn/sync/` probes live JioSaavn endpoints for schema drift.
 - Optional lossless providers `MonochromeAudioProvider`, `ArcodAudioProvider`, `TidalAudioProvider` and `KuwoAudioProvider` resolve FLAC streams from independent third-party websites without bundled user credentials and validate `FlacStreamInfo` headers, bit depth, sample rate and duration before playback or saving. When no candidate passes verification within the timeout budget, playback falls back to the standard source.
 
 ---
@@ -527,9 +527,9 @@ modules/                      Gradle library modules (project names keep the lev
 └── automix-native/           AutoMix ONNX Runtime build and model export scripts
 
 modules/baselineprofile/      Android Baseline Profile generator (:baselineprofile)
-third_party/LevyraExtractor/  Downstream NewPipe/PipePipe multi-client stream extractor
-third_party/LevyraNexus/      Shared Kotlin/JVM contracts, route health, playlist matchers, update core
-tools/jiosaavn-sync/          Scheduled live JioSaavn protocol probe and draft-PR repair workflow
+providers/youtube/extractor/  Downstream NewPipe/PipePipe multi-client stream extractor
+modules/nexus/      Shared Kotlin/JVM contracts, route health, playlist matchers, update core
+providers/jiosaavn/sync/      Scheduled live JioSaavn protocol probe and draft-PR repair workflow
 scripts/                      AI quality gate, F-Droid contract validator, player-config sync, SVG/asset tools
 ```
 
@@ -549,7 +549,7 @@ Android and module verification commands:
 
 ```bash
 ./gradlew --no-daemon :app:lintRelease :app:testReleaseUnitTest :app:assembleRelease
-./gradlew --no-daemon -p modules/extraction test
+./gradlew --no-daemon -p providers/youtube/player-analysis test
 ./gradlew --no-daemon -p desktop test
 ```
 

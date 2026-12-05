@@ -98,8 +98,8 @@ From repository root:
 
 ```bash
 python scripts/youtube_canary.py probe \
-  --config third_party/LevyraExtractor/canary/config.json \
-  --baseline third_party/LevyraExtractor/canary/baseline.json \
+  --config providers/youtube/extractor/canary/config.json \
+  --baseline providers/youtube/extractor/canary/baseline.json \
   --out-dir artifacts/youtube-canary
 ```
 

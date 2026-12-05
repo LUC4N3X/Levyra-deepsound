@@ -35,7 +35,7 @@ Plans allow up to 32 normal attempts across up to 32 tiers, followed by at most 
 Run the module test suite from the repository root:
 
 ```bash
-./gradlew -p modules/extraction test
+./gradlew -p providers/youtube/player-analysis test
 ```
 
 This uses the root Gradle wrapper and version catalog without configuring `:app` or needing an Android SDK. The suite replays synthetic legacy, renamed and unsupported player scripts, guards semantic and URL-factory regressions, and exercises client hedging, recovery and cancellation offline without network calls.

@@ -28,7 +28,7 @@ The workflow never merges code, cuts a release or publishes builds on its own. I
 2. Either the built-in discovery step finds an allowlisted host, context or version change that passes every sentinel, or `anthropics/claude-code-action` using `CLAUDE_CODE_OAUTH_TOKEN` with file tools only and no shell or network access produces a patch inside the JioSaavn allowlist.
 3. `:app:testDebugUnitTest`, `:app:compileDebugKotlin`, `:app:lintDebug`, the Python regression suite including the Kotlin-to-monitor parity check, `scripts/ai_quality_gate.py --profile full` and `git diff --check` all pass, and a fresh live probe confirms the fix.
 
-If a confirmed regression has no passing fix, the workflow opens or updates a diagnostic draft PR with only the sanitized report in `tools/jiosaavn-sync/incidents/current.md`, and runs `scripts/ai_quality_gate.py --profile full` on the final tree first. A `blocked` run logs a workflow warning instead of opening a PR. If a patch also updates the monitor for a schema change, the draft PR calls that out for review.
+If a confirmed regression has no passing fix, the workflow opens or updates a diagnostic draft PR with only the sanitized report in `providers/jiosaavn/sync/incidents/current.md`, and runs `scripts/ai_quality_gate.py --profile full` on the final tree first. A `blocked` run logs a workflow warning instead of opening a PR. If a patch also updates the monitor for a schema change, the draft PR calls that out for review.
 
 ## Privacy and scope limits
 
@@ -40,7 +40,7 @@ If a confirmed regression has no passing fix, the workflow opens or updates a di
 
 ```bash
 python scripts/jiosaavn_sync.py probe \
-  --config tools/jiosaavn-sync/config.json \
-  --baseline tools/jiosaavn-sync/baseline.json \
+  --config providers/jiosaavn/sync/config.json \
+  --baseline providers/jiosaavn/sync/baseline.json \
   --out-dir artifacts/jiosaavn-sync
 ```
