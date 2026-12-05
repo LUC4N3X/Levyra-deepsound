@@ -2032,7 +2032,7 @@ internal fun StudioHomeBackdrop(
         return
     }
     when (style) {
-        HomeStyle.Original -> LevyraHomeAtmosphere(isLight = isLight, accent = accent, modifier = modifier, homeGlow = true)
+        HomeStyle.Original -> LevyraHomeAtmosphere(isLight = isLight, accent = accent, modifier = modifier)
         HomeStyle.ExpressiveMax -> StudioExpressiveMaxBackdrop(
             accent = accent,
             heroTrack = heroTrack,
