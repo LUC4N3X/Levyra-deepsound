@@ -1,5 +1,18 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateOffsetAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,6 +93,7 @@ internal fun RadioScreen(
     onSearch: (String) -> Unit,
     onToggleFavorite: (SavedStation) -> Unit,
     onFavoriteSort: (RadioFavoriteSort) -> Unit,
+    onFavoriteOrder: (List<String>) -> Unit,
     onPlay: (List<Track>, Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -93,7 +107,7 @@ internal fun RadioScreen(
     val favoriteIds = remember(state.favorites) { state.favorites.mapTo(HashSet()) { it.uuid } }
     val stationTracks = remember(state.stations) { state.stations.map { it.toTrack() } }
     val sortCopy = remember(code) { radioFavoriteSortCopy(code) }
-    val favoriteGroups = remember(state.favorites, state.favoriteSort, code) {
+    val favoriteGroups = remember(state.favorites, state.favoriteSort, state.favoriteOrder, code) {
         val locale = Locale.forLanguageTag(code)
         radioFavoriteGroups(
             items = state.favorites,
@@ -104,8 +118,9 @@ internal fun RadioScreen(
                 genreName = copy::category,
                 unknownCountry = sortCopy.unknownCountry,
                 otherGenre = sortCopy.otherGenre
-            )
-        ) { saved -> RadioFavoriteFacts(saved.name, saved.countryCode, saved.country, saved.tags, saved.addedAt) }
+            ),
+            customOrder = state.favoriteOrder
+        ) { saved -> RadioFavoriteFacts(saved.name, saved.countryCode, saved.country, saved.tags, saved.addedAt, saved.uuid) }
     }
     val favoriteTracks = remember(favoriteGroups) { favoriteGroups.flatMap { group -> group.items.map { it.toTrack() } } }
 
@@ -188,7 +203,8 @@ internal fun RadioScreen(
                                     currentTrackId = currentTrackId,
                                     ranked = false,
                                     onToggleFavorite = onToggleFavorite,
-                                    onPlay = { index -> onPlay(favoriteTracks, start + index) }
+                                    onPlay = { index -> onPlay(favoriteTracks, start + index) },
+                                    onReorder = onFavoriteOrder.takeIf { state.favoriteSort == RadioFavoriteSort.Custom }
                                 )
                             }
                         }
@@ -245,7 +261,7 @@ private fun RadioFavoriteSortSelector(sort: RadioFavoriteSort, copy: RadioFavori
             modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
         ) {
             RadioFavoriteSort.entries.forEach { option ->
-                if (option == RadioFavoriteSort.NameAscending || option == RadioFavoriteSort.Country) {
+                if (option == RadioFavoriteSort.NameAscending || option == RadioFavoriteSort.Country || option == RadioFavoriteSort.Custom) {
                     HorizontalDivider(Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.outlineVariant)
                 }
                 val active = option == sort
@@ -278,14 +294,21 @@ private fun StationGrid(
     currentTrackId: String?,
     ranked: Boolean,
     onToggleFavorite: (SavedStation) -> Unit,
-    onPlay: (Int) -> Unit
+    onPlay: (Int) -> Unit,
+    onReorder: ((List<String>) -> Unit)? = null
 ) {
+    val ids = remember(rows) { rows.map { it.saved.uuid } }
+    val reorder = remember { StationGridReorder() }
+    LaunchedEffect(ids) { reorder.reconcile() }
+    val latestIds by rememberUpdatedState(ids)
+    val latestOnReorder by rememberUpdatedState(onReorder)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val columns = if (maxWidth > 900.dp) 2 else 1
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             rows.chunked(columns).forEachIndexed { rowIndex, chunk ->
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     chunk.forEachIndexed { offset, row ->
+                        val cell = Modifier.weight(1f)
                         StationRow(
                             row = row,
                             favorite = row.saved.uuid in favoriteIds,
@@ -293,7 +316,9 @@ private fun StationGrid(
                             ranked = ranked,
                             onToggleFavorite = { onToggleFavorite(row.saved) },
                             onClick = { onPlay(rowIndex * columns + offset) },
-                            modifier = Modifier.weight(1f)
+                            modifier = if (onReorder == null) cell else cell.stationReorder(row.saved.uuid, ids, reorder) { completed ->
+                                reorder.finish(row.saved.uuid, completed)?.takeIf { it != latestIds }?.let { order -> latestOnReorder?.invoke(order) }
+                            }
                         )
                     }
                     repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
@@ -371,4 +396,93 @@ private fun CategoryChip(label: String, selected: Boolean, onClick: () -> Unit) 
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 9.dp)
     )
+}
+
+@Composable
+private fun Modifier.stationReorder(id: String, ids: List<String>, reorder: StationGridReorder, onDrop: (Boolean) -> Unit): Modifier {
+    val dragging = reorder.dragging == id
+    val settle by animateOffsetAsState(
+        targetValue = reorder.slotOffset(id, ids),
+        animationSpec = if (reorder.dragging != null) spring(dampingRatio = 0.86f, stiffness = 520f) else snap(),
+        label = "radio-favorite-slot"
+    )
+    val lift by animateFloatAsState(if (dragging) 1.02f else 1f, spring(dampingRatio = 0.7f, stiffness = 700f), label = "radio-favorite-lift")
+    val latestOnDrop by rememberUpdatedState(onDrop)
+    val latestIds by rememberUpdatedState(ids)
+    return this
+        .onGloballyPositioned { reorder.place(id, it.boundsInRoot()) }
+        .zIndex(if (dragging) 1f else 0f)
+        .graphicsLayer {
+            val offset = if (reorder.dragging == id) reorder.dragOffset else settle
+            translationX = offset.x
+            translationY = offset.y
+            scaleX = lift
+            scaleY = lift
+        }
+        .pointerInput(id) {
+            detectDragGestures(
+                onDragStart = { reorder.start(id, latestIds) },
+                onDragEnd = { latestOnDrop(true) },
+                onDragCancel = { latestOnDrop(false) },
+                onDrag = { change, amount ->
+                    change.consume()
+                    reorder.drag(amount)
+                }
+            )
+        }
+}
+
+private class StationGridReorder {
+    private var ids: List<String> = emptyList()
+    var order by mutableStateOf<List<String>?>(null)
+        private set
+    var dragging by mutableStateOf<String?>(null)
+        private set
+    var dragOffset by mutableStateOf(Offset.Zero)
+        private set
+    private val bounds = HashMap<String, Rect>()
+
+    fun reconcile() {
+        if (dragging == null) order = null
+    }
+
+    fun place(id: String, rect: Rect) {
+        bounds[id] = rect
+    }
+
+    fun start(id: String, current: List<String>) {
+        ids = current
+        order = current
+        dragging = id
+        dragOffset = Offset.Zero
+    }
+
+    fun slotOffset(id: String, current: List<String>): Offset {
+        val local = order ?: return Offset.Zero
+        if (local == current) return Offset.Zero
+        val slot = current.getOrNull(local.indexOf(id)) ?: return Offset.Zero
+        val own = bounds[id] ?: return Offset.Zero
+        val target = bounds[slot] ?: return Offset.Zero
+        return target.topLeft - own.topLeft
+    }
+
+    fun drag(delta: Offset) {
+        val id = dragging ?: return
+        val keys = order ?: return
+        dragOffset += delta
+        val center = (bounds[id] ?: return).center + dragOffset
+        val slot = ids.indexOfFirst { bounds[it]?.contains(center) == true }
+        val from = keys.indexOf(id)
+        if (slot < 0 || from < 0 || slot == from) return
+        order = keys.toMutableList().apply { add(slot, removeAt(from)) }
+    }
+
+    fun finish(id: String, completed: Boolean): List<String>? {
+        if (dragging != id) return null
+        dragging = null
+        dragOffset = Offset.Zero
+        val result = order
+        if (!completed) order = null
+        return result.takeIf { completed }
+    }
 }

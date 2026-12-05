@@ -110,6 +110,7 @@ import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioCategory
 import com.luc4n3x.levyra.feature.radio.RadioDirectoryEntry
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteGroup
+import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.ui.artwork.rememberArtworkPalette
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
@@ -151,7 +152,7 @@ internal fun DefaultRadioScreen(
         defaultRadioOnAir(state, currentStationId)
     }
     val favoriteIds = remember(state.favorites) { state.favoriteIds }
-    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, state.favoriteOrder, languageCode)
     val tuning = remember(currentStationId, isPlaying, favoriteIds, onPlay, viewModel) {
         DefaultRadioTuning(currentStationId, isPlaying, favoriteIds, onPlay, viewModel::toggleFavorite)
     }
@@ -192,7 +193,7 @@ internal fun DefaultRadioScreen(
                 item(key = "default-radio-custom-error", contentType = "default-radio-notice") { RadioNotice(libraryCopy.error(reason), Icons.Rounded.Podcasts) }
             }
             if (state.query.isBlank()) {
-                defaultRadioPresets(strings.favoritesPlain, strings.removeFromFavorites, favoriteGroups, tuning) {
+                defaultRadioPresets(strings.favoritesPlain, strings.removeFromFavorites, favoriteGroups, tuning, viewModel::setFavoriteOrder.takeIf { state.favoriteSort == RadioFavoriteSort.Custom }) {
                     RadioFavoriteSortButton(
                         sort = state.favoriteSort,
                         languageCode = languageCode,
@@ -490,6 +491,7 @@ private fun LazyListScope.defaultRadioPresets(
     removeLabel: String,
     groups: List<RadioFavoriteGroup<RadioStation>>,
     tuning: DefaultRadioTuning,
+    onReorder: ((List<String>) -> Unit)?,
     sortAction: @Composable () -> Unit
 ) {
     if (groups.none { it.items.isNotEmpty() }) return
@@ -503,10 +505,15 @@ private fun LazyListScope.defaultRadioPresets(
         item(key = "default-radio-presets-${group.key}", contentType = "default-radio-presets") {
             Column {
                 group.title?.let { RadioFavoriteGroupHeader(it, MaterialTheme.colorScheme.onSurfaceVariant, DefaultRadioGutter) }
-                LazyRow(contentPadding = PaddingValues(horizontal = DefaultRadioGutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    itemsIndexed(group.items, key = { _, station -> "preset-${station.uuid}" }, contentType = { _, _ -> "default-radio-preset" }) { index, station ->
-                        DefaultRadioPreset(index + 1, station, tuning.isLive(station), removeLabel, { tuning.onFavorite(station) }) { tuning.onPlay(station) }
-                    }
+                RadioFavoriteLazyRow(
+                    stations = group.items,
+                    onReorder = onReorder,
+                    contentPadding = PaddingValues(horizontal = DefaultRadioGutter),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    itemKey = { station -> "preset-${station.uuid}" },
+                    contentType = "default-radio-preset"
+                ) { index, station ->
+                    DefaultRadioPreset(index + 1, station, tuning.isLive(station), removeLabel, { tuning.onFavorite(station) }) { tuning.onPlay(station) }
                 }
             }
         }

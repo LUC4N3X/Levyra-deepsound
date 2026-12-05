@@ -80,6 +80,7 @@ import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioCategory
 import com.luc4n3x.levyra.feature.radio.RadioDirectoryEntry
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteGroup
+import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
@@ -117,7 +118,7 @@ internal fun TorqueRadioScreen(
     val radioStrings = remember(languageCode) { LevyraLiveRadioCatalog.forCode(languageCode) }
     val libraryCopy = remember(languageCode) { radioLibraryCopy(languageCode) }
     val favoriteIds = remember(state.favorites) { state.favoriteIds }
-    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, state.favoriteOrder, languageCode)
     var countryPickerOpen by remember { mutableStateOf(false) }
     var languagePickerOpen by remember { mutableStateOf(false) }
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -224,10 +225,15 @@ internal fun TorqueRadioScreen(
                     item(key = "torque-radio-$section-${group.key}", contentType = "torque-radio-presets") {
                         Column {
                             group.title?.let { RadioFavoriteGroupHeader(it, LevyraMuted, TorqueRadioGutter) }
-                            LazyRow(contentPadding = PaddingValues(horizontal = TorqueRadioGutter), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                items(group.items, key = { "$section-${it.uuid}" }, contentType = { "TorqueRadio-stations" }) { station ->
-                                    TorquePreset(station, currentStationId == station.uuid && isPlaying) { tuneAndPlay(station) }
-                                }
+                            RadioFavoriteLazyRow(
+                                stations = group.items,
+                                onReorder = viewModel::setFavoriteOrder.takeIf { section == "favorites" && state.favoriteSort == RadioFavoriteSort.Custom },
+                                contentPadding = PaddingValues(horizontal = TorqueRadioGutter),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                itemKey = { station -> "$section-${station.uuid}" },
+                                contentType = "TorqueRadio-stations"
+                            ) { _, station ->
+                                TorquePreset(station, currentStationId == station.uuid && isPlaying) { tuneAndPlay(station) }
                             }
                         }
                     }

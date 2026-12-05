@@ -219,36 +219,41 @@ internal fun MonoRadioRow(
 @Composable
 internal fun MonoRadioRail(
     stations: List<RadioStation>, favoriteIds: Set<String>, currentStationId: String?, isPlaying: Boolean,
-    playLabel: String, onPlay: (RadioStation) -> Unit
+    playLabel: String, onPlay: (RadioStation) -> Unit, onReorder: ((List<String>) -> Unit)? = null
 ) {
-    LazyRow(contentPadding = PaddingValues(horizontal = MonoDesign.gutter), horizontalArrangement = Arrangement.spacedBy(MonoDesign.itemGap)) {
-        items(stations, key = { "mono-rail-${it.uuid}" }, contentType = { "MonoRadio-stations" }) { station ->
-            val playing = currentStationId == station.uuid && isPlaying
-            val favorite = station.uuid.lowercase(Locale.ROOT) in favoriteIds
-            Column(
-                Modifier.width(MonoDesign.card + 16.dp)
-                    .levyraPressable(onClick = { onPlay(station) }, role = Role.Button, pressedScale = LevyraPressScale.Tile, onClickLabel = playLabel)
-            ) {
-                Box {
-                    RadioArtwork(station, MonoDesign.card + 16.dp, MonoDesign.artShape)
-                    if (favorite) {
-                        Icon(Icons.Rounded.Star, null, tint = MonoDesign.accent, modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(18.dp))
-                    }
-                    if (playing) {
-                        MonoWaveLine(true, Modifier.align(Alignment.BottomCenter).padding(8.dp).fillMaxWidth().height(14.dp), color = MonoDesign.accent, cycles = 5f, strokeWidth = 1.5.dp)
-                    }
+    RadioFavoriteLazyRow(
+        stations = stations,
+        onReorder = onReorder,
+        contentPadding = PaddingValues(horizontal = MonoDesign.gutter),
+        horizontalArrangement = Arrangement.spacedBy(MonoDesign.itemGap),
+        itemKey = { station -> "mono-rail-${station.uuid}" },
+        contentType = "MonoRadio-stations"
+    ) { _, station ->
+        val playing = currentStationId == station.uuid && isPlaying
+        val favorite = station.uuid.lowercase(Locale.ROOT) in favoriteIds
+        Column(
+            Modifier.width(MonoDesign.card + 16.dp)
+                .levyraPressable(onClick = { onPlay(station) }, role = Role.Button, pressedScale = LevyraPressScale.Tile, onClickLabel = playLabel)
+        ) {
+            Box {
+                RadioArtwork(station, MonoDesign.card + 16.dp, MonoDesign.artShape)
+                if (favorite) {
+                    Icon(Icons.Rounded.Star, null, tint = MonoDesign.accent, modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(18.dp))
                 }
-                RadioStationName(
-                    name = station.name,
-                    playing = playing,
-                    color = MonoDesign.text,
-                    fontSize = MaterialTheme.typography.titleSmall.fontSize,
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-                val detail = monoRadioDetail(station)
-                if (detail.isNotBlank()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MonoDesign.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (playing) {
+                    MonoWaveLine(true, Modifier.align(Alignment.BottomCenter).padding(8.dp).fillMaxWidth().height(14.dp), color = MonoDesign.accent, cycles = 5f, strokeWidth = 1.5.dp)
+                }
             }
+            RadioStationName(
+                name = station.name,
+                playing = playing,
+                color = MonoDesign.text,
+                fontSize = MaterialTheme.typography.titleSmall.fontSize,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+            val detail = monoRadioDetail(station)
+            if (detail.isNotBlank()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MonoDesign.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

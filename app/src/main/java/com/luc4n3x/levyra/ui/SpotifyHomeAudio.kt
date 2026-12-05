@@ -322,7 +322,7 @@ internal fun SpotifyLiveRadioHome(state: LevyraUiState, viewModel: HomeViewModel
     LaunchedEffect(state.languageCode) { radio.activate(state.languageCode) }
     val radioStrings = remember(state.languageCode) { LevyraLiveRadioCatalog.forCode(state.languageCode) }
     val library = remember(state.languageCode) { radioLibraryCopy(state.languageCode) }
-    val favoriteGroups = rememberRadioFavoriteGroups(radioState.favorites, radioState.favoriteSort, state.languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(radioState.favorites, radioState.favoriteSort, radioState.favoriteOrder, state.languageCode)
     val strings = LocalLevyraStrings.current
     val currentId = state.currentTrack?.id?.removePrefix("live-radio:")
     var countryOpen by remember { mutableStateOf(false) }
@@ -339,7 +339,7 @@ internal fun SpotifyLiveRadioHome(state: LevyraUiState, viewModel: HomeViewModel
         SpotifyRadioCategories(radioState.category, radioStrings, radio::selectCategory)
         if (radioState.query.isBlank()) {
             if (radioState.favorites.isNotEmpty()) {
-                SpotifyFavoriteStations(library.favorites, favoriteGroups, radioState.favoriteSort, state.languageCode, currentId, play, radio::setFavoriteSort)
+                SpotifyFavoriteStations(library.favorites, favoriteGroups, radioState.favoriteSort, state.languageCode, currentId, play, radio::setFavoriteSort, radio::setFavoriteOrder)
             }
             SpotifyCustomStationShelf(library.custom, library.add, radioState.customStations, currentId, play) { editorOpen = true }
             if (radioState.recent.isNotEmpty()) SpotifyStationShelf(strings.recent, radioState.recent, currentId, play)
@@ -534,7 +534,8 @@ private fun SpotifyFavoriteStations(
     languageCode: String,
     currentId: String?,
     onPlay: (RadioStation) -> Unit,
-    onSort: (RadioFavoriteSort) -> Unit
+    onSort: (RadioFavoriteSort) -> Unit,
+    onReorder: (List<String>) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -545,10 +546,15 @@ private fun SpotifyFavoriteStations(
             key(group.key) {
                 Column {
                     group.title?.let { RadioFavoriteGroupHeader(it, SpotifyDesign.subdued, 16.dp) }
-                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        items(group.items, key = { "station-favorite-${it.uuid}" }, contentType = { "SpotifyHomeAudio-stations" }) { station ->
-                            SpotifyStationCard(station, station.uuid == currentId) { onPlay(station) }
-                        }
+                    RadioFavoriteLazyRow(
+                        stations = group.items,
+                        onReorder = onReorder.takeIf { sort == RadioFavoriteSort.Custom },
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        itemKey = { station -> "station-favorite-${station.uuid}" },
+                        contentType = "SpotifyHomeAudio-stations"
+                    ) { _, station ->
+                        SpotifyStationCard(station, station.uuid == currentId) { onPlay(station) }
                     }
                 }
             }

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.DragIndicator
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Schedule
@@ -58,15 +59,17 @@ import java.util.Locale
 internal fun rememberRadioFavoriteGroups(
     favorites: List<RadioStation>,
     sort: RadioFavoriteSort,
+    order: List<String>,
     languageCode: String
-): List<RadioFavoriteGroup<RadioStation>> = remember(favorites, sort, languageCode) {
-    localizedRadioFavoriteGroups(favorites, sort, languageCode)
+): List<RadioFavoriteGroup<RadioStation>> = remember(favorites, sort, order, languageCode) {
+    localizedRadioFavoriteGroups(favorites, sort, languageCode, order)
 }
 
 internal fun localizedRadioFavoriteGroups(
     favorites: List<RadioStation>,
     sort: RadioFavoriteSort,
-    languageCode: String
+    languageCode: String,
+    order: List<String>
 ): List<RadioFavoriteGroup<RadioStation>> {
     val copy = radioFavoriteSortCopy(languageCode)
     val radioStrings = LevyraLiveRadioCatalog.forCode(languageCode)
@@ -80,12 +83,13 @@ internal fun localizedRadioFavoriteGroups(
             unknownCountry = copy.unknownCountry,
             otherGenre = copy.otherGenre
         ),
+        customOrder = order,
         facts = ::radioFavoriteFacts
     )
 }
 
 internal fun radioFavoriteFacts(station: RadioStation) =
-    RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt)
+    RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt, station.uuid)
 
 @Composable
 internal fun RadioFavoriteSortButton(
@@ -135,7 +139,7 @@ internal fun RadioFavoriteSortButton(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { heading() }
             )
             RadioFavoriteSort.entries.forEach { option ->
-                if (option == RadioFavoriteSort.NameAscending || option == RadioFavoriteSort.Country) {
+                if (option == RadioFavoriteSort.NameAscending || option == RadioFavoriteSort.Country || option == RadioFavoriteSort.Custom) {
                     HorizontalDivider(Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.outlineVariant)
                 }
                 val selected = option == sort
@@ -183,4 +187,5 @@ private val RadioFavoriteSort.icon: ImageVector
         RadioFavoriteSort.NameAscending, RadioFavoriteSort.NameDescending -> Icons.Rounded.SortByAlpha
         RadioFavoriteSort.Country -> Icons.Rounded.Public
         RadioFavoriteSort.Genre -> Icons.Rounded.Category
+        RadioFavoriteSort.Custom -> Icons.Rounded.DragIndicator
     }

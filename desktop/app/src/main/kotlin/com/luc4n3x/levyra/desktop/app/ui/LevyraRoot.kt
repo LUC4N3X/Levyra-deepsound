@@ -754,6 +754,7 @@ private fun RadioHost(model: LevyraAppModel, contentCountry: String, currentTrac
         onSearch = model.radioController::search,
         onToggleFavorite = model.radioController::toggleFavorite,
         onFavoriteSort = model.radioController::setFavoriteSort,
+        onFavoriteOrder = model.radioController::setFavoriteOrder,
         onPlay = { tracks, index -> model.playbackController.playTracks(tracks, index) }
     )
 }

@@ -83,6 +83,7 @@ import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioCategory
 import com.luc4n3x.levyra.feature.radio.RadioDirectoryEntry
 import com.luc4n3x.levyra.feature.radio.RadioFavoriteGroup
+import com.luc4n3x.levyra.feature.radio.RadioFavoriteSort
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.liveRadioArtworkHomepage
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
@@ -150,7 +151,7 @@ internal fun LiveRadioScreen(
     val favoriteIds = remember(state.favorites) {
         state.favorites.mapTo(hashSetOf()) { it.uuid.lowercase(Locale.ROOT) }
     }
-    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, languageCode)
+    val favoriteGroups = rememberRadioFavoriteGroups(state.favorites, state.favoriteSort, state.favoriteOrder, languageCode)
     var countryPickerOpen by remember { mutableStateOf(false) }
     var languagePickerOpen by remember { mutableStateOf(false) }
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -160,6 +161,14 @@ internal fun LiveRadioScreen(
     LaunchedEffect(languageCode) { viewModel.activate(languageCode) }
 
     val radioListState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val reorderFavorites = viewModel::setFavoriteOrder.takeIf { state.favoriteSort == RadioFavoriteSort.Custom }
+    val favoriteRows = rememberRadioFavoriteReorder(
+        stations = favoriteGroups.firstOrNull()?.items.orEmpty(),
+        listState = radioListState,
+        onReorder = reorderFavorites.takeIf { state.stationListMode },
+        vertical = true,
+        keyOf = { station -> "live-radio-favorites-row-${station.uuid}" }
+    )
     val radioScrolled by remember(radioListState) { androidx.compose.runtime.derivedStateOf { radioListState.firstVisibleItemIndex > 0 || radioListState.firstVisibleItemScrollOffset > 0 } }
     val glacier = com.luc4n3x.levyra.ui.theme.LevyraIsMono
     Box(modifier = Modifier.fillMaxSize().background(if (glacier) com.luc4n3x.levyra.ui.theme.MonoDesign.base else LevyraBlack)) {
@@ -279,7 +288,8 @@ internal fun LiveRadioScreen(
                         }
                     }
                     groups.forEach { group ->
-                        val stations = group.items
+                        val rowReorder = section == "favorites" && favoriteRows.enabled
+                        val stations = if (rowReorder) favoriteRows.stations else group.items
                         group.title?.let { groupTitle ->
                             item(key = "live-radio-$section-group-${group.key}", contentType = "LiveRadioScreen-group") {
                                 RadioFavoriteGroupHeader(groupTitle, LevyraMuted, 24.dp)
@@ -287,12 +297,15 @@ internal fun LiveRadioScreen(
                         }
                         if (state.stationListMode) {
                             itemsIndexed(stations, key = { _, station -> "live-radio-$section-row-${station.uuid}" }, contentType = { _, _ -> "LiveRadioScreen-stations" }) { index, station ->
-                                RadioStationRow(
-                                    index, stations.size, station, station.uuid.lowercase(Locale.ROOT) in favoriteIds,
-                                    currentStationId == station.uuid && isPlaying,
-                                    radioStrings.live, strings.play, strings.addToFavorites, strings.removeFromFavorites,
-                                    onPlay = { onPlay(station) }, onFavorite = { viewModel.toggleFavorite(station) }
-                                )
+                                val row: @Composable () -> Unit = {
+                                    RadioStationRow(
+                                        index, stations.size, station, station.uuid.lowercase(Locale.ROOT) in favoriteIds,
+                                        currentStationId == station.uuid && isPlaying,
+                                        radioStrings.live, strings.play, strings.addToFavorites, strings.removeFromFavorites,
+                                        onPlay = { onPlay(station) }, onFavorite = { viewModel.toggleFavorite(station) }
+                                    )
+                                }
+                                if (rowReorder) RadioFavoriteReorderItem(favoriteRows, station, row) else row()
                             }
                         } else {
                             item(key = "live-radio-$section-${group.key}") {
@@ -306,7 +319,8 @@ internal fun LiveRadioScreen(
                                     addFavoriteLabel = strings.addToFavorites,
                                     removeFavoriteLabel = strings.removeFromFavorites,
                                     onPlay = onPlay,
-                                    onFavorite = viewModel::toggleFavorite
+                                    onFavorite = viewModel::toggleFavorite,
+                                    onReorder = reorderFavorites.takeIf { section == "favorites" }
                                 )
                             }
                         }
@@ -1096,10 +1110,11 @@ private fun RadioStationRail(
     addFavoriteLabel: String,
     removeFavoriteLabel: String,
     onPlay: (RadioStation) -> Unit,
-    onFavorite: (RadioStation) -> Unit
+    onFavorite: (RadioStation) -> Unit,
+    onReorder: ((List<String>) -> Unit)? = null
 ) {
     if (com.luc4n3x.levyra.ui.theme.LevyraIsMono) {
-        MonoRadioRail(stations, favoriteIds, currentStationId, isPlaying, playLabel, onPlay)
+        MonoRadioRail(stations, favoriteIds, currentStationId, isPlaying, playLabel, onPlay, onReorder)
         return
     }
     val colors = MaterialTheme.colorScheme
@@ -1110,67 +1125,72 @@ private fun RadioStationRail(
         MaterialShapes.Cookie6Sided.toShape(),
         MaterialShapes.SoftBurst.toShape()
     )
-    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        itemsIndexed(stations, key = { _, station -> "rail-${station.uuid}" }, contentType = { _, _ -> "LiveRadioScreen-stations" }) { index, station ->
-            val favorite = station.uuid.lowercase(Locale.ROOT) in favoriteIds
-            val playing = currentStationId == station.uuid && isPlaying
-            val place = remember(station.countryCode, station.country, languageCode) {
-                station.countryCode.takeIf(String::isNotBlank)
-                    ?.let { localizedCountryName(it, languageCode) }
-                    ?.takeIf(String::isNotBlank)
-                    ?: station.country.ifBlank { station.language }
-            }
-            Column(
-                modifier = Modifier
-                    .width(136.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(if (playing) lerp(colors.surfaceContainer, colors.primaryContainer, 0.55f) else colors.surfaceContainer)
-                    .levyraPressable(onClick = { onPlay(station) }, role = Role.Button, pressedScale = LevyraPressScale.Surface)
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Box {
-                    RadioArtwork(station, 116.dp, railShapes[index % railShapes.size])
-                    Box(modifier = Modifier.align(Alignment.TopEnd)) {
-                        RadioFavoriteButton(
-                            favorite = favorite,
-                            addLabel = addFavoriteLabel,
-                            removeLabel = removeFavoriteLabel,
-                            size = 36.dp,
-                            onClick = { onFavorite(station) }
-                        )
-                    }
-                    if (playing) {
-                        Row(
-                            modifier = Modifier
-                                .align(Alignment.BottomStart)
-                                .clip(CircleShape)
-                                .background(colors.primary)
-                                .padding(horizontal = 9.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            RadioEqualizer(color = colors.onPrimary)
-                            Text(live, color = colors.onPrimary, fontSize = 9.sp, fontWeight = FontWeight.Black)
-                        }
+    RadioFavoriteLazyRow(
+        stations = stations,
+        onReorder = onReorder,
+        contentPadding = PaddingValues(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        itemKey = { station -> "rail-${station.uuid}" },
+        contentType = "LiveRadioScreen-stations"
+    ) { index, station ->
+        val favorite = station.uuid.lowercase(Locale.ROOT) in favoriteIds
+        val playing = currentStationId == station.uuid && isPlaying
+        val place = remember(station.countryCode, station.country, languageCode) {
+            station.countryCode.takeIf(String::isNotBlank)
+                ?.let { localizedCountryName(it, languageCode) }
+                ?.takeIf(String::isNotBlank)
+                ?: station.country.ifBlank { station.language }
+        }
+        Column(
+            modifier = Modifier
+                .width(136.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(if (playing) lerp(colors.surfaceContainer, colors.primaryContainer, 0.55f) else colors.surfaceContainer)
+                .levyraPressable(onClick = { onPlay(station) }, role = Role.Button, pressedScale = LevyraPressScale.Surface)
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box {
+                RadioArtwork(station, 116.dp, railShapes[index % railShapes.size])
+                Box(modifier = Modifier.align(Alignment.TopEnd)) {
+                    RadioFavoriteButton(
+                        favorite = favorite,
+                        addLabel = addFavoriteLabel,
+                        removeLabel = removeFavoriteLabel,
+                        size = 36.dp,
+                        onClick = { onFavorite(station) }
+                    )
+                }
+                if (playing) {
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .clip(CircleShape)
+                            .background(colors.primary)
+                            .padding(horizontal = 9.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        RadioEqualizer(color = colors.onPrimary)
+                        Text(live, color = colors.onPrimary, fontSize = 9.sp, fontWeight = FontWeight.Black)
                     }
                 }
-                RadioStationName(
-                    name = station.name,
-                    playing = playing,
-                    color = colors.onSurface,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
-                Text(
-                    place,
-                    color = colors.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
-                )
             }
+            RadioStationName(
+                name = station.name,
+                playing = playing,
+                color = colors.onSurface,
+                fontSize = 14.sp,
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
+            Text(
+                place,
+                color = colors.onSurfaceVariant,
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
+            )
         }
     }
 }

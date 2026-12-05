@@ -109,6 +109,7 @@ class AndroidAutoLibrary(
         observerScope.launch {
             radioStore.observeFavorites()
                 .combine(radioStore.observeFavoriteSort()) { favorites, sort -> favorites to sort }
+                .combine(radioStore.observeFavoriteOrder()) { favoritesAndSort, order -> favoritesAndSort to order }
                 .drop(1)
                 .collect { onChildrenChanged(ID_RADIO_FAVORITES) }
         }
@@ -512,7 +513,7 @@ class AndroidAutoLibrary(
         radioFavoritesObserver.start()
         val favorites = radioStore.favorites()
         if (favorites.isEmpty()) return emptyList()
-        val groups = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())
+        val groups = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage(), radioStore.favoriteOrder())
         return groups.flatMap { group -> group.items.map { stationItem(it, group.title) } }
     }
 
@@ -525,7 +526,7 @@ class AndroidAutoLibrary(
 
     suspend fun adjacentRadioStation(currentTrackId: String, forward: Boolean): RadioStation? = withContext(Dispatchers.IO) {
         val favorites = radioStore.favorites()
-        val ordered = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage())
+        val ordered = localizedRadioFavoriteGroups(favorites, radioStore.observeFavoriteSort().first(), contentLanguage(), radioStore.favoriteOrder())
             .flatMap { it.items }
         adjacentLiveRadioStation(ordered, currentTrackId, forward)
     }
