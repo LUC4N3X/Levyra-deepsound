@@ -55,6 +55,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -368,12 +369,13 @@ private fun rememberMiniAccents(track: Track, fixedAccents: PlayerAccentPair?, a
 internal fun MiniPlayerSpinningArtwork(track: Track, spinning: Boolean, shape: Shape) {
     val rotation = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
+        val motionScale = coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
+        if (!spinning || motionScale <= 0f) return@LaunchedEffect
         val start = rotation.floatValue
         val startMillis = withFrameMillis { it }
         while (true) {
             val now = withFrameMillis { it }
-            rotation.floatValue = miniPlayerSpinAngle(start, now - startMillis)
+            rotation.floatValue = miniPlayerSpinAngle(start, ((now - startMillis) / motionScale).toLong())
             delay(MiniPlayerSpinStepMillis)
         }
     }
