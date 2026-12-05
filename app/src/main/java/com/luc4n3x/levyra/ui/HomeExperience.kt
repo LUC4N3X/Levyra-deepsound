@@ -67,6 +67,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -99,14 +100,15 @@ internal fun homeCanvasColor(isLight: Boolean): Color =
 internal fun LevyraHomeAtmosphere(
     isLight: Boolean,
     accent: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    homeGlow: Boolean = false
 ) {
     if (com.luc4n3x.levyra.ui.theme.LevyraIsPrism) {
         com.luc4n3x.levyra.ui.theme.PrismAtmosphere(modifier)
         return
     }
     if (LevyraIsDefaultSkin) {
-        DefaultPageGlow(isLight = isLight, modifier = modifier)
+        DefaultPageGlow(isLight = isLight, homeGlow = homeGlow, modifier = modifier)
         return
     }
     if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) {
@@ -128,15 +130,43 @@ internal fun LevyraHomeAtmosphere(
 }
 
 @Composable
-private fun DefaultPageGlow(isLight: Boolean, modifier: Modifier) {
+private fun DefaultPageGlow(isLight: Boolean, homeGlow: Boolean, modifier: Modifier) {
     if (isLight) {
         Box(modifier.fillMaxSize().background(homeCanvasColor(true)))
         return
     }
-    Box(modifier.fillMaxSize().background(DefaultPageCanvasDark))
+    if (!homeGlow || com.luc4n3x.levyra.ui.theme.LevyraIsPureBlack) {
+        Box(modifier.fillMaxSize().background(DefaultPageCanvasDark))
+        return
+    }
+    Box(
+        modifier.fillMaxSize().drawWithCache {
+            val reach = min(size.width, size.height) * DEFAULT_HOME_GLOW_REACH
+            val glow = if (reach > 0f) {
+                Brush.radialGradient(
+                    0f to DefaultHomeGlowCore,
+                    0.5f to DefaultHomeGlowCore.copy(alpha = 0.5f),
+                    1f to DefaultHomeGlowCore.copy(alpha = 0f),
+                    center = Offset(size.width * DEFAULT_HOME_GLOW_X, reach * DEFAULT_HOME_GLOW_Y),
+                    radius = reach
+                )
+            } else {
+                null
+            }
+            onDrawBehind {
+                drawRect(DefaultHomeCanvasDark)
+                if (glow != null) drawRect(glow)
+            }
+        }
+    )
 }
 
 private val DefaultPageCanvasDark = Color(0xFF131619)
+private val DefaultHomeCanvasDark = Color(0xFF0F1418)
+private val DefaultHomeGlowCore = Color(0xFF172839)
+private const val DEFAULT_HOME_GLOW_REACH = 1.15f
+private const val DEFAULT_HOME_GLOW_X = 0.12f
+private const val DEFAULT_HOME_GLOW_Y = 0.2f
 
 private fun DrawScope.drawHomeBackdrop(
     canvas: Color,

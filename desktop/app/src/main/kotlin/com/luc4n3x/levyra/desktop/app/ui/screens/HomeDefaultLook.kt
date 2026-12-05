@@ -31,7 +31,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -65,10 +65,31 @@ import kotlin.math.min
 @Composable
 internal fun homePageGlow(): Modifier {
     if (MaterialTheme.colorScheme.surfaceContainerLowest.luminance() > 0.5f) return Modifier
-    return Modifier.drawBehind { drawRect(HomeCanvasDark) }
+    return Modifier.drawWithCache {
+        val reach = min(size.width, size.height) * HOME_GLOW_REACH
+        val glow = if (reach > 0f) {
+            Brush.radialGradient(
+                0f to HomeGlowCore,
+                0.5f to HomeGlowCore.copy(alpha = 0.5f),
+                1f to HomeGlowCore.copy(alpha = 0f),
+                center = Offset(size.width * HOME_GLOW_X, reach * HOME_GLOW_Y),
+                radius = reach
+            )
+        } else {
+            null
+        }
+        onDrawBehind {
+            drawRect(HomeCanvasDark)
+            if (glow != null) drawRect(glow)
+        }
+    }
 }
 
-private val HomeCanvasDark = Color(0xFF131619)
+private val HomeCanvasDark = Color(0xFF0F1418)
+private val HomeGlowCore = Color(0xFF172839)
+private const val HOME_GLOW_REACH = 1.15f
+private const val HOME_GLOW_X = 0.12f
+private const val HOME_GLOW_Y = 0.2f
 
 @Composable
 internal fun GenreTopTile(title: String, kicker: String, artists: String, artworkUrl: String, onClick: () -> Unit) {
