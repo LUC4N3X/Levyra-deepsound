@@ -1229,6 +1229,7 @@ class PlaybackService : MediaLibraryService() {
         )
         player.addAnalyticsListener(audioOffloadController)
         player.addAnalyticsListener(VideoFrameDropMonitor.Shared)
+        player.addAnalyticsListener(PlaybackStartTimelineListener())
         RuntimeHooks.attachPlayer(player)
         RuntimeHooks.player(RuntimeSignal.PLAYER_CREATED)
         RuntimeHooks.hot(RuntimeSignal.HOT_PLAYER_CREATE)
@@ -1698,6 +1699,7 @@ class PlaybackService : MediaLibraryService() {
                 startIndex: Int,
                 startPositionMs: Long
             ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+                PlaybackStartTimeline.shared.markOnce("svc.setItems")
                 if (mediaItems.none { AndroidAutoLibrary.isAutoSelection(it.mediaId) }) {
                     return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
                 }

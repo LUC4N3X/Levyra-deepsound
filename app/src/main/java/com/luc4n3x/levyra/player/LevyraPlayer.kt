@@ -31,6 +31,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -153,7 +156,13 @@ class LevyraPlayer(context: Context) {
     private val sponsorSkipTracker = SponsorBlockSkipOnceTracker()
     private var lastSeekAtMs: Long? = null
     private var lastQualitySwitchAtMs: Long? = null
-    private var itemReachedReady = false
+    private val itemReadyState = MutableStateFlow(false)
+    val itemReady: StateFlow<Boolean> = itemReadyState.asStateFlow()
+    private var itemReachedReady: Boolean
+        get() = itemReadyState.value
+        set(value) {
+            itemReadyState.value = value
+        }
     private var lastPlaybackState = Player.STATE_IDLE
 
     private val videoRenderListener = object : Player.Listener {
