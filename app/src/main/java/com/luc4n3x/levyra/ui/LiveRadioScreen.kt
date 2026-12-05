@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.ui
 
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
+import com.luc4n3x.levyra.ui.components.decorativeFrameRate
 import com.luc4n3x.levyra.ui.components.LevyraBackButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -1041,7 +1042,7 @@ internal fun RadioStationName(
         maxLines = if (marquee) 1 else 2,
         minLines = if (marquee) 1 else minLines,
         overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-        modifier = modifier.then(if (marquee) Modifier.basicMarquee(iterations = LevyraMarqueeSpec.PlayerIterations, repeatDelayMillis = LevyraMarqueeSpec.ListDelayMillis, initialDelayMillis = LevyraMarqueeSpec.PlayerInitialDelayMillis, velocity = LevyraMarqueeSpec.PlayerVelocity) else Modifier)
+        modifier = modifier.then(if (marquee) Modifier.decorativeFrameRate().basicMarquee(iterations = LevyraMarqueeSpec.PlayerIterations, repeatDelayMillis = LevyraMarqueeSpec.ListDelayMillis, initialDelayMillis = LevyraMarqueeSpec.PlayerInitialDelayMillis, velocity = LevyraMarqueeSpec.PlayerVelocity) else Modifier)
     )
 }
 

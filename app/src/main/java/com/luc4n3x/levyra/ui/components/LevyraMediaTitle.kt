@@ -96,7 +96,7 @@ internal fun LevyraMediaTitle(
                 .then(if (explicit) Modifier.padding(start = badgeSize * 0.36f) else Modifier)
                 .then(
                     if (animationsEnabled && marqueeEnabled && maxLines == 1) {
-                        Modifier.basicMarquee(iterations = iterations, repeatDelayMillis = repeatDelayMillis, initialDelayMillis = initialDelayMillis, velocity = velocity)
+                        Modifier.decorativeFrameRate().basicMarquee(iterations = iterations, repeatDelayMillis = repeatDelayMillis, initialDelayMillis = initialDelayMillis, velocity = velocity)
                     } else Modifier
                 ),
             color = color,

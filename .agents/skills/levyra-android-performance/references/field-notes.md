@@ -77,3 +77,19 @@ caused real regressions.
   `playback_queue_items` with Python `sqlite3`, push it back with the app uid
   and `restorecon`. `am dumpheap` then works on the signed release APK, and
   `retrace` from cmdline-tools decodes thread dumps with the release mapping.
+- Before trusting a frame-rate vote, run `adb shell dumpsys display` and read
+  `hasArrSupport`. The S25+ (One UI, 1440x3120) reports false: a 60 Hz
+  `preferredFrameRate` vote still renders 120 frames per second. To cut
+  continuous redraw on every device, update state less often instead.
+- Settled-screen check: `dumpsys gfxinfo <pkg> reset`, wait 5 s, read
+  `Total frames rendered`. Home showed 600 frames for about 40 s after every
+  tab switch (title marquees), and the mini player spin kept 120 fps for as
+  long as music played. `uiautomator dump` failing with `could not get idle
+  state` is the same symptom.
+- `gfxinfo framestats` keeps only the last ~120 frames. To capture the frames
+  that open a screen, dump within about 1 s of the tap, and check with a
+  screenshot that the tap opened the intended screen. Cold-start layouts
+  shift, and a blind tap once started playback or opened Podcast instead of
+  Settings.
+- The first Settings open after a cold start costs about 4 frames of 33 ms:
+  first composition plus first shader use. Later opens show 0-1 slow frames.
