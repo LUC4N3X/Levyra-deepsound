@@ -141,40 +141,51 @@ internal fun LazyItemScope.RadioFavoriteReorderItem(
     )
     val strings = LocalLevyraStrings.current
     val copy = remember(strings) { strings.speedDialCopy() }
-    val gestures = reorder.gestures
-    val index = reorder.stations.indexOf(station)
-    val actions = buildList {
-        if (index > 0) add(CustomAccessibilityAction(copy.moveEarlier) { gestures.step(key, -1); true })
-        if (index in 0 until reorder.stations.lastIndex) add(CustomAccessibilityAction(copy.moveLater) { gestures.step(key, 1); true })
-    }
+    val actions = radioFavoriteMoveActions(reorder, station, copy.moveEarlier, copy.moveLater)
+    val placement = if (dragging || !animated) null else spring(dampingRatio = 0.86f, stiffness = 520f, visibilityThreshold = IntOffset.VisibilityThreshold)
     Box(
         Modifier
             .zIndex(if (dragging) 1f else 0f)
-            .animateItem(
-                fadeInSpec = null,
-                placementSpec = if (dragging || !animated) null else spring(dampingRatio = 0.86f, stiffness = 520f, visibilityThreshold = IntOffset.VisibilityThreshold),
-                fadeOutSpec = null
-            )
-            .graphicsLayer {
-                val offset = reorder.state.screenOffsetFor(key, reorder.rtl)
-                if (reorder.vertical) translationY = offset else translationX = offset
-                scaleX = lift
-                scaleY = lift
-            }
-            .pointerInput(key, gestures, reorder.vertical) {
-                detectDragGesturesAfterLongPress(
-                    onDragStart = { gestures.lift(key) },
-                    onDragEnd = { gestures.drop(key, true) },
-                    onDragCancel = { gestures.drop(key, false) },
-                    onDrag = { change, amount ->
-                        change.consume()
-                        gestures.move(if (reorder.vertical) amount.y else amount.x)
-                    }
-                )
-            }
+            .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
+            .radioFavoriteDrag(reorder, key) { lift }
             .semantics { customActions = actions }
     ) {
         content()
+    }
+}
+
+private fun radioFavoriteMoveActions(
+    reorder: RadioFavoriteReorder,
+    station: RadioStation,
+    moveEarlier: String,
+    moveLater: String
+): List<CustomAccessibilityAction> {
+    val key = reorder.keyOf(station)
+    val index = reorder.stations.indexOf(station)
+    return buildList {
+        if (index > 0) add(CustomAccessibilityAction(moveEarlier) { reorder.gestures.step(key, -1); true })
+        if (index in 0 until reorder.stations.lastIndex) add(CustomAccessibilityAction(moveLater) { reorder.gestures.step(key, 1); true })
+    }
+}
+
+private fun Modifier.radioFavoriteDrag(reorder: RadioFavoriteReorder, key: String, lift: () -> Float): Modifier {
+    val gestures = reorder.gestures
+    val vertical = reorder.vertical
+    return graphicsLayer {
+        val offset = reorder.state.screenOffsetFor(key, reorder.rtl)
+        if (vertical) translationY = offset else translationX = offset
+        scaleX = lift()
+        scaleY = lift()
+    }.pointerInput(key, gestures, vertical) {
+        detectDragGesturesAfterLongPress(
+            onDragStart = { gestures.lift(key) },
+            onDragEnd = { gestures.drop(key, true) },
+            onDragCancel = { gestures.drop(key, false) },
+            onDrag = { change, amount ->
+                change.consume()
+                gestures.move(if (vertical) amount.y else amount.x)
+            }
+        )
     }
 }
 
