@@ -198,7 +198,7 @@ const stableReleases = releases.filter(release => !release.prerelease)
 const latestAndroid = stableReleases
   .filter(release => !String(release.tag_name ?? '').startsWith('desktop-v') && /^v?\d+\.\d+\.\d+(?:[-+].*)?$/.test(String(release.tag_name ?? '')))
   .sort((a, b) => new Date(b.published_at ?? b.created_at) - new Date(a.published_at ?? a.created_at))[0]
-const githubDownloads = releases.reduce((total, release) => total + (release.assets ?? []).reduce((sum, asset) => sum + Number(asset.download_count ?? 0), 0), 0)
+const githubDownloads = releases.filter(release => !String(release.tag_name ?? '').startsWith('automix-model-')).reduce((total, release) => total + (release.assets ?? []).reduce((sum, asset) => sum + Number(asset.download_count ?? 0), 0), 0)
 
 let totalDownloads
 try {

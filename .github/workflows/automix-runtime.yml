@@ -1,0 +1,75 @@
+name: AutoMix neural runtime
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - native/automix/**
+      - .github/workflows/automix-runtime.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automix-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Export and convert Beat This! final0
+        run: |
+          python -m pip install --quiet "torch==2.15.0" torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet "onnx==1.23.2" "onnxruntime==1.27.0" "onnxscript==0.7.2" "rotary-embedding-torch==0.9.2" "einops==0.8.2" "numpy==2.5.5" "soxr==1.2.0" "beat-this @ git+https://github.com/CPJKU/beat_this.git@b95c8ab0c58c2d9fcfd40508ae8dffbc05ac4f5c"
+          mkdir -p out/onnx out/ort
+          python native/automix/export_beat_this.py --checkpoint final0 --out out/onnx
+          cp out/onnx/beat_this_final0_q8.onnx out/onnx/beat-this-final0-q8-v1.onnx
+          rm out/onnx/beat_this_final0.onnx out/onnx/beat_this_final0_q8.onnx
+          python -m onnxruntime.tools.convert_onnx_models_to_ort out/onnx --output_dir out/ort --optimization_style Fixed --target_platform arm --enable_type_reduction
+          grep -v '^# - ' out/ort/required_operators_and_types.config > out/ort/operators.config
+          diff -u native/automix/required_operators_and_types.config out/ort/operators.config
+          sha256sum out/ort/beat-this-final0-q8-v1.ort | tee out/ort/beat-this-final0-q8-v1.ort.sha256
+          stat -c '%s %n' out/ort/beat-this-final0-q8-v1.ort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automix-model
+          path: |
+            out/ort/beat-this-final0-q8-v1.ort
+            out/ort/beat-this-final0-q8-v1.ort.sha256
+            out/onnx/export_report.json
+
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a, x86_64, x86]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build
+          python -m pip install --quiet flatbuffers numpy
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.2.12479018" > /dev/null
+      - name: Build minimal ORT and JNI bridge
+        env:
+          ABIS: ${{ matrix.abi }}
+          ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+          WORK: ${{ runner.temp }}/automix
+        run: bash native/automix/build_runtime.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automix-runtime-${{ matrix.abi }}
+          path: ${{ runner.temp }}/automix/jniLibs

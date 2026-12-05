@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.ui.player
 
+import androidx.compose.material.icons.rounded.GraphicEq
+import com.luc4n3x.levyra.ui.automix.AutoMixPlayerIndicator
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
+import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
 import com.luc4n3x.levyra.ui.theme.*
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import androidx.compose.foundation.layout.asPaddingValues
@@ -819,6 +822,12 @@ private fun LevyraNowPlayingContent(
                     text = gestureFeedback,
                     modifier = Modifier.align(Alignment.Center)
                 )
+                if (state.audioSettings.autoMixEnabled && !state.isVideoMode && !liveRadio) {
+                    AutoMixPlayerIndicator(
+                        onOpen = viewModel::openAutoMixStudio,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = LevyraPlayerDesign.SpaceMd)
+                    )
+                }
             }
         }
 
@@ -1940,6 +1949,12 @@ private fun LevyraNowPlayingContent(
                         label = com.luc4n3x.levyra.ui.i18n.supportCopy(strings.code).focus,
                         onClick = { showActions = false; viewModel.setPlayerFocus(true) }
                     )
+                ) + listOfNotNull(
+                    PlayerSheetAction(
+                        key = "automix-studio", icon = Icons.Rounded.GraphicEq,
+                        label = AutoMixStudioLabel,
+                        onClick = { showActions = false; viewModel.openAutoMixStudio() }
+                    ).takeIf { state.audioSettings.autoMixEnabled && !state.isVideoMode && !liveRadio }
                 ) + sheetActions,
                 castContent = if (!state.isVideoMode && !liveRadio) {
                     {

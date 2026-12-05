@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.automix.plan.MixIntensity
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
@@ -2005,6 +2006,11 @@ internal fun backupAudioSettingsToJson(value: LevyraAudioSettings): JSONObject =
     .put("limiterEnabled", value.limiterEnabled)
     .put("crossfadeSeconds", value.crossfadeSeconds)
     .put("djSoftMode", value.djSoftMode)
+    .put("autoMixEnabled", value.autoMixEnabled)
+    .put("autoMixAutomatic", value.autoMixAutomatic)
+    .put("autoMixIntensity", value.autoMixIntensity.name)
+    .put("autoMixSmartLoop", value.autoMixSmartLoop)
+    .put("autoMixHarmonic", value.autoMixHarmonic)
     .put("replayGainEnabled", value.replayGainActive)
     .put("replayGainMode", value.effectiveReplayGainMode.storageValue)
     .put("replayGainPreampDb", value.replayGainPreampDb.toDouble())
@@ -2102,6 +2108,11 @@ internal fun backupAudioSettingsFromJson(json: JSONObject?): LevyraAudioSettings
         limiterEnabled = json.optBoolean("limiterEnabled", true),
         crossfadeSeconds = json.optInt("crossfadeSeconds"),
         djSoftMode = json.optBoolean("djSoftMode"),
+        autoMixEnabled = json.optBoolean("autoMixEnabled", false),
+        autoMixAutomatic = json.optBoolean("autoMixAutomatic", true),
+        autoMixIntensity = MixIntensity.entries.firstOrNull { it.name == json.optString("autoMixIntensity") } ?: MixIntensity.BALANCED,
+        autoMixSmartLoop = json.optBoolean("autoMixSmartLoop", true),
+        autoMixHarmonic = json.optBoolean("autoMixHarmonic", true),
         replayGainEnabled = replayGainMode != ReplayGainMode.OFF,
         replayGainMode = replayGainMode,
         replayGainPreampDb = json.optDouble("replayGainPreampDb", 0.0).toFloat(),

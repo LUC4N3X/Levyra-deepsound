@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.automix.AutoMixStudioHost
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
 import com.luc4n3x.levyra.ui.components.LevyraPastelAmber
 import com.luc4n3x.levyra.ui.components.LevyraPastelPeriwinkle
@@ -3497,6 +3498,7 @@ fun LevyraApp(
                             onAdjustLatency = viewModel::adjustLyricsLatencyOffset
                         )
                     },
+                    autoMix = rememberAutoMixControls(viewModel),
                     onPlaybackBuffer = viewModel::setPlaybackBuffer,
                     onResetEqualizer = viewModel::resetEqualizer,
                     onApplyAutoEq = viewModel::applyAutoEqImport,
@@ -3594,6 +3596,8 @@ fun LevyraApp(
                     onDismiss = viewModel::closeMixChapters
                 )
             }
+
+            AutoMixStudioHost(viewModel, panelEnter, panelExit)
 
             val lyricsPhraseSearch by viewModel.lyricsPhraseSearch.collectAsStateWithLifecycle()
             AnimatedVisibility(visible = lyricsPhraseSearch.visible, enter = panelEnter, exit = panelExit) {

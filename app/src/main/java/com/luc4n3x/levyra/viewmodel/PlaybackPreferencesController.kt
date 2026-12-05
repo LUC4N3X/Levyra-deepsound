@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.viewmodel
 
 import android.app.Application
+import com.luc4n3x.levyra.automix.plan.MixIntensity
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.domain.GentleWakeSettings
@@ -11,10 +12,12 @@ import com.luc4n3x.levyra.domain.MorningResumeSnapshot
 import com.luc4n3x.levyra.domain.MotionControlSettings
 import com.luc4n3x.levyra.domain.NightListeningPreset
 import com.luc4n3x.levyra.domain.PlaybackBufferSettings
+import com.luc4n3x.levyra.domain.PlaybackTransitionMode
 import com.luc4n3x.levyra.domain.ReplayGainMode
 import com.luc4n3x.levyra.domain.SleepWithMusicSettings
 import com.luc4n3x.levyra.domain.SmartAudioProfile
 import com.luc4n3x.levyra.domain.SmartAudioResolver
+import com.luc4n3x.levyra.domain.withTransitionMode
 import com.luc4n3x.levyra.player.GentleWakeScheduler
 import com.luc4n3x.levyra.player.LevyraPlayer
 import com.luc4n3x.levyra.player.MotionGestureController
@@ -145,6 +148,26 @@ internal class PlaybackPreferencesController(
 
     fun setGaplessEnabled(value: Boolean) {
         updateAudioSettings(uiState.value.audioSettings.copy(gaplessEnabled = value))
+    }
+
+    fun setTransitionMode(mode: PlaybackTransitionMode) {
+        updateAudioSettings(uiState.value.audioSettings.withTransitionMode(mode))
+    }
+
+    fun setAutoMixAutomatic(value: Boolean) {
+        updateAudioSettings(uiState.value.audioSettings.copy(autoMixAutomatic = value))
+    }
+
+    fun setAutoMixIntensity(value: MixIntensity) {
+        updateAudioSettings(uiState.value.audioSettings.copy(autoMixIntensity = value))
+    }
+
+    fun setAutoMixSmartLoop(value: Boolean) {
+        updateAudioSettings(uiState.value.audioSettings.copy(autoMixSmartLoop = value))
+    }
+
+    fun setAutoMixHarmonic(value: Boolean) {
+        updateAudioSettings(uiState.value.audioSettings.copy(autoMixHarmonic = value))
     }
 
     fun setAaudioOutputEnabled(value: Boolean) {

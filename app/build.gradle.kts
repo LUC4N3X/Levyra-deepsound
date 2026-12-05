@@ -185,6 +185,7 @@ android {
     )
     if (!isFdroidBuild) {
         sourceSets.getByName("main").jniLibs.directories.add("src/upstream/jniLibs")
+        sourceSets.getByName("main").assets.directories.add("src/upstream/assets")
     }
     sourceSets.getByName("debug").kotlin.directories.add("src/noDiagnostics/java")
     sourceSets.getByName("release").kotlin.directories.add("src/noDiagnostics/java")

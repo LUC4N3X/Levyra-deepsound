@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data
 
+import com.luc4n3x.levyra.automix.plan.MixIntensity
 import android.content.Context
 import androidx.datastore.preferences.SharedPreferencesMigration
 import androidx.datastore.preferences.core.Preferences
@@ -237,6 +238,11 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_AUDIO_LIMITER] = normalizedAudio.limiterEnabled
             mutable[KEY_AUDIO_CROSSFADE] = normalizedAudio.crossfadeSeconds
             mutable[KEY_AUDIO_DJ_SOFT] = normalizedAudio.djSoftMode
+            mutable[KEY_AUDIO_AUTOMIX] = normalizedAudio.autoMixEnabled
+            mutable[KEY_AUDIO_AUTOMIX_AUTOMATIC] = normalizedAudio.autoMixAutomatic
+            mutable[KEY_AUDIO_AUTOMIX_INTENSITY] = normalizedAudio.autoMixIntensity.name
+            mutable[KEY_AUDIO_AUTOMIX_LOOP] = normalizedAudio.autoMixSmartLoop
+            mutable[KEY_AUDIO_AUTOMIX_HARMONIC] = normalizedAudio.autoMixHarmonic
             mutable[KEY_AUDIO_REPLAY_GAIN] = normalizedAudio.replayGainActive
             mutable[KEY_AUDIO_REPLAY_GAIN_MODE] = normalizedAudio.effectiveReplayGainMode.storageValue
             mutable[KEY_AUDIO_REPLAY_GAIN_PREAMP] = normalizedAudio.replayGainPreampDb
@@ -707,6 +713,11 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_AUDIO_LIMITER] = normalized.limiterEnabled
             it[KEY_AUDIO_CROSSFADE] = normalized.crossfadeSeconds
             it[KEY_AUDIO_DJ_SOFT] = normalized.djSoftMode
+            it[KEY_AUDIO_AUTOMIX] = normalized.autoMixEnabled
+            it[KEY_AUDIO_AUTOMIX_AUTOMATIC] = normalized.autoMixAutomatic
+            it[KEY_AUDIO_AUTOMIX_INTENSITY] = normalized.autoMixIntensity.name
+            it[KEY_AUDIO_AUTOMIX_LOOP] = normalized.autoMixSmartLoop
+            it[KEY_AUDIO_AUTOMIX_HARMONIC] = normalized.autoMixHarmonic
             it[KEY_AUDIO_REPLAY_GAIN] = normalized.replayGainActive
             it[KEY_AUDIO_REPLAY_GAIN_MODE] = normalized.effectiveReplayGainMode.storageValue
             it[KEY_AUDIO_REPLAY_GAIN_PREAMP] = normalized.replayGainPreampDb
@@ -1278,6 +1289,11 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             limiterEnabled = preferences[KEY_AUDIO_LIMITER] ?: true,
             crossfadeSeconds = preferences[KEY_AUDIO_CROSSFADE] ?: 0,
             djSoftMode = preferences[KEY_AUDIO_DJ_SOFT] ?: false,
+            autoMixEnabled = preferences[KEY_AUDIO_AUTOMIX] ?: false,
+            autoMixAutomatic = preferences[KEY_AUDIO_AUTOMIX_AUTOMATIC] ?: true,
+            autoMixIntensity = MixIntensity.entries.firstOrNull { it.name == preferences[KEY_AUDIO_AUTOMIX_INTENSITY] } ?: MixIntensity.BALANCED,
+            autoMixSmartLoop = preferences[KEY_AUDIO_AUTOMIX_LOOP] ?: true,
+            autoMixHarmonic = preferences[KEY_AUDIO_AUTOMIX_HARMONIC] ?: true,
             replayGainEnabled = replayGainMode != ReplayGainMode.OFF,
             replayGainMode = replayGainMode,
             replayGainPreampDb = preferences[KEY_AUDIO_REPLAY_GAIN_PREAMP] ?: 0f,
@@ -1769,6 +1785,11 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_AUDIO_LIMITER = booleanPreferencesKey("audio_limiter_enabled")
         val KEY_AUDIO_CROSSFADE = intPreferencesKey("audio_crossfade_seconds")
         val KEY_AUDIO_DJ_SOFT = booleanPreferencesKey("audio_dj_soft")
+        val KEY_AUDIO_AUTOMIX = booleanPreferencesKey("audio_automix")
+        val KEY_AUDIO_AUTOMIX_AUTOMATIC = booleanPreferencesKey("audio_automix_automatic")
+        val KEY_AUDIO_AUTOMIX_INTENSITY = stringPreferencesKey("audio_automix_intensity")
+        val KEY_AUDIO_AUTOMIX_LOOP = booleanPreferencesKey("audio_automix_smart_loop")
+        val KEY_AUDIO_AUTOMIX_HARMONIC = booleanPreferencesKey("audio_automix_harmonic")
         val KEY_AUDIO_REPLAY_GAIN = booleanPreferencesKey("audio_replay_gain")
         val KEY_AUDIO_REPLAY_GAIN_MODE = stringPreferencesKey("audio_replay_gain_mode")
         val KEY_AUDIO_REPLAY_GAIN_PREAMP = floatPreferencesKey("audio_replay_gain_preamp_db")
