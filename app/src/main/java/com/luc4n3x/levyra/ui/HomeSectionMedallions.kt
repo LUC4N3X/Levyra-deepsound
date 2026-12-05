@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.SmartDisplay
+import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Theaters
 import androidx.compose.material.icons.rounded.TrackChanges
 import androidx.compose.foundation.background
@@ -72,6 +73,7 @@ internal const val HOME_MEDALLION_NONE = -1
 internal const val HOME_MEDALLION_GENRE_HITS = 100
 internal const val HOME_MEDALLION_MOST_DISCUSSED = 101
 internal const val HOME_MEDALLION_TRENDING_VIDEOS = 102
+internal const val HOME_MEDALLION_DISCOVERY = 103
 
 internal fun homeSectionMedallion(key: Int): HomeSectionMedallion? =
     if (LevyraIsDefaultSkin) homeSectionMedallions[key] else null
@@ -100,7 +102,8 @@ private val homeSectionMedallions: Map<Int, HomeSectionMedallion> by lazy {
         HOME_SUBTITLE_YOUR_MUSIC to HomeSectionMedallion(Icons.Rounded.LibraryMusic, LevyraPastelPeriwinkle),
         HOME_MEDALLION_GENRE_HITS to HomeSectionMedallion(Icons.Rounded.Leaderboard, LevyraPastelPeriwinkle),
         HOME_MEDALLION_MOST_DISCUSSED to HomeSectionMedallion(Icons.Rounded.Forum, LevyraPastelRose),
-        HOME_MEDALLION_TRENDING_VIDEOS to HomeSectionMedallion(Icons.Rounded.Theaters, LevyraUtilitySeed)
+        HOME_MEDALLION_TRENDING_VIDEOS to HomeSectionMedallion(Icons.Rounded.Theaters, LevyraUtilitySeed),
+        HOME_MEDALLION_DISCOVERY to HomeSectionMedallion(Icons.Rounded.Style, LevyraPastelRose)
     )
 }
 

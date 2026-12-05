@@ -51,7 +51,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.luc4n3x.levyra.ui.HOME_MEDALLION_DISCOVERY
 import com.luc4n3x.levyra.ui.LevyraIsLight
+import com.luc4n3x.levyra.ui.homeSectionMedallion
+import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
 import com.luc4n3x.levyra.ui.components.levyraPressable
@@ -107,7 +110,13 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
     val openPx = with(LocalDensity.current) { HandOpenDistance.toPx() }
     val dragState = rememberDraggableState { delta -> scope.launch { drag.snapTo(drag.value + delta) } }
     Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
-        LevyraSectionHeader(title = model.copy.title, subtitle = model.copy.lead)
+        val medallion = homeSectionMedallion(HOME_MEDALLION_DISCOVERY)
+        LevyraSectionHeader(
+            title = model.copy.title,
+            subtitle = model.copy.refresh,
+            leadingIcon = medallion?.icon,
+            leadingSeed = medallion?.seed ?: LevyraUtilitySeed
+        )
         Row(
             Modifier
                 .padding(top = 6.dp)
