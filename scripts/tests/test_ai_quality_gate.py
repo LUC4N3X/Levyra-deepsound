@@ -124,7 +124,7 @@ class AiQualityGateTest(unittest.TestCase):
         patch = (
             "+++ b/scripts/deploy.sh\n"
             f'+{"pass" + "word"}={credential};\n'
-            "+++ b/levyra-js/src/main/cpp/bridge.c\n"
+            "+++ b/modules/js/src/main/cpp/bridge.c\n"
             f'+{"to" + "ken"} = js_dup(value);\n'
             f'+{"to" + "ken"} = "{credential}";\n'
         )
@@ -133,7 +133,7 @@ class AiQualityGateTest(unittest.TestCase):
 
         self.assertEqual(2, len(findings))
         self.assertTrue(findings[0].startswith("scripts/deploy.sh:1:"))
-        self.assertTrue(findings[1].startswith("levyra-js/src/main/cpp/bridge.c:2:"))
+        self.assertTrue(findings[1].startswith("modules/js/src/main/cpp/bridge.c:2:"))
 
     def test_still_detects_credentials_inside_string_literals(self) -> None:
         credential = "real" + "productionpassword123"
@@ -200,7 +200,7 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertNotIn("Run all Android unit tests", labels)
 
     def test_extraction_core_changes_select_standalone_and_android_validation(self) -> None:
-        paths = {"levyra-extraction/src/main/kotlin/example.kt"}
+        paths = {"modules/extraction/src/main/kotlin/example.kt"}
         kinds = classify_changes(paths)
         commands, blocked = build_commands(paths, "full", python="python")
         core_command = next(command for command in commands if command.label == "Run extraction core tests")
@@ -210,7 +210,7 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertFalse(kinds.extractor)
         self.assertEqual([], blocked)
         self.assertEqual(
-            (gradle_wrapper(), "-p", "levyra-extraction", "--no-daemon", "test"),
+            (gradle_wrapper(), "-p", "modules/extraction", "--no-daemon", "test"),
             core_command.argv,
         )
         self.assertIn("Run all Android unit tests", {command.label for command in commands})

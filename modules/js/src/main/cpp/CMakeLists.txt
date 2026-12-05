@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(levyrajs C)
 
-set(QUICKJS_NG_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/quickjs-ng)
+set(QUICKJS_NG_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../third_party/quickjs-ng)
 
 add_library(levyrajs SHARED
     levyra_js_jni.c

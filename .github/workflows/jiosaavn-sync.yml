@@ -54,8 +54,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/jiosaavn-sync
           python scripts/jiosaavn_sync.py probe \
-            --config jiosaavn-sync/config.json \
-            --baseline jiosaavn-sync/baseline.json \
+            --config tools/jiosaavn-sync/config.json \
+            --baseline tools/jiosaavn-sync/baseline.json \
             --out-dir artifacts/jiosaavn-sync \
             --github-output "${GITHUB_OUTPUT}"
 
@@ -114,8 +114,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/jiosaavn-sync
           python scripts/jiosaavn_sync.py probe \
-            --config jiosaavn-sync/config.json \
-            --baseline jiosaavn-sync/baseline.json \
+            --config tools/jiosaavn-sync/config.json \
+            --baseline tools/jiosaavn-sync/baseline.json \
             --out-dir artifacts/jiosaavn-sync \
             --github-output "${GITHUB_OUTPUT}"
 
@@ -125,7 +125,7 @@ jobs:
           set -euo pipefail
           python scripts/jiosaavn_sync.py accept \
             --observation artifacts/jiosaavn-sync/observation.json \
-            --baseline jiosaavn-sync/baseline.json
+            --baseline tools/jiosaavn-sync/baseline.json
           git diff --check
 
       - name: Run Python and Quality Gate Checks
@@ -148,16 +148,16 @@ jobs:
           base: main
           draft: always-true
           delete-branch: true
-          add-paths: jiosaavn-sync/baseline.json
+          add-paths: tools/jiosaavn-sync/baseline.json
           title: "[JioSaavn Sync] Seed sanitized monitor baseline"
           body: |
             ## Summary
 
-            - Seeds the initial sanitized `jiosaavn-sync/baseline.json` from a double-confirmed healthy probe.
+            - Seeds the initial sanitized `tools/jiosaavn-sync/baseline.json` from a double-confirmed healthy probe.
 
             ## Changes
 
-            - Populates `jiosaavn-sync/baseline.json` with structural field signatures, endpoint status outcomes, and verified quality tiers (96/160/320 kbps), with all signed tokens, query parameters, encrypted payloads, and IPs stripped.
+            - Populates `tools/jiosaavn-sync/baseline.json` with structural field signatures, endpoint status outcomes, and verified quality tiers (96/160/320 kbps), with all signed tokens, query parameters, encrypted payloads, and IPs stripped.
 
             ## Type of change
 
@@ -190,7 +190,7 @@ jobs:
             ## Risk and compatibility
 
             - **Risk level:** Low
-            - **Notes:** Baseline-only seed for `jiosaavn-sync/baseline.json`; no runtime app behavior modified.
+            - **Notes:** Baseline-only seed for `tools/jiosaavn-sync/baseline.json`; no runtime app behavior modified.
 
             ## Reviewer notes
 
@@ -271,8 +271,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/jiosaavn-sync
           python scripts/jiosaavn_sync.py probe \
-            --config jiosaavn-sync/config.json \
-            --baseline jiosaavn-sync/baseline.json \
+            --config tools/jiosaavn-sync/config.json \
+            --baseline tools/jiosaavn-sync/baseline.json \
             --out-dir artifacts/jiosaavn-sync \
             --github-output "${GITHUB_OUTPUT}"
 
@@ -318,7 +318,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          prompt: "Read jiosaavn-sync/REPAIR_PROMPT.md and follow it exactly."
+          prompt: "Read tools/jiosaavn-sync/REPAIR_PROMPT.md and follow it exactly."
           claude_args: >-
             --max-turns 60
             --allowedTools Read,Edit,Write,Glob,Grep
@@ -356,7 +356,7 @@ jobs:
                   changed.append(path)
 
           lyrics_repo = "app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt"
-          config_rel = "jiosaavn-sync/config.json"
+          config_rel = "tools/jiosaavn-sync/config.json"
           allowed_exact = {
               "app/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt",
               lyrics_repo,
@@ -479,8 +479,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/jiosaavn-sync-post
           python scripts/jiosaavn_sync.py probe \
-            --config jiosaavn-sync/config.json \
-            --baseline jiosaavn-sync/baseline.json \
+            --config tools/jiosaavn-sync/config.json \
+            --baseline tools/jiosaavn-sync/baseline.json \
             --out-dir artifacts/jiosaavn-sync-post
           python - <<'PY'
           import json
@@ -502,7 +502,7 @@ jobs:
           PY
           python scripts/jiosaavn_sync.py accept \
             --observation artifacts/jiosaavn-sync-post/observation.json \
-            --baseline jiosaavn-sync/baseline.json
+            --baseline tools/jiosaavn-sync/baseline.json
 
       - name: Finalize Verified Repair or Diagnostic Incident
         id: finalize
@@ -520,7 +520,7 @@ jobs:
             git clean -fd -e artifacts/
             python scripts/jiosaavn_sync.py incident \
               --report artifacts/jiosaavn-sync/report.md \
-              --destination jiosaavn-sync/incidents/current.md
+              --destination tools/jiosaavn-sync/incidents/current.md
           fi
           echo "mode=${mode}" >> "${GITHUB_OUTPUT}"
           if [ "${mode}" = "repair" ]; then
@@ -561,7 +561,7 @@ jobs:
 
           ## Changes
 
-          - Updates only JioSaavn-owned integration files (`JioSaavnEndpoints.kt`, `JioSaavnPayloadParser.kt`, `JioSaavnAudioProvider.kt`, `JioSaavnLyrics.kt`, or JioSaavn-only sections of `LyricsRepository.kt`), their tests, and the protocol fields of `jiosaavn-sync/config.json`.
+          - Updates only JioSaavn-owned integration files (`JioSaavnEndpoints.kt`, `JioSaavnPayloadParser.kt`, `JioSaavnAudioProvider.kt`, `JioSaavnLyrics.kt`, or JioSaavn-only sections of `LyricsRepository.kt`), their tests, and the protocol fields of `tools/jiosaavn-sync/config.json`.
 
           ## Type of change
 
@@ -580,7 +580,7 @@ jobs:
           - `python -m unittest discover -s scripts/tests -p 'test_jiosaavn_sync.py' -v` passed, including the Kotlin/monitor protocol parity contract
           - `python scripts/ai_quality_gate.py --profile full` passed on the repaired tree and again on the final tree
           - `git diff --check` passed
-          - Post-repair live probe cleared the triggering regression against `jiosaavn-sync/baseline.json`
+          - Post-repair live probe cleared the triggering regression against `tools/jiosaavn-sync/baseline.json`
 
           ### Manual testing
 
@@ -638,7 +638,7 @@ jobs:
               echo "- Validation outcome: \`${VALIDATION_OUTCOME:-not-run}\`"
               echo "- Post-repair live probe: \`${POST_VERIFY_OUTCOME:-not-run}\`"
               echo
-              cat jiosaavn-sync/incidents/current.md
+              cat tools/jiosaavn-sync/incidents/current.md
             } > /tmp/jiosaavn_pr_body.md
           fi
 

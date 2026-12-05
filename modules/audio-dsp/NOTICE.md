@@ -22,5 +22,5 @@ equalization is applied. These are modified data, not the complete dataset.
 Reproduce the coefficient source using Python with numpy and h5py:
 
 ```text
-python scripts/generate_headphone_hrir.py D1_48K_24bit_256tap_FIR_SOFA.sofa levyra-audio-dsp/src/main/kotlin/com/luc4n3x/levyra/audio/SadieD1FrontResponse.kt
+python scripts/generate_headphone_hrir.py D1_48K_24bit_256tap_FIR_SOFA.sofa modules/audio-dsp/src/main/kotlin/com/luc4n3x/levyra/audio/SadieD1FrontResponse.kt
 ```
