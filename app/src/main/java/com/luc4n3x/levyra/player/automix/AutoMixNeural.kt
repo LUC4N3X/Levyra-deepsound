@@ -49,7 +49,14 @@ object AutoMixNeural {
         store ?: BeatModelStore(File(context.applicationContext.filesDir, "automix/models"), descriptor).also { store = it }
     }
 
+    @Volatile
+    private var downloading = false
+
     fun refresh(context: Context) {
+        if (!downloading) publishDiskState(context)
+    }
+
+    private fun publishDiskState(context: Context) {
         mutableState.value = when {
             !AutoMixNativeRuntime.available -> AutoMixModelState.Unsupported
             else -> store(context).installedFile()?.let { AutoMixModelState.Installed(it.length()) } ?: AutoMixModelState.NotInstalled
@@ -78,34 +85,43 @@ object AutoMixNeural {
         }
         val target = store(context)
         mutableState.value = AutoMixModelState.Downloading(target.partialBytes(), descriptor.sizeBytes)
+        downloading = true
+        try {
+            downloadWithRetry(context, target)
+        } finally {
+            downloading = false
+        }
+    }
+
+    private suspend fun downloadWithRetry(context: Context, target: BeatModelStore) {
         val coroutine = currentCoroutineContext()
         var attempt = 0
         while (true) {
             val resumed = target.partialBytes() > 0L
             try {
                 transfer(target) { !coroutine.isActive }
-                refresh(context)
-                return@withContext
+                publishDiskState(context)
+                return
             } catch (cancelled: CancellationException) {
-                refresh(context)
+                publishDiskState(context)
                 throw cancelled
             } catch (error: Exception) {
                 if (!coroutine.isActive) {
-                    refresh(context)
-                    return@withContext
+                    publishDiskState(context)
+                    return
                 }
                 attempt++
                 val retryable = error is IOException && (error !is ModelIntegrityException || resumed)
                 if (!retryable || attempt >= MAX_ATTEMPTS) {
                     Timber.w(error, "AutoMix model download failed")
                     mutableState.value = AutoMixModelState.Failed(error.message ?: error.javaClass.simpleName)
-                    return@withContext
+                    return
                 }
                 Timber.d(error, "AutoMix model download interrupted, retry %d", attempt)
                 try {
                     delay(RETRY_BASE_DELAY_MS shl attempt - 1)
                 } catch (cancelled: CancellationException) {
-                    refresh(context)
+                    publishDiskState(context)
                     throw cancelled
                 }
             }

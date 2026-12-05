@@ -44,8 +44,12 @@ class AutoMixAnalysisRepository(
 
     fun cached(key: String): TrackAnalysis? = AutoMixAnalysisStore.get(appContext, key)
 
+    fun retain(keys: Set<String>) {
+        inFlight.forEach { (key, job) -> if (key !in keys) job.cancel() }
+    }
+
     fun request(key: String, mediaItem: MediaItem, durationMs: Long): Deferred<TrackAnalysis?> {
-        cached(key)?.let { return CompletableDeferred(it) }
+        cached(key)?.takeIf { it.neural || modelProvider() == null }?.let { return CompletableDeferred(it) }
         return inFlight.computeIfAbsent(key) {
             scope.async(worker) {
                 try {

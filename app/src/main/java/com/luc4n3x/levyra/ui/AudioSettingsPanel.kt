@@ -624,46 +624,7 @@ internal fun AudioSettingsPanel(
                 }
 
                 if (panelTab == AudioPanelTab.PLAYBACK) {
-                item { AudioSectionLabel(autoMix?.let { autoMixCopy.transitions } ?: strings.audioSectionPlayback) }
-                autoMix?.let { controls -> autoMixTransitionItems(audioSettings, autoMixCopy, controls) }
-                if (autoMix == null || audioSettings.transitionMode == PlaybackTransitionMode.CROSSFADE) {
-                item {
-                    AudioSliderRow(
-                        title = strings.crossfade,
-                        valueLabel = "${audioSettings.crossfadeSeconds}s",
-                        value = audioSettings.crossfadeSeconds.toFloat(),
-                        range = if (autoMix == null) 0f..12f else 1f..12f,
-                        onValue = { onCrossfade(it.roundToInt()) }
-                    )
-                }
-                item {
-                    CrossfadeCurveLab(
-                        seconds = audioSettings.crossfadeSeconds,
-                        autoMixEnabled = audioSettings.djSoftMode,
-                        gaplessEnabled = audioSettings.gaplessEnabled,
-                        copy = crossfadeLabCopy(strings.code)
-                    )
-                }
-                item {
-                    AudioToggleRow(
-                        title = strings.djSoft,
-                        subtitle = "${strings.crossfade} ${audioSettings.crossfadeSeconds}s",
-                        checked = audioSettings.djSoftMode,
-                        onCheckedChange = onDjSoft
-                    )
-                }
-                }
-                if (autoMix == null) {
-                item {
-                    AudioToggleRow(
-                        title = strings.gapless,
-                        subtitle = "",
-                        checked = audioSettings.gaplessEnabled,
-                        onCheckedChange = onGapless
-                    )
-                }
-                }
-                if (autoMix != null) item { AudioSectionLabel(strings.audioSectionPlayback) }
+                transitionSettingsItems(audioSettings, strings, autoMix, autoMixCopy, onCrossfade, onDjSoft, onGapless)
                 item {
                     AudioToggleRow(
                         title = strings.preloadNextTrack,
@@ -3099,6 +3060,58 @@ private fun AutoEqExportAction(audioSettings: LevyraAudioSettings) {
 }
 
 private const val EQUALIZER_EXPORT_DEFAULT_NAME = "Levyra EQ"
+
+private fun LazyListScope.transitionSettingsItems(
+    audioSettings: LevyraAudioSettings,
+    strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings,
+    autoMix: AutoMixControls?,
+    autoMixCopy: com.luc4n3x.levyra.ui.i18n.AutoMixCopy,
+    onCrossfade: (Int) -> Unit,
+    onDjSoft: (Boolean) -> Unit,
+    onGapless: (Boolean) -> Unit
+) {
+    item { AudioSectionLabel(autoMix?.let { autoMixCopy.transitions } ?: strings.audioSectionPlayback) }
+    autoMix?.let { controls -> autoMixTransitionItems(audioSettings, autoMixCopy, controls) }
+    if (autoMix == null || audioSettings.transitionMode == PlaybackTransitionMode.CROSSFADE) {
+        item {
+            AudioSliderRow(
+                title = strings.crossfade,
+                valueLabel = "${audioSettings.crossfadeSeconds}s",
+                value = audioSettings.crossfadeSeconds.toFloat(),
+                range = if (autoMix == null) 0f..12f else 1f..12f,
+                onValue = { onCrossfade(it.roundToInt()) }
+            )
+        }
+        item {
+            CrossfadeCurveLab(
+                seconds = audioSettings.crossfadeSeconds,
+                autoMixEnabled = audioSettings.djSoftMode,
+                gaplessEnabled = audioSettings.gaplessEnabled,
+                copy = crossfadeLabCopy(strings.code)
+            )
+        }
+        item {
+            AudioToggleRow(
+                title = strings.djSoft,
+                subtitle = "${strings.crossfade} ${audioSettings.crossfadeSeconds}s",
+                checked = audioSettings.djSoftMode,
+                onCheckedChange = onDjSoft
+            )
+        }
+    }
+    if (autoMix == null) {
+        item {
+            AudioToggleRow(
+                title = strings.gapless,
+                subtitle = "",
+                checked = audioSettings.gaplessEnabled,
+                onCheckedChange = onGapless
+            )
+        }
+    } else {
+        item { AudioSectionLabel(strings.audioSectionPlayback) }
+    }
+}
 
 private fun LazyListScope.spatialAudioItems(
     audioSettings: LevyraAudioSettings,
