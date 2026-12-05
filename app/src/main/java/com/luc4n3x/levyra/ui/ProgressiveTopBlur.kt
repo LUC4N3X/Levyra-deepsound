@@ -91,7 +91,7 @@ internal fun ProgressiveTopBlurLayer(
     Box(
         modifier.graphicsLayer {
             alpha = progress()
-            compositingStrategy = if (blur != null) CompositingStrategy.Auto else CompositingStrategy.ModulateAlpha
+            compositingStrategy = CompositingStrategy.ModulateAlpha
         }
     ) {
         if (blur != null) {
