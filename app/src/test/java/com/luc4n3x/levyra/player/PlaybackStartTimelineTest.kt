@@ -7,7 +7,17 @@ import org.junit.Test
 class PlaybackStartTimelineTest {
     private var nowMs = 0L
     private val lines = mutableListOf<String>()
-    private val timeline = PlaybackStartTimeline({ nowMs * 1_000_000L }, lines::add)
+    private val timeline = PlaybackStartTimeline({ nowMs * 1_000_000L }, sink = lines::add)
+
+    @Test
+    fun disabledTimelineRecordsNothing() {
+        val disabled = PlaybackStartTimeline({ nowMs * 1_000_000L }, enabled = { false }, sink = lines::add)
+        disabled.begin("abc", "play")
+        disabled.mark("vm.resolve.start")
+        disabled.finish("audio")
+        assertNull(disabled.last)
+        assertEquals(0, lines.size)
+    }
 
     @Test
     fun recordsStagesRelativeToBeginAndPublishesOnFinish() {

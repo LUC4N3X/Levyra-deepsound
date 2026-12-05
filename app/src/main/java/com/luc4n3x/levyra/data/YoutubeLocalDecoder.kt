@@ -709,19 +709,19 @@ private class YoutubeLocalDecoderEngine(
         val candidate = createQuickJsRuntime(player, config) ?: return
         var adopted = false
         try {
+            val candidateOutputs = cipherProbeOutputs(candidate)
+            if (candidateOutputs == null) {
+                quickJsCircuit.onFailure()
+                return
+            }
+            val referenceOutputs = cipherProbeOutputs(webRuntime) ?: return
+            if (referenceOutputs != candidateOutputs) {
+                rememberQuickJsRejectedConfig(config.identity)
+                Timber.w("Local decoder QuickJS disagrees with WebView for %s", player.hash)
+                return
+            }
             runtimeMutex.withLock {
                 if (runtime !== webRuntime) return@withLock
-                val candidateOutputs = cipherProbeOutputs(candidate)
-                if (candidateOutputs == null) {
-                    quickJsCircuit.onFailure()
-                    return@withLock
-                }
-                val referenceOutputs = cipherProbeOutputs(webRuntime)
-                if (referenceOutputs != null && referenceOutputs != candidateOutputs) {
-                    rememberQuickJsRejectedConfig(config.identity)
-                    Timber.w("Local decoder QuickJS disagrees with WebView for %s", player.hash)
-                    return@withLock
-                }
                 runtime = candidate
                 adopted = true
                 webRuntime.close()

@@ -119,7 +119,7 @@ class HighQualityPlaybackCoordinator(
             HighQualityAudioDiagnostics.selected(initialResolution.stream, initialResolution.evaluation, clock() - startedAt)
             return applyStream(track, null, initialResolution, provenance())
         }
-        val normal = if (resolver.mode.lossless && upfront != null) {
+        val normal = if (upfront != null) {
             resolveNormalOrReadyAlternative(track, upfront, startedAt, provenance, normalTask)
         } else {
             normalTask.await()

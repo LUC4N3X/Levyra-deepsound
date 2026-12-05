@@ -13,6 +13,7 @@ import com.luc4n3x.levyra.BuildConfig
 
 internal class PlaybackStartTimeline(
     private val clockNs: () -> Long,
+    private val enabled: () -> Boolean = { true },
     private val sink: (String) -> Unit
 ) {
     data class Stage(val name: String, val atMs: Long)
@@ -50,6 +51,7 @@ internal class PlaybackStartTimeline(
         private set
 
     fun begin(trackId: String, origin: String) {
+        if (!enabled()) return
         synchronized(lock) {
             if (active) publishLocked("superseded")
             this.trackId = trackId
@@ -104,9 +106,10 @@ internal class PlaybackStartTimeline(
         private const val MAX_STAGES = 96
         private const val MAX_SESSION_MS = 30_000L
 
-        val shared = PlaybackStartTimeline(SystemClock::elapsedRealtimeNanos) { line ->
-            if (BuildConfig.DEBUG || Log.isLoggable(TAG, Log.DEBUG)) Log.i(TAG, line)
-        }
+        val shared = PlaybackStartTimeline(
+            clockNs = SystemClock::elapsedRealtimeNanos,
+            enabled = { BuildConfig.DEBUG || Log.isLoggable(TAG, Log.DEBUG) }
+        ) { line -> Log.i(TAG, line) }
     }
 }
 

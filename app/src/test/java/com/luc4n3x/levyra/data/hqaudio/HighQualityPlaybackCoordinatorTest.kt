@@ -177,6 +177,25 @@ class HighQualityPlaybackCoordinatorTest {
     }
 
     @Test
+    fun providerReadyAfterGraceDoesNotWaitForASlowYoutubeLookup() {
+        val provider = exactProvider().apply {
+            streamOutcome = {
+                delay(1_500L)
+                ProviderStreamOutcome.Resolved(resolvedStream(it))
+            }
+        }
+        val startedAt = System.nanoTime()
+        val result = coordinator(provider).play {
+            delay(4_000L)
+            normalTrack()
+        }
+        val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000L
+
+        assertEquals("jiosaavn", result.playbackManifest?.alternativeSource?.providerId)
+        assertTrue("took $elapsedMs ms", elapsedMs < 3_000L)
+    }
+
+    @Test
     fun blockingYoutubeLookupDoesNotHoldBackAReadyProviderStream() {
         val provider = exactProvider().apply {
             streamOutcome = {
