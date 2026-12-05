@@ -66,3 +66,27 @@ SPDX-FileCopyrightText = [
   "2024 hufrea",
 ]
 SPDX-License-Identifier = "GPL-3.0-only AND MIT"
+
+[[annotations]]
+path = "app/src/upstream/jniLibs/arm64-v8a/liblevyra_beat.so"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Microsoft Corporation",
+  "2026 LUC4N3X and Levyra contributors",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0 AND GPL-3.0-only"
+
+[[annotations]]
+path = [
+  "app/src/upstream/assets/licenses/onnxruntime.txt",
+  "app/src/upstream/assets/licenses/onnxruntime-third-party-notices.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Microsoft Corporation"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "app/src/upstream/assets/licenses/beat-this.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Institute of Computational Perception, JKU Linz, Austria"
+SPDX-License-Identifier = "MIT"

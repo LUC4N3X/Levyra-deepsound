@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.automix.analysis.TrackAnalyzer
 import com.luc4n3x.levyra.automix.analysis.WindowResult
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -44,7 +45,7 @@ class AutoMixAnalysisRepository(
     fun cached(key: String): TrackAnalysis? = AutoMixAnalysisStore.get(appContext, key)
 
     fun request(key: String, mediaItem: MediaItem, durationMs: Long): Deferred<TrackAnalysis?> {
-        cached(key)?.let { return scope.async { it } }
+        cached(key)?.let { return CompletableDeferred(it) }
         return inFlight.computeIfAbsent(key) {
             scope.async(worker) {
                 try {

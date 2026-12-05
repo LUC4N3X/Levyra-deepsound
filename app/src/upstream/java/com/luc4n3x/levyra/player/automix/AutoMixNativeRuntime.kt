@@ -1,6 +1,9 @@
 package com.luc4n3x.levyra.player.automix
 
 import com.luc4n3x.levyra.automix.analysis.BeatActivationModel
+import java.util.concurrent.locks.ReentrantReadWriteLock
+import kotlin.concurrent.read
+import kotlin.concurrent.write
 import timber.log.Timber
 
 object AutoMixNativeRuntime {
@@ -10,9 +13,20 @@ object AutoMixNativeRuntime {
             .isSuccess
     }
 
-    private class NativeModel(val handle: Long) : BeatActivationModel {
+    private class NativeModel(private val handle: Long) : BeatActivationModel {
+        private val lock = ReentrantReadWriteLock()
+        private var closed = false
+
         override fun infer(logMel: FloatArray, frames: Int, beatLogits: FloatArray, downbeatLogits: FloatArray): Boolean =
-            nativeInfer(handle, logMel, frames, beatLogits, downbeatLogits)
+            lock.read { !closed && nativeInfer(handle, logMel, frames, beatLogits, downbeatLogits) }
+
+        fun close() {
+            lock.write {
+                if (closed) return
+                closed = true
+                nativeClose(handle)
+            }
+        }
     }
 
     fun open(path: String): BeatActivationModel? {
@@ -23,7 +37,7 @@ object AutoMixNativeRuntime {
     }
 
     fun close(model: BeatActivationModel) {
-        (model as? NativeModel)?.let { nativeClose(it.handle) }
+        (model as? NativeModel)?.close()
     }
 
     private external fun nativeOpen(path: String, threads: Int): Long

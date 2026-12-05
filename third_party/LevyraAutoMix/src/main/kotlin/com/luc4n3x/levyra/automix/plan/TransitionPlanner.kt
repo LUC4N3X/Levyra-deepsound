@@ -214,7 +214,7 @@ object TransitionPlanner {
             val entry = dropBeat - (length * beatsPerMaster).roundToInt()
             if (entry >= first && clock.isBarStart(entry)) return entry
         }
-        return first.coerceAtLeast(0)
+        return if (first < 0) clock.barStartAtOrAfter(0) else first
     }
 
     private fun chooseLoop(

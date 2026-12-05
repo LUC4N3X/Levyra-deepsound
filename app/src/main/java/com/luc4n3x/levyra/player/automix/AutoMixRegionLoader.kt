@@ -15,7 +15,6 @@ class AutoMixRegionLoader(private val decoder: AutoMixPcmDecoder) {
         var frames = 0
         var sourceRate = 0
         var firstOffsetUs = Long.MIN_VALUE
-        val scale = gain.coerceIn(0f, 4f) * 32767f
         decoder.decode(mediaItem, (startSeconds * 1000).toLong(), (boundedEnd * 1000).toLong()) { input, count, rate, streamOffsetUs ->
             if (sourceRate == 0) sourceRate = rate
             if (firstOffsetUs == Long.MIN_VALUE) firstOffsetUs = streamOffsetUs
@@ -26,7 +25,7 @@ class AutoMixRegionLoader(private val decoder: AutoMixPcmDecoder) {
                 samples = samples.copyOf(maxOf((frames + accepted) * 2, samples.size * 3 / 2 + 8192).coerceAtMost(limit * 2))
             }
             for (index in 0 until accepted * 2) {
-                samples[frames * 2 + index] = (input[index] * scale).toInt().coerceIn(-32768, 32767).toShort()
+                samples[frames * 2 + index] = (input[index] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
             }
             frames += accepted
         }
@@ -36,6 +35,6 @@ class AutoMixRegionLoader(private val decoder: AutoMixPcmDecoder) {
         val output = withContext(Dispatchers.Default) {
             if (sourceRate == outputRate) samples.copyOf(frames * 2) else resampleInterleaved(samples, frames, 2, sourceRate, outputRate)
         }
-        return PcmRegion(output, output.size / 2, outputRate, actualStart)
+        return PcmRegion(output, output.size / 2, outputRate, actualStart, gain.coerceIn(0f, 4f))
     }
 }

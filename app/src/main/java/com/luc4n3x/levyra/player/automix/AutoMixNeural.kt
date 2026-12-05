@@ -4,6 +4,7 @@ import android.content.Context
 import com.luc4n3x.levyra.automix.analysis.BeatActivationModel
 import com.luc4n3x.levyra.automix.model.BeatModelDescriptor
 import com.luc4n3x.levyra.automix.model.BeatModelStore
+import com.luc4n3x.levyra.automix.model.ModelIntegrityException
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -11,6 +12,7 @@ import java.net.URL
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,40 +77,81 @@ object AutoMixNeural {
             return@withContext
         }
         val target = store(context)
-        mutableState.value = AutoMixModelState.Downloading(0L, descriptor.sizeBytes)
+        mutableState.value = AutoMixModelState.Downloading(target.partialBytes(), descriptor.sizeBytes)
         val coroutine = currentCoroutineContext()
-        try {
-            val connection = (URL(descriptor.url).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15_000
-                readTimeout = 30_000
-                instanceFollowRedirects = true
-                setRequestProperty("Accept", "application/octet-stream")
-            }
+        var attempt = 0
+        while (true) {
+            val resumed = target.partialBytes() > 0L
             try {
-                if (connection.responseCode !in 200..299) throw IOException("HTTP ${connection.responseCode}")
-                connection.inputStream.use { input ->
-                    target.install(
-                        input,
-                        onProgress = { mutableState.value = AutoMixModelState.Downloading(it, descriptor.sizeBytes) },
-                        isCancelled = { !coroutine.isActive }
-                    )
-                }
-            } finally {
-                connection.disconnect()
-            }
-            refresh(context)
-        } catch (cancelled: CancellationException) {
-            refresh(context)
-            throw cancelled
-        } catch (error: Exception) {
-            if (!coroutine.isActive) {
+                transfer(target) { !coroutine.isActive }
                 refresh(context)
                 return@withContext
+            } catch (cancelled: CancellationException) {
+                refresh(context)
+                throw cancelled
+            } catch (error: Exception) {
+                if (!coroutine.isActive) {
+                    refresh(context)
+                    return@withContext
+                }
+                attempt++
+                val retryable = error is IOException && (error !is ModelIntegrityException || resumed)
+                if (!retryable || attempt >= MAX_ATTEMPTS) {
+                    Timber.w(error, "AutoMix model download failed")
+                    mutableState.value = AutoMixModelState.Failed(error.message ?: error.javaClass.simpleName)
+                    return@withContext
+                }
+                Timber.d(error, "AutoMix model download interrupted, retry %d", attempt)
+                try {
+                    delay(RETRY_BASE_DELAY_MS shl (attempt - 1))
+                } catch (cancelled: CancellationException) {
+                    refresh(context)
+                    throw cancelled
+                }
             }
-            Timber.w(error, "AutoMix model download failed")
-            mutableState.value = AutoMixModelState.Failed(error.message ?: error.javaClass.simpleName)
         }
     }
+
+    private fun transfer(target: BeatModelStore, isCancelled: () -> Boolean) {
+        val offset = target.partialBytes()
+        val connection = (URL(descriptor.url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 30_000
+            instanceFollowRedirects = true
+            setRequestProperty("Accept", "application/octet-stream")
+            if (offset > 0L) setRequestProperty("Range", "bytes=$offset-")
+        }
+        try {
+            val code = connection.responseCode
+            if (code == HTTP_RANGE_NOT_SATISFIABLE) {
+                target.discardPartial()
+                throw IOException("HTTP $code")
+            }
+            val resumeFrom = when {
+                code == HttpURLConnection.HTTP_PARTIAL && rangeStart(connection) == offset -> offset
+                code in 200..299 && code != HttpURLConnection.HTTP_PARTIAL -> 0L
+                else -> throw IOException("HTTP $code")
+            }
+            mutableState.value = AutoMixModelState.Downloading(resumeFrom, descriptor.sizeBytes)
+            connection.inputStream.use { input ->
+                target.install(
+                    input,
+                    resumeFrom = resumeFrom,
+                    onProgress = { mutableState.value = AutoMixModelState.Downloading(it, descriptor.sizeBytes) },
+                    isCancelled = isCancelled
+                )
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun rangeStart(connection: HttpURLConnection): Long? =
+        connection.getHeaderField("Content-Range")
+            ?.substringAfter("bytes ", "")
+            ?.substringBefore('-')
+            ?.trim()
+            ?.toLongOrNull()
 
     fun delete(context: Context) {
         synchronized(lock) {
@@ -119,4 +162,8 @@ object AutoMixNeural {
         store(context).delete()
         refresh(context)
     }
+
+    private const val MAX_ATTEMPTS = 4
+    private const val HTTP_RANGE_NOT_SATISFIABLE = 416
+    private const val RETRY_BASE_DELAY_MS = 2_000L
 }

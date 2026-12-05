@@ -3,20 +3,25 @@
 package com.luc4n3x.levyra.ui.automix
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,14 +29,13 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -50,6 +54,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
@@ -69,6 +74,8 @@ import com.luc4n3x.levyra.player.automix.AutoMixLiveState
 import com.luc4n3x.levyra.player.automix.AutoMixMonitor
 import com.luc4n3x.levyra.player.automix.AutoMixPhase
 import com.luc4n3x.levyra.ui.StableRemoteArtwork
+import com.luc4n3x.levyra.ui.components.LevyraStudioTheme
+import com.luc4n3x.levyra.ui.components.LevyraWavyProgress
 import com.luc4n3x.levyra.ui.i18n.AutoMixCopy
 import com.luc4n3x.levyra.ui.i18n.AutoMixLabel
 import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
@@ -79,9 +86,6 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
-
-private val StudioCardShape = RoundedCornerShape(24.dp)
-private val LaneShape = RoundedCornerShape(16.dp)
 
 private class LaneMarker(val seconds: Double, val color: Color)
 
@@ -105,37 +109,44 @@ internal fun AutoMixStudioScreen(
     onClose: () -> Unit
 ) {
     BackHandler(onBack = onClose)
+    LevyraStudioTheme {
+        AutoMixStudioContent(autoMixEnabled = autoMixEnabled, positionMs = positionMs, onClose = onClose)
+    }
+}
+
+@Composable
+private fun AutoMixStudioContent(
+    autoMixEnabled: Boolean,
+    positionMs: () -> Long,
+    onClose: () -> Unit
+) {
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { autoMixCopy(strings.code) }
     val scheme = MaterialTheme.colorScheme
+    val look = autoMixStudioLook()
     val live = AutoMixMonitor.state.collectAsStateWithLifecycle()
     val frame by remember { derivedStateOf { live.value.copy(heardMixSeconds = 0.0, peakLevel = 0f) } }
     val mixing = frame.phase == AutoMixPhase.MIXING || frame.phase == AutoMixPhase.HANDOVER
-    Surface(color = scheme.surface, modifier = Modifier.fillMaxSize()) {
+    Surface(color = scheme.background, modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
-            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "header") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onClose) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, strings.close, tint = scheme.onSurface)
-                    }
-                    Column(modifier = Modifier.padding(start = 4.dp)) {
-                        Text(AutoMixStudioLabel, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = scheme.onSurface)
-                        Text(copy.studioDetail, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-                    }
-                }
+                AutoMixStudioHeader(AutoMixStudioLabel, copy.studioDetail, strings.back, onClose)
             }
             item(key = "status") {
-                StudioStatusCard(frame = frame, enabled = autoMixEnabled, copy = copy, live = live)
+                StudioStatusCard(frame = frame, enabled = autoMixEnabled, copy = copy, live = live, look = look, modifier = Modifier.animateItem())
             }
             frame.outgoing?.let { deck ->
                 item(key = "outgoing") {
                     val plan = frame.plan
                     StudioDeckCard(
                         label = copy.nowPlaying,
+                        accent = scheme.primary,
+                        look = look,
+                        modifier = Modifier.animateItem(),
                         deck = deck,
                         window = deck.analysis?.tail,
                         copy = copy,
@@ -159,6 +170,9 @@ internal fun AutoMixStudioScreen(
                     val plan = frame.plan
                     StudioDeckCard(
                         label = copy.upNext,
+                        accent = scheme.tertiary,
+                        look = look,
+                        modifier = Modifier.animateItem(),
                         deck = deck,
                         window = deck.analysis?.head,
                         copy = copy,
@@ -181,41 +195,85 @@ internal fun AutoMixStudioScreen(
                 }
             }
             frame.plan?.let { plan ->
-                item(key = "plan") { StudioPlanCard(plan = plan, copy = copy, live = live, mixing = mixing) }
+                item(key = "plan") {
+                    StudioPlanCard(plan = plan, copy = copy, live = live, mixing = mixing, look = look, modifier = Modifier.animateItem())
+                }
             }
         }
     }
 }
 
 @Composable
-private fun StudioStatusCard(frame: AutoMixLiveState, enabled: Boolean, copy: AutoMixCopy, live: State<AutoMixLiveState>) {
+private fun StudioStatusCard(
+    frame: AutoMixLiveState,
+    enabled: Boolean,
+    copy: AutoMixCopy,
+    live: State<AutoMixLiveState>,
+    look: AutoMixStudioLook,
+    modifier: Modifier = Modifier
+) {
     val scheme = MaterialTheme.colorScheme
     val phase = if (enabled) frame.phase else AutoMixPhase.OFF
     val bpm by remember { derivedStateOf { live.value.currentBpm?.takeIf { it.isFinite() && it > 0 }?.roundToInt() } }
-    Surface(color = scheme.surfaceContainer, shape = StudioCardShape) {
-        Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BeatPulse(live = live, color = scheme.primary, modifier = Modifier.size(18.dp))
-                Text(
-                    phaseLabel(phase, copy),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = scheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-                bpm?.let {
-                    Text("$it BPM", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = scheme.primary)
+    val container = if (look.expressive) scheme.primaryContainer else scheme.surfaceContainer
+    val content = if (look.expressive) scheme.onPrimaryContainer else scheme.onSurface
+    val accent = if (look.expressive) scheme.onPrimaryContainer else scheme.primary
+    Surface(color = container, contentColor = content, shape = look.card, modifier = modifier) {
+        Column(modifier = Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    modifier = Modifier.size(52.dp).clip(look.badge).background(accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    BeatPulse(live = live, color = accent, modifier = Modifier.size(20.dp))
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(AutoMixLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = accent)
+                    AnimatedContent(
+                        targetState = phaseLabel(phase, copy),
+                        transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) },
+                        label = "automixPhase"
+                    ) { label ->
+                        Text(label, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = content)
+                    }
                 }
             }
-            val analyzing = frame.analysisStatus.analyzing.size
-            if (analyzing > 0) {
-                Text("${copy.phaseAnalyzing} · $analyzing", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            bpm?.let { value ->
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("$value", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Black, color = accent)
+                    Text(
+                        "BPM",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = content.copy(alpha = 0.72f),
+                        modifier = Modifier.padding(bottom = 10.dp)
+                    )
+                }
             }
-            Text(
-                "${copy.analysedTracks}: ${frame.analysisStatus.completed} · ${copy.neural}: ${frame.analysisStatus.neuralRuns}",
-                style = MaterialTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                HeroMetric(frame.analysisStatus.completed.toString(), copy.analysedTracks, content, look, Modifier.weight(1f).fillMaxHeight())
+                HeroMetric(frame.analysisStatus.neuralRuns.toString(), copy.neural, content, look, Modifier.weight(1f).fillMaxHeight())
+            }
+            val analyzing = frame.analysisStatus.analyzing.size
+            if (analyzing > 0 && phase != AutoMixPhase.ANALYZING) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CircularProgressIndicator(modifier = Modifier.size(16.dp), color = accent, strokeWidth = 2.dp)
+                    Text("${copy.phaseAnalyzing} · $analyzing", style = MaterialTheme.typography.bodyMedium, color = content.copy(alpha = 0.8f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroMetric(value: String, label: String, content: Color, look: AutoMixStudioLook, modifier: Modifier) {
+    Surface(color = content.copy(alpha = 0.08f), contentColor = content, shape = look.tile, modifier = modifier) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = content.copy(alpha = 0.75f))
         }
     }
 }
@@ -246,6 +304,9 @@ private fun beatPulse(beats: DoubleArray, time: Double): Float {
 @Composable
 private fun StudioDeckCard(
     label: String,
+    accent: Color,
+    look: AutoMixStudioLook,
+    modifier: Modifier,
     deck: AutoMixDeckInfo,
     window: WindowAnalysis?,
     copy: AutoMixCopy,
@@ -254,11 +315,15 @@ private fun StudioDeckCard(
     playhead: () -> Double
 ) {
     val scheme = MaterialTheme.colorScheme
+    val locale = rememberStudioLocale()
     val analysis = deck.analysis
-    Surface(color = scheme.surfaceContainer, shape = StudioCardShape) {
-        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp))) {
+    Surface(color = scheme.surfaceContainer, shape = look.card, modifier = modifier) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    modifier = Modifier.size(64.dp).clip(look.artwork).background(scheme.surfaceContainerHighest),
+                    contentAlignment = Alignment.Center
+                ) {
                     if (deck.artworkUrl.isNotBlank()) {
                         StableRemoteArtwork(
                             url = deck.artworkUrl,
@@ -266,40 +331,53 @@ private fun StudioDeckCard(
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.Crop
                         )
+                    } else {
+                        Icon(Icons.Rounded.MusicNote, null, tint = scheme.onSurfaceVariant)
                     }
                 }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(label, style = MaterialTheme.typography.labelMedium, color = scheme.primary, fontWeight = FontWeight.Bold)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        AutoMixStudioTag(label, accent, look.pill)
+                        analysis?.let { result ->
+                            val engine = if (result.neural) copy.neural else copy.signal
+                            val confidence = window?.grid?.let { " · ${(it.confidence * 100).roundToInt()}%" } ?: ""
+                            AutoMixStudioTag(engine + confidence, scheme.onSurfaceVariant, look.pill)
+                        }
+                    }
                     Text(deck.title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(deck.artist, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(deck.artist, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                analysis?.bpm?.takeIf { it > 0 }?.let { StudioChip(String.format(Locale.US, "%.1f BPM", it)) }
-                analysis?.key?.let { StudioChip("${copy.key} ${it.camelot} · ${it.label}") }
-                analysis?.let { StudioChip(if (it.neural) copy.neural else copy.signal) }
-                window?.grid?.let { StudioChip("${(it.confidence * 100).roundToInt()}%") }
+            if (analysis != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    AutoMixStudioTile(
+                        label = "BPM",
+                        value = analysis.bpm.takeIf { it > 0 }?.let { String.format(locale, "%.1f", it) } ?: "–",
+                        shape = look.tile,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        valueColor = accent
+                    )
+                    AutoMixStudioTile(
+                        label = copy.key,
+                        value = analysis.key?.camelot ?: "–",
+                        shape = look.tile,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        detail = analysis.key?.label ?: ""
+                    )
+                }
             }
             if (window != null && window.waveform.isNotEmpty()) {
-                WaveformLane(window = window, markers = markers, loop = loop, playhead = playhead, analysis = analysis)
+                WaveformLane(window = window, markers = markers, loop = loop, playhead = playhead, analysis = analysis, accent = accent, shape = look.lane)
             } else {
-                Text(copy.phaseAnalyzing, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CircularProgressIndicator(modifier = Modifier.size(16.dp), color = accent, strokeWidth = 2.dp)
+                    Text(copy.phaseAnalyzing, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                }
             }
         }
-    }
-}
-
-@Composable
-private fun StudioChip(text: String) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(color = scheme.secondaryContainer, shape = RoundedCornerShape(12.dp)) {
-        Text(
-            text,
-            style = MaterialTheme.typography.labelLarge,
-            color = scheme.onSecondaryContainer,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-        )
     }
 }
 
@@ -309,22 +387,25 @@ private fun WaveformLane(
     markers: List<LaneMarker>,
     loop: ClosedFloatingPointRange<Double>?,
     playhead: () -> Double,
-    analysis: TrackAnalysis?
+    analysis: TrackAnalysis?,
+    accent: Color,
+    shape: Shape
 ) {
     val scheme = MaterialTheme.colorScheme
-    val waveColor = scheme.onSurfaceVariant
+    val waveColor = scheme.onSurfaceVariant.copy(alpha = 0.6f)
     val beatColor = scheme.outline
-    val downbeatColor = scheme.primary
+    val downbeatColor = accent
     val loopColor = scheme.tertiary
-    val sectionColor = scheme.secondary
-    val laneColor = scheme.surfaceContainerHighest
+    val sectionColor = accent
+    val laneColor = scheme.surfaceContainerHigh
     val playheadColor = scheme.onSurface
-    val description = analysis?.let { String.format(Locale.US, "%.1f BPM", it.bpm) } ?: ""
+    val locale = rememberStudioLocale()
+    val description = analysis?.let { String.format(locale, "%.1f BPM", it.bpm) } ?: ""
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(112.dp)
-            .clip(LaneShape)
+            .clip(shape)
             .semantics { contentDescription = description }
             .drawWithCache {
                 val start = window.startSeconds
@@ -404,47 +485,75 @@ private fun WaveformLane(
 }
 
 @Composable
-private fun StudioPlanCard(plan: TransitionPlan, copy: AutoMixCopy, live: State<AutoMixLiveState>, mixing: Boolean) {
+private fun StudioPlanCard(
+    plan: TransitionPlan,
+    copy: AutoMixCopy,
+    live: State<AutoMixLiveState>,
+    mixing: Boolean,
+    look: AutoMixStudioLook,
+    modifier: Modifier = Modifier
+) {
     val scheme = MaterialTheme.colorScheme
+    val locale = rememberStudioLocale()
     val progress by remember { derivedStateOf { live.value.mixProgress } }
-    Surface(color = scheme.surfaceContainer, shape = StudioCardShape) {
-        Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(copy.transition, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.Bold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                StudioStat(copy.transition, styleLabel(plan.style, copy))
-                StudioStat(copy.length, String.format(Locale.US, "%.1f s", plan.durationSeconds))
-                StudioStat(copy.transitionPoint, clock(plan.outCueSeconds))
-                StudioStat(
-                    copy.tempoChange,
-                    if (plan.style.beatSynced) {
-                        String.format(Locale.US, "%+.1f%% · %.1f – %.1f BPM", plan.tempoChangePercent, plan.startBpm, plan.endBpm)
-                    } else {
-                        "–"
-                    }
+    Surface(color = scheme.surfaceContainer, shape = look.card, modifier = modifier) {
+        Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    modifier = Modifier.size(48.dp).clip(look.badge).background(scheme.primary.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.SwapHoriz, null, tint = scheme.primary)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(copy.transition, style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
+                    Text(styleLabel(plan.style, copy), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = scheme.primary)
+                }
+            }
+            FlowRow(
+                maxItemsInEachRow = 2,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AutoMixStudioTile(copy.length, String.format(locale, "%.1f s", plan.durationSeconds), look.tile, Modifier.weight(1f))
+                AutoMixStudioTile(copy.transitionPoint, clock(plan.outCueSeconds), look.tile, Modifier.weight(1f))
+                AutoMixStudioTile(copy.beats.replaceFirstChar { it.titlecase(locale) }, plan.beats.toString(), look.tile, Modifier.weight(1f))
+                AutoMixStudioTile(copy.loop, plan.loop?.let { "${it.beats} ${copy.beats}" } ?: "–", look.tile, Modifier.weight(1f))
+            }
+            if (plan.style.beatSynced) {
+                AutoMixStudioTile(
+                    label = copy.tempoChange,
+                    value = String.format(locale, "%+.1f%%", plan.tempoChangePercent),
+                    shape = look.tile,
+                    modifier = Modifier.fillMaxWidth(),
+                    detail = String.format(locale, "%.1f – %.1f BPM", plan.startBpm, plan.endBpm)
                 )
-                StudioStat(copy.loop, plan.loop?.let { "${it.beats} ${copy.beats}" } ?: "–")
-                StudioStat(copy.beats.replaceFirstChar { it.titlecase(Locale.getDefault()) }, plan.beats.toString())
             }
             if (mixing) {
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-                PeakMeter(live = live, color = scheme.primary, track = scheme.surfaceContainerHighest)
+                if (look.expressive) {
+                    LevyraWavyProgress(
+                        progress = progress,
+                        color = scheme.primary,
+                        trackColor = scheme.surfaceContainerHighest,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                } else {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = scheme.primary,
+                        trackColor = scheme.surfaceContainerHighest
+                    )
+                }
+                PeakMeter(live = live, color = scheme.primary, track = scheme.surfaceContainerHighest, shape = look.pill)
             }
         }
     }
 }
 
 @Composable
-private fun StudioStat(title: String, value: String) {
-    val scheme = MaterialTheme.colorScheme
-    Column(modifier = Modifier.widthIn(min = 132.dp)) {
-        Text(title, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-private fun PeakMeter(live: State<AutoMixLiveState>, color: Color, track: Color) {
-    Canvas(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp))) {
+private fun PeakMeter(live: State<AutoMixLiveState>, color: Color, track: Color, shape: Shape) {
+    Canvas(modifier = Modifier.fillMaxWidth().height(6.dp).clip(shape)) {
         drawRect(track)
         val level = live.value.peakLevel.coerceIn(0f, 1f)
         drawRect(color, size = Size(size.width * level, size.height))

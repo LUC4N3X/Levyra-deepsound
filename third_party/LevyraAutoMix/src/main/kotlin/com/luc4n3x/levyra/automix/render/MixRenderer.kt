@@ -15,9 +15,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tanh
 
-class PcmRegion(val samples: ShortArray, val frames: Int, val sampleRate: Int, val startSeconds: Double) {
+class PcmRegion(val samples: ShortArray, val frames: Int, val sampleRate: Int, val startSeconds: Double, val gain: Float = 1f) {
     init {
-        require(frames >= 0 && samples.size >= frames * 2)
+        require(frames >= 0 && samples.size >= frames * 2 && gain >= 0f)
     }
 }
 
@@ -209,6 +209,7 @@ class MixRenderer(val plan: TransitionPlan, val sampleRate: Int, private val inc
     private val loopEndFrame = plan.loop?.let { frameOf(it.endSeconds) }
     private val seamFrames = max(1, (sampleRate * SEAM_SECONDS).toInt())
     private val regionStartFrame = frameOf(incoming.startSeconds)
+    private val incomingScale = incoming.gain / 32768f
     private val incomingStartMixFrame = frameOf(plan.inStartMixSeconds)
 
     val cueFrame: Long = frameOf(plan.outCueSeconds)
@@ -367,7 +368,7 @@ class MixRenderer(val plan: TransitionPlan, val sampleRate: Int, private val inc
             regionExhausted = true
             return 0f
         }
-        return incoming.samples[(local * 2).toInt() + channel] / 32768f
+        return incoming.samples[(local * 2).toInt() + channel] * incomingScale
     }
 
     private fun frameOf(seconds: Double): Long = (seconds * sampleRate).roundToLong()

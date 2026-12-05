@@ -2665,8 +2665,13 @@ class PlaybackService : MediaLibraryService() {
             currentAudioSettings.playbackSpeed == 1f &&
             currentAudioSettings.pitch == 1f
         AutoMixMonitor.update {
-            if (!autoMixProcessor.enabled) AutoMixLiveState(phase = AutoMixPhase.OFF, modelReady = it.modelReady)
-            else if (it.phase == AutoMixPhase.OFF) it.copy(phase = AutoMixPhase.IDLE) else it
+            when {
+                autoMixProcessor.enabled ->
+                    if (it.phase == AutoMixPhase.OFF || it.phase == AutoMixPhase.UNAVAILABLE) it.copy(phase = AutoMixPhase.IDLE, fallbackReason = AutoMixFallbackReason.NONE) else it
+                currentAudioSettings.autoMixEnabled ->
+                    AutoMixLiveState(phase = AutoMixPhase.UNAVAILABLE, fallbackReason = AutoMixFallbackReason.PLAYBACK_SPEED, modelReady = it.modelReady)
+                else -> AutoMixLiveState(phase = AutoMixPhase.OFF, modelReady = it.modelReady)
+            }
         }
         if (!currentAudioSettings.autoMixEnabled && (currentAudioSettings.crossfadeSeconds <= 0 || !currentAudioSettings.gaplessEnabled)) {
             cancelQueueTransition()
@@ -2701,8 +2706,8 @@ class PlaybackService : MediaLibraryService() {
         val next = snapshot.tracks.getOrNull(nextIndex) ?: return
         if (abandonedTransitionKey == transitionKey(snapshot.generation, playbackQueueIdentity(next))) return
         val videoMode = player.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
-        if (autoMixActive) {
-            if (videoMode || snapshot.repeatMode == com.luc4n3x.levyra.domain.RepeatMode.One || duration <= AUTOMIX_MIN_TRACK_MS) return
+        if (autoMixActive && duration > AUTOMIX_MIN_TRACK_MS) {
+            if (videoMode || snapshot.repeatMode == com.luc4n3x.levyra.domain.RepeatMode.One) return
             val lowRam = adaptivePlaybackPolicy.current(videoMode = false).lowRam
             val fallback = autoMixFallbackPlan(current.copy(durationMs = duration), next, snapshot.repeatMode, videoMode, snapshot.shuffleEnabled)
             queueTransitionJob = serviceScope.launch {
@@ -2710,14 +2715,20 @@ class PlaybackService : MediaLibraryService() {
             }
             return
         }
-        val plan = planAutoMix(
-            current = current.copy(durationMs = duration),
-            next = next,
-            settings = currentAudioSettings,
-            repeatMode = snapshot.repeatMode,
-            videoMode = videoMode,
-            lowRam = adaptivePlaybackPolicy.current(videoMode = false).lowRam,
-            shuffleEnabled = snapshot.shuffleEnabled
+        val plan = (
+            if (currentAudioSettings.autoMixEnabled) {
+                autoMixFallbackPlan(current.copy(durationMs = duration), next, snapshot.repeatMode, videoMode, snapshot.shuffleEnabled)
+            } else {
+                planAutoMix(
+                    current = current.copy(durationMs = duration),
+                    next = next,
+                    settings = currentAudioSettings,
+                    repeatMode = snapshot.repeatMode,
+                    videoMode = videoMode,
+                    lowRam = adaptivePlaybackPolicy.current(videoMode = false).lowRam,
+                    shuffleEnabled = snapshot.shuffleEnabled
+                )
+            }
         ) ?: return
         if (remaining > plan.preloadLeadMs) return
         queueTransitionJob = serviceScope.launch {
@@ -2847,19 +2858,18 @@ class PlaybackService : MediaLibraryService() {
         val attempt = AutoMixAttempt()
         try {
             performAutoMixTransition(primary, snapshot, current, target, targetQueueIndex, lowRam, repository, loader, valid, attempt)
-        } catch (cancelled: CancellationException) {
-            attempt.session?.let(autoMixProcessor::cancel)
-            throw cancelled
         } catch (error: Exception) {
+            if (error is CancellationException) throw error
             Timber.w(error, "AutoMix transition failed")
-            attempt.session?.let(autoMixProcessor::cancel)
             attempt.useFallback = attempt.session == null
         } finally {
+            attempt.session?.let(autoMixProcessor::cancel)
             finishQueueTransition(primary, attempt.secondary)
             AutoMixMonitor.update { if (it.phase == AutoMixPhase.FALLBACK) it else it.copy(phase = AutoMixPhase.IDLE, heardMixSeconds = 0.0) }
         }
-        if (attempt.useFallback && fallback != null && valid()) {
-            runQueueTransition(primary, snapshot, current, target, targetQueueIndex, fallback)
+        if (attempt.useFallback && valid()) {
+            if (fallback != null) runQueueTransition(primary, snapshot, current, target, targetQueueIndex, fallback)
+            else abandonedTransitionKey = transitionKey(snapshot.generation, targetIdentity)
         }
     }
 
@@ -2893,10 +2903,11 @@ class PlaybackService : MediaLibraryService() {
         val incomingDurationMs = resolved.durationMs.takeIf { it > 0 } ?: target.durationMs
         val outgoingKey = analysisKey(current)
         val incomingKey = analysisKey(resolved)
+        val outgoingCached = withContext(Dispatchers.IO) { repository.cached(outgoingKey) }
         AutoMixMonitor.update {
             it.copy(
                 phase = AutoMixPhase.ANALYZING,
-                outgoing = AutoMixDeckInfo(outgoingKey, current.title, current.artist, current.largeThumbnailUrl.ifBlank { current.thumbnailUrl }, repository.cached(outgoingKey)),
+                outgoing = AutoMixDeckInfo(outgoingKey, current.title, current.artist, current.largeThumbnailUrl.ifBlank { current.thumbnailUrl }, outgoingCached),
                 incoming = AutoMixDeckInfo(incomingKey, resolved.title, resolved.artist, resolved.largeThumbnailUrl.ifBlank { resolved.thumbnailUrl }, null),
                 plan = null,
                 heardMixSeconds = 0.0,
@@ -2906,7 +2917,11 @@ class PlaybackService : MediaLibraryService() {
         val outgoingRequest = withContext(Dispatchers.IO) { repository.request(outgoingKey, currentItem, durationMs) }
         val incomingRequest = withContext(Dispatchers.IO) { repository.request(incomingKey, incomingItem, incomingDurationMs) }
         val decisionBudget = (durationMs - primary.currentPosition - AUTOMIX_DECISION_MS).coerceAtLeast(0L)
-        val analyses = withTimeoutOrNull(decisionBudget) { outgoingRequest.await() to incomingRequest.await() }
+        val analyses = when {
+            decisionBudget > 0L -> withTimeoutOrNull(decisionBudget) { outgoingRequest.await() to incomingRequest.await() }
+            outgoingRequest.isCompleted && incomingRequest.isCompleted -> outgoingRequest.await() to incomingRequest.await()
+            else -> null
+        }
         val outgoing = analyses?.first
         val incoming = analyses?.second
         AutoMixMonitor.update { state ->
@@ -2941,6 +2956,7 @@ class PlaybackService : MediaLibraryService() {
         AutoMixMonitor.update { it.copy(plan = plan) }
         if (plan.style == TransitionStyle.GAPLESS) {
             autoMixFallback(AutoMixFallbackReason.SAME_RELEASE)
+            abandonedTransitionKey = transitionKey(snapshot.generation, targetIdentity)
             return
         }
         val secondary = prepareTransitionPlayerWithDecoderFallback(resolved, snapshot, targetQueueIndex, valid)?.also { attempt.secondary = it } ?: run {

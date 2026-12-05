@@ -159,6 +159,31 @@ class MixRendererTest {
         assertTrue(renderer.outgoingTrackSecondsAt(1.5) < cue + 0.5013)
     }
 
+    private fun incomingOnly(tone: FloatArray, gain: Float): FloatArray {
+        val renderer = MixRenderer(
+            plan(1.0, TrackMapping(doubleArrayOf(0.0, 1.0), doubleArrayOf(1.0, 2.0), Double.MAX_VALUE), TrackMapping.identity(0.0), 0f, 1f, 0.0),
+            rate,
+            PcmRegion(Fixtures.toPcm16(tone), tone.size / 2, rate, 0.0, gain)
+        )
+        renderer.endOutgoing()
+        val frames = rate * 2
+        val output = FloatArray(frames * 2)
+        assertEquals(frames, renderer.render(output, frames))
+        return output
+    }
+
+    @Test
+    fun regionGainIsAppliedBeforeSoftClip() {
+        val quiet = Fixtures.sine(220.0, 4.0, 0.2)
+        val unity = incomingOnly(quiet, 1f).maxOf { abs(it) }
+        val doubled = incomingOnly(quiet, 2f).maxOf { abs(it) }
+        assertTrue(abs(doubled / unity - 2f) < 0.02f, "ratio ${doubled / unity}")
+        val loud = incomingOnly(Fixtures.sine(220.0, 4.0, 0.6), 2f)
+        assertTrue(loud.all { it.isFinite() && abs(it) <= 1f })
+        val peak = loud.maxOf { abs(it) }
+        assertTrue(peak > 0.99f, "peak $peak")
+    }
+
     @Test
     fun rendererWaitsForLiveOutgoingAudio() {
         val track = Fixtures.sine(300.0, 10.0, 0.4)

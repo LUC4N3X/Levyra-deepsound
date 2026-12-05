@@ -14,9 +14,9 @@ import kotlin.math.roundToLong
 enum class AutoMixRenderStatus { ARMED, MIXING, DRAINED, REJECTED, CANCELLED }
 
 class AutoMixRenderSession(val renderer: MixRenderer, val generation: Long) {
-    @Volatile
-    var status: AutoMixRenderStatus = AutoMixRenderStatus.ARMED
-        internal set
+    private val state = AtomicReference(AutoMixRenderStatus.ARMED)
+
+    val status: AutoMixRenderStatus get() = state.get()
 
     @Volatile
     var renderedMixSeconds: Double = 0.0
@@ -30,6 +30,12 @@ class AutoMixRenderSession(val renderer: MixRenderer, val generation: Long) {
 
     val active: Boolean
         get() = status == AutoMixRenderStatus.ARMED || status == AutoMixRenderStatus.MIXING
+
+    internal fun move(from: AutoMixRenderStatus, to: AutoMixRenderStatus): Boolean = state.compareAndSet(from, to)
+
+    internal fun stop() {
+        state.updateAndGet { if (it == AutoMixRenderStatus.REJECTED) it else AutoMixRenderStatus.CANCELLED }
+    }
 }
 
 @UnstableApi
@@ -50,16 +56,16 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
 
     fun arm(next: AutoMixRenderSession): Boolean {
         if (!enabled || configuredSampleRate != next.renderer.sampleRate) {
-            next.status = AutoMixRenderStatus.REJECTED
+            next.move(AutoMixRenderStatus.ARMED, AutoMixRenderStatus.REJECTED)
             return false
         }
-        pending.getAndSet(next)?.status = AutoMixRenderStatus.CANCELLED
+        pending.getAndSet(next)?.stop()
         return true
     }
 
     fun cancel(target: AutoMixRenderSession) {
-        if (pending.compareAndSet(target, null)) target.status = AutoMixRenderStatus.CANCELLED
-        if (target.status == AutoMixRenderStatus.ARMED) target.status = AutoMixRenderStatus.CANCELLED
+        pending.compareAndSet(target, null)
+        target.stop()
     }
 
     override fun onConfigure(inputAudioFormat: AudioFormat): AudioFormat {
@@ -88,14 +94,13 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
             val captureNeeded = trackFrame + frames > renderer.captureStartFrame
             if (captureNeeded) capture(inputBuffer, start, frames, renderer)
             val cueOffset = renderer.cueFrame - trackFrame
-            if (cueOffset < frames) {
+            if (cueOffset < frames && current.move(AutoMixRenderStatus.ARMED, AutoMixRenderStatus.MIXING)) {
                 val passFrames = cueOffset.coerceAtLeast(0L).toInt()
                 if (passFrames > 0) {
                     inputBuffer.limit(start + passFrames * bytesPerFrame)
                     passThrough(inputBuffer, passFrames)
                 }
                 inputBuffer.limit(start + frames * bytesPerFrame)
-                current.status = AutoMixRenderStatus.MIXING
             } else {
                 passThrough(inputBuffer, frames)
             }
@@ -125,7 +130,7 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
         when (current.status) {
             AutoMixRenderStatus.MIXING -> current.renderer.endOutgoing()
             AutoMixRenderStatus.ARMED -> {
-                current.status = AutoMixRenderStatus.CANCELLED
+                current.stop()
                 session = null
             }
             else -> Unit
@@ -146,9 +151,9 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
     }
 
     private fun dropSessions() {
-        session?.let { if (it.active) it.status = AutoMixRenderStatus.CANCELLED }
+        session?.stop()
         session = null
-        pending.getAndSet(null)?.status = AutoMixRenderStatus.CANCELLED
+        pending.getAndSet(null)?.stop()
     }
 
     private fun adoptSession(): AutoMixRenderSession? {
@@ -157,7 +162,7 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
         session = null
         val next = pending.getAndSet(null) ?: return null
         if (next.status != AutoMixRenderStatus.ARMED || next.renderer.sampleRate != inputAudioFormat.sampleRate || trackFrame > next.renderer.captureStartFrame) {
-            if (next.status == AutoMixRenderStatus.ARMED) next.status = AutoMixRenderStatus.REJECTED
+            next.move(AutoMixRenderStatus.ARMED, AutoMixRenderStatus.REJECTED)
             return null
         }
         session = next
@@ -184,7 +189,7 @@ class AutoMixAudioProcessor : BaseAudioProcessor() {
     private fun render(current: AutoMixRenderSession) {
         val renderer = current.renderer
         if (renderer.regionExhausted || renderer.mixSeconds > renderer.plan.handoverMixSeconds + DRAIN_GRACE_SECONDS) {
-            current.status = AutoMixRenderStatus.DRAINED
+            current.move(AutoMixRenderStatus.MIXING, AutoMixRenderStatus.DRAINED)
             return
         }
         val frames = renderer.render(renderBuffer, RENDER_FRAMES)
