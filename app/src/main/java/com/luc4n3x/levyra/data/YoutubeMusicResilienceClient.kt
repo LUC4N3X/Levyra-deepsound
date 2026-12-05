@@ -9,6 +9,7 @@ import com.luc4n3x.levyra.domain.LevyraContentLocales
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.ResponseBody
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.IOException
@@ -770,11 +771,9 @@ private class OkHttpYoutubeMusicTransport(context: Context?) : YoutubeMusicTrans
         val cancellation = watchPlaybackCancellation(call::cancel)
         return try {
             call.execute().use { response ->
-                val body = response.body.bytesWithin(MAX_RESPONSE_BYTES)
-                    ?: throw IOException("YouTube Music response exceeds $MAX_RESPONSE_BYTES bytes")
                 YoutubeMusicTransportResponse(
                     code = response.code,
-                    body = body.toString(StandardCharsets.UTF_8),
+                    body = youtubeMusicResponseBody(response.body),
                     latencyMs = ((System.nanoTime() - startedAt) / 1_000_000L).coerceAtLeast(1L)
                 )
             }
@@ -782,8 +781,12 @@ private class OkHttpYoutubeMusicTransport(context: Context?) : YoutubeMusicTrans
             cancellation.close()
         }
     }
+}
 
-    private companion object {
-        const val MAX_RESPONSE_BYTES = 6L * 1024L * 1024L
-    }
+internal const val YOUTUBE_MUSIC_MAX_RESPONSE_BYTES = 6L * 1024L * 1024L
+
+internal fun youtubeMusicResponseBody(body: ResponseBody): String {
+    val bytes = body.bytesWithin(YOUTUBE_MUSIC_MAX_RESPONSE_BYTES)
+        ?: throw IOException("YouTube Music response exceeds $YOUTUBE_MUSIC_MAX_RESPONSE_BYTES bytes")
+    return bytes.toString(StandardCharsets.UTF_8)
 }

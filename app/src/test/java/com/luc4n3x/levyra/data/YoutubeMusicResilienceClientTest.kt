@@ -1,11 +1,16 @@
 package com.luc4n3x.levyra.data
 
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -469,6 +474,34 @@ class YoutubeMusicResilienceClientTest {
         assertEquals(0L, client.cacheDiagnostics().bytes)
         assertNotNull(client.search("large response", "it"))
         assertEquals(2, calls.get())
+    }
+
+    @Test
+    fun responseBodyAtTheLimitIsReadAndLargerOnesAreRejected() {
+        val atLimit = "x".repeat(YOUTUBE_MUSIC_MAX_RESPONSE_BYTES.toInt())
+
+        assertEquals(atLimit.length, youtubeMusicResponseBody(atLimit.toResponseBody()).length)
+        assertThrows(IOException::class.java) {
+            youtubeMusicResponseBody((atLimit + "x").toResponseBody())
+        }
+        assertThrows(IOException::class.java) {
+            youtubeMusicResponseBody(Buffer().writeUtf8(atLimit + "x").asResponseBody(contentLength = -1L))
+        }
+    }
+
+    @Test
+    fun rejectedOversizedResponseFallsBackToTheNextProfile() {
+        val calls = mutableListOf<String>()
+        val oversized = "x".repeat(YOUTUBE_MUSIC_MAX_RESPONSE_BYTES.toInt() + 1)
+        val client = client { request ->
+            calls += request.profile.id
+            val body = if (request.profile.id == "web-remix") oversized else validSearch()
+            YoutubeMusicTransportResponse(200, youtubeMusicResponseBody(body.toResponseBody()), 10L)
+        }
+
+        assertNotNull(client.search("oversized response", "it"))
+        assertEquals(listOf("web-remix", "android-music"), calls)
+        assertEquals(1, client.diagnostics().getValue("web-remix").consecutiveFailures)
     }
 
     private fun client(
