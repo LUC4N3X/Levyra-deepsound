@@ -62,6 +62,7 @@ import com.luc4n3x.levyra.desktop.core.storage.HistoryEntry
 import com.luc4n3x.levyra.desktop.core.storage.DownloadData
 import com.luc4n3x.levyra.desktop.core.storage.DownloadRecord
 import com.luc4n3x.levyra.desktop.core.storage.DownloadStatus
+import com.luc4n3x.levyra.desktop.player.playbackQueueKey
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LocalPlaylist
 import java.util.Locale
@@ -315,13 +316,13 @@ fun LibraryScreen(
                         isCurrent = record.track.id == actions.currentTrackId,
                         onPlay = {
                             if (record.isPlayable) {
-                                val selectedTrackId = record.track.id
+                                val selectedKey = record.playableTrack().playbackQueueKey
                                 val tracks = orderedDownloads.asSequence()
-                                    .filter { it.isPlayable && (it.id == record.id || it.track.id != selectedTrackId) }
+                                    .filter { it.isPlayable }
                                     .map(DownloadRecord::playableTrack)
-                                    .distinctBy { it.id }
+                                    .distinctBy { it.playbackQueueKey }
                                     .toList()
-                                actions.onPlay(tracks, tracks.indexOfFirst { it.id == selectedTrackId })
+                                actions.onPlay(tracks, tracks.indexOfFirst { it.playbackQueueKey == selectedKey })
                             }
                         },
                         onCancel = { onCancelDownload(record.id) },

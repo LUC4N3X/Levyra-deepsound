@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.Player
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -43,7 +44,7 @@ class OfflineQueuePlaybackTest {
                 source.copyTo(file, overwrite = true)
                 DownloadedTrack(
                     id = index.toLong(),
-                    trackId = "offline-queue-fixture-${if (index == 0) 2 else index}",
+                    trackId = if (index in 1..3) "offline-queue-copy" else "offline-queue-fixture-$index",
                     title = "Offline fixture ${index + 1}",
                     artist = tone.artist,
                     album = tone.album,
@@ -80,7 +81,7 @@ class OfflineQueuePlaybackTest {
                         queue.setRepeatMode(RepeatMode.Off)
                         queue.setShuffle(false)
                     }
-                    val start = downloads[2]
+                    val start = downloads[1]
                     await("Could not tap ${start.title}") {
                         val root = instrumentation.uiAutomation.rootInActiveWindow
                         var node = findTitle(root, start.title)
@@ -88,9 +89,13 @@ class OfflineQueuePlaybackTest {
                         node?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
                     }
                     awaitPlaying(start)
+                    scenario.onActivity { model.seekTo(0.5f) }
+                    awaitPlayer("First file did not seek") { it.currentPosition in 5_000L..12_000L }
                     scenario.onActivity { model.next() }
-                    awaitPlaying(downloads[3])
+                    awaitPlaying(downloads[2])
                     scenario.onActivity { model.seekTo(0.98f) }
+                    awaitPlaying(downloads[3])
+                    scenario.onActivity { model.next() }
                     awaitPlaying(downloads[4])
                 } finally {
                     scenario.onActivity {
@@ -111,14 +116,18 @@ class OfflineQueuePlaybackTest {
     }
 
     private fun awaitPlaying(download: DownloadedTrack) {
-        await("${download.title} never started playing") {
+        awaitPlayer("${download.title} did not start at the beginning") { player ->
+            val item = player.currentMediaItem
+            player.isPlaying && player.currentPosition < 3_000L && item?.mediaId == download.trackId &&
+                item.localConfiguration?.uri.toString() == download.uri
+        }
+    }
+
+    private fun awaitPlayer(message: String, condition: (Player) -> Boolean) {
+        await(message) {
             var playing = false
             instrumentation.runOnMainSync {
-                val player = PlaybackService.activePlayer
-                val item = player?.currentMediaItem
-                playing = item?.mediaId == download.trackId &&
-                    item.localConfiguration?.uri.toString() == download.uri &&
-                    player.isPlaying
+                playing = PlaybackService.activePlayer?.let(condition) == true
             }
             playing
         }

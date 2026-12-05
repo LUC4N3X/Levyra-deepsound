@@ -21,6 +21,22 @@ class OfflineDownloadRetryTest {
     @Test fun cancelledDownloadRefreshesWithoutReportingFailureOrDeletingItsPartial() = verifyRetry(false)
     @Test fun expiredSourceRefreshesOnceWithoutReportingTheMatchAsFailed() = verifyRetry(true)
 
+    @Test fun playbackEnrichmentKeepsAnExplicitDownloadCopy() = runTest {
+        val paths = AppPaths(temporary.newFolder().toPath()).prepare()
+        val track = Track("one", "Song", "Artist", videoUrl = Track.watchUrlOf("one"))
+        val preferred = Files.write(paths.downloadsDirectory.resolve("song.m4a"), byteArrayOf(1))
+        val selected = Files.write(paths.downloadsDirectory.resolve("song.flac"), byteArrayOf(2))
+        val store = DownloadStore.create(paths)
+        store.upsert(DownloadRecord(track.id, track, DownloadStatus.COMPLETED, filePath = preferred.toString()))
+        val controller = OfflineDownloadController(backgroundScope, paths, PendingResolver(false), CatalogRepository(),
+            SettingsStore.create(paths), store, { _, _ -> error("Unexpected transcoding") })
+        try {
+            val explicitCopy = track.copy(offlinePath = selected.toString())
+            assertEquals(preferred.toString(), controller.completedTrack(track)?.offlinePath)
+            assertEquals(explicitCopy, controller.completedTrack(explicitCopy) ?: explicitCopy)
+        } finally { controller.shutdown() }
+    }
+
     private fun verifyRetry(expired: Boolean) = runTest {
         val paths = AppPaths(temporary.newFolder().toPath()).prepare()
         val partial = paths.downloadsDirectory.resolve("matched.m4a.part")

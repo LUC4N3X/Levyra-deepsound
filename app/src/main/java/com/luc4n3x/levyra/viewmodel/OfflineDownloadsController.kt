@@ -757,13 +757,7 @@ internal class OfflineDownloadsController(
         val selectedIdentity = playbackQueueIdentity(selected)
         val tracks = downloads.asSequence()
             .filter { it.uri.isNotBlank() && it.title.isNotBlank() }
-            .mapNotNull { candidate ->
-                if (candidate.id == download.id) {
-                    selected
-                } else {
-                    offlinePlaybackTrack(candidate).takeUnless { playbackQueueIdentity(it) == selectedIdentity }
-                }
-            }
+            .map(::offlinePlaybackTrack)
             .distinctBy(::playbackQueueIdentity)
             .toList()
         val startIndex = tracks.indexOfFirst { playbackQueueIdentity(it) == selectedIdentity }

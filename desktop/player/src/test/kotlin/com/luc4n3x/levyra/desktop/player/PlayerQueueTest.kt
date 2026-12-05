@@ -33,6 +33,22 @@ class PlayerQueueTest {
     }
 
     @Test
+    fun `separate downloads survive queue replacement and shuffle`() {
+        val first = track("a").copy(offlinePath = "/downloads/song.m4a")
+        val second = first.copy(offlinePath = "/downloads/song.flac")
+        val queue = PlayerQueue().replace(listOf(first, second, first))
+
+        assertEquals(listOf(first, second), queue.items)
+        assertEquals(second, queue.advance(automatic = true)?.current)
+        assertEquals(second, PrefetchPlanner.handoffTrack(queue))
+
+        val shuffled = queue.jumpTo(1).withShuffle(enabled = true, random = Random(7))
+        assertEquals(listOf(second, first), shuffled.items)
+        assertEquals(second, shuffled.withShuffle(enabled = false).current)
+        assertEquals(listOf(first), shuffled.removeAt(0).withShuffle(enabled = false).items)
+    }
+
+    @Test
     fun `advance stops at the end when repeat is off`() {
         val queue = PlayerQueue().replace(tracks, startIndex = 2)
         assertNull(queue.advance(automatic = true))
