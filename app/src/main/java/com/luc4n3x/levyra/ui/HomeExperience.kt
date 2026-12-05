@@ -140,24 +140,27 @@ private fun DefaultPageGlow(isLight: Boolean, homeGlow: Boolean, modifier: Modif
         return
     }
     Box(
-        modifier.fillMaxSize().drawWithCache {
-            val reach = min(size.width, size.height) * DEFAULT_HOME_GLOW_REACH
-            val glow = if (reach > 0f) {
-                Brush.radialGradient(
-                    0f to DefaultHomeGlowCore,
-                    0.5f to DefaultHomeGlowCore.copy(alpha = 0.5f),
-                    1f to DefaultHomeGlowCore.copy(alpha = 0f),
-                    center = Offset(size.width * DEFAULT_HOME_GLOW_X, reach * DEFAULT_HOME_GLOW_Y),
-                    radius = reach
-                )
-            } else {
-                null
+        modifier
+            .fillMaxSize()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithCache {
+                val reach = min(size.width, size.height) * DEFAULT_HOME_GLOW_REACH
+                val glow = if (reach > 0f) {
+                    Brush.radialGradient(
+                        0f to DefaultHomeGlowCore,
+                        0.5f to DefaultHomeGlowCore.copy(alpha = 0.5f),
+                        1f to DefaultHomeGlowCore.copy(alpha = 0f),
+                        center = Offset(size.width * DEFAULT_HOME_GLOW_X, reach * DEFAULT_HOME_GLOW_Y),
+                        radius = reach
+                    )
+                } else {
+                    null
+                }
+                onDrawBehind {
+                    drawRect(DefaultHomeCanvasDark)
+                    if (glow != null) drawRect(glow)
+                }
             }
-            onDrawBehind {
-                drawRect(DefaultHomeCanvasDark)
-                if (glow != null) drawRect(glow)
-            }
-        }
     )
 }
 

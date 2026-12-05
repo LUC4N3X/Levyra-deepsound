@@ -56,6 +56,7 @@ import com.luc4n3x.levyra.desktop.app.state.DiscoverUiState
 import com.luc4n3x.levyra.desktop.app.state.SoundtrackUiState
 import com.luc4n3x.levyra.desktop.app.state.soundtrackPrimaryArtist
 import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
+import com.luc4n3x.levyra.desktop.app.ui.components.SunnyShape
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
 import com.luc4n3x.levyra.desktop.app.ui.components.CollectionCard
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
@@ -524,6 +525,12 @@ private fun DiscoveryCardIntro(
 ) {
     val colors = MaterialTheme.colorScheme
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(32.dp).clip(SunnyShape).background(SectionTints.Rose), contentAlignment = Alignment.Center) {
+                Icon(LevyraIcons.Sparkle, contentDescription = null, tint = Color(0xFF1B1530), modifier = Modifier.size(16.dp))
+            }
+            Text(copy.refresh, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         Text(
             copy.title,
             style = (if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge).copy(fontWeight = FontWeight.Black),
