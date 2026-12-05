@@ -47,6 +47,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.hasReusableVideoPlaybackPayload
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.player.PlaybackCacheHintStore
+import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.playbackCacheReadSpec
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
@@ -1356,7 +1357,9 @@ class PlaybackResolver private constructor(private val context: Context) {
                 .queryFor(requestTrack, isVideoMode, selectedAudioQuality)
                 ?.takeIf { hasInternetCapableNetwork() }
             if (alternativeQuery == null) {
-                resolveForPlayback(resolveCatalogIdentityWithinBudget(requestTrack), isVideoMode)
+                val identityTrack = resolveCatalogIdentityWithinBudget(requestTrack)
+                PlaybackStartTimeline.shared.mark("resolver.identity")
+                resolveForPlayback(identityTrack, isVideoMode)
             } else {
                 highQualityPlayback.resolve(requestTrack, alternativeQuery, ::basePlaybackProvenance) {
                     resolveForPlayback(resolveCatalogIdentityWithinBudget(requestTrack), isVideoMode)
@@ -1511,7 +1514,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         }?.let { return@coroutineScope track }
         if (!preferMp4Audio) {
             val cacheLookupTrack = if (reuseProvidedStream) track else track.copy(streamUrl = "", videoStreamUrl = "")
-            cached(cacheLookupTrack, isVideoMode, audioQuality)?.let { return@coroutineScope it }
+            cached(cacheLookupTrack, isVideoMode, audioQuality)?.let {
+                PlaybackStartTimeline.shared.mark("resolver.cache.hit")
+                return@coroutineScope it
+            }
+            PlaybackStartTimeline.shared.mark("resolver.cache.miss")
         }
 
         if (!hasInternetCapableNetwork()) {
@@ -1701,8 +1708,10 @@ class PlaybackResolver private constructor(private val context: Context) {
             if (attemptIndex > 0) RuntimeHooks.hot(RuntimeSignal.HOT_FALLBACK)
             val startedAt = System.currentTimeMillis()
             val errorsBefore = errors.size
+            PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.start")
             val resolved = attemptAudioStrategy(strategy, track, audioQuality, errors, expectedGeneration)
             val elapsedMs = System.currentTimeMillis() - startedAt
+            PlaybackStartTimeline.shared.mark("strategy.${strategy.name}.${if (resolved != null) "ok" else "fail"}")
             if (resolved != null) {
                 strategyHealth.recordSuccess(AUDIO_HEALTH_MODE, strategy.name, elapsedMs)
                 RuntimeHooks.resolver(
@@ -3396,7 +3405,11 @@ class PlaybackResolver private constructor(private val context: Context) {
             url.containsQueryParameter("pot")
         ) return StreamProbeVerdict.Confirmed
         val probeScope = streamProbeScope()
-        recentStreamProbes.recall(url, probeScope)?.let { return it }
+        recentStreamProbes.recall(url, probeScope)?.let {
+            PlaybackStartTimeline.shared.mark("probe.cached.${it.name}")
+            return it
+        }
+        PlaybackStartTimeline.shared.mark("probe.start")
         val requestBuilder = Request.Builder()
             .url(url)
             .get()
@@ -3426,6 +3439,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             streamProbeFailureVerdict(error)
         }
         currentCoroutineContext().ensureActive()
+        PlaybackStartTimeline.shared.mark("probe.${verdict.name}")
         recentStreamProbes.remember(url, verdict, probeScope)
         return verdict
     }
@@ -3634,8 +3648,10 @@ class PlaybackResolver private constructor(private val context: Context) {
             resolutionStartedAtMs = resolutionStartedAtMs
         )
 
+        PlaybackStartTimeline.shared.mark("innertube.${profile.clientName}.request")
         youtubeHttpClient.newCall(request).execute().use responseUse@{ response ->
             val responseText = response.body.string()
+            PlaybackStartTimeline.shared.mark("innertube.${profile.clientName}.body")
             if (!response.isSuccessful) {
                 throw YoutubePlayerRequestException(response.code, "HTTP ${response.code}", retryAfter = response.header("Retry-After"))
             }

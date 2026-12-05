@@ -226,7 +226,7 @@ class PlaybackStrategyHealthTest {
     @Test
     fun scoreDemotionExpiresSoAStaleLoserIsRetriedInPolicyOrder() {
         val failedAt = 1_000L
-        val loser = PlaybackStrategyStats(successes = 0, failures = 13, consecutiveFailures = 13, lastFailureAtMs = failedAt)
+        val loser = PlaybackStrategyStats(successes = 0, failures = 1, consecutiveFailures = 1, lastFailureAtMs = failedAt)
         val winner = PlaybackStrategyStats(successes = 134, failures = 3, lastFailureAtMs = failedAt)
         val strategies = listOf(SampleStrategy.WebEmbedded, SampleStrategy.InnerTube)
         val statsMap = mapOf(SampleStrategy.WebEmbedded.name to loser, SampleStrategy.InnerTube.name to winner)
@@ -238,6 +238,21 @@ class PlaybackStrategyHealthTest {
         assertEquals(listOf(SampleStrategy.InnerTube, SampleStrategy.WebEmbedded), recent)
         assertEquals(strategies, stale)
         assertEquals(listOf(SampleStrategy.InnerTube, SampleStrategy.WebEmbedded), staleWithoutRetry)
+    }
+
+    @Test
+    fun persistentLoserStaysDemotedLongerBeforeItsStaleRetry() {
+        val failedAt = 1_000L
+        val loser = PlaybackStrategyStats(successes = 0, failures = 13, consecutiveFailures = 13, lastFailureAtMs = failedAt)
+        val winner = PlaybackStrategyStats(successes = 134, failures = 3, lastFailureAtMs = failedAt)
+        val strategies = listOf(SampleStrategy.WebEmbedded, SampleStrategy.InnerTube)
+        val statsMap = mapOf(SampleStrategy.WebEmbedded.name to loser, SampleStrategy.InnerTube.name to winner)
+        fun orderAfterMinutes(minutes: Long) =
+            orderPlaybackStrategiesByHealth(strategies, { statsMap[it] }, failedAt + minutes * 60_000L, retryStaleDemotions = true)
+
+        assertEquals(listOf(SampleStrategy.InnerTube, SampleStrategy.WebEmbedded), orderAfterMinutes(11L))
+        assertEquals(listOf(SampleStrategy.InnerTube, SampleStrategy.WebEmbedded), orderAfterMinutes(319L))
+        assertEquals(strategies, orderAfterMinutes(321L))
     }
 
     @Test

@@ -570,6 +570,38 @@ class YoutubeLocalDecoderTest {
         return resource.readText()
     }
 
+    @Test
+    fun quickJsCircuitReopensAfterEscalatingCooldownAndResetsOnSuccess() {
+        var now = 0L
+        val circuit = YoutubeQuickJsCircuit { now }
+        assertTrue(circuit.allows())
+
+        circuit.onFailure()
+        assertFalse(circuit.allows())
+        now = 30_000L
+        assertTrue(circuit.allows())
+
+        circuit.onFailure()
+        now = 30_000L + 119_999L
+        assertFalse(circuit.allows())
+        now = 30_000L + 120_000L
+        assertTrue(circuit.allows())
+
+        circuit.onSuccess()
+        circuit.onFailure()
+        now += 30_000L
+        assertTrue(circuit.allows())
+    }
+
+    @Test
+    fun quickJsCircuitCapsCooldownAtThirtyMinutes() {
+        var now = 0L
+        val circuit = YoutubeQuickJsCircuit { now }
+        repeat(10) { circuit.onFailure() }
+        now = 1_800_000L
+        assertTrue(circuit.allows())
+    }
+
     private companion object {
         const val RECOVERY_IDENTITY = "2182a2cc:7"
     }

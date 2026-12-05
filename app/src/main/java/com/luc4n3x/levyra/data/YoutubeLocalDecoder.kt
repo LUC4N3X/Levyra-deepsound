@@ -20,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -248,6 +249,8 @@ private class YoutubeLocalDecoderEngine(
     private val rendererRecovery = YoutubeRendererRecoveryPolicy()
     private val verifiedConfigIdentities = ConcurrentHashMap.newKeySet<String>()
     private val rejectedConfigIdentities = ConcurrentHashMap.newKeySet<String>()
+    private val upgradeScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val quickJsUpgradeInFlight = AtomicBoolean(false)
 
     @Volatile
     private var lastSuccessfulDecodePlayerHash = ""
@@ -589,6 +592,7 @@ private class YoutubeLocalDecoderEngine(
                 currentEpoch = configStore.epoch
             )
         ) {
+            scheduleQuickJsUpgrade(current, player, config)
             return current
         }
         if (current?.isDead == true) {
@@ -645,29 +649,96 @@ private class YoutubeLocalDecoderEngine(
         return created
     }
 
+    private fun quickJsEligible(config: YoutubePlayerCipherConfig): Boolean =
+        QuickJsEngine.isAvailable && quickJsCircuit.allows() && config.identity !in quickJsRejectedConfigs
+
+    private suspend fun createQuickJsRuntime(
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ): YoutubeCipherQuickJsRuntime? {
+        val started = SystemClock.elapsedRealtime()
+        return try {
+            YoutubeCipherQuickJsRuntime.create(player, config).also {
+                Timber.i("Local decoder runtime=quickjs readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            quickJsCircuit.onFailure()
+            Timber.w(error, "Local decoder QuickJS runtime failed for %s", player.hash)
+            null
+        }
+    }
+
     private suspend fun createCipherRuntime(
         player: YoutubePlayerScript,
         config: YoutubePlayerCipherConfig
     ): YoutubeCipherRuntime {
-        var quickJsFailed = false
-        if (quickJsFallbacks.get() < MAX_QUICKJS_FALLBACKS && QuickJsEngine.isAvailable && config.identity !in quickJsRejectedConfigs) {
-            val started = SystemClock.elapsedRealtime()
-            try {
-                return YoutubeCipherQuickJsRuntime.create(player, config).also {
-                    Timber.i("Local decoder runtime=quickjs readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
-                }
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                quickJsFailed = true
-                Timber.w(error, "Local decoder QuickJS runtime failed, using WebView for %s", player.hash)
-            }
-        }
+        if (quickJsEligible(config)) createQuickJsRuntime(player, config)?.let { return it }
         val started = SystemClock.elapsedRealtime()
         return YoutubeCipherWebRuntime.create(context, player, config).also {
-            if (quickJsFailed) quickJsFallbacks.incrementAndGet()
             Timber.i("Local decoder runtime=webview readyMs=%d hash=%s", SystemClock.elapsedRealtime() - started, player.hash)
         }
+    }
+
+    private fun scheduleQuickJsUpgrade(
+        webRuntime: YoutubeCipherRuntime,
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ) {
+        if (webRuntime !is YoutubeCipherWebRuntime || !quickJsEligible(config)) return
+        if (!quickJsUpgradeInFlight.compareAndSet(false, true)) return
+        upgradeScope.launch {
+            try {
+                upgradeToQuickJs(webRuntime, player, config)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                Timber.w(error, "Local decoder QuickJS upgrade failed for %s", player.hash)
+            } finally {
+                quickJsUpgradeInFlight.set(false)
+            }
+        }
+    }
+
+    private suspend fun upgradeToQuickJs(
+        webRuntime: YoutubeCipherRuntime,
+        player: YoutubePlayerScript,
+        config: YoutubePlayerCipherConfig
+    ) {
+        val candidate = createQuickJsRuntime(player, config) ?: return
+        var adopted = false
+        try {
+            val candidateOutputs = cipherProbeOutputs(candidate)
+            if (candidateOutputs == null) {
+                quickJsCircuit.onFailure()
+                return
+            }
+            val referenceOutputs = cipherProbeOutputs(webRuntime) ?: return
+            if (referenceOutputs != candidateOutputs) {
+                rememberQuickJsRejectedConfig(config.identity)
+                Timber.w("Local decoder QuickJS disagrees with WebView for %s", player.hash)
+                return
+            }
+            runtimeMutex.withLock {
+                if (runtime !== webRuntime) return@withLock
+                runtime = candidate
+                adopted = true
+                webRuntime.close()
+                Timber.i("Local decoder runtime upgraded webview->quickjs hash=%s", player.hash)
+            }
+        } finally {
+            if (!adopted) candidate.close()
+        }
+    }
+
+    private suspend fun cipherProbeOutputs(runtime: YoutubeCipherRuntime): List<String>? = try {
+        YoutubePlayerConfigVerifier.SIGNATURE_PROBES.map { runtime.decodeSignature(it) } +
+            YoutubePlayerConfigVerifier.THROTTLING_PROBES.map { runtime.transformN(it) }
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Throwable) {
+        null
     }
 
     private fun rememberRejectedConfig(identity: String) {
@@ -713,6 +784,7 @@ private class YoutubeLocalDecoderEngine(
     }
 
     private suspend fun invalidateRuntimeLocked() {
+        upgradeScope.coroutineContext.cancelChildren()
         val old = runtime
         runtime = null
         runtimeHash = ""
@@ -2059,10 +2131,38 @@ private interface YoutubeCipherRuntime {
     suspend fun close()
 }
 
-private val quickJsFallbacks = AtomicLong(0L)
+internal class YoutubeQuickJsCircuit(private val clockMs: () -> Long) {
+    private var failures = 0
+    private var reopenAtMs = 0L
+
+    @Synchronized
+    fun allows(): Boolean = clockMs() >= reopenAtMs
+
+    @Synchronized
+    fun onFailure() {
+        failures = (failures + 1).coerceAtMost(BACKOFF_MS.size)
+        reopenAtMs = clockMs() + BACKOFF_MS[failures - 1]
+    }
+
+    @Synchronized
+    fun onSuccess() {
+        failures = 0
+        reopenAtMs = 0L
+    }
+
+    private companion object {
+        val BACKOFF_MS = longArrayOf(30_000L, 120_000L, 600_000L, 1_800_000L)
+    }
+}
+
+private val quickJsCircuit = YoutubeQuickJsCircuit(SystemClock::elapsedRealtime)
 private val quickJsRejectedConfigs: MutableSet<String> = ConcurrentHashMap.newKeySet()
 private const val MAX_QUICKJS_REJECTED_CONFIGS = 64
-private const val MAX_QUICKJS_FALLBACKS = 2L
+
+private fun rememberQuickJsRejectedConfig(identity: String) {
+    if (quickJsRejectedConfigs.size >= MAX_QUICKJS_REJECTED_CONFIGS) quickJsRejectedConfigs.clear()
+    quickJsRejectedConfigs += identity
+}
 
 private class YoutubeCipherQuickJsRuntime private constructor(
     private val engine: QuickJsEngine,
@@ -2091,7 +2191,7 @@ private class YoutubeCipherQuickJsRuntime private constructor(
             ).orEmpty()
         } catch (error: QuickJsException) {
             if (error.corruptsRuntime) isDead = true
-            if (error.corruptsRuntime && error.kind != "closed") quickJsFallbacks.set(MAX_QUICKJS_FALLBACKS)
+            if (error.corruptsRuntime && error.kind != "closed") quickJsCircuit.onFailure()
             if (error.kind == "script") handOverToWebView("QuickJS script error")
             throw YoutubeRendererFailureException(error.message.orEmpty())
         }
@@ -2101,13 +2201,13 @@ private class YoutubeCipherQuickJsRuntime private constructor(
         if (kind == "n" && !YoutubePlayerJsSupport.isValidNTransform(value, output)) {
             handOverToWebView("Invalid QuickJS n-transform result")
         }
+        quickJsCircuit.onSuccess()
         return output
     }
 
     private fun handOverToWebView(reason: String): Nothing {
         isDead = true
-        if (quickJsRejectedConfigs.size >= MAX_QUICKJS_REJECTED_CONFIGS) quickJsRejectedConfigs.clear()
-        quickJsRejectedConfigs += configIdentity
+        rememberQuickJsRejectedConfig(configIdentity)
         throw YoutubeRendererFailureException(reason)
     }
 

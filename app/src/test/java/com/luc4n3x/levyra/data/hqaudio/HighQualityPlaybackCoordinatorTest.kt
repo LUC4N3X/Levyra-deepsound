@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.domain.PlaybackStreamProvenance
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.LevyraPlaybackCacheKey
 import com.luc4n3x.levyra.player.allowsPlaybackDiskCache
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -13,7 +14,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -155,6 +158,63 @@ class HighQualityPlaybackCoordinatorTest {
     }
 
     @Test
+    fun slowProviderStartsYoutubeAfterTheHeadStartAndStillWinsWithinGrace() {
+        val youtubeStarted = CompletableDeferred<Unit>()
+        var providerSawYoutubeStart = false
+        val provider = exactProvider().apply {
+            streamOutcome = {
+                providerSawYoutubeStart = withTimeoutOrNull(1_100L) { youtubeStarted.await() } != null
+                ProviderStreamOutcome.Resolved(resolvedStream(it))
+            }
+        }
+        val result = coordinator(provider).play {
+            youtubeStarted.complete(Unit)
+            normalTrack()
+        }
+
+        assertTrue(providerSawYoutubeStart)
+        assertEquals("jiosaavn", result.playbackManifest?.alternativeSource?.providerId)
+    }
+
+    @Test
+    fun providerReadyAfterGraceDoesNotWaitForASlowYoutubeLookup() {
+        val provider = exactProvider().apply {
+            streamOutcome = {
+                delay(1_500L)
+                ProviderStreamOutcome.Resolved(resolvedStream(it))
+            }
+        }
+        val startedAt = System.nanoTime()
+        val result = coordinator(provider).play {
+            delay(4_000L)
+            normalTrack()
+        }
+        val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000L
+
+        assertEquals("jiosaavn", result.playbackManifest?.alternativeSource?.providerId)
+        assertTrue("took $elapsedMs ms", elapsedMs < 3_000L)
+    }
+
+    @Test
+    fun blockingYoutubeLookupDoesNotHoldBackAReadyProviderStream() {
+        val provider = exactProvider().apply {
+            streamOutcome = {
+                delay(600L)
+                ProviderStreamOutcome.Resolved(resolvedStream(it))
+            }
+        }
+        val startedAt = System.nanoTime()
+        val result = coordinator(provider).play {
+            withContext(Dispatchers.IO) { Thread.sleep(4_000L) }
+            normalTrack()
+        }
+        val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000L
+
+        assertEquals("jiosaavn", result.playbackManifest?.alternativeSource?.providerId)
+        assertTrue("took $elapsedMs ms", elapsedMs < 3_000L)
+    }
+
+    @Test
     fun readyAlternativeDoesNotWaitForAStalledNormalResolverInLosslessMode() = runBlocking {
         val provider = exactProvider().apply {
             streamOutcome = {
@@ -165,20 +225,20 @@ class HighQualityPlaybackCoordinatorTest {
         val coordinator = coordinator(provider, HighQualityAudioMode.PREFER_LOSSLESS)
         val requested = playbackTrack()
         val query = coordinator.queryFor(requested, false, "Auto")!!
-        var normalCancelled = false
+        val normalCancelled = CompletableDeferred<Unit>()
 
         val result = withTimeout(4_000L) {
             coordinator.resolve(requested, query, provenance) {
                 try {
                     awaitCancellation()
                 } finally {
-                    normalCancelled = true
+                    normalCancelled.complete(Unit)
                 }
             }
         }
 
         assertEquals("jiosaavn", result.playbackManifest?.alternativeSource?.providerId)
-        assertTrue(normalCancelled)
+        assertTrue(withTimeoutOrNull(1_000L) { normalCancelled.await() } != null)
     }
 
     @Test
