@@ -168,33 +168,18 @@ object StructureAnalyzer {
     fun sections(grid: BeatGrid, energy: FloatArray, vocal: FloatArray, windowStart: Double, curveRate: Float): List<Section> {
         val bars = barStarts(grid)
         if (bars.size < 4 || energy.isEmpty()) return emptyList()
-        fun mean(curve: FloatArray, from: Double, to: Double): Float {
-            val start = ((from - windowStart) * curveRate).toInt().coerceIn(0, curve.size - 1)
-            val end = ((to - windowStart) * curveRate).toInt().coerceIn(start + 1, curve.size)
-            var sum = 0f
-            for (index in start until end) sum += curve[index]
-            return sum / (end - start)
-        }
         val barCount = bars.size - 1
-        val barEnergy = FloatArray(barCount) { mean(energy, bars[it], bars[it + 1]) }
-        val barVocal = FloatArray(barCount) { if (vocal.isEmpty()) 0f else mean(vocal, bars[it], bars[it + 1]) }
+        val barEnergy = FloatArray(barCount) { curveMean(energy, bars[it], bars[it + 1], windowStart, curveRate) }
+        val barVocal = FloatArray(barCount) {
+            if (vocal.isEmpty()) 0f else curveMean(vocal, bars[it], bars[it + 1], windowStart, curveRate)
+        }
         val sorted = barEnergy.sortedArray()
         val p90 = sorted[(sorted.size * 0.9).toInt().coerceAtMost(sorted.size - 1)]
         val p75 = sorted[(sorted.size * 0.75).toInt().coerceAtMost(sorted.size - 1)]
         val loud = p90 * 0.8f
         val result = ArrayList<Section>()
-
-        val firstLoud = (0 until barCount - 1).firstOrNull { barEnergy[it] >= loud && barEnergy[it + 1] >= loud }
-        if (firstLoud != null && firstLoud >= 2) {
-            val snapped = (firstLoud / 4) * 4
-            val introEnd = if (firstLoud - snapped <= 1 && snapped >= 2) snapped else firstLoud
-            result += Section(bars[0], bars[introEnd], SectionKind.INTRO)
-        }
-        val lastLoud = (barCount - 1 downTo 1).firstOrNull { barEnergy[it] >= loud && barEnergy[it - 1] >= loud }
-        if (lastLoud != null && barCount - lastLoud > 2) {
-            val start = min(barCount - 1, ((lastLoud + 1 + 3) / 4) * 4).coerceAtLeast(lastLoud + 1)
-            result += Section(bars[start], bars[barCount], SectionKind.OUTRO)
-        }
+        introSection(bars, barEnergy, loud)?.let { result += it }
+        outroSection(bars, barEnergy, loud)?.let { result += it }
         runs(barCount, { barEnergy[it] >= p75 && barVocal[it] >= 0.45f }, 4).forEach { (from, to) ->
             result += Section(bars[from], bars[to], SectionKind.CHORUS)
         }
@@ -205,6 +190,31 @@ object StructureAnalyzer {
             result += Section(bars[from], bars[to], SectionKind.VOCAL)
         }
         return result.sortedBy { it.startSeconds }
+    }
+
+    private fun curveMean(curve: FloatArray, from: Double, to: Double, windowStart: Double, curveRate: Float): Float {
+        val start = ((from - windowStart) * curveRate).toInt().coerceIn(0, curve.size - 1)
+        val end = ((to - windowStart) * curveRate).toInt().coerceIn(start + 1, curve.size)
+        var sum = 0f
+        for (index in start until end) sum += curve[index]
+        return sum / (end - start)
+    }
+
+    private fun introSection(bars: DoubleArray, barEnergy: FloatArray, loud: Float): Section? {
+        val barCount = barEnergy.size
+        val firstLoud = (0 until barCount - 1).firstOrNull { barEnergy[it] >= loud && barEnergy[it + 1] >= loud }
+        if (firstLoud == null || firstLoud < 2) return null
+        val snapped = firstLoud / 4 * 4
+        val introEnd = if (firstLoud - snapped <= 1 && snapped >= 2) snapped else firstLoud
+        return Section(bars[0], bars[introEnd], SectionKind.INTRO)
+    }
+
+    private fun outroSection(bars: DoubleArray, barEnergy: FloatArray, loud: Float): Section? {
+        val barCount = barEnergy.size
+        val lastLoud = (barCount - 1 downTo 1).firstOrNull { barEnergy[it] >= loud && barEnergy[it - 1] >= loud }
+        if (lastLoud == null || barCount - lastLoud <= 2) return null
+        val start = min(barCount - 1, (lastLoud + 1 + 3) / 4 * 4).coerceAtLeast(lastLoud + 1)
+        return Section(bars[start], bars[barCount], SectionKind.OUTRO)
     }
 
     fun barStarts(grid: BeatGrid): DoubleArray {

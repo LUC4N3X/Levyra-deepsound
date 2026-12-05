@@ -56,7 +56,7 @@ class SincKernel(val halfTaps: Int, cutoff: Double, private val phases: Int = 51
         val half = x / 2.0
         var k = 1
         while (k < 64) {
-            term *= (half / k) * (half / k)
+            term *= half / k * (half / k)
             sum += term
             if (term < sum * 1e-12) break
             k++

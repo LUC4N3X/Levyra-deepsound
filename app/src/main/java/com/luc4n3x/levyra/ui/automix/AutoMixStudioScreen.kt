@@ -425,7 +425,7 @@ private fun WaveformLane(
                     val to = max(from + 1, ((column + 1).toLong() * samples.size / columns).toInt()).coerceAtMost(samples.size)
                     var peak = 0
                     for (index in from until to) peak = max(peak, samples[index].toInt() and 0xFF)
-                    val half = ((peak / 255f) * (centre - 2f)).coerceAtLeast(0.5f)
+                    val half = (peak / 255f * (centre - 2f)).coerceAtLeast(0.5f)
                     val left = column * step
                     wave.addRect(Rect(left, centre - half, left + barWidth, centre + half))
                 }

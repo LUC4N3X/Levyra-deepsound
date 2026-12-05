@@ -103,7 +103,7 @@ object AutoMixNeural {
                 }
                 Timber.d(error, "AutoMix model download interrupted, retry %d", attempt)
                 try {
-                    delay(RETRY_BASE_DELAY_MS shl (attempt - 1))
+                    delay(RETRY_BASE_DELAY_MS shl attempt - 1)
                 } catch (cancelled: CancellationException) {
                     refresh(context)
                     throw cancelled

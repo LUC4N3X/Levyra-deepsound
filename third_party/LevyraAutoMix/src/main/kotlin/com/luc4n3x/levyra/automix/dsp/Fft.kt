@@ -11,7 +11,7 @@ class Fft(val size: Int) {
     private val reversed = IntArray(size)
 
     init {
-        require(size >= 2 && size and (size - 1) == 0) { "FFT size must be a power of two" }
+        require(size >= 2 && size and size - 1 == 0) { "FFT size must be a power of two" }
         levels = Integer.numberOfTrailingZeros(size)
         for (index in 0 until size / 2) {
             val angle = 2.0 * PI * index / size
@@ -19,7 +19,7 @@ class Fft(val size: Int) {
             sinTable[index] = sin(angle).toFloat()
         }
         for (index in 0 until size) {
-            reversed[index] = Integer.reverse(index) ushr (32 - levels)
+            reversed[index] = Integer.reverse(index) ushr 32 - levels
         }
     }
 
@@ -67,7 +67,7 @@ class Fft(val size: Int) {
     ) {
         val bins = size / 2 + 1
         for (bin in 0 until bins) {
-            val mirror = (size - bin) and (size - 1)
+            val mirror = size - bin and size - 1
             val firstReal = 0.5f * (real[bin] + real[mirror])
             val firstImaginary = 0.5f * (imaginary[bin] - imaginary[mirror])
             val secondReal = 0.5f * (imaginary[bin] + imaginary[mirror])

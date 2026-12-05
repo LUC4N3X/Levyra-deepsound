@@ -49,13 +49,13 @@ class StereoBiquad {
         val cosine = cos(omega)
         val alpha = sin(omega) / 2.0 * sqrt((amplitude + 1.0 / amplitude) * (1.0 / slope - 1.0) + 2.0)
         val root = 2.0 * sqrt(amplitude) * alpha
-        val a0 = (amplitude + 1) + (amplitude - 1) * cosine + root
+        val a0 = amplitude + 1 + (amplitude - 1) * cosine + root
         set(
-            amplitude * ((amplitude + 1) - (amplitude - 1) * cosine + root) / a0,
-            2 * amplitude * ((amplitude - 1) - (amplitude + 1) * cosine) / a0,
-            amplitude * ((amplitude + 1) - (amplitude - 1) * cosine - root) / a0,
-            -2 * ((amplitude - 1) + (amplitude + 1) * cosine) / a0,
-            ((amplitude + 1) + (amplitude - 1) * cosine - root) / a0
+            amplitude * (amplitude + 1 - (amplitude - 1) * cosine + root) / a0,
+            2 * amplitude * (amplitude - 1 - (amplitude + 1) * cosine) / a0,
+            amplitude * (amplitude + 1 - (amplitude - 1) * cosine - root) / a0,
+            -2 * (amplitude - 1 + (amplitude + 1) * cosine) / a0,
+            (amplitude + 1 + (amplitude - 1) * cosine - root) / a0
         )
     }
 

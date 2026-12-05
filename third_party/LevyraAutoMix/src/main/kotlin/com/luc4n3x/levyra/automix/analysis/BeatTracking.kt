@@ -167,7 +167,7 @@ object GridFitter {
             for (shift in -PHASE_SEARCH..PHASE_SEARCH) {
                 var score = 0.0
                 for (index in start until end) {
-                    val position = ((beats[index] * WindowFeatures.KICK_RATE).roundToInt() + shift)
+                    val position = (beats[index] * WindowFeatures.KICK_RATE).roundToInt() + shift
                     if (position in derivative.indices) score += derivative[position]
                 }
                 if (shift == 0) baseScore = score

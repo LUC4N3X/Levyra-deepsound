@@ -21,7 +21,7 @@ class BeatGrid(
         var low = 0
         var high = beats.size - 1
         while (low < high) {
-            val middle = (low + high) ushr 1
+            val middle = low + high ushr 1
             if (beats[middle] < seconds) low = middle + 1 else high = middle
         }
         return if (low > 0 && abs(beats[low - 1] - seconds) < abs(beats[low] - seconds)) low - 1 else low
@@ -49,7 +49,7 @@ data class MusicalKey(val pitchClass: Int, val minor: Boolean, val confidence: F
     val camelotNumber: Int
         get() {
             val major = if (minor) (pitchClass + 3) % 12 else pitchClass
-            return ((major * 7) % 12 + 7) % 12 + 1
+            return (major * 7 % 12 + 7) % 12 + 1
         }
 
     val camelot: String get() = "$camelotNumber${if (minor) 'A' else 'B'}"

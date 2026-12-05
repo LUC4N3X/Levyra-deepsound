@@ -38,6 +38,33 @@ constexpr int kMelBins = 128;
 const char* kInputNames[] = {"input_spectrogram"};
 const char* kOutputNames[] = {"beat", "downbeat"};
 
+bool argumentsValid(JNIEnv* env, jfloatArray logMel, jint frames, jfloatArray beat, jfloatArray downbeat) {
+    return env->GetArrayLength(logMel) >= frames * kMelBins && env->GetArrayLength(beat) >= frames &&
+           env->GetArrayLength(downbeat) >= frames;
+}
+
+size_t elementCount(OrtValue* value) {
+    size_t count = 0;
+    OrtTensorTypeAndShapeInfo* info = nullptr;
+    if (ok(api()->GetTensorTypeAndShape(value, &info))) {
+        api()->GetTensorShapeElementCount(info, &count);
+        api()->ReleaseTensorTypeAndShapeInfo(info);
+    }
+    return count;
+}
+
+bool copyOutputs(JNIEnv* env, OrtValue* const* outputs, jint frames, jfloatArray beat, jfloatArray downbeat) {
+    const auto required = static_cast<size_t>(frames);
+    if (elementCount(outputs[0]) < required || elementCount(outputs[1]) < required) return false;
+    float* beatData = nullptr;
+    float* downbeatData = nullptr;
+    if (!ok(api()->GetTensorMutableData(outputs[0], reinterpret_cast<void**>(&beatData)))) return false;
+    if (!ok(api()->GetTensorMutableData(outputs[1], reinterpret_cast<void**>(&downbeatData)))) return false;
+    env->SetFloatArrayRegion(beat, 0, frames, beatData);
+    env->SetFloatArrayRegion(downbeat, 0, frames, downbeatData);
+    return true;
+}
+
 }
 
 extern "C" JNIEXPORT jlong JNICALL
@@ -64,9 +91,7 @@ Java_com_luc4n3x_levyra_player_automix_AutoMixNativeRuntime_nativeInfer(
     JNIEnv* env, jobject, jlong handle, jfloatArray logMel, jint frames, jfloatArray beat, jfloatArray downbeat) {
     auto* session = reinterpret_cast<Session*>(handle);
     if (session == nullptr || frames <= 0) return JNI_FALSE;
-    if (env->GetArrayLength(logMel) < frames * kMelBins || env->GetArrayLength(beat) < frames || env->GetArrayLength(downbeat) < frames) {
-        return JNI_FALSE;
-    }
+    if (!argumentsValid(env, logMel, frames, beat, downbeat)) return JNI_FALSE;
     std::vector<float> input(static_cast<size_t>(frames) * kMelBins);
     env->GetFloatArrayRegion(logMel, 0, frames * kMelBins, input.data());
     std::lock_guard<std::mutex> guard(session->lock);
@@ -79,29 +104,7 @@ Java_com_luc4n3x_levyra_player_automix_AutoMixNativeRuntime_nativeInfer(
     OrtValue* outputs[] = {nullptr, nullptr};
     const bool ran = ok(api()->Run(session->session, nullptr, kInputNames, &tensor, 1, kOutputNames, 2, outputs));
     api()->ReleaseValue(tensor);
-    bool copied = false;
-    if (ran) {
-        float* beatData = nullptr;
-        float* downbeatData = nullptr;
-        size_t beatCount = 0;
-        size_t downbeatCount = 0;
-        OrtTensorTypeAndShapeInfo* info = nullptr;
-        if (ok(api()->GetTensorTypeAndShape(outputs[0], &info))) {
-            api()->GetTensorShapeElementCount(info, &beatCount);
-            api()->ReleaseTensorTypeAndShapeInfo(info);
-        }
-        if (ok(api()->GetTensorTypeAndShape(outputs[1], &info))) {
-            api()->GetTensorShapeElementCount(info, &downbeatCount);
-            api()->ReleaseTensorTypeAndShapeInfo(info);
-        }
-        if (beatCount >= static_cast<size_t>(frames) && downbeatCount >= static_cast<size_t>(frames) &&
-            ok(api()->GetTensorMutableData(outputs[0], reinterpret_cast<void**>(&beatData))) &&
-            ok(api()->GetTensorMutableData(outputs[1], reinterpret_cast<void**>(&downbeatData)))) {
-            env->SetFloatArrayRegion(beat, 0, frames, beatData);
-            env->SetFloatArrayRegion(downbeat, 0, frames, downbeatData);
-            copied = true;
-        }
-    }
+    const bool copied = ran && copyOutputs(env, outputs, frames, beat, downbeat);
     for (OrtValue* output : outputs) {
         if (output != nullptr) api()->ReleaseValue(output);
     }

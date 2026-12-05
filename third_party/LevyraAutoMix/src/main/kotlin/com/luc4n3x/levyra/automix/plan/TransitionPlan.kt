@@ -96,7 +96,7 @@ class TrackMapping(private val mixTimes: DoubleArray, private val trackTimes: Do
         var low = 0
         var high = last
         while (high - low > 1) {
-            val middle = (low + high) ushr 1
+            val middle = low + high ushr 1
             if (mixTimes[middle] <= mixSeconds) low = middle else high = middle
         }
         return trackTimes[low] + (mixSeconds - mixTimes[low]) * rate(low)

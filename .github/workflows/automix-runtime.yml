@@ -25,7 +25,7 @@ jobs:
           python-version: "3.13"
       - name: Export and convert Beat This! final0
         run: |
-          python -m pip install --quiet "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet "torch==2.15.0" torchaudio --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --quiet "onnx==1.23.2" "onnxruntime==1.27.0" "onnxscript==0.7.2" "rotary-embedding-torch==0.9.2" "einops==0.8.2" "numpy==2.5.5" "soxr==1.2.0" "beat-this @ git+https://github.com/CPJKU/beat_this.git@b95c8ab0c58c2d9fcfd40508ae8dffbc05ac4f5c"
           mkdir -p out/onnx out/ort
           python native/automix/export_beat_this.py --checkpoint final0 --out out/onnx
@@ -61,6 +61,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ninja-build
           python -m pip install --quiet flatbuffers numpy
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.2.12479018" > /dev/null
       - name: Build minimal ORT and JNI bridge
         env:
           ABIS: ${{ matrix.abi }}

@@ -73,6 +73,7 @@ import com.luc4n3x.levyra.automix.plan.AutoMixPreferences
 import com.luc4n3x.levyra.automix.plan.PlannerInput
 import com.luc4n3x.levyra.automix.plan.TransitionPlanner
 import com.luc4n3x.levyra.automix.plan.TransitionStyle
+import com.luc4n3x.levyra.automix.analysis.TrackAnalysis
 import com.luc4n3x.levyra.automix.render.MixRenderer
 import com.luc4n3x.levyra.data.FavoritesStore
 import com.luc4n3x.levyra.data.LevyraPreferences
@@ -2690,14 +2691,17 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun maybePrepareQueueTransition(player: ExoPlayer) {
-        if (isLiveRadioMediaItem(player.currentMediaItem)) return
-        if (sleepTimer.isEndOfTrackActive()) return
+    private fun queueTransitionBlocked(player: ExoPlayer): Boolean {
+        if (isLiveRadioMediaItem(player.currentMediaItem) || sleepTimer.isEndOfTrackActive()) return true
         if (isSectionLoopActive) {
             if (queueTransitionJob?.isActive == true) cancelQueueTransition()
-            return
+            return true
         }
-        if (queueTransitionJob?.isActive == true || !player.isPlaying || player.playbackState != Player.STATE_READY) return
+        return queueTransitionJob?.isActive == true || !player.isPlaying || player.playbackState != Player.STATE_READY
+    }
+
+    private fun maybePrepareQueueTransition(player: ExoPlayer) {
+        if (queueTransitionBlocked(player)) return
         val duration = player.duration.takeIf { it > 0L && it != C.TIME_UNSET } ?: return
         val remaining = duration - player.currentPosition
         val autoMixActive = autoMixProcessor.enabled && autoMixRepository != null
@@ -2709,12 +2713,7 @@ class PlaybackService : MediaLibraryService() {
         if (abandonedTransitionKey == transitionKey(snapshot.generation, playbackQueueIdentity(next))) return
         val videoMode = player.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true
         if (autoMixActive && duration > AUTOMIX_MIN_TRACK_MS) {
-            if (videoMode || snapshot.repeatMode == com.luc4n3x.levyra.domain.RepeatMode.One) return
-            val lowRam = adaptivePlaybackPolicy.current(videoMode = false).lowRam
-            val fallback = autoMixFallbackPlan(current.copy(durationMs = duration), next, snapshot.repeatMode, videoMode, snapshot.shuffleEnabled)
-            queueTransitionJob = serviceScope.launch {
-                runAutoMixTransition(player, snapshot, current, next, nextIndex, fallback, lowRam)
-            }
+            launchAutoMixTransition(player, snapshot, current, duration, next, nextIndex, videoMode)
             return
         }
         val plan = (
@@ -2735,6 +2734,23 @@ class PlaybackService : MediaLibraryService() {
         if (remaining > plan.preloadLeadMs) return
         queueTransitionJob = serviceScope.launch {
             runQueueTransition(player, snapshot, current, next, nextIndex, plan)
+        }
+    }
+
+    private fun launchAutoMixTransition(
+        player: ExoPlayer,
+        snapshot: PlaybackQueueSnapshot,
+        current: Track,
+        duration: Long,
+        next: Track,
+        nextIndex: Int,
+        videoMode: Boolean
+    ) {
+        if (videoMode || snapshot.repeatMode == com.luc4n3x.levyra.domain.RepeatMode.One) return
+        val lowRam = adaptivePlaybackPolicy.current(videoMode = false).lowRam
+        val fallback = autoMixFallbackPlan(current.copy(durationMs = duration), next, snapshot.repeatMode, videoMode, snapshot.shuffleEnabled)
+        queueTransitionJob = serviceScope.launch {
+            runAutoMixTransition(player, snapshot, current, next, nextIndex, fallback, lowRam)
         }
     }
 
@@ -2889,49 +2905,14 @@ class PlaybackService : MediaLibraryService() {
     ) {
         val currentIdentity = playbackQueueIdentity(current)
         val targetIdentity = playbackQueueIdentity(target)
-        val resolved = awaitPreparedQueueTrackForTransition(currentIdentity, targetIdentity) ?: try {
-            withContext(Dispatchers.IO) { resolveQueueTrack(target) }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            Timber.w(error, "AutoMix next track unavailable")
-            abandonedTransitionKey = transitionKey(snapshot.generation, targetIdentity)
-            return
-        }
+        val resolved = resolveAutoMixTarget(currentIdentity, targetIdentity, target, snapshot.generation) ?: return
         if (!valid()) return
         val currentItem = primary.currentMediaItem ?: return
         val incomingItem = LevyraMediaItemFactory.build(resolved)
         val durationMs = primary.duration
-        val incomingDurationMs = resolved.durationMs.takeIf { it > 0 } ?: target.durationMs
-        val outgoingKey = analysisKey(current)
-        val incomingKey = analysisKey(resolved)
-        val outgoingCached = withContext(Dispatchers.IO) { repository.cached(outgoingKey) }
-        AutoMixMonitor.update {
-            it.copy(
-                phase = AutoMixPhase.ANALYZING,
-                outgoing = AutoMixDeckInfo(outgoingKey, current.title, current.artist, current.largeThumbnailUrl.ifBlank { current.thumbnailUrl }, outgoingCached),
-                incoming = AutoMixDeckInfo(incomingKey, resolved.title, resolved.artist, resolved.largeThumbnailUrl.ifBlank { resolved.thumbnailUrl }, null),
-                plan = null,
-                heardMixSeconds = 0.0,
-                fallbackReason = AutoMixFallbackReason.NONE
-            )
-        }
-        val outgoingRequest = withContext(Dispatchers.IO) { repository.request(outgoingKey, currentItem, durationMs) }
-        val incomingRequest = withContext(Dispatchers.IO) { repository.request(incomingKey, incomingItem, incomingDurationMs) }
-        val decisionBudget = (durationMs - primary.currentPosition - AUTOMIX_DECISION_MS).coerceAtLeast(0L)
-        val analyses = when {
-            decisionBudget > 0L -> withTimeoutOrNull(decisionBudget) { outgoingRequest.await() to incomingRequest.await() }
-            outgoingRequest.isCompleted && incomingRequest.isCompleted -> outgoingRequest.await() to incomingRequest.await()
-            else -> null
-        }
+        val analyses = analyzeAutoMixDecks(primary, repository, current, currentItem, resolved, incomingItem, target.durationMs)
         val outgoing = analyses?.first
         val incoming = analyses?.second
-        AutoMixMonitor.update { state ->
-            state.copy(
-                outgoing = state.outgoing?.copy(analysis = outgoing),
-                incoming = state.incoming?.copy(analysis = incoming)
-            )
-        }
         if (!valid()) return
         if (outgoing == null || incoming == null) {
             autoMixFallback(AutoMixFallbackReason.ANALYSIS_MISSING)
@@ -2966,9 +2947,7 @@ class PlaybackService : MediaLibraryService() {
             return
         }
         secondary.seekTo((plan.incomingHandoverSeconds * 1000).toLong())
-        val incomingGain = if (transitionNormalization?.enabled == true) transitionNormalization?.metadataGain() else null
-        val outgoingGain = if (normalizationProcessor.enabled) normalizationProcessor.appliedGain else 1f
-        val gain = ((incomingGain ?: outgoingGain) / outgoingGain.coerceAtLeast(0.05f)).coerceIn(0.1f, 4f)
+        val gain = autoMixIncomingGain()
         val window = plan.incomingRegion(AUTOMIX_REGION_MARGIN_SECONDS)
         val region = loader.load(
             incomingItem,
@@ -2992,17 +2971,7 @@ class PlaybackService : MediaLibraryService() {
         }
         attempt.session = armed
         AutoMixMonitor.update { it.copy(phase = AutoMixPhase.READY) }
-        while (armed.status == AutoMixRenderStatus.ARMED) {
-            if (!valid()) {
-                autoMixProcessor.cancel(armed)
-                return
-            }
-            delay(CROSSFADE_TICK_MS)
-        }
-        if (armed.status != AutoMixRenderStatus.MIXING) {
-            autoMixFallback(AutoMixFallbackReason.CANCELLED)
-            return
-        }
+        if (!awaitAutoMixStart(armed, valid)) return
         isQueueTransitionInProgress = true
         AutoMixMonitor.update { it.copy(phase = AutoMixPhase.MIXING) }
         if (!followAutoMix(primary, secondary, armed)) return
@@ -3023,6 +2992,83 @@ class PlaybackService : MediaLibraryService() {
         if (!isLocalPlaybackTrack(resolved)) prefetchServiceQueueNext()
     }
 
+    private suspend fun resolveAutoMixTarget(
+        currentIdentity: String,
+        targetIdentity: String,
+        target: Track,
+        generation: Long
+    ): Track? = awaitPreparedQueueTrackForTransition(currentIdentity, targetIdentity) ?: try {
+        withContext(Dispatchers.IO) { resolveQueueTrack(target) }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Timber.w(error, "AutoMix next track unavailable")
+        abandonedTransitionKey = transitionKey(generation, targetIdentity)
+        null
+    }
+
+    private suspend fun analyzeAutoMixDecks(
+        primary: ExoPlayer,
+        repository: AutoMixAnalysisRepository,
+        current: Track,
+        currentItem: MediaItem,
+        resolved: Track,
+        incomingItem: MediaItem,
+        fallbackDurationMs: Long
+    ): Pair<TrackAnalysis?, TrackAnalysis?>? {
+        val durationMs = primary.duration
+        val incomingDurationMs = resolved.durationMs.takeIf { it > 0 } ?: fallbackDurationMs
+        val outgoingKey = analysisKey(current)
+        val incomingKey = analysisKey(resolved)
+        val outgoingCached = withContext(Dispatchers.IO) { repository.cached(outgoingKey) }
+        AutoMixMonitor.update {
+            it.copy(
+                phase = AutoMixPhase.ANALYZING,
+                outgoing = AutoMixDeckInfo(outgoingKey, current.title, current.artist, current.largeThumbnailUrl.ifBlank { current.thumbnailUrl }, outgoingCached),
+                incoming = AutoMixDeckInfo(incomingKey, resolved.title, resolved.artist, resolved.largeThumbnailUrl.ifBlank { resolved.thumbnailUrl }, null),
+                plan = null,
+                heardMixSeconds = 0.0,
+                fallbackReason = AutoMixFallbackReason.NONE
+            )
+        }
+        val outgoingRequest = withContext(Dispatchers.IO) { repository.request(outgoingKey, currentItem, durationMs) }
+        val incomingRequest = withContext(Dispatchers.IO) { repository.request(incomingKey, incomingItem, incomingDurationMs) }
+        val decisionBudget = (durationMs - primary.currentPosition - AUTOMIX_DECISION_MS).coerceAtLeast(0L)
+        val analyses = when {
+            decisionBudget > 0L -> withTimeoutOrNull(decisionBudget) { outgoingRequest.await() to incomingRequest.await() }
+            outgoingRequest.isCompleted && incomingRequest.isCompleted -> outgoingRequest.await() to incomingRequest.await()
+            else -> null
+        }
+        AutoMixMonitor.update { state ->
+            state.copy(
+                outgoing = state.outgoing?.copy(analysis = analyses?.first),
+                incoming = state.incoming?.copy(analysis = analyses?.second)
+            )
+        }
+        return analyses
+    }
+
+    private fun autoMixIncomingGain(): Float {
+        val incomingGain = if (transitionNormalization?.enabled == true) transitionNormalization?.metadataGain() else null
+        val outgoingGain = if (normalizationProcessor.enabled) normalizationProcessor.appliedGain else 1f
+        return ((incomingGain ?: outgoingGain) / outgoingGain.coerceAtLeast(0.05f)).coerceIn(0.1f, 4f)
+    }
+
+    private suspend fun awaitAutoMixStart(armed: AutoMixRenderSession, valid: () -> Boolean): Boolean {
+        while (armed.status == AutoMixRenderStatus.ARMED) {
+            if (!valid()) {
+                autoMixProcessor.cancel(armed)
+                return false
+            }
+            delay(CROSSFADE_TICK_MS)
+        }
+        if (armed.status != AutoMixRenderStatus.MIXING) {
+            autoMixFallback(AutoMixFallbackReason.CANCELLED)
+            return false
+        }
+        return true
+    }
+
     private fun autoMixFallback(reason: AutoMixFallbackReason) {
         Timber.d("AutoMix fallback %s", reason)
         AutoMixMonitor.update { it.copy(phase = AutoMixPhase.FALLBACK, fallbackReason = reason) }
@@ -3035,8 +3081,7 @@ class PlaybackService : MediaLibraryService() {
         val aligner = HandoffAligner()
         var aligned = false
         while (true) {
-            if (session.status == AutoMixRenderStatus.CANCELLED || session.status == AutoMixRenderStatus.REJECTED) return false
-            if (primary.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE || primary.playerError != null) return false
+            if (autoMixInterrupted(primary, session)) return false
             val heard = (primary.currentPosition / 1000.0 - plan.outCueSeconds).coerceAtLeast(0.0)
             AutoMixMonitor.update { it.copy(heardMixSeconds = heard, peakLevel = session.peakLevel) }
             if (!primary.playWhenReady) {
@@ -3044,37 +3089,11 @@ class PlaybackService : MediaLibraryService() {
                 delay(AUTOMIX_POLL_MS)
                 continue
             }
-            if (heard >= plan.outEndMixSeconds && !secondaryStarted) {
-                secondary.volume = 0f
-                secondary.seekTo((renderer.incomingTrackSecondsAt(heard) * 1000).toLong())
-                secondary.play()
-                secondaryStarted = true
-            } else if (secondaryStarted && !secondary.playWhenReady) {
-                secondary.play()
-            }
+            secondaryStarted = driveAutoMixSecondary(secondary, renderer, heard, plan.outEndMixSeconds, secondaryStarted)
             if (secondaryStarted && !aligned) {
-                val reference = (renderer.incomingTrackSecondsAt(heard) * 1000).toLong()
-                when (
-                    val step = aligner.step(
-                        nowMs = SystemClock.elapsedRealtime(),
-                        primaryPositionMs = secondary.currentPosition,
-                        primaryPlaying = secondary.isPlaying,
-                        secondaryPositionMs = reference,
-                        primaryDurationMs = secondary.duration
-                    )
-                ) {
-                    HandoffAlignStep.Wait -> Unit
-                    is HandoffAlignStep.Seek -> secondary.seekTo(step.positionMs)
-                    is HandoffAlignStep.Aligned -> aligned = true
-                    is HandoffAlignStep.Unaligned -> {
-                        Timber.w("AutoMix handover fading with %d ms residual offset", step.offsetMs)
-                        aligned = true
-                    }
-                    HandoffAlignStep.PrimarySilent -> return false
-                }
+                aligned = stepAutoMixAlignment(aligner, renderer, secondary, heard) ?: return false
             }
-            val late = heard >= plan.handoverMixSeconds + AUTOMIX_ALIGN_GRACE_SECONDS
-            if ((aligned && heard >= plan.handoverMixSeconds) || (secondaryStarted && late) || session.status == AutoMixRenderStatus.DRAINED) {
+            if (autoMixReadyForHandover(session, heard, aligned, secondaryStarted)) {
                 if (!secondary.isPlaying) return false
                 return runCrossfadeRamp(
                     outgoing = primary,
@@ -3088,6 +3107,60 @@ class PlaybackService : MediaLibraryService() {
             }
             delay(if (secondaryStarted) CROSSFADE_TICK_MS else AUTOMIX_POLL_MS)
         }
+    }
+
+    private fun autoMixInterrupted(primary: ExoPlayer, session: AutoMixRenderSession): Boolean =
+        session.status == AutoMixRenderStatus.CANCELLED ||
+            session.status == AutoMixRenderStatus.REJECTED ||
+            primary.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE ||
+            primary.playerError != null
+
+    private fun driveAutoMixSecondary(
+        secondary: ExoPlayer,
+        renderer: MixRenderer,
+        heard: Double,
+        outEndMixSeconds: Double,
+        started: Boolean
+    ): Boolean {
+        if (heard >= outEndMixSeconds && !started) {
+            secondary.volume = 0f
+            secondary.seekTo((renderer.incomingTrackSecondsAt(heard) * 1000).toLong())
+            secondary.play()
+            return true
+        }
+        if (started && !secondary.playWhenReady) secondary.play()
+        return started
+    }
+
+    private fun stepAutoMixAlignment(aligner: HandoffAligner, renderer: MixRenderer, secondary: ExoPlayer, heard: Double): Boolean? {
+        val reference = (renderer.incomingTrackSecondsAt(heard) * 1000).toLong()
+        return when (
+            val step = aligner.step(
+                nowMs = SystemClock.elapsedRealtime(),
+                primaryPositionMs = secondary.currentPosition,
+                primaryPlaying = secondary.isPlaying,
+                secondaryPositionMs = reference,
+                primaryDurationMs = secondary.duration
+            )
+        ) {
+            HandoffAlignStep.Wait -> false
+            is HandoffAlignStep.Seek -> {
+                secondary.seekTo(step.positionMs)
+                false
+            }
+            is HandoffAlignStep.Aligned -> true
+            is HandoffAlignStep.Unaligned -> {
+                Timber.w("AutoMix handover fading with %d ms residual offset", step.offsetMs)
+                true
+            }
+            HandoffAlignStep.PrimarySilent -> null
+        }
+    }
+
+    private fun autoMixReadyForHandover(session: AutoMixRenderSession, heard: Double, aligned: Boolean, secondaryStarted: Boolean): Boolean {
+        val plan = session.plan
+        val late = heard >= plan.handoverMixSeconds + AUTOMIX_ALIGN_GRACE_SECONDS
+        return (aligned && heard >= plan.handoverMixSeconds) || (secondaryStarted && late) || session.status == AutoMixRenderStatus.DRAINED
     }
 
     private suspend fun handBackToPrimary(

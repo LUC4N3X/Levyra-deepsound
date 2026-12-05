@@ -130,7 +130,7 @@ object TransitionPlanner {
 
     internal fun foldTempo(outBpm: Double, inBpm: Double): Pair<Double, Double> {
         val options = doubleArrayOf(0.5, 1.0, 2.0)
-        val factor = options.minByOrNull { abs(ln((inBpm / it) / outBpm)) } ?: 1.0
+        val factor = options.minByOrNull { abs(ln(inBpm / it / outBpm)) } ?: 1.0
         return factor to inBpm / factor
     }
 
@@ -275,24 +275,11 @@ object TransitionPlanner {
             .coerceAtLeast((length * 0.6).roundToInt())
             .coerceAtMost(length)
         val handoverBeats = length + barBeats
-        val beatTimes = DoubleArray(handoverBeats + 1)
-        for (beat in 1..handoverBeats) {
-            val progress = ((beat - 0.5) / rampBeats).coerceIn(0.0, 1.0)
-            val eased = progress * progress * (3.0 - 2.0 * progress)
-            val master = outBpm + (inBpm - outBpm) * eased
-            beatTimes[beat] = beatTimes[beat - 1] + 60.0 / master
-        }
+        val beatTimes = buildBeatTimes(handoverBeats, rampBeats, outBpm, inBpm)
         val loopSpec = loop?.let { (start, beats) ->
             LoopSpec(outClock.time(start.toDouble()), outClock.time((start + beats).toDouble()), beats)
         }
-        val outTrack = DoubleArray(length + 1) { beat ->
-            if (loopSpec == null) {
-                outClock.time((cue + beat).toDouble())
-            } else {
-                val loopBeats = loopSpec.beats
-                outClock.time((cue + beat % loopBeats).toDouble()) + (beat / loopBeats) * loopSpec.lengthSeconds
-            }
-        }
+        val outTrack = buildOutTrack(outClock, cue, length, loopSpec)
         val inTrack = DoubleArray(length + 1) { beat -> inClock.time(entry + beat * beatsPerMaster) }
         val outMapping = TrackMapping(beatTimes.copyOf(length + 1), outTrack, Double.MAX_VALUE)
         val inMapping = TrackMapping(beatTimes.copyOf(length + 1), inTrack, beatTimes[length])
@@ -307,38 +294,9 @@ object TransitionPlanner {
 
         val swap = (length / 2).toDouble()
         val intensity = input.preferences.intensity
-        val bassHeavy = tail.meanOver(tail.bass, outTrack.first(), outTrack.last()) > 0.55f &&
-            head.meanOver(head.bass, inTrack.first(), inTrack.last()) > 0.55f
-        val harmonic = keyDistance != null && keyDistance <= 1
-        val style = when {
-            loopSpec != null -> TransitionStyle.LOOP_MIX
-            harmonic && input.preferences.harmonicMixing && length >= 16 -> TransitionStyle.HARMONIC_MIX
-            bassHeavy && length >= 16 -> TransitionStyle.BASS_SWAP
-            head.sections.any { it.kind == SectionKind.INTRO } -> TransitionStyle.PHRASE_MIX
-            else -> TransitionStyle.BEAT_MIX
-        }
-        val drainStart = if (loopSpec != null) length * 0.6 else length * 0.75
-        val outAutomation = DeckAutomation(
-            fader = Envelope.of(0.0 to 1f, at(swap) to 1f, at(length.toDouble()) to 0f),
-            bassDb = Envelope.of(0.0 to 0f, at(swap) to 0f, at(swap + 1) to BASS_CUT_DB),
-            highPassHz = Envelope.of(
-                0.0 to CLOSED_HIGH_PASS,
-                at(drainStart) to CLOSED_HIGH_PASS,
-                at(length.toDouble()) to (intensity.filterCeilingHz * if (loopSpec != null) 1.5 else 1.0).toFloat(),
-                exponential = true
-            ),
-            lowPassHz = Envelope.constant(OPEN_LOW_PASS)
-        )
-        val inAutomation = DeckAutomation(
-            fader = Envelope.of(0.0 to 0f, at(swap) to 1f),
-            bassDb = Envelope.of(0.0 to BASS_CUT_DB, at(swap) to BASS_CUT_DB, at(swap + 1) to 0f),
-            highPassHz = Envelope.constant(CLOSED_HIGH_PASS),
-            lowPassHz = if (intensity == MixIntensity.CLUB) {
-                Envelope.of(0.0 to 2_500f, at(swap) to OPEN_LOW_PASS, exponential = true)
-            } else {
-                Envelope.constant(OPEN_LOW_PASS)
-            }
-        )
+        val style = pickStyle(input, tail, head, outTrack, inTrack, length, loopSpec, keyDistance)
+        val outAutomation = outDeckAutomation(::at, swap, length, loopSpec, intensity)
+        val inAutomation = inDeckAutomation(::at, swap, intensity)
         val headroom = Envelope.of(0.0 to 1f, at(length * 0.25) to 0.89f, at(length * 0.75) to 0.89f, at(length.toDouble()) to 1f)
         val reasons = ArrayList(extraReasons)
         reasons += "tempo %.1f→%.1f".format(java.util.Locale.ROOT, outBpm, inBpm * beatsPerMaster)
@@ -367,6 +325,82 @@ object TransitionPlanner {
             reasons = reasons
         )
     }
+
+    private fun buildBeatTimes(handoverBeats: Int, rampBeats: Int, outBpm: Double, inBpm: Double): DoubleArray {
+        val beatTimes = DoubleArray(handoverBeats + 1)
+        for (beat in 1..handoverBeats) {
+            val progress = ((beat - 0.5) / rampBeats).coerceIn(0.0, 1.0)
+            val eased = progress * progress * (3.0 - 2.0 * progress)
+            val master = outBpm + (inBpm - outBpm) * eased
+            beatTimes[beat] = beatTimes[beat - 1] + 60.0 / master
+        }
+        return beatTimes
+    }
+
+    private fun buildOutTrack(outClock: BeatClock, cue: Int, length: Int, loopSpec: LoopSpec?): DoubleArray =
+        DoubleArray(length + 1) { beat ->
+            if (loopSpec == null) {
+                outClock.time((cue + beat).toDouble())
+            } else {
+                val loopBeats = loopSpec.beats
+                outClock.time((cue + beat % loopBeats).toDouble()) + beat / loopBeats * loopSpec.lengthSeconds
+            }
+        }
+
+    private fun pickStyle(
+        input: PlannerInput,
+        tail: WindowAnalysis,
+        head: WindowAnalysis,
+        outTrack: DoubleArray,
+        inTrack: DoubleArray,
+        length: Int,
+        loopSpec: LoopSpec?,
+        keyDistance: Int?
+    ): TransitionStyle {
+        val bassHeavy = tail.meanOver(tail.bass, outTrack.first(), outTrack.last()) > 0.55f &&
+            head.meanOver(head.bass, inTrack.first(), inTrack.last()) > 0.55f
+        val harmonic = keyDistance != null && keyDistance <= 1
+        return when {
+            loopSpec != null -> TransitionStyle.LOOP_MIX
+            harmonic && input.preferences.harmonicMixing && length >= 16 -> TransitionStyle.HARMONIC_MIX
+            bassHeavy && length >= 16 -> TransitionStyle.BASS_SWAP
+            head.sections.any { it.kind == SectionKind.INTRO } -> TransitionStyle.PHRASE_MIX
+            else -> TransitionStyle.BEAT_MIX
+        }
+    }
+
+    private fun outDeckAutomation(
+        at: (Double) -> Double,
+        swap: Double,
+        length: Int,
+        loopSpec: LoopSpec?,
+        intensity: MixIntensity
+    ): DeckAutomation {
+        val drainStart = if (loopSpec != null) length * 0.6 else length * 0.75
+        return DeckAutomation(
+            fader = Envelope.of(0.0 to 1f, at(swap) to 1f, at(length.toDouble()) to 0f),
+            bassDb = Envelope.of(0.0 to 0f, at(swap) to 0f, at(swap + 1) to BASS_CUT_DB),
+            highPassHz = Envelope.of(
+                0.0 to CLOSED_HIGH_PASS,
+                at(drainStart) to CLOSED_HIGH_PASS,
+                at(length.toDouble()) to (intensity.filterCeilingHz * if (loopSpec != null) 1.5 else 1.0).toFloat(),
+                exponential = true
+            ),
+            lowPassHz = Envelope.constant(OPEN_LOW_PASS)
+        )
+    }
+
+    private fun inDeckAutomation(at: (Double) -> Double, swap: Double, intensity: MixIntensity): DeckAutomation =
+        DeckAutomation(
+            fader = Envelope.of(0.0 to 0f, at(swap) to 1f),
+            bassDb = Envelope.of(0.0 to BASS_CUT_DB, at(swap) to BASS_CUT_DB, at(swap + 1) to 0f),
+            highPassHz = Envelope.constant(CLOSED_HIGH_PASS),
+            lowPassHz = if (intensity == MixIntensity.CLUB) {
+                Envelope.of(0.0 to 2_500f, at(swap) to OPEN_LOW_PASS, exponential = true)
+            } else {
+                Envelope.constant(OPEN_LOW_PASS)
+            }
+        )
 
     private fun outClockConfidence(analysis: TrackAnalysis): Float = analysis.tail?.grid?.confidence ?: 0f
 
