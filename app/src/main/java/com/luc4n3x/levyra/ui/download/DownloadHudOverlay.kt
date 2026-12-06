@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.domain.OfflineDownloadTask
+import com.luc4n3x.levyra.ui.i18n.DownloadProgressCopy
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.downloadProgressCopy
 import kotlinx.coroutines.launch
@@ -113,16 +114,7 @@ internal fun DownloadHudOverlay(
     onCancelAll: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val active = remember(queue) { activeHudTasks(queue) }
-    val failedKeys = remember(queue) { failedHudTaskKeys(queue) }
-    var sessionPairs by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    val session = remember(sessionPairs, active) {
-        extendDownloadSession(sessionPairs.chunked(2).associate { it[0] to it[1] }, active)
-    }
-    LaunchedEffect(session) { sessionPairs = session.flatMap { (key, trackId) -> listOf(key, trackId) } }
-    val snapshot = remember(active, session, savedTrackIds, failedKeys) {
-        downloadHudSnapshot(active, session, savedTrackIds, failedKeys)
-    }
+    val snapshot = rememberDownloadHudSnapshot(queue, savedTrackIds)
     val lastSnapshot = remember { arrayOfNulls<DownloadHudSnapshot>(1) }
     if (snapshot != null) lastSnapshot[0] = snapshot
     val shown = snapshot ?: lastSnapshot[0]
@@ -135,6 +127,10 @@ internal fun DownloadHudOverlay(
     LaunchedEffect(overPlayer) { if (!overPlayer) expandedOverPlayer = false }
     val compact = minimized || (overPlayer && !expandedOverPlayer)
     var container by remember { mutableStateOf(IntSize.Zero) }
+    val density = LocalDensity.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val capsuleTop = with(density) { (if (overPlayer) playerTopReserve else 8.dp).roundToPx() }
+    val capsuleBottom = downloadCapsuleBottomLimit(overPlayer, container.height, with(density) { bottomReserve.roundToPx() })
 
     Box(
         modifier
@@ -149,16 +145,8 @@ internal fun DownloadHudOverlay(
                 .padding(horizontal = 16.dp)
                 .padding(top = if (overPlayer) playerTopReserve else 0.dp, bottom = if (overPlayer) 0.dp else bottomReserve)
                 .widthIn(max = 560.dp),
-            enter = if (animationsEnabled) {
-                fadeIn(tween(180)) + scaleIn(tween(220), initialScale = 0.9f, transformOrigin = TransformOrigin(0.5f, if (overPlayer) 0f else 1f))
-            } else {
-                EnterTransition.None
-            },
-            exit = if (animationsEnabled) {
-                fadeOut(tween(140)) + scaleOut(tween(180), targetScale = 0.9f, transformOrigin = TransformOrigin(0.5f, if (overPlayer) 0f else 1f))
-            } else {
-                ExitTransition.None
-            }
+            enter = hudEnter(animationsEnabled, 0.9f, TransformOrigin(0.5f, if (overPlayer) 0f else 1f)),
+            exit = hudExit(animationsEnabled, 0.9f, TransformOrigin(0.5f, if (overPlayer) 0f else 1f))
         ) {
             shown?.let {
                 DownloadProgressHud(
@@ -172,20 +160,14 @@ internal fun DownloadHudOverlay(
                 )
             }
         }
-        val density = LocalDensity.current
-        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         DownloadHudCapsule(
             visible = show && compact,
             snapshot = shown,
             container = container,
             side = if (side != DownloadCapsuleSide.Unset) side else if (rtl) DownloadCapsuleSide.Left else DownloadCapsuleSide.Right,
             fraction = fraction,
-            top = with(density) { (if (overPlayer) playerTopReserve else 8.dp).roundToPx() },
-            bottomLimit = if (overPlayer) {
-                (container.height * PLAYER_CAPSULE_BAND).roundToInt()
-            } else {
-                container.height - with(density) { bottomReserve.roundToPx() }
-            },
+            top = capsuleTop,
+            bottomLimit = capsuleBottom,
             animationsEnabled = animationsEnabled,
             onMoved = { movedSide, movedFraction ->
                 side = movedSide
@@ -201,7 +183,35 @@ internal fun DownloadHudOverlay(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+internal fun downloadCapsuleBottomLimit(overPlayer: Boolean, containerHeight: Int, bottomReservePx: Int): Int =
+    if (overPlayer) (containerHeight * PLAYER_CAPSULE_BAND).roundToInt() else containerHeight - bottomReservePx
+
+@Composable
+private fun rememberDownloadHudSnapshot(queue: List<OfflineDownloadTask>, savedTrackIds: Set<String>): DownloadHudSnapshot? {
+    val active = remember(queue) { activeHudTasks(queue) }
+    val failedKeys = remember(queue) { failedHudTaskKeys(queue) }
+    var sessionPairs by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val session = remember(sessionPairs, active) {
+        extendDownloadSession(sessionPairs.chunked(2).associate { it[0] to it[1] }, active)
+    }
+    LaunchedEffect(session) { sessionPairs = session.flatMap { (key, trackId) -> listOf(key, trackId) } }
+    return remember(active, session, savedTrackIds, failedKeys) {
+        downloadHudSnapshot(active, session, savedTrackIds, failedKeys)
+    }
+}
+
+private fun hudEnter(animationsEnabled: Boolean, scale: Float, origin: TransformOrigin = TransformOrigin.Center): EnterTransition =
+    if (animationsEnabled) fadeIn(tween(180)) + scaleIn(tween(220), initialScale = scale, transformOrigin = origin) else EnterTransition.None
+
+private fun hudExit(animationsEnabled: Boolean, scale: Float, origin: TransformOrigin = TransformOrigin.Center): ExitTransition =
+    if (animationsEnabled) fadeOut(tween(140)) + scaleOut(tween(180), targetScale = scale, transformOrigin = origin) else ExitTransition.None
+
+private fun DownloadProgressCopy.capsuleSummary(snapshot: DownloadHudSnapshot): String = buildList {
+    add(total(snapshot.overallProgress))
+    add(downloadedOf(snapshot.completed, snapshot.total))
+    if (snapshot.failed > 0) add(failed(snapshot.failed))
+}.joinToString(", ")
+
 @Composable
 private fun DownloadHudCapsule(
     visible: Boolean,
@@ -259,15 +269,11 @@ private fun DownloadHudCapsule(
         modifier = modifier
             .absoluteOffset { position.value }
             .graphicsLayer { alpha = if (placed) 1f else 0f },
-        enter = if (animationsEnabled) fadeIn(tween(180)) + scaleIn(tween(220), initialScale = 0.6f) else EnterTransition.None,
-        exit = if (animationsEnabled) fadeOut(tween(140)) + scaleOut(tween(180), targetScale = 0.6f) else ExitTransition.None
+        enter = hudEnter(animationsEnabled, 0.6f),
+        exit = hudExit(animationsEnabled, 0.6f)
     ) {
         val current = snapshot ?: return@AnimatedVisibility
-        val summary = buildList {
-            add(copy.total(current.overallProgress))
-            add(copy.downloadedOf(current.completed, current.total))
-            if (current.failed > 0) add(copy.failed(current.failed))
-        }.joinToString(", ")
+        val summary = copy.capsuleSummary(current)
         Surface(
             onClick = onExpand,
             shape = CircleShape,
@@ -296,46 +302,53 @@ private fun DownloadHudCapsule(
                     customActions = listOf(CustomAccessibilityAction(copy.openDownloads) { onOpenDownloads(); true })
                 }
         ) {
-            Row(
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .padding(start = 6.dp, end = 14.dp)
-                    .clearAndSetSemantics {},
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-                    CircularWavyProgressIndicator(
-                        progress = { overall },
-                        modifier = Modifier.size(36.dp),
-                        color = colors.primary,
-                        trackColor = colors.primary.copy(alpha = 0.18f)
-                    )
-                    Icon(Icons.Rounded.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
-                    if (current.failed > 0) {
-                        Box(
-                            Modifier
-                                .align(Alignment.TopEnd)
-                                .size(8.dp)
-                                .background(colors.error, CircleShape)
-                        )
-                    }
-                }
-                Text(
-                    text = "${current.overallProgress}%",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1
+            DownloadCapsuleContent(current, overall = { overall })
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun DownloadCapsuleContent(current: DownloadHudSnapshot, overall: () -> Float) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .padding(start = 6.dp, end = 14.dp)
+            .clearAndSetSemantics {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+            CircularWavyProgressIndicator(
+                progress = overall,
+                modifier = Modifier.size(36.dp),
+                color = colors.primary,
+                trackColor = colors.primary.copy(alpha = 0.18f)
+            )
+            Icon(Icons.Rounded.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+            if (current.failed > 0) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .size(8.dp)
+                        .background(colors.error, CircleShape)
                 )
-                if (current.total > 1) {
-                    Text(
-                        text = "${current.completed}/${current.total}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1
-                    )
-                }
             }
+        }
+        Text(
+            text = "${current.overallProgress}%",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
+        )
+        if (current.total > 1) {
+            Text(
+                text = "${current.completed}/${current.total}",
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onSurfaceVariant,
+                maxLines = 1
+            )
         }
     }
 }

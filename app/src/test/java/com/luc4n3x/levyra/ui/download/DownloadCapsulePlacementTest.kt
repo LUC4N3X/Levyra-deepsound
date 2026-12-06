@@ -29,4 +29,10 @@ class DownloadCapsulePlacementTest {
         assertEquals(1f, downloadCapsuleFraction(5000, 50, 1000, 0f), 0.0001f)
         assertEquals(0.7f, downloadCapsuleFraction(300, 50, 0, 0.7f), 0.0001f)
     }
+
+    @Test
+    fun keepsTheCapsuleInTheArtworkBandOverThePlayer() {
+        assertEquals(800, downloadCapsuleBottomLimit(overPlayer = true, containerHeight = 2000, bottomReservePx = 300))
+        assertEquals(1700, downloadCapsuleBottomLimit(overPlayer = false, containerHeight = 2000, bottomReservePx = 300))
+    }
 }
