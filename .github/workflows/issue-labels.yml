@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - .github/ISSUE_TEMPLATE/**
+      - .github/duplix.toml
       - .github/workflows/issue-labels.yml
   issues:
     types:
@@ -38,6 +39,11 @@ jobs:
                 name: 'resolved',
                 color: '0e8a16',
                 description: 'Issue has been resolved',
+              },
+              {
+                name: 'possible duplicate',
+                color: 'fbca04',
+                description: 'May already be tracked in another issue',
               },
             ];
 

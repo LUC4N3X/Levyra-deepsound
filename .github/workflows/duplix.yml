@@ -1,0 +1,125 @@
+name: DupliX Issue Triage
+
+on:
+  issues:
+    types:
+      - opened
+      - edited
+      - reopened
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode"
+        required: true
+        type: choice
+        default: "audit"
+        options:
+          - audit
+          - single
+          - open
+      issue_number:
+        description: "Issue number (required when mode is single)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry-run only (never post comments or modify labels)"
+        required: false
+        type: boolean
+        default: true
+      max_issues:
+        description: "Maximum issues to evaluate in open or audit mode"
+        required: false
+        type: string
+        default: "50"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    duplix-${{ github.repository }}-${{
+      github.event_name == 'issues' && format('issue-{0}', github.event.issue.number) ||
+      format('manual-{0}-{1}', inputs.mode, inputs.issue_number || 'bulk')
+    }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    name: Detect Possible Duplicates
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'issues' &&
+        github.event.issue.state == 'open' &&
+        github.event.issue.user.type != 'Bot' &&
+        (
+          github.event.action != 'edited' ||
+          github.event.changes.title != null ||
+          github.event.changes.body != null
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Restore DupliX corpus cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/duplix-cache
+          key: duplix-corpus-v1-${{ github.repository }}-${{ hashFiles('.github/duplix.toml') }}-${{ github.run_id }}
+          restore-keys: |
+            duplix-corpus-v1-${{ github.repository }}-${{ hashFiles('.github/duplix.toml') }}-
+
+      - name: Run DupliX triage
+        id: duplix
+        shell: bash
+        env:
+          PYTHONPATH: tools/duplix
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DUPLIX_REPO: ${{ github.repository }}
+          DUPLIX_CONFIG_PATH: .github/duplix.toml
+          DUPLIX_DRY_RUN: ${{ vars.DUPLIX_DRY_RUN }}
+          DUPLIX_COMMENT_THRESHOLD: ${{ vars.DUPLIX_COMMENT_THRESHOLD }}
+          DUPLIX_CLOSED_DAYS: ${{ vars.DUPLIX_CLOSED_DAYS }}
+          DUPLIX_EVENT_NAME: ${{ github.event_name }}
+          DUPLIX_DISPATCH_MODE: ${{ inputs.mode }}
+          DUPLIX_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          DUPLIX_DISPATCH_DRY_RUN: ${{ inputs.dry_run }}
+          DUPLIX_MAX_ISSUES_INPUT: ${{ inputs.max_issues }}
+          DUPLIX_CACHE_DIR_INPUT: ${{ runner.temp }}/duplix-cache
+          DUPLIX_REPORT_DIR_INPUT: ${{ runner.temp }}/duplix-reports
+        run: |
+          set -euo pipefail
+          rm -rf "${DUPLIX_REPORT_DIR_INPUT}"
+          if [ "${DUPLIX_EVENT_NAME}" = "workflow_dispatch" ]; then
+            export DUPLIX_ACTION_MODE="${DUPLIX_DISPATCH_MODE}"
+            export DUPLIX_DRY_RUN_INPUT="${DUPLIX_DISPATCH_DRY_RUN}"
+          else
+            export DUPLIX_ACTION_MODE="event"
+            export DUPLIX_DRY_RUN_INPUT=""
+            export DUPLIX_REPORT_DIR_INPUT=""
+          fi
+          python3 -m duplix action-entry
+
+      - name: Upload evaluation report
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: duplix-evaluation-${{ github.run_number }}
+          path: ${{ runner.temp }}/duplix-reports
+          if-no-files-found: ignore
+          retention-days: 14
