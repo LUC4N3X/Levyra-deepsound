@@ -50,6 +50,19 @@ changes.
   lacks the audio-control capability, so audio focus is denied and
   `USAGE_MEDIA` output is muted. Alarm playback uses `USAGE_ALARM` with
   `handleAudioFocus = false`, restored afterwards.
+- Android 17 background audio hardening (#1426): a target-37 app playing from
+  the background without a foreground service, or with one whose while-in-use
+  grant is `DENIED`, keeps a moving position but `AudioTrack` is muted
+  (`dumpsys audio` shows `mutedState:op`, logcat tag `AudioHardening`). The
+  grant is evaluated only when `startService`/`startForegroundService` runs and
+  only upgrades; a service restarted from the background stays `DENIED` until
+  the app is visible again (opening the app already renews it through the
+  existing service start, measured). The app-managed queue reports `ENDED`
+  while it resolves the next stream, so the session remaps `ENDED` to
+  `BUFFERING` during auto-advance to keep the service in the foreground.
+  Repro on an emulator: `adb shell cmd audio set-enable-hardening enable`,
+  then compare `dumpsys activity services`
+  (`getFgsAllowWiu_forCapabilities`) with `dumpsys audio`.
 - Service-driven transitions (notification, media keys, lock screen, Auto) must
   clear per-track UI state such as motion artwork in the ViewModel queue
   collector; test "cover stuck" reports from those paths first.
@@ -100,3 +113,8 @@ changes.
 - The model download resumes with an HTTP `Range` request. The GitHub release
   asset URL redirects to a CDN that returns `206` with a matching
   `Content-Range`, so the partial `.part` file is kept and continued.
+- Session artwork path (#1467): Media3 1.11.1 wraps the session bitmap loader as
+  `CacheBitmapLoader(SizeLimitedBitmapLoader(loader, limit, makeShared = true))`.
+  On API 31+ `makeShared` hands `asShared()` copies to the notification and to
+  `MediaSession.setMetadata`, so a "recycled source in createBitmap" crash there
+  is about a Media3-owned copy: no Levyra code holds that object.

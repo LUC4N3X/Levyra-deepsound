@@ -53,7 +53,7 @@ internal fun createCrashReport(
         timestampMs = timestampMs,
         kind = kind,
         problem = "Levyra closed unexpectedly because of an uncaught $kind.",
-        origin = "Thread: ${thread.name} (id=${thread.stableId()})",
+        origin = "Thread: ${thread.name} (id=${thread.stableId()})" + rootCauseLine(error).orEmpty(),
         trace = trace.toString(),
         truncated = trace.truncated,
         footer = "This report captures an uncaught Java/Kotlin exception. ANRs and native crashes are rebuilt from the Android exit record on the next launch; system kills are not captured.",
@@ -73,7 +73,8 @@ internal fun createSystemExitReport(
     context: CrashContext,
     redact: (String) -> String
 ): CrashReport {
-    val limited = trace.take(MAX_TRACE_CHARS)
+    val reported = (if (kind == "ANR") anrTraceWithSummary(trace) else null) ?: trace
+    val limited = reported.take(MAX_TRACE_CHARS)
     val detail = description?.trim()?.takeIf { it.isNotEmpty() }?.let { " ($it)" }.orEmpty()
     return buildCrashReport(
         id = id,
@@ -82,7 +83,7 @@ internal fun createSystemExitReport(
         problem = "Android recorded that Levyra stopped: $kind$detail.",
         origin = "Source: Android process exit record",
         trace = limited.ifBlank { "Android did not keep a trace for this exit." },
-        truncated = trace.length > MAX_TRACE_CHARS,
+        truncated = reported.length > MAX_TRACE_CHARS,
         footer = "This report was rebuilt from the Android exit record on the next launch.",
         environment = environment,
         context = context,
@@ -91,6 +92,42 @@ internal fun createSystemExitReport(
 }
 
 private const val MAX_TRACE_CHARS = 262_144
+private const val MAX_CAUSE_DEPTH = 16
+private const val MAX_CAUSE_MESSAGE_CHARS = 300
+
+internal fun formatMemorySnapshot(
+    javaUsedBytes: Long,
+    javaMaxBytes: Long,
+    nativeBytes: Long,
+    deviceAvailBytes: Long,
+    deviceTotalBytes: Long,
+    deviceLow: Boolean,
+    memoryClassMb: Int,
+    lowRamDevice: Boolean
+): String {
+    fun mb(bytes: Long) = bytes / (1024L * 1024L)
+    return buildString {
+        append("java heap ${mb(javaUsedBytes)}/${mb(javaMaxBytes)} MB, native heap ${mb(nativeBytes)} MB, ")
+        append("device available ${mb(deviceAvailBytes)}/${mb(deviceTotalBytes)} MB")
+        if (deviceLow) append(" (low)")
+        append(", memory class $memoryClassMb MB")
+        if (lowRamDevice) append(", low-RAM device")
+    }
+}
+
+internal fun formatExitMemory(pssKb: Long, rssKb: Long): String {
+    fun mb(kb: Long) = if (kb > 0) "${kb / 1024L} MB" else "not recorded"
+    return "PSS ${mb(pssKb)}, RSS ${mb(rssKb)} at exit (heap breakdown and device memory not recorded)"
+}
+
+internal fun rootCauseLine(error: Throwable): String? {
+    var root = error
+    repeat(MAX_CAUSE_DEPTH) { root = root.cause?.takeIf { it !== root } ?: return@repeat }
+    if (root === error) return null
+    val message = root.message?.trim()?.take(MAX_CAUSE_MESSAGE_CHARS)?.takeIf { it.isNotEmpty() }?.let { ": $it" }.orEmpty()
+    val frame = root.stackTrace.firstOrNull()?.let { " at $it" }.orEmpty()
+    return "\nRoot cause: ${root.javaClass.name}$message$frame"
+}
 
 private fun buildCrashReport(
     id: String,
@@ -144,7 +181,7 @@ private fun buildCrashReport(
         appendLine()
         appendLine("## Logs or error details")
         appendLine("Crash time (UTC): ${Instant.ofEpochMilli(timestampMs)}")
-        appendLine(origin)
+        appendLine(compactTrace.r8MapId?.let { origin.replace("r8-map-id-$it", "SourceFile") } ?: origin)
         appendLine("Last screen: ${context.screen}")
         appendLine("Skin: ${context.skin}")
         compactTrace.r8MapId?.let { appendLine("R8 map id: $it") }

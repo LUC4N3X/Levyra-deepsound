@@ -141,6 +141,7 @@ class LevyraPlayer(context: Context) {
     private var pendingPlayback: PendingPlayback? = null
     private var pendingStartPositionMs: Long? = null
     private var ignoreEndedFromManualStop = false
+    private var completionClaimed = false
     private var recoveryInFlight = false
     private var recoveryAttempts = 0
     private var invalidVideoRecoveryJob: Job? = null
@@ -238,6 +239,7 @@ class LevyraPlayer(context: Context) {
                     val previousState = lastPlaybackState
                     lastPlaybackState = playbackState
                     if (playbackState == Player.STATE_READY) {
+                        completionClaimed = false
                         itemReachedReady = true
                         scheduleVideoFrameWatchdog()
                     }
@@ -262,7 +264,7 @@ class LevyraPlayer(context: Context) {
                         ignoreEndedFromManualStop = false
                         return
                     }
-                    onCompletion?.invoke()
+                    if (claimCompletion()) onCompletion?.invoke()
                 }
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
@@ -443,6 +445,7 @@ class LevyraPlayer(context: Context) {
             return
         }
         ignoreEndedFromManualStop = false
+        completionClaimed = false
         recoveryInFlight = false
         recoveryAttempts = 0
         applyPlaybackParameters(active)
@@ -509,6 +512,7 @@ class LevyraPlayer(context: Context) {
         }
 
         ignoreEndedFromManualStop = false
+        completionClaimed = false
         val recoveryReplacement = recoveryInFlight
         recoveryInFlight = false
         if (!recoveryReplacement) recoveryAttempts = 0
@@ -571,6 +575,12 @@ class LevyraPlayer(context: Context) {
             "stream recovery deferred to service playWhenReady=%s",
             controller?.playWhenReady
         )
+    }
+
+    fun claimCompletion(): Boolean {
+        if (completionClaimed) return false
+        completionClaimed = true
+        return true
     }
 
     fun pause() {
