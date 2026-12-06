@@ -12,6 +12,8 @@ import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.player.PlaybackDiagnosticHistory
 import com.luc4n3x.levyra.player.redactDiagnosticText
 import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.system.exitProcess
 
@@ -27,6 +29,10 @@ internal object CrashReporting {
     private val trail = CrashTrail(capacity = 16, clock = SystemClock::elapsedRealtime)
     @Volatile private var appContext: Context? = null
     @Volatile private var environment: CrashEnvironment? = null
+    private val sessionWritePending = AtomicBoolean()
+    private val sessionWriter by lazy {
+        Executors.newSingleThreadExecutor { task -> Thread(task, "levyra-crash-session").apply { isDaemon = true } }
+    }
 
     fun store(context: Context): CrashReportStore = CrashReportStore(File(context.filesDir, "crash-reports"))
 
@@ -124,10 +130,7 @@ internal object CrashReporting {
                 description = exit.description,
                 trace = trace,
                 environment = environment,
-                context = CrashContext(
-                    presentation = currentContext.presentation,
-                    runtime = "configuration: ${describe(context.resources.configuration)}"
-                ),
+                context = sessionContext(context, exit),
                 redact = ::redactDiagnosticText
             )
         )
@@ -139,9 +142,41 @@ internal object CrashReporting {
         if (previous.screen != screen) trail.record("screen ${previous.screen} -> $screen")
         if (previous.skin != skin && previous.skin != CrashContext().skin) trail.record("skin ${previous.skin} -> $skin")
         currentContext = CrashContext(screen, skin, presentation = presentation ?: previous.presentation)
+        persistSession()
     }
 
-    fun record(event: String) = trail.record(event)
+    fun record(event: String) {
+        trail.record(event)
+        persistSession()
+    }
+
+    private fun sessionDirectory(context: Context) = File(context.filesDir, "crash-reports/sessions")
+
+    private fun persistSession() {
+        val context = appContext ?: return
+        if (!sessionWritePending.compareAndSet(false, true)) return
+        runCatching {
+            sessionWriter.execute {
+                sessionWritePending.set(false)
+                val snapshot = currentContext
+                runCatching {
+                    CrashSession.write(
+                        sessionDirectory(context),
+                        Process.myPid(),
+                        CrashSession(System.currentTimeMillis(), snapshot.screen, snapshot.skin, trail.format(), PlaybackDiagnosticHistory.snapshot())
+                    )
+                }
+            }
+        }.onFailure { sessionWritePending.set(false) }
+    }
+
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.R)
+    private fun sessionContext(context: Context, exit: ApplicationExitInfo): CrashContext {
+        val runtime = "configuration: ${describe(context.resources.configuration)}"
+        return CrashSession.readFor(sessionDirectory(context), exit.pid, exit.timestamp)
+            ?.toContext(exit.timestamp, currentContext.presentation, runtime)
+            ?: CrashContext(presentation = currentContext.presentation, runtime = runtime)
+    }
 
     fun recordActivityCreated(restored: Boolean) =
         record(if (restored) "activity recreated from saved state" else "activity created")
