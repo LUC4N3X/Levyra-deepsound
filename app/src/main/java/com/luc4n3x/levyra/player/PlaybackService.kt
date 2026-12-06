@@ -2710,6 +2710,9 @@ class PlaybackService : MediaLibraryService() {
         if (isLocalPlaybackTrack(track)) {
             if (!isLocalPlaybackUri(track.streamUrl)) {
                 return downloadedQueueTrack(track)
+                    ?: resolver.withLocalLibraryStream(track)
+                        .takeIf { isLocalPlaybackUri(it.streamUrl) }
+                        ?.copy(videoStreamUrl = "")
                     ?: throw IOException("File offline non disponibile per ${track.title}")
             }
             return track.copy(videoStreamUrl = "")

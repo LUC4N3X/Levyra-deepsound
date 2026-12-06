@@ -54,6 +54,11 @@ data class LocalLibraryCatalog(
     val hiddenDuplicateCount: Int = 0
 )
 
+internal fun localMediaIdentityKey(track: Track): String? =
+    track.id.takeIf { it.startsWith(LOCAL_MEDIA_TRACK_ID_PREFIX) }
+        ?.removePrefix(LOCAL_MEDIA_TRACK_ID_PREFIX)
+        ?.takeIf(String::isNotBlank)
+
 fun LocalMediaEntity.toLocalTrack(): Track {
     val artwork = localArtworkModel(contentUri, albumId, dateModifiedMs)
     val replayGain = parseLocalReplayGainTags(customTags)
