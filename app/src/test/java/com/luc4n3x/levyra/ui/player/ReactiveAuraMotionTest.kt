@@ -122,6 +122,45 @@ class ReactiveAuraMotionTest {
     }
 
     @Test
+    fun kickDrumSpikesOnsetAndReleasesBeforeTheNextBeat() {
+        val signal = ReactiveAuraSignal()
+        val bed = FloatArray(60) { 0.12f }
+        val kick = FloatArray(60) { if (it < 10) 0.8f else 0.12f }
+        repeat(60) { signal.advance(bed, 1f / 30f) }
+        assertTrue(signal.onset < 0.01f)
+
+        signal.advance(kick, 1f / 30f)
+        assertTrue(signal.onset > 0.8f)
+
+        repeat(9) { signal.advance(bed, 1f / 30f) }
+        assertTrue(signal.onset < 0.25f)
+    }
+
+    @Test
+    fun steadySignalDoesNotFakeBeats() {
+        val signal = ReactiveAuraSignal()
+        val steady = FloatArray(60) { 0.5f }
+        repeat(150) { signal.advance(steady, 1f / 30f) }
+        assertTrue(signal.onset < 0.01f)
+        assertTrue(signal.loudness > 0.5f)
+    }
+
+    @Test
+    fun recommendedPresetSwellsVisiblyOnTheBeat() {
+        val flow = ReactiveAuraTuning.of(ReactiveAuraStyle.Default)
+        val pulse = ReactiveAuraTuning.of(ReactiveAuraStyle(ReactiveAuraPreset.Pulse, 100))
+        val calm = ReactiveAuraTuning.of(ReactiveAuraStyle(ReactiveAuraPreset.Calm, 100))
+
+        assertTrue(auraBreath(1f, flow) >= 1.08f)
+        assertTrue(auraBreath(1f, pulse) > auraBreath(1f, flow))
+        assertTrue(auraBreath(1f, pulse) <= 1.25f)
+        assertEquals(1f, auraBreath(1f, calm), 0f)
+        assertTrue(auraBloom(1f, flow, 1f) > 0.1f)
+        assertEquals(0f, auraBloom(0f, pulse, 1f), 0f)
+        assertEquals(0f, auraBloom(1f, pulse, 0f), 0f)
+    }
+
+    @Test
     fun advanceAuraPhaseWrapsWithinTwoPi() {
         var phase = 0f
         val cycle = 100f

@@ -35,6 +35,9 @@ private const val PresenceMillis = 700
 private const val MaxFrameStepSeconds = 0.1f
 private const val SheenAlpha = 0.07f
 private const val FarLobeReach = 0.34f
+private const val BloomReach = 0.42f
+private const val BloomSwell = 0.35f
+private const val SheenBeatFlash = 2.5f
 private const val BreathingTempoRise = 0.6f
 private const val BreathingTempoFall = 0.35f
 private const val SilentPollMillis = 100L
@@ -157,7 +160,9 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
     private var bridgeBrush: Brush? = null
     private var sheenBrush: Brush? = null
     private var farBrush: Brush? = null
+    private var bloomBrush: Brush? = null
     private val farRadius = extent * FarLobeReach * AuraFarLobe.radiusScale
+    private val bloomRadius = extent * BloomReach
 
     fun draw(
         scope: DrawScope,
@@ -177,10 +182,20 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
             val nearRadius = extent * tuning.lobeRadius
             val breath = auraBreath(onset, tuning)
             val nearAlpha = auraGlow(tuning, tuning.nearAlpha, loudness, onset, presence)
-            val farAlpha = auraGlow(tuning, tuning.farAlpha, loudness * 0.5f, 0f, presence)
+            val farAlpha = auraGlow(tuning, tuning.farAlpha, loudness * 0.5f, onset * 0.5f, presence)
+            val farBreath = 1f + (breath - 1f) * 0.5f
 
             placeAuraLobe(AuraFarLobe, phase, -1f, focusY, frame)
-            drawLobe(farBrush, farRadius, farAlpha)
+            drawLobe(farBrush, farRadius * farBreath, farAlpha)
+
+            val bloom = auraBloom(onset, tuning, presence)
+            if (bloom > 0.001f) {
+                frame.x = 0.5f
+                frame.y = focusY
+                frame.rotationDegrees = 0f
+                frame.stretch = 1f
+                drawLobe(bloomBrush, bloomRadius * (1f + BloomSwell * onset), bloom)
+            }
 
             for (spec in AuraNearLobes) {
                 placeAuraLobe(spec, phase, 1f, focusY, frame)
@@ -193,7 +208,8 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
             }
 
             placeAuraLobe(AuraSheenLobe, phase, 1f, focusY, frame)
-            drawLobe(sheenBrush, nearRadius * AuraSheenLobe.radiusScale, SheenAlpha * presence)
+            val sheenAlpha = SheenAlpha * presence * (1f + SheenBeatFlash * tuning.onsetGain * onset)
+            drawLobe(sheenBrush, nearRadius * AuraSheenLobe.radiusScale * breath, sheenAlpha)
 
             drawRect(scrim)
         }
@@ -224,6 +240,7 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
         bridgeBrush = softLobe(bridge, nearRadius)
         farBrush = softLobe(lerp(bridge, Color.Black, 0.25f), farRadius)
         sheenBrush = softLobe(lerp(first, Color.White, 0.55f), nearRadius * AuraSheenLobe.radiusScale)
+        bloomBrush = softLobe(lerp(bridge, Color.White, 0.3f), bloomRadius)
     }
 
     private fun softLobe(color: Color, radius: Float): Brush = Brush.radialGradient(
