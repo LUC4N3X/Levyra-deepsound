@@ -635,7 +635,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun updatePictureInPictureParams(state: LevyraPipBridge.State) {
-        setPictureInPictureParams(buildPictureInPictureParams(state))
+        try {
+            setPictureInPictureParams(buildPictureInPictureParams(state))
+        } catch (_: IllegalArgumentException) {
+        } catch (_: IllegalStateException) {
+        }
     }
 
     private fun buildPictureInPictureParams(state: LevyraPipBridge.State): PictureInPictureParams {
