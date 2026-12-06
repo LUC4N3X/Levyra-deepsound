@@ -198,6 +198,12 @@ jobs:
       - name: Extraction Core Unit Tests
         run: ./gradlew -p providers/youtube/player-analysis test --console=plain --warning-mode summary
 
+      - name: PureDirect Virtual DAC Tests
+        run: |
+          cmake -S modules/native-audio/src/test/cpp -B build/puredirect-tests -DPUREDIRECT_SANITIZE=ON
+          cmake --build build/puredirect-tests --parallel
+          ctest --test-dir build/puredirect-tests --output-on-failure
+
       - name: Android and Native Audio Unit Tests
         run: ./gradlew :app:testDebugUnitTest :levyra-native-audio:testDebugUnitTest -Pkotlin.daemon.jvmargs=-Xmx8g --console=plain --warning-mode summary
 

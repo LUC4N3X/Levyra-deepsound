@@ -27,6 +27,8 @@ object NativeAudioIntegration {
     fun audioOutputProvider(context: Context, aaudioOutputRequested: () -> Boolean): AudioOutputProvider? =
         OboeAudioOutputProvider(context, aaudioOutputRequested)
 
+    fun isPureDirectBundled(): Boolean = com.luc4n3x.levyra.nativeaudio.BuildConfig.NATIVE_AUDIO_BUNDLED
+
     fun isAaudioOutputSupported(): Boolean = OboeAudioOutputProvider.isOboeSupported()
 
     fun redirectFailedPlatformDecoder(error: PlaybackException): String? =

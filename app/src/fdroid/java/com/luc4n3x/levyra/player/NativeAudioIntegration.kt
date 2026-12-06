@@ -15,6 +15,8 @@ object NativeAudioIntegration {
 
     fun audioOutputProvider(context: Context, aaudioOutputRequested: () -> Boolean): AudioOutputProvider? = null
 
+    fun isPureDirectBundled(): Boolean = false
+
     fun isAaudioOutputSupported(): Boolean = false
 
     fun redirectFailedPlatformDecoder(error: PlaybackException): String? = null

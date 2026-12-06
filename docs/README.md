@@ -44,6 +44,9 @@ docs/
 - [`SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md`](SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md) covers incoming shared links, the provider router and the download engine.
 - [`desktop-downloads.md`](desktop-downloads.md) lists Windows and Linux packages and install steps, and [`../desktop/README.md`](../desktop/README.md) covers the Desktop app internals and packaging.
 
+- [PureDirect USB DAC engine and diagnostics](PUREDIRECT.md)
+- [PureDirect DAC compatibility matrix](PUREDIRECT_COMPATIBILITY.md)
+
 ## Product planning and legal
 
 - [`project/SPEC.md`](project/SPEC.md) holds owner-approved product and engineering requirements.

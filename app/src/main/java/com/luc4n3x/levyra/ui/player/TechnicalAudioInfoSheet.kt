@@ -40,10 +40,14 @@ import com.luc4n3x.levyra.player.NativeAudioIntegration
 import com.luc4n3x.levyra.player.PlaybackService
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioMetrics
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.i18n.PureDirectCopy
+import com.luc4n3x.levyra.ui.i18n.pureDirectString
 import kotlin.math.roundToInt
 import com.luc4n3x.levyra.ui.i18n.TechnicalAudioInfoCopy
 import com.luc4n3x.levyra.ui.i18n.systemPlayerCopy
 import com.luc4n3x.levyra.ui.i18n.technicalAudioInfoCopy
+import com.luc4n3x.levyra.ui.settings.PureDirectRows
+import com.luc4n3x.levyra.player.puredirect.PureDirectStatus
 import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraGlassBorder
 import com.luc4n3x.levyra.ui.theme.LevyraMuted
@@ -68,6 +72,7 @@ internal fun TechnicalAudioInfoSheet(
     val player by PlaybackService.activePlayerFlow.collectAsStateWithLifecycle()
     val remotePlayback by PlaybackService.remotePlaybackStateFlow.collectAsStateWithLifecycle()
     val output = rememberLevyraAudioOutputState()
+    val pureDirect by PlaybackService.pureDirectState.collectAsStateWithLifecycle()
     val effectiveRuntime = remember(runtime, remotePlayback.connected) {
         technicalRuntimeSpec(runtime, remotePlayback.connected)
     }
@@ -169,8 +174,13 @@ internal fun TechnicalAudioInfoSheet(
 
             TechnicalAudioSection(copy.runtime, runtimeRows)
             TechnicalAudioSection(copy.source, sourceRows)
-            TechnicalAudioSection(copy.enhancedAudio, enhancedRows)
-            TechnicalAudioSection(copy.outputAndDsp, outputRows)
+            if (pureDirect.status != PureDirectStatus.REQUESTED) {
+                TechnicalAudioSection(copy.enhancedAudio, enhancedRows)
+                TechnicalAudioSection(copy.outputAndDsp, outputRows)
+            }
+            if (pureDirect.selected != null && !remotePlayback.connected) {
+                TechnicalAudioSection(pureDirectString(PureDirectCopy.TITLE), PureDirectRows(pureDirect))
+            }
         }
     }
 }
