@@ -37,6 +37,20 @@ class DownloadHudModelTest {
     }
 
     @Test
+    fun failedTracksCountAsFinishedWork() {
+        val first = activeHudTasks(listOf(task("a", "RUNNING", 10), task("b", "QUEUED")))
+        val session = extendDownloadSession(emptyMap(), first)
+        val queue = listOf(task("a", "FAILED"), task("b", "RUNNING", 50))
+        val later = activeHudTasks(queue)
+        val snapshot = downloadHudSnapshot(later, extendDownloadSession(session, later), emptySet(), failedHudTaskKeys(queue))!!
+
+        assertEquals(1, snapshot.failed)
+        assertEquals(0, snapshot.completed)
+        assertEquals(75, snapshot.overallProgress)
+        assertEquals(setOf("a"), failedHudTaskKeys(queue))
+    }
+
+    @Test
     fun emptyQueueEndsTheSession() {
         assertNull(downloadHudSnapshot(emptyList(), mapOf("a" to "a"), emptySet()))
         assertEquals(emptyMap<String, String>(), extendDownloadSession(mapOf("a" to "a"), emptyList()))

@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
@@ -38,7 +39,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,7 +51,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.luc4n3x.levyra.domain.OfflineDownloadTask
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.artistCatalogCopy
 import com.luc4n3x.levyra.ui.i18n.downloadProgressCopy
@@ -61,22 +60,16 @@ private const val QUEUE_PREVIEW_ROWS = 5
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DownloadProgressHud(
-    queue: List<OfflineDownloadTask>,
-    savedTrackIds: Set<String>,
+    snapshot: DownloadHudSnapshot,
     onOpenDownloads: () -> Unit,
-    onCancelAll: () -> Unit
+    onCancelAll: () -> Unit,
+    onMinimize: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { downloadProgressCopy(strings.code) }
     val catalogCopy = remember(strings) { strings.artistCatalogCopy() }
     val colors = MaterialTheme.colorScheme
-    val active = remember(queue) { activeHudTasks(queue) }
-    var sessionPairs by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    val session = remember(sessionPairs, active) {
-        extendDownloadSession(sessionPairs.chunked(2).associate { it[0] to it[1] }, active)
-    }
-    LaunchedEffect(session) { sessionPairs = session.flatMap { (key, trackId) -> listOf(key, trackId) } }
-    val snapshot = remember(active, session, savedTrackIds) { downloadHudSnapshot(active, session, savedTrackIds) } ?: return
     var expanded by rememberSaveable { mutableStateOf(false) }
     var confirmCancel by rememberSaveable { mutableStateOf(false) }
     val currentProgress by animateFloatAsState(
@@ -97,7 +90,7 @@ internal fun DownloadProgressHud(
         color = colors.surfaceContainerHigh,
         contentColor = colors.onSurface,
         shadowElevation = 6.dp,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .semantics { onClick(label = copy.openDownloads) { onOpenDownloads(); true } }
     ) {
@@ -149,6 +142,9 @@ internal fun DownloadProgressHud(
                         )
                     }
                 }
+                IconButton(onClick = onMinimize) {
+                    Icon(Icons.Rounded.CloseFullscreen, contentDescription = copy.minimize, tint = colors.onSurfaceVariant)
+                }
                 IconButton(onClick = { confirmCancel = true }) {
                     Icon(Icons.Rounded.Close, contentDescription = catalogCopy.cancelDownload, tint = colors.onSurfaceVariant)
                 }
@@ -172,6 +168,14 @@ internal fun DownloadProgressHud(
                         color = colors.onSurfaceVariant,
                         maxLines = 1
                     )
+                    if (snapshot.failed > 0) {
+                        Text(
+                            text = copy.failed(snapshot.failed),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.error,
+                            maxLines = 1
+                        )
+                    }
                     if (snapshot.queued.isNotEmpty()) {
                         Text(
                             text = copy.queued(snapshot.queued.size),
