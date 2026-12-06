@@ -80,7 +80,7 @@ class HeadphoneRenderer(val sampleRate: Int) {
                 val x = PI * distance * cutoff
                 val sinc = if (abs(x) < 1e-10) 1.0 else sin(x) / x
                 val window = 0.5 + 0.5 * cos(PI * distance / 24)
-                value += source[tap] * cutoff * sinc * window / ratio
+                value += source[tap] * cutoff * sinc * window
             }
             value.toFloat()
         }
