@@ -115,6 +115,7 @@ kotlin {
             include("com/luc4n3x/levyra/domain/ArtistIdentity.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt")
+            include("com/luc4n3x/levyra/feature/relay/Relay*.kt")
         }
         kotlin.source(sharedCatalogSources)
     }
@@ -126,6 +127,7 @@ kotlin {
             androidTestSourceRoots.forEach { srcDir(it) }
             include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")
             include("com/luc4n3x/levyra/core/LevyraSourceRoots.kt")
+            include("com/luc4n3x/levyra/feature/relay/Relay*.kt")
             exclude("**/HighQualityPlaybackCoordinatorTest.kt")
             exclude("**/HighQualityTestFixtures.kt")
         }
@@ -149,6 +151,7 @@ dependencies {
     implementation(libs.jna.platform)
     implementation(libs.sqlite.jdbc)
     implementation(libs.zxing.core)
+    implementation(libs.jmdns)
 
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))

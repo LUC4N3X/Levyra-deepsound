@@ -86,6 +86,8 @@ Reference license: GNU General Public License v3.0
 | OkHttp | Network transport |
 | Coil | Image loading |
 | kotlinx.serialization | JSON serialization |
+| JmDNS (`org.jmdns:jmdns`, Apache-2.0) | Desktop mDNS/DNS-SD discovery and advertising for Relay |
+| SLF4J API (`org.slf4j:slf4j-api`, MIT) | Logging facade required by JmDNS on Desktop; no binding is bundled |
 | Gradle / Android Gradle Plugin / KSP | Build and code generation pipeline |
 
 Each dependency keeps its own upstream license. Dependency versions and package coordinates are declared in the Gradle version catalog and module build files.

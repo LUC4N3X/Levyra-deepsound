@@ -616,6 +616,7 @@ class PlayerViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::pla
     fun openAlbum(album: AlbumHit) = root.openAlbumFromPlayer(album)
     fun openMixChapters() = root.openMixChapters()
     fun openAutoMixStudio() = root.openAutoMixStudio()
+    val relayViewModel: LevyraViewModel get() = root
     fun setNightListeningEnabled(value: Boolean) = root.setNightListeningEnabled(value)
     fun toggleFollowArtist(artist: com.luc4n3x.levyra.domain.ArtistHit) = root.toggleFollowArtist(artist)
     fun addToPlaylist(playlistId: String, track: Track) = root.addToPlaylist(playlistId, track)

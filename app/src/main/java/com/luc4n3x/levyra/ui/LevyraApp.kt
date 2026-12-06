@@ -2327,6 +2327,7 @@ fun LevyraApp(
             LevyraLaunchActions.pendingSharedMedia.value = null
         }
     }
+    com.luc4n3x.levyra.ui.player.RelayGlobalHost(viewModel, currentStrings)
     LaunchedEffect(state.offlineExportMessage) {
         state.offlineExportMessage?.let { message ->
             Toast.makeText(toastContext, message, Toast.LENGTH_LONG).show()

@@ -44,6 +44,21 @@ import com.luc4n3x.levyra.desktop.app.ui.components.LevyraOption
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraOptionPicker
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
+import com.luc4n3x.levyra.desktop.app.state.RelayController
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.collectAsState
+import com.luc4n3x.levyra.desktop.app.ui.player.icon
+import com.luc4n3x.levyra.feature.relay.RelayProtocol
+import com.luc4n3x.levyra.ui.i18n.relayDeviceName
+import com.luc4n3x.levyra.ui.i18n.relayNoTrusted
+import com.luc4n3x.levyra.ui.i18n.relayRevoke
+import com.luc4n3x.levyra.ui.i18n.relaySubtitle
+import com.luc4n3x.levyra.ui.i18n.relayTitle
+import com.luc4n3x.levyra.ui.i18n.relayTrusted
+import com.luc4n3x.levyra.ui.i18n.relayVisible
+import com.luc4n3x.levyra.ui.i18n.relayVisibleBody
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.app.util.Format
@@ -75,7 +90,8 @@ fun SettingsScreen(
     onImportPhoneBackup: () -> Unit = {},
     youtubeMusicAccounts: DesktopYoutubeMusicAccounts? = null,
     browserCookieImport: BrowserCookieImport? = null,
-    playlistSync: com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync? = null
+    playlistSync: com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync? = null,
+    relayController: RelayController? = null
 ) {
     val strings = LocalStrings.current
 
@@ -118,10 +134,81 @@ fun SettingsScreen(
         item(key = "settings-primary-$page") {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { SettingsPrimaryPages(page, strings, settings, dataDirectory, vlcStatus, appVersion, audioOutputDevices, audioOutputDeviceMissing, onUpdate, onBrowseVlc, onVerifyVlc, onOpenDataFolder, onRefreshAudioOutputDevices, onImportPhoneBackup) }
         }
+        if (page == SettingsPage.PLAYBACK && relayController != null) {
+            item(key = "settings-relay") {
+                RelaySettingsSection(relayController, strings.languageCode)
+            }
+        }
         item(key = "settings-system-$page") {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { SettingsSystemPages(page, strings, settings, dataDirectory, vlcStatus, appVersion, audioOutputDevices, audioOutputDeviceMissing, onUpdate, onBrowseVlc, onVerifyVlc, onOpenDataFolder, onRefreshAudioOutputDevices, onImportPhoneBackup) }
         }
     }
+    }
+}
+
+@Composable
+private fun RelaySettingsSection(controller: RelayController, languageCode: String) {
+    val shared = com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode(languageCode)
+    val relay by controller.state.collectAsState()
+    var name by remember(relay.selfName) { mutableStateOf(relay.selfName) }
+    SettingsSection(title = shared.relayTitle) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                shared.relaySubtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            com.luc4n3x.levyra.desktop.app.ui.player.RelayButton(
+                controller = controller,
+                strings = shared,
+                localHasQueue = controller.hasLocalQueue()
+            )
+        }
+        SettingsToggle(
+            title = shared.relayVisible,
+            body = shared.relayVisibleBody,
+            checked = relay.visible,
+            onCheckedChange = controller::setVisible
+        )
+        SettingsRow(title = shared.relayDeviceName) {
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(RelayProtocol.MAX_NAME_LENGTH) },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .tracksTextInputFocus()
+                    .onFocusChanged { focus ->
+                        if (!focus.isFocused && name.trim() != relay.selfName) controller.setDeviceName(name)
+                    }
+            )
+        }
+        SettingsRow(title = shared.relayTrusted) {
+            if (relay.trusted.isEmpty()) {
+                Text(shared.relayNoTrusted, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            relay.trusted.forEach { device ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Icon(
+                        device.platform.icon(),
+                        null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        device.name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
+                    )
+                    OutlinedButton(onClick = { controller.revoke(device.deviceId) }) {
+                        Text(shared.relayRevoke)
+                    }
+                }
+            }
+        }
     }
 }
 

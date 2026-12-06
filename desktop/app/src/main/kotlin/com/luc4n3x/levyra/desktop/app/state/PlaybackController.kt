@@ -28,6 +28,9 @@ import com.luc4n3x.levyra.desktop.player.PlayerQueue
 import com.luc4n3x.levyra.desktop.player.PrefetchPlanner
 import com.luc4n3x.levyra.desktop.player.RepeatMode
 import com.luc4n3x.levyra.desktop.player.playbackQueueKey
+import com.luc4n3x.levyra.feature.relay.RelayCommand
+import com.luc4n3x.levyra.feature.relay.RelayPlayerState
+import com.luc4n3x.levyra.feature.relay.RelayRepeat
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicLong
@@ -69,6 +72,8 @@ data class PlaybackUiState(
     val current: Track? get() = queue.current
     val isPlaying: Boolean get() = status == PlaybackStatus.PLAYING
     val isBusy: Boolean get() = preparingTrackId.isNotEmpty() || status == PlaybackStatus.BUFFERING
+    val playbackRequested: Boolean
+        get() = status == PlaybackStatus.PLAYING || status == PlaybackStatus.BUFFERING || status == PlaybackStatus.OPENING
 }
 
 class PlaybackController(
@@ -132,6 +137,9 @@ class PlaybackController(
     private var consecutiveFailures: Int = 0
     private var pendingResumeMs: Long = 0L
     private var lastAudibleVolume: Int = settingsStore.current.volume.takeIf { it > 0 } ?: DEFAULT_VOLUME
+
+    @Volatile var relayRouter: RelayRouter? = null
+    private val routingBypassed = ThreadLocal<Boolean>()
 
     val state: StateFlow<PlaybackUiState> = internalState.asStateFlow()
     val messages: SharedFlow<String> = messageFlow.asSharedFlow()
@@ -239,8 +247,57 @@ class PlaybackController(
         }
     }
 
+    fun <T> local(block: () -> T): T {
+        val previous = routingBypassed.get()
+        routingBypassed.set(true)
+        try {
+            return block()
+        } finally {
+            routingBypassed.set(previous)
+        }
+    }
+
+    private fun routeRemote(command: (RelayPlayerState) -> RelayCommand): Boolean =
+        routingBypassed.get() != true && relayRouter?.route(command) == true
+
+    private fun routeRemotePlay(tracks: List<Track>, index: Int): Boolean =
+        routingBypassed.get() != true && relayRouter?.routePlay(tracks, index) == true
+
+    private fun routeRemoteEnqueue(tracks: List<Track>, next: Boolean): Boolean =
+        tracks.none { it.isLocalFile } &&
+            routeRemote { RelayCommand.Enqueue(tracks.take(RelayPlayerState.MAX_QUEUE).map(::relayTrackOf), next) }
+
+    fun adoptSession(tracks: List<Track>, index: Int, positionMs: Long, shuffle: Boolean, repeat: RepeatMode, play: Boolean) {
+        val unique = tracks.distinctBy { it.playbackQueueKey }
+        if (unique.isEmpty()) return
+        val currentKey = tracks.getOrNull(index)?.playbackQueueKey
+        val queue = PlayerQueue(
+            items = unique,
+            original = unique,
+            index = unique.indexOfFirst { it.playbackQueueKey == currentKey }.coerceAtLeast(0),
+            shuffle = shuffle,
+            repeat = repeat
+        )
+        val start = positionMs.coerceAtLeast(0L)
+        internalState.update { state -> state.copy(queue = queue) }
+        if (play) {
+            startCurrent(start)
+            return
+        }
+        playbackGeneration.incrementAndGet()
+        cancelTransition()
+        playbackJob?.cancel()
+        player?.stop()
+        pendingResumeMs = start
+        internalState.update { state ->
+            state.copy(status = PlaybackStatus.IDLE, positionMs = start, durationMs = queue.current?.durationMs ?: 0L, preparingTrackId = "")
+        }
+        persistSession()
+    }
+
     fun playTracks(tracks: List<Track>, startIndex: Int = 0) {
         if (tracks.isEmpty()) return
+        if (routeRemotePlay(tracks, startIndex)) return
         val queue = internalState.value.queue.replace(tracks, startIndex)
         internalState.update { state -> state.copy(queue = queue) }
         startCurrent(0L)
@@ -250,12 +307,14 @@ class PlaybackController(
 
     fun playShuffled(tracks: List<Track>) {
         if (tracks.isEmpty()) return
+        if (routeRemotePlay(tracks.shuffled(), 0)) return
         val shuffled = internalState.value.queue.copy(shuffle = true).replace(tracks, 0)
         internalState.update { state -> state.copy(queue = shuffled) }
         startCurrent(0L)
     }
 
     fun enqueueNext(tracks: List<Track>) {
+        if (routeRemoteEnqueue(tracks, next = true)) return
         cancelTransition()
         val queue = internalState.value.queue
         val wasEmpty = queue.isEmpty
@@ -264,6 +323,7 @@ class PlaybackController(
     }
 
     fun enqueueLast(tracks: List<Track>) {
+        if (routeRemoteEnqueue(tracks, next = false)) return
         cancelTransition()
         val queue = internalState.value.queue
         val wasEmpty = queue.isEmpty
@@ -272,6 +332,7 @@ class PlaybackController(
     }
 
     fun jumpTo(position: Int) {
+        if (routeRemote { RelayCommand.Jump(position) }) return
         val queue = internalState.value.queue.jumpTo(position)
         if (queue == internalState.value.queue && internalState.value.status != PlaybackStatus.IDLE) return
         internalState.update { state -> state.copy(queue = queue) }
@@ -279,6 +340,7 @@ class PlaybackController(
     }
 
     fun removeFromQueue(position: Int) {
+        if (routeRemote { RelayCommand.Remove(position) }) return
         cancelTransition()
         val previous = internalState.value.queue
         val playingRemoved = position == previous.index
@@ -292,23 +354,18 @@ class PlaybackController(
     }
 
     fun clearQueue() {
+        if (routeRemote { RelayCommand.ClearQueue }) return
         cancelTransition()
         internalState.update { state -> state.copy(queue = state.queue.clear()) }
         stop()
     }
 
     fun togglePlayPause() {
+        if (routeRemote { remote -> if (remote.playing) RelayCommand.Pause else RelayCommand.Play }) return
         val current = internalState.value
         if (current.queue.isEmpty) return
         when (current.status) {
-            PlaybackStatus.PLAYING, PlaybackStatus.BUFFERING, PlaybackStatus.OPENING -> {
-                cancelTransition()
-                playbackGeneration.incrementAndGet()
-                playbackJob?.cancel()
-                player?.pause()
-                internalState.update { state -> state.copy(status = PlaybackStatus.PAUSED) }
-                persistSession()
-            }
+            PlaybackStatus.PLAYING, PlaybackStatus.BUFFERING, PlaybackStatus.OPENING -> pauseLocalPlayback()
 
             PlaybackStatus.PAUSED -> {
                 if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
@@ -323,7 +380,18 @@ class PlaybackController(
         }
     }
 
+    fun pauseLocalPlayback() {
+        if (!internalState.value.playbackRequested) return
+        cancelTransition()
+        playbackGeneration.incrementAndGet()
+        playbackJob?.cancel()
+        player?.pause()
+        internalState.update { state -> state.copy(status = PlaybackStatus.PAUSED) }
+        persistSession()
+    }
+
     fun next(automatic: Boolean = false) {
+        if (!automatic && routeRemote { RelayCommand.Next }) return
         val current = internalState.value
         if (current.queue.isEmpty) return
         val advanced = current.queue.advance(automatic)
@@ -340,6 +408,7 @@ class PlaybackController(
     }
 
     fun previous() {
+        if (routeRemote { RelayCommand.Previous }) return
         val current = internalState.value
         if (current.queue.isEmpty) return
         if (current.positionMs > RESTART_THRESHOLD_MS) {
@@ -355,6 +424,7 @@ class PlaybackController(
     }
 
     fun seekTo(positionMs: Long) {
+        if (routeRemote { RelayCommand.Seek(positionMs.coerceAtLeast(0L)) }) return
         cancelTransition()
         seekWithinTrack(positionMs)
     }
@@ -369,6 +439,7 @@ class PlaybackController(
 
     fun setVolume(volume: Int) {
         val safe = volume.coerceIn(0, 100)
+        if (routeRemote { RelayCommand.Volume(safe) }) return
         val muted = safe == 0
         if (safe > 0) {
             lastAudibleVolume = safe
@@ -424,6 +495,7 @@ class PlaybackController(
     }
 
     fun toggleShuffle() {
+        if (routeRemote { remote -> RelayCommand.Shuffle(!remote.shuffle) }) return
         cancelTransition()
         val queue = internalState.value.queue
         internalState.update { state -> state.copy(queue = queue.withShuffle(!queue.shuffle)) }
@@ -431,6 +503,7 @@ class PlaybackController(
     }
 
     fun cycleRepeat() {
+        if (routeRemote { remote -> RelayCommand.Repeat(RelayRepeat.entries[(remote.repeat.ordinal + 1) % RelayRepeat.entries.size]) }) return
         cancelTransition()
         val queue = internalState.value.queue
         internalState.update { state -> state.copy(queue = queue.withRepeat(queue.repeat.next())) }

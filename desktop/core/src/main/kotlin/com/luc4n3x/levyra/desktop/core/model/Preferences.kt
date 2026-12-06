@@ -177,7 +177,10 @@ data class DesktopSettings(
     val headphoneSpatializationEnabled: Boolean = false,
     val equalizer: EqualizerSettings = EqualizerSettings(),
     val chartCountry: String = "",
-    val outputLatencyOffsetMs: Int = 0
+    val outputLatencyOffsetMs: Int = 0,
+    val relayActivated: Boolean = false,
+    val relayVisible: Boolean = true,
+    val relayDeviceName: String = ""
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 

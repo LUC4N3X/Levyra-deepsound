@@ -272,6 +272,13 @@ import com.luc4n3x.levyra.player.queuePrefetchPrimeBytes
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.data.locallibrary.LOCAL_MEDIA_TRACK_ID_PREFIX
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository
+import com.luc4n3x.levyra.feature.relay.RelayCommand
+import com.luc4n3x.levyra.feature.relay.RelayLibraryPage
+import com.luc4n3x.levyra.feature.relay.RelayPlayerState
+import com.luc4n3x.levyra.feature.relay.RelayRepeat
+import com.luc4n3x.levyra.feature.relay.RelaySession
+import com.luc4n3x.levyra.feature.relay.RelayState
+import com.luc4n3x.levyra.feature.relay.RelayTrack
 import com.luc4n3x.levyra.data.storypost.StoryPost
 import com.luc4n3x.levyra.data.storypost.StoryPostKind
 import com.luc4n3x.levyra.data.storypost.isStoryPost
@@ -483,6 +490,25 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         override suspend fun applyAction(action: JamAction) = applyJamAction(action)
     }
     private val jamController: JamController get() = jamSession.jamController
+    private val relayBridge = object : RelayPlayerBridge {
+        override fun snapshot(): RelayPlayerState = relayPlaybackSnapshot()
+
+        override fun execute(command: RelayCommand) = applyRelayCommand(command)
+
+        override fun adopt(tracks: List<Track>, session: RelaySession) = adoptRelaySession(tracks, session)
+
+        override fun release(): RelaySession? = releaseRelaySession()
+
+        override fun resume() {
+            if (!_state.value.isPlaying && _state.value.currentTrack != null) togglePlayLocal()
+        }
+
+        override fun libraryTracks(): List<Track> = _state.value.localLibrary.catalog.songs
+
+        override fun acceptsRemoteControl(): Boolean = _state.value.jam.role != JamRole.Guest
+    }
+    private var relayQueueSource: List<Track>? = null
+    private var relayQueueSnapshot: List<RelayTrack> = emptyList()
     private val sharedMediaResolver = SharedMediaResolver(
         providerRouter = providerRouter,
         sharedPlaylistTracks = { playlist, languageCode ->
@@ -742,6 +768,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         repository
     )
     private val jamSession = JamSessionController(viewModelScope, _state, preferences, jamBridge)
+    private val relaySession = RelaySessionController(viewModelScope, application, preferences, relayBridge)
+    val relayState: StateFlow<RelayState> = relaySession.state
     private var networkTestJob: Job? = null
     private var playJob: Job? = null
     private var modeSwitchJob: Job? = null
@@ -1320,6 +1348,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         musicRecognition.observeHistory()
         favoritesController.observeFavoriteStore()
         jamSession.observeJamState()
+        relaySession.startIfActivated()
         observeSimilarSongsSeed()
         observeConnectivity()
         val favorites = favoritesStore.load()
@@ -2303,6 +2332,120 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun routeJamAction(action: JamAction): Boolean = jamSession.routeJamAction(action)
+
+    private fun relayPlaybackSnapshot(): RelayPlayerState {
+        val current = _state.value
+        if (relayQueueSource !== current.queue) {
+            relayQueueSource = current.queue
+            relayQueueSnapshot = current.queue.take(RelayPlayerState.MAX_QUEUE).map(::relayTrackOf)
+        }
+        return RelayPlayerState(
+            track = current.currentTrack?.let(::relayTrackOf),
+            playing = current.isPlaying,
+            buffering = current.isResolving,
+            positionMs = player.positionMs.coerceAtLeast(0L),
+            durationMs = current.durationMs,
+            shuffle = current.shuffleEnabled,
+            repeat = RelayRepeat.fromOrdinal(current.repeatMode.ordinal),
+            queue = relayQueueSnapshot,
+            queueIndex = current.queueCurrentIndex
+        )
+    }
+
+    private fun applyRelayCommand(command: RelayCommand) {
+        val current = _state.value
+        when (command) {
+            RelayCommand.Play -> if (!current.isPlaying) togglePlayLocal()
+            RelayCommand.Pause -> if (current.isPlaying) togglePlayLocal()
+            RelayCommand.Next -> nextLocal()
+            RelayCommand.Previous -> previousLocal()
+            RelayCommand.ClearQueue -> closePlayer()
+            is RelayCommand.Seek -> if (current.currentTrack?.isLiveRadio() != true) seekToPositionMs(command.positionMs)
+            is RelayCommand.Shuffle -> if (current.shuffleEnabled != command.enabled) {
+                queueEngine.setShuffle(command.enabled)
+                refreshQueuePrefetch()
+            }
+            is RelayCommand.Repeat -> {
+                val mode = RepeatMode.entries.getOrElse(command.mode.ordinal) { RepeatMode.Off }
+                queueEngine.setRepeatMode(mode)
+                player.setRepeatOne(mode == RepeatMode.One)
+                refreshQueuePrefetch()
+            }
+            is RelayCommand.Jump -> if (command.index in current.queue.indices) queueEngine.select(command.index)?.let(::startResolve)
+            is RelayCommand.Remove -> if (command.index in current.queue.indices) removeFromQueueLocal(command.index)
+            is RelayCommand.Enqueue -> {
+                val tracks = command.tracks.map(::trackFromRelay)
+                if (tracks.isNotEmpty()) {
+                    if (command.next) queueEngine.playNext(tracks) else queueEngine.addLast(tracks)
+                    refreshQueuePrefetch()
+                }
+            }
+            is RelayCommand.Volume, is RelayCommand.PlayTracks, is RelayCommand.PlayLibrary -> Unit
+        }
+    }
+
+    private fun adoptRelaySession(tracks: List<Track>, session: RelaySession) {
+        if (tracks.isEmpty()) return
+        val index = session.index.coerceIn(0, tracks.lastIndex)
+        val position = session.positionMs.coerceAtLeast(0L)
+        val repeatMode = RepeatMode.entries.getOrElse(session.repeat.ordinal) { RepeatMode.Off }
+        queueEngine.setShuffle(session.shuffle)
+        queueEngine.setRepeatMode(repeatMode)
+        player.setRepeatOne(repeatMode == RepeatMode.One)
+        queueEngine.replace(tracks, index, positionMs = position, keepPlaybackModes = true, radioEnabled = false)
+        pendingSeekMs = position
+        startResolve(tracks[index], startPaused = !session.playing)
+    }
+
+    private fun releaseRelaySession(): RelaySession? {
+        val current = _state.value
+        val track = current.currentTrack ?: return null
+        if (track.isLiveRadio() || current.isResolving || current.queue.isEmpty() ||
+            current.queue.size > RelayPlayerState.MAX_QUEUE || current.queueCurrentIndex !in current.queue.indices
+        ) return null
+        val playing = player.playWhenReady || current.isPlaying
+        val session = RelaySession(
+            tracks = current.queue.map(::relayTrackOf),
+            index = current.queueCurrentIndex,
+            positionMs = player.positionMs.coerceAtLeast(0L),
+            playing = playing,
+            shuffle = current.shuffleEnabled,
+            repeat = RelayRepeat.fromOrdinal(current.repeatMode.ordinal)
+        )
+        if (playing) {
+            pause()
+            _state.update { it.copy(isPlaying = false) }
+        }
+        return session
+    }
+
+    fun activateRelay() = relaySession.activate()
+
+    fun setRelayBrowsing(browsing: Boolean) = relaySession.setBrowsing(browsing)
+
+    fun connectRelay(deviceId: String) = relaySession.connect(deviceId)
+
+    fun disconnectRelay() = relaySession.disconnect()
+
+    fun transferPlaybackTo(deviceId: String) = relaySession.transferTo(deviceId)
+
+    fun takeRelayPlaybackHere() = relaySession.takeHere()
+
+    fun sendRelayCommand(command: RelayCommand) = relaySession.command(command)
+
+    fun decideRelayPairing(requestId: Long, approved: Boolean) = relaySession.decidePairing(requestId, approved)
+
+    fun revokeRelayDevice(deviceId: String) = relaySession.revoke(deviceId)
+
+    fun dismissRelayNotice(id: Long) = relaySession.dismissNotice(id)
+
+    suspend fun relayLibrary(query: String, offset: Int, limit: Int): RelayLibraryPage? = relaySession.library(query, offset, limit)
+
+    suspend fun relayArtwork(trackId: String): ByteArray? = relaySession.artwork(trackId)
+
+    fun setRelayVisible(visible: Boolean) = relaySession.setVisible(visible)
+
+    fun setRelayDeviceName(name: String) = relaySession.setDeviceName(name)
 
     fun updateNetworkSettings(settings: LevyraNetworkSettings, proxyPassword: String?) {
         val willHavePassword = when {
@@ -8256,6 +8399,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         )
         musicRecognition.cancelRecognizer()
         jamSession.close()
+        relaySession.shutdown()
         viewModelScope.launch {
             lastPlaybackSaveJob?.join()
             liveRadio.awaitPlaybackSave()
@@ -8993,6 +9137,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         musicRecognition.release()
         networkTestJob?.cancel()
         jamSession.release()
+        relaySession.shutdown()
         if (playlistImportEngineDelegate.isInitialized()) playlistImportEngine.detach(playlistImportHost)
         _state.value.currentTrack?.takeUnless { exitingApplication || it.isLiveRadio() }?.let {
             preferences.saveLastPlayback(it, player.positionMs)

@@ -691,6 +691,24 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write { it[KEY_JAM_DISPLAY_NAME] = normalizeJamDisplayName(value) }
     }
 
+    fun relayActivated(): Boolean = read { it[KEY_RELAY_ACTIVATED] ?: false }
+
+    fun setRelayActivated() {
+        write { it[KEY_RELAY_ACTIVATED] = true }
+    }
+
+    fun relayVisible(): Boolean = read { it[KEY_RELAY_VISIBLE] ?: true }
+
+    fun setRelayVisible(value: Boolean) {
+        write { it[KEY_RELAY_VISIBLE] = value }
+    }
+
+    fun relayDeviceName(): String = read { it[KEY_RELAY_DEVICE_NAME].orEmpty() }
+
+    fun setRelayDeviceName(value: String) {
+        write { it[KEY_RELAY_DEVICE_NAME] = value }
+    }
+
     fun jamGuestId(): String {
         val existing = read { it[KEY_JAM_GUEST_ID].orEmpty() }
         if (com.luc4n3x.levyra.feature.jam.JamIdentity.isValid(existing)) return existing
@@ -1721,6 +1739,9 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         const val JAM_DISPLAY_NAME_MAX_LENGTH = 32
         val KEY_JAM_DISPLAY_NAME = stringPreferencesKey("jam_display_name")
         val KEY_JAM_GUEST_ID = stringPreferencesKey("jam_guest_id")
+        val KEY_RELAY_ACTIVATED = booleanPreferencesKey("relay_activated")
+        val KEY_RELAY_VISIBLE = booleanPreferencesKey("relay_visible")
+        val KEY_RELAY_DEVICE_NAME = stringPreferencesKey("relay_device_name")
         val KEY_ONBOARDED = booleanPreferencesKey("onboarded")
         val KEY_YOUTUBE_MUSIC_INTRO_SEEN = booleanPreferencesKey("youtube_music_intro_seen")
         val KEY_SUPPORT_PROMPT_VERSION = intPreferencesKey("support_prompt_version")

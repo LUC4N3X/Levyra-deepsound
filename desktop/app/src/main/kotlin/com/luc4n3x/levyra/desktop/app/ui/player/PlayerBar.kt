@@ -103,7 +103,8 @@ fun PlayerBar(
     onOpenNowPlaying: () -> Unit,
     settings: DesktopSettings,
     onUpdateSettings: ((DesktopSettings) -> DesktopSettings) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    relaySlot: @Composable () -> Unit = {}
 ) {
     val strings = LocalStrings.current
     val accent = LocalAccentColor.current
@@ -298,6 +299,7 @@ fun PlayerBar(
                             SoundPanel(settings = settings, onUpdate = onUpdateSettings, onDismiss = { soundPanelOpen = false })
                         }
                     }
+                    relaySlot()
                     PlayerIconButton(LevyraIcons.Queue, strings.queueTitle, queueVisible, onClick = onToggleQueue)
                     val muted = state.muted || state.volume == 0
                     PlayerIconButton(
