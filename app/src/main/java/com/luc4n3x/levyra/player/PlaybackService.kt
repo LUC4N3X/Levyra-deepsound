@@ -98,6 +98,7 @@ import com.luc4n3x.levyra.data.classifyPlaybackFailureReason
 import com.luc4n3x.levyra.data.isTerminalPlaybackFailure
 import com.luc4n3x.levyra.data.playbackRecoveryPlanFor
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
+import com.luc4n3x.levyra.diagnostics.CrashReporting
 import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.LevyraAutomationSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
@@ -716,6 +717,9 @@ class PlaybackService : MediaLibraryService() {
     private var deviceIntegration: LevyraDeviceIntegrationCenter? = null
     private var pendingDeviceLyrics: (() -> Unit)? = null
     private var deviceIntegrationResolved = false
+    @Volatile private var autoAdvanceEndedSuppressed = false
+    private var autoAdvanceSuppressionGeneration = 0L
+    private var republishSessionPlaybackState: (() -> Unit)? = null
 
     @Volatile
     private var routedOutputIsBluetooth = false
@@ -1083,6 +1087,7 @@ class PlaybackService : MediaLibraryService() {
 
     override fun onCreate() {
         super.onCreate()
+        CrashReporting.record("playback service created")
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         mediaRouter = getSystemService(Context.MEDIA_ROUTER_SERVICE) as MediaRouter
         playbackStateStore = getSharedPreferences(PLAYBACK_STATE_PREFS, Context.MODE_PRIVATE)
@@ -1811,18 +1816,37 @@ class PlaybackService : MediaLibraryService() {
 
             override fun pause() {
                 cancelPendingPlaybackRecovery()
+                endAutoAdvanceSuppression()
                 super.pause()
             }
 
             override fun setPlayWhenReady(playWhenReady: Boolean) {
-                if (!playWhenReady) cancelPendingPlaybackRecovery()
+                if (!playWhenReady) {
+                    cancelPendingPlaybackRecovery()
+                    endAutoAdvanceSuppression()
+                }
                 super.setPlayWhenReady(playWhenReady)
             }
 
             override fun stop() {
                 cancelPendingPlaybackRecovery()
+                endAutoAdvanceSuppression()
                 super.setPlayWhenReady(false)
                 super.stop()
+            }
+
+            override fun getPlaybackState(): Int =
+                sessionPlaybackState(super.getPlaybackState(), autoAdvanceEndedSuppressed)
+
+            fun republishPlaybackState() {
+                val state = playbackState
+                val events = Player.Events(
+                    androidx.media3.common.FlagSet.Builder().add(Player.EVENT_PLAYBACK_STATE_CHANGED).build()
+                )
+                commandListeners.values.toList().forEach { listener ->
+                    listener.onPlaybackStateChanged(state)
+                    listener.onEvents(this, events)
+                }
             }
 
             override fun addListener(listener: Player.Listener) {
@@ -1834,7 +1858,8 @@ class PlaybackService : MediaLibraryService() {
                         override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) = listener.onMediaMetadataChanged(getMediaMetadata())
                         override fun onPlaylistMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) = listener.onPlaylistMetadataChanged(mediaMetadata)
                         override fun onIsLoadingChanged(isLoading: Boolean) = listener.onIsLoadingChanged(isLoading)
-                        override fun onPlaybackStateChanged(playbackState: Int) = listener.onPlaybackStateChanged(playbackState)
+                        override fun onPlaybackStateChanged(playbackState: Int) =
+                            listener.onPlaybackStateChanged(sessionPlaybackState(playbackState, autoAdvanceEndedSuppressed))
                         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) = listener.onPlayWhenReadyChanged(playWhenReady, reason)
                         override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) = listener.onPlaybackSuppressionReasonChanged(playbackSuppressionReason)
                         override fun onIsPlayingChanged(isPlaying: Boolean) = listener.onIsPlayingChanged(isPlaying)
@@ -2012,6 +2037,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
+        republishSessionPlaybackState = forwardingPlayer::republishPlaybackState
         mediaSession = MediaLibrarySession.Builder(this, forwardingPlayer, callback)
             .setSessionActivity(sessionActivity)
             .setMediaButtonPreferences(systemActions.initialButtons())
@@ -2065,6 +2091,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        CrashReporting.record("playback service start ${intent?.action ?: "no action"}, ongoing=$isPlaybackOngoing")
         if (intent?.action == Intent.ACTION_MEDIA_BUTTON && !isPlaybackOngoing) {
             runCatching {
                 val channelId = DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID
@@ -2229,29 +2256,53 @@ class PlaybackService : MediaLibraryService() {
         cancelQueueTransition()
         queueSkipJob?.cancel()
         cancelServicePrefetch()
+        val suppression = if (autoAdvance && activePlayer?.playbackState == Player.STATE_ENDED) {
+            beginAutoAdvanceSuppression()
+        } else {
+            endAutoAdvanceSuppression()
+            null
+        }
         queueSkipJob = serviceScope.launch {
-            val player = activePlayer ?: return@launch
-            if (allowRewind && rewindInsteadOfSkip(player, forward)) return@launch
-            val playIntent = captureRecoveryRequest()
-            val origin = queueEngine.state.value
-            var attempts = 0
-            while (true) {
-                val selected = withContext(Dispatchers.IO) {
-                    selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+            try {
+                val player = activePlayer ?: return@launch
+                if (allowRewind && rewindInsteadOfSkip(player, forward)) return@launch
+                val playIntent = captureRecoveryRequest()
+                val origin = queueEngine.state.value
+                var attempts = 0
+                while (true) {
+                    val selected = withContext(Dispatchers.IO) {
+                        selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+                    }
+                    val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player)
+                        ?: return@launch
+                    val selectionKey = recoveryQueueKey()
+                    val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
+                    if (recoveryQueueKey() != selectionKey) return@launch
+                    if (resolved != null) {
+                        advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
+                        return@launch
+                    }
+                    attempts++
+                    if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return@launch
                 }
-                val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player)
-                    ?: return@launch
-                val selectionKey = recoveryQueueKey()
-                val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
-                if (recoveryQueueKey() != selectionKey) return@launch
-                if (resolved != null) {
-                    advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
-                    return@launch
-                }
-                attempts++
-                if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return@launch
+            } finally {
+                if (suppression != null) endAutoAdvanceSuppression(suppression)
             }
         }
+    }
+
+    private fun beginAutoAdvanceSuppression(): Long {
+        val generation = ++autoAdvanceSuppressionGeneration
+        autoAdvanceEndedSuppressed = true
+        CrashReporting.record("auto advance from ended")
+        republishSessionPlaybackState?.invoke()
+        return generation
+    }
+
+    private fun endAutoAdvanceSuppression(generation: Long = autoAdvanceSuppressionGeneration) {
+        if (!autoAdvanceEndedSuppressed || generation != autoAdvanceSuppressionGeneration) return
+        autoAdvanceEndedSuppressed = false
+        if (activePlayer?.playbackState == Player.STATE_ENDED) republishSessionPlaybackState?.invoke()
     }
 
     private fun advanceToSkipTarget(
@@ -4144,6 +4195,7 @@ class PlaybackService : MediaLibraryService() {
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaSession
 
     override fun onTaskRemoved(rootIntent: Intent?) {
+        CrashReporting.record("playback service task removed")
         val player = mediaSession?.player
         val playbackExpected = playbackStateStore.getBoolean(KEY_PLAYBACK_EXPECTED, false)
         val keepAlive = player != null &&
@@ -4187,6 +4239,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        CrashReporting.record("playback service destroyed")
         AdaptiveListeningBus.setPlaybackActive(false)
         RuntimeHooks.dsp(RuntimeSignal.DSP_RELEASED)
         queueSkipJob?.cancel()
@@ -5231,6 +5284,9 @@ internal data class NightListeningTelemetry(
     val gainReductionDb: Float = 0f,
     val inputLevelDb: Float = -90f
 )
+
+internal fun sessionPlaybackState(playerState: Int, autoAdvancing: Boolean): Int =
+    if (autoAdvancing && playerState == Player.STATE_ENDED) Player.STATE_BUFFERING else playerState
 
 internal fun truePeakLimiterRequired(
     settings: LevyraAudioSettings,
