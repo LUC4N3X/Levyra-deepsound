@@ -17,6 +17,16 @@ class ArtworkResolutionTest {
     }
 
     @Test
+    fun prefetchTierMatchesTheTierTheSurfaceDisplays() {
+        assertEquals(ArtworkTier.Thumbnail, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Card, 1.75f, 720))
+        assertEquals(ArtworkTier.Card, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Card, 3.75f, 1440))
+        assertEquals(ArtworkTier.Card, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Card, 2.6f, 1080))
+        assertEquals(ArtworkTier.Thumbnail, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 1.75f, 720))
+        assertEquals(ArtworkTier.Thumbnail, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 3.75f, 1440))
+        assertEquals(ArtworkTier.Card, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 5.0f, 2160))
+    }
+
+    @Test
     fun unknownSizeKeepsTheFullResolutionBehaviour() {
         assertEquals(ArtworkTier.Full, ArtworkQualityPolicy.tierFor(null as Int?))
         assertEquals(ArtworkTier.Full, ArtworkQualityPolicy.tierFor(0))

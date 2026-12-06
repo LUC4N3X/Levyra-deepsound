@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import android.app.Application
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.ArtistRepository
+import com.luc4n3x.levyra.data.ArtworkSurface
 import com.luc4n3x.levyra.data.EditorialChartsRepository
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.LevyraPreferences
@@ -160,7 +161,7 @@ internal class SearchController(
 
     private fun prefetchSearchResults(tracks: List<Track>) {
         val plan = adaptivePlaybackPolicy.current(videoMode = false)
-        LevyraArtworkCache.preloadHome(application.applicationContext, tracks, if (plan.lowRam) 6 else 12)
+        LevyraArtworkCache.preloadHome(application.applicationContext, tracks, if (plan.lowRam) 6 else 12, ArtworkSurface.Row)
         prefetchTop(tracks, if (plan.lowRam) 2 else 4)
     }
 }

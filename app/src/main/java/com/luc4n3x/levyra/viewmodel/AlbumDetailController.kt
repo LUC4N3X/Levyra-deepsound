@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.data.apple.get
 import android.app.Application
 import com.luc4n3x.levyra.data.ArtistRepository
+import com.luc4n3x.levyra.data.ArtworkSurface
 import com.luc4n3x.levyra.data.FavoritesStore
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
@@ -84,7 +85,7 @@ internal class AlbumDetailController(
             if (detail === providerDetail && albumSuggestionsSupported) launch { refreshAlbumSuggestions(detail, languageCode) }
             launch { applyAlbumDescription(detail, languageCode) }
             recordSmartAlbumOpen(detail.album)
-            LevyraArtworkCache.preloadPriority(application.applicationContext, detail.tracks, 8)
+            LevyraArtworkCache.preloadPriority(application.applicationContext, detail.tracks, 8, ArtworkSurface.Row)
             refreshOfficialMetadataBatch(detail.tracks, 12)
         }
     }

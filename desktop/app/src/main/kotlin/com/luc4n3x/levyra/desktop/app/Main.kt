@@ -27,9 +27,13 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import coil3.ImageLoader
+import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.setSingletonImageLoaderFactory
 import coil3.disk.DiskCache
+import coil3.network.DeDupeConcurrentRequestStrategy
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
+import com.luc4n3x.levyra.data.ArtworkResolutionInterceptor
 import com.luc4n3x.levyra.data.YoutubeAvatarFallbackInterceptor
 import com.luc4n3x.levyra.desktop.app.di.AppContainer
 import com.luc4n3x.levyra.desktop.app.state.Destination
@@ -54,6 +58,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
 
+@OptIn(ExperimentalCoilApi::class)
 fun main(args: Array<String>) {
     DesktopCrashHandler.install()
     val initialPayload = DesktopLinkRouter.launchPayload(args)
@@ -95,7 +100,11 @@ fun main(args: Array<String>) {
 
         setSingletonImageLoaderFactory { context ->
             ImageLoader.Builder(context)
-                .components { add(YoutubeAvatarFallbackInterceptor()) }
+                .components {
+                    add(OkHttpNetworkFetcherFactory(concurrentRequestStrategy = ::DeDupeConcurrentRequestStrategy))
+                    add(ArtworkResolutionInterceptor(resolveStringModels = false))
+                    add(YoutubeAvatarFallbackInterceptor())
+                }
                 .diskCache {
                     DiskCache.Builder()
                         .directory(container.paths.artworkCache.toOkioPath())

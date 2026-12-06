@@ -218,7 +218,11 @@ private fun PlayerArtworkHeroSurface(
                 onDynamicBackdropPalette = onDynamicBackdropPalette,
                 modifier = Modifier.fillMaxSize()
             ) {
-                SeamlessArtworkImage(url = artworkUrl, modifier = Modifier.fillMaxSize()) {
+                SeamlessArtworkImage(
+                    url = artworkUrl,
+                    modifier = Modifier.fillMaxSize(),
+                    highResolution = true
+                ) {
                     InstantArtworkPlaceholder(modifier = Modifier.fillMaxSize())
                 }
             }
