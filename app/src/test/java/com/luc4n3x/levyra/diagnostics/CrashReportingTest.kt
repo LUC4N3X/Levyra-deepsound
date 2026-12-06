@@ -258,4 +258,90 @@ class CrashReportingTest {
         assertEquals(1, saved.get())
         assertEquals(0, earlyTerminations.get())
     }
+
+    private val anrTrace = buildString {
+        appendLine("Subject: executing service com.luc4n3x.levyra/.player.PlaybackService, waited 20002ms")
+        appendLine("RssHwmKb: 874708")
+        appendLine("RssKb: 606436")
+        appendLine("--- CriticalEventLog ---")
+        appendLine("capacity: 20")
+        appendLine("----- pid 20570 at 2026-12-06 01:46:20 -----")
+        appendLine("Cmd line: com.luc4n3x.levyra")
+        appendLine("Build fingerprint: 'google/tegu/tegu:17/CP3A/1:user/release-keys'")
+        appendLine("ABI: 'arm64'")
+        appendLine("Debug Store: " + "ID:239,C:E,T:16140252||".repeat(400))
+        appendLine("DALVIK THREADS (40):")
+        appendLine("\"main\" prio=5 tid=1 Blocked")
+        appendLine("  | group=\"main\" sCount=1 ucsCount=0 flags=1 obj=0x7 self=0xb4")
+        appendLine("  native: #00 pc 000a1b2c /apex/com.android.runtime/lib64/bionic/libc.so (syscall+28)")
+        appendLine("  at com.luc4n3x.levyra.player.PlaybackService.onStartCommand(SourceFile:12)")
+        appendLine("  - waiting to lock <0x0d3a3e5f> (a java.lang.Object) held by thread 23")
+        appendLine("  at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:5100)")
+        appendLine()
+        repeat(30) { index ->
+            appendLine("\"binder:20570_$index\" prio=5 tid=${100 + index} Native")
+            appendLine("  at android.os.BinderProxy.transactNative(Native method)")
+            appendLine()
+        }
+        appendLine("\"DefaultDispatcher-worker-3\" daemon prio=5 tid=23 Runnable")
+        appendLine("  at com.luc4n3x.levyra.data.PlaybackResolver.resolve(SourceFile:88)")
+        appendLine("  - locked <0x0d3a3e5f> (a java.lang.Object)")
+        appendLine()
+        appendLine("\"DefaultDispatcher-worker-5\" daemon prio=5 tid=31 Waiting")
+        appendLine("  at s8f.a(SourceFile:4)")
+        appendLine()
+        appendLine("----- end 20570 -----")
+    }
+
+    @Test fun anrReportLeadsWithTheMainThreadAndTheLockHolder() {
+        val body = createSystemExitReport("1700000000000-9", 1_700_000_000_000, "ANR", null, anrTrace, environment,
+            CrashContext(), ::redactDiagnosticText).body
+        assertTrue(body.contains("Main thread: \"main\" prio=5 tid=1 Blocked"))
+        assertTrue(body.contains("Lock held by: \"DefaultDispatcher-worker-3\" daemon prio=5 tid=23 Runnable"))
+        assertTrue(body.contains("at s8f.a(SourceFile:4)"))
+        assertTrue(body.contains("binder:20570_7"))
+        assertTrue(body.indexOf("Main thread:") < body.indexOf("Full Android trace:"))
+        assertTrue(body.indexOf("Full Android trace:") < body.indexOf("RssHwmKb"))
+        val draft = crashIssueDraft(CrashReport("1700000000000-9", "[Crash] ANR", body))
+        val prefilled = URLDecoder.decode(URI(draft.url).rawQuery.substringAfter("&body="), "UTF-8")
+        assertTrue(prefilled.contains("waited 20002ms"))
+        assertTrue(prefilled.contains("PlaybackService.onStartCommand(SourceFile:12)"))
+        assertTrue(prefilled.contains("held by thread 23"))
+        assertTrue(prefilled.contains("PlaybackResolver.resolve(SourceFile:88)"))
+    }
+
+    @Test fun anrTraceWithoutAMainThreadIsKeptVerbatim() {
+        assertNull(anrTraceWithSummary("Subject: Input dispatching timed out\nno threads"))
+        val body = createSystemExitReport("1700000000000-10", 1_700_000_000_000, "ANR", null, "Subject: x\nno threads", environment,
+            CrashContext(), ::redactDiagnosticText).body
+        assertTrue(body.contains("Subject: x\nno threads"))
+    }
+
+    @Test fun sessionSurvivesTheProcessAndIsMatchedToTheExitedPid() {
+        val directory = temporary.newFolder()
+        val session = CrashSession(1_700_000_000_000, "Player", "Default", "-2s app background\n-0s auto advance from ended", "state=BUFFERING\nplaying=false")
+        CrashSession.write(directory, 20570, session)
+        assertEquals(session, CrashSession.readFor(directory, 20570, 1_700_000_090_000))
+        assertNull(CrashSession.readFor(directory, 31337, 1_700_000_090_000))
+        assertNull(CrashSession.readFor(directory, 20570, 1_699_000_000_000))
+        val context = session.toContext(1_700_000_090_000, CrashPresentation(), "configuration: portrait")
+        assertEquals("Player", context.screen)
+        assertEquals("Recorded 1m30s before the exit:\n-2s app background\n-0s auto advance from ended", context.trail)
+        assertTrue(context.playback.endsWith("state=BUFFERING\nplaying=false"))
+        assertNull(CrashSession.decode("garbage"))
+    }
+
+    @Test fun sessionFilesAreBounded() {
+        val directory = temporary.newFolder()
+        (1..7).forEach { pid ->
+            CrashSession.write(directory, pid, CrashSession(pid.toLong(), "Home", "Default", "None recorded", "Unavailable"))
+            CrashSession.file(directory, pid).setLastModified(pid * 10_000L)
+        }
+        CrashSession.write(directory, 8, CrashSession(8, "Home", "Default", "None recorded", "Unavailable"))
+        val remaining = directory.listFiles().orEmpty().map { it.name }.toSet()
+        assertEquals(4, remaining.size)
+        assertTrue("session-8.txt" in remaining)
+        assertTrue("session-7.txt" in remaining)
+        assertFalse("session-1.txt" in remaining)
+    }
 }
