@@ -280,4 +280,13 @@ class LevyraSessionBitmapLoaderTest {
         val failure = assertThrows(ExecutionException::class.java) { future.get(5, TimeUnit.SECONDS) }
         assertTrue(failure.cause is IllegalArgumentException)
     }
+
+    @Test
+    fun sessionArtworkStaysWithinTheLimitTheFrameworkSessionScalesAt() {
+        assertEquals(750, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 750, lowRam = false))
+        assertEquals(880, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 990, lowRam = false))
+        assertEquals(880, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = null, lowRam = false))
+        assertEquals(880, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 0, lowRam = false))
+        assertEquals(512, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 750, lowRam = true))
+    }
 }

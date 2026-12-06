@@ -118,3 +118,9 @@ changes.
   On API 31+ `makeShared` hands `asShared()` copies to the notification and to
   `MediaSession.setMetadata`, so a "recycled source in createBitmap" crash there
   is about a Media3-owned copy: no Levyra code holds that object.
+  Media3 sizes that copy with `Resources.getSystem()`, but the platform
+  `MediaSession` scales with the service's own resources. When the two densities
+  differ, every `setMetadata` rescales the artwork, and on one Xiaomi Android 15
+  build that is where the recycled source surfaced. The loader therefore decodes
+  with `Precision.EXACT` to the smaller of the two limits, so the platform never
+  rescales session artwork.
