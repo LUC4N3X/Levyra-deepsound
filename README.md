@@ -19,7 +19,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/204798?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="Levyra daily Kotlin trending ranking on Trendshift" width="250" height="58" align="top"/></a>
+  <a href="https://trendshift.io/repositories/204798?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-204798"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="Levyra daily Kotlin trending ranking on Trendshift" width="245" height="58" align="top"/></a>
   <a href="https://trendshift.io/repositories/204798?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-204798" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/204798?v=20261206-refresh-2245" alt="LUC4N3X%2FLevyra-deepsound | Trendshift" width="250" height="52" align="top"/></a>
 </p>
 
