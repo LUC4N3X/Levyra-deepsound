@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.player
 
+import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -69,6 +70,28 @@ internal fun sessionArtworkModels(
         .filter { !liveRadio || RadioUrlPolicy.isAllowed(it) || isLiveRadioCachedLogo(it) }
     return listOfNotNull(artworkData) + urls
 }
+
+internal fun sessionArtworkLimitPx(media3LimitPx: Int, frameworkLimitPx: Int?, lowRam: Boolean): Int {
+    val platform = frameworkLimitPx?.takeIf { it > 0 }?.let { minOf(media3LimitPx, it) } ?: media3LimitPx
+    return if (lowRam) minOf(platform, LOW_RAM_ARTWORK_LIMIT_PX) else platform
+}
+
+@SuppressLint("DiscouragedApi")
+private fun frameworkMetadataBitmapLimitPx(context: Context): Int? = runCatching {
+    val id = context.resources.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android")
+    if (id == 0) null else context.resources.getDimensionPixelSize(id)
+}.getOrNull()
+
+internal fun sessionArtworkRequest(context: Context, model: Any, limitPx: Int): ImageRequest =
+    ImageRequest.Builder(context)
+        .data(model)
+        .size(limitPx)
+        .scale(Scale.FIT)
+        .precision(Precision.EXACT)
+        .allowHardware(false)
+        .memoryCachePolicy(CachePolicy.DISABLED)
+        .apply { extras.set(ArtworkTierOverride, ArtworkTier.Full) }
+        .build()
 
 internal fun isTransientArtworkFailure(error: Throwable): Boolean =
     error is IOException && error !is FileNotFoundException
@@ -233,8 +256,11 @@ internal class LevyraSessionBitmapLoader(
             val appContext = context.applicationContext
             LevyraArtworkCache.configure(appContext)
             val lowRam = appContext.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
-            val sessionLimit = MediaSession.getBitmapDimensionLimit(appContext)
-            val limitPx = if (lowRam) minOf(sessionLimit, LOW_RAM_ARTWORK_LIMIT_PX) else sessionLimit
+            val limitPx = sessionArtworkLimitPx(
+                media3LimitPx = MediaSession.getBitmapDimensionLimit(appContext),
+                frameworkLimitPx = frameworkMetadataBitmapLimitPx(context),
+                lowRam = lowRam
+            )
             val service = context as? MediaSessionService
             return LevyraSessionBitmapLoader(
                 scope = scope,
@@ -245,16 +271,7 @@ internal class LevyraSessionBitmapLoader(
                 } else {
                     SingletonImageLoader.get(appContext)
                 }
-                val request = ImageRequest.Builder(appContext)
-                    .data(model)
-                    .size(limitPx)
-                    .scale(Scale.FIT)
-                    .precision(Precision.INEXACT)
-                    .allowHardware(false)
-                    .memoryCachePolicy(CachePolicy.DISABLED)
-                    .apply { extras.set(ArtworkTierOverride, ArtworkTier.Full) }
-                    .build()
-                when (val result = imageLoader.execute(request)) {
+                when (val result = imageLoader.execute(sessionArtworkRequest(appContext, model, limitPx))) {
                     is SuccessResult -> result.image.toBitmap()
                     is ErrorResult -> throw result.throwable as? Exception ?: IllegalStateException(result.throwable)
                 }
