@@ -120,11 +120,11 @@ internal fun appleMusicCanvasImmersive(canvas: AppleMusicCanvas?, width: Dp, hei
 internal fun AppleMusicPlayerScene(
     track: Track, slots: PlayerDeckSlots, artworkCap: Dp, playing: Boolean,
     metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier,
-    canvas: AppleMusicCanvas? = null, video: Boolean = false
+    canvas: AppleMusicCanvas? = null, video: Boolean = false, showVolume: Boolean = true
 ) {
     val field by rememberSpotifyCoverTone(track, AppleMusicDesign::playerField)
     val mesh = rememberArtworkMesh(track)
-    val volume = rememberMusicStreamVolume()
+    val volume = rememberMusicStreamVolume()?.takeIf { showVolume }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val landscape = maxWidth > maxHeight
         val immersive = appleMusicCanvasImmersive(canvas, maxWidth, maxHeight, video)

@@ -238,6 +238,15 @@ class LevyraPreferencesDefaultsTest {
     }
 
     @Test
+    fun volumeBarStaysVisibleForOldBackupsAndRoundTripsWhenHidden() {
+        assertTrue(LevyraInterfaceSettings().playerVolumeBar)
+        assertTrue(backupInterfaceSettingsFromJson(JSONObject()).playerVolumeBar)
+
+        val hidden = LevyraInterfaceSettings(playerVolumeBar = false)
+        assertFalse(backupInterfaceSettingsFromJson(backupInterfaceSettingsToJson(hidden)).playerVolumeBar)
+    }
+
+    @Test
     fun defaultPlayerVisualModeIsFlow() {
         assertEquals(PlayerVisualMode.Flow, LevyraInterfaceSettings().playerVisualMode)
         assertFalse(LevyraInterfaceSettings().motionArtworkWifiOnly)
