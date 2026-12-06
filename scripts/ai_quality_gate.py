@@ -296,7 +296,7 @@ def numstat_binary_paths(output: str) -> list[str]:
             path = tokens[index + 1]
             index += 2
         if parts[0] == "-" and parts[1] == "-":
-            paths.append(path.replace("\\", "/"))
+            paths.append(path)
     return paths
 
 

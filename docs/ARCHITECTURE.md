@@ -520,7 +520,7 @@ providers/                    One folder per music service; android/ is an extra
 │   ├── player-analysis/      :levyra-extraction, pure Kotlin/JVM player JS analyzer and hedged resolver
 │   └── js-runtime/           :levyra-js, QuickJS-NG bridge for player script execution
 ├── jiosaavn/
-│   ├── android/              JioSaavn lossless lane, payload parser and lyrics
+│   ├── android/              JioSaavn up to 320 kbps audio lane, payload parser and lyrics
 │   └── sync/                 Scheduled live protocol probe and draft-PR repair workflow
 ├── apple/android/            Apple Music catalog, editorial, metadata matching and artwork
 ├── spotify/android/          Spotify search, charts, clips and YouTube matching

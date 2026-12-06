@@ -55,6 +55,12 @@ class AiQualityGateTest(unittest.TestCase):
             numstat_binary_paths(output),
         )
 
+    def test_numstat_binary_paths_keep_literal_backslashes(self) -> None:
+        self.assertEqual(
+            ["docs\\approved.png"],
+            numstat_binary_paths("-\t-\tdocs\\approved.png\0"),
+        )
+
     def test_root_gradle_change_does_not_select_independent_desktop(self) -> None:
         kinds = classify_changes({"settings.gradle.kts"})
 
