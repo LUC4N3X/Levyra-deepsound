@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +74,7 @@ internal fun SoundtrackHero(
     overlineHighlight: String,
     title: String,
     lead: String,
+    leadArtists: List<String>,
     portraitUrl: String,
     bannerUrl: String,
     bannerPending: Boolean,
@@ -165,19 +168,21 @@ internal fun SoundtrackHero(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
+            val titleStyle = MaterialTheme.typography.displayMedium
+            BasicText(
                 text = title,
-                color = MaterialTheme.colorScheme.onSurface,
-                style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold),
-                maxLines = 2,
+                style = titleStyle.copy(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold),
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                autoSize = TextAutoSize.StepBased(minFontSize = 24.sp, maxFontSize = titleStyle.fontSize, stepSize = 1.sp),
                 modifier = Modifier.semantics { heading() }
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (companionArtworkUrls.isNotEmpty()) CompanionStack(companionArtworkUrls, ring = canvas)
+                val onSurface = MaterialTheme.colorScheme.onSurface
                 Text(
-                    text = lead,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f),
+                    text = remember(lead, leadArtists, onSurface) { leadEmphasis(lead, leadArtists, onSurface) },
+                    color = onSurface.copy(alpha = 0.72f),
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -258,6 +263,14 @@ private fun highlighted(text: String, highlight: String): AnnotatedString = buil
     if (highlight.isBlank()) return@buildAnnotatedString
     val start = text.lastIndexOf(highlight)
     if (start >= 0) addStyle(SpanStyle(color = LevyraBrand.soft), start, start + highlight.length)
+}
+
+private fun leadEmphasis(lead: String, artists: List<String>, emphasis: Color): AnnotatedString = buildAnnotatedString {
+    append(lead)
+    artists.map(String::trim).filter(String::isNotBlank).forEach { artist ->
+        val start = lead.indexOf(artist)
+        if (start >= 0) addStyle(SpanStyle(color = emphasis, fontWeight = FontWeight.SemiBold), start, start + artist.length)
+    }
 }
 
 private val HeroHeight = 360.dp

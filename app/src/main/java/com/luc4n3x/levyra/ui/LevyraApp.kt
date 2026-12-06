@@ -2796,6 +2796,17 @@ fun LevyraApp(
                 val miniMaxWidth = levyraMiniPlayerMaxWidthDp(rootLayoutMode)
                 val bottomTabsScrimVisible = !state.showSettings && !LevyraIsSpotify &&
                     !skinNavigationSettings(navigationStudio.settings).style.floating
+                val dockCompaction = dockState.animatedCompaction(state.animationsEnabled)
+                val compactionProvider: () -> Float = { dockCompaction.value }
+                val miniPlayerVisible = state.currentTrack != null && !state.isSamplesOpen
+                val dockHidden = state.showSettings || state.interfaceSettings.floatingNav.let { it.enabled && it.hideBottomBar }
+                val dockMorph = rememberDockMorph(
+                    active = state.interfaceSettings.dockMorphActive(skinNavigationSettings(navigationStudio.settings).style) &&
+                        skinNavigationSettings(navigationStudio.settings).style.supportsDockMorph &&
+                        !dockSideBySide && !dockHidden,
+                    miniVisible = miniPlayerVisible,
+                    compaction = dockCompaction
+                )
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -2807,24 +2818,13 @@ fun LevyraApp(
                             alpha = playerChromeAlpha(expansionProvider())
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
-                        .then(if (bottomTabsScrimVisible) Modifier.bottomTabsScrim() else Modifier),
+                        .then(if (bottomTabsScrimVisible) Modifier.bottomTabsScrim(dockMorph) else Modifier),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     if (bottomTabsScrimVisible) {
                         Spacer(Modifier.height(LevyraTabScrimHeight))
                     }
-                    val dockCompaction = dockState.animatedCompaction(state.animationsEnabled)
-                    val compactionProvider: () -> Float = { dockCompaction.value }
-                    val miniPlayerVisible = state.currentTrack != null && !state.isSamplesOpen
-                    val dockHidden = state.showSettings || state.interfaceSettings.floatingNav.let { it.enabled && it.hideBottomBar }
-                    val dockMorph = rememberDockMorph(
-                        active = state.interfaceSettings.dockMorphActive(skinNavigationSettings(navigationStudio.settings).style) &&
-                            skinNavigationSettings(navigationStudio.settings).style.supportsDockMorph &&
-                            !dockSideBySide && !dockHidden,
-                        miniVisible = miniPlayerVisible,
-                        compaction = dockCompaction
-                    )
                     val dockLink = rememberMorphedDockLink(rememberConnectedDockLink(
                         navigation = navigationStudio.settings,
                         attached = miniPlayerVisible && !dockSideBySide && !state.showSettings,
@@ -8943,19 +8943,25 @@ private fun HomeScreen(
     val spotlightHero: @Composable ((@Composable () -> Unit)?, Dp) -> Unit = { header, bleed ->
         spotlightHeroData?.let { (candidate, heroArtistArtworkUrl, soundtrackArtists, companions) ->
             val heroTrack = candidate.track
+            val currentTrack = state.currentTrack
+            val mixCurrent = remember(spotlightTracks, currentTrack) {
+                currentTrack?.takeIf { current -> spotlightTracks.any { it.id == current.id } }
+            }
+            val mixNowPlaying = mixCurrent?.takeIf { state.isPlaying }
             HomeEditorialSpotlight(
                 candidate = candidate,
                 artistArtworkUrl = heroArtistArtworkUrl,
                 soundtrackArtists = soundtrackArtists,
                 companionArtworkUrls = companions,
-                isCurrent = heroTrack.id == state.currentTrack?.id,
-                isPlaying = state.isPlaying && heroTrack.id == state.currentTrack?.id,
-                isResolving = state.isResolving && heroTrack.id == state.currentTrack?.id,
+                nowPlayingTrack = mixNowPlaying,
+                isCurrent = mixCurrent != null,
+                isPlaying = state.isPlaying && mixCurrent != null,
+                isResolving = state.isResolving && mixCurrent != null,
                 onPaletteChanged = { _, _ -> },
                 onOpen = {
                     stableSpotlightId = heroTrack.id
                     when {
-                        heroTrack.id != state.currentTrack?.id ->
+                        spotlightTracks.none { it.id == state.currentTrack?.id } ->
                             viewModel.playFrom(homeSoundtrackQueue(spotlightTracks, heroTrack), heroTrack)
                         state.isResolving -> Unit
                         else -> viewModel.togglePlay()
@@ -10265,19 +10271,25 @@ private class StudioHomeContext(
     fun SpotlightHeroSlot(header: (@Composable () -> Unit)?, bleed: Dp) {
         spotlightHeroData?.let { (candidate, heroArtistArtworkUrl, soundtrackArtists, companions) ->
             val heroTrack = candidate.track
+            val currentTrack = state.currentTrack
+            val mixCurrent = remember(spotlightTracks, currentTrack) {
+                currentTrack?.takeIf { current -> spotlightTracks.any { it.id == current.id } }
+            }
+            val mixNowPlaying = mixCurrent?.takeIf { state.isPlaying }
             HomeEditorialSpotlight(
                 candidate = candidate,
                 artistArtworkUrl = heroArtistArtworkUrl,
                 soundtrackArtists = soundtrackArtists,
                 companionArtworkUrls = companions,
-                isCurrent = heroTrack.id == state.currentTrack?.id,
-                isPlaying = state.isPlaying && heroTrack.id == state.currentTrack?.id,
-                isResolving = state.isResolving && heroTrack.id == state.currentTrack?.id,
+                nowPlayingTrack = mixNowPlaying,
+                isCurrent = mixCurrent != null,
+                isPlaying = state.isPlaying && mixCurrent != null,
+                isResolving = state.isResolving && mixCurrent != null,
                 onPaletteChanged = { _, _ -> },
                 onOpen = {
                     stableSpotlightId = heroTrack.id
                     when {
-                        heroTrack.id != state.currentTrack?.id ->
+                        spotlightTracks.none { it.id == state.currentTrack?.id } ->
                             viewModel.playFrom(homeSoundtrackQueue(spotlightTracks, heroTrack), heroTrack)
                         state.isResolving -> Unit
                         else -> viewModel.togglePlay()
@@ -25728,7 +25740,7 @@ private fun VideoGlassCard(
     }
 }
 
-private fun Modifier.bottomTabsScrim(): Modifier = drawWithCache {
+private fun Modifier.bottomTabsScrim(morph: com.luc4n3x.levyra.ui.components.DockMorph?): Modifier = drawWithCache {
     val scrim = Brush.verticalGradient(
         0f to Color.Transparent,
         0.5f to LevyraBlack.copy(alpha = 0.34f),
@@ -25736,7 +25748,10 @@ private fun Modifier.bottomTabsScrim(): Modifier = drawWithCache {
         startY = 0f,
         endY = LevyraTabScrimHeight.toPx()
     )
-    onDrawBehind { drawRect(scrim) }
+    onDrawBehind {
+        val keep = 1f - (morph?.fraction ?: 0f)
+        if (keep > 0f) drawRect(scrim, alpha = keep)
+    }
 }
 
 @Composable

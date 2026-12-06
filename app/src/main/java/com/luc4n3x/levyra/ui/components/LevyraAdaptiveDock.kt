@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
@@ -39,6 +40,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -273,11 +275,23 @@ fun LevyraAdaptiveDockSurface(
             .border(LevyraPlayerDesign.Hairline, rimBrush, surfaceShape)
     }
     if (floatingPill && trailing != null) {
+        val morph = LocalDockMorph.current
+        val morphFade = if (morph == null) Modifier else Modifier.graphicsLayer {
+            alpha = 1f - morph.fraction
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
         Row(modifier = surfaceModifier, verticalAlignment = Alignment.Bottom) {
-            Column(modifier = Modifier.weight(1f).glassModifier(DefaultDockConnectedPillShape), content = content)
+            if (morph == null) {
+                Column(modifier = Modifier.weight(1f).glassModifier(DefaultDockConnectedPillShape), content = content)
+            } else {
+                Box(Modifier.weight(1f)) {
+                    Box(Modifier.matchParentSize().then(morphFade).glassModifier(DefaultDockConnectedPillShape))
+                    Column(modifier = Modifier.fillMaxWidth(), content = content)
+                }
+            }
             Spacer(Modifier.width(DefaultDockPillGap))
             Box(
-                modifier = Modifier.glassModifier(DefaultDockConnectedSearchShape),
+                modifier = morphFade.glassModifier(DefaultDockConnectedSearchShape),
                 contentAlignment = Alignment.Center
             ) { trailing() }
         }
@@ -440,11 +454,18 @@ fun Modifier.dockMorphReveal(
             }
     }
 
-fun Modifier.dockMorphTray(morph: DockMorph?, count: Int, index: Int, leading: Dp = 0.dp): Modifier =
+fun Modifier.dockMorphTray(
+    morph: DockMorph?,
+    count: Int,
+    index: Int,
+    leading: Dp = 0.dp,
+    trailing: Dp = DockMorphGap,
+    bottom: Dp = 0.dp
+): Modifier =
     dockMorphReveal(
         morph = morph,
         slots = DockMorphSlots(count = count, index = index),
-        row = DockMorphRow(leading = leading, trailing = DockMorphGap, height = DockMorphTrayRow)
+        row = DockMorphRow(leading = leading, trailing = trailing, height = DockMorphTrayRow, bottom = bottom)
     )
 
 fun Modifier.dockMorphPadding(morph: DockMorph?, start: Dp, end: Dp, top: Dp, bottom: Dp): Modifier =

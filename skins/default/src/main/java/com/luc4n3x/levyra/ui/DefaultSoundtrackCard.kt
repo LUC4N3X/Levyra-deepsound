@@ -14,6 +14,8 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.getValue
@@ -26,6 +28,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -78,6 +81,8 @@ internal fun DefaultSoundtrackCard(
     overlineHighlight: String?,
     title: String,
     lead: String,
+    leadEmphasis: List<String>,
+    companionArtworkUrls: List<String>,
     playing: Boolean,
     resolving: Boolean,
     playLabel: String,
@@ -102,7 +107,15 @@ internal fun DefaultSoundtrackCard(
                     .drawWithContent {
                         drawContent()
                         drawRect(
-                            Brush.verticalGradient(0f to Color.Black, 0.62f to Color.Black, 1f to Color.Transparent),
+                            Brush.verticalGradient(
+                                0f to Color.Black,
+                                0.48f to Color.Black,
+                                0.62f to Color.Black.copy(alpha = 0.9f),
+                                0.74f to Color.Black.copy(alpha = 0.66f),
+                                0.84f to Color.Black.copy(alpha = 0.38f),
+                                0.93f to Color.Black.copy(alpha = 0.13f),
+                                1f to Color.Transparent
+                            ),
                             blendMode = BlendMode.DstIn
                         )
                     }
@@ -121,8 +134,9 @@ internal fun DefaultSoundtrackCard(
                             Brush.verticalGradient(
                                 0f to canvas.copy(alpha = 0.2f),
                                 0.18f to Color.Transparent,
-                                0.52f to Color.Transparent,
-                                0.82f to canvas.copy(alpha = 0.78f),
+                                0.46f to Color.Transparent,
+                                0.66f to canvas.copy(alpha = 0.3f),
+                                0.84f to canvas.copy(alpha = 0.68f),
                                 1f to canvas
                             )
                         )
@@ -149,15 +163,38 @@ internal fun DefaultSoundtrackCard(
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp),
                             maxLines = 1
                         )
-                        Text(
+                        val titleStyle = MaterialTheme.typography.displaySmallEmphasized
+                        BasicText(
                             title,
-                            color = colors.onSurface,
-                            style = MaterialTheme.typography.displaySmallEmphasized.copy(lineHeight = 40.sp),
-                            maxLines = 2,
+                            style = titleStyle.copy(color = colors.onSurface, lineHeight = 40.sp),
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.semantics { heading() }
+                            autoSize = TextAutoSize.StepBased(minFontSize = 22.sp, maxFontSize = titleStyle.fontSize, stepSize = 1.sp),
+                            modifier = Modifier
+                                .padding(end = if (compactStage) SoundtrackPlayClearance else 0.dp)
+                                .semantics { heading() }
                         )
-                        Text(lead, color = colors.onSurface.copy(alpha = 0.86f), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Row(
+                            modifier = Modifier.padding(end = SoundtrackPlayClearance),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            if (companionArtworkUrls.isNotEmpty()) {
+                                HomeSoundtrackCompanionStack(
+                                    artworkUrls = companionArtworkUrls.take(3),
+                                    ring = canvas,
+                                    accent = colors.surfaceContainerHigh
+                                )
+                            }
+                            Text(
+                                remember(lead, leadEmphasis, colors.onSurface) { soundtrackLeadEmphasis(lead, leadEmphasis, colors.onSurface) },
+                                color = colors.onSurface.copy(alpha = 0.72f),
+                                style = MaterialTheme.typography.bodyLarge,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                        }
                     }
                 }
                 val inset = if (compactStage) LevyraHomeDesign.HorizontalInset else 20.dp
@@ -166,7 +203,7 @@ internal fun DefaultSoundtrackCard(
                         .fillMaxWidth()
                         .padding(
                             start = inset,
-                            end = inset + SoundtrackPlaySize + 12.dp,
+                            end = inset,
                             bottom = (if (compactStage) 12.dp else 24.dp) + SoundtrackPlaySize * SoundtrackPlayOverhang
                         )
                 )
@@ -186,6 +223,7 @@ internal fun DefaultSoundtrackCard(
 }
 
 private val SoundtrackPlaySize = 72.dp
+private val SoundtrackPlayClearance = SoundtrackPlaySize + 12.dp
 private const val SoundtrackPlayOverhang = 0.3f
 
 @Composable
@@ -262,6 +300,14 @@ private fun SoundtrackPlayButton(
     }
 }
 private val DefaultSoundtrackBodyHeight = 380.dp
+
+private fun soundtrackLeadEmphasis(lead: String, artists: List<String>, emphasis: Color): AnnotatedString = buildAnnotatedString {
+    append(lead)
+    artists.map(String::trim).filter(String::isNotBlank).forEach { artist ->
+        val start = lead.indexOf(artist)
+        if (start >= 0) addStyle(SpanStyle(color = emphasis, fontWeight = FontWeight.SemiBold), start, start + artist.length)
+    }
+}
 
 private fun soundtrackOverline(text: String, highlight: String?, accent: Color): AnnotatedString = buildAnnotatedString {
     append(text)

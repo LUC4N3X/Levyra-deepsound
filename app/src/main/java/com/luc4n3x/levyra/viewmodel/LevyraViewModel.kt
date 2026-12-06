@@ -4994,16 +4994,24 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
 
             val editorial = runCatching { chartsRepository.cachedCountryCharts(50) }.getOrDefault(emptyMap())
+            val selectedId = _state.value.selectedChartId
             editorial.forEach { (regionId, tracks) ->
                 if (tracks.isNotEmpty() && (!chartWarmupCompact || regionId in regionIds)) {
-                    chartsByRegion.putIfAbsent(chartsCacheKey(languageCode, regionId), tracks)
+                    val cacheKey = chartsCacheKey(languageCode, regionId)
+                    val stored = chartsByRegion[cacheKey].orEmpty()
+                    if (stored.map(Track::id) != tracks.map(Track::id)) {
+                        chartsByRegion[cacheKey] = tracks
+                        if (regionId == selectedId) preferences.saveChartTracks(tracks, languageCode, regionId)
+                    }
                 }
             }
             if (!isActive || _state.value.languageCode != languageCode) return@launch
 
-            val selectedId = _state.value.selectedChartId
             val selected = chartsByRegion[chartsCacheKey(languageCode, selectedId)].orEmpty()
-            if (selected.isNotEmpty()) publishPrefetchedCharts(languageCode, selectedId, selected)
+            if (selected.isNotEmpty() && selected.map(Track::id) != _state.value.charts.map(Track::id)) {
+                publishPrefetchedCharts(languageCode, selectedId, selected)
+                persistHomeSnapshot()
+            }
             primeAllChartRegions(languageCode)
         }
     }
