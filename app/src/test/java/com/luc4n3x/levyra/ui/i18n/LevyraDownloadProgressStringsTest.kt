@@ -19,6 +19,9 @@ class LevyraDownloadProgressStringsTest {
             assertTrue(code, "7" in copy.queued(7))
             assertTrue(code, "45" in copy.total(45))
             assertTrue(code, copy.openDownloads.isNotBlank())
+            assertTrue(code, copy.minimize.isNotBlank())
+            assertTrue(code, copy.showDetails.isNotBlank())
+            assertTrue(code, "3" in copy.failed(3))
         }
         assertEquals("Scaricati 12 di 80", downloadProgressCopy("it").downloadedOf(12, 80))
         assertEquals("Total 45%", downloadProgressCopy("en").total(45))

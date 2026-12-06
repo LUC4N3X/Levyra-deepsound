@@ -141,6 +141,8 @@ class LevyraStringsTest {
             assertTrue(strings.reactiveAuraPresetPulse.isNotBlank())
             assertTrue(strings.reactiveAuraIntensity.isNotBlank())
             assertTrue(strings.reactiveAuraRecommended.isNotBlank())
+            assertTrue(strings.playerVolumeBar.isNotBlank())
+            assertTrue(strings.playerVolumeBarSubtitle.isNotBlank())
             assertTrue(strings.enterImmersive.isNotBlank())
             assertTrue(strings.exitImmersive.isNotBlank())
             assertTrue(strings.legalInformation.isNotBlank())
@@ -171,6 +173,14 @@ class LevyraStringsTest {
         assertEquals("Pulse", italian.reactiveAuraPresetPulse)
         assertEquals("Intensità", italian.reactiveAuraIntensity)
         assertEquals("Consigliato", italian.reactiveAuraRecommended)
+
+        languages.filter { it.code != "en" }.forEach { strings ->
+            assertFalse("Volume bar title falls back to English for ${strings.code}", strings.playerVolumeBar == english.playerVolumeBar)
+            assertFalse("Volume bar subtitle falls back to English for ${strings.code}", strings.playerVolumeBarSubtitle == english.playerVolumeBarSubtitle)
+        }
+        assertEquals("Volume bar", english.playerVolumeBar)
+        assertEquals("Barra del volume", italian.playerVolumeBar)
+        assertEquals("Mostrar o controle de volume abaixo dos controles", LevyraStrings.forCode("pt-BR").playerVolumeBarSubtitle)
 
         val japanese = LevyraStrings.forCode("ja")
         assertEquals("カーム", japanese.reactiveAuraPresetCalm)

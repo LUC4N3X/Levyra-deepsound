@@ -353,6 +353,8 @@ class LevyraStrings private constructor(
     val playerBackgroundGradient: String get() = value("playerBackgroundGradient")
     val playerBackgroundReactiveAura: String get() = value("playerBackgroundReactiveAura")
     val reactiveAuraPresetCalm: String get() = value("reactiveAuraPresetCalm")
+    val playerVolumeBar: String get() = value("playerVolumeBar")
+    val playerVolumeBarSubtitle: String get() = value("playerVolumeBarSubtitle")
     val reactiveAuraPresetFlow: String get() = value("reactiveAuraPresetFlow")
     val reactiveAuraPresetPulse: String get() = value("reactiveAuraPresetPulse")
     val reactiveAuraIntensity: String get() = value("reactiveAuraIntensity")

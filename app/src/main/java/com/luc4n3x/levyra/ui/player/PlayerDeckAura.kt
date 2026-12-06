@@ -4,6 +4,13 @@ import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import com.luc4n3x.levyra.ui.components.LevyraMediaTitle
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -123,6 +130,7 @@ internal fun PlayerAuraDeck(
     durationMs: Long,
     labels: PlayerControlLabels,
     animated: Boolean,
+    showVolume: Boolean,
     onCollapse: () -> Unit,
     onMore: () -> Unit,
     onArtistClick: (Int) -> Unit,
@@ -193,8 +201,16 @@ internal fun PlayerAuraDeck(
                 onNext = onNext
             )
             Spacer(Modifier.height(10.dp))
-            PlayerOutputVolume()
-            Spacer(Modifier.height(8.dp))
+            AnimatedVisibility(
+                visible = showVolume,
+                enter = if (animated) fadeIn() + expandVertically() else EnterTransition.None,
+                exit = if (animated) fadeOut() + shrinkVertically() else ExitTransition.None
+            ) {
+                Column {
+                    PlayerOutputVolume()
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
             AuraUtilityRow(actions = slots.dockActions(track))
             Spacer(Modifier.height(6.dp))
         }

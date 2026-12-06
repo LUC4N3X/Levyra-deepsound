@@ -3131,31 +3131,18 @@ fun LevyraApp(
                 )
             }
 
-            val downloadsActive = state.downloadingTrackIds.isNotEmpty()
-            val downloadHudOverPlayer = state.selectedTab == LevyraTab.Player
-            AnimatedVisibility(
-                visible = downloadsActive,
-                modifier = Modifier
-                    .align(if (downloadHudOverPlayer) Alignment.TopCenter else Alignment.BottomCenter)
-                    .zIndex(18f)
-                    .padding(horizontal = 16.dp)
-                    .then(
-                        if (downloadHudOverPlayer) {
-                            Modifier.statusBarsPadding().padding(top = LevyraPlayerDesign.MinimumTouchTarget + LevyraPlayerDesign.SpaceLg)
-                        } else {
-                            Modifier.navigationBarsPadding().padding(bottom = downloadHudBottomPadding(state, dockSideBySide))
-                        }
-                    ),
-                enter = miniEnter,
-                exit = miniExit
-            ) {
-                com.luc4n3x.levyra.ui.download.DownloadProgressHud(
-                    queue = state.downloadQueue,
-                    savedTrackIds = state.downloadedTrackIds,
-                    onOpenDownloads = { showDownloadsFolder = true },
-                    onCancelAll = viewModel::cancelAllDownloads
-                )
-            }
+            com.luc4n3x.levyra.ui.download.DownloadHudOverlay(
+                visible = state.downloadingTrackIds.isNotEmpty(),
+                overPlayer = state.selectedTab == LevyraTab.Player,
+                playerTopReserve = LevyraPlayerDesign.MinimumTouchTarget + LevyraPlayerDesign.SpaceLg,
+                bottomReserve = downloadHudBottomPadding(state, dockSideBySide),
+                animationsEnabled = state.animationsEnabled,
+                queue = state.downloadQueue,
+                savedTrackIds = state.downloadedTrackIds,
+                onOpenDownloads = { showDownloadsFolder = true },
+                onCancelAll = viewModel::cancelAllDownloads,
+                modifier = Modifier.zIndex(18f)
+            )
 
             AnimatedVisibility(visible = state.showOnboarding, enter = overlayEnter, exit = overlayExit) {
                 if (state.showOnboarding) {

@@ -685,6 +685,7 @@ class PlayerViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::pla
     fun setPlayerBackground(mode: PlayerBackgroundMode) = root.setPlayerBackground(mode)
     fun setReactiveAuraPreset(preset: ReactiveAuraPreset) = root.setReactiveAuraPreset(preset)
     fun setReactiveAuraIntensity(intensity: Int) = root.setReactiveAuraIntensity(intensity)
+    fun setPlayerVolumeBar(visible: Boolean) = root.setPlayerVolumeBar(visible)
 }
 
 class LevyraScreenViewModelFactory internal constructor(

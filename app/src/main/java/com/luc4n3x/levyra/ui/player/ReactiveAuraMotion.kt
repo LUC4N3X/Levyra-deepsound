@@ -72,7 +72,7 @@ internal data class ReactiveAuraTuning(
             cycleSeconds = 100f,
             tempoGain = 0.40f,
             loudnessGain = 0.22f,
-            onsetGain = 0.10f,
+            onsetGain = 0.45f,
             nearAlpha = 0.37f,
             farAlpha = 0.21f,
             lobeRadius = 0.40f,
@@ -96,6 +96,12 @@ internal fun followToward(current: Float, target: Float, rate: Float, dtSeconds:
     if (dtSeconds <= 0f) return current
     val blend = 1f - exp(-rate * dtSeconds)
     return current + (target - current) * blend
+}
+
+internal fun auraPeak(samples: FloatArray): Float {
+    var peak = 0f
+    for (sample in samples) peak = max(peak, abs(sample))
+    return peak.coerceIn(0f, 1f)
 }
 
 internal fun auraLoudness(samples: FloatArray): Float {
@@ -122,11 +128,13 @@ internal class ReactiveAuraSignal {
     fun advance(samples: FloatArray, dtSeconds: Float) {
         hasSignal = samples.isNotEmpty()
         val level = auraLoudness(samples)
+        val peak = auraPeak(samples)
         loudness = followToward(loudness, level, if (level > loudness) LoudnessRise else LoudnessFall, dtSeconds)
-        fast = followToward(fast, level, FastRate, dtSeconds)
-        slow = followToward(slow, level, SlowRate, dtSeconds)
-        val lift = if (hasSignal) ((fast - slow) / (slow + OnsetFloor) * OnsetScale).coerceIn(0f, 1f) else 0f
-        onset = followToward(onset, lift, if (lift > onset) OnsetRise else OnsetFall, dtSeconds)
+        fast = followToward(fast, peak, FastRate, dtSeconds)
+        slow = followToward(slow, peak, SlowRate, dtSeconds)
+        val flux = (fast - slow) / (slow + OnsetFloor)
+        val lift = if (hasSignal) ((flux - OnsetThreshold) * OnsetScale).coerceIn(0f, 1f) else 0f
+        onset = max(lift, followToward(onset, 0f, OnsetFall, dtSeconds))
         if (level == 0f && settled) {
             loudness = 0f
             onset = 0f
@@ -144,12 +152,12 @@ internal class ReactiveAuraSignal {
     private companion object {
         const val LoudnessRise = 2.6f
         const val LoudnessFall = 1.1f
-        const val FastRate = 9f
-        const val SlowRate = 0.7f
-        const val OnsetRise = 7f
-        const val OnsetFall = 2.4f
-        const val OnsetFloor = 0.15f
-        const val OnsetScale = 2f
+        const val FastRate = 28f
+        const val SlowRate = 1.6f
+        const val OnsetFall = 6f
+        const val OnsetFloor = 0.05f
+        const val OnsetThreshold = 0.08f
+        const val OnsetScale = 3f
         const val SettledEpsilon = 0.003f
     }
 }
@@ -222,11 +230,14 @@ internal fun placeAuraLobe(
 }
 
 internal fun auraBreath(onset: Float, tuning: ReactiveAuraTuning): Float =
-    1f + 0.05f * tuning.onsetGain * onset.coerceIn(0f, 1f)
+    1f + (AuraBeatSwell * tuning.onsetGain * onset.coerceIn(0f, 1f)).coerceAtMost(AuraMaxSwell)
+
+internal fun auraBloom(onset: Float, tuning: ReactiveAuraTuning, presence: Float): Float =
+    (AuraBloomAlpha * tuning.onsetGain * onset.coerceIn(0f, 1f) * presence).coerceIn(0f, AuraBloomAlpha)
 
 internal fun auraGlow(tuning: ReactiveAuraTuning, base: Float, loudness: Float, onset: Float, presence: Float): Float {
     val lift = base * (tuning.loudnessGain * loudness.coerceIn(0f, 1f) +
-        0.28f * tuning.onsetGain * onset.coerceIn(0f, 1f))
+        AuraOnsetGlow * tuning.onsetGain * onset.coerceIn(0f, 1f))
     val headroom = (AuraMaxGlowAlpha - base).coerceAtLeast(0f)
     val lifted = if (headroom > 0f) base + headroom * lift / (headroom + lift) else base
     return (lifted * presence).coerceIn(0f, AuraMaxGlowAlpha)
@@ -253,7 +264,11 @@ internal fun auraTone(color: Color): Color {
     )
 }
 
+private const val AuraBeatSwell = 0.5f
+private const val AuraMaxSwell = 0.4f
+private const val AuraOnsetGlow = 1.6f
+private const val AuraBloomAlpha = 0.6f
 private const val AuraMaxSaturation = 0.62f
-private const val AuraMaxGlowAlpha = 0.62f
+private const val AuraMaxGlowAlpha = 0.72f
 private const val AuraMinValue = 0.42f
 private const val AuraMaxValue = 0.80f

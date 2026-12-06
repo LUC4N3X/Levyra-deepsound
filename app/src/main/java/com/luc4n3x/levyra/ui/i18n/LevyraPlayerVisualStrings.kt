@@ -20,6 +20,8 @@ internal val playerVisualKeys = setOf(
     "reactiveAuraPresetPulse",
     "reactiveAuraIntensity",
     "reactiveAuraRecommended",
+    "playerVolumeBar",
+    "playerVolumeBarSubtitle",
     "enterImmersive",
     "exitImmersive"
 ) + liveChatKeys + diagnosticsKeys + playerColorKeys
@@ -211,12 +213,63 @@ private val reactiveAuraLabels: Map<String, ReactiveAuraLabels> = mapOf(
     "gu" to ReactiveAuraLabels("શાંત", "પલ્સ", "તીવ્રતા", "ભલામણ કરેલ")
 )
 
+private val playerVolumeBarLabels: Map<String, Pair<String, String>> = mapOf(
+    "en" to ("Volume bar" to "Show the volume slider below the controls"),
+    "it" to ("Barra del volume" to "Mostra il cursore del volume sotto i controlli"),
+    "es" to ("Barra de volumen" to "Muestra el control de volumen bajo los controles"),
+    "fr" to ("Barre de volume" to "Afficher le curseur de volume sous les commandes"),
+    "de" to ("Lautstärkeleiste" to "Lautstärkeregler unter der Steuerung anzeigen"),
+    "pt" to ("Barra de volume" to "Mostrar o controlo de volume por baixo dos controlos"),
+    "pt-BR" to ("Barra de volume" to "Mostrar o controle de volume abaixo dos controles"),
+    "nl" to ("Volumebalk" to "Toon de volumeschuif onder de bediening"),
+    "pl" to ("Pasek głośności" to "Pokaż suwak głośności pod przyciskami"),
+    "ro" to ("Bara de volum" to "Afișează glisorul de volum sub comenzi"),
+    "el" to ("Μπάρα έντασης" to "Εμφάνιση του ρυθμιστικού έντασης κάτω από τα χειριστήρια"),
+    "sv" to ("Volymreglage" to "Visa volymreglaget under kontrollerna"),
+    "da" to ("Lydstyrkebjælke" to "Vis lydstyrkeskyderen under knapperne"),
+    "cs" to ("Panel hlasitosti" to "Zobrazit posuvník hlasitosti pod ovládáním"),
+    "uk" to ("Панель гучності" to "Показувати повзунок гучності під кнопками керування"),
+    "ru" to ("Полоса громкости" to "Показывать ползунок громкости под кнопками управления"),
+    "tr" to ("Ses çubuğu" to "Ses kaydırıcısını kontrollerin altında göster"),
+    "ar" to ("شريط الصوت" to "إظهار شريط تمرير الصوت أسفل عناصر التحكم"),
+    "zh" to ("音量条" to "在控制按钮下方显示音量滑块"),
+    "ja" to ("音量バー" to "操作ボタンの下に音量スライダーを表示"),
+    "ko" to ("볼륨 바" to "컨트롤 아래에 볼륨 슬라이더 표시"),
+    "hi" to ("वॉल्यूम बार" to "कंट्रोल के नीचे वॉल्यूम स्लाइडर दिखाएं"),
+    "id" to ("Bilah volume" to "Tampilkan penggeser volume di bawah kontrol"),
+    "vi" to ("Thanh âm lượng" to "Hiện thanh trượt âm lượng bên dưới các nút điều khiển"),
+    "th" to ("แถบระดับเสียง" to "แสดงแถบเลื่อนระดับเสียงใต้ปุ่มควบคุม"),
+    "fil" to ("Bar ng volume" to "Ipakita ang volume slider sa ilalim ng mga kontrol"),
+    "he" to ("סרגל עוצמת קול" to "הצגת מחוון עוצמת הקול מתחת לפקדים"),
+    "fi" to ("Äänenvoimakkuuspalkki" to "Näytä äänenvoimakkuuden liukusäädin säätimien alla"),
+    "et" to ("Helitugevuse riba" to "Näita helitugevuse liugurit juhtnuppude all"),
+    "sk" to ("Panel hlasitosti" to "Zobraziť posúvač hlasitosti pod ovládaním"),
+    "hr" to ("Traka glasnoće" to "Prikaži klizač glasnoće ispod kontrola"),
+    "sr" to ("Трака јачине звука" to "Прикажи клизач јачине звука испод контрола"),
+    "sq" to ("Shiriti i volumit" to "Shfaq rrëshqitësin e volumit poshtë kontrolleve"),
+    "bg" to ("Лента за звука" to "Показване на плъзгача за звука под бутоните"),
+    "hu" to ("Hangerősáv" to "Hangerő-csúszka megjelenítése a vezérlők alatt"),
+    "nb" to ("Volumlinje" to "Vis volumglidebryteren under kontrollene"),
+    "ca" to ("Barra de volum" to "Mostra el control de volum sota els controls"),
+    "kk" to ("Дыбыс жолағы" to "Басқару түймелерінің астында дыбыс жүгірткісін көрсету"),
+    "fa" to ("نوار صدا" to "نمایش لغزنده صدا زیر کنترل‌ها"),
+    "zh-Hant" to ("音量列" to "在控制按鈕下方顯示音量滑桿"),
+    "bn" to ("ভলিউম বার" to "কন্ট্রোলের নিচে ভলিউম স্লাইডার দেখান"),
+    "ms" to ("Bar kelantangan" to "Tunjukkan peluncur kelantangan di bawah kawalan"),
+    "ur" to ("والیوم بار" to "کنٹرولز کے نیچے والیوم سلائیڈر دکھائیں"),
+    "ta" to ("ஒலியளவு பட்டை" to "கட்டுப்பாடுகளுக்குக் கீழே ஒலியளவு ஸ்லைடரைக் காட்டு"),
+    "te" to ("వాల్యూమ్ బార్" to "కంట్రోల్స్ కింద వాల్యూమ్ స్లైడర్‌ను చూపించు"),
+    "mr" to ("व्हॉल्यूम बार" to "नियंत्रणांखाली व्हॉल्यूम स्लायडर दाखवा"),
+    "gu" to ("વોલ્યુમ બાર" to "નિયંત્રણો નીચે વોલ્યુમ સ્લાઇડર બતાવો")
+)
+
 private const val ReactiveAuraName = "Reactive Aura"
 private const val ReactiveAuraFlowName = "Flow"
 
 internal fun playerVisualLocalizationEntries(code: String): Map<String, String> {
     val extra = localizedValueOrEnglish(playerBackgroundExtraLabels, code)
     val aura = localizedValueOrEnglish(reactiveAuraLabels, code)
+    val volumeBar = localizedValueOrEnglish(playerVolumeBarLabels, code)
     return localizedBundleOrEnglish(playerVisualBundles, code) + liveChatLocalizationEntries(code) +
         diagnosticsLocalizationEntries(code) + playerColorLocalizationEntries(code) + mapOf(
             "playerBackgroundAurora" to extra.first,
@@ -226,7 +279,9 @@ internal fun playerVisualLocalizationEntries(code: String): Map<String, String> 
             "reactiveAuraPresetFlow" to ReactiveAuraFlowName,
             "reactiveAuraPresetPulse" to aura.pulse,
             "reactiveAuraIntensity" to aura.intensity,
-            "reactiveAuraRecommended" to aura.recommended
+            "reactiveAuraRecommended" to aura.recommended,
+            "playerVolumeBar" to volumeBar.first,
+            "playerVolumeBarSubtitle" to volumeBar.second
         )
 }
 

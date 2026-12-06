@@ -28,6 +28,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +42,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 enum class DiscoveryFeedStatus { Idle, Loading, Ready, Empty, Error }
@@ -161,13 +163,13 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
         }
     }
 
-    private suspend fun buildDaily(today: Long): List<DiscoveryCard> {
+    private suspend fun buildDaily(today: Long): List<DiscoveryCard> = withContext(Dispatchers.Default) {
         val profile = root.discoveryProfile()
         val personalSeeds = profile.seeds.ifEmpty { runCatchingSafely { root.onboardingDiscoverySeeds() }.orEmpty() }
-        val personal = dailyFrom(profile.copy(seeds = personalSeeds), today)
-        if (personal.isNotEmpty()) return personal
-        val chartSeeds = runCatchingSafely { root.chartDiscoverySeeds(profile.market) }.orEmpty()
-        return dailyFrom(profile.copy(seeds = chartSeeds), today)
+        dailyFrom(profile.copy(seeds = personalSeeds), today).ifEmpty {
+            val chartSeeds = runCatchingSafely { root.chartDiscoverySeeds(profile.market) }.orEmpty()
+            dailyFrom(profile.copy(seeds = chartSeeds), today)
+        }
     }
 
     private suspend fun dailyFrom(profile: com.luc4n3x.levyra.feature.discovery.DiscoveryTasteProfile, today: Long): List<DiscoveryCard> {
@@ -391,7 +393,7 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
         loadJob = viewModelScope.launch {
             try {
                 interactions = runCatchingSafely { interactionStore.load() } ?: interactions
-                val result = engine.build(root.discoveryProfile(), interactions, FEED_SIZE, dayRotation(), feed.value.request)
+                val result = buildFeed(interactions, dayRotation())
                 loadedLanguage = language
                 loadedAtMs = System.currentTimeMillis()
                 failedKeys.clear()
@@ -422,7 +424,7 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
         moreJob = viewModelScope.launch {
             val known = feed.value.deck.cards.associate { it.key to 0L }
             val result = runCatchingSafely {
-                engine.build(root.discoveryProfile(), interactions.copy(dismissed = interactions.dismissed + known), FEED_SIZE, dayRotation() + 1, feed.value.request)
+                buildFeed(interactions.copy(dismissed = interactions.dismissed + known), dayRotation() + 1)
             } ?: return@launch
             if (result.cards.isNotEmpty()) {
                 feed.update { it.copy(deck = it.deck.appended(result.cards), status = DiscoveryFeedStatus.Ready) }
@@ -431,6 +433,10 @@ class DiscoveryViewModel internal constructor(private val root: LevyraViewModel)
                 feed.update { it.copy(status = DiscoveryFeedStatus.Empty) }
             }
         }
+    }
+
+    private suspend fun buildFeed(current: DiscoveryInteractions, feedRotation: Long) = feed.value.request.let { request ->
+        withContext(Dispatchers.Default) { engine.build(root.discoveryProfile(), current, FEED_SIZE, feedRotation, request) }
     }
 
     private fun post(kind: DiscoveryMessageKind) {

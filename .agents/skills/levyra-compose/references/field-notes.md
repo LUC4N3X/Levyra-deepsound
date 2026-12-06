@@ -44,3 +44,8 @@ Hard limits and traps found in Levyra Compose code.
   can share the same first playlist. Exclude artwork already used by another
   category when resolving, re-check inside the state update, and dedupe
   persisted snapshots on load.
+- Audio-reactive visuals must detect beats on the waveform peak with an instant
+  attack and a ~170 ms release (fast/slow peak flux), not on the compressed
+  mean level: the old Reactive Aura swelled 0.5% on the default preset and
+  users read it as static. A beat should move scale by roughly 8-20% and add a
+  bloom behind the artwork; a steady level must not fire beats.
