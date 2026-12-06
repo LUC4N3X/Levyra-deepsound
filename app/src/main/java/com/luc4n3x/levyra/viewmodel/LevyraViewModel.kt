@@ -1707,7 +1707,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         LevyraWidgetBridge.onToggle = { togglePlay() }
         LevyraWidgetBridge.onNext = { next() }
         LevyraWidgetBridge.onPrevious = { previous() }
-        LevyraWidgetBridge.onTrackCompleted = { onTrackCompleted() }
+        LevyraWidgetBridge.onTrackCompleted = { if (player.claimCompletion()) onTrackCompleted() }
         updateWidget()
         refreshHomeResonanceComments(startupResonanceTracks)
     }

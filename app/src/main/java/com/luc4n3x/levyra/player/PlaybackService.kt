@@ -1403,10 +1403,10 @@ class PlaybackService : MediaLibraryService() {
                     pausePlaybackForSleepTimer()
                     return
                 }
-                if (LevyraWidgetBridge.onNext == null && !isQueueTransitionInProgress) {
-                    skipQueue(forward = true, respectRepeatOne = true, autoAdvance = true)
-                } else {
-                    holdEndedForExternalAdvance()
+                when {
+                    isQueueTransitionInProgress -> holdEndedForExternalAdvance(deliverCompletion = false)
+                    LevyraWidgetBridge.onNext != null -> holdEndedForExternalAdvance(deliverCompletion = true)
+                    else -> skipQueue(forward = true, respectRepeatOne = true, autoAdvance = true)
                 }
             }
 
@@ -2313,9 +2313,12 @@ class PlaybackService : MediaLibraryService() {
         return generation
     }
 
-    private fun holdEndedForExternalAdvance() {
+    private fun holdEndedForExternalAdvance(deliverCompletion: Boolean) {
         val generation = beginAutoAdvanceSuppression()
         serviceScope.launch {
+            if (deliverCompletion && autoAdvanceEndedSuppressed && generation == autoAdvanceSuppressionGeneration) {
+                LevyraWidgetBridge.onTrackCompleted?.invoke()
+            }
             delay(EXTERNAL_ADVANCE_HOLD_MS)
             endAutoAdvanceSuppression(generation)
         }
