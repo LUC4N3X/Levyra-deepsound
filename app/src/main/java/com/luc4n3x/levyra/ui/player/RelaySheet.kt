@@ -422,32 +422,7 @@ private fun RelayRemotePlayer(
         }
     }
     if (track == null) return
-    val position by produceState(snapshot.positionAt(System.currentTimeMillis()), snapshot) {
-        while (true) {
-            value = snapshot.positionAt(System.currentTimeMillis())
-            if (!snapshot.state.playing) break
-            delay(500)
-        }
-    }
-    var scrubbing by remember(snapshot.state.track?.id) { mutableStateOf<Float?>(null) }
-    val duration = state.durationMs.coerceAtLeast(1L)
-    Column {
-        Slider(
-            value = scrubbing ?: (position.toFloat() / duration).coerceIn(0f, 1f),
-            onValueChange = { scrubbing = it },
-            onValueChangeFinished = {
-                scrubbing?.let { viewModel.sendRelayCommand(RelayCommand.Seek((it * duration).toLong())) }
-                scrubbing = null
-            },
-            enabled = state.durationMs > 0,
-            colors = SliderDefaults.colors(thumbColor = surfaces.active, activeTrackColor = surfaces.active, inactiveTrackColor = surfaces.controlQuiet)
-        )
-        Row(Modifier.fillMaxWidth()) {
-            Text(relayTime(scrubbing?.let { (it * duration).toLong() } ?: position), style = MaterialTheme.typography.labelSmall, color = surfaces.contentMuted)
-            Spacer(Modifier.weight(1f))
-            Text(relayTime(state.durationMs), style = MaterialTheme.typography.labelSmall, color = surfaces.contentMuted)
-        }
-    }
+    RelaySeekBar(viewModel, snapshot, surfaces)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -506,6 +481,37 @@ private fun RelayRemotePlayer(
             modifier = Modifier.weight(1f).semantics { contentDescription = strings.relayVolume },
             colors = SliderDefaults.colors(thumbColor = surfaces.content, activeTrackColor = surfaces.content, inactiveTrackColor = surfaces.controlQuiet)
         )
+    }
+}
+
+@Composable
+private fun RelaySeekBar(viewModel: LevyraViewModel, snapshot: RelayRemoteSnapshot, surfaces: PlayerSurfaceTokens) {
+    val state = snapshot.state
+    val position by produceState(snapshot.positionAt(System.currentTimeMillis()), snapshot) {
+        while (true) {
+            value = snapshot.positionAt(System.currentTimeMillis())
+            if (!state.playing) break
+            delay(500)
+        }
+    }
+    var scrubbing by remember(state.track?.id) { mutableStateOf<Float?>(null) }
+    val duration = state.durationMs.coerceAtLeast(1L)
+    Column {
+        Slider(
+            value = scrubbing ?: (position.toFloat() / duration).coerceIn(0f, 1f),
+            onValueChange = { scrubbing = it },
+            onValueChangeFinished = {
+                scrubbing?.let { viewModel.sendRelayCommand(RelayCommand.Seek((it * duration).toLong())) }
+                scrubbing = null
+            },
+            enabled = state.durationMs > 0,
+            colors = SliderDefaults.colors(thumbColor = surfaces.active, activeTrackColor = surfaces.active, inactiveTrackColor = surfaces.controlQuiet)
+        )
+        Row(Modifier.fillMaxWidth()) {
+            Text(relayTime(scrubbing?.let { (it * duration).toLong() } ?: position), style = MaterialTheme.typography.labelSmall, color = surfaces.contentMuted)
+            Spacer(Modifier.weight(1f))
+            Text(relayTime(state.durationMs), style = MaterialTheme.typography.labelSmall, color = surfaces.contentMuted)
+        }
     }
 }
 

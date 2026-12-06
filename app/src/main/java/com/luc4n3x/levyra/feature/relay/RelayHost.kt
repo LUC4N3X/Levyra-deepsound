@@ -294,12 +294,12 @@ class RelayHost(
 
     private fun isUniqueLocalIpv6(address: InetAddress): Boolean {
         val bytes = address.address
-        return bytes.size == 16 && (bytes[0].toInt() and 0xfe) == 0xfc
+        return bytes.size == 16 && bytes[0].toInt() and 0xfe == 0xfc
     }
 
     private fun isCarrierGradeNat(address: InetAddress): Boolean {
         val bytes = address.address
-        return bytes.size == 4 && (bytes[0].toInt() and 0xff) == 100 && (bytes[1].toInt() and 0xc0) == 64
+        return bytes.size == 4 && bytes[0].toInt() and 0xff == 100 && bytes[1].toInt() and 0xc0 == 64
     }
 
     companion object {
