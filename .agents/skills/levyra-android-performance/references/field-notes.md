@@ -114,3 +114,11 @@ caused real regressions.
   Settings.
 - The first Settings open after a cold start costs about 4 frames of 33 ms:
   first composition plus first shader use. Later opens show 0-1 slow frames.
+- ANR reports blocked in `HardwareRenderer.nSyncAndDrawFrame` (#1476): the main
+  thread is only waiting for the RenderThread, so the summary now adds the
+  RenderThread state and native frames (GPU driver, hwui). App paths under
+  `/data/app` are reduced to `<package>/<file>` instead of being redacted,
+  because a fully redacted library path hides which library a stuck thread
+  belongs to. The GitHub preview keeps the whole summary at the top and the
+  runtime/memory tail at the bottom; the middle of the full trace is what gets
+  cut.
