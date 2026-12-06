@@ -114,11 +114,13 @@ internal object CrashReporting {
             return
         }
         val anr = exit.reason == ApplicationExitInfo.REASON_ANR
-        val trace = if (anr) {
-            runCatching { exit.traceInputStream?.use { it.readLimited(MAX_EXIT_TRACE_BYTES).toString(Charsets.UTF_8) } }
+        val trace = when {
+            anr -> runCatching { exit.traceInputStream?.use { it.readLimited(MAX_EXIT_TRACE_BYTES).toString(Charsets.UTF_8) } }
                 .getOrNull().orEmpty()
-        } else {
-            ""
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> runCatching {
+                exit.traceInputStream?.use { formatNativeTombstone(it.readLimited(MAX_TOMBSTONE_BYTES)) }
+            }.getOrNull().orEmpty()
+            else -> ""
         }
         store(context).save(
             createSystemExitReport(
@@ -170,7 +172,8 @@ internal object CrashReporting {
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.R)
     private fun sessionContext(context: Context, exit: ApplicationExitInfo): CrashContext {
-        val runtime = "configuration: ${describe(context.resources.configuration)}"
+        val runtime = "configuration: ${describe(context.resources.configuration)}\n" +
+            "memory: ${formatExitMemory(exit.pss, exit.rss)}"
         return CrashSession.readFor(sessionDirectory(context), exit.pid, exit.timestamp)
             ?.toContext(exit.timestamp, currentContext.presentation, runtime)
             ?: CrashContext(presentation = currentContext.presentation, runtime = runtime)
@@ -191,8 +194,25 @@ internal object CrashReporting {
         appendLine("process_uptime: ${formatCrashAge(SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime())}")
         val context = appContext ?: return@buildString
         appendLine("configuration: ${describe(context.resources.configuration)}")
+        memorySnapshot(context)?.let { appendLine("memory: $it") }
         previousProcessExit(context)?.let { appendLine("previous_process_exit: $it") }
     }.trimEnd()
+
+    private fun memorySnapshot(context: Context): String? = runCatching {
+        val runtime = Runtime.getRuntime()
+        val manager = context.getSystemService(ActivityManager::class.java)
+        val device = ActivityManager.MemoryInfo().also { manager.getMemoryInfo(it) }
+        formatMemorySnapshot(
+            javaUsedBytes = runtime.totalMemory() - runtime.freeMemory(),
+            javaMaxBytes = runtime.maxMemory(),
+            nativeBytes = android.os.Debug.getNativeHeapAllocatedSize(),
+            deviceAvailBytes = device.availMem,
+            deviceTotalBytes = device.totalMem,
+            deviceLow = device.lowMemory,
+            memoryClassMb = manager.memoryClass,
+            lowRamDevice = manager.isLowRamDevice
+        )
+    }.getOrNull()
 
     private fun previousProcessExit(context: Context): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null

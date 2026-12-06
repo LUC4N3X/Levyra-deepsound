@@ -73,6 +73,10 @@ caused real regressions.
   `ApplicationExitInfo` (`REASON_ANR` trace, `REASON_CRASH_NATIVE`) rebuilds
   them as a crash report on the next launch; test with `kill -SEGV <pid>`, not
   SIGSTOP (that ends as a force stop and spams ANR dialogs).
+- On API 31+ a `REASON_CRASH_NATIVE` exit carries the tombstone as protobuf
+  (`tombstone.proto`) in `traceInputStream`; `formatNativeTombstone` decodes the
+  signal, abort message, causes and the crashing and main thread backtraces
+  with the SABR `ProtoReader`. Before #1468 native reports said "no trace".
 - The raw ANR dump puts `Debug Store`, `CriticalEventLog` and class-loader
   lines before `"main"`, so a head/tail excerpt of the issue URL lost the main
   stack (#1465). `anrTraceWithSummary` puts the subject, main thread frames and

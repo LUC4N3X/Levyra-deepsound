@@ -204,6 +204,24 @@ class CrashReportingTest {
         assertTrue(body.contains("at android.view.Choreographer.doFrame(Choreographer.java:1383)"))
     }
 
+    @Test fun wrappedReleaseCrashPrintsTheMapIdOnce() {
+        val mapId = "874b289e0104d571b1715c3a38366ba1a7ca9e64762cc653717d4d16b3d14fb5"
+        val root = IllegalArgumentException("recycled").apply {
+            stackTrace = arrayOf(StackTraceElement("c5", "b", "r8-map-id-$mapId", 49))
+        }
+        val error = RuntimeException("wrapper", root).apply {
+            stackTrace = arrayOf(StackTraceElement("ct4", "run", "r8-map-id-$mapId", 178))
+        }
+        val body = report(error = error).body
+        assertEquals(1, Regex(mapId).findAll(body).count())
+        assertTrue(body.contains("Root cause: java.lang.IllegalArgumentException: recycled at c5.b(SourceFile:49)"))
+    }
+
+    @Test fun exitMemoryUsesOnlyTheExitRecord() {
+        assertEquals("PSS 600 MB, RSS 854 MB at exit (heap breakdown and device memory not recorded)", formatExitMemory(614_400, 874_708))
+        assertEquals("PSS not recorded, RSS not recorded at exit (heap breakdown and device memory not recorded)", formatExitMemory(0, 0))
+    }
+
     @Test fun traceWithoutMapIdIsLeftUntouched() {
         val body = report().body
         assertFalse(body.contains("R8 map id:"))
@@ -223,6 +241,28 @@ class CrashReportingTest {
         )
         assertEquals("42s", formatCrashAge(42_999))
         assertEquals("2m5s", formatCrashAge(125_000))
+    }
+
+    @Test fun wrappedCrashNamesTheRootCauseBeforeTheTrace() {
+        val root = IllegalArgumentException("cannot use a recycled source in createBitmap")
+        val body = report(error = RuntimeException("artwork failed", IllegalStateException("decode", root))).body
+        val line = "Root cause: java.lang.IllegalArgumentException: cannot use a recycled source in createBitmap at "
+        assertTrue(body.contains("Thread: test-worker (id="))
+        assertTrue(body.contains(line))
+        assertTrue(body.indexOf(line) < body.indexOf("````text"))
+        assertFalse(report().body.contains("Root cause:"))
+    }
+
+    @Test fun memorySnapshotReportsHeapsAndDevicePressure() {
+        val mb = 1024L * 1024L
+        assertEquals(
+            "java heap 250/256 MB, native heap 80 MB, device available 120/3800 MB (low), memory class 256 MB, low-RAM device",
+            formatMemorySnapshot(250 * mb, 256 * mb, 80 * mb, 120 * mb, 3800 * mb, true, 256, true)
+        )
+        assertEquals(
+            "java heap 10/512 MB, native heap 5 MB, device available 2000/8000 MB, memory class 256 MB",
+            formatMemorySnapshot(10 * mb, 512 * mb, 5 * mb, 2000 * mb, 8000 * mb, false, 256, false)
+        )
     }
 
     @Test fun reportCarriesRecentActivityAndRuntimeContext() {

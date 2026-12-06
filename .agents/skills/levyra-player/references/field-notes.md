@@ -113,3 +113,8 @@ changes.
 - The model download resumes with an HTTP `Range` request. The GitHub release
   asset URL redirects to a CDN that returns `206` with a matching
   `Content-Range`, so the partial `.part` file is kept and continued.
+- Session artwork path (#1467): Media3 1.11.1 wraps the session bitmap loader as
+  `CacheBitmapLoader(SizeLimitedBitmapLoader(loader, limit, makeShared = true))`.
+  On API 31+ `makeShared` hands `asShared()` copies to the notification and to
+  `MediaSession.setMetadata`, so a "recycled source in createBitmap" crash there
+  is about a Media3-owned copy: no Levyra code holds that object.
