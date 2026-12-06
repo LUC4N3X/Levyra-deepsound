@@ -69,7 +69,7 @@ int UsbFsDevice::control(uint8_t type, uint8_t request, uint16_t value, uint16_t
     return result < 0 ? -errno : result;
 }
 
-int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
+int UsbFsDevice::readConfiguration(uint8_t& configuration) {
     if (openError_ != 0) return openError_;
     const int speed = ioctl(descriptor_, USBDEVFS_GET_SPEED);
     if (speed < 0) return -errno;
@@ -77,10 +77,42 @@ int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
     constexpr int kUsbSpeedHigh = 3;
     if (speed != kUsbSpeedFull && speed != kUsbSpeedHigh) return -ENOTSUP;
     highSpeed_ = speed == kUsbSpeedHigh;
-    uint8_t configuration = 0;
     const int read = control(0x80, kGetConfiguration, 0, 0, &configuration, 1);
     if (read != 1) return read < 0 ? read : -EPROTO;
-    profiles_ = parseDescriptors(descriptors, size, configuration);
+    return 0;
+}
+
+std::vector<RateRange> UsbFsDevice::readClockRanges(const StreamProfile& profile) const {
+    std::array<uint8_t, 2 + 64 * 12> ranges{};
+    const int header = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
+                               ranges.data(), 2);
+    const size_t count = header == 2 ? readLittleEndian(ranges.data(), 2) : 64;
+    if (count == 0 || count > 64) return {};
+    const auto requested = static_cast<uint16_t>(2 + count * 12);
+    const int length = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
+                               ranges.data(), requested);
+    if (length <= 0) return {};
+    return parseClockRanges(ranges.data(), static_cast<size_t>(length));
+}
+
+std::vector<RateRange> UsbFsDevice::readClockRates(const StreamProfile& profile) {
+    if (claim(profile.controlInterface) < 0) return {};
+    auto rates = readClockRanges(profile);
+    if (rates.empty() || (profile.clockControls & 3) != 3) {
+        rates.clear();
+        uint8_t current[4]{};
+        const int readCurrent = control(kReadInterface, kCurrent, kFrequencyControl,
+                                        clockIndex(profile), current, sizeof(current));
+        const auto rate = readLittleEndian(current, sizeof(current));
+        if (readCurrent == sizeof(current) && rate > 0 && rate <= 1536000) {
+            rates.push_back({rate, rate, 0});
+        }
+    }
+    release(profile.controlInterface);
+    return rates;
+}
+
+void UsbFsDevice::resolveClockRates() {
     std::vector<std::pair<uint16_t, std::vector<RateRange>>> clocks;
     for (auto& profile : profiles_) {
         if (profile.audioClass != AudioClass::Uac2) continue;
@@ -93,33 +125,17 @@ int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
             continue;
         }
         if (clocks.size() >= 16) continue;
-        if (claim(profile.controlInterface) < 0) {
-            clocks.emplace_back(clock, std::vector<RateRange>{});
-            continue;
-        }
-        std::array<uint8_t, 2 + 64 * 12> ranges{};
-        const int header = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
-                                   ranges.data(), 2);
-        const size_t count = header == 2 ? readLittleEndian(ranges.data(), 2) : 64;
-        if (count > 0 && count <= 64) {
-            const auto requested = static_cast<uint16_t>(2 + count * 12);
-            const int length = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
-                                       ranges.data(), requested);
-            if (length > 0) profile.rates = parseClockRanges(ranges.data(), static_cast<size_t>(length));
-        }
-        if (profile.rates.empty() || (profile.clockControls & 3) != 3) {
-            uint8_t current[4]{};
-            const int readCurrent = control(kReadInterface, kCurrent, kFrequencyControl,
-                                            clockIndex(profile), current, sizeof(current));
-            const auto rate = readLittleEndian(current, sizeof(current));
-            profile.rates.clear();
-            if (readCurrent == sizeof(current) && rate > 0 && rate <= 1536000) {
-                profile.rates.push_back({rate, rate, 0});
-            }
-        }
-        release(profile.controlInterface);
+        profile.rates = readClockRates(profile);
         clocks.emplace_back(clock, profile.rates);
     }
+}
+
+int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
+    uint8_t configuration = 0;
+    const int configured = readConfiguration(configuration);
+    if (configured < 0) return configured;
+    profiles_ = parseDescriptors(descriptors, size, configuration);
+    resolveClockRates();
     profiles_.erase(std::remove_if(profiles_.begin(), profiles_.end(), [this](const auto& profile) {
         const auto capacity = profile.data.capacity(highSpeed_);
         const bool feedback = profile.synchronization == Synchronization::Asynchronous;
@@ -158,14 +174,25 @@ int UsbFsDevice::alternate(uint8_t interface, uint8_t setting) const {
     return ioctl(descriptor_, USBDEVFS_SETINTERFACE, &alternateSetting) < 0 ? -errno : 0;
 }
 
+int UsbFsDevice::awaitValidClock(uint16_t index) const {
+    const auto deadline = std::chrono::steady_clock::now() + 200ms;
+    while (true) {
+        uint8_t valid = 0;
+        const int read = control(kReadInterface, kCurrent, kClockValidityControl, index, &valid, 1);
+        if (read != 1) return read < 0 ? read : -EPROTO;
+        if (valid == 1) return 0;
+        if (std::chrono::steady_clock::now() >= deadline) return -ETIMEDOUT;
+        std::this_thread::sleep_for(10ms);
+    }
+}
+
 int UsbFsDevice::setRate(const StreamProfile& profile, uint32_t rate) {
     if (profile.audioClass == AudioClass::Uac1 && !profile.endpointRateControl) return 0;
     const bool uac2 = profile.audioClass == AudioClass::Uac2;
     const uint16_t index = uac2 ? clockIndex(profile) : profile.data.address;
     const uint16_t size = uac2 ? 4 : 3;
     uint8_t bytes[4]{};
-    const bool writable = !uac2 || (profile.clockControls & 3) == 3;
-    if (writable) {
+    if (!uac2 || (profile.clockControls & 3) == 3) {
         writeLittleEndian(rate, bytes, size);
         const int set = control(uac2 ? kWriteInterface : kWriteEndpoint, kCurrent,
                                 kFrequencyControl, index, bytes, size);
@@ -174,17 +201,7 @@ int UsbFsDevice::setRate(const StreamProfile& profile, uint32_t rate) {
     const int read = control(uac2 ? kReadInterface : kReadEndpoint, uac2 ? kCurrent : kUac1GetCurrent,
                              kFrequencyControl, index, bytes, size);
     if (read != size || readLittleEndian(bytes, size) != rate) return read < 0 ? read : -EPROTO;
-    if (uac2 && (profile.clockControls & 4) != 0) {
-        const auto deadline = std::chrono::steady_clock::now() + 200ms;
-        while (true) {
-            const int valid = control(kReadInterface, kCurrent, kClockValidityControl, index, bytes, 1);
-            if (valid != 1) return valid < 0 ? valid : -EPROTO;
-            if (bytes[0] == 1) break;
-            if (std::chrono::steady_clock::now() >= deadline) return -ETIMEDOUT;
-            std::this_thread::sleep_for(10ms);
-        }
-    }
-    return 0;
+    return uac2 && (profile.clockControls & 4) != 0 ? awaitValidClock(index) : 0;
 }
 
 int UsbFsDevice::configure(const StreamProfile& profile, uint32_t rate) {

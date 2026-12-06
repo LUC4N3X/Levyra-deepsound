@@ -107,23 +107,10 @@ internal class PureDirectSink(
         val connection = route ?: return standard.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
         val format = config?.format ?: return false
         if (connection.revoked) throwWriteError(connection, format, PureDirectConnection.DEVICE_GONE)
-        val current = activeFormat
-        if (current != null && !current.samePcm(format)) {
-            playToEndOfStream()
-            if (!isEnded()) return false
-            clearStream(connection)
-        }
+        if (!finishPreviousFormat(connection, format)) return false
         if (!streamStarted && !startStream(connection, format)) return false
+        applyFormat(connection, format)
         val frameSize = format.channelCount * (format.pureDirectBits() / 8)
-        if (activeFormat !== format || applyEncoderDelay) {
-            if (applyEncoderDelay || activeFormat == null) {
-                val set = connection.setPadding(format.encoderPadding)
-                if (!set) throwWriteError(connection, format, PureDirectConnection.INVALID)
-                delayFrames = if (applyEncoderDelay) format.encoderDelay else 0
-            }
-            activeFormat = format
-            applyEncoderDelay = false
-        }
         if (buffer.remaining() % frameSize != 0) {
             throwWriteError(connection, format, PureDirectConnection.INVALID)
         }
@@ -133,13 +120,40 @@ internal class PureDirectSink(
         if (!buffer.hasRemaining()) return true
         poll(connection)
         if (stats[7] != 0L) throwWriteError(connection, format, stats[7].toInt())
+        updateStartTime(format, presentationTimeUs, trimmed)
+        writeBuffer(connection, format, buffer, frameSize)
+        return !buffer.hasRemaining()
+    }
 
-        if (startUs == AudioSink.CURRENT_POSITION_NOT_SET || discontinuity) {
-            val trimmedUs = framesToUs(trimmed.toLong(), format.sampleRate)
-            startUs = (presentationTimeUs + trimmedUs).coerceAtLeast(0) - framesToUs(writtenFrames, format.sampleRate)
-            if (discontinuity) listener?.onPositionDiscontinuity()
-            discontinuity = false
+    private fun finishPreviousFormat(connection: PureDirectPcmRoute, format: Format): Boolean {
+        val current = activeFormat ?: return true
+        if (current.samePcm(format)) return true
+        playToEndOfStream()
+        if (!isEnded()) return false
+        clearStream(connection)
+        return true
+    }
+
+    private fun applyFormat(connection: PureDirectPcmRoute, format: Format) {
+        if (activeFormat === format && !applyEncoderDelay) return
+        if (applyEncoderDelay || activeFormat == null) {
+            val set = connection.setPadding(format.encoderPadding)
+            if (!set) throwWriteError(connection, format, PureDirectConnection.INVALID)
+            delayFrames = if (applyEncoderDelay) format.encoderDelay else 0
         }
+        activeFormat = format
+        applyEncoderDelay = false
+    }
+
+    private fun updateStartTime(format: Format, presentationTimeUs: Long, trimmed: Int) {
+        if (startUs != AudioSink.CURRENT_POSITION_NOT_SET && !discontinuity) return
+        val trimmedUs = framesToUs(trimmed.toLong(), format.sampleRate)
+        startUs = (presentationTimeUs + trimmedUs).coerceAtLeast(0) - framesToUs(writtenFrames, format.sampleRate)
+        if (discontinuity) listener?.onPositionDiscontinuity()
+        discontinuity = false
+    }
+
+    private fun writeBuffer(connection: PureDirectPcmRoute, format: Format, buffer: ByteBuffer, frameSize: Int) {
         val result = write(connection, buffer, frameSize)
         if (result < 0) throwWriteError(connection, format, result)
         if (result > 0) {
@@ -147,7 +161,6 @@ internal class PureDirectSink(
             writtenFrames += result / frameSize
             lastFeedMs = elapsedRealtime()
         }
-        return !buffer.hasRemaining()
     }
 
     override fun playToEndOfStream() {

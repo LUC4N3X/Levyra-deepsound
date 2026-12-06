@@ -72,8 +72,19 @@ public:
     void close();
 
 private:
+    using TimePoint = std::chrono::steady_clock::time_point;
+
     void run();
+    bool isRunning() const;
+    bool updateSubmitState(TimePoint now, bool submittedWhilePlaying);
+    bool submitTransfers(TimePoint now, TimePoint& lastData);
+    bool reapTransfer(TimePoint now, TimePoint& lastData);
+    void waitForWork();
     bool queueData(size_t index);
+    bool fillTransfer(size_t index);
+    size_t advancePacketPhase();
+    size_t framesToCopy(size_t frames);
+    bool stopWithError(int error);
     bool queueFeedback();
     bool complete(size_t index);
     void updateFeedback(const IsoTransfer& transfer);

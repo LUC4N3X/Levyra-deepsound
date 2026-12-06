@@ -42,6 +42,11 @@ private:
     int claim(uint8_t interface);
     void release(uint8_t interface);
     int alternate(uint8_t interface, uint8_t setting) const;
+    int readConfiguration(uint8_t& configuration);
+    std::vector<RateRange> readClockRanges(const StreamProfile& profile) const;
+    std::vector<RateRange> readClockRates(const StreamProfile& profile);
+    void resolveClockRates();
+    int awaitValidClock(uint16_t index) const;
     int setRate(const StreamProfile& profile, uint32_t rate);
     void closeDescriptor();
     int volumeControl(const StreamProfile& profile, bool reading, uint8_t request,

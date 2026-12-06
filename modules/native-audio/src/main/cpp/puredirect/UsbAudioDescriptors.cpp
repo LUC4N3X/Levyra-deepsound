@@ -73,23 +73,8 @@ struct Association {
     }
 };
 
-void parseControl(ControlInterface& control, const Descriptor& descriptor) {
-    if (descriptor.size < 3) return;
-    const bool uac2 = control.protocol == kUac2;
+void parseEntity(ControlInterface& control, const Descriptor& descriptor, uint8_t id, bool uac2) {
     const auto subtype = descriptor[2];
-    if (subtype == 1) {
-        if (!uac2 && descriptor.size >= 8 && descriptor[7] <= descriptor.size - 8) {
-            control.streams.assign(descriptor.bytes + 8, descriptor.bytes + 8 + descriptor[7]);
-        }
-        return;
-    }
-    if (descriptor.size < 4) return;
-    const auto id = descriptor[3];
-    if (id == 0 || control.entities[id]) {
-        control.valid = false;
-        return;
-    }
-    control.entities[id] = true;
     if (subtype == 2 && descriptor.size >= (uac2 ? 17u : 12u)) {
         control.terminals[id] = {
             static_cast<uint8_t>(uac2 ? descriptor[7] : 0), 0,
@@ -114,190 +99,271 @@ void parseControl(ControlInterface& control, const Descriptor& descriptor) {
     }
 }
 
+void parseControl(ControlInterface& control, const Descriptor& descriptor) {
+    if (descriptor.size < 3) return;
+    const bool uac2 = control.protocol == kUac2;
+    if (descriptor[2] == 1) {
+        if (!uac2 && descriptor.size >= 8 && descriptor[7] <= descriptor.size - 8) {
+            control.streams.assign(descriptor.bytes + 8, descriptor.bytes + 8 + descriptor[7]);
+        }
+        return;
+    }
+    if (descriptor.size < 4) return;
+    const auto id = descriptor[3];
+    if (id == 0 || control.entities[id]) {
+        control.valid = false;
+        return;
+    }
+    control.entities[id] = true;
+    parseEntity(control, descriptor, id, uac2);
+}
+
+void parseUac1Rates(StreamProfile& profile, const Descriptor& descriptor) {
+    const unsigned count = descriptor[7];
+    if (count == 0 && descriptor.size >= 14) {
+        profile.rates.push_back({descriptor.little(8, 3), descriptor.little(11, 3), 1});
+        return;
+    }
+    if (count > (descriptor.size - 8) / 3) return;
+    for (unsigned index = 0; index < count; ++index) {
+        const auto rate = descriptor.little(8 + 3 * index, 3);
+        profile.rates.push_back({rate, rate, 0});
+    }
+}
+
+void parseFormat(StreamingInterface& stream, const Descriptor& descriptor, bool uac2) {
+    if (stream.formatSeen) stream.invalid = true;
+    stream.formatSeen = true;
+    auto& profile = stream.profile;
+    if (uac2 && descriptor.size >= 6) {
+        profile.subslotBytes = descriptor[4];
+        profile.significantBits = descriptor[5];
+    } else if (!uac2 && descriptor.size >= 8) {
+        profile.channels = descriptor[4];
+        profile.subslotBytes = descriptor[5];
+        profile.significantBits = descriptor[6];
+        parseUac1Rates(profile, descriptor);
+    }
+}
+
 void parseStreaming(StreamingInterface& stream, const Descriptor& descriptor) {
     if (descriptor.size < 4) return;
     const bool uac2 = stream.protocol == kUac2;
-    auto& profile = stream.profile;
     if (descriptor[2] == 1 && descriptor.size >= (uac2 ? 16u : 7u)) {
         if (stream.terminal != 0) stream.invalid = true;
         stream.terminal = descriptor[3];
         stream.linearPcm = uac2 ? descriptor[5] == 1 && (descriptor.little(6, 4) & 1) != 0
                                 : descriptor.little(5, 2) == 1;
-        if (uac2) profile.channels = descriptor[10];
+        if (uac2) stream.profile.channels = descriptor[10];
     } else if (descriptor[2] == 2 && descriptor[3] == 1) {
-        if (stream.formatSeen) stream.invalid = true;
-        stream.formatSeen = true;
-        if (uac2 && descriptor.size >= 6) {
-            profile.subslotBytes = descriptor[4];
-            profile.significantBits = descriptor[5];
-        } else if (!uac2 && descriptor.size >= 8) {
-            profile.channels = descriptor[4];
-            profile.subslotBytes = descriptor[5];
-            profile.significantBits = descriptor[6];
-            const unsigned count = descriptor[7];
-            if (count == 0 && descriptor.size >= 14) {
-                profile.rates.push_back({descriptor.little(8, 3), descriptor.little(11, 3), 1});
-            } else if (count <= (descriptor.size - 8) / 3) {
-                for (unsigned index = 0; index < count; ++index) {
-                    const auto rate = descriptor.little(8 + 3 * index, 3);
-                    profile.rates.push_back({rate, rate, 0});
-                }
-            }
-        }
+        parseFormat(stream, descriptor, uac2);
     }
+}
+
+bool validIsochronousEndpoint(uint8_t address, uint8_t interval, uint32_t rawSize) {
+    const auto packetSize = rawSize & 0x7ff;
+    return (address & 0x70) == 0 && (address & 15) != 0 && interval != 0 && interval <= 16 &&
+           (rawSize & 0xe000) == 0 && packetSize != 0 && packetSize <= 1024 &&
+           ((rawSize >> 11) & 3) != 3;
+}
+
+void assignDataEndpoint(StreamingInterface& stream, const Descriptor& descriptor, const Endpoint& endpoint) {
+    if (stream.profile.data.address != 0) stream.invalid = true;
+    const auto synchronization = (descriptor[3] >> 2) & 3;
+    if (synchronization == 0) stream.invalid = true;
+    stream.profile.synchronization = static_cast<Synchronization>(synchronization);
+    stream.profile.data = endpoint;
+    stream.synchronizationAddress = descriptor.size >= 9 ? descriptor[8] : 0;
+    stream.lastEndpointWasData = true;
+}
+
+void assignEndpoint(Endpoint& slot, const Endpoint& endpoint, bool& invalid) {
+    if (slot.address != 0) invalid = true;
+    slot = endpoint;
 }
 
 void parseEndpoint(StreamingInterface& stream, const Descriptor& descriptor) {
     stream.lastEndpointWasData = false;
     if (descriptor.size < 7 || (descriptor[3] & 3) != 1) return;
     const auto address = descriptor[2];
-    const auto attributes = descriptor[3];
     const auto rawSize = descriptor.little(4, 2);
     const auto interval = descriptor[6];
-    const auto usage = (attributes >> 4) & 3;
-    if ((address & 0x70) != 0 || (address & 15) == 0 || interval == 0 || interval > 16 ||
-        (rawSize & 0xe000) != 0 || (rawSize & 0x7ff) > 1024 || (rawSize & 0x7ff) == 0 ||
-        ((rawSize >> 11) & 3) == 3) {
+    if (!validIsochronousEndpoint(address, interval, rawSize)) {
         stream.invalid = true;
         return;
     }
     const Endpoint endpoint{address, interval, static_cast<uint16_t>(rawSize & 0x7ff),
                             static_cast<uint8_t>(1 + ((rawSize >> 11) & 3))};
-    if ((address & 0x80) == 0 && usage == 0) {
-        if (stream.profile.data.address != 0) stream.invalid = true;
-        const auto synchronization = (attributes >> 2) & 3;
-        if (synchronization == 0) stream.invalid = true;
-        stream.profile.synchronization = static_cast<Synchronization>(synchronization);
-        stream.profile.data = endpoint;
-        stream.synchronizationAddress = descriptor.size >= 9 ? descriptor[8] : 0;
-        stream.lastEndpointWasData = true;
-    } else if ((address & 0x80) != 0 && usage == 1) {
-        if (stream.profile.feedback.address != 0) stream.invalid = true;
-        stream.profile.feedback = endpoint;
-    } else if (stream.protocol == 0 && (address & 0x80) != 0 && usage == 0) {
-        if (stream.legacyFeedback.address != 0) stream.invalid = true;
-        stream.legacyFeedback = endpoint;
+    const auto usage = (descriptor[3] >> 4) & 3;
+    const bool input = (address & 0x80) != 0;
+    if (!input && usage == 0) {
+        assignDataEndpoint(stream, descriptor, endpoint);
+    } else if (input && usage == 1) {
+        assignEndpoint(stream.profile.feedback, endpoint, stream.invalid);
+    } else if (stream.protocol == 0 && input && usage == 0) {
+        assignEndpoint(stream.legacyFeedback, endpoint, stream.invalid);
     }
 }
 
-std::vector<StreamProfile> parseConfiguration(const uint8_t* bytes, size_t size) {
+struct Configuration {
     std::vector<ControlInterface> controls;
     std::vector<StreamingInterface> streams;
     std::vector<Association> associations;
     std::array<bool, 256> zeroBandwidth{};
     ControlInterface* control = nullptr;
     StreamingInterface* stream = nullptr;
+};
+
+bool parseInterface(Configuration& configuration, const Descriptor& descriptor) {
+    configuration.control = nullptr;
+    configuration.stream = nullptr;
+    if (descriptor.size < 9 || descriptor[5] != kAudio) return true;
+    if (descriptor[7] != 0 && descriptor[7] != kUac2) return true;
+    if (descriptor[6] == kControl && descriptor[3] == 0) {
+        if (configuration.controls.size() == 16) return false;
+        configuration.controls.emplace_back(ControlInterface{descriptor[2], descriptor[7], {}});
+        configuration.control = &configuration.controls.back();
+    } else if (descriptor[6] == kStreaming && descriptor[3] != 0) {
+        StreamProfile profile;
+        profile.audioClass = descriptor[7] == kUac2 ? AudioClass::Uac2 : AudioClass::Uac1;
+        profile.streamInterface = descriptor[2];
+        profile.alternate = descriptor[3];
+        if (configuration.streams.size() == 256) return false;
+        configuration.streams.emplace_back(StreamingInterface{std::move(profile), descriptor[7]});
+        configuration.stream = &configuration.streams.back();
+    } else if (descriptor[6] == kStreaming && descriptor[4] == 0) {
+        configuration.zeroBandwidth[descriptor[2]] = true;
+    }
+    return true;
+}
+
+void parseClassEndpoint(StreamingInterface* stream, const Descriptor& descriptor) {
+    if (stream != nullptr && stream->protocol == 0 && stream->lastEndpointWasData &&
+        descriptor.size >= 7 && descriptor[2] == 1) {
+        stream->profile.endpointRateControl = (descriptor[3] & 1) != 0;
+    }
+}
+
+bool parseDescriptor(Configuration& configuration, const Descriptor& descriptor) {
+    switch (descriptor[1]) {
+        case kAssociation:
+            if (descriptor.size >= 8 && descriptor[4] == kAudio && descriptor[3] != 0 &&
+                descriptor[2] + descriptor[3] <= 256) {
+                configuration.associations.push_back({descriptor[2], descriptor[3]});
+            }
+            return true;
+        case kInterface:
+            return parseInterface(configuration, descriptor);
+        case kClassInterface:
+            if (configuration.control != nullptr) parseControl(*configuration.control, descriptor);
+            if (configuration.stream != nullptr) parseStreaming(*configuration.stream, descriptor);
+            return true;
+        case kEndpoint:
+            if (configuration.stream != nullptr) parseEndpoint(*configuration.stream, descriptor);
+            return true;
+        case kClassEndpoint:
+            parseClassEndpoint(configuration.stream, descriptor);
+            return true;
+        default:
+            return true;
+    }
+}
+
+bool supportedSampleWidth(const StreamProfile& profile) {
+    return profile.channels != 0 && profile.channels <= 8 && profile.subslotBytes >= 2 &&
+           profile.subslotBytes <= 4 && profile.significantBits <= profile.subslotBytes * 8 &&
+           (profile.significantBits == 16 || profile.significantBits == 24 ||
+            profile.significantBits == 32);
+}
+
+bool eligibleStream(const StreamingInterface& candidate, const std::array<bool, 256>& zeroBandwidth) {
+    const auto& profile = candidate.profile;
+    return !candidate.invalid && candidate.linearPcm && candidate.formatSeen &&
+           profile.data.address != 0 && zeroBandwidth[profile.streamInterface] &&
+           supportedSampleWidth(profile);
+}
+
+bool resolveFeedback(StreamingInterface& candidate) {
+    auto& profile = candidate.profile;
+    const auto synchronization = candidate.synchronizationAddress;
+    if (synchronization != 0 && profile.feedback.address == 0 &&
+        candidate.legacyFeedback.address == synchronization) {
+        profile.feedback = candidate.legacyFeedback;
+    }
+    if (profile.synchronization != Synchronization::Asynchronous) return true;
+    return profile.feedback.address != 0 &&
+           (synchronization == 0 || synchronization == profile.feedback.address);
+}
+
+bool controlsStream(const ControlInterface& entry, const StreamingInterface& candidate,
+                    const std::vector<Association>& associations) {
+    if (!entry.valid || entry.protocol != candidate.protocol) return false;
+    const auto& terminal = entry.terminals[candidate.terminal];
+    if (!terminal.input || terminal.type != 0x0101) return false;
+    const auto streamInterface = candidate.profile.streamInterface;
+    if (candidate.profile.audioClass == AudioClass::Uac2) {
+        return std::any_of(associations.begin(), associations.end(), [&](const auto& association) {
+            return association.first == entry.number && association.contains(streamInterface);
+        });
+    }
+    return std::find(entry.streams.begin(), entry.streams.end(), streamInterface) != entry.streams.end();
+}
+
+const ControlInterface* findOwner(const Configuration& configuration, const StreamingInterface& candidate) {
+    const ControlInterface* owner = nullptr;
+    for (const auto& entry : configuration.controls) {
+        if (!controlsStream(entry, candidate, configuration.associations)) continue;
+        if (owner != nullptr) return nullptr;
+        owner = &entry;
+    }
+    return owner;
+}
+
+bool configureUac1Rates(StreamProfile& profile) {
+    auto& rates = profile.rates;
+    rates.erase(std::remove_if(rates.begin(), rates.end(), [](const auto& range) {
+        return range.minimum == 0 || range.minimum > range.maximum || range.maximum > 1536000;
+    }), rates.end());
+    if (rates.empty()) return false;
+    return profile.endpointRateControl ||
+           (rates.size() == 1 && rates.front().minimum == rates.front().maximum);
+}
+
+bool configureClock(StreamProfile& profile, const ControlInterface& owner, const Terminal& input) {
+    if (profile.audioClass != AudioClass::Uac2) return configureUac1Rates(profile);
+    profile.clockSource = input.clock;
+    profile.clockControls = owner.clockControls[input.clock];
+    return (profile.clockControls & 1) != 0;
+}
+
+uint8_t findVolumeUnit(const ControlInterface& owner, uint8_t streamTerminal) {
+    for (const auto& terminal : owner.terminals) {
+        if (terminal.input || terminal.type < 0x0300 || terminal.type >= 0x0400) continue;
+        const auto& unit = owner.units[terminal.source];
+        if (unit.source == streamTerminal && unit.writableVolume) return terminal.source;
+    }
+    return 0;
+}
+
+std::vector<StreamProfile> parseConfiguration(const uint8_t* bytes, size_t size) {
+    Configuration configuration;
     for (size_t offset = 0; offset < size;) {
         const auto length = bytes[offset];
         if (length < 2 || length > size - offset) return {};
         const Descriptor descriptor{bytes + offset, length};
         offset += length;
-        switch (descriptor[1]) {
-            case kAssociation:
-                if (length >= 8 && descriptor[4] == kAudio && descriptor[3] != 0 &&
-                    descriptor[2] + descriptor[3] <= 256) {
-                    associations.push_back({descriptor[2], descriptor[3]});
-                }
-                break;
-            case kInterface:
-                control = nullptr;
-                stream = nullptr;
-                if (length < 9 || descriptor[5] != kAudio) break;
-                if (descriptor[7] != 0 && descriptor[7] != kUac2) break;
-                if (descriptor[6] == kControl && descriptor[3] == 0) {
-                    if (controls.size() == 16) return {};
-                    controls.emplace_back(ControlInterface{descriptor[2], descriptor[7], {}});
-                    control = &controls.back();
-                } else if (descriptor[6] == kStreaming && descriptor[3] != 0) {
-                    StreamProfile profile;
-                    profile.audioClass = descriptor[7] == kUac2 ? AudioClass::Uac2 : AudioClass::Uac1;
-                    profile.streamInterface = descriptor[2];
-                    profile.alternate = descriptor[3];
-                    if (streams.size() == 256) return {};
-                    streams.emplace_back(StreamingInterface{std::move(profile), descriptor[7]});
-                    stream = &streams.back();
-                } else if (descriptor[6] == kStreaming && descriptor[4] == 0) {
-                    zeroBandwidth[descriptor[2]] = true;
-                }
-                break;
-            case kClassInterface:
-                if (control != nullptr) parseControl(*control, descriptor);
-                if (stream != nullptr) parseStreaming(*stream, descriptor);
-                break;
-            case kEndpoint:
-                if (stream != nullptr) parseEndpoint(*stream, descriptor);
-                break;
-            case kClassEndpoint:
-                if (stream != nullptr && stream->protocol == 0 && stream->lastEndpointWasData &&
-                    length >= 7 && descriptor[2] == 1) {
-                    stream->profile.endpointRateControl = (descriptor[3] & 1) != 0;
-                }
-                break;
-            default:
-                break;
-        }
+        if (!parseDescriptor(configuration, descriptor)) return {};
     }
 
     std::vector<StreamProfile> result;
-    for (auto& candidate : streams) {
-        auto& profile = candidate.profile;
-        if (candidate.invalid || !candidate.linearPcm || !candidate.formatSeen ||
-            profile.data.address == 0 || !zeroBandwidth[profile.streamInterface] ||
-            profile.channels == 0 || profile.channels > 8 || profile.subslotBytes < 2 ||
-            profile.subslotBytes > 4 || profile.significantBits > profile.subslotBytes * 8 ||
-            (profile.significantBits != 16 && profile.significantBits != 24 &&
-             profile.significantBits != 32)) continue;
-        if (candidate.synchronizationAddress != 0 && profile.feedback.address == 0 &&
-            candidate.legacyFeedback.address == candidate.synchronizationAddress) {
-            profile.feedback = candidate.legacyFeedback;
-        }
-        if (profile.synchronization == Synchronization::Asynchronous &&
-            (profile.feedback.address == 0 ||
-             (candidate.synchronizationAddress != 0 &&
-              candidate.synchronizationAddress != profile.feedback.address))) continue;
-
-        const ControlInterface* owner = nullptr;
-        for (const auto& entry : controls) {
-            if (!entry.valid || entry.protocol != candidate.protocol) continue;
-            const auto& terminal = entry.terminals[candidate.terminal];
-            if (!terminal.input || terminal.type != 0x0101) continue;
-            const bool associated = profile.audioClass == AudioClass::Uac2
-                ? std::any_of(associations.begin(), associations.end(), [&](const auto& association) {
-                    return association.first == entry.number && association.contains(profile.streamInterface);
-                })
-                : std::find(entry.streams.begin(), entry.streams.end(), profile.streamInterface) != entry.streams.end();
-            if (!associated) continue;
-            if (owner != nullptr) {
-                owner = nullptr;
-                break;
-            }
-            owner = &entry;
-        }
+    for (auto& candidate : configuration.streams) {
+        if (!eligibleStream(candidate, configuration.zeroBandwidth) || !resolveFeedback(candidate)) continue;
+        const auto* owner = findOwner(configuration, candidate);
         if (owner == nullptr) continue;
+        auto& profile = candidate.profile;
         profile.controlInterface = owner->number;
-        const auto& input = owner->terminals[candidate.terminal];
-        if (profile.audioClass == AudioClass::Uac2) {
-            profile.clockSource = input.clock;
-            profile.clockControls = owner->clockControls[input.clock];
-            if ((profile.clockControls & 1) == 0) continue;
-        } else {
-            auto& rates = profile.rates;
-            rates.erase(std::remove_if(rates.begin(), rates.end(), [](const auto& range) {
-                return range.minimum == 0 || range.minimum > range.maximum || range.maximum > 1536000;
-            }), rates.end());
-            if (rates.empty() ||
-                (!profile.endpointRateControl &&
-                 (rates.size() != 1 || rates.front().minimum != rates.front().maximum))) continue;
-        }
-        for (const auto& terminal : owner->terminals) {
-            if (!terminal.input && terminal.type >= 0x0300 && terminal.type < 0x0400) {
-                const auto& unit = owner->units[terminal.source];
-                if (unit.source == candidate.terminal && unit.writableVolume) {
-                    profile.volumeUnit = terminal.source;
-                    break;
-                }
-            }
-        }
+        if (!configureClock(profile, *owner, owner->terminals[candidate.terminal])) continue;
+        profile.volumeUnit = findVolumeUnit(*owner, candidate.terminal);
         result.push_back(std::move(profile));
     }
     return result;

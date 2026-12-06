@@ -319,59 +319,68 @@ internal class PureDirectController(
             var transferred = false
             try {
                 withContext(Dispatchers.IO) {
-                    val result = if (PureDirectNative.loaded) PureDirectConnection.open(usb, device) else {
-                        Result.failure(PureDirectUsbException(PureDirectConnection.UNSUPPORTED))
-                    }
+                    val result = openConnection(usb, device)
                     val connection = result.getOrNull()
                     opened = connection
                     val accepted = withContext(Dispatchers.Main) acceptance@{
                         if (generation != operationId || selectedDevice != device) return@acceptance false
                         if (connection == null) {
-                            val code = (result.exceptionOrNull() as? PureDirectUsbException)?.errno
-                            state.update {
-                                it.copy(error = code, status = if (code == PureDirectConnection.UNSUPPORTED) {
-                                    PureDirectStatus.INCOMPATIBLE
-                                } else PureDirectStatus.FAILED)
-                            }
+                            reportOpenFailure(result)
                             return@acceptance false
                         }
                         val status = when {
-                            action == Operation.ACTIVATE -> {
-                                activeUsbOperation = null
-                                current = connection
-                                if (switchOutput(connection, resumeAfterProbe)) {
-                                    transferred = true
-                                    PureDirectStatus.REQUESTED
-                                } else {
-                                    current = null
-                                    PureDirectStatus.FAILED
-                                }
-                            }
-                            else -> PureDirectStatus.DIAGNOSTICS
+                            action != Operation.ACTIVATE -> PureDirectStatus.DIAGNOSTICS
+                            activate(connection) -> PureDirectStatus.REQUESTED.also { transferred = true }
+                            else -> PureDirectStatus.FAILED
                         }
                         state.update { it.copy(status = status, profiles = connection.profiles) }
                         true
                     }
                     if (connection != null && accepted && action != Operation.ACTIVATE) {
-                        val results = if (action == Operation.TEST_RATES) checkRates(connection, generation) else emptyList()
-                        val tone = if (action == Operation.SIGNAL) playReferenceSignal(connection, generation) else null
-                        withContext(Dispatchers.Main) {
-                            if (generation == operationId && selectedDevice == device) state.update {
-                                it.copy(status = PureDirectStatus.STANDARD, rateTests = results, toneCompleted = tone)
-                            }
-                        }
+                        runDiagnostics(connection, device, action, generation)
                     }
                 }
             } finally {
-                if (!transferred) {
-                    opened?.close()
-                    withContext(NonCancellable) {
-                        opened?.awaitClosed()
-                        if (activeUsbOperation == generation) activeUsbOperation = null
-                        syncUsbAudioHold()
-                    }
-                }
+                if (!transferred) releaseProbe(opened, generation)
             }
+        }
+    }
+
+    private fun openConnection(usb: UsbManager, device: UsbDevice): Result<PureDirectConnection> =
+        if (PureDirectNative.loaded) PureDirectConnection.open(usb, device) else {
+            Result.failure(PureDirectUsbException(PureDirectConnection.UNSUPPORTED))
+        }
+
+    private fun reportOpenFailure(result: Result<PureDirectConnection>) {
+        val code = (result.exceptionOrNull() as? PureDirectUsbException)?.errno
+        val status = if (code == PureDirectConnection.UNSUPPORTED) PureDirectStatus.INCOMPATIBLE else PureDirectStatus.FAILED
+        state.update { it.copy(error = code, status = status) }
+    }
+
+    private fun activate(connection: PureDirectConnection): Boolean {
+        activeUsbOperation = null
+        current = connection
+        if (switchOutput(connection, resumeAfterProbe)) return true
+        current = null
+        return false
+    }
+
+    private suspend fun runDiagnostics(connection: PureDirectConnection, device: UsbDevice, action: Operation, generation: Int) {
+        val results = if (action == Operation.TEST_RATES) checkRates(connection, generation) else emptyList()
+        val tone = if (action == Operation.SIGNAL) playReferenceSignal(connection, generation) else null
+        withContext(Dispatchers.Main) {
+            if (generation == operationId && selectedDevice == device) state.update {
+                it.copy(status = PureDirectStatus.STANDARD, rateTests = results, toneCompleted = tone)
+            }
+        }
+    }
+
+    private suspend fun releaseProbe(opened: PureDirectConnection?, generation: Int) {
+        opened?.close()
+        withContext(NonCancellable) {
+            opened?.awaitClosed()
+            if (activeUsbOperation == generation) activeUsbOperation = null
+            syncUsbAudioHold()
         }
     }
 
@@ -406,24 +415,32 @@ internal class PureDirectController(
             }
             return false
         }
+        val metrics = LongArray(14)
+        val result = streamReferenceSignal(connection, rate, metrics)
+        if (result == null && metrics[7] == 0L) {
+            metrics[3]++
+            metrics[7] = -110
+        }
+        withContext(Dispatchers.Main) {
+            if (generation == operationId) state.update {
+                it.copy(pcmRate = rate, pcmBits = 16, outputBits = bits,
+                    metrics = metrics.pureDirectMetrics(), error = metrics[7].toInt().takeIf { code -> code != 0 })
+            }
+        }
+        return result == true
+    }
+
+    private suspend fun streamReferenceSignal(connection: PureDirectConnection, rate: Int, metrics: LongArray): Boolean? {
         val frames = rate * 2
         val buffer = ByteBuffer.allocateDirect(2048 * 4).order(ByteOrder.LITTLE_ENDIAN)
-        val metrics = LongArray(14)
         var generated = 0
         var position = 0
         var drained = false
-        val result = withTimeoutOrNull(7_000L) {
+        return withTimeoutOrNull(7_000L) {
             connection.play(true)
             while (true) {
                 if (!buffer.hasRemaining() || generated == 0) {
-                    buffer.clear()
-                    repeat(minOf(2048, frames - generated)) {
-                        val envelope = minOf(generated, frames - 1 - generated, rate / 20) / (rate / 20.0)
-                        val sample = (sin(2.0 * PI * 997 * generated / rate) * 519 * envelope).toInt().toShort()
-                        buffer.putShort(sample).putShort(sample)
-                        generated++
-                    }
-                    buffer.flip()
+                    generated = fillReferenceSignal(buffer, generated, frames, rate)
                 }
                 if (buffer.hasRemaining()) {
                     val write = connection.write(buffer, buffer.position(), buffer.remaining())
@@ -448,17 +465,19 @@ internal class PureDirectController(
             @Suppress("UNREACHABLE_CODE")
             false
         }
-        if (result == null && metrics[7] == 0L) {
-            metrics[3]++
-            metrics[7] = -110
+    }
+
+    private fun fillReferenceSignal(buffer: ByteBuffer, start: Int, frames: Int, rate: Int): Int {
+        var generated = start
+        buffer.clear()
+        repeat(minOf(2048, frames - generated)) {
+            val envelope = minOf(generated, frames - 1 - generated, rate / 20) / (rate / 20.0)
+            val sample = (sin(2.0 * PI * 997 * generated / rate) * 519 * envelope).toInt().toShort()
+            buffer.putShort(sample).putShort(sample)
+            generated++
         }
-        withContext(Dispatchers.Main) {
-            if (generation == operationId) state.update {
-                it.copy(pcmRate = rate, pcmBits = 16, outputBits = bits,
-                    metrics = metrics.pureDirectMetrics(), error = metrics[7].toInt().takeIf { code -> code != 0 })
-            }
-        }
-        return result == true
+        buffer.flip()
+        return generated
     }
 
     private fun disconnect(status: PureDirectStatus, error: Int?) {
