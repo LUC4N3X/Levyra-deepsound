@@ -72,7 +72,7 @@ import com.luc4n3x.levyra.ui.i18n.dockMorph
 import com.luc4n3x.levyra.ui.theme.LevyraMotion
 
 private const val DockAnchorEmphasis = 2.2f
-private const val DockBadgeScale = 0.92f
+private const val DockBadgeScale = 1f
 private const val DockBadgeSeed = 0.55f
 private const val DockBadgeSpin = -90f
 private val DockEffectOuterCorner = 22.dp
@@ -164,7 +164,8 @@ internal class DockSearchRoute(
     val select: (LevyraTab) -> Unit
 ) {
     fun wanted(): Boolean {
-        if (skin != LevyraSkin.Default || selected == LevyraTab.Search) return false
+        if (skin != LevyraSkin.Default) return false
+        if (selected == LevyraTab.Search && navigation.style != NavStyle.Original) return false
         if (navigation.style.separatesSearch) return false
         return navigation.style == NavStyle.Original || LevyraTab.Search in navigation.activeTuning().visibleOrder()
     }
@@ -234,7 +235,7 @@ internal fun DockScrollEffectSkinRow(
 private fun DockSearchBloom(morph: DockMorph, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val entry = rememberLevyraTabEntries().first { it.tab == LevyraTab.Search }
-    val container = scheme.secondaryContainer
+    val container = scheme.surfaceContainerHighest
     Box(
         modifier = Modifier
             .graphicsLayer {
@@ -261,7 +262,7 @@ private fun DockSearchBloom(morph: DockMorph, onClick: () -> Unit) {
         Icon(
             imageVector = entry.selectedIcon,
             contentDescription = null,
-            tint = scheme.onSecondaryContainer,
+            tint = scheme.onSurface,
             modifier = Modifier
                 .size(22.dp)
                 .graphicsLayer { rotationZ = DockBadgeSpin * (1f - morph.fraction) }

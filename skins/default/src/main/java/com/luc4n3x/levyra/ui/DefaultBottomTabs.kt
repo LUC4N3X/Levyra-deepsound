@@ -84,7 +84,14 @@ internal fun DefaultBottomTabs(
                 .dockClipHeight(compaction, pillHeight - pillCompactHeight)
                 .fillMaxWidth()
                 .height(pillHeight)
-                .dockMorphTray(LocalDockMorph.current, entries.size, selectedIndex.coerceAtLeast(0))
+                .dockMorphTray(
+                    LocalDockMorph.current,
+                    entries.size,
+                    selectedIndex.coerceAtLeast(0),
+                    leading = com.luc4n3x.levyra.ui.components.DefaultDockPillInset,
+                    trailing = com.luc4n3x.levyra.ui.components.DefaultDockPillInset,
+                    bottom = com.luc4n3x.levyra.ui.components.DefaultDockPillBottom
+                )
         ) {
             Row(Modifier.fillMaxSize().selectableGroup(), verticalAlignment = Alignment.Top) {
                 entries.forEach { entry ->

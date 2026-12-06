@@ -312,12 +312,14 @@ private fun HomeSoundtrack(
         soundtrackQueue.map { it.artworkUrl }.filter(String::isNotBlank).distinct().take(3)
     }
     val heroPlaying = isPlaying && currentTrack != null && soundtrackQueue.any { it.id == currentTrack.id }
+    val soundtrackLead = remember(leadArtists, shared) { shared.homeSoundtrackLead(leadArtists) }
     Box(Modifier.horizontalShelfBleed(Gutter)) {
         SoundtrackHero(
-            overline = strings.homeGreeting,
-            overlineHighlight = displayName,
+            overline = if (heroPlaying) shared.nowPlaying else strings.homeGreeting,
+            overlineHighlight = if (heroPlaying) "" else displayName,
             title = shared.homeSoundtrackTodayTitle,
-            lead = remember(leadArtists, shared) { shared.homeSoundtrackLead(leadArtists) },
+            lead = if (heroPlaying && currentTrack != null) "${currentTrack.title} · ${currentTrack.artist}" else soundtrackLead,
+            leadArtists = if (heroPlaying && currentTrack != null) listOf(currentTrack.title) else leadArtists,
             portraitUrl = soundtrack.portraitUrl.takeIf { soundtrackTracks.isNotEmpty() }.orEmpty(),
             bannerUrl = soundtrack.bannerUrl.takeIf { soundtrackTracks.isNotEmpty() }.orEmpty(),
             bannerPending = soundtrackTracks.isNotEmpty() && !soundtrack.bannerResolved,
