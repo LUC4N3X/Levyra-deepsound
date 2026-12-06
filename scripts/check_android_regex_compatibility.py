@@ -12,6 +12,7 @@ SOURCE_ROOTS = (
     Path("providers/youtube/player-analysis/src/main"),
     Path("modules/nexus/src/main"),
 )
+SOURCE_ROOT_PATTERNS = ("providers/*/android/src/main", "skins/*/src/main")
 SOURCE_SUFFIXES = {".kt", ".java"}
 INLINE_FLAGS = re.compile(r"\(\?([idmsuxU-]+)(?::|\))")
 UNSUPPORTED_CONSTANTS = (
@@ -88,7 +89,8 @@ def strip_comments(text: str) -> str:
 
 def main() -> int:
     findings: list[str] = []
-    for root in SOURCE_ROOTS:
+    roots = [*SOURCE_ROOTS, *(root for pattern in SOURCE_ROOT_PATTERNS for root in sorted(Path().glob(pattern)))]
+    for root in roots:
         if not root.exists():
             continue
         for path in root.rglob("*"):

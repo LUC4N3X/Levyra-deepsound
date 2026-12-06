@@ -23,18 +23,21 @@ dependencyResolutionManagement {
 }
 
 includeBuild("providers/youtube/extractor") {
+    name = "LevyraExtractor"
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraExtractor")).using(project(":"))
     }
 }
 
 includeBuild("modules/nexus") {
+    name = "LevyraNexus"
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraNexus")).using(project(":"))
     }
 }
 
 includeBuild("modules/automix") {
+    name = "LevyraAutoMix"
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraAutoMix")).using(project(":"))
     }

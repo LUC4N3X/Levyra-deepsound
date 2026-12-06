@@ -9,6 +9,9 @@ paths:
   - ".github/workflows/nightly-extractor-check.yml"
   - ".github/workflows/sync-player-configs.yml"
   - "providers/youtube/**/*"
+  - "modules/nexus/**/*"
+  - "modules/automix/**/*"
+  - "vendor/**/*"
 ---
 
 # Extractor and Network

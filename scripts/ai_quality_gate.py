@@ -282,31 +282,37 @@ def scan_untracked(paths: Iterable[str], allowlist: set[str] | None = None) -> l
     return findings
 
 
-NUMSTAT_BRACE_RENAME = re.compile(r"\{([^{}]*) => ([^{}]*)\}")
-
-
-def numstat_destination(path: str) -> str:
-    if NUMSTAT_BRACE_RENAME.search(path):
-        return NUMSTAT_BRACE_RENAME.sub(r"\2", path).replace("//", "/")
-    return path.split(" => ", 1)[-1]
+def numstat_binary_paths(output: str) -> list[str]:
+    paths: list[str] = []
+    tokens = output.split("\0")
+    index = 0
+    while index < len(tokens):
+        parts = tokens[index].split("\t", 2)
+        index += 1
+        if len(parts) != 3:
+            continue
+        path = parts[2]
+        if not path and index + 1 < len(tokens):
+            path = tokens[index + 1]
+            index += 2
+        if parts[0] == "-" and parts[1] == "-":
+            paths.append(path.replace("\\", "/"))
+    return paths
 
 
 def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
     findings: list[str] = []
     for args in (
-        ("diff", "--numstat", f"{base_commit}...HEAD"),
-        ("diff", "--numstat", "--cached"),
-        ("diff", "--numstat"),
+        ("diff", "--numstat", "-z", f"{base_commit}...HEAD"),
+        ("diff", "--numstat", "-z", "--cached"),
+        ("diff", "--numstat", "-z"),
     ):
         result = run_capture(("git", *args))
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
-        for line in result.stdout.splitlines():
-            parts = line.split("\t", 2)
-            if len(parts) == 3 and parts[0] == "-" and parts[1] == "-":
-                path = numstat_destination(parts[2].replace("\\", "/"))
-                if path not in allowlist:
-                    findings.append(f"binary change requires an allowlist entry: {path}")
+        for path in numstat_binary_paths(result.stdout):
+            if path not in allowlist:
+                findings.append(f"binary change requires an allowlist entry: {path}")
     return sorted(set(findings))
 
 

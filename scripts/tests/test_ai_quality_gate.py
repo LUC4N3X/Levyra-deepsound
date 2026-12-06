@@ -7,7 +7,7 @@ from scripts.ai_quality_gate import (
     classify_changes,
     forbidden_path_findings,
     gradle_wrapper,
-    numstat_destination,
+    numstat_binary_paths,
     scan_added_lines,
     scan_patch,
 )
@@ -37,16 +37,23 @@ class AiQualityGateTest(unittest.TestCase):
             self.assertFalse(kinds.extractor, path)
         self.assertFalse(classify_changes({"providers/jiosaavn/sync/config.json"}).android)
 
-    def test_numstat_rename_resolves_to_destination_path(self) -> None:
-        self.assertEqual("docs/a.png", numstat_destination("docs/a.png"))
-        self.assertEqual(
-            "providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar",
-            numstat_destination("{third_party/LevyraExtractor => providers/youtube/extractor}/gradle/wrapper/gradle-wrapper.jar"),
+    def test_numstat_binary_paths_use_rename_destination_only(self) -> None:
+        output = (
+            "-\t-\tdocs/before => after.png\0"
+            "-\t-\tdocs/{draft => final}.png\0"
+            "3\t1\tREADME.md\0"
+            "-\t-\t\0third_party/LevyraExtractor/gradle/wrapper/gradle-wrapper.jar\0"
+            "providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar\0"
+            "2\t2\t\0old.kt\0new.kt\0"
         )
-        self.assertEqual("docs/cards/b.webp", numstat_destination("docs/cards/{a.webp => b.webp}"))
-        self.assertEqual("app/x/y.so", numstat_destination("app/{ => x}/y.so"))
-        self.assertEqual("app/y.so", numstat_destination("app/{x => }/y.so"))
-        self.assertEqual("new.bin", numstat_destination("old.bin => new.bin"))
+        self.assertEqual(
+            [
+                "docs/before => after.png",
+                "docs/{draft => final}.png",
+                "providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar",
+            ],
+            numstat_binary_paths(output),
+        )
 
     def test_root_gradle_change_does_not_select_independent_desktop(self) -> None:
         kinds = classify_changes({"settings.gradle.kts"})

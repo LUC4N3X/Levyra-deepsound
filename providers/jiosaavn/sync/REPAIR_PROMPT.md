@@ -36,7 +36,7 @@ You may edit only these JioSaavn files and tests:
 - `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnRequestProfile.kt`
 - `providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/JioSaavnLyrics.kt`
 - `app/src/main/java/com/luc4n3x/levyra/data/LyricsRepository.kt`
-- `app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/**`
+- `providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/**`
 - `providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/JioSaavnLyricsTest.kt`
 
 Do **not** edit:
@@ -55,7 +55,7 @@ If the drift is a JSON field or layout change, update the matching parsing in `s
 - Preserve quality selection (320 -> 160 -> 96 kbps), `ProviderStreamValidator` verification, fallback order, and separate catalog/authorization `ProviderCircuitBreaker` semantics.
 - Do not weaken URL, HTTPS, `saavncdn.com` host allowlist, redirect, MIME, timeout, or response-size validation.
 - Do not add account login, cookies, private tokens, or tracking, and never log `encrypted_media_url`, `auth_url`, signed query parameters, or raw IP addresses.
-- Add or update at least one deterministic regression test under `app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/` or `JioSaavnLyricsTest.kt` that reproduces the detected drift.
+- Add or update at least one deterministic regression test under `providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/` or `JioSaavnLyricsTest.kt` that reproduces the detected drift.
 
 ## Validation responsibility
 

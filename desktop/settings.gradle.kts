@@ -16,6 +16,7 @@ dependencyResolutionManagement {
 }
 
 includeBuild("../providers/youtube/extractor") {
+    name = "LevyraExtractor"
     dependencySubstitution {
         substitute(module("com.github.LUC4N3X:LevyraExtractor")).using(project(":"))
     }

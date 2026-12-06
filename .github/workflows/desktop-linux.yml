@@ -26,6 +26,7 @@ on:
       - "providers/youtube/extractor/**"
       - "modules/nexus/**"
       - "modules/automix/**"
+      - "vendor/quickjs-ng/**"
       - ".github/workflows/desktop-linux.yml"
   push:
     branches: [main]

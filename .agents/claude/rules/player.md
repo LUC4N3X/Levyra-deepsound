@@ -1,6 +1,7 @@
 ---
 paths:
   - "app/src/main/java/com/luc4n3x/levyra/player/**/*.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/player/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/feature/player/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
   - "providers/*/android/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
