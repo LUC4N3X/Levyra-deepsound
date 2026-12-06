@@ -35,4 +35,11 @@ class DownloadCapsulePlacementTest {
         assertEquals(800, downloadCapsuleBottomLimit(overPlayer = true, containerHeight = 2000, bottomReservePx = 300))
         assertEquals(1700, downloadCapsuleBottomLimit(overPlayer = false, containerHeight = 2000, bottomReservePx = 300))
     }
+
+    @Test
+    fun startsOnTheTrailingEdgeUntilTheUserMovesIt() {
+        assertEquals(DownloadCapsuleSide.Right, downloadCapsuleResolvedSide(DownloadCapsuleSide.Unset, rtl = false))
+        assertEquals(DownloadCapsuleSide.Left, downloadCapsuleResolvedSide(DownloadCapsuleSide.Unset, rtl = true))
+        assertEquals(DownloadCapsuleSide.Right, downloadCapsuleResolvedSide(DownloadCapsuleSide.Right, rtl = true))
+    }
 }

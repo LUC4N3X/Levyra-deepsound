@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absoluteOffset
@@ -115,9 +116,7 @@ internal fun DownloadHudOverlay(
     modifier: Modifier = Modifier
 ) {
     val snapshot = rememberDownloadHudSnapshot(queue, savedTrackIds)
-    val lastSnapshot = remember { arrayOfNulls<DownloadHudSnapshot>(1) }
-    if (snapshot != null) lastSnapshot[0] = snapshot
-    val shown = snapshot ?: lastSnapshot[0]
+    val shown = rememberLastShown(snapshot)
     val show = visible && snapshot != null
 
     var minimized by rememberSaveable { mutableStateOf(false) }
@@ -138,33 +137,25 @@ internal fun DownloadHudOverlay(
             .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
             .onSizeChanged { container = it }
     ) {
-        AnimatedVisibility(
+        DownloadHudCard(
             visible = show && !compact,
-            modifier = Modifier
-                .align(if (overPlayer) Alignment.TopCenter else Alignment.BottomCenter)
-                .padding(horizontal = 16.dp)
-                .padding(top = if (overPlayer) playerTopReserve else 0.dp, bottom = if (overPlayer) 0.dp else bottomReserve)
-                .widthIn(max = 560.dp),
-            enter = hudEnter(animationsEnabled, 0.9f, TransformOrigin(0.5f, if (overPlayer) 0f else 1f)),
-            exit = hudExit(animationsEnabled, 0.9f, TransformOrigin(0.5f, if (overPlayer) 0f else 1f))
-        ) {
-            shown?.let {
-                DownloadProgressHud(
-                    snapshot = it,
-                    onOpenDownloads = onOpenDownloads,
-                    onCancelAll = onCancelAll,
-                    onMinimize = {
-                        minimized = true
-                        expandedOverPlayer = false
-                    }
-                )
+            snapshot = shown,
+            overPlayer = overPlayer,
+            playerTopReserve = playerTopReserve,
+            bottomReserve = bottomReserve,
+            animationsEnabled = animationsEnabled,
+            onOpenDownloads = onOpenDownloads,
+            onCancelAll = onCancelAll,
+            onMinimize = {
+                minimized = true
+                expandedOverPlayer = false
             }
-        }
+        )
         DownloadHudCapsule(
             visible = show && compact,
             snapshot = shown,
             container = container,
-            side = if (side != DownloadCapsuleSide.Unset) side else if (rtl) DownloadCapsuleSide.Left else DownloadCapsuleSide.Right,
+            side = downloadCapsuleResolvedSide(side, rtl),
             fraction = fraction,
             top = capsuleTop,
             bottomLimit = capsuleBottom,
@@ -180,6 +171,51 @@ internal fun DownloadHudOverlay(
             onOpenDownloads = onOpenDownloads,
             modifier = Modifier.align(AbsoluteAlignment.TopLeft)
         )
+    }
+}
+
+internal fun downloadCapsuleResolvedSide(side: DownloadCapsuleSide, rtl: Boolean): DownloadCapsuleSide = when {
+    side != DownloadCapsuleSide.Unset -> side
+    rtl -> DownloadCapsuleSide.Left
+    else -> DownloadCapsuleSide.Right
+}
+
+@Composable
+private fun rememberLastShown(snapshot: DownloadHudSnapshot?): DownloadHudSnapshot? {
+    val last = remember { arrayOfNulls<DownloadHudSnapshot>(1) }
+    if (snapshot != null) last[0] = snapshot
+    return snapshot ?: last[0]
+}
+
+@Composable
+private fun BoxScope.DownloadHudCard(
+    visible: Boolean,
+    snapshot: DownloadHudSnapshot?,
+    overPlayer: Boolean,
+    playerTopReserve: Dp,
+    bottomReserve: Dp,
+    animationsEnabled: Boolean,
+    onOpenDownloads: () -> Unit,
+    onCancelAll: () -> Unit,
+    onMinimize: () -> Unit
+) {
+    val origin = TransformOrigin(0.5f, if (overPlayer) 0f else 1f)
+    val placement = if (overPlayer) {
+        Modifier.align(Alignment.TopCenter).padding(top = playerTopReserve)
+    } else {
+        Modifier.align(Alignment.BottomCenter).padding(bottom = bottomReserve)
+    }
+    AnimatedVisibility(
+        visible = visible,
+        modifier = placement
+            .padding(horizontal = 16.dp)
+            .widthIn(max = 560.dp),
+        enter = hudEnter(animationsEnabled, 0.9f, origin),
+        exit = hudExit(animationsEnabled, 0.9f, origin)
+    ) {
+        snapshot?.let {
+            DownloadProgressHud(snapshot = it, onOpenDownloads = onOpenDownloads, onCancelAll = onCancelAll, onMinimize = onMinimize)
+        }
     }
 }
 
