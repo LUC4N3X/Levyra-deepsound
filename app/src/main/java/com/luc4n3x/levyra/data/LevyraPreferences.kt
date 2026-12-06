@@ -330,6 +330,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_UI_PLAYER_BACKGROUND] = normalizedInterface.playerBackground.name
             mutable[KEY_UI_REACTIVE_AURA_PRESET] = normalizedInterface.reactiveAuraPreset.name
             mutable[KEY_UI_REACTIVE_AURA_INTENSITY] = normalizedInterface.reactiveAuraIntensity
+            mutable[KEY_UI_PLAYER_VOLUME_BAR] = normalizedInterface.playerVolumeBar
             mutable[KEY_UI_PLAYER_COLOR_MODE] = normalizedInterface.playerColorMode.name
             mutable[KEY_UI_PLAYER_COLOR_ACCENT] = normalizedInterface.playerColorAccent
             mutable[KEY_UI_LIBRARY_SORT] = normalizedInterface.librarySort.name
@@ -561,6 +562,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_UI_PLAYER_BACKGROUND] = normalized.playerBackground.name
             it[KEY_UI_REACTIVE_AURA_PRESET] = normalized.reactiveAuraPreset.name
             it[KEY_UI_REACTIVE_AURA_INTENSITY] = normalized.reactiveAuraIntensity
+            it[KEY_UI_PLAYER_VOLUME_BAR] = normalized.playerVolumeBar
             it[KEY_UI_PLAYER_COLOR_MODE] = normalized.playerColorMode.name
             it[KEY_UI_PLAYER_COLOR_ACCENT] = normalized.playerColorAccent
             it[KEY_UI_LIBRARY_SORT] = normalized.librarySort.name
@@ -1114,6 +1116,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             reactiveAuraPreset = ReactiveAuraPreset.from(preferences[KEY_UI_REACTIVE_AURA_PRESET].orEmpty()),
             reactiveAuraIntensity = preferences[KEY_UI_REACTIVE_AURA_INTENSITY]
                 ?: LevyraInterfaceSettings.DEFAULT_REACTIVE_AURA_INTENSITY,
+            playerVolumeBar = preferences[KEY_UI_PLAYER_VOLUME_BAR] ?: true,
             playerColorMode = PlayerColorMode.from(preferences[KEY_UI_PLAYER_COLOR_MODE].orEmpty()),
             playerColorAccent = preferences[KEY_UI_PLAYER_COLOR_ACCENT] ?: PlayerColorMode.DEFAULT_ACCENT,
             librarySort = librarySort,
@@ -1879,6 +1882,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_UI_PLAYER_BACKGROUND = stringPreferencesKey("ui_player_background")
         val KEY_UI_REACTIVE_AURA_PRESET = stringPreferencesKey("ui_reactive_aura_preset")
         val KEY_UI_REACTIVE_AURA_INTENSITY = intPreferencesKey("ui_reactive_aura_intensity")
+        val KEY_UI_PLAYER_VOLUME_BAR = booleanPreferencesKey("ui_player_volume_bar")
         val KEY_UI_PLAYER_COLOR_MODE = stringPreferencesKey("ui_player_color_mode")
         val KEY_UI_PLAYER_COLOR_ACCENT = intPreferencesKey("ui_player_color_accent")
         val KEY_UI_LIBRARY_SORT = stringPreferencesKey("ui_library_sort")

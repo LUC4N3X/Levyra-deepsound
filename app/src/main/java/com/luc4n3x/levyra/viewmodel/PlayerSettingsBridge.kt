@@ -28,3 +28,9 @@ fun LevyraViewModel.setReactiveAuraIntensity(intensity: Int) {
     if (current.reactiveAuraIntensity == coerced) return
     setInterfaceSettings(current.copy(reactiveAuraIntensity = coerced))
 }
+
+fun LevyraViewModel.setPlayerVolumeBar(visible: Boolean) {
+    val current = state.value.interfaceSettings
+    if (current.playerVolumeBar == visible) return
+    setInterfaceSettings(current.copy(playerVolumeBar = visible))
+}

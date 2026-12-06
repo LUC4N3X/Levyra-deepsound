@@ -98,6 +98,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -105,6 +106,8 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -183,7 +186,10 @@ internal fun PlayerDeckSheet(
     reactiveAuraPreset: ReactiveAuraPreset = ReactiveAuraPreset.Recommended,
     reactiveAuraIntensity: Int = LevyraInterfaceSettings.DEFAULT_REACTIVE_AURA_INTENSITY,
     onSelectReactiveAuraPreset: (ReactiveAuraPreset) -> Unit = {},
-    onSelectReactiveAuraIntensity: (Int) -> Unit = {}
+    onSelectReactiveAuraIntensity: (Int) -> Unit = {},
+    showVolumeBarFor: (PlayerVisualMode) -> Boolean = { false },
+    volumeBar: Boolean = true,
+    onVolumeBar: (Boolean) -> Unit = {}
 ) {
     val strings = LocalLevyraStrings.current
     PlayerSheetFrame(
@@ -229,7 +235,7 @@ internal fun PlayerDeckSheet(
                 pageCount = { PlayerDeckOrder.size }
             )
             PlayerDeckStageTitle(PlayerDeckOrder[pagerState.currentPage], chrome, surfaces, animated)
-            PlayerDeckFan(pagerState, selected, track, artworkUrl, accent, chrome, surfaces, animated, onSelect)
+            PlayerDeckFan(pagerState, selected, track, artworkUrl, accent, chrome, surfaces, animated, volumeBar, onSelect)
             Spacer(Modifier.height(LevyraPlayerDesign.SpaceSm))
             AnimatedVisibility(
                 visible = showBackgroundFor(PlayerDeckOrder[pagerState.currentPage]),
@@ -259,6 +265,18 @@ internal fun PlayerDeckSheet(
                         )
                     }
                 }
+            }
+            AnimatedVisibility(
+                visible = showVolumeBarFor(PlayerDeckOrder[pagerState.currentPage]),
+                enter = if (animated) fadeIn() + expandVertically() else EnterTransition.None,
+                exit = if (animated) fadeOut() + shrinkVertically() else ExitTransition.None
+            ) {
+                PlayerVolumeBarToggle(
+                    checked = volumeBar,
+                    chrome = chrome,
+                    surfaces = surfaces,
+                    onCheckedChange = onVolumeBar
+                )
             }
             Text(
                 text = strings.playerDeckLandscapeNote,
@@ -355,6 +373,7 @@ private fun PlayerDeckFan(
     chrome: Color,
     surfaces: PlayerSurfaceTokens,
     animated: Boolean,
+    volumeBar: Boolean,
     onSelect: (PlayerVisualMode) -> Unit
 ) {
     val strings = LocalLevyraStrings.current
@@ -482,7 +501,7 @@ private fun PlayerDeckFan(
                                 scaleY = previewScale
                             }
                     ) {
-                        PlayerDeckPreview(mode, track, artworkUrl, accent)
+                        PlayerDeckPreview(mode, track, artworkUrl, accent, volumeBar)
                         DeckScreenChrome()
                     }
                 }
@@ -557,10 +576,11 @@ private fun PlayerDeckPreview(
     mode: PlayerVisualMode,
     track: Track,
     artworkUrl: String,
-    accent: Color
+    accent: Color,
+    volumeBar: Boolean
 ) {
     when (mode) {
-        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent)
+        PlayerVisualMode.CanvasImmersive -> ImmersivePreview(track, artworkUrl, accent, volumeBar)
         PlayerVisualMode.Cinema -> CinemaPreview(track, artworkUrl, accent)
         PlayerVisualMode.Artwork -> TurntablePreview(track, artworkUrl, accent)
         PlayerVisualMode.Expressive -> ExpressivePreview(track, artworkUrl, accent)
@@ -888,7 +908,7 @@ private fun PreviewFadedArtwork(track: Track, artworkUrl: String, fraction: Floa
 }
 
 @Composable
-private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color) {
+private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color, volumeBar: Boolean) {
     val ink = Color.White
     Box(modifier = Modifier.fillMaxSize().background(lerp(accent, Color.Black, 0.4f))) {
         DeckArtwork(
@@ -935,11 +955,13 @@ private fun ImmersivePreview(track: Track, artworkUrl: String, accent: Color) {
                 Icon(Icons.Rounded.FastForward, contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
                 Icon(Icons.Rounded.Repeat, contentDescription = null, tint = ink.copy(alpha = 0.6f), modifier = Modifier.size(6.dp))
             }
-            Spacer(Modifier.height(5.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Icon(Icons.AutoMirrored.Rounded.VolumeDown, contentDescription = null, tint = ink.copy(alpha = 0.6f), modifier = Modifier.size(5.dp))
-                Box(Modifier.weight(1f)) { PreviewSeek(ink, fraction = 0f, thumb = false, height = 2.dp) }
-                Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, tint = ink.copy(alpha = 0.6f), modifier = Modifier.size(5.dp))
+            if (volumeBar) {
+                Spacer(Modifier.height(5.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Icon(Icons.AutoMirrored.Rounded.VolumeDown, contentDescription = null, tint = ink.copy(alpha = 0.6f), modifier = Modifier.size(5.dp))
+                    Box(Modifier.weight(1f)) { PreviewSeek(ink, fraction = 0f, thumb = false, height = 2.dp) }
+                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, tint = ink.copy(alpha = 0.6f), modifier = Modifier.size(5.dp))
+                }
             }
             Spacer(Modifier.height(6.dp))
             Row(
@@ -1590,6 +1612,59 @@ private val PreviewSignalLevels = floatArrayOf(
     0.20f, 0.45f, 0.30f, 0.70f, 0.55f, 0.90f, 0.40f, 0.65f, 0.35f, 0.80f,
     0.50f, 0.28f, 0.60f, 0.42f, 0.75f, 0.33f, 0.52f, 0.24f, 0.46f, 0.18f
 )
+
+@Composable
+private fun PlayerVolumeBarToggle(
+    checked: Boolean,
+    chrome: Color,
+    surfaces: PlayerSurfaceTokens,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    val strings = LocalLevyraStrings.current
+    Column(verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd)) {
+        PlayerDeckEyebrow(
+            text = strings.playerVolumeBar,
+            highlight = null,
+            accent = chrome,
+            surfaces = surfaces,
+            modifier = Modifier
+                .padding(horizontal = LevyraPlayerDesign.Gutter)
+                .semantics { heading() }
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd),
+            modifier = Modifier
+                .padding(horizontal = LevyraPlayerDesign.Gutter)
+                .fillMaxWidth()
+                .clip(LevyraPlayerDesign.ShapeLg)
+                .background(surfaces.controlQuiet)
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+                .heightIn(min = LevyraPlayerDesign.MinimumTouchTarget)
+                .padding(horizontal = LevyraPlayerDesign.SpaceLg, vertical = LevyraPlayerDesign.SpaceMd)
+        ) {
+            Text(
+                text = strings.playerVolumeBarSubtitle,
+                color = surfaces.content,
+                fontSize = 15.sp,
+                lineHeight = LevyraTypeRhythm.lineHeight(15.sp),
+                modifier = Modifier.weight(1f)
+            )
+            Switch(
+                checked = checked,
+                onCheckedChange = null,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color.White,
+                    checkedTrackColor = chrome,
+                    checkedBorderColor = chrome,
+                    uncheckedThumbColor = surfaces.contentMuted,
+                    uncheckedTrackColor = surfaces.control,
+                    uncheckedBorderColor = surfaces.outline
+                )
+            )
+        }
+    }
+}
 
 @Composable
 private fun PlayerBackgroundPicker(

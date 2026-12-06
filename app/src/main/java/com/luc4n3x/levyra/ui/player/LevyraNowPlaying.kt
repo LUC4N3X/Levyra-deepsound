@@ -1304,7 +1304,8 @@ private fun LevyraNowPlayingContent(
                     track, deckSlots, artworkCap, state.isPlaying,
                     metadata = { metadataBlock(track) }, transport = transportBlock, modifier = deckModifier,
                     canvas = appleMusicCanvas,
-                    video = state.isVideoMode
+                    video = state.isVideoMode,
+                    showVolume = !velvetAppleMusic || state.interfaceSettings.playerVolumeBar
                 )
             } else {
                 PrismPlayerScene(track, deckSlots, artworkCap, metadata = { metadataBlock(track) }, transport = transportBlock, modifier = deckModifier, playing = state.isPlaying, progress = if (state.durationMs > 0L) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f, hasCanvas = state.motionArtwork != null && motionEnabled)
@@ -1326,6 +1327,7 @@ private fun LevyraNowPlayingContent(
                 durationMs = state.durationMs,
                 labels = playerControlLabels,
                 animated = animated,
+                showVolume = state.interfaceSettings.playerVolumeBar,
                 onCollapse = collapseActions.collapse,
                 onMore = { showActions = true },
                 onArtistClick = { artistIndex ->
@@ -2077,6 +2079,15 @@ private fun LevyraNowPlayingContent(
         }
 
         if (showDeck && track != null && !state.isVideoMode) {
+            val deckPreviewLayout: (PlayerVisualMode) -> PlayerDeckLayout = { mode ->
+                if (LevyraSkinManagesLayout) PlayerDeckLayout.Levyra else resolvePlayerDeckLayout(
+                    mode = mode,
+                    isVideoMode = state.isVideoMode,
+                    isLiveRadio = liveRadio,
+                    pane = playerPane,
+                    hasTrack = true
+                )
+            }
             PlayerDeckSheet(
                 track = track,
                 artworkUrl = artworkUrl,
@@ -2098,15 +2109,12 @@ private fun LevyraNowPlayingContent(
                     }
                 },
                 onDismiss = { showDeck = false },
-                showBackgroundFor = { mode ->
-                    val layout = if (velvetAppleMusic) PlayerDeckLayout.Levyra else resolvePlayerDeckLayout(
-                        mode = mode,
-                        isVideoMode = state.isVideoMode,
-                        isLiveRadio = liveRadio,
-                        pane = playerPane,
-                        hasTrack = true
-                    )
-                    layout.usesPlayerBackground()
+                showBackgroundFor = { mode -> deckPreviewLayout(mode).usesPlayerBackground() },
+                showVolumeBarFor = { mode -> deckPreviewLayout(mode).offersVolumeBarToggle() },
+                volumeBar = state.interfaceSettings.playerVolumeBar,
+                onVolumeBar = { visible ->
+                    viewModel.setPlayerVolumeBar(visible)
+                    hapticFeedback.perform(LevyraHapticAction.Confirm)
                 },
                 reactiveAuraPreset = state.interfaceSettings.reactiveAuraPreset,
                 reactiveAuraIntensity = state.interfaceSettings.reactiveAuraIntensity,
