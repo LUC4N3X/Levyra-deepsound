@@ -111,7 +111,8 @@ internal class PureDirectController(
     private val scope: CoroutineScope,
     private val state: MutableStateFlow<PureDirectState>,
     private val switchOutput: (PureDirectConnection?, Boolean) -> Boolean,
-    private val pausePlayback: () -> Boolean
+    private val pausePlayback: () -> Boolean,
+    private val holdUsbAudio: (Boolean) -> Unit = {}
 ) {
     private enum class Operation { ACTIVATE, TEST_RATES, SIGNAL }
 
@@ -128,6 +129,7 @@ internal class PureDirectController(
     @Volatile private var current: PureDirectConnection? = null
     private var selectedDevice: UsbDevice? = null
     private var requestCode = 0
+    private var usbAudioHeld = false
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
@@ -159,8 +161,6 @@ internal class PureDirectController(
     fun cancelProbe() {
         if (blocksPlayback || permissionRequest != null) disable(resume = false)
     }
-
-    fun owns(route: PureDirectPcmRoute): Boolean = current === route
 
     fun refresh() {
         if (!registered) return
@@ -243,6 +243,9 @@ internal class PureDirectController(
         cancelOperation()
         current?.revoke()
         current = null
+        activeUsbOperation = null
+        retiring = null
+        syncUsbAudioHold()
         if (registered) context.unregisterReceiver(receiver)
         registered = false
         selectedDevice = null
@@ -308,6 +311,7 @@ internal class PureDirectController(
         val usb = manager ?: return
         val generation = ++operationId
         activeUsbOperation = generation
+        syncUsbAudioHold()
         resumeAfterProbe = pausePlayback()
         state.update { it.copy(status = PureDirectStatus.PROBING) }
         operation = scope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -364,6 +368,7 @@ internal class PureDirectController(
                     withContext(NonCancellable) {
                         opened?.awaitClosed()
                         if (activeUsbOperation == generation) activeUsbOperation = null
+                        syncUsbAudioHold()
                     }
                 }
             }
@@ -475,7 +480,15 @@ internal class PureDirectController(
         scope.launch {
             previous.awaitClosed()
             if (retiring === previous) retiring = null
+            syncUsbAudioHold()
         }
+    }
+
+    private fun syncUsbAudioHold() {
+        val held = current != null || activeUsbOperation != null || retiring != null
+        if (held == usbAudioHeld) return
+        usbAudioHeld = held
+        holdUsbAudio(held)
     }
 
     private fun cancelOperation() {

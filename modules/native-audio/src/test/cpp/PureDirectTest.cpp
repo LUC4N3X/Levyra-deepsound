@@ -7,6 +7,7 @@
 #include <deque>
 #include <iostream>
 #include <random>
+#include <utility>
 
 using namespace puredirect;
 using namespace std::chrono_literals;
@@ -83,6 +84,7 @@ public:
     uint64_t observedSamples = 0;
     uint32_t expectedSample = 256;
     unsigned requiredWidth = 0;
+    int feedbackFormatShift = -1;
     std::atomic<bool> disconnected{false};
     unsigned configureCount = 0;
     unsigned cancelCount = 0;
@@ -132,7 +134,7 @@ public:
                 transfer.actual[0] = 0;
                 std::this_thread::sleep_for(1ms);
             } else {
-                const auto shift = timebase == 8000 ? 16 : 14;
+                const auto shift = feedbackFormatShift >= 0 ? feedbackFormatShift : (timebase == 8000 ? 16 : 14);
                 const auto feedback = static_cast<uint32_t>((static_cast<uint64_t>(rate) << shift) / timebase);
                 for (size_t byte = 0; byte < transfer.actual[0]; ++byte) {
                     transfer.bytes[byte] = static_cast<uint8_t>(feedback >> (8 * byte));
@@ -289,6 +291,7 @@ void testPaddingAndPause() {
     stream.drain();
     await([&] { return stream.stats().ended; });
     check(stream.stats().completedFrames == 1400 - 45 - 30, "encoder padding was played");
+    check(stream.stats().pcmVerified && stream.stats().error == 0, "trimmed stream failed the integrity audit");
     stream.close();
     check(dac.released(), "paused stream retained pending transfers");
 }
@@ -337,6 +340,7 @@ void testConcurrentLongPlayback() {
         }
     });
     for (unsigned block = 0; block < 3000; ++block) writeAll(stream, pcm);
+    check(stream.stats().pcmVerified, "continuous playback was never audited");
     stream.drain();
     await([&] { return stream.stats().ended; });
     finished = true;
@@ -346,9 +350,41 @@ void testConcurrentLongPlayback() {
     check(dac.released(), "long stream retained pending transfers");
 }
 
+void testPcmDigest() {
+    const Bytes pcm{1, 2, 3, 4, 5, 6, 7, 8};
+    const auto whole = pcmDigest(pcm.data(), pcm.size(), 10);
+    check(whole == pcmDigest(pcm.data(), 3, 10) + pcmDigest(pcm.data() + 3, 5, 13),
+          "PCM digest is not additive across writes");
+    auto swapped = pcm;
+    std::swap(swapped[2], swapped[3]);
+    check(pcmDigest(swapped.data(), swapped.size(), 10) != whole, "PCM digest ignored sample order");
+    auto flipped = pcm;
+    flipped[5] ^= 1;
+    check(pcmDigest(flipped.data(), flipped.size(), 10) != whole, "PCM digest ignored a bit error");
+    check(pcmDigest(pcm.data(), pcm.size(), 11) != whole, "PCM digest ignored stream position");
+}
+
+void testFeedbackFormatDetection() {
+    VirtualDac dac;
+    dac.timebase = 8000;
+    dac.feedbackFormatShift = 14;
+    PcmStream stream(dac, profile(true, true), 48000, 3, true);
+    stream.start();
+    stream.play(true);
+    writeAll(stream, Bytes(4800 * 6, 5));
+    stream.drain();
+    await([&] { return stream.stats().ended || stream.stats().error != 0; });
+    const auto stats = stream.stats();
+    check(stats.error == 0 && stats.completedFrames == 4800, "10.14 feedback on high speed was not detected");
+    stream.close();
+    check(dac.released(), "feedback detection retained transfers");
+}
+
 }
 
 int main() {
+    testPcmDigest();
+    testFeedbackFormatDetection();
     testDescriptors();
     fuzzDescriptors();
     testPcmAndRateChanges();

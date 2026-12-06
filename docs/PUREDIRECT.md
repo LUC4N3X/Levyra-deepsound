@@ -13,10 +13,10 @@ The implementation was written for Levyra under the repository license using the
 ## Experimental compatibility
 
 - Full-speed and high-speed UAC1/UAC2 Type I integer PCM profiles with 16, 24 or 32 significant bits. PureDirect sends the decoder's actual sample rate if the selected DAC profile and packet capacity support it. Rates such as 384 kHz and higher require a compatible profile.
-- The initial UAC2 implementation supports a directly referenced clock source. It uses explicit asynchronous feedback where required. Devices that require implicit feedback, a clock selector or multiplier, a device-specific workaround, or SuperSpeed endpoint companions may be unsupported.
+- The initial UAC2 implementation supports a directly referenced clock source. It uses explicit asynchronous feedback where required and detects whether the DAC reports it in the 10.14 or 16.16 format. Devices that require implicit feedback, a clock selector or multiplier, a device-specific workaround, or SuperSpeed endpoint companions may be unsupported.
 - Android must expose USB Host and support the usbfs operations used by the driver. OEM permission, kernel and audio policy differences may limit device access. The F-Droid build and desktop clients use their existing audio paths.
-- PCM verification compares decoded sample bytes with USB payload bytes, including reversible zero padding where the DAC requires a wider PCM container. It covers the host-side stream. Hardware output verification requires independent external measurement. DSD Native and DoP are outside this experimental implementation.
-- Direct output has separate DAC volume controls when the hardware exposes a writable master volume. Set the gain on the DAC or amplifier before testing. Android’s system-volume control leaves this USB path’s gain at the hardware setting. A sleep-timer fade or automatic attenuation reported by Media3 pauses direct playback to preserve the PCM samples.
+- PCM verification keeps position-weighted checksums of the decoded bytes accepted by the sink and of the bytes copied into USB packets. Once per second and whenever the buffer drains, the difference must equal the checksum of the buffered samples, and padding added for a wider PCM container must be zero. A mismatch stops the stream. It covers the host-side stream. Hardware output verification requires independent external measurement. DSD Native and DoP are outside this experimental implementation.
+- Direct output has separate DAC volume controls when the hardware exposes a writable master volume. Set the gain on the DAC or amplifier before testing. Android’s system-volume control leaves this USB path’s gain at the hardware setting. Audio focus ducking and the sleep-timer fade leave the USB samples unscaled. Playback continues at the hardware level, and the sleep timer pauses when it expires. While PureDirect owns the DAC, Levyra ignores the Android "becoming noisy" broadcast caused by detaching the standard USB audio driver. A real disconnect pauses playback through the USB path.
 
 ## Diagnostics and reporting
 
@@ -34,5 +34,5 @@ The Virtual DAC runs only in host tests. It exercises the production descriptor 
 cmake -S modules/native-audio/src/test/cpp -B build/puredirect-tests -DPUREDIRECT_SANITIZE=ON
 cmake --build build/puredirect-tests
 ctest --test-dir build/puredirect-tests --output-on-failure
-./gradlew :app:testDebugUnitTest --tests '*PureDirectSinkTest'
+./gradlew :app:testDebugUnitTest --tests '*PureDirect*'
 ```

@@ -1273,7 +1273,8 @@ class PlaybackService : MediaLibraryService() {
                 activePlayer?.let { player ->
                     player.playWhenReady.also { player.pause() }
                 } ?: false
-            }
+            },
+            holdUsbAudio = { held -> activePlayer?.setHandleAudioBecomingNoisy(!held) }
         )
         pureDirect = direct
         val renderersFactory = object : DefaultRenderersFactory(this) {
@@ -1309,15 +1310,7 @@ class PlaybackService : MediaLibraryService() {
                         PureDirectSink(
                             standard = standard,
                             update = direct::update,
-                            failed = direct::failed,
-                            volumeSignal = { route, scaledVolume ->
-                                serviceScope.launch {
-                                    val player = activePlayer
-                                    if (player != null && direct.owns(route) && scaledVolume < player.volume) {
-                                        player.pause()
-                                    }
-                                }
-                            }
+                            failed = direct::failed
                         ).also { pureDirectSink = it }
                     }
             }
@@ -3874,10 +3867,7 @@ class PlaybackService : MediaLibraryService() {
                 .onFailure { Timber.w(it, "Sleep timer volume restore failed") }
             return
         }
-        if (pureDirect?.requested == true) {
-            player.pause()
-            return
-        }
+        if (pureDirect?.requested == true) return
         val baseline = sleepFadeBaselineVolume ?: player.volume.also { sleepFadeBaselineVolume = it }
         runCatching { player.volume = (baseline * volume).coerceIn(0f, 1f) }
             .onFailure { Timber.w(it, "Sleep timer fade failed") }

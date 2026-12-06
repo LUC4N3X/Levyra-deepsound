@@ -35,6 +35,8 @@ public:
     virtual void cancel() = 0;
 };
 
+uint64_t pcmDigest(const uint8_t* bytes, size_t count, uint64_t firstIndex);
+
 struct StreamStats {
     uint64_t completedFrames = 0;
     uint64_t completedPackets = 0;
@@ -76,6 +78,10 @@ private:
     bool complete(size_t index);
     void updateFeedback(const IsoTransfer& transfer);
     bool fillPacket(uint8_t* target, size_t frames, size_t& copiedFrames);
+    bool copyFrames(const uint8_t* source, uint8_t* target, size_t frames);
+    uint64_t ringDigest(size_t firstFrame, size_t frames, uint64_t firstIndex) const;
+    bool auditIntegrity();
+    bool acceptFeedback(uint64_t rate) const;
     void fail(int error);
     void discardPadding();
     size_t availableFrames() const;
@@ -94,7 +100,11 @@ private:
     const uint32_t timebase_;
     const uint64_t nominalRate_;
     uint64_t feedbackRate_;
+    int feedbackShift_;
     uint64_t phase_ = 0;
+    const size_t auditTransfers_;
+    size_t auditCountdown_;
+    bool integrityAudited_ = false;
     std::chrono::steady_clock::time_point lastFeedback_{};
     std::array<IsoTransfer, kTransferCount> transfers_;
     std::array<bool, kTransferCount> pending_{};
@@ -109,6 +119,10 @@ private:
     size_t readFrame_ = 0;
     size_t writeFrame_ = 0;
     size_t paddingFrames_ = 0;
+    uint64_t writtenBytes_ = 0;
+    uint64_t readBytes_ = 0;
+    uint64_t writeDigest_ = 0;
+    uint64_t readDigest_ = 0;
     StreamStats stats_;
     bool running_ = true;
     bool playing_ = false;

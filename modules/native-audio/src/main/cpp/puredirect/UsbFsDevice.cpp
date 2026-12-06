@@ -98,9 +98,15 @@ int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
             continue;
         }
         std::array<uint8_t, 2 + 64 * 12> ranges{};
-        const int length = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
-                                   ranges.data(), ranges.size());
-        if (length > 0) profile.rates = parseClockRanges(ranges.data(), static_cast<size_t>(length));
+        const int header = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
+                                   ranges.data(), 2);
+        const size_t count = header == 2 ? readLittleEndian(ranges.data(), 2) : 64;
+        if (count > 0 && count <= 64) {
+            const auto requested = static_cast<uint16_t>(2 + count * 12);
+            const int length = control(kReadInterface, kRange, kFrequencyControl, clockIndex(profile),
+                                       ranges.data(), requested);
+            if (length > 0) profile.rates = parseClockRanges(ranges.data(), static_cast<size_t>(length));
+        }
         if (profile.rates.empty() || (profile.clockControls & 3) != 3) {
             uint8_t current[4]{};
             const int readCurrent = control(kReadInterface, kCurrent, kFrequencyControl,
@@ -118,7 +124,7 @@ int UsbFsDevice::discover(const uint8_t* descriptors, size_t size) {
         const auto capacity = profile.data.capacity(highSpeed_);
         const bool feedback = profile.synchronization == Synchronization::Asynchronous;
         return profile.rates.empty() || capacity == 0 ||
-               (feedback && profile.feedback.capacity(highSpeed_) < (highSpeed_ ? 4u : 3u));
+               (feedback && profile.feedback.capacity(highSpeed_) < 3u);
     }), profiles_.end());
     return profiles_.empty() ? -ENOTSUP : 0;
 }

@@ -19,10 +19,8 @@ import org.mockito.Mockito.verify
 class PureDirectSinkTest {
     private val standard = mock(AudioSink::class.java)
     private val errors = mutableListOf<Int>()
-    private val volumeSignals = mutableListOf<Float>()
     private val sink = PureDirectSink(
-        standard, { _, _, _, _ -> }, { _, code -> errors += code }, { 500L },
-        { _, volume -> volumeSignals += volume }
+        standard, { _, _, _, _ -> }, { _, code -> errors += code }, { 500L }
     )
 
     @Test
@@ -60,7 +58,7 @@ class PureDirectSinkTest {
     }
 
     @Test
-    fun directReportsAttenuationWithoutScalingTheUsbSamples() {
+    fun duckingKeepsDirectPlaybackRunningWithoutScalingTheUsbSamples() {
         val route = VirtualPcmRoute()
         sink.select(route)
         sink.configure(configuration(48000))
@@ -69,7 +67,8 @@ class PureDirectSinkTest {
         val pcm = byteArrayOf(1, 0, 0, 2, 0, 0)
         assertTrue(sink.handleBuffer(ByteBuffer.wrap(pcm), 100_000L, 1))
         assertArrayEquals(pcm, route.written.toByteArray())
-        assertEquals(listOf(0.2f), volumeSignals)
+        assertTrue(route.playStates.isNotEmpty() && route.playStates.all { it })
+        verify(standard).setVolume(0.2f)
     }
 
     @Test
@@ -139,7 +138,11 @@ class PureDirectSinkTest {
             return bits
         }
 
-        override fun play(playing: Boolean) = Unit
+        val playStates = mutableListOf<Boolean>()
+
+        override fun play(playing: Boolean) {
+            playStates += playing
+        }
         override fun setPadding(frames: Int): Boolean = true
 
         override fun write(buffer: ByteBuffer, offset: Int, size: Int): Int {

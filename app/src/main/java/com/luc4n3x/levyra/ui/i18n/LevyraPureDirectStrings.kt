@@ -100,7 +100,7 @@ internal enum class PureDirectCopy(val english: String, val italian: String) {
     TIMEOUTS("Timeouts", "Timeout"),
     FEEDBACK_REJECTED("Rejected feedback packets", "Pacchetti di feedback scartati"),
     PCM("PCM integrity", "Integrità PCM"),
-    VERIFIED("Verified before USB submission", "Verificata prima dell’invio USB"),
+    VERIFIED("Verified internally up to USB packets", "Verificata internamente fino ai pacchetti USB"),
     UNVERIFIED("Unverified", "Non verificata"),
     HARDWARE("Hardware bit-perfect verification", "Verifica hardware bit-perfect"),
     DRIVER("Driver", "Driver"),
@@ -119,9 +119,24 @@ internal enum class PureDirectCopy(val english: String, val italian: String) {
     GITHUB_UNAVAILABLE("Report copied. Could not open GitHub.", "Report copiato. Impossibile aprire GitHub.")
 }
 
+internal val universalPureDirectCopy = setOf(
+    PureDirectCopy.HZ, PureDirectCopy.BITS, PureDirectCopy.JOIN, PureDirectCopy.RANGE,
+    PureDirectCopy.VERSION, PureDirectCopy.VOLUME_VALUE
+)
+
+internal val translatablePureDirectCopy = PureDirectCopy.entries.filterNot { it in universalPureDirectCopy }
+
+internal fun localizedPureDirectCopy(copy: PureDirectCopy, language: String): String = when (language) {
+    "en" -> copy.english
+    "it" -> copy.italian
+    else -> translatablePureDirectCopy.indexOf(copy).takeIf { it >= 0 }
+        ?.let { index -> pureDirectCopyTranslations[language]?.getOrNull(index) }
+        ?: copy.english
+}
+
 @Composable
 internal fun pureDirectString(copy: PureDirectCopy, vararg arguments: Any): String {
     val language = LocalLevyraStrings.current.code
-    val value = if (language == "it") copy.italian else copy.english
+    val value = localizedPureDirectCopy(copy, language)
     return if (arguments.isEmpty()) value else String.format(Locale.forLanguageTag(language), value, *arguments)
 }

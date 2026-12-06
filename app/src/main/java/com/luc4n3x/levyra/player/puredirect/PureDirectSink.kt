@@ -12,8 +12,7 @@ internal class PureDirectSink(
     private val standard: AudioSink,
     private val update: (PureDirectPcmRoute, Format?, Int, PureDirectMetrics?) -> Unit,
     private val failed: (PureDirectPcmRoute, Int) -> Unit,
-    private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime,
-    private val volumeSignal: (PureDirectPcmRoute, Float) -> Unit = { _, _ -> }
+    private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime
 ) : AudioSink by standard {
     @Volatile
     private var route: PureDirectPcmRoute? = null
@@ -194,11 +193,6 @@ internal class PureDirectSink(
         if (route == null) standard.audioTrackBufferSizeUs else activeFormat?.let {
             framesToUs(stats[6], it.sampleRate)
         } ?: 0L
-
-    override fun setVolume(volume: Float) {
-        standard.setVolume(volume)
-        route?.let { volumeSignal(it, volume) }
-    }
 
     override fun setPlaybackParameters(playbackParameters: PlaybackParameters) {
         standard.playbackParameters = playbackParameters
