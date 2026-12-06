@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -275,7 +276,10 @@ fun LevyraAdaptiveDockSurface(
     }
     if (floatingPill && trailing != null) {
         val morph = LocalDockMorph.current
-        val morphFade = if (morph == null) Modifier else Modifier.graphicsLayer { alpha = 1f - morph.fraction }
+        val morphFade = if (morph == null) Modifier else Modifier.graphicsLayer {
+            alpha = 1f - morph.fraction
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
         Row(modifier = surfaceModifier, verticalAlignment = Alignment.Bottom) {
             if (morph == null) {
                 Column(modifier = Modifier.weight(1f).glassModifier(DefaultDockConnectedPillShape), content = content)

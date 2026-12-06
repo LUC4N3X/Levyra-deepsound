@@ -8944,23 +8944,24 @@ private fun HomeScreen(
         spotlightHeroData?.let { (candidate, heroArtistArtworkUrl, soundtrackArtists, companions) ->
             val heroTrack = candidate.track
             val currentTrack = state.currentTrack
-            val mixNowPlaying = remember(spotlightTracks, currentTrack, state.isPlaying) {
-                currentTrack?.takeIf { current -> state.isPlaying && spotlightTracks.any { it.id == current.id } }
+            val mixCurrent = remember(spotlightTracks, currentTrack) {
+                currentTrack?.takeIf { current -> spotlightTracks.any { it.id == current.id } }
             }
+            val mixNowPlaying = mixCurrent?.takeIf { state.isPlaying }
             HomeEditorialSpotlight(
                 candidate = candidate,
                 artistArtworkUrl = heroArtistArtworkUrl,
                 soundtrackArtists = soundtrackArtists,
                 companionArtworkUrls = companions,
                 nowPlayingTrack = mixNowPlaying,
-                isCurrent = heroTrack.id == state.currentTrack?.id,
-                isPlaying = state.isPlaying && heroTrack.id == state.currentTrack?.id,
-                isResolving = state.isResolving && heroTrack.id == state.currentTrack?.id,
+                isCurrent = mixCurrent != null,
+                isPlaying = state.isPlaying && mixCurrent != null,
+                isResolving = state.isResolving && mixCurrent != null,
                 onPaletteChanged = { _, _ -> },
                 onOpen = {
                     stableSpotlightId = heroTrack.id
                     when {
-                        heroTrack.id != state.currentTrack?.id ->
+                        spotlightTracks.none { it.id == state.currentTrack?.id } ->
                             viewModel.playFrom(homeSoundtrackQueue(spotlightTracks, heroTrack), heroTrack)
                         state.isResolving -> Unit
                         else -> viewModel.togglePlay()
@@ -10271,23 +10272,24 @@ private class StudioHomeContext(
         spotlightHeroData?.let { (candidate, heroArtistArtworkUrl, soundtrackArtists, companions) ->
             val heroTrack = candidate.track
             val currentTrack = state.currentTrack
-            val mixNowPlaying = remember(spotlightTracks, currentTrack, state.isPlaying) {
-                currentTrack?.takeIf { current -> state.isPlaying && spotlightTracks.any { it.id == current.id } }
+            val mixCurrent = remember(spotlightTracks, currentTrack) {
+                currentTrack?.takeIf { current -> spotlightTracks.any { it.id == current.id } }
             }
+            val mixNowPlaying = mixCurrent?.takeIf { state.isPlaying }
             HomeEditorialSpotlight(
                 candidate = candidate,
                 artistArtworkUrl = heroArtistArtworkUrl,
                 soundtrackArtists = soundtrackArtists,
                 companionArtworkUrls = companions,
                 nowPlayingTrack = mixNowPlaying,
-                isCurrent = heroTrack.id == state.currentTrack?.id,
-                isPlaying = state.isPlaying && heroTrack.id == state.currentTrack?.id,
-                isResolving = state.isResolving && heroTrack.id == state.currentTrack?.id,
+                isCurrent = mixCurrent != null,
+                isPlaying = state.isPlaying && mixCurrent != null,
+                isResolving = state.isResolving && mixCurrent != null,
                 onPaletteChanged = { _, _ -> },
                 onOpen = {
                     stableSpotlightId = heroTrack.id
                     when {
-                        heroTrack.id != state.currentTrack?.id ->
+                        spotlightTracks.none { it.id == state.currentTrack?.id } ->
                             viewModel.playFrom(homeSoundtrackQueue(spotlightTracks, heroTrack), heroTrack)
                         state.isResolving -> Unit
                         else -> viewModel.togglePlay()
