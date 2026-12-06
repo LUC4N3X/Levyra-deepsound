@@ -73,8 +73,8 @@ internal fun createSystemExitReport(
     context: CrashContext,
     redact: (String) -> String
 ): CrashReport {
-    val condensed = if (kind == "ANR") condenseAnrTrace(trace) else null
-    val limited = (condensed ?: trace).take(MAX_TRACE_CHARS)
+    val reported = (if (kind == "ANR") anrTraceWithSummary(trace) else null) ?: trace
+    val limited = reported.take(MAX_TRACE_CHARS)
     val detail = description?.trim()?.takeIf { it.isNotEmpty() }?.let { " ($it)" }.orEmpty()
     return buildCrashReport(
         id = id,
@@ -83,7 +83,7 @@ internal fun createSystemExitReport(
         problem = "Android recorded that Levyra stopped: $kind$detail.",
         origin = "Source: Android process exit record",
         trace = limited.ifBlank { "Android did not keep a trace for this exit." },
-        truncated = condensed == null && trace.length > MAX_TRACE_CHARS,
+        truncated = reported.length > MAX_TRACE_CHARS,
         footer = "This report was rebuilt from the Android exit record on the next launch.",
         environment = environment,
         context = context,

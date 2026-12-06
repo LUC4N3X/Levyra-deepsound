@@ -287,8 +287,8 @@ class CrashReportingTest {
         appendLine("  at com.luc4n3x.levyra.data.PlaybackResolver.resolve(SourceFile:88)")
         appendLine("  - locked <0x0d3a3e5f> (a java.lang.Object)")
         appendLine()
-        appendLine("\"levyra-prefetch\" prio=5 tid=31 Waiting")
-        appendLine("  at com.luc4n3x.levyra.player.Prefetcher.await(SourceFile:4)")
+        appendLine("\"DefaultDispatcher-worker-5\" daemon prio=5 tid=31 Waiting")
+        appendLine("  at s8f.a(SourceFile:4)")
         appendLine()
         appendLine("----- end 20570 -----")
     }
@@ -298,11 +298,10 @@ class CrashReportingTest {
             CrashContext(), ::redactDiagnosticText).body
         assertTrue(body.contains("Main thread: \"main\" prio=5 tid=1 Blocked"))
         assertTrue(body.contains("Lock held by: \"DefaultDispatcher-worker-3\" daemon prio=5 tid=23 Runnable"))
-        assertTrue(body.contains("at com.luc4n3x.levyra.player.Prefetcher.await(SourceFile:4)"))
-        assertTrue(body.contains("Build fingerprint:"))
-        assertFalse(body.contains("Debug Store"))
-        assertFalse(body.contains("binder:20570_7"))
-        assertTrue(body.indexOf("Main thread:") < body.indexOf("RssHwmKb"))
+        assertTrue(body.contains("at s8f.a(SourceFile:4)"))
+        assertTrue(body.contains("binder:20570_7"))
+        assertTrue(body.indexOf("Main thread:") < body.indexOf("Full Android trace:"))
+        assertTrue(body.indexOf("Full Android trace:") < body.indexOf("RssHwmKb"))
         val draft = crashIssueDraft(CrashReport("1700000000000-9", "[Crash] ANR", body))
         val prefilled = URLDecoder.decode(URI(draft.url).rawQuery.substringAfter("&body="), "UTF-8")
         assertTrue(prefilled.contains("waited 20002ms"))
@@ -312,7 +311,7 @@ class CrashReportingTest {
     }
 
     @Test fun anrTraceWithoutAMainThreadIsKeptVerbatim() {
-        assertNull(condenseAnrTrace("Subject: Input dispatching timed out\nno threads"))
+        assertNull(anrTraceWithSummary("Subject: Input dispatching timed out\nno threads"))
         val body = createSystemExitReport("1700000000000-10", 1_700_000_000_000, "ANR", null, "Subject: x\nno threads", environment,
             CrashContext(), ::redactDiagnosticText).body
         assertTrue(body.contains("Subject: x\nno threads"))

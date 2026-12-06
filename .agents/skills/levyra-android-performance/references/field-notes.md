@@ -75,8 +75,9 @@ caused real regressions.
   SIGSTOP (that ends as a force stop and spams ANR dialogs).
 - The raw ANR dump puts `Debug Store`, `CriticalEventLog` and class-loader
   lines before `"main"`, so a head/tail excerpt of the issue URL lost the main
-  stack (#1465). `condenseAnrTrace` leads with the subject, main thread frames
-  and the lock holder chain. Exit-rebuilt reports read the screen, trail and
+  stack (#1465). `anrTraceWithSummary` puts the subject, main thread frames and
+  lock holder chain before the untouched trace; never filter threads by package
+  name, release frames are obfuscated. Exit-rebuilt reports read the screen, trail and
   playback state the dead process saved in `crash-reports/sessions/session-<pid>.txt`.
 - Heavy-library OOM (#1431, 256 MB heap): `LevyraPersonalOrbit.build` scored
   every fallback candidate against every taste seed with two `intersect` sets

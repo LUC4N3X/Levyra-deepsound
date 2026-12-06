@@ -1390,7 +1390,10 @@ class PlaybackService : MediaLibraryService() {
                 if (playbackState == Player.STATE_READY && player.playWhenReady) {
                     playbackFailureGuard.onHealthyPlayback()
                 }
-                if (playbackState != Player.STATE_ENDED) return
+                if (playbackState != Player.STATE_ENDED) {
+                    endAutoAdvanceSuppression()
+                    return
+                }
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
                     markPlaybackExpected(false, force = true)
                     releasePlaybackWakeLock()
@@ -1402,6 +1405,8 @@ class PlaybackService : MediaLibraryService() {
                 }
                 if (LevyraWidgetBridge.onNext == null && !isQueueTransitionInProgress) {
                     skipQueue(forward = true, respectRepeatOne = true, autoAdvance = true)
+                } else {
+                    holdEndedForExternalAdvance()
                 }
             }
 
@@ -2306,6 +2311,14 @@ class PlaybackService : MediaLibraryService() {
         CrashReporting.record("auto advance from ended")
         republishSessionPlaybackState?.invoke()
         return generation
+    }
+
+    private fun holdEndedForExternalAdvance() {
+        val generation = beginAutoAdvanceSuppression()
+        serviceScope.launch {
+            delay(EXTERNAL_ADVANCE_HOLD_MS)
+            endAutoAdvanceSuppression(generation)
+        }
     }
 
     private fun endAutoAdvanceSuppression(generation: Long = autoAdvanceSuppressionGeneration) {
@@ -5293,6 +5306,8 @@ internal data class NightListeningTelemetry(
     val gainReductionDb: Float = 0f,
     val inputLevelDb: Float = -90f
 )
+
+private const val EXTERNAL_ADVANCE_HOLD_MS = 30_000L
 
 internal fun sessionPlaybackState(playerState: Int, autoAdvancing: Boolean): Int =
     if (autoAdvancing && playerState == Player.STATE_ENDED) Player.STATE_BUFFERING else playerState
