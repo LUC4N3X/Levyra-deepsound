@@ -59,6 +59,17 @@ internal fun localMediaIdentityKey(track: Track): String? =
         ?.removePrefix(LOCAL_MEDIA_TRACK_ID_PREFIX)
         ?.takeIf(String::isNotBlank)
 
+internal fun isLocalPlaybackUri(value: String): Boolean {
+    val clean = value.trim()
+    return clean.startsWith("content://", ignoreCase = true) ||
+        clean.startsWith("file://", ignoreCase = true)
+}
+
+internal fun Track.withLocalMediaStream(media: LocalMediaEntity?): Track {
+    if (media == null || !media.available || !isLocalPlaybackUri(media.contentUri)) return this
+    return copy(streamUrl = media.contentUri, videoStreamUrl = "")
+}
+
 fun LocalMediaEntity.toLocalTrack(): Track {
     val artwork = localArtworkModel(contentUri, albumId, dateModifiedMs)
     val replayGain = parseLocalReplayGainTags(customTags)

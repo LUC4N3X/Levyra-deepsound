@@ -10,7 +10,9 @@ import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
 import com.luc4n3x.levyra.data.collections.PersonalCollectionRepository
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
+import com.luc4n3x.levyra.data.locallibrary.isLocalPlaybackUri
 import com.luc4n3x.levyra.data.locallibrary.localMediaIdentityKey
+import com.luc4n3x.levyra.data.locallibrary.withLocalMediaStream
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
@@ -1223,15 +1225,8 @@ class PlaybackResolver private constructor(private val context: Context) {
         val identityKey = localMediaIdentityKey(track) ?: return track
         val media = withContext(Dispatchers.IO) {
             runCatchingPreservingCancellation { localMediaDao.byIdentityKey(identityKey) }.getOrNull()
-        } ?: return track
-        if (!media.available || !isLocalPlaybackUri(media.contentUri)) return track
-        return track.copy(streamUrl = media.contentUri, videoStreamUrl = "")
-    }
-
-    private fun isLocalPlaybackUri(value: String): Boolean {
-        val clean = value.trim()
-        return clean.startsWith("content://", ignoreCase = true) ||
-            clean.startsWith("file://", ignoreCase = true)
+        }
+        return track.withLocalMediaStream(media)
     }
 
     private fun hasValidatedInternet(): Boolean {
