@@ -204,6 +204,24 @@ class CrashReportingTest {
         assertTrue(body.contains("at android.view.Choreographer.doFrame(Choreographer.java:1383)"))
     }
 
+    @Test fun wrappedReleaseCrashPrintsTheMapIdOnce() {
+        val mapId = "874b289e0104d571b1715c3a38366ba1a7ca9e64762cc653717d4d16b3d14fb5"
+        val root = IllegalArgumentException("recycled").apply {
+            stackTrace = arrayOf(StackTraceElement("c5", "b", "r8-map-id-$mapId", 49))
+        }
+        val error = RuntimeException("wrapper", root).apply {
+            stackTrace = arrayOf(StackTraceElement("ct4", "run", "r8-map-id-$mapId", 178))
+        }
+        val body = report(error = error).body
+        assertEquals(1, Regex(mapId).findAll(body).count())
+        assertTrue(body.contains("Root cause: java.lang.IllegalArgumentException: recycled at c5.b(SourceFile:49)"))
+    }
+
+    @Test fun exitMemoryUsesOnlyTheExitRecord() {
+        assertEquals("PSS 600 MB, RSS 854 MB at exit (heap breakdown and device memory not recorded)", formatExitMemory(614_400, 874_708))
+        assertEquals("PSS not recorded, RSS not recorded at exit (heap breakdown and device memory not recorded)", formatExitMemory(0, 0))
+    }
+
     @Test fun traceWithoutMapIdIsLeftUntouched() {
         val body = report().body
         assertFalse(body.contains("R8 map id:"))

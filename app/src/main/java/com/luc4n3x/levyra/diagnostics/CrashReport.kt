@@ -115,6 +115,11 @@ internal fun formatMemorySnapshot(
     }
 }
 
+internal fun formatExitMemory(pssKb: Long, rssKb: Long): String {
+    fun mb(kb: Long) = if (kb > 0) "${kb / 1024L} MB" else "not recorded"
+    return "PSS ${mb(pssKb)}, RSS ${mb(rssKb)} at exit (heap breakdown and device memory not recorded)"
+}
+
 internal fun rootCauseLine(error: Throwable): String? {
     var root = error
     repeat(MAX_CAUSE_DEPTH) { root = root.cause?.takeIf { it !== root } ?: return@repeat }
@@ -176,7 +181,7 @@ private fun buildCrashReport(
         appendLine()
         appendLine("## Logs or error details")
         appendLine("Crash time (UTC): ${Instant.ofEpochMilli(timestampMs)}")
-        appendLine(origin)
+        appendLine(compactTrace.r8MapId?.let { origin.replace("r8-map-id-$it", "SourceFile") } ?: origin)
         appendLine("Last screen: ${context.screen}")
         appendLine("Skin: ${context.skin}")
         compactTrace.r8MapId?.let { appendLine("R8 map id: $it") }

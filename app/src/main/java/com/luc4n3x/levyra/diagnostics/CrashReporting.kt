@@ -172,7 +172,8 @@ internal object CrashReporting {
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.R)
     private fun sessionContext(context: Context, exit: ApplicationExitInfo): CrashContext {
-        val runtime = "configuration: ${describe(context.resources.configuration)}"
+        val runtime = "configuration: ${describe(context.resources.configuration)}\n" +
+            "memory: ${formatExitMemory(exit.pss, exit.rss)}"
         return CrashSession.readFor(sessionDirectory(context), exit.pid, exit.timestamp)
             ?.toContext(exit.timestamp, currentContext.presentation, runtime)
             ?: CrashContext(presentation = currentContext.presentation, runtime = runtime)
