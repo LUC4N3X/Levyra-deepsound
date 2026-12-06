@@ -118,31 +118,36 @@ public:
         for (size_t packet = 0; packet < transfer.packetCount; ++packet) {
             transfer.status[packet] = slot == kFeedbackTransfer ? 0 : transferError;
             transfer.actual[packet] = transfer.lengths[packet];
-            if (slot != kFeedbackTransfer && requiredWidth != 0 && transferError == 0) {
-                for (size_t byte = 0; byte < transfer.lengths[packet]; byte += requiredWidth) {
-                    const auto value = readLittleEndian(transfer.bytes.data() + offset + byte, requiredWidth);
-                    if (value == 0) continue;
-                    check(value == expectedSample, "USB sample stream lost ordering or bits");
-                    ++observedSamples;
-                    expectedSample += 256;
-                }
-            }
+            if (slot != kFeedbackTransfer) inspectPacket(transfer.bytes.data() + offset, transfer.lengths[packet]);
             offset += transfer.lengths[packet];
         }
-        if (slot == kFeedbackTransfer) {
-            if (starveFeedback) {
-                transfer.actual[0] = 0;
-                std::this_thread::sleep_for(1ms);
-            } else {
-                const auto shift = feedbackFormatShift >= 0 ? feedbackFormatShift : (timebase == 8000 ? 16 : 14);
-                const auto feedback = static_cast<uint32_t>((static_cast<uint64_t>(rate) << shift) / timebase);
-                for (size_t byte = 0; byte < transfer.actual[0]; ++byte) {
-                    transfer.bytes[byte] = static_cast<uint8_t>(feedback >> (8 * byte));
-                }
-            }
-        }
+        if (slot == kFeedbackTransfer) fillFeedback(transfer);
         std::this_thread::yield();
         return static_cast<int>(slot);
+    }
+
+    void inspectPacket(const uint8_t* bytes, size_t length) {
+        if (requiredWidth == 0 || transferError != 0) return;
+        for (size_t byte = 0; byte < length; byte += requiredWidth) {
+            const auto value = readLittleEndian(bytes + byte, requiredWidth);
+            if (value == 0) continue;
+            check(value == expectedSample, "USB sample stream lost ordering or bits");
+            ++observedSamples;
+            expectedSample += 256;
+        }
+    }
+
+    void fillFeedback(IsoTransfer& transfer) {
+        if (starveFeedback) {
+            transfer.actual[0] = 0;
+            std::this_thread::sleep_for(1ms);
+            return;
+        }
+        const auto shift = feedbackFormatShift >= 0 ? feedbackFormatShift : (timebase == 8000 ? 16 : 14);
+        const auto feedback = static_cast<uint32_t>((static_cast<uint64_t>(rate) << shift) / timebase);
+        for (size_t byte = 0; byte < transfer.actual[0]; ++byte) {
+            transfer.bytes[byte] = static_cast<uint8_t>(feedback >> (8 * byte));
+        }
     }
 
     void cancel() override {

@@ -112,6 +112,7 @@ internal class PureDirectController(
     private val state: MutableStateFlow<PureDirectState>,
     private val switchOutput: (PureDirectConnection?, Boolean) -> Boolean,
     private val pausePlayback: () -> Boolean,
+    private val resumePlayback: () -> Unit = {},
     private val holdUsbAudio: (Boolean) -> Unit = {}
 ) {
     private enum class Operation { ACTIVATE, TEST_RATES, SIGNAL }
@@ -379,8 +380,13 @@ internal class PureDirectController(
         opened?.close()
         withContext(NonCancellable) {
             opened?.awaitClosed()
-            if (activeUsbOperation == generation) activeUsbOperation = null
+            val owned = activeUsbOperation == generation
+            if (owned) activeUsbOperation = null
             syncUsbAudioHold()
+            if (owned && generation == operationId && resumeAfterProbe) {
+                resumeAfterProbe = false
+                resumePlayback()
+            }
         }
     }
 

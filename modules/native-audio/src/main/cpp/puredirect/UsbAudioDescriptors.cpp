@@ -73,29 +73,40 @@ struct Association {
     }
 };
 
+void parseTerminal(ControlInterface& control, const Descriptor& descriptor, uint8_t id, bool uac2) {
+    const bool input = descriptor[2] == 2;
+    const auto minimum = input ? (uac2 ? 17u : 12u) : (uac2 ? 12u : 9u);
+    if (descriptor.size < minimum) return;
+    control.terminals[id] = {
+        static_cast<uint8_t>(uac2 ? descriptor[input ? 7 : 8] : 0),
+        static_cast<uint8_t>(input ? 0 : descriptor[7]),
+        static_cast<uint16_t>(descriptor.little(4, 2)), input
+    };
+}
+
+void parseFeatureUnit(ControlInterface& control, const Descriptor& descriptor, uint8_t id, bool uac2) {
+    if (descriptor.size < 7) return;
+    const auto controlSize = uac2 ? 4u : static_cast<unsigned>(descriptor[5]);
+    const auto offset = uac2 ? 5u : 6u;
+    if (controlSize == 0 || controlSize >= descriptor.size - offset) return;
+    const bool writable = uac2 ? (descriptor[offset] & 0x0c) == 0x0c : (descriptor[offset] & 0x02) != 0;
+    control.units[id] = {descriptor[4], writable};
+}
+
 void parseEntity(ControlInterface& control, const Descriptor& descriptor, uint8_t id, bool uac2) {
-    const auto subtype = descriptor[2];
-    if (subtype == 2 && descriptor.size >= (uac2 ? 17u : 12u)) {
-        control.terminals[id] = {
-            static_cast<uint8_t>(uac2 ? descriptor[7] : 0), 0,
-            static_cast<uint16_t>(descriptor.little(4, 2)), true
-        };
-    } else if (subtype == 3 && descriptor.size >= (uac2 ? 12u : 9u)) {
-        control.terminals[id] = {
-            static_cast<uint8_t>(uac2 ? descriptor[8] : 0), descriptor[7],
-            static_cast<uint16_t>(descriptor.little(4, 2)), false
-        };
-    } else if (subtype == 6 && descriptor.size >= 7) {
-        const auto controlSize = uac2 ? 4u : static_cast<unsigned>(descriptor[5]);
-        const auto offset = uac2 ? 5u : 6u;
-        if (controlSize > 0 && controlSize < descriptor.size - offset) {
-            control.units[id] = {
-                descriptor[4], uac2 ? (descriptor[offset] & 0x0c) == 0x0c
-                                    : (descriptor[offset] & 0x02) != 0
-            };
-        }
-    } else if (uac2 && subtype == 0x0a && descriptor.size >= 8) {
-        control.clockControls[id] = descriptor[5];
+    switch (descriptor[2]) {
+        case 2:
+        case 3:
+            parseTerminal(control, descriptor, id, uac2);
+            break;
+        case 6:
+            parseFeatureUnit(control, descriptor, id, uac2);
+            break;
+        case 0x0a:
+            if (uac2 && descriptor.size >= 8) control.clockControls[id] = descriptor[5];
+            break;
+        default:
+            break;
     }
 }
 

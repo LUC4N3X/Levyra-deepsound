@@ -1274,6 +1274,7 @@ class PlaybackService : MediaLibraryService() {
                     player.playWhenReady.also { player.pause() }
                 } ?: false
             },
+            resumePlayback = { activePlayer?.play() },
             holdUsbAudio = { held -> activePlayer?.setHandleAudioBecomingNoisy(!held) }
         )
         pureDirect = direct
