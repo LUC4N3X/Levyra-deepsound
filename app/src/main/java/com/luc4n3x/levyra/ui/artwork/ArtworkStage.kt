@@ -25,6 +25,9 @@ import coil3.memory.MemoryCache
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.luc4n3x.levyra.data.ArtworkFetchPriority
+import com.luc4n3x.levyra.data.ArtworkTier
+import com.luc4n3x.levyra.data.ArtworkTierOverride
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import kotlinx.coroutines.delay
 
@@ -127,6 +130,7 @@ internal fun SeamlessArtworkImage(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     placeholderUrl: String? = null,
+    highResolution: Boolean = false,
     fallback: @Composable () -> Unit
 ) {
     if (url.isBlank()) {
@@ -143,11 +147,16 @@ internal fun SeamlessArtworkImage(
             }
         }
     }
-    val bridged = remember(url) { sameArtworkKey == null && memory.lastKey != null }
-    val request = remember(context, url) {
+    val previousArtworkKey = memory.lastKey.takeUnless { highResolution }
+    val bridged = remember(url, highResolution) { sameArtworkKey == null && previousArtworkKey != null }
+    val request = remember(context, url, highResolution) {
         ImageRequest.Builder(context)
             .data(LevyraArtworkCache.large(url))
-            .placeholderMemoryCacheKey(sameArtworkKey ?: memory.lastKey)
+            .apply {
+                extras.set(ArtworkFetchPriority, true)
+                if (highResolution) extras.set(ArtworkTierOverride, ArtworkTier.Full)
+            }
+            .placeholderMemoryCacheKey(sameArtworkKey ?: previousArtworkKey)
             .crossfade(SEAMLESS_ARTWORK_CROSSFADE_MS)
             .diskCachePolicy(CachePolicy.ENABLED)
             .memoryCachePolicy(CachePolicy.ENABLED)

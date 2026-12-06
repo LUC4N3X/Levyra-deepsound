@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.luc4n3x.levyra.data.ArtworkTier
 import com.luc4n3x.levyra.desktop.app.state.LyricsUiState
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
@@ -72,7 +73,8 @@ fun NowPlayingScreen(
             Artwork(
                 url = track.artworkUrl,
                 modifier = Modifier.fillMaxSize().blur(70.dp),
-                cornerRadius = 0.dp
+                cornerRadius = 0.dp,
+                artworkTier = ArtworkTier.Thumbnail
             )
         }
         Box(
@@ -130,7 +132,8 @@ fun NowPlayingScreen(
                                     )
                                 ),
                             cornerRadius = 26.dp,
-                            iconSize = 56.dp
+                            iconSize = 56.dp,
+                            artworkTier = ArtworkTier.Full
                         )
                         Text(
                             text = track.title,

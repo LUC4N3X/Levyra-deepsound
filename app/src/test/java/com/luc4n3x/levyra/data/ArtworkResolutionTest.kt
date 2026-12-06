@@ -17,6 +17,23 @@ class ArtworkResolutionTest {
     }
 
     @Test
+    fun cardPrefetchReusesTheVisibleTwoColumnHomeCover() {
+        val artwork = "https://lh3.googleusercontent.com/cover=w180-h180"
+        val prefetched = ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Card, density = 2f)
+        val displayed = ArtworkQualityPolicy.tierFor(Size(320, 320))
+
+        assertEquals(ArtworkTier.Card, prefetched)
+        assertEquals(ArtworkUrlResolver.resolve(artwork, displayed), ArtworkUrlResolver.resolve(artwork, prefetched))
+    }
+
+    @Test
+    fun rowPrefetchFollowsDisplayDensity() {
+        assertEquals(ArtworkTier.Thumbnail, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 1.75f))
+        assertEquals(ArtworkTier.Thumbnail, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 3.75f))
+        assertEquals(ArtworkTier.Card, ArtworkPrefetchPolicy.tierFor(ArtworkSurface.Row, 5f))
+    }
+
+    @Test
     fun unknownSizeKeepsTheFullResolutionBehaviour() {
         assertEquals(ArtworkTier.Full, ArtworkQualityPolicy.tierFor(null as Int?))
         assertEquals(ArtworkTier.Full, ArtworkQualityPolicy.tierFor(0))

@@ -6,8 +6,10 @@ import coil3.intercept.Interceptor
 import coil3.request.ImageResult
 import coil3.size.Dimension
 import coil3.size.Size
-import com.luc4n3x.levyra.domain.LevyraPersonalOrbit
+import com.luc4n3x.levyra.domain.GoogleArtworkUrl
+import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import kotlin.math.roundToInt
 
 private const val FULL_RESOLUTION_ARTWORK_SIZE = 1200
 private const val SPOTIFY_MEDIUM_ARTWORK_SIZE = 300
@@ -31,7 +33,21 @@ internal object ArtworkQualityPolicy {
     fun tierFor(size: Size): ArtworkTier {
         val width = (size.width as? Dimension.Pixels)?.px
         val height = (size.height as? Dimension.Pixels)?.px
-        return tierFor(listOfNotNull(width, height).maxOrNull())
+        return tierFor(maxOf(width ?: 0, height ?: 0))
+    }
+}
+
+enum class ArtworkSurface {
+    Row,
+    Card
+}
+
+internal object ArtworkPrefetchPolicy {
+    private const val ROW_DP = 60
+
+    fun tierFor(surface: ArtworkSurface, density: Float): ArtworkTier = when (surface) {
+        ArtworkSurface.Row -> ArtworkQualityPolicy.tierFor((ROW_DP * density).roundToInt())
+        ArtworkSurface.Card -> ArtworkTier.Card
     }
 }
 
@@ -74,7 +90,7 @@ internal object ArtworkUrlResolver {
 
     private fun googleArtworkUrl(url: String, tier: ArtworkTier): String {
         if (tier == ArtworkTier.Full && googleArtworkAlreadyLargeEnough(url, tier.pixels)) return url
-        return LevyraPersonalOrbit.upscaledArtworkUrl(url, tier.pixels)
+        return GoogleArtworkUrl.resize(url, tier.pixels)
     }
 
     private fun googleArtworkAlreadyLargeEnough(url: String, pixels: Int): Boolean {
@@ -106,15 +122,30 @@ internal fun fullResolutionArtworkUrl(url: String): String = ArtworkUrlResolver.
 
 internal val ArtworkTierOverride = Extras.Key<ArtworkTier?>(default = null)
 
-internal class ArtworkResolutionInterceptor : Interceptor {
+internal val ArtworkFetchPriority = Extras.Key(default = false)
+
+internal data class SizedArtwork(val url: String)
+
+internal class ArtworkResolutionInterceptor(
+    private val resolveStringModels: Boolean = true
+) : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-        val source = chain.request.data as? String ?: return chain.proceed()
+        val model = chain.request.data
+        val source = when (model) {
+            is SizedArtwork -> model.url
+            is String -> if (resolveStringModels) model else return chain.proceed()
+            else -> return chain.proceed()
+        }
         val tier = chain.request.getExtra(ArtworkTierOverride) ?: ArtworkQualityPolicy.tierFor(chain.size)
         val resolved = ArtworkUrlResolver.resolve(source, tier)
-        if (resolved == source) return chain.proceed()
-        val request = chain.request.newBuilder()
-            .data(resolved)
-            .build()
-        return chain.withRequest(request).proceed()
+        val next = if (resolved == model) {
+            chain
+        } else {
+            chain.withRequest(chain.request.newBuilder().data(resolved).build())
+        }
+        if (tier != ArtworkTier.Full && !chain.request.getExtra(ArtworkFetchPriority)) {
+            return next.proceed()
+        }
+        return withContext(ArtworkFetchImmediate.Instance) { next.proceed() }
     }
 }
