@@ -73,7 +73,8 @@ internal fun createSystemExitReport(
     context: CrashContext,
     redact: (String) -> String
 ): CrashReport {
-    val reported = (if (kind == "ANR") anrTraceWithSummary(trace) else null) ?: trace
+    val compacted = compactAppPaths(trace)
+    val reported = (if (kind == "ANR") anrTraceWithSummary(compacted) else null) ?: compacted
     val limited = reported.take(MAX_TRACE_CHARS)
     val detail = description?.trim()?.takeIf { it.isNotEmpty() }?.let { " ($it)" }.orEmpty()
     return buildCrashReport(
@@ -92,6 +93,7 @@ internal fun createSystemExitReport(
 }
 
 private const val MAX_TRACE_CHARS = 262_144
+private const val MIN_EXCERPT_TAIL_CHARS = 700
 private const val MAX_CAUSE_DEPTH = 16
 private const val MAX_CAUSE_MESSAGE_CHARS = 300
 
@@ -220,11 +222,13 @@ internal fun crashIssueDraft(report: CrashReport): CrashIssueDraft {
         .replace("````", "[code fence]")
     val prefix = warning + words.pasteOnGithub + "\n\n## Logs or error details\n````text\n"
     val suffix = "\n````\n"
+    val summaryEnd = diagnostics.indexOf(ANR_FULL_TRACE_HEADER)
     fun excerpt(length: Int): String {
         if (length >= diagnostics.length) return diagnostics
-        var headEnd = (length + 1) / 2
+        val half = (length + 1) / 2
+        var headEnd = if (summaryEnd > half) minOf(summaryEnd, length - MIN_EXCERPT_TAIL_CHARS).coerceAtLeast(half) else half
         if (headEnd > 0 && diagnostics[headEnd - 1].isHighSurrogate() && diagnostics[headEnd].isLowSurrogate()) headEnd--
-        var tailStart = diagnostics.length - (length / 2)
+        var tailStart = diagnostics.length - (length - headEnd)
         if (tailStart < diagnostics.length && diagnostics[tailStart - 1].isHighSurrogate() && diagnostics[tailStart].isLowSurrogate()) tailStart++
         return diagnostics.substring(0, headEnd) + "\n[... truncated; full report copied ...]\n" + diagnostics.substring(tailStart)
     }
