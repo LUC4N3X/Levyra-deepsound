@@ -10,6 +10,9 @@ import com.luc4n3x.levyra.data.security.GoogleApiKeyHeaders
 import com.luc4n3x.levyra.data.collections.PersonalCollectionRepository
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
 import com.luc4n3x.levyra.data.locallibrary.PreferredLocalAudio
+import com.luc4n3x.levyra.data.locallibrary.isLocalPlaybackUri
+import com.luc4n3x.levyra.data.locallibrary.localMediaIdentityKey
+import com.luc4n3x.levyra.data.locallibrary.withLocalMediaStream
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
@@ -531,6 +534,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val strategyHealth = PlaybackStrategyHealthStore(context)
     private val strategyOriginByUrl = ConcurrentHashMap<String, PlaybackStrategyOrigin>()
     private val sourceMatchStore = PlaybackSourceMatchStore(LevyraDatabase.get(context).playbackSourceMatchDao())
+    private val localMediaDao = LevyraDatabase.get(context).localMediaDao()
     private val sourceMatchMutationMutex = Mutex()
     private val sourceMatchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val highQualityPlayback = HighQualityPlaybackCoordinator(
@@ -1216,10 +1220,13 @@ class PlaybackResolver private constructor(private val context: Context) {
             track.isPersonalCollectionTrack() ||
             isLocalPlaybackUri(track.streamUrl)
 
-    private fun isLocalPlaybackUri(value: String): Boolean {
-        val clean = value.trim()
-        return clean.startsWith("content://", ignoreCase = true) ||
-            clean.startsWith("file://", ignoreCase = true)
+    internal suspend fun withLocalLibraryStream(track: Track): Track {
+        if (isLocalPlaybackUri(track.streamUrl)) return track
+        val identityKey = localMediaIdentityKey(track) ?: return track
+        val media = withContext(Dispatchers.IO) {
+            runCatchingPreservingCancellation { localMediaDao.byIdentityKey(identityKey) }.getOrNull()
+        }
+        return track.withLocalMediaStream(media)
     }
 
     private fun hasValidatedInternet(): Boolean {
@@ -1493,10 +1500,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         val expectedGeneration = resolverGeneration.get()
         if (isLocalPlaybackTrack(track)) {
-            if (!isLocalPlaybackUri(track.streamUrl)) {
+            val localTrack = withLocalLibraryStream(track)
+            if (!isLocalPlaybackUri(localTrack.streamUrl)) {
                 throw PlaybackBlockedException("File offline non disponibile per ${track.title}")
             }
-            return@coroutineScope track.copy(videoStreamUrl = "")
+            return@coroutineScope localTrack.copy(videoStreamUrl = "")
         }
         track.streamUrl.takeIf {
             reuseProvidedStream &&
@@ -1568,7 +1576,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             return runCatchingPreservingCancellation { personalCollections.resolveForPlayback(track) }.getOrNull()
         }
         preferredLocalAudio.playableMatch(track, isVideoMode)?.let { return it }
-        if (isLocalPlaybackTrack(track)) return track.takeIf { isLocalPlaybackUri(it.streamUrl) }
+        if (isLocalPlaybackTrack(track)) return withLocalLibraryStream(track).takeIf { isLocalPlaybackUri(it.streamUrl) }
         if (track.streamUrl.isNotBlank()) {
             if (!isVideoMode && !isPlayableAudioUrl(track.streamUrl)) return null
             if (isVideoMode && !track.hasReusableVideoPlaybackPayload()) return null

@@ -54,6 +54,22 @@ data class LocalLibraryCatalog(
     val hiddenDuplicateCount: Int = 0
 )
 
+internal fun localMediaIdentityKey(track: Track): String? =
+    track.id.takeIf { it.startsWith(LOCAL_MEDIA_TRACK_ID_PREFIX) }
+        ?.removePrefix(LOCAL_MEDIA_TRACK_ID_PREFIX)
+        ?.takeIf(String::isNotBlank)
+
+internal fun isLocalPlaybackUri(value: String): Boolean {
+    val clean = value.trim()
+    return clean.startsWith("content://", ignoreCase = true) ||
+        clean.startsWith("file://", ignoreCase = true)
+}
+
+internal fun Track.withLocalMediaStream(media: LocalMediaEntity?): Track {
+    if (media == null || !media.available || !isLocalPlaybackUri(media.contentUri)) return this
+    return copy(streamUrl = media.contentUri, videoStreamUrl = "")
+}
+
 fun LocalMediaEntity.toLocalTrack(): Track {
     val artwork = localArtworkModel(contentUri, albumId, dateModifiedMs)
     val replayGain = parseLocalReplayGainTags(customTags)

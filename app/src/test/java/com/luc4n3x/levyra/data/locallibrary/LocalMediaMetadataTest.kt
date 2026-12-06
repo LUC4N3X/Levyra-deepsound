@@ -21,6 +21,30 @@ class LocalMediaMetadataTest {
     }
 
     @Test
+    fun playlistCopyOfLocalTrackKeepsItsLibraryIdentity() {
+        val entity = scanned(mediaId = 1000208206L).toLocalMediaEntity(levyraTrackId = "", now = 1L)
+        val playlistCopy = entity.toLocalTrack().copy(streamUrl = "")
+
+        assertEquals(entity.identityKey, localMediaIdentityKey(playlistCopy))
+        assertNull(localMediaIdentityKey(playlistCopy.copy(id = "dQw4w9WgXcQ")))
+        assertNull(localMediaIdentityKey(playlistCopy.copy(id = "local:")))
+    }
+
+    @Test
+    fun playlistCopyGetsTheFileBackOnlyWhenItIsAvailable() {
+        val entity = scanned(mediaId = 1000208206L).toLocalMediaEntity(levyraTrackId = "", now = 1L)
+        val playlistCopy = entity.toLocalTrack().copy(streamUrl = "", videoStreamUrl = "https://example.invalid/v")
+
+        val restored = playlistCopy.withLocalMediaStream(entity)
+        assertEquals(entity.contentUri, restored.streamUrl)
+        assertEquals("", restored.videoStreamUrl)
+
+        assertEquals(playlistCopy, playlistCopy.withLocalMediaStream(null))
+        assertEquals(playlistCopy, playlistCopy.withLocalMediaStream(entity.copy(available = false)))
+        assertEquals(playlistCopy, playlistCopy.withLocalMediaStream(entity.copy(contentUri = "https://example.invalid/a")))
+    }
+
+    @Test
     fun fileWithoutAnyNameGetsAStableTitle() {
         assertEquals("Audio 42", localTitleFallback("", "", 42L))
         assertEquals("track", localTitleFallback("  ", "track", 42L))
