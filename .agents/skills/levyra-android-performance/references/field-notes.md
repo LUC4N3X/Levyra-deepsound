@@ -73,6 +73,10 @@ caused real regressions.
   `ApplicationExitInfo` (`REASON_ANR` trace, `REASON_CRASH_NATIVE`) rebuilds
   them as a crash report on the next launch; test with `kill -SEGV <pid>`, not
   SIGSTOP (that ends as a force stop and spams ANR dialogs).
+- On API 31+ a `REASON_CRASH_NATIVE` exit carries the tombstone as protobuf
+  (`tombstone.proto`) in `traceInputStream`; `formatNativeTombstone` decodes the
+  signal, abort message, causes and the crashing and main thread backtraces
+  with the SABR `ProtoReader`. Before #1468 native reports said "no trace".
 - Heavy-library OOM (#1431, 256 MB heap): `LevyraPersonalOrbit.build` scored
   every fallback candidate against every taste seed with two `intersect` sets
   per pair. With 3,000 favorites one cold minute allocated 9.5 GB, burned about

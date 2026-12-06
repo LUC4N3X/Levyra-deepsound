@@ -225,6 +225,28 @@ class CrashReportingTest {
         assertEquals("2m5s", formatCrashAge(125_000))
     }
 
+    @Test fun wrappedCrashNamesTheRootCauseBeforeTheTrace() {
+        val root = IllegalArgumentException("cannot use a recycled source in createBitmap")
+        val body = report(error = RuntimeException("artwork failed", IllegalStateException("decode", root))).body
+        val line = "Root cause: java.lang.IllegalArgumentException: cannot use a recycled source in createBitmap at "
+        assertTrue(body.contains("Thread: test-worker (id="))
+        assertTrue(body.contains(line))
+        assertTrue(body.indexOf(line) < body.indexOf("````text"))
+        assertFalse(report().body.contains("Root cause:"))
+    }
+
+    @Test fun memorySnapshotReportsHeapsAndDevicePressure() {
+        val mb = 1024L * 1024L
+        assertEquals(
+            "java heap 250/256 MB, native heap 80 MB, device available 120/3800 MB (low), memory class 256 MB, low-RAM device",
+            formatMemorySnapshot(250 * mb, 256 * mb, 80 * mb, 120 * mb, 3800 * mb, true, 256, true)
+        )
+        assertEquals(
+            "java heap 10/512 MB, native heap 5 MB, device available 2000/8000 MB, memory class 256 MB",
+            formatMemorySnapshot(10 * mb, 512 * mb, 5 * mb, 2000 * mb, 8000 * mb, false, 256, false)
+        )
+    }
+
     @Test fun reportCarriesRecentActivityAndRuntimeContext() {
         val body = createCrashReport("1700000000000-1", 1_700_000_000_000, Thread("main"), IllegalStateException("failure"),
             environment, CrashContext("Settings over Library", "Default", "state=READY", trail = "-3s screen Home -> Library",
