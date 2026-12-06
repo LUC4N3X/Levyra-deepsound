@@ -44,6 +44,7 @@ import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.DownloadActions
+import com.luc4n3x.levyra.desktop.app.ui.components.DownloadProgressCapsule
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDownloadActions
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
@@ -646,6 +647,13 @@ fun LevyraRoot(model: LevyraAppModel) {
                                 )
                             }
                         }
+
+                        val activeDownloads by model.downloadController.downloads.collectAsState()
+                        DownloadProgressCapsule(
+                            downloads = activeDownloads,
+                            bottomPadding = if (playerVisible) 104.dp else 18.dp,
+                            onOpenDownloads = { model.navigate(Destination.LIBRARY) }
+                        )
 
                         SnackbarHost(
                             hostState = snackbarState,

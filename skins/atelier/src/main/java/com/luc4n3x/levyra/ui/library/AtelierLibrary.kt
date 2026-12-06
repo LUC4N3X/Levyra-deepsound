@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridLayoutInfo
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -67,7 +68,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -75,7 +75,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -93,9 +92,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -304,20 +300,8 @@ internal fun AtelierLibraryScreen(
     }
     val latestState by rememberUpdatedState(state)
     val gridState = rememberSaveable(tabName, saver = LazyGridState.Saver) { LazyGridState() }
-    var headerOffsetPx by remember { mutableFloatStateOf(0f) }
     var collapsiblePx by remember { mutableIntStateOf(0) }
     var headerHeightPx by remember { mutableIntStateOf(0) }
-    val headerConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                headerOffsetPx = (headerOffsetPx + consumed.y).coerceIn(-collapsiblePx.toFloat(), 0f)
-                return Offset.Zero
-            }
-        }
-    }
-    LaunchedEffect(gridState) {
-        snapshotFlow { gridState.canScrollBackward }.collect { canScroll -> if (!canScroll) headerOffsetPx = 0f }
-    }
     BackHandler(enabled = backEnabled && searching) {
         searching = false
         query = ""
@@ -338,7 +322,7 @@ internal fun AtelierLibraryScreen(
     }
     val openEntry: (AtelierLibraryEntry) -> Unit = { entry -> openAtelierLibraryEntry(viewModel, entry, snapshot) }
     Box(
-        Modifier.fillMaxSize().background(AtelierDesign.room).statusBarsPadding().clipToBounds().nestedScroll(headerConnection)
+        Modifier.fillMaxSize().background(AtelierDesign.room).statusBarsPadding().clipToBounds()
     ) {
         AtelierLibraryGrid(
             gridState = gridState,
@@ -360,7 +344,7 @@ internal fun AtelierLibraryScreen(
         )
         Column(
             Modifier.fillMaxWidth()
-                .graphicsLayer { translationY = headerOffsetPx }
+                .graphicsLayer { translationY = -atelierMastheadCollapse(gridState.layoutInfo, collapsiblePx).toFloat() }
                 .background(AtelierDesign.room)
                 .onSizeChanged { headerHeightPx = it.height }
                 .scrollable(gridState, Orientation.Vertical, reverseDirection = true)
@@ -466,6 +450,20 @@ private fun atelierShowsPlaylistFilters(tab: AtelierLibraryTab, state: LevyraUiS
 
 private fun atelierToggledTagIds(selectedTagIds: Set<String>, id: String): Set<String> =
     if (id in selectedTagIds) selectedTagIds - id else selectedTagIds + id
+
+internal fun atelierMastheadCollapse(firstVisibleIndex: Int?, firstVisibleOffsetY: Int, collapsiblePx: Int): Int {
+    val scrolled = when (firstVisibleIndex) {
+        null -> 0
+        0 -> -firstVisibleOffsetY
+        else -> Int.MAX_VALUE
+    }
+    return scrolled.coerceIn(0, collapsiblePx.coerceAtLeast(0))
+}
+
+private fun atelierMastheadCollapse(layoutInfo: LazyGridLayoutInfo, collapsiblePx: Int): Int {
+    val first = layoutInfo.visibleItemsInfo.firstOrNull()
+    return atelierMastheadCollapse(first?.index, first?.offset?.y ?: 0, collapsiblePx)
+}
 
 private fun atelierLibraryGridPadding(grid: Boolean, headerHeight: Dp, bottomPadding: Dp): PaddingValues = PaddingValues(
     start = if (grid) AtelierDesign.gutter else 0.dp,
