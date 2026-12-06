@@ -48,7 +48,7 @@ class ReactiveAuraMotionTest {
 
         assertTrue(louder > steady)
         assertTrue(attack > louder)
-        assertTrue(attack < 0.62f)
+        assertTrue(attack < 0.72f)
         assertEquals(0f, auraGlow(tuning, tuning.nearAlpha, 1f, 1f, 0f), 0f)
     }
 
@@ -151,11 +151,11 @@ class ReactiveAuraMotionTest {
         val pulse = ReactiveAuraTuning.of(ReactiveAuraStyle(ReactiveAuraPreset.Pulse, 100))
         val calm = ReactiveAuraTuning.of(ReactiveAuraStyle(ReactiveAuraPreset.Calm, 100))
 
-        assertTrue(auraBreath(1f, flow) >= 1.08f)
+        assertTrue(auraBreath(1f, flow) >= 1.2f)
         assertTrue(auraBreath(1f, pulse) > auraBreath(1f, flow))
-        assertTrue(auraBreath(1f, pulse) <= 1.25f)
+        assertTrue(auraBreath(1f, pulse) <= 1.4f)
         assertEquals(1f, auraBreath(1f, calm), 0f)
-        assertTrue(auraBloom(1f, flow, 1f) > 0.1f)
+        assertTrue(auraBloom(1f, flow, 1f) > 0.2f)
         assertEquals(0f, auraBloom(0f, pulse, 1f), 0f)
         assertEquals(0f, auraBloom(1f, pulse, 0f), 0f)
     }

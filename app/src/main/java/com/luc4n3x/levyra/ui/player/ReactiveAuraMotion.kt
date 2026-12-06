@@ -156,8 +156,8 @@ internal class ReactiveAuraSignal {
         const val SlowRate = 1.6f
         const val OnsetFall = 6f
         const val OnsetFloor = 0.05f
-        const val OnsetThreshold = 0.12f
-        const val OnsetScale = 2.2f
+        const val OnsetThreshold = 0.08f
+        const val OnsetScale = 3f
         const val SettledEpsilon = 0.003f
     }
 }
@@ -264,11 +264,11 @@ internal fun auraTone(color: Color): Color {
     )
 }
 
-private const val AuraBeatSwell = 0.2f
-private const val AuraMaxSwell = 0.25f
-private const val AuraOnsetGlow = 0.8f
-private const val AuraBloomAlpha = 0.34f
+private const val AuraBeatSwell = 0.5f
+private const val AuraMaxSwell = 0.4f
+private const val AuraOnsetGlow = 1.6f
+private const val AuraBloomAlpha = 0.6f
 private const val AuraMaxSaturation = 0.62f
-private const val AuraMaxGlowAlpha = 0.62f
+private const val AuraMaxGlowAlpha = 0.72f
 private const val AuraMinValue = 0.42f
 private const val AuraMaxValue = 0.80f

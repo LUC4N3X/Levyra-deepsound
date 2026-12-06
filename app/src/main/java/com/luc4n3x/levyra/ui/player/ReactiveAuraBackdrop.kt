@@ -36,8 +36,8 @@ private const val MaxFrameStepSeconds = 0.1f
 private const val SheenAlpha = 0.07f
 private const val FarLobeReach = 0.34f
 private const val BloomReach = 0.42f
-private const val BloomSwell = 0.35f
-private const val SheenBeatFlash = 2.5f
+private const val BloomSwell = 0.5f
+private const val SheenBeatFlash = 4f
 private const val BreathingTempoRise = 0.6f
 private const val BreathingTempoFall = 0.35f
 private const val SilentPollMillis = 100L
@@ -186,7 +186,7 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
             val farBreath = 1f + (breath - 1f) * 0.5f
 
             placeAuraLobe(AuraFarLobe, phase, -1f, focusY, frame)
-            drawLobe(farBrush, farRadius * farBreath, farAlpha)
+            drawLobe(farBrush, farRadius, farAlpha, farBreath)
 
             val bloom = auraBloom(onset, tuning, presence)
             if (bloom > 0.001f) {
@@ -194,7 +194,7 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
                 frame.y = focusY
                 frame.rotationDegrees = 0f
                 frame.stretch = 1f
-                drawLobe(bloomBrush, bloomRadius * (1f + BloomSwell * onset), bloom)
+                drawLobe(bloomBrush, bloomRadius, bloom, 1f + BloomSwell * onset)
             }
 
             for (spec in AuraNearLobes) {
@@ -204,22 +204,22 @@ private class ReactiveAuraPainter(private val width: Float, private val height: 
                     AuraLobeRole.Secondary -> secondaryBrush
                     AuraLobeRole.Bridge -> bridgeBrush
                 }
-                drawLobe(brush, nearRadius * spec.radiusScale * breath, nearAlpha)
+                drawLobe(brush, nearRadius * spec.radiusScale, nearAlpha, breath)
             }
 
             placeAuraLobe(AuraSheenLobe, phase, 1f, focusY, frame)
             val sheenAlpha = SheenAlpha * presence * (1f + SheenBeatFlash * tuning.onsetGain * onset)
-            drawLobe(sheenBrush, nearRadius * AuraSheenLobe.radiusScale * breath, sheenAlpha)
+            drawLobe(sheenBrush, nearRadius * AuraSheenLobe.radiusScale, sheenAlpha, breath)
 
             drawRect(scrim)
         }
     }
 
-    private fun DrawScope.drawLobe(brush: Brush?, radius: Float, alpha: Float) {
+    private fun DrawScope.drawLobe(brush: Brush?, radius: Float, alpha: Float, swell: Float) {
         if (brush == null || alpha <= 0.001f) return
         translate(frame.x * width, frame.y * height) {
             rotate(frame.rotationDegrees, Offset.Zero) {
-                scale(frame.stretch, 1f, Offset.Zero) {
+                scale(frame.stretch * swell, swell, Offset.Zero) {
                     drawCircle(brush = brush, radius = radius, center = Offset.Zero, alpha = alpha)
                 }
             }
