@@ -2264,30 +2264,39 @@ class PlaybackService : MediaLibraryService() {
         }
         queueSkipJob = serviceScope.launch {
             try {
-                val player = activePlayer ?: return@launch
-                if (allowRewind && rewindInsteadOfSkip(player, forward)) return@launch
-                val playIntent = captureRecoveryRequest()
-                val origin = queueEngine.state.value
-                var attempts = 0
-                while (true) {
-                    val selected = withContext(Dispatchers.IO) {
-                        selectSkipTarget(forward, respectRepeatOne && attempts == 0)
-                    }
-                    val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player)
-                        ?: return@launch
-                    val selectionKey = recoveryQueueKey()
-                    val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
-                    if (recoveryQueueKey() != selectionKey) return@launch
-                    if (resolved != null) {
-                        advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
-                        return@launch
-                    }
-                    attempts++
-                    if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return@launch
-                }
+                runQueueSkip(forward, respectRepeatOne, autoAdvance, allowRewind, onAdvanced)
             } finally {
                 if (suppression != null) endAutoAdvanceSuppression(suppression)
             }
+        }
+    }
+
+    private suspend fun runQueueSkip(
+        forward: Boolean,
+        respectRepeatOne: Boolean,
+        autoAdvance: Boolean,
+        allowRewind: Boolean,
+        onAdvanced: ((playing: Boolean) -> Unit)?
+    ) {
+        val player = activePlayer ?: return
+        if (allowRewind && rewindInsteadOfSkip(player, forward)) return
+        val playIntent = captureRecoveryRequest()
+        val origin = queueEngine.state.value
+        var attempts = 0
+        while (true) {
+            val selected = withContext(Dispatchers.IO) {
+                selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+            }
+            val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
+            val selectionKey = recoveryQueueKey()
+            val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
+            if (recoveryQueueKey() != selectionKey) return
+            if (resolved != null) {
+                advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
+                return
+            }
+            attempts++
+            if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
 
