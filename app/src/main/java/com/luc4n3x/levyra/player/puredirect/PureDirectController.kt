@@ -331,7 +331,7 @@ internal class PureDirectController(
                         }
                         val status = when {
                             action != Operation.ACTIVATE -> PureDirectStatus.DIAGNOSTICS
-                            activate(connection) -> PureDirectStatus.REQUESTED.also { transferred = true }
+                            activate(connection, generation) -> PureDirectStatus.REQUESTED.also { transferred = true }
                             else -> PureDirectStatus.FAILED
                         }
                         state.update { it.copy(status = status, profiles = connection.profiles) }
@@ -358,11 +358,12 @@ internal class PureDirectController(
         state.update { it.copy(error = code, status = status) }
     }
 
-    private fun activate(connection: PureDirectConnection): Boolean {
+    private fun activate(connection: PureDirectConnection, generation: Int): Boolean {
         activeUsbOperation = null
         current = connection
         if (switchOutput(connection, resumeAfterProbe)) return true
         current = null
+        activeUsbOperation = generation
         return false
     }
 

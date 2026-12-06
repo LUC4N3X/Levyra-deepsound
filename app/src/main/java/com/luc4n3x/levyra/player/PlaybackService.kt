@@ -255,7 +255,6 @@ class PlaybackService : MediaLibraryService() {
     private var primaryAudioSink: AudioSink? = null
     private var pureDirectSink: PureDirectSink? = null
     private var pureDirect: PureDirectController? = null
-    private var savedPureDirectSkipSilence: Boolean? = null
     private var currentAudioNormalization = false
     private val enhancedAudioProcessor = EnhancedAudioProcessor()
     private val normalizationProcessor = NormalizationAudioProcessor()
@@ -964,12 +963,10 @@ class PlaybackService : MediaLibraryService() {
         player.stop()
         player.createMessage { _, _ -> sink.select(connection) }.send()
         if (connection != null) {
-            savedPureDirectSkipSilence = player.skipSilenceEnabled
             player.skipSilenceEnabled = false
             player.playbackParameters = PlaybackParameters.DEFAULT
         } else {
-            savedPureDirectSkipSilence?.let { player.skipSilenceEnabled = it }
-            savedPureDirectSkipSilence = null
+            player.skipSilenceEnabled = LevyraPreferences(this).skipSilence()
             player.playbackParameters = PlaybackParameters(currentAudioSettings.playbackSpeed, currentAudioSettings.pitch)
             refreshAudioOffloadPolicy()
         }
