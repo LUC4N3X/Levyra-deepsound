@@ -350,6 +350,49 @@ class CrashReportingTest {
         assertTrue(prefilled.contains("PlaybackResolver.resolve(SourceFile:88)"))
     }
 
+    private val renderAnrTrace = buildString {
+        appendLine("Subject: Input dispatching timed out (d31a76b com.luc4n3x.levyra/com.luc4n3x.levyra.diagnostics.LevyraLauncherActivity (server) is not responding. Waited 5001ms for MotionEvent(deviceId=5, eventTime=296691768464000, source=TOUCHSCREEN, displayId=0, action=DOWN, pointers=[0: (693.1, 1848.1)]), policyFlags=0x62000000)")
+        appendLine("RssKb: 583220")
+        appendLine("DALVIK THREADS (161):")
+        appendLine("\"main\" prio=5 tid=1 Native")
+        appendLine("  | state=S schedstat=( 56235123342 2833222261 66909 ) utm=4754 stm=869 core=5 HZ=100")
+        appendLine("  native: #03 pc 00297f90  /system/lib64/libhwui.so (android::uirenderer::renderthread::DrawFrameTask::drawFrame+368) (BuildId: c9c1aeff)")
+        appendLine("  at android.graphics.HardwareRenderer.nSyncAndDrawFrame(Native method)")
+        appendLine("  at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4912)")
+        appendLine()
+        repeat(150) { index ->
+            appendLine("\"ThreadPoolForeg$index\" prio=5 (not attached)")
+            appendLine("  native: #05 pc 036dd4d0  /data/app/~~Qx1==/com.google.android.gms-Zy9==/base.apk!libcronet.so (offset dd4000) (???) (BuildId: 36cac809)")
+            appendLine()
+        }
+        appendLine("\"RenderThread\" daemon prio=7 tid=34 Native")
+        appendLine("  | state=D schedstat=( 9123 456 7 ) utm=1 stm=2 core=2 HZ=100")
+        appendLine("  native: #00 pc 000a1b2c  /vendor/lib64/egl/libGLES_mali.so (gles_fence_wait+44) (BuildId: 0a1b2c3d)")
+        appendLine("  native: #01 pc 0012ab00  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::draw+120) (BuildId: c9c1aeff)")
+        appendLine()
+        appendLine("----- end 27654 -----")
+    }
+
+    @Test fun anrWaitingOnTheRenderThreadKeepsItsNativeStackInThePreview() {
+        val body = createSystemExitReport("1700000000000-11", 1_700_000_000_000, "ANR", null, renderAnrTrace, environment,
+            CrashContext(runtime = "memory: PSS 412 MB, RSS 583 MB at exit"), ::redactDiagnosticText).body
+        assertTrue(body.contains("Main thread waits for: \"RenderThread\" daemon prio=7 tid=34 Native"))
+        assertTrue(body.contains("  | state=D"))
+        assertTrue(body.contains("  native /vendor/lib64/egl/libGLES_mali.so (gles_fence_wait+44)\n"))
+        assertTrue(body.contains("com.google.android.gms/base.apk!libcronet.so (offset dd4000)"))
+        assertFalse(body.contains("/data/app/"))
+        assertEquals("libquickjs.so (offset 0) and [redacted]",
+            redactDiagnosticText(compactAppPaths("/data/user/0/com.luc4n3x.levyra/code_cache/libquickjs.so (offset 0) and /data/user/0/com.luc4n3x.levyra/files/MySong.m4a")))
+        val draft = crashIssueDraft(CrashReport("1700000000000-11", "[Crash] ANR", body))
+        val prefilled = URLDecoder.decode(URI(draft.url).rawQuery.substringAfter("&body="), "UTF-8")
+        assertTrue(draft.needsPaste)
+        assertTrue(prefilled.contains("Waited 5001ms for MotionEvent"))
+        assertTrue(prefilled.contains("HardwareRenderer.nSyncAndDrawFrame"))
+        assertTrue(prefilled.contains("libGLES_mali.so (gles_fence_wait+44)"))
+        assertTrue(prefilled.contains("CanvasContext::draw+120"))
+        assertTrue(prefilled.contains("PSS 412 MB, RSS 583 MB at exit"))
+    }
+
     @Test fun anrTraceWithoutAMainThreadIsKeptVerbatim() {
         assertNull(anrTraceWithSummary("Subject: Input dispatching timed out\nno threads"))
         val body = createSystemExitReport("1700000000000-10", 1_700_000_000_000, "ANR", null, "Subject: x\nno threads", environment,

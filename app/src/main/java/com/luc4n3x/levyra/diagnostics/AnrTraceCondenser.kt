@@ -1,9 +1,21 @@
 package com.luc4n3x.levyra.diagnostics
 
-private const val MAIN_SUMMARY_FRAMES = 24
+private const val MAIN_SUMMARY_FRAMES = 16
 private const val HOLDER_SUMMARY_FRAMES = 12
+private const val RENDER_SUMMARY_FRAMES = 12
+private const val MAX_SUBJECT_CHARS = 240
 private const val MAX_LOCK_HOPS = 3
+internal const val ANR_FULL_TRACE_HEADER = "Full Android trace:"
 private val heldByPattern = Regex("""held by thread (\d+)""")
+private val renderWaitFrames = listOf("nSyncAndDrawFrame", "DrawFrameTask", "nFence", "nDestroyHardwareResources")
+private val nativeFramePrefix = Regex("""^native: #\d+ pc [0-9a-f]+\s+""")
+private val buildIdSuffix = Regex("""\s*\(BuildId: [0-9a-f]+\)""")
+private val installedAppPath = Regex("""/data/app/(?:~~[^/\s]+/)?([A-Za-z][\w.]*)-[^/\s]+/(\S+)""")
+private val appDataPath = Regex("""/data/(?:data|user/\d+)/[^/\s]+/\S*?([^/\s]+\.(?:so|apk|odex|vdex|oat|dex|jar))(?=[\s)!]|$)""")
+
+internal fun compactAppPaths(trace: String): String = trace
+    .replace(installedAppPath) { "${it.groupValues[1]}/${it.groupValues[2]}" }
+    .replace(appDataPath) { it.groupValues[1] }
 
 internal fun anrTraceWithSummary(trace: String): String? {
     val lines = trace.lines()
@@ -11,15 +23,21 @@ internal fun anrTraceWithSummary(trace: String): String? {
     val main = threads.firstOrNull { it.first().startsWith("\"main\"") } ?: return null
     val subject = lines.takeWhile { !it.startsWith("\"") }.firstOrNull { it.startsWith("Subject:") }
     return buildString {
-        subject?.let(::appendLine)
+        subject?.let { appendLine(it.take(MAX_SUBJECT_CHARS)) }
         appendLine("Main thread: ${main.first()}")
+        stateLine(main)?.let(::appendLine)
         summaryFrames(main).take(MAIN_SUMMARY_FRAMES).forEach(::appendLine)
+        renderThreadFor(main, threads)?.let { render ->
+            appendLine("Main thread waits for: ${render.first()}")
+            stateLine(render)?.let(::appendLine)
+            renderFrames(render).take(RENDER_SUMMARY_FRAMES).forEach(::appendLine)
+        }
         lockHolders(main, threads).forEach { holder ->
             appendLine("Lock held by: ${holder.first()}")
             summaryFrames(holder).take(HOLDER_SUMMARY_FRAMES).forEach(::appendLine)
         }
         appendLine()
-        appendLine("Full Android trace:")
+        appendLine(ANR_FULL_TRACE_HEADER)
         append(trace)
     }
 }
@@ -56,6 +74,23 @@ private fun lockHolders(main: List<String>, threads: List<List<String>>): List<L
     }
     return holders
 }
+
+private fun renderThreadFor(main: List<String>, threads: List<List<String>>): List<String>? {
+    if (main.none { line -> renderWaitFrames.any(line::contains) }) return null
+    return threads.firstOrNull { it.first().startsWith("\"RenderThread\"") }
+}
+
+private fun stateLine(block: List<String>): String? =
+    block.firstOrNull { "| state=" in it }?.trim()?.let { "  $it" }
+
+private fun renderFrames(block: List<String>): List<String> =
+    block.drop(1).map { it.trim() }.mapNotNull { line ->
+        when {
+            line.startsWith("native: ") -> "  " + line.replace(nativeFramePrefix, "native ").replace(buildIdSuffix, "")
+            line.startsWith("at ") -> "  $line"
+            else -> null
+        }
+    }
 
 private fun summaryFrames(block: List<String>): List<String> =
     block.drop(1).map { it.trim() }.filter { it.startsWith("at ") || it.startsWith("- ") }.map { "  $it" }
