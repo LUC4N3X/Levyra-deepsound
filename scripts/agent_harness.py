@@ -147,6 +147,16 @@ def _targets(data: dict[str, Any]) -> list[Path]:
     return unique
 
 
+def _is_android_source_root(path: Path, root: Path) -> bool:
+    try:
+        parts = path.resolve().relative_to(root).parts
+    except ValueError:
+        return False
+    if len(parts) > 2 and parts[0] == "skins":
+        return True
+    return len(parts) > 3 and parts[0] == "providers" and parts[2] == "android"
+
+
 def _scoped_agents(path: Path, state: dict[str, Any]) -> str:
     parts: list[str] = []
     current = path.parent if path.suffix else path
@@ -157,6 +167,8 @@ def _scoped_agents(path: Path, state: dict[str, Any]) -> str:
         if current.parent == current:
             break
         current = current.parent
+    if _is_android_source_root(path, root):
+        chain.append(root / "app")
     for directory in reversed(chain):
         candidate = directory / "AGENTS.md"
         if not candidate.is_file():

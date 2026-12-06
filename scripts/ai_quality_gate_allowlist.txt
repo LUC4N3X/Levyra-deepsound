@@ -1,7 +1,7 @@
 # Exact repository-relative binary or generated paths explicitly approved by
 # the owner may be listed here, one per line. Keep this empty by default.
 
-levyra-audio-dsp/src/main/resources/com/luc4n3x/levyra/audio/sadie-d1-front.f32
+modules/audio-dsp/src/main/resources/com/luc4n3x/levyra/audio/sadie-d1-front.f32
 docs/assets/showcase/readme/row-01-expressive.webp
 docs/assets/showcase/readme/row-01-expressive-mobile.webp
 docs/assets/showcase/readme/row-02-expressive.webp
@@ -239,7 +239,7 @@ app/src/upstream/jniLibs/x86_64/libbyedpi.so
 app/src/upstream/jniLibs/arm64-v8a/liblevyra_beat.so
 # Generated and checksum-pinned by the Gradle 9.8 wrapper upgrade.
 gradle/wrapper/gradle-wrapper.jar
-third_party/LevyraExtractor/gradle/wrapper/gradle-wrapper.jar
+providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar
 
 docs/assets/nocturne-78/default-home.png
 docs/assets/nocturne-78/home.png

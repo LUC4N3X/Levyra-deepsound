@@ -1,8 +1,10 @@
 ---
 paths:
   - "app/src/main/java/com/luc4n3x/levyra/player/**/*.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/player/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/feature/player/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/feature/motion/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/viewmodel/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResilienceEngine.kt"

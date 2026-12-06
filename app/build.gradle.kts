@@ -183,6 +183,17 @@ android {
     sourceSets.getByName("main").kotlin.directories.add(
         if (isFdroidBuild) "src/fdroid/java" else "src/upstream/java"
     )
+    listOf("apple", "jiosaavn", "lastfm", "qobuz", "spotify", "tidal", "youtube").forEach { provider ->
+        sourceSets.getByName("main").kotlin.directories.add("../providers/$provider/android/src/main/java")
+        sourceSets.getByName("test").kotlin.directories.add("../providers/$provider/android/src/test/java")
+    }
+    listOf(
+        "apple-music-style", "atelier", "default", "ivory", "mono", "nocturne78",
+        "prism", "qobuz-style", "spotify-style", "torque", "youtube-music-style"
+    ).forEach { skin ->
+        sourceSets.getByName("main").kotlin.directories.add("../skins/$skin/src/main/java")
+        sourceSets.getByName("test").kotlin.directories.add("../skins/$skin/src/test/java")
+    }
     if (!isFdroidBuild) {
         sourceSets.getByName("main").jniLibs.directories.add("src/upstream/jniLibs")
         sourceSets.getByName("main").assets.directories.add("src/upstream/assets")

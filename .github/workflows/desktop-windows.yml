@@ -6,20 +6,24 @@ on:
       - "desktop/**"
       - "gradle.properties"
       - "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "providers/*/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackConcurrency.kt"
-      - "app/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt"
-      - "app/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt"
+      - "providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt"
+      - "providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt"
       - "app/src/main/java/com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt"
       - "app/src/main/java/com/luc4n3x/levyra/ui/theme/LevyraTypeRhythm.kt"
       - "app/src/main/java/com/luc4n3x/levyra/update/AppUpdateProgress.kt"
       - "app/src/main/java/com/luc4n3x/levyra/update/ReleaseHighlights.kt"
       - "app/src/main/res/drawable*/onboarding_levyra_brand.*"
       - "app/src/main/java/com/luc4n3x/levyra/domain/**"
+      - "providers/*/android/src/main/java/com/luc4n3x/levyra/domain/**"
       - "app/src/main/java/com/luc4n3x/levyra/ui/i18n/**"
-      - "app/src/main/java/com/luc4n3x/levyra/player/offline/TidalDashFlac.kt"
+      - "providers/tidal/android/src/main/java/com/luc4n3x/levyra/player/offline/TidalDashFlac.kt"
       - "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
+      - "app/src/test/java/com/luc4n3x/levyra/core/LevyraSourceRoots.kt"
+      - "providers/*/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/**"
       - "app/src/test/resources/**"
-      - "third_party/LevyraExtractor/**"
+      - "providers/youtube/extractor/**"
       - ".github/workflows/desktop-windows.yml"
   push:
     branches:
@@ -28,7 +32,7 @@ on:
     paths:
       - "desktop/**"
       - "gradle.properties"
-      - "third_party/LevyraExtractor/**"
+      - "providers/youtube/extractor/**"
       - ".github/workflows/desktop-windows.yml"
   workflow_dispatch:
   workflow_call:

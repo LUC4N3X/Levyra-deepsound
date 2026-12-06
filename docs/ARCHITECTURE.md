@@ -66,8 +66,8 @@ graph TD
     end
 
     subgraph Shared["Shared JVM modules"]
-        EXTRACTOR["third_party/LevyraExtractor"]
-        NEXUS["third_party/LevyraNexus"]
+        EXTRACTOR["providers/youtube/extractor"]
+        NEXUS["modules/nexus"]
         EXTCORE["levyra-extraction"]
     end
 
@@ -287,9 +287,9 @@ Base URL
 
 Candidates are ranked before JavaScript runs, so only the chosen format pays the transform cost.
 
-`levyra-extraction/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p levyra-extraction test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
+`providers/youtube/player-analysis/` houses pure Kotlin/JVM player script analysis and tiered audio hedging with zero Android, NewPipe, HTTP or JS-engine dependencies, and runs standalone via `./gradlew -p providers/youtube/player-analysis test`. `YoutubePlayerAnalyzer` caps input at 6,000,000 UTF-16 code units and returns up to six ranked candidate pairs that Android's `YoutubePlayerJsAnalyzer` maps when no synced registry entry matches. `YoutubeLocalDecoder` keeps off-main-thread JS execution, caching and runtime verification.
 
-`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [levyra-extraction/README.md](../levyra-extraction/README.md).
+`AudioStreamResolver` runs up to 32 normal attempts across 32 tiers plus one recovery pass, and cancels and joins losing branches before returning. Outside Low quality and video mode, Android ranks direct audio-only streams by itag preference, rejects SABR audio streams that fail with `403` without a PO Token, and applies a 900 ms quality grace window so a fast low-bitrate response does not beat an in-flight direct Opus stream. See [providers/youtube/player-analysis/README.md](../providers/youtube/player-analysis/README.md).
 
 ### 6.6 High-quality 320 kbps and lossless FLAC matching
 
@@ -297,7 +297,7 @@ Candidates are ranked before JavaScript runs, so only the chosen format pays the
 
 - `HighQualityAudioResolver` and `HighQualityProviderLane` run bounded lookups with per-provider circuit breaking in `ProviderCircuitBreaker`, track quarantine and persistent match caching in `HighQualityMappingStore`.
 - `AlternativeTrackMatcher` checks title, primary and featured performers, remix and live markers, album metadata and duration before accepting a candidate.
-- `JioSaavnAudioProvider` resolves up to 320 kbps MP4 and M4A streams, decrypts media URLs and verifies container headers and measured bitrate through `ProviderStreamValidator`. A scheduled CI monitor in `jiosaavn-sync/` probes live JioSaavn endpoints for schema drift.
+- `JioSaavnAudioProvider` resolves up to 320 kbps MP4 and M4A streams, decrypts media URLs and verifies container headers and measured bitrate through `ProviderStreamValidator`. A scheduled CI monitor in `providers/jiosaavn/sync/` probes live JioSaavn endpoints for schema drift.
 - Optional lossless providers `MonochromeAudioProvider`, `ArcodAudioProvider`, `TidalAudioProvider` and `KuwoAudioProvider` resolve FLAC streams from independent third-party websites without bundled user credentials and validate `FlacStreamInfo` headers, bit depth, sample rate and duration before playback or saving. When no candidate passes verification within the timeout budget, playback falls back to the standard source.
 
 ---
@@ -368,7 +368,7 @@ In non-F-Droid builds compiled with `levyraNativeAudio=true`, `:levyra-native-au
 
 ### 9.2 `PlaybackService` and notifications
 
-The optional headphone-space mode uses `levyra-audio-dsp/`, a pure Kotlin/JVM
+The optional headphone-space mode uses `modules/audio-dsp/`, a pure Kotlin/JVM
 renderer shared by Android and Desktop. A symmetric pair of frontal SADIE II
 HRIRs is convolved with stereo PCM using bounded reusable histories. The Android
 `HeadphoneAudioProcessor` sits after EQ and before dynamics, supports fragmented
@@ -505,26 +505,50 @@ HTTP requests, Room and JSON storage, MediaStore and `.part` transfers, tag pars
 ### 14.2 Repository layout
 
 ```text
-app/                          Android client (Kotlin, Jetpack Compose, Media3, Room)
-├── data/                     Repositories, PlaybackResolver, hqaudio, youtubemusic, Room DAOs
+app/                          Android client shell (Kotlin, Jetpack Compose, Media3, Room)
+├── data/                     Repositories, PlaybackResolver, hqaudio core, Room DAOs
 ├── domain/                   Immutable domain models, MixLab, language and locale catalogs
 ├── feature/                  Feature-scoped modules (radio, discovery)
 ├── player/                   PlaybackService, crossfade/AutoMix, audio processors, offline export
-├── ui/                       Compose screens, 10 extra skins, Player Deck, Studios, 47-language i18n
+├── ui/                       Shared Compose screens, Player Deck, Studios, 47-language i18n
 └── viewmodel/                Root and screen-projected ViewModels and controllers
+
+providers/                    One folder per music service; android/ is an extra :app source root
+├── youtube/
+│   ├── android/              YouTube and YouTube Music clients, PoToken, playback security, SABR
+│   ├── extractor/            Downstream NewPipe/PipePipe multi-client stream extractor (included build)
+│   ├── player-analysis/      :levyra-extraction, pure Kotlin/JVM player JS analyzer and hedged resolver
+│   └── js-runtime/           :levyra-js, QuickJS-NG bridge for player script execution
+├── jiosaavn/
+│   ├── android/              JioSaavn up to 320 kbps audio lane, payload parser and lyrics
+│   └── sync/                 Scheduled live protocol probe and draft-PR repair workflow
+├── apple/android/            Apple Music catalog, editorial, metadata matching and artwork
+├── spotify/android/          Spotify search, charts, clips and YouTube matching
+├── qobuz/android/            Qobuz catalog, editorial and magazine
+├── tidal/android/            Tidal lossless lane, DASH FLAC and video covers
+└── lastfm/android/           Last.fm genre charts, similar albums, library and site playlists
+
+skins/                        One folder per skin; src/main/java is an extra :app source root
+├── default/  atelier/  mono/  prism/  torque/  ivory/  nocturne78/
+└── apple-music-style/  spotify-style/  youtube-music-style/  qobuz-style/
+
+modules/                      Shared engines and Gradle library modules
+├── audio-dsp/                :levyra-audio-dsp, pure Kotlin/JVM headphone-space DSP shared with desktop
+├── native-audio/             :levyra-native-audio, optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder
+├── recognition/              :levyra-recognition, audio fingerprinting and recognition support
+├── baselineprofile/          :baselineprofile, Android Baseline Profile generator
+├── nexus/                    Shared Kotlin/JVM contracts, route health, playlist matchers, update core
+├── automix/                  AutoMix engine shared by Android and desktop (included build)
+└── automix-native/           AutoMix ONNX Runtime build and model export scripts
 
 desktop/                      Windows and Linux client (JDK 21, Compose Multiplatform)
 ├── app/                      UI screens, mini player, OS media keys / MPRIS, MSI updater
 ├── core/                     StreamResolver, HQ/FLAC matching, tag readers, stores, account sync
 └── player/                   libVLC playback wrapper
 
-levyra-extraction/            Pure Kotlin/JVM YouTube JS analyzer and hedged stream resolver
-levyra-native-audio/          Optional source-built FFmpeg 7.1.5 and Oboe 1.11.0 decoder module
-levyra-recognition/           Audio fingerprinting and recognition support module
-baselineprofile/              Android Baseline Profile generator
-third_party/LevyraExtractor/  Downstream NewPipe/PipePipe multi-client stream extractor
-third_party/LevyraNexus/      Shared Kotlin/JVM contracts, route health, playlist matchers, update core
-jiosaavn-sync/                Scheduled live JioSaavn protocol probe and draft-PR repair workflow
+vendor/quickjs-ng/            Vendored QuickJS-NG amalgamation
+tools/levyra-editorial/       Editorial catalog service
+config/  catalog/             Remote playback policy and catalog data read from main by installed apps
 scripts/                      AI quality gate, F-Droid contract validator, player-config sync, SVG/asset tools
 ```
 
@@ -544,7 +568,7 @@ Android and module verification commands:
 
 ```bash
 ./gradlew --no-daemon :app:lintRelease :app:testReleaseUnitTest :app:assembleRelease
-./gradlew --no-daemon -p levyra-extraction test
+./gradlew --no-daemon -p providers/youtube/player-analysis test
 ./gradlew --no-daemon -p desktop test
 ```
 

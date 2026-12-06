@@ -2,6 +2,8 @@
 paths:
   - "app/src/test/**/*.kt"
   - "app/src/androidTest/**/*.kt"
+  - "providers/*/android/src/test/**/*.kt"
+  - "skins/*/src/test/**/*.kt"
   - ".github/workflows/**/*.yml"
   - "app/build.gradle.kts"
   - "build.gradle.kts"

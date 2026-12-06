@@ -2300,7 +2300,7 @@ def apply_deterministic_protocol_fix(
         return {"applied": False, "reason": error_reason}
 
     new_host, new_ctx, new_media = selected
-    endpoints_path = repo_root / "app/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
+    endpoints_path = repo_root / "providers/jiosaavn/android/src/main/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpoints.kt"
     if not endpoints_path.is_file():
         return {"applied": False, "reason": "JioSaavnEndpoints.kt not found"}
 
@@ -2318,8 +2318,8 @@ def apply_deterministic_protocol_fix(
         new_ctx,
     )
     _sync_protocol_mirrors(
-        repo_root / "app/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt",
-        repo_root / "jiosaavn-sync/config.json",
+        repo_root / "providers/jiosaavn/android/src/test/java/com/luc4n3x/levyra/data/hqaudio/jiosaavn/JioSaavnEndpointsTest.kt",
+        repo_root / "providers/jiosaavn/sync/config.json",
         new_host,
         new_ctx,
         new_media,

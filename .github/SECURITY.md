@@ -113,8 +113,8 @@ Some integrations use older algorithms because the external protocol requires th
 See the [Last.fm authentication specification](https://www.last.fm/api/authspec) and the relevant code:
 
 - [Scrobbling.kt](../app/src/main/java/com/luc4n3x/levyra/feature/scrobbling/Scrobbling.kt)
-- [SpotifyArtistArtworkRepository.kt](../app/src/main/java/com/luc4n3x/levyra/data/SpotifyArtistArtworkRepository.kt)
-- [YoutubeLocalDecoder.kt](../app/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt)
+- [SpotifyArtistArtworkRepository.kt](../providers/spotify/android/src/main/java/com/luc4n3x/levyra/data/SpotifyArtistArtworkRepository.kt)
+- [YoutubeLocalDecoder.kt](../providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt)
 
 </details>
 

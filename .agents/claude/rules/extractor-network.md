@@ -1,6 +1,6 @@
 ---
 paths:
-  - "app/src/main/java/com/luc4n3x/levyra/data/Youtube*.kt"
+  - "providers/youtube/android/src/main/java/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/NewPipeRuntime.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/LevyraStreamHedge.kt"
@@ -8,7 +8,10 @@ paths:
   - "app/src/main/java/com/luc4n3x/levyra/data/security/**/*.kt"
   - ".github/workflows/nightly-extractor-check.yml"
   - ".github/workflows/sync-player-configs.yml"
-  - "third_party/**/*"
+  - "providers/youtube/**/*"
+  - "modules/nexus/**/*"
+  - "modules/automix/**/*"
+  - "vendor/**/*"
 ---
 
 # Extractor and Network

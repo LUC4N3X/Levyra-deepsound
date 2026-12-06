@@ -608,7 +608,7 @@ class YoutubeCanaryTest(unittest.TestCase):
     def test_web_player_user_agent_mirrors_youtube_web_client_identity(self):
         source = (
             Path(__file__).resolve().parents[2]
-            / "app/src/main/java/com/luc4n3x/levyra/data/YoutubeWebClientIdentity.kt"
+            / "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeWebClientIdentity.kt"
         ).read_text(encoding="utf-8")
         match = re.search(r'const\s+val\s+USER_AGENT\s*=\s*"([^"]+)"', source)
         self.assertIsNotNone(match)
@@ -781,7 +781,7 @@ class YoutubeCanaryTest(unittest.TestCase):
     def test_required_sentinels_expect_adaptive_video(self):
         root = Path(__file__).resolve().parents[2]
         config = json.loads(
-            (root / "third_party/LevyraExtractor/canary/config.json").read_text(encoding="utf-8")
+            (root / "providers/youtube/extractor/canary/config.json").read_text(encoding="utf-8")
         )
         required = [item for item in config["sentinels"] if item.get("required", True)]
         self.assertTrue(required)
@@ -847,7 +847,7 @@ class YoutubeCanaryTest(unittest.TestCase):
     def test_repository_canary_requires_multiple_semantic_sentinels(self):
         root = Path(__file__).resolve().parents[2]
         config = json.loads(
-            (root / "third_party/LevyraExtractor/canary/config.json").read_text(encoding="utf-8")
+            (root / "providers/youtube/extractor/canary/config.json").read_text(encoding="utf-8")
         )
         required = [item for item in config["sentinels"] if item.get("required", True)]
         self.assertGreaterEqual(len(required), 2)
@@ -963,8 +963,9 @@ class YoutubeCanaryCapabilityCheckTest(unittest.TestCase):
     def test_shipped_config_declares_both_capability_checks(self):
         config_path = (
             Path(__file__).resolve().parents[2]
-            / "third_party"
-            / "LevyraExtractor"
+            / "providers"
+            / "youtube"
+            / "extractor"
             / "canary"
             / "config.json"
         )

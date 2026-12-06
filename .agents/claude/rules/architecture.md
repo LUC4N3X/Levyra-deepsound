@@ -2,6 +2,8 @@
 paths:
   - "app/src/main/java/**/*.kt"
   - "app/src/test/java/**/*.kt"
+  - "providers/*/android/src/*/java/**/*.kt"
+  - "skins/*/src/*/java/**/*.kt"
   - "docs/ARCHITECTURE.md"
 ---
 

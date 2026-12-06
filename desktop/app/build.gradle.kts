@@ -42,6 +42,9 @@ kotlin {
             "Android sources shared with Levyra Desktop"
         ).apply {
             srcDir(rootProject.file("../app/src/main/java"))
+            listOf("apple", "jiosaavn", "lastfm", "qobuz", "spotify", "tidal", "youtube").forEach {
+                srcDir(rootProject.file("../providers/$it/android/src/main/java"))
+            }
             include("com/luc4n3x/levyra/ui/i18n/**/*.kt")
             include("com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt")
             include("com/luc4n3x/levyra/ui/theme/LevyraTypeRhythm.kt")

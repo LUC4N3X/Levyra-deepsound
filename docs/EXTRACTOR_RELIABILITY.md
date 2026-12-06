@@ -2,7 +2,7 @@
 
 ## Ownership and scope
 
-Both Android in `:app` and Desktop in `desktop/` build against the local `third_party/LevyraExtractor` composite build, whose Java sources target Java 17. On Android, `:app` owns client selection policy, health tracking, PO Token handling, the WebView cipher runtime and Media3's `SabrDataSource`. On Desktop, `desktop:core` resolves extractor audio candidates and hands verified direct streams to `libVLC`. Offline download selection stays separate from Android's playback-only reduced-quality recovery path.
+Both Android in `:app` and Desktop in `desktop/` build against the local `providers/youtube/extractor` composite build, whose Java sources target Java 17. On Android, `:app` owns client selection policy, health tracking, PO Token handling, the WebView cipher runtime and Media3's `SabrDataSource`. On Desktop, `desktop:core` resolves extractor audio candidates and hands verified direct streams to `libVLC`. Offline download selection stays separate from Android's playback-only reduced-quality recovery path.
 
 ## Client recovery contract
 
@@ -33,8 +33,8 @@ On Android, `SabrDataSource` keeps a bounded reusable UMP buffer, enforces part-
 Run from the repository root on Windows with Java 17:
 
 ```powershell
-.\gradlew.bat -p third_party/LevyraExtractor :extractor:testClasses
-java -cp 'third_party/LevyraExtractor/extractor/build/classes/java/main;third_party/LevyraExtractor/extractor/build/classes/java/test' org.schabi.newpipe.extractor.services.youtube.sabr.UmpReaderBenchmark
+.\gradlew.bat -p providers/youtube/extractor :extractor:testClasses
+java -cp 'providers/youtube/extractor/extractor/build/classes/java/main;providers/youtube/extractor/extractor/build/classes/java/test' org.schabi.newpipe.extractor.services.youtube.sabr.UmpReaderBenchmark
 ```
 
 `UmpReaderBenchmark` streams 10,000 synthetic 64-byte payloads through the production reader offline, runs five warm-up passes per mode and reports the median across seven measured runs. `ThreadMXBean` records current-thread byte allocations, and a consumer checksum keeps the JIT from dead-code eliminating reads.

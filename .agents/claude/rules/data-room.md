@@ -3,6 +3,8 @@ paths:
   - "app/src/main/java/com/luc4n3x/levyra/data/local/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/*Store.kt"
   - "app/src/main/java/com/luc4n3x/levyra/data/*Cache.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/data/*Store.kt"
+  - "providers/*/android/src/main/java/com/luc4n3x/levyra/data/*Cache.kt"
   - "app/src/test/java/**/*Database*Test.kt"
   - "app/src/test/java/**/*Dao*Test.kt"
 ---

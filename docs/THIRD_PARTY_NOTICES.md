@@ -19,8 +19,8 @@ SADIE II D1 (Neumann KU100) HRIR measurements. Copyright 2018 University of York
 measured by Cal Armstrong, Lewis Thresh and Gavin Kearney, AudioLab.
 [Dataset](https://www.york.ac.uk/sadie-project/database.html),
 [paper](https://doi.org/10.3390/app8112029). Licensed under Apache License 2.0.
-See [coefficient provenance and modifications](../levyra-audio-dsp/NOTICE.md) and
-[full license](../levyra-audio-dsp/LICENSE-SADIE-II.txt), both also included in the
+See [coefficient provenance and modifications](../modules/audio-dsp/NOTICE.md) and
+[full license](../modules/audio-dsp/LICENSE-SADIE-II.txt), both also included in the
 shared module resources shipped with the application.
 
 | Project | URL | Role | Notice |

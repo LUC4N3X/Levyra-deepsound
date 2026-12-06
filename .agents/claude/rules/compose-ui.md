@@ -3,6 +3,7 @@ paths:
   - "app/src/main/java/com/luc4n3x/levyra/ui/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/viewmodel/**/*.kt"
   - "app/src/main/java/com/luc4n3x/levyra/MainActivity.kt"
+  - "skins/*/src/main/java/**/*.kt"
 ---
 
 # Compose UI

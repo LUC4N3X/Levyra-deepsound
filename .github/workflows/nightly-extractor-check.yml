@@ -21,8 +21,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CANARY_CONFIG: third_party/LevyraExtractor/canary/config.json
-  CANARY_BASELINE: third_party/LevyraExtractor/canary/baseline.json
+  CANARY_CONFIG: providers/youtube/extractor/canary/config.json
+  CANARY_BASELINE: providers/youtube/extractor/canary/baseline.json
 
 jobs:
   youtube_canary:
@@ -146,7 +146,7 @@ jobs:
 
             After this baseline is merged, material regressions are confirmed twice before the repair agent is allowed to prepare a draft extractor fix PR. Player-JS hash changes alone never trigger a repair.
           add-paths: |
-            third_party/LevyraExtractor/canary/baseline.json
+            providers/youtube/extractor/canary/baseline.json
           labels: extractor
 
   repair_pr:
@@ -232,7 +232,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          prompt: "Read third_party/LevyraExtractor/canary/REPAIR_PROMPT.md and follow it exactly."
+          prompt: "Read providers/youtube/extractor/canary/REPAIR_PROMPT.md and follow it exactly."
           claude_args: >-
             --max-turns 60
             --allowedTools Read,Edit,Write,Glob,Grep
@@ -252,13 +252,14 @@ jobs:
 
           allowed_exact = {
               "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt",
-              "app/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt",
-              "app/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt",
+              "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt",
+              "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt",
           }
           allowed_prefixes = (
-              "third_party/LevyraExtractor/extractor/src/main/",
-              "third_party/LevyraExtractor/extractor/src/test/",
+              "providers/youtube/extractor/extractor/src/main/",
+              "providers/youtube/extractor/extractor/src/test/",
               "app/src/test/java/com/luc4n3x/levyra/data/",
+              "providers/youtube/android/src/test/java/com/luc4n3x/levyra/data/",
           )
           ignored_prefixes = ("artifacts/",)
 
@@ -327,10 +328,10 @@ jobs:
             git clean -fd
           fi
 
-          mkdir -p third_party/LevyraExtractor/canary/incidents
+          mkdir -p providers/youtube/extractor/canary/incidents
           python scripts/youtube_canary.py incident \
             --report /tmp/levyra-youtube-canary-report.md \
-            --destination third_party/LevyraExtractor/canary/incidents/current.md
+            --destination providers/youtube/extractor/canary/incidents/current.md
 
           echo "mode=${mode}" >> "${GITHUB_OUTPUT}"
           if [ "${mode}" = "repair" ]; then
@@ -376,7 +377,7 @@ jobs:
             echo "- API keys, visitor data, cookies, signed media URLs, and media query strings are not persisted."
             echo "- Production edits are restricted to the extractor/protocol allowlist."
             echo
-            cat third_party/LevyraExtractor/canary/incidents/current.md
+            cat providers/youtube/extractor/canary/incidents/current.md
           } > artifacts/youtube-canary-pr-body.md
 
       - name: Create or update autonomous draft PR
@@ -394,14 +395,15 @@ jobs:
           title: ${{ steps.finalize.outputs.title }}
           body-path: artifacts/youtube-canary-pr-body.md
           add-paths: |
-            third_party/LevyraExtractor/extractor/src/main/**
-            third_party/LevyraExtractor/extractor/src/test/**
+            providers/youtube/extractor/extractor/src/main/**
+            providers/youtube/extractor/extractor/src/test/**
             app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt
-            app/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt
-            app/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt
+            providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeLocalDecoder.kt
+            providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/network/YoutubeClientIdentityInterceptor.kt
             app/src/test/java/com/luc4n3x/levyra/data/**
-            third_party/LevyraExtractor/canary/baseline.json
-            third_party/LevyraExtractor/canary/incidents/current.md
+            providers/youtube/android/src/test/java/com/luc4n3x/levyra/data/**
+            providers/youtube/extractor/canary/baseline.json
+            providers/youtube/extractor/canary/incidents/current.md
           labels: extractor
 
   nightly_build:

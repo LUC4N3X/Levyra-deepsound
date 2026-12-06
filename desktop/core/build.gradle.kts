@@ -3,10 +3,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val androidSourceRoot = rootProject.file("../app/src/main/java")
+val providerNames = listOf("apple", "jiosaavn", "lastfm", "qobuz", "spotify", "tidal", "youtube")
+val androidSourceRoots = listOf(rootProject.file("../app/src/main/java")) +
+    providerNames.map { rootProject.file("../providers/$it/android/src/main/java") }
+val androidTestSourceRoots = listOf(rootProject.file("../app/src/test/java")) +
+    providerNames.map { rootProject.file("../providers/$it/android/src/test/java") }
 val sharedAudioSources = layout.buildDirectory.dir("generated/sharedAudio")
 val prepareSharedAudioSources = tasks.register("prepareSharedAudioSources") {
-    val sources = fileTree(androidSourceRoot) {
+    val sources = androidSourceRoots.map { root -> fileTree(root) {
         include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")
         exclude("**/HighQualityPlaybackCoordinator.kt")
         include("com/luc4n3x/levyra/data/PlaybackConcurrency.kt")
@@ -22,7 +26,7 @@ val prepareSharedAudioSources = tasks.register("prepareSharedAudioSources") {
         include("com/luc4n3x/levyra/data/youtubemusic/YoutubeMusicLinkClient.kt")
         include("com/luc4n3x/levyra/data/youtubemusic/YoutubeMusicPagination.kt")
         include("com/luc4n3x/levyra/data/youtubemusic/YoutubeMusicPlaylistSync.kt")
-    }
+    } }.reduce<FileTree, ConfigurableFileTree> { all, tree -> all + tree }
     inputs.files(sources)
     outputs.dir(sharedAudioSources)
     doLast {
@@ -72,7 +76,7 @@ val prepareSharedAudioSources = tasks.register("prepareSharedAudioSources") {
                 .replace("import android.net.Uri", "")
                 .replace("Uri.fromFile(file).toString()", "file.toURI().toASCIIString()")
             check(!code.contains("import android.")) { "Unadapted Android source: ${source.name}" }
-            val output = sharedAudioSources.get().file(source.relativeTo(androidSourceRoot).path).asFile
+            val output = sharedAudioSources.get().file(source.relativeTo(androidSourceRoots.first { source.startsWith(it) }).path).asFile
             output.parentFile.mkdirs()
             output.writeText(code)
         }
@@ -101,11 +105,11 @@ val prepareSharedAudioFixtures = tasks.register("prepareSharedAudioFixtures") {
 
 kotlin {
     sourceSets.named("main") {
-        kotlin.srcDir(rootProject.file("../third_party/LevyraNexus/src/main/kotlin"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraAutoMix/src/main/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/nexus/src/main/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/automix/src/main/kotlin"))
         kotlin.srcDir(sharedAudioSources)
         val sharedCatalogSources = objects.sourceDirectorySet("sharedCatalogSources", "Shared catalog rules").apply {
-            srcDir(androidSourceRoot)
+            androidSourceRoots.forEach { srcDir(it) }
             include("com/luc4n3x/levyra/domain/ReleaseType.kt")
             include("com/luc4n3x/levyra/domain/YoutubeMusicViewCount.kt")
             include("com/luc4n3x/levyra/domain/ArtistIdentity.kt")
@@ -116,11 +120,12 @@ kotlin {
     }
     sourceSets.named("test") {
         resources.srcDir(rootProject.file("../app/src/test/resources"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraNexus/src/test/kotlin"))
-        kotlin.srcDir(rootProject.file("../third_party/LevyraAutoMix/src/test/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/nexus/src/test/kotlin"))
+        kotlin.srcDir(rootProject.file("../modules/automix/src/test/kotlin"))
         val sharedAudioTests = objects.sourceDirectorySet("sharedAudioTests", "Shared audio regression tests").apply {
-            srcDir(rootProject.file("../app/src/test/java"))
+            androidTestSourceRoots.forEach { srcDir(it) }
             include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")
+            include("com/luc4n3x/levyra/core/LevyraSourceRoots.kt")
             exclude("**/HighQualityPlaybackCoordinatorTest.kt")
             exclude("**/HighQualityTestFixtures.kt")
         }

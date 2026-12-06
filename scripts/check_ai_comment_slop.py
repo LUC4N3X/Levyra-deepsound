@@ -14,7 +14,7 @@ SOURCE_SUFFIXES = {
     ".c", ".cc", ".cpp", ".cs", ".go", ".h", ".hpp", ".java", ".js", ".jsx",
     ".kt", ".kts", ".py", ".rs", ".sh", ".swift", ".ts", ".tsx", ".ps1",
 }
-VENDORED_PREFIXES = ("third_party/quickjs-ng/",)
+VENDORED_PREFIXES = ("vendor/quickjs-ng/",)
 COMMENT_RE = re.compile(r"^\s*(?://+|#|/\*+|\*+)\s*(.+?)\s*(?:\*/)?$")
 SLOP_RE = re.compile(
     r"^(?:step\s*\d+\b|now\s+(?:we|let'?s)\b|here\s+we\b|"

@@ -67,6 +67,22 @@ class AgentHarnessTest(unittest.TestCase):
         self.assertIn("Scoped app rule", output)
         self.assertIn("fun play() = Unit", output)
 
+    def test_android_source_roots_outside_app_inject_app_agents(self) -> None:
+        app = self.root / "app"
+        app.mkdir()
+        (app / "AGENTS.md").write_text("Scoped app rule", encoding="utf-8")
+        for relative, expected in (
+            ("skins/atelier/src/main/java/Skin.kt", True),
+            ("providers/jiosaavn/android/src/test/java/ProviderTest.kt", True),
+            ("providers/jiosaavn/sync/probe.py", False),
+        ):
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("content\n", encoding="utf-8")
+            payload = {"session_id": relative, "tool_name": "Edit", "tool_input": {"file_path": str(target), "old_string": "content"}}
+            output = self.capture(harness.pre_tool, payload)
+            self.assertEqual(expected, "Scoped app rule" in output, relative)
+
     def test_repeated_edit_does_not_reinject_known_context(self) -> None:
         app = self.root / "app"
         app.mkdir()

@@ -62,6 +62,8 @@ ROOT_GRADLE_FILES = {
     "gradle.properties",
     "settings.gradle.kts",
 }
+ANDROID_SOURCE_PREFIXES = ("app/", "providers/youtube/player-analysis/", "skins/")
+ANDROID_PROVIDER_SOURCE = re.compile(r"^providers/[^/]+/android/")
 
 
 @dataclass(frozen=True)
@@ -164,10 +166,10 @@ def classify_changes(paths: Iterable[str]) -> ChangeKinds:
     )
     return ChangeKinds(
         android=root_gradle_changed
-        or any(path.startswith(("app/", "levyra-extraction/")) for path in normalized),
+        or any(path.startswith(ANDROID_SOURCE_PREFIXES) or ANDROID_PROVIDER_SOURCE.match(path) for path in normalized),
         desktop=any(path.startswith("desktop/") for path in normalized),
         extractor=root_gradle_changed
-        or any(path.startswith("third_party/LevyraExtractor/") for path in normalized),
+        or any(path.startswith("providers/youtube/extractor/") for path in normalized),
     )
 
 
@@ -280,22 +282,37 @@ def scan_untracked(paths: Iterable[str], allowlist: set[str] | None = None) -> l
     return findings
 
 
+def numstat_binary_paths(output: str) -> list[str]:
+    paths: list[str] = []
+    tokens = output.split("\0")
+    index = 0
+    while index < len(tokens):
+        parts = tokens[index].split("\t", 2)
+        index += 1
+        if len(parts) != 3:
+            continue
+        path = parts[2]
+        if not path and index + 1 < len(tokens):
+            path = tokens[index + 1]
+            index += 2
+        if parts[0] == "-" and parts[1] == "-":
+            paths.append(path)
+    return paths
+
+
 def binary_diff_findings(base_commit: str, allowlist: set[str]) -> list[str]:
     findings: list[str] = []
     for args in (
-        ("diff", "--numstat", f"{base_commit}...HEAD"),
-        ("diff", "--numstat", "--cached"),
-        ("diff", "--numstat"),
+        ("diff", "--numstat", "-z", f"{base_commit}...HEAD"),
+        ("diff", "--numstat", "-z", "--cached"),
+        ("diff", "--numstat", "-z"),
     ):
         result = run_capture(("git", *args))
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
-        for line in result.stdout.splitlines():
-            parts = line.split("\t", 2)
-            if len(parts) == 3 and parts[0] == "-" and parts[1] == "-":
-                path = parts[2].replace("\\", "/")
-                if path not in allowlist:
-                    findings.append(f"binary change requires an allowlist entry: {path}")
+        for path in numstat_binary_paths(result.stdout):
+            if path not in allowlist:
+                findings.append(f"binary change requires an allowlist entry: {path}")
     return sorted(set(findings))
 
 
@@ -416,7 +433,7 @@ def build_commands(
                 (
                     GateCommand(
                         "Run extraction core tests",
-                        (wrapper, "-p", "levyra-extraction", "--no-daemon", "test"),
+                        (wrapper, "-p", "providers/youtube/player-analysis", "--no-daemon", "test"),
                         timeout_seconds=600,
                     ),
                     GateCommand(
@@ -453,7 +470,7 @@ def build_commands(
                     (
                         gradle_wrapper(),
                         "-p",
-                        "third_party/LevyraExtractor",
+                        "providers/youtube/extractor",
                         "--no-daemon",
                         ":extractor:test",
                     ),

@@ -7,6 +7,7 @@ from scripts.ai_quality_gate import (
     classify_changes,
     forbidden_path_findings,
     gradle_wrapper,
+    numstat_binary_paths,
     scan_added_lines,
     scan_patch,
 )
@@ -18,12 +19,47 @@ class AiQualityGateTest(unittest.TestCase):
     def test_classifies_platform_changes(self) -> None:
         android = classify_changes({"app/src/main/java/example.kt"})
         desktop = classify_changes({"desktop/src/main/kotlin/example.kt"})
-        extractor = classify_changes({"third_party/LevyraExtractor/src/Test.kt"})
+        extractor = classify_changes({"providers/youtube/extractor/src/Test.kt"})
 
         self.assertTrue(android.android)
         self.assertFalse(android.desktop)
         self.assertTrue(desktop.desktop)
         self.assertTrue(extractor.extractor)
+
+    def test_provider_and_skin_sources_select_android(self) -> None:
+        for path in (
+            "providers/jiosaavn/android/src/main/java/example.kt",
+            "providers/youtube/android/src/test/java/example.kt",
+            "skins/atelier/src/main/java/example.kt",
+        ):
+            kinds = classify_changes({path})
+            self.assertTrue(kinds.android, path)
+            self.assertFalse(kinds.extractor, path)
+        self.assertFalse(classify_changes({"providers/jiosaavn/sync/config.json"}).android)
+
+    def test_numstat_binary_paths_use_rename_destination_only(self) -> None:
+        output = (
+            "-\t-\tdocs/before => after.png\0"
+            "-\t-\tdocs/{draft => final}.png\0"
+            "3\t1\tREADME.md\0"
+            "-\t-\t\0third_party/LevyraExtractor/gradle/wrapper/gradle-wrapper.jar\0"
+            "providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar\0"
+            "2\t2\t\0old.kt\0new.kt\0"
+        )
+        self.assertEqual(
+            [
+                "docs/before => after.png",
+                "docs/{draft => final}.png",
+                "providers/youtube/extractor/gradle/wrapper/gradle-wrapper.jar",
+            ],
+            numstat_binary_paths(output),
+        )
+
+    def test_numstat_binary_paths_keep_literal_backslashes(self) -> None:
+        self.assertEqual(
+            ["docs\\approved.png"],
+            numstat_binary_paths("-\t-\tdocs\\approved.png\0"),
+        )
 
     def test_root_gradle_change_does_not_select_independent_desktop(self) -> None:
         kinds = classify_changes({"settings.gradle.kts"})
@@ -105,7 +141,7 @@ class AiQualityGateTest(unittest.TestCase):
                 "fre->" + "to" + "ken = js_dup(value);",
                 "JSValueConst " + "to" + "ken = argv[0];",
             ],
-            "third_party/engine/engine.c",
+            "vendor/engine/engine.c",
         )
 
         self.assertEqual([], findings)
@@ -124,7 +160,7 @@ class AiQualityGateTest(unittest.TestCase):
         patch = (
             "+++ b/scripts/deploy.sh\n"
             f'+{"pass" + "word"}={credential};\n'
-            "+++ b/levyra-js/src/main/cpp/bridge.c\n"
+            "+++ b/providers/youtube/js-runtime/src/main/cpp/bridge.c\n"
             f'+{"to" + "ken"} = js_dup(value);\n'
             f'+{"to" + "ken"} = "{credential}";\n'
         )
@@ -133,7 +169,7 @@ class AiQualityGateTest(unittest.TestCase):
 
         self.assertEqual(2, len(findings))
         self.assertTrue(findings[0].startswith("scripts/deploy.sh:1:"))
-        self.assertTrue(findings[1].startswith("levyra-js/src/main/cpp/bridge.c:2:"))
+        self.assertTrue(findings[1].startswith("providers/youtube/js-runtime/src/main/cpp/bridge.c:2:"))
 
     def test_still_detects_credentials_inside_string_literals(self) -> None:
         credential = "real" + "productionpassword123"
@@ -200,7 +236,7 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertNotIn("Run all Android unit tests", labels)
 
     def test_extraction_core_changes_select_standalone_and_android_validation(self) -> None:
-        paths = {"levyra-extraction/src/main/kotlin/example.kt"}
+        paths = {"providers/youtube/player-analysis/src/main/kotlin/example.kt"}
         kinds = classify_changes(paths)
         commands, blocked = build_commands(paths, "full", python="python")
         core_command = next(command for command in commands if command.label == "Run extraction core tests")
@@ -210,7 +246,7 @@ class AiQualityGateTest(unittest.TestCase):
         self.assertFalse(kinds.extractor)
         self.assertEqual([], blocked)
         self.assertEqual(
-            (gradle_wrapper(), "-p", "levyra-extraction", "--no-daemon", "test"),
+            (gradle_wrapper(), "-p", "providers/youtube/player-analysis", "--no-daemon", "test"),
             core_command.argv,
         )
         self.assertIn("Run all Android unit tests", {command.label for command in commands})

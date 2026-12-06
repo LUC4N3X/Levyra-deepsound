@@ -11,7 +11,7 @@ on:
       - "app/src/main/java/com/luc4n3x/levyra/data/EditorialChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/ChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/ChartOfficialArtworkResolver.kt"
-      - "app/src/main/java/com/luc4n3x/levyra/data/YoutubeMusicChartsRepository.kt"
+      - "providers/youtube/android/src/main/java/com/luc4n3x/levyra/data/YoutubeMusicChartsRepository.kt"
       - "app/src/main/java/com/luc4n3x/levyra/data/PlaybackResolver.kt"
       - "app/src/main/java/com/luc4n3x/levyra/viewmodel/LevyraViewModel.kt"
       - "app/src/main/java/com/luc4n3x/levyra/ui/LevyraApp.kt"
@@ -291,7 +291,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .gradle/levyra-native-deps
-          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('levyra-native-audio/native-deps/prepare_native_deps.sh', 'levyra-native-audio/build.gradle.kts') }}
+          key: levyra-native-deps-${{ runner.os }}-${{ hashFiles('modules/native-audio/native-deps/prepare_native_deps.sh', 'modules/native-audio/build.gradle.kts') }}
 
       - name: Resolve Preview Version
         shell: bash
