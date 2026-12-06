@@ -82,6 +82,17 @@ private fun frameworkMetadataBitmapLimitPx(context: Context): Int? = runCatching
     if (id == 0) null else context.resources.getDimensionPixelSize(id)
 }.getOrNull()
 
+internal fun sessionArtworkRequest(context: Context, model: Any, limitPx: Int): ImageRequest =
+    ImageRequest.Builder(context)
+        .data(model)
+        .size(limitPx)
+        .scale(Scale.FIT)
+        .precision(Precision.EXACT)
+        .allowHardware(false)
+        .memoryCachePolicy(CachePolicy.DISABLED)
+        .apply { extras.set(ArtworkTierOverride, ArtworkTier.Full) }
+        .build()
+
 internal fun isTransientArtworkFailure(error: Throwable): Boolean =
     error is IOException && error !is FileNotFoundException
 
@@ -260,16 +271,7 @@ internal class LevyraSessionBitmapLoader(
                 } else {
                     SingletonImageLoader.get(appContext)
                 }
-                val request = ImageRequest.Builder(appContext)
-                    .data(model)
-                    .size(limitPx)
-                    .scale(Scale.FIT)
-                    .precision(Precision.EXACT)
-                    .allowHardware(false)
-                    .memoryCachePolicy(CachePolicy.DISABLED)
-                    .apply { extras.set(ArtworkTierOverride, ArtworkTier.Full) }
-                    .build()
-                when (val result = imageLoader.execute(request)) {
+                when (val result = imageLoader.execute(sessionArtworkRequest(appContext, model, limitPx))) {
                     is SuccessResult -> result.image.toBitmap()
                     is ErrorResult -> throw result.throwable as? Exception ?: IllegalStateException(result.throwable)
                 }

@@ -289,4 +289,14 @@ class LevyraSessionBitmapLoaderTest {
         assertEquals(880, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 0, lowRam = false))
         assertEquals(512, sessionArtworkLimitPx(media3LimitPx = 880, frameworkLimitPx = 750, lowRam = true))
     }
+
+    @Test
+    fun sessionArtworkRequestDecodesExactlyWithinTheLimit() = runBlocking {
+        val context = Mockito.mock(android.content.Context::class.java)
+        Mockito.`when`(context.applicationContext).thenReturn(context)
+        val request = sessionArtworkRequest(context, "https://example.com/cover.jpg", 750)
+        assertEquals(coil3.size.Precision.EXACT, request.precision)
+        assertEquals(coil3.size.Scale.FIT, request.scale)
+        assertEquals(coil3.size.Size(750, 750), request.sizeResolver.size())
+    }
 }
