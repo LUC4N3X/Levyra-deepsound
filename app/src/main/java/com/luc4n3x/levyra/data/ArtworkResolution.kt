@@ -44,11 +44,10 @@ enum class ArtworkSurface {
 
 internal object ArtworkPrefetchPolicy {
     private const val ROW_DP = 60
-    private const val CARD_COLUMNS = 3
 
-    fun tierFor(surface: ArtworkSurface, density: Float, screenWidthPx: Int): ArtworkTier = when (surface) {
+    fun tierFor(surface: ArtworkSurface, density: Float): ArtworkTier = when (surface) {
         ArtworkSurface.Row -> ArtworkQualityPolicy.tierFor((ROW_DP * density).roundToInt())
-        ArtworkSurface.Card -> ArtworkQualityPolicy.tierFor(screenWidthPx / CARD_COLUMNS)
+        ArtworkSurface.Card -> ArtworkTier.Card
     }
 }
 

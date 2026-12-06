@@ -217,8 +217,8 @@ object LevyraArtworkCache {
         val appContext = context.applicationContext
         configure(appContext)
         val loader = SingletonImageLoader.get(appContext)
-        val metrics = appContext.resources.displayMetrics
-        val tier = ArtworkPrefetchPolicy.tierFor(surface, metrics.density, metrics.widthPixels)
+        val density = appContext.resources.displayMetrics.density
+        val tier = ArtworkPrefetchPolicy.tierFor(surface, density)
         artworkUrls(tracks, limit).forEach { url ->
             loader.enqueue(preloadRequest(appContext, url, tier))
         }
