@@ -110,7 +110,9 @@ I develop Levyra independently alongside contributors who translate the app into
 
 - Optional 320 kbps track matching and **lossless FLAC** streaming
 - Native playback with Media3 and ExoPlayer on Android and libVLC on Windows and Linux
-- Gapless playback, crossfade, **AutoMix** transitions, pitch and speed control and A-B section loop
+- Gapless playback, crossfade, pitch and speed control and A-B section loop
+- **AutoMix** beta on Android, with beat-matched transitions planned from on-device tempo and key detection
+- Experimental **PureDirect** USB DAC output on Android, which sends decoded PCM to the DAC at the source sample rate without the Android mixer
 - 10-band graphic and parametric EQ with **AutoEQ** headphone profiles and curve import or export
 - ReplayGain, per-output audio latency offset and beat-synced FFT visualizer
 - Google Cast, Xiaomi Mi Play output switching, sleep timer and Gentle Wake alarms

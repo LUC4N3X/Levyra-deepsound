@@ -47,6 +47,10 @@ private:
     std::vector<RateRange> readClockRates(const StreamProfile& profile);
     void resolveClockRates();
     int awaitValidClock(uint16_t index) const;
+    int writeRate(uint8_t type, uint16_t index, uint32_t rate, uint16_t size) const;
+    int verifyRate(uint8_t type, uint8_t request, uint16_t index, uint32_t rate, uint16_t size) const;
+    int setEndpointRate(const StreamProfile& profile, uint32_t rate) const;
+    int setClockRate(const StreamProfile& profile, uint32_t rate) const;
     int setRate(const StreamProfile& profile, uint32_t rate);
     void closeDescriptor();
     int volumeControl(const StreamProfile& profile, bool reading, uint8_t request,

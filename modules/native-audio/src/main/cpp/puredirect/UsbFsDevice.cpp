@@ -186,22 +186,42 @@ int UsbFsDevice::awaitValidClock(uint16_t index) const {
     }
 }
 
-int UsbFsDevice::setRate(const StreamProfile& profile, uint32_t rate) {
-    if (profile.audioClass == AudioClass::Uac1 && !profile.endpointRateControl) return 0;
-    const bool uac2 = profile.audioClass == AudioClass::Uac2;
-    const uint16_t index = uac2 ? clockIndex(profile) : profile.data.address;
-    const uint16_t size = uac2 ? 4 : 3;
+int UsbFsDevice::writeRate(uint8_t type, uint16_t index, uint32_t rate, uint16_t size) const {
     uint8_t bytes[4]{};
-    if (!uac2 || (profile.clockControls & 3) == 3) {
-        writeLittleEndian(rate, bytes, size);
-        const int set = control(uac2 ? kWriteInterface : kWriteEndpoint, kCurrent,
-                                kFrequencyControl, index, bytes, size);
-        if (set != size) return set < 0 ? set : -EPROTO;
+    writeLittleEndian(rate, bytes, size);
+    const int written = control(type, kCurrent, kFrequencyControl, index, bytes, size);
+    if (written == size) return 0;
+    return written < 0 ? written : -EPROTO;
+}
+
+int UsbFsDevice::verifyRate(uint8_t type, uint8_t request, uint16_t index, uint32_t rate, uint16_t size) const {
+    uint8_t bytes[4]{};
+    const int read = control(type, request, kFrequencyControl, index, bytes, size);
+    if (read == size && readLittleEndian(bytes, size) == rate) return 0;
+    return read < 0 ? read : -EPROTO;
+}
+
+int UsbFsDevice::setEndpointRate(const StreamProfile& profile, uint32_t rate) const {
+    const uint16_t index = profile.data.address;
+    const int written = writeRate(kWriteEndpoint, index, rate, 3);
+    if (written < 0) return written;
+    return verifyRate(kReadEndpoint, kUac1GetCurrent, index, rate, 3);
+}
+
+int UsbFsDevice::setClockRate(const StreamProfile& profile, uint32_t rate) const {
+    const uint16_t index = clockIndex(profile);
+    if ((profile.clockControls & 3) == 3) {
+        const int written = writeRate(kWriteInterface, index, rate, 4);
+        if (written < 0) return written;
     }
-    const int read = control(uac2 ? kReadInterface : kReadEndpoint, uac2 ? kCurrent : kUac1GetCurrent,
-                             kFrequencyControl, index, bytes, size);
-    if (read != size || readLittleEndian(bytes, size) != rate) return read < 0 ? read : -EPROTO;
-    return uac2 && (profile.clockControls & 4) != 0 ? awaitValidClock(index) : 0;
+    const int verified = verifyRate(kReadInterface, kCurrent, index, rate, 4);
+    if (verified < 0) return verified;
+    return (profile.clockControls & 4) != 0 ? awaitValidClock(index) : 0;
+}
+
+int UsbFsDevice::setRate(const StreamProfile& profile, uint32_t rate) {
+    if (profile.audioClass == AudioClass::Uac2) return setClockRate(profile, rate);
+    return profile.endpointRateControl ? setEndpointRate(profile, rate) : 0;
 }
 
 int UsbFsDevice::configure(const StreamProfile& profile, uint32_t rate) {
