@@ -1,0 +1,370 @@
+#include "PcmStream.h"
+
+#include <algorithm>
+#include <cerrno>
+#include <cstring>
+#include <utility>
+
+namespace puredirect {
+namespace {
+
+using namespace std::chrono_literals;
+constexpr uint64_t kRateUnit = 1u << 16;
+constexpr auto kTransferTimeout = 500ms;
+constexpr auto kFeedbackTimeout = 500ms;
+
+bool copyAndVerify(const uint8_t* source, uint8_t* target, size_t samples,
+                   size_t sourceBytes, size_t targetBytes) {
+    if (sourceBytes == targetBytes) {
+        const size_t bytes = samples * sourceBytes;
+        std::memcpy(target, source, bytes);
+        return std::memcmp(source, target, bytes) == 0;
+    }
+    const size_t padding = targetBytes - sourceBytes;
+    for (size_t sample = 0; sample < samples; ++sample) {
+        std::memset(target, 0, padding);
+        std::memcpy(target + padding, source, sourceBytes);
+        target += targetBytes;
+        source += sourceBytes;
+    }
+    source -= samples * sourceBytes;
+    target -= samples * targetBytes;
+    for (size_t sample = 0; sample < samples; ++sample) {
+        for (size_t byte = 0; byte < padding; ++byte) {
+            if (target[byte] != 0) return false;
+        }
+        if (std::memcmp(target + padding, source, sourceBytes) != 0) return false;
+        target += targetBytes;
+        source += sourceBytes;
+    }
+    return true;
+}
+
+}
+
+PcmStream::PcmStream(IsoTransport& transport, StreamProfile profile, uint32_t rate,
+                     uint8_t sourceBytes, bool highSpeed)
+    : transport_(transport), profile_(std::move(profile)), rate_(rate), highSpeed_(highSpeed),
+      sourceBytes_(sourceBytes),
+      needsFeedback_(profile_.synchronization == Synchronization::Asynchronous),
+      sourceFrameBytes_(profile_.channels * sourceBytes_),
+      targetFrameBytes_(profile_.channels * profile_.subslotBytes),
+      capacityFrames_(std::max(32u, rate / 6)),
+      packetsPerTransfer_(highSpeed && profile_.data.interval <= 2 ? kPacketsPerTransfer : 2),
+      intervals_(1u << (profile_.data.interval - 1)),
+      timebase_(highSpeed ? 8000 : 1000),
+      nominalRate_(static_cast<uint64_t>(rate) * kRateUnit / timebase_),
+      feedbackRate_(nominalRate_), ring_(capacityFrames_ * sourceFrameBytes_) {
+    stats_.targetFrames = std::max<size_t>(1, rate / 40);
+    for (size_t index = 0; index < kDataTransfers; ++index) {
+        transfers_[index].endpoint = profile_.data.address;
+        transfers_[index].bytes.resize(packetsPerTransfer_ * profile_.data.capacity(highSpeed_));
+    }
+    if (needsFeedback_) {
+        auto& feedback = transfers_[kFeedbackTransfer];
+        feedback.endpoint = profile_.feedback.address;
+        feedback.packetCount = 1;
+        feedback.lengths[0] = highSpeed_ ? 4 : 3;
+        feedback.bytes.resize(feedback.lengths[0]);
+    }
+}
+
+PcmStream::~PcmStream() { close(); }
+
+void PcmStream::start() {
+    worker_ = std::thread([this] {
+        try {
+            run();
+        } catch (...) {
+            fail(-ENOMEM);
+            transport_.cancel();
+        }
+        finished_.store(true);
+    });
+}
+
+int PcmStream::write(const uint8_t* bytes, size_t count) {
+    std::lock_guard lock(mutex_);
+    if (stats_.error != 0) return stats_.error;
+    if (!running_ || draining_) return -EPIPE;
+    if (count % sourceFrameBytes_ != 0 || (count != 0 && bytes == nullptr)) return -EINVAL;
+    const auto frames = std::min(count / sourceFrameBytes_, capacityFrames_ - stats_.bufferedFrames);
+    if (frames == 0) return 0;
+    const auto contiguous = std::min(frames, capacityFrames_ - writeFrame_);
+    std::memcpy(ring_.data() + writeFrame_ * sourceFrameBytes_, bytes, contiguous * sourceFrameBytes_);
+    if (contiguous < frames) {
+        std::memcpy(ring_.data(), bytes + contiguous * sourceFrameBytes_,
+                    (frames - contiguous) * sourceFrameBytes_);
+    }
+    writeFrame_ = (writeFrame_ + frames) % capacityFrames_;
+    stats_.bufferedFrames += frames;
+    work_.notify_one();
+    return static_cast<int>(frames * sourceFrameBytes_);
+}
+
+void PcmStream::play(bool playing) {
+    std::lock_guard lock(mutex_);
+    playing_ = playing;
+    work_.notify_one();
+}
+
+bool PcmStream::setPadding(size_t frames) {
+    std::lock_guard lock(mutex_);
+    if (frames >= capacityFrames_ / 2 || draining_) return false;
+    discardPadding();
+    paddingFrames_ = frames;
+    return true;
+}
+
+size_t PcmStream::availableFrames() const {
+    return stats_.bufferedFrames - std::min(paddingFrames_, stats_.bufferedFrames);
+}
+
+void PcmStream::discardPadding() {
+    const auto discarded = std::min(paddingFrames_, stats_.bufferedFrames);
+    writeFrame_ = (writeFrame_ + capacityFrames_ - discarded) % capacityFrames_;
+    stats_.bufferedFrames -= discarded;
+    paddingFrames_ = 0;
+}
+
+void PcmStream::drain() {
+    std::lock_guard lock(mutex_);
+    discardPadding();
+    draining_ = true;
+    work_.notify_one();
+}
+
+StreamStats PcmStream::stats() const {
+    std::lock_guard lock(mutex_);
+    return stats_;
+}
+
+void PcmStream::requestStop() {
+    std::lock_guard lock(mutex_);
+    running_ = false;
+    work_.notify_one();
+}
+
+void PcmStream::close() {
+    requestStop();
+    if (worker_.joinable()) worker_.join();
+}
+
+void PcmStream::fail(int error) {
+    std::lock_guard lock(mutex_);
+    stats_.error = error;
+    if (error == -ETIMEDOUT) ++stats_.timeouts;
+    stats_.feedbackLocked = false;
+    running_ = false;
+}
+
+void PcmStream::run() {
+    const auto configured = transport_.configure(profile_, rate_);
+    if (configured < 0) {
+        fail(configured);
+        transport_.cancel();
+        return;
+    }
+    {
+        std::lock_guard lock(mutex_);
+        stats_.configured = true;
+    }
+    auto lastData = std::chrono::steady_clock::now();
+    bool submittedWhilePlaying = false;
+    while (true) {
+        {
+            std::lock_guard lock(mutex_);
+            if (!running_) break;
+        }
+        const auto now = std::chrono::steady_clock::now();
+        bool canSubmit;
+        {
+            std::lock_guard lock(mutex_);
+            if (draining_ && stats_.bufferedFrames == 0 && pendingData_ == 0) {
+                stats_.ended = true;
+            }
+            const bool primed = availableFrames() >= stats_.targetFrames || draining_;
+            canSubmit = playing_ && !stats_.ended && (started_ || primed);
+            if (canSubmit && !submittedWhilePlaying) {
+                lastFeedback_ = now;
+                stats_.feedbackLocked = false;
+            } else if (!canSubmit && pendingData_ == 0) {
+                stats_.feedbackLocked = false;
+            }
+        }
+        submittedWhilePlaying = canSubmit;
+        if (canSubmit && needsFeedback_) {
+            if (!pending_[kFeedbackTransfer] && !queueFeedback()) break;
+            if (now - lastFeedback_ > kFeedbackTimeout) {
+                fail(-ETIMEDOUT);
+                break;
+            }
+        }
+        if (canSubmit) {
+            const bool wasIdle = pendingData_ == 0;
+            for (size_t index = 0; index < kDataTransfers; ++index) {
+                if (!pending_[index] && !queueData(index)) break;
+            }
+            if (wasIdle && pendingData_ > 0) lastData = now;
+        }
+        if (pendingData_ > 0 || (canSubmit && pending_[kFeedbackTransfer])) {
+            const int slot = transport_.reap(8ms);
+            if (slot >= 0) {
+                if (!complete(static_cast<size_t>(slot))) break;
+                if (static_cast<size_t>(slot) != kFeedbackTransfer) {
+                    lastData = std::chrono::steady_clock::now();
+                }
+            } else if (slot != -EAGAIN && slot != -EINTR) {
+                fail(slot);
+                break;
+            }
+            if (pendingData_ > 0 && now - lastData > kTransferTimeout) {
+                fail(-ETIMEDOUT);
+                break;
+            }
+        } else {
+            std::unique_lock lock(mutex_);
+            work_.wait(lock, [this] {
+                const bool drained = draining_ && stats_.bufferedFrames == 0 && !stats_.ended;
+                const bool primed = started_ || availableFrames() >= stats_.targetFrames || draining_;
+                return !running_ || drained || (playing_ && !stats_.ended && primed);
+            });
+        }
+    }
+    transport_.cancel();
+}
+
+bool PcmStream::fillPacket(uint8_t* target, size_t frames, size_t& copiedFrames) {
+    const auto contiguous = std::min(copiedFrames, capacityFrames_ - readFrame_);
+    if (!copyAndVerify(ring_.data() + readFrame_ * sourceFrameBytes_, target,
+                       contiguous * profile_.channels, sourceBytes_, profile_.subslotBytes)) return false;
+    if (contiguous < copiedFrames &&
+        !copyAndVerify(ring_.data(), target + contiguous * targetFrameBytes_,
+                       (copiedFrames - contiguous) * profile_.channels, sourceBytes_,
+                       profile_.subslotBytes)) return false;
+    if (copiedFrames < frames) {
+        std::memset(target + copiedFrames * targetFrameBytes_, 0,
+                    (frames - copiedFrames) * targetFrameBytes_);
+    }
+    readFrame_ = (readFrame_ + copiedFrames) % capacityFrames_;
+    stats_.bufferedFrames -= copiedFrames;
+    return true;
+}
+
+bool PcmStream::queueData(size_t index) {
+    auto& transfer = transfers_[index];
+    transfer.packetCount = 0;
+    size_t offset = 0;
+    {
+        std::lock_guard lock(mutex_);
+        if (!running_ || !playing_ || (draining_ && stats_.bufferedFrames == 0)) return false;
+        for (size_t packet = 0; packet < packetsPerTransfer_; ++packet) {
+            if (draining_ && stats_.bufferedFrames == 0) break;
+            phase_ += needsFeedback_ ? feedbackRate_ * intervals_
+                                     : static_cast<uint64_t>(rate_) * intervals_;
+            const uint64_t divisor = needsFeedback_ ? kRateUnit : timebase_;
+            const auto frames = static_cast<size_t>(phase_ / divisor);
+            phase_ %= divisor;
+            const size_t bytes = frames * targetFrameBytes_;
+            if (bytes > profile_.data.capacity(highSpeed_)) {
+                stats_.error = -EOVERFLOW;
+                running_ = false;
+                return false;
+            }
+            const bool clockReady = !needsFeedback_ || stats_.feedbackLocked;
+            if (!clockReady) rebuffering_ = true;
+            if (rebuffering_ && clockReady && (availableFrames() >= stats_.targetFrames || draining_)) {
+                rebuffering_ = false;
+            }
+            if (!rebuffering_ && !draining_ && frames > availableFrames()) {
+                ++stats_.underruns;
+                stats_.targetFrames = std::min(capacityFrames_ / 2, stats_.targetFrames + rate_ / 100);
+                rebuffering_ = true;
+            }
+            auto& copied = queuedFrames_[index][packet];
+            copied = rebuffering_ ? 0 : std::min(frames, availableFrames());
+            if (!fillPacket(transfer.bytes.data() + offset, frames, copied)) {
+                stats_.error = -EILSEQ;
+                stats_.pcmVerified = false;
+                running_ = false;
+                return false;
+            }
+            transfer.lengths[packet] = static_cast<unsigned>(bytes);
+            offset += bytes;
+            ++transfer.packetCount;
+        }
+    }
+    const int result = transport_.submit(index, transfer);
+    if (result < 0) {
+        fail(result);
+        return false;
+    }
+    started_ = true;
+    pending_[index] = true;
+    ++pendingData_;
+    return true;
+}
+
+bool PcmStream::queueFeedback() {
+    const auto result = transport_.submit(kFeedbackTransfer, transfers_[kFeedbackTransfer]);
+    if (result < 0) {
+        fail(result);
+        return false;
+    }
+    pending_[kFeedbackTransfer] = true;
+    return true;
+}
+
+bool PcmStream::complete(size_t index) {
+    if (index >= kTransferCount || !pending_[index]) {
+        fail(-EPROTO);
+        return false;
+    }
+    pending_[index] = false;
+    const auto& transfer = transfers_[index];
+    if (transfer.statusCode != 0) {
+        fail(transfer.statusCode);
+        return false;
+    }
+    if (index == kFeedbackTransfer) {
+        updateFeedback(transfer);
+        return true;
+    }
+    --pendingData_;
+    std::lock_guard lock(mutex_);
+    for (size_t packet = 0; packet < transfer.packetCount; ++packet) {
+        if (transfer.status[packet] != 0 || transfer.lengths[packet] != transfer.actual[packet]) {
+            stats_.error = transfer.status[packet] != 0 ? transfer.status[packet] : -EIO;
+            if (stats_.error == -ETIMEDOUT) ++stats_.timeouts;
+            stats_.feedbackLocked = false;
+            running_ = false;
+            return false;
+        }
+        stats_.completedFrames += queuedFrames_[index][packet];
+        if (queuedFrames_[index][packet] != 0) stats_.pcmVerified = true;
+        ++stats_.completedPackets;
+    }
+    return true;
+}
+
+void PcmStream::updateFeedback(const IsoTransfer& transfer) {
+    const size_t actual = transfer.actual[0];
+    const bool validWidth = highSpeed_ ? actual == 4 : actual == 3;
+    const uint64_t rate = validWidth
+        ? static_cast<uint64_t>(readLittleEndian(transfer.bytes.data(), actual)) << (highSpeed_ ? 0 : 2)
+        : 0;
+    const auto tolerance = std::max<uint64_t>(1, nominalRate_ / 100);
+    const auto maximumFrames = profile_.data.capacity(highSpeed_) / targetFrameBytes_;
+    std::lock_guard lock(mutex_);
+    if (transfer.status[0] != 0 || rate < nominalRate_ - tolerance ||
+        rate > nominalRate_ + tolerance ||
+        (rate * intervals_ + kRateUnit - 1) / kRateUnit > maximumFrames) {
+        ++stats_.rejectedFeedback;
+        return;
+    }
+    feedbackRate_ = stats_.feedbackLocked ? (7 * feedbackRate_ + rate + 4) / 8 : rate;
+    stats_.feedbackLocked = true;
+    lastFeedback_ = std::chrono::steady_clock::now();
+}
+
+}  // namespace puredirect

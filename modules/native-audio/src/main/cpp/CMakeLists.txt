@@ -50,3 +50,11 @@ add_library(levyra_oboe SHARED
 target_compile_options(levyra_oboe PRIVATE -Wall -Wextra -fvisibility=hidden)
 target_link_libraries(levyra_oboe PRIVATE oboe ${android_log_lib})
 target_link_options(levyra_oboe PRIVATE ${levyra_link_options})
+
+add_library(levyra_puredirect SHARED
+        puredirect/UsbAudioDescriptors.cpp
+        puredirect/PcmStream.cpp
+        puredirect/UsbFsDevice.cpp
+        puredirect/PureDirectJni.cpp)
+target_compile_options(levyra_puredirect PRIVATE -Wall -Wextra -Werror -fvisibility=hidden)
+target_link_options(levyra_puredirect PRIVATE ${levyra_link_options})

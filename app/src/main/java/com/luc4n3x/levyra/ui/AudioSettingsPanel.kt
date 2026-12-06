@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.settings.PureDirectSection
+
 import com.luc4n3x.levyra.domain.PlaybackTransitionMode
 import com.luc4n3x.levyra.domain.transitionMode
 import com.luc4n3x.levyra.ui.i18n.autoMixCopy
@@ -731,6 +733,7 @@ internal fun AudioSettingsPanel(
                         )
                     }
                 }
+                item { PureDirectSection() }
                 if (aaudioOutputAvailable) {
                     item {
                         AudioToggleRow(

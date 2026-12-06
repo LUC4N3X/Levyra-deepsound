@@ -47,6 +47,8 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.DecoderReuseEvaluation
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
@@ -175,6 +177,11 @@ import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
 import com.luc4n3x.levyra.runtime.RuntimeSignal
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioMetrics
+import com.luc4n3x.levyra.player.puredirect.PureDirectConnection
+import com.luc4n3x.levyra.player.puredirect.PureDirectController
+import com.luc4n3x.levyra.player.puredirect.PureDirectSink
+import com.luc4n3x.levyra.player.puredirect.PureDirectState
+import com.luc4n3x.levyra.player.puredirect.PureDirectUsbException
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioProcessor
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioSourceFormatListener
 import com.luc4n3x.levyra.player.visualizer.SpectrumClockPublisher
@@ -246,6 +253,9 @@ class PlaybackService : MediaLibraryService() {
     @Volatile
     private var aaudioOutputRequested = false
     private var primaryAudioSink: AudioSink? = null
+    private var pureDirectSink: PureDirectSink? = null
+    private var pureDirect: PureDirectController? = null
+    private var savedPureDirectSkipSilence: Boolean? = null
     private var currentAudioNormalization = false
     private val enhancedAudioProcessor = EnhancedAudioProcessor()
     private val normalizationProcessor = NormalizationAudioProcessor()
@@ -619,6 +629,16 @@ class PlaybackService : MediaLibraryService() {
             return true
         }
 
+        private val mutablePureDirectState = MutableStateFlow(PureDirectState())
+        internal val pureDirectState = mutablePureDirectState.asStateFlow()
+
+        internal fun refreshPureDirect() = activeService?.pureDirect?.refresh()
+        internal fun enablePureDirect(id: String) = activeService?.pureDirect?.enable(id)
+        internal fun disablePureDirect() = activeService?.pureDirect?.disable()
+        internal fun testPureDirectRates(id: String) = activeService?.pureDirect?.testRates(id)
+        internal fun playPureDirectSignal(id: String) = activeService?.pureDirect?.playSignal(id)
+        internal fun pureDirectVolume(value: Int? = null) = activeService?.pureDirect?.readVolume(value)
+
         fun requestAudioOutput(routeKey: String?): Boolean {
             val service = activeService ?: return false
             service.audioRouteSelectionJob?.cancel()
@@ -830,6 +850,7 @@ class PlaybackService : MediaLibraryService() {
 
     private fun refreshAudioOffloadPolicy() {
         val player = activePlayer ?: return
+        if (pureDirect?.requested == true) return
         val parameters = player.playbackParameters
         audioOffloadController.update(
             player,
@@ -926,6 +947,35 @@ class PlaybackService : MediaLibraryService() {
 
     private fun DefaultAudioSink.Builder.withLevyraAudioOutput(context: Context): DefaultAudioSink.Builder = apply {
         NativeAudioIntegration.audioOutputProvider(context) { aaudioOutputRequested }?.let(::setAudioOutputProvider)
+    }
+
+    private fun switchPureDirectOutput(connection: PureDirectConnection?, resume: Boolean): Boolean {
+        val player = activePlayer ?: return false
+        val sink = pureDirectSink ?: return false
+        val remote = mediaSession?.player?.deviceInfo?.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE
+        if (connection != null && (remote || remotePlaybackStateFlow.value.connected ||
+                player.currentMediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true ||
+                _gentleWakeRuntimeStateFlow.value.active)
+        ) return false
+        val shouldPrepare = player.currentMediaItem != null
+        player.pause()
+        cancelPendingPlaybackRecovery()
+        cancelQueueTransition()
+        player.stop()
+        player.createMessage { _, _ -> sink.select(connection) }.send()
+        if (connection != null) {
+            savedPureDirectSkipSilence = player.skipSilenceEnabled
+            player.skipSilenceEnabled = false
+            player.playbackParameters = PlaybackParameters.DEFAULT
+        } else {
+            savedPureDirectSkipSilence?.let { player.skipSilenceEnabled = it }
+            savedPureDirectSkipSilence = null
+            player.playbackParameters = PlaybackParameters(currentAudioSettings.playbackSpeed, currentAudioSettings.pitch)
+            refreshAudioOffloadPolicy()
+        }
+        if (shouldPrepare) player.prepare()
+        player.playWhenReady = resume
+        return true
     }
 
     private fun updateAaudioOutputRequest(requested: Boolean) {
@@ -1214,6 +1264,18 @@ class PlaybackService : MediaLibraryService() {
         }
         serviceScope.launch(Dispatchers.IO) { AutoMixNeural.refresh(this@PlaybackService) }
 
+        val direct = PureDirectController(
+            context = this,
+            scope = serviceScope,
+            state = mutablePureDirectState,
+            switchOutput = ::switchPureDirectOutput,
+            pausePlayback = {
+                activePlayer?.let { player ->
+                    player.playWhenReady.also { player.pause() }
+                } ?: false
+            }
+        )
+        pureDirect = direct
         val renderersFactory = object : DefaultRenderersFactory(this) {
             override fun buildAudioSink(
                 context: Context,
@@ -1243,6 +1305,21 @@ class PlaybackService : MediaLibraryService() {
                     .withLevyraAudioOutput(context)
                     .build()
                     .also { primaryAudioSink = it }
+                    .let { standard ->
+                        PureDirectSink(
+                            standard = standard,
+                            update = direct::update,
+                            failed = direct::failed,
+                            volumeSignal = { route, scaledVolume ->
+                                serviceScope.launch {
+                                    val player = activePlayer
+                                    if (player != null && direct.owns(route) && scaledVolume < player.volume) {
+                                        player.pause()
+                                    }
+                                }
+                            }
+                        ).also { pureDirectSink = it }
+                    }
             }
         }
         renderersFactory.setEnableDecoderFallback(true)
@@ -1272,6 +1349,15 @@ class PlaybackService : MediaLibraryService() {
             }
         )
         player.addAnalyticsListener(audioOffloadController)
+        player.addAnalyticsListener(object : AnalyticsListener {
+            override fun onAudioInputFormatChanged(
+                eventTime: AnalyticsListener.EventTime,
+                format: androidx.media3.common.Format,
+                decoderReuseEvaluation: DecoderReuseEvaluation?
+            ) {
+                direct.updateSource(format)
+            }
+        })
         player.addAnalyticsListener(VideoFrameDropMonitor.Shared)
         player.addAnalyticsListener(PlaybackStartTimelineListener())
         RuntimeHooks.attachPlayer(player)
@@ -1298,6 +1384,7 @@ class PlaybackService : MediaLibraryService() {
         }
 
         activePlayer = player
+        if (NativeAudioIntegration.isPureDirectBundled()) direct.initialize()
         spectrumClockPublisher = SpectrumClockPublisher(player, serviceScope).also { publisher ->
             publisher.setEnabled(currentAudioSettings.spectrumVisualizerStyle.enabled)
         }
@@ -1313,6 +1400,9 @@ class PlaybackService : MediaLibraryService() {
 
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 playbackRecoveryGuard.invalidate()
+                if (direct.requested && mediaItem?.mediaMetadata?.extras?.getBoolean(EXTRA_VIDEO_MODE, false) == true) {
+                    direct.disable()
+                }
                 refreshAudioOffloadPolicy()
                 smartResumeTracker.onMediaChanged(mediaItem?.mediaId.orEmpty())
                 if (mediaItem?.mediaId != lastTransitionMediaId) {
@@ -1411,6 +1501,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onPlayerError(error: PlaybackException) {
+                if (error.cause?.cause is PureDirectUsbException) return
                 PlaybackDiagnosticHistory.recordError(error.errorCodeName)
                 if (VideoDecoderFallback.Shared.redirect(error)) {
                     Timber.w("Video decoder failed; retrying with the next available decoder")
@@ -1457,6 +1548,11 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (playWhenReady && direct.blocksPlayback) {
+                    direct.recordPlayIntent(true)
+                    player.pause()
+                    return
+                }
                 if (!playWhenReady) cancelPendingPlaybackRecovery()
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
                     if (playWhenReady) reconnectStaleLiveRadio(player) else liveRadioPausedAtMs = SystemClock.elapsedRealtime()
@@ -1791,6 +1887,7 @@ class PlaybackService : MediaLibraryService() {
         sessionPlayer.addListener(object : Player.Listener {
             override fun onDeviceInfoChanged(deviceInfo: DeviceInfo) {
                 if (deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) {
+                    if (direct.requested) direct.disable(resume = false)
                     audioRouteSelectionJob?.cancel()
                     audioRouteSelectionJob = null
                     audioRouteFeedbackResetJob?.cancel()
@@ -1820,12 +1917,14 @@ class PlaybackService : MediaLibraryService() {
             private val commandListeners = java.util.IdentityHashMap<Player.Listener, Player.Listener>()
 
             override fun pause() {
+                direct.recordPlayIntent(false)
                 cancelPendingPlaybackRecovery()
                 endAutoAdvanceSuppression()
                 super.pause()
             }
 
             override fun setPlayWhenReady(playWhenReady: Boolean) {
+                direct.recordPlayIntent(playWhenReady)
                 if (!playWhenReady) {
                     cancelPendingPlaybackRecovery()
                     endAutoAdvanceSuppression()
@@ -1834,6 +1933,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun stop() {
+                direct.cancelProbe()
                 cancelPendingPlaybackRecovery()
                 endAutoAdvanceSuppression()
                 super.setPlayWhenReady(false)
@@ -2775,6 +2875,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun queueTransitionBlocked(player: ExoPlayer): Boolean {
+        if (pureDirect?.requested == true) return true
         if (isLiveRadioMediaItem(player.currentMediaItem) || sleepTimer.isEndOfTrackActive()) return true
         if (isSectionLoopActive) {
             if (queueTransitionJob?.isActive == true) cancelQueueTransition()
@@ -3773,6 +3874,10 @@ class PlaybackService : MediaLibraryService() {
                 .onFailure { Timber.w(it, "Sleep timer volume restore failed") }
             return
         }
+        if (pureDirect?.requested == true) {
+            player.pause()
+            return
+        }
         val baseline = sleepFadeBaselineVolume ?: player.volume.also { sleepFadeBaselineVolume = it }
         runCatching { player.volume = (baseline * volume).coerceIn(0f, 1f) }
             .onFailure { Timber.w(it, "Sleep timer fade failed") }
@@ -3946,6 +4051,7 @@ class PlaybackService : MediaLibraryService() {
         isPreview: Boolean
     ) {
         val normalized = settings.normalized()
+        if (pureDirect?.requested == true) pureDirect?.disable(resume = false)
         sleepTimer.cancel()
         applySleepTimbreSoftness(0f)
         gentleWakeCrescendoJob?.cancel()
@@ -4305,6 +4411,8 @@ class PlaybackService : MediaLibraryService() {
         if (::autoLibrary.isInitialized) autoLibrary.close()
         spectrumClockPublisher?.release()
         spectrumClockPublisher = null
+        pureDirect?.close()
+        pureDirect = null
         serviceScope.cancel()
         mediaSession?.run {
             RuntimeHooks.player(RuntimeSignal.PLAYER_RELEASED)
@@ -4430,6 +4538,7 @@ class PlaybackService : MediaLibraryService() {
         }
         if (routeKey == null) {
             clearPreferredAudioOutput()
+            if (pureDirect?.requested == true) pureDirect?.disable()
             audioRouteSelectionState = LevyraAudioRouteSelectionState.Idle
             refreshAudioRouteCenterState()
             return
@@ -4456,6 +4565,7 @@ class PlaybackService : MediaLibraryService() {
             refreshAudioRouteCenterState()
             return
         }
+        if (pureDirect?.requested == true) pureDirect?.disable()
         delay(AUDIO_ROUTE_SELECTION_VERIFY_MS)
         val activeRouteKey = queryLevyraAudioOutputState(
             audioManager,
