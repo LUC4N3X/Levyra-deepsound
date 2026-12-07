@@ -98,25 +98,31 @@ class BrandingAndHomeContrastContractTest {
 
     @Test
     fun `short resonance comments are vertically balanced`() {
-        val resonanceCard = functionBlock("private fun ResonanceFeaturedCard(")
+        val resonanceSource = Files.readString(
+            resolveRepoPath(
+                "app/src/main/java/com/luc4n3x/levyra/ui/HomeResonanceCard.kt",
+                "src/main/java/com/luc4n3x/levyra/ui/HomeResonanceCard.kt"
+            )
+        )
+        val resonanceCard = functionBlock("private fun ResonanceComment(", resonanceSource)
 
-        assertTrue(resonanceCard.contains(".weight(1f)"))
+        assertTrue(resonanceCard.contains("Box(Modifier.weight(1f).fillMaxHeight()"))
         assertTrue(resonanceCard.contains("contentAlignment = Alignment.CenterStart"))
         assertTrue(resonanceCard.contains("snippet.text"))
     }
 
-    private fun functionBlock(signature: String): String {
-        val start = appSource.indexOf(signature)
+    private fun functionBlock(signature: String, source: String = appSource): String {
+        val start = source.indexOf(signature)
         require(start >= 0) { "$signature not found" }
-        val bodyStart = appSource.indexOf('{', start)
+        val bodyStart = source.indexOf('{', start)
         require(bodyStart > start) { "$signature body not found" }
         var depth = 0
-        for (index in bodyStart until appSource.length) {
-            when (appSource[index]) {
+        for (index in bodyStart until source.length) {
+            when (source[index]) {
                 '{' -> depth += 1
                 '}' -> {
                     depth -= 1
-                    if (depth == 0) return appSource.substring(start, index + 1)
+                    if (depth == 0) return source.substring(start, index + 1)
                 }
             }
         }

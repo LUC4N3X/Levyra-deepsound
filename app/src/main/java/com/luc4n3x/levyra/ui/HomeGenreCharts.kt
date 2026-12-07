@@ -1,34 +1,18 @@
 package com.luc4n3x.levyra.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.em
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
+import com.luc4n3x.levyra.ui.theme.LevyraCardDesign
+import com.luc4n3x.levyra.ui.components.LevyraCardCaption
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -87,12 +71,12 @@ internal fun HomeGenreChartCarousel(
                     )
             ) {
                 if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
-                    DefaultGenreChartTile(
+                    DefaultGenreChartCard(
                         title = zone.label,
-                        kicker = kicker,
+                        subtitle = remember(kicker, cover.artists) { (listOf(kicker) + cover.artists.take(3)).joinToString(" · ") },
                         accent = genreChartCoverTone(zone),
                         artworkUrl = cover.artworkUrl,
-                        modifier = Modifier.fillMaxWidth().cardTransformArtwork(transformSource)
+                        artworkModifier = Modifier.fillMaxWidth().cardTransformArtwork(transformSource)
                     )
                 } else {
                     GenreChartCover(
@@ -104,7 +88,7 @@ internal fun HomeGenreChartCarousel(
                         modifier = Modifier.fillMaxWidth().cardTransformArtwork(transformSource)
                     )
                 }
-                run {
+                if (!com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) {
                     Text(
                         text = cover.artists.joinToString(", "),
                         style = LevyraType.caption,
@@ -121,73 +105,28 @@ internal fun HomeGenreChartCarousel(
 }
 
 @Composable
-private fun DefaultGenreChartTile(
+private fun DefaultGenreChartCard(
     title: String,
-    kicker: String,
+    subtitle: String,
     accent: Color,
     artworkUrl: String?,
-    modifier: Modifier = Modifier
+    artworkModifier: Modifier
 ) {
-    val description = "$kicker $title"
-    val locale = LocalConfiguration.current.locales[0]
-    val label = remember(kicker, locale) { kicker.uppercase(locale) }
-    BoxWithConstraints(
-        modifier = modifier
+    Box(
+        modifier = artworkModifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(LevyraHomeDesign.ArtworkCorner))
+            .clip(LevyraHomeDesign.ArtworkShape)
             .background(lerp(accent, Color.Black, 0.62f))
-            .clearAndSetSemantics {
-                contentDescription = description
-                role = Role.Image
-            },
-        contentAlignment = Alignment.Center
     ) {
-        val unit = maxWidth
-        val density = LocalDensity.current
-        val photo = artworkUrl?.trim()?.takeIf(String::isNotEmpty)
-        if (photo != null) {
-            AsyncImage(
-                model = photo,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                colorFilter = DefaultGenrePhotoGrade,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-        Box(Modifier.fillMaxSize().background(DefaultGenreDim))
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = unit * 0.08f)
-        ) {
-            Text(
-                text = title,
-                color = Color.White,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontSize = with(density) { (unit * genreChartTitleScale(title) * 1.1f).toSp() },
-                    lineHeight = 1.05.em,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.01).em,
-                    textAlign = TextAlign.Center,
-                    shadow = DefaultGenreTextShadow
-                ),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = label,
-                color = Color.White.copy(alpha = 0.82f),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.6.sp,
-                    shadow = DefaultGenreTextShadow
-                ),
-                maxLines = 1,
-                modifier = Modifier.padding(top = 4.dp)
-            )
+        artworkUrl?.trim()?.takeIf(String::isNotEmpty)?.let { photo ->
+            AsyncImage(model = photo, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
     }
+    LevyraCardCaption(
+        title = title,
+        subtitle = subtitle,
+        marqueeTitle = false,
+        titleLines = 1,
+        modifier = Modifier.padding(top = LevyraCardDesign.CaptionTopGap)
+    )
 }
-
-private val DefaultGenrePhotoGrade = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.94f) })
-private val DefaultGenreDim = Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.58f), Color.Black.copy(alpha = 0.32f)))
-private val DefaultGenreTextShadow = Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, 2f), 10f)

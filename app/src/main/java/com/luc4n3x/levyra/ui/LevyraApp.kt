@@ -1032,8 +1032,6 @@ private val DEFAULT_HOME_VIDEO_CARD_MAX_WIDTH = 280.dp
 private val HOME_ALBUM_CARD_WIDTH = 154.dp
 private val DefaultHomeTrackThumbSize = 52.dp
 private const val DefaultGroupedRowAlpha = 0.5f
-private val HOME_ARTIST_CARD_WIDTH = 112.dp
-private val HOME_ARTIST_ARTWORK_SIZE = 104.dp
 private val LevyraTabBarHeight = 76.dp
 private val LevyraTabBarCompactHeight = 54.dp
 private val LevyraMiniPlayerHeight = 77.dp
@@ -8977,7 +8975,7 @@ private fun HomeScreen(
     }
     val homePullRevealPx = with(LocalDensity.current) { (statusBarTop + PullToRefreshDefaults.PositionalThreshold + 20.dp).toPx() }
     val homeGlass = rememberTopBlurGlass()
-    CompositionLocalProvider(LocalLevyraSectionOverline provides true) {
+    CompositionLocalProvider(LocalLevyraSectionOverline provides true, LocalHomeListState provides homeListState) {
     Box(modifier = Modifier.fillMaxSize()) {
         LevyraHomeAtmosphere(
             isLight = LevyraIsLight,
@@ -12027,7 +12025,7 @@ private fun PersonalOrbitTile(
         )
         LevyraMediaTitle(
             text = track.title, explicit = track.explicit,
-            initialDelayMillis = 1_600 + (track.id.hashCode() and 3) * 700,
+            marqueeEnabled = false,
             color = if (isCurrent && !(LevyraIsPrism && LevyraIsLight)) LevyraCyan else Color.White,
             fontSize = LevyraHomeDesign.OrbitTileTitleSize,
             lineHeight = LevyraTypeRhythm.lineHeight(LevyraHomeDesign.OrbitTileTitleSize),
@@ -12656,79 +12654,6 @@ private fun TrendingArtistsShelf(
     }
 }
 
-private const val ARTIST_NAME_MARQUEE_DELAY = 3000
-
-@Composable
-private fun ArtistHitShelfItem(
-    artist: ArtistHit,
-    onClick: () -> Unit,
-    audience: String = "",
-    reserveAudience: Boolean = false,
-    artworkMotion: Modifier = Modifier
-) {
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val avatarShape = rememberLevyraAvatarPressShape(pressed = pressed, animated = LocalAnimationsEnabled.current)
-    val transformSource = rememberCardTransformSource(artist.thumbnailUrl, HOME_ARTIST_ARTWORK_SIZE / 2)
-    Column(
-        modifier = Modifier
-            .width(HOME_ARTIST_CARD_WIDTH)
-            .cardTransformTrigger(transformSource)
-            .pressable(onClick = onClick, interactionSource = interaction),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp)
-    ) {
-        Box(Modifier.size(HOME_ARTIST_ARTWORK_SIZE).cardTransformArtwork(transformSource).clip(avatarShape)) {
-            StableRemoteArtwork(
-                url = artist.thumbnailUrl,
-                contentDescription = artist.name,
-                modifier = Modifier.fillMaxSize().then(artworkMotion),
-                contentScale = ContentScale.Crop,
-                highRes = true
-            )
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = artist.name,
-                color = LevyraText,
-                style = LevyraType.cardTitle,
-                textAlign = TextAlign.Center,
-                maxLines = if (LocalAnimationsEnabled.current) 1 else 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().levyraMarquee(LocalAnimationsEnabled.current, ARTIST_NAME_MARQUEE_DELAY)
-            )
-            if (audience.isNotBlank() || reserveAudience) {
-                ArtistAudienceText(text = audience, modifier = Modifier.fillMaxWidth())
-            }
-        }
-    }
-}
-
-@Composable
-private fun TrendingArtistLoadingItem() {
-    Column(
-        modifier = Modifier.width(HOME_ARTIST_CARD_WIDTH),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(HOME_ARTIST_ARTWORK_SIZE)
-                .clip(CircleShape)
-                .levyraShimmer()
-                .background(CinematicGlassDeep)
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(0.68f)
-                .height(14.dp)
-                .clip(RoundedCornerShape(99.dp))
-                .levyraShimmer()
-                .background(CinematicGlassDeep)
-        )
-    }
-}
-
 @Composable
 private fun ResonanceShelf(
     tracks: List<Track>,
@@ -12789,283 +12714,6 @@ private fun ResonanceShelf(
                     )
                 }
             }
-        }
-    }
-}
-
-private val ResonanceCardShape = RoundedCornerShape(28.dp)
-private val ResonanceBubbleShape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomEnd = 22.dp, bottomStart = 6.dp)
-private val ResonanceBubbleTones = listOf(
-    Color(0xFFE57399),
-    Color(0xFFE8A85C),
-    Color(0xFF5FB8A6),
-    Color(0xFFB98AE0)
-)
-
-@Composable
-private fun ResonanceFeaturedCard(
-    toneIndex: Int,
-    track: Track,
-    snippet: ResonanceCommentSnippet?,
-    active: Boolean,
-    isPlaying: Boolean,
-    isResolving: Boolean,
-    cardWidth: Dp,
-    onPlay: () -> Unit,
-    onOpenComments: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val strings = LocalLevyraStrings.current
-    val appearance = rememberResonanceAppearance(toneIndex)
-    val shape = appearance.shape
-    val quoteShape = appearance.quoteShape
-    val colors = MaterialTheme.colorScheme
-    val bubbleTint = appearance.bubbleTint
-    val commentCount = snippet?.countText
-        ?.let(::youtubeCommentCountBadge)
-        ?.takeIf(String::isNotBlank)
-    val author = snippet?.author?.trim().orEmpty()
-
-    Column(
-        modifier = modifier
-            .width(cardWidth)
-            .clip(shape)
-            .background(colors.surfaceContainerHigh)
-            .then(appearance.outline)
-            .then(if (active) Modifier.background(LevyraText.copy(alpha = 0.05f)) else Modifier)
-            .padding(8.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(ResonanceQuoteHeight)
-                .clip(quoteShape)
-                .background(bubbleTint)
-                .semantics(mergeDescendants = true) {}
-                .pressable(onClick = onOpenComments)
-                .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            ResonanceQuoteHeader(
-                author = author,
-                avatarUrl = snippet?.authorAvatarUrl.orEmpty(),
-                commentCount = commentCount,
-                loading = snippet?.isLoading == true
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                contentAlignment = Alignment.CenterStart
-            ) {
-                when {
-                    snippet?.isLoading == true -> ResonanceCommentShimmer()
-                    snippet?.disabled == true -> ResonanceQuoteText(strings.commentsDisabled, muted = true)
-                    snippet?.hasComment == true -> ResonanceQuoteText(snippet.text, muted = false)
-                    else -> ResonanceQuoteText(strings.tapToOpenComments, muted = true)
-                }
-            }
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics(mergeDescendants = true) {}
-                .pressable(onClick = onPlay)
-                .padding(start = 6.dp, end = 4.dp, top = 10.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            CoverImage(
-                track = track,
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(LevyraCardDesign.ArtworkShape),
-                highRes = false
-            )
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap)
-            ) {
-                LevyraMediaTitle(
-                    text = track.title, explicit = track.explicit,
-                    color = if (active) LevyraCyan else LevyraText,
-                    style = LevyraType.contentTitle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = track.artist,
-                    color = LevyraMuted,
-                    style = LevyraType.metadata,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(resonancePlayShape(active && isPlaying))
-                    .background(if (active) colors.primaryContainer else LevyraText.copy(alpha = 0.10f)),
-                contentAlignment = Alignment.Center
-            ) {
-                when {
-                    active && isResolving -> LevyraLoadingIndicator(
-                        modifier = Modifier.size(18.dp),
-                        color = LevyraCyan
-                    )
-                    active -> ActiveTrackEqualizer(
-                        color = LevyraCyan,
-                        isPlaying = isPlaying,
-                        width = 16.dp,
-                        height = 12.dp
-                    )
-                    else -> Icon(
-                        imageVector = Icons.Rounded.PlayArrow,
-                        contentDescription = strings.play,
-                        tint = LevyraText,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-private data class ResonanceAppearance(val shape: Shape, val quoteShape: Shape, val bubbleTint: Color, val outline: Modifier)
-
-@Composable
-private fun rememberResonanceAppearance(toneIndex: Int): ResonanceAppearance {
-    val nocturne = LevyraIsNocturne
-    val colors = MaterialTheme.colorScheme
-    val tone = ResonanceBubbleTones[toneIndex.coerceAtLeast(0) % ResonanceBubbleTones.size]
-    return remember(nocturne, colors, tone) {
-        if (nocturne) {
-            val shape = RoundedCornerShape(Nocturne78Design.cardCorner)
-            ResonanceAppearance(shape, RoundedCornerShape(Nocturne78Design.artworkCorner), colors.surfaceContainer, Modifier.border(1.dp, colors.outline, shape))
-        } else ResonanceAppearance(ResonanceCardShape, ResonanceBubbleShape, lerp(colors.surfaceContainerHighest, tone, 0.30f), Modifier)
-    }
-}
-
-@Composable
-private fun resonancePlayShape(playing: Boolean): Shape =
-    if (LevyraIsNocturne) RoundedCornerShape(Nocturne78Design.controlCorner)
-    else rememberLevyraPlayMorphShape(playing = playing, animated = LocalAnimationsEnabled.current)
-
-@Composable
-private fun ResonanceQuoteHeader(
-    author: String,
-    avatarUrl: String,
-    commentCount: String?,
-    loading: Boolean
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        if (avatarUrl.isNotBlank()) {
-            StableRemoteArtwork(
-                url = avatarUrl,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(24.dp)
-                    .clip(CircleShape),
-                contentScale = ContentScale.Crop,
-                highRes = false
-            )
-        } else {
-            Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .background(LevyraText.copy(alpha = 0.10f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.ChatBubbleOutline,
-                    contentDescription = null,
-                    tint = LevyraMuted,
-                    modifier = Modifier.size(13.dp)
-                )
-            }
-        }
-        Text(
-            text = author,
-            color = LevyraText.copy(alpha = 0.86f),
-            style = LevyraType.caption,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
-        if (loading) {
-            LevyraLoadingIndicator(modifier = Modifier.size(12.dp), color = LevyraMuted)
-        } else if (commentCount != null) {
-            Icon(
-                imageVector = Icons.Rounded.ChatBubbleOutline,
-                contentDescription = null,
-                tint = LevyraMuted,
-                modifier = Modifier.size(14.dp)
-            )
-            Text(
-                text = commentCount,
-                color = LevyraMuted,
-                style = LevyraType.caption,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1
-            )
-        }
-    }
-}
-
-@Composable
-private fun ResonanceQuoteText(text: String, muted: Boolean) {
-    val nocturne = LevyraIsNocturne
-    val size = if (muted) 13.sp else 16.sp
-    Text(
-        text = text,
-        color = if (muted) LevyraMuted else LevyraText,
-        fontSize = size,
-        lineHeight = LevyraTypeRhythm.lineHeight(size),
-        fontFamily = if (nocturne && !muted) FontFamily.Serif else null,
-        fontWeight = if (nocturne || muted) FontWeight.Medium else FontWeight.SemiBold,
-        maxLines = 3,
-        overflow = TextOverflow.Ellipsis
-    )
-}
-
-private val ResonanceQuoteHeight = 128.dp
-
-@Composable
-private fun ResonanceCommentShimmer() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(CircleShape)
-                .background(LevyraAdaptiveTrack.copy(alpha = 0.35f))
-        )
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(0.45f)
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(LevyraAdaptiveTrack.copy(alpha = 0.35f))
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(0.85f)
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(LevyraAdaptiveTrack.copy(alpha = 0.22f))
-            )
         }
     }
 }
@@ -24835,6 +24483,7 @@ private fun ExploreScreen(
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
             if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
+            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin) {
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),
@@ -24842,7 +24491,7 @@ private fun ExploreScreen(
                     top = 14.dp + if (LevyraIsDefaultSkin) WindowInsets.statusBars.asPaddingValues().calculateTopPadding() else 0.dp,
                     bottom = exploreBottomInset
                 ),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(if (LevyraIsDefaultSkin) LevyraHomeDesign.SectionGap else 14.dp)
             ) {
                 if (editorialContent != null) item(key = "explore-editorial-title", contentType = "explore-editorial-title") {
                     LevyraTopLevelSearchRow(viewModel::openSearch, Modifier.padding(horizontal = HomeHorizontalInset)) { ExplorePageHeader(strings.exploreTitle, rememberExploreEditionDate(), Modifier.weight(1f)) }
@@ -24879,6 +24528,7 @@ private fun ExploreScreen(
                         trackActions = freshTrackActions
                     )
                 }
+            }
             }
             if (LevyraIsDefaultSkin) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(exploreGlass, listState)
         }
@@ -24991,7 +24641,11 @@ private fun ExploreContentRowDefault(
             editorial?.let { content -> ExploreEditorialRow(row, content) }
         ExploreRow.MoodJourney -> com.luc4n3x.levyra.ui.moodjourney.MoodJourneyEntryCard(
             onOpen = { preset -> if (preset == null) viewModel.openMoodJourney() else viewModel.openMoodJourney(preset) },
-            modifier = Modifier.padding(horizontal = HomeHorizontalInset, vertical = 8.dp)
+            modifier = if (com.luc4n3x.levyra.ui.components.levyraCalmHome) {
+                Modifier.padding(horizontal = HomeHorizontalInset).padding(top = exploreSectionLead())
+            } else {
+                Modifier.padding(horizontal = HomeHorizontalInset, vertical = 8.dp)
+            }
         )
         ExploreRow.Samples -> SpotifyExploreSamples(state, viewModel)
         ExploreRow.Shortcuts -> Column(

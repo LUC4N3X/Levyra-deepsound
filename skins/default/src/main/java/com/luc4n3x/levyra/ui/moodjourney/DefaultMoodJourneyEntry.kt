@@ -8,22 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -35,26 +24,27 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.domain.MoodCurve
 import com.luc4n3x.levyra.domain.MoodCurvePreset
-import com.luc4n3x.levyra.ui.components.LevyraGroupedInnerCorner
-import com.luc4n3x.levyra.ui.components.LevyraGroupedOuterCorner
 import com.luc4n3x.levyra.ui.components.LevyraPastelAmber
 import com.luc4n3x.levyra.ui.components.LevyraPastelLavender
 import com.luc4n3x.levyra.ui.components.LevyraPastelPeriwinkle
 import com.luc4n3x.levyra.ui.components.LevyraPastelRose
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
-import com.luc4n3x.levyra.ui.components.levyraGroupedGridShape
+import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
+import com.luc4n3x.levyra.ui.components.levyraCalmHome
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
+import com.luc4n3x.levyra.ui.i18n.HomeSubtitle
+import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.SmartMusicCopy
 import com.luc4n3x.levyra.ui.i18n.SmartMusicText
+import com.luc4n3x.levyra.ui.i18n.homeSectionSubtitles
+import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 
-private val DefaultJourneyGap = 3.dp
 private val DefaultJourneyTileHeight = 104.dp
 private const val DefaultJourneySamples = 24
 
@@ -65,7 +55,6 @@ private fun defaultJourneySeed(preset: MoodCurvePreset): Color = when (preset) {
     else -> LevyraPastelRose
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DefaultMoodJourneyEntry(
     copy: SmartMusicCopy,
@@ -73,62 +62,30 @@ internal fun DefaultMoodJourneyEntry(
     open: (MoodCurvePreset?) -> Unit,
     modifier: Modifier
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val tone = levyraUtilityColors(LevyraPastelLavender)
-    val title = copy[SmartMusicText.MoodTitle]
+    val calm = levyraCalmHome
     val rows = presets.chunked(2)
-    Column(modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(DefaultJourneyGap)) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(
-                    RoundedCornerShape(
-                        topStart = LevyraGroupedOuterCorner,
-                        topEnd = LevyraGroupedOuterCorner,
-                        bottomStart = LevyraGroupedInnerCorner,
-                        bottomEnd = LevyraGroupedInnerCorner
-                    )
-                )
-                .background(scheme.surfaceContainer)
-                .padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                Modifier.size(44.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(tone.accent),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Rounded.Timeline, contentDescription = null, tint = tone.onAccent, modifier = Modifier.size(22.dp))
-            }
-            Column(Modifier.weight(1f).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleLargeEmphasized,
-                    color = scheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Text(copy[SmartMusicText.MoodSubtitle], style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-            }
-            FilledTonalIconButton(
-                onClick = { open(null) },
-                shape = MaterialShapes.Cookie4Sided.toShape(),
-                colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tone.container, contentColor = tone.onContainer),
-                modifier = Modifier.size(48.dp)
-            ) {
-                Icon(Icons.Rounded.Add, contentDescription = title, modifier = Modifier.size(24.dp))
-            }
-        }
-        rows.forEachIndexed { rowIndex, row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DefaultJourneyGap)) {
-                row.forEachIndexed { columnIndex, preset ->
-                    DefaultJourneyPresetTile(
-                        preset = preset,
-                        label = copy[presetLabel(preset)],
-                        shape = levyraGroupedGridShape(rowIndex + 1, columnIndex, rows.size + 1, row.size),
-                        onClick = { open(preset) },
-                        modifier = Modifier.weight(1f)
-                    )
+    val overline = if (calm) homeSectionSubtitles(LocalLevyraStrings.current.code)[HomeSubtitle.Collections] else copy[SmartMusicText.MoodSubtitle]
+    Column(
+        modifier.fillMaxWidth().padding(vertical = if (calm) 0.dp else 12.dp),
+        verticalArrangement = Arrangement.spacedBy(LevyraHomeDesign.SectionGap)
+    ) {
+        LevyraSectionHeader(
+            title = copy[SmartMusicText.MoodTitle],
+            subtitle = overline,
+            onTitleClick = { open(null) }
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(LevyraHomeDesign.ShelfItemGap)) {
+            rows.forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(LevyraHomeDesign.ShelfItemGap)) {
+                    row.forEach { preset ->
+                        DefaultJourneyPresetTile(
+                            preset = preset,
+                            label = copy[presetLabel(preset)],
+                            shape = LevyraHomeDesign.ArtworkShape,
+                            onClick = { open(preset) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
         }

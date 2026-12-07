@@ -119,7 +119,7 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
         )
         Row(
             Modifier
-                .padding(top = 6.dp)
+                .padding(top = 12.dp)
                 .fillMaxWidth()
                 .heightIn(min = HandMinHeight)
                 .graphicsLayer { translationX = drag.value * HAND_DRAG_FOLLOW }

@@ -134,7 +134,7 @@ internal fun ExploreDailyTop100(
     } else if (charts.isNotEmpty() && com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic) {
         YouTubeMusicTop100Shelf(charts, slots, copy, date, modifier) { chart -> viewModel.open(DailyChartRef.Country(chart)) }
     } else if (charts.isNotEmpty()) {
-        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(exploreHeaderGap())) {
             if (com.luc4n3x.levyra.ui.theme.LevyraIsMono) {
                 MonoSectionHeader(copy.title, overline = com.luc4n3x.levyra.ui.i18n.LevyraMonoHomeStrings.forCode(strings.code).chartsOverline)
             } else if (com.luc4n3x.levyra.ui.theme.LevyraIsTorque) {
@@ -142,7 +142,7 @@ internal fun ExploreDailyTop100(
             } else {
                 LevyraSectionHeader(
                     title = copy.title,
-                    subtitle = copy.subtitle,
+                    subtitle = exploreOverline(com.luc4n3x.levyra.ui.i18n.HomeSubtitle.ChartMarket, copy.subtitle),
                     modifier = Modifier.padding(horizontal = LevyraHomeDesign.HorizontalInset),
                     leadingIcon = exploreHeaderIcon(androidx.compose.material.icons.Icons.Rounded.Equalizer),
                     leadingSeed = com.luc4n3x.levyra.ui.components.LevyraPastelAmber
@@ -153,7 +153,7 @@ internal fun ExploreDailyTop100(
             LazyRow(
                 state = chartRow,
                 contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(if (com.luc4n3x.levyra.ui.components.levyraCalmHome) LevyraHomeDesign.ShelfItemGap else 12.dp)
             ) {
                 itemsIndexed(charts, key = { _, chart -> chart.playlistId }, contentType = { _, _ -> "daily-top-100" }) { index, chart ->
                     val label = chartLabel(DailyChartRef.Country(chart), copy)

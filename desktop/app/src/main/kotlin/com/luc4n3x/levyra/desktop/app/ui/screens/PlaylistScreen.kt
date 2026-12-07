@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -69,10 +70,12 @@ fun PlaylistScreen(
         return
     }
 
+    val listState = rememberLazyListState()
     ScrollableColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        state = listState
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -91,8 +94,8 @@ fun PlaylistScreen(
             }
         }
 
-        item {
-            ArtworkHeaderBackdrop(playlist.artworkUrl, Modifier.padding(vertical = 8.dp)) {
+        item(key = PLAYLIST_HERO_KEY) {
+            ArtworkHeaderBackdrop(playlist.artworkUrl, Modifier.heroScrollAway(listState, PLAYLIST_HERO_KEY).padding(vertical = 8.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
@@ -209,3 +212,5 @@ fun PlaylistScreen(
         }
     }
 }
+
+private const val PLAYLIST_HERO_KEY = "playlist-hero"

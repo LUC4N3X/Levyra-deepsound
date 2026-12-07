@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import kotlin.math.PI
 import kotlin.math.cos
@@ -61,6 +63,34 @@ object SectionTints {
     val Mint = Color(0xFF8FD9B6)
 }
 
+val LocalHomeSectionHeader = staticCompositionLocalOf { false }
+
+@Composable
+private fun HomeSectionHeader(title: String, subtitle: String, modifier: Modifier, trailing: (@Composable () -> Unit)?) {
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.weight(1f)) {
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle.uppercase(),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp),
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
+        trailing?.invoke()
+    }
+}
+
 @Composable
 fun ExpressiveSectionHeader(
     icon: ImageVector,
@@ -70,6 +100,10 @@ fun ExpressiveSectionHeader(
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null
 ) {
+    if (LocalHomeSectionHeader.current) {
+        HomeSectionHeader(title, subtitle, modifier, trailing)
+        return
+    }
     Row(
         modifier = modifier.fillMaxWidth().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -176,6 +176,7 @@ import com.luc4n3x.levyra.ui.media.animatedImmersiveMediaColors
 import com.luc4n3x.levyra.ui.media.immersiveHeroHeight
 import com.luc4n3x.levyra.ui.media.immersiveMediaColors
 import com.luc4n3x.levyra.ui.media.immersiveMediaGutter
+import com.luc4n3x.levyra.ui.media.rememberImmersiveHeroScroll
 import com.luc4n3x.levyra.ui.theme.LevyraActivePalette
 import java.util.Locale
 
@@ -2123,6 +2124,7 @@ internal fun LevyraPlaylistDetailScreen(
         val heroHeight = immersiveHeroHeight(wide, maxWidth, maxHeight, topBarHeight)
         val gutter = immersiveMediaGutter(maxWidth)
         val collapseThreshold = with(LocalDensity.current) { (heroHeight - topBarHeight).coerceAtLeast(0.dp).toPx() }
+        val heroScroll = rememberImmersiveHeroScroll(playlistListState)
         val collapsedState = remember(playlistListState, collapseThreshold) {
             derivedStateOf {
                 reorderMode ||
@@ -2169,6 +2171,7 @@ internal fun LevyraPlaylistDetailScreen(
                             viewportHeight = this@BoxWithConstraints.maxHeight,
                             topBarHeight = topBarHeight,
                             onSubtitleClick = null,
+                            scroll = heroScroll,
                             actions = {
                                 ImmersiveMediaActionRow(
                                     primary = ImmersiveMediaPrimaryAction(
@@ -2381,6 +2384,7 @@ internal fun LevyraPlaylistDetailScreen(
             animated = state.animationsEnabled,
             backLabel = strings.back,
             onBack = closeOrExitMode,
+            heroScroll = heroScroll.takeIf { !reorderMode },
             glass = playlistGlass,
             artworkUrl = heroArtworkUrl,
             actions = {

@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
@@ -69,6 +70,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -97,7 +99,19 @@ internal fun DefaultSoundtrackCard(
     } else {
         Modifier.height(DefaultSoundtrackBodyHeight)
     }
-    Box(Modifier.fillMaxWidth()) {
+    val homeList = LocalHomeListState.current
+    val scroll = remember(homeList) { homeList?.let(::SoundtrackScrollState) }
+    val scrollMotion = LocalAnimationsEnabled.current && scroll != null
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                val trim = DefaultSoundtrackTrailTrim.roundToPx().coerceAtMost(placeable.height)
+                layout(placeable.width, placeable.height - trim) { placeable.place(0, 0) }
+            }
+            .then(if (scrollMotion && scroll != null) Modifier.soundtrackScrollAway(scroll, LocalLevyraVisualCapabilities.current.heavyBlur) else Modifier)
+    ) {
         if (artworkUrl.isNotBlank()) {
             Box(
                 Modifier
@@ -223,6 +237,7 @@ internal fun DefaultSoundtrackCard(
 }
 
 private val SoundtrackPlaySize = 72.dp
+private val DefaultSoundtrackTrailTrim = 16.dp
 private val SoundtrackPlayClearance = SoundtrackPlaySize + 12.dp
 private const val SoundtrackPlayOverhang = 0.3f
 
@@ -299,7 +314,7 @@ private fun SoundtrackPlayButton(
         }
     }
 }
-private val DefaultSoundtrackBodyHeight = 380.dp
+private val DefaultSoundtrackBodyHeight = 352.dp
 
 private fun soundtrackLeadEmphasis(lead: String, artists: List<String>, emphasis: Color): AnnotatedString = buildAnnotatedString {
     append(lead)

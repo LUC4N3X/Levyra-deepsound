@@ -3,7 +3,6 @@ package com.luc4n3x.levyra.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
@@ -16,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -25,26 +23,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.luc4n3x.levyra.data.ArtworkPalette
 import com.luc4n3x.levyra.domain.PlaylistHit
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeItem
 import com.luc4n3x.levyra.domain.YoutubeMusicHomeShelf
-import com.luc4n3x.levyra.ui.artwork.rememberArtworkPalette
+import com.luc4n3x.levyra.ui.components.LevyraCardCaption
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
 import com.luc4n3x.levyra.ui.components.LevyraSectionShowAll
@@ -55,10 +44,9 @@ import com.luc4n3x.levyra.ui.i18n.HOME_SUBTITLE_CURATED_PLAYLISTS
 import com.luc4n3x.levyra.ui.i18n.defaultHomeSubtitle
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 
-private val CuratedArtCorner = 28.dp
+private val CuratedArtCorner = 20.dp
 private val CuratedArtShape = RoundedCornerShape(CuratedArtCorner)
 private val CuratedCardWidth = com.luc4n3x.levyra.ui.theme.LevyraHomeDesign.ArtworkCardWidth
-private val CuratedStackPeek = 16.dp
 
 internal fun defaultHomeOwnsCuratedPlaylists(): Boolean = defaultHomeUsesNewReleases(true)
 
@@ -141,7 +129,7 @@ internal fun DefaultCuratedPlaylistShelf(index: Int, shelf: YoutubeMusicHomeShel
         LazyRow(
             state = rowState,
             contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(LevyraHomeDesign.ShelfItemGap)
         ) {
             items(items, key = { it.key }, contentType = { "default-curated-playlist" }) { item ->
                 Box(Modifier.defaultRailItemMotion(railMotion, rowState, item.key)) {
@@ -159,10 +147,6 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
     val scheme = MaterialTheme.colorScheme
     val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     var failed by remember(item.thumbnailUrl) { mutableStateOf(false) }
-    val fallback = remember(scheme.primary, scheme.tertiary) { ArtworkPalette(scheme.primary.toArgb(), scheme.tertiary.toArgb()) }
-    val palette by rememberArtworkPalette(paletteKey = "curated-${item.key}-${item.thumbnailUrl}", artworkUrl = item.thumbnailUrl, fallback = fallback)
-    val backSheet = lerp(Color(palette.end), scheme.surfaceContainerHighest, 0.55f)
-    val midSheet = lerp(Color(palette.start), scheme.surfaceContainerHighest, 0.25f)
     val transformSource = rememberCardTransformSource(item.thumbnailUrl, CuratedArtCorner)
     Column(
         modifier
@@ -170,42 +154,17 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
             .levyraPressable(onClick = onClick, pressedScale = LevyraPressScale.Tile, role = Role.Button)
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
-        Box(Modifier.fillMaxWidth().padding(top = CuratedStackPeek)) {
-            CuratedSheet(backSheet, scale = 0.84f, rotation = 0f, lift = CuratedStackPeek)
-            CuratedSheet(midSheet, scale = 0.92f, rotation = 0f, lift = CuratedStackPeek * 0.5f)
-            Box(Modifier.fillMaxWidth().aspectRatio(1f).cardTransformArtwork(transformSource).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
-                if (item.thumbnailUrl.isNotBlank() && !failed) {
-                    AsyncImage(item.thumbnailUrl, null, contentScale = ContentScale.Crop, onError = { failed = true }, modifier = Modifier.fillMaxSize().then(artworkMotion))
-                }
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).cardTransformArtwork(transformSource).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {
+            if (item.thumbnailUrl.isNotBlank() && !failed) {
+                AsyncImage(item.thumbnailUrl, null, contentScale = ContentScale.Crop, onError = { failed = true }, modifier = Modifier.fillMaxSize().then(artworkMotion))
             }
         }
-        run {
-            Text(
-                subtitle, color = lerp(Color(palette.start), scheme.onSurface, 0.35f), style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp).clearAndSetSemantics { }
-            )
-        }
-        Text(
-            item.title, color = scheme.onSurface, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-            minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp).clearAndSetSemantics { }
+        LevyraCardCaption(
+            title = item.title,
+            subtitle = subtitle,
+            marqueeTitle = false,
+            titleLines = 1,
+            modifier = Modifier.padding(top = com.luc4n3x.levyra.ui.theme.LevyraCardDesign.CaptionTopGap).clearAndSetSemantics { }
         )
     }
-}
-
-@Composable
-private fun BoxScope.CuratedSheet(color: Color, scale: Float, rotation: Float, lift: Dp) {
-    Box(
-        Modifier.matchParentSize()
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                rotationZ = rotation
-                translationY = -lift.toPx() - size.height * (1f - scale)
-                transformOrigin = TransformOrigin(0.5f, 1f)
-            }
-            .clip(CuratedArtShape)
-            .background(color)
-    )
 }

@@ -58,11 +58,13 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.luc4n3x.levyra.data.news.MusicNewsStory
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.ui.components.LevyraCardCaption
 import com.luc4n3x.levyra.ui.components.LevyraFilterPill
 import com.luc4n3x.levyra.ui.components.LevyraPlayingIndicator
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
 import com.luc4n3x.levyra.ui.components.LevyraSectionShowAll
+import com.luc4n3x.levyra.ui.components.levyraCalmHome
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.ExploreEditorialCopy
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
@@ -78,7 +80,6 @@ import java.util.Locale
 private const val ExploreCoverAspect = 3f / 2f
 private const val ExploreSecondaryAspect = 4f / 3f
 private const val ExploreReleaseGridMinimum = 6
-private val ExploreEditorialSectionLead = 14.dp
 private val ExploreEditorialMaxWidth = 680.dp
 private val ExploreDeskThumb = 84.dp
 private val ExploreReleaseColumnGap = 20.dp
@@ -101,24 +102,26 @@ internal fun ExploreEditorialRow(row: ExploreRow, content: ExploreEditorialConte
             com.luc4n3x.levyra.ui.theme.LevyraIsTorque -> TorqueNewsFront(content.news, content.onOpenNews)
             com.luc4n3x.levyra.ui.theme.LevyraIsIvory -> IvoryNewsFront(content.news, content.onOpenNews)
             LevyraIsPrismOnly -> PrismNewsFront(content.news, content.onOpenNews)
+            levyraCalmHome -> DefaultExploreNewsFront(content.news, content.onOpenNews)
             else -> ExploreNewsFrontPage(content.news, content.onOpenNews)
         }
         ExploreRow.NewsList -> when {
             com.luc4n3x.levyra.ui.theme.LevyraIsTorque -> TorqueNewsDesk(content.news, content.onOpenNews)
             LevyraIsPrismOnly -> PrismNewsDesk(content.news, content.onOpenNews)
+            levyraCalmHome -> DefaultExploreNewsDesk(content.news, content.onOpenNews)
             else -> ExploreNewsDesk(content.news, content.onOpenNews)
         }
         ExploreRow.DailyTop100 -> ExploreDailyTop100(
             storefront = content.storefront,
             onPlay = content.onPlayChart,
             onTrackActions = content.onTrackMenu,
-            modifier = Modifier.padding(top = ExploreEditorialSectionLead)
+            modifier = Modifier.padding(top = exploreSectionLead())
         )
         ExploreRow.CityCharts -> ExploreCityCharts(
             storefront = content.storefront,
             onPlay = content.onPlayChart,
             onTrackActions = content.onTrackMenu,
-            modifier = Modifier.padding(top = ExploreEditorialSectionLead)
+            modifier = Modifier.padding(top = exploreSectionLead())
         )
         else -> Unit
     }
@@ -128,6 +131,7 @@ internal fun ExploreEditorialRow(row: ExploreRow, content: ExploreEditorialConte
 internal fun ExploreReleasesHeader(code: String, onSeeAll: () -> Unit) {
     ExploreEditorialHeader(
         title = exploreEditorialCopy(code).releasesTitle,
+        overline = exploreOverline(com.luc4n3x.levyra.ui.i18n.HomeSubtitle.NewAlbums),
         onSeeAll = onSeeAll,
         leadingIcon = exploreHeaderIcon(androidx.compose.material.icons.Icons.Rounded.NewReleases),
         leadingSeed = com.luc4n3x.levyra.ui.components.LevyraPastelLavender
@@ -151,18 +155,20 @@ internal fun rememberExploreEditionDate(): String {
 @Composable
 internal fun ExploreEditorialHeader(
     title: String,
+    overline: String? = null,
     onSeeAll: (() -> Unit)? = null,
     leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     leadingSeed: androidx.compose.ui.graphics.Color = com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 ) {
     LevyraSectionHeader(
         title = title,
+        subtitle = overline,
         leadingIcon = leadingIcon,
         leadingSeed = leadingSeed,
         modifier = Modifier.padding(
             start = LevyraHomeDesign.HorizontalInset,
             end = LevyraHomeDesign.HorizontalInset,
-            top = ExploreEditorialSectionLead
+            top = exploreSectionLead()
         ),
         actions = { onSeeAll?.let { action -> LevyraSectionShowAll(onClick = action) } }
     )
@@ -191,7 +197,7 @@ internal fun ExploreEditorialScopeChips(
 }
 
 @Composable
-private fun rememberEditorialCopy(): ExploreEditorialCopy {
+internal fun rememberEditorialCopy(): ExploreEditorialCopy {
     val code = LocalLevyraStrings.current.code
     return remember(code) { exploreEditorialCopy(code) }
 }
@@ -344,7 +350,7 @@ private fun ExploreStoryKicker(source: String, age: String?) {
 }
 
 @Composable
-private fun ExploreStoryArtwork(story: MusicNewsStory, shape: Shape, glyphStyle: TextStyle, modifier: Modifier) {
+internal fun ExploreStoryArtwork(story: MusicNewsStory, shape: Shape, glyphStyle: TextStyle, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier = modifier
@@ -494,7 +500,7 @@ internal fun ExploreReleaseShelf(
     LazyRow(
         state = shelfState,
         contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
-        horizontalArrangement = Arrangement.spacedBy(ExploreReleaseColumnGap)
+        horizontalArrangement = Arrangement.spacedBy(if (levyraCalmHome) LevyraHomeDesign.ShelfItemGap else ExploreReleaseColumnGap)
     ) {
         items(columns, key = { column -> "explore-release-${column.first().id}" }, contentType = { "explore-release-column" }) { column ->
             val columnKey = "explore-release-${column.first().id}"
@@ -544,6 +550,7 @@ private fun ExploreReleaseCard(
         else -> strings.play
     }
     val eyebrow = exploreReleaseEyebrow(card.kind, strings).uppercase(locale)
+    val calm = levyraCalmHome
     Column(modifier = Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
@@ -580,7 +587,16 @@ private fun ExploreReleaseCard(
             }
         }
         Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.Top) {
-            Column(
+            if (calm) {
+                LevyraCardCaption(
+                    title = card.title,
+                    subtitle = card.subtitle,
+                    titleLines = 1,
+                    reserveTitleLines = false,
+                    marqueeTitle = false,
+                    modifier = Modifier.weight(1f).padding(top = LevyraCardDesign.CaptionTopGap - 6.dp).clearAndSetSemantics { }
+                )
+            } else Column(
                 modifier = Modifier.weight(1f).padding(top = 6.dp).clearAndSetSemantics { },
                 verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap)
             ) {

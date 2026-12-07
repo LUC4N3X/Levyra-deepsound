@@ -1,8 +1,12 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -17,15 +21,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.luc4n3x.levyra.ui.itemTravel
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,28 +50,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.desktop.app.state.ExploreUiState
 import com.luc4n3x.levyra.desktop.app.state.OpenChart
-import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
-import com.luc4n3x.levyra.ui.i18n.cityChartsCopy
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.ExpressiveSectionHeader
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalHomeSectionHeader
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.SectionTints
 import com.luc4n3x.levyra.desktop.app.ui.components.ShelfRow
+import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.horizontalShelfBleed
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
-import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraBrand
 import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.news.NewsStory
+import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
+import com.luc4n3x.levyra.ui.i18n.cityChartsCopy
 import com.luc4n3x.levyra.ui.i18n.dailyTop100Copy
 import com.luc4n3x.levyra.ui.i18n.dailyTop100Mark
-import com.luc4n3x.levyra.ui.i18n.discoveryCopy
 import com.luc4n3x.levyra.ui.i18n.exploreEditorialCopy
+import com.luc4n3x.levyra.ui.i18n.homeSectionSubtitles
+import com.luc4n3x.levyra.ui.itemTravel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
-import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 
 @Composable
 fun ExploreScreen(
@@ -87,7 +92,6 @@ fun ExploreScreen(
     val editorial = remember(code) { exploreEditorialCopy(code) }
     val top100 = remember(code) { dailyTop100Copy(code) }
     val top100Mark = remember(code) { dailyTop100Mark(code) }
-    val newRelease = remember(code) { discoveryCopy(code).reasonNewRelease }
     val allLabel = remember(code) { SharedStrings.forCode(code).all }
     LaunchedEffect(contentCountry, code) { onLoad(contentCountry, code) }
     var worldReleases by remember { mutableStateOf(false) }
@@ -97,6 +101,7 @@ fun ExploreScreen(
     val stories = remember(state.news, source) { state.news.filter { source.isBlank() || it.source == source } }
     val today = remember(locale) { LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)) }
     val cityCopy = remember(code) { cityChartsCopy(code) }
+    val subtitles = remember(code) { homeSectionSubtitles(code) }
     val shared = remember(code) { SharedStrings.forCode(code) }
     val chartDay = remember(locale) { chartDate(locale) }
     val dailySlots = remember(state.daily) { chartHueSlots(state.daily.map { it.playlistId }) }
@@ -119,10 +124,11 @@ fun ExploreScreen(
         return
     }
 
+    CompositionLocalProvider(LocalHomeSectionHeader provides true) {
     ScrollableColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp)
+        verticalArrangement = Arrangement.spacedBy(HomeSectionStride)
     ) {
         item {
             Column {
@@ -132,9 +138,9 @@ fun ExploreScreen(
         }
         if (state.localReleases.isNotEmpty() || state.worldReleases.isNotEmpty()) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ExpressiveSectionHeader(LevyraIcons.Disc, SectionTints.Lavender, editorial.releasesTitle)
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
+                    ExpressiveSectionHeader(LevyraIcons.Disc, SectionTints.Lavender, editorial.releasesTitle, subtitles.newAlbums)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ToggleChip(countryName(state.country, locale), !worldReleases) { worldReleases = false }
                         ToggleChip(top100.global, worldReleases) { worldReleases = true }
                     }
@@ -145,14 +151,18 @@ fun ExploreScreen(
                     ) {
                         items(releases, key = { "rel-${it.id}" }) { track ->
                             Column(
-                                Modifier.width(190.dp).clickable(role = Role.Button) {
+                                Modifier.width(ReleaseTileSize).clickable(role = Role.Button) {
                                     onPlay(releases, releases.indexOf(track).coerceAtLeast(0))
-                                },
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                }
                             ) {
-                                Artwork(track.artworkUrl, Modifier.size(190.dp), cornerRadius = 18.dp)
-                                Text(newRelease.uppercase(locale), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(track.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Artwork(track.artworkUrl, Modifier.size(ReleaseTileSize), cornerRadius = 20.dp)
+                                Text(
+                                    track.title,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(top = 10.dp)
+                                )
                                 Text(track.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
@@ -162,8 +172,8 @@ fun ExploreScreen(
         }
         if (state.daily.isNotEmpty()) {
             item(key = "top100") {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ExpressiveSectionHeader(LevyraIcons.Chart, SectionTints.Amber, top100.title, top100.subtitle)
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
+                    ExpressiveSectionHeader(LevyraIcons.Chart, SectionTints.Amber, top100.title, subtitles.chartMarket)
                     val chartRow = rememberLazyListState()
                     ShelfRow(
                         modifier = Modifier.horizontalShelfBleed(32.dp),
@@ -184,8 +194,8 @@ fun ExploreScreen(
         }
         if (state.cities.isNotEmpty()) {
             item(key = "cities") {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ExpressiveSectionHeader(LevyraIcons.Radio, SectionTints.Sky, cityCopy.title, cityCopy.subtitle)
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
+                    ExpressiveSectionHeader(LevyraIcons.Radio, SectionTints.Sky, cityCopy.title, subtitles.trendingArtists)
                     val cityRow = rememberLazyListState()
                     ShelfRow(
                         modifier = Modifier.horizontalShelfBleed(32.dp),
@@ -206,31 +216,29 @@ fun ExploreScreen(
         if (state.news.isNotEmpty()) {
             item {
                 val lead = stories.firstOrNull()
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ExpressiveSectionHeader(LevyraIcons.Menu, SectionTints.Sky, editorial.newsTitle)
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
+                    ExpressiveSectionHeader(LevyraIcons.Menu, SectionTints.Sky, editorial.newsTitle, subtitles.trendingVideos)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ToggleChip(allLabel, source.isBlank()) { source = "" }
                         sources.forEach { name -> ToggleChip(name, source == name) { source = name } }
                     }
                     if (lead != null) LeadStory(lead, editorial.minutesAgo, editorial.hoursAgo, editorial.daysAgo, editorial.justNow, locale) { onOpenStory(lead.url) }
-                }
-            }
-            item {
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val columns = when {
-                        maxWidth > 1300.dp -> 4
-                        maxWidth > 980.dp -> 3
-                        maxWidth > 640.dp -> 2
-                        else -> 1
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                        stories.drop(1).chunked(columns).forEach { chunk ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                chunk.forEach { story ->
-                                    StoryRow(story, ago(story.publishedAtMs, editorial.minutesAgo, editorial.hoursAgo, editorial.daysAgo, editorial.justNow), locale,
-                                        Modifier.weight(1f)) { onOpenStory(story.url) }
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = StoryGridRowGap - HomeHeaderGap)) {
+                        val columns = when {
+                            maxWidth > 1300.dp -> 4
+                            maxWidth > 980.dp -> 3
+                            maxWidth > 640.dp -> 2
+                            else -> 1
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(StoryGridRowGap)) {
+                            stories.drop(1).chunked(columns).forEach { chunk ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(StoryGridColumnGap)) {
+                                    chunk.forEach { story ->
+                                        StoryRow(story, ago(story.publishedAtMs, editorial.minutesAgo, editorial.hoursAgo, editorial.daysAgo, editorial.justNow), locale,
+                                            Modifier.weight(1f)) { onOpenStory(story.url) }
+                                    }
+                                    repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
                                 }
-                                repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
                     }
@@ -238,17 +246,21 @@ fun ExploreScreen(
             }
         }
     }
+    }
 }
+
+private val ReleaseTileSize = 200.dp
 
 @Composable
 private fun ToggleChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    val corner by animateDpAsState(if (selected) ToggleChipSelectedCorner else ToggleChipCorner, label = "toggle-chip-corner")
     Text(
         label,
         style = MaterialTheme.typography.labelLarge,
-        color = if (selected) LevyraBrand.onSoft else MaterialTheme.colorScheme.onSurface,
+        color = if (selected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface,
         modifier = Modifier
-            .clip(CircleShape)
-            .background(if (selected) LevyraBrand.soft else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clip(RoundedCornerShape(corner))
+            .background(if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 9.dp)
     )
@@ -256,42 +268,90 @@ private fun ToggleChip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun LeadStory(story: NewsStory, minutes: String, hours: String, days: String, now: String, locale: Locale, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable(role = Role.Button, onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically
+    val byline = storyByline(story, ago(story.publishedAtMs, minutes, hours, days, now))
+    val interaction = remember { MutableInteractionSource() }
+    val corner = expressiveCorner(interaction, LeadStoryCorner, LeadStoryActiveCorner)
+    Box(
+        Modifier.fillMaxWidth().height(LeadStoryHeight).clip(RoundedCornerShape(corner))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .hoverable(interaction)
+            .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
     ) {
-        if (story.imageUrl.isNotBlank()) {
-            Artwork(story.imageUrl, Modifier.width(420.dp).aspectRatio(16f / 10f), cornerRadius = 0.dp)
-        }
-        Column(Modifier.weight(1f).padding(28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (story.imageUrl.isNotBlank()) Artwork(story.imageUrl, Modifier.fillMaxSize(), cornerRadius = 0.dp)
+        Column(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().background(LeadStoryScrim)
+                .padding(start = 28.dp, end = 28.dp, top = 72.dp, bottom = 26.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (byline.isNotEmpty()) {
+                Text(
+                    byline.uppercase(locale),
+                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
+                    color = Color.White.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             Text(
-                "${story.source.uppercase(locale)} · ${ago(story.publishedAtMs, minutes, hours, days, now)}",
-                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
-                color = LevyraBrand.soft
+                story.title,
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                color = Color.White,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = LeadStoryTextWidth)
             )
-            Text(story.title, style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold), maxLines = 4, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 @Composable
 private fun StoryRow(story: NewsStory, ago: String, locale: Locale, modifier: Modifier, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val corner = expressiveCorner(interaction, StoryCardCorner, StoryCardActiveCorner)
     Column(
-        modifier.clip(RoundedCornerShape(22.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable(role = Role.Button, onClick = onClick)
+        modifier.hoverable(interaction)
+            .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(corner))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        ) {
             if (story.imageUrl.isNotBlank()) {
                 Artwork(story.imageUrl, Modifier.fillMaxSize(), cornerRadius = 0.dp)
             } else {
                 Icon(LevyraIcons.Menu, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.Center).size(28.dp))
             }
         }
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("${story.source.uppercase(locale)} · $ago", style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp), color = LevyraBrand.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(story.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Text(
+            story.title,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            minLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        val byline = storyByline(story, ago)
+        if (byline.isNotEmpty()) {
+            Text(byline, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
+
+private fun storyByline(story: NewsStory, ago: String): String =
+    listOf(story.source.trim(), ago).filter(String::isNotBlank).joinToString(" · ")
+
+private val LeadStoryHeight = 380.dp
+private val LeadStoryCorner = 28.dp
+private val LeadStoryActiveCorner = 20.dp
+private val LeadStoryTextWidth = 760.dp
+private val StoryCardCorner = 20.dp
+private val StoryCardActiveCorner = 12.dp
+private val ToggleChipCorner = 20.dp
+private val ToggleChipSelectedCorner = 12.dp
+private val StoryGridColumnGap = 12.dp
+private val StoryGridRowGap = 24.dp
+private val LeadStoryScrim = Brush.verticalGradient(0f to Color.Transparent, 0.3f to Color.Black.copy(alpha = 0.42f), 1f to Color.Black.copy(alpha = 0.86f))
 
 private fun ago(epochMs: Long, minutes: String, hours: String, days: String, now: String): String {
     if (epochMs <= 0L) return ""

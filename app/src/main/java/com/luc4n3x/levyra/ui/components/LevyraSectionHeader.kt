@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +45,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.LevyraType
 
 internal val LocalLevyraSectionOverline = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+internal val levyraCalmHome: Boolean
+    @Composable get() = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current
 
 private val SectionHeaderMinHeight = 48.dp
 private val SectionActionVisualHeight = 34.dp
@@ -88,7 +92,7 @@ internal fun LevyraSectionHeader(
                 verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap, Alignment.CenterVertically)
             ) {
                 val overline = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current && detail.isNotEmpty()
-                if (overline) LevyraSectionOverline(detail, subtitleColor)
+                if (overline) LevyraSectionOverline(detail)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val torque = com.luc4n3x.levyra.ui.theme.LevyraIsTorque
                     if (torque) {
@@ -132,7 +136,7 @@ internal fun LevyraSectionHeader(
 }
 
 @Composable
-internal fun LevyraSectionOverline(text: String, color: Color = LevyraMuted) {
+internal fun LevyraSectionOverline(text: String, color: Color = levyraUtilityColors(LevyraUtilitySeed).accent) {
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     Text(
         text = remember(text, locale) { text.uppercase(locale) },
@@ -146,7 +150,7 @@ internal fun LevyraSectionOverline(text: String, color: Color = LevyraMuted) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @Composable () -> Unit) {
-    if (icon == null) {
+    if (icon == null || levyraCalmHome) {
         content()
         return
     }
@@ -203,37 +207,56 @@ internal fun LevyraSectionAction(
         contentAlignment = Alignment.Center
     ) {
         if (iconOnly) {
-            Box(
-                modifier = Modifier
-                    .size(SectionActionVisualHeight)
-                    .clip(shape)
-                    .background(palette.container),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(iconOnlyIcon, contentDescription = null, tint = palette.content, modifier = Modifier.size(20.dp))
-            }
-        } else Row(
-            modifier = Modifier
-                .heightIn(min = if (compact) 30.dp else SectionActionVisualHeight)
-                .clip(shape)
-                .background(palette.container)
-                .padding(sectionActionPadding(compact, leadingIcon != null, trailingIcon != null)),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp)
-        ) {
-            leadingIcon?.let {
-                Icon(it, contentDescription = null, tint = palette.content, modifier = Modifier.size(if (compact) 14.dp else 18.dp))
-            }
-            Text(
-                text = label,
-                color = palette.content,
-                style = if (compact) LevyraType.cardTitle.copy(fontSize = 12.sp, lineHeight = 16.sp) else LevyraType.cardTitle,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            trailingIcon?.let {
-                Icon(it, contentDescription = null, tint = palette.trailing, modifier = Modifier.size(18.dp))
-            }
+            SectionActionIcon(iconOnlyIcon, shape, palette)
+        } else {
+            SectionActionLabel(label, leadingIcon, trailingIcon, compact, shape, palette)
+        }
+    }
+}
+
+@Composable
+private fun SectionActionIcon(icon: ImageVector, shape: Shape, palette: SectionActionPalette) {
+    Box(
+        modifier = Modifier
+            .size(SectionActionVisualHeight)
+            .clip(shape)
+            .background(palette.container),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = null, tint = palette.content, modifier = Modifier.size(20.dp))
+    }
+}
+
+@Composable
+private fun SectionActionLabel(
+    label: String,
+    leadingIcon: ImageVector?,
+    trailingIcon: ImageVector?,
+    compact: Boolean,
+    shape: Shape,
+    palette: SectionActionPalette
+) {
+    Row(
+        modifier = Modifier
+            .heightIn(min = if (compact) 30.dp else SectionActionVisualHeight)
+            .clip(shape)
+            .background(palette.container)
+            .padding(sectionActionPadding(compact, leadingIcon != null, trailingIcon != null)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp)
+    ) {
+        leadingIcon?.let {
+            Icon(it, contentDescription = null, tint = palette.content, modifier = Modifier.size(if (compact) 14.dp else 18.dp))
+        }
+        Text(
+            text = label,
+            color = palette.content,
+            style = if (compact) LevyraType.cardTitle.copy(fontSize = 12.sp, lineHeight = 16.sp) else LevyraType.cardTitle,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        trailingIcon?.let {
+            Icon(it, contentDescription = null, tint = palette.trailing, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -243,6 +266,7 @@ private class SectionActionPalette(val container: Color, val content: Color, val
 @Composable
 private fun sectionActionPalette(tonal: Boolean): SectionActionPalette {
     val colors = MaterialTheme.colorScheme
+    if (levyraCalmHome && !tonal) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
     return if (tonal) {
         SectionActionPalette(colors.secondaryContainer, colors.onSecondaryContainer, colors.onSecondaryContainer)
     } else {
