@@ -248,7 +248,7 @@ for (const [badgeUrl, outPath] of trendshiftMobileBadges) {
     const raw = await response.text()
     if (!raw.includes('<svg')) continue
     const scaled = raw
-      .replace(/width="250"\s+height="55"/, 'width="156" height="34"')
+      .replace(/width="250"\s+height="55"/, 'width="232" height="50"')
       .replace('width="249" height="53"', 'width="249" height="52"')
       .trim() + '\n'
     await writeFile(outPath, scaled, 'utf8')
