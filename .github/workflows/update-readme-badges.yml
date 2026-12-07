@@ -18,6 +18,8 @@ on:
     paths:
       - README.md
       - scripts/update-readme-badges.mjs
+      - scripts/update-trending-badges.mjs
+      - scripts/update-trending-badges.test.mjs
       - scripts/update-translation-pulse.mjs
       - app/src/main/res/values/strings.xml
       - app/src/main/res/values-*/strings.xml
@@ -45,9 +47,13 @@ jobs:
       - run: node scripts/update-readme-badges.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: node --test scripts/update-trending-badges.test.mjs
+      - run: node scripts/update-trending-badges.mjs
       - run: node scripts/update-translation-pulse.mjs
       - run: |
           badge_files=(
+            docs/assets/levyra-trending-kotlin.svg
+            docs/assets/levyra-trending-github.svg
             docs/assets/levyra-release.svg
             docs/assets/levyra-downloads.svg
             docs/assets/levyra-license.svg

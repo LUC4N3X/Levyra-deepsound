@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="55" viewBox="0 0 250 55" role="img" aria-labelledby="badge-title">
+  <title id="badge-title">TRENDSHIFT · KOTLIN: #2 Repository Of The Day</title>
+  <rect x="0.75" y="0.75" width="248.5" height="53.5" rx="10" fill="#ffffff" stroke="#542f91" stroke-width="1.5"/>
+  <circle cx="27" cy="27.5" r="17" fill="#eee7f8" stroke="#542f91" stroke-width="1.2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#432477">
+    <text x="27" y="32.5" font-size="13.5" font-weight="700" text-anchor="middle">2</text>
+    <text x="53" y="19" font-size="9" font-weight="600" letter-spacing=".35">TRENDSHIFT · KOTLIN</text>
+    <text x="53" y="37" font-size="13" font-weight="700">#2 Repository Of The Day</text>
+  </g>
+</svg>
