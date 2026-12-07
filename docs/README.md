@@ -14,6 +14,7 @@ docs/
 ├── EXTRACTOR_RELIABILITY.md         extractor recovery rules and UMP reader benchmarks
 ├── REMOTE_ANNOUNCEMENTS.md          in-app announcement feed and F-Droid gating
 ├── SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md  shared links, provider router and download engine
+├── DUPLIX.md                        autonomous duplicate issue triage and dry-run audit
 ├── crash-reporting.md               private `:diagnostics` crash recovery and exports
 ├── personal-collections.md          M3U/M3U8 and JSON personal collection formats
 ├── desktop-downloads.md             Windows and Linux download and install guide
@@ -39,6 +40,7 @@ docs/
 - [`COMMUNITY_CANVAS_CATALOG.md`](COMMUNITY_CANVAS_CATALOG.md) covers the hash-sharded Canvas index, `canvas-data` mirror workflow and `canvaz.scdn.co` host allowlist.
 - [`EXTRACTOR_RELIABILITY.md`](EXTRACTOR_RELIABILITY.md) covers single-shot client recovery, SABR/UMP framing and allocation benchmarks.
 - [`crash-reporting.md`](crash-reporting.md) covers private crash capture in `:diagnostics`, redaction and user-initiated exports.
+- [`DUPLIX.md`](DUPLIX.md) covers autonomous GitHub duplicate issue detection, `.github/duplix.toml` thresholds, and dry-run historical audits.
 - [`personal-collections.md`](personal-collections.md) covers M3U, M3U8 and JSON schemas and network rules for personal HTTP/HTTPS collections.
 - [`REMOTE_ANNOUNCEMENTS.md`](REMOTE_ANNOUNCEMENTS.md) covers the remote announcement feed and why F-Droid builds disable it.
 - [`SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md`](SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md) covers incoming shared links, the provider router and the download engine.

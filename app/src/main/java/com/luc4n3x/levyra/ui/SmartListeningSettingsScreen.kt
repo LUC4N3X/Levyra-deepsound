@@ -1849,7 +1849,7 @@ internal fun SmartListeningSettingsHost(onClose: () -> Unit) {
         sleepWithMusicSettings = smart.sleepWithMusicSettings,
         morningResumeSnapshot = smart.morningResumeSnapshot,
         playlists = state.playlists,
-        albums = state.homeAlbums + state.exploreNewReleases,
+        albums = (state.homeAlbums + state.exploreNewReleases).distinctBy { it.browseId.ifBlank { it.title } },
         radioStations = smart.availableRadioStations,
         downloads = state.downloads,
         localTracks = state.localLibrary.completedScanSongs().orEmpty(),
