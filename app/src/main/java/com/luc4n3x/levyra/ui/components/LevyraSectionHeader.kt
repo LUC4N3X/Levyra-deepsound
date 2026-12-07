@@ -150,7 +150,7 @@ internal fun LevyraSectionOverline(text: String, color: Color = levyraUtilityCol
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @Composable () -> Unit) {
-    if (icon == null) {
+    if (icon == null || levyraCalmHome) {
         content()
         return
     }

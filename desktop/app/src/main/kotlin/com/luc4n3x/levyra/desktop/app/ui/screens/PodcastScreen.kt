@@ -346,10 +346,10 @@ private fun <T> PodcastRail(items: List<T>, key: (T) -> Any, content: @Composabl
 }
 
 @Composable
-private fun expressiveCorner(interaction: MutableInteractionSource, rest: Dp, active: Dp): Dp {
+internal fun expressiveCorner(interaction: MutableInteractionSource, rest: Dp, active: Dp): Dp {
     val hovered by interaction.collectIsHoveredAsState()
     val pressed by interaction.collectIsPressedAsState()
-    val corner by animateDpAsState(if (hovered || pressed) active else rest, label = "podcast-corner")
+    val corner by animateDpAsState(if (hovered || pressed) active else rest, label = "expressive-corner")
     return corner
 }
 

@@ -287,8 +287,8 @@ fun HomeScreen(
 }
 
 private const val HOME_HERO_KEY = "soundtrack"
-private val HomeSectionStride = 40.dp
-private val HomeHeaderGap = 12.dp
+internal val HomeSectionStride = 40.dp
+internal val HomeHeaderGap = 12.dp
 
 @Composable
 private fun HomeSoundtrack(

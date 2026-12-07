@@ -111,13 +111,13 @@ internal fun ExploreCityCharts(
         when (skin) {
             CitySkin.YouTubeMusic -> YouTubeMusicCityShelf(cities, slots, copy, rememberTop100Date(code), modifier, openCity)
             CitySkin.Atelier -> AtelierCityShelf(cities, slots, copy, rememberTop100Date(code), openCity)
-            else -> Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            else -> Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(exploreHeaderGap())) {
                 when (skin) {
                     CitySkin.Mono -> MonoSectionHeader(copy.title, overline = monoOverline)
                     CitySkin.Torque -> SkinSectionTitle(copy.title, TorqueGutter)
                     else -> LevyraSectionHeader(
                         title = copy.title,
-                        subtitle = copy.subtitle,
+                        subtitle = exploreOverline(com.luc4n3x.levyra.ui.i18n.HomeSubtitle.TrendingArtists, copy.subtitle),
                         modifier = Modifier.padding(horizontal = LevyraHomeDesign.HorizontalInset),
                         leadingIcon = exploreHeaderIcon(androidx.compose.material.icons.Icons.Rounded.LocationCity),
                         leadingSeed = com.luc4n3x.levyra.ui.components.LevyraPastelPeriwinkle
@@ -129,7 +129,7 @@ internal fun ExploreCityCharts(
                 LazyRow(
                     state = cityRow,
                     contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(if (com.luc4n3x.levyra.ui.components.levyraCalmHome) LevyraHomeDesign.ShelfItemGap else 12.dp)
                 ) {
                     itemsIndexed(cities, key = { _, chart -> chart.playlistId }, contentType = { _, _ -> "city-chart" }) { index, chart ->
                         val tap = Modifier

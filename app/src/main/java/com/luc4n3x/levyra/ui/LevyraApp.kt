@@ -24483,6 +24483,7 @@ private fun ExploreScreen(
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
             if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
+            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin) {
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),
@@ -24490,7 +24491,7 @@ private fun ExploreScreen(
                     top = 14.dp + if (LevyraIsDefaultSkin) WindowInsets.statusBars.asPaddingValues().calculateTopPadding() else 0.dp,
                     bottom = exploreBottomInset
                 ),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(if (LevyraIsDefaultSkin) LevyraHomeDesign.SectionGap else 14.dp)
             ) {
                 if (editorialContent != null) item(key = "explore-editorial-title", contentType = "explore-editorial-title") {
                     LevyraTopLevelSearchRow(viewModel::openSearch, Modifier.padding(horizontal = HomeHorizontalInset)) { ExplorePageHeader(strings.exploreTitle, rememberExploreEditionDate(), Modifier.weight(1f)) }
@@ -24527,6 +24528,7 @@ private fun ExploreScreen(
                         trackActions = freshTrackActions
                     )
                 }
+            }
             }
             if (LevyraIsDefaultSkin) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(exploreGlass, listState)
         }
@@ -24639,7 +24641,11 @@ private fun ExploreContentRowDefault(
             editorial?.let { content -> ExploreEditorialRow(row, content) }
         ExploreRow.MoodJourney -> com.luc4n3x.levyra.ui.moodjourney.MoodJourneyEntryCard(
             onOpen = { preset -> if (preset == null) viewModel.openMoodJourney() else viewModel.openMoodJourney(preset) },
-            modifier = Modifier.padding(horizontal = HomeHorizontalInset, vertical = 8.dp)
+            modifier = if (com.luc4n3x.levyra.ui.components.levyraCalmHome) {
+                Modifier.padding(horizontal = HomeHorizontalInset).padding(top = exploreSectionLead())
+            } else {
+                Modifier.padding(horizontal = HomeHorizontalInset, vertical = 8.dp)
+            }
         )
         ExploreRow.Samples -> SpotifyExploreSamples(state, viewModel)
         ExploreRow.Shortcuts -> Column(
