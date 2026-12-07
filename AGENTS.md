@@ -115,13 +115,13 @@ For shell-capable non-trivial work, the pinned `rtk-ai/rtk` bootstrap remains ow
 
 ## Mandatory AI quality gate
 
-Use repository wrappers, never a system Gradle installation. Before commit run:
+Use repository wrappers, never a system Gradle installation. The fast profile is the only mandatory local gate; run it before commit and again before push or PR publication:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Before push or PR publication run:
+The full profile is optional. Run it only when the owner explicitly asks; CI is the authority for release-variant checks:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile full

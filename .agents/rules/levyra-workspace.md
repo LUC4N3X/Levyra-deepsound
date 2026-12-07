@@ -93,5 +93,6 @@ hides required evidence. Keep exploit evidence, hashes, signatures, secret
 scans, and signing evidence raw.
 
 Without lifecycle hooks, run the root quality gate yourself:
-`python3 scripts/ai_quality_gate.py --profile fast` before commit and
-`python3 scripts/ai_quality_gate.py --profile full` before push or PR.
+`python3 scripts/ai_quality_gate.py --profile fast` before commit and before push or PR. It is the only
+mandatory local gate; `python3 scripts/ai_quality_gate.py --profile full` runs only when
+the owner explicitly asks.

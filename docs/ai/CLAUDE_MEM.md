@@ -220,4 +220,5 @@ python3 scripts/validate_matt_skills.py
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Run the full AI quality gate before push or pull-request publication.
+Run the fast gate again before push or pull-request publication. The full
+profile runs only when the owner explicitly asks.

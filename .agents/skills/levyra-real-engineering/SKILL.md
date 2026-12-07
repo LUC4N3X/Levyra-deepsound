@@ -163,7 +163,8 @@ Before commit:
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Before push or pull-request publication:
+Run it again before push or pull-request publication; it is the only mandatory
+local gate. Only when the owner explicitly asks:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile full

@@ -150,6 +150,7 @@ When changing agent infrastructure:
    files;
 7. update hooks, validators, and docs together when discovery behavior changes;
 8. run `python3 scripts/ai_quality_gate.py --profile fast` for focused agent
-   changes and the required full gate before publication/merge;
+   changes and again before publication/merge; the full profile runs only
+   when the owner explicitly asks;
 9. never claim automatic discovery, builds, tests, device checks, or security
    validation without direct evidence.

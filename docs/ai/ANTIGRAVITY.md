@@ -130,10 +130,11 @@ addition to root `AGENTS.md` discovery.
 
 ## Safety and publication
 
-Before commit, run `python3 scripts/ai_quality_gate.py --profile fast`. Before
-push or pull-request publication, run
-`python3 scripts/ai_quality_gate.py --profile full`. Treat missing tools and
-skipped required checks as blocked, not passed.
+Before commit and before push or pull-request publication, run
+`python3 scripts/ai_quality_gate.py --profile fast`, the only mandatory local
+gate. Run `python3 scripts/ai_quality_gate.py --profile full` only when the owner
+explicitly asks. Treat missing tools and skipped required checks as blocked,
+not passed.
 
 A suspected issue is not a confirmed vulnerability until evidence supports a
 concrete attack path or security failure. Generated patches require complete

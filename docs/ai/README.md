@@ -323,8 +323,9 @@ python3 scripts/ai_quality_gate.py --profile fast
 python3 scripts/ai_quality_gate.py --profile full
 ```
 
-Run the fast profile before commit and the full profile before push or pull
-request publication. Without command access, ChatGPT must require the commands
+The fast profile is mandatory before commit and before push or pull request
+publication. The full profile is optional and runs only when the owner
+explicitly asks. Without command access, ChatGPT must require the commands
 in its implementation handoff and must not report them as passed.
 
 ```bash
