@@ -106,15 +106,14 @@ internal fun nativeDeviceId(id: String): Int? = id.removePrefix(NATIVE_ID_PREFIX
 internal const val NATIVE_ID_PREFIX = "native:"
 
 internal fun nativeCapabilities(context: Context, audioManager: AudioManager, device: AudioDeviceInfo): NativeCapabilities {
-    val sdk = Build.VERSION.SDK_INT
     val wiredRoute = audioManager.mediaRouteIsWired()
     return NativeCapabilities(
         sampleRates = device.sampleRates.toList().sorted(),
         encodings = device.encodings.toList().sorted(),
         channelCounts = device.channelCounts.toList().sorted(),
-        directProfiles = if (sdk >= 33 && wiredRoute) directProfiles(audioManager) else null,
+        directProfiles = if (Build.VERSION.SDK_INT >= 33 && wiredRoute) directProfiles(audioManager) else null,
         mediaRouteIsWired = wiredRoute,
-        mixerOptions = if (sdk >= 34) mixerOptions(audioManager, device).map { it.first } else null,
+        mixerOptions = if (Build.VERSION.SDK_INT >= 34) mixerOptions(audioManager, device).map { it.first } else null,
         mixerRate = audioManager.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.toIntOrNull() ?: 0,
         mixerFrames = audioManager.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.toIntOrNull() ?: 0,
         proAudio = context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUDIO_PRO),
@@ -184,7 +183,7 @@ internal class AndroidNativeOutputPlatform(
     }
 
     override fun applyBitPerfect(spec: NativeTrackSpec): NativeBitPerfect =
-        if (sdk >= 34) applyBitPerfect34(spec) else NativeBitPerfect.UNSUPPORTED_ANDROID
+        if (Build.VERSION.SDK_INT >= 34) applyBitPerfect34(spec) else NativeBitPerfect.UNSUPPORTED_ANDROID
 
     @RequiresApi(34)
     private fun applyBitPerfect34(spec: NativeTrackSpec): NativeBitPerfect {
@@ -215,7 +214,7 @@ internal class AndroidNativeOutputPlatform(
     }
 
     override fun clearBitPerfect() {
-        if (!bitPerfectApplied || sdk < 34) return
+        if (!bitPerfectApplied || Build.VERSION.SDK_INT < 34) return
         bitPerfectApplied = false
         clearBitPerfect34()
     }
@@ -236,11 +235,11 @@ internal class AndroidNativeOutputPlatform(
             .setChannelMask(channelMask).build()
         return try {
             when {
-                sdk >= 33 -> declared(
+                Build.VERSION.SDK_INT >= 33 -> declared(
                     AudioManager.getDirectPlaybackSupport(format, nativeMediaAttributes) !=
                         AudioManager.DIRECT_PLAYBACK_NOT_SUPPORTED
                 )
-                sdk >= 29 -> declared(AudioTrack.isDirectPlaybackSupported(format, nativeMediaAttributes))
+                Build.VERSION.SDK_INT >= 29 -> declared(AudioTrack.isDirectPlaybackSupported(format, nativeMediaAttributes))
                 else -> NativeDirectDeclared.UNKNOWN
             }
         } catch (_: RuntimeException) {

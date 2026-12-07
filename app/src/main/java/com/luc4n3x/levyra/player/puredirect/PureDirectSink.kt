@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.player.puredirect
 
 import android.media.AudioDeviceInfo
 import android.os.SystemClock
+import androidx.annotation.RequiresApi
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
@@ -74,8 +75,10 @@ internal class PureDirectSink(
 
     override fun setVirtualDeviceId(virtualDeviceId: Int) = standard.setVirtualDeviceId(virtualDeviceId)
 
+    @RequiresApi(29)
     override fun setOffloadMode(offloadMode: Int) = standard.setOffloadMode(offloadMode)
 
+    @RequiresApi(29)
     override fun setOffloadDelayPadding(delayInFrames: Int, paddingInFrames: Int) =
         standard.setOffloadDelayPadding(delayInFrames, paddingInFrames)
 

@@ -276,19 +276,7 @@ internal class NativeDirectRoute(
                 output[7] = error.toLong()
                 return
             }
-            if (draining && !stopIssued) {
-                progressDrain()
-            } else if (!stopIssued && error == 0) {
-                flushExcess(current, format, holdBytes)
-            }
-            updateHead(current)
-            if (stopIssued && !ended) {
-                val remaining = (framesToTrack - stopHead).coerceAtLeast(0)
-                val expectedMs = remaining * 1000 / format.rate + END_MARGIN_MS
-                if (head >= framesToTrack || (playing && pausedAtMs == 0L && now() - stopAtMs >= expectedMs)) {
-                    ended = true
-                }
-            }
+            advanceStream(current, format)
             output[0] = if (ended) framesToTrack else head.coerceAtMost(framesToTrack)
             output[2] = current.underruns().toLong()
             output[5] = (framesToTrack - output[0]).coerceAtLeast(0) +
@@ -298,6 +286,19 @@ internal class NativeDirectRoute(
             output[8] = 1
             output[11] = if (ended) 1 else 0
         }
+    }
+
+    private fun advanceStream(current: NativePcmTrack, format: NativeTrackSpec) {
+        if (draining && !stopIssued) {
+            progressDrain()
+        } else if (!stopIssued && error == 0) {
+            flushExcess(current, format, holdBytes)
+        }
+        updateHead(current)
+        if (!stopIssued || ended) return
+        val remaining = (framesToTrack - stopHead).coerceAtLeast(0)
+        val expectedMs = remaining * 1000 / format.rate + END_MARGIN_MS
+        ended = head >= framesToTrack || (playing && pausedAtMs == 0L && now() - stopAtMs >= expectedMs)
     }
 
     override fun setVolume(volume: Float) {
