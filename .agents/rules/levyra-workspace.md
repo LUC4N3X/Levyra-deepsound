@@ -3,13 +3,20 @@
 @../../AGENTS.md
 
 This is a thin Antigravity-specific bridge. The imported root `AGENTS.md` is
-authoritative for the instruction hierarchy, the complete "Native skill
-routing" table, the work method, the quality gate, and publication
-boundaries — do not restate that content here. Apply
+authoritative for the instruction hierarchy, the Levyra Engineering Protocol,
+the "Automatic skill routing" section, the work method, the quality gate,
+publication boundaries, and the Result Card — do not restate that content
+here. Apply
 `../../docs/ai/AI_ENGINEERING_GUARDRAILS.md` before production-code
 implementation or broad review, apply
 `../../docs/ai/EVIDENCE_GATED_COMPLETION.md` to non-trivial work, and apply
 `../../docs/ai/ALWAYS_ON_AGENT_GUARDS.md` to every engineering task.
+
+Inside this repository, root `AGENTS.md`, this rule, and the owner decision
+file named in `AGENTS.md` take precedence over conflicting global user rules such as
+`~/.gemini/GEMINI.md`. Antigravity has no lifecycle hooks, so apply the
+Levyra Engineering Protocol and end significant work with its Result Card
+without waiting for a reminder.
 
 ## Non-optional harness contract
 
@@ -58,7 +65,7 @@ repository root as the workspace so discovery is complete, and keep this rule
 **Always On** when an activation control is available.
 
 Select every matching skill automatically from the task itself using root
-`AGENTS.md`'s "Native skill routing" table. Never require the owner to name a
+`AGENTS.md`'s "Automatic skill routing" section. Never require the owner to name a
 skill. When shell execution is appropriate, `scripts/agent_skill_router.py` is
 the shared deterministic reference used by Claude and Codex; Antigravity should
 produce equivalent matches. Follow each referenced
@@ -85,27 +92,6 @@ validation authority — rerun the exact command raw whenever compact output
 hides required evidence. Keep exploit evidence, hashes, signatures, secret
 scans, and signing evidence raw.
 
-## Evidence-gated completion
-
-For non-trivial work, define the smallest useful acceptance gates before editing.
-Each required gate needs a condition, a proving check, and direct evidence.
-`FAIL`, `BLOCKED`, and `UNRUN` are not passes. Re-run a gate when later edits can
-invalidate its evidence, then inspect the final diff and perform the required
-pre-delivery review before calling implementation complete.
-
-Keep this lightweight: do not create tracking files or abstractions merely to
-record gates. Use `docs/project/TASKS.md` only when the work is already a tracked
-multi-phase project.
-
-## Validation and publication
-
-Run focused validation first, then
+Without lifecycle hooks, run the root quality gate yourself:
 `python3 scripts/ai_quality_gate.py --profile fast` before commit and
-`python3 scripts/ai_quality_gate.py --profile full` before push or PR. Treat
-every blocked or skipped required check as not passed, and keep
-implementation, validation, review, publication, merge, and release as
-separate states.
-
-Never commit, push, open or merge a pull request, tag, publish, release, change
-versions, or modify repository settings without explicit owner authorization
-for the exact action and scope.
+`python3 scripts/ai_quality_gate.py --profile full` before push or PR.

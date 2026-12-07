@@ -21,6 +21,13 @@ STATE_ROOT = Path(
         str(Path(tempfile.gettempdir()) / "levyra-agent-harness"),
     )
 )
+HARD_CONTRACT = (
+    "Levyra hard contract (re-anchored on every prompt): root/scoped AGENTS and current repository evidence are authoritative. "
+    "Work only the requested scope; inspect current code/tests before edits; use the smallest coherent root-cause fix and only routed skills. "
+    "Save tokens only by removing redundant context/output, never engineering depth: keep focused validation, final diff review, code-review, "
+    "and truthful PASS/FAIL/BLOCKED/UNRUN states. Apply the root Levyra Engineering Protocol and end significant work with its Result Card. "
+    "Publication/version actions require owner authorization."
+)
 PROTECTED_NAMES = {"local.properties", ".env"}
 PROTECTED_SUFFIXES = {".jks", ".keystore", ".p12", ".pfx", ".pem", ".key"}
 DOC_SUFFIXES = {".md", ".txt", ".rst"}
@@ -283,10 +290,10 @@ def user_prompt(data: dict[str, Any]) -> int:
         state["latest_prompt"] = prompt
     state["task_complete"] = False
     _save(data, state)
-    _context_output(
-        "UserPromptSubmit",
-        "Levyra guards active: scoped instructions, current-file freshness, evidence gates, final-diff review, and compact/resume re-anchoring. For structural work prefer jCodeMunch, then available LSP/AST, then bounded native search.",
-    )
+    context = "Levyra guards active: scoped instructions, current-file freshness, evidence gates, final-diff review, and compact/resume re-anchoring. For structural work prefer jCodeMunch, then available LSP/AST, then bounded native search."
+    if not os.environ.get("CLAUDE_PROJECT_DIR"):
+        context = f"{context}\n{HARD_CONTRACT}"
+    _context_output("UserPromptSubmit", context)
     return 0
 
 
