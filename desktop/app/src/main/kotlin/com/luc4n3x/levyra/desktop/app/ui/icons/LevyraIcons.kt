@@ -527,4 +527,83 @@ object LevyraIcons {
             lineTo(13f, 18f)
         }
     }
+
+    val Phone: ImageVector by lazy {
+        strokeIcon("LevyraPhone") {
+            moveTo(9f, 3.5f)
+            lineTo(15f, 3.5f)
+            curveTo(16.1f, 3.5f, 17f, 4.4f, 17f, 5.5f)
+            lineTo(17f, 18.5f)
+            curveTo(17f, 19.6f, 16.1f, 20.5f, 15f, 20.5f)
+            lineTo(9f, 20.5f)
+            curveTo(7.9f, 20.5f, 7f, 19.6f, 7f, 18.5f)
+            lineTo(7f, 5.5f)
+            curveTo(7f, 4.4f, 7.9f, 3.5f, 9f, 3.5f)
+            close()
+            moveTo(11f, 17.5f)
+            lineTo(13f, 17.5f)
+        }
+    }
+
+    val Monitor: ImageVector by lazy {
+        strokeIcon("LevyraMonitor") {
+            moveTo(5f, 4.5f)
+            lineTo(19f, 4.5f)
+            curveTo(20.1f, 4.5f, 21f, 5.4f, 21f, 6.5f)
+            lineTo(21f, 14.5f)
+            curveTo(21f, 15.6f, 20.1f, 16.5f, 19f, 16.5f)
+            lineTo(5f, 16.5f)
+            curveTo(3.9f, 16.5f, 3f, 15.6f, 3f, 14.5f)
+            lineTo(3f, 6.5f)
+            curveTo(3f, 5.4f, 3.9f, 4.5f, 5f, 4.5f)
+            close()
+            moveTo(12f, 16.5f)
+            lineTo(12f, 19.5f)
+            moveTo(8.5f, 19.5f)
+            lineTo(15.5f, 19.5f)
+        }
+    }
+
+    val Terminal: ImageVector by lazy {
+        strokeIcon("LevyraTerminal") {
+            moveTo(5f, 4.5f)
+            lineTo(19f, 4.5f)
+            curveTo(20.1f, 4.5f, 21f, 5.4f, 21f, 6.5f)
+            lineTo(21f, 17.5f)
+            curveTo(21f, 18.6f, 20.1f, 19.5f, 19f, 19.5f)
+            lineTo(5f, 19.5f)
+            curveTo(3.9f, 19.5f, 3f, 18.6f, 3f, 17.5f)
+            lineTo(3f, 6.5f)
+            curveTo(3f, 5.4f, 3.9f, 4.5f, 5f, 4.5f)
+            close()
+            moveTo(7f, 9f)
+            lineTo(10f, 12f)
+            lineTo(7f, 15f)
+            moveTo(12.5f, 15f)
+            lineTo(16.5f, 15f)
+        }
+    }
+
+    val Devices: ImageVector by lazy {
+        strokeIcon("LevyraDevices") {
+            moveTo(3.5f, 15.5f)
+            lineTo(3.5f, 6.5f)
+            curveTo(3.5f, 5.4f, 4.4f, 4.5f, 5.5f, 4.5f)
+            lineTo(17f, 4.5f)
+            moveTo(2f, 18.5f)
+            lineTo(12.5f, 18.5f)
+            moveTo(16.5f, 8.5f)
+            lineTo(20f, 8.5f)
+            curveTo(20.8f, 8.5f, 21.5f, 9.2f, 21.5f, 10f)
+            lineTo(21.5f, 18f)
+            curveTo(21.5f, 18.8f, 20.8f, 19.5f, 20f, 19.5f)
+            lineTo(16.5f, 19.5f)
+            curveTo(15.7f, 19.5f, 15f, 18.8f, 15f, 18f)
+            lineTo(15f, 10f)
+            curveTo(15f, 9.2f, 15.7f, 8.5f, 16.5f, 8.5f)
+            close()
+            moveTo(18.25f, 16.5f)
+            lineTo(18.25f, 16.6f)
+        }
+    }
 }

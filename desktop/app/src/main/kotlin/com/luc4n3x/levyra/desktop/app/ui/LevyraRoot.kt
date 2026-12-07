@@ -51,6 +51,16 @@ import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
+import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
+import com.luc4n3x.levyra.desktop.app.ui.player.relayNoticeText
+import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
+import com.luc4n3x.levyra.ui.i18n.relayAllow
+import com.luc4n3x.levyra.ui.i18n.relayDeny
+import com.luc4n3x.levyra.ui.i18n.relayPairingBody
+import com.luc4n3x.levyra.ui.i18n.relayPairingCode
+import com.luc4n3x.levyra.ui.i18n.relayPairingTitle
+import com.luc4n3x.levyra.ui.i18n.relayPlayingOn
+import com.luc4n3x.levyra.ui.i18n.relayText
 import com.luc4n3x.levyra.desktop.app.ui.player.PlayerBar
 import com.luc4n3x.levyra.desktop.app.ui.player.QueuePanel
 import com.luc4n3x.levyra.desktop.app.ui.screens.ArtistScreen
@@ -128,12 +138,12 @@ fun LevyraRoot(model: LevyraAppModel) {
     }
 
     val chromePlaybackFlow = remember(model) {
-        model.playbackController.state
+        model.relayController.playerState
             .map(PlaybackUiState::withoutTransientUiTicks)
             .distinctUntilChanged()
     }
     val playback by chromePlaybackFlow.collectAsState(
-        initial = model.playbackController.state.value.withoutTransientUiTicks()
+        initial = model.relayController.playerState.value.withoutTransientUiTicks()
     )
 
     val strings = stringsFor(settings.language, settings.displayName)
@@ -146,13 +156,23 @@ fun LevyraRoot(model: LevyraAppModel) {
     var vlcStatus by remember { mutableStateOf("") }
     var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
 
-    val playerVisible = !playback.queue.isEmpty
+    val relay by model.relayController.state.collectAsState()
+    val relayStrings = SharedStrings.forCode(settings.language.tag)
+    val playerVisible = !playback.queue.isEmpty || relay.activeDeviceId != null
     val favoriteIds = remember(library.favorites) {
         library.favorites.mapTo(HashSet<String>()) { it.id }
     }
 
     LaunchedEffect(model) {
         model.notices.collect { message -> snackbarState.showSnackbar(message) }
+    }
+
+    val relayNotice = relay.notice
+    LaunchedEffect(relayNotice?.id) {
+        if (relayNotice != null) {
+            model.relayController.dismissNotice(relayNotice.id)
+            snackbarState.showSnackbar(relayNoticeText(relayNotice, relayStrings))
+        }
     }
 
     LaunchedEffect(playback.current?.id, destination) {
@@ -564,6 +584,7 @@ fun LevyraRoot(model: LevyraAppModel) {
                                                 )
 
                                                 Destination.SETTINGS -> SettingsScreen(
+                                                    relayController = model.relayController,
                                                     settings = settings,
                                                     dataDirectory = model.paths.root.toString(),
                                                     vlcStatus = vlcStatus,
@@ -661,6 +682,34 @@ fun LevyraRoot(model: LevyraAppModel) {
                                 .align(Alignment.BottomCenter)
                                 .padding(bottom = if (playerVisible) 104.dp else 18.dp)
                         )
+
+                        val pairing = relay.incomingPairing
+                        if (pairing != null) {
+                            AlertDialog(
+                                onDismissRequest = {},
+                                title = { Text(relayText(relayStrings.relayPairingTitle, device = pairing.peer.name)) },
+                                text = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                        Text(relayText(relayStrings.relayPairingBody, device = pairing.peer.name))
+                                        Text(relayStrings.relayPairingCode, style = MaterialTheme.typography.labelMedium)
+                                        Text(
+                                            pairing.code.chunked(3).joinToString(" "),
+                                            style = MaterialTheme.typography.displaySmall
+                                        )
+                                    }
+                                },
+                                confirmButton = {
+                                    Button(onClick = { model.relayController.decidePairing(pairing.requestId, approved = true) }) {
+                                        Text(relayStrings.relayAllow)
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { model.relayController.decidePairing(pairing.requestId, approved = false) }) {
+                                        Text(relayStrings.relayDeny)
+                                    }
+                                }
+                            )
+                        }
 
                         val pending = pendingPlaylistTrack
                         if (pending != null) {
@@ -850,14 +899,15 @@ private fun NowPlayingHost(
     model: LevyraAppModel,
     actions: TrackActions
 ) {
-    val playback by remember(model) {
-        model.playbackController.state.map(PlaybackUiState::withoutTransientUiTicks).distinctUntilChanged()
-    }.collectAsState(initial = model.playbackController.state.value.withoutTransientUiTicks())
+    val playbackFlow = model.relayController.playerState
+    val playback by remember(playbackFlow) {
+        playbackFlow.map(PlaybackUiState::withoutTransientUiTicks).distinctUntilChanged()
+    }.collectAsState(initial = playbackFlow.value.withoutTransientUiTicks())
     val lyrics by model.lyricsController.lyrics.collectAsState()
     val settings by model.settings.collectAsState()
     NowPlayingScreen(
         state = playback,
-        playbackStateFlow = model.playbackController.state,
+        playbackStateFlow = playbackFlow,
         lyricsState = lyrics,
         actions = actions,
         onBack = model::back,
@@ -874,16 +924,24 @@ private fun PlayerBarHost(
     destination: Destination,
     modifier: Modifier = Modifier
 ) {
-    val playback by remember(model) {
-        model.playbackController.state
+    val barFlow = model.relayController.playerState
+    val barState by remember(model) {
+        barFlow
             .map(com.luc4n3x.levyra.desktop.app.state.PlaybackUiState::withoutTransientUiTicks)
             .distinctUntilChanged()
-    }.collectAsState(initial = model.playbackController.state.value.withoutTransientUiTicks())
+    }.collectAsState(initial = barFlow.value.withoutTransientUiTicks())
     val settings by model.settings.collectAsState()
+    val relay by model.relayController.state.collectAsState()
+    val relayStrings = SharedStrings.forCode(settings.language.tag)
+    val remoteDevice = relay.activeDevice?.takeIf { relay.controllingRemote }
+    val playback = if (remoteDevice == null) barState else barState.copy(
+        streamLabel = relayText(relayStrings.relayPlayingOn, device = remoteDevice.name),
+        unavailableReason = ""
+    )
 
     PlayerBar(
         state = playback,
-        playbackStateFlow = model.playbackController.state,
+        playbackStateFlow = barFlow,
         isFavorite = playback.current?.let { current ->
             library.favorites.any { it.id == current.id }
         } ?: false,
@@ -907,16 +965,27 @@ private fun PlayerBarHost(
         onSleepAtEndOfTrack = model.playbackController::sleepAtEndOfTrack,
         onCancelSleepTimer = model.playbackController::cancelSleepTimer,
         onClose = {
-            model.closeQueue()
-            model.playbackController.clearQueue()
-            if (destination == Destination.NOW_PLAYING) {
-                model.navigate(Destination.HOME)
+            if (remoteDevice != null) {
+                model.relayController.disconnect()
+            } else {
+                model.closeQueue()
+                model.playbackController.clearQueue()
+                if (destination == Destination.NOW_PLAYING) {
+                    model.navigate(Destination.HOME)
+                }
             }
         },
         onOpenNowPlaying = { model.navigate(Destination.NOW_PLAYING) },
         settings = settings,
         onUpdateSettings = model::updateSettings,
-        modifier = modifier
+        modifier = modifier,
+        relaySlot = {
+            RelayButton(
+                controller = model.relayController,
+                strings = relayStrings,
+                localHasQueue = !model.playbackController.state.value.queue.isEmpty
+            )
+        }
     )
 }
 

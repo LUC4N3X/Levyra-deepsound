@@ -472,6 +472,16 @@ On Desktop, `DesktopYoutubeMusicAccounts` links accounts either by scanning a lo
 
 Unison, implemented in `JamController` and `LanJamHostTransport`, keeps the active queue and player as the single playback source of truth. The host binds only to a private IPv4 address and issues session codes carrying the LAN endpoint plus a 128-bit `SecureRandom` secret while rejecting legacy 40-bit codes. Authenticated sockets track participant permissions and monotonic state revisions, and guests reconnect with bounded retries without keeping a permanent background service.
 
+### 12.2.1 Relay device handoff and remote control
+
+Relay complements Unison. Unison keeps several devices listening together; Relay moves one playback session between devices and lets one device control another. The shared core lives in `feature/relay/Relay*.kt` and is compiled into Desktop through the `desktop/core` include pattern, so Android, Windows and Linux run the same protocol, crypto and engine code.
+
+- **Discovery:** DNS-SD service `_relaymusic._tcp` with TXT keys `id`, `name`, `platform` and `v`. Android uses `NsdManager` (`AndroidRelayDiscovery`); Desktop uses JmDNS on up to four site-local IPv4 interfaces (`JmdnsRelayDiscovery`). No accounts, cloud or relay servers.
+- **Transport:** TCP with 4-byte length-prefixed frames (1 MiB cap). The host accepts only loopback, private, link-local, ULA and CGNAT peers, caps eight controllers plus four concurrent handshakes, and polls the local player every 500 ms only while a controller is connected.
+- **Security.** Each device keeps a long-term P-256 identity in Android Keystore-wrapped preferences or the Desktop secure store. The device ID is derived from the identity key and must match the DNS-SD advertisement. Both identities sign the handshake transcript, which establishes directional AES-256-GCM keys through ECDH and HKDF-SHA256 and provides a six-digit verification code. The initiator selects the target and the receiving device approves the matching code. Reconnection skips pairing only while both devices retain trust. Revocation closes the live session.
+- **Handoff.** The source pauses before the target adopts the queue, position, shuffle and repeat. If the target explicitly declines, the source restores the prior playback state. If the adoption reply is lost, the source stays paused to avoid duplicate playback. The receiver matches local-only tracks by normalized title and artist and reports skipped tracks. Queues above 300 tracks stay on the source device.
+- **Lifecycle:** Relay stays dormant until the user opens the device picker once, so updates do not start a listener or advertise. The engine runs in the ViewModel or Desktop app scope without a new background service, reconnects with capped exponential backoff, and stops permanently on denial, revocation or identity change.
+
 ### 12.3 Network routing and `:diagnostics` crash reports
 
 `LevyraNetworkConfiguration` owns custom DNS and proxy settings stored in `LevyraNetworkStore` with Keystore-backed proxy credentials, rebuilds shared HTTP clients on generation changes and runs optional local ByeDPI compatibility routing on Android.

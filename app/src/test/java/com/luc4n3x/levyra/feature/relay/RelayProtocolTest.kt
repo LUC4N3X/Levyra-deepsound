@@ -1,0 +1,136 @@
+package com.luc4n3x.levyra.feature.relay
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class RelayProtocolTest {
+
+    @Test
+    fun stateRoundTripKeepsPlayerFieldsAndQueue() {
+        val queue = listOf(relayTrack("a"), relayTrack("b"))
+        val state = RelayPlayerState(
+            revision = 7,
+            track = queue[1],
+            playing = true,
+            positionMs = 42_000,
+            durationMs = 180_000,
+            shuffle = true,
+            repeat = RelayRepeat.One,
+            volume = 55,
+            queue = queue,
+            queueIndex = 1
+        )
+
+        val decoded = RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(state, includesQueue = true)))
+
+        assertEquals(RelayMessage.State(state, includesQueue = true), decoded)
+    }
+
+    @Test
+    fun stateWithoutQueueIsMarkedSoTheReceiverKeepsItsCopy() {
+        val state = RelayPlayerState(track = relayTrack("a"), queue = listOf(relayTrack("a")), queueIndex = 0)
+
+        val decoded = RelayProtocol.decode(RelayProtocol.encode(RelayMessage.State(state, includesQueue = false))) as RelayMessage.State
+
+        assertEquals(false, decoded.includesQueue)
+        assertTrue(decoded.state.queue.isEmpty())
+    }
+
+    @Test
+    fun commandsRoundTrip() {
+        val commands = listOf(
+            RelayCommand.Play,
+            RelayCommand.Pause,
+            RelayCommand.Next,
+            RelayCommand.Previous,
+            RelayCommand.ClearQueue,
+            RelayCommand.Seek(1_234),
+            RelayCommand.Volume(40),
+            RelayCommand.Shuffle(true),
+            RelayCommand.Repeat(RelayRepeat.All),
+            RelayCommand.Jump(3),
+            RelayCommand.Remove(2),
+            RelayCommand.PlayTracks(listOf(relayTrack("x"), relayTrack("y")), 1),
+            RelayCommand.Enqueue(listOf(relayTrack("z")), next = true),
+            RelayCommand.PlayLibrary(listOf("local:1", "local:2"), 1)
+        )
+
+        commands.forEach { command ->
+            assertEquals(RelayMessage.Command(command), RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Command(command))))
+        }
+    }
+
+    @Test
+    fun discoveryKeepsTheIpv6InterfaceScope() {
+        val advert = RelayAdvert("a".repeat(32), "Phone", RelayPlatform.Android, 12345)
+        val address = "fe80::1234%wlan0"
+
+        assertEquals(address, RelayServiceInfo.endpoint(RelayServiceInfo.txt(advert), address, advert.port, advert.name)?.host)
+    }
+
+    @Test
+    fun transferMessagesRoundTrip() {
+        val session = RelaySession(listOf(relayTrack("a"), relayTrack("b")), 1, 9_000, true, false, RelayRepeat.All)
+
+        assertEquals(RelayMessage.Adopt(5, session), RelayProtocol.decode(RelayProtocol.encode(RelayMessage.Adopt(5, session))))
+        assertEquals(
+            RelayMessage.ReleaseResponse(6, session),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.ReleaseResponse(6, session)))
+        )
+        assertEquals(
+            RelayMessage.AdoptResponse(5, RelayAdoptResult(true, 2)),
+            RelayProtocol.decode(RelayProtocol.encode(RelayMessage.AdoptResponse(5, RelayAdoptResult(true, 2))))
+        )
+    }
+
+    @Test
+    fun artworkResponseKeepsBytesAndDropsOversizedPayloads() {
+        val small = RelayProtocol.decode(RelayProtocol.encode(RelayMessage.ArtworkResponse(1, byteArrayOf(9, 8, 7)))) as RelayMessage.ArtworkResponse
+        val large = RelayProtocol.decode(
+            RelayProtocol.encode(RelayMessage.ArtworkResponse(2, ByteArray(RelayProtocol.MAX_ARTWORK_BYTES + 1)))
+        ) as RelayMessage.ArtworkResponse
+
+        assertArrayEquals(byteArrayOf(9, 8, 7), small.data)
+        assertNull(large.data)
+    }
+
+    @Test
+    fun malformedAndHostileFramesAreRejected() {
+        assertNull(RelayProtocol.decode(ByteArray(0)))
+        assertNull(RelayProtocol.decode("not json".toByteArray()))
+        assertNull(RelayProtocol.decode("""{"t":"unknown"}""".toByteArray()))
+        assertNull(RelayProtocol.decode("""{"t":"cmd","op":"jump","index":-4}""".toByteArray()))
+        assertNull(RelayProtocol.decode("""{"t":"cmd","op":"playTracks","tracks":[]}""".toByteArray()))
+        assertNull(RelayProtocol.decode("""{"t":"adopt","req":1,"session":{"tracks":[]}}""".toByteArray()))
+        assertNull(RelayProtocol.decode(ByteArray(RelayProtocol.MAX_FRAME_BYTES + 1) { 'a'.code.toByte() }))
+    }
+
+    @Test
+    fun untrustedTextIsSanitizedAndBounded() {
+        val raw = """{"t":"state","track":{"id":"a","title":"Bad\u0000Title","artist":"${"x".repeat(900)}","art":"javascript:alert(1)"},"vol":900}"""
+
+        val state = (RelayProtocol.decode(raw.toByteArray()) as RelayMessage.State).state
+
+        assertEquals("BadTitle", state.track?.title)
+        assertEquals(300, state.track?.artist?.length)
+        assertEquals("", state.track?.artworkUrl)
+        assertEquals(100, state.volume)
+    }
+
+    @Test
+    fun serviceInfoRejectsMalformedAdverts() {
+        val advert = RelayAdvert("0123456789abcdef0123456789abcdef", "Desk", RelayPlatform.Linux, 4242)
+        val txt = RelayServiceInfo.txt(advert)
+
+        assertEquals(
+            RelayEndpoint(advert.deviceId, "Desk", RelayPlatform.Linux, "192.168.1.4", 4242),
+            RelayServiceInfo.endpoint(txt, "192.168.1.4", 4242, "Desk")
+        )
+        assertNull(RelayServiceInfo.endpoint(txt + ("id" to "nothex"), "192.168.1.4", 4242, "Desk"))
+        assertNull(RelayServiceInfo.endpoint(txt + ("v" to "99"), "192.168.1.4", 4242, "Desk"))
+        assertNull(RelayServiceInfo.endpoint(txt, "192.168.1.4", 0, "Desk"))
+    }
+}

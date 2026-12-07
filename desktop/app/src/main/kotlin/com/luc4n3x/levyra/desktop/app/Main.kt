@@ -89,12 +89,12 @@ fun main(args: Array<String>) {
         val settings by container.settingsStore.settings.collectAsState()
         val library by container.libraryStore.library.collectAsState()
         val chromePlaybackFlow = remember(container) {
-            container.playbackController.state
+            container.appModel.relayController.playerState
                 .map(PlaybackUiState::withoutTransientUiTicks)
                 .distinctUntilChanged()
         }
         val playback by chromePlaybackFlow.collectAsState(
-            initial = container.playbackController.state.value.withoutTransientUiTicks()
+            initial = container.appModel.relayController.playerState.value.withoutTransientUiTicks()
         )
         val strings = stringsFor(settings.language)
 
@@ -224,9 +224,9 @@ fun main(args: Array<String>) {
                     applyShortcut(
                         action = action,
                         container = container,
-                        playback = container.playbackController.state.value,
+                        playback = container.appModel.relayController.playerState.value,
                         onToggleMiniPlayer = {
-                            if (container.playbackController.state.value.current != null) {
+                            if (container.appModel.relayController.playerState.value.current != null) {
                                 miniPlayerVisible = !miniPlayerVisible
                             }
                         }
@@ -331,7 +331,7 @@ private fun MiniPlayerHost(
     onOpenMain: () -> Unit,
     onClose: () -> Unit
 ) {
-    val playback by container.playbackController.state.collectAsState()
+    val playback by container.appModel.relayController.playerState.collectAsState()
     val current = playback.current ?: return
     MiniPlayerWindow(
         state = playback,

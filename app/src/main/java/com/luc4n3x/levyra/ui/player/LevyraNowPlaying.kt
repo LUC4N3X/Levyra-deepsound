@@ -367,6 +367,8 @@ private fun LevyraNowPlayingContent(
         )
     }
     var showActions by remember { mutableStateOf(false) }
+    var showRelay by remember { mutableStateOf(false) }
+    val relayState by viewModel.relayViewModel.relayState.collectAsStateWithLifecycle()
     var dislikeUndoTrack by remember { mutableStateOf<Track?>(null) }
     LaunchedEffect(dislikeUndoTrack) {
         if (dislikeUndoTrack != null) {
@@ -1709,16 +1711,24 @@ private fun LevyraNowPlayingContent(
             ) {
                 headerBlock()
                 if (track == null) {
-                    Box(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 48.dp),
-                        contentAlignment = Alignment.Center
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd)
                     ) {
                         Text(
                             text = strings.emptyPlayer,
                             color = surfaces.contentMuted,
                             fontSize = 14.sp
+                        )
+                        RelayRouteChip(
+                            relay = relayState,
+                            strings = strings,
+                            contentColor = surfaces.content,
+                            containerColor = surfaces.controlQuiet,
+                            onClick = { showRelay = true }
                         )
                     }
                 } else {
@@ -1960,6 +1970,20 @@ private fun LevyraNowPlayingContent(
                 ) + sheetActions,
                 castContent = if (!state.isVideoMode && !liveRadio) {
                     {
+                        androidx.compose.foundation.layout.FlowRow(
+                            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+                        ) {
+                        RelayRouteChip(
+                            relay = relayState,
+                            strings = strings,
+                            contentColor = surfaces.content,
+                            containerColor = surfaces.controlQuiet,
+                            onClick = {
+                                showActions = false
+                                showRelay = true
+                            }
+                        )
                         if (appleMusicPlayer) {
                             com.luc4n3x.levyra.feature.cast.CastRouteChip(
                                 label = strings.playerGoogleCast,
@@ -1973,6 +1997,7 @@ private fun LevyraNowPlayingContent(
                                 contentColor = surfaces.content,
                                 containerColor = surfaces.controlQuiet
                             )
+                        }
                         }
                     }
                 } else {
@@ -1995,6 +2020,18 @@ private fun LevyraNowPlayingContent(
                 } else {
                     null
                 }
+            )
+        }
+
+        if (showRelay) {
+            RelaySheet(
+                viewModel = viewModel.relayViewModel,
+                relay = relayState,
+                strings = strings,
+                surfaces = surfaces,
+                animated = animated,
+                localHasQueue = state.queue.isNotEmpty(),
+                onDismiss = { showRelay = false }
             )
         }
 

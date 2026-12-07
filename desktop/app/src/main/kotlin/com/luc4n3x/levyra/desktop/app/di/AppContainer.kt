@@ -23,6 +23,7 @@ import com.luc4n3x.levyra.desktop.app.state.LocalMusicController
 import com.luc4n3x.levyra.desktop.app.state.LyricsController
 import com.luc4n3x.levyra.desktop.app.state.OfflineDownloadController
 import com.luc4n3x.levyra.desktop.app.state.PlaybackController
+import com.luc4n3x.levyra.desktop.app.state.RelayController
 import com.luc4n3x.levyra.desktop.app.state.SoundtrackController
 import com.luc4n3x.levyra.desktop.app.state.MoodsController
 import com.luc4n3x.levyra.desktop.app.state.HomeFeedController
@@ -197,6 +198,15 @@ class AppContainer {
 
     private val exploreController = ExploreController(scope, chartsRepository)
 
+    private val relayController = RelayController(
+        scope = scope,
+        paths = paths,
+        settingsStore = settingsStore,
+        playback = playbackController,
+        localLibrary = localLibraryStore,
+        library = libraryStore
+    )
+
     private val podcastController = PodcastController(scope, PodcastRepository(), PodcastLibraryStore.create(paths), playbackController)
 
     val appModel: LevyraAppModel = LevyraAppModel(
@@ -256,11 +266,13 @@ class AppContainer {
         ),
         youtubeMusicAccounts = youtubeMusicAccounts,
         browserCookieImport = browserCookieImport,
-        playlistSync = playlistSync
+        playlistSync = playlistSync,
+        relayController = relayController
     )
 
     init {
         scope.launch { youtubeMusicAccounts.load() }
+        relayController.start()
         val playlistSyncRequests = Channel<Unit>(Channel.CONFLATED)
         scope.launch {
             for (request in playlistSyncRequests) {
@@ -304,6 +316,7 @@ class AppContainer {
     }
 
     fun shutdown() {
+        relayController.shutdown()
         localMusicController.shutdown()
         updateController.shutdown()
         downloadController.shutdown()
