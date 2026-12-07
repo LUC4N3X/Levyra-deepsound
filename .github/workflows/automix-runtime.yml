@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Export and convert Beat This! final0
@@ -36,7 +36,7 @@ jobs:
           diff -u modules/automix-native/required_operators_and_types.config out/ort/operators.config
           sha256sum out/ort/beat-this-final0-q8-v1.ort | tee out/ort/beat-this-final0-q8-v1.ort.sha256
           stat -c '%s %n' out/ort/beat-this-final0-q8-v1.ort
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: automix-model
           path: |
@@ -52,8 +52,8 @@ jobs:
       matrix:
         abi: [arm64-v8a, armeabi-v7a, x86_64, x86]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install build tools
@@ -69,7 +69,7 @@ jobs:
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
           WORK: ${{ runner.temp }}/automix
         run: bash modules/automix-native/build_runtime.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: automix-runtime-${{ matrix.abi }}
           path: ${{ runner.temp }}/automix/jniLibs
