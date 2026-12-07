@@ -49,3 +49,7 @@ Hard limits and traps found in Levyra Compose code.
   mean level: the old Reactive Aura swelled 0.5% on the default preset and
   users read it as static. A beat should move scale by roughly 8-20% and add a
   bloom behind the artwork; a steady level must not fire beats.
+- A lazy row fed by two concatenated catalog lists (`homeAlbums +
+  exploreNewReleases`) must dedupe with the same expression as its `key`: one
+  album present in both lists crashed Settings with "Key ... was already used"
+  (#1493, #1494).

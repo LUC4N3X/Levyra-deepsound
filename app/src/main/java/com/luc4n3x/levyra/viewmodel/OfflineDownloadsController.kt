@@ -226,6 +226,8 @@ internal class OfflineDownloadsController(
             }
         } catch (_: FileNotFoundException) {
             if (uri.authority == MediaStore.AUTHORITY) null else 0L
+        } catch (_: SecurityException) {
+            if (uri.authority == MediaStore.AUTHORITY) null else 0L
         } catch (_: Exception) {
             0L
         }

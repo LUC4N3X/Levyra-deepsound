@@ -1,0 +1,104 @@
+[thresholds]
+comment_confidence = 0.68
+related_confidence = 0.58
+strong_diagnostic_confidence = 0.78
+min_meaningful_terms = 5
+max_matches = 3
+
+[history]
+include_open = true
+include_closed = true
+closed_lookback_days = 120
+max_open_issues = 500
+max_closed_issues = 400
+only_match_older = true
+
+[exclusions]
+ignore_labels = [
+  "not a duplicate",
+  "wontfix",
+  "invalid",
+  "security",
+  "pinned",
+  "tracking",
+]
+skip_candidate_labels = [
+  "duplicate",
+  "invalid",
+  "spam",
+]
+ignore_authors = []
+ignore_bots = true
+ignore_title_prefixes = [
+  "[meta]",
+  "[tracking]",
+  "[rfc]",
+]
+
+[comments]
+duplicate_label = "possible duplicate"
+label_color = "fbca04"
+label_description = "May already be tracked in another issue"
+update_existing = true
+remove_label_when_unmatched = true
+retract_comment_when_unmatched = true
+include_candidate_titles = false
+max_comments_per_run = 15
+dry_run = false
+header_text = "This may already be tracked in:"
+footer_text = "If your case has a different cause or setup, reply with what differs so it stays tracked separately."
+retracted_text = "Updated details no longer match an earlier report closely enough to flag this as a possible duplicate."
+
+[templates]
+extra_ignored_sections = [
+  "levyra version",
+  "levyra version or build",
+  "smartphone model",
+  "android version and rom",
+  "result on physical hardware",
+  "alternatives considered",
+]
+log_section_prefixes = [
+  "logs",
+  "error details",
+  "puredirect diagnostic report",
+  "crash report",
+  "stack trace",
+]
+extra_boilerplate_phrases = [
+  "thanks for taking the time to report a problem",
+  "thanks for taking the time to suggest an improvement",
+  "incomplete reports may be closed if there is not enough information",
+  "levyra closed unexpectedly because of an uncaught",
+  "levyra playback diagnostics",
+  "anrs and native crashes are rebuilt from the android exit record on the next launch",
+  "native crashes, anrs and system kills are not automatically captured",
+  "usb transfer counters alone establish host-side transfer",
+]
+app_package_prefixes = [
+  "com.luc4n3x.levyra.",
+]
+
+[templates.custom_synonyms]
+innertube = "cx_extractor"
+extractor = "cx_extractor"
+youtube = "cx_extractor"
+puredirect = "cx_usb_dac"
+dac = "cx_usb_dac"
+usbdac = "cx_usb_dac"
+bitperfect = "cx_usb_dac"
+libvlc = "cx_desktop_player"
+SponsorBlock = "cx_sponsorblock"
+sponsorblock = "cx_sponsorblock"
+
+[security]
+allowed_api_hosts = ["api.github.com"]
+max_title_chars = 512
+max_body_chars = 131072
+trusted_bot_logins = ["github-actions[bot]"]
+
+[cache]
+enabled = true
+ttl_seconds = 86400
+max_entries = 1200
+max_bytes = 8388608
