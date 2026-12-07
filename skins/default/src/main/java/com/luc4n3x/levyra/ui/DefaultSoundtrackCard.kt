@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -109,7 +110,7 @@ internal fun DefaultSoundtrackCard(
                 val trim = DefaultSoundtrackTrailTrim.roundToPx().coerceAtMost(placeable.height)
                 layout(placeable.width, placeable.height - trim) { placeable.place(0, 0) }
             }
-            .then(if (scrollMotion && scroll != null) Modifier.soundtrackScrollAway(scroll) else Modifier)
+            .then(if (scrollMotion && scroll != null) Modifier.soundtrackScrollAway(scroll, LocalLevyraVisualCapabilities.current.heavyBlur) else Modifier)
     ) {
         if (artworkUrl.isNotBlank()) {
             Box(

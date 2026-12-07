@@ -23,7 +23,7 @@ private const val HERO_SOFT_BY = 0.55f
 private const val HERO_FADE_FROM = 0.2f
 private const val HERO_FADE_TO = 0.85f
 
-internal fun Modifier.homeHeroScrollAway(list: LazyListState, itemKey: Any): Modifier =
+internal fun Modifier.heroScrollAway(list: LazyListState, itemKey: Any): Modifier =
     graphicsLayer {
         val progress = list.heroProgress(itemKey)
         val moving = progress > 0f && progress < HERO_FADE_TO

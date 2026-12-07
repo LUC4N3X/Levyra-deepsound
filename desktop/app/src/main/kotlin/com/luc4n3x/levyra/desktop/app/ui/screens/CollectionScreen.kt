@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,10 +86,12 @@ fun CollectionScreen(
     val tracks = state.page.tracks
     val gutter = Modifier.padding(horizontal = CollectionGutter)
 
+    val listState = rememberLazyListState()
     ScrollableColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        state = listState
     ) {
         val ref = state.ref
         if (ref == null) {
@@ -100,8 +103,9 @@ fun CollectionScreen(
                 }
             }
         } else {
-            item {
+            item(key = COLLECTION_HERO_KEY) {
                 CollectionHero(
+                    modifier = Modifier.heroScrollAway(listState, COLLECTION_HERO_KEY),
                     ref = ref,
                     metadata = state.metadata.ifBlank { "${tracks.size} ${strings.playlistTracks}" },
                     enabled = tracks.isNotEmpty(),
@@ -187,12 +191,13 @@ private fun CollectionHero(
     onPlayAll: () -> Unit,
     onShuffleAll: () -> Unit,
     onEnqueueAll: () -> Unit,
-    onDownloadAll: () -> Unit
+    onDownloadAll: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val strings = LocalStrings.current
     val canvas = MaterialTheme.colorScheme.surfaceContainerLowest
     val request = rememberArtworkRequest(ref.artworkUrl)
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth().clipToBounds().background(canvas)) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().clipToBounds().background(canvas)) {
         val coverSize = (maxWidth * CoverShare).coerceIn(CoverMinSize, CoverMaxSize)
         if (request != null) {
             AsyncImage(
@@ -350,6 +355,7 @@ private fun HeroIconButton(icon: ImageVector, label: String, enabled: Boolean, o
 
 private val CollectionGutter = 28.dp
 private val StackedHeroWidth = 720.dp
+private const val COLLECTION_HERO_KEY = "collection-hero"
 private val CoverMinSize = 184.dp
 private val CoverMaxSize = 264.dp
 private val BackdropBlur = 90.dp

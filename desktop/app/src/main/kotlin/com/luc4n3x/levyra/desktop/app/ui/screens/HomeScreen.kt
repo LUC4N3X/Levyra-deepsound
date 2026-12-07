@@ -184,7 +184,7 @@ fun HomeScreen(
         state = homeListState
     ) {
         item(key = HOME_HERO_KEY) {
-            Box(Modifier.homeHeroScrollAway(homeListState, HOME_HERO_KEY)) {
+            Box(Modifier.heroScrollAway(homeListState, HOME_HERO_KEY)) {
                 HomeSoundtrack(
                     soundtrack, quickPicks, library.excludedArtists, currentTrack, isPlaying, displayName,
                     actions, onTogglePlayback, onOpenMoods, onOpenPodcast

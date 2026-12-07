@@ -291,7 +291,7 @@ internal fun ImmersiveMediaHero(
             }
         }
     } else {
-        Column(modifier = modifier.fillMaxWidth()) {
+        Column(modifier = modifier.fillMaxWidth().immersiveHeroScrollAway(motion)) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -299,14 +299,14 @@ internal fun ImmersiveMediaHero(
                     .immersiveHeroFrame(motion)
             ) {
                 val blurBand = LevyraIsDefaultSkin && artworkUrl.isNotBlank()
-                Box(modifier = Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) {
+                Box(modifier = Modifier.matchParentSize()) {
                     artwork()
                     if (blurBand) {
                         SoftArtworkBand(artworkUrl, ImmersiveHeroBandStart, ImmersiveHeroBandSolid, Modifier.matchParentSize())
                     }
                 }
                 val scrim = remember(colors.base, blurBand) { immersiveHeroScrim(colors.base, blurBand) }
-                Box(modifier = Modifier.fillMaxSize().background(scrim).immersiveHeroDim(motion, colors.base))
+                Box(modifier = Modifier.fillMaxSize().background(scrim))
                 ImmersiveMediaMetadata(
                     title = title,
                     overline = overline,
@@ -319,7 +319,6 @@ internal fun ImmersiveMediaHero(
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
                         .padding(start = gutter, end = gutter, bottom = 2.dp)
-                        .immersiveHeroTitleMotion(motion)
                 )
             }
             val tail = remember(colors.base) {

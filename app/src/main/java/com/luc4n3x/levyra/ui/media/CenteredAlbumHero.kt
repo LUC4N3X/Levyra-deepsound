@@ -85,21 +85,20 @@ internal fun CenteredAlbumHero(
             1f to colors.base
         )
     }
-    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = modifier.fillMaxWidth().immersiveHeroScrollAway(motion), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(heroHeight)
                 .immersiveHeroFrame(motion)
         ) {
-            Box(Modifier.matchParentSize().immersiveHeroArtworkMotion(motion)) { artwork() }
-            Box(Modifier.fillMaxSize().background(fade).immersiveHeroDim(motion, colors.base))
+            Box(Modifier.matchParentSize()) { artwork() }
+            Box(Modifier.fillMaxSize().background(fade))
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = gutter)
-                    .immersiveHeroTitleMotion(motion),
+                    .padding(horizontal = gutter),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
