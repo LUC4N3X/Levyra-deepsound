@@ -109,7 +109,7 @@ class MaterialExpressiveContractTest {
     }
 
     @Test
-    fun `material3 expressive uses the stable 1.5 api surface`() {
+    fun `material3 expressive uses the stable api surface`() {
         val versions = source(
             "gradle/libs.versions.toml",
             "../gradle/libs.versions.toml"
