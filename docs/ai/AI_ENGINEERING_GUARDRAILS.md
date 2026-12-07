@@ -289,20 +289,14 @@ modify repository settings.
 
 ## Delivery
 
-For every substantial AI-assisted implementation, report:
+Report with the Result Card defined in root `AGENTS.md`. For a substantial
+AI-assisted implementation, its lines also carry:
 
-- requested outcome;
-- architecture owner reused or changed;
-- exact production files changed;
-- new abstractions introduced and why each is necessary;
-- material assumptions or unresolved tradeoffs;
-- verification target for each non-trivial step;
-- diff size/statistics when available;
-- focused and broader validation performed;
-- pre-delivery `code-review` result;
-- blocked or unverified checks;
-- remaining risk;
-- publication state.
+- `CHANGED`: the architecture owner reused or changed, and each new abstraction
+  with the reason it is necessary;
+- `VERIFIED`: focused and broader validation, diff statistics when available,
+  and the pre-delivery `code-review` result;
+- `ASSUMPTIONS`: unresolved tradeoffs.
 
 Never present code volume, autonomous agent activity, or a green build alone as
 proof of a good change.

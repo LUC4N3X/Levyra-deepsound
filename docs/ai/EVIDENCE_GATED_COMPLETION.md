@@ -85,13 +85,11 @@ or more generated code.
 
 ## Delivery
 
-For substantial work, map each requested outcome to its direct evidence and
-report:
-
-- passed gates and the exact checks that proved them;
-- failed, blocked, or unrun gates;
-- final diff/review state;
-- publication state separately from implementation state.
+For substantial work, map each requested outcome to its direct evidence in the
+root `AGENTS.md` Result Card: `VERIFIED` holds each gate's exact check and its
+`PASS` or `FAIL` result, including the final diff/review state; `UNTESTED`
+holds `BLOCKED` and `UNRUN` gates; `DONE` states the publication state
+separately from the implementation state.
 
 If a required check cannot run, say so plainly and leave the corresponding gate
 open.

@@ -128,6 +128,6 @@ python3 scripts/validate_agent_config.py
 python3 scripts/validate_ai_efficiency.py
 ```
 
-For a PR, also run Levyra's required full quality gate and inspect the complete
-final diff. A missing Node.js/npm, network connection, Python runtime, or
+For a PR, also run Levyra's mandatory fast quality gate and inspect the
+complete final diff. A missing Node.js/npm, network connection, Python runtime, or
 platform-compatible Headroom binary is `BLOCKED`, not `PASS`.

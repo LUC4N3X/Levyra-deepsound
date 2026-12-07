@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -154,6 +155,17 @@ class AgentHarnessTest(unittest.TestCase):
         self.assertEqual(1, state["edit_generation"])
         self.assertIn("sample.kt", state["edited_paths"])
         self.assertEqual("Also keep video mode unchanged", state["latest_prompt"])
+
+    def test_hard_contract_reaches_non_claude_runtimes_only(self) -> None:
+        with patch.dict("os.environ", {}, clear=False):
+            os.environ.pop("CLAUDE_PROJECT_DIR", None)
+            codex = self.capture(harness.user_prompt, {"session_id": "c", "prompt": "Fix playback"})
+            os.environ["CLAUDE_PROJECT_DIR"] = str(self.root)
+            claude = self.capture(harness.user_prompt, {"session_id": "k", "prompt": "Fix playback"})
+        self.assertIn("Levyra hard contract", codex)
+        self.assertIn("Result Card", codex)
+        self.assertNotIn("Levyra hard contract", claude)
+        self.assertIn("Levyra guards active", claude)
 
     def test_compaction_reanchors_latest_task_state(self) -> None:
         self.capture(harness.user_prompt, {"session_id": "s", "prompt": "Fix playback without changing UI"})

@@ -349,7 +349,8 @@ python3 scripts/ai_quality_gate.py --profile fast
 python3 scripts/ai_quality_gate.py --profile full
 ```
 
-Use `fast` before commit and `full` before push or pull-request publication.
+`fast` is mandatory before commit and before push or pull-request publication.
+`full` is optional and runs only when the owner explicitly asks.
 When ChatGPT cannot execute commands, place both commands and the expected base
 branch in the Codex, Claude Code, Antigravity, OpenCode, or OpenClaw handoff and
 do not describe the change as validated. Review the complete diff after the

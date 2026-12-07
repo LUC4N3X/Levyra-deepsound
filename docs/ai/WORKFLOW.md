@@ -213,9 +213,9 @@ python3 scripts/ai_quality_gate.py --profile fast
 python3 scripts/ai_quality_gate.py --profile full
 ```
 
-The fast profile is required before commit. The full profile is required before
-push or pull-request publication and adds platform checks selected from the
-complete branch diff. GitHub PR Check repeats the fast preflight before its
+The fast profile is required before commit and before push or pull-request
+publication. The full profile is optional, runs only when the owner explicitly
+asks, and adds platform checks selected from the complete branch diff. GitHub PR Check repeats the fast preflight before its
 build, lint, manifest, and packaging checks. ChatGPT must run the commands when
 it has repository execution, or put them in the implementation handoff without
 claiming they passed. A reviewer bot or external skill is supplementary and

@@ -95,7 +95,8 @@ contract. Run the fast gate before commit or equivalent handoff:
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Run the full gate before publication when publication is authorized:
+The fast gate is the only mandatory local gate. Run the full gate only when the
+owner explicitly asks:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile full

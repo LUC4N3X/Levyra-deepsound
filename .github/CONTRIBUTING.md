@@ -24,17 +24,13 @@ The repository rules are in [AGENTS.md](../AGENTS.md).
 
 Start with the checks that cover your change, such as a unit test, module build or device check.
 
-Before committing:
+Before committing and before pushing or opening a PR:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Before pushing or opening a PR:
-
-```bash
-python3 scripts/ai_quality_gate.py --profile full
-```
+CI runs the complete validation on the PR. Run `python3 scripts/ai_quality_gate.py --profile full` locally only when a maintainer asks for it.
 
 For Android changes to playback, MediaSession, startup, lifecycle or memory performance, also run `.\scripts\levyra-device-qualification.ps1` in PowerShell.
 
