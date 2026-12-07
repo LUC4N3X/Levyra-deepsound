@@ -189,11 +189,11 @@ I build and maintain Levyra for Android, Windows and Linux on my own. Every feat
 
 <p>
   <a href="https://luc4n3x.pages.dev/"><picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=1">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=1">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-light.webp?v=1">
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author.webp?v=1">
-    <img src="docs/assets/levyra-studio-author.webp?v=1" width="660" alt="LUC4N3X, creator and maintainer of Levyra">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=2">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-light.webp?v=2">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author.webp?v=2">
+    <img src="docs/assets/levyra-studio-author.webp?v=2" width="660" alt="LUC4N3X, creator and maintainer of Levyra">
   </picture></a>
 </p>
 
