@@ -35,6 +35,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalHomeSectionHeader
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -172,21 +175,26 @@ fun HomeScreen(
         }
     }
 
+    val homeListState = rememberLazyListState()
+    CompositionLocalProvider(LocalHomeSectionHeader provides true) {
     ScrollableColumn(
         modifier = modifier.fillMaxWidth().then(homePageGlow()),
         contentPadding = PaddingValues(start = Gutter, end = Gutter, bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp)
+        verticalArrangement = Arrangement.spacedBy(HomeSectionStride),
+        state = homeListState
     ) {
-        item(key = "soundtrack") {
-            HomeSoundtrack(
-                soundtrack, quickPicks, library.excludedArtists, currentTrack, isPlaying, displayName,
-                actions, onTogglePlayback, onOpenMoods, onOpenPodcast
-            )
+        item(key = HOME_HERO_KEY) {
+            Box(Modifier.homeHeroScrollAway(homeListState, HOME_HERO_KEY)) {
+                HomeSoundtrack(
+                    soundtrack, quickPicks, library.excludedArtists, currentTrack, isPlaying, displayName,
+                    actions, onTogglePlayback, onOpenMoods, onOpenPodcast
+                )
+            }
         }
 
         if (library.pinnedArtists.isNotEmpty()) {
             item(key = "home-pinned-artists") {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                     ExpressiveSectionHeader(LevyraIcons.Disc, SectionTints.Lavender, shared.speedDialCopy().title)
                     ShelfRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(library.pinnedArtists, key = { it.id }) { artist ->
@@ -199,7 +207,7 @@ fun HomeScreen(
 
         if (orbitTracks.isNotEmpty()) {
             item(key = "orbit") {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                     ExpressiveSectionHeader(LevyraIcons.Disc, SectionTints.Lavender, shared.personalOrbitTitle, subtitles.orbit)
                     OrbitGrid(orbitTracks, onPlay = { index -> actions.onPlay(orbitTracks, index) })
                 }
@@ -234,7 +242,7 @@ fun HomeScreen(
             item(key = "curated-$index-${shelf.title}") {
                 val copy = remember(code) { LevyraMonoHomeStrings.forCode(code) }
                 val curatedTitle = if (index == 0) copy.mixedForYou else shelf.title
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                     ExpressiveSectionHeader(
                         LevyraIcons.Playlist,
                         SectionTints.Lavender,
@@ -264,7 +272,7 @@ fun HomeScreen(
 
         if (quickPicks.isNotEmpty()) {
             item(key = "quick") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                     ExpressiveSectionHeader(LevyraIcons.Shuffle, SectionTints.Amber, shared.quickPicks, subtitles.quickPicks) {
                         SectionPlayButton(strings.playAll) { actions.onPlay(quickPicks, 0) }
                     }
@@ -275,7 +283,12 @@ fun HomeScreen(
 
         homeCatalogSections(discover, feed, actions, artistPortraits, artistListeners, trendingArtists, code, strings, shared, subtitles, onOpenArtist, onOpenDiscover, onOpenNewReleases, onOpenTracks)
     }
+    }
 }
+
+private const val HOME_HERO_KEY = "soundtrack"
+private val HomeSectionStride = 40.dp
+private val HomeHeaderGap = 12.dp
 
 @Composable
 private fun HomeSoundtrack(
@@ -351,7 +364,7 @@ private fun LazyListScope.dailyDiscovery(
         item(key = "daily") {
             val strings = LocalStrings.current
             val code = strings.languageCode
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(
                     LevyraIcons.Radio,
                     SectionTints.Sky,
@@ -958,7 +971,7 @@ private fun LazyListScope.homeCatalogSections(
 ) {
     if (discover.freshCurrents.isNotEmpty()) {
         item(key = "albums") {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(
                     LevyraIcons.Disc,
                     SectionTints.Periwinkle,
@@ -982,7 +995,7 @@ private fun LazyListScope.homeCatalogSections(
 
     if (trendingArtists.isNotEmpty()) {
         item(key = "artists") {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(LevyraIcons.Artist, SectionTints.Rose, shared.trendingArtists, subtitles.trendingArtists)
                 ShelfRow(
                     modifier = Modifier.horizontalShelfBleed(Gutter),
@@ -1005,7 +1018,7 @@ private fun LazyListScope.homeCatalogSections(
     if (discover.genres.isNotEmpty()) {
         item(key = "genres") {
             val copy = remember(code) { genreChartCopy(code) }
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(LevyraIcons.Chart, SectionTints.Periwinkle, copy.shelfTitle, copy.shelfSubtitle)
                 ShelfRow(
                     modifier = Modifier.horizontalShelfBleed(Gutter),
@@ -1043,7 +1056,7 @@ private fun LazyListScope.homeCatalogSections(
 
     if (feed.videos.isNotEmpty()) {
         item(key = "videos") {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(LevyraIcons.Play, SectionTints.Sky, shared.homeTrendingVideoShelfTitle, subtitles.trendingVideos) {
                     SectionPlayButton(strings.playAll) { actions.onPlay(feed.videos, 0) }
                 }
@@ -1065,7 +1078,7 @@ private fun LazyListScope.homeCatalogSections(
             val country = remember(discover.country, code) {
                 Locale("", discover.country).getDisplayCountry(Locale.forLanguageTag(code)).ifBlank { discover.country }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(HomeHeaderGap)) {
                 ExpressiveSectionHeader(
                     LevyraIcons.Chart,
                     SectionTints.Amber,
