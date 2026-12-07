@@ -134,7 +134,7 @@ private fun ResonanceComment(snippet: ResonanceCommentSnippet?, tone: Color, onO
         }
         Row(Modifier.fillMaxWidth().height(ResonanceQuoteHeight - 40.dp)) {
             Box(Modifier.width(ResonanceQuoteRule).fillMaxHeight().clip(CircleShape).background(tone.copy(alpha = 0.7f)))
-            Box(Modifier.weight(1f).padding(start = 12.dp), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.weight(1f).fillMaxHeight().padding(start = 12.dp), contentAlignment = Alignment.CenterStart) {
                 when {
                     snippet?.isLoading == true -> ResonanceCommentPlaceholder()
                     snippet?.disabled == true -> ResonanceQuoteText(strings.commentsDisabled, muted = true)
