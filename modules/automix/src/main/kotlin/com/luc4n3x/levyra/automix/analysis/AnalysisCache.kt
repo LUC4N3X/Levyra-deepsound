@@ -174,7 +174,7 @@ class AnalysisCache(private val directory: File, private val maxEntries: Int = 1
         analysis
     }
 
-    fun put(analysis: TrackAnalysis) = synchronized(lock) {
+    fun put(analysis: TrackAnalysis): Unit = synchronized(lock) {
         if (!directory.isDirectory && !directory.mkdirs()) return
         val target = fileFor(analysis.trackKey)
         val temporary = File(directory, target.name + ".tmp")
