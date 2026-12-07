@@ -59,9 +59,10 @@ internal fun DefaultQuickPickCards(
 ) {
     val screenWidth = LocalConfiguration.current.screenWidthDp.dp
     val columnWidth = (screenWidth - LevyraHomeDesign.HorizontalInset * 2 - QuickPickColumnPeek).coerceAtMost(QuickPickColumnMaxWidth)
+    val rows = tracks.size.coerceIn(1, QUICK_PICK_ROWS)
     LazyHorizontalGrid(
-        rows = GridCells.Fixed(QUICK_PICK_ROWS),
-        modifier = Modifier.fillMaxWidth().height(QuickPickRowHeight * QUICK_PICK_ROWS),
+        rows = GridCells.Fixed(rows),
+        modifier = Modifier.fillMaxWidth().height(QuickPickRowHeight * rows),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset)
     ) {
