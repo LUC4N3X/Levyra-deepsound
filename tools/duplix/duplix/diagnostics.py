@@ -107,6 +107,8 @@ GENERIC_OOM_MESSAGE_RE = re.compile(
 GENERIC_UNCAUGHT_PROSE_RE = re.compile(r"(?i)\bclosed unexpectedly because of an uncaught [A-Za-z0-9_$.]+\.?")
 QUOTED_DOUBLE_RE = re.compile(r'"[^"\n]{1,120}"')
 QUOTED_SINGLE_RE = re.compile(r"'[^'\n]{1,120}'")
+QUOTED_PREFIX_RE = re.compile(r"^[A-Za-z]{2,16}[-_:]")
+QUOTED_SHAPE_RE = re.compile(r"<str:[^>\s]+>")
 HEX_TOKEN_RE = re.compile(r"\b0x[0-9a-fA-F]+\b|\b(?=[0-9a-fA-F]*\d)[0-9a-fA-F]{8,}\b")
 DYNAMIC_NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?(?:ms|kb|mb|gb|s|px|dp)?\b", re.IGNORECASE)
 WHITESPACE_RE = re.compile(r"\s+")
@@ -127,6 +129,11 @@ def _is_obfuscated_class(qualified_method: str) -> bool:
     return len(parts) == 2 and len(owner) <= 4 and any(ch.isdigit() for ch in owner)
 
 
+def _quoted_placeholder(match: re.Match[str]) -> str:
+    prefix = QUOTED_PREFIX_RE.match(match.group(0)[1:-1])
+    return f"<str:{prefix.group(0)}>" if prefix else "<str>"
+
+
 def _normalize_exception_message(raw_message: str) -> str:
     msg = raw_message.strip()
     if not msg:
@@ -135,8 +142,8 @@ def _normalize_exception_message(raw_message: str) -> str:
         return ""
     if GENERIC_UNCAUGHT_PROSE_RE.search(msg):
         return ""
-    msg = QUOTED_DOUBLE_RE.sub("<str>", msg)
-    msg = QUOTED_SINGLE_RE.sub("<str>", msg)
+    msg = QUOTED_DOUBLE_RE.sub(_quoted_placeholder, msg)
+    msg = QUOTED_SINGLE_RE.sub(_quoted_placeholder, msg)
     msg = HEX_TOKEN_RE.sub("<hex>", msg)
     msg = DYNAMIC_NUMBER_RE.sub("<num>", msg)
     msg = WHITESPACE_RE.sub(" ", msg).strip(" .:-").casefold()
@@ -342,9 +349,13 @@ def _message_similarity(left: tuple[str, ...], right: tuple[str, ...]) -> float:
         words_l = {w for w in msg_l.split() if len(w) >= 3 and not w.startswith("<")}
         if not words_l:
             continue
+        shapes_l = set(QUOTED_SHAPE_RE.findall(msg_l))
         for msg_r in right:
             words_r = {w for w in msg_r.split() if len(w) >= 3 and not w.startswith("<")}
             if not words_r:
+                continue
+            shapes_r = set(QUOTED_SHAPE_RE.findall(msg_r))
+            if shapes_l and shapes_r and not shapes_l & shapes_r:
                 continue
             overlap = len(words_l & words_r) / len(words_l | words_r)
             if overlap > best:

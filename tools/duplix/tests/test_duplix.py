@@ -382,6 +382,22 @@ Subject: Input dispatching timed out (MainActivity is not responding)
         self.assertEqual(repeated.root_exception, "IllegalStateException")
         self.assertEqual(compare_diagnostics(first, second), (0.0, 0.50, ""))
 
+    def test_duplicate_key_crashes_split_by_key_shape(self) -> None:
+        def key_crash(key: str):
+            return extract_diagnostics(
+                "[Crash] IllegalArgumentException",
+                f'java.lang.IllegalArgumentException: Key "{key}" was already used. '
+                "If you are using LazyColumn/Row please make sure you provide a unique key for each item.",
+            )
+
+        album = key_crash("MPREb_lWxCoAA781H")
+        same_album = key_crash("MPREb_9QzRtYkLm2")
+        artist = key_crash("artist-heartbeat fm")
+        other_artist = key_crash("artist-werenoi")
+        self.assertGreaterEqual(compare_diagnostics(album, same_album)[0], 0.88)
+        self.assertGreaterEqual(compare_diagnostics(artist, other_artist)[0], 0.88)
+        self.assertGreaterEqual(compare_diagnostics(album, artist)[1], 0.50)
+
     def test_detects_multilingual_duplicates_without_external_ai(self) -> None:
         english_issue = _make_issue(
             100,
