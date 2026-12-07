@@ -235,3 +235,24 @@ await Promise.all([
   writeFile('docs/assets/levyra-stars-mobile-light.svg', makePill({ label: 'STARS', value: starsValue, icon: icons.stars, accentColor: '#D97706', mobile: true }), 'utf8'),
   writeFile('docs/assets/levyra-wiki-mobile-light.svg', makeInfoBadge({ label: 'DOCS', value: 'Open docs', icon: icons.docs, mobile: true, light: true }), 'utf8')
 ])
+
+const trendshiftMobileBadges = [
+  ['https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin', 'docs/assets/levyra-trendshift-kotlin-mobile.svg'],
+  ['https://trendshift.io/api/badge/repositories/204798', 'docs/assets/levyra-trendshift-github-mobile.svg']
+]
+
+for (const [badgeUrl, outPath] of trendshiftMobileBadges) {
+  try {
+    const response = await fetch(badgeUrl, { headers: { 'User-Agent': 'Levyra-README-Badge-Updater' }, signal: AbortSignal.timeout(15000) })
+    if (!response.ok) continue
+    const raw = await response.text()
+    if (!raw.includes('<svg')) continue
+    const scaled = raw
+      .replace(/width="250"\s+height="55"/, 'width="232" height="50"')
+      .replace('width="249" height="53"', 'width="249" height="52"')
+      .trim() + '\n'
+    await writeFile(outPath, scaled, 'utf8')
+  } catch (error) {
+    console.warn(`Trendshift mobile badge unavailable (${outPath}): ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
