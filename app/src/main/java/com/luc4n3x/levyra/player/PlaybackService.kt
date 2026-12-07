@@ -151,6 +151,8 @@ import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupTrack
+import com.luc4n3x.levyra.feature.radio.liveRadioSessionSubtitle
+import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupCandidates
 import com.luc4n3x.levyra.feature.radio.liveRadioSongTitleAndArtist
 import com.luc4n3x.levyra.feature.radio.liveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.radio.nextLiveRadioStreamMetadata
@@ -1019,7 +1021,7 @@ class PlaybackService : MediaLibraryService() {
         liveRadioSongArtworkJob = serviceScope.launch {
             val country = com.luc4n3x.levyra.domain.ChartsCatalog
                 .defaultRegionForLanguage(LevyraPreferences(this@PlaybackService).languageCode()).country
-            for (candidate in listOf(song, song.second to song.first)) {
+            for (candidate in liveRadioSongLookupCandidates(song)) {
                 val url = try {
                     withContext(Dispatchers.IO) {
                         val artwork = liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(candidate.first, candidate.second), country)
@@ -2023,7 +2025,7 @@ class PlaybackService : MediaLibraryService() {
                     .setTitle(song.first)
                     .setDisplayTitle(song.first)
                     .setArtist(song.second)
-                    .setSubtitle(song.second)
+                    .setSubtitle(liveRadioSessionSubtitle(artist = song.second, stationName = base.title?.toString().orEmpty()))
                     .setAlbumTitle(base.title)
                     .apply {
                         liveRadioSessionArtwork?.let { artwork ->

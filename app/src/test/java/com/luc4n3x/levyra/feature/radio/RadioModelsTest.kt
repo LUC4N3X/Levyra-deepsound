@@ -309,6 +309,28 @@ class RadioModelsTest {
         assertEquals("Ad" to "KX Radio", liveRadioSongTitleAndArtist("Ad", "KX Radio"))
         assertEquals("Morning Show" to "KX Radio", liveRadioSongTitleAndArtist("Morning Show", "KX Radio"))
         assertEquals("AC-DC" to "KX Radio", liveRadioSongTitleAndArtist("AC-DC", "KX Radio"))
+        assertEquals("Money Talks" to "AC/DC", liveRadioSongTitleAndArtist("AC/DC - Money Talks on 94.1 The Loon", "94.1 The Loon"))
+        assertEquals("Money Talks" to "AC/DC", liveRadioSongTitleAndArtist("AC/DC - Money Talks on The Loon", "KQRS 94.1 The Loon"))
+        assertEquals("Turn On The Light" to "Artist", liveRadioSongTitleAndArtist("Artist - Turn On The Light", "KX Radio"))
+        assertEquals("Hold On" to "Artist", liveRadioSongTitleAndArtist("Artist - Hold On on KX Radio", "KX Radio"))
+        assertEquals("Live on Air" to "Artist", liveRadioSongTitleAndArtist("Artist - Live on Air", "KX Radio"))
+        assertEquals("Life on Mars" to "Artist", liveRadioSongTitleAndArtist("Artist - Life on Mars", "Mars FM"))
+    }
+
+    @Test
+    fun songLookupFallsBackToTheTitleWithoutAnUnknownStationSuffix() {
+        assertEquals(
+            listOf("Money Talks on KQRS" to "AC/DC", "AC/DC" to "Money Talks on KQRS", "Money Talks" to "AC/DC"),
+            liveRadioSongLookupCandidates("Money Talks on KQRS" to "AC/DC")
+        )
+        assertEquals(listOf("Song" to "Artist", "Artist" to "Song"), liveRadioSongLookupCandidates("Song" to "Artist"))
+    }
+
+    @Test
+    fun sessionSubtitleKeepsTheStationNextToTheArtist() {
+        assertEquals("Yes · 94.1 The Loon", liveRadioSessionSubtitle("Yes", "94.1 The Loon"))
+        assertEquals("KX Radio", liveRadioSessionSubtitle("KX Radio", "KX Radio"))
+        assertEquals("Yes", liveRadioSessionSubtitle("Yes", ""))
     }
 
     @Test
