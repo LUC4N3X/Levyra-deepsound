@@ -572,9 +572,10 @@ Before committing or opening a pull request, run the repository quality gates:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile fast
-python3 scripts/ai_quality_gate.py --profile full
 python3 scripts/validate_fdroid_review_contract.py
 ```
+
+`python3 scripts/ai_quality_gate.py --profile full` is optional locally and runs only on maintainer request; CI remains the complete check.
 
 Android and module verification commands:
 

@@ -10,17 +10,13 @@ The checks depend on the change. A UI tweak and a playback change do not need th
 
 When relevant, I check playback, queues, downloads, playlists, history, settings, privacy, licensing and platform-specific behavior.
 
-For non-trivial engineering work, the repository defines two quality-gate commands:
+For non-trivial engineering work, the required local check before a commit, push or pull request is the fast profile:
 
 ```bash
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-Before a push or pull request, the repository standard is the full profile:
-
-```bash
-python3 scripts/ai_quality_gate.py --profile full
-```
+The full profile (`python3 scripts/ai_quality_gate.py --profile full`) is optional and runs only when I ask for it. CI runs the complete validation on every pull request.
 
 If a check cannot run because a required SDK, device, signing setup or other dependency is missing, that is reported as blocked rather than treated as a pass.
 
