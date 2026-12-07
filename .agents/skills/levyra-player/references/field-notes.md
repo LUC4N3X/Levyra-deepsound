@@ -124,3 +124,15 @@ changes.
   build that is where the recycled source surfaced. The loader therefore decodes
   with `Precision.EXACT` to the smaller of the two limits, so the platform never
   rescales session artwork.
+- AutoMix always Smart Fade (#1492): `PureDirectSink` wraps the primary
+  `DefaultAudioSink` and did not forward `setOutputStreamOffsetUs`, whose
+  `AudioSink` default is a no-op. Media3 1.11.1 uses that offset only to build
+  `StreamMetadata.positionOffsetUs` for the audio processors, so every processor
+  saw the renderer timebase (about 10^12 us) instead of the position in the
+  window (period position plus `Period.positionInWindowUs`).
+  `AutoMixAudioProcessor` rejected every armed session because its frame
+  counter was always past `captureStartFrame`. Every rejection relaunched the
+  job, which re-planned from `position + 8 s` until only a Smart Fade fit.
+  A wrapper around a Media3 sink must forward every `AudioSink` default method
+  the player relies on. Confirm processor positions with a temporary log of
+  `positionOffsetUs` on a real playback before trusting the processor math.
