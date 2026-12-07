@@ -67,7 +67,7 @@ internal fun LevyraMediaTitle(
     iterations: Int = LevyraMarqueeSpec.ListIterations,
     velocity: Dp = LevyraMarqueeSpec.Velocity
 ) {
-    val animationsEnabled = LocalAnimationsEnabled.current
+    val animationsEnabled = LocalAnimationsEnabled.current && !levyraCalmHome
     val strings = LocalLevyraStrings.current
     val explicitLabel = LevyraAppleMusicStrings.forCode(strings.code).explicit
     Row(

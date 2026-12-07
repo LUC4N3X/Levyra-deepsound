@@ -18,6 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -90,11 +93,12 @@ internal fun HomeCollapsedTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(statusBarTop + barHeight)
+            .height(statusBarTop + barHeight + HOME_COLLAPSED_BAR_FADE)
             .graphicsLayer {
                 alpha = reveal
                 compositingStrategy = CompositingStrategy.ModulateAlpha
             }
+            .then(if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) Modifier.background(homeCollapsedBarVeil()) else Modifier)
     ) {
         Row(
             modifier = Modifier
@@ -110,7 +114,7 @@ internal fun HomeCollapsedTopBar(
             Text(
                 text = title,
                 color = LevyraText,
-                style = LevyraType.sectionTitle.copy(fontWeight = FontWeight.Black, letterSpacing = (-0.4).sp),
+                style = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold) else LevyraType.sectionTitle.copy(fontWeight = FontWeight.Black, letterSpacing = (-0.4).sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
@@ -129,3 +133,10 @@ internal fun HomeCollapsedTopBar(
 
 private val HOME_COLLAPSED_BAR_PADDING = 8.dp
 private val HOME_COLLAPSED_BAR_SLIDE = 12.dp
+private val HOME_COLLAPSED_BAR_FADE = 16.dp
+
+@Composable
+private fun homeCollapsedBarVeil(): Brush {
+    val canvas = homeCanvasColor(LevyraIsLight)
+    return remember(canvas) { Brush.verticalGradient(0f to canvas, 0.82f to canvas, 1f to canvas.copy(alpha = 0f)) }
+}

@@ -45,6 +45,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraType
 
 internal val LocalLevyraSectionOverline = androidx.compose.runtime.staticCompositionLocalOf { false }
 
+internal val levyraCalmHome: Boolean
+    @Composable get() = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current
+
 private val SectionHeaderMinHeight = 48.dp
 private val SectionActionVisualHeight = 34.dp
 private val SectionActionRestCorner = 17.dp
@@ -88,7 +91,7 @@ internal fun LevyraSectionHeader(
                 verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionLineGap, Alignment.CenterVertically)
             ) {
                 val overline = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current && detail.isNotEmpty()
-                if (overline) LevyraSectionOverline(detail, subtitleColor)
+                if (overline) LevyraSectionOverline(detail)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val torque = com.luc4n3x.levyra.ui.theme.LevyraIsTorque
                     if (torque) {
@@ -132,7 +135,7 @@ internal fun LevyraSectionHeader(
 }
 
 @Composable
-internal fun LevyraSectionOverline(text: String, color: Color = LevyraMuted) {
+internal fun LevyraSectionOverline(text: String, color: Color = levyraUtilityColors(LevyraUtilitySeed).accent) {
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     Text(
         text = remember(text, locale) { text.uppercase(locale) },
@@ -179,7 +182,8 @@ internal fun LevyraSectionAction(
         SpotifyTextAction(label, onClick, modifier, iconOnlyIcon = iconOnlyIcon)
         return
     }
-    val palette = sectionActionPalette(tonal)
+    val quiet = levyraCalmHome && !tonal
+    val palette = sectionActionPalette(tonal, quiet)
     val interaction = remember { MutableInteractionSource() }
     val corner = levyraExpressiveCorner(
         interactionSource = interaction,
@@ -241,8 +245,9 @@ internal fun LevyraSectionAction(
 private class SectionActionPalette(val container: Color, val content: Color, val trailing: Color)
 
 @Composable
-private fun sectionActionPalette(tonal: Boolean): SectionActionPalette {
+private fun sectionActionPalette(tonal: Boolean, quiet: Boolean = false): SectionActionPalette {
     val colors = MaterialTheme.colorScheme
+    if (quiet) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
     return if (tonal) {
         SectionActionPalette(colors.secondaryContainer, colors.onSecondaryContainer, colors.onSecondaryContainer)
     } else {

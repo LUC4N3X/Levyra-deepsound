@@ -88,6 +88,8 @@ import androidx.compose.foundation.shape.CircleShape
 
 internal val LocalHomeCompactDensity = staticCompositionLocalOf { false }
 
+internal val LocalHomeListState = staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
+
 @Composable
 internal fun homeHeaderContentGap(): Dp =
     LevyraHomeDesign.headerContentGap(LocalHomeCompactDensity.current)
@@ -245,13 +247,6 @@ internal fun defaultHomeChipZones(strings: com.luc4n3x.levyra.ui.i18n.LevyraStri
     ExploreZone(DEFAULT_SAMPLES_CHIP, strings.exploreSamples, "", "", 0, 0)
 )
 
-private fun defaultHomeChipIcon(id: String): androidx.compose.ui.graphics.vector.ImageVector? = when (id) {
-    com.luc4n3x.levyra.domain.EXPLORE_PODCASTS_REQUEST -> androidx.compose.material.icons.Icons.Rounded.Podcasts
-    DEFAULT_MOODS_CHIP -> androidx.compose.material.icons.Icons.Rounded.Palette
-    DEFAULT_SAMPLES_CHIP -> androidx.compose.material.icons.Icons.Rounded.Swipe
-    else -> null
-}
-
 internal fun com.luc4n3x.levyra.viewmodel.HomeViewModel.openHomeChip(zone: ExploreZone) {
     when (zone.id) {
         com.luc4n3x.levyra.domain.EXPLORE_PODCASTS_REQUEST -> openExplorePodcasts()
@@ -290,7 +285,7 @@ internal fun HomeGenreChips(
             HomeGenreChip(
                 label = zone.label,
                 compact = compactPills,
-                icon = if (compactPills) defaultHomeChipIcon(zone.id) else null,
+                icon = null,
                 onClick = { onSelect(zone) }
             )
         }
@@ -354,13 +349,11 @@ private fun homeChipSurface(compact: Boolean, shape: RoundedCornerShape): Modifi
             .padding(horizontal = 18.dp)
     }
     val fill = if (LevyraIsLight) Color.White.copy(alpha = 0.62f) else Color.Black.copy(alpha = 0.30f)
-    val edge = if (LevyraIsLight) Color(0x1F11131F) else Color.White.copy(alpha = 0.16f)
     return Modifier
         .heightIn(min = 36.dp)
         .clip(shape)
         .background(fill)
-        .border(1.dp, edge, shape)
-        .padding(start = 10.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)
+        .padding(horizontal = 14.dp, vertical = 6.dp)
 }
 
 private const val PODIUM_PARALLAX_ZOOM = 1.06f

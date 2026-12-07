@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,13 +15,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -36,13 +39,14 @@ import com.luc4n3x.levyra.ui.components.LevyraNowPlayingBadge
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.theme.LevyraCardDesign
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
 
-private val QuickPickPillHeight = 64.dp
-private val QuickPickPillWidth = 264.dp
-private val QuickPickPillGap = 8.dp
-private val QuickPickPillShape = RoundedCornerShape(16.dp)
-private const val QUICK_PICK_ROWS = 2
+private val QuickPickRowHeight = 64.dp
+private val QuickPickThumbSize = 52.dp
+private val QuickPickColumnPeek = 40.dp
+private val QuickPickColumnMaxWidth = 420.dp
+private const val QUICK_PICK_ROWS = 4
 
 @Composable
 internal fun DefaultQuickPickCards(
@@ -53,44 +57,45 @@ internal fun DefaultQuickPickCards(
     onPlay: (Track) -> Unit,
     onTrackActions: ((Track) -> Unit)?
 ) {
+    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+    val columnWidth = (screenWidth - LevyraHomeDesign.HorizontalInset * 2 - QuickPickColumnPeek).coerceAtMost(QuickPickColumnMaxWidth)
     LazyHorizontalGrid(
         rows = GridCells.Fixed(QUICK_PICK_ROWS),
-        modifier = Modifier.fillMaxWidth().height(QuickPickPillHeight * QUICK_PICK_ROWS + QuickPickPillGap),
-        horizontalArrangement = Arrangement.spacedBy(QuickPickPillGap),
-        verticalArrangement = Arrangement.spacedBy(QuickPickPillGap),
+        modifier = Modifier.fillMaxWidth().height(QuickPickRowHeight * QUICK_PICK_ROWS),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(horizontal = LevyraHomeDesign.HorizontalInset)
     ) {
-        items(tracks, key = { "quick-pick-${LevyraPersonalOrbit.identityKey(it)}" }, contentType = { "home-quick-pick-pill" }) { track ->
+        items(tracks, key = { "quick-pick-${LevyraPersonalOrbit.identityKey(it)}" }, contentType = { "home-quick-pick-row" }) { track ->
             val current = track.id == currentId
-            DefaultQuickPickPill(
+            DefaultQuickPickRow(
                 track = track,
                 isCurrent = current,
                 isPlaying = isPlaying && current,
                 isResolving = isResolving && current,
                 onPlay = { onPlay(track) },
-                onActions = onTrackActions?.let { actions -> { actions(track) } }
+                onActions = onTrackActions?.let { actions -> { actions(track) } },
+                modifier = Modifier.width(columnWidth)
             )
         }
     }
 }
 
 @Composable
-private fun DefaultQuickPickPill(
+private fun DefaultQuickPickRow(
     track: Track,
     isCurrent: Boolean,
     isPlaying: Boolean,
     isResolving: Boolean,
     onPlay: () -> Unit,
-    onActions: (() -> Unit)?
+    onActions: (() -> Unit)?,
+    modifier: Modifier
 ) {
     val scheme = MaterialTheme.colorScheme
     val strings = LocalLevyraStrings.current
     Row(
-        modifier = Modifier
-            .width(QuickPickPillWidth)
+        modifier = modifier
             .fillMaxHeight()
-            .clip(QuickPickPillShape)
-            .background(if (isCurrent) scheme.secondaryContainer else scheme.surfaceContainerHigh.copy(alpha = 0.6f))
+            .clip(LevyraCardDesign.ThumbShape)
             .levyraPressable(
                 onClick = onPlay,
                 pressedScale = LevyraPressScale.Row,
@@ -101,7 +106,7 @@ private fun DefaultQuickPickPill(
             .semantics(mergeDescendants = true) { contentDescription = "${track.title}, ${track.artist}" },
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(QuickPickPillHeight)) {
+        Box(Modifier.size(QuickPickThumbSize).clip(LevyraCardDesign.ThumbShape)) {
             CoverImage(track = track, modifier = Modifier.fillMaxSize(), highRes = false)
             if (isCurrent) {
                 LevyraNowPlayingBadge(
@@ -112,22 +117,27 @@ private fun DefaultQuickPickPill(
                 )
             }
         }
-        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
             LevyraMediaTitle(
                 text = track.title,
                 explicit = track.explicit,
-                color = if (isCurrent) scheme.onSecondaryContainer else scheme.onSurface,
+                color = if (isCurrent) scheme.primary else scheme.onSurface,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 marqueeEnabled = false
             )
             Text(
                 text = track.artist,
-                color = if (isCurrent) scheme.onSecondaryContainer.copy(alpha = 0.75f) else scheme.onSurfaceVariant,
+                color = scheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+        if (onActions != null) {
+            IconButton(onClick = onActions, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Rounded.MoreVert, contentDescription = strings.songOptions, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+            }
         }
     }
 }
