@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -108,6 +109,30 @@ class RelayIntegrationTest {
 
             phone.engine.state.first { it.link == RelayLinkStatus.Connected }
             assertNull(desktop.engine.state.value.incomingPairing)
+        }
+    }
+
+    @Test
+    fun localSwitchLeavesALaterConnectionAlone() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val laptopPort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), playing = true, queue = listOf(relayTrack("a")), queueIndex = 0))
+            val phone = node("Phone", RelayPlatform.Android)
+            val desktop = node("Desk", RelayPlatform.Windows)
+            val laptop = node("Laptop", RelayPlatform.Linux, laptopPort)
+            started(phone, desktop, laptop)
+            pair(phone, desktop)
+            val stale = phone.engine.connection
+
+            pair(phone, laptop)
+            phone.engine.state.first { it.controllingRemote }
+
+            assertFalse(phone.engine.pauseRemoteAndDisconnect(stale))
+            assertEquals(laptop.id, phone.engine.state.value.activeDeviceId)
+            assertTrue(laptopPort.commands.isEmpty())
+
+            assertTrue(phone.engine.pauseRemoteAndDisconnect(phone.engine.connection))
+            assertNull(phone.engine.state.value.activeDeviceId)
+            while (RelayCommand.Pause !in laptopPort.commands) delay(20)
         }
     }
 

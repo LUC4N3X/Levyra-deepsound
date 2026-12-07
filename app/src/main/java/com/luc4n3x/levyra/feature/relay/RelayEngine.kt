@@ -102,6 +102,8 @@ class RelayEngine(
     private var linkJob: Job? = null
     private var linkStateJob: Job? = null
     @Volatile private var link: RelayLink? = null
+    @Volatile var connection = 0L
+        private set
     private var noticeIds = 0L
     @Volatile private var started = false
 
@@ -160,6 +162,7 @@ class RelayEngine(
         val endpoint = endpointFor(deviceId) ?: return
         _state.update { it.copy(activeDeviceId = deviceId, link = RelayLinkStatus.Connecting, remote = null) }
         updateBrowsing()
+        connection++
         linkJob = scope.launch { maintainLink(endpoint) }
     }
 
@@ -179,9 +182,12 @@ class RelayEngine(
         return link?.send(command) == true
     }
 
-    suspend fun pauseRemoteAndDisconnect() {
+    suspend fun pauseRemoteAndDisconnect(expected: Long): Boolean {
+        if (connection != expected) return false
         if (_state.value.controllingRemote) link?.deliver(RelayCommand.Pause)
+        if (connection != expected) return false
         disconnect()
+        return true
     }
 
     suspend fun library(query: String, offset: Int, limit: Int): RelayLibraryPage? = link?.library(query, offset, limit)

@@ -29,9 +29,11 @@ import com.luc4n3x.levyra.feature.relay.RelayTrustStore
 import java.net.InetAddress
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,6 +60,8 @@ class RelayController(
     private val library: LibraryStore
 ) : RelayRouter {
     private val port = DesktopRelayPort()
+    private val playRequests = AtomicLong()
+    @Volatile private var localSwitch: Job? = null
     private val engine = RelayEngine(
         scope = scope,
         trust = RelayTrustStore(DesktopRelaySecureStore(paths.root)),
@@ -148,11 +152,15 @@ class RelayController(
     }
 
     override fun routePlay(tracks: List<Track>, index: Int): Boolean {
+        val request = playRequests.incrementAndGet()
+        localSwitch?.cancel()
         if (!engine.state.value.controllingRemote) return false
         if (tracks.any { it.isLocalFile }) {
-            scope.launch {
-                engine.pauseRemoteAndDisconnect()
-                playback.local { playback.playTracks(tracks, index) }
+            val connection = engine.connection
+            localSwitch = scope.launch {
+                if (engine.pauseRemoteAndDisconnect(connection) && playRequests.get() == request) {
+                    playback.local { playback.playTracks(tracks, index) }
+                }
             }
             return true
         }
