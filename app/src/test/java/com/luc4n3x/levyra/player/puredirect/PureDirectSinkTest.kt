@@ -7,6 +7,7 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.audio.AudioOffloadSupport
 import androidx.media3.exoplayer.audio.AudioSink
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -121,12 +122,60 @@ class PureDirectSinkTest {
         assertFalse(requested.copy(status = PureDirectStatus.FAILED, metrics = metrics).directActive)
     }
 
+    @Test
+    fun floatRouteRebuildsExactPcm24AndUsbStillRejectsFloat() {
+        val float = Format.Builder().setSampleMimeType(MimeTypes.AUDIO_RAW).setSampleRate(48000).setChannelCount(2)
+            .setPcmEncoding(C.ENCODING_PCM_FLOAT).build()
+        sink.select(VirtualPcmRoute())
+        assertEquals(AudioSink.SINK_FORMAT_UNSUPPORTED, sink.getFormatSupport(float))
+        val native = VirtualPcmRoute(floatInput = true)
+        sink.select(native)
+        assertEquals(AudioSink.SINK_FORMAT_SUPPORTED_DIRECTLY, sink.getFormatSupport(float))
+        sink.configure(AudioSink.AudioSinkConfig.Builder(float).build())
+        sink.play()
+        val samples = intArrayOf(4_194_304, -8_388_608, 1, 8_388_607)
+        val input = ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN)
+        samples.forEach { input.putFloat(it / 8_388_608f) }
+        input.flip()
+        assertTrue(sink.handleBuffer(input, 0L, 1))
+        assertEquals(
+            samples.flatMap { listOf(it.toByte(), (it shr 8).toByte(), (it shr 16).toByte()) },
+            native.written
+        )
+    }
+
+    @Test
+    fun volumeReachesRouteThatControlsGain() {
+        sink.setVolume(0.3f)
+        val route = VirtualPcmRoute(floatInput = true)
+        sink.select(route)
+        assertEquals(0.3f, route.gain, 0f)
+        sink.setVolume(0.6f)
+        assertEquals(0.6f, route.gain, 0f)
+    }
+
+    @Test
+    fun outputControlsAlwaysReachTheStandardSink() {
+        sink.setPreferredDevice(null)
+        sink.setVirtualDeviceId(3)
+        sink.setOffloadMode(AudioSink.OFFLOAD_MODE_ENABLED_GAPLESS_REQUIRED)
+        sink.setOffloadDelayPadding(10, 20)
+        sink.setPlayerId(null)
+        verify(standard).setPreferredDevice(null)
+        verify(standard).setVirtualDeviceId(3)
+        verify(standard).setOffloadMode(AudioSink.OFFLOAD_MODE_ENABLED_GAPLESS_REQUIRED)
+        verify(standard).setOffloadDelayPadding(10, 20)
+        verify(standard).setPlayerId(null)
+    }
+
     private fun configuration(rate: Int): AudioSink.AudioSinkConfig = AudioSink.AudioSinkConfig.Builder(
         Format.Builder().setSampleMimeType(MimeTypes.AUDIO_RAW).setSampleRate(rate).setChannelCount(2)
             .setPcmEncoding(C.ENCODING_PCM_24BIT).build()
     ).build()
 
-    private class VirtualPcmRoute : PureDirectPcmRoute {
+    private class VirtualPcmRoute(private val floatInput: Boolean = false) : PureDirectPcmRoute {
+        override val acceptsFloat: Boolean get() = floatInput
+        var gain = 1f
         override val profiles = listOf(
             PureDirectProfile(2, 2, 24, 32, 192000, listOf(PureDirectRateRange(44100, 48000, 3900)))
         )
@@ -169,6 +218,10 @@ class PureDirectSinkTest {
         override fun stats(output: LongArray) {
             output[0] = frames
             output[11] = if (ended) 1 else 0
+        }
+
+        override fun setVolume(volume: Float) {
+            gain = volume
         }
 
         override fun close() {

@@ -1,0 +1,57 @@
+name: PureDirect Native report
+description: Report a built-in DAC or wired headphone test with Levyra PureDirect Native Direct
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: Smartphone model
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and ROM
+      description: Stock or custom ROM, build number, and whether any vendor Hi-Fi or DAC setting was enabled in system settings.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Levyra version or build
+    validations:
+      required: true
+  - type: input
+    id: output
+    attributes:
+      label: Output used
+      description: Headphones or line device connected to the phone jack, and its impedance if known.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Result on physical hardware
+      options:
+        - Native Direct started and playback worked
+        - Playback started with problems
+        - Levyra restored standard output
+        - Native Direct did not start
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Formats, playback and recovery
+      description: Include rates and bit depths tested, local or streaming playback, track changes between rates, and what happened when you unplugged the headphones.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: PureDirect diagnostic report
+      description: Paste the JSON copied from Audio settings, or attach the exported report. Review the text before posting.
+  - type: textarea
+    id: hardware_evidence
+    attributes:
+      label: Hardware evidence
+      description: If available, explain how you measured the analog output and include the supporting capture. The path Android reports to apps alone does not prove bit-perfect output.
