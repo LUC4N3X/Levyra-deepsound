@@ -222,9 +222,9 @@ async function renderDesktopCard(rawPhoto, light) {
   const portrait = await preparePortrait(rawPhoto, 596, [64, 28, 56, 20], pal);
   const chipLabel = await renderTextLine('CREATOR & MAINTAINER', 16, pal.chipInk, outfitBold, 'Outfit SemiBold', 1.05);
   const nameLine = await renderTextLine('LUC4N3X', 62, pal.ink, outfitBold, 'Outfit SemiBold', -0.8);
-  const bio1 = await renderTextLine('I built Levyra and maintain the Android,', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
-  const bio2 = await renderTextLine('Windows, and Linux apps. I review pull', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
-  const bio3 = await renderTextLine('requests and ship every release.', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio1 = await renderTextLine('I review every pull request and sign', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio2 = await renderTextLine('every release myself. You can find my', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio3 = await renderTextLine('other projects on GitHub or my website.', 22.5, pal.muted, outfitRegular, 'Outfit', 0);
 
   return sharp(bgSvg)
     .composite([
@@ -284,9 +284,9 @@ async function renderMobileCard(rawPhoto, light) {
   const portrait = await preparePortrait(rawPhoto, 808, [56, 56, 36, 24], pal);
   const chipLabel = await renderTextLine('CREATOR & MAINTAINER', 16, pal.chipInk, outfitBold, 'Outfit SemiBold', 1.05);
   const nameLine = await renderTextLine('LUC4N3X', 58, pal.ink, outfitBold, 'Outfit SemiBold', -0.7);
-  const bio1 = await renderTextLine('I built Levyra and maintain the Android,', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
-  const bio2 = await renderTextLine('Windows, and Linux apps. I review pull', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
-  const bio3 = await renderTextLine('requests and ship every release.', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio1 = await renderTextLine('I review every pull request and sign', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio2 = await renderTextLine('every release myself. You can find my', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
+  const bio3 = await renderTextLine('other projects on GitHub or my website.', 23.5, pal.muted, outfitRegular, 'Outfit', 0);
 
   return sharp(bgSvg)
     .composite([

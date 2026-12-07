@@ -112,6 +112,21 @@ const brandIcons = {
       <path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
     </g>
   `,
+  sponsors: `
+    <g transform="translate(-11 -11.2) scale(0.9167)">
+      <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </g>
+  `,
+  kofi: `
+    <g transform="translate(-11.5 -11.5) scale(0.958)">
+      <path fill="currentColor" d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+    </g>
+  `,
+  buymeacoffee: `
+    <g transform="translate(-11 -11) scale(0.9167)">
+      <path fill="currentColor" d="M20.216 6.415l-.132-.666c-.119-.598-.388-1.163-1.001-1.379-.197-.069-.42-.098-.57-.241-.152-.143-.196-.366-.231-.572-.065-.378-.125-.756-.192-1.133-.057-.325-.102-.69-.25-.987-.195-.4-.597-.634-.996-.788a5.723 5.723 0 00-.626-.194c-1-.263-2.05-.36-3.077-.416a25.834 25.834 0 00-3.7.062c-.915.083-1.88.184-2.75.5-.318.116-.646.256-.888.501-.297.302-.393.77-.177 1.146.154.267.415.456.692.58.36.162.737.284 1.123.366 1.075.238 2.189.331 3.287.37 1.218.05 2.437.01 3.65-.118.299-.033.598-.073.896-.119.354-.054.577-.35.489-.692-.087-.343-.363-.502-.692-.489-1.166.153-2.345.22-3.52.203-1.133-.017-2.266-.113-3.364-.363-.217-.05-.433-.108-.644-.177-.06-.02-.12-.041-.178-.064a.296.296 0 01-.037-.017l-.002-.001c.04-.017.082-.034.124-.049.708-.252 1.494-.35 2.24-.425a24.366 24.366 0 013.48-.06c.964.051 1.94.14 2.874.383.149.039.298.081.443.133.156.057.334.122.416.283.076.148.108.352.14.513.063.359.124.719.185 1.078.05.291.1.584.155.873a.83.83 0 00.139.327l-.021.001c-3.047.345-6.112.404-9.167.204-.503-.033-1.006-.074-1.508-.124-.585-.058-1.167-.132-1.747-.225-.298-.048-.594-.105-.888-.17-.365-.08-.774-.15-1.148-.074a1.028 1.028 0 00-.689.566c-.185.394-.115.869-.054 1.281.077.523.164 1.044.249 1.566.122.742.243 1.484.364 2.226.178 1.092.357 2.184.535 3.276.245 1.501.49 3.001.735 4.502.186 1.14.371 2.28.557 3.419.048.295.095.59.144.885.076.462.177.96.465 1.345.323.431.832.655 1.349.766.768.165 1.564.22 2.347.256a21.13 21.13 0 003.654-.048c.77-.088 1.55-.225 2.257-.553.524-.243.963-.645 1.159-1.201.149-.421.213-.883.285-1.322.176-1.075.352-2.151.528-3.226.271-1.655.541-3.31.812-4.966.212-1.298.425-2.596.637-3.893.106-.648.212-1.297.318-1.945.054-.33.107-.66.16-.991.028-.176.06-.355.025-.532zM14.7 13.78c-.179.961-.359 1.922-.538 2.883-.086.46-.167.926-.299 1.376-.106.362-.298.716-.654.887-.419.201-.905.276-1.364.33-.81.095-1.63.112-2.444.072-.627-.031-1.264-.074-1.874-.229-.346-.088-.711-.231-.921-.536-.187-.273-.253-.621-.311-.942-.147-.815-.294-1.63-.441-2.445-.189-1.045-.377-2.09-.566-3.135-.108-.597-.215-1.195-.323-1.792-.019-.107-.038-.213-.057-.32 2.416.219 4.847.274 7.27.163.84-.039 1.68-.1 2.517-.182a45.28 45.28 0 01-.506 2.712c-.163.876-.326 1.751-.489 2.628z"/>
+    </g>
+  `,
 };
 
 // Header store buttons keep existing colors; Weblate + Author buttons match Pearl-Sky showcase
@@ -123,6 +138,9 @@ const storePalettes = {
   weblate: { dark: ['#D2E3FF', '#132C54'], light: ['#E0ECFF', '#132C54'] },
   authorGithub: { dark: ['#D2E3FF', '#132C54'], light: ['#E0ECFF', '#132C54'] },
   website: { dark: ['#E3D6FC', '#311D5A'], light: ['#ECE3FE', '#311D5A'] },
+  sponsors: { dark: ['#F6D2E0', '#5A2238'], light: ['#FCE4EE', '#5A2238'] },
+  kofi: { dark: ['#C5ECF8', '#103B4B'], light: ['#D8F3FC', '#103B4B'] },
+  buymeacoffee: { dark: ['#FAE3B4', '#4B3409'], light: ['#FDF0CF', '#4B3409'] },
 };
 
 const WEBLATE_ROSETTE = scallopPath(28, 24, 15, 18.4, 10);
@@ -145,16 +163,17 @@ function makeWeblateButton({ mobile = false, light = false }) {
 `;
 }
 
-function makeExpressiveStoreButton({ key, iconKey = key, title, label, vw, mw, padLeft, padRight, corners, mobile = false, light = false, mobileTile = false }) {
+function makeExpressiveStoreButton({ key, iconKey = key, title, label, vw, mw, padLeft, padRight, corners, mobile = false, light = false, mobileTile = false, mobileCorners = null }) {
   const [bg, fg] = storePalettes[key][light ? 'light' : 'dark'];
   const tile = mobile && mobileTile;
   const viewWidth = tile ? 136 : vw;
   const w = tile ? 116 : mobile ? mw : vw;
   const h = tile ? 41 : mobile ? 43 : 48;
-  const left = tile ? 2 : padLeft;
-  const right = tile ? 2 : padRight;
+  const left = tile || (mobile && mobileCorners) ? 2 : padLeft;
+  const right = tile || (mobile && mobileCorners) ? 2 : padRight;
   const shapeW = viewWidth - left - right;
-  const body = roundedCornersPath(left, 0, shapeW, 48, tile ? [16, 16, 16, 16] : corners);
+  const activeCorners = tile ? [16, 16, 16, 16] : (mobile && mobileCorners ? mobileCorners : corners);
+  const body = roundedCornersPath(left, 0, shapeW, 48, activeCorners);
   const iconCx = tile ? 28 : left + 28;
   const textX = tile ? 48 : left + 48;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${viewWidth} 48" role="img" aria-label="${escapeXml(title)}">
@@ -234,6 +253,21 @@ for (const light of [false, true]) {
       writeFile(
         resolve(assetsDir, `levyra-author-website${suffix}`),
         makeExpressiveStoreButton({ key: 'website', title: 'LUC4N3X Website', label: 'Website', vw: 128, mw: 116, padLeft: 1.5, padRight: 0, corners: [9, 24, 24, 9], mobile, light }),
+        'utf8',
+      ),
+      writeFile(
+        resolve(assetsDir, `levyra-support-sponsors${suffix}`),
+        makeExpressiveStoreButton({ key: 'sponsors', title: 'Sponsor LUC4N3X on GitHub Sponsors', label: 'GitHub Sponsors', vw: 188, mw: 166, padLeft: 0, padRight: 1.5, corners: [24, 9, 9, 24], mobile, light, mobileCorners: [16, 16, 16, 16] }),
+        'utf8',
+      ),
+      writeFile(
+        resolve(assetsDir, `levyra-support-kofi${suffix}`),
+        makeExpressiveStoreButton({ key: 'kofi', title: 'Support Levyra on Ko-fi', label: 'Ko-fi', vw: 106, mw: 94, padLeft: 1.5, padRight: 1.5, corners: [9, 9, 9, 9], mobile, light, mobileCorners: [16, 16, 16, 16] }),
+        'utf8',
+      ),
+      writeFile(
+        resolve(assetsDir, `levyra-support-bmac${suffix}`),
+        makeExpressiveStoreButton({ key: 'buymeacoffee', title: 'Support Levyra on Buy Me a Coffee', label: 'Buy Me a Coffee', vw: 188, mw: 166, padLeft: 1.5, padRight: 0, corners: [9, 24, 24, 9], mobile, light, mobileCorners: [16, 16, 16, 16] }),
         'utf8',
       ),
     );

@@ -175,17 +175,25 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 ./gradlew :app:assembleDebug
 ```
 
+## Support development
+
+I build and maintain Levyra for Android, Windows and Linux on my own. Every feature ships free without ads or paywalls. If Levyra is your daily music player and you want to support future releases, you can sponsor the project or leave a one-time donation below.
+
+<p align="center">
+  <a href="https://github.com/sponsors/LUC4N3X"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-sponsors-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-sponsors.svg?v=m3-support-1" alt="Sponsor LUC4N3X on GitHub Sponsors"></picture></a><a href="https://ko-fi.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-kofi-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-kofi.svg?v=m3-support-1" alt="Support Levyra on Ko-fi"></picture></a><a href="https://buymeacoffee.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-bmac-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-bmac.svg?v=m3-support-1" alt="Support Levyra on Buy Me a Coffee"></picture></a>
+</p>
+
 ## Author & credits
 
 <div align="center">
 
 <p>
   <a href="https://luc4n3x.pages.dev/"><picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=1">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=1">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-light.webp?v=1">
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author.webp?v=1">
-    <img src="docs/assets/levyra-studio-author.webp?v=1" width="660" alt="LUC4N3X, creator and maintainer of Levyra">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-mobile-light.webp?v=2">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author-mobile.webp?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-studio-author-light.webp?v=2">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/levyra-studio-author.webp?v=2">
+    <img src="docs/assets/levyra-studio-author.webp?v=2" width="660" alt="LUC4N3X, creator and maintainer of Levyra">
   </picture></a>
 </p>
 

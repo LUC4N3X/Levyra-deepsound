@@ -226,7 +226,7 @@ Persistent local files draw immediately without crossfade flashes, and visible c
 
 ## 6. Playback resolution and high-quality audio
 
-Android builds with bundled native audio also offer the optional [PureDirect USB output](PUREDIRECT.md). PlaybackService keeps ownership of Media3, the queue, and MediaSession. A dedicated PCM sink hands decoded audio to the USB transport when selected.
+Android builds offer the optional [PureDirect output](PUREDIRECT.md): USB Direct when native audio is bundled, and Native Direct for wired outputs on every Android build. PlaybackService keeps ownership of Media3, the queue, and MediaSession. A dedicated PCM sink hands decoded audio to the selected route, the USB transport or a dedicated `AudioTrack`, and otherwise delegates to the standard sink.
 
 ### 6.1 `PlaybackResolver` entry and deduplication
 

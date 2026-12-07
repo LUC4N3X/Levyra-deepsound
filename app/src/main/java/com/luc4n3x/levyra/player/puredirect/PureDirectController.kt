@@ -8,8 +8,14 @@ import android.content.IntentFilter
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
-import android.os.Build
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
+import androidx.media3.common.C
 import androidx.media3.common.Format
 import com.luc4n3x.levyra.BuildConfig
 import java.nio.ByteBuffer
@@ -34,11 +40,20 @@ internal enum class PureDirectStatus {
     STANDARD, PERMISSION, PROBING, REQUESTED, DENIED, DISCONNECTED, INCOMPATIBLE, FAILED, DIAGNOSTICS
 }
 
-internal data class PureDirectDac(val id: String, val name: String, val manufacturer: String)
+internal enum class PureDirectFallback { UNSUPPORTED_FORMAT, OUTPUT_ERROR, BLOCKED, DISCONNECTED }
+
+internal data class PureDirectDac(
+    val id: String,
+    val name: String,
+    val manufacturer: String,
+    val path: PureDirectPath = PureDirectPath.USB,
+    val type: Int = 0
+)
 internal data class PureDirectRateTest(val rate: Int, val channels: Int, val bits: Int, val result: Int)
 
 internal data class PureDirectState(
     val available: Boolean = false,
+    val usbAvailable: Boolean = false,
     val devices: List<PureDirectDac> = emptyList(),
     val selected: PureDirectDac? = null,
     val status: PureDirectStatus = PureDirectStatus.STANDARD,
@@ -53,26 +68,68 @@ internal data class PureDirectState(
     val volume: PureDirectVolume? = null,
     val rateTests: List<PureDirectRateTest> = emptyList(),
     val toneCompleted: Boolean? = null,
-    val error: Int? = null
+    val error: Int? = null,
+    val pcmFloat: Boolean = false,
+    val nativeCapabilities: NativeCapabilities? = null,
+    val nativeStream: NativeStreamReport? = null,
+    val fallback: PureDirectFallback? = null
 ) {
-    val directActive: Boolean get() = status == PureDirectStatus.REQUESTED && metrics?.configured == true &&
-        metrics.packets > 0 && metrics.error == 0
+    val path: PureDirectPath get() = selected?.path ?: PureDirectPath.USB
+    val directActive: Boolean get() = path == PureDirectPath.USB && status == PureDirectStatus.REQUESTED &&
+        metrics?.configured == true && metrics.packets > 0 && metrics.error == 0
+    val nativeActive: Boolean get() = path == PureDirectPath.NATIVE && status == PureDirectStatus.REQUESTED &&
+        metrics?.configured == true && metrics.frames > 0 && metrics.error == 0
     val pcmVerified: Boolean get() = metrics?.pcmVerified == true
-
-    fun report(): String = JSONObject().apply {
-        put("schema", 1)
-        put("levyra", BuildConfig.VERSION_NAME)
-        put("androidApi", Build.VERSION.SDK_INT)
-        put("smartphone", safeModel(Build.MODEL))
-        selected?.let {
-            put("dac", safeModel(it.name))
-            put("manufacturer", safeModel(it.manufacturer))
+    val pathRequested: PureDirectPath get() =
+        if (status == PureDirectStatus.REQUESTED) path else PureDirectPath.RELAY
+    val pathObtained: String get() = when {
+        status != PureDirectStatus.REQUESTED -> "ANDROID_RELAY"
+        path == PureDirectPath.USB -> if (directActive) "USB_DIRECT" else "PENDING"
+        else -> when (nativeStream?.obtained) {
+            NativeObtainedPath.BIT_PERFECT -> "NATIVE_BIT_PERFECT_CONFIRMED_BY_ANDROID"
+            NativeObtainedPath.DIRECT_EXPECTED -> "NATIVE_DIRECT_UNVERIFIED"
+            NativeObtainedPath.MIXER_EXPECTED -> "ANDROID_MIXER_EXPECTED"
+            NativeObtainedPath.UNKNOWN -> "NATIVE_UNVERIFIED"
+            null -> "PENDING"
         }
+    }
+
+    fun report(device: PureDirectDeviceInfo = PureDirectDeviceInfo.current()): String = JSONObject().apply {
+        put("schema", 2)
+        put("levyra", BuildConfig.VERSION_NAME)
+        put("androidApi", device.sdk)
+        put("smartphone", device.model)
+        put("system", JSONObject().apply {
+            put("manufacturer", device.manufacturer)
+            put("device", device.device)
+            put("hardware", device.hardware)
+            put("board", device.board)
+            put("soc", device.soc)
+            put("rom", device.rom)
+            put("android", device.release)
+            put("securityPatch", device.securityPatch)
+            put("audioHal", "not_exposed_to_apps")
+        })
+        selected?.let {
+            put("output", safeModel(it.name))
+            if (it.path == PureDirectPath.USB) {
+                put("dac", safeModel(it.name))
+                put("manufacturer", safeModel(it.manufacturer))
+            } else {
+                put("outputType", it.type)
+            }
+        }
+        put("pathRequested", pathRequested.name)
+        put("pathObtained", pathObtained)
         put("status", status.name)
         put("directActive", directActive)
         put("internalPcmVerification", pcmVerified)
         put("hardwareVerification", "not_performed_by_app")
-        error?.let { put("usbError", it) }
+        fallback?.let { put("fallbackReason", it.name) }
+        error?.let { put(if (path == PureDirectPath.NATIVE) "outputError" else "usbError", it) }
+        if (pcmFloat) put("pcmFloat", true)
+        nativeCapabilities?.let { put("nativeCapabilities", it.toJson()) }
+        nativeStream?.let { put("nativeStream", it.toJson()) }
         if (pcmRate != 0) put("pcmRateHz", pcmRate)
         if (pcmBits != 0) put("pcmBits", pcmBits)
         if (outputBits != 0) put("usbBits", outputBits)
@@ -104,13 +161,70 @@ internal data class PureDirectState(
     }.toString(2)
 }
 
-private fun safeModel(value: String): String = value.filterNot(Char::isISOControl).trim().take(80)
+private fun NativeCapabilities.toJson() = JSONObject().apply {
+    put("declaredRatesHz", JSONArray(sampleRates))
+    put("declaredEncodings", JSONArray(encodings.map(::nativeEncodingName)))
+    put("declaredChannelCounts", JSONArray(channelCounts))
+    put("mediaRouteIsWired", mediaRouteIsWired)
+    directProfiles?.let { profiles ->
+        put("directProfiles", JSONArray(profiles.map { profile ->
+            JSONObject().apply {
+                put("encoding", nativeEncodingName(profile.encoding))
+                put("ratesHz", JSONArray(profile.rates))
+                put("channelCounts", JSONArray(profile.channelCounts))
+            }
+        }))
+    } ?: put("directProfiles", if (mediaRouteIsWired) "requires_android_13" else "media_route_is_another_output")
+    mixerOptions?.let { options ->
+        put("mixerAttributes", JSONArray(options.map { option ->
+            JSONObject().apply {
+                put("bitPerfect", option.bitPerfect)
+                put("rateHz", option.rate)
+                put("encoding", nativeEncodingName(option.encoding))
+                put("channels", option.channels)
+            }
+        }))
+    } ?: put("mixerAttributes", "requires_android_14")
+    put("mixerRateHz", mixerRate)
+    put("mixerFramesPerBuffer", mixerFrames)
+    put("proAudio", proAudio)
+    put("lowLatency", lowLatency)
+}
+
+private fun NativeStreamReport.toJson() = JSONObject().apply {
+    put("rateHz", spec.rate)
+    put("channels", spec.channels)
+    put("sourcePcmBits", spec.sourceBits)
+    put("trackEncoding", nativeEncodingName(spec.encoding))
+    put("trackBits", spec.bits)
+    put("bitPerfectMixer", bitPerfect.name)
+    put("directProfileForFormat", directDeclared.name)
+    put("androidMixerRateHz", mixerRate)
+    put("obtainedPath", obtained.name)
+    put("resampling", resampling.name)
+    routed?.let {
+        put("routedOutputType", it.type)
+        put("routedOutput", it.name)
+        put("routedMatchesRequest", routedMatches == true)
+    }
+}
+
+internal fun nativeEncodingName(encoding: Int): String = when (encoding) {
+    AudioFormat.ENCODING_PCM_8BIT -> "PCM_8"
+    AudioFormat.ENCODING_PCM_16BIT -> "PCM_16"
+    AudioFormat.ENCODING_PCM_24BIT_PACKED -> "PCM_24"
+    AudioFormat.ENCODING_PCM_32BIT -> "PCM_32"
+    AudioFormat.ENCODING_PCM_FLOAT -> "PCM_FLOAT"
+    else -> "ENCODING_$encoding"
+}
+
+internal fun safeModel(value: String): String = value.filterNot(Char::isISOControl).trim().take(80)
 
 internal class PureDirectController(
     private val context: Context,
     private val scope: CoroutineScope,
     private val state: MutableStateFlow<PureDirectState>,
-    private val switchOutput: (PureDirectConnection?, Boolean) -> Boolean,
+    private val switchOutput: (PureDirectPcmRoute?, Boolean) -> Boolean,
     private val pausePlayback: () -> Boolean,
     private val resumePlayback: () -> Unit = {},
     private val holdUsbAudio: (Boolean) -> Unit = {}
@@ -118,16 +232,23 @@ internal class PureDirectController(
     private enum class Operation { ACTIVATE, TEST_RATES, SIGNAL }
 
     private val manager = context.getSystemService(UsbManager::class.java)
+    private val audioManager = context.getSystemService(AudioManager::class.java)
     private val permissionAction = "${context.packageName}.puredirect.USB_PERMISSION"
     private var registered = false
+    private var nativeRegistered = false
+    private var selectedNativeId: Int? = null
+    private val deviceCallback = object : AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) = refresh()
+        override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) = refresh()
+    }
     private var pendingIntent: PendingIntent? = null
     private var permissionRequest: Pair<UsbDevice, Operation>? = null
     private var operation: Job? = null
     private var operationId = 0
     private var activeUsbOperation: Int? = null
     private var resumeAfterProbe = false
-    private var retiring: PureDirectConnection? = null
-    @Volatile private var current: PureDirectConnection? = null
+    private var retiring: PureDirectPcmRoute? = null
+    @Volatile private var current: PureDirectPcmRoute? = null
     private var selectedDevice: UsbDevice? = null
     private var requestCode = 0
     private var usbAudioHeld = false
@@ -142,16 +263,23 @@ internal class PureDirectController(
 
     val requested: Boolean get() = current != null
     val blocksPlayback: Boolean get() = activeUsbOperation != null
+    val controlsGain: Boolean get() = current?.path == PureDirectPath.NATIVE
 
-    fun initialize() {
-        if (manager == null || !context.packageManager.hasSystemFeature("android.hardware.usb.host")) return
-        val filter = IntentFilter(permissionAction).apply {
-            addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
-            addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+    fun initialize(usbBundled: Boolean) {
+        if (usbBundled && manager != null && context.packageManager.hasSystemFeature("android.hardware.usb.host")) {
+            val filter = IntentFilter(permissionAction).apply {
+                addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
+                addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+            }
+            ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+            registered = true
         }
-        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-        registered = true
-        state.update { it.copy(available = true) }
+        if (audioManager != null) {
+            audioManager.registerAudioDeviceCallback(deviceCallback, Handler(Looper.getMainLooper()))
+            nativeRegistered = true
+        }
+        if (!registered && !nativeRegistered) return
+        state.update { it.copy(available = true, usbAvailable = registered) }
         refresh()
     }
 
@@ -164,31 +292,46 @@ internal class PureDirectController(
     }
 
     fun refresh() {
-        if (!registered) return
-        val devices = candidates()
-        state.update { it.copy(devices = devices.map(UsbDevice::toDac)) }
-        val selected = selectedDevice ?: return
-        if (devices.none { it == selected }) {
+        if (!registered && !nativeRegistered) return
+        val devices = if (registered) candidates() else emptyList()
+        val outputs = if (nativeRegistered) audioManager?.nativeDirectOutputs().orEmpty() else emptyList()
+        state.update { it.copy(devices = devices.map(UsbDevice::toDac) + outputs.map { output -> output.toNativeDac() }) }
+        val selected = selectedDevice
+        if (selected != null && devices.none { it == selected }) {
+            disconnect(PureDirectStatus.DISCONNECTED, PureDirectConnection.DEVICE_GONE)
+        }
+        val native = selectedNativeId
+        if (native != null && outputs.none { it.id == native }) {
             disconnect(PureDirectStatus.DISCONNECTED, PureDirectConnection.DEVICE_GONE)
         }
     }
 
-    fun enable(id: String) = request(id, Operation.ACTIVATE)
-    fun testRates(id: String) = request(id, Operation.TEST_RATES)
-    fun playSignal(id: String) = request(id, Operation.SIGNAL)
+    fun enable(id: String) {
+        val native = nativeDeviceId(id)
+        if (native != null) enableNative(native) else request(id, Operation.ACTIVATE)
+    }
+
+    fun testRates(id: String) {
+        if (nativeDeviceId(id) == null) request(id, Operation.TEST_RATES)
+    }
+
+    fun playSignal(id: String) {
+        if (nativeDeviceId(id) == null) request(id, Operation.SIGNAL)
+    }
 
     fun disable(resume: Boolean = true) {
         cancelOperation()
         val previous = current
         current = null
         selectedDevice = null
+        selectedNativeId = null
         if (previous != null) {
             val wasPlaying = pausePlayback()
             retire(previous, resume && wasPlaying)
         }
         state.update {
             it.copy(status = PureDirectStatus.STANDARD, metrics = null, volume = null, pcmRate = 0,
-                pcmBits = 0, outputBits = 0, error = null)
+                pcmBits = 0, outputBits = 0, error = null, pcmFloat = false, nativeStream = null, fallback = null)
         }
     }
 
@@ -204,6 +347,7 @@ internal class PureDirectController(
         state.update {
             if (current !== connection) it else it.copy(
                 pcmRate = format?.sampleRate ?: 0, pcmBits = format?.pureDirectBits() ?: 0,
+                pcmFloat = format?.pcmEncoding == C.ENCODING_PCM_FLOAT,
                 outputBits = bits, metrics = metrics,
                 volume = if (metrics?.hardwareVolume == true) it.volume else null
             )
@@ -211,17 +355,22 @@ internal class PureDirectController(
     }
 
     fun failed(connection: PureDirectPcmRoute, error: Int) {
-        (connection as? PureDirectConnection)?.revoke()
+        connection.revoke()
         scope.launch {
-            if (current === connection) disconnect(
-                if (error == PureDirectConnection.DEVICE_GONE) PureDirectStatus.DISCONNECTED else PureDirectStatus.FAILED,
-                error
-            )
+            if (current !== connection) return@launch
+            if (connection.path == PureDirectPath.NATIVE && error != PureDirectConnection.DEVICE_GONE) {
+                fallBack(connection, error)
+            } else {
+                disconnect(
+                    if (error == PureDirectConnection.DEVICE_GONE) PureDirectStatus.DISCONNECTED else PureDirectStatus.FAILED,
+                    error
+                )
+            }
         }
     }
 
     fun readVolume(value: Int? = null) {
-        val connection = current ?: return
+        val connection = current as? PureDirectConnection ?: return
         if (volumeJob?.isActive == true || state.value.metrics?.hardwareVolume != true) return
         volumeJob = scope.launch {
             val (error, info) = withContext(Dispatchers.IO) {
@@ -248,9 +397,72 @@ internal class PureDirectController(
         retiring = null
         syncUsbAudioHold()
         if (registered) context.unregisterReceiver(receiver)
+        if (nativeRegistered) audioManager?.unregisterAudioDeviceCallback(deviceCallback)
         registered = false
+        nativeRegistered = false
         selectedDevice = null
+        selectedNativeId = null
         state.value = PureDirectState()
+    }
+
+    private fun enableNative(deviceId: Int) {
+        val audio = audioManager ?: return
+        if (!nativeRegistered || current != null || operation?.isActive == true || permissionRequest != null ||
+            retiring != null || blocksPlayback
+        ) return
+        val device = audio.nativeDirectOutputs().firstOrNull { it.id == deviceId } ?: return
+        cancelOperation()
+        val generation = operationId
+        selectedDevice = null
+        selectedNativeId = deviceId
+        state.update {
+            it.copy(selected = device.toNativeDac(), profiles = emptyList(), metrics = null, rateTests = emptyList(),
+                toneCompleted = null, error = null, volume = null, pcmRate = 0, pcmBits = 0, outputBits = 0,
+                pcmFloat = false, nativeCapabilities = null, nativeStream = null, fallback = null)
+        }
+        val route = NativeDirectRoute(AndroidNativeOutputPlatform(audio, device), ::onNativeStream)
+        val resume = pausePlayback()
+        current = route
+        if (switchOutput(route, resume)) {
+            state.update { it.copy(status = PureDirectStatus.REQUESTED) }
+        } else {
+            current = null
+            selectedNativeId = null
+            route.close()
+            state.update { it.copy(status = PureDirectStatus.FAILED, fallback = PureDirectFallback.BLOCKED) }
+            if (resume) resumePlayback()
+        }
+        scope.launch {
+            val capabilities = withContext(Dispatchers.IO) {
+                try {
+                    nativeCapabilities(context, audio, device)
+                } catch (_: RuntimeException) {
+                    null
+                }
+            }
+            if (generation == operationId && state.value.selected?.id == device.toNativeDac().id) {
+                state.update { it.copy(nativeCapabilities = capabilities) }
+            }
+        }
+    }
+
+    private fun onNativeStream(route: NativeDirectRoute, report: NativeStreamReport?) {
+        if (report == null || current !== route) return
+        state.update { if (current !== route) it else it.copy(nativeStream = report) }
+    }
+
+    private fun fallBack(previous: PureDirectPcmRoute, error: Int) {
+        selectedNativeId = null
+        cancelOperation()
+        current = null
+        val resume = pausePlayback()
+        retire(previous, resume)
+        state.update {
+            it.copy(status = PureDirectStatus.FAILED, error = error, volume = null,
+                fallback = if (error == PureDirectConnection.UNSUPPORTED) {
+                    PureDirectFallback.UNSUPPORTED_FORMAT
+                } else PureDirectFallback.OUTPUT_ERROR)
+        }
     }
 
     private fun candidates(): List<UsbDevice> = manager?.deviceList?.values.orEmpty().filter { device ->
@@ -269,9 +481,11 @@ internal class PureDirectController(
         val usb = manager ?: return
         val device = candidates().firstOrNull { it.deviceName == id } ?: return
         selectedDevice = device
+        selectedNativeId = null
         state.update {
             it.copy(selected = device.toDac(), profiles = emptyList(), metrics = null,
-                rateTests = emptyList(), toneCompleted = null, error = null, volume = null)
+                rateTests = emptyList(), toneCompleted = null, error = null, volume = null,
+                nativeCapabilities = null, nativeStream = null, fallback = null, pcmFloat = false)
         }
         if (usb.hasPermission(device)) {
             start(device, action)
@@ -489,6 +703,7 @@ internal class PureDirectController(
 
     private fun disconnect(status: PureDirectStatus, error: Int?) {
         selectedDevice = null
+        selectedNativeId = null
         cancelOperation()
         val previous = current
         current = null
@@ -497,10 +712,13 @@ internal class PureDirectController(
             pausePlayback()
             retire(previous, resume = false)
         }
-        state.update { it.copy(status = status, volume = null, error = error) }
+        state.update {
+            it.copy(status = status, volume = null, error = error,
+                fallback = if (status == PureDirectStatus.DISCONNECTED) PureDirectFallback.DISCONNECTED else it.fallback)
+        }
     }
 
-    private fun retire(previous: PureDirectConnection, resume: Boolean) {
+    private fun retire(previous: PureDirectPcmRoute, resume: Boolean) {
         retiring = previous
         if (!switchOutput(null, resume)) previous.close()
         scope.launch {
@@ -511,7 +729,8 @@ internal class PureDirectController(
     }
 
     private fun syncUsbAudioHold() {
-        val held = current != null || activeUsbOperation != null || retiring != null
+        val held = current?.path == PureDirectPath.USB || activeUsbOperation != null ||
+            retiring?.path == PureDirectPath.USB
         if (held == usbAudioHeld) return
         usbAudioHeld = held
         holdUsbAudio(held)

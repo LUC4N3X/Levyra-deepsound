@@ -1,10 +1,17 @@
 package com.luc4n3x.levyra.player.puredirect
 
+import android.media.AudioDeviceInfo
 import android.os.SystemClock
+import androidx.annotation.RequiresApi
+import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.util.Clock
+import androidx.media3.exoplayer.analytics.PlayerId
+import androidx.media3.exoplayer.audio.AudioCapabilities
 import androidx.media3.exoplayer.audio.AudioOffloadSupport
+import androidx.media3.exoplayer.audio.AudioOutputProvider
 import androidx.media3.exoplayer.audio.AudioSink
 import java.nio.ByteBuffer
 
@@ -35,6 +42,7 @@ internal class PureDirectSink(
     private var lastUpdateMs = 0L
     private var applyEncoderDelay = true
     private var scratch: ByteBuffer? = null
+    private var volume = 1f
 
     fun select(connection: PureDirectPcmRoute?) {
         val previous = route
@@ -46,6 +54,7 @@ internal class PureDirectSink(
             standard.reset()
         }
         route = connection
+        connection?.setVolume(volume)
         config = null
         applyEncoderDelay = true
         errorReported = false
@@ -56,9 +65,35 @@ internal class PureDirectSink(
         standard.setListener(listener)
     }
 
+    override fun setPlayerId(playerId: PlayerId?) = standard.setPlayerId(playerId)
+
+    override fun setClock(clock: Clock) = standard.setClock(clock)
+
+    override fun getAudioCapabilities(): AudioCapabilities? = standard.audioCapabilities
+
+    override fun setPreferredDevice(audioDeviceInfo: AudioDeviceInfo?) = standard.setPreferredDevice(audioDeviceInfo)
+
+    override fun setVirtualDeviceId(virtualDeviceId: Int) = standard.setVirtualDeviceId(virtualDeviceId)
+
+    @RequiresApi(29)
+    override fun setOffloadMode(offloadMode: Int) = standard.setOffloadMode(offloadMode)
+
+    @RequiresApi(29)
+    override fun setOffloadDelayPadding(delayInFrames: Int, paddingInFrames: Int) =
+        standard.setOffloadDelayPadding(delayInFrames, paddingInFrames)
+
+    override fun setAudioOutputProvider(audioOutputProvider: AudioOutputProvider) =
+        standard.setAudioOutputProvider(audioOutputProvider)
+
+    override fun setVolume(volume: Float) {
+        this.volume = volume
+        standard.setVolume(volume)
+        route?.setVolume(volume)
+    }
+
     override fun getFormatSupport(format: Format): Int = if (route == null) {
         standard.getFormatSupport(format)
-    } else if (format.sampleMimeType == MimeTypes.AUDIO_RAW && format.pureDirectBits() != 0) {
+    } else if (format.sampleMimeType == MimeTypes.AUDIO_RAW && routeBits(format) != 0) {
         AudioSink.SINK_FORMAT_SUPPORTED_DIRECTLY
     } else {
         AudioSink.SINK_FORMAT_UNSUPPORTED
@@ -77,7 +112,7 @@ internal class PureDirectSink(
         val validMapping = mapping == null ||
             (mapping.length() == format.channelCount && (0 until mapping.length()).all { mapping[it] == it })
         if (!validMapping || !supportsFormat(format) ||
-            !connection.profiles.any { it.supports(format.sampleRate, format.channelCount, format.pureDirectBits()) }
+            !connection.supports(format.sampleRate, format.channelCount, routeBits(format))
         ) {
             reportError(connection, PureDirectConnection.UNSUPPORTED)
             throw AudioSink.ConfigurationException(PureDirectUsbException(PureDirectConnection.UNSUPPORTED), format)
@@ -110,7 +145,7 @@ internal class PureDirectSink(
         if (!finishPreviousFormat(connection, format)) return false
         if (!streamStarted && !startStream(connection, format)) return false
         applyFormat(connection, format)
-        val frameSize = format.channelCount * (format.pureDirectBits() / 8)
+        val frameSize = inputFrameSize(format)
         if (buffer.remaining() % frameSize != 0) {
             throwWriteError(connection, format, PureDirectConnection.INVALID)
         }
@@ -154,7 +189,11 @@ internal class PureDirectSink(
     }
 
     private fun writeBuffer(connection: PureDirectPcmRoute, format: Format, buffer: ByteBuffer, frameSize: Int) {
-        val result = write(connection, buffer, frameSize)
+        val result = if (format.pcmEncoding == C.ENCODING_PCM_FLOAT) {
+            writeFloat(connection, format, buffer, frameSize)
+        } else {
+            write(connection, buffer, frameSize)
+        }
         if (result < 0) throwWriteError(connection, format, result)
         if (result > 0) {
             buffer.position(buffer.position() + result)
@@ -244,7 +283,7 @@ internal class PureDirectSink(
     }
 
     private fun startStream(connection: PureDirectPcmRoute, format: Format): Boolean {
-        val bits = connection.start(format.sampleRate, format.channelCount, format.pureDirectBits())
+        val bits = connection.start(format.sampleRate, format.channelCount, routeBits(format))
         if (bits == PureDirectConnection.RETRY) return false
         if (bits <= 0) throwWriteError(connection, format, bits)
         effectiveBits = bits
@@ -280,7 +319,7 @@ internal class PureDirectSink(
         }
         if (stats[2] > lastUnderruns && activeFormat != null) {
             val format = checkNotNull(activeFormat)
-            val bytes = stats[6].toInt() * format.channelCount * (format.pureDirectBits() / 8)
+            val bytes = stats[6].toInt() * format.channelCount * (routeBits(format) / 8)
             listener?.onUnderrun(bytes, audioTrackBufferSizeUs / 1000, now - lastFeedMs)
             lastUnderruns = stats[2]
         }
@@ -301,6 +340,30 @@ internal class PureDirectSink(
         buffer.position(originalPosition)
         return connection.write(copy, 0, size)
     }
+
+    private fun writeFloat(connection: PureDirectPcmRoute, format: Format, buffer: ByteBuffer, frameSize: Int): Int {
+        val outputFrameSize = format.channelCount * 3
+        val copy = scratch ?: ByteBuffer.allocateDirect(64 * 1024).also { scratch = it }
+        val frames = minOf(buffer.remaining() / frameSize, copy.capacity() / outputFrameSize)
+        copy.clear()
+        var index = buffer.position()
+        repeat(frames * format.channelCount) {
+            val bits = (buffer.get(index).toInt() and 0xff) or ((buffer.get(index + 1).toInt() and 0xff) shl 8) or
+                ((buffer.get(index + 2).toInt() and 0xff) shl 16) or (buffer.get(index + 3).toInt() shl 24)
+            val sample = floatToPcm24(java.lang.Float.intBitsToFloat(bits))
+            copy.put(sample.toByte()).put((sample shr 8).toByte()).put((sample shr 16).toByte())
+            index += 4
+        }
+        copy.flip()
+        val written = connection.write(copy, 0, copy.limit())
+        return if (written < 0) written else written / outputFrameSize * frameSize
+    }
+
+    private fun routeBits(format: Format): Int = format.pureDirectBits().takeIf { it != 0 }
+        ?: if (format.pcmEncoding == C.ENCODING_PCM_FLOAT && route?.acceptsFloat == true) 24 else 0
+
+    private fun inputFrameSize(format: Format): Int =
+        format.channelCount * if (format.pcmEncoding == C.ENCODING_PCM_FLOAT) 4 else format.pureDirectBits() / 8
 
     private fun reportError(connection: PureDirectPcmRoute, error: Int) {
         if (errorReported) return

@@ -136,3 +136,19 @@ changes.
   A wrapper around a Media3 sink must forward every `AudioSink` default method
   the player relies on. Confirm processor positions with a temporary log of
   `positionOffsetUs` on a real playback before trusting the processor math.
+- PureDirect Native (#1507): implementing `AudioSink` with Kotlin `by`
+  delegation, or overriding only abstract methods, silently drops Java default
+  methods. `PureDirectSink` had lost `setPreferredDevice`, `setOffloadMode`,
+  `setPlayerId`, `setVirtualDeviceId` and `setAudioOutputProvider`, so route
+  picks and offload settings never reached the standard sink. Forward each
+  default explicitly and keep a test that verifies the forwarding.
+  For decoded (non-raw) sources, Media3 1.11.1 requests float decoder output
+  only when the sink reports float as directly supported; otherwise high-res
+  codec output can reach the sink as 16-bit. Raw PCM keeps its encoding. A
+  direct route that wants the source depth must accept float and rebuild the
+  integer samples (`floatToPcm24` is exact for every 24-bit value).
+  In AOSP, `AudioPolicyManager` skips direct outputs for linear PCM without the
+  direct flag when the rate is 192 kHz or below and the stream has 2 channels or
+  fewer. Public `AudioTrack` cannot set that flag. Mixer attributes, including
+  bit-perfect, are USB-only. Report the internal-output path as "mixer expected"
+  unless Android reads back an applied bit-perfect mixer.

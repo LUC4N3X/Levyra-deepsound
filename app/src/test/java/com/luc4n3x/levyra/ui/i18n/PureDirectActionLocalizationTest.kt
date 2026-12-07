@@ -43,4 +43,27 @@ class PureDirectActionLocalizationTest {
         assertEquals("%1\$d Hz", localizedPureDirectCopy(PureDirectCopy.HZ, "ja"))
         assertEquals("Cancel", localizedPureDirectCopy(PureDirectCopy.CANCEL, "xx"))
     }
+
+    @Test
+    fun everyNativeTextIsTranslatedWithMatchingPlaceholders() {
+        val placeholder = Regex("""%\d+\$[a-z.0-9]+""")
+        assertEquals(
+            LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet(),
+            pureDirectNativeTranslations.keys + setOf("en", "it")
+        )
+        pureDirectNativeTranslations.forEach { (language, texts) ->
+            assertEquals(language, translatablePureDirectNativeCopy.size, texts.size)
+            translatablePureDirectNativeCopy.zip(texts).forEach { (copy, text) ->
+                assertTrue("$language ${copy.name}", text.isNotBlank())
+                assertEquals(
+                    "$language ${copy.name}",
+                    placeholder.findAll(copy.english).map { it.value }.sorted().toList(),
+                    placeholder.findAll(text).map { it.value }.sorted().toList()
+                )
+            }
+        }
+        assertEquals("Native Direct (Beta)", localizedPureDirectNativeCopy(PureDirectNativeCopy.PATH_NATIVE, "ja"))
+        assertEquals("Ricampionamento", localizedPureDirectNativeCopy(PureDirectNativeCopy.RESAMPLING, "it"))
+        assertEquals("Resampling", localizedPureDirectNativeCopy(PureDirectNativeCopy.RESAMPLING, "xx"))
+    }
 }

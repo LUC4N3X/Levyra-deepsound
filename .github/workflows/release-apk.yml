@@ -177,6 +177,17 @@ jobs:
             exit 1
           fi
 
+          SUPPORT_FOOTER=".github/RELEASE_SUPPORT_FOOTER.md"
+          RENDERED_NOTES_FILE="${RUNNER_TEMP}/github-release-notes.md"
+          test -f "${SUPPORT_FOOTER}"
+          python3 -m unittest discover -s scripts/tests -p 'test_render_release_notes.py'
+          python3 scripts/render_release_notes.py \
+            --notes "${NOTES_FILE}" \
+            --footer "${SUPPORT_FOOTER}" \
+            --output "${RENDERED_NOTES_FILE}"
+          test "$(grep -Fxc -- "## Support development" "${RENDERED_NOTES_FILE}")" -eq 1
+          echo "RELEASE_NOTES_FILE=${RENDERED_NOTES_FILE}" >> "${GITHUB_ENV}"
+
       - name: Setup Java
         if: steps.version.outputs.publish == 'true'
         uses: actions/setup-java@v6
@@ -337,10 +348,12 @@ jobs:
         run: |
           set -euo pipefail
 
+          test -f "${RELEASE_NOTES_FILE}"
+
           RELEASE_FLAGS=(
             --target "${GITHUB_SHA}"
             --title "Levyra ${VERSION}"
-            --notes-file docs/RELEASE_NOTES.md
+            --notes-file "${RELEASE_NOTES_FILE}"
             --repo "${GITHUB_REPOSITORY}"
           )
 
@@ -425,6 +438,9 @@ jobs:
           fi
           jq -r '.body' published-release.json | grep -Fx "# Levyra ${VERSION}"
           jq -r '.body' published-release.json | grep -Fx -- "- Version code: \`${VERSION_CODE}\`"
+          if [[ "${REFRESH_APK}" != "true" ]]; then
+            test "$(jq -r '.body' published-release.json | grep -Fxc -- "## Support development")" -eq 1
+          fi
           jq -r '.url' published-release.json
           if [[ "${REFRESH_APK}" != "true" ]]; then
             printf 'desktop_release_version=%s\ndesktop_apk_commit=%s\n' "$VERSION" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
