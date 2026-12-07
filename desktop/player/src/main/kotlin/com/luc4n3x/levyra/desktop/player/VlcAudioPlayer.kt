@@ -251,9 +251,7 @@ class VlcAudioPlayer private constructor(
         headphoneOutput?.pauseOutput()
         resetTimeThrottle(startAtMs)
         pushOutputDevice()
-        val started = runCatching {
-            mediaPlayer.media().startPaused(playbackUrl, *mediaOptions(playbackUrl, startAtMs))
-        }.getOrDefault(false)
+        val started = runCatching { startPausedSettled(playbackUrl, startAtMs) }.getOrDefault(false)
         if (!started) {
             loadedUrl = ""
             requestedPaused = false
@@ -484,7 +482,7 @@ class VlcAudioPlayer private constructor(
         resetTimeThrottle(resumeAtMs)
         val restarted = runCatching {
             if (resumePaused) {
-                mediaPlayer.media().startPaused(url, *mediaOptions(url, resumeAtMs))
+                startPausedSettled(url, resumeAtMs)
             } else {
                 mediaPlayer.media().play(url, *mediaOptions(url, resumeAtMs))
             }
@@ -502,6 +500,13 @@ class VlcAudioPlayer private constructor(
             closeBridgeSession(url)
             emit(PlayerEvent.Failed("Impossibile riaprire l'uscita audio selezionata"))
         }
+    }
+
+    private fun startPausedSettled(url: String, startAtMs: Long): Boolean {
+        if (!mediaPlayer.media().startPaused(url, *mediaOptions(url, startAtMs))) return false
+        val deadline = System.nanoTime() + START_PAUSED_SETTLE_MS * NANOS_PER_MILLISECOND
+        while (mediaPlayer.status().isPlaying && System.nanoTime() < deadline) Thread.sleep(5)
+        return true
     }
 
     private fun publishTimeChanged(positionMs: Long) {
@@ -686,6 +691,7 @@ class VlcAudioPlayer private constructor(
         private const val TIME_EVENT_INTERVAL_MS = 200L
         private const val FORCE_TIME_EVENT_DELTA_MS = 1_000L
         private const val NANOS_PER_MILLISECOND = 1_000_000L
+        private const val START_PAUSED_SETTLE_MS = 2_000L
 
         private val FACTORY_ARGUMENTS = arrayOf(
             "--intf=dummy",
