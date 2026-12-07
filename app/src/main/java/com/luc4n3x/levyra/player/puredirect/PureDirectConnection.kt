@@ -74,9 +74,15 @@ internal data class PureDirectMetrics(
     val hardwareVolume: Boolean
 )
 
+internal enum class PureDirectPath { USB, NATIVE, RELAY }
+
 internal interface PureDirectPcmRoute : AutoCloseable {
+    val path: PureDirectPath get() = PureDirectPath.USB
     val profiles: List<PureDirectProfile>
     val revoked: Boolean
+    val acceptsFloat: Boolean get() = false
+    fun supports(rate: Int, channels: Int, bits: Int): Boolean = profiles.any { it.supports(rate, channels, bits) }
+    fun revoke() {}
     fun start(rate: Int, channels: Int, bits: Int): Int
     fun play(playing: Boolean)
     fun setPadding(frames: Int): Boolean
@@ -84,6 +90,8 @@ internal interface PureDirectPcmRoute : AutoCloseable {
     fun drain()
     fun stop()
     fun stats(output: LongArray)
+    fun setVolume(volume: Float) {}
+    suspend fun awaitClosed() {}
 }
 
 internal class PureDirectConnection private constructor(
@@ -99,7 +107,7 @@ internal class PureDirectConnection private constructor(
     override var revoked = false
         private set
 
-    fun revoke() {
+    override fun revoke() {
         revoked = true
     }
 
@@ -144,7 +152,7 @@ internal class PureDirectConnection private constructor(
         if (toClose != 0L) closeNative(toClose)
     }
 
-    suspend fun awaitClosed() = closed.await()
+    override suspend fun awaitClosed() = closed.await()
 
     private fun closeNative(handle: Long) {
         releaseExecutor.execute {
@@ -222,6 +230,11 @@ internal fun Format.pureDirectBits(): Int = when (pcmEncoding) {
     C.ENCODING_PCM_24BIT -> 24
     C.ENCODING_PCM_32BIT -> 32
     else -> 0
+}
+
+internal fun floatToPcm24(value: Float): Int {
+    if (value.isNaN()) return 0
+    return Math.rint(value.toDouble() * 8_388_608.0).coerceIn(-8_388_608.0, 8_388_607.0).toInt()
 }
 
 internal fun LongArray.pureDirectMetrics() = PureDirectMetrics(

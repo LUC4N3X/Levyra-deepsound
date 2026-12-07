@@ -177,8 +177,8 @@ import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
 import com.luc4n3x.levyra.runtime.RuntimeSignal
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioMetrics
-import com.luc4n3x.levyra.player.puredirect.PureDirectConnection
 import com.luc4n3x.levyra.player.puredirect.PureDirectController
+import com.luc4n3x.levyra.player.puredirect.PureDirectPcmRoute
 import com.luc4n3x.levyra.player.puredirect.PureDirectSink
 import com.luc4n3x.levyra.player.puredirect.PureDirectState
 import com.luc4n3x.levyra.player.puredirect.PureDirectUsbException
@@ -948,7 +948,7 @@ class PlaybackService : MediaLibraryService() {
         NativeAudioIntegration.audioOutputProvider(context) { aaudioOutputRequested }?.let(::setAudioOutputProvider)
     }
 
-    private fun switchPureDirectOutput(connection: PureDirectConnection?, resume: Boolean): Boolean {
+    private fun switchPureDirectOutput(connection: PureDirectPcmRoute?, resume: Boolean): Boolean {
         val player = activePlayer ?: return false
         val sink = pureDirectSink ?: return false
         val remote = mediaSession?.player?.deviceInfo?.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE
@@ -1375,7 +1375,7 @@ class PlaybackService : MediaLibraryService() {
         }
 
         activePlayer = player
-        if (NativeAudioIntegration.isPureDirectBundled()) direct.initialize()
+        direct.initialize(usbBundled = NativeAudioIntegration.isPureDirectBundled())
         spectrumClockPublisher = SpectrumClockPublisher(player, serviceScope).also { publisher ->
             publisher.setEnabled(currentAudioSettings.spectrumVisualizerStyle.enabled)
         }
@@ -3865,7 +3865,7 @@ class PlaybackService : MediaLibraryService() {
                 .onFailure { Timber.w(it, "Sleep timer volume restore failed") }
             return
         }
-        if (pureDirect?.requested == true) return
+        if (pureDirect?.requested == true && pureDirect?.controlsGain != true) return
         val baseline = sleepFadeBaselineVolume ?: player.volume.also { sleepFadeBaselineVolume = it }
         runCatching { player.volume = (baseline * volume).coerceIn(0f, 1f) }
             .onFailure { Timber.w(it, "Sleep timer fade failed") }
