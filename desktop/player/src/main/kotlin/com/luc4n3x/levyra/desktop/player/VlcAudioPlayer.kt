@@ -121,6 +121,9 @@ class VlcAudioPlayer private constructor(
     @Volatile
     private var outputGeneration = 0L
 
+    private var transportGeneration = 0L
+    private var seekGeneration = 0L
+
     @Volatile private var selectedVolume = 100
     @Volatile private var selectedMuted = false
     @Volatile private var selectedSpeed = DesktopSettings.DEFAULT_SPEED
@@ -220,6 +223,7 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun play(url: String, startAtMs: Long) {
         if (released.get()) return
+        transportGeneration++
         beginMediaReplacement()
         recoverFailedHeadphoneOutput()
         val playbackUrl = playbackLocation(url) ?: return
@@ -242,6 +246,7 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun prepare(url: String, startAtMs: Long): Boolean {
         if (released.get()) return false
+        val generation = ++transportGeneration
         beginMediaReplacement()
         recoverFailedHeadphoneOutput()
         val playbackUrl = playbackLocation(url) ?: return false
@@ -251,9 +256,8 @@ class VlcAudioPlayer private constructor(
         headphoneOutput?.pauseOutput()
         resetTimeThrottle(startAtMs)
         pushOutputDevice()
-        val started = runCatching {
-            mediaPlayer.media().startPaused(playbackUrl, *mediaOptions(playbackUrl, startAtMs))
-        }.getOrDefault(false)
+        val started = runCatching { startPausedSettled(playbackUrl, startAtMs) }.getOrDefault(false)
+        if (started && generation != transportGeneration) return false
         if (!started) {
             loadedUrl = ""
             requestedPaused = false
@@ -264,7 +268,10 @@ class VlcAudioPlayer private constructor(
 
     @Synchronized
     override fun startPrepared(): Boolean {
-        if (released.get()) return false
+        if (released.get() || loadedUrl.isBlank()) return false
+        val generation = ++transportGeneration
+        awaitPausedStart()
+        if (released.get() || loadedUrl.isBlank() || generation != transportGeneration) return false
         headphoneOutput?.resumeOutput()
         val started = runCatching {
             mediaPlayer.controls().start()
@@ -314,6 +321,7 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun resume() {
         if (released.get()) return
+        transportGeneration++
         requestedPaused = false
         headphoneOutput?.resumeOutput()
         mediaPlayer.controls().setPause(false)
@@ -322,6 +330,7 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun pause() {
         if (released.get()) return
+        transportGeneration++
         requestedPaused = true
         headphoneOutput?.pauseOutput()
         mediaPlayer.controls().setPause(true)
@@ -330,6 +339,7 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun stop() {
         if (released.get()) return
+        transportGeneration++
         val stoppedUrl = loadedUrl
         loadedUrl = ""
         requestedPaused = false
@@ -342,6 +352,8 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun seekTo(positionMs: Long) {
         if (released.get()) return
+        transportGeneration++
+        seekGeneration++
         if (!mediaPlayer.status().isSeekable) return
         resetTimeThrottle(positionMs)
         headphoneOutput?.flushOutput()
@@ -475,6 +487,8 @@ class VlcAudioPlayer private constructor(
         }
         val resumeAtMs = positionMs()
         val resumePaused = requestedPaused
+        transportGeneration++
+        val seeks = seekGeneration
         replacementGuard.begin()
         playbackStarted = false
         headphoneOutput?.flushOutput()
@@ -484,13 +498,14 @@ class VlcAudioPlayer private constructor(
         resetTimeThrottle(resumeAtMs)
         val restarted = runCatching {
             if (resumePaused) {
-                mediaPlayer.media().startPaused(url, *mediaOptions(url, resumeAtMs))
+                startPausedSettled(url, resumeAtMs)
             } else {
                 mediaPlayer.media().play(url, *mediaOptions(url, resumeAtMs))
             }
         }.getOrDefault(false)
         if (restarted) {
-            if (resumePaused && resumeAtMs > 0) mediaPlayer.controls().setTime(resumeAtMs)
+            if (released.get() || loadedUrl != url) return
+            if (resumePaused && resumeAtMs > 0 && seeks == seekGeneration) mediaPlayer.controls().setTime(resumeAtMs)
             setVolume(selectedVolume)
             setMuted(selectedMuted)
             mediaPlayer.controls().setRate(selectedSpeed)
@@ -501,6 +516,20 @@ class VlcAudioPlayer private constructor(
             playbackStarted = false
             closeBridgeSession(url)
             emit(PlayerEvent.Failed("Impossibile riaprire l'uscita audio selezionata"))
+        }
+    }
+
+    private fun startPausedSettled(url: String, startAtMs: Long): Boolean {
+        if (!mediaPlayer.media().startPaused(url, *mediaOptions(url, startAtMs))) return false
+        awaitPausedStart()
+        return true
+    }
+
+    @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
+    private fun awaitPausedStart() {
+        val deadline = System.nanoTime() + START_PAUSED_SETTLE_MS * NANOS_PER_MILLISECOND
+        while (requestedPaused && !released.get() && mediaPlayer.status().isPlaying && System.nanoTime() < deadline) {
+            (this as Object).wait(5)
         }
     }
 
@@ -686,6 +715,7 @@ class VlcAudioPlayer private constructor(
         private const val TIME_EVENT_INTERVAL_MS = 200L
         private const val FORCE_TIME_EVENT_DELTA_MS = 1_000L
         private const val NANOS_PER_MILLISECOND = 1_000_000L
+        private const val START_PAUSED_SETTLE_MS = 2_000L
 
         private val FACTORY_ARGUMENTS = arrayOf(
             "--intf=dummy",
