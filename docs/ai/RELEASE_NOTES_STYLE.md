@@ -58,6 +58,12 @@ validate exactly:
 - `## Upgrade notes`
 - `## Final note`
 
+The GitHub release workflow automatically appends the permanent
+`## Support development` section from `.github/RELEASE_SUPPORT_FOOTER.md` via
+`scripts/render_release_notes.py` when publishing a release, skipping it if the
+section is already present. Keep `docs/RELEASE_NOTES.md` focused on the
+release changelog itself.
+
 Between `Highlights` and `Validation`, add user-facing editorial sections for the
 features that actually matter in that release. Prefer concise headings using the
 Levyra marker:

@@ -175,6 +175,14 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 ./gradlew :app:assembleDebug
 ```
 
+## Support development
+
+I build and maintain Levyra for Android, Windows and Linux on my own. Every feature ships free without ads or paywalls. If Levyra is your daily music player and you want to support future releases, you can sponsor the project or leave a one-time donation below.
+
+<p align="center">
+  <a href="https://github.com/sponsors/LUC4N3X"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-sponsors-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-sponsors-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-sponsors.svg?v=m3-support-1" alt="Sponsor LUC4N3X on GitHub Sponsors"></picture></a><a href="https://ko-fi.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-kofi-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-kofi-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-kofi.svg?v=m3-support-1" alt="Support Levyra on Ko-fi"></picture></a><a href="https://buymeacoffee.com/luc4n3x"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-support-bmac-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-support-bmac-light.svg?v=m3-support-1"><img src="docs/assets/levyra-support-bmac.svg?v=m3-support-1" alt="Support Levyra on Buy Me a Coffee"></picture></a>
+</p>
+
 ## Author & credits
 
 <div align="center">

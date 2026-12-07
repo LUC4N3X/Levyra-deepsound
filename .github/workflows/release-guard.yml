@@ -9,9 +9,12 @@ on:
       - gradle.properties
       - app/build.gradle.kts
       - docs/RELEASE_NOTES.md
+      - .github/RELEASE_SUPPORT_FOOTER.md
       - fdroid/metadata/**
       - scripts/render_fdroid_metadata.py
       - scripts/tests/test_fdroid_metadata.py
+      - scripts/render_release_notes.py
+      - scripts/tests/test_render_release_notes.py
       - scripts/validate_fdroid_review_contract.py
       - scripts/tests/test_fdroid_review_contract.py
       - .github/workflows/apk-artifact-check.yml
@@ -107,11 +110,23 @@ jobs:
           grep -Fx "## Final note" "${NOTES_FILE}" >/dev/null
           test "$(wc -c < "${NOTES_FILE}")" -ge 2000
 
+          SUPPORT_FOOTER=".github/RELEASE_SUPPORT_FOOTER.md"
+          test -f "${SUPPORT_FOOTER}"
+          python3 -m unittest discover -s scripts/tests -p 'test_render_release_notes.py'
+          RENDERED_NOTES_FILE="${RUNNER_TEMP:-/tmp}/release-guard-notes.md"
+          python3 scripts/render_release_notes.py \
+            --notes "${NOTES_FILE}" \
+            --footer "${SUPPORT_FOOTER}" \
+            --output "${RENDERED_NOTES_FILE}"
+          test "$(grep -Fxc -- "## Support development" "${RENDERED_NOTES_FILE}")" -eq 1
+
           RELEASE_WORKFLOW=".github/workflows/release-apk.yml"
           test -f "${RELEASE_WORKFLOW}"
           python3 scripts/validate_fdroid_review_contract.py
           grep -F "gradle.properties" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F "docs/RELEASE_NOTES.md" "${RELEASE_WORKFLOW}" >/dev/null
+          grep -F ".github/RELEASE_SUPPORT_FOOTER.md" "${RELEASE_WORKFLOW}" >/dev/null
+          grep -F "scripts/render_release_notes.py" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F ":app:lintRelease" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F ":app:assembleRelease" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F "LEVYRA_KEYSTORE_BASE64" "${RELEASE_WORKFLOW}" >/dev/null
@@ -125,7 +140,7 @@ jobs:
           grep -F "Checkout Canonical F-Droid Source" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F "scripts/verify_apk_source_revision.py" "${RELEASE_WORKFLOW}" >/dev/null
           grep -F "scripts/render_fdroid_metadata.py" "${RELEASE_WORKFLOW}" >/dev/null
-          grep -F -- "--notes-file docs/RELEASE_NOTES.md" "${RELEASE_WORKFLOW}" >/dev/null
+          grep -F -- '--notes-file "${RELEASE_NOTES_FILE}"' "${RELEASE_WORKFLOW}" >/dev/null
 
           if grep -Eq 'actions/artifacts|Wait for Matching APK Artifact|Download and Verify APK Artifact' "${RELEASE_WORKFLOW}"; then
             echo "release-apk.yml must build the signed APK directly and must not consume workflow artifacts" >&2

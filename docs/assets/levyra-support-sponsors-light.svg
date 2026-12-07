@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="48" viewBox="0 0 188 48" role="img" aria-label="Sponsor LUC4N3X on GitHub Sponsors">
+  <title>Sponsor LUC4N3X on GitHub Sponsors</title>
+  <path d="M 24.00 0.00 H 177.50 A 9 9 0 0 1 186.50 9.00 V 39.00 A 9 9 0 0 1 177.50 48.00 H 24.00 A 24 24 0 0 1 0.00 24.00 V 24.00 A 24 24 0 0 1 24.00 0.00 Z" fill="#FCE4EE"/>
+  <g transform="translate(28 24)" style="color:#5A2238">
+    <g transform="translate(-11 -11.2) scale(0.9167)">
+      <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </g>
+  </g>
+  <text x="48" y="29.3" fill="#5A2238" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="0.05">GitHub Sponsors</text>
+</svg>
