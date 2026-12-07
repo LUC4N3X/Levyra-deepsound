@@ -321,11 +321,11 @@ internal fun PureDirectRows(state: PureDirectState): List<Pair<String, String>> 
     return buildList {
         add(pureDirectString(PureDirectCopy.CONNECTED) to
             listOf(device.name, device.manufacturer).filter(String::isNotBlank).joinToString(" · "))
-        addProfileRows(state)
+        addAll(profileRows(state))
         add(pureDirectString(PureDirectCopy.DRIVER) to pureDirectString(state.status.label))
         add(pureDirectString(PureDirectCopy.OUTPUT) to pureDirectString(state.outputCopy))
-        addPcmRows(state)
-        state.metrics?.let { addMetricRows(it) }
+        addAll(pcmRows(state))
+        state.metrics?.let { addAll(metricRows(it)) }
         add(pureDirectString(PureDirectCopy.PCM) to if (state.pcmVerified) {
             pureDirectString(PureDirectCopy.VERIFIED)
         } else unverified)
@@ -450,8 +450,8 @@ private val PureDirectState.outputCopy: PureDirectCopy
     }
 
 @Composable
-private fun MutableList<Pair<String, String>>.addProfileRows(state: PureDirectState) {
-    if (state.profiles.isEmpty()) return
+private fun profileRows(state: PureDirectState): List<Pair<String, String>> = buildList {
+    if (state.profiles.isEmpty()) return@buildList
     val classes = state.profiles.map { "${it.audioClass}.0" }.distinct().sorted().joinToString(" / ")
     add(pureDirectString(PureDirectCopy.VERSION) to classes)
     val ranges = state.profiles.flatMap { profile ->
@@ -467,20 +467,20 @@ private fun MutableList<Pair<String, String>>.addProfileRows(state: PureDirectSt
 }
 
 @Composable
-private fun MutableList<Pair<String, String>>.addPcmRows(state: PureDirectState) {
+private fun pcmRows(state: PureDirectState): List<Pair<String, String>> = buildList {
     val pending = pureDirectString(PureDirectCopy.PENDING_FORMAT)
     state.sourceMimeType?.let { mime ->
         val source = listOf(mime, pcmLabel(state.sourceRate, state.sourceBits)).filter(String::isNotBlank)
         add(pureDirectString(PureDirectCopy.SOURCE) to source.joinToString(" · "))
     }
-    if (state.pcmRate <= 0) return
+    if (state.pcmRate <= 0) return@buildList
     add(pureDirectString(PureDirectCopy.DECODED) to pcmLabel(state.pcmRate, state.pcmBits))
     add(pureDirectString(PureDirectCopy.EFFECTIVE) to
         if (state.metrics?.configured == true) pcmLabel(state.pcmRate, state.outputBits) else pending)
 }
 
 @Composable
-private fun MutableList<Pair<String, String>>.addMetricRows(metrics: PureDirectMetrics) {
+private fun metricRows(metrics: PureDirectMetrics): List<Pair<String, String>> = buildList {
     if (metrics.configured) {
         val clock = when {
             !metrics.feedbackRequired -> PureDirectCopy.NOMINAL
