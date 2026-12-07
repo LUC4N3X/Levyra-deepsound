@@ -109,13 +109,13 @@ class MaterialExpressiveContractTest {
     }
 
     @Test
-    fun `material3 expressive uses the current rc api surface`() {
+    fun `material3 expressive uses the stable 1.5 api surface`() {
         val versions = source(
             "gradle/libs.versions.toml",
             "../gradle/libs.versions.toml"
         )
 
-        assertTrue(versions.contains("material3Expressive = \"1.5.0-rc01\""))
+        assertTrue(versions.contains("material3Expressive = \"1.5.0\""))
     }
 
     private fun source(vararg candidates: String): String {
