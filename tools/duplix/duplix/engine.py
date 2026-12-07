@@ -11,8 +11,7 @@ from typing import Any, Protocol
 
 from duplix.comments import (
     COMMENT_MARKER,
-    compute_matches_digest,
-    extract_comment_digest,
+    comment_body_changed,
     render_duplicate_comment,
 )
 from duplix.config import DuplixConfig
@@ -213,10 +212,8 @@ class DuplixEngine:
                 self._gateway.remove_label(target.number, dup_label)
                 label_removed = True
             if existing_bot_comment is not None and self._config.comments.retract_comment_when_unmatched:
-                retracted_digest = compute_matches_digest((), self._config.comments)
-                current_digest = extract_comment_digest(existing_bot_comment.body)
-                if current_digest != retracted_digest:
-                    retracted_body = render_duplicate_comment((), self._config.comments)
+                retracted_body = render_duplicate_comment((), self._config.comments)
+                if comment_body_changed(existing_bot_comment.body, retracted_body):
                     self._gateway.update_comment(existing_bot_comment.comment_id, retracted_body)
                     comment_updated = True
             action = "retracted" if (label_removed or comment_updated) else "clean"
@@ -241,7 +238,6 @@ class DuplixEngine:
             self._gateway.add_label(target.number, dup_label)
             label_applied = True
 
-        desired_digest = compute_matches_digest(matches, self._config.comments)
         comment_created = False
         comment_updated = False
 
@@ -249,14 +245,14 @@ class DuplixEngine:
             self._gateway.create_comment(target.number, preview)
             comment_created = True
             action = "flagged"
+        elif self._config.comments.update_existing and comment_body_changed(
+            existing_bot_comment.body, preview
+        ):
+            self._gateway.update_comment(existing_bot_comment.comment_id, preview)
+            comment_updated = True
+            action = "updated"
         else:
-            existing_digest = extract_comment_digest(existing_bot_comment.body)
-            if existing_digest != desired_digest and self._config.comments.update_existing:
-                self._gateway.update_comment(existing_bot_comment.comment_id, preview)
-                comment_updated = True
-                action = "updated"
-            else:
-                action = "unchanged"
+            action = "unchanged"
 
         return TriageOutcome(
             target_issue=target,

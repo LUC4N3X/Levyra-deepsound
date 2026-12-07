@@ -20,7 +20,7 @@ if str(PACKAGE_ROOT) not in sys.path:
 
 from duplix.cache import DuplixCache
 from duplix.cli import _event_issue_number_and_should_run
-from duplix.comments import COMMENT_MARKER, extract_comment_digest
+from duplix.comments import COMMENT_MARKER, compute_matches_digest, extract_comment_digest
 from duplix.config import (
     CacheConfig,
     DuplixConfig,
@@ -504,6 +504,47 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
         self.assertNotIn("%", body)
         self.assertNotIn("🤖", body)
         self.assertEqual(sum(1 for line in body.splitlines() if line.startswith("- #")), 3)
+
+    def test_existing_comment_refreshes_wording_and_displayed_titles(self) -> None:
+        original = _make_issue(
+            421, "Audio output freezes after Bluetooth disconnect", "The progress bar also freezes."
+        )
+        incoming = replace(original, number=422, issue_id=100422)
+        gateway = FakeIssueGateway([original, incoming])
+        config = replace(self.config, comments=replace(self.config.comments, include_candidate_titles=True))
+        engine = DuplixEngine(config, gateway, now_utc=self.now)
+        first = engine.triage_single_issue(incoming.number)
+        self.assertTrue(first.comment_created)
+        note = gateway.comments[incoming.number][0]
+        old_digest = extract_comment_digest(note.body)
+        self.assertEqual(old_digest, compute_matches_digest(first.matches, config.comments))
+        assert old_digest is not None
+        gateway.comments[incoming.number][0] = replace(
+            note, body=note.body.replace(old_digest, "0123456789abcdef", 1)
+        )
+        self.assertEqual(engine.triage_single_issue(incoming.number).action, "unchanged")
+
+        updated_comments = replace(
+            config.comments, header_text="Related reports", footer_text="Please compare."
+        )
+        engine = DuplixEngine(replace(config, comments=updated_comments), gateway, now_utc=self.now)
+        wording = engine.triage_single_issue(incoming.number)
+        self.assertTrue(wording.comment_updated)
+        self.assertIn("Related reports", wording.comment_preview)
+        self.assertIn("Please compare.", wording.comment_preview)
+        self.assertNotEqual(extract_comment_digest(wording.comment_preview), old_digest)
+
+        updated_title = f"{original.title} during playback"
+        gateway.issues[original.number] = replace(original, title=updated_title)
+        title = engine.triage_single_issue(incoming.number)
+        self.assertTrue(title.comment_updated)
+        self.assertIn(updated_title, title.comment_preview)
+        self.assertNotEqual(
+            extract_comment_digest(title.comment_preview), extract_comment_digest(wording.comment_preview)
+        )
+        self.assertEqual(engine.triage_single_issue(incoming.number).action, "unchanged")
+        self.assertEqual(len(gateway.created_comments), 1)
+        self.assertEqual([comment_id for comment_id, _ in gateway.updated_comments], [note.comment_id] * 2)
 
     def test_prevents_user_marker_spoofing_and_markdown_mention_injection(self) -> None:
         malicious_candidate = _make_issue(

@@ -10,7 +10,7 @@ DupliX runs on Python 3.11+ standard-library modules with zero external runtime 
 - Extracts Java/Kotlin exception chains, normalized root-cause messages, app and boundary stack frames, R8 `r8-map-id` scoped frames, native tombstones, Android ANR `"main"` and `"RenderThread"` stacks, and HTTP or player error codes.
 - Separates reports that share a generic wrapper (`IllegalArgumentException`, `OutOfMemoryError`, `ANR`) when their culprit frames, normalized messages, threads, or error codes point to different causes.
 - Matches duplicate reports across languages using diacritic folding, multilingual stopword filtering, character n-grams, and a cross-lingual software and media concept lexicon spanning 15+ languages.
-- Applies and reconciles the `possible duplicate` label while keeping at most one concise English comment (up to 3 matches) updated in place via digest comparison. Never closes issues automatically.
+- Applies and reconciles the `possible duplicate` label and updates its English comment in place when the visible text changes. Each comment lists up to 3 matches. DupliX never closes issues automatically.
 - Enforces input length bounds, linear-time fence parsing, trusted-bot comment verification, credential redaction, HTTPS host allowlisting, cross-origin redirect blocking, and SHA-256-verified ETag caching.
 
 ## Quick start in any GitHub repository

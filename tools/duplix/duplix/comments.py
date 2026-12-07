@@ -26,15 +26,11 @@ def compute_matches_digest(
     matches: Sequence[DuplicateCandidate],
     comment_config: CommentConfig,
 ) -> str:
-    if not matches:
-        payload = f"retracted|{comment_config.retracted_text}"
-    else:
-        entries = [
-            f"{m.issue.number}:{_issue_state_tag(m)}:{m.primary_reason}:{int(comment_config.include_candidate_titles)}"
-            for m in matches
-        ]
-        payload = "|".join(entries)
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+    return _body_digest(_render_comment_body(matches, comment_config))
+
+
+def _body_digest(body: str) -> str:
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
 
 
 def extract_comment_digest(body: str) -> str | None:
@@ -48,19 +44,18 @@ def render_duplicate_comment(
     matches: Sequence[DuplicateCandidate],
     comment_config: CommentConfig,
 ) -> str:
-    digest = compute_matches_digest(matches, comment_config)
-    lines = [
-        COMMENT_MARKER,
-        f"<!-- duplix-digest:{digest} -->",
-    ]
+    body = _render_comment_body(matches, comment_config)
+    return f"{COMMENT_MARKER}\n<!-- duplix-digest:{_body_digest(body)} -->\n{body}"
 
+
+def _render_comment_body(
+    matches: Sequence[DuplicateCandidate],
+    comment_config: CommentConfig,
+) -> str:
     if not matches:
-        lines.append(comment_config.retracted_text)
-        return "\n".join(lines)
+        return comment_config.retracted_text
 
-    lines.append(comment_config.header_text)
-    lines.append("")
-
+    lines = [comment_config.header_text, ""]
     for item in matches[:3]:
         state_tag = _issue_state_tag(item)
         detail = f"{state_tag}, {item.primary_reason}" if item.primary_reason else state_tag
@@ -76,3 +71,15 @@ def render_duplicate_comment(
         lines.append(comment_config.footer_text)
 
     return "\n".join(lines)
+
+
+def _visible_comment_body(comment: str) -> str:
+    marker, _, body = comment.partition("\n")
+    if marker != COMMENT_MARKER:
+        return comment
+    digest, _, content = body.partition("\n")
+    return content if DIGEST_MARKER_RE.fullmatch(digest) else body
+
+
+def comment_body_changed(existing: str, desired: str) -> bool:
+    return _visible_comment_body(existing) != _visible_comment_body(desired)
