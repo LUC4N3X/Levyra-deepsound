@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.player
 
-import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -9,7 +8,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -75,8 +73,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
@@ -568,8 +564,10 @@ private fun RelayRemoteLibrary(viewModel: LevyraViewModel, deviceId: String, str
     var loading by remember(deviceId) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     suspend fun load(offset: Int) {
+        val requested = query
         loading = true
-        val page = viewModel.relayLibrary(query.trim(), offset, RelayLibraryPage.MAX_PAGE)
+        val page = viewModel.relayLibrary(requested.trim(), offset, RelayLibraryPage.MAX_PAGE)
+        if (requested != query) return
         if (offset == 0) tracks.clear()
         if (page != null) {
             tracks.addAll(page.tracks)
@@ -655,21 +653,13 @@ private fun RelayArtwork(viewModel: LevyraViewModel, track: RelayTrack?, modifie
         AsyncImage(model = track.artworkUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = base)
         return
     }
-    val bitmap by produceState<ImageBitmap?>(null, track?.id) {
+    val artwork by produceState<ByteArray?>(null, track?.id) {
         val id = track?.id
-        value = if (id != null && track.isLocalOnly) {
-            viewModel.relayArtwork(id)?.let { bytes ->
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                    runCatching { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }.getOrNull()
-                }
-            }
-        } else {
-            null
-        }
+        value = if (id != null && track.isLocalOnly) viewModel.relayArtwork(id) else null
     }
-    val image = bitmap
-    if (image != null) {
-        Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = base)
+    val bytes = artwork
+    if (bytes != null) {
+        AsyncImage(model = bytes, contentDescription = null, contentScale = ContentScale.Crop, modifier = base)
     } else {
         Box(base, contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = surfaces.contentFaint, modifier = Modifier.size(20.dp))

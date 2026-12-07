@@ -53,7 +53,6 @@ import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
 import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
 import com.luc4n3x.levyra.desktop.app.ui.player.relayNoticeText
-import com.luc4n3x.levyra.feature.relay.RelayCommand
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 import com.luc4n3x.levyra.ui.i18n.relayAllow
 import com.luc4n3x.levyra.ui.i18n.relayDeny
@@ -952,13 +951,7 @@ private fun PlayerBarHost(
         onPrevious = model.playbackController::previous,
         onSeek = model.playbackController::seekTo,
         onVolumeChange = model.playbackController::setVolume,
-        onToggleMute = {
-            if (remoteDevice == null) {
-                model.playbackController.toggleMuted()
-            } else {
-                model.relayController.command(RelayCommand.Volume(if (playback.volume > 0) 0 else REMOTE_UNMUTE_VOLUME))
-            }
-        },
+        onToggleMute = model.playbackController::toggleMuted,
         onToggleShuffle = model.playbackController::toggleShuffle,
         onCycleRepeat = model.playbackController::cycleRepeat,
         onToggleQueue = model::toggleQueue,
@@ -995,8 +988,6 @@ private fun PlayerBarHost(
         }
     )
 }
-
-private const val REMOTE_UNMUTE_VOLUME = 50
 
 private fun PlaybackUiState.withoutTransientUiTicks(): PlaybackUiState = copy(
     positionMs = 0L,

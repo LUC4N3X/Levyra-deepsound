@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -60,11 +62,13 @@ class RelayHost(
     private val selfName: () -> String,
     private val platform: RelayPlatform,
     private val bindAddress: InetAddress? = null,
+    private val canAdopt: () -> Boolean = { true },
     private val clock: () -> Long = System::currentTimeMillis
 ) {
     private val sessions = ConcurrentHashMap.newKeySet<RelayChannel>()
     private val clients = mutableSetOf<Socket>()
     private val pendingDecisions = ConcurrentHashMap<Long, CompletableDeferred<Boolean>>()
+    private val stateLock = Mutex()
     private val _pairingRequest = MutableStateFlow<RelayPairingRequest?>(null)
     private val _controllers = MutableStateFlow<List<RelayPeer>>(emptyList())
     @Volatile private var serverSocket: ServerSocket? = null
@@ -167,12 +171,15 @@ class RelayHost(
                 return
             }
             channel.openSession()
-            val attached = synchronized(this) {
-                if (serverSocket !== server || sessions.size >= MAX_CONTROLLERS) false else {
-                    sessions.add(channel)
-                    refreshControllers()
-                    ensureBroadcasting()
-                    true
+            val attached = stateLock.withLock {
+                deliver(channel, RelayMessage.State(portCall(RelayPlayerState()) { port.state() }, includesQueue = true))
+                synchronized(this) {
+                    if (serverSocket !== server || sessions.size >= MAX_CONTROLLERS) false else {
+                        sessions.add(channel)
+                        refreshControllers()
+                        ensureBroadcasting()
+                        true
+                    }
                 }
             }
             if (!attached) return
@@ -214,7 +221,6 @@ class RelayHost(
     }
 
     private suspend fun serve(channel: RelayChannel) {
-        sendState(channel, portCall(RelayPlayerState()) { port.state() }, includeQueue = true)
         while (true) {
             val message = runInterruptible { channel.receive() }
             if (!trust.isTrusted(channel.peer)) return
@@ -229,7 +235,11 @@ class RelayHost(
                     channel.send(RelayMessage.ArtworkResponse(message.requestId, data))
                 }
                 is RelayMessage.Adopt -> {
-                    val result = portCall(RelayAdoptResult(false)) { port.adopt(message.session) }
+                    val result = if (!canAdopt()) {
+                        RelayAdoptResult(false)
+                    } else {
+                        portCall(RelayAdoptResult(false)) { port.adopt(message.session) }
+                    }
                     channel.send(RelayMessage.AdoptResponse(message.requestId, result))
                 }
                 is RelayMessage.Release -> {
@@ -259,26 +269,34 @@ class RelayHost(
             var lastSentAt = clock()
             while (isActive && sessions.isNotEmpty()) {
                 delay(BROADCAST_INTERVAL_MS)
-                val state = portCall<RelayPlayerState?>(null) { port.state() } ?: continue
-                val now = clock()
-                val elapsed = now - lastSentAt
-                if (RelayStateDiff.isMeaningfulChange(previous, state, elapsed) || elapsed >= RESYNC_INTERVAL_MS) {
-                    val queueSignature = RelayStateDiff.queueSignature(state)
-                    val includeQueue = queueSignature != previousQueue
-                    sessions.forEach { channel -> sendState(channel, state, includeQueue) }
-                    previous = state
-                    previousQueue = queueSignature
-                    lastSentAt = now
+                stateLock.withLock {
+                    val state = portCall<RelayPlayerState?>(null) { port.state() } ?: return@withLock
+                    val now = clock()
+                    val elapsed = now - lastSentAt
+                    if (RelayStateDiff.isMeaningfulChange(previous, state, elapsed) || elapsed >= RESYNC_INTERVAL_MS) {
+                        val queueSignature = RelayStateDiff.queueSignature(state)
+                        val message = RelayMessage.State(state, includesQueue = queueSignature != previousQueue)
+                        coroutineScope { sessions.forEach { channel -> launch { deliver(channel, message) } } }
+                        previous = state
+                        previousQueue = queueSignature
+                        lastSentAt = now
+                    }
                 }
             }
         }
     }
 
-    private fun sendState(channel: RelayChannel, state: RelayPlayerState, includeQueue: Boolean) {
+    private suspend fun deliver(channel: RelayChannel, message: RelayMessage) = coroutineScope {
+        val watchdog = launch {
+            delay(WRITE_TIMEOUT_MS)
+            channel.close()
+        }
         try {
-            channel.send(RelayMessage.State(state, includeQueue))
+            withContext(Dispatchers.IO) { channel.send(message) }
         } catch (_: IOException) {
             channel.close()
+        } finally {
+            watchdog.cancel()
         }
     }
 
@@ -306,6 +324,7 @@ class RelayHost(
         const val PAIRING_TIMEOUT_MS = 60_000L
         const val BROADCAST_INTERVAL_MS = 500L
         const val RESYNC_INTERVAL_MS = 5_000L
+        const val WRITE_TIMEOUT_MS = 5_000L
         const val MAX_CONTROLLERS = 8
         private const val MAX_HANDSHAKES = 4
         private const val ACCEPT_BACKLOG = 8

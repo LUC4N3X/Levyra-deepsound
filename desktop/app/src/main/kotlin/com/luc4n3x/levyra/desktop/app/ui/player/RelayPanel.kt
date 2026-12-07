@@ -32,8 +32,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -119,9 +121,15 @@ import com.luc4n3x.levyra.ui.i18n.relayText
 import com.luc4n3x.levyra.ui.i18n.relayThisDevice
 import com.luc4n3x.levyra.ui.i18n.relayTitle
 import com.luc4n3x.levyra.ui.i18n.relayTransfer
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.skia.Image as SkiaImage
+import org.jetbrains.skia.Rect
+import org.jetbrains.skia.SamplingMode
+import org.jetbrains.skia.Surface
 
 @Composable
 internal fun RelayButton(
@@ -198,7 +206,11 @@ private fun RelayPanel(
             modifier = Modifier.width(420.dp)
         ) {
             Column(
-                modifier = Modifier.padding(20.dp).animateContentSize(spring(stiffness = 500f)),
+                modifier = Modifier
+                    .heightIn(max = 560.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp)
+                    .animateContentSize(spring(stiffness = 500f)),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -377,8 +389,10 @@ private fun RemoteLibrary(controller: RelayController, deviceId: String, strings
     var loading by remember(deviceId) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     suspend fun load(offset: Int) {
+        val requested = query
         loading = true
-        val page = controller.library(query.trim(), offset, RelayLibraryPage.MAX_PAGE)
+        val page = controller.library(requested.trim(), offset, RelayLibraryPage.MAX_PAGE)
+        if (requested != query) return
         if (offset == 0) tracks.clear()
         if (page != null) {
             tracks.addAll(page.tracks)
@@ -462,9 +476,8 @@ private fun RelayArtwork(controller: RelayController, track: RelayTrack?, modifi
         return
     }
     val bitmap by produceState<ImageBitmap?>(null, track.id) {
-        value = controller.artwork(track.id)?.let { bytes ->
-            runCatching { SkiaImage.makeFromEncoded(bytes).toComposeImageBitmap() }.getOrNull()
-        }
+        val bytes = controller.artwork(track.id) ?: return@produceState
+        value = withContext(Dispatchers.Default) { decodeThumbnail(bytes) }
     }
     val image = bitmap
     if (image == null) {
@@ -567,4 +580,23 @@ internal fun relayNoticeText(notice: RelayNotice, strings: LevyraStrings): Strin
     return relayText(template, device = notice.deviceName, count = notice.count)
 }
 
+private fun decodeThumbnail(bytes: ByteArray): ImageBitmap? = runCatching {
+    val source = SkiaImage.makeFromEncoded(bytes)
+    val scale = THUMBNAIL_PX.toFloat() / maxOf(source.width, source.height)
+    if (scale >= 1f) return@runCatching source.toComposeImageBitmap()
+    val width = (source.width * scale).roundToInt().coerceAtLeast(1)
+    val height = (source.height * scale).roundToInt().coerceAtLeast(1)
+    val surface = Surface.makeRasterN32Premul(width, height)
+    surface.canvas.drawImageRect(
+        source,
+        Rect.makeWH(source.width.toFloat(), source.height.toFloat()),
+        Rect.makeWH(width.toFloat(), height.toFloat()),
+        SamplingMode.LINEAR,
+        null,
+        true
+    )
+    surface.makeImageSnapshot().toComposeImageBitmap()
+}.getOrNull()
+
+private const val THUMBNAIL_PX = 128
 private const val LIBRARY_WINDOW = 100

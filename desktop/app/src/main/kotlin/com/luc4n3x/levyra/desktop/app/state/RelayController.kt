@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 interface RelayRouter {
@@ -149,9 +150,11 @@ class RelayController(
     override fun routePlay(tracks: List<Track>, index: Int): Boolean {
         if (!engine.state.value.controllingRemote) return false
         if (tracks.any { it.isLocalFile }) {
-            engine.command(RelayCommand.Pause)
-            engine.disconnect()
-            return false
+            scope.launch {
+                engine.pauseRemoteAndDisconnect()
+                playback.local { playback.playTracks(tracks, index) }
+            }
+            return true
         }
         return engine.command(RelayCommand.PlayTracks(tracks.take(RelayPlayerState.MAX_QUEUE).map { it.toRelay() }, index))
     }

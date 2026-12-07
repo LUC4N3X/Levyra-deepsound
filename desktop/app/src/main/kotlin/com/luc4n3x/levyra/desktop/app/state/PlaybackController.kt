@@ -454,6 +454,7 @@ class PlaybackController(
     }
 
     fun toggleMuted() {
+        if (routeRemote { remote -> RelayCommand.Volume(if (remote.volume > 0) 0 else REMOTE_UNMUTE_VOLUME) }) return
         val current = internalState.value
         val muted = !current.muted
         if (!muted && current.volume == 0) {
@@ -1503,5 +1504,6 @@ class PlaybackController(
         const val MAX_QUEUE_SIZE = 200
         const val MAX_CAUSE_DEPTH = 8
         const val DEFAULT_VOLUME = 60
+        const val REMOTE_UNMUTE_VOLUME = 50
     }
 }

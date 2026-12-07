@@ -81,16 +81,29 @@ class RelayEngine(
 ) {
     private val _state = MutableStateFlow(RelayState(selfName = initialName, visible = initialVisible))
     private val endpoints = MutableStateFlow<Map<String, RelayEndpoint>>(emptyMap())
-    private val knownEndpoints = HashMap<String, RelayEndpoint>()
-    private val host = RelayHost(scope, trust, port, portContext, { _state.value.selfName }, platform, clock = clock)
+    private val knownEndpoints = object : LinkedHashMap<String, RelayEndpoint>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, RelayEndpoint>?): Boolean =
+            size > MAX_KNOWN_ENDPOINTS
+    }
+    private val host = RelayHost(
+        scope,
+        trust,
+        port,
+        portContext,
+        { _state.value.selfName },
+        platform,
+        canAdopt = { !_state.value.controllingRemote },
+        clock = clock
+    )
     private val transferMutex = Mutex()
+    private val hostingMutex = Mutex()
     private var browsingRequested = false
     private var browseJob: Job? = null
     private var linkJob: Job? = null
     private var linkStateJob: Job? = null
     @Volatile private var link: RelayLink? = null
     private var noticeIds = 0L
-    private var started = false
+    @Volatile private var started = false
 
     val state: StateFlow<RelayState> = _state.asStateFlow()
 
@@ -101,7 +114,7 @@ class RelayEngine(
             val identity = trust.identity()
             _state.update { it.copy(selfId = identity.deviceId, trusted = trust.trusted()) }
             refreshDevices()
-            if (_state.value.visible) startHosting()
+            reconcileHosting(restart = false)
         }
         scope.launch {
             combine(host.pairingRequest, host.controllers) { request, controllers -> request to controllers }
@@ -114,26 +127,26 @@ class RelayEngine(
     }
 
     fun shutdown() {
+        started = false
         disconnect()
         browseJob?.cancel()
         browseJob = null
-        discovery.stopAdvertising()
-        host.stop()
-        started = false
+        stopHosting()
+        synchronized(knownEndpoints) { knownEndpoints.clear() }
     }
 
     fun setVisible(visible: Boolean) {
         if (_state.value.visible == visible) return
         _state.update { it.copy(visible = visible) }
         if (!started) return
-        scope.launch(Dispatchers.IO) { if (visible) startHosting() else stopHosting() }
+        scope.launch(Dispatchers.IO) { reconcileHosting(restart = false) }
     }
 
     fun setName(name: String) {
         val clean = RelayProtocol.sanitizeName(name)
         if (clean.isBlank() || clean == _state.value.selfName) return
         _state.update { it.copy(selfName = clean) }
-        if (_state.value.hosting) scope.launch(Dispatchers.IO) { stopHosting(); startHosting() }
+        if (_state.value.hosting) scope.launch(Dispatchers.IO) { reconcileHosting(restart = true) }
     }
 
     fun setBrowsing(browsing: Boolean) {
@@ -164,6 +177,11 @@ class RelayEngine(
     fun command(command: RelayCommand): Boolean {
         if (!_state.value.controllingRemote) return false
         return link?.send(command) == true
+    }
+
+    suspend fun pauseRemoteAndDisconnect() {
+        if (_state.value.controllingRemote) link?.deliver(RelayCommand.Pause)
+        disconnect()
     }
 
     suspend fun library(query: String, offset: Int, limit: Int): RelayLibraryPage? = link?.library(query, offset, limit)
@@ -342,8 +360,14 @@ class RelayEngine(
         RelayLinkFailure.Protocol -> false
     }
 
+    private suspend fun reconcileHosting(restart: Boolean) = hostingMutex.withLock {
+        if (restart) stopHosting()
+        if (started && _state.value.visible) startHosting() else stopHosting()
+    }
+
     private suspend fun startHosting() {
         val boundPort = host.start() ?: return
+        if (!started || !_state.value.visible) return stopHosting()
         val self = _state.value
         discovery.advertise(RelayAdvert(trust.identity().deviceId, self.selfName, platform, boundPort))
         _state.update { it.copy(hosting = true) }
@@ -402,6 +426,7 @@ class RelayEngine(
         const val CONNECT_WAIT_MS = 90_000L
         const val MAX_RECONNECT_ATTEMPTS = 8
         private const val MAX_BACKOFF_MS = 30_000L
+        private const val MAX_KNOWN_ENDPOINTS = 32
 
         fun backoffMs(attempt: Int): Long = (1_000L shl (attempt - 1).coerceIn(0, 5)).coerceAtMost(MAX_BACKOFF_MS)
     }

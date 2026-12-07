@@ -182,6 +182,28 @@ class RelayIntegrationTest {
     }
 
     @Test
+    fun deviceControllingAnotherDeviceDeclinesHandoff() = runBlocking<Unit> {
+        withTimeout(30_000) {
+            val phonePort = FakePlaybackPort(RelayPlayerState(track = relayTrack("a"), playing = true, queue = listOf(relayTrack("a")), queueIndex = 0))
+            val desktopPort = FakePlaybackPort()
+            val phone = node("Phone", RelayPlatform.Android, phonePort)
+            val desktop = node("Desk", RelayPlatform.Windows, desktopPort)
+            val laptop = node("Laptop", RelayPlatform.Linux)
+            started(phone, desktop, laptop)
+            pair(desktop, laptop)
+            pair(phone, desktop)
+
+            phone.engine.transferTo(desktop.id)
+            val failed = phone.engine.state.first { it.notice != null }
+
+            assertEquals(RelayNoticeKind.TransferFailed, failed.notice?.kind)
+            assertTrue(desktopPort.adopted.isEmpty())
+            assertEquals(1, phonePort.resumed)
+            assertTrue(desktop.engine.state.value.controllingRemote)
+        }
+    }
+
+    @Test
     fun stoppingHostClosesPendingPairing() = runBlocking<Unit> {
         withTimeout(15_000) {
             val hostIdentity = RelayTrustStore(MemorySecureStore())

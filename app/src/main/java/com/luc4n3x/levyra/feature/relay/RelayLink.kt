@@ -64,7 +64,7 @@ class RelayLink(
     private val _remote = MutableStateFlow<RelayRemoteSnapshot?>(null)
     private val pending = ConcurrentHashMap<Long, CompletableDeferred<RelayMessage>>()
     private val requestIds = AtomicLong(1L)
-    private val outgoing = Channel<RelayMessage>(capacity = 64)
+    private val outgoing = Channel<Outgoing>(capacity = 64)
     @Volatile private var channel: RelayChannel? = null
     private var readerJob: Job? = null
     private var writerJob: Job? = null
@@ -110,8 +110,10 @@ class RelayLink(
         }
         opened.openSession()
         writerJob = scope.launch(Dispatchers.IO) {
-            for (message in outgoing) {
-                if (!sendQuietly(opened, message)) break
+            for (item in outgoing) {
+                val delivered = sendQuietly(opened, item.message)
+                item.sent?.complete(delivered)
+                if (!delivered) break
             }
         }
         _status.value = RelayLinkStatus.Connected
@@ -119,7 +121,7 @@ class RelayLink(
         pingJob = scope.launch(Dispatchers.IO) {
             while (isActive) {
                 delay(PING_INTERVAL_MS)
-                outgoing.trySend(RelayMessage.Ping)
+                outgoing.trySend(Outgoing(RelayMessage.Ping))
             }
         }
         RelayLinkStatus.Connected
@@ -127,7 +129,14 @@ class RelayLink(
 
     fun send(command: RelayCommand): Boolean {
         if (!isConnected) return false
-        return outgoing.trySend(RelayMessage.Command(command)).isSuccess
+        return outgoing.trySend(Outgoing(RelayMessage.Command(command))).isSuccess
+    }
+
+    suspend fun deliver(command: RelayCommand): Boolean {
+        if (!isConnected) return false
+        val sent = CompletableDeferred<Boolean>()
+        if (!outgoing.trySend(Outgoing(RelayMessage.Command(command), sent)).isSuccess) return false
+        return withTimeoutOrNull(DEFAULT_TIMEOUT_MS) { sent.await() } ?: false
     }
 
     suspend fun library(query: String, offset: Int, limit: Int): RelayLibraryPage? =
@@ -187,7 +196,7 @@ class RelayLink(
         val response = CompletableDeferred<RelayMessage>()
         pending[id] = response
         return try {
-            if (!outgoing.trySend(build(id)).isSuccess) return null
+            if (!outgoing.trySend(Outgoing(build(id))).isSuccess) return null
             withTimeoutOrNull(timeoutMs) { response.await() }
         } catch (_: IOException) {
             null
@@ -261,6 +270,8 @@ class RelayLink(
         private const val PAIRING_WAIT_MS = 75_000
     }
 }
+
+private class Outgoing(val message: RelayMessage, val sent: CompletableDeferred<Boolean>? = null)
 
 sealed interface RelayRequestResult<out T> {
     data class Done<T>(val value: T) : RelayRequestResult<T>
