@@ -263,6 +263,8 @@ class VlcAudioPlayer private constructor(
     @Synchronized
     override fun startPrepared(): Boolean {
         if (released.get()) return false
+        awaitPausedStart()
+        if (released.get()) return false
         headphoneOutput?.resumeOutput()
         val started = runCatching {
             mediaPlayer.controls().start()
@@ -488,6 +490,7 @@ class VlcAudioPlayer private constructor(
             }
         }.getOrDefault(false)
         if (restarted) {
+            if (released.get() || loadedUrl != url) return
             if (resumePaused && resumeAtMs > 0) mediaPlayer.controls().setTime(resumeAtMs)
             setVolume(selectedVolume)
             setMuted(selectedMuted)
@@ -504,9 +507,16 @@ class VlcAudioPlayer private constructor(
 
     private fun startPausedSettled(url: String, startAtMs: Long): Boolean {
         if (!mediaPlayer.media().startPaused(url, *mediaOptions(url, startAtMs))) return false
-        val deadline = System.nanoTime() + START_PAUSED_SETTLE_MS * NANOS_PER_MILLISECOND
-        while (mediaPlayer.status().isPlaying && System.nanoTime() < deadline) Thread.sleep(5)
+        awaitPausedStart()
         return true
+    }
+
+    @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
+    private fun awaitPausedStart() {
+        val deadline = System.nanoTime() + START_PAUSED_SETTLE_MS * NANOS_PER_MILLISECOND
+        while (requestedPaused && !released.get() && mediaPlayer.status().isPlaying && System.nanoTime() < deadline) {
+            (this as Object).wait(5)
+        }
     }
 
     private fun publishTimeChanged(positionMs: Long) {
