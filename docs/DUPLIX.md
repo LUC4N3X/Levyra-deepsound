@@ -42,11 +42,14 @@ In GitHub Actions -> **DupliX Issue Triage** -> **Run workflow**:
 - `mode = open` scans open issues in bulk, bounded by `max_issues` and `comments.max_comments_per_run`.
 
 Repository variables `DUPLIX_DRY_RUN` (`true` or `false`), `DUPLIX_COMMENT_THRESHOLD`, and `DUPLIX_CLOSED_DAYS` override `.github/duplix.toml` at runtime without requiring a commit.
+When the effective configuration enables dry-run, manual dispatches also stay read-only.
+Automatic and manual runs that can write share a queue across the repository. Explicit dry-runs and audits can run alongside them.
 
 ## Security and rate-limit controls
 
 - `.github/workflows/duplix.yml` reads `$GITHUB_EVENT_PATH` directly in Python and passes dispatch inputs exclusively through environment variables, avoiding shell interpolation of untrusted issue content.
 - Checkout runs with `persist-credentials: false`, `contents: read` at workflow root, and `issues: write` scoped to the triage job.
 - Only comments authored by trusted bot accounts (`Bot` user type or `security.trusted_bot_logins`) are recognized as existing DupliX comments.
+- DupliX checks up to 1,000 comments for an existing note. If GitHub still reports more pages, the lookup fails before any comment or label change on that issue.
 - Candidate references use `#<number>` by default instead of echoing untrusted issue titles; if `include_candidate_titles` is enabled, URLs, HTML tags, `@mentions`, `#refs`, and Markdown control characters are stripped.
 - `DuplixCache` stores SHA-256-verified, secret-redacted JSON snapshots and HTTP `ETag` values under `${RUNNER_TEMP}/duplix-cache` so unchanged issue pages return `304 Not Modified` without consuming GitHub REST quota. `GitHubRestClient` honors `Retry-After` and `X-RateLimit-Reset` and exits cleanly when rate-limited.

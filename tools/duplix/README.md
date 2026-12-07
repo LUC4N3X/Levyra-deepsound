@@ -97,7 +97,7 @@ All thresholds, exclusions, lookback windows, comment phrasing, and repository t
 | `comments` | `remove_label_when_unmatched` | `true` | Remove `possible duplicate` if an edited issue no longer matches |
 | `comments` | `include_candidate_titles` | `false` | Reference `#number` only by default to eliminate title injection |
 | `comments` | `max_comments_per_run` | `15` | Per-run write ceiling during bulk scans |
-| `comments` | `dry_run` | `false` | Global dry-run switch (overridable via `DUPLIX_DRY_RUN=true`) |
+| `comments` | `dry_run` | `false` | Global dry-run switch. `DUPLIX_DRY_RUN` can set it, and action inputs can request an additional dry-run. |
 | `templates` | `extra_ignored_sections` | `[]` | Additional Issue Form headings to strip |
 | `templates` | `extra_boilerplate_phrases` | `[]` | Additional template sentences to strip |
 | `templates` | `app_package_prefixes` | `[]` | Package prefixes treated as primary culprit frames |

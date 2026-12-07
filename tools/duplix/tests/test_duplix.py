@@ -9,7 +9,10 @@ import time
 import unittest
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 if str(PACKAGE_ROOT) not in sys.path:
@@ -26,8 +29,9 @@ from duplix.config import (
     load_config,
     parse_config_mapping,
 )
+from duplix.diagnostics import compare_diagnostics, extract_diagnostics
 from duplix.engine import DuplixEngine, write_evaluation_reports
-from duplix.github_api import GitHubRestClient, parse_issue_payload
+from duplix.github_api import DuplixApiError, GitHubRestClient, parse_issue_payload
 from duplix.models import IssueComment, IssueRecord
 from duplix.normalizer import prepare_issue
 from duplix.security import (
@@ -358,6 +362,26 @@ Subject: Input dispatching timed out (MainActivity is not responding)
         self.assertEqual(engine.evaluate_issue(oom_casemapper, [oom_webview]), ())
         self.assertEqual(engine.evaluate_issue(anr_truncated, [anr_hwui]), ())
 
+    def test_chained_crash_uses_the_deepest_cause(self) -> None:
+        wrapper = "java.lang.IllegalStateException: could not initialize audio output"
+        first = extract_diagnostics(
+            "[Crash] Audio initialization",
+            f"{wrapper}\nCaused by: java.io.IOException: device was disconnected",
+        )
+        second = extract_diagnostics(
+            "[Crash] Audio initialization",
+            f"{wrapper}\nCaused by: java.lang.SecurityException: permission was denied",
+        )
+        repeated = extract_diagnostics(
+            "[Crash] Audio initialization",
+            f"{wrapper}\nCaused by: java.io.IOException: output failed\nCaused by: {wrapper}",
+        )
+        self.assertEqual(first.root_exception, "IOException")
+        self.assertIn("device was disconnected", first.normalized_messages)
+        self.assertEqual(second.root_exception, "SecurityException")
+        self.assertEqual(repeated.root_exception, "IllegalStateException")
+        self.assertEqual(compare_diagnostics(first, second), (0.0, 0.50, ""))
+
     def test_detects_multilingual_duplicates_without_external_ai(self) -> None:
         english_issue = _make_issue(
             100,
@@ -590,6 +614,90 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
         self.assertLess(elapsed, 1.0)
         self.assertEqual(prepared.record.number, 600)
 
+    def test_create_comment_does_not_retry_an_ambiguous_failure(self) -> None:
+        url = "https://api.github.com/repos/example/project/issues/42/comments"
+        failures = (
+            URLError(TimeoutError("response timed out")),
+            HTTPError(url, 503, "Service Unavailable", {}, BytesIO(b"{}")),
+        )
+        for failure in failures:
+            with (
+                self.subTest(failure=failure),
+                patch("duplix.github_api.urllib.request.build_opener") as build_opener,
+                patch("duplix.github_api.time.sleep") as sleep,
+            ):
+                opener = build_opener.return_value
+                opener.open.side_effect = failure
+                client = GitHubRestClient("example/project", None, self.config)
+                with self.assertRaises(DuplixApiError):
+                    client.create_comment(42, "Possible duplicate")
+                opener.open.assert_called_once()
+                sleep.assert_not_called()
+
+    def test_cache_saves_use_distinct_temporary_files_and_remove_them_on_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            cache = DuplixCache("example/project", CacheConfig(), directory=directory)
+            staged_files: list[Path] = []
+            original_replace = Path.replace
+
+            def record_replace(source: Path, destination: Path) -> Path:
+                staged_files.append(source)
+                return original_replace(source, destination)
+
+            with patch.object(Path, "replace", record_replace):
+                cache.save()
+                cache.save()
+            self.assertEqual(len(set(staged_files)), 2)
+
+            with (
+                patch.object(Path, "replace", side_effect=OSError("cannot replace")),
+                self.assertRaises(OSError),
+            ):
+                cache.save()
+            self.assertEqual(list(directory.iterdir()), [cache.path])
+
+    def test_comment_lookup_reads_past_two_pages_or_fails_if_incomplete(self) -> None:
+        url = "https://api.github.com/repos/example/project/issues/42/comments"
+        page = [{"id": number, "body": "Existing note"} for number in range(1, 101)]
+        bot_note = {
+            "id": 201,
+            "body": COMMENT_MARKER,
+            "user": {"login": "github-actions[bot]", "type": "Bot"},
+        }
+        first = (200, page, {"link": f'<{url}?page=2>; rel="next"'})
+        second = (200, page, {"link": f'<{url}?page=3>; rel="next"'})
+        final = (200, [bot_note], {})
+        client = GitHubRestClient("example/project", None, self.config)
+
+        with patch.object(client, "_request_json", side_effect=[first, second, final]):
+            comments = client.list_issue_comments(42)
+        self.assertEqual(comments[-1].comment_id, 201)
+        with (
+            patch.object(client, "_request_json", side_effect=[first, second, final]),
+            self.assertRaisesRegex(DuplixApiError, "exceeded its safety limit"),
+        ):
+            client.list_issue_comments(42, limit=200)
+
+    def test_create_comment_retries_explicit_rate_limit(self) -> None:
+        url = "https://api.github.com/repos/example/project/issues/42/comments"
+        throttled = HTTPError(url, 429, "Too Many Requests", {"Retry-After": "1"}, BytesIO(b"{}"))
+        with (
+            patch("duplix.github_api.urllib.request.build_opener") as build_opener,
+            patch("duplix.github_api.time.sleep") as sleep,
+        ):
+            opener = build_opener.return_value
+            response = opener.open.return_value.__enter__.return_value
+            response.status = 201
+            response.headers = {}
+            response.read.return_value = b'{"id": 123}'
+            opener.open.side_effect = [throttled, opener.open.return_value]
+
+            client = GitHubRestClient("example/project", None, self.config)
+            self.assertEqual(client.create_comment(42, "Possible duplicate"), 123)
+            self.assertEqual(opener.open.call_count, 2)
+            sleep.assert_called_once_with(1.0)
+
     def test_config_validation_and_historical_audit_reports(self) -> None:
         repo_cfg_path = PACKAGE_ROOT.parents[1] / ".github" / "duplix.toml"
         if repo_cfg_path.is_file():
@@ -650,6 +758,22 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
         self.assertEqual(engine.check_target_exclusion(pr_record), "pull_request")
         self.assertEqual(engine.check_target_exclusion(bot_issue), "bot_author")
         self.assertEqual(engine.check_target_exclusion(pinned_issue), "excluded_label")
+        closed_issue = _make_issue(804, "Equalizer on restart", "Preset resets on launch.", state="closed")
+        audit = engine.audit_historical_issues(corpus=[pr_record, bot_issue, pinned_issue, closed_issue])
+        self.assertEqual([outcome.target_issue.number for outcome in audit.outcomes], [804])
+
+    def test_global_dry_run_takes_precedence_over_a_live_dispatch(self) -> None:
+        earlier = _make_issue(890, "Playback freezes after Bluetooth disconnect", "The timer also freezes.")
+        later = replace(earlier, issue_id=100891, number=891)
+        gateway = FakeIssueGateway([earlier, later])
+        config = replace(self.config, comments=replace(self.config.comments, dry_run=True))
+        engine = DuplixEngine(config, gateway, now_utc=self.now)
+
+        outcome = engine.triage_single_issue(later.number, dry_run=False)
+        self.assertEqual(outcome.action, "would_flag")
+        self.assertTrue(all(result.dry_run for result in engine.scan_open_issues(dry_run=False)))
+        self.assertEqual(gateway.created_comments, [])
+        self.assertEqual(gateway.added_labels, [])
 
     def test_bulk_scan_respects_comment_budget_and_event_filter_skips_label_edits(self) -> None:
         canonical = _make_issue(
@@ -674,12 +798,20 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
             self.config,
             comments=replace(self.config.comments, max_comments_per_run=1),
         )
-        gateway = FakeIssueGateway([canonical, dup_a, dup_b])
+        unmatched = _make_issue(
+            899, "Wrong language in setup wizard", "Changing locale restores Japanese strings."
+        )
+        previous_comment = IssueComment(4000, COMMENT_MARKER, "github-actions[bot]", "Bot")
+        gateway = FakeIssueGateway(
+            [canonical, dup_a, dup_b, unmatched], comments={unmatched.number: [previous_comment]}
+        )
         engine = DuplixEngine(budget_cfg, gateway, now_utc=self.now)
         outcomes = engine.scan_open_issues(max_issues=10, dry_run=False)
 
-        self.assertEqual(len(outcomes), 3)
+        self.assertEqual(len(outcomes), 4)
         self.assertEqual(len(gateway.created_comments), 1)
+        self.assertEqual(gateway.updated_comments, [])
+        self.assertTrue(outcomes[-1].dry_run)
 
         with tempfile.TemporaryDirectory() as tmp:
             ev_file = Path(tmp) / "event.json"

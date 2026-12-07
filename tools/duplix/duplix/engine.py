@@ -37,7 +37,7 @@ class IssueGateway(Protocol):
 
     def list_issues(self, state: str, sort: str, limit: int) -> tuple[IssueRecord, ...]: ...
 
-    def list_issue_comments(self, issue_number: int, limit: int = 200) -> tuple[IssueComment, ...]: ...
+    def list_issue_comments(self, issue_number: int) -> tuple[IssueComment, ...]: ...
 
     def create_comment(self, issue_number: int, body: str) -> int: ...
 
@@ -79,10 +79,10 @@ class DuplixEngine:
         self._prepared_cache[key] = prepared
         return prepared
 
-    def check_target_exclusion(self, issue: IssueRecord) -> str:
+    def check_target_exclusion(self, issue: IssueRecord, *, include_closed: bool = False) -> str:
         if issue.is_pull_request:
             return "pull_request"
-        if issue.state != "open":
+        if issue.state != "open" and not include_closed:
             return "not_open"
         if self._config.exclusions.ignore_bots and (
             issue.author_type.casefold() == "bot" or issue.author_login.casefold().endswith("[bot]")
@@ -278,7 +278,7 @@ class DuplixEngine:
     ) -> TriageOutcome:
         if self._gateway is None:
             raise RuntimeError("A GitHub IssueGateway is required for triage_single_issue.")
-        effective_dry_run = self._config.comments.dry_run if dry_run is None else dry_run
+        effective_dry_run = self._config.comments.dry_run or dry_run is True
         target = self._gateway.get_issue(issue_number)
 
         skip_reason = self.check_target_exclusion(target)
@@ -303,7 +303,7 @@ class DuplixEngine:
     ) -> tuple[TriageOutcome, ...]:
         if self._gateway is None:
             raise RuntimeError("A GitHub IssueGateway is required for scan_open_issues.")
-        effective_dry_run = self._config.comments.dry_run if dry_run is None else dry_run
+        effective_dry_run = self._config.comments.dry_run or dry_run is True
         corpus = self._load_corpus()
         open_targets = sorted(
             (item for item in corpus if item.state == "open" and not item.is_pull_request),
@@ -330,9 +330,7 @@ class DuplixEngine:
 
             matches = self.evaluate_issue(target, corpus)
             force_dry_for_budget = (
-                not effective_dry_run
-                and bool(matches)
-                and write_actions >= self._config.comments.max_comments_per_run
+                not effective_dry_run and write_actions >= self._config.comments.max_comments_per_run
             )
             outcome = self._reconcile_issue(
                 target,
@@ -356,7 +354,7 @@ class DuplixEngine:
         repo_name = self._gateway.repository if self._gateway is not None else "local/corpus"
 
         sorted_issues = sorted(
-            (item for item in active_corpus if not item.is_pull_request),
+            (item for item in active_corpus if not self.check_target_exclusion(item, include_closed=True)),
             key=lambda item: item.number,
             reverse=True,
         )[: max(1, max_issues)]

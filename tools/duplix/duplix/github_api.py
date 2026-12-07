@@ -13,12 +13,7 @@ from typing import Any
 from duplix.cache import DuplixCache
 from duplix.config import DuplixConfig
 from duplix.models import IssueComment, IssueRecord
-from duplix.security import (
-    DuplixSecurityError,
-    redact_sensitive_text,
-    validate_api_url,
-    validate_repository,
-)
+from duplix.security import redact_sensitive_text, validate_api_url, validate_repository
 
 API_VERSION = "2022-11-28"
 USER_AGENT = "DupliX/1.0"
@@ -148,6 +143,17 @@ def _extract_next_link(link_header: str | None) -> str | None:
     return None
 
 
+def _is_rate_limited(status: int, headers: Any, body: str) -> bool:
+    if status == 429:
+        return True
+    if status != 403:
+        return False
+    if headers and headers.get("X-RateLimit-Remaining") == "0":
+        return True
+    folded = body.casefold()
+    return "rate limit" in folded or "secondary rate" in folded
+
+
 class GitHubRestClient:
     """Least-privilege GitHub Issues REST client (never closes issues)."""
 
@@ -209,91 +215,101 @@ class GitHubRestClient:
         payload: dict[str, Any] | None = None,
         etag: str | None = None,
         expected_statuses: frozenset[int] = frozenset({200}),
+        retry_on_ambiguous_failure: bool = True,
     ) -> tuple[int, Any, dict[str, str]]:
         validate_api_url(url, self._config.security.allowed_api_hosts)
         body_bytes = json.dumps(payload).encode("utf-8") if payload is not None else None
+        headers = self._request_headers(body_bytes, etag)
 
-        headers: dict[str, str] = {
+        for attempt in range(3):
+            request = urllib.request.Request(url, data=body_bytes, headers=headers, method=method)
+            try:
+                return self._read_json_response(request, expected_statuses)
+            except urllib.error.HTTPError as exc:
+                result = self._handle_http_error(
+                    exc, method, expected_statuses, attempt, retry_on_ambiguous_failure
+                )
+                if result is not None:
+                    return result
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if retry_on_ambiguous_failure and attempt < 2:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                safe_reason = redact_sensitive_text(str(exc))
+                raise DuplixApiError(f"Network error contacting GitHub API: {safe_reason}") from None
+
+        raise DuplixApiError(f"Exhausted retries for GitHub API {method}.")
+
+    def _request_headers(self, body: bytes | None, etag: str | None) -> dict[str, str]:
+        headers = {
             "Accept": "application/vnd.github+json",
             "User-Agent": USER_AGENT,
             "X-GitHub-Api-Version": API_VERSION,
         }
         if self._credential:
             headers["Authorization"] = f"Bearer {self._credential}"
-        if body_bytes is not None:
+        if body is not None:
             headers["Content-Type"] = "application/json; charset=utf-8"
         if etag:
             headers["If-None-Match"] = etag
+        return headers
 
-        for attempt in range(3):
-            req = urllib.request.Request(url, data=body_bytes, headers=headers, method=method)
+    def _read_json_response(
+        self, request: urllib.request.Request, expected_statuses: frozenset[int]
+    ) -> tuple[int, Any, dict[str, str]]:
+        with self._opener.open(request, timeout=self._timeout) as response:
+            status = int(response.status)
+            headers = {key.casefold(): value for key, value in response.headers.items()}
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_BYTES:
+                raise DuplixApiError("GitHub API response exceeded safety size limit.")
+            parsed = json.loads(raw.decode("utf-8")) if raw else None
+            if status not in expected_statuses:
+                raise DuplixApiError(f"Unexpected HTTP {status} from GitHub API on {request.get_method()}.")
+            return status, parsed, headers
+
+    def _handle_http_error(
+        self,
+        error: urllib.error.HTTPError,
+        method: str,
+        expected_statuses: frozenset[int],
+        attempt: int,
+        retry_on_ambiguous_failure: bool,
+    ) -> tuple[int, Any, dict[str, str]] | None:
+        status = error.code
+        headers = error.headers
+        try:
+            raw = error.read(65536).decode("utf-8", errors="replace")
+        except OSError:
+            raw = ""
+        finally:
+            error.close()
+
+        if status in expected_statuses:
+            response_headers = {key.casefold(): value for key, value in headers.items()} if headers else {}
+            if status == 304 or not raw:
+                return status, None, response_headers
             try:
-                with self._opener.open(req, timeout=self._timeout) as resp:
-                    status = int(resp.status)
-                    resp_headers = {k.casefold(): v for k, v in resp.headers.items()}
-                    raw_data = resp.read(MAX_RESPONSE_BYTES + 1)
-                    if len(raw_data) > MAX_RESPONSE_BYTES:
-                        raise DuplixApiError("GitHub API response exceeded safety size limit.")
-                    parsed = json.loads(raw_data.decode("utf-8")) if raw_data else None
-                    if status not in expected_statuses:
-                        raise DuplixApiError(f"Unexpected HTTP {status} from GitHub API on {method}.")
-                    return status, parsed, resp_headers
-            except urllib.error.HTTPError as exc:
-                status = int(exc.code)
-                err_headers = exc.headers
-                try:
-                    err_raw = exc.read(65536).decode("utf-8", errors="replace")
-                except OSError:
-                    err_raw = ""
-                finally:
-                    exc.close()
+                return status, json.loads(raw), response_headers
+            except json.JSONDecodeError:
+                return status, None, response_headers
 
-                if status == 304 and 304 in expected_statuses:
-                    return 304, None, {k.casefold(): v for k, v in err_headers.items()}
+        if _is_rate_limited(status, headers, raw):
+            delay = self._compute_retry_delay(headers, attempt)
+            if delay is not None and attempt < 2:
+                time.sleep(delay)
+                return None
+            safe_message = redact_sensitive_text(raw[:240])
+            raise DuplixRateLimitError(
+                f"GitHub API rate limit reached (HTTP {status}): {safe_message}"
+            ) from None
 
-                if status in expected_statuses:
-                    parsed_err = None
-                    if err_raw:
-                        try:
-                            parsed_err = json.loads(err_raw)
-                        except json.JSONDecodeError:
-                            parsed_err = None
-                    return status, parsed_err, {k.casefold(): v for k, v in err_headers.items()}
+        if retry_on_ambiguous_failure and status in {500, 502, 503, 504} and attempt < 2:
+            time.sleep(min(2.0 * (attempt + 1), 8.0))
+            return None
 
-                is_rate_limit = status == 429 or (
-                    status == 403
-                    and (
-                        (err_headers and err_headers.get("X-RateLimit-Remaining") == "0")
-                        or "rate limit" in err_raw.casefold()
-                        or "secondary rate" in err_raw.casefold()
-                    )
-                )
-                if is_rate_limit:
-                    delay = self._compute_retry_delay(err_headers, attempt)
-                    if delay is not None and attempt < 2:
-                        time.sleep(delay)
-                        continue
-                    safe_msg = redact_sensitive_text(err_raw[:240])
-                    raise DuplixRateLimitError(
-                        f"GitHub API rate limit reached (HTTP {status}): {safe_msg}"
-                    ) from None
-
-                if status in {500, 502, 503, 504} and attempt < 2:
-                    time.sleep(min(2.0 * (attempt + 1), 8.0))
-                    continue
-
-                safe_msg = redact_sensitive_text(err_raw[:240])
-                raise DuplixApiError(f"GitHub API {method} failed with HTTP {status}: {safe_msg}") from None
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                if attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
-                    continue
-                safe_reason = redact_sensitive_text(str(exc))
-                raise DuplixApiError(f"Network error contacting GitHub API: {safe_reason}") from None
-            except DuplixSecurityError:
-                raise
-
-        raise DuplixApiError(f"Exhausted retries for GitHub API {method}.")
+        safe_message = redact_sensitive_text(raw[:240])
+        raise DuplixApiError(f"GitHub API {method} failed with HTTP {status}: {safe_message}") from None
 
     def get_issue(self, issue_number: int) -> IssueRecord:
         if issue_number <= 0:
@@ -381,15 +397,15 @@ class GitHubRestClient:
 
         return tuple(collected[:limit])
 
-    def list_issue_comments(self, issue_number: int, limit: int = 200) -> tuple[IssueComment, ...]:
+    def list_issue_comments(self, issue_number: int, limit: int = 1000) -> tuple[IssueComment, ...]:
         next_url: str | None = f"{self._issues_root()}/{issue_number}/comments?per_page=100"
         comments: list[IssueComment] = []
         pages = 0
-        while next_url is not None and len(comments) < limit and pages < 10:
+        while next_url is not None and len(comments) <= limit and pages < 10:
             pages += 1
             _, payload, headers = self._request_json("GET", next_url)
             if not isinstance(payload, list):
-                break
+                raise DuplixApiError(f"Invalid comments response for #{issue_number}.")
             for item in payload:
                 parsed = parse_comment_payload(item)
                 if parsed is not None:
@@ -398,7 +414,9 @@ class GitHubRestClient:
             if next_link:
                 validate_api_url(next_link, self._config.security.allowed_api_hosts)
             next_url = next_link
-        return tuple(comments[:limit])
+        if next_url is not None or len(comments) > limit:
+            raise DuplixApiError(f"Comment lookup for #{issue_number} exceeded its safety limit.")
+        return tuple(comments)
 
     def create_comment(self, issue_number: int, body: str) -> int:
         url = f"{self._issues_root()}/{issue_number}/comments"
@@ -407,6 +425,7 @@ class GitHubRestClient:
             url,
             payload={"body": body},
             expected_statuses=frozenset({201}),
+            retry_on_ambiguous_failure=False,
         )
         if isinstance(payload, dict) and isinstance(payload.get("id"), int):
             return int(payload["id"])

@@ -21,7 +21,8 @@ CACHE_SCHEMA_VERSION = 2
 def default_cache_directory(repository: str) -> Path:
     safe_slug = validate_repository(repository).replace("/", "__")
     runner_temp = os.environ.get("RUNNER_TEMP", "").strip()
-    base = Path(runner_temp) if runner_temp else Path(tempfile.gettempdir())
+    cache_base = os.environ.get("LOCALAPPDATA" if os.name == "nt" else "XDG_CACHE_HOME", "").strip()
+    base = Path(runner_temp or cache_base or Path.home() / ".cache")
     return base / "duplix-cache" / safe_slug
 
 
@@ -180,40 +181,49 @@ class DuplixCache:
         if len(encoded) > self._config.max_bytes:
             return
 
-        self._dir.mkdir(parents=True, exist_ok=True)
-        tmp_path = self._dir / f".tmp_{os.getpid()}_corpus.json"
-        tmp_path.write_bytes(encoded)
-        tmp_path.replace(self._file)
+        self._dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        tmp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=self._dir, delete=False) as temporary:
+                tmp_path = Path(temporary.name)
+                temporary.write(encoded)
+            tmp_path.replace(self._file)
+        finally:
+            if tmp_path is not None:
+                tmp_path.unlink(missing_ok=True)
 
-    def _load(self) -> None:
+    def _read_payload(self) -> dict[str, Any] | None:
         if not self._file.is_file():
-            return
+            return None
         try:
             if self._file.stat().st_size > self._config.max_bytes:
-                return
+                return None
             envelope = json.loads(self._file.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            return
+            return None
 
         if not isinstance(envelope, dict):
-            return
+            return None
         expected_digest = envelope.get("sha256")
         payload = envelope.get("payload")
         if not isinstance(expected_digest, str) or not isinstance(payload, dict):
-            return
+            return None
 
         canonical_payload = json.dumps(payload, sort_keys=True, separators=(",", ":"))
         actual_digest = hashlib.sha256(canonical_payload.encode("utf-8")).hexdigest()
-        if actual_digest != expected_digest:
-            return
+        return payload if actual_digest == expected_digest else None
 
+    def _is_current(self, payload: dict[str, Any]) -> bool:
         if payload.get("schema_version") != CACHE_SCHEMA_VERSION:
-            return
+            return False
         if payload.get("repository") != self._repository:
-            return
-
+            return False
         saved_at = payload.get("saved_at")
-        if not isinstance(saved_at, int) or (int(time.time()) - saved_at) > self._config.ttl_seconds:
+        return isinstance(saved_at, int) and int(time.time()) - saved_at <= self._config.ttl_seconds
+
+    def _load(self) -> None:
+        payload = self._read_payload()
+        if payload is None or not self._is_current(payload):
             return
 
         raw_issues = payload.get("issues")
@@ -231,8 +241,11 @@ class DuplixCache:
             parsed = _issue_from_dict(item)
             if parsed is not None:
                 loaded_issues[parsed.number] = parsed
-
         self._issues = loaded_issues
+
+        self._load_pages(raw_etags, raw_pages, payload.get("page_has_next"))
+
+    def _load_pages(self, raw_etags: dict[str, Any], raw_pages: dict[str, Any], raw_has_next: Any) -> None:
         self._etags = {
             str(k): str(v) for k, v in raw_etags.items() if isinstance(k, str) and isinstance(v, str)
         }
@@ -241,6 +254,5 @@ class DuplixCache:
             for k, v in raw_pages.items()
             if isinstance(k, str) and isinstance(v, list)
         }
-        raw_has_next = payload.get("page_has_next")
         if isinstance(raw_has_next, dict):
             self._page_has_next = {str(k): bool(v) for k, v in raw_has_next.items() if isinstance(k, str)}

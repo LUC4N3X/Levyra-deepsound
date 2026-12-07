@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from duplix.config import DuplixConfig
 from duplix.diagnostics import compare_diagnostics
@@ -84,6 +85,124 @@ def _platform_penalty(query: PreparedIssue, candidate: PreparedIssue) -> float:
     return 0.0
 
 
+def _channel_scores(docs: Sequence[Sequence[str]], candidate_count: int) -> list[float]:
+    idf = _build_idf(docs)
+    query_vector = _to_sparse_vector(docs[0], idf)
+    return [
+        _sparse_cosine(query_vector, _to_sparse_vector(doc, idf)) for doc in docs[1 : candidate_count + 1]
+    ]
+
+
+@dataclass(frozen=True)
+class _TextSimilarity:
+    lexical: float
+    concept: float
+    title_overlap: float
+    shared_concept_count: int
+    prose: float
+    cross_lingual: float
+
+
+def _cross_lingual_score(
+    shared: set[str], specific: set[str], concept: float, lexical: float, characters: float
+) -> float:
+    if len(shared) < 3 or len(specific) < 2 or concept < 0.68:
+        return 0.0
+    density_bonus = min(0.12, 0.03 * len(specific))
+    return min(0.92, 0.76 * concept + 0.14 * max(lexical, characters) + density_bonus)
+
+
+def _text_similarity(
+    query: PreparedIssue, candidate: PreparedIssue, channels: tuple[float, float, float, float]
+) -> _TextSimilarity:
+    title, lexical, concept, characters = channels
+    if len(query.title_tokens) >= 4 and len(candidate.title_tokens) >= 4:
+        lexical = max(lexical, 0.62 * title + 0.38 * lexical)
+    shared = set(query.concept_tokens).intersection(candidate.concept_tokens)
+    specific = shared - BROAD_CONCEPTS
+    if len(shared) < 2 or (len(shared) == 2 and not specific):
+        concept *= 0.35
+
+    query_title = set(query.title_tokens)
+    candidate_title = set(candidate.title_tokens)
+    title_overlap = 0.0
+    if query_title and candidate_title:
+        title_overlap = len(query_title & candidate_title) / len(query_title | candidate_title)
+
+    enhanced_lexical = max(lexical, 0.75 * lexical + 0.25 * characters)
+    prose = 0.68 * enhanced_lexical + 0.32 * concept
+    if title_overlap >= 0.50 and lexical >= 0.35:
+        prose = min(1.0, prose + 0.10 * title_overlap)
+
+    cross_lingual = _cross_lingual_score(shared, specific, concept, lexical, characters)
+    return _TextSimilarity(lexical, concept, title_overlap, len(shared), prose, cross_lingual)
+
+
+def _is_pure_crash(issue: PreparedIssue) -> bool:
+    return not issue.clean_title and len(issue.body_tokens) < 4
+
+
+def _raw_confidence(
+    query: PreparedIssue, candidate: PreparedIssue, diagnosis: float, text: _TextSimilarity
+) -> float:
+    if _is_pure_crash(query) or _is_pure_crash(candidate):
+        return diagnosis
+    text_confidence = max(text.prose, text.cross_lingual)
+    if diagnosis >= 0.80:
+        return max(diagnosis, 0.72 * diagnosis + 0.28 * text_confidence)
+    if diagnosis > 0.0:
+        return max(text_confidence, 0.55 * text_confidence + 0.45 * diagnosis)
+    return text_confidence
+
+
+def _match_evidence(text: _TextSimilarity, diagnosis: float, reason: str) -> tuple[EvidenceItem, ...]:
+    evidence: list[EvidenceItem] = []
+    if diagnosis > 0.0 and reason:
+        evidence.append(EvidenceItem("diagnostics", round(diagnosis, 3), reason))
+    if text.lexical >= 0.35:
+        label = "matching title and description" if text.title_overlap >= 0.45 else "matching symptoms"
+        evidence.append(EvidenceItem("lexical", round(text.lexical, 3), label))
+    if text.shared_concept_count >= 3 and text.concept >= 0.60:
+        evidence.append(EvidenceItem("concepts", round(text.concept, 3), "matching behavior"))
+    return tuple(evidence)
+
+
+def _primary_reason(text: _TextSimilarity, diagnosis: float, reason: str) -> str:
+    if diagnosis >= 0.68 and reason:
+        return reason
+    if text.title_overlap >= 0.50 and text.lexical >= 0.45:
+        return "matching description"
+    if text.cross_lingual >= text.prose and text.shared_concept_count >= 3:
+        return "same reported behavior"
+    return "similar symptoms"
+
+
+def _score_candidate(
+    query: PreparedIssue, candidate: PreparedIssue, channels: tuple[float, float, float, float]
+) -> DuplicateCandidate | None:
+    text = _text_similarity(query, candidate, channels)
+    diagnosis, divergence, reason = compare_diagnostics(query.diagnostics, candidate.diagnostics)
+    platform_penalty = 0.0 if diagnosis >= 0.82 else _platform_penalty(query, candidate)
+    total_penalty = min(0.80, divergence + platform_penalty)
+    raw_confidence = _raw_confidence(query, candidate, diagnosis, text)
+    confidence = max(0.0, min(0.99, raw_confidence - total_penalty))
+    if divergence >= 0.50:
+        confidence = min(confidence, 0.35)
+    if confidence <= 0.05:
+        return None
+
+    return DuplicateCandidate(
+        issue=candidate.record,
+        confidence=round(confidence, 4),
+        evidence=_match_evidence(text, diagnosis, reason),
+        primary_reason=_primary_reason(text, diagnosis, reason),
+        lexical_score=round(text.lexical, 4),
+        concept_score=round(text.concept, 4),
+        diagnostic_score=round(diagnosis, 4),
+        divergence_penalty=round(total_penalty, 4),
+    )
+
+
 def rank_candidates(
     query: PreparedIssue,
     candidates: Sequence[PreparedIssue],
@@ -92,7 +211,6 @@ def rank_candidates(
 ) -> list[DuplicateCandidate]:
     if not candidates:
         return []
-
     if (
         query.meaningful_term_count < config.thresholds.min_meaningful_terms
         and not query.diagnostics.has_specific_culprit
@@ -100,126 +218,18 @@ def rank_candidates(
         return []
 
     all_docs = [query, *candidates, *background_corpus]
-
-    title_docs = [_token_ngrams(item.title_tokens, max_n=2) for item in all_docs]
-    lexical_docs = [_lexical_features(item) for item in all_docs]
-    concept_docs = [_concept_features(item) for item in all_docs]
-    char_docs = [list(item.char_grams) for item in all_docs]
-
-    title_idf = _build_idf(title_docs)
-    lexical_idf = _build_idf(lexical_docs)
-    concept_idf = _build_idf(concept_docs)
-    char_idf = _build_idf(char_docs)
-
-    query_ttl_vec = _to_sparse_vector(title_docs[0], title_idf)
-    query_lex_vec = _to_sparse_vector(lexical_docs[0], lexical_idf)
-    query_con_vec = _to_sparse_vector(concept_docs[0], concept_idf)
-    query_chr_vec = _to_sparse_vector(char_docs[0], char_idf)
-    query_distinct_concepts = set(query.concept_tokens)
-    query_title_set = set(query.title_tokens)
-
+    count = len(candidates)
+    title_scores = _channel_scores([_token_ngrams(item.title_tokens) for item in all_docs], count)
+    lexical_scores = _channel_scores([_lexical_features(item) for item in all_docs], count)
+    concept_scores = _channel_scores([_concept_features(item) for item in all_docs], count)
+    character_scores = _channel_scores([item.char_grams for item in all_docs], count)
     results: list[DuplicateCandidate] = []
-
-    for offset, cand in enumerate(candidates, start=1):
-        cand_ttl_vec = _to_sparse_vector(title_docs[offset], title_idf)
-        cand_lex_vec = _to_sparse_vector(lexical_docs[offset], lexical_idf)
-        cand_con_vec = _to_sparse_vector(concept_docs[offset], concept_idf)
-        cand_chr_vec = _to_sparse_vector(char_docs[offset], char_idf)
-
-        ttl_sim = _sparse_cosine(query_ttl_vec, cand_ttl_vec)
-        full_lex_sim = _sparse_cosine(query_lex_vec, cand_lex_vec)
-        lex_sim = (
-            max(full_lex_sim, 0.62 * ttl_sim + 0.38 * full_lex_sim)
-            if len(query.title_tokens) >= 4 and len(cand.title_tokens) >= 4
-            else full_lex_sim
-        )
-        con_sim = _sparse_cosine(query_con_vec, cand_con_vec)
-        chr_sim = _sparse_cosine(query_chr_vec, cand_chr_vec)
-
-        shared_concepts = query_distinct_concepts & set(cand.concept_tokens)
-        specific_concepts = shared_concepts - BROAD_CONCEPTS
-        if len(shared_concepts) < 2 or (len(shared_concepts) == 2 and not specific_concepts):
-            effective_con_sim = con_sim * 0.35
-        else:
-            effective_con_sim = con_sim
-
-        diag_sim, diag_divergence, diag_reason = compare_diagnostics(
-            query.diagnostics,
-            cand.diagnostics,
-        )
-        plat_penalty = 0.0 if diag_sim >= 0.82 else _platform_penalty(query, cand)
-        total_penalty = min(0.80, diag_divergence + plat_penalty)
-
-        title_overlap = 0.0
-        cand_title_set = set(cand.title_tokens)
-        if query_title_set and cand_title_set:
-            title_overlap = len(query_title_set & cand_title_set) / len(query_title_set | cand_title_set)
-
-        enhanced_lex = max(lex_sim, 0.75 * lex_sim + 0.25 * chr_sim)
-        prose_similarity = 0.68 * enhanced_lex + 0.32 * effective_con_sim
-        if title_overlap >= 0.50 and lex_sim >= 0.35:
-            prose_similarity = min(1.0, prose_similarity + 0.10 * title_overlap)
-
-        cross_lingual_bridge = 0.0
-        if len(shared_concepts) >= 3 and len(specific_concepts) >= 2 and effective_con_sim >= 0.68:
-            concept_density_bonus = min(0.12, 0.03 * len(specific_concepts))
-            cross_lingual_bridge = min(
-                0.92,
-                0.76 * effective_con_sim + 0.14 * max(lex_sim, chr_sim) + concept_density_bonus,
-            )
-
-        text_confidence = max(prose_similarity, cross_lingual_bridge)
-
-        query_is_pure_crash = not query.clean_title and len(query.body_tokens) < 4
-        cand_is_pure_crash = not cand.clean_title and len(cand.body_tokens) < 4
-
-        if query_is_pure_crash or cand_is_pure_crash:
-            raw_confidence = diag_sim
-        elif diag_sim >= 0.80:
-            raw_confidence = max(diag_sim, 0.72 * diag_sim + 0.28 * text_confidence)
-        elif diag_sim > 0.0:
-            raw_confidence = max(text_confidence, 0.55 * text_confidence + 0.45 * diag_sim)
-        else:
-            raw_confidence = text_confidence
-
-        confidence = max(0.0, min(0.99, raw_confidence - total_penalty))
-        if diag_divergence >= 0.50:
-            confidence = min(confidence, 0.35)
-
-        if confidence <= 0.05:
-            continue
-
-        evidence: list[EvidenceItem] = []
-        if diag_sim > 0.0 and diag_reason:
-            evidence.append(EvidenceItem("diagnostics", round(diag_sim, 3), diag_reason))
-        if lex_sim >= 0.35:
-            label = "matching title and description" if title_overlap >= 0.45 else "matching symptoms"
-            evidence.append(EvidenceItem("lexical", round(lex_sim, 3), label))
-        if len(shared_concepts) >= 3 and effective_con_sim >= 0.60:
-            evidence.append(EvidenceItem("concepts", round(effective_con_sim, 3), "matching behavior"))
-
-        if diag_sim >= 0.68 and diag_reason:
-            primary_reason = diag_reason
-        elif title_overlap >= 0.50 and lex_sim >= 0.45:
-            primary_reason = "matching description"
-        elif cross_lingual_bridge >= prose_similarity and len(shared_concepts) >= 3:
-            primary_reason = "same reported behavior"
-        else:
-            primary_reason = "similar symptoms"
-
-        results.append(
-            DuplicateCandidate(
-                issue=cand.record,
-                confidence=round(confidence, 4),
-                evidence=tuple(evidence),
-                primary_reason=primary_reason,
-                lexical_score=round(lex_sim, 4),
-                concept_score=round(effective_con_sim, 4),
-                diagnostic_score=round(diag_sim, 4),
-                divergence_penalty=round(total_penalty, 4),
-            )
-        )
-
+    for candidate, title, lexical, concept, characters in zip(
+        candidates, title_scores, lexical_scores, concept_scores, character_scores, strict=True
+    ):
+        result = _score_candidate(query, candidate, (title, lexical, concept, characters))
+        if result is not None:
+            results.append(result)
     results.sort(key=lambda item: (item.confidence, -item.issue.number), reverse=True)
     return results
 

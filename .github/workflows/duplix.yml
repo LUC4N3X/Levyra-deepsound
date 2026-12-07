@@ -36,14 +36,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: >-
-    duplix-${{ github.repository }}-${{
-      github.event_name == 'issues' && format('issue-{0}', github.event.issue.number) ||
-      format('manual-{0}-{1}', inputs.mode, inputs.issue_number || 'bulk')
-    }}
-  cancel-in-progress: true
-
 jobs:
   triage:
     name: Detect Possible Duplicates
@@ -61,6 +53,11 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: >-
+        duplix-${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'audit' || inputs.dry_run)
+          && format('read-only-{0}', github.run_id) || 'issue-writes' }}
+      queue: max
     permissions:
       contents: read
       issues: write
