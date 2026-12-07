@@ -209,6 +209,22 @@ class NativeDirectRouteTest {
     }
 
     @Test
+    fun pollingKeepsQueuedAudioMovingWithoutNewInput() {
+        val platform = FakePlatform(acceptBytes = 64)
+        val route = NativeDirectRoute(platform, { _, _ -> }, now = { 0L })
+        route.start(48_000, 2, 16)
+        route.play(true)
+        assertEquals(400, route.write(pcm16Frames(100), 0, 400))
+        val track = platform.tracks.single()
+        assertEquals(64, track.bytes.size())
+
+        route.stats(LongArray(12))
+        route.stats(LongArray(12))
+
+        assertEquals(192, track.bytes.size())
+    }
+
+    @Test
     fun routingEventFromReplacedTrackIsIgnored() {
         val platform = FakePlatform()
         val route = NativeDirectRoute(platform, { _, _ -> }, now = { 0L })

@@ -276,7 +276,11 @@ internal class NativeDirectRoute(
                 output[7] = error.toLong()
                 return
             }
-            if (draining && !stopIssued) progressDrain()
+            if (draining && !stopIssued) {
+                progressDrain()
+            } else if (!stopIssued && error == 0) {
+                flushExcess(current, format, holdBytes)
+            }
             updateHead(current)
             if (stopIssued && !ended) {
                 val remaining = (framesToTrack - stopHead).coerceAtLeast(0)
