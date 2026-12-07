@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -182,8 +183,7 @@ internal fun LevyraSectionAction(
         SpotifyTextAction(label, onClick, modifier, iconOnlyIcon = iconOnlyIcon)
         return
     }
-    val quiet = levyraCalmHome && !tonal
-    val palette = sectionActionPalette(tonal, quiet)
+    val palette = sectionActionPalette(tonal)
     val interaction = remember { MutableInteractionSource() }
     val corner = levyraExpressiveCorner(
         interactionSource = interaction,
@@ -207,37 +207,56 @@ internal fun LevyraSectionAction(
         contentAlignment = Alignment.Center
     ) {
         if (iconOnly) {
-            Box(
-                modifier = Modifier
-                    .size(SectionActionVisualHeight)
-                    .clip(shape)
-                    .background(palette.container),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(iconOnlyIcon, contentDescription = null, tint = palette.content, modifier = Modifier.size(20.dp))
-            }
-        } else Row(
-            modifier = Modifier
-                .heightIn(min = if (compact) 30.dp else SectionActionVisualHeight)
-                .clip(shape)
-                .background(palette.container)
-                .padding(sectionActionPadding(compact, leadingIcon != null, trailingIcon != null)),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp)
-        ) {
-            leadingIcon?.let {
-                Icon(it, contentDescription = null, tint = palette.content, modifier = Modifier.size(if (compact) 14.dp else 18.dp))
-            }
-            Text(
-                text = label,
-                color = palette.content,
-                style = if (compact) LevyraType.cardTitle.copy(fontSize = 12.sp, lineHeight = 16.sp) else LevyraType.cardTitle,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            trailingIcon?.let {
-                Icon(it, contentDescription = null, tint = palette.trailing, modifier = Modifier.size(18.dp))
-            }
+            SectionActionIcon(iconOnlyIcon, shape, palette)
+        } else {
+            SectionActionLabel(label, leadingIcon, trailingIcon, compact, shape, palette)
+        }
+    }
+}
+
+@Composable
+private fun SectionActionIcon(icon: ImageVector, shape: Shape, palette: SectionActionPalette) {
+    Box(
+        modifier = Modifier
+            .size(SectionActionVisualHeight)
+            .clip(shape)
+            .background(palette.container),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = null, tint = palette.content, modifier = Modifier.size(20.dp))
+    }
+}
+
+@Composable
+private fun SectionActionLabel(
+    label: String,
+    leadingIcon: ImageVector?,
+    trailingIcon: ImageVector?,
+    compact: Boolean,
+    shape: Shape,
+    palette: SectionActionPalette
+) {
+    Row(
+        modifier = Modifier
+            .heightIn(min = if (compact) 30.dp else SectionActionVisualHeight)
+            .clip(shape)
+            .background(palette.container)
+            .padding(sectionActionPadding(compact, leadingIcon != null, trailingIcon != null)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp)
+    ) {
+        leadingIcon?.let {
+            Icon(it, contentDescription = null, tint = palette.content, modifier = Modifier.size(if (compact) 14.dp else 18.dp))
+        }
+        Text(
+            text = label,
+            color = palette.content,
+            style = if (compact) LevyraType.cardTitle.copy(fontSize = 12.sp, lineHeight = 16.sp) else LevyraType.cardTitle,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        trailingIcon?.let {
+            Icon(it, contentDescription = null, tint = palette.trailing, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -245,9 +264,9 @@ internal fun LevyraSectionAction(
 private class SectionActionPalette(val container: Color, val content: Color, val trailing: Color)
 
 @Composable
-private fun sectionActionPalette(tonal: Boolean, quiet: Boolean = false): SectionActionPalette {
+private fun sectionActionPalette(tonal: Boolean): SectionActionPalette {
     val colors = MaterialTheme.colorScheme
-    if (quiet) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
+    if (levyraCalmHome && !tonal) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
     return if (tonal) {
         SectionActionPalette(colors.secondaryContainer, colors.onSecondaryContainer, colors.onSecondaryContainer)
     } else {
