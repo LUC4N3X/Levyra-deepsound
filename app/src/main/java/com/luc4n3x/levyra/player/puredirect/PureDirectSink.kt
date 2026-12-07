@@ -220,6 +220,10 @@ internal class PureDirectSink(
 
     override fun getSkipSilenceEnabled(): Boolean = route == null && standard.skipSilenceEnabled
 
+    override fun setOutputStreamOffsetUs(outputStreamOffsetUs: Long) {
+        standard.setOutputStreamOffsetUs(outputStreamOffsetUs)
+    }
+
     override fun flush() {
         val connection = route ?: return standard.flush()
         clearStream(connection)

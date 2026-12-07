@@ -38,6 +38,12 @@ class PureDirectSinkTest {
     }
 
     @Test
+    fun outputStreamOffsetReachesStandardSinkForProcessorPositions() {
+        sink.setOutputStreamOffsetUs(1_000_000_000_000L)
+        verify(standard).setOutputStreamOffsetUs(1_000_000_000_000L)
+    }
+
+    @Test
     fun directPcmSkipsProcessorsAndSwitchesBackToStandard() {
         val route = VirtualPcmRoute()
         sink.select(route)
