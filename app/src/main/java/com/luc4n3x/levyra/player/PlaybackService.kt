@@ -151,9 +151,11 @@ import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupTrack
+import com.luc4n3x.levyra.feature.radio.liveRadioSessionSubtitle
 import com.luc4n3x.levyra.feature.radio.liveRadioSongTitleAndArtist
 import com.luc4n3x.levyra.feature.radio.liveRadioStreamMetadata
 import com.luc4n3x.levyra.feature.radio.nextLiveRadioStreamMetadata
+import com.luc4n3x.levyra.feature.radio.resolveLiveRadioSongArtwork
 import com.luc4n3x.levyra.feature.cast.RemotePlaybackBackendProvider
 import com.luc4n3x.levyra.feature.cast.RemotePlaybackState
 import com.luc4n3x.levyra.feature.cast.CastHandoffConverter
@@ -1019,10 +1021,10 @@ class PlaybackService : MediaLibraryService() {
         liveRadioSongArtworkJob = serviceScope.launch {
             val country = com.luc4n3x.levyra.domain.ChartsCatalog
                 .defaultRegionForLanguage(LevyraPreferences(this@PlaybackService).languageCode()).country
-            for (candidate in listOf(song, song.second to song.first)) {
-                val url = try {
+            val resolved = resolveLiveRadioSongArtwork(song) { query ->
+                try {
                     withContext(Dispatchers.IO) {
-                        val artwork = liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(candidate.first, candidate.second), country)
+                        val artwork = liveRadioSongArtworkRepository.findApple(liveRadioSongLookupTrack(query.first, query.second), country)
                         artwork?.largeThumbnailUrl?.ifBlank { artwork.thumbnailUrl }
                             ?.takeIf(String::isNotBlank)
                             ?.let { LiveRadioArtworkResolver.storeSongArtwork(this@PlaybackService, it) }
@@ -1032,14 +1034,12 @@ class PlaybackService : MediaLibraryService() {
                 } catch (_: Exception) {
                     null
                 }
-                if (url.isNullOrBlank()) continue
-                if (liveRadioSessionMediaId != mediaId || liveRadioSessionSong != song) return@launch
-                liveRadioSessionSong = candidate
-                liveRadioSessionArtwork = url
-                _liveRadioSongArtworkFlow.value = mediaId to url
-                publish()
-                return@launch
-            }
+            } ?: return@launch
+            if (liveRadioSessionMediaId != mediaId || liveRadioSessionSong != song) return@launch
+            liveRadioSessionSong = resolved.first
+            liveRadioSessionArtwork = resolved.second
+            _liveRadioSongArtworkFlow.value = mediaId to resolved.second
+            publish()
         }
     }
 
@@ -2023,7 +2023,7 @@ class PlaybackService : MediaLibraryService() {
                     .setTitle(song.first)
                     .setDisplayTitle(song.first)
                     .setArtist(song.second)
-                    .setSubtitle(song.second)
+                    .setSubtitle(liveRadioSessionSubtitle(artist = song.second, stationName = base.title?.toString().orEmpty()))
                     .setAlbumTitle(base.title)
                     .apply {
                         liveRadioSessionArtwork?.let { artwork ->

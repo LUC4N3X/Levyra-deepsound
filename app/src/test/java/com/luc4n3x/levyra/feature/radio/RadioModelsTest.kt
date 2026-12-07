@@ -4,6 +4,7 @@ import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
 import java.net.InetAddress
 import java.net.UnknownHostException
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -309,6 +310,65 @@ class RadioModelsTest {
         assertEquals("Ad" to "KX Radio", liveRadioSongTitleAndArtist("Ad", "KX Radio"))
         assertEquals("Morning Show" to "KX Radio", liveRadioSongTitleAndArtist("Morning Show", "KX Radio"))
         assertEquals("AC-DC" to "KX Radio", liveRadioSongTitleAndArtist("AC-DC", "KX Radio"))
+        assertEquals("Money Talks" to "AC/DC", liveRadioSongTitleAndArtist("AC/DC - Money Talks on 94.1 The Loon", "94.1 The Loon"))
+        assertEquals("Money Talks" to "AC/DC", liveRadioSongTitleAndArtist("AC/DC - Money Talks on The Loon", "KQRS 94.1 The Loon"))
+        assertEquals("Turn On The Light" to "Artist", liveRadioSongTitleAndArtist("Artist - Turn On The Light", "KX Radio"))
+        assertEquals("Hold On" to "Artist", liveRadioSongTitleAndArtist("Artist - Hold On on KX Radio", "KX Radio"))
+        assertEquals("Live on Air" to "Artist", liveRadioSongTitleAndArtist("Artist - Live on Air", "KX Radio"))
+        assertEquals("Life on Mars" to "Artist", liveRadioSongTitleAndArtist("Artist - Life on Mars", "Mars FM"))
+    }
+
+    @Test
+    fun songLookupFallsBackToTheTitleWithoutAnUnknownStationSuffix() {
+        assertEquals(
+            listOf(
+                LiveRadioSongLookupCandidate(query = "Money Talks on KQRS" to "AC/DC"),
+                LiveRadioSongLookupCandidate(query = "AC/DC" to "Money Talks on KQRS"),
+                LiveRadioSongLookupCandidate(
+                    query = "Money Talks" to "AC/DC",
+                    display = "Money Talks on KQRS" to "AC/DC"
+                )
+            ),
+            liveRadioSongLookupCandidates("Money Talks on KQRS" to "AC/DC")
+        )
+        assertEquals(
+            listOf(
+                LiveRadioSongLookupCandidate(query = "Song" to "Artist"),
+                LiveRadioSongLookupCandidate(query = "Artist" to "Song")
+            ),
+            liveRadioSongLookupCandidates("Song" to "Artist")
+        )
+    }
+
+    @Test
+    fun songArtworkFallbackKeepsRealSongTitleContainingOn() = runBlocking {
+        val queried = mutableListOf<Pair<String, String>>()
+        val resolved = resolveLiveRadioSongArtwork("Life on Mars" to "Artist") { query ->
+            queried += query
+            if (query == "Life" to "Artist") "https://cdn.example.org/cover.jpg" else null
+        }
+
+        assertEquals(
+            listOf("Life on Mars" to "Artist", "Artist" to "Life on Mars", "Life" to "Artist"),
+            queried
+        )
+        assertEquals(("Life on Mars" to "Artist") to "https://cdn.example.org/cover.jpg", resolved)
+    }
+
+    @Test
+    fun songArtworkSwappedCandidateFlipsDisplayTitleAndArtist() = runBlocking {
+        val resolved = resolveLiveRadioSongArtwork("Artist" to "Life on Mars") { query ->
+            if (query == "Life on Mars" to "Artist") "https://cdn.example.org/cover.jpg" else null
+        }
+
+        assertEquals(("Life on Mars" to "Artist") to "https://cdn.example.org/cover.jpg", resolved)
+    }
+
+    @Test
+    fun sessionSubtitleKeepsTheStationNextToTheArtist() {
+        assertEquals("Yes · 94.1 The Loon", liveRadioSessionSubtitle("Yes", "94.1 The Loon"))
+        assertEquals("KX Radio", liveRadioSessionSubtitle("KX Radio", "KX Radio"))
+        assertEquals("Yes", liveRadioSessionSubtitle("Yes", ""))
     }
 
     @Test

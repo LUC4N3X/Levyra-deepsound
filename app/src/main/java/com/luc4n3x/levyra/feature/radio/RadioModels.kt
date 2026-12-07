@@ -447,9 +447,57 @@ internal fun liveRadioNowPlaying(
     else -> metadata.title
 }
 
+internal data class LiveRadioSongLookupCandidate(
+    val query: Pair<String, String>,
+    val display: Pair<String, String> = query
+)
+
 internal fun liveRadioSongTitleAndArtist(nowPlaying: String, stationName: String): Pair<String, String> {
     val parts = nowPlaying.split(liveRadioTitleSeparator, limit = 2).map(String::trim)
-    return if (parts.size == 2 && parts.all(String::isNotEmpty)) parts[1] to parts[0] else nowPlaying to stationName
+    if (parts.size != 2 || parts.any(String::isEmpty)) return nowPlaying to stationName
+    return withoutLiveRadioStationSuffix(parts[1], stationName) to parts[0]
+}
+
+internal fun liveRadioSongLookupCandidates(song: Pair<String, String>): List<LiveRadioSongLookupCandidate> {
+    val withoutTrailingOn = liveRadioStationSuffix.matchEntire(song.first)
+        ?.groupValues
+        ?.get(1)
+        ?.trim()
+        ?.takeIf(String::isNotEmpty)
+    return listOfNotNull(
+        LiveRadioSongLookupCandidate(query = song),
+        LiveRadioSongLookupCandidate(query = song.second to song.first),
+        withoutTrailingOn?.let { LiveRadioSongLookupCandidate(query = it to song.second, display = song) }
+    ).distinctBy(LiveRadioSongLookupCandidate::query)
+}
+
+internal suspend fun resolveLiveRadioSongArtwork(
+    song: Pair<String, String>,
+    lookup: suspend (Pair<String, String>) -> String?
+): Pair<Pair<String, String>, String>? {
+    for (candidate in liveRadioSongLookupCandidates(song)) {
+        val artwork = lookup(candidate.query)?.takeIf(String::isNotBlank) ?: continue
+        return candidate.display to artwork
+    }
+    return null
+}
+
+internal fun liveRadioSessionSubtitle(artist: String, stationName: String): String = when {
+    stationName.isBlank() || normalizeRadioName(artist) == normalizeRadioName(stationName) -> artist
+    artist.isBlank() -> stationName
+    else -> "$artist · $stationName"
+}
+
+private val liveRadioStationSuffix = Regex("""^(.+)\s+on\s+(.+)$""", RegexOption.IGNORE_CASE)
+
+private fun withoutLiveRadioStationSuffix(title: String, stationName: String): String {
+    val match = liveRadioStationSuffix.matchEntire(title) ?: return title
+    val suffixTokens = normalizeRadioName(match.groupValues[2]).split(' ').filter(String::isNotEmpty).toSet()
+    val stationTokens = normalizeRadioName(stationName).split(' ').filter(String::isNotEmpty).toSet()
+    if (suffixTokens.isEmpty() || stationTokens.isEmpty()) return title
+    val namesStation = suffixTokens == stationTokens ||
+        (suffixTokens.size >= 2 && (stationTokens.containsAll(suffixTokens) || suffixTokens.containsAll(stationTokens)))
+    return if (namesStation) match.groupValues[1].trim() else title
 }
 
 internal fun liveRadioSongLookupTrack(title: String, artist: String): Track = Track(
