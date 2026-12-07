@@ -1,0 +1,77 @@
+name: "DupliX Issue Triage"
+description: "Zero-API, crash-aware and multilingual duplicate issue detection for GitHub repositories"
+author: "LUC4N3X"
+
+branding:
+  icon: "git-pull-request"
+  color: "blue"
+
+inputs:
+  config-path:
+    description: "Path to centralized DupliX configuration file (.toml or .json)"
+    required: false
+    default: ".github/duplix.toml"
+  mode:
+    description: "Execution mode: event, single, open, or audit"
+    required: false
+    default: "event"
+  issue-number:
+    description: "Target issue number when mode is single"
+    required: false
+    default: ""
+  dry-run:
+    description: "Evaluate and report matches without writing labels or comments"
+    required: false
+    default: "false"
+  max-issues:
+    description: "Maximum issues to inspect in open or audit mode"
+    required: false
+    default: "50"
+  cache-dir:
+    description: "Directory used for ETag and normalized corpus caching"
+    required: false
+    default: ""
+  report-dir:
+    description: "Optional directory for JSON and Markdown evaluation reports"
+    required: false
+    default: ""
+  github-token:
+    description: "GitHub token with issues:read (dry-run/audit) or issues:write (live triage)"
+    required: true
+
+outputs:
+  matched-count:
+    description: "Number of evaluated issues that exceeded the duplicate confidence threshold"
+    value: ${{ steps.run-duplix.outputs.matched_count }}
+  evaluated-count:
+    description: "Total number of target issues evaluated"
+    value: ${{ steps.run-duplix.outputs.evaluated_count }}
+  comment-actions:
+    description: "Number of comments created or updated"
+    value: ${{ steps.run-duplix.outputs.comment_actions }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: "3.13"
+
+    - name: Run DupliX
+      id: run-duplix
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        DUPLIX_REPO: ${{ github.repository }}
+        DUPLIX_CONFIG_PATH: ${{ inputs.config-path }}
+        DUPLIX_ACTION_MODE: ${{ inputs.mode }}
+        DUPLIX_ISSUE_NUMBER: ${{ inputs.issue-number }}
+        DUPLIX_DRY_RUN_INPUT: ${{ inputs.dry-run }}
+        DUPLIX_MAX_ISSUES_INPUT: ${{ inputs.max-issues }}
+        DUPLIX_CACHE_DIR_INPUT: ${{ inputs.cache-dir }}
+        DUPLIX_REPORT_DIR_INPUT: ${{ inputs.report-dir }}
+      run: |
+        set -euo pipefail
+        python3 -m duplix action-entry
