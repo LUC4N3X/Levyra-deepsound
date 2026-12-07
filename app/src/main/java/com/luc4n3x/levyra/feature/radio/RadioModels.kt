@@ -447,15 +447,39 @@ internal fun liveRadioNowPlaying(
     else -> metadata.title
 }
 
+internal data class LiveRadioSongLookupCandidate(
+    val query: Pair<String, String>,
+    val display: Pair<String, String> = query
+)
+
 internal fun liveRadioSongTitleAndArtist(nowPlaying: String, stationName: String): Pair<String, String> {
     val parts = nowPlaying.split(liveRadioTitleSeparator, limit = 2).map(String::trim)
     if (parts.size != 2 || parts.any(String::isEmpty)) return nowPlaying to stationName
     return withoutLiveRadioStationSuffix(parts[1], stationName) to parts[0]
 }
 
-internal fun liveRadioSongLookupCandidates(song: Pair<String, String>): List<Pair<String, String>> {
-    val withoutTrailingOn = liveRadioStationSuffix.matchEntire(song.first)?.groupValues?.get(1)?.trim()
-    return listOfNotNull(song, song.second to song.first, withoutTrailingOn?.let { it to song.second }).distinct()
+internal fun liveRadioSongLookupCandidates(song: Pair<String, String>): List<LiveRadioSongLookupCandidate> {
+    val withoutTrailingOn = liveRadioStationSuffix.matchEntire(song.first)
+        ?.groupValues
+        ?.get(1)
+        ?.trim()
+        ?.takeIf(String::isNotEmpty)
+    return listOfNotNull(
+        LiveRadioSongLookupCandidate(query = song),
+        LiveRadioSongLookupCandidate(query = song.second to song.first),
+        withoutTrailingOn?.let { LiveRadioSongLookupCandidate(query = it to song.second, display = song) }
+    ).distinctBy(LiveRadioSongLookupCandidate::query)
+}
+
+internal suspend fun resolveLiveRadioSongArtwork(
+    song: Pair<String, String>,
+    lookup: suspend (Pair<String, String>) -> String?
+): Pair<Pair<String, String>, String>? {
+    for (candidate in liveRadioSongLookupCandidates(song)) {
+        val artwork = lookup(candidate.query)?.takeIf(String::isNotBlank) ?: continue
+        return candidate.display to artwork
+    }
+    return null
 }
 
 internal fun liveRadioSessionSubtitle(artist: String, stationName: String): String = when {

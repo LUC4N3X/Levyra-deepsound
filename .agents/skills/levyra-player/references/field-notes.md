@@ -152,11 +152,13 @@ changes.
   fewer. Public `AudioTrack` cannot set that flag. Mixer attributes, including
   bit-perfect, are USB-only. Report the internal-output path as "mixer expected"
   unless Android reads back an applied bit-perfect mixer.
-- Live radio song metadata: when ICY metadata names a song, `getMediaMetadata()`
-  swaps title and artist for the song, and the station only survives in
-  `albumTitle`. The Android Auto now-playing view does not show the album, so
-  the station goes into `subtitle` as "artist · station" while `artist` stays
-  clean for the artwork lookup. Some stations append " on <station>" to the
-  song title. Strip it when its tokens match the station name, and keep a
-  last lookup candidate without any trailing " on X". That candidate only runs
-  after the exact title fails, so real titles such as "Life on Mars" stay intact.
+- Live radio song metadata (#1516): when ICY metadata names a song,
+  `getMediaMetadata()` swaps title and artist for the song, and the station only
+  survives in `albumTitle`. The Android Auto now-playing view does not show the
+  album, so the station goes into `subtitle` as "artist · station" while
+  `artist` stays clean for the artwork lookup. Some stations append
+  " on <station>" to the song title. Strip it from the display title only when
+  its tokens match the station name; for the final artwork-lookup fallback that
+  drops an unconfirmed trailing " on X", keep the original display title so real
+  titles containing " on " (such as "Life on Mars") are never shortened if
+  earlier lookups miss.
