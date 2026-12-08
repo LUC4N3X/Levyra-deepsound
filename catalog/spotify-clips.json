@@ -1974,7 +1974,8 @@
    "artist": "TxC, Davido, Shoday, Scotts Maphuma, Zlatan, Al Xapo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f91f29f049af023cc69b3d9f",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25j9xL1MTyuycuB2xy2Q9g/video/53303288650844519eb955f7b99e0cb7.cnvs.mp4",
-   "spotifyTrackId": "1p0zeYPLjmIGtw1DzmshZO"
+   "spotifyTrackId": "1p0zeYPLjmIGtw1DzmshZO",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80bae62baae7d5fa8fd8e09c2b59f37127edbbcd"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
@@ -2333,7 +2334,7 @@
    "title": "Oh oh",
    "artist": "Leto",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fad4c9ef1ddb1752d0a82ca3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/f2b06c5df84446009e19d3a6e027f40e.cnvs.mp4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/ecb9c807040c43ef8052b15d1f2cedfc.cnvs.mp4",
    "spotifyTrackId": "3x2bi0JFnZnuPYrAGIw76J"
   },
   {
@@ -2533,6 +2534,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735c5a4b27829b57dd2e5884b8",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1vLew3o8JIJ9XTCRkOCCbb/video/3d789f4a9dbc4abcb37f453ba33c574a.cnvs.mp4",
    "spotifyTrackId": "33mjksim60toMR6VEy3vuc"
+  },
+  {
+   "id": "levyra-9dc7bad4204e1ce8f562",
+   "genre": "de-rap",
+   "title": "elefanten",
+   "artist": "Hank",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731167aff6931a81b5b2366917",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1OZz0inGRhM1MojienwKeN/video/e26fad2530b4470db7859f26763bdc26.cnvs.mp4",
+   "spotifyTrackId": "7z7gp9QutCPKcyuGFRhqiR"
   },
   {
    "id": "levyra-67ed2e5dd7ef1a5e1d33",

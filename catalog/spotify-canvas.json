@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T02:09:39Z",
+  "generatedAt": "2026-12-08T18:37:47Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -290,9 +290,9 @@
       "scope": "track"
     },
     {
-      "song": "Deck The Hall",
+      "song": "Deck The Hall - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
@@ -311,9 +311,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -348,7 +348,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -509,7 +509,7 @@
     {
       "song": "This Christmas",
       "artist": "Donny Hathaway",
-      "album": "This Christmas",
+      "album": "Donny Hathaway",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/7d8f08c7e62141d4afe785c1af888a08.cnvs.mp4",
       "scope": "track"
     },
@@ -556,13 +556,6 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "I Wish It Could Be Christmas Everyday",
       "artist": "Wizzard",
       "album": "I Wish It Could Be Christmas Everyday",
@@ -574,13 +567,6 @@
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6zlR5ttMfMNmwf2lecU9Cc/video/c376916e9524470db551c735393b9866.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1722,13 +1708,6 @@
       "artist": "Season 25",
       "album": "Shotta's.",
       "url": "https://canvaz.scdn.co/upload/artist/1WtceoonufhxRc6AnUSbat/video/902eb8cb2ea244e19e73cb27f8dfd0a8.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -2981,7 +2960,7 @@
       "song": "Dance on Christmas",
       "artist": "BE:FIRST",
       "album": "Dance on Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/e1311274be674810ba0927c01d651411.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/d4ea773780a54099af45762b65a47822.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3965,6 +3944,13 @@
       "scope": "track"
     },
     {
+      "song": "กลับตัวกลับใจ",
+      "artist": "Dax Rock Rider",
+      "album": "ROCK RIDER",
+      "url": "https://canvaz.scdn.co/upload/artist/0RU2fFNGlb8seZkETkiUAu/video/f7886c7b7eb942d8b9081d649135d806.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "กรุงเทพมหานคร",
       "artist": "YOUNGOHM",
       "album": "ไฟกลางคืน",
@@ -4203,6 +4189,27 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Deck The Hall",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
@@ -4366,7 +4373,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4515,6 +4522,20 @@
       "artist": "P!nk, Nate Ruess",
       "album": "The Truth About Love",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/ba107a9341a640238dc51b87f6f9a8bd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "album": "Chuck Berry - Rock n Roll",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4844,6 +4865,13 @@
       "artist": "Frankie Ruiz",
       "album": "Show",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/63677063ebee4ba68412133c89fc46c5.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5897,6 +5925,13 @@
       "scope": "track"
     },
     {
+      "song": "TO PAN",
+      "artist": "Negros Tou Moria, SIDARTA, ODYDOZE",
+      "album": "TO PAN",
+      "url": "https://canvaz.scdn.co/upload/artist/0kw0RBxQ5PjqTePr8TrTI1/video/cd1a0daa47204f9b97a62c8a3ecc7b8e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "ELA KOUNISOU",
       "artist": "Mc Daddy, SAD",
       "album": "ELA KOUNISOU",
@@ -5908,6 +5943,13 @@
       "artist": "Petros Iakovidis",
       "album": "Isos",
       "url": "https://canvaz.scdn.co/upload/artist/3MOXMqbM9HGr0zQgUOoVL5/video/ab7c6224629e4fd8bd4dda66a1248926.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Apagorevmeno",
+      "artist": "Akylas",
+      "album": "Apagorevmeno",
+      "url": "https://canvaz.scdn.co/upload/artist/0ryXG4cu4Ac81CojYsKcTL/video/00aac868cf9b46489e6fb2910162e3cd.cnvs.mp4",
       "scope": "track"
     },
     {
