@@ -188,6 +188,7 @@ import com.luc4n3x.levyra.player.enhanced.EnhancedAudioProcessor
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioSourceFormatListener
 import com.luc4n3x.levyra.player.visualizer.SpectrumClockPublisher
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
+import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import com.luc4n3x.levyra.widget.LevyraWidgetCenter
 import com.luc4n3x.levyra.widget.studio.WidgetStudioPlaybackSync
@@ -1540,6 +1541,10 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (playWhenReady && legalTermsRequired(LevyraPreferences(this@PlaybackService).termsAcceptedVersion())) {
+                    player.pause()
+                    return
+                }
                 if (playWhenReady && direct.blocksPlayback) {
                     direct.recordPlayIntent(true)
                     player.pause()

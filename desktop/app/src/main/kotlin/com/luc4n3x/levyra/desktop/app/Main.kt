@@ -119,6 +119,11 @@ fun main(args: Array<String>) {
 
         fun persistWindow() = persistPlacement(container, windowState)
 
+        fun routeLink(payload: String) {
+            if (legalTermsRequired(container.settingsStore.settings.value.termsAcceptedVersion)) return
+            DesktopLinkRouter.route(payload, container.appModel)
+        }
+
         fun showMainWindow() {
             windowVisible = true
             windowState.isMinimized = false
@@ -158,7 +163,7 @@ fun main(args: Array<String>) {
             instanceManager.requests.collect { payload ->
                 showMainWindow()
                 if (payload.isNotBlank()) {
-                    DesktopLinkRouter.route(payload, container.appModel)
+                    routeLink(payload)
                 }
             }
         }
@@ -166,7 +171,7 @@ fun main(args: Array<String>) {
         LaunchedEffect(container) {
             withContext(Dispatchers.IO) { DesktopProtocolRegistrar.register() }
             if (initialPayload.isNotBlank()) {
-                DesktopLinkRouter.route(initialPayload, container.appModel)
+                routeLink(initialPayload)
             }
         }
 
@@ -179,7 +184,7 @@ fun main(args: Array<String>) {
             val linuxMedia = if (mediaKeysEnabled && DesktopPlatform.isLinux) {
                 LinuxMprisService(container.playbackController, ::showMainWindow, ::quit, onOpen = { payload ->
                     showMainWindow()
-                    DesktopLinkRouter.route(payload, container.appModel)
+                    routeLink(payload)
                 }).also { it.start() }
             } else null
             val mediaKeys = if (mediaKeysEnabled) {
