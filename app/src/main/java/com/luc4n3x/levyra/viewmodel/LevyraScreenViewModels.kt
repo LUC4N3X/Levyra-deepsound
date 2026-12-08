@@ -608,6 +608,7 @@ class LibraryViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::li
 }
 
 class PlayerViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::playerProjection) {
+    internal val favoriteRadioStations = root.favoriteRadioStations
     val storyPosts: StateFlow<List<com.luc4n3x.levyra.data.storypost.StoryPost>> get() = root.storyPosts.posts
     fun showStoryPostVideo() = root.showStoryPostVideo()
     fun setPlayerFocus(enabled: Boolean) = root.setInterfaceSettings(root.state.value.interfaceSettings.copy(playerFocusEnabled = enabled))

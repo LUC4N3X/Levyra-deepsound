@@ -529,3 +529,6 @@ internal fun adjacentLiveRadioStation(
     if (index < 0 || stations.size < 2) return null
     return stations[(index + if (forward) 1 else -1).mod(stations.size)]
 }
+
+internal fun liveRadioSkipAvailable(favorites: List<RadioStation>, currentTrackId: String?): Boolean =
+    currentTrackId != null && adjacentLiveRadioStation(favorites, currentTrackId, forward = true) != null

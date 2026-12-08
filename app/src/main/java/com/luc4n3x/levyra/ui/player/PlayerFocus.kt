@@ -41,9 +41,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import com.luc4n3x.levyra.feature.radio.liveRadioSkipAvailable
 import com.luc4n3x.levyra.ui.artwork.SeamlessArtworkImage
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.PlayerIcon
@@ -137,13 +139,23 @@ private fun FocusControls(viewModel: PlayerViewModel, state: LevyraUiState, erro
             )
         }
         errorContent?.invoke()
+        val canSkip = if (track.isLiveRadio()) {
+            val radioFavorites by viewModel.favoriteRadioStations.collectAsStateWithLifecycle(initialValue = emptyList())
+            liveRadioSkipAvailable(radioFavorites, track.id)
+        } else {
+            true
+        }
         Row(Modifier.fillMaxWidth().height(LevyraPlayerDesign.TransportHeight), horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.TransportGap)) {
-            PlayerSegmentButton(LevyraSegment.Single, 1f, surfaces.tonal, LevyraPlayerDesign.TransportInnerCorner, labels.previous, state.animationsEnabled, viewModel::previous) {
-                PlayerIcon(Icons.Rounded.SkipPrevious, surfaces.content, Modifier.size(32.dp))
+            if (canSkip) {
+                PlayerSegmentButton(LevyraSegment.Single, 1f, surfaces.tonal, LevyraPlayerDesign.TransportInnerCorner, labels.previous, state.animationsEnabled, viewModel::previous) {
+                    PlayerIcon(Icons.Rounded.SkipPrevious, surfaces.content, Modifier.size(32.dp))
+                }
             }
             PlayerPlaySegment(state.isPlaying, state.isResolving, surfaces, LevyraPlayerDesign.TransportHeight, LevyraPlayerDesign.TransportPlayGlyph, state.animationsEnabled, labels, 1.6f, viewModel::togglePlay)
-            PlayerSegmentButton(LevyraSegment.Single, 1f, surfaces.tonal, LevyraPlayerDesign.TransportInnerCorner, labels.next, state.animationsEnabled, viewModel::next) {
-                PlayerIcon(Icons.Rounded.SkipNext, surfaces.content, Modifier.size(32.dp))
+            if (canSkip) {
+                PlayerSegmentButton(LevyraSegment.Single, 1f, surfaces.tonal, LevyraPlayerDesign.TransportInnerCorner, labels.next, state.animationsEnabled, viewModel::next) {
+                    PlayerIcon(Icons.Rounded.SkipNext, surfaces.content, Modifier.size(32.dp))
+                }
             }
         }
     }

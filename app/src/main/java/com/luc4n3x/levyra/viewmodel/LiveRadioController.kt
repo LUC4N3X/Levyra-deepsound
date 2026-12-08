@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_RETRY_DELAYS_MS
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkResolver
 import com.luc4n3x.levyra.feature.radio.RadioRepository
+import com.luc4n3x.levyra.feature.radio.adjacentLiveRadioStation
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
@@ -16,12 +17,14 @@ import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import com.luc4n3x.levyra.player.queue.queueAfterPlayNextIntent
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
+import com.luc4n3x.levyra.ui.localizedRadioFavoriteGroups
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -137,6 +140,16 @@ internal class LiveRadioController(
             liveRadioPlayNextPendingIdentities = emptyList()
             queueEngine.beginTransientPlayback(durable, listOf(track), 0)
         }
+    }
+
+    suspend fun adjacentFavoriteStation(currentTrackId: String, forward: Boolean): RadioStation? {
+        val ordered = localizedRadioFavoriteGroups(
+            favorites = liveRadioRepository.favorites(),
+            sort = liveRadioRepository.observeFavoriteSort().first(),
+            languageCode = uiState.value.languageCode,
+            order = liveRadioRepository.favoriteOrder()
+        ).flatMap { it.items }
+        return adjacentLiveRadioStation(ordered, currentTrackId, forward)
     }
 
     suspend fun awaitPlaybackSave() {

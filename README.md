@@ -34,21 +34,21 @@ Play streamed tracks and local files from one library, with offline downloads an
 ---
 
 > [!IMPORTANT]
-> **Lawful use. No piracy.** Levyra is an independent open-source music player. The project does not run a music-hosting service, has no affiliation with third-party providers, and does not support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online does not give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
+> **Lawful use. No piracy.** This is an independent open-source music player. The project does not run a music-hosting service, has no affiliation with third-party providers, and does not support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online does not give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
 
 ## Why Levyra?
 
-I started Levyra because I wanted a music player I enjoy opening every day on my phone and my PC. It needed fast playback and layouts I could customize to my taste, without lock-in around my files or my listening data.
+I started this project because I wanted a music player I enjoy opening every day on my phone and PC. I needed fast playback and layouts I could customize, without locking my files or listening history inside a closed service.
 
-Sound quality has been a priority since the start. Levyra can match tracks to **320 kbps** audio on JioSaavn and play optional **lossless FLAC** on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track.
+The player can match tracks to 320 kbps audio on JioSaavn and play optional lossless FLAC on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track.
 
-Offline downloads save to your storage as **standard audio files** with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device instead of a Levyra server, and **Levyra Vault** backs everything up into one local file you can restore on Android or Desktop.
+Offline downloads save to your storage as standard audio files with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device instead of a remote server. **Levyra Vault** backs all of that up into one local file you can restore on Android or Desktop.
 
-YouTube Music sign-in is optional. Connecting your account gives you personal mixes and **bidirectional playlist synchronization**, and if you sign out later, your imported music stays on your device. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
+YouTube Music sign-in is optional. Connecting your account adds personal mixes and two-way playlist sync, and your imported music stays on your device if you sign out later. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
 
-I built Levyra natively in **Kotlin** and **Compose Multiplatform** for Android, Windows and Linux. You can customize almost every part of the player, with ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles and Studios for the theme, mini player, navigation bar and widgets.
+Android, Windows and Linux share a Kotlin and Compose Multiplatform codebase. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
 
-I develop Levyra independently alongside contributors who translate the app into **47 languages**, report bugs, test builds and suggest ideas. There's always something left to refine or build next, and that's what keeps me working on it every day.
+I maintain the project independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas.
 
 ---
 
@@ -162,7 +162,7 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 </div>
 
 <p align="center">
-  <a href="https://crowdin.com/project/levyra"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-crowdin-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-crowdin.svg?v=m3-sky-1" alt="Help translate Levyra on Crowdin"></picture></a>
+  <a href="https://crowdin.com/project/levyra"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-mobile-light.svg?v=m3-sky-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-crowdin-mobile.svg?v=m3-sky-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-light.svg?v=m3-sky-2"><img src="docs/assets/levyra-crowdin.svg?v=m3-sky-2" alt="Help translate Levyra on Crowdin"></picture></a>
 </p>
 
 ## Contributing

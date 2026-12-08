@@ -776,6 +776,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     val relayState: StateFlow<RelayState> = relaySession.state
     private var networkTestJob: Job? = null
     private var playJob: Job? = null
+    private var liveRadioSkipJob: Job? = null
     private var modeSwitchJob: Job? = null
     private var audioModeOrigin: Track? = null
     private var streamRecoveryJob: Job? = null
@@ -8463,7 +8464,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun nextLocal() {
-        if (_state.value.currentTrack?.isLiveRadio() == true) return
+        if (_state.value.currentTrack?.isLiveRadio() == true) {
+            skipLiveRadioStation(forward = true)
+            return
+        }
         val nextTrack = queueEngine.next(respectRepeatOne = false)
         if (nextTrack != null) {
             startResolve(nextTrack)
@@ -8478,7 +8482,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun previousLocal() {
-        if (_state.value.currentTrack?.isLiveRadio() == true) return
+        if (_state.value.currentTrack?.isLiveRadio() == true) {
+            skipLiveRadioStation(forward = false)
+            return
+        }
         if (player.positionMs > 5_000L) {
             player.seekTo(0L)
             queueEngine.updatePosition(0L)
@@ -8486,6 +8493,20 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
         queueEngine.previous()?.let(::startResolve)
+    }
+
+    private fun skipLiveRadioStation(forward: Boolean) {
+        val currentId = _state.value.currentTrack?.takeIf { it.isLiveRadio() }?.id ?: return
+        val wasPlaying = _state.value.isPlaying
+        liveRadioSkipJob?.cancel()
+        liveRadioSkipJob = viewModelScope.launch {
+            val station = runCatchingPreservingCancellation { liveRadio.adjacentFavoriteStation(currentId, forward) }
+                .onFailure { Timber.w("Live radio station skip failed: %s", it.javaClass.simpleName) }
+                .getOrNull() ?: return@launch
+            val latest = _state.value
+            if (latest.currentTrack?.id != currentId || latest.isPlaying != wasPlaying) return@launch
+            playLiveRadio(station)
+        }
     }
 
     fun seekTo(progress: Float) {

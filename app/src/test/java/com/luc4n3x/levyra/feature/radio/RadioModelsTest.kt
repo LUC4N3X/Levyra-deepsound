@@ -388,6 +388,16 @@ class RadioModelsTest {
         assertEquals(null, adjacentLiveRadioStation(emptyList(), "live-radio:a", forward = false))
     }
 
+    @Test
+    fun skipIsAvailableOnlyForAFavoriteWithAnotherFavorite() {
+        val favorites = listOf(station("a"), station("b"))
+
+        assertTrue(liveRadioSkipAvailable(favorites, "live-radio:a"))
+        assertFalse(liveRadioSkipAvailable(favorites, "live-radio:x"))
+        assertFalse(liveRadioSkipAvailable(listOf(station("a")), "live-radio:a"))
+        assertFalse(liveRadioSkipAvailable(favorites, null))
+    }
+
     private fun station(
         uuid: String,
         name: String = "Test Radio",
