@@ -530,6 +530,10 @@
     "e68c4230": { "sig": "fh(26,8738,INPUT)", "nClass": "eh", "sts": 20789, "aliases": ["a68f836a"] },
     "81440408": { "sig": "dEa(1,5671,INPUT)", "nClass": "mi", "sts": 20790, "aliases": ["db42851b"] },
     "4650dcd7": { "sig": "YR(16,278,INPUT)", "nClass": "Ou", "sts": 20791, "aliases": ["be5e899b"] },
-    "65ba00d2": { "sig": "Pd(40,4051,INPUT)", "nClass": "mz", "sts": 20793, "aliases": ["e55db50d"] }
+    "65ba00d2": { "sig": "Pd(40,4051,INPUT)", "nClass": "mz", "sts": 20793, "aliases": ["e55db50d"] },
+    "b1b8fc03": { "sig": "xh(8,7473,INPUT)", "nClass": "Ll", "sts": 20794, "aliases": ["6d022bd7"] },
+    "74fd5f76": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["2fd30e69"] },
+    "cb1684f6": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["16a8b49f"] },
+    "4f2275d1": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["d158f5dd"] }
   }
 }
