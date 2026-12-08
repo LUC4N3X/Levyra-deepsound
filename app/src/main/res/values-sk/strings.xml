@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Pripájanie k prehrávaču</string>
     <string name="car_now_playing">Práve hrá</string>
     <string name="car_queue">Poradie</string>
-    <string name="notification_favorite_add">Pridať do obľúbených</string>
-    <string name="notification_favorite_remove">Odstrániť z obľúbených</string>
-    <string name="notification_shuffle_enable">Zapnúť náhodné prehrávanie</string>
-    <string name="notification_shuffle_disable">Vypnúť náhodné prehrávanie</string>
-    <string name="notification_repeat_off">Opakovanie vypnuté</string>
-    <string name="notification_repeat_all">Opakovať všetko</string>
-    <string name="notification_repeat_one">Opakovať skladbu</string>
-    <string name="tile_recognize_music">Rozpoznať hudbu</string>
-    <string name="tile_playback">Prehrávanie</string>
-    <string name="shortcut_search">Hľadať</string>
-    <string name="shortcut_library">Knižnica</string>
-    <string name="shortcut_recognition">Rozpoznať hudbu</string>
-    <string name="shortcut_resume">Pokračovať v prehrávaní</string>
-    <string name="widget_original_label">Pôvodný (predvolený)</string>
-    <string name="widget_studio_mini_desc">Kompaktný prehrávač s obalom</string>
-    <string name="widget_studio_slim_desc">Tenké ovládanie v jednom riadku</string>
-    <string name="widget_studio_expressive_desc">Plný prehrávač s priebehom</string>
-    <string name="widget_studio_hero_desc">Veľký obal, prémiový prehrávač</string>
-    <string name="widget_studio_immersive_desc">Obal, poradie, texty a ďalšie</string>
-    <string name="widget_studio_vinyl_desc">Prehrávač s obalom v štýle vinylu</string>
-    <string name="widget_studio_quick_desc">Flow, obľúbené, stiahnuté a ďalšie</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Hudba optimalizovaná pre Android Auto</string>
     <string name="car_home_subtitle">Rýchle mixy, offline a rebríčky</string>
@@ -75,11 +54,33 @@
     <string name="car_album_unavailable">Album nie je dostupný</string>
     <string name="car_artist_unavailable">Interpret nie je dostupný</string>
     <string name="car_item_unavailable">Položka nie je dostupná</string>
-    <string name="car_artist_folder_subtitle">Skladby, obľúbené a návrhy</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d skladba</item>
         <item quantity="few">%1$d skladby</item>
         <item quantity="many">%1$d skladieb</item>
         <item quantity="other">%1$d skladieb</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Skladby, obľúbené a návrhy</string>
+    <string name="notification_favorite_add">Pridať do obľúbených</string>
+    <string name="notification_favorite_remove">Odstrániť z obľúbených</string>
+    <string name="notification_shuffle_enable">Zapnúť náhodné prehrávanie</string>
+    <string name="notification_shuffle_disable">Vypnúť náhodné prehrávanie</string>
+    <string name="notification_repeat_off">Opakovanie vypnuté</string>
+    <string name="notification_repeat_all">Opakovať všetko</string>
+    <string name="notification_repeat_one">Opakovať skladbu</string>
+    <string name="tile_recognize_music">Rozpoznať hudbu</string>
+    <string name="tile_playback">Prehrávanie</string>
+    <string name="shortcut_search">Hľadať</string>
+    <string name="shortcut_library">Knižnica</string>
+    <string name="shortcut_recognition">Rozpoznať hudbu</string>
+    <string name="shortcut_resume">Pokračovať v prehrávaní</string>
+    <string name="widget_original_label">Pôvodný (predvolený)</string>
+    <string name="widget_studio_mini_desc">Kompaktný prehrávač s obalom</string>
+    <string name="widget_studio_slim_desc">Tenké ovládanie v jednom riadku</string>
+    <string name="widget_studio_expressive_desc">Plný prehrávač s priebehom</string>
+    <string name="widget_studio_hero_desc">Veľký obal, prémiový prehrávač</string>
+    <string name="widget_studio_immersive_desc">Obal, poradie, texty a ďalšie</string>
+    <string name="widget_studio_vinyl_desc">Prehrávač s obalom v štýle vinylu</string>
+    <string name="widget_studio_quick_desc">Flow, obľúbené, stiahnuté a ďalšie</string>
 </resources>
