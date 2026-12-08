@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">النوع</string>
     <string name="apple_artist_hometown">المدينة الأم</string>
     <string name="apple_artist_top_videos">أبرز الفيديوهات</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">التمرير التلقائي</string>
     <string name="apple_lyrics_lyrics_style">نمط الكلمات</string>
     <string name="apple_lyrics_original_lyrics">الكلمات الأصلية</string>
     <string name="apple_lyrics_skin_default">افتراضي المظهر</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">ألبوم</string>
     <string name="apple_music_search_artist">فنان</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">قائمة تشغيل</string>
     <string name="apple_music_search_song">أغنية</string>
     <string name="apple_music_search_top_results">أفضل النتائج</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">تعذّر تحميل هذه القائمة.</string>
     <string name="apple_music_editorial_offline">يتم عرض آخر الأقسام التحريرية المحفوظة.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">عدد الأغاني: %1$d</string>
     <string name="apple_music_songs_one">عدد الأغاني: %1$d</string>
     <string name="apple_music_updated">تم التحديث</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">غرفة استماع داكنة. تقف الأغلفة على رف بعمق حقيقي، وتستقر كل أسطوانة على مشغل الأسطوانات.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">تطبيق</string>
     <string name="color_picker_brightness_label">السطوع</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">الجديد</string>
     <string name="color_picker_subtitle">المس اللوحة أو اسحب لضبط التدرج والتشبع والسطوع</string>
     <string name="color_picker_title">منتقي الألوان</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">يدمج المشغّل المصغّر وشريط التنقل في شريط سفلي مضغوط أثناء التمرير. مرّر لأعلى لتوسيعه من جديد.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">كيف يتفاعل المشغّل المصغّر وشريط التنقل أثناء التمرير.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">تأثير التمرير</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">إغلاق التنقل</string>
     <string name="floating_nav_expand">فتح التنقل</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">لوحة قابلة للتحريك على حافة الشاشة للوصول السريع إلى كل قسم. اسحبها لأعلى أو لأسفل، أو عبر الشاشة لتبديل الجانب.</string>
     <string name="floating_nav_switch_side">النقل إلى الجانب الآخر</string>
     <string name="floating_nav_title">شريط جانبي عائم</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">التمويه</string>
     <string name="glass_studio_disabled_note">فعّل Liquid Glass في إعدادات الواجهة لاستخدام هذه الخيارات.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">الصبغة</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">الشفافية</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">إضافة</string>
     <string name="home_composition_albums_for_you">ألبومات مختارة مما تستمع إليه.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">الألوان والمشغل والتنقل ومكتبتك كلها.</string>
     <string name="home_composition_to_add">للإضافة</string>
     <string name="home_composition_trending_artists">الفنانون الذين يُستمع إليهم الآن.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">متقدم</string>
     <string name="home_studio_apply">تطبيق</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">النمط</string>
     <string name="home_studio_subtitle">الأنماط والأقسام والتخطيطات</string>
     <string name="home_studio_title">تخصيص الرئيسية</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">بناءً على استماعك</string>
     <string name="home_subtitle_chart_market">الأكثر استماعًا الآن</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">أسماء جديدة لتكتشفها</string>
     <string name="home_subtitle_trending_artists">رائجون بالقرب منك</string>
     <string name="home_subtitle_trending_videos">رائجة الآن</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">المظهر</string>
     <string name="mini_player_studio_artwork_shape">شكل الغلاف</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">تحريري</string>
     <string name="mini_player_studio_typo_standard">عادي</string>
     <string name="mini_player_studio_typography">الخطوط</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">السجل</string>
     <string name="mono_home_all">الكل</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">مختار لك</string>
     <string name="mono_home_tracks_count">%d مقطع</string>
     <string name="mono_home_trending_overline">الرائج</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">بساطة داكنة تضع الموسيقى في الواجهة. خطوط أحادية اللون، لمسة جليدية واحدة وشريط سفلي يتحرك معك.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">الأسلوب</string>
     <string name="mood_style_values_1">مختلط</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">مبهجة</string>
     <string name="mood_style_values_8">ارتفاع المنحنى هو الطاقة. النبرة تعني مدى حزن الأغاني أو بهجتها في هذه النقطة. كلاهما يختار الأغاني فقط ولا يغيّر أبدًا السرعة أو طبقة الصوت.</string>
     <string name="mood_style_values_9">النقطة {n}: الطاقة {e}٪، النبرة {b}٪</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">خيارات متقدمة</string>
     <string name="navigation_studio_artwork_hint">تتبع الألوان غلاف الأغنية قيد التشغيل.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">محايد</string>
     <string name="navigation_studio_tone_tonal">نغمي</string>
     <string name="navigation_studio_tone_vivid">زاهٍ</string>
-
     <!-- Prism -->
     <string name="prism_accent">لون التمييز</string>
     <string name="prism_appearance">المظهر</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">ألواح جرافيت وخطوط قطرية حادة وشريط جريء يأخذ لونه من الغلاف.</string>
     <string name="prism_translucency">تأثيرات شفافة</string>
     <string name="prism_you_tube_music_body">مظهر غير رسمي. أسطح سوداء وتدرجات بلون الغلاف وشرائح مزاج وأعمدة اختيارات سريعة ومشغّل مصغّر مسطّح فوق شريط علامات التبويب ومشغّل بلون الغلاف. غير تابع لـ Google أو YouTube ولا معتمد منهما.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">ألبوم الأسبوع</string>
     <string name="qobuz_skin_artist">فنان</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">أغنية</string>
     <string name="qobuz_skin_welcome_body">مزيج تصنعه Levyra لك وحدك من استماعك.</string>
     <string name="qobuz_skin_welcome_title">موسيقاي التصويرية</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">الحسابات والخدمات</string>
     <string name="settings_hub_advanced">متقدم</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">النظام</string>
     <string name="settings_hub_video">الفيديو</string>
     <string name="settings_hub_when_to_download">متى يتم التنزيل</string>
-
     <!-- Skin -->
     <string name="skin_default_body">واجهة Levyra الأصلية مع إعداداتك الشخصية.</string>
     <string name="skin_managed">يتحكم Nocturne 78 بالمظهر. انتقل إلى Levyra Default لتغييره. تبقى اختياراتك السابقة محفوظة.</string>
     <string name="skin_nocturne_body">أسود AMOLED وغرافيت وكهرماني.</string>
     <string name="skin_title">المظهر</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">سماعات بلوتوث</string>
     <string name="smart_audio_category_bluetooth_speaker">مكبر بلوتوث</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">حفظ</string>
     <string name="smart_audio_smart_subtitle">يتبع الصوت الجهاز الذي تستمع عليه</string>
     <string name="smart_audio_smart_title">ملفات الصوت الذكية</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">متوازنة</string>
     <string name="smart_music_adaptive_boost_now">الرفع الحالي</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">رقيق</string>
     <string name="smart_music_tone_tense">متوتر</string>
     <string name="smart_music_tone_warm">دافئ</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">مرئيات الصوت</string>
     <string name="spectrum_analyzer">المحلل (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">الترددات عبر الزمن: الأسطع يعني الأعلى صوتًا</string>
     <string name="spectrum_subtitle">تتحرك مع الموسيقى أسفل المشغّل</string>
     <string name="spectrum_title">المرئيات الصوتية</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: تحديثك اليومي لأكثر الأغاني تشغيلاً الآن.</string>
     <string name="spotify_chart_done">تم</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">مع %1$s والمزيد</string>
     <string name="spotify_chart_search">بحث</string>
     <string name="spotify_chart_sort">ترتيب</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">ملف موسيقي ذكي</string>
     <string name="spotify_home_choose_artists">الفنانون</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">الألبومات والأغاني المنفردة</string>
     <string name="spotify_home_popular_artists">الفنانون الرائجون</string>
     <string name="spotify_home_popular_radio">راديو مستمر</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">أبجديًا</string>
     <string name="spotify_library_creator">المنشئ</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">المضافة مؤخرًا</string>
     <string name="spotify_library_recents">الأحدث</string>
     <string name="spotify_library_sort_by">ترتيب حسب</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">إصدارات جديدة لك</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">نبذة</string>
     <string name="spotify_skin_about_artist">نبذة عن الفنان</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">مشابه لـ %s</string>
     <string name="spotify_skin_songs_by">أغاني %s</string>
     <string name="spotify_skin_swipe_hint">التمرير لأعلى لعرض المزيد</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">الأفضل في %d</string>
     <string name="spotify_year_top_tracks">أبرز الأغاني</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">مميز</string>
     <string name="theme_library_background">الخلفية</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">ثانوي</string>
     <string name="theme_library_selected">المحدد</string>
     <string name="theme_library_surface">الأسطح</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">قص الأغلفة</string>
     <string name="visual_craft_artwork_crop_subtitle">كيف تملأ الأغلفة غير المربعة الإطارات المربعة</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">ألوان الغلاف</string>
     <string name="visual_craft_tone_midnight">منتصف الليل</string>
     <string name="visual_craft_wallpaper_colors_unavailable">ألوان الخلفية غير متاحة على هذا الجهاز. يتم استخدام ألوان سمة Levyra بدلاً منها.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">إضافة</string>
     <string name="widget_studio_add_unsupported">المشغّل لا يدعم إضافة الأدوات من التطبيقات. اضغط مطولًا على الشاشة الرئيسية وافتح الأدوات.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">على شاشتك الرئيسية</string>
     <string name="widget_studio_your_widgets_hint">انقر على أداة لتخصيصها. تحتفظ كل أداة بمظهرها.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">لمحة</string>
     <string name="you_tube_music_skin_daily_discovery">اكتشافك اليومي</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">اشتراك</string>
     <string name="you_tube_music_skin_up_next">التالي</string>
     <string name="you_tube_music_skin_video">فيديو</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">أنشأتها أنت</string>
     <string name="youtube_music_home_load_failed">تعذّر تحميل موسيقاك.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">انتهت جلستك في YouTube Music.</string>
     <string name="youtube_music_home_source">من حسابك على YouTube Music</string>
     <string name="youtube_music_home_title">موسيقاك</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">قيد الاستخدام</string>
     <string name="youtube_music_link_add_account">إضافة حساب</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">تعذّر الوصول إلى الكمبيوتر. تأكد من أن الجهازين على الشبكة نفسها وأن الرمز لا يزال على الشاشة.</string>
     <string name="youtube_music_link_use_account">استخدام هذا الحساب</string>
     <string name="youtube_music_link_waiting">في انتظار هاتفك</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">الحسابات</string>
     <string name="youtube_music_add_account">إضافة حساب</string>
