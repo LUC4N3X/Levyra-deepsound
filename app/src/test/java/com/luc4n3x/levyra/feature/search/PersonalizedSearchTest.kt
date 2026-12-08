@@ -149,5 +149,18 @@ class PersonalizedSearchTest {
         assertEquals(listOf("Bresh", "Lontano", "Nuove uscite"), hints)
     }
 
+    @Test
+    fun `taste hints skip all-caps values`() {
+        val hints = buildSearchTasteHints(
+            prompts = listOf(
+                PersonalizedSearchPrompt(PersonalizedSearchPromptKind.ARTIST, "SFERA EBBASTA"),
+                PersonalizedSearchPrompt(PersonalizedSearchPromptKind.SIMILAR_TRACK, "Lontano")
+            ),
+            fallbacks = listOf("MIX PER TE", "Nuove uscite", "Mix per te")
+        )
+
+        assertEquals(listOf("Lontano", "Nuove uscite", "Mix per te"), hints)
+    }
+
 
 }

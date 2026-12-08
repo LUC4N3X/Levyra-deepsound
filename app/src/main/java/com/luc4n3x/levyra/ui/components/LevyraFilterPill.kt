@@ -58,7 +58,7 @@ private data class FilterPillColors(val container: Color, val content: Color)
 private fun animatedFilterPillColors(selected: Boolean, animationsEnabled: Boolean): FilterPillColors {
     val colors = MaterialTheme.colorScheme
     val spec: AnimationSpec<Color> = if (animationsEnabled) LevyraMotion.standard() else snap()
-    val calm = levyraCalmHome
+    val calm = levyraCalmHomeChrome
     val defaultAccent = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && !calm) levyraUtilityColors(LevyraUtilitySeed) else null
     val container by animateColorAsState(
         targetValue = when {
@@ -110,7 +110,7 @@ private fun FilterPillLeading(
     tint: Color,
     animationsEnabled: Boolean
 ) {
-    if ((LevyraIsSpotify || levyraCalmHome) && leadingIcon == null) return
+    if ((LevyraIsSpotify || levyraCalmHomeChrome) && leadingIcon == null) return
     if (leadingIcon != null) {
         Icon(
             imageVector = leadingIcon,

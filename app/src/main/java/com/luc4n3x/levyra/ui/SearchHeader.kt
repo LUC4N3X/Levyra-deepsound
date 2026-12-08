@@ -238,6 +238,7 @@ private fun DefaultSearchHeader(
     val scheme = MaterialTheme.colorScheme
     val appearance = rememberSearchHeaderAppearance(fieldFocused, query, animationsEnabled, scheme)
     val field = searchFieldStyle(appearance, fieldFocused, query.isNotEmpty())
+    val defaultSkin = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
 
     Row(
         modifier = Modifier
@@ -267,25 +268,34 @@ private fun DefaultSearchHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 8.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                    .padding(start = if (defaultSkin) 16.dp else 8.dp, end = if (defaultSkin) 4.dp else 6.dp, top = 4.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(if (defaultSkin) 4.dp else 6.dp)
             ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(field.badge, MaterialShapes.Cookie4Sided.toShape())
-                ) {
+                if (defaultSkin) {
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = null,
                         tint = field.icon,
                         modifier = Modifier.size(22.dp)
                     )
+                } else {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(field.badge, MaterialShapes.Cookie4Sided.toShape())
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = null,
+                            tint = field.icon,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
                 }
 
-                SearchHeaderTextField(query, placeholder, animatePlaceholder, fieldInteraction, onQuery, Modifier.weight(1f).padding(start = 4.dp))
+                SearchHeaderTextField(query, placeholder, animatePlaceholder, fieldInteraction, onQuery, Modifier.weight(1f).padding(start = if (defaultSkin) 8.dp else 4.dp))
 
                 SearchHeaderActionButtons(query, isSearching, fieldFocused, recognitionAvailable, recognitionBusy, onClear, launchVoiceSearch, toggleRecognition, onLyrics)
             }
@@ -470,7 +480,7 @@ private fun SearchHeaderActionButtons(query: String, isSearching: Boolean, field
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(
-                if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) Color.White.copy(alpha = if (LevyraIsLight) 0.0f else 0.06f)
+                if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) Color.Transparent
                 else scheme.surfaceContainerHighest.copy(alpha = if (fieldFocused) 0.9f else 0.6f)
             ),
         verticalAlignment = Alignment.CenterVertically

@@ -40,6 +40,15 @@ calling any visual change done.
   `contentType` on lazy lists are intentional; keep them when reviewers object.
 - Settings and studio screens reuse `LevyraStudioTopBar`, grouped rows and
   `LevyraStudioTheme`.
+- Default Explore headers pair the colored medallion with the uppercase
+  overline; selected Explore filter chips keep the accent fill and a check.
+  Default Home keeps the main look: no medallions, calm chips and plain "Show
+  all". Gate Explore-only chrome on `LocalLevyraExploreSections` (desktop:
+  `LocalExploreSectionHeader`), never on `levyraCalmHome`, which is true on
+  both screens (owner, 2026-12-08).
+- Default Explore news is one section: header, source chips, a tonal lead card
+  and a grouped list. Corners match the Top 100 and city cards; there is no
+  second "More stories" header.
 
 ## Updates
 - An update must never change what existing users see or hear: new behavior is

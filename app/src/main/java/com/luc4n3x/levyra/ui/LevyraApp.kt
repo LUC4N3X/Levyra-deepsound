@@ -582,7 +582,6 @@ import com.luc4n3x.levyra.ui.player.MixChaptersEntry
 import com.luc4n3x.levyra.ui.player.MixChaptersSheet
 import com.luc4n3x.levyra.ui.smartaudio.LyricsPhraseSearchScreen
 import com.luc4n3x.levyra.ui.smartaudio.LyricsSearchEntry
-import com.luc4n3x.levyra.ui.smartaudio.LyricsSearchKey
 import com.luc4n3x.levyra.ui.smartaudio.NightListeningCard
 import com.luc4n3x.levyra.ui.smartaudio.SmartAudioEntryCard
 import com.luc4n3x.levyra.ui.smartaudio.SmartAudioProfilesScreen
@@ -14157,15 +14156,16 @@ private fun SearchScreen(
         val searchGlass = rememberGlassBackdropState(glassSearchHeader && rememberGlassBlurAllowed())
         val searchListState = rememberLazyListState()
         var searchHeaderHeight by remember { mutableIntStateOf(0) }
+        val recognitionBusy = state.recognitionState is RecognitionState.Listening ||
+            state.recognitionState is RecognitionState.Identifying
         val searchHeader: @Composable () -> Unit = {
             SearchHeader(
                 query = state.query,
                 placeholder = if (LevyraRadioReplacesSearch && !LevyraIsDefaultSkin) strings.search else activePlaceholder,
                 animatePlaceholder = state.animationsEnabled && (!LevyraRadioReplacesSearch || LevyraIsDefaultSkin),
                 isSearching = state.isSearching,
-                recognitionAvailable = state.recognitionAvailable,
-                recognitionBusy = state.recognitionState is RecognitionState.Listening ||
-                    state.recognitionState is RecognitionState.Identifying,
+                recognitionAvailable = state.recognitionAvailable && !glassSearchHeader,
+                recognitionBusy = recognitionBusy,
                 onRecognize = viewModel::startMusicRecognition,
                 onCancelRecognition = viewModel::cancelMusicRecognition,
                 onQuery = viewModel::setQuery,
@@ -14181,7 +14181,7 @@ private fun SearchScreen(
                 userName = state.userName,
                 onSettings = viewModel::openSettings,
                 spotifyFocus = spotifySearchFocus,
-                onLyrics = viewModel::openLyricsPhraseSearch.takeIf { LevyraRadioReplacesSearch }
+                onLyrics = viewModel::openLyricsPhraseSearch.takeIf { LevyraRadioReplacesSearch && !LevyraIsDefaultSkin }
             )
         }
         if (!glassSearchHeader) searchHeader()
@@ -14333,7 +14333,6 @@ private fun SearchScreen(
                 if (levyraBrowse == null || LevyraIsDefaultSkin) item(key = "search-taste-hints", contentType = "search-taste-hints") {
                     SearchTasteHints(
                         suggestions = tasteHintQueries,
-                        onOpenLyricsSearch = null,
                         onClick = { suggestion ->
                             focusManager.clearFocus()
                             keyboardController?.hide()
@@ -14576,7 +14575,8 @@ private fun SearchScreen(
                                 SearchSectionHeader(
                                     title = strings.artists,
                                     showAll = filter == SearchFilter.All,
-                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Artists) }
+                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Artists) },
+                                    section = SearchFilter.Artists
                                 )
                             }
                             val openArtistHit: (ArtistHit) -> Unit = { hit ->
@@ -14597,7 +14597,13 @@ private fun SearchScreen(
                             } else {
                                 item(key = "search-artists", contentType = "search-artists") {
                                     SearchSectionGap()
-                                    ArtistHitRow(artists = data.artists, onClick = openArtistHit)
+                                    Box(Modifier.recentSearchesBleed(RecentSearchGutter)) {
+                                        ArtistHitRow(
+                                            artists = data.artists,
+                                            contentPadding = PaddingValues(horizontal = RecentSearchGutter),
+                                            onClick = openArtistHit
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -14605,7 +14611,7 @@ private fun SearchScreen(
                             item(key = "search-albums-grid-header", contentType = "search-section-header") {
                                 Column {
                                     SearchSectionGap()
-                                    SearchSectionHeader(title = strings.albumsPlain, showAll = false, onShowAll = {})
+                                    SearchSectionHeader(title = strings.albumsPlain, showAll = false, onShowAll = {}, section = SearchFilter.Albums)
                                     if (albumKinds.isNotEmpty()) {
                                         Spacer(Modifier.height(4.dp))
                                         SearchAlbumKindChips(kinds = albumKinds, selected = effectiveAlbumKind, onSelect = { albumKind = it })
@@ -14646,7 +14652,7 @@ private fun SearchScreen(
                             item(key = "search-playlists-grid-header", contentType = "search-section-header") {
                                 Column {
                                     SearchSectionGap()
-                                    SearchSectionHeader(title = strings.playlistsPlain, showAll = false, onShowAll = {})
+                                    SearchSectionHeader(title = strings.playlistsPlain, showAll = false, onShowAll = {}, section = SearchFilter.Playlists)
                                 }
                             }
                             val playlistRows = data.playlists.map { it.searchCardModel() }.chunked(searchGridColumnCount)
@@ -14691,7 +14697,8 @@ private fun SearchScreen(
                                 SearchSectionHeader(
                                     title = strings.albumsPlain,
                                     showAll = true,
-                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Albums) }
+                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Albums) },
+                                    section = SearchFilter.Albums
                                 )
                             }
                             item(key = "search-albums", contentType = "search-albums") {
@@ -14713,7 +14720,8 @@ private fun SearchScreen(
                                 SearchSectionHeader(
                                     title = strings.playlistsPlain,
                                     showAll = true,
-                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Playlists) }
+                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Playlists) },
+                                    section = SearchFilter.Playlists
                                 )
                             }
                             item(key = "search-playlists", contentType = "search-playlists") {
@@ -14740,7 +14748,8 @@ private fun SearchScreen(
                                 SearchSectionHeader(
                                     title = strings.video,
                                     showAll = filter == SearchFilter.All,
-                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Videos) }
+                                    onShowAll = { viewModel.setSearchFilter(SearchFilter.Videos) },
+                                    section = SearchFilter.Videos
                                 )
                             }
                             itemsIndexed(data.videos, key = { _, track -> "search-video-${track.id}" }, contentType = { _, _ -> "search-track" }) { rowIndex, track ->
@@ -14781,7 +14790,8 @@ private fun SearchScreen(
                                     SearchSectionHeader(
                                         title = strings.songs,
                                         showAll = filter == SearchFilter.All,
-                                        onShowAll = { viewModel.setSearchFilter(SearchFilter.Songs) }
+                                        onShowAll = { viewModel.setSearchFilter(SearchFilter.Songs) },
+                                        section = SearchFilter.Songs
                                     )
                                 }
                                 itemsIndexed(songs, key = { _, track -> "search-song-${track.id}" }, contentType = { _, _ -> "search-track" }) { rowIndex, track ->
@@ -14874,6 +14884,20 @@ private fun SearchScreen(
                     .padding(horizontal = 12.dp)
             )
         if (glassSearchHeader) {
+            DefaultSearchToolsFlight(
+                show = queryClean.isEmpty() && !selection.isActive,
+                collapsed = { searchListState.canScrollBackward },
+                recognitionAvailable = state.recognitionAvailable,
+                recognitionBusy = recognitionBusy,
+                onRecognize = viewModel::startMusicRecognition,
+                onCancelRecognition = viewModel::cancelMusicRecognition,
+                onQuery = viewModel::setQuery,
+                onSearch = viewModel::searchNow,
+                onLyrics = viewModel::openLyricsPhraseSearch.takeIf { LevyraRadioReplacesSearch },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(bottom = levyraTabContentBottomPadding(state.currentTrack != null))
+            )
             SearchGlassHeader(
                 glass = searchGlass,
                 listState = searchListState,
@@ -15311,7 +15335,6 @@ private fun SearchQuerySuggestionChip(
 @Composable
 private fun SearchTasteHints(
     suggestions: List<String>,
-    onOpenLyricsSearch: (() -> Unit)?,
     onClick: (String) -> Unit
 ) {
     LazyRow(
@@ -15320,21 +15343,6 @@ private fun SearchTasteHints(
         verticalAlignment = Alignment.CenterVertically,
         contentPadding = PaddingValues(horizontal = RecentSearchGutter)
     ) {
-        if (onOpenLyricsSearch != null) {
-            item(key = "search-lyrics-key", contentType = "search-lyrics-key") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    LyricsSearchKey(onOpen = onOpenLyricsSearch)
-                    if (suggestions.isNotEmpty()) {
-                        Box(
-                            modifier = Modifier
-                                .padding(start = 8.dp)
-                                .size(width = 1.dp, height = 24.dp)
-                                .background(MaterialTheme.colorScheme.outlineVariant)
-                        )
-                    }
-                }
-            }
-        }
         items(
             items = suggestions,
             key = { suggestion -> suggestion },
@@ -23549,7 +23557,11 @@ private fun PlaylistHitRow(
     }
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyRow(
+        modifier = Modifier.recentSearchesBleed(RecentSearchGutter),
+        contentPadding = PaddingValues(horizontal = RecentSearchGutter),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         itemsIndexed(
             items = playlists,
             key = { index, playlist ->
@@ -23752,7 +23764,11 @@ private fun SearchGroupedRow(index: Int, count: Int, content: @Composable () -> 
 }
 
 @Composable
-private fun SearchSectionHeader(title: String, showAll: Boolean, onShowAll: () -> Unit) {
+private fun SearchSectionHeader(title: String, showAll: Boolean, onShowAll: () -> Unit, section: SearchFilter? = null) {
+    if (LevyraIsDefaultSkin && section != null) {
+        DefaultSearchSectionHeader(title, section, showAll, onShowAll)
+        return
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -23785,7 +23801,11 @@ private fun AlbumHitRow(
     onClick: (AlbumHit) -> Unit,
     onDownload: ((AlbumHit) -> Unit)? = null
 ) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyRow(
+        modifier = Modifier.recentSearchesBleed(RecentSearchGutter),
+        contentPadding = PaddingValues(horizontal = RecentSearchGutter),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         itemsIndexed(
             items = albums,
             key = { index, album -> "album-hit-$index-${album.browseId.ifBlank { "${album.title.trim().lowercase(Locale.ROOT)}-${album.artist.trim().lowercase(Locale.ROOT)}" }}" },
@@ -24359,6 +24379,7 @@ private fun ExploreScreen(
     }
     val spotifyExplore = LevyraIsSpotify
     val moodsInSearch = spotifyExplore || LevyraIsAppleMusic
+    val newsDeskRow = news.size > ExploreNewsFrontSize && !LevyraIsDefaultSkin
     val rows = remember(
         zones,
         spotifyExplore,
@@ -24369,7 +24390,7 @@ private fun ExploreScreen(
         momentPages.isNotEmpty(),
         editorialExplore,
         news.isNotEmpty(),
-        news.size > ExploreNewsFrontSize,
+        newsDeskRow,
         hasCityCharts,
         LevyraIsDefaultSkin
     ) {
@@ -24384,8 +24405,8 @@ private fun ExploreScreen(
             journeyInPlaceOfMoods = true,
             editorial = editorialExplore,
             hasNews = news.isNotEmpty(),
-            hasNewsDesk = news.size > ExploreNewsFrontSize,
-            editorialJourney = spotifyExplore || LevyraIsDefaultSkin,
+            hasNewsDesk = newsDeskRow,
+            editorialJourney = spotifyExplore,
             newsLast = LevyraIsDefaultSkin,
             hasCityCharts = hasCityCharts
         )
@@ -24486,7 +24507,7 @@ private fun ExploreScreen(
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
             if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
-            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin) {
+            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin, com.luc4n3x.levyra.ui.components.LocalLevyraExploreSections provides true) {
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),
