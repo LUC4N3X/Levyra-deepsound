@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Ühendamisel pleieriga</string>
     <string name="car_now_playing">Hetkel esitamisel</string>
     <string name="car_queue">Esitusjärjekord</string>
-    <string name="notification_favorite_add">Lisa lemmikutesse</string>
-    <string name="notification_favorite_remove">Eemalda lemmikutest</string>
-    <string name="notification_shuffle_enable">Lülita juhuesitus sisse</string>
-    <string name="notification_shuffle_disable">Lülita juhuesitus välja</string>
-    <string name="notification_repeat_off">Kordus väljas</string>
-    <string name="notification_repeat_all">Korda kõiki</string>
-    <string name="notification_repeat_one">Korda ühte</string>
-    <string name="tile_recognize_music">Tuvasta muusika</string>
-    <string name="tile_playback">Taasesitus</string>
-    <string name="shortcut_search">Otsi</string>
-    <string name="shortcut_library">Muusikakogu</string>
-    <string name="shortcut_recognition">Tuvasta muusika</string>
-    <string name="shortcut_resume">Jätka esitust</string>
-    <string name="widget_original_label">Originaal (vaikimisi)</string>
-    <string name="widget_studio_mini_desc">Kompaktne kaanepildiga mängija</string>
-    <string name="widget_studio_slim_desc">Õhukesed juhtnupud ühel real</string>
-    <string name="widget_studio_expressive_desc">Täismängija edenemisega</string>
-    <string name="widget_studio_hero_desc">Suur kaanepilt, premium-mängija</string>
-    <string name="widget_studio_immersive_desc">Kaanepilt, järjekord, laulusõnad ja muu</string>
-    <string name="widget_studio_vinyl_desc">Vinüülistiilis kaanepildiga mängija</string>
-    <string name="widget_studio_quick_desc">Flow, lemmikud, allalaadimised ja muu</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto jaoks optimeeritud muusika</string>
     <string name="car_home_subtitle">Kiired miksid, võrguühenduseta ja edetabelid</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Album pole saadaval</string>
     <string name="car_artist_unavailable">Esitaja pole saadaval</string>
     <string name="car_item_unavailable">Üksus pole saadaval</string>
-    <string name="car_artist_folder_subtitle">Lood, lemmikud ja soovitused</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d lugu</item>
         <item quantity="other">%1$d lugu</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Lood, lemmikud ja soovitused</string>
+    <string name="notification_favorite_add">Lisa lemmikutesse</string>
+    <string name="notification_favorite_remove">Eemalda lemmikutest</string>
+    <string name="notification_shuffle_enable">Lülita juhuesitus sisse</string>
+    <string name="notification_shuffle_disable">Lülita juhuesitus välja</string>
+    <string name="notification_repeat_off">Kordus väljas</string>
+    <string name="notification_repeat_all">Korda kõiki</string>
+    <string name="notification_repeat_one">Korda ühte</string>
+    <string name="tile_recognize_music">Tuvasta muusika</string>
+    <string name="tile_playback">Taasesitus</string>
+    <string name="shortcut_search">Otsi</string>
+    <string name="shortcut_library">Muusikakogu</string>
+    <string name="shortcut_recognition">Tuvasta muusika</string>
+    <string name="shortcut_resume">Jätka esitust</string>
+    <string name="widget_original_label">Originaal (vaikimisi)</string>
+    <string name="widget_studio_mini_desc">Kompaktne kaanepildiga mängija</string>
+    <string name="widget_studio_slim_desc">Õhukesed juhtnupud ühel real</string>
+    <string name="widget_studio_expressive_desc">Täismängija edenemisega</string>
+    <string name="widget_studio_hero_desc">Suur kaanepilt, premium-mängija</string>
+    <string name="widget_studio_immersive_desc">Kaanepilt, järjekord, laulusõnad ja muu</string>
+    <string name="widget_studio_vinyl_desc">Vinüülistiilis kaanepildiga mängija</string>
+    <string name="widget_studio_quick_desc">Flow, lemmikud, allalaadimised ja muu</string>
 </resources>
