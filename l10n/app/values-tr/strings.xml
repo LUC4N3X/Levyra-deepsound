@@ -1453,18 +1453,18 @@
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s şarkı</item>
-        <item quantity="other">%1$s tracks</item>
+        <item quantity="other">%1$s şarkı</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">%1$s şarkı indirildi</item>
-        <item quantity="other">%1$s tracks downloaded</item>
+        <item quantity="other">%1$s şarkı indirildi</item>
     </plurals>
     <plurals name="core_saved_track_count">
         <item quantity="one">%1$s şarkı kaydedildi</item>
-        <item quantity="other">%1$s tracks saved</item>
+        <item quantity="other">%1$s şarkı kaydedildi</item>
     </plurals>
     <plurals name="core_search_results">
         <item quantity="one">%1$s sonuç</item>
-        <item quantity="other">%1$s results</item>
+        <item quantity="other">%1$s sonuç</item>
     </plurals>
 </resources>

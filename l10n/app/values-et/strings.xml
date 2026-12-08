@@ -1453,7 +1453,7 @@
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s lugu</item>
-        <item quantity="other">%1$s tracks</item>
+        <item quantity="other">%1$s lugu</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">1 lugu alla laaditud</item>

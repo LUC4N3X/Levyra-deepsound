@@ -1453,7 +1453,7 @@
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s Titel</item>
-        <item quantity="other">%1$s tracks</item>
+        <item quantity="other">%1$s Titel</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">1 Titel heruntergeladen</item>
