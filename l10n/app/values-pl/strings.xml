@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Twoja orbita</string>
     <string name="core_your_sound">Twoje brzmienie</string>
     <string name="core_your_sound_subtitle">Jak naprawdę słuchasz</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Czcionka aplikacji</string>
     <string name="core_app_font_subtitle">Wybierz krój pisma używany w całej Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">dni</string>
     <string name="library_duration_hour_unit">godz.</string>
     <string name="library_duration_minute_unit">min</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">soft and calm</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">slow emotions</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Chill</string>
     <string name="taste_electro">Elektronika</string>
@@ -1454,26 +1450,29 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Rock</string>
     <string name="taste_sad">Melancholia</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s utwór</item>
         <item quantity="few">%1$s utwory</item>
+        <item quantity="many">%1$s utworów</item>
         <item quantity="other">%1$s utworów</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">%1$s utwór pobrano</item>
         <item quantity="few">%1$s utwory pobrano</item>
+        <item quantity="many">%1$s utworów pobrano</item>
         <item quantity="other">%1$s utworów pobrano</item>
     </plurals>
     <plurals name="core_saved_track_count">
         <item quantity="one">%1$s utwór zapisano</item>
         <item quantity="few">%1$s utwory zapisano</item>
+        <item quantity="many">%1$s utworów zapisano</item>
         <item quantity="other">%1$s utworów zapisano</item>
     </plurals>
     <plurals name="core_search_results">
         <item quantity="one">%1$s wynik</item>
         <item quantity="few">%1$s wyniki</item>
+        <item quantity="many">%1$s wyników</item>
         <item quantity="other">%1$s wyników</item>
     </plurals>
 </resources>
