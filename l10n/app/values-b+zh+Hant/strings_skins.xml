@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">類型</string>
     <string name="apple_artist_hometown">家鄉</string>
     <string name="apple_artist_top_videos">熱門影片</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">自動捲動</string>
     <string name="apple_lyrics_lyrics_style">歌詞樣式</string>
     <string name="apple_lyrics_original_lyrics">原文歌詞</string>
     <string name="apple_lyrics_skin_default">主題預設</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artist</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlist</string>
     <string name="apple_music_search_song">Song</string>
     <string name="apple_music_search_top_results">Top Results</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">無法載入此清單。</string>
     <string name="apple_music_editorial_offline">正在顯示上次儲存的編輯推薦欄目。</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d 首歌曲</string>
     <string name="apple_music_songs_one">%1$d 首歌曲</string>
     <string name="apple_music_updated">已更新</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">一間昏暗的聆聽室。唱片封套以真實的縱深立在架上，每張唱片都會落在唱盤上。</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">套用</string>
     <string name="color_picker_brightness_label">明度</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">已選</string>
     <string name="color_picker_subtitle">輕觸或拖曳調色盤以調整色相、飽和度與明度</string>
     <string name="color_picker_title">進階選色器</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">捲動時將迷你播放器與導覽列合併為精簡底列。向上捲動即可重新展開。</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">設定捲動時迷你播放器與導覽列的變化方式。</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">捲動效果</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">關閉導覽</string>
     <string name="floating_nav_expand">開啟導覽</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">螢幕邊緣的可移動面板，可快速前往各個區段。上下拖曳可調整位置，橫向拖過螢幕可切換側邊。</string>
     <string name="floating_nav_switch_side">移到另一側</string>
     <string name="floating_nav_title">懸浮側邊欄</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">Turn on Liquid Glass in interface settings to use these controls.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Tint</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparency</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">新增</string>
     <string name="home_composition_albums_for_you">根據你的收聽挑選的專輯。</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">顏色、播放器、導覽和你的整個音樂庫。</string>
     <string name="home_composition_to_add">可新增</string>
     <string name="home_composition_trending_artists">大家正在聽的藝人。</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">進階</string>
     <string name="home_studio_apply">套用</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">風格</string>
     <string name="home_studio_subtitle">風格、區塊與版面</string>
     <string name="home_studio_title">自訂首頁</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">根據你的收聽推薦</string>
     <string name="home_subtitle_chart_market">目前最熱播</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">發現新面孔</string>
     <string name="home_subtitle_trending_artists">你附近的熱門藝人</string>
     <string name="home_subtitle_trending_videos">正在流行</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">外觀</string>
     <string name="mini_player_studio_artwork_shape">封面形狀</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">雜誌風</string>
     <string name="mini_player_studio_typo_standard">標準</string>
     <string name="mini_player_studio_typography">字體排印</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">記錄</string>
     <string name="mono_home_all">全部</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">為你打造</string>
     <string name="mono_home_tracks_count">%d 首歌曲</string>
     <string name="mono_home_trending_overline">熱門</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">深色極簡，音樂居於前景。單色字體、一抹冰藍點綴，以及隨你移動的底欄。</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">風格</string>
     <string name="mood_style_values_1">混合</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">歡快</string>
     <string name="mood_style_values_8">曲線高度代表能量。基調表示此處歌曲聽起來有多憂鬱或歡快。兩者都只用於選歌，絕不會改變速度或音高。</string>
     <string name="mood_style_values_9">第 {n} 個點：能量 {e}%，基調 {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">進階選項</string>
     <string name="navigation_studio_artwork_hint">顏色跟隨正在播放歌曲的封面。</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">中性</string>
     <string name="navigation_studio_tone_tonal">色調</string>
     <string name="navigation_studio_tone_vivid">鮮明</string>
-
     <!-- Prism -->
     <string name="prism_accent">強調色</string>
     <string name="prism_appearance">外觀</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">石墨板塊、俐落的斜線和取自封面顏色的醒目色帶。</string>
     <string name="prism_translucency">半透明效果</string>
     <string name="prism_you_tube_music_body">非官方主題。黑色介面、隨封面著色的漸層、情緒標籤、快速精選欄、貼合分頁列的扁平迷你播放器和隨封面著色的播放器。與 Google 或 YouTube 無關，也未獲其認可。</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">本週專輯</string>
     <string name="qobuz_skin_artist">藝人</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">歌曲</string>
     <string name="qobuz_skin_welcome_body">Levyra 依據你的聆聽紀錄，專為你打造的歌單。</string>
     <string name="qobuz_skin_welcome_title">我的原聲帶</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">帳戶與服務</string>
     <string name="settings_hub_advanced">進階</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">系統</string>
     <string name="settings_hub_video">影片</string>
     <string name="settings_hub_when_to_download">何時下載</string>
-
     <!-- Skin -->
     <string name="skin_default_body">保留個人設定的 Levyra 原始介面。</string>
     <string name="skin_managed">外觀由 Nocturne 78 管理。切換至 Levyra Default 即可修改。先前的設定會保留。</string>
     <string name="skin_nocturne_body">AMOLED 黑色、石墨灰和琥珀色。</string>
     <string name="skin_title">介面風格</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">藍牙耳機</string>
     <string name="smart_audio_category_bluetooth_speaker">藍牙喇叭</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">儲存</string>
     <string name="smart_audio_smart_subtitle">聲音隨你使用的裝置而變化</string>
     <string name="smart_audio_smart_title">智慧音訊設定檔</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">均衡</string>
     <string name="smart_music_adaptive_boost_now">目前提升</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">溫柔</string>
     <string name="smart_music_tone_tense">緊張</string>
     <string name="smart_music_tone_warm">溫暖</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">音訊視覺化</string>
     <string name="spectrum_analyzer">分析儀 (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">頻率隨時間變化：越亮越響</string>
     <string name="spectrum_subtitle">在播放器底部隨音樂律動</string>
     <string name="spectrum_title">視覺化效果</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s：每日更新目前最熱門的歌曲。</string>
     <string name="spotify_chart_done">完成</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s等</string>
     <string name="spotify_chart_search">搜尋</string>
     <string name="spotify_chart_sort">排序</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">智慧音樂檔案</string>
     <string name="spotify_home_choose_artists">藝人</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">專輯與單曲</string>
     <string name="spotify_home_popular_artists">熱門藝人</string>
     <string name="spotify_home_popular_radio">連續電台</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">依字母順序</string>
     <string name="spotify_library_creator">建立者</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">最近新增</string>
     <string name="spotify_library_recents">最近播放</string>
     <string name="spotify_library_sort_by">排序方式</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">為你推薦的新發行</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">簡介</string>
     <string name="spotify_skin_about_artist">關於藝人</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">類似%s</string>
     <string name="spotify_skin_songs_by">%s的歌曲</string>
     <string name="spotify_skin_swipe_hint">向上滑動以檢視更多</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">%d 年度熱門</string>
     <string name="spotify_year_top_tracks">熱門歌曲</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">強調色</string>
     <string name="theme_library_background">背景</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">輔色</string>
     <string name="theme_library_selected">已選取</string>
     <string name="theme_library_surface">表面</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">封面裁切</string>
     <string name="visual_craft_artwork_crop_subtitle">非方形封面如何填滿方形畫框</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">封面配色</string>
     <string name="visual_craft_tone_midnight">午夜</string>
     <string name="visual_craft_wallpaper_colors_unavailable">這部裝置無法取得桌布顏色，將改用 Levyra 主題顏色。</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">新增</string>
     <string name="widget_studio_add_unsupported">你的啟動器不支援從應用程式新增小工具。長按主畫面並開啟小工具。</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">在你的主畫面上</string>
     <string name="widget_studio_your_widgets_hint">輕觸小工具即可自訂，每個都保有自己的外觀。</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">簡介</string>
     <string name="you_tube_music_skin_daily_discovery">每日探索</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">訂閱</string>
     <string name="you_tube_music_skin_up_next">即將播放</string>
     <string name="you_tube_music_skin_video">影片</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">由你建立</string>
     <string name="youtube_music_home_load_failed">無法載入你的音樂。</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">你的 YouTube Music 工作階段已過期。</string>
     <string name="youtube_music_home_source">來自你的 YouTube Music 帳戶</string>
     <string name="youtube_music_home_title">你的音樂</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">使用中</string>
     <string name="youtube_music_link_add_account">新增帳戶</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">無法連線到電腦。請確認兩台裝置在同一個網路上，且 QR 碼仍顯示在螢幕上。</string>
     <string name="youtube_music_link_use_account">使用此帳戶</string>
     <string name="youtube_music_link_waiting">正在等待手機</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">帳戶</string>
     <string name="youtube_music_add_account">新增帳戶</string>
