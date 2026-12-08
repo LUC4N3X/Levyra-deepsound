@@ -24,7 +24,7 @@ const escapeHtml = value => String(value)
 export function slugForLogin(login) {
   return String(login)
     .toLowerCase()
-    .replaceAll('[bot]', '-bot')
+    .replaceAll('[bot]', '--bot')
     .replace(/[^a-z0-9-]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
@@ -173,7 +173,9 @@ async function githubRequestJson(url, bearer) {
 
   const response = await fetch(parsed, { headers, signal: AbortSignal.timeout(15000) });
   if (!response.ok) {
-    throw new Error(`GitHub API request failed with ${response.status}: ${await response.text()}`);
+    const error = new Error(`GitHub API request failed with ${response.status}: ${await response.text()}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -181,8 +183,11 @@ async function githubRequestJson(url, bearer) {
 async function fetchUserDetails(login, bearer) {
   try {
     return await githubRequestJson(`https://api.github.com/users/${encodeURIComponent(login)}`, bearer);
-  } catch {
-    return null;
+  } catch (error) {
+    if (error?.status === 404) {
+      return null;
+    }
+    throw error;
   }
 }
 
@@ -214,19 +219,15 @@ function recordExtraLogin(discovered, login, displayName, score) {
 }
 
 async function discoverLoginsFromGitLog(discovered) {
-  try {
-    const { stdout } = await execFileAsync('git', ['log', '--format=%ae%n%b'], { maxBuffer: 16 * 1024 * 1024 });
-    if (/weblate\.org/i.test(stdout)) {
-      recordExtraLogin(discovered, 'weblate', 'Weblate', 25);
-    }
-    if (/coderabbit/i.test(stdout)) {
-      recordExtraLogin(discovered, 'coderabbitai[bot]', 'CodeRabbit', 20);
-    }
-    for (const match of stdout.matchAll(/Co-authored-by:\s*[^<\n]+<(?:\d+\+)?([A-Za-z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com>/gi)) {
-      recordExtraLogin(discovered, match[1], match[1].trim(), 5);
-    }
-  } catch {
-    // Shallow checkouts may omit git log history; continue with API data.
+  const { stdout } = await execFileAsync('git', ['log', '--format=%ae%n%b'], { maxBuffer: 16 * 1024 * 1024 });
+  if (/weblate\.org/i.test(stdout)) {
+    recordExtraLogin(discovered, 'weblate', 'Weblate', 25);
+  }
+  if (/coderabbit/i.test(stdout)) {
+    recordExtraLogin(discovered, 'coderabbitai[bot]', 'CodeRabbit', 20);
+  }
+  for (const match of stdout.matchAll(/Co-authored-by:\s*[^<\n]+<(?:\d+\+)?([A-Za-z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com>/gi)) {
+    recordExtraLogin(discovered, match[1], match[1].trim(), 5);
   }
 }
 
@@ -236,26 +237,22 @@ const KNOWN_REVIEW_BOTS = new Map([
 ]);
 
 async function discoverLoginsFromApi(discovered, repository, bearer) {
-  try {
-    const recentPrs = await githubRequestJson(`https://api.github.com/repos/${repository}/pulls?state=all&per_page=20`, bearer);
-    for (const pr of recentPrs) {
-      if (pr?.merged_at && pr?.user?.login) {
-        recordExtraLogin(discovered, pr.user.login, pr.user.login, 5);
-      }
+  const recentPrs = await githubRequestJson(`https://api.github.com/repos/${repository}/pulls?state=all&per_page=20`, bearer);
+  for (const pr of recentPrs) {
+    if (pr?.merged_at && pr?.user?.login) {
+      recordExtraLogin(discovered, pr.user.login, pr.user.login, 5);
     }
-    const recentComments = await githubRequestJson(
-      `https://api.github.com/repos/${repository}/issues/comments?per_page=50&sort=updated&direction=desc`,
-      bearer,
-    );
-    for (const comment of recentComments) {
-      const login = String(comment?.user?.login ?? '').trim();
-      const botMeta = comment?.user?.type === 'Bot' ? KNOWN_REVIEW_BOTS.get(login.toLowerCase()) : null;
-      if (botMeta) {
-        recordExtraLogin(discovered, login, botMeta.displayName, botMeta.score);
-      }
+  }
+  const recentComments = await githubRequestJson(
+    `https://api.github.com/repos/${repository}/issues/comments?per_page=50&sort=updated&direction=desc`,
+    bearer,
+  );
+  for (const comment of recentComments) {
+    const login = String(comment?.user?.login ?? '').trim();
+    const botMeta = comment?.user?.type === 'Bot' ? KNOWN_REVIEW_BOTS.get(login.toLowerCase()) : null;
+    if (botMeta) {
+      recordExtraLogin(discovered, login, botMeta.displayName, botMeta.score);
     }
-  } catch {
-    // Optional enrichment only.
   }
 }
 
@@ -329,8 +326,11 @@ function parseArgs(argv) {
 async function readExistingText(path) {
   try {
     return await readFile(path, 'utf8');
-  } catch {
-    return null;
+  } catch (error) {
+    if (error?.code === 'ENOENT') {
+      return null;
+    }
+    throw error;
   }
 }
 

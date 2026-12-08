@@ -36,7 +36,7 @@ jobs:
             const { owner, repo } = context.repo;
             const sha = context.sha;
             const activeStatuses = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
-            for (let attempt = 0; attempt < 9; attempt += 1) {
+            for (let attempt = 0; attempt < 24; attempt += 1) {
               const response = await github.rest.actions.listWorkflowRuns({
                 owner,
                 repo,

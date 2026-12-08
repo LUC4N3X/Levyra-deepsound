@@ -193,11 +193,11 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
   <a href="https://github.com/anandparmar" title="anandparmar"><img src="docs/assets/contributors/anandparmar.svg?v=2" width="48" height="48" alt="anandparmar"></a>
   <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="docs/assets/contributors/kefir2105.svg?v=2" width="48" height="48" alt="Kefir2105"></a>
   <a href="https://github.com/Mickael81" title="Mickael81"><img src="docs/assets/contributors/mickael81.svg?v=2" width="48" height="48" alt="Mickael81"></a>
-  <a href="https://github.com/apps/github-actions" title="github-actions[bot]"><img src="docs/assets/contributors/github-actions-bot.svg?v=2" width="48" height="48" alt="github-actions[bot]"></a>
-  <a href="https://github.com/apps/dependabot" title="dependabot[bot]"><img src="docs/assets/contributors/dependabot-bot.svg?v=2" width="48" height="48" alt="dependabot[bot]"></a>
+  <a href="https://github.com/apps/github-actions" title="github-actions[bot]"><img src="docs/assets/contributors/github-actions--bot.svg?v=2" width="48" height="48" alt="github-actions[bot]"></a>
+  <a href="https://github.com/apps/dependabot" title="dependabot[bot]"><img src="docs/assets/contributors/dependabot--bot.svg?v=2" width="48" height="48" alt="dependabot[bot]"></a>
   <a href="https://hosted.weblate.org/projects/levyra/android/" title="Weblate"><img src="docs/assets/contributors/weblate.svg?v=2" width="48" height="48" alt="Weblate"></a>
-  <a href="https://github.com/apps/coderabbitai" title="CodeRabbit"><img src="docs/assets/contributors/coderabbitai-bot.svg?v=2" width="48" height="48" alt="CodeRabbit"></a>
-  <a href="https://github.com/apps/greptile-apps" title="Greptile"><img src="docs/assets/contributors/greptile-apps-bot.svg?v=2" width="48" height="48" alt="Greptile"></a>
+  <a href="https://github.com/apps/coderabbitai" title="CodeRabbit"><img src="docs/assets/contributors/coderabbitai--bot.svg?v=2" width="48" height="48" alt="CodeRabbit"></a>
+  <a href="https://github.com/apps/greptile-apps" title="Greptile"><img src="docs/assets/contributors/greptile-apps--bot.svg?v=2" width="48" height="48" alt="Greptile"></a>
 </p>
 <!-- LEVYRA-CONTRIBUTORS:END -->
 

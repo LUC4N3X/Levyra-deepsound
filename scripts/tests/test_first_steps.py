@@ -164,6 +164,8 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             {"login": "github-actions[bot]", "id": 1, "type": "Bot", "contributions": 9999},
             {"login": "coderabbitai[bot]", "id": 2, "type": "Bot", "contributions": 20},
             {"login": "weblate", "id": 3, "type": "User", "contributions": 25},
+            {"login": "example[bot]", "id": 4, "type": "Bot", "contributions": 2},
+            {"login": "example-bot", "id": 5, "type": "User", "contributions": 2},
             {"login": "bob", "id": 200, "type": "User", "contributions": 3},
             {"login": "alice", "id": 100, "type": "User", "contributions": 3},
             {"login": "LUC4N3X", "id": 241364318, "type": "User", "contributions": 4047},
@@ -200,14 +202,18 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
             updated = readme_path.read_text(encoding="utf-8")
-            self.assertIn("github-actions-bot.svg", updated)
-            self.assertIn("coderabbitai-bot.svg", updated)
+            self.assertIn("github-actions--bot.svg", updated)
+            self.assertIn("coderabbitai--bot.svg", updated)
             self.assertIn("weblate.svg", updated)
+            self.assertIn("example--bot.svg", updated)
+            self.assertIn("example-bot.svg", updated)
             self.assertNotIn("invalid_user", updated)
             self.assertLess(updated.index("LUC4N3X"), updated.index("alice"))
             self.assertLess(updated.index("alice"), updated.index("bob"))
-            self.assertLess(updated.index("bob"), updated.index("github-actions-bot.svg"))
+            self.assertLess(updated.index("bob"), updated.index("github-actions--bot.svg"))
             self.assertTrue((avatars_dir / "alice.svg").is_file())
+            self.assertTrue((avatars_dir / "example--bot.svg").is_file())
+            self.assertTrue((avatars_dir / "example-bot.svg").is_file())
 
 
 if __name__ == "__main__":
