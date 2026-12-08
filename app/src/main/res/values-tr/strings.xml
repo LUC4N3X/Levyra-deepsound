@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Oynatıcıya bağlanıyor</string>
     <string name="car_now_playing">Şimdi çalıyor</string>
     <string name="car_queue">Sıra</string>
-    <string name="notification_favorite_add">Favorilere ekle</string>
-    <string name="notification_favorite_remove">Favorilerden kaldır</string>
-    <string name="notification_shuffle_enable">Karıştırmayı aç</string>
-    <string name="notification_shuffle_disable">Karıştırmayı kapat</string>
-    <string name="notification_repeat_off">Tekrar kapalı</string>
-    <string name="notification_repeat_all">Tümünü tekrarla</string>
-    <string name="notification_repeat_one">Şarkıyı tekrarla</string>
-    <string name="tile_recognize_music">Müziği tanı</string>
-    <string name="tile_playback">Oynatma</string>
-    <string name="shortcut_search">Ara</string>
-    <string name="shortcut_library">Kitaplık</string>
-    <string name="shortcut_recognition">Müziği tanı</string>
-    <string name="shortcut_resume">Çalmaya devam et</string>
-    <string name="widget_original_label">Orijinal (varsayılan)</string>
-    <string name="widget_studio_mini_desc">Kapaklı kompakt oynatıcı</string>
-    <string name="widget_studio_slim_desc">Tek satırda ince kontroller</string>
-    <string name="widget_studio_expressive_desc">İlerlemeli tam oynatıcı</string>
-    <string name="widget_studio_hero_desc">Büyük kapak, premium oynatıcı</string>
-    <string name="widget_studio_immersive_desc">Kapak, sıra, şarkı sözleri ve dahası</string>
-    <string name="widget_studio_vinyl_desc">Plak tarzı kapaklı oynatıcı</string>
-    <string name="widget_studio_quick_desc">Flow, favoriler, indirmeler ve dahası</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto için optimize edilmiş müzik</string>
     <string name="car_home_subtitle">Hızlı mixler, çevrimdışı ve listeler</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Albüm kullanılamıyor</string>
     <string name="car_artist_unavailable">Sanatçı kullanılamıyor</string>
     <string name="car_item_unavailable">Öğe kullanılamıyor</string>
-    <string name="car_artist_folder_subtitle">Parçalar, favoriler ve öneriler</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d parça</item>
         <item quantity="other">%1$d parça</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Parçalar, favoriler ve öneriler</string>
+    <string name="notification_favorite_add">Favorilere ekle</string>
+    <string name="notification_favorite_remove">Favorilerden kaldır</string>
+    <string name="notification_shuffle_enable">Karıştırmayı aç</string>
+    <string name="notification_shuffle_disable">Karıştırmayı kapat</string>
+    <string name="notification_repeat_off">Tekrar kapalı</string>
+    <string name="notification_repeat_all">Tümünü tekrarla</string>
+    <string name="notification_repeat_one">Şarkıyı tekrarla</string>
+    <string name="tile_recognize_music">Müziği tanı</string>
+    <string name="tile_playback">Oynatma</string>
+    <string name="shortcut_search">Ara</string>
+    <string name="shortcut_library">Kitaplık</string>
+    <string name="shortcut_recognition">Müziği tanı</string>
+    <string name="shortcut_resume">Çalmaya devam et</string>
+    <string name="widget_original_label">Orijinal (varsayılan)</string>
+    <string name="widget_studio_mini_desc">Kapaklı kompakt oynatıcı</string>
+    <string name="widget_studio_slim_desc">Tek satırda ince kontroller</string>
+    <string name="widget_studio_expressive_desc">İlerlemeli tam oynatıcı</string>
+    <string name="widget_studio_hero_desc">Büyük kapak, premium oynatıcı</string>
+    <string name="widget_studio_immersive_desc">Kapak, sıra, şarkı sözleri ve dahası</string>
+    <string name="widget_studio_vinyl_desc">Plak tarzı kapaklı oynatıcı</string>
+    <string name="widget_studio_quick_desc">Flow, favoriler, indirmeler ve dahası</string>
 </resources>
