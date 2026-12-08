@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Жанр</string>
     <string name="apple_artist_hometown">Родни град</string>
     <string name="apple_artist_top_videos">Најбољи спотови</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Аутоматско померање</string>
     <string name="apple_lyrics_lyrics_style">Стил текста</string>
     <string name="apple_lyrics_original_lyrics">Оригинални текст</string>
     <string name="apple_lyrics_skin_default">Подразумевано за тему</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Izvođač</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Plejlista</string>
     <string name="apple_music_search_song">Pesma</string>
     <string name="apple_music_search_top_results">Najbolji rezultati</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Ова листа није могла да се учита.</string>
     <string name="apple_music_editorial_offline">Приказују се последњи сачувани уреднички одељци.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">Песме: %1$d</string>
     <string name="apple_music_songs_one">Песме: %1$d</string>
     <string name="apple_music_updated">Ажурирано</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Тамна соба за слушање. Омоти стоје на полици у стварној дубини, а свака плоча слеће на грамофон.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Примени</string>
     <string name="color_picker_brightness_label">Осветљеност</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Ново</string>
     <string name="color_picker_subtitle">Додирните палету или превуците да подесите нијансу, засићеност и осветљеност</string>
     <string name="color_picker_title">Бирач боје</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Током померања спаја мини плејер и траку за навигацију у компактан док. Померите нагоре да бисте га поново проширили.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Како мини плејер и трака за навигацију реагују док померате садржај.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Ефекат померања</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Затвори навигацију</string>
     <string name="floating_nav_expand">Отвори навигацију</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Покретна плоча на ивици екрана за брз приступ сваком одељку. Превуците је нагоре или надоле, или преко екрана да промените страну.</string>
     <string name="floating_nav_switch_side">Премести на другу страну</string>
     <string name="floating_nav_title">Плутајућа бочна трака</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Zamućenje</string>
     <string name="glass_studio_disabled_note">Uključite Liquid Glass u podešavanjima interfejsa da biste koristili ove opcije.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Nijansa</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Providnost</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Додај</string>
     <string name="home_composition_albums_for_you">Албуми бирани према ономе што слушаш.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Боје, плејер, навигација и цела твоја библиотека.</string>
     <string name="home_composition_to_add">За додавање</string>
     <string name="home_composition_trending_artists">Извођачи које људи сада слушају.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Напредно</string>
     <string name="home_studio_apply">Примени</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Стил</string>
     <string name="home_studio_subtitle">Стилови, одељци и распореди</string>
     <string name="home_studio_title">Прилагоди почетну</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Према твом слушању</string>
     <string name="home_subtitle_chart_market">Тренутно најслушаније</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Нова имена за откривање</string>
     <string name="home_subtitle_trending_artists">Популарни у твојој близини</string>
     <string name="home_subtitle_trending_videos">Тренутно у тренду</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Изглед</string>
     <string name="mini_player_studio_artwork_shape">Облик омота</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Уредничка</string>
     <string name="mini_player_studio_typo_standard">Стандардна</string>
     <string name="mini_player_studio_typography">Типографија</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Историја</string>
     <string name="mono_home_all">Све</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">За тебе</string>
     <string name="mono_home_tracks_count">Песме: %d</string>
     <string name="mono_home_trending_overline">У тренду</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Тамни минимализам са музиком у првом плану. Једнобојна типографија, један ледени акценат и док који се креће са тобом.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Стил</string>
     <string name="mood_style_values_1">Мешано</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Радосно</string>
     <string name="mood_style_values_8">Висина криве је енергија. Тон показује колико песме у овој тачки звуче меланхолично или радосно. Обоје само бира песме и никад не мења темпо ни висину тона.</string>
     <string name="mood_style_values_9">Тачка {n}: енергија {e} %, тон {b} %</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Напредне опције</string>
     <string name="navigation_studio_artwork_hint">Боје прате омот песме која се пушта.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Неутрална</string>
     <string name="navigation_studio_tone_tonal">Тонска</string>
     <string name="navigation_studio_tone_vivid">Живописна</string>
-
     <!-- Prism -->
     <string name="prism_accent">Акценат</string>
     <string name="prism_appearance">Изглед</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Графитне плоче, оштре дијагонале и смела трака која узима боју омота.</string>
     <string name="prism_translucency">Провидни ефекти</string>
     <string name="prism_you_tube_music_body">Незванична тема. Црне површине, преливи у боји омота, чипови расположења, колоне брзих избора, раван мини плејер на траци картица и плејер у боји омота. Није повезана са Google-ом или YouTube-ом нити је они одобравају.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Албум недеље</string>
     <string name="qobuz_skin_artist">Извођач</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Песма</string>
     <string name="qobuz_skin_welcome_body">Микс који Levyra прави само за тебе на основу онога што слушаш.</string>
     <string name="qobuz_skin_welcome_title">Мој саундтрак</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Налози и услуге</string>
     <string name="settings_hub_advanced">Напредно</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Систем</string>
     <string name="settings_hub_video">Видео</string>
     <string name="settings_hub_when_to_download">Када преузимати</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Оригинални Levyra интерфејс са твојим подешавањима.</string>
     <string name="skin_managed">Nocturne 78 одређује изглед. Пређи на Levyra Default за измене. Претходни избори остају сачувани.</string>
     <string name="skin_nocturne_body">AMOLED црна, графит и ћилибар.</string>
     <string name="skin_title">Изглед</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth слушалице</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth звучник</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Сачувај</string>
     <string name="smart_audio_smart_subtitle">Звук прати уређај на којем слушате</string>
     <string name="smart_audio_smart_title">Паметни аудио профили</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Уравнотежена</string>
     <string name="smart_music_adaptive_boost_now">Тренутно појачање</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Нежно</string>
     <string name="smart_music_tone_tense">Напето</string>
     <string name="smart_music_tone_warm">Топло</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Audio vizuelizator</string>
     <string name="spectrum_analyzer">Analizator (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekvencije kroz vreme: svetlije znači glasnije</string>
     <string name="spectrum_subtitle">Kreće se uz muziku pri dnu plejera</string>
     <string name="spectrum_title">Vizuelizator</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: tvoje dnevno ažuriranje najslušanijih pesama trenutno.</string>
     <string name="spotify_chart_done">Gotovo</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Sa %1$s i drugima</string>
     <string name="spotify_chart_search">Pretraga</string>
     <string name="spotify_chart_sort">Sortiraj</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Паметни музички профил</string>
     <string name="spotify_home_choose_artists">Извођачи</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Албуми и синглови</string>
     <string name="spotify_home_popular_artists">Популарни извођачи</string>
     <string name="spotify_home_popular_radio">Непрекидни радио</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Азбучно</string>
     <string name="spotify_library_creator">Аутор</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Недавно додато</string>
     <string name="spotify_library_recents">Недавно</string>
     <string name="spotify_library_sort_by">Сортирај по</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Нова издања за тебе</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Информације</string>
     <string name="spotify_skin_about_artist">О извођачу</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Слично као %s</string>
     <string name="spotify_skin_songs_by">Песме: %s</string>
     <string name="spotify_skin_swipe_hint">Prevucite nagore da biste videli više</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Топ %d</string>
     <string name="spotify_year_top_tracks">Топ песме</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Акценат</string>
     <string name="theme_library_background">Позадина</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Секундарна</string>
     <string name="theme_library_selected">Изабрано</string>
     <string name="theme_library_surface">Површине</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Исецање омота</string>
     <string name="visual_craft_artwork_crop_subtitle">Како омоти који нису квадратни попуњавају квадратне оквире</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Боје омота</string>
     <string name="visual_craft_tone_midnight">Поноћ</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Боје позадине нису доступне на овом уређају. Користе се боје Levyra теме.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Додај</string>
     <string name="widget_studio_add_unsupported">Покретач не подржава додавање из апликација. Задржите прст на почетном екрану и отворите Виџете.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">На почетном екрану</string>
     <string name="widget_studio_your_widgets_hint">Додирните виџет да бисте га прилагодили. Сваки задржава свој изглед.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Информације</string>
     <string name="you_tube_music_skin_daily_discovery">Твоје дневно откриће</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Пријави се</string>
     <string name="you_tube_music_skin_up_next">Следеће</string>
     <string name="you_tube_music_skin_video">Видео</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Направио/ла си ти</string>
     <string name="youtube_music_home_load_failed">Није могуће учитати твоју музику.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Твоја YouTube Music сесија је истекла.</string>
     <string name="youtube_music_home_source">Са твог YouTube Music налога</string>
     <string name="youtube_music_home_title">Твоја музика</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">U upotrebi</string>
     <string name="youtube_music_link_add_account">Dodaj nalog</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Računar nije dostupan. Proveri da li su oba uređaja na istoj mreži i da li je kod još na ekranu.</string>
     <string name="youtube_music_link_use_account">Koristi ovaj nalog</string>
     <string name="youtube_music_link_waiting">Čeka se telefon</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Nalozi</string>
     <string name="youtube_music_add_account">Dodaj nalog</string>
