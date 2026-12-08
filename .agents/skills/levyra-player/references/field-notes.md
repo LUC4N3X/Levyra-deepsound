@@ -71,8 +71,9 @@ changes.
 - The visible activity runs its main thread at nice -20 (`ForegroundUiPriority`).
   Media3 starts `ExoPlayer:Playback` at -16, where the whole DSP chain runs, so
   UI bursts on app switch or split-screen resize starved it and caused short
-  stutters on slower SoCs (#1521). Every audible player calls
-  `raisePlaybackThreadPriority()` to match -20, the highest nice an app can set.
+  stutters on slower SoCs (#1521). The primary, crossfade and Discovery preview
+  players call `raisePlaybackThreadPriority()` to match -20, the highest nice an
+  app can set; any new audible player must call it too.
   Check with `adb shell ps -T -o tid,ni,comm -p <pid>`.
 - For stale-playback reports collect mediaId, state, playWhenReady, isPlaying,
   suppression reason, focus and route before claiming a fix.
