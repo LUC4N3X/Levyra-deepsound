@@ -24507,7 +24507,7 @@ private fun ExploreScreen(
         } else Box(Modifier.fillMaxSize()) {
             val exploreGlass = rememberGlassBackdropState(LevyraIsDefaultSkin && rememberGlassBlurAllowed())
             if (LevyraIsDefaultSkin) LevyraHomeAtmosphere(isLight = LevyraIsLight, accent = Color.Unspecified, modifier = Modifier.fillMaxSize())
-            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin) {
+            CompositionLocalProvider(LocalLevyraSectionOverline provides LevyraIsDefaultSkin, com.luc4n3x.levyra.ui.components.LocalLevyraExploreSections provides true) {
             LazyColumn(
                 state = listState,
                 modifier = if (LevyraIsDefaultSkin) Modifier.fillMaxSize().glassBackdropSource(exploreGlass) else Modifier.fillMaxSize().statusBarsPadding(),

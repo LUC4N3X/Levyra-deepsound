@@ -51,6 +51,7 @@ import com.luc4n3x.levyra.desktop.app.state.ExploreUiState
 import com.luc4n3x.levyra.desktop.app.state.OpenChart
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.ExpressiveSectionHeader
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalExploreSectionHeader
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalHomeSectionHeader
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.SectionTints
@@ -123,7 +124,7 @@ fun ExploreScreen(
         return
     }
 
-    CompositionLocalProvider(LocalHomeSectionHeader provides true) {
+    CompositionLocalProvider(LocalHomeSectionHeader provides true, LocalExploreSectionHeader provides true) {
     ScrollableColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 28.dp),

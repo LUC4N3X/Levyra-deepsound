@@ -49,6 +49,11 @@ internal val LocalLevyraSectionOverline = androidx.compose.runtime.staticComposi
 internal val levyraCalmHome: Boolean
     @Composable get() = com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && LocalLevyraSectionOverline.current
 
+internal val LocalLevyraExploreSections = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+internal val levyraCalmHomeChrome: Boolean
+    @Composable get() = levyraCalmHome && !LocalLevyraExploreSections.current
+
 private val SectionHeaderMinHeight = 48.dp
 private val SectionActionVisualHeight = 34.dp
 private val SectionActionRestCorner = 17.dp
@@ -150,7 +155,7 @@ internal fun LevyraSectionOverline(text: String, color: Color = levyraUtilityCol
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @Composable () -> Unit) {
-    if (icon == null) {
+    if (icon == null || levyraCalmHomeChrome) {
         content()
         return
     }
@@ -266,6 +271,7 @@ private class SectionActionPalette(val container: Color, val content: Color, val
 @Composable
 private fun sectionActionPalette(tonal: Boolean): SectionActionPalette {
     val colors = MaterialTheme.colorScheme
+    if (levyraCalmHomeChrome && !tonal) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
     return if (tonal) {
         SectionActionPalette(colors.secondaryContainer, colors.onSecondaryContainer, colors.onSecondaryContainer)
     } else {

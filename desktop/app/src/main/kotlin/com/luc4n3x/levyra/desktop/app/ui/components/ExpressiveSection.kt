@@ -65,11 +65,15 @@ object SectionTints {
 
 val LocalHomeSectionHeader = staticCompositionLocalOf { false }
 
+val LocalExploreSectionHeader = staticCompositionLocalOf { false }
+
 @Composable
-private fun HomeSectionHeader(icon: ImageVector, tint: Color, title: String, subtitle: String, modifier: Modifier, trailing: (@Composable () -> Unit)?) {
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.size(36.dp).clip(SunnyShape).background(tint), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = Color(0xFF1B1530), modifier = Modifier.size(18.dp))
+private fun HomeSectionHeader(icon: ImageVector?, tint: Color, title: String, subtitle: String, modifier: Modifier, trailing: (@Composable () -> Unit)?) {
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = if (icon == null) Alignment.Bottom else Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        if (icon != null) {
+            Box(Modifier.size(36.dp).clip(SunnyShape).background(tint), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = Color(0xFF1B1530), modifier = Modifier.size(18.dp))
+            }
         }
         Column(Modifier.weight(1f)) {
             if (subtitle.isNotBlank()) {
@@ -104,7 +108,7 @@ fun ExpressiveSectionHeader(
     trailing: (@Composable () -> Unit)? = null
 ) {
     if (LocalHomeSectionHeader.current) {
-        HomeSectionHeader(icon, tint, title, subtitle, modifier, trailing)
+        HomeSectionHeader(icon.takeIf { LocalExploreSectionHeader.current }, tint, title, subtitle, modifier, trailing)
         return
     }
     Row(
