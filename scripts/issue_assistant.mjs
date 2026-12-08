@@ -14,6 +14,7 @@ export const MODELS = [
 const GITHUB_API_HOST = 'api.github.com';
 const MODELS_API_URL = 'https://models.github.ai/inference/chat/completions';
 const EXCLUDED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR', 'MANNEQUIN']);
+const TRUSTED_BOT_LOGINS = new Set(['github-actions[bot]']);
 const LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 const MAX_TITLE_CHARS = 240;
 const MAX_BODY_CHARS = 3500;
@@ -58,9 +59,16 @@ export function shouldSkipIssue(issue, ownerLogin) {
   return null;
 }
 
+function isTrustedAssistantAuthor(comment) {
+  const login = String(comment?.user?.login ?? '').trim().toLowerCase();
+  const userType = String(comment?.user?.type ?? '');
+  return userType === 'Bot' && TRUSTED_BOT_LOGINS.has(login);
+}
+
 export function hasExistingAssistantComment(comments) {
   if (!Array.isArray(comments)) return false;
   return comments.some(comment => {
+    if (!isTrustedAssistantAuthor(comment)) return false;
     const body = typeof comment?.body === 'string' ? comment.body : '';
     return body.includes(MARKER) || body.includes(LEGACY_WELCOME_MARKER);
   });
@@ -70,6 +78,8 @@ export function sanitizeReply(rawReply) {
   let text = String(rawReply ?? '').replaceAll('\r\n', '\n').trim();
   text = text.replace(/<!--[\s\S]*?-->/g, '');
   text = text.replace(/!\[[^\]]*\]\([^)]*\)/g, '');
+  text = text.replace(/!\[[^\]]*\]\[[^\]]*\]/g, '');
+  text = text.replace(/^\s*\[[^\]]+\]:\s*.*$/gm, '');
   text = text.replace(/<[^>]+>/g, '');
   text = text.replace(/(^|[\s(])@[A-Za-z0-9-]+(?:\/[A-Za-z0-9-]+)?/g, '$1');
   text = text.replace(/(^|[\s(])#\d+\b/g, '$1the related issue');
@@ -104,7 +114,8 @@ export function buildFallbackReply(issue) {
   if (!/(android|windows|linux|ubuntu|fedora|debian|pixel|samsung|xiaomi|oneplus)/i.test(body)) {
     missing.push('your device or OS');
   }
-  if (body.length < 60) missing.push('short steps to reproduce the problem');
+  const hasSteps = /(?:^\s*(?:\d+[.)]|[-*])\s+\S|\b(?:steps to reproduce|how to reproduce|reproduction|repro|when i|after i|if i)\b)/im.test(body);
+  if (!hasSteps) missing.push('short steps to reproduce the problem');
 
   if (missing.length > 0) {
     return `Thanks for reporting this. Could you reply with ${missing.join(', ')} so the maintainer can investigate faster?`;
@@ -125,11 +136,14 @@ export function formatComment(replyText) {
   return `${MARKER}\n${replyText.trim()}\n\n${FOOTER}`;
 }
 
-async function readOptionalFile(path) {
+export async function readOptionalFile(path) {
   try {
     return await readFile(path, 'utf8');
-  } catch {
-    return '';
+  } catch (error) {
+    if (error && typeof error === 'object' && error.code === 'ENOENT') {
+      return '';
+    }
+    throw error;
   }
 }
 
@@ -183,7 +197,7 @@ function buildMessages(issue, repoContext) {
   ];
 }
 
-async function generateModelReply(messages, bearer) {
+export async function generateModelReply(messages, bearer) {
   if (!bearer) return null;
   const endpoint = assertAllowedUrl(MODELS_API_URL, 'models.github.ai');
 
@@ -277,7 +291,7 @@ async function loadTargetIssue(repository, bearer) {
   return payload.issue;
 }
 
-async function main() {
+export async function main() {
   const repository = process.env.GITHUB_REPOSITORY || '';
   const bearer = process.env.GITHUB_TOKEN || '';
   const dryRun = String(process.env.INPUT_DRY_RUN ?? 'false').toLowerCase() === 'true';
