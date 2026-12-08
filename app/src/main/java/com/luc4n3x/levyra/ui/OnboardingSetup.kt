@@ -223,7 +223,7 @@ internal fun OnboardingOverlay(
     var step by rememberSaveable { mutableStateOf(OnboardingStep.Intro) }
     var languageCode by rememberSaveable(deviceLanguageCode) { mutableStateOf(deviceLanguageCode) }
     val strings = rememberLevyraStrings(languageCode) ?: return
-    val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(languageCode)
+    val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(strings.code)
     val youtubeMusicAccount = youtubeMusic.active
     val youtubeMusicError = youtubeMusic.error?.takeIf { youtubeMusicAccount == null && !youtubeMusic.restoring }
     val animated = LocalAnimationsEnabled.current
@@ -305,7 +305,7 @@ internal fun OnboardingOverlay(
             }
             if (youtubeMusic.showLogin) {
                 SetupYoutubeMusicLogin(
-                    languageCode = languageCode,
+                    languageCode = strings.code,
                     backLabel = strings.back,
                     copy = youtubeMusicCopy,
                     state = youtubeMusic,
@@ -364,7 +364,7 @@ private fun SetupStepContent(
             onLanguage = onLanguage
         )
         OnboardingStep.Appearance -> SetupAppearanceStage(
-            copy = LevyraOnboardingAppearanceStrings.forCode(languageCode),
+            copy = LevyraOnboardingAppearanceStrings.forCode(strings.code),
             light = LevyraIsLight,
             accent = accent,
             onLight = onAppearance
@@ -377,7 +377,7 @@ private fun SetupStepContent(
             onSubmit = onSubmit
         )
         OnboardingStep.Taste -> SetupArtistStage(
-            languageCode = languageCode,
+            languageCode = strings.code,
             artwork = artwork,
             selected = selected,
             accent = accent,
