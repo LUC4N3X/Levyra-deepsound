@@ -182,7 +182,7 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 <h2 align="center">Contributors</h2>
 
 <p align="center">
-  To contribute code, translations, or docs, start with the <a href=".github/CONTRIBUTING.md">First Steps guide</a>.
+  Thanks to everyone who helped build and translate Levyra.
 </p>
 
 <!-- LEVYRA-CONTRIBUTORS:START -->
