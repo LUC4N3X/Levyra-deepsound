@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Műfaj</string>
     <string name="apple_artist_hometown">Szülőváros</string>
     <string name="apple_artist_top_videos">Legnépszerűbb videók</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automatikus görgetés</string>
     <string name="apple_lyrics_lyrics_style">Dalszöveg stílusa</string>
     <string name="apple_lyrics_original_lyrics">Eredeti dalszöveg</string>
     <string name="apple_lyrics_skin_default">A téma alapértelmezése</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Előadó</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Lejátszási lista</string>
     <string name="apple_music_search_song">Dal</string>
     <string name="apple_music_search_top_results">Legjobb találatok</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Nem sikerült betölteni ezt a listát.</string>
     <string name="apple_music_editorial_offline">A legutóbb mentett szerkesztői szekciók láthatók.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d dal</string>
     <string name="apple_music_songs_one">%1$d dal</string>
     <string name="apple_music_updated">Frissítve</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Sötét zenehallgató szoba. A borítók valódi mélységben állnak a polcon, és minden lemez egy lemezjátszón landol.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Alkalmaz</string>
     <string name="color_picker_brightness_label">Fényerő</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Új</string>
     <string name="color_picker_subtitle">Érintsd meg a palettát vagy húzd az árnyalat, telítettség és fényerő beállításához</string>
     <string name="color_picker_title">Színválasztó</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Görgetés közben a minilejátszót és a navigációs sávot egy kompakt dokkba egyesíti. Görgess felfelé az újbóli kibontáshoz.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Hogyan reagál a minilejátszó és a navigációs sáv görgetés közben.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Görgetési effektus</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Navigáció bezárása</string>
     <string name="floating_nav_expand">Navigáció megnyitása</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Mozgatható panel a képernyő szélén, amellyel gyorsan elérhető minden szakasz. Húzd fel vagy le, vagy át a képernyőn az oldal váltásához.</string>
     <string name="floating_nav_switch_side">Áthelyezés a másik oldalra</string>
     <string name="floating_nav_title">Lebegő oldalsáv</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Elmosás</string>
     <string name="glass_studio_disabled_note">A vezérlők használatához kapcsold be a Liquid Glass-t a felület beállításaiban.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Árnyalat</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Átlátszóság</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Hozzáadás</string>
     <string name="home_composition_albums_for_you">Albumok aszerint, amit hallgatsz.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Színek, lejátszó, navigáció és a teljes könyvtárad.</string>
     <string name="home_composition_to_add">Hozzáadható</string>
     <string name="home_composition_trending_artists">Az előadók, akiket most hallgatnak.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Speciális</string>
     <string name="home_studio_apply">Alkalmaz</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stílus</string>
     <string name="home_studio_subtitle">Stílusok, szakaszok és elrendezések</string>
     <string name="home_studio_title">Kezdőlap testreszabása</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">A hallgatásaid alapján</string>
     <string name="home_subtitle_chart_market">Most a legtöbbet hallgatott</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Felfedezendő új nevek</string>
     <string name="home_subtitle_trending_artists">Népszerű a közeledben</string>
     <string name="home_subtitle_trending_videos">Most felkapott</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Megjelenés</string>
     <string name="mini_player_studio_artwork_shape">Borítóforma</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Szerkesztői</string>
     <string name="mini_player_studio_typo_standard">Normál</string>
     <string name="mini_player_studio_typography">Tipográfia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Előzmények</string>
     <string name="mono_home_all">Összes</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Neked</string>
     <string name="mono_home_tracks_count">%d szám</string>
     <string name="mono_home_trending_overline">Felkapott</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Sötét minimalizmus, a zene az előtérben. Monokróm betűk, egyetlen jégszínű kiemelés és egy veled mozgó dokk.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Stílus</string>
     <string name="mood_style_values_1">Vegyes</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Vidám</string>
     <string name="mood_style_values_8">A görbe magassága az energia. A hangulat azt mutatja, mennyire melankolikusan vagy vidáman szólnak a dalok ezen a ponton. Mindkettő csak dalokat választ, a tempót és a hangmagasságot sosem változtatja meg.</string>
     <string name="mood_style_values_9">{n}. pont: energia {e}%, hangulat {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Speciális beállítások</string>
     <string name="navigation_studio_artwork_hint">A színek a lejátszott dal borítóját követik.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Semleges</string>
     <string name="navigation_studio_tone_tonal">Tónusos</string>
     <string name="navigation_studio_tone_vivid">Élénk</string>
-
     <!-- Prism -->
     <string name="prism_accent">Kiemelőszín</string>
     <string name="prism_appearance">Megjelenés</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafitlapok, éles átlók és egy merész sáv, amely a borító színét veszi fel.</string>
     <string name="prism_translucency">Áttetsző effektek</string>
     <string name="prism_you_tube_music_body">Nem hivatalos téma. Fekete felületek, a borító színére hangolt színátmenetek, hangulatcímkék, gyorsválasztó oszlopok, a lapsávon ülő lapos minilejátszó és a borító színére hangolt lejátszó. Nem kapcsolódik a Google-höz vagy a YouTube-hoz, és nem ők támogatják.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">A hét albuma</string>
     <string name="qobuz_skin_artist">Előadó</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Szám</string>
     <string name="qobuz_skin_welcome_body">Egy mix, amelyet a Levyra csak neked készít abból, amit hallgatsz.</string>
     <string name="qobuz_skin_welcome_title">Az én filmzeném</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Fiókok és szolgáltatások</string>
     <string name="settings_hub_advanced">Speciális</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Rendszer</string>
     <string name="settings_hub_video">Videó</string>
     <string name="settings_hub_when_to_download">Mikor töltsön le</string>
-
     <!-- Skin -->
     <string name="skin_default_body">A Levyra eredeti felülete a személyes beállításaiddal.</string>
     <string name="skin_managed">A megjelenést a Nocturne 78 kezeli. Válts Levyra Default módra a módosításhoz. A korábbi beállításaid megmaradnak.</string>
     <string name="skin_nocturne_body">AMOLED-fekete, grafit és borostyán.</string>
     <string name="skin_title">Megjelenés</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth-fejhallgató</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth-hangszóró</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Mentés</string>
     <string name="smart_audio_smart_subtitle">A hangzás követi a használt eszközt</string>
     <string name="smart_audio_smart_title">Intelligens hangprofilok</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Kiegyensúlyozott</string>
     <string name="smart_music_adaptive_boost_now">Jelenlegi emelés</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Gyengéd</string>
     <string name="smart_music_tone_tense">Feszült</string>
     <string name="smart_music_tone_warm">Meleg</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Hangvizualizáció</string>
     <string name="spectrum_analyzer">Analizátor (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekvenciák az időben: a világosabb hangosabbat jelent</string>
     <string name="spectrum_subtitle">A lejátszó alján mozog a zenével</string>
     <string name="spectrum_title">Vizualizáció</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: napi frissítés a jelenleg legtöbbet hallgatott dalokról.</string>
     <string name="spotify_chart_done">Kész</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s és sokan mások</string>
     <string name="spotify_chart_search">Keresés</string>
     <string name="spotify_chart_sort">Rendezés</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Okos zenei profil</string>
     <string name="spotify_home_choose_artists">Előadók</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albumok és kislemezek</string>
     <string name="spotify_home_popular_artists">Felkapott előadók</string>
     <string name="spotify_home_popular_radio">Folyamatos rádió</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Betűrend</string>
     <string name="spotify_library_creator">Létrehozó</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Nemrég hozzáadva</string>
     <string name="spotify_library_recents">Legutóbbiak</string>
     <string name="spotify_library_sort_by">Rendezés</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Új megjelenések neked</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Névjegy</string>
     <string name="spotify_skin_about_artist">Az előadóról</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Hasonló: %s</string>
     <string name="spotify_skin_songs_by">%s dalai</string>
     <string name="spotify_skin_swipe_hint">További információkért pöccints felfelé</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Top dalok</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Kiemelés</string>
     <string name="theme_library_background">Háttér</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Másodlagos</string>
     <string name="theme_library_selected">Kiválasztva</string>
     <string name="theme_library_surface">Felületek</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Borítók vágása</string>
     <string name="visual_craft_artwork_crop_subtitle">Hogyan töltik ki a nem négyzetes borítók a négyzetes kereteket</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Borító színei</string>
     <string name="visual_craft_tone_midnight">Éjfél</string>
     <string name="visual_craft_wallpaper_colors_unavailable">A háttérkép színei nem érhetők el ezen az eszközön. A Levyra téma színei érvényesek.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Hozzáadás</string>
     <string name="widget_studio_add_unsupported">Az indító nem támogatja a hozzáadást alkalmazásból. Tartsd nyomva a kezdőképernyőt, és nyisd meg a Widgeteket.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">A kezdőképernyőn</string>
     <string name="widget_studio_your_widgets_hint">Koppints egy widgetre a testreszabáshoz. Mindegyik megőrzi a kinézetét.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Névjegy</string>
     <string name="you_tube_music_skin_daily_discovery">Napi felfedezésed</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Feliratkozás</string>
     <string name="you_tube_music_skin_up_next">Következő</string>
     <string name="you_tube_music_skin_video">Videó</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Te hoztad létre</string>
     <string name="youtube_music_home_load_failed">Nem sikerült betölteni a zenédet.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">A YouTube Music-munkameneted lejárt.</string>
     <string name="youtube_music_home_source">A YouTube Music-fiókodból</string>
     <string name="youtube_music_home_title">A zenéd</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Használatban</string>
     <string name="youtube_music_link_add_account">Fiók hozzáadása</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">A számítógép nem érhető el. Ellenőrizd, hogy ugyanazon a hálózaton vannak-e, és a kód még a képernyőn van-e.</string>
     <string name="youtube_music_link_use_account">Fiók használata</string>
     <string name="youtube_music_link_waiting">Várakozás a telefonra</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Fiókok</string>
     <string name="youtube_music_add_account">Fiók hozzáadása</string>
