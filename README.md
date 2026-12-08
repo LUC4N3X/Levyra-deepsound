@@ -175,11 +175,9 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 ./gradlew :app:assembleDebug
 ```
 
-<h2 align="center">Contributors</h2>
+### Contributors
 
-<p align="center">
-  Thanks to everyone who helped build and translate Levyra.
-</p>
+Thanks to everyone who helped build and translate Levyra.
 
 <!-- LEVYRA-CONTRIBUTORS:START -->
 <p align="center">
