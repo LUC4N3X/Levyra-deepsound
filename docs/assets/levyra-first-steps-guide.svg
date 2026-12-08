@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="48" viewBox="0 0 204 48" role="img" aria-label="Read the Levyra First Steps contributing guide">
+  <title>Read the Levyra First Steps contributing guide</title>
+  <path d="M 10.50 0.00 H 193.50 A 9 9 0 0 1 202.50 9.00 V 39.00 A 9 9 0 0 1 193.50 48.00 H 10.50 A 9 9 0 0 1 1.50 39.00 V 9.00 A 9 9 0 0 1 10.50 0.00 Z" fill="#E3D6FC"/>
+  <g transform="translate(27.5 24)" style="color:#311D5A">
+    <g transform="translate(-11 -11) scale(0.9167)">
+      <path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+    </g>
+  </g>
+  <text x="46.5" y="29.3" fill="#311D5A" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.05">First steps guide</text>
+</svg>

@@ -1,0 +1,107 @@
+name: First PR Welcome
+
+on:
+  pull_request_target:
+    types:
+      - opened
+
+permissions: {}
+
+concurrency:
+  group: first-pr-welcome-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    name: Welcome First-Time Contributor
+    if: >-
+      github.event.pull_request.user.type == 'User' &&
+      !endsWith(github.event.pull_request.user.login, '[bot]') &&
+      github.event.pull_request.user.login != github.repository_owner &&
+      github.event.pull_request.author_association != 'OWNER' &&
+      github.event.pull_request.author_association != 'MEMBER' &&
+      github.event.pull_request.author_association != 'COLLABORATOR' &&
+      github.event.pull_request.author_association != 'MANNEQUIN'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: read
+      pull-requests: write
+
+    steps:
+      - name: Post welcome comment on first PR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr || !pr.user) return;
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const prNumber = pr.number;
+            const login = String(pr.user.login || '').trim();
+            const userType = String(pr.user.type || '');
+            const association = String(pr.author_association || '');
+
+            const loginPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+            const excludedAssociations = new Set(['OWNER', 'MEMBER', 'COLLABORATOR', 'MANNEQUIN']);
+            if (
+              userType !== 'User' ||
+              !loginPattern.test(login) ||
+              login.toLowerCase().endsWith('[bot]') ||
+              login.toLowerCase() === owner.toLowerCase() ||
+              excludedAssociations.has(association)
+            ) {
+              core.info(`Skipping welcome comment for ${login || 'unknown user'}.`);
+              return;
+            }
+
+            const marker = '<!-- levyra-first-pr-welcome -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            if (comments.some(comment => typeof comment.body === 'string' && comment.body.includes(marker))) {
+              core.info(`Welcome comment already exists on PR #${prNumber}.`);
+              return;
+            }
+
+            let hasPreviousPr = false;
+            for (let page = 1; page <= 5; page += 1) {
+              const response = await github.rest.issues.listForRepo({
+                owner,
+                repo,
+                creator: login,
+                state: 'all',
+                per_page: 100,
+                page,
+              });
+              if (response.data.some(item => Boolean(item.pull_request) && item.number !== prNumber)) {
+                hasPreviousPr = true;
+                break;
+              }
+              if (response.data.length < 100) break;
+            }
+
+            if (hasPreviousPr) {
+              core.info(`${login} has previous pull requests in ${owner}/${repo}; skipping.`);
+              return;
+            }
+
+            const body = [
+              marker,
+              `Welcome to Levyra, @${login}, and thanks for opening your first pull request here.`,
+              '',
+              'While CI checks run, please double-check that your pull request description lists what changed and how you tested it. I will review it as soon as I can.',
+              '',
+              'If you need details on local builds, quality checks, or repository conventions, see the [Levyra First Steps guide](https://github.com/LUC4N3X/Levyra-deepsound/blob/main/.github/CONTRIBUTING.md). You can also browse more starter tasks on the [Contribute page](https://github.com/LUC4N3X/Levyra-deepsound/contribute) or ask questions in [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions).',
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body,
+            });

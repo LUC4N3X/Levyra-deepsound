@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="41" viewBox="0 0 158 48" role="img" aria-label="Join Levyra GitHub Discussions">
+  <title>Join Levyra GitHub Discussions</title>
+  <path d="M 18.00 0.00 H 140.00 A 16 16 0 0 1 156.00 16.00 V 32.00 A 16 16 0 0 1 140.00 48.00 H 18.00 A 16 16 0 0 1 2.00 32.00 V 16.00 A 16 16 0 0 1 18.00 0.00 Z" fill="#FDF0CF"/>
+  <g transform="translate(28 24)" style="color:#4B3409">
+    <g transform="translate(-11 -11) scale(0.9167)">
+      <path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/>
+    </g>
+  </g>
+  <text x="47" y="29.3" fill="#4B3409" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.05">Discussions</text>
+</svg>

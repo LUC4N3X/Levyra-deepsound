@@ -63,5 +63,15 @@ When engineering requirements conflict, we follow this hierarchy:
 6. Build and distribution integrity
 7. Decorative visuals and cosmetic polish
 
+## Open to contributors
+
+You do not need to touch the core audio engine or database schema to contribute to Levyra. GitHub labels group open community work so you can pick a task that matches your experience:
+
+- **New to the repository.** Browse the [GitHub Contribute page](https://github.com/LUC4N3X/Levyra-deepsound/contribute) or filter open [`good first issue`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tasks for scoped work in documentation, accessibility labels, GitHub templates, and small UI fixes.
+- **Experienced with Kotlin or Compose.** Check [`help wanted`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues for larger UI, focus navigation, and state-persistence improvements.
+- **Translations.** Update or add strings directly in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/).
+
+Follow the [Levyra First Steps guide](https://github.com/LUC4N3X/Levyra-deepsound/blob/main/.github/CONTRIBUTING.md) for local setup and pull request checks. Before opening a pull request that changes playback, audio DSP, stream extraction, Room migrations, or security behavior, open an issue first to align on the design.
+
 !!! note
     Active implementation tasks are tracked in [TASKS.md](https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/project/TASKS.md). The roadmap guides engineering priorities but does not promise delivery timelines.
