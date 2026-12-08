@@ -2,12 +2,7 @@ package com.luc4n3x.levyra.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,12 +29,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -68,6 +66,7 @@ private val ToolRiseStep = 32.dp
 private val ToolDrift = 6.dp
 private const val ToolLaunchDelayMs = 120L
 private const val ToolStaggerMs = 60L
+private const val ToolSpinMillis = 2_400L
 
 private class SearchTool(
     val label: String,
@@ -158,20 +157,21 @@ private fun FlyingSearchTool(
     animated: Boolean
 ) {
     val tone = levyraUtilityColors(tool.seed)
-    val spin = if (tool.spinning && animated) {
-        rememberInfiniteTransition(label = "search-tool-spin").animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = infiniteRepeatable(tween(2_400, easing = LinearEasing)),
-            label = "search-tool-rotation"
-        )
-    } else {
-        null
+    val spin = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(tool.spinning, animated) {
+        spin.floatValue = 0f
+        if (!tool.spinning || !animated) return@LaunchedEffect
+        val startMillis = withFrameMillis { it }
+        while (true) {
+            val now = withFrameMillis { it }
+            spin.floatValue = ((now - startMillis) % ToolSpinMillis) * 360f / ToolSpinMillis
+            delay(MiniPlayerSpinStepMillis)
+        }
     }
     val scheme = MaterialTheme.colorScheme
     val medallionFill = if (tool.primary) tone.accent else tone.container
     val medallionInk = if (tool.primary) tone.onAccent else tone.onContainer
-    val turn = { (1f - flight()) * -70f + (spin?.value ?: 0f) }
+    val turn = { (1f - flight()) * -70f + spin.floatValue }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -184,6 +184,7 @@ private fun FlyingSearchTool(
                 scaleX = 0.82f + 0.18f * progress
                 scaleY = 0.82f + 0.18f * progress
                 alpha = progress.coerceIn(0f, 1f)
+                compositingStrategy = CompositingStrategy.ModulateAlpha
             }
             .shadow(3.dp, ToolPill)
             .clip(ToolPill)
