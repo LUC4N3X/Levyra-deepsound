@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">శైలి</string>
     <string name="apple_artist_hometown">స్వస్థలం</string>
     <string name="apple_artist_top_videos">అగ్ర వీడియోలు</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">స్వయంచాలకంగా స్క్రోల్ చేయండి</string>
     <string name="apple_lyrics_lyrics_style">సాహిత్య శైలి</string>
     <string name="apple_lyrics_original_lyrics">అసలు సాహిత్యం</string>
     <string name="apple_lyrics_skin_default">స్కిన్ డిఫాల్ట్</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">ఆల్బమ్</string>
     <string name="apple_music_search_artist">కళాకారుడు</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">ప్లేజాబితా</string>
     <string name="apple_music_search_song">పాట</string>
     <string name="apple_music_search_top_results">అగ్ర ఫలితాలు</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">ఈ జాబితాను లోడ్ చేయడం సాధ్యపడలేదు.</string>
     <string name="apple_music_editorial_offline">చివరిగా సేవ్ చేయబడిన ఎడిటోరియల్ షెల్ఫ్‌లను చూపుతోంది.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d పాటలు</string>
     <string name="apple_music_songs_one">1 పాట</string>
     <string name="apple_music_updated">నవీకరించబడింది</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">అన్ని సాధనాలు</string>
     <string name="atelier_artist_label">కళాకారుడు</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">సైడ్ ఎ · 33⅓</string>
     <string name="atelier_skin_body">ఒక చీకటి వినే గది. స్లీవ్‌లు రియల్ డెప్త్‌లో షెల్ఫ్‌పై నిలబడి ఉంటాయి మరియు ప్రతి రికార్డ్ టర్న్ టేబుల్‌పైకి వస్తుంది.</string>
     <string name="atelier_tracks_count">%d ట్రాక్‌లు</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">నీలం</string>
     <string name="color_picker_extra_contrast">కాంట్రాస్ట్</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">ఇటీవలి</string>
     <string name="color_picker_extra_red">ఎరుపు</string>
     <string name="color_picker_extra_restore_original">అసలు పునరుద్ధరించు</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">దరఖాస్తు చేసుకోండి</string>
     <string name="color_picker_brightness_label">ప్రకాశం</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">కొత్తది</string>
     <string name="color_picker_subtitle">రంగు, సంతృప్తత మరియు ప్రకాశాన్ని సర్దుబాటు చేయడానికి ప్యాలెట్‌ను తాకండి లేదా లాగండి</string>
     <string name="color_picker_title">రంగు పికర్</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">గ్రహణం</string>
     <string name="dock_morph_merge_subtitle">స్క్రోలింగ్ చేస్తున్నప్పుడు మినీ ప్లేయర్ మరియు నావిగేషన్ బార్‌ను కాంపాక్ట్ డాక్‌లో విలీనం చేస్తుంది. దాన్ని మళ్లీ విస్తరించడానికి పైకి స్క్రోల్ చేయండి.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">మీరు స్క్రోల్ చేస్తున్నప్పుడు మినీ ప్లేయర్ మరియు నావిగేషన్ బార్ ఎలా స్పందిస్తాయి.</string>
     <string name="dock_morph_tide">పోటు</string>
     <string name="dock_morph_title">స్క్రోల్ ప్రభావం</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">నావిగేషన్‌ను మూసివేయండి</string>
     <string name="floating_nav_expand">నావిగేషన్ తెరవండి</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">ప్రతి విభాగానికి శీఘ్ర ప్రాప్యత కోసం స్క్రీన్ అంచున కదిలే ప్యానెల్. పక్కకు మారడానికి దాన్ని పైకి లేదా క్రిందికి లేదా స్క్రీన్‌పైకి లాగండి.</string>
     <string name="floating_nav_switch_side">ఇతర వైపు తరలించు</string>
     <string name="floating_nav_title">ఫ్లోటింగ్ సైడ్‌బార్</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">బ్లర్</string>
     <string name="glass_studio_disabled_note">ఈ నియంత్రణలను ఉపయోగించడానికి ఇంటర్‌ఫేస్ సెట్టింగ్‌లలో లిక్విడ్ గ్లాస్‌ని ఆన్ చేయండి.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">లేతరంగు</string>
     <string name="glass_studio_title">వ్యక్తీకరణ గ్లాస్</string>
     <string name="glass_studio_transparency">పారదర్శకత</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">జోడించు</string>
     <string name="home_composition_albums_for_you">మీరు వినే వాటి నుండి ఆల్బమ్‌లు ఎంపిక చేయబడ్డాయి.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">రంగులు, ప్లేయర్, నావిగేషన్ మరియు మీ మొత్తం లైబ్రరీ.</string>
     <string name="home_composition_to_add">జోడించడానికి</string>
     <string name="home_composition_trending_artists">కళాకారులు ఇప్పుడు వింటున్నారు.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">అధునాతనమైనది</string>
     <string name="home_studio_apply">దరఖాస్తు చేసుకోండి</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">శైలి</string>
     <string name="home_studio_subtitle">శైలులు, విభాగాలు మరియు లేఅవుట్‌లు</string>
     <string name="home_studio_title">హోమ్‌ను అనుకూలీకరించండి</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">మీరు వినడం ఆధారంగా</string>
     <string name="home_subtitle_chart_market">ప్రస్తుతం ఎక్కువగా ఆడుతున్నారు</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">కనుగొనడానికి కొత్త పేర్లు</string>
     <string name="home_subtitle_trending_artists">మీకు సమీపంలో జనాదరణ పొందినది</string>
     <string name="home_subtitle_trending_videos">ప్రస్తుతం ట్రెండింగ్‌లో ఉంది</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">స్వరూపం</string>
     <string name="mini_player_studio_artwork_shape">కవర్ ఆకారం</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">సంపాదకీయం</string>
     <string name="mini_player_studio_typo_standard">ప్రామాణికం</string>
     <string name="mini_player_studio_typography">టైపోగ్రఫీ</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">చరిత్ర</string>
     <string name="mono_home_all">అన్నీ</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">మీకు ట్యూన్ చేయబడింది</string>
     <string name="mono_home_tracks_count">%d ట్రాక్‌లు</string>
     <string name="mono_home_trending_overline">ట్రెండింగ్‌లో ఉంది</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">ప్రదర్శన గురించి</string>
     <string name="mono_media_explicit">స్పష్టమైన</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">కళాకారుడి గురించి</string>
     <string name="mono_player_credits">క్రెడిట్స్</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">ఇలాంటి</string>
     <string name="mono_player_synced_lyrics">సమకాలీకరించబడింది</string>
     <string name="mono_player_up_next">తదుపరి</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">గురించి</string>
     <string name="mono_search_about_overline">ప్రొఫైల్</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">అగ్ర ఫలితం</string>
     <string name="mono_search_videos_overline">తెరపై</string>
     <string name="mono_search_voice_search">వాయిస్ శోధన</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">కలిసి వినండి</string>
     <string name="mono_settings_jam_invite">ఆహ్వానించండి</string>
     <string name="mono_settings_jam_invite_hint">ఈ కోడ్‌ని ఒకే నెట్‌వర్క్‌లో ఎవరితోనైనా షేర్ చేయండి.</string>
     <string name="mono_settings_jam_live_session">ప్రత్యక్ష సెషన్</string>
     <string name="mono_settings_jam_radar">సెషన్‌లో %1$d వ్యక్తులు</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">ముందు సంగీతంతో ముదురు మినిమలిజం. మోనోక్రోమ్ రకం, ఒక మంచు యాస మరియు మీతో పాటు కదిలే డాక్.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">శైలి</string>
     <string name="mood_style_values_1">మిక్స్డ్</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">సంతోషకరమైన</string>
     <string name="mood_style_values_8">వంపు యొక్క ఎత్తు శక్తి. ఈ సమయంలో పాటలు ఎంత బాధగా లేదా ఆనందంగా అనిపిస్తాయి అనేది టోన్. ఇద్దరూ పాటలను మాత్రమే ఎంచుకుంటారు: అవి ఎప్పుడూ వేగం లేదా పిచ్‌ని మార్చవు.</string>
     <string name="mood_style_values_9">పాయింట్ {n}: శక్తి {e}%, టోన్ {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">అధునాతన ఎంపికలు</string>
     <string name="navigation_studio_artwork_hint">ప్లే అవుతున్న పాట కవర్‌ను రంగులు అనుసరిస్తాయి.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">తటస్థ</string>
     <string name="navigation_studio_tone_tonal">టోనల్</string>
     <string name="navigation_studio_tone_vivid">వివిడ్</string>
-
     <!-- Prism -->
     <string name="prism_accent">ఉచ్ఛారణ</string>
     <string name="prism_appearance">స్వరూపం</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">గ్రాఫైట్ స్లాబ్‌లు, పదునైన వికర్ణాలు మరియు కవర్ నుండి దాని రంగును తీసుకునే బోల్డ్ బ్యాండ్.</string>
     <string name="prism_translucency">అపారదర్శక ప్రభావాలు</string>
     <string name="prism_you_tube_music_body">అనధికారిక థీమ్. నల్లటి ఉపరితలాలు, ఆర్ట్‌వర్క్-లేతరంగు గల గ్రేడియంట్లు, మూడ్ చిప్స్, క్విక్ పిక్స్ నిలువు వరుసలు, ట్యాబ్ బార్‌పై డాక్ చేయబడిన ఫ్లాట్ మినీ ప్లేయర్ మరియు కవర్‌తో లేతరంగు గల ప్లేయర్. Google లేదా YouTubeతో అనుబంధించబడలేదు లేదా ఆమోదించబడలేదు.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">వారం యొక్క ఆల్బమ్</string>
     <string name="qobuz_skin_artist">కళాకారుడు</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">పాట</string>
     <string name="qobuz_skin_welcome_body">మీరు వినే సంగీతం ఆధారంగా Levyra మీ కోసమే తయారు చేసే మిక్స్.</string>
     <string name="qobuz_skin_welcome_title">నా సౌండ్‌ట్రాక్</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">ఖాతాలు మరియు సేవలు</string>
     <string name="settings_hub_advanced">అధునాతనమైనది</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">వ్యవస్థ</string>
     <string name="settings_hub_video">వీడియో</string>
     <string name="settings_hub_when_to_download">ఎప్పుడు డౌన్‌లోడ్ చేసుకోవాలి</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyra యొక్క అసలైన ఇంటర్‌ఫేస్, మీ వ్యక్తిగత సెట్టింగ్‌లతో.</string>
     <string name="skin_managed">నాక్టర్న్ 78 ప్రదర్శనను నిర్వహిస్తుంది. దీన్ని మార్చడానికి Levyra డిఫాల్ట్‌కి మారండి. మీ మునుపటి ఎంపికలు సేవ్ చేయబడ్డాయి.</string>
     <string name="skin_nocturne_body">AMOLED నలుపు, గ్రాఫైట్ మరియు అంబర్.</string>
     <string name="skin_title">రూపం</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth హెడ్‌ఫోన్‌లు</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth స్పీకర్</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">సేవ్ చేయండి</string>
     <string name="smart_audio_smart_subtitle">మీరు వినే పరికరాన్ని మీ ధ్వని అనుసరిస్తుంది</string>
     <string name="smart_audio_smart_title">స్మార్ట్ ఆడియో ప్రొఫైల్‌లు</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">సమతుల్యం</string>
     <string name="smart_music_adaptive_boost_now">ఇప్పుడే ఎత్తండి</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">టెండర్</string>
     <string name="smart_music_tone_tense">ఉద్విగ్నత</string>
     <string name="smart_music_tone_warm">వెచ్చగా</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">ఆడియో విజువలైజర్</string>
     <string name="spectrum_analyzer">విశ్లేషకం (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">కాలంతో మారే పౌనఃపున్యాలు. ఎక్కువ వెలుగు అంటే ఎక్కువ శబ్దం</string>
     <string name="spectrum_subtitle">ప్లేయర్ దిగువన సంగీతానికి అనుగుణంగా కదులుతుంది</string>
     <string name="spectrum_title">ఆడియో విజువలైజర్</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">ప్రస్తుతం ఎక్కువగా ప్లే చేయబడిన ట్రాక్‌ల యొక్క మీ రోజువారీ నవీకరణ - %s.</string>
     <string name="spotify_chart_done">పూర్తయింది</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$sతో పాటు మరెందరో కళాకారులు</string>
     <string name="spotify_chart_search">వెతకండి</string>
     <string name="spotify_chart_sort">క్రమబద్ధీకరించు</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">స్మార్ట్ మ్యూజిక్ ప్రొఫైల్</string>
     <string name="spotify_home_choose_artists">కళాకారులు</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">ఆల్బమ్‌లు మరియు సింగిల్స్</string>
     <string name="spotify_home_popular_artists">ట్రెండింగ్ కళాకారులు</string>
     <string name="spotify_home_popular_radio">నిరంతర రేడియో</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">అక్షరక్రమం</string>
     <string name="spotify_library_creator">సృష్టికర్త</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">ఇటీవల జోడించబడింది</string>
     <string name="spotify_library_recents">ఇటీవలివి</string>
     <string name="spotify_library_sort_by">క్రమబద్ధీకరించు</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">మీ కోసం కొత్త విడుదలలు</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">గురించి</string>
     <string name="spotify_skin_about_artist">కళాకారుడి గురించి</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s మాదిరిగానే</string>
     <string name="spotify_skin_songs_by">%s ద్వారా పాటలు</string>
     <string name="spotify_skin_swipe_hint">మరిన్ని చూడటానికి పైకి స్వైప్ చేయండి</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">టాప్ %d</string>
     <string name="spotify_year_top_tracks">టాప్ ట్రాక్‌లు</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">ఉచ్ఛారణ</string>
     <string name="theme_library_background">నేపథ్యం</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">సెకండరీ</string>
     <string name="theme_library_selected">ఎంపిక చేయబడింది</string>
     <string name="theme_library_surface">ఉపరితలాలు</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">కవర్ క్రాపింగ్</string>
     <string name="visual_craft_artwork_crop_subtitle">చతురస్రాకారంలో లేని కవర్లు చతురస్రాకార ఫ్రేమ్‌లను ఎలా నింపుతాయి</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">కళాకృతి రంగులు</string>
     <string name="visual_craft_tone_midnight">అర్ధరాత్రి</string>
     <string name="visual_craft_wallpaper_colors_unavailable">ఈ పరికరంలో వాల్‌పేపర్ రంగులు అందుబాటులో లేవు. బదులుగా Levyra థీమ్ రంగులు ఉపయోగించబడతాయి.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">జోడించు</string>
     <string name="widget_studio_add_unsupported">యాప్‌ల నుండి విడ్జెట్‌లను జోడించడానికి మీ లాంచర్ మద్దతు ఇవ్వదు. హోమ్ స్క్రీన్‌ని ఎక్కువసేపు నొక్కి, విడ్జెట్‌లను తెరవండి.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">విడ్జెట్ స్టూడియో</string>
     <string name="widget_studio_your_widgets">మీ హోమ్ స్క్రీన్‌పై</string>
     <string name="widget_studio_your_widgets_hint">విడ్జెట్‌ను అనుకూలీకరించడానికి దాన్ని నొక్కండి. ప్రతి ఒక్కటి దాని స్వంత రూపాన్ని ఉంచుతుంది.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">గురించి</string>
     <string name="you_tube_music_skin_daily_discovery">మీ రోజువారీ ఆవిష్కరణ</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">సభ్యత్వం పొందండి</string>
     <string name="you_tube_music_skin_up_next">తదుపరి</string>
     <string name="you_tube_music_skin_video">వీడియో</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">మీరు సృష్టించినది</string>
     <string name="youtube_music_home_load_failed">మీ సంగీతాన్ని లోడ్ చేయడం సాధ్యపడలేదు.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">మీ YouTube Music సెషన్ గడువు ముగిసింది.</string>
     <string name="youtube_music_home_source">మీ YouTube Music ఖాతా నుండి</string>
     <string name="youtube_music_home_title">మీ సంగీతం</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">వాడుకలో ఉంది</string>
     <string name="youtube_music_link_add_account">ఖాతాను జోడించండి</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">కంప్యూటర్‌ను చేరుకోవడం సాధ్యపడలేదు. రెండూ ఒకే నెట్‌వర్క్‌లో ఉన్నాయని మరియు కోడ్ ఇప్పటికీ స్క్రీన్‌పై ఉందని తనిఖీ చేయండి.</string>
     <string name="youtube_music_link_use_account">ఈ ఖాతాను ఉపయోగించండి</string>
     <string name="youtube_music_link_waiting">మీ ఫోన్ కోసం వేచి ఉంది</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">ఖాతాలు</string>
     <string name="youtube_music_add_account">ఖాతాను జోడించండి</string>
