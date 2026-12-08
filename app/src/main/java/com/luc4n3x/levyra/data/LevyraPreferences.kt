@@ -83,7 +83,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
@@ -1379,18 +1381,19 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         }
     }
 
-    fun playlistTrackSorts(): Map<String, String> =
-        store.derived("playlistTrackSorts") { decodePlaylistTrackSorts(it[KEY_PLAYLIST_TRACK_SORTS].orEmpty()) }
-
     val playlistTrackSortsFlow: kotlinx.coroutines.flow.Flow<Map<String, String>> = store.preferences
-        .map { preferences -> decodePlaylistTrackSorts(preferences[KEY_PLAYLIST_TRACK_SORTS].orEmpty()) }
+        .map { preferences -> preferences[KEY_PLAYLIST_TRACK_SORTS].orEmpty() }
         .distinctUntilChanged()
+        .map(::decodePlaylistTrackSorts)
+        .flowOn(Dispatchers.Default)
 
     suspend fun setPlaylistTrackSort(playlistId: String, sort: String?) {
         try {
-            store.commit { mutable ->
-                val current = decodePlaylistTrackSorts(mutable[KEY_PLAYLIST_TRACK_SORTS].orEmpty())
-                mutable[KEY_PLAYLIST_TRACK_SORTS] = encodePlaylistTrackSorts(current.withPlaylistTrackSort(playlistId, sort))
+            withContext(Dispatchers.Default) {
+                store.commit { mutable ->
+                    val current = decodePlaylistTrackSorts(mutable[KEY_PLAYLIST_TRACK_SORTS].orEmpty())
+                    mutable[KEY_PLAYLIST_TRACK_SORTS] = encodePlaylistTrackSorts(current.withPlaylistTrackSort(playlistId, sort))
+                }
             }
         } catch (error: CancellationException) {
             throw error

@@ -665,7 +665,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val _qobuzEnabled = MutableStateFlow(preferences.qobuzEnabled())
     val qobuzEnabled: StateFlow<Boolean> = _qobuzEnabled.asStateFlow()
     val playlistTrackSorts: StateFlow<Map<String, String>> = preferences.playlistTrackSortsFlow
-        .stateIn(viewModelScope, SharingStarted.Eagerly, preferences.playlistTrackSorts())
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
     private val profilePhotoStore = ProfilePhotoStore(application.applicationContext)
     private val audioSettingsPersistence = AudioSettingsPersistenceCoordinator(preferences::setAudioSettings)
     private val homeSnapshotCache = LevyraHomeSnapshotCache(application.applicationContext)
