@@ -150,7 +150,7 @@ internal fun LevyraSectionOverline(text: String, color: Color = levyraUtilityCol
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LevyraSectionHeaderLead(icon: ImageVector?, seed: Color, content: @Composable () -> Unit) {
-    if (icon == null || levyraCalmHome) {
+    if (icon == null) {
         content()
         return
     }
@@ -266,7 +266,6 @@ private class SectionActionPalette(val container: Color, val content: Color, val
 @Composable
 private fun sectionActionPalette(tonal: Boolean): SectionActionPalette {
     val colors = MaterialTheme.colorScheme
-    if (levyraCalmHome && !tonal) return SectionActionPalette(Color.Transparent, LevyraMuted, LevyraMuted)
     return if (tonal) {
         SectionActionPalette(colors.secondaryContainer, colors.onSecondaryContainer, colors.onSecondaryContainer)
     } else {

@@ -75,7 +75,8 @@ internal const val HOME_MEDALLION_MOST_DISCUSSED = 101
 internal const val HOME_MEDALLION_TRENDING_VIDEOS = 102
 internal const val HOME_MEDALLION_DISCOVERY = 103
 
-internal fun homeSectionMedallion(key: Int): HomeSectionMedallion? = null
+internal fun homeSectionMedallion(key: Int): HomeSectionMedallion? =
+    if (LevyraIsDefaultSkin) homeSectionMedallions[key] else null
 
 private val homeSectionMedallions: Map<Int, HomeSectionMedallion> by lazy {
     mapOf(

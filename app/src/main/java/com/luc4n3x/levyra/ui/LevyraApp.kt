@@ -24359,6 +24359,7 @@ private fun ExploreScreen(
     }
     val spotifyExplore = LevyraIsSpotify
     val moodsInSearch = spotifyExplore || LevyraIsAppleMusic
+    val newsDeskRow = news.size > ExploreNewsFrontSize && !LevyraIsDefaultSkin
     val rows = remember(
         zones,
         spotifyExplore,
@@ -24369,7 +24370,7 @@ private fun ExploreScreen(
         momentPages.isNotEmpty(),
         editorialExplore,
         news.isNotEmpty(),
-        news.size > ExploreNewsFrontSize,
+        newsDeskRow,
         hasCityCharts,
         LevyraIsDefaultSkin
     ) {
@@ -24384,8 +24385,8 @@ private fun ExploreScreen(
             journeyInPlaceOfMoods = true,
             editorial = editorialExplore,
             hasNews = news.isNotEmpty(),
-            hasNewsDesk = news.size > ExploreNewsFrontSize,
-            editorialJourney = spotifyExplore || LevyraIsDefaultSkin,
+            hasNewsDesk = newsDeskRow,
+            editorialJourney = spotifyExplore,
             newsLast = LevyraIsDefaultSkin,
             hasCityCharts = hasCityCharts
         )

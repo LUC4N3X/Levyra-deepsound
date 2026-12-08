@@ -40,6 +40,13 @@ calling any visual change done.
   `contentType` on lazy lists are intentional; keep them when reviewers object.
 - Settings and studio screens reuse `LevyraStudioTopBar`, grouped rows and
   `LevyraStudioTheme`.
+- Default Home and Explore headers pair the colored medallion with the uppercase
+  overline. "Show all" stays a tonal pill; selected filter chips keep the accent
+  fill and a check (owner, 2026-12-08).
+- Mood Journey opens from a Home chip, not from an Explore block.
+- Default Explore news is one section: header, source chips, a tonal lead card
+  and a grouped list. Corners match the Top 100 and city cards; there is no
+  second "More stories" header.
 
 ## Updates
 - An update must never change what existing users see or hear: new behavior is

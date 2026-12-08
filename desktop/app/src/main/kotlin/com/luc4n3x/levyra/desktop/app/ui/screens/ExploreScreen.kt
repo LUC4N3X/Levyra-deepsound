@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,13 +42,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.desktop.app.state.ExploreUiState
 import com.luc4n3x.levyra.desktop.app.state.OpenChart
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
@@ -223,7 +222,7 @@ fun ExploreScreen(
                         sources.forEach { name -> ToggleChip(name, source == name) { source = name } }
                     }
                     if (lead != null) LeadStory(lead, editorial.minutesAgo, editorial.hoursAgo, editorial.daysAgo, editorial.justNow, locale) { onOpenStory(lead.url) }
-                    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = StoryGridRowGap - HomeHeaderGap)) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val columns = when {
                             maxWidth > 1300.dp -> 4
                             maxWidth > 980.dp -> 3
@@ -257,10 +256,10 @@ private fun ToggleChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         label,
         style = MaterialTheme.typography.labelLarge,
-        color = if (selected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface,
+        color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
             .clip(RoundedCornerShape(corner))
-            .background(if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 9.dp)
     )
@@ -268,34 +267,50 @@ private fun ToggleChip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun LeadStory(story: NewsStory, minutes: String, hours: String, days: String, now: String, locale: Locale, onClick: () -> Unit) {
-    val byline = storyByline(story, ago(story.publishedAtMs, minutes, hours, days, now))
+    val ago = ago(story.publishedAtMs, minutes, hours, days, now)
     val interaction = remember { MutableInteractionSource() }
     val corner = expressiveCorner(interaction, LeadStoryCorner, LeadStoryActiveCorner)
-    Box(
-        Modifier.fillMaxWidth().height(LeadStoryHeight).clip(RoundedCornerShape(corner))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(corner))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .hoverable(interaction)
             .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
+            .padding(StoryInset)
     ) {
-        if (story.imageUrl.isNotBlank()) Artwork(story.imageUrl, Modifier.fillMaxSize(), cornerRadius = 0.dp)
-        Column(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().background(LeadStoryScrim)
-                .padding(start = 28.dp, end = 28.dp, top = 72.dp, bottom = 26.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Box(
+            Modifier.fillMaxWidth().height(LeadStoryHeight).clip(RoundedCornerShape(corner - StoryInset))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         ) {
-            if (byline.isNotEmpty()) {
-                Text(
-                    byline.uppercase(locale),
-                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
-                    color = Color.White.copy(alpha = 0.8f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+            if (story.imageUrl.isNotBlank()) {
+                Artwork(story.imageUrl, Modifier.fillMaxSize(), cornerRadius = 0.dp)
+            } else {
+                Icon(LevyraIcons.Menu, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.Center).size(40.dp))
+            }
+        }
+        Column(
+            Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val name = story.source.trim()
+                if (name.isNotEmpty()) {
+                    Text(
+                        name,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = StorySourceInk,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.clip(CircleShape).background(storySourceTint(name)).padding(horizontal = 12.dp, vertical = 5.dp)
+                    )
+                }
+                if (ago.isNotEmpty()) {
+                    Text(ago, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                }
             }
             Text(
                 story.title,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = LeadStoryTextWidth)
@@ -308,32 +323,45 @@ private fun LeadStory(story: NewsStory, minutes: String, hours: String, days: St
 private fun StoryRow(story: NewsStory, ago: String, locale: Locale, modifier: Modifier, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val corner = expressiveCorner(interaction, StoryCardCorner, StoryCardActiveCorner)
-    Column(
-        modifier.hoverable(interaction)
+    Row(
+        modifier.clip(RoundedCornerShape(corner))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .hoverable(interaction)
             .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
+            .padding(StoryRowPadding),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(corner))
+            Modifier.size(StoryThumb).clip(RoundedCornerShape(StoryThumbCorner))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         ) {
             if (story.imageUrl.isNotBlank()) {
                 Artwork(story.imageUrl, Modifier.fillMaxSize(), cornerRadius = 0.dp)
             } else {
-                Icon(LevyraIcons.Menu, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.Center).size(28.dp))
+                Icon(LevyraIcons.Menu, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.Center).size(24.dp))
             }
         }
-        Text(
-            story.title,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2,
-            minLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 10.dp)
-        )
-        val byline = storyByline(story, ago)
-        if (byline.isNotEmpty()) {
-            Text(byline, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val name = story.source.trim()
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (name.isNotEmpty()) Box(Modifier.size(8.dp).clip(CircleShape).background(storySourceTint(name)))
+                Text(
+                    storyByline(story, ago),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Text(
+                story.title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                minLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
@@ -341,17 +369,26 @@ private fun StoryRow(story: NewsStory, ago: String, locale: Locale, modifier: Mo
 private fun storyByline(story: NewsStory, ago: String): String =
     listOf(story.source.trim(), ago).filter(String::isNotBlank).joinToString(" · ")
 
-private val LeadStoryHeight = 380.dp
+private val StorySourceTints = listOf(SectionTints.Lavender, SectionTints.Rose, SectionTints.Periwinkle, SectionTints.Amber, SectionTints.Sky)
+
+private fun storySourceTint(source: String): Color =
+    StorySourceTints[Math.floorMod(source.trim().lowercase().hashCode(), StorySourceTints.size)]
+
+private val StorySourceInk = Color(0xFF1B1530)
+private val LeadStoryHeight = 360.dp
 private val LeadStoryCorner = 28.dp
-private val LeadStoryActiveCorner = 20.dp
+private val LeadStoryActiveCorner = 18.dp
 private val LeadStoryTextWidth = 760.dp
+private val StoryInset = 6.dp
 private val StoryCardCorner = 20.dp
 private val StoryCardActiveCorner = 12.dp
+private val StoryRowPadding = 10.dp
+private val StoryThumb = 72.dp
+private val StoryThumbCorner = 12.dp
 private val ToggleChipCorner = 20.dp
 private val ToggleChipSelectedCorner = 12.dp
-private val StoryGridColumnGap = 12.dp
-private val StoryGridRowGap = 24.dp
-private val LeadStoryScrim = Brush.verticalGradient(0f to Color.Transparent, 0.3f to Color.Black.copy(alpha = 0.42f), 1f to Color.Black.copy(alpha = 0.86f))
+private val StoryGridColumnGap = 8.dp
+private val StoryGridRowGap = 8.dp
 
 private fun ago(epochMs: Long, minutes: String, hours: String, days: String, now: String): String {
     if (epochMs <= 0L) return ""

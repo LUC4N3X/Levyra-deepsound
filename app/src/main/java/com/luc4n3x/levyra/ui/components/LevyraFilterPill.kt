@@ -58,33 +58,18 @@ private data class FilterPillColors(val container: Color, val content: Color)
 private fun animatedFilterPillColors(selected: Boolean, animationsEnabled: Boolean): FilterPillColors {
     val colors = MaterialTheme.colorScheme
     val spec: AnimationSpec<Color> = if (animationsEnabled) LevyraMotion.standard() else snap()
-    val calm = levyraCalmHome
-    val defaultAccent = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && !calm) levyraUtilityColors(LevyraUtilitySeed) else null
+    val defaultAccent = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin) levyraUtilityColors(LevyraUtilitySeed) else null
     val container by animateColorAsState(
-        targetValue = when {
-            calm -> calmFilterPillContainer(selected, colors)
-            defaultAccent != null && selected -> defaultAccent.accent
-            else -> filterPillContainer(selected, colors)
-        },
+        targetValue = if (defaultAccent != null && selected) defaultAccent.accent else filterPillContainer(selected, colors),
         animationSpec = spec,
         label = "filter-pill-container"
     )
     val content by animateColorAsState(
-        targetValue = when {
-            calm -> if (selected) colors.surface else colors.onSurface
-            defaultAccent != null && selected -> defaultAccent.onAccent
-            else -> filterPillContent(selected, colors)
-        },
+        targetValue = if (defaultAccent != null && selected) defaultAccent.onAccent else filterPillContent(selected, colors),
         animationSpec = spec,
         label = "filter-pill-content"
     )
     return FilterPillColors(container, content)
-}
-
-private fun calmFilterPillContainer(selected: Boolean, colors: androidx.compose.material3.ColorScheme): Color = when {
-    selected -> colors.onSurface
-    com.luc4n3x.levyra.ui.LevyraIsLight -> Color.White.copy(alpha = 0.62f)
-    else -> Color.Black.copy(alpha = 0.30f)
 }
 
 private fun filterPillContainer(selected: Boolean, colors: androidx.compose.material3.ColorScheme): Color = when {
@@ -110,7 +95,7 @@ private fun FilterPillLeading(
     tint: Color,
     animationsEnabled: Boolean
 ) {
-    if ((LevyraIsSpotify || levyraCalmHome) && leadingIcon == null) return
+    if (LevyraIsSpotify && leadingIcon == null) return
     if (leadingIcon != null) {
         Icon(
             imageVector = leadingIcon,

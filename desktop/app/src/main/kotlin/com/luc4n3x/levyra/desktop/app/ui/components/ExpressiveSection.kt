@@ -66,8 +66,11 @@ object SectionTints {
 val LocalHomeSectionHeader = staticCompositionLocalOf { false }
 
 @Composable
-private fun HomeSectionHeader(title: String, subtitle: String, modifier: Modifier, trailing: (@Composable () -> Unit)?) {
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+private fun HomeSectionHeader(icon: ImageVector, tint: Color, title: String, subtitle: String, modifier: Modifier, trailing: (@Composable () -> Unit)?) {
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.size(36.dp).clip(SunnyShape).background(tint), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = Color(0xFF1B1530), modifier = Modifier.size(18.dp))
+        }
         Column(Modifier.weight(1f)) {
             if (subtitle.isNotBlank()) {
                 Text(
@@ -101,7 +104,7 @@ fun ExpressiveSectionHeader(
     trailing: (@Composable () -> Unit)? = null
 ) {
     if (LocalHomeSectionHeader.current) {
-        HomeSectionHeader(title, subtitle, modifier, trailing)
+        HomeSectionHeader(icon, tint, title, subtitle, modifier, trailing)
         return
     }
     Row(

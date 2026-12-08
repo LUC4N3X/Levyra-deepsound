@@ -108,7 +108,6 @@ internal fun ExploreEditorialRow(row: ExploreRow, content: ExploreEditorialConte
         ExploreRow.NewsList -> when {
             com.luc4n3x.levyra.ui.theme.LevyraIsTorque -> TorqueNewsDesk(content.news, content.onOpenNews)
             LevyraIsPrismOnly -> PrismNewsDesk(content.news, content.onOpenNews)
-            levyraCalmHome -> DefaultExploreNewsDesk(content.news, content.onOpenNews)
             else -> ExploreNewsDesk(content.news, content.onOpenNews)
         }
         ExploreRow.DailyTop100 -> ExploreDailyTop100(
