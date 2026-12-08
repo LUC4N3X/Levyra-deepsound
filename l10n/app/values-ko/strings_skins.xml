@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">장르</string>
     <string name="apple_artist_hometown">출신지</string>
     <string name="apple_artist_top_videos">인기 비디오</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">자동 스크롤</string>
     <string name="apple_lyrics_lyrics_style">가사 스타일</string>
     <string name="apple_lyrics_original_lyrics">원문 가사</string>
     <string name="apple_lyrics_skin_default">스킨 기본값</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">앨범</string>
     <string name="apple_music_search_artist">아티스트</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">플레이리스트</string>
     <string name="apple_music_search_song">노래</string>
     <string name="apple_music_search_top_results">상위 결과</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">이 목록을 불러올 수 없습니다.</string>
     <string name="apple_music_editorial_offline">마지막으로 저장된 에디토리얼 섹션을 표시합니다.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d곡</string>
     <string name="apple_music_songs_one">%1$d곡</string>
     <string name="apple_music_updated">업데이트됨</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">어두운 감상실. 슬리브가 실제 깊이감으로 선반에 서 있고, 모든 레코드는 턴테이블 위에 내려앉습니다.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">적용</string>
     <string name="color_picker_brightness_label">명도</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">새 색상</string>
     <string name="color_picker_subtitle">팔레트를 터치하거나 드래그하여 색조, 채도, 명도를 조절하세요</string>
     <string name="color_picker_title">색상 선택기</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">스크롤하는 동안 미니 플레이어와 내비게이션 바를 하나의 컴팩트한 독으로 합칩니다. 위로 스크롤하면 다시 펼쳐집니다.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">스크롤할 때 미니 플레이어와 내비게이션 바가 반응하는 방식입니다.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">스크롤 효과</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">내비게이션 닫기</string>
     <string name="floating_nav_expand">내비게이션 열기</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">화면 가장자리에서 옮길 수 있는 패널로 모든 섹션에 빠르게 접근합니다. 위나 아래로 드래그하거나 화면을 가로질러 드래그해 쪽을 바꿀 수 있습니다.</string>
     <string name="floating_nav_switch_side">반대쪽으로 이동</string>
     <string name="floating_nav_title">플로팅 사이드바</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">블러</string>
     <string name="glass_studio_disabled_note">이 설정을 사용하려면 인터페이스 설정에서 Liquid Glass를 켜세요.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">색조</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">투명도</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">추가</string>
     <string name="home_composition_albums_for_you">듣는 음악을 바탕으로 고른 앨범.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">색상, 플레이어, 탐색, 보관함 전체.</string>
     <string name="home_composition_to_add">추가할 수 있음</string>
     <string name="home_composition_trending_artists">지금 많이 듣는 아티스트.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">고급</string>
     <string name="home_studio_apply">적용</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">스타일</string>
     <string name="home_studio_subtitle">스타일, 섹션 및 레이아웃</string>
     <string name="home_studio_title">홈 맞춤 설정</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">청취 기록 기반 추천</string>
     <string name="home_subtitle_chart_market">지금 가장 많이 듣는 곡</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">새로운 아티스트 발견</string>
     <string name="home_subtitle_trending_artists">내 주변 인기 아티스트</string>
     <string name="home_subtitle_trending_videos">지금 인기 급상승</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">모양새</string>
     <string name="mini_player_studio_artwork_shape">커버 모양</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">에디토리얼</string>
     <string name="mini_player_studio_typo_standard">표준</string>
     <string name="mini_player_studio_typography">타이포그래피</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">기록</string>
     <string name="mono_home_all">전체</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">맞춤 추천</string>
     <string name="mono_home_tracks_count">%d곡</string>
     <string name="mono_home_trending_overline">인기</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">음악을 앞세운 어두운 미니멀리즘. 단색 타이포그래피, 하나의 아이스 포인트, 그리고 함께 움직이는 독.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">스타일</string>
     <string name="mood_style_values_1">믹스</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">밝음</string>
     <string name="mood_style_values_8">곡선의 높이는 에너지예요. 톤은 이 지점에서 곡이 얼마나 슬프거나 밝게 느껴지는지예요. 둘 다 곡을 고르는 데만 쓰이며 속도나 음정은 절대 바뀌지 않아요.</string>
     <string name="mood_style_values_9">{n}번 지점: 에너지 {e}%, 톤 {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">고급 옵션</string>
     <string name="navigation_studio_artwork_hint">재생 중인 곡의 커버에 맞춰 색상이 바뀝니다.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">중립</string>
     <string name="navigation_studio_tone_tonal">톤</string>
     <string name="navigation_studio_tone_vivid">선명</string>
-
     <!-- Prism -->
     <string name="prism_accent">포인트 색상</string>
     <string name="prism_appearance">모양</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">그래파이트 판, 날카로운 대각선, 커버 색을 담은 강렬한 띠.</string>
     <string name="prism_translucency">반투명 효과</string>
     <string name="prism_you_tube_music_body">비공식 테마. 검은 표면, 커버 색 그라데이션, 분위기 칩, 빠른 선곡 열, 탭 바에 붙은 평평한 미니 플레이어, 커버 색 플레이어. Google 또는 YouTube와 제휴하거나 승인받지 않았습니다.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">이번 주의 앨범</string>
     <string name="qobuz_skin_artist">아티스트</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">곡</string>
     <string name="qobuz_skin_welcome_body">당신의 감상 기록으로 Levyra가 만든 나만의 믹스.</string>
     <string name="qobuz_skin_welcome_title">나의 사운드트랙</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">계정 및 서비스</string>
     <string name="settings_hub_advanced">고급</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">시스템</string>
     <string name="settings_hub_video">동영상</string>
     <string name="settings_hub_when_to_download">다운로드 시점</string>
-
     <!-- Skin -->
     <string name="skin_default_body">개인 설정이 적용된 Levyra의 기본 인터페이스.</string>
     <string name="skin_managed">Nocturne 78이 외관을 관리합니다. 변경하려면 Levyra Default로 전환하세요. 이전 선택은 보존됩니다.</string>
     <string name="skin_nocturne_body">AMOLED 블랙, 그래파이트, 앰버.</string>
     <string name="skin_title">스킨</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">블루투스 헤드폰</string>
     <string name="smart_audio_category_bluetooth_speaker">블루투스 스피커</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">저장</string>
     <string name="smart_audio_smart_subtitle">듣고 있는 기기에 맞춰 사운드가 바뀝니다</string>
     <string name="smart_audio_smart_title">스마트 오디오 프로필</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">균형</string>
     <string name="smart_music_adaptive_boost_now">현재 상승</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">다정함</string>
     <string name="smart_music_tone_tense">긴장감</string>
     <string name="smart_music_tone_warm">따뜻함</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">오디오 시각화</string>
     <string name="spectrum_analyzer">분석기 (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">시간에 따른 주파수: 밝을수록 큰 소리</string>
     <string name="spectrum_subtitle">플레이어 하단에서 음악에 맞춰 움직입니다</string>
     <string name="spectrum_title">시각화</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: 지금 가장 많이 재생되는 곡을 매일 업데이트합니다.</string>
     <string name="spotify_chart_done">완료</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s 외 다수</string>
     <string name="spotify_chart_search">검색</string>
     <string name="spotify_chart_sort">정렬</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">스마트 음악 프로필</string>
     <string name="spotify_home_choose_artists">아티스트</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">앨범 및 싱글</string>
     <string name="spotify_home_popular_artists">인기 아티스트</string>
     <string name="spotify_home_popular_radio">연속 라디오</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">가나다순</string>
     <string name="spotify_library_creator">만든 사람</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">최근 추가</string>
     <string name="spotify_library_recents">최근 재생</string>
     <string name="spotify_library_sort_by">정렬 기준</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">회원님을 위한 최신 발매</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">정보</string>
     <string name="spotify_skin_about_artist">아티스트 정보</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s와 비슷한 곡</string>
     <string name="spotify_skin_songs_by">%s의 곡</string>
     <string name="spotify_skin_swipe_hint">더 보려면 위로 쓸어올리세요</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">%d 톱</string>
     <string name="spotify_year_top_tracks">인기 곡</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">강조</string>
     <string name="theme_library_background">배경</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">보조</string>
     <string name="theme_library_selected">선택됨</string>
     <string name="theme_library_surface">표면</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">커버 자르기</string>
     <string name="visual_craft_artwork_crop_subtitle">정사각형이 아닌 커버가 정사각형 프레임을 채우는 방식</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">커버 색상</string>
     <string name="visual_craft_tone_midnight">미드나이트</string>
     <string name="visual_craft_wallpaper_colors_unavailable">이 기기에서는 배경화면 색상을 사용할 수 없습니다. Levyra 테마 색상이 대신 사용됩니다.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">추가</string>
     <string name="widget_studio_add_unsupported">런처가 앱에서 위젯 추가를 지원하지 않습니다. 홈 화면을 길게 눌러 위젯을 여세요.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">내 홈 화면</string>
     <string name="widget_studio_your_widgets_hint">위젯을 탭해 맞춤 설정하세요. 각 위젯은 고유한 모습을 유지합니다.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">정보</string>
     <string name="you_tube_music_skin_daily_discovery">오늘의 발견</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">구독</string>
     <string name="you_tube_music_skin_up_next">다음 트랙</string>
     <string name="you_tube_music_skin_video">동영상</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">내가 만든 항목</string>
     <string name="youtube_music_home_load_failed">음악을 불러오지 못했습니다.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music 세션이 만료되었습니다.</string>
     <string name="youtube_music_home_source">내 YouTube Music 계정에서</string>
     <string name="youtube_music_home_title">내 음악</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">사용 중</string>
     <string name="youtube_music_link_add_account">계정 추가</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">컴퓨터에 연결할 수 없습니다. 두 기기가 같은 네트워크에 있고 코드가 아직 화면에 표시되는지 확인하세요.</string>
     <string name="youtube_music_link_use_account">이 계정 사용</string>
     <string name="youtube_music_link_waiting">휴대전화를 기다리는 중</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">계정</string>
     <string name="youtube_music_add_account">계정 추가</string>
