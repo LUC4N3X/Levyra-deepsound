@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">سبک</string>
     <string name="apple_artist_hometown">زادگاه</string>
     <string name="apple_artist_top_videos">ویدیوهای برتر</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">پیمایش خودکار</string>
     <string name="apple_lyrics_lyrics_style">سبک متن ترانه</string>
     <string name="apple_lyrics_original_lyrics">متن اصلی ترانه</string>
     <string name="apple_lyrics_skin_default">پیش‌فرض پوسته</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">آلبوم</string>
     <string name="apple_music_search_artist">هنرمند</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">پلی‌لیست</string>
     <string name="apple_music_search_song">آهنگ</string>
     <string name="apple_music_search_top_results">برترین نتایج</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">این فهرست بارگیری نشد.</string>
     <string name="apple_music_editorial_offline">آخرین بخش‌های گزیدهٔ ذخیره‌شده نمایش داده می‌شود.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d آهنگ</string>
     <string name="apple_music_songs_one">۱ آهنگ</string>
     <string name="apple_music_updated">به‌روزرسانی شد</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">اتاقی تاریک برای شنیدن. جلدها با عمق واقعی روی قفسه ایستاده‌اند و هر صفحه روی گرامافون می‌نشیند.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">اعمال</string>
     <string name="color_picker_brightness_label">روشنایی</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">جدید</string>
     <string name="color_picker_subtitle">برای تنظیم فام، غلظت و روشنایی، پالت را لمس کنید یا بکشید</string>
     <string name="color_picker_title">انتخابگر رنگ</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">هنگام پیمایش، پخش‌کننده کوچک و نوار ناوبری را در یک داک فشرده ادغام می‌کند. برای باز کردن دوباره، به بالا پیمایش کنید.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">اینکه پخش‌کننده کوچک و نوار ناوبری هنگام پیمایش چگونه واکنش نشان می‌دهند.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">جلوه پیمایش</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">بستن ناوبری</string>
     <string name="floating_nav_expand">باز کردن ناوبری</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">پنل قابل جابه‌جایی در لبه صفحه برای دسترسی سریع به همه بخش‌ها. آن را به بالا یا پایین بکشید، یا برای تغییر سمت در عرض صفحه بکشید.</string>
     <string name="floating_nav_switch_side">انتقال به سمت دیگر</string>
     <string name="floating_nav_title">نوار کناری شناور</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">تاری</string>
     <string name="glass_studio_disabled_note">برای استفاده از این گزینه‌ها، Liquid Glass را در تنظیمات رابط روشن کنید.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">ته‌رنگ</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">شفافیت</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">افزودن</string>
     <string name="home_composition_albums_for_you">آلبوم‌هایی بر پایه آنچه گوش می‌دهید.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">رنگ‌ها، پخش‌کننده، ناوبری و کل کتابخانه شما.</string>
     <string name="home_composition_to_add">برای افزودن</string>
     <string name="home_composition_trending_artists">هنرمندانی که اکنون شنیده می‌شوند.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">پیشرفته</string>
     <string name="home_studio_apply">اعمال</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">سبک</string>
     <string name="home_studio_subtitle">سبک‌ها، بخش‌ها و چیدمان‌ها</string>
     <string name="home_studio_title">شخصی‌سازی خانه</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">بر اساس شنیده‌های شما</string>
     <string name="home_subtitle_chart_market">پرشنیده‌ترین‌ها در این لحظه</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">نام‌های تازه برای کشف</string>
     <string name="home_subtitle_trending_artists">محبوب در نزدیکی شما</string>
     <string name="home_subtitle_trending_videos">پرطرفدار همین حالا</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">ظاهر</string>
     <string name="mini_player_studio_artwork_shape">شکل کاور</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">مجله‌ای</string>
     <string name="mini_player_studio_typo_standard">استاندارد</string>
     <string name="mini_player_studio_typography">تایپوگرافی</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">سابقه</string>
     <string name="mono_home_all">همه</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">برای شما</string>
     <string name="mono_home_tracks_count">%d آهنگ</string>
     <string name="mono_home_trending_overline">پرطرفدار</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">مینیمالیسم تیره با موسیقی در مرکز توجه. تایپوگرافی تک‌رنگ، یک تأکید یخی و داکی که همراه شما حرکت می‌کند.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">سبک</string>
     <string name="mood_style_values_1">ترکیبی</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">شاد</string>
     <string name="mood_style_values_8">ارتفاع منحنی انرژی است. حس نشان می‌دهد آهنگ‌ها در این نقطه چقدر غمگین یا شاد به نظر می‌رسند. هر دو فقط آهنگ انتخاب می‌کنند و هرگز سرعت یا زیر و بمی را تغییر نمی‌دهند.</string>
     <string name="mood_style_values_9">نقطه {n}: انرژی {e}٪، حس {b}٪</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">گزینه‌های پیشرفته</string>
     <string name="navigation_studio_artwork_hint">رنگ‌ها از جلد آهنگ در حال پخش پیروی می‌کنند.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">خنثی</string>
     <string name="navigation_studio_tone_tonal">تُنال</string>
     <string name="navigation_studio_tone_vivid">زنده</string>
-
     <!-- Prism -->
     <string name="prism_accent">رنگ تأکیدی</string>
     <string name="prism_appearance">ظاهر</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">صفحه‌های گرافیتی، خطوط مورب تیز و نواری پررنگ که رنگش را از کاور می‌گیرد.</string>
     <string name="prism_translucency">جلوه‌های نیمه‌شفاف</string>
     <string name="prism_you_tube_music_body">پوستهٔ غیررسمی. سطوح مشکی، گرادیان‌های رنگ‌گرفته از کاور، تراشه‌های حال‌وهوا، ستون‌های انتخاب سریع، مینی‌پخش‌کنندهٔ تخت روی نوار زبانه و پخش‌کنندهٔ رنگ‌گرفته از کاور. وابسته به Google یا YouTube یا تأییدشده توسط آن‌ها نیست.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">آلبوم هفته</string>
     <string name="qobuz_skin_artist">هنرمند</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">آهنگ</string>
     <string name="qobuz_skin_welcome_body">میکسی که Levyra فقط برای شما از روی آنچه پخش می‌کنید می‌سازد.</string>
     <string name="qobuz_skin_welcome_title">موسیقی متن من</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">حساب‌ها و سرویس‌ها</string>
     <string name="settings_hub_advanced">پیشرفته</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">سیستم</string>
     <string name="settings_hub_video">ویدیو</string>
     <string name="settings_hub_when_to_download">زمان دانلود</string>
-
     <!-- Skin -->
     <string name="skin_default_body">رابط اصلی Levyra با تنظیمات شخصی شما.</string>
     <string name="skin_managed">ظاهر توسط Nocturne 78 مدیریت می‌شود. برای تغییر، Levyra Default را انتخاب کنید. انتخاب‌های قبلی شما حفظ می‌شوند.</string>
     <string name="skin_nocturne_body">مشکی AMOLED، گرافیت و کهربایی.</string>
     <string name="skin_title">پوسته</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">هدفون بلوتوث</string>
     <string name="smart_audio_category_bluetooth_speaker">بلندگوی بلوتوث</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">ذخیره</string>
     <string name="smart_audio_smart_subtitle">صدا از دستگاهی که با آن گوش می‌دهید پیروی می‌کند</string>
     <string name="smart_audio_smart_title">نمایه‌های صوتی هوشمند</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">متعادل</string>
     <string name="smart_music_adaptive_boost_now">افزایش کنونی</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">لطیف</string>
     <string name="smart_music_tone_tense">پرتنش</string>
     <string name="smart_music_tone_warm">گرم</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">نمایشگر صوتی</string>
     <string name="spectrum_analyzer">تحلیلگر (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">فرکانس‌ها در طول زمان: روشن‌تر یعنی بلندتر</string>
     <string name="spectrum_subtitle">پایین پخش‌کننده همراه موسیقی حرکت می‌کند</string>
     <string name="spectrum_title">نمایشگر صدا</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: به‌روزرسانی روزانه پرشنونده‌ترین آهنگ‌های این روزها.</string>
     <string name="spotify_chart_done">انجام شد</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">با %1$s و دیگران</string>
     <string name="spotify_chart_search">جستجو</string>
     <string name="spotify_chart_sort">مرتب کردن</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">نمایهٔ موسیقایی هوشمند</string>
     <string name="spotify_home_choose_artists">هنرمندان</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">آلبوم‌ها و تک‌آهنگ‌ها</string>
     <string name="spotify_home_popular_artists">هنرمندان پرطرفدار</string>
     <string name="spotify_home_popular_radio">رادیوی پیوسته</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">الفبایی</string>
     <string name="spotify_library_creator">سازنده</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">تازه افزوده‌شده</string>
     <string name="spotify_library_recents">اخیر</string>
     <string name="spotify_library_sort_by">مرتب‌سازی بر اساس</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">انتشارهای تازه برای تو</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">درباره</string>
     <string name="spotify_skin_about_artist">درباره هنرمند</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">شبیه %s</string>
     <string name="spotify_skin_songs_by">آهنگ‌های %s</string>
     <string name="spotify_skin_swipe_hint">برای دیدن موارد بیشتر، به بالا بکشید</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">برترین‌های %d</string>
     <string name="spotify_year_top_tracks">آهنگ‌های برتر</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">تأکیدی</string>
     <string name="theme_library_background">پس‌زمینه</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">ثانویه</string>
     <string name="theme_library_selected">انتخاب‌شده</string>
     <string name="theme_library_surface">سطح‌ها</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">برش جلدها</string>
     <string name="visual_craft_artwork_crop_subtitle">جلدهای غیرمربعی چگونه قاب‌های مربعی را پر می‌کنند</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">رنگ‌های جلد</string>
     <string name="visual_craft_tone_midnight">نیمه‌شب</string>
     <string name="visual_craft_wallpaper_colors_unavailable">رنگ‌های کاغذدیواری در این دستگاه در دسترس نیست. رنگ‌های طرح زمینهٔ Levyra استفاده می‌شود.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">افزودن</string>
     <string name="widget_studio_add_unsupported">لانچر شما افزودن ابزارک از برنامه‌ها را پشتیبانی نمی‌کند. صفحه اصلی را لمس طولانی کنید و ابزارک‌ها را باز کنید.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">در صفحه اصلی شما</string>
     <string name="widget_studio_your_widgets_hint">برای سفارشی‌سازی روی ابزارک بزنید. هرکدام ظاهر خود را حفظ می‌کند.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">درباره</string>
     <string name="you_tube_music_skin_daily_discovery">کشف روزانه شما</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">مشترک شدن</string>
     <string name="you_tube_music_skin_up_next">بعدی</string>
     <string name="you_tube_music_skin_video">ویدیو</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">ساخته‌شده توسط تو</string>
     <string name="youtube_music_home_load_failed">بارگیری موسیقی تو ممکن نشد.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">نشست YouTube Music تو منقضی شده است.</string>
     <string name="youtube_music_home_source">از حساب YouTube Music تو</string>
     <string name="youtube_music_home_title">موسیقی تو</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">در حال استفاده</string>
     <string name="youtube_music_link_add_account">افزودن حساب</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">دسترسی به رایانه ممکن نشد. بررسی کنید هر دو در یک شبکه باشند و کد هنوز روی صفحه باشد.</string>
     <string name="youtube_music_link_use_account">استفاده از این حساب</string>
     <string name="youtube_music_link_waiting">در انتظار تلفن شما</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">حساب‌ها</string>
     <string name="youtube_music_add_account">افزودن حساب</string>
