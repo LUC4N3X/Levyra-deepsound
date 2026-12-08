@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Termeni și condiții</string>
+    <string name="legal_terms_subtitle">Citește-i și acceptă-i înainte de a continua.</string>
+    <string name="legal_terms_summary">Pe scurt: Levyra este un software independent și nu găzduiește muzică. Ești responsabil pentru ceea ce redai, descarci sau partajezi și pentru faptul că ai dreptul să faci acest lucru.</string>
+    <string name="legal_terms_section_title_0">Software independent</string>
+    <string name="legal_terms_section_body_0">Levyra este un software independent, open source, publicat sub licența GNU GPL v3.0. Nu este afiliat, aprobat sau sponsorizat de niciun serviciu de streaming, casă de discuri, editor, artist sau titular de drepturi. Toate numele, siglele și mărcile comerciale aparțin proprietarilor lor.</string>
+    <string name="legal_terms_section_title_1">Fără conținut, fără licență</string>
+    <string name="legal_terms_section_body_1">Levyra nu găzduiește, nu stochează, nu încarcă, nu distribuie și nu vinde muzică, videoclipuri, coperți, versuri sau metadate și nu acordă nicio licență asupra lor. Tot ce vezi sau auzi provine de la servicii și surse terțe pe care le alegi tu și rămâne proprietatea titularilor de drepturi.</string>
+    <string name="legal_terms_section_title_2">Responsabilitatea ta</string>
+    <string name="legal_terms_section_body_2">Doar tu decizi ce redai, descarci, convertești, exporți, salvezi în cache sau partajezi cu Levyra și doar tu ești responsabil pentru aceasta. Trebuie să ai permisiunea, licența sau o altă bază legală și să respecți legislația privind drepturile de autor, legea locală și termenii fiecărui serviciu. Utilizarea personală sau necomercială nu face, în sine, ca o utilizare să fie legală.</string>
+    <string name="legal_terms_section_title_3">Utilizări interzise</string>
+    <string name="legal_terms_section_body_3">Nu folosi Levyra pentru piraterie, încălcarea drepturilor de autor, acces neautorizat la conturi sau servicii, ocolirea măsurilor tehnice de protecție acolo unde legea o interzice sau orice alt scop ilegal. Nu folosi niciodată date de autentificare, token-uri sau conturi care nu îți aparțin.</string>
+    <string name="legal_terms_section_title_4">Servicii terțe</string>
+    <string name="legal_terms_section_body_4">Serviciile terțe sunt independente de Levyra și au propriii termeni, politici și restricții. Ele pot modifica, restricționa sau bloca accesul oricând, ceea ce îți poate limita sau suspenda contul. Levyra nu poate garanta că un serviciu, o sursă sau o funcție va continua să funcționeze, iar tu le folosești pe propriul risc.</string>
+    <string name="legal_terms_section_title_5">Fără garanție</string>
+    <string name="legal_terms_section_body_5">Levyra este oferit „ca atare” și „în funcție de disponibilitate”, fără garanții de niciun fel, exprese sau implicite, inclusiv vandabilitate, adecvare pentru un scop anume, neîncălcarea drepturilor, acuratețe, securitate și funcționare neîntreruptă sau fără erori, în măsura maximă permisă de lege.</string>
+    <string name="legal_terms_section_title_6">Limitarea răspunderii</string>
+    <string name="legal_terms_section_body_6">În măsura maximă permisă de lege, autorii, mentenanții, contribuitorii și distribuitorii Levyra nu răspund pentru prejudicii directe, indirecte, accidentale, speciale sau subsecvente, pierderi de date, restricționări ale contului, pierderea accesului sau pretenții ale terților rezultate din utilizarea sau imposibilitatea utilizării Levyra ori din orice conținut sau serviciu accesat prin intermediul său.</string>
+    <string name="legal_terms_section_title_7">Despăgubire</string>
+    <string name="legal_terms_section_body_7">În măsura permisă de lege, accepți să aperi și să exonerezi de răspundere autorii, mentenanții, contribuitorii și distribuitorii Levyra pentru orice pretenție, pierdere, răspundere sau cheltuială, inclusiv taxe juridice, rezultate din utilizarea Levyra de către tine, din încălcarea acestor termeni sau din încălcarea oricărei legi ori a drepturilor unui terț.</string>
+    <string name="legal_terms_section_title_8">Confidențialitate</string>
+    <string name="legal_terms_section_body_8">Levyra nu are urmărire sau analiză proprie. Datele tale rămân pe dispozitiv, cu excepția cazului în care folosești o funcție ce contactează un serviciu terț, care le prelucrează conform propriilor termeni și politici de confidențialitate.</string>
+    <string name="legal_terms_section_title_9">Titulari de drepturi</string>
+    <string name="legal_terms_section_body_9">Dacă ești de părere că materialul accesibil prin Levyra îți încalcă drepturile, contactează mentenanții prin depozitul oficial GitHub, pentru ca sesizarea să poată fi analizată. Pentru conținutul găzduit de alt serviciu, contactează serviciul respectiv.</string>
+    <string name="legal_terms_section_title_10">Vârstă și capacitate</string>
+    <string name="legal_terms_section_body_10">Confirmi că ai vârsta necesară pentru a accepta acești termeni conform legii aplicabile ție sau că un părinte ori tutore i-a acceptat în numele tău.</string>
+    <string name="legal_terms_section_title_11">Lege și modificări</string>
+    <string name="legal_terms_section_body_11">Nimic din acest text nu elimină drepturi sau răspunderi la care legea nu permite renunțarea sau pe care nu le permite excluse, inclusiv drepturile imperative ale consumatorilor. Dacă o clauză este invalidă, celelalte rămân în vigoare. Acești termeni nu constituie consultanță juridică și pot fi actualizați; ți se va cere să accepți orice versiune nouă înainte de a continua să folosești Levyra.</string>
+    <string name="legal_terms_accept_check">Am citit și accept acești Termeni și condiții și folosesc Levyra pe propria răspundere.</string>
+    <string name="legal_terms_accept_button">Acceptă și continuă</string>
+    <string name="legal_terms_decline_button">Refuză și ieși</string>
+    <string name="legal_terms_full_notice">Citește notificarea juridică completă</string>
+</resources>

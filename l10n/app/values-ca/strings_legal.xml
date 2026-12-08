@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Termes i condicions</string>
+    <string name="legal_terms_subtitle">Llegeix-los i accepta’ls abans de continuar.</string>
+    <string name="legal_terms_summary">En resum: Levyra és un programari independent i no allotja música. Ets responsable del que reprodueixes, baixes o comparteixes, i de tenir-ne el dret.</string>
+    <string name="legal_terms_section_title_0">Programari independent</string>
+    <string name="legal_terms_section_body_0">Levyra és un programari independent i de codi obert publicat sota la llicència GNU GPL v3.0. No està afiliat, avalat ni patrocinat per cap servei d’streaming, segell discogràfic, editorial, artista o titular de drets. Tots els noms, logotips i marques pertanyen als seus propietaris.</string>
+    <string name="legal_terms_section_title_1">Sense contingut, sense llicència</string>
+    <string name="legal_terms_section_body_1">Levyra no allotja, emmagatzema, puja, distribueix ni ven música, vídeo, caràtules, lletres ni metadades, i no en concedeix cap llicència. Tot el que veus o escoltes prové de serveis i fonts de tercers que tries utilitzar, i continua sent propietat dels seus titulars de drets.</string>
+    <string name="legal_terms_section_title_2">La teva responsabilitat</string>
+    <string name="legal_terms_section_body_2">Només tu decideixes què reprodueixes, baixes, converteixes, exportes, desa a la memòria cau o comparteixes amb Levyra, i només tu n’ets responsable. Has de tenir el permís, la llicència o una altra base legal, i complir la normativa de drets d’autor, la llei local i les condicions de cada servei. L’ús personal o sense ànim de lucre no fa lícit un ús per si sol.</string>
+    <string name="legal_terms_section_title_3">Usos prohibits</string>
+    <string name="legal_terms_section_body_3">No facis servir Levyra per a la pirateria, la infracció de drets d’autor, l’accés no autoritzat a comptes o serveis, l’elusió de mesures tècniques de protecció quan la llei ho prohibeixi ni cap altra finalitat il·legal. No utilitzis mai credencials, tokens o comptes que no siguin teus.</string>
+    <string name="legal_terms_section_title_4">Serveis de tercers</string>
+    <string name="legal_terms_section_body_4">Els serveis de tercers són independents de Levyra i tenen les seves pròpies condicions, polítiques i restriccions. Poden canviar, restringir o bloquejar l’accés en qualsevol moment, cosa que pot limitar o suspendre el teu compte. Levyra no pot garantir que cap servei, font o funció continuï funcionant, i els utilitzes sota el teu propi risc.</string>
+    <string name="legal_terms_section_title_5">Sense garantia</string>
+    <string name="legal_terms_section_body_5">Levyra s’ofereix «tal com és» i «segons disponibilitat», sense garanties de cap mena, expresses o implícites, incloses la comercialitat, la idoneïtat per a un fi concret, la no infracció, l’exactitud, la seguretat i el funcionament ininterromput o sense errors, en la màxima mesura permesa per la llei.</string>
+    <string name="legal_terms_section_title_6">Limitació de responsabilitat</string>
+    <string name="legal_terms_section_body_6">En la màxima mesura permesa per la llei, els autors, mantenidors, col·laboradors i distribuïdors de Levyra no són responsables de cap dany directe, indirecte, incidental, especial o conseqüent, pèrdua de dades, restricció de compte, pèrdua d’accés o reclamació de tercers derivats de l’ús de Levyra o de la impossibilitat d’utilitzar-lo, ni de cap contingut o servei al qual accedeixis a través seu.</string>
+    <string name="legal_terms_section_title_7">Indemnització</string>
+    <string name="legal_terms_section_body_7">En la mesura que la llei ho permeti, acceptes defensar i eximir de responsabilitat els autors, mantenidors, col·laboradors i distribuïdors de Levyra davant qualsevol reclamació, pèrdua, responsabilitat o despesa, incloses les despeses legals, derivades del teu ús de Levyra, de l’incompliment d’aquests termes o de la infracció de qualsevol llei o dret de tercers.</string>
+    <string name="legal_terms_section_title_8">Privadesa</string>
+    <string name="legal_terms_section_body_8">Levyra no té cap seguiment ni analítica pròpia. Les teves dades es queden al dispositiu, tret que utilitzis una funció que contacti amb un servei de tercers, que les tractarà segons els seus propis termes i la seva política de privadesa.</string>
+    <string name="legal_terms_section_title_9">Titulars de drets</string>
+    <string name="legal_terms_section_body_9">Si creus que algun material accessible a través de Levyra infringeix els teus drets, contacta amb els mantenidors mitjançant el repositori oficial de GitHub perquè es pugui revisar. Per al contingut allotjat per un altre servei, contacta amb aquest servei.</string>
+    <string name="legal_terms_section_title_10">Edat i capacitat</string>
+    <string name="legal_terms_section_body_10">Confirmes que tens l’edat suficient per acceptar aquests termes segons la llei que t’és aplicable, o que un pare, mare o tutor els ha acceptat en nom teu.</string>
+    <string name="legal_terms_section_title_11">Llei i canvis</string>
+    <string name="legal_terms_section_body_11">Res del que s’hi estableix elimina drets o responsabilitats als quals la llei no permet renunciar ni excloure, inclosos els drets imperatius dels consumidors. Si una clàusula és invàlida, les altres continuen en vigor. Aquests termes no constitueixen assessorament jurídic i es poden actualitzar; se’t demanarà que acceptis qualsevol versió nova abans de continuar utilitzant Levyra.</string>
+    <string name="legal_terms_accept_check">He llegit i accepto aquests Termes i condicions, i utilitzo Levyra sota la meva responsabilitat.</string>
+    <string name="legal_terms_accept_button">Accepta i continua</string>
+    <string name="legal_terms_decline_button">Rebutja i surt</string>
+    <string name="legal_terms_full_notice">Llegeix l’avís legal complet</string>
+</resources>

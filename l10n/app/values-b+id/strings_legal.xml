@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Syarat dan Ketentuan</string>
+    <string name="legal_terms_subtitle">Harap baca dan setujui sebelum melanjutkan.</string>
+    <string name="legal_terms_summary">Singkatnya: Levyra adalah perangkat lunak independen dan tidak menyimpan musik. Anda bertanggung jawab atas apa yang Anda putar, unduh, atau bagikan, serta atas hak Anda untuk melakukannya.</string>
+    <string name="legal_terms_section_title_0">Perangkat lunak independen</string>
+    <string name="legal_terms_section_body_0">Levyra adalah perangkat lunak sumber terbuka independen yang dirilis di bawah GNU GPL v3.0. Levyra tidak berafiliasi dengan, didukung oleh, atau disponsori oleh layanan streaming, label rekaman, penerbit, artis, atau pemegang hak mana pun. Semua nama, logo, dan merek dagang adalah milik pemiliknya masing-masing.</string>
+    <string name="legal_terms_section_title_1">Tanpa konten, tanpa lisensi</string>
+    <string name="legal_terms_section_body_1">Levyra tidak menyimpan, mengunggah, mendistribusikan, atau menjual musik, video, sampul, lirik, maupun metadata, dan tidak memberikan lisensi apa pun atasnya. Semua yang Anda lihat atau dengar berasal dari layanan dan sumber pihak ketiga yang Anda pilih sendiri, dan tetap menjadi milik pemegang haknya.</string>
+    <string name="legal_terms_section_title_2">Tanggung jawab Anda</string>
+    <string name="legal_terms_section_body_2">Hanya Anda yang menentukan apa yang Anda putar, unduh, konversi, ekspor, simpan dalam cache, atau bagikan melalui Levyra, dan hanya Anda yang bertanggung jawab atasnya. Anda harus memiliki izin, lisensi, atau dasar hukum lain, serta mematuhi hukum hak cipta, hukum setempat, dan ketentuan setiap layanan. Penggunaan pribadi atau nonkomersial tidak dengan sendirinya membuat suatu penggunaan menjadi sah.</string>
+    <string name="legal_terms_section_title_3">Penggunaan yang dilarang</string>
+    <string name="legal_terms_section_body_3">Jangan gunakan Levyra untuk pembajakan, pelanggaran hak cipta, akses tanpa izin ke akun atau layanan, penghindaran langkah perlindungan teknis jika hukum melarangnya, atau tujuan melanggar hukum lainnya. Jangan pernah menggunakan kredensial, token, atau akun yang bukan milik Anda.</string>
+    <string name="legal_terms_section_title_4">Layanan pihak ketiga</string>
+    <string name="legal_terms_section_body_4">Layanan pihak ketiga independen dari Levyra dan memiliki ketentuan, kebijakan, serta pembatasan sendiri. Mereka dapat mengubah, membatasi, atau memblokir akses kapan saja, dan hal itu dapat membatasi atau menangguhkan akun Anda. Levyra tidak dapat menjamin bahwa suatu layanan, sumber, atau fitur akan terus berfungsi, dan Anda menggunakannya dengan risiko sendiri.</string>
+    <string name="legal_terms_section_title_5">Tanpa jaminan</string>
+    <string name="legal_terms_section_body_5">Levyra disediakan “apa adanya” dan “sebagaimana tersedia”, tanpa jaminan apa pun, tersurat maupun tersirat, termasuk kelayakan untuk diperdagangkan, kesesuaian untuk tujuan tertentu, tidak adanya pelanggaran, akurasi, keamanan, serta pengoperasian tanpa gangguan atau kesalahan, sejauh diizinkan hukum.</string>
+    <string name="legal_terms_section_title_6">Pembatasan tanggung jawab</string>
+    <string name="legal_terms_section_body_6">Sejauh diizinkan hukum, para penulis, pemelihara, kontributor, dan distributor Levyra tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental, khusus, atau konsekuensial, kehilangan data, pembatasan akun, hilangnya akses, atau klaim pihak ketiga yang timbul dari penggunaan atau ketidakmampuan menggunakan Levyra, atau dari konten atau layanan apa pun yang Anda akses melaluinya.</string>
+    <string name="legal_terms_section_title_7">Ganti rugi</string>
+    <string name="legal_terms_section_body_7">Sejauh diizinkan hukum, Anda setuju untuk membela dan membebaskan para penulis, pemelihara, kontributor, dan distributor Levyra dari klaim, kerugian, tanggung jawab, atau biaya apa pun, termasuk biaya hukum, yang timbul dari penggunaan Levyra oleh Anda, pelanggaran Anda atas ketentuan ini, atau pelanggaran Anda atas hukum atau hak pihak ketiga mana pun.</string>
+    <string name="legal_terms_section_title_8">Privasi</string>
+    <string name="legal_terms_section_body_8">Levyra tidak memiliki pelacakan atau analitik sendiri. Data Anda tetap berada di perangkat Anda kecuali Anda menggunakan fitur yang menghubungi layanan pihak ketiga, yang kemudian memprosesnya sesuai ketentuan dan kebijakan privasinya sendiri.</string>
+    <string name="legal_terms_section_title_9">Pemegang hak</string>
+    <string name="legal_terms_section_body_9">Jika Anda yakin bahwa materi yang dapat diakses melalui Levyra melanggar hak Anda, hubungi para pemelihara melalui repositori GitHub resmi agar permasalahan tersebut dapat ditinjau. Untuk konten yang dihosting layanan lain, hubungi layanan tersebut.</string>
+    <string name="legal_terms_section_title_10">Usia dan kecakapan</string>
+    <string name="legal_terms_section_body_10">Anda menyatakan bahwa Anda cukup umur untuk menyetujui ketentuan ini menurut hukum yang berlaku bagi Anda, atau bahwa orang tua atau wali telah menyetujuinya atas nama Anda.</string>
+    <string name="legal_terms_section_title_11">Hukum dan perubahan</string>
+    <string name="legal_terms_section_body_11">Tidak ada ketentuan di sini yang menghapus hak atau tanggung jawab yang menurut hukum tidak dapat dilepaskan atau dikecualikan, termasuk hak konsumen yang bersifat wajib. Jika suatu klausul tidak sah, klausul lainnya tetap berlaku. Ketentuan ini bukan nasihat hukum dan dapat diperbarui; Anda akan diminta menyetujui versi baru sebelum terus menggunakan Levyra.</string>
+    <string name="legal_terms_accept_check">Saya telah membaca dan menyetujui Syarat dan Ketentuan ini, dan saya menggunakan Levyra dengan tanggung jawab saya sendiri.</string>
+    <string name="legal_terms_accept_button">Setuju dan lanjutkan</string>
+    <string name="legal_terms_decline_button">Tolak dan keluar</string>
+    <string name="legal_terms_full_notice">Baca pemberitahuan hukum lengkap</string>
+</resources>

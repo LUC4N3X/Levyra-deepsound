@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Mga Tuntunin at Kundisyon</string>
+    <string name="legal_terms_subtitle">Pakibasa at tanggapin ang mga ito bago magpatuloy.</string>
+    <string name="legal_terms_summary">Sa madaling salita: Ang Levyra ay independiyenteng software at hindi nagho-host ng musika. Ikaw ang responsable sa pinapatugtog, dina-download o ibinabahagi mo, at sa pagkakaroon mo ng karapatang gawin iyon.</string>
+    <string name="legal_terms_section_title_0">Independiyenteng software</string>
+    <string name="legal_terms_section_body_0">Ang Levyra ay independiyenteng open-source na software na inilabas sa ilalim ng GNU GPL v3.0. Wala itong kaugnayan, pag-endorso o sponsorship mula sa anumang streaming service, record label, publisher, artist o may-ari ng karapatan. Ang lahat ng pangalan, logo at trademark ay pag-aari ng kani-kanilang may-ari.</string>
+    <string name="legal_terms_section_title_1">Walang nilalaman, walang lisensya</string>
+    <string name="legal_terms_section_body_1">Hindi nagho-host, nag-iimbak, nag-a-upload, namamahagi o nagbebenta ang Levyra ng anumang musika, video, artwork, lyrics o metadata, at hindi ito nagbibigay ng anumang lisensya sa mga iyon. Ang lahat ng nakikita o naririnig mo ay galing sa mga serbisyo at pinagmulan ng third party na ikaw mismo ang pumipiling gamitin, at nananatiling pag-aari ng mga may-ari ng karapatan.</string>
+    <string name="legal_terms_section_title_2">Ang responsibilidad mo</string>
+    <string name="legal_terms_section_body_2">Ikaw lang ang nagpapasya kung ano ang pinapatugtog, dina-download, kino-convert, ine-export, kina-cache o ibinabahagi mo gamit ang Levyra, at ikaw lang ang responsable rito. Dapat kang may pahintulot, lisensya o iba pang legal na batayan, at sundin ang batas sa copyright, lokal na batas at mga tuntunin ng bawat serbisyo. Ang personal o hindi pangkomersyal na paggamit ay hindi nagiging legal ang isang paggamit sa sarili nito.</string>
+    <string name="legal_terms_section_title_3">Mga ipinagbabawal na paggamit</string>
+    <string name="legal_terms_section_body_3">Huwag gamitin ang Levyra sa piracy, paglabag sa copyright, hindi awtorisadong pag-access sa mga account o serbisyo, pag-iwas sa mga teknikal na proteksyon kung ipinagbabawal ito ng batas, o anumang iba pang labag sa batas na layunin. Huwag kailanman gumamit ng mga kredensyal, token o account na hindi sa iyo.</string>
+    <string name="legal_terms_section_title_4">Mga serbisyo ng third party</string>
+    <string name="legal_terms_section_body_4">Independiyente sa Levyra ang mga serbisyo ng third party at may sarili silang mga tuntunin, patakaran at limitasyon. Maaari nilang baguhin, limitahan o harangan ang access anumang oras, at maaari nitong limitahan o suspindihin ang account mo. Hindi masisiguro ng Levyra na magpapatuloy ang anumang serbisyo, pinagmulan o feature, at ginagamit mo ang mga ito sa sarili mong panganib.</string>
+    <string name="legal_terms_section_title_5">Walang warranty</string>
+    <string name="legal_terms_section_body_5">Ibinibigay ang Levyra nang “as is” at “as available”, nang walang anumang warranty, tahasan man o ipinahiwatig, kabilang ang pagiging naibebenta, pagiging angkop sa partikular na layunin, hindi paglabag sa karapatan, katumpakan, seguridad at tuloy-tuloy o walang error na operasyon, hanggang sa pinakamataas na sukat na pinapayagan ng batas.</string>
+    <string name="legal_terms_section_title_6">Limitasyon ng pananagutan</string>
+    <string name="legal_terms_section_body_6">Hanggang sa pinakamataas na sukat na pinapayagan ng batas, hindi mananagot ang mga may-akda, maintainer, contributor at distributor ng Levyra sa anumang direkta, hindi direkta, aksidente, espesyal o kaugnay na pinsala, pagkawala ng data, paghihigpit sa account, pagkawala ng access o claim ng third party na nagmumula sa paggamit o hindi paggamit ng Levyra, o sa anumang nilalaman o serbisyong naaabot mo sa pamamagitan nito.</string>
+    <string name="legal_terms_section_title_7">Indemnity</string>
+    <string name="legal_terms_section_body_7">Hanggang sa pinapayagan ng batas, sumasang-ayon kang ipagtanggol at panatilihing walang pananagutan ang mga may-akda, maintainer, contributor at distributor ng Levyra sa anumang claim, pagkalugi, pananagutan o gastos, kabilang ang mga bayad sa abogado, na nagmumula sa paggamit mo ng Levyra, paglabag mo sa mga tuntuning ito, o paglabag mo sa anumang batas o karapatan ng third party.</string>
+    <string name="legal_terms_section_title_8">Privacy</string>
+    <string name="legal_terms_section_body_8">Walang sariling pagsubaybay o analytics ang Levyra. Nananatili ang data mo sa device mo maliban kung gumamit ka ng feature na kumokontak sa serbisyo ng third party, na magpoproseso nito ayon sa sarili nitong mga tuntunin at patakaran sa privacy.</string>
+    <string name="legal_terms_section_title_9">Mga may-ari ng karapatan</string>
+    <string name="legal_terms_section_body_9">Kung naniniwala kang nilalabag ng materyal na naaabot sa pamamagitan ng Levyra ang mga karapatan mo, makipag-ugnayan sa mga maintainer sa opisyal na GitHub repository para masuri ang usapin. Para sa nilalamang naka-host sa ibang serbisyo, makipag-ugnayan sa serbisyong iyon.</string>
+    <string name="legal_terms_section_title_10">Edad at kakayahan</string>
+    <string name="legal_terms_section_body_10">Kinukumpirma mong nasa sapat kang edad para tanggapin ang mga tuntuning ito ayon sa batas na umiiral sa iyo, o na tinanggap na ito ng magulang o tagapag-alaga para sa iyo.</string>
+    <string name="legal_terms_section_title_11">Batas at mga pagbabago</string>
+    <string name="legal_terms_section_body_11">Walang nakasaad dito na nag-aalis ng mga karapatan o pananagutang hindi pinapayagan ng batas na talikuran o ibukod, kabilang ang mga sapilitang karapatan ng mamimili. Kung hindi balido ang isang probisyon, mananatiling may bisa ang iba. Hindi legal na payo ang mga tuntuning ito at maaaring i-update; hihilingin sa iyong tanggapin ang anumang bagong bersyon bago ka magpatuloy sa paggamit ng Levyra.</string>
+    <string name="legal_terms_accept_check">Nabasa ko at tinatanggap ko ang mga Tuntunin at Kundisyong ito, at ginagamit ko ang Levyra sa sarili kong pananagutan.</string>
+    <string name="legal_terms_accept_button">Tanggapin at magpatuloy</string>
+    <string name="legal_terms_decline_button">Tanggihan at lumabas</string>
+    <string name="legal_terms_full_notice">Basahin ang buong legal na paunawa</string>
+</resources>

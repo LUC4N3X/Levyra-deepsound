@@ -211,6 +211,7 @@ class MainActivity : ComponentActivity() {
         fluidPulseRequested: Boolean
     ) {
         var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        val termsRequired by viewModel.termsRequired.collectAsStateWithLifecycle()
         val fluidPulse = rememberFluidPulseSplashState(
             requested = fluidPulseRequested,
             startupAnimation = activityUiState.startupAnimation,
@@ -262,18 +263,20 @@ class MainActivity : ComponentActivity() {
             }
         }
         RemoteAnnouncementGate(
-            enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings &&
-                supportPromptThisLaunch == false,
+            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+                !activityUiState.showSettings && supportPromptThisLaunch == false,
             languageCode = activityUiState.languageCode
         )
         LevyraSupportPromptGate(
-            enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings,
+            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+                !activityUiState.showSettings,
             languageCode = activityUiState.languageCode,
             onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
             onClosed = { supportPromptThisLaunch = false }
         )
         if (
             BuildConfig.UPSTREAM_UPDATES_ENABLED &&
+            !termsRequired &&
             !pipMode.value &&
             !activityUiState.showOnboarding &&
             loadedStrings != null

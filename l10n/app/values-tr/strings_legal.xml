@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Şartlar ve Koşullar</string>
+    <string name="legal_terms_subtitle">Devam etmeden önce lütfen okuyun ve kabul edin.</string>
+    <string name="legal_terms_summary">Kısaca: Levyra bağımsız bir yazılımdır ve müzik barındırmaz. Çaldığınız, indirdiğiniz veya paylaştığınız içerikten ve bunu yapma hakkına sahip olmaktan siz sorumlusunuz.</string>
+    <string name="legal_terms_section_title_0">Bağımsız yazılım</string>
+    <string name="legal_terms_section_body_0">Levyra, GNU GPL v3.0 lisansıyla yayımlanan bağımsız ve açık kaynaklı bir yazılımdır. Hiçbir akış hizmeti, plak şirketi, yayıncı, sanatçı veya hak sahibiyle bağlantılı değildir; bunlar tarafından onaylanmamış veya desteklenmemiştir. Tüm adlar, logolar ve ticari markalar ilgili sahiplerine aittir.</string>
+    <string name="legal_terms_section_title_1">İçerik yok, lisans yok</string>
+    <string name="legal_terms_section_body_1">Levyra müzik, video, kapak görseli, şarkı sözü veya meta veri barındırmaz, depolamaz, yüklemez, dağıtmaz ya da satmaz ve bunlar üzerinde hiçbir lisans vermez. Gördüğünüz veya duyduğunuz her şey, kendi seçtiğiniz üçüncü taraf hizmet ve kaynaklardan gelir ve hak sahiplerinin mülkiyetinde kalır.</string>
+    <string name="legal_terms_section_title_2">Sorumluluğunuz</string>
+    <string name="legal_terms_section_body_2">Levyra ile neyi çalacağınıza, indireceğinize, dönüştüreceğinize, dışa aktaracağınıza, önbelleğe alacağınıza veya paylaşacağınıza yalnızca siz karar verirsiniz ve bundan yalnızca siz sorumlusunuz. İzne, lisansa veya başka bir hukuki dayanağa sahip olmalı; telif hakkı mevzuatına, yerel yasalara ve her hizmetin şartlarına uymalısınız. Kişisel veya ticari olmayan kullanım tek başına bir kullanımı yasal kılmaz.</string>
+    <string name="legal_terms_section_title_3">Yasak kullanım</string>
+    <string name="legal_terms_section_body_3">Levyra’yı korsanlık, telif hakkı ihlali, hesaplara veya hizmetlere yetkisiz erişim, yasanın yasakladığı durumlarda teknik koruma önlemlerini aşma ya da başka herhangi bir yasa dışı amaç için kullanmayın. Size ait olmayan kimlik bilgilerini, belirteçleri veya hesapları asla kullanmayın.</string>
+    <string name="legal_terms_section_title_4">Üçüncü taraf hizmetler</string>
+    <string name="legal_terms_section_body_4">Üçüncü taraf hizmetler Levyra’dan bağımsızdır ve kendi şartlarına, politikalarına ve kısıtlamalarına sahiptir. Erişimi istedikleri zaman değiştirebilir, kısıtlayabilir veya engelleyebilirler; bu durum hesabınızı sınırlayabilir veya askıya aldırabilir. Levyra, herhangi bir hizmetin, kaynağın veya özelliğin çalışmaya devam edeceğini garanti edemez; bunları kendi sorumluluğunuzda kullanırsınız.</string>
+    <string name="legal_terms_section_title_5">Garanti verilmez</string>
+    <string name="legal_terms_section_body_5">Levyra, yasaların izin verdiği azami ölçüde, ticari elverişlilik, belirli bir amaca uygunluk, hak ihlali yapmama, doğruluk, güvenlik ve kesintisiz veya hatasız çalışma dahil olmak üzere açık ya da zımni hiçbir garanti verilmeksizin “olduğu gibi” ve “mevcut olduğu şekliyle” sunulur.</string>
+    <string name="legal_terms_section_title_6">Sorumluluğun sınırlandırılması</string>
+    <string name="legal_terms_section_body_6">Yasaların izin verdiği azami ölçüde, Levyra’nın yazarları, bakımcıları, katkıda bulunanları ve dağıtıcıları; Levyra’nın kullanılmasından veya kullanılamamasından ya da onun aracılığıyla eriştiğiniz herhangi bir içerik veya hizmetten kaynaklanan doğrudan, dolaylı, arızi, özel veya sonuç olarak ortaya çıkan zararlardan, veri kaybından, hesap kısıtlamasından, erişim kaybından veya üçüncü taraf taleplerinden sorumlu değildir.</string>
+    <string name="legal_terms_section_title_7">Tazmin</string>
+    <string name="legal_terms_section_body_7">Yasaların izin verdiği ölçüde, Levyra’yı kullanmanızdan, bu şartları ihlal etmenizden veya herhangi bir yasayı ya da üçüncü taraf hakkını ihlal etmenizden doğan her türlü talep, kayıp, yükümlülük veya masraf (hukuki giderler dahil) bakımından Levyra’nın yazarlarını, bakımcılarını, katkıda bulunanlarını ve dağıtıcılarını savunmayı ve onları zarardan korumayı kabul edersiniz.</string>
+    <string name="legal_terms_section_title_8">Gizlilik</string>
+    <string name="legal_terms_section_body_8">Levyra’nın kendine ait izleme veya analiz sistemi yoktur. Verileriniz, bir üçüncü taraf hizmetiyle iletişim kuran bir özelliği kullanmadığınız sürece cihazınızda kalır; böyle bir hizmet verileri kendi şartlarına ve gizlilik politikasına göre işler.</string>
+    <string name="legal_terms_section_title_9">Hak sahipleri</string>
+    <string name="legal_terms_section_body_9">Levyra üzerinden erişilebilen bir materyalin haklarınızı ihlal ettiğini düşünüyorsanız, bildiriminizin incelenebilmesi için resmî GitHub deposu üzerinden bakımcılarla iletişime geçin. Başka bir hizmetin barındırdığı içerik için o hizmetle iletişime geçin.</string>
+    <string name="legal_terms_section_title_10">Yaş ve ehliyet</string>
+    <string name="legal_terms_section_body_10">Size uygulanan hukuka göre bu şartları kabul edecek yaşta olduğunuzu ya da bir ebeveynin veya vasinin bunları sizin adınıza kabul ettiğini onaylarsınız.</string>
+    <string name="legal_terms_section_title_11">Hukuk ve değişiklikler</string>
+    <string name="legal_terms_section_body_11">Burada yer alan hiçbir hüküm, kanunen feragat edilemeyen veya hariç tutulamayan hakları ya da sorumlulukları, zorunlu tüketici hakları dahil, ortadan kaldırmaz. Bir hüküm geçersizse diğerleri yürürlükte kalır. Bu şartlar hukuki danışmanlık değildir ve güncellenebilir; Levyra’yı kullanmaya devam etmeden önce her yeni sürümü kabul etmeniz istenecektir.</string>
+    <string name="legal_terms_accept_check">Bu Şartlar ve Koşulları okudum, kabul ediyorum ve Levyra’yı kendi sorumluluğumda kullanıyorum.</string>
+    <string name="legal_terms_accept_button">Kabul et ve devam et</string>
+    <string name="legal_terms_decline_button">Reddet ve çık</string>
+    <string name="legal_terms_full_notice">Hukuki bildirimin tamamını oku</string>
+</resources>

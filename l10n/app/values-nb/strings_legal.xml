@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Vilkår og betingelser</string>
+    <string name="legal_terms_subtitle">Les og godta dem før du fortsetter.</string>
+    <string name="legal_terms_summary">Kort sagt: Levyra er uavhengig programvare og lagrer ikke musikk. Du er ansvarlig for det du spiller av, laster ned eller deler, og for at du har rett til å gjøre det.</string>
+    <string name="legal_terms_section_title_0">Uavhengig programvare</string>
+    <string name="legal_terms_section_body_0">Levyra er uavhengig åpen kildekode-programvare utgitt under GNU GPL v3.0. Den er ikke tilknyttet, godkjent av eller sponset av noen strømmetjeneste, noe plateselskap, forlag, noen artist eller rettighetshaver. Alle navn, logoer og varemerker tilhører sine respektive eiere.</string>
+    <string name="legal_terms_section_title_1">Intet innhold, ingen lisens</string>
+    <string name="legal_terms_section_body_1">Levyra verken lagrer, laster opp, distribuerer eller selger musikk, video, omslag, sangtekster eller metadata, og gir ingen lisens til dem. Alt du ser eller hører kommer fra tredjepartstjenester og kilder du selv velger å bruke, og tilhører fortsatt rettighetshaverne.</string>
+    <string name="legal_terms_section_title_2">Ditt ansvar</string>
+    <string name="legal_terms_section_body_2">Det er bare du som bestemmer hva du spiller av, laster ned, konverterer, eksporterer, hurtiglagrer eller deler med Levyra, og det er bare du som er ansvarlig for det. Du må ha tillatelse, lisens eller annet lovlig grunnlag og følge opphavsretten, lokal lovgivning og vilkårene til hver tjeneste. Personlig eller ikke-kommersiell bruk gjør ikke i seg selv bruken lovlig.</string>
+    <string name="legal_terms_section_title_3">Forbudt bruk</string>
+    <string name="legal_terms_section_body_3">Ikke bruk Levyra til piratkopiering, brudd på opphavsrett, uautorisert tilgang til kontoer eller tjenester, omgåelse av tekniske beskyttelsestiltak der loven forbyr det, eller andre ulovlige formål. Bruk aldri påloggingsinformasjon, tokener eller kontoer som ikke er dine.</string>
+    <string name="legal_terms_section_title_4">Tredjepartstjenester</string>
+    <string name="legal_terms_section_body_4">Tredjepartstjenester er uavhengige av Levyra og har egne vilkår, retningslinjer og begrensninger. De kan når som helst endre, begrense eller blokkere tilgang, og dette kan begrense eller suspendere kontoen din. Levyra kan ikke love at en tjeneste, kilde eller funksjon fortsetter å fungere, og du bruker dem på eget ansvar.</string>
+    <string name="legal_terms_section_title_5">Ingen garanti</string>
+    <string name="legal_terms_section_body_5">Levyra leveres “som den er” og “som tilgjengelig”, uten garantier av noe slag, uttrykkelige eller underforståtte, inkludert salgbarhet, egnethet for et bestemt formål, ikke-krenkelse, nøyaktighet, sikkerhet og uavbrutt eller feilfri drift, i den utstrekning loven tillater.</string>
+    <string name="legal_terms_section_title_6">Ansvarsbegrensning</string>
+    <string name="legal_terms_section_body_6">I den utstrekning loven tillater, er ikke Levyras forfattere, vedlikeholdere, bidragsytere og distributører ansvarlige for direkte, indirekte, tilfeldige, særlige eller følgeskader, tap av data, kontobegrensninger, tap av tilgang eller krav fra tredjeparter som oppstår ved bruk av Levyra eller manglende mulighet til å bruke den, eller ved innhold eller tjenester du når via den.</string>
+    <string name="legal_terms_section_title_7">Skadesløsholdelse</string>
+    <string name="legal_terms_section_body_7">I den utstrekning loven tillater, samtykker du til å forsvare og holde Levyras forfattere, vedlikeholdere, bidragsytere og distributører skadesløse mot ethvert krav, tap, ansvar eller utgift, inkludert juridiske kostnader, som oppstår av din bruk av Levyra, ditt brudd på disse vilkårene eller ditt brudd på lov eller tredjeparts rettigheter.</string>
+    <string name="legal_terms_section_title_8">Personvern</string>
+    <string name="legal_terms_section_body_8">Levyra har ingen egen sporing eller analyse. Dataene dine blir på enheten din, med mindre du bruker en funksjon som kontakter en tredjepartstjeneste, som da behandler dem etter sine egne vilkår og sin egen personvernerklæring.</string>
+    <string name="legal_terms_section_title_9">Rettighetshavere</string>
+    <string name="legal_terms_section_body_9">Hvis du mener at materiale som er tilgjengelig via Levyra krenker rettighetene dine, kontakt vedlikeholderne via det offisielle GitHub-depotet slik at saken kan vurderes. For innhold som en annen tjeneste hoster, kontakt den tjenesten.</string>
+    <string name="legal_terms_section_title_10">Alder og handleevne</string>
+    <string name="legal_terms_section_body_10">Du bekrefter at du er gammel nok til å godta disse vilkårene etter loven som gjelder for deg, eller at en forelder eller verge har godtatt dem på dine vegne.</string>
+    <string name="legal_terms_section_title_11">Lov og endringer</string>
+    <string name="legal_terms_section_body_11">Ingenting her fjerner rettigheter eller ansvar som loven ikke tillater å gi avkall på eller utelukke, inkludert ufravikelige forbrukerrettigheter. Hvis en bestemmelse er ugyldig, forblir de øvrige i kraft. Disse vilkårene er ikke juridisk rådgivning og kan oppdateres; du blir bedt om å godta hver ny versjon før du fortsetter å bruke Levyra.</string>
+    <string name="legal_terms_accept_check">Jeg har lest og godtar disse Vilkårene og betingelsene, og jeg bruker Levyra på eget ansvar.</string>
+    <string name="legal_terms_accept_button">Godta og fortsett</string>
+    <string name="legal_terms_decline_button">Avslå og avslutt</string>
+    <string name="legal_terms_full_notice">Les hele den juridiske merknaden</string>
+</resources>

@@ -159,6 +159,7 @@ data class DesktopSettings(
     val displayName: String = "",
     val selectedTasteIds: Set<String> = emptySet(),
     val onboardingCompleted: Boolean = false,
+    val termsAcceptedVersion: Int = 0,
     val volume: Int = 80,
     val autoplayRadio: Boolean = true,
     val resumeOnStartup: Boolean = true,

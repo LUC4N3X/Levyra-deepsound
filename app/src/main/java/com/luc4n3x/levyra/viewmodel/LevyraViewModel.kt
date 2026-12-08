@@ -132,6 +132,8 @@ import com.luc4n3x.levyra.domain.ChartsCatalog
 import com.luc4n3x.levyra.domain.DownloadedTrack
 import com.luc4n3x.levyra.domain.ExploreCatalog
 import com.luc4n3x.levyra.domain.ExploreCategory
+import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
+import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
 import com.luc4n3x.levyra.ui.i18n.playlistImportFailureMessage
@@ -1278,6 +1280,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     val miniPlayerStudio: StateFlow<MiniPlayerStudioState> = appearance.miniPlayerStudio
     val navigationStudio: StateFlow<NavigationStudioState> = appearance.navigationStudio
     val customThemes: StateFlow<List<LevyraCustomTheme>> = appearance.customThemes
+    private val _termsRequired = MutableStateFlow(legalTermsRequired(preferences.termsAcceptedVersion()))
+    val termsRequired: StateFlow<Boolean> = _termsRequired.asStateFlow()
     private val _onboardingArtwork = MutableStateFlow<Map<String, List<String>>>(emptyMap())
     val onboardingArtwork: StateFlow<Map<String, List<String>>> = _onboardingArtwork.asStateFlow()
     private val onboardingArtworkJobs = mutableMapOf<String, Job>()
@@ -3555,6 +3559,11 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (trimmed == _state.value.userName) return
         preferences.setUserName(trimmed)
         _state.update { it.copy(userName = trimmed) }
+    }
+
+    fun acceptTerms() {
+        preferences.setTermsAcceptedVersion(LEGAL_TERMS_VERSION)
+        _termsRequired.value = false
     }
 
     fun completeOnboarding(name: String, tasteIds: Set<String>, languageCode: String) {

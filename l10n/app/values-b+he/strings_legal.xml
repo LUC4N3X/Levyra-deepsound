@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">תנאים והגבלות</string>
+    <string name="legal_terms_subtitle">נא לקרוא ולאשר לפני שממשיכים.</string>
+    <string name="legal_terms_summary">בקצרה: Levyra היא תוכנה עצמאית ואינה מארחת מוזיקה. האחריות למה שאתם מנגנים, מורידים או משתפים, ולכך שיש לכם זכות לעשות זאת, היא שלכם.</string>
+    <string name="legal_terms_section_title_0">תוכנה עצמאית</string>
+    <string name="legal_terms_section_body_0">Levyra היא תוכנה עצמאית בקוד פתוח המופצת ברישיון GNU GPL v3.0. היא אינה קשורה לשירות סטרימינג, לחברת תקליטים, למו״ל, לאמן או לבעל זכויות כלשהו, ואינה מאושרת או ממומנת על ידם. כל השמות, הלוגואים וסימני המסחר שייכים לבעליהם.</string>
+    <string name="legal_terms_section_title_1">אין תוכן, אין רישיון</string>
+    <string name="legal_terms_section_body_1">Levyra אינה מארחת, שומרת, מעלה, מפיצה או מוכרת מוזיקה, וידאו, עטיפות, מילות שירים או מטא־נתונים, ואינה מעניקה רישיון לאף אחד מהם. כל מה שאתם רואים או שומעים מגיע משירותים ומקורות של צד שלישי שאתם בוחרים לגשת אליהם, וממשיך להיות רכוש בעלי הזכויות.</string>
+    <string name="legal_terms_section_title_2">האחריות שלכם</string>
+    <string name="legal_terms_section_body_2">רק אתם מחליטים מה לנגן, להוריד, להמיר, לייצא, לשמור במטמון או לשתף באמצעות Levyra, ורק אתם אחראים לכך. עליכם להחזיק באישור, ברישיון או בבסיס חוקי אחר, ולציית לדיני זכויות היוצרים, לדין המקומי ולתנאים של כל שירות. שימוש אישי או לא מסחרי אינו הופך שימוש לחוקי כשלעצמו.</string>
+    <string name="legal_terms_section_title_3">שימוש אסור</string>
+    <string name="legal_terms_section_body_3">אין להשתמש ב־Levyra לפיראטיות, להפרת זכויות יוצרים, לגישה לא מורשית לחשבונות או לשירותים, לעקיפת אמצעי הגנה טכניים במקום שבו החוק אוסר זאת, או לכל מטרה בלתי חוקית אחרת. לעולם אל תשתמשו בפרטי גישה, באסימונים או בחשבונות שאינם שלכם.</string>
+    <string name="legal_terms_section_title_4">שירותי צד שלישי</string>
+    <string name="legal_terms_section_body_4">שירותי צד שלישי עצמאיים מ־Levyra ויש להם תנאים, מדיניות והגבלות משלהם. הם רשאים לשנות, להגביל או לחסום גישה בכל עת, ודבר זה עלול להגביל או להשעות את החשבון שלכם. Levyra אינה יכולה להבטיח ששירות, מקור או תכונה כלשהם ימשיכו לפעול, והשימוש בהם הוא על אחריותכם בלבד.</string>
+    <string name="legal_terms_section_title_5">ללא אחריות</string>
+    <string name="legal_terms_section_body_5">Levyra מסופקת “כמות שהיא” ו“כפי שהיא זמינה”, ללא אחריות מכל סוג, מפורשת או משתמעת, לרבות סחירות, התאמה למטרה מסוימת, אי־הפרה, דיוק, אבטחה ותפעול רציף או נטול שגיאות, במידה המרבית המותרת בדין.</string>
+    <string name="legal_terms_section_title_6">הגבלת אחריות</string>
+    <string name="legal_terms_section_body_6">במידה המרבית המותרת בדין, מחברי Levyra, מתחזקיה, התורמים לה ומפיציה אינם אחראים לכל נזק ישיר, עקיף, מקרי, מיוחד או תוצאתי, לאובדן נתונים, להגבלת חשבון, לאובדן גישה או לתביעות של צד שלישי הנובעים מהשימוש ב־Levyra או מאי־היכולת להשתמש בה, או מכל תוכן או שירות שאליו הגעתם דרכה.</string>
+    <string name="legal_terms_section_title_7">שיפוי</string>
+    <string name="legal_terms_section_body_7">במידה המותרת בדין, אתם מסכימים להגן על מחברי Levyra, מתחזקיה, התורמים לה ומפיציה ולשפותם בגין כל תביעה, הפסד, חבות או הוצאה, לרבות שכר טרחת עורך דין, הנובעים מהשימוש שלכם ב־Levyra, מהפרת תנאים אלה או מהפרת כל דין או זכות של צד שלישי.</string>
+    <string name="legal_terms_section_title_8">פרטיות</string>
+    <string name="legal_terms_section_body_8">ל־Levyra אין מעקב או ניתוח נתונים משלה. הנתונים שלכם נשארים במכשיר, אלא אם תשתמשו בתכונה שפונה לשירות של צד שלישי, ואז הוא מטפל בהם לפי התנאים ומדיניות הפרטיות שלו.</string>
+    <string name="legal_terms_section_title_9">בעלי זכויות</string>
+    <string name="legal_terms_section_body_9">אם אתם סבורים שחומר הנגיש דרך Levyra מפר את זכויותיכם, פנו למתחזקים דרך מאגר GitHub הרשמי כדי שניתן יהיה לבחון את הנושא. לגבי תוכן שמארח שירות אחר, פנו לאותו שירות.</string>
+    <string name="legal_terms_section_title_10">גיל וכשרות</string>
+    <string name="legal_terms_section_body_10">אתם מאשרים שאתם בגיל המאפשר לכם לקבל תנאים אלה לפי הדין החל עליכם, או שהורה או אפוטרופוס אישר אותם בשמכם.</string>
+    <string name="legal_terms_section_title_11">דין ושינויים</string>
+    <string name="legal_terms_section_body_11">אין באמור כאן כדי לשלול זכויות או חבויות שהדין אינו מאפשר לוותר עליהן או להחריגן, לרבות זכויות צרכן קוגנטיות. אם סעיף כלשהו אינו תקף, יתר הסעיפים יישארו בתוקף. תנאים אלה אינם ייעוץ משפטי ועשויים להתעדכן; יתבקשו מכם לאשר כל גרסה חדשה לפני שתמשיכו להשתמש ב־Levyra.</string>
+    <string name="legal_terms_accept_check">קראתי ואני מאשר/ת את התנאים וההגבלות הללו, ואני משתמש/ת ב־Levyra על אחריותי.</string>
+    <string name="legal_terms_accept_button">אישור והמשך</string>
+    <string name="legal_terms_decline_button">דחייה ויציאה</string>
+    <string name="legal_terms_full_notice">קריאת ההודעה המשפטית המלאה</string>
+</resources>

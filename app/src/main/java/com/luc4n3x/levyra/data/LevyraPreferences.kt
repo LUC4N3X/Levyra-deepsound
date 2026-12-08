@@ -385,6 +385,12 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write { it[KEY_YOUTUBE_MUSIC_INTRO_SEEN] = true }
     }
 
+    fun termsAcceptedVersion(): Int = read { it[KEY_TERMS_ACCEPTED_VERSION] ?: 0 }
+
+    fun setTermsAcceptedVersion(version: Int) {
+        write { it[KEY_TERMS_ACCEPTED_VERSION] = version }
+    }
+
     fun supportPromptState(): SupportPromptState = read {
         SupportPromptState(
             versionCode = it[KEY_SUPPORT_PROMPT_VERSION] ?: 0,
@@ -1744,6 +1750,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_RELAY_DEVICE_NAME = stringPreferencesKey("relay_device_name")
         val KEY_ONBOARDED = booleanPreferencesKey("onboarded")
         val KEY_YOUTUBE_MUSIC_INTRO_SEEN = booleanPreferencesKey("youtube_music_intro_seen")
+        val KEY_TERMS_ACCEPTED_VERSION = intPreferencesKey("terms_accepted_version")
         val KEY_SUPPORT_PROMPT_VERSION = intPreferencesKey("support_prompt_version")
         val KEY_SUPPORT_PROMPT_OPENS = intPreferencesKey("support_prompt_opens")
         val KEY_SUPPORT_PROMPT_LAST_OPEN_AT = longPreferencesKey("support_prompt_last_open_at")

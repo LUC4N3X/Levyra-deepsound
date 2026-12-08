@@ -50,6 +50,9 @@ import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
+import com.luc4n3x.levyra.desktop.app.ui.screens.LegalTermsScreen
+import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
+import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
 import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
 import com.luc4n3x.levyra.desktop.app.ui.player.relayNoticeText
@@ -106,7 +109,7 @@ import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext
 
 @Composable
-fun LevyraRoot(model: LevyraAppModel) {
+fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     val settings by model.settings.collectAsState()
     val localMusic by model.localMusicController.state.collectAsState()
     val audioOutputDevices by model.playbackController.audioOutputDevices.collectAsState()
@@ -232,7 +235,13 @@ fun LevyraRoot(model: LevyraAppModel) {
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
             ) {
-                if (!settings.onboardingCompleted) {
+                if (legalTermsRequired(settings.termsAcceptedVersion)) {
+                    LegalTermsScreen(
+                        language = settings.language,
+                        onAccept = { model.updateSettings { it.copy(termsAcceptedVersion = LEGAL_TERMS_VERSION) } },
+                        onDecline = onExit
+                    )
+                } else if (!settings.onboardingCompleted) {
                     OnboardingScreen(
                         initialSettings = settings,
                         onLanguagePreview = { language ->

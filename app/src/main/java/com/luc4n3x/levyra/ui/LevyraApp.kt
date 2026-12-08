@@ -3144,6 +3144,8 @@ fun LevyraApp(
                 modifier = Modifier.zIndex(18f)
             )
 
+            LegalTermsOverlay(viewModel, state.languageCode, onExitApplication)
+
             AnimatedVisibility(visible = state.showOnboarding, enter = overlayEnter, exit = overlayExit) {
                 if (state.showOnboarding) {
                     val onboardingArtwork by viewModel.onboardingArtwork.collectAsStateWithLifecycle()

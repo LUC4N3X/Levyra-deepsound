@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Termos e condições</string>
+    <string name="legal_terms_subtitle">Leia e aceite antes de continuar.</string>
+    <string name="legal_terms_summary">Resumindo: o Levyra é um software independente e não hospeda música. Você é responsável pelo que reproduz, baixa ou compartilha e por ter o direito de fazer isso.</string>
+    <string name="legal_terms_section_title_0">Software independente</string>
+    <string name="legal_terms_section_body_0">O Levyra é um software independente e de código aberto, lançado sob a licença GNU GPL v3.0. Ele não é afiliado, aprovado nem patrocinado por nenhum serviço de streaming, gravadora, editora, artista ou titular de direitos. Todos os nomes, logotipos e marcas pertencem aos respectivos proprietários.</string>
+    <string name="legal_terms_section_title_1">Sem conteúdo, sem licença</string>
+    <string name="legal_terms_section_body_1">O Levyra não hospeda, armazena, envia, distribui nem vende músicas, vídeos, capas, letras ou metadados, e não concede nenhuma licença sobre eles. Tudo o que você vê ou ouve vem de serviços e fontes de terceiros que você escolhe acessar e continua sendo propriedade dos respectivos titulares de direitos.</string>
+    <string name="legal_terms_section_title_2">Sua responsabilidade</string>
+    <string name="legal_terms_section_body_2">Só você decide o que reproduz, baixa, converte, exporta, armazena em cache ou compartilha com o Levyra, e só você é responsável por isso. Você precisa ter autorização, licença ou outra base legal e cumprir a lei de direitos autorais, a legislação local e os termos de cada serviço. O uso pessoal ou não comercial não torna, por si só, um uso lícito.</string>
+    <string name="legal_terms_section_title_3">Usos proibidos</string>
+    <string name="legal_terms_section_body_3">Não use o Levyra para pirataria, violação de direitos autorais, acesso não autorizado a contas ou serviços, contornar medidas técnicas de proteção quando a lei proibir ou qualquer outra finalidade ilícita. Nunca use credenciais, tokens ou contas que não sejam seus.</string>
+    <string name="legal_terms_section_title_4">Serviços de terceiros</string>
+    <string name="legal_terms_section_body_4">Os serviços de terceiros são independentes do Levyra e têm seus próprios termos, políticas e restrições. Eles podem alterar, restringir ou bloquear o acesso a qualquer momento, o que pode limitar ou suspender sua conta. O Levyra não pode garantir que um serviço, fonte ou recurso continue funcionando, e você os usa por sua conta e risco.</string>
+    <string name="legal_terms_section_title_5">Sem garantia</string>
+    <string name="legal_terms_section_body_5">O Levyra é fornecido “como está” e “conforme disponível”, sem garantias de qualquer tipo, expressas ou implícitas, incluindo comercialização, adequação a uma finalidade específica, não violação de direitos, precisão, segurança e funcionamento ininterrupto ou sem erros, na máxima extensão permitida por lei.</string>
+    <string name="legal_terms_section_title_6">Limitação de responsabilidade</string>
+    <string name="legal_terms_section_body_6">Na máxima extensão permitida por lei, os autores, mantenedores, colaboradores e distribuidores do Levyra não respondem por danos diretos, indiretos, incidentais, especiais ou consequentes, perda de dados, restrição de conta, perda de acesso ou reivindicações de terceiros decorrentes do uso ou da impossibilidade de uso do Levyra, ou de qualquer conteúdo ou serviço acessado por meio dele.</string>
+    <string name="legal_terms_section_title_7">Indenização</string>
+    <string name="legal_terms_section_body_7">Na medida permitida por lei, você concorda em defender e isentar de responsabilidade os autores, mantenedores, colaboradores e distribuidores do Levyra em relação a qualquer reivindicação, perda, responsabilidade ou despesa, incluindo honorários advocatícios, decorrente do seu uso do Levyra, do descumprimento destes termos ou da violação de qualquer lei ou direito de terceiros.</string>
+    <string name="legal_terms_section_title_8">Privacidade</string>
+    <string name="legal_terms_section_body_8">O Levyra não tem rastreamento nem análise próprios. Seus dados permanecem no seu dispositivo, a menos que você use um recurso que contate um serviço de terceiros, que os trata conforme seus próprios termos e sua política de privacidade.</string>
+    <string name="legal_terms_section_title_9">Titulares de direitos</string>
+    <string name="legal_terms_section_body_9">Se você acredita que algum material acessível pelo Levyra viola seus direitos, entre em contato com os mantenedores pelo repositório oficial no GitHub para que a questão seja analisada. Para conteúdo hospedado por outro serviço, entre em contato com esse serviço.</string>
+    <string name="legal_terms_section_title_10">Idade e capacidade</string>
+    <string name="legal_terms_section_body_10">Você confirma que tem idade suficiente para aceitar estes termos segundo a lei que se aplica a você, ou que um dos pais ou o responsável legal os aceitou em seu nome.</string>
+    <string name="legal_terms_section_title_11">Lei e alterações</string>
+    <string name="legal_terms_section_body_11">Nada aqui elimina direitos ou responsabilidades que a lei não permite renunciar ou excluir, incluindo direitos obrigatórios do consumidor. Se uma cláusula for inválida, as demais continuam em vigor. Estes termos não são aconselhamento jurídico e podem ser atualizados; você precisará aceitar qualquer nova versão antes de continuar usando o Levyra.</string>
+    <string name="legal_terms_accept_check">Li e aceito estes Termos e condições e uso o Levyra por minha conta e responsabilidade.</string>
+    <string name="legal_terms_accept_button">Aceitar e continuar</string>
+    <string name="legal_terms_decline_button">Recusar e sair</string>
+    <string name="legal_terms_full_notice">Ler o aviso legal completo</string>
+</resources>
