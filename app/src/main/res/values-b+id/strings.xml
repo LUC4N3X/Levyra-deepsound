@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Menghubungkan ke pemutar</string>
     <string name="car_now_playing">Sedang diputar</string>
     <string name="car_queue">Antrean</string>
-    <string name="notification_favorite_add">Tambahkan ke favorit</string>
-    <string name="notification_favorite_remove">Hapus dari favorit</string>
-    <string name="notification_shuffle_enable">Aktifkan acak</string>
-    <string name="notification_shuffle_disable">Nonaktifkan acak</string>
-    <string name="notification_repeat_off">Ulangi nonaktif</string>
-    <string name="notification_repeat_all">Ulangi semua</string>
-    <string name="notification_repeat_one">Ulangi satu</string>
-    <string name="tile_recognize_music">Kenali musik</string>
-    <string name="tile_playback">Pemutaran</string>
-    <string name="shortcut_search">Cari</string>
-    <string name="shortcut_library">Koleksi</string>
-    <string name="shortcut_recognition">Kenali musik</string>
-    <string name="shortcut_resume">Lanjutkan pemutaran</string>
-    <string name="widget_original_label">Asli (default)</string>
-    <string name="widget_studio_mini_desc">Pemutar ringkas dengan sampul</string>
-    <string name="widget_studio_slim_desc">Kontrol ramping dalam satu baris</string>
-    <string name="widget_studio_expressive_desc">Pemutar lengkap dengan progres</string>
-    <string name="widget_studio_hero_desc">Sampul besar, pemutar premium</string>
-    <string name="widget_studio_immersive_desc">Sampul, antrean, lirik, dan lainnya</string>
-    <string name="widget_studio_vinyl_desc">Pemutar dengan sampul gaya piringan hitam</string>
-    <string name="widget_studio_quick_desc">Flow, favorit, unduhan, dan lainnya</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Musik yang dioptimalkan untuk Android Auto</string>
     <string name="car_home_subtitle">Mix cepat, offline, dan tangga lagu</string>
@@ -75,8 +54,30 @@
     <string name="car_album_unavailable">Album tidak tersedia</string>
     <string name="car_artist_unavailable">Artis tidak tersedia</string>
     <string name="car_item_unavailable">Item tidak tersedia</string>
-    <string name="car_artist_folder_subtitle">Lagu, favorit, dan saran</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="other">%1$d lagu</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Lagu, favorit, dan saran</string>
+    <string name="notification_favorite_add">Tambahkan ke favorit</string>
+    <string name="notification_favorite_remove">Hapus dari favorit</string>
+    <string name="notification_shuffle_enable">Aktifkan acak</string>
+    <string name="notification_shuffle_disable">Nonaktifkan acak</string>
+    <string name="notification_repeat_off">Ulangi nonaktif</string>
+    <string name="notification_repeat_all">Ulangi semua</string>
+    <string name="notification_repeat_one">Ulangi satu</string>
+    <string name="tile_recognize_music">Kenali musik</string>
+    <string name="tile_playback">Pemutaran</string>
+    <string name="shortcut_search">Cari</string>
+    <string name="shortcut_library">Koleksi</string>
+    <string name="shortcut_recognition">Kenali musik</string>
+    <string name="shortcut_resume">Lanjutkan pemutaran</string>
+    <string name="widget_original_label">Asli (default)</string>
+    <string name="widget_studio_mini_desc">Pemutar ringkas dengan sampul</string>
+    <string name="widget_studio_slim_desc">Kontrol ramping dalam satu baris</string>
+    <string name="widget_studio_expressive_desc">Pemutar lengkap dengan progres</string>
+    <string name="widget_studio_hero_desc">Sampul besar, pemutar premium</string>
+    <string name="widget_studio_immersive_desc">Sampul, antrean, lirik, dan lainnya</string>
+    <string name="widget_studio_vinyl_desc">Pemutar dengan sampul gaya piringan hitam</string>
+    <string name="widget_studio_quick_desc">Flow, favorit, unduhan, dan lainnya</string>
 </resources>
