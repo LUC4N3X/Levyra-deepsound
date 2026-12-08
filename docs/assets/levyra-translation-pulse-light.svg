@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="384" viewBox="0 0 1100 384" role="img" aria-label="Levyra localization coverage: 100% across 47 languages">
-  <title>Levyra localization coverage: 100% across 47 languages</title>
-  <desc>English: 100%, Italiano: 100%, Español: 100%, Français: 100%, Deutsch: 100%, Português (Portugal): 100%, Português (Brasil): 100%, Nederlands: 100%, Polski: 100%, Română: 100%, Ελληνικά: 100%, Svenska: 100%, Dansk: 100%, Čeština: 100%, Slovenčina: 100%, Hrvatski: 100%, Српски: 100%, Shqip: 100%, Български: 100%, Magyar: 100%, Suomi: 100%, Eesti: 100%, Norsk bokmål: 100%, Català: 100%, Українська: 100%, Русский: 100%, Қазақша: 100%, Türkçe: 100%, العربية: 100%, فارسی: 100%, 简体中文: 100%, 繁體中文: 100%, 日本語: 100%, 한국어: 100%, हिन्दी: 100%, বাংলা: 100%, اردو: 100%, தமிழ்: 100%, తెలుగు: 100%, मराठी: 100%, ગુજરાતી: 100%, Bahasa Indonesia: 100%, Bahasa Melayu: 100%, Tiếng Việt: 100%, ไทย: 100%, Filipino: 100%, עברית: 100%</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="384" viewBox="0 0 1100 384" role="img" aria-label="Levyra localization coverage: 99% across 47 languages">
+  <title>Levyra localization coverage: 99% across 47 languages</title>
+  <desc>English: 100%, Italiano: 98%, Español: 99%, Français: 98%, Deutsch: 98%, Português (Portugal): 99%, Português (Brasil): 99%, Nederlands: 98%, Polski: 100%, Română: 99%, Ελληνικά: 100%, Svenska: 99%, Dansk: 98%, Čeština: 100%, Slovenčina: 100%, Hrvatski: 100%, Српски: 100%, Shqip: 100%, Български: 100%, Magyar: 100%, Suomi: 100%, Eesti: 100%, Norsk bokmål: 99%, Català: 99%, Українська: 100%, Русский: 100%, Қазақша: 100%, Türkçe: 100%, العربية: 100%, فارسی: 100%, 简体中文: 100%, 繁體中文: 99%, 日本語: 100%, 한국어: 100%, हिन्दी: 100%, বাংলা: 100%, اردو: 100%, தமிழ்: 100%, తెలుగు: 100%, मराठी: 100%, ગુજરાતી: 100%, Bahasa Indonesia: 98%, Bahasa Melayu: 99%, Tiếng Việt: 100%, ไทย: 100%, Filipino: 94%, עברית: 100%</desc>
   <style>
     text { font-family: Roboto,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
     .eyebrow { fill: #295498; font-size: 12.5px; font-weight: 720; letter-spacing: 1.7px; }
@@ -19,9 +19,9 @@
   <text x="50" y="170" class="hero">47</text>
   <text x="54" y="206" class="hero-label">languages</text>
   <text x="54" y="242" class="meta">Five writing systems</text>
-  <text x="54" y="264" class="meta">1,320+ app strings</text>
+  <text x="54" y="264" class="meta">3,854+ app strings</text>
   <path d="M 253.13 231.43 A 11.22 11.22 0 0 1 274.87 231.43 A 11.22 11.22 0 0 1 293.70 242.30 A 11.22 11.22 0 0 1 304.57 261.13 A 11.22 11.22 0 0 1 304.57 282.87 A 11.22 11.22 0 0 1 293.70 301.70 A 11.22 11.22 0 0 1 274.87 312.57 A 11.22 11.22 0 0 1 253.13 312.57 A 11.22 11.22 0 0 1 234.30 301.70 A 11.22 11.22 0 0 1 223.43 282.87 A 11.22 11.22 0 0 1 223.43 261.13 A 11.22 11.22 0 0 1 234.30 242.30 A 11.22 11.22 0 0 1 253.13 231.43 Z" fill="#C8DCFD"/>
-  <text x="264" y="269" text-anchor="middle" class="status">100%</text>
+  <text x="264" y="269" text-anchor="middle" class="status">99%</text>
   <text x="264" y="285" text-anchor="middle" class="status-sub">COMPLETE</text>
   <path d="M 408.00 16.00 H 1032.00 A 52 52 0 0 1 1084.00 68.00 V 68.00 A 52 52 0 0 1 1032.00 120.00 H 390.00 A 34 34 0 0 1 356.00 86.00 V 68.00 A 52 52 0 0 1 408.00 16.00 Z" fill="#E1ECFF"/>
   <text x="390" y="58" fill="#132C54" class="tile-label">LATIN</text>
