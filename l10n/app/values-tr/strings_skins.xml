@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Tür</string>
     <string name="apple_artist_hometown">Memleket</string>
     <string name="apple_artist_top_videos">Popüler videolar</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Otomatik kaydırma</string>
     <string name="apple_lyrics_lyrics_style">Şarkı sözü stili</string>
     <string name="apple_lyrics_original_lyrics">Orijinal sözler</string>
     <string name="apple_lyrics_skin_default">Tema varsayılanı</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Albüm</string>
     <string name="apple_music_search_artist">Sanatçı</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Çalma listesi</string>
     <string name="apple_music_search_song">Şarkı</string>
     <string name="apple_music_search_top_results">En iyi sonuçlar</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Bu liste yüklenemedi.</string>
     <string name="apple_music_editorial_offline">Son kaydedilen editoryal bölümler gösteriliyor.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d şarkı</string>
     <string name="apple_music_songs_one">%1$d şarkı</string>
     <string name="apple_music_updated">Güncellendi</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Karanlık bir dinleme odası. Kapaklar gerçek derinlikte bir rafta durur ve her plak bir pikaba konar.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Uygula</string>
     <string name="color_picker_brightness_label">Parlaklık</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Yeni</string>
     <string name="color_picker_subtitle">Tonu, doygunluğu ve parlaklığı ayarlamak için palete dokunun veya sürükleyin</string>
     <string name="color_picker_title">Renk seçici</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Kaydırırken mini oynatıcıyı ve gezinme çubuğunu kompakt bir dock içinde birleştirir. Yeniden genişletmek için yukarı kaydırın.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Kaydırırken mini oynatıcı ve gezinme çubuğunun nasıl tepki vereceği.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Kaydırma efekti</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Gezinmeyi kapat</string>
     <string name="floating_nav_expand">Gezinmeyi aç</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Ekranın kenarında, her bölüme hızlıca erişmek için taşınabilir bir panel. Yukarı veya aşağı sürükleyin ya da tarafı değiştirmek için ekranın karşısına sürükleyin.</string>
     <string name="floating_nav_switch_side">Diğer tarafa taşı</string>
     <string name="floating_nav_title">Kayan kenar çubuğu</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Bulanıklık</string>
     <string name="glass_studio_disabled_note">Bu denetimleri kullanmak için arayüz ayarlarından Liquid Glass\'ı açın.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Ton</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Saydamlık</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Ekle</string>
     <string name="home_composition_albums_for_you">Dinlediklerine göre seçilen albümler.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Renkler, oynatıcı, gezinme ve tüm kitaplığın.</string>
     <string name="home_composition_to_add">Eklenebilir</string>
     <string name="home_composition_trending_artists">Şu an dinlenen sanatçılar.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Gelişmiş</string>
     <string name="home_studio_apply">Uygula</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stil</string>
     <string name="home_studio_subtitle">Stiller, bölümler ve düzenler</string>
     <string name="home_studio_title">Ana sayfayı özelleştir</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Dinlediklerine göre</string>
     <string name="home_subtitle_chart_market">Şu an en çok dinlenenler</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Keşfedilecek yeni isimler</string>
     <string name="home_subtitle_trending_artists">Yakınında popüler</string>
     <string name="home_subtitle_trending_videos">Şu an trend</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Görünüm</string>
     <string name="mini_player_studio_artwork_shape">Kapak şekli</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editoryal</string>
     <string name="mini_player_studio_typo_standard">Standart</string>
     <string name="mini_player_studio_typography">Tipografi</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Geçmiş</string>
     <string name="mono_home_all">Tümü</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Sana özel</string>
     <string name="mono_home_tracks_count">%d şarkı</string>
     <string name="mono_home_trending_overline">Trendler</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Müziği öne çıkaran koyu minimalizm. Tek renkli tipografi, tek bir buz vurgusu ve seninle birlikte hareket eden bir dock.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Tarz</string>
     <string name="mood_style_values_1">Karışık</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Neşeli</string>
     <string name="mood_style_values_8">Eğrinin yüksekliği enerjidir. Ton, şarkıların bu noktada ne kadar hüzünlü ya da neşeli hissettirdiğidir. İkisi de yalnızca şarkı seçer; hızı ya da perdeyi asla değiştirmez.</string>
     <string name="mood_style_values_9">Nokta {n}: enerji %{e}, ton %{b}</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Gelişmiş seçenekler</string>
     <string name="navigation_studio_artwork_hint">Renkler çalan şarkının kapağını izler.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Nötr</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Canlı</string>
-
     <!-- Prism -->
     <string name="prism_accent">Vurgu rengi</string>
     <string name="prism_appearance">Görünüm</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafit levhalar, keskin çaprazlar ve rengini kapaktan alan cesur bir bant.</string>
     <string name="prism_translucency">Yarı saydam efektler</string>
     <string name="prism_you_tube_music_body">Resmi olmayan tema. Siyah yüzeyler, kapak rengine bürünen geçişler, ruh hali çipleri, hızlı seçim sütunları, sekme çubuğuna oturan düz mini oynatıcı ve kapak rengine bürünen oynatıcı. Google veya YouTube ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Haftanın albümü</string>
     <string name="qobuz_skin_artist">Sanatçı</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Parça</string>
     <string name="qobuz_skin_welcome_body">Levyra\'nın yalnızca senin için çaldıklarından oluşturduğu bir miks.</string>
     <string name="qobuz_skin_welcome_title">Hayatımın film müziği</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Hesaplar ve hizmetler</string>
     <string name="settings_hub_advanced">Gelişmiş</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Sistem</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Ne zaman indirilsin</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Kişisel ayarlarınla Levyra\'nın özgün arayüzü.</string>
     <string name="skin_managed">Görünümü Nocturne 78 yönetir. Değiştirmek için Levyra Default\'a geç. Önceki seçimlerin saklanır.</string>
     <string name="skin_nocturne_body">AMOLED siyah, grafit ve kehribar.</string>
     <string name="skin_title">Görünüm</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth kulaklık</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth hoparlör</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Kaydet</string>
     <string name="smart_audio_smart_subtitle">Sesiniz kullandığınız cihazı takip eder</string>
     <string name="smart_audio_smart_title">Akıllı ses profilleri</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Dengeli</string>
     <string name="smart_music_adaptive_boost_now">Şu anki yükseltme</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Şefkatli</string>
     <string name="smart_music_tone_tense">Gergin</string>
     <string name="smart_music_tone_warm">Sıcak</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Ses görselleştirici</string>
     <string name="spectrum_analyzer">Analizör (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Zaman içinde frekanslar: daha parlak, daha yüksek ses demek</string>
     <string name="spectrum_subtitle">Oynatıcının altında müzikle birlikte hareket eder</string>
     <string name="spectrum_title">Görselleştirici</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: Şu anda en çok dinlenen şarkıların günlük güncellemesi.</string>
     <string name="spotify_chart_done">Bitti</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s ve daha fazlası</string>
     <string name="spotify_chart_search">Ara</string>
     <string name="spotify_chart_sort">Sırala</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Akıllı müzik profili</string>
     <string name="spotify_home_choose_artists">Sanatçılar</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albümler ve single\'lar</string>
     <string name="spotify_home_popular_artists">Trend sanatçılar</string>
     <string name="spotify_home_popular_radio">Kesintisiz radyo</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabetik</string>
     <string name="spotify_library_creator">Oluşturan</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Son eklenenler</string>
     <string name="spotify_library_recents">Son dinlenenler</string>
     <string name="spotify_library_sort_by">Sıralama ölçütü</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Senin için yeni çıkanlar</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Hakkında</string>
     <string name="spotify_skin_about_artist">Sanatçı hakkında</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s benzeri</string>
     <string name="spotify_skin_songs_by">%s şarkıları</string>
     <string name="spotify_skin_swipe_hint">Daha fazlasını görmek için yukarı kaydır</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">%d zirvesi</string>
     <string name="spotify_year_top_tracks">En iyi şarkılar</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Vurgu</string>
     <string name="theme_library_background">Arka plan</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">İkincil</string>
     <string name="theme_library_selected">Seçili</string>
     <string name="theme_library_surface">Yüzeyler</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Kapak kırpma</string>
     <string name="visual_craft_artwork_crop_subtitle">Kare olmayan kapakların kare çerçeveleri nasıl dolduracağı</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Kapak renkleri</string>
     <string name="visual_craft_tone_midnight">Gece yarısı</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Duvar kâğıdı renkleri bu cihazda kullanılamıyor. Bunun yerine Levyra tema renkleri kullanılıyor.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Ekle</string>
     <string name="widget_studio_add_unsupported">Başlatıcınız uygulamalardan widget eklemeyi desteklemiyor. Ana ekrana basılı tutup Widget\'ları açın.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Ana ekranınızda</string>
     <string name="widget_studio_your_widgets_hint">Özelleştirmek için bir widget\'a dokunun. Her biri kendi görünümünü korur.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Hakkında</string>
     <string name="you_tube_music_skin_daily_discovery">Günlük keşfiniz</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Abone ol</string>
     <string name="you_tube_music_skin_up_next">Sıradaki</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Senin oluşturduğun</string>
     <string name="youtube_music_home_load_failed">Müziğin yüklenemedi.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music oturumunun süresi doldu.</string>
     <string name="youtube_music_home_source">YouTube Music hesabından</string>
     <string name="youtube_music_home_title">Müziğin</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Kullanımda</string>
     <string name="youtube_music_link_add_account">Hesap ekle</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Bilgisayara ulaşılamadı. İkisinin aynı ağda olduğunu ve kodun hâlâ ekranda olduğunu kontrol edin.</string>
     <string name="youtube_music_link_use_account">Bu hesabı kullan</string>
     <string name="youtube_music_link_waiting">Telefon bekleniyor</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Hesaplar</string>
     <string name="youtube_music_add_account">Hesap ekle</string>
