@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.audio
 
 import kotlin.math.abs
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HeadphoneRendererResamplerTest {
@@ -31,7 +32,7 @@ class HeadphoneRendererResamplerTest {
     fun `impulse response stays bounded across rates`() {
         for (rate in intArrayOf(44_100, 48_000, 96_000, 192_000)) {
             val gain = impulseResponseSum(rate)
-            assert(abs(gain) < 2f) { "gain $gain at $rate is out of bounds" }
+            assertTrue("gain $gain at $rate is out of bounds", abs(gain) < 2f)
         }
     }
 }
