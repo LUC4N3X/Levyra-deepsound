@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Connectant amb el reproductor</string>
     <string name="car_now_playing">En reproducció</string>
     <string name="car_queue">Cua</string>
-    <string name="notification_favorite_add">Afegeix als preferits</string>
-    <string name="notification_favorite_remove">Treu dels preferits</string>
-    <string name="notification_shuffle_enable">Activa la reproducció aleatòria</string>
-    <string name="notification_shuffle_disable">Desactiva la reproducció aleatòria</string>
-    <string name="notification_repeat_off">Repetició desactivada</string>
-    <string name="notification_repeat_all">Repeteix-ho tot</string>
-    <string name="notification_repeat_one">Repeteix una</string>
-    <string name="tile_recognize_music">Reconeix música</string>
-    <string name="tile_playback">Reproducció</string>
-    <string name="shortcut_search">Cerca</string>
-    <string name="shortcut_library">Biblioteca</string>
-    <string name="shortcut_recognition">Reconeix música</string>
-    <string name="shortcut_resume">Reprèn la reproducció</string>
-    <string name="widget_original_label">Original (predeterminat)</string>
-    <string name="widget_studio_mini_desc">Reproductor compacte amb portada</string>
-    <string name="widget_studio_slim_desc">Controls fins en una fila</string>
-    <string name="widget_studio_expressive_desc">Reproductor complet amb progrés</string>
-    <string name="widget_studio_hero_desc">Portada gran, reproductor prèmium</string>
-    <string name="widget_studio_immersive_desc">Portada, cua, lletres i més</string>
-    <string name="widget_studio_vinyl_desc">Reproductor amb portada d\'estil vinil</string>
-    <string name="widget_studio_quick_desc">Flow, preferits, baixades i més</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Música optimitzada per a Android Auto</string>
     <string name="car_home_subtitle">Mescles ràpides, fora de línia i llistes</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Àlbum no disponible</string>
     <string name="car_artist_unavailable">Artista no disponible</string>
     <string name="car_item_unavailable">Element no disponible</string>
-    <string name="car_artist_folder_subtitle">Cançons, preferits i suggeriments</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d cançó</item>
         <item quantity="other">%1$d cançons</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Cançons, preferits i suggeriments</string>
+    <string name="notification_favorite_add">Afegeix als preferits</string>
+    <string name="notification_favorite_remove">Treu dels preferits</string>
+    <string name="notification_shuffle_enable">Activa la reproducció aleatòria</string>
+    <string name="notification_shuffle_disable">Desactiva la reproducció aleatòria</string>
+    <string name="notification_repeat_off">Repetició desactivada</string>
+    <string name="notification_repeat_all">Repeteix-ho tot</string>
+    <string name="notification_repeat_one">Repeteix una</string>
+    <string name="tile_recognize_music">Reconeix música</string>
+    <string name="tile_playback">Reproducció</string>
+    <string name="shortcut_search">Cerca</string>
+    <string name="shortcut_library">Biblioteca</string>
+    <string name="shortcut_recognition">Reconeix música</string>
+    <string name="shortcut_resume">Reprèn la reproducció</string>
+    <string name="widget_original_label">Original (predeterminat)</string>
+    <string name="widget_studio_mini_desc">Reproductor compacte amb portada</string>
+    <string name="widget_studio_slim_desc">Controls fins en una fila</string>
+    <string name="widget_studio_expressive_desc">Reproductor complet amb progrés</string>
+    <string name="widget_studio_hero_desc">Portada gran, reproductor prèmium</string>
+    <string name="widget_studio_immersive_desc">Portada, cua, lletres i més</string>
+    <string name="widget_studio_vinyl_desc">Reproductor amb portada d\'estil vinil</string>
+    <string name="widget_studio_quick_desc">Flow, preferits, baixades i més</string>
 </resources>
