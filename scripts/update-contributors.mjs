@@ -11,6 +11,7 @@ export const END_MARKER = '<!-- LEVYRA-CONTRIBUTORS:END -->';
 export const AVATARS_DIR = 'docs/assets/contributors';
 
 const GITHUB_LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?(?:\[bot\])?$/;
+const GITHUB_AVATAR_URL_RE = /^https:\/\/avatars\.githubusercontent\.com\/(?:u|in)\/\d+(?:\?[^#]*)?$/;
 const ALLOWED_AVATAR_MIME = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
 
 const escapeHtml = value => String(value)
@@ -43,12 +44,44 @@ export function profileUrlForEntry(entry) {
 }
 
 export function avatarUrlForEntry(entry) {
+  const rawAvatar = String(entry.avatar_url ?? '').trim();
+  if (GITHUB_AVATAR_URL_RE.test(rawAvatar)) {
+    const parsed = new URL(rawAvatar);
+    parsed.searchParams.set('s', '100');
+    return parsed.toString();
+  }
   const id = Number(entry.id);
+  return `https://avatars.githubusercontent.com/u/${id}?v=4&s=100`;
+}
+
+function isBotAccount(login, type) {
+  const lower = login.toLowerCase();
+  return type === 'Bot' || lower.endsWith('[bot]') || lower === 'weblate';
+}
+
+function normalizeContributor(entry) {
+  if (!entry) return null;
+  const type = String(entry.type ?? '');
+  if (type !== 'User' && type !== 'Bot') return null;
+
   const login = String(entry.login ?? '').trim();
-  const isAppBot = entry.type === 'Bot' || login.toLowerCase().endsWith('[bot]');
-  return isAppBot
-    ? `https://avatars.githubusercontent.com/in/${id}?v=4&s=104`
-    : `https://avatars.githubusercontent.com/u/${id}?v=4&s=104`;
+  const id = Number(entry.id);
+  const contributions = Number(entry.contributions ?? 1);
+  if (!GITHUB_LOGIN_RE.test(login) || !Number.isInteger(id) || id <= 0) return null;
+  if (!Number.isFinite(contributions) || contributions <= 0) return null;
+
+  return {
+    login,
+    slug: slugForLogin(login),
+    id,
+    type,
+    isBot: isBotAccount(login, type),
+    contributions,
+    displayName: String(entry.displayName ?? login).trim() || login,
+    profileUrl: profileUrlForEntry(entry),
+    avatarUrl: avatarUrlForEntry(entry),
+    avatarDataUri: typeof entry.avatarDataUri === 'string' ? entry.avatarDataUri : null,
+  };
 }
 
 export function collectContributors(entries) {
@@ -58,34 +91,11 @@ export function collectContributors(entries) {
 
   const byLogin = new Map();
   for (const entry of entries) {
-    if (!entry) continue;
-    const type = String(entry.type ?? '');
-    if (type !== 'User' && type !== 'Bot') continue;
-
-    const login = String(entry.login ?? '').trim();
-    const id = Number(entry.id);
-    const contributions = Number(entry.contributions ?? 1);
-    if (!login || !GITHUB_LOGIN_RE.test(login)) continue;
-    if (!Number.isInteger(id) || id <= 0) continue;
-    if (!Number.isFinite(contributions) || contributions <= 0) continue;
-
-    const isBot = type === 'Bot' || login.toLowerCase().endsWith('[bot]') || login.toLowerCase() === 'weblate';
-    const key = login.toLowerCase();
+    const normalized = normalizeContributor(entry);
+    if (!normalized) continue;
+    const key = normalized.login.toLowerCase();
     const existing = byLogin.get(key);
-    const normalized = {
-      login,
-      slug: slugForLogin(login),
-      id,
-      type,
-      isBot,
-      contributions,
-      displayName: String(entry.displayName ?? login).trim() || login,
-      profileUrl: profileUrlForEntry(entry),
-      avatarUrl: avatarUrlForEntry(entry),
-      avatarDataUri: typeof entry.avatarDataUri === 'string' ? entry.avatarDataUri : null,
-    };
-
-    if (!existing || contributions > existing.contributions) {
+    if (!existing || normalized.contributions > existing.contributions) {
       byLogin.set(key, normalized);
     }
   }
@@ -100,18 +110,18 @@ export function collectContributors(entries) {
 export function makeCircularAvatarSvg({ displayName, avatarDataUri }) {
   const label = escapeHtml(displayName);
   const imageNode = avatarDataUri
-    ? `<image x="3" y="3" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="${escapeHtml(avatarDataUri)}"/>`
-    : `<circle cx="28" cy="28" r="25" fill="#1E293B"/>`;
+    ? `<image x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="${escapeHtml(avatarDataUri)}"/>`
+    : `<circle cx="24" cy="24" r="23.5" fill="#1E293B"/>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="${label}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="${label}">
   <title>${label}</title>
   <defs>
     <clipPath id="avatar-clip">
-      <circle cx="28" cy="28" r="25"/>
+      <circle cx="24" cy="24" r="23.5"/>
     </clipPath>
   </defs>
   ${imageNode}
-  <circle cx="28" cy="28" r="25" fill="none" stroke="#8B949E" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="24" cy="24" r="23.5" fill="none" stroke="#8B949E" stroke-opacity="0.35" stroke-width="1"/>
 </svg>
 `;
 }
@@ -124,8 +134,8 @@ export function renderContributorWall(contributors, avatarsDir = AVATARS_DIR) {
   const items = contributors.map(contributor => {
     const safeName = escapeHtml(contributor.displayName);
     const safeUrl = escapeHtml(contributor.profileUrl);
-    const svgPath = `${avatarsDir}/${contributor.slug}.svg?v=1`;
-    return `  <a href="${safeUrl}" title="${safeName}"><img src="${svgPath}" width="50" height="50" alt="${safeName}"></a>`;
+    const svgPath = `${avatarsDir}/${contributor.slug}.svg?v=2`;
+    return `  <a href="${safeUrl}" title="${safeName}"><img src="${svgPath}" width="48" height="48" alt="${safeName}"></a>`;
   });
 
   return [
@@ -194,33 +204,43 @@ async function fetchAvatarDataUri(avatarUrl) {
   return `data:${mime};base64,${buffer.toString('base64')}`;
 }
 
-async function discoverExtraLoginsFromGitAndReviews(repository, bearer) {
-  const discovered = new Map();
+function recordExtraLogin(discovered, login, displayName, score) {
+  const cleanLogin = String(login ?? '').trim();
+  if (!cleanLogin || !GITHUB_LOGIN_RE.test(cleanLogin)) return;
+  const key = cleanLogin.toLowerCase();
+  if (!discovered.has(key)) {
+    discovered.set(key, { login: cleanLogin, displayName, score });
+  }
+}
 
+async function discoverLoginsFromGitLog(discovered) {
   try {
     const { stdout } = await execFileAsync('git', ['log', '--format=%ae%n%b'], { maxBuffer: 16 * 1024 * 1024 });
     if (/weblate\.org/i.test(stdout)) {
-      discovered.set('weblate', { displayName: 'Weblate', score: 25 });
+      recordExtraLogin(discovered, 'weblate', 'Weblate', 25);
     }
     if (/coderabbit/i.test(stdout)) {
-      discovered.set('coderabbitai[bot]', { displayName: 'CodeRabbit', score: 20 });
+      recordExtraLogin(discovered, 'coderabbitai[bot]', 'CodeRabbit', 20);
     }
     for (const match of stdout.matchAll(/Co-authored-by:\s*[^<\n]+<(?:\d+\+)?([A-Za-z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com>/gi)) {
-      const login = match[1].trim();
-      if (GITHUB_LOGIN_RE.test(login) && !discovered.has(login.toLowerCase())) {
-        discovered.set(login, { displayName: login, score: 5 });
-      }
+      recordExtraLogin(discovered, match[1], match[1].trim(), 5);
     }
   } catch {
     // Shallow checkouts may omit git log history; continue with API data.
   }
+}
 
+const KNOWN_REVIEW_BOTS = new Map([
+  ['coderabbitai[bot]', { displayName: 'CodeRabbit', score: 20 }],
+  ['greptile-apps[bot]', { displayName: 'Greptile', score: 15 }],
+]);
+
+async function discoverLoginsFromApi(discovered, repository, bearer) {
   try {
     const recentPrs = await githubRequestJson(`https://api.github.com/repos/${repository}/pulls?state=all&per_page=20`, bearer);
     for (const pr of recentPrs) {
-      const login = String(pr?.user?.login ?? '').trim();
-      if (login && GITHUB_LOGIN_RE.test(login) && pr.merged_at) {
-        discovered.set(login, { displayName: login, score: 5 });
+      if (pr?.merged_at && pr?.user?.login) {
+        recordExtraLogin(discovered, pr.user.login, pr.user.login, 5);
       }
     }
     const recentComments = await githubRequestJson(
@@ -229,16 +249,20 @@ async function discoverExtraLoginsFromGitAndReviews(repository, bearer) {
     );
     for (const comment of recentComments) {
       const login = String(comment?.user?.login ?? '').trim();
-      if (comment?.user?.type === 'Bot' && GITHUB_LOGIN_RE.test(login)) {
-        const lower = login.toLowerCase();
-        if (lower === 'coderabbitai[bot]') discovered.set(login, { displayName: 'CodeRabbit', score: 20 });
-        else if (lower === 'greptile-apps[bot]') discovered.set(login, { displayName: 'Greptile', score: 15 });
+      const botMeta = comment?.user?.type === 'Bot' ? KNOWN_REVIEW_BOTS.get(login.toLowerCase()) : null;
+      if (botMeta) {
+        recordExtraLogin(discovered, login, botMeta.displayName, botMeta.score);
       }
     }
   } catch {
     // Optional enrichment only.
   }
+}
 
+async function discoverExtraLoginsFromGitAndReviews(repository, bearer) {
+  const discovered = new Map();
+  await discoverLoginsFromGitLog(discovered);
+  await discoverLoginsFromApi(discovered, repository, bearer);
   return discovered;
 }
 
@@ -259,15 +283,16 @@ async function fetchRepositoryContributors(repository, bearer) {
   const known = new Set(all.map(item => String(item?.login ?? '').toLowerCase()).filter(Boolean));
   const extras = await discoverExtraLoginsFromGitAndReviews(repository, bearer);
 
-  for (const [login, meta] of extras.entries()) {
-    if (known.has(login.toLowerCase())) continue;
-    const profile = await fetchUserDetails(login, bearer);
+  for (const [key, meta] of extras.entries()) {
+    if (known.has(key)) continue;
+    const profile = await fetchUserDetails(meta.login, bearer);
     if (!profile || !profile.id) continue;
     all.push({
       login: profile.login,
       id: profile.id,
       type: profile.type,
       html_url: profile.html_url,
+      avatar_url: profile.avatar_url,
       contributions: meta.score,
       displayName: meta.displayName,
     });

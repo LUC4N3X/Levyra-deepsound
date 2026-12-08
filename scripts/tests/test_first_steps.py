@@ -19,6 +19,8 @@ class _SvgValidator(HTMLParser):
         self.root_attrs: dict[str, str | None] = {}
         self.closed_svg = False
         self.has_title = False
+        self.tag_stack: list[str] = []
+        self.balanced = True
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if self.root_tag is None:
@@ -26,10 +28,31 @@ class _SvgValidator(HTMLParser):
             self.root_attrs = dict(attrs)
         if tag == "title":
             self.has_title = True
+        self.tag_stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self.root_tag is None:
+            self.root_tag = tag
+            self.root_attrs = dict(attrs)
+        if tag == "title":
+            self.has_title = True
 
     def handle_endtag(self, tag: str) -> None:
+        if not self.tag_stack or self.tag_stack[-1] != tag:
+            self.balanced = False
+        else:
+            self.tag_stack.pop()
         if tag == "svg":
             self.closed_svg = True
+
+    def is_valid_svg(self) -> bool:
+        return (
+            self.balanced
+            and not self.tag_stack
+            and self.root_tag == "svg"
+            and self.closed_svg
+            and self.has_title
+        )
 
 
 class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
@@ -53,9 +76,7 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
                 parser = _SvgValidator()
                 parser.feed(raw)
                 parser.close()
-                self.assertEqual(parser.root_tag, "svg")
-                self.assertTrue(parser.closed_svg)
-                self.assertTrue(parser.has_title)
+                self.assertTrue(parser.is_valid_svg(), f"invalid SVG structure in {rel}")
                 self.assertEqual(parser.root_attrs.get("role"), "img")
                 self.assertTrue(parser.root_attrs.get("viewbox"))
                 self.assertIn(rel, readme)
@@ -102,6 +123,12 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertIn("update-readme-badges.yml", workflow)
         self.assertIn("git rebase origin/main", workflow)
 
+    def test_svg_validator_rejects_unbalanced_tags(self) -> None:
+        parser = _SvgValidator()
+        parser.feed('<svg role="img" viewBox="0 0 1 1"><title>x</title><g></svg>')
+        parser.close()
+        self.assertFalse(parser.is_valid_svg())
+
     def test_readme_contains_circular_contributor_wall_including_bots_and_weblate(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         match = re.search(
@@ -114,9 +141,10 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertIn("https://github.com/LUC4N3X", block)
         self.assertIn("weblate", block.lower())
         self.assertIn("coderabbit", block.lower())
+        self.assertIn("greptile", block.lower())
         self.assertIn("github-actions", block.lower())
         self.assertIn("dependabot", block.lower())
-        for rel in re.findall(r'src="(docs/assets/contributors/[a-z0-9-]+\.svg)\?v=1"', block):
+        for rel in re.findall(r'src="(docs/assets/contributors/[a-z0-9-]+\.svg)\?v=2"', block):
             asset = ROOT / rel
             self.assertTrue(asset.is_file(), f"missing contributor avatar {rel}")
             raw = asset.read_text(encoding="utf-8")
@@ -124,8 +152,8 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             parser = _SvgValidator()
             parser.feed(raw)
             parser.close()
-            self.assertEqual(parser.root_tag, "svg")
-            self.assertTrue(parser.closed_svg)
+            self.assertTrue(parser.is_valid_svg(), f"invalid contributor SVG {rel}")
+            self.assertIn('viewBox="0 0 48 48"', raw)
 
     def test_update_contributors_script_includes_bots_and_sorts_deterministically(self) -> None:
         node = shutil.which("node")
