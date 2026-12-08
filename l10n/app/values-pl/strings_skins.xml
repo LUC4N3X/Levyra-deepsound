@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Gatunek</string>
     <string name="apple_artist_hometown">Miejsce pochodzenia</string>
     <string name="apple_artist_top_videos">Najlepsze teledyski</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automatyczne przewijanie</string>
     <string name="apple_lyrics_lyrics_style">Styl tekstu</string>
     <string name="apple_lyrics_original_lyrics">Oryginalny tekst</string>
     <string name="apple_lyrics_skin_default">Domyślny dla skórki</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Wykonawca</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlista</string>
     <string name="apple_music_search_song">Utwór</string>
     <string name="apple_music_search_top_results">Najlepsze wyniki</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Nie udało się wczytać tej listy.</string>
     <string name="apple_music_editorial_offline">Wyświetlane są ostatnio zapisane sekcje redakcyjne.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">Utwory: %1$d</string>
     <string name="apple_music_songs_one">Utwory: %1$d</string>
     <string name="apple_music_updated">Zaktualizowano</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Ciemny pokój odsłuchowy. Okładki stoją na półce w prawdziwej głębi, a każda płyta ląduje na gramofonie.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Zastosuj</string>
     <string name="color_picker_brightness_label">Jasność</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Nowy</string>
     <string name="color_picker_subtitle">Dotknij palety lub przeciągnij, aby dopasować odcień, nasycenie i jasność</string>
     <string name="color_picker_title">Wybór koloru</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Podczas przewijania łączy miniodtwarzacz i pasek nawigacji w kompaktowy dock. Przewiń w górę, aby ponownie go rozwinąć.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Jak miniodtwarzacz i pasek nawigacji reagują podczas przewijania.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Efekt przewijania</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Zamknij nawigację</string>
     <string name="floating_nav_expand">Otwórz nawigację</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Przesuwalny panel na krawędzi ekranu zapewniający szybki dostęp do każdej sekcji. Przeciągnij go w górę lub w dół albo przez ekran, aby zmienić stronę.</string>
     <string name="floating_nav_switch_side">Przenieś na drugą stronę</string>
     <string name="floating_nav_title">Pływający pasek boczny</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Rozmycie</string>
     <string name="glass_studio_disabled_note">Włącz Liquid Glass w ustawieniach interfejsu, aby używać tych opcji.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Odcień</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Przezroczystość</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Dodaj</string>
     <string name="home_composition_albums_for_you">Albumy dobrane do tego, czego słuchasz.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Kolory, odtwarzacz, nawigacja i cała Twoja biblioteka.</string>
     <string name="home_composition_to_add">Do dodania</string>
     <string name="home_composition_trending_artists">Artyści, których teraz się słucha.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Zaawansowane</string>
     <string name="home_studio_apply">Zastosuj</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Styl</string>
     <string name="home_studio_subtitle">Style, sekcje i układy</string>
     <string name="home_studio_title">Dostosuj stronę główną</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Dopasowane do Twoich odsłuchań</string>
     <string name="home_subtitle_chart_market">Najczęściej słuchane teraz</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Nowe nazwiska do odkrycia</string>
     <string name="home_subtitle_trending_artists">Popularni w Twojej okolicy</string>
     <string name="home_subtitle_trending_videos">Teraz na topie</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Wygląd</string>
     <string name="mini_player_studio_artwork_shape">Kształt okładki</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Redakcyjna</string>
     <string name="mini_player_studio_typo_standard">Standardowa</string>
     <string name="mini_player_studio_typography">Typografia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Historia</string>
     <string name="mono_home_all">Wszystko</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Dla ciebie</string>
     <string name="mono_home_tracks_count">Utwory: %d</string>
     <string name="mono_home_trending_overline">Na topie</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Ciemny minimalizm z muzyką na pierwszym planie. Monochromatyczna typografia, jeden lodowy akcent i dok, który porusza się razem z tobą.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Styl</string>
     <string name="mood_style_values_1">Mieszany</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Radosny</string>
     <string name="mood_style_values_8">Wysokość krzywej to energia. Ton określa, jak melancholijnie lub radośnie brzmią utwory w tym punkcie. Oba tylko wybierają utwory i nigdy nie zmieniają tempa ani wysokości dźwięku.</string>
     <string name="mood_style_values_9">Punkt {n}: energia {e}%, ton {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Opcje zaawansowane</string>
     <string name="navigation_studio_artwork_hint">Kolory dopasowują się do okładki odtwarzanego utworu.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutralny</string>
     <string name="navigation_studio_tone_tonal">Tonalny</string>
     <string name="navigation_studio_tone_vivid">Żywy</string>
-
     <!-- Prism -->
     <string name="prism_accent">Akcent</string>
     <string name="prism_appearance">Wygląd</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafitowe płyty, ostre przekątne i wyrazisty pas przyjmujący kolor okładki.</string>
     <string name="prism_translucency">Efekty przezroczystości</string>
     <string name="prism_you_tube_music_body">Nieoficjalny motyw. Czarne powierzchnie, gradienty zabarwione okładką, chipy nastrojów, kolumny szybkich wyborów, płaski miniodtwarzacz na pasku kart i odtwarzacz zabarwiony okładką. Brak powiązań z Google lub YouTube i ich poparcia.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Album tygodnia</string>
     <string name="qobuz_skin_artist">Artysta</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Utwór</string>
     <string name="qobuz_skin_welcome_body">Mix, który Levyra tworzy tylko dla Ciebie na podstawie tego, czego słuchasz.</string>
     <string name="qobuz_skin_welcome_title">Moja ścieżka dźwiękowa</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Konta i usługi</string>
     <string name="settings_hub_advanced">Zaawansowane</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">System</string>
     <string name="settings_hub_video">Wideo</string>
     <string name="settings_hub_when_to_download">Kiedy pobierać</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Oryginalny interfejs Levyra z Twoimi ustawieniami.</string>
     <string name="skin_managed">Nocturne 78 ustala wygląd. Przełącz na Levyra Default, aby go zmienić. Poprzednie ustawienia są zachowane.</string>
     <string name="skin_nocturne_body">Czerń AMOLED, grafit i bursztyn.</string>
     <string name="skin_title">Skórka</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Słuchawki Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Głośnik Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Zapisz</string>
     <string name="smart_audio_smart_subtitle">Dźwięk podąża za używanym urządzeniem</string>
     <string name="smart_audio_smart_title">Inteligentne profile audio</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Zrównoważona</string>
     <string name="smart_music_adaptive_boost_now">Bieżące podgłośnienie</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Czuły</string>
     <string name="smart_music_tone_tense">Napięty</string>
     <string name="smart_music_tone_warm">Ciepły</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Wizualizer dźwięku</string>
     <string name="spectrum_analyzer">Analizator (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Częstotliwości w czasie: jaśniej znaczy głośniej</string>
     <string name="spectrum_subtitle">Porusza się w rytm muzyki na dole odtwarzacza</string>
     <string name="spectrum_title">Wizualizer</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: codzienna aktualizacja najczęściej odtwarzanych utworów.</string>
     <string name="spotify_chart_done">Gotowe</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s i wielu innych</string>
     <string name="spotify_chart_search">Wyszukaj</string>
     <string name="spotify_chart_sort">Sortuj</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Inteligentny profil muzyczny</string>
     <string name="spotify_home_choose_artists">Artyści</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albumy i single</string>
     <string name="spotify_home_popular_artists">Popularni artyści</string>
     <string name="spotify_home_popular_radio">Radio ciągłe</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabetycznie</string>
     <string name="spotify_library_creator">Twórca</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Ostatnio dodane</string>
     <string name="spotify_library_recents">Ostatnie</string>
     <string name="spotify_library_sort_by">Sortuj według</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Nowości dla ciebie</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Informacje</string>
     <string name="spotify_skin_about_artist">O wykonawcy</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Podobne do: %s</string>
     <string name="spotify_skin_songs_by">Utwory: %s</string>
     <string name="spotify_skin_swipe_hint">Przesuń w górę, aby zobaczyć więcej</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Najpopularniejsze utwory</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Akcent</string>
     <string name="theme_library_background">Tło</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Dodatkowy</string>
     <string name="theme_library_selected">Wybrany</string>
     <string name="theme_library_surface">Powierzchnie</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Kadrowanie okładek</string>
     <string name="visual_craft_artwork_crop_subtitle">Jak niekwadratowe okładki wypełniają kwadratowe ramki</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Kolory okładki</string>
     <string name="visual_craft_tone_midnight">Północ</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Kolory tapety są niedostępne na tym urządzeniu. Używane są kolory motywu Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Dodaj</string>
     <string name="widget_studio_add_unsupported">Launcher nie pozwala dodawać widżetów z aplikacji. Przytrzymaj ekran główny i otwórz Widżety.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Na ekranie głównym</string>
     <string name="widget_studio_your_widgets_hint">Dotknij widżetu, aby go dostosować. Każdy zachowuje swój wygląd.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Informacje</string>
     <string name="you_tube_music_skin_daily_discovery">Twoje codzienne odkrycie</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Subskrybuj</string>
     <string name="you_tube_music_skin_up_next">Następne</string>
     <string name="you_tube_music_skin_video">Wideo</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Utworzona przez Ciebie</string>
     <string name="youtube_music_home_load_failed">Nie udało się wczytać Twojej muzyki.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Sesja YouTube Music wygasła.</string>
     <string name="youtube_music_home_source">Z Twojego konta YouTube Music</string>
     <string name="youtube_music_home_title">Twoja muzyka</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">W użyciu</string>
     <string name="youtube_music_link_add_account">Dodaj konto</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Nie można połączyć się z komputerem. Sprawdź, czy oba urządzenia są w tej samej sieci, a kod nadal jest na ekranie.</string>
     <string name="youtube_music_link_use_account">Użyj tego konta</string>
     <string name="youtube_music_link_waiting">Czekam na telefon</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Konta</string>
     <string name="youtube_music_add_account">Dodaj konto</string>
