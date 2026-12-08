@@ -1457,12 +1457,12 @@
         <item quantity="other">%1$s tracks</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
-        <item quantity="one">1 track downloaded</item>
+        <item quantity="one">%1$s track downloaded</item>
         <item quantity="few">%1$s tracks downloaded</item>
         <item quantity="other">%1$s tracks downloaded</item>
     </plurals>
     <plurals name="core_saved_track_count">
-        <item quantity="one">1 track saved</item>
+        <item quantity="one">%1$s track saved</item>
         <item quantity="few">%1$s tracks saved</item>
         <item quantity="other">%1$s tracks saved</item>
     </plurals>
