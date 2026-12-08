@@ -6,7 +6,7 @@ import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Playlist
 import com.luc4n3x.levyra.domain.Track
-import java.text.Normalizer
+import com.luc4n3x.levyra.domain.normalizeCatalogText
 import java.util.Locale
 
 internal enum class LibraryCategory {
@@ -600,19 +600,9 @@ internal fun libraryDownloadForTrack(
 
 private val LibraryArtistSeparatorPattern =
     Regex("\\s+(?:feat\\.?|ft\\.?|x|×)\\s+|\\s*;\\s*|\\s+·\\s+", RegexOption.IGNORE_CASE)
-private val LibraryDiacriticsPattern = Regex("\\p{M}+")
-private val LibraryNonAlphanumericPattern = Regex("[^\\p{L}\\p{N}]+")
-private val LibraryWhitespacePattern = Regex("\\s+")
 private val GenericAlbumNames = setOf("single", "singolo", "unknown", "sconosciuto", "music", "musica")
 
-internal fun normalizeLibraryText(value: String): String {
-    return Normalizer.normalize(value, Normalizer.Form.NFD)
-        .replace(LibraryDiacriticsPattern, "")
-        .lowercase(Locale.ROOT)
-        .replace(LibraryNonAlphanumericPattern, " ")
-        .replace(LibraryWhitespacePattern, " ")
-        .trim()
-}
+internal fun normalizeLibraryText(value: String): String = normalizeCatalogText(value)
 
 private data class LibraryArtistMembership(
     val name: String,

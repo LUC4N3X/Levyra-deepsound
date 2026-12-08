@@ -16,6 +16,24 @@ class DesktopSettingsTest {
     }
 
     @Test
+    fun playlistTrackSortsDefaultEmptyRoundTripAndStayBounded() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertTrue(json.decodeFromString(DesktopSettings.serializer(), "{}").playlistTrackSorts.isEmpty())
+        val sorted = DesktopSettings(playlistTrackSorts = mapOf("a" to "TitleAscending", "b" to "NewestFirst"))
+        assertEquals(
+            sorted.playlistTrackSorts.toList(),
+            json.decodeFromString(DesktopSettings.serializer(), json.encodeToString(DesktopSettings.serializer(), sorted))
+                .playlistTrackSorts.toList()
+        )
+        val oversized = DesktopSettings(
+            playlistTrackSorts = (0..com.luc4n3x.levyra.domain.MAX_PLAYLIST_TRACK_SORTS).associate { "p$it" to "TitleAscending" } + ("" to "x")
+        ).sanitized()
+        assertEquals(com.luc4n3x.levyra.domain.MAX_PLAYLIST_TRACK_SORTS, oversized.playlistTrackSorts.size)
+        assertFalse("p0" in oversized.playlistTrackSorts)
+        assertFalse("" in oversized.playlistTrackSorts)
+    }
+
+    @Test
     fun languageChangesChartCountryAndPreservesContentCountry() {
         val original = DesktopSettings(language = AppLanguage.ITALIAN, contentCountry = "IT")
         assertEquals("IT", original.effectiveChartCountry)

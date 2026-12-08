@@ -664,6 +664,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val preferences = LevyraPreferences(application.applicationContext)
     private val _qobuzEnabled = MutableStateFlow(preferences.qobuzEnabled())
     val qobuzEnabled: StateFlow<Boolean> = _qobuzEnabled.asStateFlow()
+    val playlistTrackSorts: StateFlow<Map<String, String>> = preferences.playlistTrackSortsFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, preferences.playlistTrackSorts())
     private val profilePhotoStore = ProfilePhotoStore(application.applicationContext)
     private val audioSettingsPersistence = AudioSettingsPersistenceCoordinator(preferences::setAudioSettings)
     private val homeSnapshotCache = LevyraHomeSnapshotCache(application.applicationContext)
@@ -2495,6 +2497,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun deletePlaylist(playlistId: String) = playlistLibrary.deletePlaylist(playlistId)
 
     fun deletePlaylists(playlistIds: Collection<String>) = playlistLibrary.deletePlaylists(playlistIds)
+
+    fun setPlaylistTrackSort(playlistId: String, sort: String?) {
+        viewModelScope.launch { preferences.setPlaylistTrackSort(playlistId, sort) }
+    }
 
     fun addToPlaylist(playlistId: String, track: Track) = playlistLibrary.addToPlaylist(playlistId, track)
 

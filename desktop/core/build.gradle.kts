@@ -113,6 +113,7 @@ kotlin {
             include("com/luc4n3x/levyra/domain/ReleaseType.kt")
             include("com/luc4n3x/levyra/domain/YoutubeMusicViewCount.kt")
             include("com/luc4n3x/levyra/domain/ArtistIdentity.kt")
+            include("com/luc4n3x/levyra/domain/PlaylistTrackSort.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyHttpBody.kt")
             include("com/luc4n3x/levyra/feature/relay/Relay*.kt")
@@ -127,6 +128,7 @@ kotlin {
             androidTestSourceRoots.forEach { srcDir(it) }
             include("com/luc4n3x/levyra/data/hqaudio/**/*.kt")
             include("com/luc4n3x/levyra/core/LevyraSourceRoots.kt")
+            include("com/luc4n3x/levyra/domain/PlaylistTrackSortTest.kt")
             include("com/luc4n3x/levyra/feature/relay/Relay*.kt")
             exclude("**/HighQualityPlaybackCoordinatorTest.kt")
             exclude("**/HighQualityTestFixtures.kt")

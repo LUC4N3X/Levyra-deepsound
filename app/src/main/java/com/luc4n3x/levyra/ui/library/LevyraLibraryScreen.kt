@@ -114,6 +114,7 @@ import com.luc4n3x.levyra.domain.filterByTagIds
 import com.luc4n3x.levyra.domain.hiddenInLibrary
 import com.luc4n3x.levyra.domain.visibleInLibrary
 import com.luc4n3x.levyra.domain.PlaylistItem
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.albumCount
 import com.luc4n3x.levyra.domain.items
@@ -1988,7 +1989,8 @@ internal fun LevyraPlaylistDetailScreen(
     }
     var selectionMode by rememberSaveable(playlist.id) { mutableStateOf(false) }
     var reorderMode by rememberSaveable(playlist.id) { mutableStateOf(false) }
-    var trackSort by rememberSaveable(playlist.id) { mutableStateOf(PlaylistTrackSort.Custom) }
+    val trackSorts by viewModel.playlistTrackSorts.collectAsStateWithLifecycle()
+    val trackSort = PlaylistTrackSort.fromStorage(trackSorts[playlist.id])
     var orderedItems by remember(playlist.id) { mutableStateOf(playlist.items()) }
     val orderedTracks = remember(orderedItems) { orderedItems.mapNotNull { (it as? PlaylistItem.Song)?.track } }
     val albumCopy = strings.playlistAlbumCopy()
@@ -2245,7 +2247,7 @@ internal fun LevyraPlaylistDetailScreen(
                             PlaylistTrackSortControl(
                                 sort = trackSort,
                                 colors = colors,
-                                onSort = { trackSort = it },
+                                onSort = { viewModel.setPlaylistTrackSort(playlist.id, it.storageValue) },
                                 modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
                             )
                         }
@@ -2404,7 +2406,9 @@ internal fun LevyraPlaylistDetailScreen(
                     onRename = { renameDialog = true },
                     onReorder = {
                         reorderMode = !reorderMode
-                        trackSort = PlaylistTrackSort.Custom
+                        if (trackSort != PlaylistTrackSort.Custom) {
+                            viewModel.setPlaylistTrackSort(playlist.id, PlaylistTrackSort.Custom.storageValue)
+                        }
                         orderedItems = playlist.items()
                         selectedKeys = emptySet()
                         selectionMode = false

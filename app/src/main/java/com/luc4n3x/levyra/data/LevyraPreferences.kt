@@ -14,6 +14,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.luc4n3x.levyra.domain.ADVANCED_QUEUE_PREFETCH_OFF
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import com.luc4n3x.levyra.domain.withPlaylistTrackSort
 import com.luc4n3x.levyra.domain.LevyraAudioQuality
 import com.luc4n3x.levyra.domain.HomeSection
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
@@ -1378,6 +1379,26 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         }
     }
 
+    fun playlistTrackSorts(): Map<String, String> =
+        store.derived("playlistTrackSorts") { decodePlaylistTrackSorts(it[KEY_PLAYLIST_TRACK_SORTS].orEmpty()) }
+
+    val playlistTrackSortsFlow: kotlinx.coroutines.flow.Flow<Map<String, String>> = store.preferences
+        .map { preferences -> decodePlaylistTrackSorts(preferences[KEY_PLAYLIST_TRACK_SORTS].orEmpty()) }
+        .distinctUntilChanged()
+
+    suspend fun setPlaylistTrackSort(playlistId: String, sort: String?) {
+        try {
+            store.commit { mutable ->
+                val current = decodePlaylistTrackSorts(mutable[KEY_PLAYLIST_TRACK_SORTS].orEmpty())
+                mutable[KEY_PLAYLIST_TRACK_SORTS] = encodePlaylistTrackSorts(current.withPlaylistTrackSort(playlistId, sort))
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            Timber.w(error, "DataStore playlist sort write failed")
+        }
+    }
+
     fun videoQualityTarget(): VideoQualityTarget = read { VideoQualityTarget.fromStorage(it[KEY_VIDEO_QUALITY]) }
 
     val videoQualityTargetFlow: kotlinx.coroutines.flow.Flow<VideoQualityTarget> = store.preferences
@@ -1787,6 +1808,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_AUDIO_NORMALIZATION = booleanPreferencesKey("audio_normalization")
         val KEY_LYRICS_TRANSLATION = booleanPreferencesKey("lyrics_translation_enabled")
         val KEY_LYRICS_LATENCY_PROFILES = stringPreferencesKey("lyrics_latency_profiles")
+        val KEY_PLAYLIST_TRACK_SORTS = stringPreferencesKey("playlist_track_sorts")
         val KEY_VIDEO_QUALITY = stringPreferencesKey("video_quality")
         val KEY_LYRICS_PROVIDER_ORDERING = stringPreferencesKey("lyrics_provider_ordering")
         val KEY_LYRICS_STUDIO_SETTINGS = stringPreferencesKey("lyrics_studio_settings")
