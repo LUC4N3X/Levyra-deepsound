@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Đang kết nối với trình phát</string>
     <string name="car_now_playing">Đang phát</string>
     <string name="car_queue">Hàng đợi</string>
-    <string name="notification_favorite_add">Thêm vào mục yêu thích</string>
-    <string name="notification_favorite_remove">Xóa khỏi mục yêu thích</string>
-    <string name="notification_shuffle_enable">Bật phát ngẫu nhiên</string>
-    <string name="notification_shuffle_disable">Tắt phát ngẫu nhiên</string>
-    <string name="notification_repeat_off">Tắt lặp lại</string>
-    <string name="notification_repeat_all">Lặp lại tất cả</string>
-    <string name="notification_repeat_one">Lặp lại một bài</string>
-    <string name="tile_recognize_music">Nhận diện nhạc</string>
-    <string name="tile_playback">Phát</string>
-    <string name="shortcut_search">Tìm kiếm</string>
-    <string name="shortcut_library">Thư viện</string>
-    <string name="shortcut_recognition">Nhận diện nhạc</string>
-    <string name="shortcut_resume">Tiếp tục phát</string>
-    <string name="widget_original_label">Gốc (mặc định)</string>
-    <string name="widget_studio_mini_desc">Trình phát nhỏ gọn có ảnh bìa</string>
-    <string name="widget_studio_slim_desc">Điều khiển mảnh trên một hàng</string>
-    <string name="widget_studio_expressive_desc">Trình phát đầy đủ có tiến trình</string>
-    <string name="widget_studio_hero_desc">Ảnh bìa lớn, trình phát cao cấp</string>
-    <string name="widget_studio_immersive_desc">Ảnh bìa, hàng đợi, lời bài hát và hơn thế</string>
-    <string name="widget_studio_vinyl_desc">Trình phát có ảnh bìa kiểu đĩa than</string>
-    <string name="widget_studio_quick_desc">Flow, yêu thích, tải xuống và hơn thế</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Nhạc được tối ưu cho Android Auto</string>
     <string name="car_home_subtitle">Mix nhanh, ngoại tuyến và bảng xếp hạng</string>
@@ -75,8 +54,30 @@
     <string name="car_album_unavailable">Album không khả dụng</string>
     <string name="car_artist_unavailable">Nghệ sĩ không khả dụng</string>
     <string name="car_item_unavailable">Mục không khả dụng</string>
-    <string name="car_artist_folder_subtitle">Bài hát, yêu thích và gợi ý</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="other">%1$d bài hát</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Bài hát, yêu thích và gợi ý</string>
+    <string name="notification_favorite_add">Thêm vào mục yêu thích</string>
+    <string name="notification_favorite_remove">Xóa khỏi mục yêu thích</string>
+    <string name="notification_shuffle_enable">Bật phát ngẫu nhiên</string>
+    <string name="notification_shuffle_disable">Tắt phát ngẫu nhiên</string>
+    <string name="notification_repeat_off">Tắt lặp lại</string>
+    <string name="notification_repeat_all">Lặp lại tất cả</string>
+    <string name="notification_repeat_one">Lặp lại một bài</string>
+    <string name="tile_recognize_music">Nhận diện nhạc</string>
+    <string name="tile_playback">Phát</string>
+    <string name="shortcut_search">Tìm kiếm</string>
+    <string name="shortcut_library">Thư viện</string>
+    <string name="shortcut_recognition">Nhận diện nhạc</string>
+    <string name="shortcut_resume">Tiếp tục phát</string>
+    <string name="widget_original_label">Gốc (mặc định)</string>
+    <string name="widget_studio_mini_desc">Trình phát nhỏ gọn có ảnh bìa</string>
+    <string name="widget_studio_slim_desc">Điều khiển mảnh trên một hàng</string>
+    <string name="widget_studio_expressive_desc">Trình phát đầy đủ có tiến trình</string>
+    <string name="widget_studio_hero_desc">Ảnh bìa lớn, trình phát cao cấp</string>
+    <string name="widget_studio_immersive_desc">Ảnh bìa, hàng đợi, lời bài hát và hơn thế</string>
+    <string name="widget_studio_vinyl_desc">Trình phát có ảnh bìa kiểu đĩa than</string>
+    <string name="widget_studio_quick_desc">Flow, yêu thích, tải xuống và hơn thế</string>
 </resources>
