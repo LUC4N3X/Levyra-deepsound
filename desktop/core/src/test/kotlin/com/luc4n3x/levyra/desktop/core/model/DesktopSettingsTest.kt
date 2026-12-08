@@ -179,4 +179,12 @@ class DesktopSettingsTest {
 
         assertEquals("JP", settings.contentCountry)
     }
+
+    @Test
+    fun termsAcceptanceDefaultsToUnacceptedForExistingSettingsJson() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertEquals(0, json.decodeFromString(DesktopSettings.serializer(), "{\"onboardingCompleted\":true}").termsAcceptedVersion)
+        assertEquals(1, json.decodeFromString(DesktopSettings.serializer(), "{\"termsAcceptedVersion\":1}").termsAcceptedVersion)
+        assertEquals(1, DesktopSettings(termsAcceptedVersion = 1).sanitized().termsAcceptedVersion)
+    }
 }

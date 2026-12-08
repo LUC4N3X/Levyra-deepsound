@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Kasutustingimused</string>
+    <string name="legal_terms_subtitle">Enne jätkamist loe need läbi ja nõustu nendega.</string>
+    <string name="legal_terms_summary">Lühidalt: Levyra on sõltumatu tarkvara ega majuta muusikat. Sina vastutad selle eest, mida esitad, alla laed või jagad, ning selle eest, et sul on selleks õigus.</string>
+    <string name="legal_terms_section_title_0">Sõltumatu tarkvara</string>
+    <string name="legal_terms_section_body_0">Levyra on sõltumatu avatud lähtekoodiga tarkvara, mida levitatakse GNU GPL v3.0 litsentsi alusel. See ei ole seotud ühegi voogedastusteenuse, plaadifirma, kirjastaja, esitaja ega õiguste valdajaga ning nemad ei ole seda heaks kiitnud ega toetanud. Kõik nimed, logod ja kaubamärgid kuuluvad nende omanikele.</string>
+    <string name="legal_terms_section_title_1">Sisu pole, litsentsi pole</string>
+    <string name="legal_terms_section_body_1">Levyra ei majuta, ei salvesta, ei laadi üles, ei levita ega müü muusikat, videot, kaanepilte, laulusõnu ega metaandmeid ning ei anna nende kasutamiseks litsentsi. Kõik, mida näed või kuuled, pärineb kolmandate osapoolte teenustest ja allikatest, mille valid ise, ning jääb õiguste valdajate omandisse.</string>
+    <string name="legal_terms_section_title_2">Sinu vastutus</string>
+    <string name="legal_terms_section_body_2">Ainult sina otsustad, mida Levyraga esitad, alla laed, teisendad, eksportid, vahemällu salvestad või jagad, ja ainult sina vastutad selle eest. Sul peab olema luba, litsents või muu õiguslik alus ning pead järgima autoriõigust, kohalikku õigust ja iga teenuse tingimusi. Isiklik või mittekaubanduslik kasutus ei muuda kasutust iseenesest seaduslikuks.</string>
+    <string name="legal_terms_section_title_3">Keelatud kasutus</string>
+    <string name="legal_terms_section_body_3">Ära kasuta Levyrat piraatluseks, autoriõiguste rikkumiseks, kontodele või teenustele loata juurdepääsuks, tehniliste kaitsemeetmete kõrvalehoidmiseks seal, kus seadus seda keelab, ega ühelgi muul ebaseaduslikul eesmärgil. Ära kunagi kasuta mandaate, žetoone ega kontosid, mis ei ole sinu omad.</string>
+    <string name="legal_terms_section_title_4">Kolmandate osapoolte teenused</string>
+    <string name="legal_terms_section_body_4">Kolmandate osapoolte teenused on Levyrast sõltumatud ning neil on omad tingimused, põhimõtted ja piirangud. Nad võivad juurdepääsu igal ajal muuta, piirata või blokeerida, mis võib sinu kontot piirata või peatada. Levyra ei saa lubada, et mõni teenus, allikas või funktsioon jätkab tööd, ning kasutad neid omal vastutusel.</string>
+    <string name="legal_terms_section_title_5">Garantiid pole</string>
+    <string name="legal_terms_section_body_5">Levyrat pakutakse „sellisena, nagu see on“ ja „kättesaadavuse korral“, ilma igasuguse sõnaselge või vaikiva garantiita, sealhulgas müügikõlblikkus, sobivus kindlaks otstarbeks, õiguste mitterikkumine, täpsus, turvalisus ning katkematu või veatu töö, seadusega lubatud suurimas ulatuses.</string>
+    <string name="legal_terms_section_title_6">Vastutuse piirang</string>
+    <string name="legal_terms_section_body_6">Seadusega lubatud suurimas ulatuses ei vastuta Levyra autorid, hooldajad, kaasautorid ja levitajad otsese, kaudse, juhusliku, erilise ega tuleneva kahju, andmete kaotuse, konto piirangute, juurdepääsu kaotuse ega kolmandate isikute nõuete eest, mis tulenevad Levyra kasutamisest või kasutamatusest või sisust või teenusest, millele selle kaudu juurde pääsed.</string>
+    <string name="legal_terms_section_title_7">Kahjutasu</string>
+    <string name="legal_terms_section_body_7">Seadusega lubatud ulatuses nõustud kaitsma Levyra autoreid, hooldajaid, kaasautoreid ja levitajaid ning vabastama neid igasuguse nõude, kahju, vastutuse või kulu, sealhulgas õigusabikulude eest, mis tuleneb sinu Levyra kasutamisest, nende tingimuste rikkumisest või mis tahes seaduse või kolmanda isiku õiguse rikkumisest.</string>
+    <string name="legal_terms_section_title_8">Privaatsus</string>
+    <string name="legal_terms_section_body_8">Levyral ei ole oma jälgimist ega analüütikat. Sinu andmed jäävad sinu seadmesse, kui sa ei kasuta funktsiooni, mis võtab ühendust kolmanda osapoole teenusega; see töötleb neid oma tingimuste ja privaatsuspoliitika kohaselt.</string>
+    <string name="legal_terms_section_title_9">Õiguste valdajad</string>
+    <string name="legal_terms_section_body_9">Kui arvad, et Levyra kaudu ligipääsetav materjal rikub sinu õigusi, võta hooldajatega ühendust ametliku GitHubi hoidla kaudu, et asja saaks läbi vaadata. Muu teenuse majutatud sisu puhul võta ühendust selle teenusega.</string>
+    <string name="legal_terms_section_title_10">Vanus ja teovõime</string>
+    <string name="legal_terms_section_body_10">Kinnitad, et oled sinule kohaldatava õiguse järgi piisavalt vana nende tingimustega nõustumiseks või et lapsevanem või eestkostja on nendega sinu nimel nõustunud.</string>
+    <string name="legal_terms_section_title_11">Õigus ja muudatused</string>
+    <string name="legal_terms_section_body_11">Midagi siin ei kaota õigusi ega vastutust, millest seadus ei luba loobuda või mida ei saa välistada, sealhulgas kohustuslikke tarbijaõigusi. Kui mõni säte on kehtetu, jäävad teised kehtima. Need tingimused ei ole õigusnõu ning neid võidakse uuendada; enne Levyra kasutamise jätkamist palutakse sul iga uue versiooniga nõustuda.</string>
+    <string name="legal_terms_accept_check">Olen need Kasutustingimused läbi lugenud ja nõustun nendega ning kasutan Levyrat omal vastutusel.</string>
+    <string name="legal_terms_accept_button">Nõustu ja jätka</string>
+    <string name="legal_terms_decline_button">Keeldu ja välju</string>
+    <string name="legal_terms_full_notice">Loe täielikku õigusteadet</string>
+</resources>

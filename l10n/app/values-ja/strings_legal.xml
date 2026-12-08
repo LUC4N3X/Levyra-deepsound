@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_terms_subtitle">続行する前に内容をお読みのうえ、同意してください。</string>
+    <string name="legal_terms_summary">要点：Levyra は独立したソフトウェアであり、音楽をホストしません。再生・ダウンロード・共有する内容、およびそれを行う権利があることについては、ユーザー自身が責任を負います。</string>
+    <string name="legal_terms_section_title_0">独立したソフトウェア</string>
+    <string name="legal_terms_section_body_0">Levyra は GNU GPL v3.0 で公開されている、独立したオープンソースソフトウェアです。ストリーミングサービス、レコードレーベル、出版社、アーティスト、権利者のいずれとも提携しておらず、承認や後援も受けていません。すべての名称、ロゴ、商標はそれぞれの所有者に帰属します。</string>
+    <string name="legal_terms_section_title_1">コンテンツも使用許諾も提供しません</string>
+    <string name="legal_terms_section_body_1">Levyra は、音楽、動画、アートワーク、歌詞、メタデータをホスト、保存、アップロード、配布、販売せず、それらに対する使用許諾も付与しません。表示・再生されるものはすべて、ユーザーご自身が選んでアクセスする第三者のサービスやソースから提供され、権利者の所有物のままです。</string>
+    <string name="legal_terms_section_title_2">ユーザーの責任</string>
+    <string name="legal_terms_section_body_2">Levyra で何を再生、ダウンロード、変換、書き出し、キャッシュ、共有するかはユーザー自身のみが決定し、その責任もユーザー自身のみが負います。許可、ライセンス、その他の適法な根拠を有し、著作権法、現地の法令、各サービスの規約を遵守する必要があります。個人的または非営利の利用であっても、それだけで適法になるわけではありません。</string>
+    <string name="legal_terms_section_title_3">禁止される利用</string>
+    <string name="legal_terms_section_body_3">Levyra を、海賊行為、著作権侵害、アカウントやサービスへの不正アクセス、法律で禁止されている技術的保護手段の回避、その他の違法な目的に使用しないでください。ご自身のものではない認証情報、トークン、アカウントは決して使用しないでください。</string>
+    <string name="legal_terms_section_title_4">第三者のサービス</string>
+    <string name="legal_terms_section_body_4">第三者のサービスは Levyra から独立しており、独自の規約、ポリシー、制限があります。これらはいつでもアクセスを変更、制限、遮断することがあり、その結果お客様のアカウントが制限または停止される場合があります。Levyra は、特定のサービス、ソース、機能が使い続けられることを保証できず、これらはお客様ご自身の責任でご利用いただきます。</string>
+    <string name="legal_terms_section_title_5">保証の否認</string>
+    <string name="legal_terms_section_body_5">Levyra は、法律で認められる最大限の範囲で、商品性、特定目的への適合性、権利を侵害しないこと、正確性、安全性、中断やエラーのない動作を含め、明示か黙示かを問わず、いかなる保証もなく「現状有姿」かつ「提供可能な範囲」で提供されます。</string>
+    <string name="legal_terms_section_title_6">責任の制限</string>
+    <string name="legal_terms_section_body_6">法律で認められる最大限の範囲で、Levyra の作者、メンテナー、貢献者、配布者は、Levyra の利用または利用不能、あるいは Levyra を通じてアクセスしたコンテンツやサービスに起因または関連する、直接的、間接的、付随的、特別または結果的損害、データの損失、アカウントの制限、アクセスの喪失、第三者からの請求について責任を負いません。</string>
+    <string name="legal_terms_section_title_7">補償</string>
+    <string name="legal_terms_section_body_7">法律で認められる範囲で、お客様は、Levyra の利用、本規約の違反、法令または第三者の権利の侵害に起因するあらゆる請求、損失、責任、費用（弁護士費用を含む）から、Levyra の作者、メンテナー、貢献者、配布者を防御し、免責することに同意します。</string>
+    <string name="legal_terms_section_title_8">プライバシー</string>
+    <string name="legal_terms_section_body_8">Levyra には独自のトラッキングや分析機能はありません。第三者のサービスに接続する機能を使用しない限り、データはお使いのデバイス内に留まります。接続した場合、そのサービスが独自の規約とプライバシーポリシーに従ってデータを取り扱います。</string>
+    <string name="legal_terms_section_title_9">権利者の方へ</string>
+    <string name="legal_terms_section_body_9">Levyra からアクセスできる素材があなたの権利を侵害していると思われる場合は、内容を確認できるよう、公式 GitHub リポジトリからメンテナーにご連絡ください。他のサービスがホストするコンテンツについては、そのサービスにお問い合わせください。</string>
+    <string name="legal_terms_section_title_10">年齢と行為能力</string>
+    <string name="legal_terms_section_body_10">お客様に適用される法律のもとで本規約に同意できる年齢に達していること、または親権者もしくは保護者がお客様に代わって同意していることを確認します。</string>
+    <string name="legal_terms_section_title_11">法律と変更</string>
+    <string name="legal_terms_section_body_11">本規約のいかなる内容も、法律上放棄や除外が認められない権利や責任（強行規定である消費者の権利を含む）を排除するものではありません。いずれかの条項が無効でも、他の条項は有効に存続します。本規約は法的助言ではなく、更新されることがあります。新しい版が出た場合は、Levyra を引き続き使用する前に同意をお願いします。</string>
+    <string name="legal_terms_accept_check">この利用規約を読み、同意します。Levyra は自己責任で利用します。</string>
+    <string name="legal_terms_accept_button">同意して続行</string>
+    <string name="legal_terms_decline_button">同意せず終了</string>
+    <string name="legal_terms_full_notice">法的通知の全文を読む</string>
+</resources>

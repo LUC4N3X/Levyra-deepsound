@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Điều khoản và điều kiện</string>
+    <string name="legal_terms_subtitle">Vui lòng đọc và chấp nhận trước khi tiếp tục.</string>
+    <string name="legal_terms_summary">Tóm lại: Levyra là phần mềm độc lập và không lưu trữ nhạc. Bạn chịu trách nhiệm về những gì bạn phát, tải xuống hoặc chia sẻ, cũng như về quyền được làm như vậy.</string>
+    <string name="legal_terms_section_title_0">Phần mềm độc lập</string>
+    <string name="legal_terms_section_body_0">Levyra là phần mềm mã nguồn mở độc lập, phát hành theo giấy phép GNU GPL v3.0. Levyra không liên kết với, không được chấp thuận hay tài trợ bởi bất kỳ dịch vụ phát nhạc, hãng thu âm, nhà xuất bản, nghệ sĩ hay chủ sở hữu quyền nào. Mọi tên gọi, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.</string>
+    <string name="legal_terms_section_title_1">Không có nội dung, không cấp phép</string>
+    <string name="legal_terms_section_body_1">Levyra không lưu trữ, tải lên, phân phối hay bán nhạc, video, ảnh bìa, lời bài hát hoặc siêu dữ liệu, và không cấp bất kỳ giấy phép nào đối với chúng. Mọi thứ bạn xem hoặc nghe đều đến từ các dịch vụ và nguồn của bên thứ ba mà bạn tự chọn truy cập, và vẫn thuộc quyền sở hữu của chủ sở hữu quyền.</string>
+    <string name="legal_terms_section_title_2">Trách nhiệm của bạn</string>
+    <string name="legal_terms_section_body_2">Chỉ bạn quyết định những gì bạn phát, tải xuống, chuyển đổi, xuất, lưu đệm hoặc chia sẻ bằng Levyra, và chỉ bạn chịu trách nhiệm về điều đó. Bạn phải có sự cho phép, giấy phép hoặc cơ sở pháp lý khác, đồng thời tuân thủ luật bản quyền, luật địa phương và điều khoản của từng dịch vụ. Việc sử dụng cá nhân hoặc phi thương mại tự nó không làm cho việc sử dụng trở nên hợp pháp.</string>
+    <string name="legal_terms_section_title_3">Hành vi bị cấm</string>
+    <string name="legal_terms_section_body_3">Không dùng Levyra để vi phạm bản quyền, xâm phạm bản quyền, truy cập trái phép vào tài khoản hoặc dịch vụ, vượt qua biện pháp bảo vệ kỹ thuật khi pháp luật cấm, hoặc bất kỳ mục đích bất hợp pháp nào khác. Không bao giờ dùng thông tin xác thực, mã thông báo hay tài khoản không phải của bạn.</string>
+    <string name="legal_terms_section_title_4">Dịch vụ của bên thứ ba</string>
+    <string name="legal_terms_section_body_4">Dịch vụ của bên thứ ba độc lập với Levyra và có điều khoản, chính sách và giới hạn riêng. Họ có thể thay đổi, hạn chế hoặc chặn quyền truy cập bất cứ lúc nào, và điều đó có thể hạn chế hoặc đình chỉ tài khoản của bạn. Levyra không thể đảm bảo dịch vụ, nguồn hay tính năng nào sẽ tiếp tục hoạt động, và bạn sử dụng chúng với rủi ro của chính mình.</string>
+    <string name="legal_terms_section_title_5">Không bảo đảm</string>
+    <string name="legal_terms_section_body_5">Trong phạm vi tối đa mà pháp luật cho phép, Levyra được cung cấp “nguyên trạng” và “theo khả năng sẵn có”, không kèm bất kỳ bảo đảm nào, dù rõ ràng hay ngầm định, bao gồm khả năng thương mại, sự phù hợp cho mục đích cụ thể, không vi phạm, độ chính xác, tính bảo mật và hoạt động liên tục hoặc không lỗi.</string>
+    <string name="legal_terms_section_title_6">Giới hạn trách nhiệm</string>
+    <string name="legal_terms_section_body_6">Trong phạm vi tối đa mà pháp luật cho phép, các tác giả, người bảo trì, người đóng góp và nhà phân phối của Levyra không chịu trách nhiệm đối với bất kỳ thiệt hại trực tiếp, gián tiếp, ngẫu nhiên, đặc biệt hoặc hệ quả, mất dữ liệu, hạn chế tài khoản, mất quyền truy cập hoặc khiếu nại của bên thứ ba phát sinh từ việc sử dụng hoặc không thể sử dụng Levyra, hoặc từ bất kỳ nội dung hay dịch vụ nào bạn truy cập qua đó.</string>
+    <string name="legal_terms_section_title_7">Bồi thường</string>
+    <string name="legal_terms_section_body_7">Trong phạm vi pháp luật cho phép, bạn đồng ý bảo vệ và miễn trừ trách nhiệm cho các tác giả, người bảo trì, người đóng góp và nhà phân phối của Levyra khỏi mọi khiếu nại, tổn thất, trách nhiệm hoặc chi phí, bao gồm phí pháp lý, phát sinh từ việc bạn sử dụng Levyra, vi phạm các điều khoản này hoặc vi phạm bất kỳ luật hay quyền nào của bên thứ ba.</string>
+    <string name="legal_terms_section_title_8">Quyền riêng tư</string>
+    <string name="legal_terms_section_body_8">Levyra không có cơ chế theo dõi hay phân tích riêng. Dữ liệu của bạn vẫn nằm trên thiết bị, trừ khi bạn dùng tính năng kết nối với dịch vụ của bên thứ ba; khi đó dịch vụ đó xử lý dữ liệu theo điều khoản và chính sách quyền riêng tư của riêng họ.</string>
+    <string name="legal_terms_section_title_9">Chủ sở hữu quyền</string>
+    <string name="legal_terms_section_body_9">Nếu bạn cho rằng tài liệu có thể truy cập qua Levyra vi phạm quyền của bạn, hãy liên hệ người bảo trì qua kho GitHub chính thức để vấn đề được xem xét. Đối với nội dung do dịch vụ khác lưu trữ, hãy liên hệ dịch vụ đó.</string>
+    <string name="legal_terms_section_title_10">Độ tuổi và năng lực</string>
+    <string name="legal_terms_section_body_10">Bạn xác nhận rằng bạn đủ tuổi để chấp nhận các điều khoản này theo luật áp dụng với bạn, hoặc cha mẹ hay người giám hộ đã chấp nhận thay bạn.</string>
+    <string name="legal_terms_section_title_11">Pháp luật và thay đổi</string>
+    <string name="legal_terms_section_body_11">Không nội dung nào ở đây loại bỏ các quyền hoặc trách nhiệm mà pháp luật không cho phép từ bỏ hoặc loại trừ, bao gồm quyền bắt buộc của người tiêu dùng. Nếu một điều khoản không hợp lệ, các điều khoản còn lại vẫn có hiệu lực. Các điều khoản này không phải tư vấn pháp lý và có thể được cập nhật; bạn sẽ được yêu cầu chấp nhận phiên bản mới trước khi tiếp tục dùng Levyra.</string>
+    <string name="legal_terms_accept_check">Tôi đã đọc và chấp nhận Điều khoản và điều kiện này, và tôi sử dụng Levyra với trách nhiệm của chính mình.</string>
+    <string name="legal_terms_accept_button">Chấp nhận và tiếp tục</string>
+    <string name="legal_terms_decline_button">Từ chối và thoát</string>
+    <string name="legal_terms_full_notice">Đọc thông báo pháp lý đầy đủ</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Algemene voorwaarden</string>
+    <string name="legal_terms_subtitle">Lees en accepteer ze voordat je verdergaat.</string>
+    <string name="legal_terms_summary">Kort gezegd: Levyra is onafhankelijke software en host geen muziek. Jij bent verantwoordelijk voor wat je afspeelt, downloadt of deelt, en voor het recht om dat te doen.</string>
+    <string name="legal_terms_section_title_0">Onafhankelijke software</string>
+    <string name="legal_terms_section_body_0">Levyra is onafhankelijke opensourcesoftware onder de GNU GPL v3.0. Het is niet verbonden aan, goedgekeurd door of gesponsord door een streamingdienst, platenlabel, uitgever, artiest of rechthebbende. Alle namen, logo’s en merken zijn eigendom van hun respectievelijke eigenaren.</string>
+    <string name="legal_terms_section_title_1">Geen content, geen licentie</string>
+    <string name="legal_terms_section_body_1">Levyra host, bewaart, uploadt, verspreidt of verkoopt geen muziek, video, hoesafbeeldingen, songteksten of metadata en verleent daarop geen licentie. Alles wat je ziet of hoort, komt van diensten en bronnen van derden die je zelf kiest en blijft eigendom van de rechthebbenden.</string>
+    <string name="legal_terms_section_title_2">Jouw verantwoordelijkheid</string>
+    <string name="legal_terms_section_body_2">Jij bepaalt alleen wat je met Levyra afspeelt, downloadt, converteert, exporteert, in de cache opslaat of deelt, en jij bent daar als enige verantwoordelijk voor. Je moet toestemming, een licentie of een andere wettelijke grondslag hebben en je moet het auteursrecht, de lokale wetgeving en de voorwaarden van elke dienst naleven. Persoonlijk of niet-commercieel gebruik maakt een gebruik op zichzelf niet rechtmatig.</string>
+    <string name="legal_terms_section_title_3">Verboden gebruik</string>
+    <string name="legal_terms_section_body_3">Gebruik Levyra niet voor piraterij, inbreuk op auteursrechten, ongeoorloofde toegang tot accounts of diensten, het omzeilen van technische beveiligingsmaatregelen waar de wet dat verbiedt, of enig ander onrechtmatig doel. Gebruik nooit inloggegevens, tokens of accounts die niet van jou zijn.</string>
+    <string name="legal_terms_section_title_4">Diensten van derden</string>
+    <string name="legal_terms_section_body_4">Diensten van derden zijn onafhankelijk van Levyra en hebben eigen voorwaarden, beleid en beperkingen. Zij kunnen de toegang op elk moment wijzigen, beperken of blokkeren, wat je account kan beperken of schorsen. Levyra kan niet garanderen dat een dienst, bron of functie blijft werken; je gebruikt ze op eigen risico.</string>
+    <string name="legal_terms_section_title_5">Geen garantie</string>
+    <string name="legal_terms_section_body_5">Levyra wordt geleverd “zoals het is” en “zoals beschikbaar”, zonder enige garantie, uitdrukkelijk of impliciet, waaronder verhandelbaarheid, geschiktheid voor een bepaald doel, het niet inbreuk maken op rechten, nauwkeurigheid, veiligheid en ononderbroken of foutloze werking, voor zover de wet dat toestaat.</string>
+    <string name="legal_terms_section_title_6">Beperking van aansprakelijkheid</string>
+    <string name="legal_terms_section_body_6">Voor zover de wet dat toestaat, zijn de auteurs, beheerders, bijdragers en verspreiders van Levyra niet aansprakelijk voor directe, indirecte, incidentele, bijzondere of gevolgschade, gegevensverlies, accountbeperkingen, verlies van toegang of claims van derden die voortvloeien uit het gebruik van of het niet kunnen gebruiken van Levyra, of uit content of diensten die je ermee bereikt.</string>
+    <string name="legal_terms_section_title_7">Vrijwaring</string>
+    <string name="legal_terms_section_body_7">Voor zover de wet dat toestaat, ga je ermee akkoord de auteurs, beheerders, bijdragers en verspreiders van Levyra te verdedigen en te vrijwaren tegen elke claim, elk verlies, elke aansprakelijkheid of kosten, inclusief juridische kosten, die voortvloeien uit jouw gebruik van Levyra, jouw schending van deze voorwaarden of jouw overtreding van wetgeving of rechten van derden.</string>
+    <string name="legal_terms_section_title_8">Privacy</string>
+    <string name="legal_terms_section_body_8">Levyra heeft geen eigen tracking of analyse. Je gegevens blijven op je apparaat, tenzij je een functie gebruikt die contact maakt met een dienst van een derde; die verwerkt ze volgens zijn eigen voorwaarden en privacybeleid.</string>
+    <string name="legal_terms_section_title_9">Rechthebbenden</string>
+    <string name="legal_terms_section_body_9">Als je denkt dat materiaal dat via Levyra bereikbaar is jouw rechten schendt, neem dan contact op met de beheerders via de officiële GitHub-repository zodat je melding kan worden beoordeeld. Voor content die door een andere dienst wordt gehost, neem je contact op met die dienst.</string>
+    <string name="legal_terms_section_title_10">Leeftijd en handelingsbekwaamheid</string>
+    <string name="legal_terms_section_body_10">Je bevestigt dat je volgens het op jou toepasselijke recht oud genoeg bent om deze voorwaarden te accepteren, of dat een ouder of voogd ze namens jou heeft geaccepteerd.</string>
+    <string name="legal_terms_section_title_11">Recht en wijzigingen</string>
+    <string name="legal_terms_section_body_11">Niets hierin heft rechten of aansprakelijkheden op waarvan volgens de wet geen afstand kan worden gedaan of die niet kunnen worden uitgesloten, waaronder dwingende consumentenrechten. Als een bepaling ongeldig is, blijven de overige van kracht. Deze voorwaarden zijn geen juridisch advies en kunnen worden bijgewerkt; je wordt gevraagd elke nieuwe versie te accepteren voordat je Levyra blijft gebruiken.</string>
+    <string name="legal_terms_accept_check">Ik heb deze Algemene voorwaarden gelezen en accepteer ze, en ik gebruik Levyra op eigen verantwoordelijkheid.</string>
+    <string name="legal_terms_accept_button">Accepteren en doorgaan</string>
+    <string name="legal_terms_decline_button">Weigeren en afsluiten</string>
+    <string name="legal_terms_full_notice">Lees de volledige juridische kennisgeving</string>
+</resources>

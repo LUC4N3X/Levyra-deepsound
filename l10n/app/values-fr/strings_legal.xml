@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Conditions générales</string>
+    <string name="legal_terms_subtitle">Lisez-les et acceptez-les avant de continuer.</string>
+    <string name="legal_terms_summary">En bref : Levyra est un logiciel indépendant et n’héberge aucune musique. Vous êtes responsable de ce que vous lisez, téléchargez ou partagez, ainsi que du droit de le faire.</string>
+    <string name="legal_terms_section_title_0">Logiciel indépendant</string>
+    <string name="legal_terms_section_body_0">Levyra est un logiciel indépendant et open source publié sous licence GNU GPL v3.0. Il n’est affilié, approuvé ni parrainé par aucun service de streaming, label, éditeur, artiste ou titulaire de droits. Les noms, logos et marques appartiennent à leurs propriétaires respectifs.</string>
+    <string name="legal_terms_section_title_1">Aucun contenu, aucune licence</string>
+    <string name="legal_terms_section_body_1">Levyra n’héberge, ne stocke, ne téléverse, ne distribue ni ne vend de musique, de vidéos, de pochettes, de paroles ou de métadonnées, et n’accorde aucune licence sur ces éléments. Tout ce que vous voyez ou entendez provient de services et de sources tiers que vous choisissez d’utiliser et reste la propriété de leurs titulaires de droits.</string>
+    <string name="legal_terms_section_title_2">Votre responsabilité</string>
+    <string name="legal_terms_section_body_2">Vous décidez seul de ce que vous lisez, téléchargez, convertissez, exportez, mettez en cache ou partagez avec Levyra, et vous en êtes seul responsable. Vous devez disposer de l’autorisation, de la licence ou d’un autre fondement légal, et respecter le droit d’auteur, la loi locale et les conditions de chaque service. Un usage personnel ou non commercial ne rend pas, à lui seul, un usage licite.</string>
+    <string name="legal_terms_section_title_3">Usages interdits</string>
+    <string name="legal_terms_section_body_3">N’utilisez pas Levyra pour du piratage, une atteinte au droit d’auteur, un accès non autorisé à des comptes ou services, le contournement de mesures techniques de protection lorsque la loi l’interdit, ou toute autre finalité illégale. N’utilisez jamais des identifiants, jetons ou comptes qui ne sont pas les vôtres.</string>
+    <string name="legal_terms_section_title_4">Services tiers</string>
+    <string name="legal_terms_section_body_4">Les services tiers sont indépendants de Levyra et ont leurs propres conditions, politiques et restrictions. Ils peuvent modifier, restreindre ou bloquer l’accès à tout moment, ce qui peut limiter ou suspendre votre compte. Levyra ne peut garantir qu’un service, une source ou une fonction continuera de fonctionner, et vous les utilisez à vos propres risques.</string>
+    <string name="legal_terms_section_title_5">Absence de garantie</string>
+    <string name="legal_terms_section_body_5">Levyra est fourni « en l’état » et « selon disponibilité », sans garantie d’aucune sorte, expresse ou implicite, notamment de qualité marchande, d’adéquation à un usage particulier, de non-contrefaçon, d’exactitude, de sécurité et de fonctionnement ininterrompu ou sans erreur, dans la mesure maximale permise par la loi.</string>
+    <string name="legal_terms_section_title_6">Limitation de responsabilité</string>
+    <string name="legal_terms_section_body_6">Dans la mesure maximale permise par la loi, les auteurs, mainteneurs, contributeurs et distributeurs de Levyra ne sont responsables d’aucun dommage direct, indirect, accessoire, spécial ou consécutif, perte de données, restriction de compte, perte d’accès ou réclamation de tiers découlant de l’utilisation de Levyra ou de l’impossibilité de l’utiliser, ni de tout contenu ou service auquel vous accédez par son intermédiaire.</string>
+    <string name="legal_terms_section_title_7">Indemnisation</string>
+    <string name="legal_terms_section_body_7">Dans la mesure permise par la loi, vous acceptez de défendre et de garantir les auteurs, mainteneurs, contributeurs et distributeurs de Levyra contre toute réclamation, perte, responsabilité ou dépense, y compris les frais juridiques, découlant de votre utilisation de Levyra, de votre violation des présentes conditions ou de la violation de toute loi ou de tout droit de tiers.</string>
+    <string name="legal_terms_section_title_8">Confidentialité</string>
+    <string name="legal_terms_section_body_8">Levyra n’intègre aucun suivi ni outil d’analyse qui lui soit propre. Vos données restent sur votre appareil, sauf si vous utilisez une fonction qui contacte un service tiers, lequel les traite selon ses propres conditions et sa propre politique de confidentialité.</string>
+    <string name="legal_terms_section_title_9">Titulaires de droits</string>
+    <string name="legal_terms_section_body_9">Si vous estimez qu’un contenu accessible via Levyra porte atteinte à vos droits, contactez les mainteneurs via le dépôt GitHub officiel afin que la demande puisse être examinée. Pour un contenu hébergé par un autre service, contactez ce service.</string>
+    <string name="legal_terms_section_title_10">Âge et capacité</string>
+    <string name="legal_terms_section_body_10">Vous confirmez avoir l’âge requis pour accepter les présentes conditions selon la loi qui vous est applicable, ou qu’un parent ou tuteur les a acceptées en votre nom.</string>
+    <string name="legal_terms_section_title_11">Loi et modifications</string>
+    <string name="legal_terms_section_body_11">Rien dans ce texte ne supprime les droits ou responsabilités auxquels la loi interdit de renoncer ou que la loi interdit d’exclure, y compris les droits impératifs des consommateurs. Si une clause est invalide, les autres restent en vigueur. Ces conditions ne constituent pas un conseil juridique et peuvent être mises à jour ; vous devrez accepter toute nouvelle version avant de continuer à utiliser Levyra.</string>
+    <string name="legal_terms_accept_check">J’ai lu et j’accepte ces Conditions générales, et j’utilise Levyra sous ma propre responsabilité.</string>
+    <string name="legal_terms_accept_button">Accepter et continuer</string>
+    <string name="legal_terms_decline_button">Refuser et quitter</string>
+    <string name="legal_terms_full_notice">Lire la notice juridique complète</string>
+</resources>

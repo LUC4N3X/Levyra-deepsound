@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Uvjeti korištenja</string>
+    <string name="legal_terms_subtitle">Pročitajte ih i prihvatite prije nastavka.</string>
+    <string name="legal_terms_summary">Ukratko: Levyra je neovisan softver i ne hostira glazbu. Vi ste odgovorni za ono što reproducirate, preuzimate ili dijelite te za to da imate pravo to činiti.</string>
+    <string name="legal_terms_section_title_0">Neovisan softver</string>
+    <string name="legal_terms_section_body_0">Levyra je neovisan softver otvorenog koda objavljen pod licencijom GNU GPL v3.0. Nije povezan, odobren niti sponzoriran od strane nijedne streaming usluge, diskografske kuće, nakladnika, umjetnika ili nositelja prava. Svi nazivi, logotipi i zaštitni znakovi pripadaju svojim vlasnicima.</string>
+    <string name="legal_terms_section_title_1">Bez sadržaja, bez licence</string>
+    <string name="legal_terms_section_body_1">Levyra ne hostira, ne pohranjuje, ne učitava, ne distribuira niti prodaje glazbu, videozapise, omote, tekstove ili metapodatke te za njih ne daje nikakvu licencu. Sve što vidite ili čujete dolazi iz usluga i izvora trećih strana koje sami odaberete i ostaje vlasništvo nositelja prava.</string>
+    <string name="legal_terms_section_title_2">Vaša odgovornost</string>
+    <string name="legal_terms_section_body_2">Samo vi odlučujete što ćete reproducirati, preuzeti, pretvoriti, izvesti, spremiti u predmemoriju ili podijeliti putem Levyre i samo vi za to odgovarate. Morate imati dopuštenje, licencu ili drugu zakonitu osnovu te poštovati autorsko pravo, lokalne propise i uvjete svake usluge. Osobna ili nekomercijalna uporaba sama po sebi ne čini uporabu zakonitom.</string>
+    <string name="legal_terms_section_title_3">Zabranjena uporaba</string>
+    <string name="legal_terms_section_body_3">Ne koristite Levyru za piratstvo, kršenje autorskih prava, neovlašteni pristup računima ili uslugama, zaobilaženje tehničkih zaštitnih mjera ondje gdje to zakon zabranjuje niti za bilo koju drugu nezakonitu svrhu. Nikada ne koristite vjerodajnice, tokene ili račune koji nisu vaši.</string>
+    <string name="legal_terms_section_title_4">Usluge trećih strana</string>
+    <string name="legal_terms_section_body_4">Usluge trećih strana neovisne su o Levyri i imaju vlastite uvjete, pravila i ograničenja. Mogu u bilo kojem trenutku promijeniti, ograničiti ili blokirati pristup, što može ograničiti ili suspendirati vaš račun. Levyra ne može jamčiti da će neka usluga, izvor ili značajka i dalje raditi, a njih koristite na vlastiti rizik.</string>
+    <string name="legal_terms_section_title_5">Bez jamstva</string>
+    <string name="legal_terms_section_body_5">Levyra se pruža „kakva jest“ i „prema dostupnosti“, bez ikakvih jamstava, izričitih ili implicitnih, uključujući utrživost, prikladnost za određenu svrhu, nekršenje prava, točnost, sigurnost te neprekinut ili bezgrješan rad, u najvećoj mjeri dopuštenoj zakonom.</string>
+    <string name="legal_terms_section_title_6">Ograničenje odgovornosti</string>
+    <string name="legal_terms_section_body_6">U najvećoj mjeri dopuštenoj zakonom autori, održavatelji, suradnici i distributeri Levyre ne odgovaraju za izravnu, neizravnu, slučajnu, posebnu ili posljedičnu štetu, gubitak podataka, ograničenje računa, gubitak pristupa ili potraživanja trećih strana koja proizlaze iz uporabe ili nemogućnosti uporabe Levyre ili iz bilo kojeg sadržaja ili usluge do koje dođete putem nje.</string>
+    <string name="legal_terms_section_title_7">Naknada štete</string>
+    <string name="legal_terms_section_body_7">U mjeri dopuštenoj zakonom pristajete braniti i štititi autore, održavatelje, suradnike i distributere Levyre od svakog potraživanja, gubitka, odgovornosti ili troška, uključujući pravne troškove, koji proizlaze iz vaše uporabe Levyre, kršenja ovih uvjeta ili kršenja bilo kojeg zakona ili prava trećih strana.</string>
+    <string name="legal_terms_section_title_8">Privatnost</string>
+    <string name="legal_terms_section_body_8">Levyra nema vlastito praćenje ni analitiku. Vaši podaci ostaju na vašem uređaju, osim ako koristite značajku koja kontaktira uslugu treće strane, koja ih tada obrađuje prema vlastitim uvjetima i politici privatnosti.</string>
+    <string name="legal_terms_section_title_9">Nositelji prava</string>
+    <string name="legal_terms_section_body_9">Ako smatrate da materijal dostupan putem Levyre krši vaša prava, obratite se održavateljima putem službenog GitHub repozitorija kako bi se stvar mogla razmotriti. Za sadržaj koji hostira druga usluga obratite se toj usluzi.</string>
+    <string name="legal_terms_section_title_10">Dob i poslovna sposobnost</string>
+    <string name="legal_terms_section_body_10">Potvrđujete da imate dovoljno godina za prihvaćanje ovih uvjeta prema zakonu koji se na vas primjenjuje ili da ih je u vaše ime prihvatio roditelj ili skrbnik.</string>
+    <string name="legal_terms_section_title_11">Zakon i izmjene</string>
+    <string name="legal_terms_section_body_11">Ništa u ovom tekstu ne uklanja prava ni odgovornosti kojih se prema zakonu nije moguće odreći niti ih isključiti, uključujući obvezna prava potrošača. Ako je neka odredba nevaljana, ostale ostaju na snazi. Ovi uvjeti nisu pravni savjet i mogu se ažurirati; prije nastavka korištenja Levyre bit ćete zamoljeni da prihvatite svaku novu verziju.</string>
+    <string name="legal_terms_accept_check">Pročitao/pročitala sam ove Uvjete korištenja, prihvaćam ih i Levyru koristim na vlastitu odgovornost.</string>
+    <string name="legal_terms_accept_button">Prihvati i nastavi</string>
+    <string name="legal_terms_decline_button">Odbij i izađi</string>
+    <string name="legal_terms_full_notice">Pročitaj cjelovitu pravnu napomenu</string>
+</resources>

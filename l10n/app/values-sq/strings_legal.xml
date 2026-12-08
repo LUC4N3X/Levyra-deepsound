@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Kushtet dhe afatet</string>
+    <string name="legal_terms_subtitle">Lexoji dhe pranoji përpara se të vazhdosh.</string>
+    <string name="legal_terms_summary">Shkurt: Levyra është softuer i pavarur dhe nuk strehon muzikë. Ti je përgjegjës për atë që luan, shkarkon ose ndan, si dhe për faktin që ke të drejtë ta bësh këtë.</string>
+    <string name="legal_terms_section_title_0">Softuer i pavarur</string>
+    <string name="legal_terms_section_body_0">Levyra është softuer i pavarur me kod të hapur, i publikuar nën licencën GNU GPL v3.0. Nuk është i lidhur, i miratuar apo i sponsorizuar nga asnjë shërbim transmetimi, shtëpi diskografike, botues, artist ose mbajtës të drejtash. Të gjitha emrat, logot dhe markat tregtare u përkasin pronarëve të tyre.</string>
+    <string name="legal_terms_section_title_1">Pa përmbajtje, pa licencë</string>
+    <string name="legal_terms_section_body_1">Levyra nuk strehon, nuk ruan, nuk ngarkon, nuk shpërndan dhe nuk shet muzikë, video, kopertina, tekste këngësh apo metadata dhe nuk jep asnjë licencë për to. Gjithçka që sheh ose dëgjon vjen nga shërbime dhe burime të palëve të treta që i zgjedh vetë dhe mbetet pronë e mbajtësve të të drejtave.</string>
+    <string name="legal_terms_section_title_2">Përgjegjësia jote</string>
+    <string name="legal_terms_section_body_2">Vetëm ti vendos çfarë luan, shkarkon, konverton, eksporton, ruan në cache ose ndan me Levyra-n dhe vetëm ti je përgjegjës për këtë. Duhet të kesh leje, licencë ose bazë tjetër ligjore dhe të respektosh ligjin për të drejtën e autorit, ligjin vendor dhe kushtet e çdo shërbimi. Përdorimi personal ose jo tregtar nuk e bën përdorimin ligjor në vetvete.</string>
+    <string name="legal_terms_section_title_3">Përdorim i ndaluar</string>
+    <string name="legal_terms_section_body_3">Mos e përdor Levyra-n për piraterinë, shkeljen e të drejtave të autorit, qasje të paautorizuar në llogari ose shërbime, anashkalimin e masave teknike të mbrojtjes aty ku ligji e ndalon, ose për çdo qëllim tjetër të paligjshëm. Mos përdor kurrë kredenciale, tokenë ose llogari që nuk janë të tuat.</string>
+    <string name="legal_terms_section_title_4">Shërbime të palëve të treta</string>
+    <string name="legal_terms_section_body_4">Shërbimet e palëve të treta janë të pavarura nga Levyra dhe kanë kushtet, politikat dhe kufizimet e tyre. Ato mund ta ndryshojnë, kufizojnë ose bllokojnë qasjen në çdo kohë, gjë që mund ta kufizojë ose pezullojë llogarinë tënde. Levyra nuk mund të garantojë që një shërbim, burim ose funksion do të vazhdojë të funksionojë dhe ti i përdor ato me rrezikun tënd.</string>
+    <string name="legal_terms_section_title_5">Pa garanci</string>
+    <string name="legal_terms_section_body_5">Levyra ofrohet “siç është” dhe “sipas disponueshmërisë”, pa garanci të çfarëdo lloji, të shprehura ose të nënkuptuara, përfshirë tregtueshmërinë, përshtatshmërinë për një qëllim të caktuar, mosshkeljen e të drejtave, saktësinë, sigurinë dhe funksionimin e pandërprerë ose pa gabime, në masën maksimale që lejon ligji.</string>
+    <string name="legal_terms_section_title_6">Kufizimi i përgjegjësisë</string>
+    <string name="legal_terms_section_body_6">Në masën maksimale që lejon ligji, autorët, mirëmbajtësit, kontribuuesit dhe shpërndarësit e Levyra-s nuk mbajnë përgjegjësi për asnjë dëm të drejtpërdrejtë, të tërthortë, të rastësishëm, të veçantë ose pasues, humbje të të dhënave, kufizim të llogarisë, humbje të qasjes ose pretendim të palëve të treta që rrjedh nga përdorimi ose pamundësia e përdorimit të Levyra-s, ose nga çdo përmbajtje apo shërbim që arrin përmes saj.</string>
+    <string name="legal_terms_section_title_7">Dëmshpërblimi</string>
+    <string name="legal_terms_section_body_7">Në masën që lejon ligji, pranon t’i mbrosh dhe t’i shkarkosh nga përgjegjësia autorët, mirëmbajtësit, kontribuuesit dhe shpërndarësit e Levyra-s për çdo pretendim, humbje, përgjegjësi ose shpenzim, përfshirë shpenzimet ligjore, që rrjedh nga përdorimi yt i Levyra-s, shkelja jote e këtyre kushteve ose shkelja jote e çdo ligji apo të drejte të palës së tretë.</string>
+    <string name="legal_terms_section_title_8">Privatësia</string>
+    <string name="legal_terms_section_body_8">Levyra nuk ka gjurmim apo analitikë të vetën. Të dhënat e tua mbeten në pajisjen tënde, përveç nëse përdor një funksion që kontakton një shërbim të palës së tretë, i cili i përpunon sipas kushteve dhe politikës së vet të privatësisë.</string>
+    <string name="legal_terms_section_title_9">Mbajtësit e të drejtave</string>
+    <string name="legal_terms_section_body_9">Nëse mendon se materiali i arritshëm përmes Levyra-s shkel të drejtat e tua, kontakto mirëmbajtësit përmes depove zyrtare në GitHub që çështja të shqyrtohet. Për përmbajtjen e strehuar nga një shërbim tjetër, kontakto atë shërbim.</string>
+    <string name="legal_terms_section_title_10">Mosha dhe zotësia</string>
+    <string name="legal_terms_section_body_10">Konfirmon se ke moshën e nevojshme për të pranuar këto kushte sipas ligjit që të zbatohet, ose që një prind apo kujdestar i ka pranuar ato në emrin tënd.</string>
+    <string name="legal_terms_section_title_11">Ligji dhe ndryshimet</string>
+    <string name="legal_terms_section_body_11">Asgjë këtu nuk heq të drejta apo përgjegjësi që ligji nuk lejon t’u hiqet dorë ose t’u përjashtohen, përfshirë të drejtat detyruese të konsumatorëve. Nëse një klauzolë është e pavlefshme, të tjerat mbeten në fuqi. Këto kushte nuk përbëjnë këshillë ligjore dhe mund të përditësohen; do të kërkohet të pranosh çdo version të ri përpara se të vazhdosh të përdorësh Levyra-n.</string>
+    <string name="legal_terms_accept_check">I kam lexuar dhe i pranoj këto Kushte dhe afate, dhe e përdor Levyra-n me përgjegjësinë time.</string>
+    <string name="legal_terms_accept_button">Prano dhe vazhdo</string>
+    <string name="legal_terms_decline_button">Refuzo dhe dil</string>
+    <string name="legal_terms_full_notice">Lexo njoftimin e plotë ligjor</string>
+</resources>

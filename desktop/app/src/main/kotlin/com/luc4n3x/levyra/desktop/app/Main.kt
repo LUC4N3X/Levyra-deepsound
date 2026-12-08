@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app
 
+import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -302,10 +303,10 @@ fun main(args: Array<String>) {
                         controller = container.updateController,
                         language = settings.language,
                         themeMode = settings.themeMode,
-                        enabled = settings.onboardingCompleted,
+                        enabled = settings.onboardingCompleted && !legalTermsRequired(settings.termsAcceptedVersion),
                         onInstallReady = ::quit
                     ) {
-                        LevyraRoot(model = container.appModel)
+                        LevyraRoot(model = container.appModel, onExit = ::quit)
                     }
                 }
             }

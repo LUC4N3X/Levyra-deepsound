@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_terms_title">Podmienky používania</string>
+    <string name="legal_terms_subtitle">Skôr než budete pokračovať, prečítajte si ich a prijmite.</string>
+    <string name="legal_terms_summary">Stručne: Levyra je nezávislý softvér a nehostuje žiadnu hudbu. Za to, čo prehrávate, sťahujete alebo zdieľate, aj za to, že na to máte právo, zodpovedáte vy.</string>
+    <string name="legal_terms_section_title_0">Nezávislý softvér</string>
+    <string name="legal_terms_section_body_0">Levyra je nezávislý open source softvér vydaný pod licenciou GNU GPL v3.0. Nie je prepojený so žiadnou streamovacou službou, hudobným vydavateľstvom, vydavateľom, umelcom ani držiteľom práv a nebol nimi schválený ani sponzorovaný. Všetky názvy, logá a ochranné známky patria ich vlastníkom.</string>
+    <string name="legal_terms_section_title_1">Žiadny obsah, žiadna licencia</string>
+    <string name="legal_terms_section_body_1">Levyra nehostuje, neukladá, nenahráva, nešíri ani nepredáva hudbu, video, obaly, texty piesní ani metadáta a neudeľuje k nim žiadnu licenciu. Všetko, čo vidíte alebo počujete, pochádza zo služieb a zdrojov tretích strán, ktoré si sami zvolíte, a ostáva majetkom príslušných držiteľov práv.</string>
+    <string name="legal_terms_section_title_2">Vaša zodpovednosť</string>
+    <string name="legal_terms_section_body_2">Iba vy rozhodujete, čo v Levyre prehráte, stiahnete, skonvertujete, exportujete, uložíte do vyrovnávacej pamäte alebo zdieľate, a iba vy za to zodpovedáte. Musíte mať povolenie, licenciu alebo iný zákonný dôvod a dodržiavať autorské právo, miestne predpisy a podmienky každej služby. Osobné alebo nekomerčné použitie samo osebe nerobí použitie zákonným.</string>
+    <string name="legal_terms_section_title_3">Zakázané použitie</string>
+    <string name="legal_terms_section_body_3">Nepoužívajte Levyru na pirátstvo, porušovanie autorských práv, neoprávnený prístup k účtom alebo službám, obchádzanie technických ochranných opatrení tam, kde to zákon zakazuje, ani na žiadny iný protiprávny účel. Nikdy nepoužívajte prihlasovacie údaje, tokeny ani účty, ktoré nie sú vaše.</string>
+    <string name="legal_terms_section_title_4">Služby tretích strán</string>
+    <string name="legal_terms_section_body_4">Služby tretích strán sú nezávislé od Levyry a majú vlastné podmienky, zásady a obmedzenia. Môžu kedykoľvek zmeniť, obmedziť alebo zablokovať prístup, čo môže obmedziť alebo pozastaviť váš účet. Levyra nemôže zaručiť, že nejaká služba, zdroj alebo funkcia bude naďalej fungovať, a používate ich na vlastné riziko.</string>
+    <string name="legal_terms_section_title_5">Bez záruky</string>
+    <string name="legal_terms_section_body_5">Levyra sa poskytuje „tak, ako je“ a „ako je dostupná“, bez akýchkoľvek záruk, výslovných alebo predpokladaných, vrátane predajnosti, vhodnosti na určitý účel, neporušovania práv, presnosti, bezpečnosti a neprerušovanej alebo bezchybnej prevádzky, v najväčšej miere povolenej zákonom.</string>
+    <string name="legal_terms_section_title_6">Obmedzenie zodpovednosti</string>
+    <string name="legal_terms_section_body_6">V najväčšej miere povolenej zákonom autori, správcovia, prispievatelia a distribútori Levyry nezodpovedajú za žiadne priame, nepriame, náhodné, osobitné ani následné škody, stratu údajov, obmedzenie účtu, stratu prístupu ani nároky tretích strán vzniknuté v súvislosti s používaním Levyry alebo nemožnosťou ju používať, ani za obsah či službu, ku ktorým sa cez ňu dostanete.</string>
+    <string name="legal_terms_section_title_7">Odškodnenie</string>
+    <string name="legal_terms_section_body_7">V rozsahu povolenom zákonom súhlasíte, že budete brániť a odškodníte autorov, správcov, prispievateľov a distribútorov Levyry v prípade akéhokoľvek nároku, straty, zodpovednosti alebo nákladov vrátane právnych poplatkov vzniknutých z vášho používania Levyry, porušenia týchto podmienok alebo porušenia akéhokoľvek zákona či práv tretích strán.</string>
+    <string name="legal_terms_section_title_8">Súkromie</string>
+    <string name="legal_terms_section_body_8">Levyra nemá vlastné sledovanie ani analytiku. Vaše údaje ostávajú v zariadení, pokiaľ nepoužijete funkciu, ktorá komunikuje so službou tretej strany; tá ich potom spracúva podľa vlastných podmienok a zásad ochrany súkromia.</string>
+    <string name="legal_terms_section_title_9">Držitelia práv</string>
+    <string name="legal_terms_section_body_9">Ak sa domnievate, že materiál dostupný cez Levyru porušuje vaše práva, kontaktujte správcov cez oficiálny repozitár na GitHube, aby sa vec mohla posúdiť. Pri obsahu hostovanom inou službou sa obráťte na túto službu.</string>
+    <string name="legal_terms_section_title_10">Vek a spôsobilosť</string>
+    <string name="legal_terms_section_body_10">Potvrdzujete, že máte podľa práva, ktoré sa na vás vzťahuje, dostatočný vek na prijatie týchto podmienok, alebo že ich vo vašom mene prijal rodič či zákonný zástupca.</string>
+    <string name="legal_terms_section_title_11">Právo a zmeny</string>
+    <string name="legal_terms_section_body_11">Nič z uvedeného nevylučuje práva ani zodpovednosť, ktorých sa podľa zákona nemožno vzdať alebo ktoré nemožno vylúčiť, vrátane záväzných práv spotrebiteľov. Ak je niektoré ustanovenie neplatné, ostatné zostávajú v platnosti. Tieto podmienky nie sú právnym poradenstvom a môžu sa aktualizovať; pred ďalším používaním Levyry vás požiadame o prijatie každej novej verzie.</string>
+    <string name="legal_terms_accept_check">Prečítal(a) som si tieto Podmienky používania, prijímam ich a Levyru používam na vlastnú zodpovednosť.</string>
+    <string name="legal_terms_accept_button">Prijať a pokračovať</string>
+    <string name="legal_terms_decline_button">Odmietnuť a ukončiť</string>
+    <string name="legal_terms_full_notice">Prečítať úplné právne upozornenie</string>
+</resources>
