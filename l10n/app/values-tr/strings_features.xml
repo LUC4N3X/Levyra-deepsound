@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Çalma listesini kaydet</string>
     <string name="bulk_link_capture_title">Birden fazla bağlantı</string>
     <string name="bulk_link_capture_unrecognized">Tanınmayanlar: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Kulaklıklar için sanal hoparlörler. İsteğe bağlı; kapalıyken özgün ses.</string>
     <string name="headphone_audio_title">Kulaklık alanı</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Sonraki parçaları geçici olarak önbelleğe indirir, böylece dengesiz bir bağlantıda bile dinlemeye devam edebilirsiniz. Daha fazla veri ve depolama alanı kullanabilir.</string>
     <string name="advanced_prefetch_mobile_description">Sonraki parçaları mobil veriyle de önceden yükle. Çok fazla veri tüketebilir.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Kapalı</string>
     <string name="advanced_prefetch_title">Gelişmiş ön yükleme</string>
     <string name="advanced_prefetch_tracks_template">{count} parça</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s adlı sanatçıdan daha fazlası</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">İndirmeyi iptal et</string>
     <string name="artist_catalog_cancel_download_body">İndirilmiş şarkılar cihazda kalır. Sıradakiler indirilmez.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">İndirme başladı. İptal etmek için İndir’e tekrar dokunun</string>
     <string name="artist_catalog_keep_downloading">Devam et</string>
     <string name="artist_catalog_play_all_songs">Tüm şarkıları çal</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Oynatma</string>
     <string name="audio_tabs_smart">Akıllı</string>
     <string name="audio_tabs_sound">Ses</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Analiz edilen parçalar</string>
     <string name="auto_mix_analysis_cache">Analiz önbelleği</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Geçişler</string>
     <string name="auto_mix_unsupported">Bu sürümde yok. Sinyal analizi kullanılır.</string>
     <string name="auto_mix_up_next">Sıradaki</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Beğenilen şarkıları otomatik indir</string>
     <string name="automation_auto_download_favorites_subtitle">Bir şarkıyı beğendiğinde indirmeyi kuyruğa alır</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Spotify\'dan içe aktar</string>
     <string name="automation_start_time">Başlangıç saati</string>
     <string name="automation_unmatched">Bulunamayan</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Her şehir şu an ne dinliyor</string>
     <string name="city_charts_title">Şehir listeleri</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Ruh hâli, tür ve onyıla göre</string>
     <string name="curated_collections_browse_title">Daha fazla çalma listesi</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">On yıllar</string>
     <string name="curated_collections_everyday_subtitle">Gününüz için listeler</string>
     <string name="curated_collections_everyday_title">Her an için</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Seçkin çalma listeleri</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Bu liste yüklenemedi</string>
     <string name="daily_top100_global">Dünya</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Tekrar dene</string>
     <string name="daily_top100_subtitle">Ülke ülke en çok dinlenen şarkılar</string>
     <string name="daily_top100_title">Top 100 · Bugün</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Etkin</string>
     <string name="device_integration_atomic_island_detail">Adada başlık, sanatçı ve geçen süre</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Çalma sırasında adada senkronize şarkı sözleri ve ilerleme</string>
     <string name="device_integration_title">Cihaz entegrasyonu</string>
     <string name="device_integration_unavailable">Bu cihazda kullanılamıyor</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Senin için keşfet</string>
     <string name="discovery_values_1">Zevkine göre seçilmiş yeni müzikler</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Ön dinlemeyi duraklat</string>
     <string name="discovery_values_8">Şarkının tamamını çal</string>
     <string name="discovery_values_9">Haftanın keşifleri</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%2$d şarkıdan %1$d indirildi</string>
     <string name="download_progress_failed_pattern">%1$d başarısız</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Sırada: %1$d</string>
     <string name="download_progress_show_details">İndirme ayrıntılarını göster</string>
     <string name="download_progress_total_pattern">Toplam %%%1$d</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">En iyi seçenek</string>
     <string name="download_quality_checking">Mevcut kaliteler kontrol ediliyor</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">İndirme kalitesi</string>
     <string name="download_quality_unavailable_body">Bu şarkı şu anda mevcut hiçbir kaynaktan kaydedilemiyor.</string>
     <string name="download_quality_unavailable_title">İndirilebilir kaynak yok</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Bu şarkı indirilenlerden kaldırılsın mı?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Yeni müzik</string>
     <string name="editorial_pick_label_happy">İyi hisler</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Yükselen sanatçılar</string>
     <string name="editorial_pick_title_urban">Rap ve R&amp;B</string>
     <string name="editorial_pick_title_viral">Şu an viral</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Onarım ve iyileştirme</string>
     <string name="enhanced_audio_subtitle">Kayıplı sıkıştırmada kaybolan ayrıntıları geri getirir ve iyileştirme fayda sağlamadığında orijinal akışa dokunmaz.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} g önce</string>
     <string name="explore_editorial_hours_ago">{count} sa önce</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Müzik haberleri</string>
     <string name="explore_editorial_read_story">Haberi oku</string>
     <string name="explore_editorial_releases_title">Haftanın yayınları</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Dinlediklerinden oluşturulan mixler</string>
     <string name="explore_for_you_title">Senin için</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Akustik</string>
     <string name="audio_preset_classical">Klasik</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Bağlantıyı veya yedek içeriğini yapıştırın…</string>
     <string name="playlist_import_copy_subtitle">Desteklenen müzik servislerinden ve uyumlu yedeklerden</string>
     <string name="playlist_import_copy_title">Çalma listesi içe aktar</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Tüm zamanlar</string>
     <string name="fresh_discovery_allow_favorites_description">Favori şarkılar daha önce dinlemiş olsan bile görünebilir</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Taze Keşifler</string>
     <string name="fresh_discovery_window_description">Bu sürede dinlenen şarkılar atlanır</string>
     <string name="fresh_discovery_window_title">Hariç tutma süresi</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Liste verisi: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Daha az göster</string>
     <string name="genre_chart_subtitle">Bu türde en çok dinlenen şarkılar</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Metin: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Kısaca bu tür</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Keşfedilecek sanatçılar</string>
     <string name="genre_discovery_read_less">Daha az göster</string>
     <string name="genre_discovery_read_more">Devamını oku</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Trend müzik videoları</string>
     <string name="home_video_shelf_title">Yeni müzik videoları</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Tüm diller</string>
     <string name="language_picker_clear_search">Aramayı temizle</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Dil bulunamadı</string>
     <string name="language_picker_search">Dil ara</string>
     <string name="language_picker_suggested">Önerilenler</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Henüz albüm yok</string>
     <string name="library_empty_values_1">Bir albümü kaydedin, burada görünsün.</string>
     <string name="library_empty_values_2">Henüz sanatçı yok</string>
     <string name="library_empty_values_3">Yakında tutmak için bir sanatçıyı takip edin.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">YENİ</string>
     <string name="queue_section_played">Çalınanlar</string>
     <string name="queue_section_up_next">Sıradaki</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Reklam</string>
     <string name="live_radio_reconnecting">Yeniden bağlanıyor…</string>
     <string name="live_radio_song_artwork_subtitle">Android Auto\'da, bildirimlerde ve kilit ekranında istasyon logosu yerine çalan şarkının kapağını gösterir.</string>
     <string name="live_radio_song_artwork_title">Radyoda şarkı kapağı</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Yeniden bağlanırken kayıtlı istasyonlar gösteriliyor</string>
     <string name="live_radio_categories">Kategoriler</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Dünyanın dört bir yanından canlı istasyonlar</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Dünya çapında</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Daha fazla zamanlama seçeneği</string>
     <string name="lyrics_sync_apply">Uygula</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Şarkı sözü zamanlaması</string>
     <string name="lyrics_sync_track_scope">Bu şarkı</string>
     <string name="lyrics_sync_track_scope_hint">Yalnızca bu parça için kaydedilir</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Otomatik (dili izler)</string>
     <string name="music_region_title">Müzik bölgesi</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Yazan: {author}</string>
     <string name="news_reader_close">Kapat</string>
     <string name="news_reader_read_on">{source} üzerinde oku</string>
     <string name="news_reader_reading_time">{count} dk okuma</string>
     <string name="news_reader_unavailable">Bu haberin tam metni burada henüz mevcut değil.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Parçalar arasındaki ses düzeyini her şarkı için tek bir sabit seviyeyle eşitler; böylece sessiz ve yüksek bölümler kaydedildiği gibi kalır.</string>
     <string name="volume_normalization_title">Ses seviyesi normalleştirme</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">En çok dinlenenler</string>
     <string name="offline_queue_offline_mixes">Çevrimdışı miksler</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Özel parça sayısı</string>
     <string name="offline_queue_preloading">Ön yükleme</string>
     <string name="offline_queue_recently_downloaded">Son indirilenler</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Levyra\'nın nasıl görüneceğine karar ver. Hemen göreceksin.</string>
     <string name="onboarding_appearance_dark">Koyu</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Açık</string>
     <string name="onboarding_appearance_light_body">Parlak ve net, gündüzler için</string>
     <string name="onboarding_appearance_title">Tarzını seç</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Sevdiğin en az 3 sanatçıyı seç. Keşiflerini onlara göre şekillendirelim.</string>
     <string name="onboarding_artist_empty">Bu önerilerde sanatçı bulunamadı.</string>
     <string name="onboarding_artist_title">Müziğin burada başlıyor</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Sanatçıları, yeni çıkanları ve sana uygun müzikleri keşfet.</string>
     <string name="onboarding_intro_title">Tam senin zevkine göre</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Yeni: YouTube Music’i bağla</string>
     <string name="onboarding_youtube_music_body">Çalma listelerini, beğendiğin şarkıları ve kitaplığını bulmak için YouTube Music’i bağla.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Giriş tamamlanmadı. Tekrar dene veya hesap olmadan devam et.</string>
     <string name="onboarding_youtube_music_skip">Hesap olmadan devam et</string>
     <string name="onboarding_youtube_music_title">Müziğin burada da</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Parlak</string>
     <string name="orbit_eq_center">Merkez</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Noktayı sürükleyin: kenara yaklaştıkça ton güçlenir</string>
     <string name="orbit_eq_title">Yörünge</string>
     <string name="orbit_eq_warm">Sıcak</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Etkin profil</string>
     <string name="parametric_eq_add_band">Filtre ekle</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Filtreyi kaldır</string>
     <string name="parametric_eq_reset">Parametrik EQ’yu sıfırla</string>
     <string name="parametric_eq_save_profile">Profili kaydet</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Etkin</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Frekans yanıtı</string>
     <string name="parametric_profile_save">Kaydet</string>
     <string name="parametric_profile_your_profiles">Profillerin</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Koleksiyonlar</string>
     <string name="personal_collection_values_1">Kişisel koleksiyonlar</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">Bu cihazdaki M3U, M3U8 veya JSON</string>
     <string name="personal_collection_values_8">Çalma listesi bağlantısı</string>
     <string name="personal_collection_values_9">Kendi sunucundan içe aktar ve güncel tut</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Dinlediğin sanatçılar</string>
     <string name="personalized_search_back_to_album">%s albümüne dön</string>
     <string name="personalized_search_find_more_like">%s benzeri parçalar bul</string>
     <string name="personalized_search_search_artist">%s sanatçısını ara</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Kesinti sonrası arabellek</string>
     <string name="playback_buffer_automatic">Otomatik</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Otomatiği geri yükle</string>
     <string name="playback_buffer_start">Başlangıç arabelleği</string>
     <string name="playback_buffer_title">Oynatma arabelleği</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Otomatik eşitle</string>
     <string name="playlist_sync_auto_sync_body">Düzenlemelerden sonra ve Levyra\'yı açtığında</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">{count} şarkının YouTube Music\'te sürümü yok, bunlar yalnızca Levyra\'da kalır</string>
     <string name="playlist_sync_up_to_date">Zaten güncel</string>
     <string name="playlist_sync_waiting">Bazı kaldırmalar YouTube Music listenin tamamını döndürene kadar bekliyor</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Geçmişi temizle</string>
     <string name="podcast_continue_listening">Dinlemeye devam et</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Abone olundu</string>
     <string name="podcast_subscriptions">Abonelikler</string>
     <string name="podcast_title">Podcast\'ler</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Yerel kopyaları kullanmak için ses dosyalarına erişim izni ver</string>
     <string name="prefer_local_audio_subtitle">Akıştan önce cihazdaki eşleşen şarkıyı çalar. Emin olunamazsa Levyra akışı kullanır.</string>
     <string name="prefer_local_audio_title">Yerel sesi tercih et</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
     <string name="pure_direct_native_bit_perfect_applied">Uygulandı</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">İstenen çıkıştan farklı</string>
     <string name="pure_direct_native_system">Telefon ve ROM</string>
     <string name="pure_direct_native_unknown">Bu Android sürümünde algılanamaz</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect’i devre dışı bırak</string>
     <string name="pure_direct_actions_enable">PureDirect’i etkinleştir</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Donanım ses düzeyi</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Ülke</string>
     <string name="radio_favorite_sort_custom">Özel sıralama</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Diğer</string>
     <string name="radio_favorite_sort_sort_by">Sıralama ölçütü</string>
     <string name="radio_favorite_sort_unknown_country">Bilinmeyen ülke</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Favori radyolar</string>
     <string name="radio_library_values_1">İstasyonlarım</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Bir ad girin (1–160 karakter).</string>
     <string name="radio_library_values_8">Kimlik bilgisi içermeyen herkese açık bir HTTP veya HTTPS URL’si girin.</string>
     <string name="radio_library_values_9">Bu yayın zaten kayıtlı.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Senin için radyo</string>
     <string name="radio_tab_for_you_subtitle">Dinlediğin sanatçılardan sonsuz istasyonlar</string>
     <string name="radio_tab_podcasts_subtitle">Programların, yeni bölümler ve keşifler</string>
     <string name="radio_tab_tab">Radyo</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Uygulamadaki menüler ve metinler</string>
     <string name="regional_app_language_title">Uygulama dili</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Listeler, yeni çıkanlar ve öneriler</string>
     <string name="regional_content_country_title">İçerik ülkesi</string>
     <string name="regional_fallback_note">Şarkının bu dilde sürümü yoksa standart ses çalınır.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Albüm</string>
     <string name="replay_gain_clipping_protection">Kırpılma koruması</string>
     <string name="replay_gain_peak_aware">ReplayGain tepe değerlerini kullanır</string>
     <string name="replay_gain_smart">Akıllı</string>
     <string name="replay_gain_track">Parça</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Müzikli günler</string>
     <string name="music_experience_chapters">Bölümler</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Dosyaları ve ses parçalarını cihazda kontrol eder. Tam kod çözme veya sağlama toplamı denetimi yapmaz.</string>
     <string name="music_experience_unavailable">Dosya kontrol edilemedi</string>
     <string name="music_experience_unreadable">Ses okunamıyor</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Kitaplıktan kaldır</string>
     <string name="saved_playlist_save">Kitaplığa kaydet</string>
     <string name="saved_playlist_section">Kaydedilen çalma listeleri</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Göz at</string>
     <string name="search_browse_levyra_picks">Levyra seçkisi</string>
     <string name="search_browse_moods_and_genres">Ruh halleri ve türler</string>
     <string name="search_browse_new_releases_detail">En yeni albümler ve single\'lar</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Albüm</string>
     <string name="search_discography_discography">Diskografi</string>
     <string name="search_discography_featured_on">Yer aldığı listeler</string>
     <string name="search_discography_playlist">Çalma listesi</string>
     <string name="search_discography_single">Single</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Bölümü tekrarla</string>
     <string name="section_loop_set_end">bitiş için dokun</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Uygulamadan çık</string>
     <string name="settings_footer_legal_information">Yasal bilgiler</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Buradan paylaş</string>
     <string name="share_moment_from_template">başlangıç: {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ZAMANLAYICI ETKİN</string>
     <string name="sleep_timer_choose_duration">Müziğin ne zaman duracağını seçin</string>
     <string name="sleep_timer_ends_at">Bitiş</string>
     <string name="sleep_timer_fade_active">Sona doğru kısma etkin</string>
     <string name="sleep_timer_minute_unit">dk</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Alarm kuruldu ve güvenilir</string>
     <string name="smart_listening_built_in_tone_name">Şafak Armonileri</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Önizlemeyi durdur</string>
     <string name="smart_listening_timbre_softening_subtitle">Ekolayzırınızı değiştirmeden yüksek frekansları nazikçe yumuşatır</string>
     <string name="smart_listening_timbre_softening_title">Tınıyı yumuşat</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Ana sayfaya sabitle</string>
     <string name="speed_dial_album">Albüm</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Sıralamak için basılı tutup sürükleyin</string>
     <string name="speed_dial_song">Şarkı</string>
     <string name="speed_dial_title">Sabitlenenler</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Her güncelleme çok zaman ve emek gerektiriyor. Para istemiyorum: teşekkür etmek istersen GitHub\'da bir yıldız bırakabilirsin. Zaten bıraktıysan çok teşekkür ederim. İyi dinlemeler.</string>
     <string name="star_thanks_done">Zaten bıraktım, teşekkürler</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra logosu</string>
     <string name="star_thanks_star">Yıldız bırak</string>
     <string name="star_thanks_title">Levyra ücretsiz</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Gönderiler</string>
     <string name="story_post_values_1">Klasör içe aktar</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Müzik</string>
     <string name="story_post_values_8">Açıklama</string>
     <string name="story_post_values_9">Açıklama yok</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra tek bir geliştirici tarafından, reklam ve takip olmadan yapılıyor. Müziğini daha iyi hale getiriyorsa küçük bir bağış devam etmesine yardım eder.</string>
     <string name="support_donation_one_time">Tek seferlik bağış</string>
     <string name="support_donation_recurring">Aylık veya tek seferlik</string>
     <string name="support_donation_subtitle">Ücretsiz, reklamsız ve takipsiz. Bir bağış bunu böyle tutar.</string>
     <string name="support_donation_title">Levyra’yı destekle</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Gündüz dinleyicisi</string>
     <string name="taste_card_early_riser">Erkenci</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Sevdiğin sanatçılara sadık.</string>
     <string name="taste_card_night_owl">Gece kuşu</string>
     <string name="taste_card_your_sound">Senin sesin</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Albüm</string>
     <string name="track_credits_artists">Sanatçılar</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Künye kullanılamıyor</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Yazanlar</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Beğenmedim</string>
     <string name="track_dislike_remove_dislike">Beğenmedim işaretini kaldır</string>
     <string name="track_dislike_skipped">Otomatik oynatmada atlanır</string>
     <string name="track_dislike_undo">Geri al</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Senkronize şarkı sözleri artık doğrudan oynatıcıda kalabiliyor.</string>
     <string name="update_release_highlights_2512_1">Video modu mevcut kaliteyi seçmenize izin veriyor ve uyarlanabilir akışları daha güvenilir işliyor.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Resmî GitHub APK\'sı · paket ve imza kimliği kurulumdan önce doğrulanır</string>
     <string name="update_release_release_ready">Güncelleme hazır</string>
     <string name="update_release_release_to">Sürüme</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Senkronize şarkı sözleri artık doğrudan oynatıcıda kalabiliyor.</string>
     <string name="update_2512_highlight_1">Video modu mevcut kaliteyi seçmenize izin veriyor ve uyarlanabilir akışları daha güvenilir işliyor.</string>
     <string name="update_2512_highlight_2">Radyo, sıra ve keşif yinelenen kayıtları daha iyi önlüyor ve kaldırılan parçaları dikkate alıyor.</string>
     <string name="update_2512_highlight_3">Arama playlistleri ve birden fazla bağlantı paylaşımı daha kolay incelenip yönetilebiliyor.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Erişim kayboldu — yeniden bağlayın</string>
     <string name="vault_sync_file_access_refused">Bu uygulama dosyaya erişimi koruyamıyor; başka bir konum seçin</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Güncellendi: {time}</string>
     <string name="vault_sync_file_use_existing">Mevcut bir eşitleme dosyasını kullan</string>
     <string name="vault_sync_file_use_existing_subtitle">Başka bir cihazda oluşturulan dosyayı seçin</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Zaten devam eden bir içe aktarma var.</string>
     <string name="playlist_import_dismiss">İçe aktarma önerisini gizle</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Çalma listesi içe aktarılıyor…</string>
     <string name="playlist_import_success_partial_tpl">%2$d parçadan %1$d tanesi %3$s içine aktarıldı</string>
     <string name="playlist_import_success_tpl">%2$s içine %1$d parça aktarıldı</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Çalma listesi içe aktar</string>
     <string name="playlist_import_hub_hero_title">Çalma listeni içe aktar</string>
