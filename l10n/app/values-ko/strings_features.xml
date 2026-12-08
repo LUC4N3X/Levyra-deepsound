@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">플레이리스트 저장</string>
     <string name="bulk_link_capture_title">여러 링크</string>
     <string name="bulk_link_capture_unrecognized">인식 불가: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">헤드폰용 가상 스피커입니다. 선택 기능이며 끄면 원래 소리로 재생합니다.</string>
     <string name="headphone_audio_title">헤드폰 공간</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">다음 곡을 캐시에 임시로 다운로드하여 연결이 불안정해도 계속 들을 수 있게 합니다. 데이터와 저장 공간을 더 사용할 수 있습니다.</string>
     <string name="advanced_prefetch_mobile_description">모바일 데이터에서도 다음 곡을 미리 불러옵니다. 데이터가 많이 사용될 수 있습니다.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">끄기</string>
     <string name="advanced_prefetch_title">고급 미리 불러오기</string>
     <string name="advanced_prefetch_tracks_template">{count}곡</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s의 다른 음악</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">다운로드 취소</string>
     <string name="artist_catalog_cancel_download_body">이미 다운로드한 곡은 기기에 남습니다. 대기 중인 곡은 다운로드되지 않습니다.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">다운로드를 시작했습니다. 취소하려면 다운로드를 다시 탭하세요</string>
     <string name="artist_catalog_keep_downloading">계속</string>
     <string name="artist_catalog_play_all_songs">모든 곡 재생</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">재생</string>
     <string name="audio_tabs_smart">스마트</string>
     <string name="audio_tabs_sound">사운드</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">분석한 곡</string>
     <string name="auto_mix_analysis_cache">분석 캐시</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">전환</string>
     <string name="auto_mix_unsupported">이 빌드에는 포함되지 않았습니다. 신호 분석을 사용합니다.</string>
     <string name="auto_mix_up_next">다음 곡</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">좋아요 표시한 곡 자동 다운로드</string>
     <string name="automation_auto_download_favorites_subtitle">곡에 좋아요를 누르면 다운로드를 대기열에 추가합니다</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Spotify에서 가져오기</string>
     <string name="automation_start_time">시작 시간</string>
     <string name="automation_unmatched">불일치</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">지금 각 도시에서 듣는 음악</string>
     <string name="city_charts_title">도시별 차트</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">분위기, 장르, 시대별</string>
     <string name="curated_collections_browse_title">플레이리스트 더 보기</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">시대별</string>
     <string name="curated_collections_everyday_subtitle">하루를 위한 플레이리스트</string>
     <string name="curated_collections_everyday_title">모든 순간을 위해</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">엄선된 플레이리스트</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">이 차트를 불러오지 못했어요</string>
     <string name="daily_top100_global">글로벌</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">다시 시도</string>
     <string name="daily_top100_subtitle">국가별로 가장 많이 재생된 곡</string>
     <string name="daily_top100_title">오늘의 Top 100</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">활성</string>
     <string name="device_integration_atomic_island_detail">아일랜드에 제목, 아티스트, 경과 시간 표시</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">재생 중 아일랜드에 동기화 가사와 진행 상황 표시</string>
     <string name="device_integration_title">기기 연동</string>
     <string name="device_integration_unavailable">이 기기에서는 사용할 수 없음</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">나를 위한 발견</string>
     <string name="discovery_values_1">취향에 맞춰 고른 새로운 음악</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">미리 듣기 일시정지</string>
     <string name="discovery_values_8">전체 곡 재생</string>
     <string name="discovery_values_9">이번 주의 발견</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%2$d곡 중 %1$d곡 다운로드됨</string>
     <string name="download_progress_failed_pattern">%1$d개 실패</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">대기 중: %1$d</string>
     <string name="download_progress_show_details">다운로드 세부정보 보기</string>
     <string name="download_progress_total_pattern">전체 %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">최고 음질</string>
     <string name="download_quality_checking">사용 가능한 음질 확인 중</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">다운로드 음질</string>
     <string name="download_quality_unavailable_body">지금은 사용 가능한 어떤 소스에서도 이 곡을 저장할 수 없습니다.</string>
     <string name="download_quality_unavailable_title">다운로드할 수 있는 소스 없음</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">이 곡을 다운로드에서 삭제할까요?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">신곡</string>
     <string name="editorial_pick_label_happy">필굿</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">떠오르는 아티스트</string>
     <string name="editorial_pick_title_urban">랩 &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">지금 바이럴</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">복원 및 향상</string>
     <string name="enhanced_audio_subtitle">손실 압축 중 사라진 디테일을 복원하고, 향상이 도움이 되지 않으면 원본 스트림을 그대로 둡니다.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count}일 전</string>
     <string name="explore_editorial_hours_ago">{count}시간 전</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">음악 뉴스</string>
     <string name="explore_editorial_read_story">기사 읽기</string>
     <string name="explore_editorial_releases_title">이번 주 발매작</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">청취 기록으로 만든 믹스</string>
     <string name="explore_for_you_title">당신을 위한</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">어쿠스틱</string>
     <string name="audio_preset_classical">클래식</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">링크 또는 백업 내용을 붙여 넣으세요…</string>
     <string name="playlist_import_copy_subtitle">지원되는 음악 서비스와 호환 백업에서 가져오기</string>
     <string name="playlist_import_copy_title">플레이리스트 가져오기</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">전체 기간</string>
     <string name="fresh_discovery_allow_favorites_description">이미 들었더라도 좋아요 표시한 곡은 나올 수 있습니다</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">새로운 발견</string>
     <string name="fresh_discovery_window_description">이 기간에 들은 곡은 건너뜁니다</string>
     <string name="fresh_discovery_window_title">제외 기간</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">차트 데이터: Last.fm</string>
     <string name="genre_chart_genre_names_indie">인디</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">간단히 보기</string>
     <string name="genre_chart_subtitle">이 장르에서 가장 많이 재생된 곡</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">글: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">장르 한눈에 보기</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">새로 만날 아티스트</string>
     <string name="genre_discovery_read_less">간단히 보기</string>
     <string name="genre_discovery_read_more">더 읽기</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">인기 뮤직비디오</string>
     <string name="home_video_shelf_title">새 뮤직비디오</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">모든 언어</string>
     <string name="language_picker_clear_search">검색 지우기</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">언어를 찾을 수 없습니다</string>
     <string name="language_picker_search">언어 검색</string>
     <string name="language_picker_suggested">추천</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">아직 앨범이 없습니다</string>
     <string name="library_empty_values_1">앨범을 저장하면 여기에 표시됩니다.</string>
     <string name="library_empty_values_2">아직 아티스트가 없습니다</string>
     <string name="library_empty_values_3">아티스트를 팔로우하면 가까이 둘 수 있어요.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">최근</string>
     <string name="queue_section_played">재생됨</string>
     <string name="queue_section_up_next">다음</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">광고</string>
     <string name="live_radio_reconnecting">다시 연결하는 중…</string>
     <string name="live_radio_song_artwork_subtitle">Android Auto, 알림, 잠금 화면에 방송국 로고 대신 재생 중인 곡의 커버를 표시합니다.</string>
     <string name="live_radio_song_artwork_title">라디오 곡 커버</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">재연결 중 저장된 방송을 표시합니다</string>
     <string name="live_radio_categories">카테고리</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">전 세계 라이브 라디오</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">전 세계</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">타이밍 옵션 더보기</string>
     <string name="lyrics_sync_apply">적용</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">가사 타이밍</string>
     <string name="lyrics_sync_track_scope">이 곡</string>
     <string name="lyrics_sync_track_scope_hint">이 곡에만 저장됩니다</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">자동(언어에 따름)</string>
     <string name="music_region_title">음악 지역</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">글: {author}</string>
     <string name="news_reader_close">닫기</string>
     <string name="news_reader_read_on">{source}에서 읽기</string>
     <string name="news_reader_reading_time">{count}분 분량</string>
     <string name="news_reader_unavailable">이 소식의 전체 내용은 아직 여기에서 볼 수 없습니다.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">곡마다 하나의 고정된 음량을 적용해 트랙 간 음량을 맞추고, 조용한 부분과 큰 부분은 녹음된 그대로 유지합니다.</string>
     <string name="volume_normalization_title">음량 정규화</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">가장 많이 들은 곡</string>
     <string name="offline_queue_offline_mixes">오프라인 믹스</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">곡 수 직접 설정</string>
     <string name="offline_queue_preloading">미리 불러오기</string>
     <string name="offline_queue_recently_downloaded">최근 다운로드</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Levyra의 분위기를 정하세요. 바로 확인할 수 있어요.</string>
     <string name="onboarding_appearance_dark">다크</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">라이트</string>
     <string name="onboarding_appearance_light_body">밝고 선명한, 낮을 위한 모드</string>
     <string name="onboarding_appearance_title">스타일 선택</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">좋아하는 아티스트를 3명 이상 선택하세요. 취향에 맞는 새로운 음악을 추천해 드릴게요.</string>
     <string name="onboarding_artist_empty">이 추천 목록에서 아티스트를 찾을 수 없습니다.</string>
     <string name="onboarding_artist_title">당신의 음악이 시작되는 곳</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">아티스트, 신곡, 나에게 맞는 음악을 발견하세요.</string>
     <string name="onboarding_intro_title">내 취향에 맞게</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">새 기능: YouTube Music 연결</string>
     <string name="onboarding_youtube_music_body">YouTube Music을 연결하면 재생목록, 좋아요 표시한 곡, 보관함을 다시 만날 수 있어요.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">로그인이 완료되지 않았어요. 다시 시도하거나 계정 없이 계속하세요.</string>
     <string name="onboarding_youtube_music_skip">계정 없이 계속하기</string>
     <string name="onboarding_youtube_music_title">내 음악을 여기서도</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">밝게</string>
     <string name="orbit_eq_center">가운데</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">점을 드래그하세요: 가장자리에 가까울수록 음색이 강해집니다</string>
     <string name="orbit_eq_title">오빗</string>
     <string name="orbit_eq_warm">따뜻하게</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">활성 프로필</string>
     <string name="parametric_eq_add_band">필터 추가</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">필터 제거</string>
     <string name="parametric_eq_reset">파라메트릭 EQ 초기화</string>
     <string name="parametric_eq_save_profile">프로필 저장</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">사용 중</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">주파수 응답</string>
     <string name="parametric_profile_save">저장</string>
     <string name="parametric_profile_your_profiles">내 프로필</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">컬렉션</string>
     <string name="personal_collection_values_1">개인 컬렉션</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">이 기기에 저장된 M3U, M3U8 또는 JSON</string>
     <string name="personal_collection_values_8">재생목록 링크</string>
     <string name="personal_collection_values_9">내 서버에서 가져오고 최신 상태로 유지</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">내가 즐겨 듣는 아티스트</string>
     <string name="personalized_search_back_to_album">앨범 %s 다시 보기</string>
     <string name="personalized_search_find_more_like">%s 같은 곡 더 찾기</string>
     <string name="personalized_search_search_artist">아티스트 %s 검색</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">중단 후 버퍼</string>
     <string name="playback_buffer_automatic">자동</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">자동 모드 복원</string>
     <string name="playback_buffer_start">시작 버퍼</string>
     <string name="playback_buffer_title">재생 버퍼</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">자동 동기화</string>
     <string name="playlist_sync_auto_sync_body">편집한 뒤와 Levyra를 열 때</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">YouTube Music에 없는 곡 {count}개는 Levyra에만 남아요</string>
     <string name="playlist_sync_up_to_date">이미 최신 상태예요</string>
     <string name="playlist_sync_waiting">일부 삭제는 YouTube Music이 전체 플레이리스트를 보낼 때까지 기다려요</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">기록 지우기</string>
     <string name="podcast_continue_listening">이어서 듣기</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">구독 중</string>
     <string name="podcast_subscriptions">구독</string>
     <string name="podcast_title">팟캐스트</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">로컬 사본을 사용하려면 오디오 파일 접근을 허용하세요</string>
     <string name="prefer_local_audio_subtitle">스트리밍 전에 기기에 있는 일치하는 곡을 재생합니다. 확실하지 않으면 Levyra가 스트리밍합니다.</string>
     <string name="prefer_local_audio_title">로컬 오디오 우선</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">비트 퍼펙트 믹서</string>
     <string name="pure_direct_native_bit_perfect_applied">적용됨</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">요청한 출력과 다름</string>
     <string name="pure_direct_native_system">휴대전화 및 ROM</string>
     <string name="pure_direct_native_unknown">이 Android 버전에서는 감지할 수 없음</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect 끄기</string>
     <string name="pure_direct_actions_enable">PureDirect 켜기</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">하드웨어 볼륨</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">국가</string>
     <string name="radio_favorite_sort_custom">사용자 지정 순서</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">기타</string>
     <string name="radio_favorite_sort_sort_by">정렬 기준</string>
     <string name="radio_favorite_sort_unknown_country">알 수 없는 국가</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">즐겨찾는 라디오</string>
     <string name="radio_library_values_1">내 방송국</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">이름을 입력하세요 (1~160자).</string>
     <string name="radio_library_values_8">로그인 정보가 없는 공개 HTTP 또는 HTTPS URL을 입력하세요.</string>
     <string name="radio_library_values_9">이미 저장된 스트림입니다.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">당신을 위한 라디오</string>
     <string name="radio_tab_for_you_subtitle">즐겨 듣는 아티스트로 끝없이 이어지는 스테이션</string>
     <string name="radio_tab_podcasts_subtitle">내 프로그램, 새 에피소드와 발견</string>
     <string name="radio_tab_tab">라디오</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">앱의 메뉴와 텍스트</string>
     <string name="regional_app_language_title">앱 언어</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">차트, 최신 음악, 추천</string>
     <string name="regional_content_country_title">콘텐츠 국가</string>
     <string name="regional_fallback_note">이 언어 버전이 없는 곡은 기본 오디오를 재생합니다.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">앨범</string>
     <string name="replay_gain_clipping_protection">클리핑 보호</string>
     <string name="replay_gain_peak_aware">ReplayGain 피크 값을 사용</string>
     <string name="replay_gain_smart">스마트</string>
     <string name="replay_gain_track">트랙</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">음악과 함께한 날</string>
     <string name="music_experience_chapters">챕터</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">기기에서 파일과 오디오 트랙을 확인합니다. 전체 오디오 디코딩이나 체크섬 검증은 수행하지 않습니다.</string>
     <string name="music_experience_unavailable">파일을 확인할 수 없음</string>
     <string name="music_experience_unreadable">오디오를 읽을 수 없음</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">보관함에서 삭제</string>
     <string name="saved_playlist_save">보관함에 저장</string>
     <string name="saved_playlist_section">저장한 플레이리스트</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">둘러보기</string>
     <string name="search_browse_levyra_picks">Levyra 추천</string>
     <string name="search_browse_moods_and_genres">무드 및 장르</string>
     <string name="search_browse_new_releases_detail">최신 앨범과 싱글</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">앨범</string>
     <string name="search_discography_discography">디스코그래피</string>
     <string name="search_discography_featured_on">수록된 플레이리스트</string>
     <string name="search_discography_playlist">플레이리스트</string>
     <string name="search_discography_single">싱글</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">구간 반복</string>
     <string name="section_loop_set_end">탭하여 끝 지점 설정</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">앱 종료</string>
     <string name="settings_footer_legal_information">법률 정보</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">여기서부터 공유</string>
     <string name="share_moment_from_template">{time}부터</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">타이머 작동 중</string>
     <string name="sleep_timer_choose_duration">음악을 멈출 시점을 선택하세요</string>
     <string name="sleep_timer_ends_at">종료 시각</string>
     <string name="sleep_timer_fade_active">페이드아웃 사용 중</string>
     <string name="sleep_timer_minute_unit">분</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">알람이 안정적으로 설정됨</string>
     <string name="smart_listening_built_in_tone_name">새벽의 하모니</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">미리 듣기 중지</string>
     <string name="smart_listening_timbre_softening_subtitle">이퀄라이저 설정을 바꾸지 않고 고음을 은은하게 다듬습니다</string>
     <string name="smart_listening_timbre_softening_title">음색 부드럽게 하기</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">홈에 고정</string>
     <string name="speed_dial_album">앨범</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">길게 누른 채 끌어서 순서 변경</string>
     <string name="speed_dial_song">노래</string>
     <string name="speed_dial_title">고정됨</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">업데이트 하나하나에 많은 시간과 노력이 들어가요. 돈은 받지 않아요. 고마운 마음을 전하고 싶다면 GitHub에 별 하나 남겨 주세요. 이미 남겨 주셨다면 정말 감사해요. 즐겁게 들으세요.</string>
     <string name="star_thanks_done">이미 남겼어요, 고마워요</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra 로고</string>
     <string name="star_thanks_star">별 남기기</string>
     <string name="star_thanks_title">Levyra는 무료예요</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">게시물</string>
     <string name="story_post_values_1">폴더 가져오기</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">음악</string>
     <string name="story_post_values_8">캡션</string>
     <string name="story_post_values_9">캡션 없음</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra는 한 명의 개발자가 광고와 추적 없이 만들고 있습니다. 음악 생활이 더 좋아졌다면, 작은 후원이 계속 개발하는 데 힘이 됩니다.</string>
     <string name="support_donation_one_time">일회성 후원</string>
     <string name="support_donation_recurring">매월 또는 일회성</string>
     <string name="support_donation_subtitle">무료, 광고 없음, 추적 없음. 후원이 이를 지켜 줍니다.</string>
     <string name="support_donation_title">Levyra 후원하기</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">낮 리스너</string>
     <string name="taste_card_early_riser">아침형</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">좋아하는 아티스트에게 한결같아요.</string>
     <string name="taste_card_night_owl">올빼미형</string>
     <string name="taste_card_your_sound">나의 사운드</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">앨범</string>
     <string name="track_credits_artists">아티스트</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">크레딧을 사용할 수 없음</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">작사·작곡</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">싫어요</string>
     <string name="track_dislike_remove_dislike">싫어요 취소</string>
     <string name="track_dislike_skipped">자동 재생에서 건너뜀</string>
     <string name="track_dislike_undo">실행 취소</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">동기화 가사를 이제 플레이어에서 바로 볼 수 있습니다.</string>
     <string name="update_release_highlights_2512_1">비디오 모드에서 사용 가능한 화질을 선택할 수 있고 적응형 스트림도 더 안정적으로 처리합니다.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">GitHub 공식 APK · 설치 전에 패키지와 서명 ID를 확인합니다</string>
     <string name="update_release_release_ready">업데이트 준비 완료</string>
     <string name="update_release_release_to">업데이트 후</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">동기화 가사를 이제 플레이어에서 바로 볼 수 있습니다.</string>
     <string name="update_2512_highlight_1">비디오 모드에서 사용 가능한 화질을 선택할 수 있고 적응형 스트림도 더 안정적으로 처리합니다.</string>
     <string name="update_2512_highlight_2">라디오, 재생 대기열, 탐색에서 중복 음원을 더 잘 피하고 삭제한 곡을 반영합니다.</string>
     <string name="update_2512_highlight_3">검색 플레이리스트와 여러 링크 공유를 더 쉽게 확인하고 관리할 수 있습니다.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">액세스 권한 없음 — 다시 연결하세요</string>
     <string name="vault_sync_file_access_refused">이 앱은 파일 액세스 권한을 유지할 수 없습니다. 다른 위치를 선택하세요</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">{time}에 업데이트됨</string>
     <string name="vault_sync_file_use_existing">기존 동기화 파일 사용</string>
     <string name="vault_sync_file_use_existing_subtitle">다른 기기에서 만든 파일을 선택하세요</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">이미 가져오기가 진행 중입니다.</string>
     <string name="playlist_import_dismiss">가져오기 안내 숨기기</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">플레이리스트를 가져오는 중…</string>
     <string name="playlist_import_success_partial_tpl">%2$d곡 중 %1$d곡을 %3$s에 가져왔습니다</string>
     <string name="playlist_import_success_tpl">%2$s에 %1$d곡을 가져왔습니다</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">플레이리스트 가져오기</string>
     <string name="playlist_import_hub_hero_title">플레이리스트를 가져오세요</string>
