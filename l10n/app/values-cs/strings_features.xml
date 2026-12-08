@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Uložit playlist</string>
     <string name="bulk_link_capture_title">Více odkazů</string>
     <string name="bulk_link_capture_unrecognized">Nerozpoznané: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Virtuální reproduktory pro sluchátka. Volitelné; původní zvuk při vypnutí.</string>
     <string name="headphone_audio_title">Prostor ve sluchátkách</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Dočasně stahuje následující skladby do mezipaměti, aby poslech pokračoval i při nestabilním připojení. Může využívat více dat a úložiště.</string>
     <string name="advanced_prefetch_mobile_description">Přednačítat další skladby i přes mobilní data. Může spotřebovat hodně dat.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Vypnuto</string>
     <string name="advanced_prefetch_title">Pokročilé přednačítání</string>
     <string name="advanced_prefetch_tracks_template">Skladby: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Další od %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Zrušit stahování</string>
     <string name="artist_catalog_cancel_download_body">Již stažené skladby zůstanou v zařízení. Skladby ve frontě se nestáhnou.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Stahování začalo. Dalším klepnutím na Stáhnout ho zrušíte</string>
     <string name="artist_catalog_keep_downloading">Pokračovat</string>
     <string name="artist_catalog_play_all_songs">Přehrát všechny skladby</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Přehrávání</string>
     <string name="audio_tabs_smart">Chytré</string>
     <string name="audio_tabs_sound">Zvuk</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Analyzované skladby</string>
     <string name="auto_mix_analysis_cache">Mezipaměť analýz</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Přechody</string>
     <string name="auto_mix_unsupported">V této verzi není zahrnut. Použije se analýza signálu.</string>
     <string name="auto_mix_up_next">Další</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Automaticky stahovat oblíbené skladby</string>
     <string name="automation_auto_download_favorites_subtitle">Zařadí stahování do fronty, když skladbu označíš jako oblíbenou</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Importovat ze Spotify</string>
     <string name="automation_start_time">Čas začátku</string>
     <string name="automation_unmatched">Nenalezeno</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Co právě poslouchá každé město</string>
     <string name="city_charts_title">Žebříčky měst</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Podle nálady, žánru a dekády</string>
     <string name="curated_collections_browse_title">Další playlisty</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Dekády</string>
     <string name="curated_collections_everyday_subtitle">Playlisty na celý den</string>
     <string name="curated_collections_everyday_title">Pro každou chvíli</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Vybrané playlisty</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Tento žebříček se nenačetl</string>
     <string name="daily_top100_global">Svět</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Zkusit znovu</string>
     <string name="daily_top100_subtitle">Nejposlouchanější skladby země po zemi</string>
     <string name="daily_top100_title">Top 100 · Dnes</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Aktivní</string>
     <string name="device_integration_atomic_island_detail">Název, interpret a uplynulý čas na ostrůvku</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Synchronizované texty a průběh na ostrůvku během přehrávání</string>
     <string name="device_integration_title">Integrace se zařízením</string>
     <string name="device_integration_unavailable">Na tomto zařízení není k dispozici</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Objevy pro vás</string>
     <string name="discovery_values_1">Nová hudba vybraná podle vašeho vkusu</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Pozastavit ukázku</string>
     <string name="discovery_values_8">Přehrát celou skladbu</string>
     <string name="discovery_values_9">Objevy týdne</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Staženo %1$d z %2$d</string>
     <string name="download_progress_failed_pattern">Nezdařilo se: %1$d</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Ve frontě: %1$d</string>
     <string name="download_progress_show_details">Zobrazit podrobnosti stahování</string>
     <string name="download_progress_total_pattern">Celkem %1$d %%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Nejlepší dostupná</string>
     <string name="download_quality_checking">Ověřování dostupných kvalit</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Kvalita stahování</string>
     <string name="download_quality_unavailable_body">Tuto skladbu teď nelze uložit z žádného dostupného zdroje.</string>
     <string name="download_quality_unavailable_title">Žádný zdroj ke stažení</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Odebrat tuto skladbu ze stažených?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Nová hudba</string>
     <string name="editorial_pick_label_happy">Pohodovky</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Nastupující umělci</string>
     <string name="editorial_pick_title_urban">Rap a R&amp;B</string>
     <string name="editorial_pick_title_viral">Virální teď</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Obnova a vylepšení</string>
     <string name="enhanced_audio_subtitle">Obnovuje detaily ztracené při ztrátové kompresi a ponechá původní stream beze změny, když vylepšení nepomáhá.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">před {count} d</string>
     <string name="explore_editorial_hours_ago">před {count} h</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Hudební novinky</string>
     <string name="explore_editorial_read_story">Přečíst článek</string>
     <string name="explore_editorial_releases_title">Novinky týdne</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mixy podle toho, co posloucháš</string>
     <string name="explore_for_you_title">Pro tebe</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Akustika</string>
     <string name="audio_preset_classical">Klasika</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Vložte odkaz nebo obsah zálohy…</string>
     <string name="playlist_import_copy_subtitle">Z podporovaných hudebních služeb a kompatibilních záloh</string>
     <string name="playlist_import_copy_title">Importovat playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Odjakživa</string>
     <string name="fresh_discovery_allow_favorites_description">Oblíbené skladby se mohou objevit, i když jste je už slyšeli</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Čerstvé objevy</string>
     <string name="fresh_discovery_window_description">Skladby poslechnuté v tomto období se přeskočí</string>
     <string name="fresh_discovery_window_title">Období vyloučení</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Data žebříčku: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Zobrazit méně</string>
     <string name="genre_chart_subtitle">Nejposlouchanější skladby žánru</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Text: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Žánr v kostce</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Interpreti k objevení</string>
     <string name="genre_discovery_read_less">Zobrazit méně</string>
     <string name="genre_discovery_read_more">Číst dál</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Populární hudební klipy</string>
     <string name="home_video_shelf_title">Nové hudební klipy</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Všechny jazyky</string>
     <string name="language_picker_clear_search">Vymazat hledání</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Žádný jazyk nenalezen</string>
     <string name="language_picker_search">Hledat jazyk</string>
     <string name="language_picker_suggested">Navrhované</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Zatím žádná alba</string>
     <string name="library_empty_values_1">Ulož si album a objeví se tady.</string>
     <string name="library_empty_values_2">Zatím žádní interpreti</string>
     <string name="library_empty_values_3">Sleduj interpreta a měj ho po ruce.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">NEDÁVNÉ</string>
     <string name="queue_section_played">Přehráno</string>
     <string name="queue_section_up_next">Následuje</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Reklama</string>
     <string name="live_radio_reconnecting">Opětovné připojování…</string>
     <string name="live_radio_song_artwork_subtitle">Zobrazuje obal právě hrané skladby v Android Auto, oznámeních a na zamykací obrazovce místo loga stanice.</string>
     <string name="live_radio_song_artwork_title">Obal skladby v rádiu</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Během připojování se zobrazují uložené stanice</string>
     <string name="live_radio_categories">Kategorie</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Živé stanice z celého světa</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Celý svět</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Další možnosti načasování</string>
     <string name="lyrics_sync_apply">Použít</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Načasování textu</string>
     <string name="lyrics_sync_track_scope">Tato skladba</string>
     <string name="lyrics_sync_track_scope_hint">Uloženo jen pro tuto skladbu</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automaticky (podle jazyka)</string>
     <string name="music_region_title">Hudební oblast</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Autor: {author}</string>
     <string name="news_reader_close">Zavřít</string>
     <string name="news_reader_read_on">Číst na {source}</string>
     <string name="news_reader_reading_time">{count} min čtení</string>
     <string name="news_reader_unavailable">Celý text této zprávy tu zatím není k dispozici.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Vyrovná hlasitost mezi skladbami jednou pevnou úrovní pro každou píseň, takže tiché i hlasité pasáže zůstanou tak, jak byly nahrány.</string>
     <string name="volume_normalization_title">Normalizace hlasitosti</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Nejposlouchanější</string>
     <string name="offline_queue_offline_mixes">Offline mixy</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Vlastní počet skladeb</string>
     <string name="offline_queue_preloading">Přednačítání</string>
     <string name="offline_queue_recently_downloaded">Nedávno stažené</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Rozhodni, jak má Levyra působit. Uvidíš to hned.</string>
     <string name="onboarding_appearance_dark">Tmavý</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Světlý</string>
     <string name="onboarding_appearance_light_body">Jasný a čistý, pro den</string>
     <string name="onboarding_appearance_title">Vyber si styl</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Vyber alespoň 3 oblíbené interprety. Podle nich ti nabídneme nové objevy.</string>
     <string name="onboarding_artist_empty">V těchto návrzích nebyli nalezeni žádní interpreti.</string>
     <string name="onboarding_artist_title">Tvoje hudba začíná tady</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Objevuj interprety, novinky a hudbu, která ti sedne.</string>
     <string name="onboarding_intro_title">Přesně podle tvého vkusu</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Novinka: propoj YouTube Music</string>
     <string name="onboarding_youtube_music_body">Propoj YouTube Music a najdi tu své playlisty, oblíbené skladby a knihovnu.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Přihlášení nebylo dokončeno. Zkus to znovu nebo pokračuj bez účtu.</string>
     <string name="onboarding_youtube_music_skip">Pokračovat bez účtu</string>
     <string name="onboarding_youtube_music_title">Tvoje hudba, i tady</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Jasný</string>
     <string name="orbit_eq_center">Střed</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Táhněte bodem: čím blíž k okraji, tím výraznější zvuk</string>
     <string name="orbit_eq_title">Orbita</string>
     <string name="orbit_eq_warm">Teplý</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Aktivní profil</string>
     <string name="parametric_eq_add_band">Přidat filtr</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Odebrat filtr</string>
     <string name="parametric_eq_reset">Obnovit parametrický ekvalizér</string>
     <string name="parametric_eq_save_profile">Uložit profil</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Aktivní</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Frekvenční charakteristika</string>
     <string name="parametric_profile_save">Uložit</string>
     <string name="parametric_profile_your_profiles">Vaše profily</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Sbírky</string>
     <string name="personal_collection_values_1">Osobní sbírky</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 nebo JSON v tomto zařízení</string>
     <string name="personal_collection_values_8">Odkaz na playlist</string>
     <string name="personal_collection_values_9">Importujte ze svého serveru a udržujte aktuální</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Interpreti, které posloucháš</string>
     <string name="personalized_search_back_to_album">Zpět k albu %s</string>
     <string name="personalized_search_find_more_like">Najít další jako %s</string>
     <string name="personalized_search_search_artist">Vyhledat interpreta %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Paměť po přerušení</string>
     <string name="playback_buffer_automatic">Automaticky</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Obnovit automatické nastavení</string>
     <string name="playback_buffer_start">Paměť při spuštění</string>
     <string name="playback_buffer_title">Vyrovnávací paměť přehrávání</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Synchronizovat automaticky</string>
     <string name="playlist_sync_auto_sync_body">Po úpravách a při otevření Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Skladby bez verze na YouTube Music, které zůstanou jen v Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Už je aktuální</string>
     <string name="playlist_sync_waiting">Některá odebrání čekají, až YouTube Music vrátí celý playlist</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Vymazat historii</string>
     <string name="podcast_continue_listening">Pokračovat v poslechu</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Odebíráte</string>
     <string name="podcast_subscriptions">Odběry</string>
     <string name="podcast_title">Podcasty</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Povolte přístup ke zvukovým souborům pro použití místních kopií</string>
     <string name="prefer_local_audio_subtitle">Přehraje odpovídající skladbu ze zařízení před streamováním. V případě pochybností Levyra streamuje.</string>
     <string name="prefer_local_audio_title">Upřednostnit místní zvuk</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixér</string>
     <string name="pure_direct_native_bit_perfect_applied">Použito</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Liší se od požadovaného výstupu</string>
     <string name="pure_direct_native_system">Telefon a ROM</string>
     <string name="pure_direct_native_unknown">V této verzi Androidu nelze zjistit</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Vypnout PureDirect</string>
     <string name="pure_direct_actions_enable">Zapnout PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Hardwarová hlasitost</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Země</string>
     <string name="radio_favorite_sort_custom">Vlastní pořadí</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Ostatní</string>
     <string name="radio_favorite_sort_sort_by">Seřadit podle</string>
     <string name="radio_favorite_sort_unknown_country">Neznámá země</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Oblíbená rádia</string>
     <string name="radio_library_values_1">Moje stanice</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Zadejte název (1–160 znaků).</string>
     <string name="radio_library_values_8">Zadejte veřejnou HTTP nebo HTTPS URL bez přihlašovacích údajů.</string>
     <string name="radio_library_values_9">Tento stream je již uložen.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Rádio pro tebe</string>
     <string name="radio_tab_for_you_subtitle">Nekonečné stanice od interpretů, které posloucháš</string>
     <string name="radio_tab_podcasts_subtitle">Tvé pořady, nové díly a objevy</string>
     <string name="radio_tab_tab">Rádio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Nabídky a texty v aplikaci</string>
     <string name="regional_app_language_title">Jazyk aplikace</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Žebříčky, novinky a návrhy</string>
     <string name="regional_content_country_title">Země obsahu</string>
     <string name="regional_fallback_note">Pokud skladba nemá verzi v tomto jazyce, přehraje se standardní zvuk.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Ochrana proti přebuzení</string>
     <string name="replay_gain_peak_aware">Používá špičkové hodnoty ReplayGain</string>
     <string name="replay_gain_smart">Chytré</string>
     <string name="replay_gain_track">Skladba</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Dny s hudbou</string>
     <string name="music_experience_chapters">Kapitoly</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Místně kontroluje soubory a zvukové stopy. Neprovádí úplné dekódování ani kontrolu kontrolních součtů.</string>
     <string name="music_experience_unavailable">Soubor se nepodařilo zkontrolovat</string>
     <string name="music_experience_unreadable">Zvuk nelze přečíst</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Odebrat z knihovny</string>
     <string name="saved_playlist_save">Uložit do knihovny</string>
     <string name="saved_playlist_section">Uložené playlisty</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Procházet</string>
     <string name="search_browse_levyra_picks">Výběr Levyra</string>
     <string name="search_browse_moods_and_genres">Nálady a žánry</string>
     <string name="search_browse_new_releases_detail">Nejnovější alba a singly</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Diskografie</string>
     <string name="search_discography_featured_on">Najdete v</string>
     <string name="search_discography_playlist">Playlist</string>
     <string name="search_discography_single">Singl</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Opakovat úsek</string>
     <string name="section_loop_set_end">klepnutím nastavíte konec</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Ukončit aplikaci</string>
     <string name="settings_footer_legal_information">Právní informace</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Sdílet odsud</string>
     <string name="share_moment_from_template">od {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ČASOVAČ AKTIVNÍ</string>
     <string name="sleep_timer_choose_duration">Vyberte, kdy se má hudba zastavit</string>
     <string name="sleep_timer_ends_at">Končí v</string>
     <string name="sleep_timer_fade_active">Postupné ztlumení aktivní</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Budík je nastaven a spolehlivý</string>
     <string name="smart_listening_built_in_tone_name">Harmonie úsvitu</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Zastavit ukázku</string>
     <string name="smart_listening_timbre_softening_subtitle">Jemně utlumí výšky bez změny tvého ekvalizéru</string>
     <string name="smart_listening_timbre_softening_title">Zjemnit zabarvení zvuku</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Připnout na Domů</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Podržte a přetáhněte pro změnu pořadí</string>
     <string name="speed_dial_song">Skladba</string>
     <string name="speed_dial_title">Připnuté</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Každá aktualizace stojí spoustu času a práce. Nežádám o peníze: jestli mi chceš poděkovat, dej mi hvězdičku na GitHubu. Jestli už tam hvězdička je, moc děkuju. Příjemný poslech.</string>
     <string name="star_thanks_done">Už hotovo, díky</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Logo Levyry</string>
     <string name="star_thanks_star">Dát hvězdičku</string>
     <string name="star_thanks_title">Levyra je zdarma</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Příspěvky</string>
     <string name="story_post_values_1">Importovat složku</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Hudba</string>
     <string name="story_post_values_8">Popisek</string>
     <string name="story_post_values_9">Bez popisku</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra vyvíjí jediný člověk, bez reklam a sledování. Pokud vám zlepšuje hudbu, malý dar pomáhá v jejím vývoji.</string>
     <string name="support_donation_one_time">Jednorázový dar</string>
     <string name="support_donation_recurring">Měsíčně nebo jednorázově</string>
     <string name="support_donation_subtitle">Zdarma, bez reklam a sledování. Dar pomáhá, aby to tak zůstalo.</string>
     <string name="support_donation_title">Podpořte Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Denní posluchač</string>
     <string name="taste_card_early_riser">Ranní ptáče</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Věrný interpretům, které miluješ.</string>
     <string name="taste_card_night_owl">Noční sova</string>
     <string name="taste_card_your_sound">Tvůj zvuk</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Interpreti</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Autoři nejsou k dispozici</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Napsali</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Nelíbí se mi</string>
     <string name="track_dislike_remove_dislike">Odebrat Nelíbí se mi</string>
     <string name="track_dislike_skipped">Přeskočeno při automatickém přehrávání</string>
     <string name="track_dislike_undo">Zpět</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Synchronizované texty mohou nyní zůstat přímo v přehrávači.</string>
     <string name="update_release_highlights_2512_1">Režim videa umožňuje zvolit dostupnou kvalitu a spolehlivěji zpracovává adaptivní streamy.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Oficiální APK z GitHubu · balíček a identita podpisu jsou před instalací ověřeny</string>
     <string name="update_release_release_ready">Aktualizace připravena</string>
     <string name="update_release_release_to">Na</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Synchronizované texty mohou nyní zůstat přímo v přehrávači.</string>
     <string name="update_2512_highlight_1">Režim videa umožňuje zvolit dostupnou kvalitu a spolehlivěji zpracovává adaptivní streamy.</string>
     <string name="update_2512_highlight_2">Rádio, fronta a objevování lépe zabraňují duplicitním nahrávkám a respektují odebrané skladby.</string>
     <string name="update_2512_highlight_3">Playlisty z vyhledávání a sdílení více odkazů se snáze kontrolují a spravují.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Přístup ztracen — propojte znovu</string>
     <string name="vault_sync_file_access_refused">Aplikace si nemůže ponechat přístup k souboru; zvolte jiné umístění</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Aktualizováno {time}</string>
     <string name="vault_sync_file_use_existing">Použít existující synchronizační soubor</string>
     <string name="vault_sync_file_use_existing_subtitle">Vyberte soubor vytvořený na jiném zařízení</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Import již probíhá.</string>
     <string name="playlist_import_dismiss">Skrýt návrh importu</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importuje se playlist…</string>
     <string name="playlist_import_success_partial_tpl">Do %3$s bylo importováno %1$d z %2$d skladeb</string>
     <string name="playlist_import_success_tpl">Do %2$s bylo importováno %1$d skladeb</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Importovat playlist</string>
     <string name="playlist_import_hub_hero_title">Importujte svůj playlist</string>
