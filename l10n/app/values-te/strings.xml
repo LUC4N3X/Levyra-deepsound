@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">మీ కక్ష్య</string>
     <string name="core_your_sound">మీ ధ్వని</string>
     <string name="core_your_sound_subtitle">మీరు నిజంగా ఎలా వింటారు</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">యాప్ ఫాంట్</string>
     <string name="core_app_font_subtitle">Levyra అంతటా ఉపయోగించిన టైప్‌ఫేస్‌ని ఎంచుకోండి</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">రోజులు</string>
     <string name="library_duration_hour_unit">h</string>
     <string name="library_duration_minute_unit">నిమి</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">తిరుగులేని</string>
     <string name="player_deck_short_cinema">సినిమా</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">ఆపిల్</string>
     <string name="player_deck_short_pulse">లేట్ నైట్</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">మృదువైన మరియు ప్రశాంతత</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">నెమ్మదిగా భావోద్వేగాలు</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">ప్రశాంతం</string>
     <string name="taste_electro">ఎలక్ట్రానిక్</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">రాక్</string>
     <string name="taste_sad">ముచ్చట</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s పాట</item>
