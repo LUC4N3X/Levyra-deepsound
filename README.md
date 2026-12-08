@@ -34,7 +34,7 @@ Play streamed tracks and local files from one library, with offline downloads an
 ---
 
 > [!IMPORTANT]
-> **Lawful use. No piracy.** Levyra is an independent open-source music player. The project does not run a music-hosting service, has no affiliation with third-party providers, and does not support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online does not give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
+> **Lawful use. No piracy.** This is an independent open-source music player. The project does not run a music-hosting service, has no affiliation with third-party providers, and does not support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online does not give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
 
 ## Why Levyra?
 
