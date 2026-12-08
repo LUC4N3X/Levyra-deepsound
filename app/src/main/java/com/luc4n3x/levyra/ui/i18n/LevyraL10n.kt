@@ -172,6 +172,8 @@ internal class LevyraL10nNamespace(val name: String) {
 
     fun locales(): Set<String> = availableLocales
 
+    fun isLoaded(code: String): Boolean = packCache.containsKey(LevyraLanguageCatalog.normalize(code))
+
     fun pack(code: String): LevyraL10nPack {
         val normalized = LevyraLanguageCatalog.normalize(code)
         packCache[normalized]?.let { return it }
@@ -298,6 +300,14 @@ internal object LevyraL10n {
     fun app(code: String): LevyraL10nPack = appNamespace.pack(code)
 
     fun desktop(code: String): LevyraL10nPack = desktopNamespace.pack(code)
+
+    fun isAppLoaded(code: String): Boolean = appNamespace.isLoaded(code)
+
+    fun isDesktopLoaded(code: String): Boolean = desktopNamespace.isLoaded(code)
+
+    fun preloadApp(code: String): LevyraL10nPack = appNamespace.pack(code)
+
+    fun preloadDesktop(code: String): LevyraL10nPack = desktopNamespace.pack(code)
 
     fun appLocales(): Set<String> = appNamespace.locales()
 

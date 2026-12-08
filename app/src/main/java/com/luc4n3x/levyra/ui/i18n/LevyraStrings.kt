@@ -1,6 +1,12 @@
 package com.luc4n3x.levyra.ui.i18n
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -8,6 +14,8 @@ import java.time.format.FormatStyle
 import com.luc4n3x.levyra.domain.DOWNLOAD_QUALITY_UNAVAILABLE
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.LyricsProviderId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -1799,6 +1807,14 @@ class LevyraStrings private constructor(
 
         private val builtBundles = java.util.concurrent.ConcurrentHashMap<String, LevyraStrings>()
 
+        fun cachedOrNull(code: String): LevyraStrings? =
+            builtBundles[LevyraLanguageCatalog.normalize(code)]
+
+        fun isLoaded(code: String): Boolean =
+            cachedOrNull(code) != null && LevyraL10n.isAppLoaded(code)
+
+        fun preload(code: String): LevyraStrings = forCode(code)
+
         fun forCode(code: String): LevyraStrings {
             val normalized = LevyraLanguageCatalog.normalize(code)
             builtBundles[normalized]?.let { return it }
@@ -1810,6 +1826,20 @@ class LevyraStrings private constructor(
 
         fun supportedCodes(): Set<String> = LevyraL10n.appLocales()
     }
+}
+
+@Composable
+fun rememberLevyraStrings(languageCode: String): LevyraStrings? {
+    val normalized = LevyraLanguageCatalog.normalize(languageCode)
+    var loaded by remember { mutableStateOf(LevyraStrings.cachedOrNull(normalized)) }
+    LaunchedEffect(normalized) {
+        if (loaded?.code != normalized) {
+            loaded = withContext(Dispatchers.IO) {
+                LevyraStrings.preload(normalized)
+            }
+        }
+    }
+    return loaded
 }
 
 val LocalLevyraStrings = compositionLocalOf { LevyraStrings.forCode("en") }

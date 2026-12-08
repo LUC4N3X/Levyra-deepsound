@@ -162,7 +162,7 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 </div>
 
 <p align="center">
-  <a href="https://crowdin.com/project/levyra"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-crowdin-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-crowdin.svg?v=m3-sky-1" alt="Help translate Levyra on Weblate"></picture></a>
+  <a href="https://crowdin.com/project/levyra"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-crowdin-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-crowdin.svg?v=m3-sky-1" alt="Help translate Levyra on Crowdin"></picture></a>
 </p>
 
 ## Contributing

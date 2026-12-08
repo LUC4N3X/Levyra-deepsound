@@ -42,7 +42,12 @@ class LevyraApplication : Application() {
         if (BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
         startupSection("Levyra.preferences") {
             preloadLevyraPreferences(this)
-            LevyraMusicRegion.apply(LevyraPreferences(this).musicRegionId())
+            val preferences = LevyraPreferences(this)
+            LevyraMusicRegion.apply(preferences.musicRegionId())
+            val startupLanguage = preferences.languageCode()
+            startupScope.launch(Dispatchers.IO) {
+                com.luc4n3x.levyra.ui.i18n.LevyraStrings.preload(startupLanguage)
+            }
         }
         LevyraArtworkStartupMetrics.beginSession()
         startupSection("Levyra.network") {

@@ -64,6 +64,7 @@ import com.luc4n3x.levyra.ui.LocalLevyraGlassStyle
 import com.luc4n3x.levyra.ui.MusicNewsReaderOverlay
 import com.luc4n3x.levyra.ui.components.LocalLevyraLiquidGlassEnabled
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.support.RemoteAnnouncementGate
 import com.luc4n3x.levyra.ui.support.LevyraSupportPromptGate
 import com.luc4n3x.levyra.ui.splash.FluidPulseLaunch
@@ -220,12 +221,14 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                val loadedStrings = rememberLevyraStrings(activityUiState.languageCode)
+
                 CompositionLocalProvider(
                     LocalLevyraLiquidGlassEnabled provides activityUiState.liquidGlassEnabled,
                     LocalLevyraGlassStyle provides activityUiState.glassStyle
                 ) {
                     Box(modifier = Modifier.fillMaxSize().fluidPulseContentEntrance(fluidPulse)) {
-                        if (fluidPulse.contentReady) LevyraApp(
+                        if (fluidPulse.contentReady && loadedStrings != null) LevyraApp(
                             viewModel = viewModel,
                             onExitApplication = {
                                 viewModel.exitApplication { terminateProcess ->
@@ -254,9 +257,9 @@ class MainActivity : ComponentActivity() {
                 if (
                     BuildConfig.UPSTREAM_UPDATES_ENABLED &&
                     !pipMode.value &&
-                    !activityUiState.showOnboarding
+                    !activityUiState.showOnboarding &&
+                    loadedStrings != null
                 ) {
-                    val updateStrings = LevyraStrings.forCode(activityUiState.languageCode)
                     val phase = updatePhase.value
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
                         AnimatedVisibility(
@@ -266,7 +269,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             LevyraUpdateBanner(
                                 phase = phase,
-                                strings = updateStrings,
+                                strings = loadedStrings,
                                 onUpdate = {
                                     activityUiState.updateInfo?.let(::startUpdateFromBanner)
                                 },
@@ -292,7 +295,7 @@ class MainActivity : ComponentActivity() {
                             CompositionLocalProvider(LocalAnimationsEnabled provides activityUiState.animationsEnabled) {
                                 LevyraUpdateScreen(
                                     update = info,
-                                    strings = updateStrings,
+                                    strings = loadedStrings,
                                     languageCode = activityUiState.languageCode,
                                     onUpdate = { startUpdateFromBanner(info) },
                                     onLater = viewModel::dismissUpdatePrompt

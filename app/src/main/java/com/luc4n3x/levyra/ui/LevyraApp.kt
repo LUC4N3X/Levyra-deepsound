@@ -861,6 +861,7 @@ import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.rememberLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.i18n.LevyraSpotifySkinStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -2082,7 +2083,7 @@ fun LevyraApp(
     LaunchedEffect(state.isDeviceOffline) {
         if (!state.isDeviceOffline) youtubeMusicViewModel.onNetworkRestored(state.languageCode)
     }
-    val currentStrings = LevyraStrings.forCode(state.languageCode)
+    val currentStrings = rememberLevyraStrings(state.languageCode) ?: return
     val jamQrScanner = com.luc4n3x.levyra.ui.jam.rememberJamQrScanAction(state.jam, currentStrings, viewModel::openJam, viewModel::joinJam)
     val layoutDirection = if (LevyraLanguageCatalog.isRtl(currentStrings.code)) LayoutDirection.Rtl else LayoutDirection.Ltr
     LaunchedEffect(state.isVideoMode, state.isPlaying) {

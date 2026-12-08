@@ -1,11 +1,19 @@
 package com.luc4n3x.levyra.desktop.app.ui.i18n
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.luc4n3x.levyra.desktop.core.model.AppLanguage
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedLevyraStrings
 import java.time.LocalTime
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class LevyraStrings(
     val languageCode: String,
@@ -259,6 +267,38 @@ data class LevyraStrings(
         }
         return playlistOverwriteConfirm.replace("{name}", safeName)
     }
+}
+
+fun preloadDesktopStrings(language: AppLanguage) {
+    LevyraL10n.preloadApp(language.tag)
+    LevyraL10n.preloadDesktop(language.tag)
+    SharedLevyraStrings.preload(language.tag)
+}
+
+@Composable
+fun rememberDesktopStrings(
+    language: AppLanguage,
+    displayName: String = ""
+): LevyraStrings? {
+    var loadedLanguage by remember {
+        mutableStateOf(
+            if (LevyraL10n.isAppLoaded(language.tag) && LevyraL10n.isDesktopLoaded(language.tag)) {
+                language
+            } else {
+                null
+            }
+        )
+    }
+    LaunchedEffect(language) {
+        if (loadedLanguage != language) {
+            withContext(Dispatchers.IO) {
+                preloadDesktopStrings(language)
+            }
+            loadedLanguage = language
+        }
+    }
+    val active = loadedLanguage ?: return null
+    return remember(active, displayName) { stringsFor(active, displayName) }
 }
 
 fun stringsFor(

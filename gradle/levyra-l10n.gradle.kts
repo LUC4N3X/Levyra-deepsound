@@ -2,7 +2,9 @@ import java.io.BufferedOutputStream
 import java.io.DataOutputStream
 import java.io.File
 import java.nio.charset.StandardCharsets
+import java.util.SortedMap
 import javax.xml.XMLConstants
+import javax.xml.parsers.DocumentBuilder
 import javax.xml.parsers.DocumentBuilderFactory
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -16,7 +18,6 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.w3c.dom.Element
-import org.w3c.dom.Node
 
 @CacheableTask
 abstract class CompileLevyraL10nTask : DefaultTask() {
@@ -33,20 +34,13 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
     @TaskAction
     fun compile() {
         val root = sourceDir.get().asFile
-        val ns = namespace.get().trim()
-        if (ns.isEmpty() || !ns.matches(Regex("^[a-z0-9_-]+$"))) {
-            throw GradleException("Invalid localization namespace: '$ns'")
-        }
+        val ns = validatedNamespace()
         val baseDir = File(root, "values")
         if (!baseDir.isDirectory) {
             throw GradleException("Missing base English values directory: ${baseDir.absolutePath}")
         }
 
-        val outRoot = File(outputResourcesDir.get().asFile, "levyra-l10n/$ns")
-        if (outRoot.exists()) {
-            outRoot.deleteRecursively()
-        }
-        outRoot.mkdirs()
+        val outRoot = prepareOutputRoot(ns)
 
         val baseBundle = parseValuesDir(baseDir)
         if (baseBundle.strings.isEmpty() && baseBundle.plurals.isEmpty()) {
@@ -54,32 +48,13 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
         }
 
         val sortedStringKeys = baseBundle.strings.keys.sorted()
-        val stringKeyIds = HashMap<String, Int>(sortedStringKeys.size * 2)
-        sortedStringKeys.forEachIndexed { index, key -> stringKeyIds[key] = index }
-
         val sortedPluralKeys = baseBundle.plurals.keys.sorted()
-        val pluralKeyIds = HashMap<String, Int>(sortedPluralKeys.size * 2)
-        sortedPluralKeys.forEachIndexed { index, key -> pluralKeyIds[key] = index }
+        val stringKeyIds = keyIds(sortedStringKeys)
+        val pluralKeyIds = keyIds(sortedPluralKeys)
 
         writeKeyIndex(File(outRoot, "keys.idx"), sortedStringKeys, sortedPluralKeys)
 
-        val localeBundles = sortedMapOf<String, ParsedXmlBundle>()
-        localeBundles["en"] = baseBundle
-
-        val localeDirs = (root.listFiles() ?: emptyArray())
-            .filter { it.isDirectory && it.name.startsWith("values-") }
-            .sortedBy { it.name }
-
-        for (dir in localeDirs) {
-            val xmlFiles = (dir.listFiles() ?: emptyArray()).filter { it.isFile && it.name.endsWith(".xml") }
-            if (xmlFiles.isEmpty()) continue
-            val localeCode = qualifierToLocaleCode(dir.name)
-                ?: throw GradleException("Unsupported values directory qualifier: ${dir.name}")
-            if (localeCode in localeBundles) {
-                throw GradleException("Duplicate locale '$localeCode' mapped from ${dir.name}")
-            }
-            localeBundles[localeCode] = parseValuesDir(dir)
-        }
+        val localeBundles = collectLocaleBundles(root, baseBundle)
 
         File(outRoot, "locales.txt").writeText(
             localeBundles.keys.joinToString("\n", postfix = "\n"),
@@ -87,18 +62,9 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
         )
 
         for ((localeCode, bundle) in localeBundles) {
-            val packBundle = if (localeCode == "en" || localeCode == "pt-BR") {
-                bundle
-            } else {
-                val trimmed = LinkedHashMap<String, String>(bundle.strings.size)
-                for ((key, value) in bundle.strings) {
-                    if (baseBundle.strings[key] != value) trimmed[key] = value
-                }
-                ParsedXmlBundle(trimmed, bundle.plurals)
-            }
             writeLocalePack(
                 target = File(outRoot, "$localeCode.l10n"),
-                bundle = packBundle,
+                bundle = packBundleFor(localeCode, bundle, baseBundle),
                 stringKeyIds = stringKeyIds,
                 pluralKeyIds = pluralKeyIds
             )
@@ -110,13 +76,62 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
         val plurals: LinkedHashMap<String, LinkedHashMap<Int, String>>
     )
 
-    private fun parseValuesDir(dir: File): ParsedXmlBundle {
-        val strings = LinkedHashMap<String, String>()
-        val plurals = LinkedHashMap<String, LinkedHashMap<Int, String>>()
-        val xmlFiles = (dir.listFiles() ?: emptyArray())
-            .filter { it.isFile && it.name.endsWith(".xml") }
+    private fun validatedNamespace(): String {
+        val ns = namespace.get().trim()
+        if (ns.isEmpty() || !ns.matches(Regex("^[a-z0-9_-]+$"))) {
+            throw GradleException("Invalid localization namespace: '$ns'")
+        }
+        return ns
+    }
+
+    private fun prepareOutputRoot(ns: String): File {
+        val outRoot = File(outputResourcesDir.get().asFile, "levyra-l10n/$ns")
+        if (outRoot.exists()) {
+            outRoot.deleteRecursively()
+        }
+        outRoot.mkdirs()
+        return outRoot
+    }
+
+    private fun keyIds(sortedKeys: List<String>): Map<String, Int> {
+        val ids = HashMap<String, Int>(sortedKeys.size * 2)
+        sortedKeys.forEachIndexed { index, key -> ids[key] = index }
+        return ids
+    }
+
+    private fun collectLocaleBundles(root: File, baseBundle: ParsedXmlBundle): SortedMap<String, ParsedXmlBundle> {
+        val bundles = sortedMapOf<String, ParsedXmlBundle>()
+        bundles["en"] = baseBundle
+
+        val localeDirs = (root.listFiles() ?: emptyArray())
+            .filter { it.isDirectory && it.name.startsWith("values-") }
             .sortedBy { it.name }
 
+        for (dir in localeDirs) {
+            if (xmlFilesIn(dir).isEmpty()) continue
+            val localeCode = qualifierToLocaleCode(dir.name)
+                ?: throw GradleException("Unsupported values directory qualifier: ${dir.name}")
+            if (localeCode in bundles) {
+                throw GradleException("Duplicate locale '$localeCode' mapped from ${dir.name}")
+            }
+            bundles[localeCode] = parseValuesDir(dir)
+        }
+        return bundles
+    }
+
+    private fun packBundleFor(localeCode: String, bundle: ParsedXmlBundle, baseBundle: ParsedXmlBundle): ParsedXmlBundle {
+        if (localeCode == "en" || localeCode == "pt-BR") return bundle
+        val trimmed = LinkedHashMap<String, String>(bundle.strings.size)
+        for ((key, value) in bundle.strings) {
+            if (baseBundle.strings[key] != value) trimmed[key] = value
+        }
+        return ParsedXmlBundle(trimmed, bundle.plurals)
+    }
+
+    private fun xmlFilesIn(dir: File): List<File> =
+        (dir.listFiles() ?: emptyArray()).filter { it.isFile && it.name.endsWith(".xml") }
+
+    private fun secureDocumentBuilder(): DocumentBuilder {
         val factory = DocumentBuilderFactory.newInstance().apply {
             isNamespaceAware = false
             isExpandEntityReferences = false
@@ -125,62 +140,84 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
             setFeature("http://xml.org/sax/features/external-general-entities", false)
             setFeature("http://xml.org/sax/features/external-parameter-entities", false)
         }
-        val builder = factory.newDocumentBuilder()
+        return factory.newDocumentBuilder()
+    }
 
-        for (file in xmlFiles) {
-            val doc = try {
-                builder.parse(file)
-            } catch (ex: Exception) {
-                throw GradleException("Invalid Android XML file ${file.absolutePath}: ${ex.message}", ex)
-            }
-            val root = doc.documentElement
-            if (root == null || root.tagName != "resources") {
-                throw GradleException("Expected <resources> root in ${file.absolutePath}")
-            }
-            val children = root.childNodes
+    private fun parseValuesDir(dir: File): ParsedXmlBundle {
+        val strings = LinkedHashMap<String, String>()
+        val plurals = LinkedHashMap<String, LinkedHashMap<Int, String>>()
+        val builder = secureDocumentBuilder()
+
+        for (file in xmlFilesIn(dir).sortedBy { it.name }) {
+            val children = parseResourcesRoot(builder, file).childNodes
             for (i in 0 until children.length) {
-                val node = children.item(i)
-                if (node.nodeType != Node.ELEMENT_NODE) continue
-                val element = node as Element
+                val element = children.item(i) as? Element ?: continue
                 when (element.tagName) {
-                    "string" -> {
-                        val name = element.getAttribute("name").trim()
-                        if (name.isEmpty()) {
-                            throw GradleException("Missing string name attribute in ${file.absolutePath}")
-                        }
-                        if (name in strings) {
-                            throw GradleException("Duplicate string resource '$name' in ${dir.name}")
-                        }
-                        strings[name] = unescapeAndroidString(element.textContent)
-                    }
-                    "plurals" -> {
-                        val name = element.getAttribute("name").trim()
-                        if (name.isEmpty()) {
-                            throw GradleException("Missing plurals name attribute in ${file.absolutePath}")
-                        }
-                        if (name in plurals) {
-                            throw GradleException("Duplicate plurals resource '$name' in ${dir.name}")
-                        }
-                        val items = LinkedHashMap<Int, String>()
-                        val itemNodes = element.childNodes
-                        for (j in 0 until itemNodes.length) {
-                            val itemNode = itemNodes.item(j)
-                            if (itemNode.nodeType != Node.ELEMENT_NODE) continue
-                            val itemElement = itemNode as Element
-                            if (itemElement.tagName != "item") continue
-                            val quantity = itemElement.getAttribute("quantity").trim()
-                            val quantityCode = quantityToCode(quantity)
-                                ?: throw GradleException("Unknown plural quantity '$quantity' for '$name' in ${file.absolutePath}")
-                            items[quantityCode] = unescapeAndroidString(itemElement.textContent)
-                        }
-                        if (items.isNotEmpty()) {
-                            plurals[name] = items
-                        }
-                    }
+                    "string" -> addString(element, file, dir, strings)
+                    "plurals" -> addPlurals(element, file, dir, plurals)
                 }
             }
         }
         return ParsedXmlBundle(strings, plurals)
+    }
+
+    private fun parseResourcesRoot(builder: DocumentBuilder, file: File): Element {
+        val doc = try {
+            builder.parse(file)
+        } catch (ex: Exception) {
+            throw GradleException("Invalid Android XML file ${file.absolutePath}: ${ex.message}", ex)
+        }
+        val root = doc.documentElement
+        if (root == null || root.tagName != "resources") {
+            throw GradleException("Expected <resources> root in ${file.absolutePath}")
+        }
+        return root
+    }
+
+    private fun requiredName(element: Element, kind: String, file: File): String {
+        val name = element.getAttribute("name").trim()
+        if (name.isEmpty()) {
+            throw GradleException("Missing $kind name attribute in ${file.absolutePath}")
+        }
+        return name
+    }
+
+    private fun addString(element: Element, file: File, dir: File, strings: MutableMap<String, String>) {
+        val name = requiredName(element, "string", file)
+        if (name in strings) {
+            throw GradleException("Duplicate string resource '$name' in ${dir.name}")
+        }
+        strings[name] = unescapeAndroidString(element.textContent)
+    }
+
+    private fun addPlurals(
+        element: Element,
+        file: File,
+        dir: File,
+        plurals: MutableMap<String, LinkedHashMap<Int, String>>
+    ) {
+        val name = requiredName(element, "plurals", file)
+        if (name in plurals) {
+            throw GradleException("Duplicate plurals resource '$name' in ${dir.name}")
+        }
+        val items = parsePluralItems(element, name, file)
+        if (items.isNotEmpty()) {
+            plurals[name] = items
+        }
+    }
+
+    private fun parsePluralItems(element: Element, name: String, file: File): LinkedHashMap<Int, String> {
+        val items = LinkedHashMap<Int, String>()
+        val itemNodes = element.childNodes
+        for (j in 0 until itemNodes.length) {
+            val itemElement = itemNodes.item(j) as? Element ?: continue
+            if (itemElement.tagName != "item") continue
+            val quantity = itemElement.getAttribute("quantity").trim()
+            val quantityCode = quantityToCode(quantity)
+                ?: throw GradleException("Unknown plural quantity '$quantity' for '$name' in ${file.absolutePath}")
+            items[quantityCode] = unescapeAndroidString(itemElement.textContent)
+        }
+        return items
     }
 
     private fun writeKeyIndex(target: File, stringKeys: List<String>, pluralKeys: List<String>) {
@@ -222,13 +259,17 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
             out.writeInt(pluralEntries.size)
             for ((id, items) in pluralEntries) {
                 out.writeInt(id)
-                val sortedItems = items.entries.sortedBy { it.key }
-                out.writeByte(sortedItems.size)
-                for ((quantityCode, value) in sortedItems) {
-                    out.writeByte(quantityCode)
-                    writeUtf8(out, value)
-                }
+                writePluralItems(out, items)
             }
+        }
+    }
+
+    private fun writePluralItems(out: DataOutputStream, items: Map<Int, String>) {
+        val sortedItems = items.entries.sortedBy { it.key }
+        out.writeByte(sortedItems.size)
+        for ((quantityCode, value) in sortedItems) {
+            out.writeByte(quantityCode)
+            writeUtf8(out, value)
         }
     }
 
@@ -278,75 +319,87 @@ abstract class CompileLevyraL10nTask : DefaultTask() {
         }
     }
 
-    private fun unescapeAndroidString(raw: String): String {
-        val out = StringBuilder(raw.length)
-        var inQuotes = false
-        var pendingSpace = false
-        var hasWritten = false
-        var i = 0
-        while (i < raw.length) {
-            val c = raw[i]
-            if (c == '\\' && i + 1 < raw.length) {
-                if (pendingSpace && hasWritten) {
-                    out.append(' ')
+    private fun unescapeAndroidString(raw: String): String = AndroidStringUnescaper(raw).unescape()
+
+    private class AndroidStringUnescaper(private val raw: String) {
+        private val out = StringBuilder(raw.length)
+        private var inQuotes = false
+        private var pendingSpace = false
+        private var hasWritten = false
+        private var index = 0
+
+        fun unescape(): String {
+            while (index < raw.length) {
+                val c = raw[index]
+                when {
+                    c == '\\' && index + 1 < raw.length -> consumeEscape()
+                    c == '"' -> consumeQuote()
+                    !inQuotes && isWhitespace(c) -> consumeWhitespace()
+                    else -> consumeLiteral(c)
                 }
-                pendingSpace = false
-                hasWritten = true
-                i += 1
-                when (val escaped = raw[i]) {
-                    'n' -> out.append('\n')
-                    't' -> out.append('\t')
-                    'r' -> out.append('\r')
-                    '\'' -> out.append('\'')
-                    '"' -> out.append('"')
-                    '\\' -> out.append('\\')
-                    '@' -> out.append('@')
-                    '?' -> out.append('?')
-                    'u' -> {
-                        if (i + 4 < raw.length) {
-                            val hex = raw.substring(i + 1, i + 5)
-                            val code = hex.toIntOrNull(16)
-                            if (code != null) {
-                                out.append(code.toChar())
-                                i += 4
-                            } else {
-                                out.append('u')
-                            }
-                        } else {
-                            out.append('u')
-                        }
-                    }
-                    else -> out.append(escaped)
-                }
-                i += 1
-                continue
             }
-            if (c == '"') {
-                if (!inQuotes && pendingSpace && hasWritten) {
-                    out.append(' ')
-                }
-                pendingSpace = false
-                inQuotes = !inQuotes
-                hasWritten = true
-                i += 1
-                continue
+            return out.toString()
+        }
+
+        private fun isWhitespace(c: Char): Boolean = c == ' ' || c == '\t' || c == '\n' || c == '\r'
+
+        private fun flushPendingSpace() {
+            if (pendingSpace && hasWritten) {
+                out.append(' ')
             }
-            if (!inQuotes && (c == ' ' || c == '\t' || c == '\n' || c == '\r')) {
-                if (hasWritten) {
-                    pendingSpace = true
-                }
-                i += 1
-                continue
+        }
+
+        private fun consumeEscape() {
+            flushPendingSpace()
+            pendingSpace = false
+            hasWritten = true
+            index += 1
+            when (val escaped = raw[index]) {
+                'n' -> out.append('\n')
+                't' -> out.append('\t')
+                'r' -> out.append('\r')
+                'u' -> appendUnicodeEscape()
+                else -> out.append(escaped)
             }
+            index += 1
+        }
+
+        private fun appendUnicodeEscape() {
+            val code = if (index + 4 < raw.length) raw.substring(index + 1, index + 5).toIntOrNull(16) else null
+            if (code == null) {
+                out.append('u')
+                return
+            }
+            out.append(code.toChar())
+            index += 4
+        }
+
+        private fun consumeQuote() {
+            if (!inQuotes) {
+                flushPendingSpace()
+            }
+            pendingSpace = false
+            inQuotes = !inQuotes
+            hasWritten = true
+            index += 1
+        }
+
+        private fun consumeWhitespace() {
+            if (hasWritten) {
+                pendingSpace = true
+            }
+            index += 1
+        }
+
+        private fun consumeLiteral(c: Char) {
             if (pendingSpace && hasWritten) {
                 out.append(' ')
                 pendingSpace = false
             }
             out.append(c)
             hasWritten = true
-            i += 1
+            index += 1
         }
-        return out.toString()
     }
 }
 

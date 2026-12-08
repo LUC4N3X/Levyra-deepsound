@@ -3,8 +3,8 @@ package com.luc4n3x.levyra.domain
 import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 
 class MoodEngine {
-    val moods: List<Mood> = moodsForLanguage("it")
-    val tastes: List<Taste> = tastesForLanguage("it")
+    val moods: List<Mood> by lazy(LazyThreadSafetyMode.PUBLICATION) { moodsForLanguage("it") }
+    val tastes: List<Taste> by lazy(LazyThreadSafetyMode.PUBLICATION) { tastesForLanguage("it") }
     val defaultHomeQueries: List<String> = LevyraContentLocales.forLanguage("it").homeQueries
 
     fun moodsForLanguage(languageCode: String): List<Mood> {

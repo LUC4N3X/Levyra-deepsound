@@ -40,6 +40,7 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.core.model.AppLanguage
 import com.luc4n3x.levyra.desktop.core.model.ThemeMode
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.updateReleaseHighlights
 import com.luc4n3x.levyra.ui.update.LevyraReleaseContent
 import com.luc4n3x.levyra.ui.update.ReleasePalette
@@ -113,7 +114,7 @@ internal fun DesktopUpdateScreen(
     animated: Boolean = true
 ) {
     val release = state.release ?: return
-    val strings = remember(language) { LevyraStrings.forCode(language.tag) }
+    val strings = rememberLevyraStrings(language.tag) ?: return
     val notes = remember(strings, release) {
         strings.updateReleaseHighlights(release.version, releaseNoteHighlights(release.notes)).take(5)
     }

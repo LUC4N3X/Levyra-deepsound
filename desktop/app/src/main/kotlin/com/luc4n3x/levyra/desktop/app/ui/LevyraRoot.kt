@@ -50,10 +50,11 @@ import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
-import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
+import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
 import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
 import com.luc4n3x.levyra.desktop.app.ui.player.relayNoticeText
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.relayAllow
 import com.luc4n3x.levyra.ui.i18n.relayDeny
 import com.luc4n3x.levyra.ui.i18n.relayPairingBody
@@ -146,7 +147,7 @@ fun LevyraRoot(model: LevyraAppModel) {
         initial = model.relayController.playerState.value.withoutTransientUiTicks()
     )
 
-    val strings = stringsFor(settings.language, settings.displayName)
+    val strings = rememberDesktopStrings(settings.language, settings.displayName) ?: return
     val layoutDirection = if (settings.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     val snackbarState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -157,7 +158,7 @@ fun LevyraRoot(model: LevyraAppModel) {
     var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
 
     val relay by model.relayController.state.collectAsState()
-    val relayStrings = SharedStrings.forCode(settings.language.tag)
+    val relayStrings = rememberLevyraStrings(settings.language.tag) ?: return
     val playerVisible = !playback.queue.isEmpty || relay.activeDeviceId != null
     val favoriteIds = remember(library.favorites) {
         library.favorites.mapTo(HashSet<String>()) { it.id }

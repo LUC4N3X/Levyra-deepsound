@@ -56,7 +56,7 @@ There are 47 languages. English is the source and the final fallback.
 3. Do not write translations by hand. Crowdin picks up the new English string and translators fill the rest. Until then every language falls back to English for that key.
 4. Do not add a user-visible string in Kotlin. Text that the system reads directly (a widget label, an Android Auto row, a notification action, a shortcut) goes in `app/src/main/res/values/strings.xml`.
 
-Escaping follows Android rules: `\'` for an apostrophe, `\"` for a quote, `\n` for a line break, ` ` to keep a leading or trailing space, `&amp;` and `&lt;` in XML. A literal `%` in a formatted string is written `%%`.
+Escaping follows Android rules: `\'` for an apostrophe, `\"` for a quote, `\n` for a line break, `\u0020` (or enclosing double quotes) to keep a leading or trailing space, `&amp;` and `&lt;` in XML. A literal `%` in a formatted string is written `%%`.
 
 ## How it reaches the app
 

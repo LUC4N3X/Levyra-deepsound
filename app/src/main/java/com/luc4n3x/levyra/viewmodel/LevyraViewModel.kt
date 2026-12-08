@@ -4135,9 +4135,27 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         favoritesController.refreshForgottenFavorites()
     }
 
+    private var languageSwitchJob: Job? = null
+
     fun setLanguage(code: String) {
         val normalizedLanguage = LevyraLanguageCatalog.normalize(code)
         if (normalizedLanguage == _state.value.languageCode) return
+        languageSwitchJob?.cancel()
+        if (LevyraStrings.isLoaded(normalizedLanguage)) {
+            commitLanguageChange(normalizedLanguage)
+            return
+        }
+        languageSwitchJob = viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                LevyraStrings.preload(normalizedLanguage)
+            }
+            if (normalizedLanguage != _state.value.languageCode) {
+                commitLanguageChange(normalizedLanguage)
+            }
+        }
+    }
+
+    private fun commitLanguageChange(normalizedLanguage: String) {
         preferences.setLanguageCode(normalizedLanguage)
         applyLanguageContent(normalizedLanguage, refreshRemote = true, followNewLanguage = true)
         _state.value.artistProfile?.takeIf { _state.value.showArtist }?.let(artistProfiles::startArtistLore)
