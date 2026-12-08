@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Tyylilaji</string>
     <string name="apple_artist_hometown">Kotikaupunki</string>
     <string name="apple_artist_top_videos">Suosituimmat videot</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automaattinen vieritys</string>
     <string name="apple_lyrics_lyrics_style">Sanoitusten tyyli</string>
     <string name="apple_lyrics_original_lyrics">Alkuperäiset sanat</string>
     <string name="apple_lyrics_skin_default">Teeman oletus</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Albumi</string>
     <string name="apple_music_search_artist">Artisti</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Soittolista</string>
     <string name="apple_music_search_song">Kappale</string>
     <string name="apple_music_search_top_results">Parhaat tulokset</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Luetteloa ei voitu ladata.</string>
     <string name="apple_music_editorial_offline">Näytetään viimeksi tallennetut toimitukselliset osiot.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d kappaletta</string>
     <string name="apple_music_songs_one">1 kappale</string>
     <string name="apple_music_updated">Päivitetty</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Hämärä kuunteluhuone. Kannet seisovat hyllyssä todellisessa syvyydessä ja jokainen levy laskeutuu levysoittimelle.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Käytä</string>
     <string name="color_picker_brightness_label">Kirkkaus</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Uusi</string>
     <string name="color_picker_subtitle">Kosketa palettia tai vedä säätääksesi sävyä, kylläisyyttä ja kirkkautta</string>
     <string name="color_picker_title">Värinvalitsin</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Yhdistää minisoittimen ja navigointipalkin vierittäessä tiiviiksi telakaksi. Vieritä ylöspäin laajentaaksesi sen uudelleen.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Miten minisoitin ja navigointipalkki reagoivat vierittäessä.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Vieritystehoste</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Sulje navigointi</string>
     <string name="floating_nav_expand">Avaa navigointi</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Siirrettävä paneeli näytön reunassa, josta pääset nopeasti jokaiseen osioon. Vedä sitä ylös tai alas tai näytön poikki vaihtaaksesi puolta.</string>
     <string name="floating_nav_switch_side">Siirrä toiselle puolelle</string>
     <string name="floating_nav_title">Kelluva sivupalkki</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">Turn on Liquid Glass in interface settings to use these controls.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Tint</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparency</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Lisää</string>
     <string name="home_composition_albums_for_you">Albumeita kuuntelusi perusteella.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Värit, soitin, navigointi ja koko kirjastosi.</string>
     <string name="home_composition_to_add">Lisättävissä</string>
     <string name="home_composition_trending_artists">Artistit, joita kuunnellaan nyt.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Lisäasetukset</string>
     <string name="home_studio_apply">Käytä</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Tyyli</string>
     <string name="home_studio_subtitle">Tyylit, osiot ja asettelut</string>
     <string name="home_studio_title">Muokkaa kotinäkymää</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Kuunteluusi perustuen</string>
     <string name="home_subtitle_chart_market">Kuunnelluimmat nyt</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Uusia nimiä löydettäväksi</string>
     <string name="home_subtitle_trending_artists">Suosittuja lähelläsi</string>
     <string name="home_subtitle_trending_videos">Trendaa nyt</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Ulkoasu</string>
     <string name="mini_player_studio_artwork_shape">Kansikuvan muoto</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Toimituksellinen</string>
     <string name="mini_player_studio_typo_standard">Tavallinen</string>
     <string name="mini_player_studio_typography">Typografia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Historia</string>
     <string name="mono_home_all">Kaikki</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Sinulle</string>
     <string name="mono_home_tracks_count">%d kappaletta</string>
     <string name="mono_home_trending_overline">Pinnalla</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Tummaa minimalismia, musiikki etualalla. Yksivärinen typografia, yksi jäänsininen korostus ja telakka, joka liikkuu mukanasi.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Tyyli</string>
     <string name="mood_style_values_1">Sekoitus</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Iloinen</string>
     <string name="mood_style_values_8">Käyrän korkeus on energia. Sävy kertoo, kuinka melankolisilta tai iloisilta kappaleet tuntuvat tässä kohdassa. Molemmat vain valitsevat kappaleita eivätkä koskaan muuta tempoa tai sävelkorkeutta.</string>
     <string name="mood_style_values_9">Piste {n}: energia {e} %, sävy {b} %</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Lisäasetukset</string>
     <string name="navigation_studio_artwork_hint">Värit seuraavat soivan kappaleen kansikuvaa.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutraali</string>
     <string name="navigation_studio_tone_tonal">Sävytetty</string>
     <string name="navigation_studio_tone_vivid">Kirkas</string>
-
     <!-- Prism -->
     <string name="prism_accent">Korostusväri</string>
     <string name="prism_appearance">Ulkoasu</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafiittilaattoja, teräviä lävistäjiä ja rohkea nauha, joka saa värinsä kansikuvasta.</string>
     <string name="prism_translucency">Läpikuultavat tehosteet</string>
     <string name="prism_you_tube_music_body">Epävirallinen teema. Mustat pinnat, kansikuvan sävyttämät liukuvärit, tunnelmasirut, pikavalintasarakkeet, välilehtipalkin päällä oleva litteä minisoitin ja kansikuvan sävyttämä soitin. Ei ole sidoksissa Googleen tai YouTubeen eikä niiden hyväksymä.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Viikon albumi</string>
     <string name="qobuz_skin_artist">Artisti</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Kappale</string>
     <string name="qobuz_skin_welcome_body">Levyran sinulle rakentama miksi sen perusteella, mitä soitat.</string>
     <string name="qobuz_skin_welcome_title">Oma ääniraitani</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Tilit ja palvelut</string>
     <string name="settings_hub_advanced">Lisäasetukset</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Järjestelmä</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Milloin ladataan</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyran alkuperäinen käyttöliittymä omilla asetuksillasi.</string>
     <string name="skin_managed">Nocturne 78 määrittää ulkoasun. Vaihda Levyra Defaultiin muokataksesi sitä. Aiemmat valintasi säilyvät.</string>
     <string name="skin_nocturne_body">AMOLED-musta, grafiitti ja meripihka.</string>
     <string name="skin_title">Ulkoasu</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth-kuulokkeet</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth-kaiutin</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Tallenna</string>
     <string name="smart_audio_smart_subtitle">Ääni seuraa käyttämääsi laitetta</string>
     <string name="smart_audio_smart_title">Älykkäät ääniprofiilit</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Tasapainoinen</string>
     <string name="smart_music_adaptive_boost_now">Nosto nyt</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Hellä</string>
     <string name="smart_music_tone_tense">Jännittynyt</string>
     <string name="smart_music_tone_warm">Lämmin</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Äänen visualisointi</string>
     <string name="spectrum_analyzer">Analysaattori (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Taajuudet ajan funktiona: kirkkaampi tarkoittaa voimakkaampaa</string>
     <string name="spectrum_subtitle">Liikkuu musiikin tahdissa soittimen alareunassa</string>
     <string name="spectrum_title">Visualisointi</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: päivittäinen katsaus juuri nyt soitetuimpiin kappaleisiin.</string>
     <string name="spotify_chart_done">Valmis</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Mukana %1$s ja monta muuta</string>
     <string name="spotify_chart_search">Hae</string>
     <string name="spotify_chart_sort">Lajittele</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Älykäs musiikkiprofiili</string>
     <string name="spotify_home_choose_artists">Artistit</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albumit ja singlet</string>
     <string name="spotify_home_popular_artists">Trendaavat artistit</string>
     <string name="spotify_home_popular_radio">Jatkuva radio</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Aakkosjärjestys</string>
     <string name="spotify_library_creator">Tekijä</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Äskettäin lisätyt</string>
     <string name="spotify_library_recents">Viimeisimmät</string>
     <string name="spotify_library_sort_by">Lajittele</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Uudet julkaisut sinulle</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Tietoja</string>
     <string name="spotify_skin_about_artist">Tietoja artistista</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Samankaltaista kuin %s</string>
     <string name="spotify_skin_songs_by">Kappaleet: %s</string>
     <string name="spotify_skin_swipe_hint">Katso lisätietoja pyyhkäisemällä ylös</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Suosituimmat kappaleet</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Korostus</string>
     <string name="theme_library_background">Tausta</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Toissijainen</string>
     <string name="theme_library_selected">Valittu</string>
     <string name="theme_library_surface">Pinnat</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Kansien rajaus</string>
     <string name="visual_craft_artwork_crop_subtitle">Miten muut kuin neliön muotoiset kannet täyttävät neliökehykset</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Kansikuvan värit</string>
     <string name="visual_craft_tone_midnight">Keskiyö</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Taustakuvan värit eivät ole saatavilla tällä laitteella. Käytössä ovat Levyra-teeman värit.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Lisää</string>
     <string name="widget_studio_add_unsupported">Käynnistin ei tue widgetien lisäämistä sovelluksista. Paina aloitusnäyttöä pitkään ja avaa Widgetit.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Aloitusnäytölläsi</string>
     <string name="widget_studio_your_widgets_hint">Muokkaa widgetiä napauttamalla. Jokainen säilyttää oman ulkoasunsa.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Tietoja</string>
     <string name="you_tube_music_skin_daily_discovery">Päivän löytösi</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Tilaa</string>
     <string name="you_tube_music_skin_up_next">Seuraavaksi</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Sinun luomasi</string>
     <string name="youtube_music_home_load_failed">Musiikkiasi ei voitu ladata.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music -istuntosi on vanhentunut.</string>
     <string name="youtube_music_home_source">YouTube Music -tililtäsi</string>
     <string name="youtube_music_home_title">Sinun musiikkisi</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Käytössä</string>
     <string name="youtube_music_link_add_account">Lisää tili</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Tietokoneeseen ei saatu yhteyttä. Tarkista, että molemmat ovat samassa verkossa ja koodi näkyy yhä näytöllä.</string>
     <string name="youtube_music_link_use_account">Käytä tätä tiliä</string>
     <string name="youtube_music_link_waiting">Odotetaan puhelinta</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Tilit</string>
     <string name="youtube_music_add_account">Lisää tili</string>
