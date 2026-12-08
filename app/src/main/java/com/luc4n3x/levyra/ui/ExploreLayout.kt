@@ -259,6 +259,14 @@ internal fun exploreNewsDesk(stories: List<MusicNewsStory>, source: String?): Li
     return picked.take(ExploreNewsDeskLimit)
 }
 
+internal const val ExploreNewsEditionLimit = ExploreNewsFrontSize + ExploreNewsDeskLimit
+
+internal fun exploreNewsEdition(stories: List<MusicNewsStory>, source: String?): ExploreNewsFront? {
+    val picked = if (source == null) stories else stories.filter { story -> story.source.trim() == source }
+    val lead = exploreNewsFront(picked)?.lead ?: return null
+    return ExploreNewsFront(lead, picked.filter { story -> story.url != lead.url }.take(ExploreNewsEditionLimit - 1))
+}
+
 internal fun exploreReleaseShelf(feed: ExploreFreshFeed, limit: Int = ExploreReleaseShelfLimit): List<Track> =
     (feed.spotlight + feed.moment).distinctBy(::exploreReleaseIdentity).take(limit.coerceAtLeast(0))
 

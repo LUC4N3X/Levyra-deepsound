@@ -616,6 +616,26 @@ class ExploreLayoutTest {
     }
 
     @Test
+    fun newsEditionKeepsEveryStoryTheFrontAndDeskShowed() {
+        val stories = listOf(story("a", "NME", image = "")) + List(20) { story("s-$it", if (it % 2 == 0) "NME" else "Pitchfork") }
+        val all = exploreNewsEdition(stories, null)!!
+        val shown = listOf(all.lead) + all.secondary
+
+        assertEquals(11, ExploreNewsEditionLimit)
+        assertEquals("s-0", all.lead.url)
+        assertEquals(ExploreNewsEditionLimit, shown.size)
+        assertEquals(ExploreNewsEditionLimit, shown.distinctBy { it.url }.size)
+        assertEquals(ExploreNewsEditionLimit, exploreNewsEdition(stories.take(11), null)!!.secondary.size + 1)
+        assertEquals(9, exploreNewsEdition(stories.take(10), null)!!.secondary.size)
+
+        val nme = exploreNewsEdition(stories, "NME")!!
+        assertTrue((listOf(nme.lead) + nme.secondary).all { it.source.trim() == "NME" })
+        assertEquals(ExploreNewsEditionLimit - 1, nme.secondary.size)
+        assertNull(exploreNewsEdition(stories, "Missing"))
+        assertNull(exploreNewsEdition(emptyList(), null))
+    }
+
+    @Test
     fun releaseShelfKeepsOneCardPerRelease() {
         val single = track("s").copy(album = "")
         val albumA = track("a1").copy(album = "Record", artist = "Mina")

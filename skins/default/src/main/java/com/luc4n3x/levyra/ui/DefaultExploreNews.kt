@@ -93,14 +93,6 @@ private fun defaultNewsRowShape(last: Boolean): RoundedCornerShape {
     )
 }
 
-private class DefaultNewsEdition(val lead: MusicNewsStory, val desk: List<MusicNewsStory>)
-
-private fun defaultNewsEdition(stories: List<MusicNewsStory>, source: String?): DefaultNewsEdition? {
-    val picked = if (source == null) stories else stories.filter { story -> story.source.trim() == source }
-    val lead = exploreNewsFront(picked)?.lead ?: return null
-    return DefaultNewsEdition(lead, picked.filter { story -> story.url != lead.url }.take(ExploreNewsDeskLimit))
-}
-
 @Composable
 private fun Modifier.defaultNewsSurface(
     shape: Shape,
@@ -127,7 +119,7 @@ internal fun DefaultExploreNewsFront(stories: List<MusicNewsStory>, onOpen: (Mus
     val sources = remember(stories) { exploreNewsSources(stories) }
     var selectedSource by rememberSaveable { mutableStateOf("") }
     val source = selectedSource.takeIf { it in sources }
-    val edition = remember(stories, source) { defaultNewsEdition(stories, source) } ?: return
+    val edition = remember(stories, source) { exploreNewsEdition(stories, source) } ?: return
     val nowMs = remember(stories) { System.currentTimeMillis() }
     Column(
         modifier = Modifier.widthIn(max = DefaultNewsMaxWidth).fillMaxWidth(),
@@ -161,17 +153,17 @@ internal fun DefaultExploreNewsFront(stories: List<MusicNewsStory>, onOpen: (Mus
                     story = edition.lead,
                     age = exploreNewsAgeLabel(copy, nowMs, edition.lead.publishedAtMs),
                     actionLabel = copy.readStory,
-                    joined = edition.desk.isNotEmpty(),
+                    joined = edition.secondary.isNotEmpty(),
                     onClick = { onOpen(edition.lead) }
                 )
             }
-            edition.desk.forEachIndexed { index, story ->
+            edition.secondary.forEachIndexed { index, story ->
                 key(story.url) {
                     DefaultNewsRow(
                         story = story,
                         age = exploreNewsAgeLabel(copy, nowMs, story.publishedAtMs),
                         actionLabel = copy.readStory,
-                        shape = defaultNewsRowShape(last = index == edition.desk.lastIndex),
+                        shape = defaultNewsRowShape(last = index == edition.secondary.lastIndex),
                         onClick = { onOpen(story) }
                     )
                 }
