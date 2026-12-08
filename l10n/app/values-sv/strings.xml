@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Din omloppsbana</string>
     <string name="core_your_sound">Ditt ljud</string>
     <string name="core_your_sound_subtitle">Hur du faktiskt lyssnar</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Appens typsnitt</string>
     <string name="core_app_font_subtitle">Välj typsnittet som används i hela Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">dagar</string>
     <string name="library_duration_hour_unit">tim</string>
     <string name="library_duration_minute_unit">min</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">soft and calm</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">slow emotions</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Chill</string>
     <string name="taste_electro">Elektroniskt</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Rock</string>
     <string name="taste_sad">Melankoli</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s låt</item>
@@ -1469,6 +1464,7 @@
         <item quantity="other">%1$s låtar sparade</item>
     </plurals>
     <plurals name="core_search_results">
-        <item quantity="other">%1$s resultat</item>
+        <item quantity="one">%1$s resultat</item>
+        <item quantity="other">%1$s results</item>
     </plurals>
 </resources>
