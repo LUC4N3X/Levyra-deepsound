@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Σύνδεση με το πρόγραμμα αναπαραγωγής</string>
     <string name="car_now_playing">Παίζει τώρα</string>
     <string name="car_queue">Ουρά</string>
-    <string name="notification_favorite_add">Προσθήκη στα αγαπημένα</string>
-    <string name="notification_favorite_remove">Αφαίρεση από τα αγαπημένα</string>
-    <string name="notification_shuffle_enable">Ενεργοποίηση τυχαίας σειράς</string>
-    <string name="notification_shuffle_disable">Απενεργοποίηση τυχαίας σειράς</string>
-    <string name="notification_repeat_off">Επανάληψη ανενεργή</string>
-    <string name="notification_repeat_all">Επανάληψη όλων</string>
-    <string name="notification_repeat_one">Επανάληψη ενός</string>
-    <string name="tile_recognize_music">Αναγνώριση μουσικής</string>
-    <string name="tile_playback">Αναπαραγωγή</string>
-    <string name="shortcut_search">Αναζήτηση</string>
-    <string name="shortcut_library">Βιβλιοθήκη</string>
-    <string name="shortcut_recognition">Αναγνώριση μουσικής</string>
-    <string name="shortcut_resume">Συνέχιση αναπαραγωγής</string>
-    <string name="widget_original_label">Αρχικό (προεπιλογή)</string>
-    <string name="widget_studio_mini_desc">Συμπαγές πρόγραμμα αναπαραγωγής με εξώφυλλο</string>
-    <string name="widget_studio_slim_desc">Λεπτά χειριστήρια σε μία σειρά</string>
-    <string name="widget_studio_expressive_desc">Πλήρες πρόγραμμα αναπαραγωγής με πρόοδο</string>
-    <string name="widget_studio_hero_desc">Μεγάλο εξώφυλλο, premium αναπαραγωγή</string>
-    <string name="widget_studio_immersive_desc">Εξώφυλλο, ουρά, στίχοι και άλλα</string>
-    <string name="widget_studio_vinyl_desc">Αναπαραγωγή με εξώφυλλο σε στιλ βινυλίου</string>
-    <string name="widget_studio_quick_desc">Flow, αγαπημένα, λήψεις και άλλα</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Μουσική βελτιστοποιημένη για Android Auto</string>
     <string name="car_home_subtitle">Γρήγορα μίξ, εκτός σύνδεσης και τσαρτ</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Το άλμπουμ δεν είναι διαθέσιμο</string>
     <string name="car_artist_unavailable">Ο καλλιτέχνης δεν είναι διαθέσιμος</string>
     <string name="car_item_unavailable">Το στοιχείο δεν είναι διαθέσιμο</string>
-    <string name="car_artist_folder_subtitle">Κομμάτια, αγαπημένα και προτάσεις</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d κομμάτι</item>
         <item quantity="other">%1$d κομμάτια</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Κομμάτια, αγαπημένα και προτάσεις</string>
+    <string name="notification_favorite_add">Προσθήκη στα αγαπημένα</string>
+    <string name="notification_favorite_remove">Αφαίρεση από τα αγαπημένα</string>
+    <string name="notification_shuffle_enable">Ενεργοποίηση τυχαίας σειράς</string>
+    <string name="notification_shuffle_disable">Απενεργοποίηση τυχαίας σειράς</string>
+    <string name="notification_repeat_off">Επανάληψη ανενεργή</string>
+    <string name="notification_repeat_all">Επανάληψη όλων</string>
+    <string name="notification_repeat_one">Επανάληψη ενός</string>
+    <string name="tile_recognize_music">Αναγνώριση μουσικής</string>
+    <string name="tile_playback">Αναπαραγωγή</string>
+    <string name="shortcut_search">Αναζήτηση</string>
+    <string name="shortcut_library">Βιβλιοθήκη</string>
+    <string name="shortcut_recognition">Αναγνώριση μουσικής</string>
+    <string name="shortcut_resume">Συνέχιση αναπαραγωγής</string>
+    <string name="widget_original_label">Αρχικό (προεπιλογή)</string>
+    <string name="widget_studio_mini_desc">Συμπαγές πρόγραμμα αναπαραγωγής με εξώφυλλο</string>
+    <string name="widget_studio_slim_desc">Λεπτά χειριστήρια σε μία σειρά</string>
+    <string name="widget_studio_expressive_desc">Πλήρες πρόγραμμα αναπαραγωγής με πρόοδο</string>
+    <string name="widget_studio_hero_desc">Μεγάλο εξώφυλλο, premium αναπαραγωγή</string>
+    <string name="widget_studio_immersive_desc">Εξώφυλλο, ουρά, στίχοι και άλλα</string>
+    <string name="widget_studio_vinyl_desc">Αναπαραγωγή με εξώφυλλο σε στιλ βινυλίου</string>
+    <string name="widget_studio_quick_desc">Flow, αγαπημένα, λήψεις και άλλα</string>
 </resources>
