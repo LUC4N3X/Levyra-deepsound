@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">آپ کا مدار</string>
     <string name="core_your_sound">آپ کی آواز</string>
     <string name="core_your_sound_subtitle">آپ حقیقت میں کس طرح سنتے ہیں۔</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">ایپ فونٹ</string>
     <string name="core_app_font_subtitle">Levyra میں استعمال ہونے والے ٹائپ فیس کا انتخاب کریں۔</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">دن</string>
     <string name="library_duration_hour_unit">h</string>
     <string name="library_duration_minute_unit">منٹ</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">ٹرنٹیبل</string>
     <string name="player_deck_short_cinema">سنیما</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">ایپل</string>
     <string name="player_deck_short_pulse">لیٹ نائٹ</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">نرم اور پرسکون</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">سست جذبات</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">سکون</string>
     <string name="taste_electro">الیکٹرانک</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">آر اینڈ بی</string>
     <string name="taste_rock">چٹان</string>
     <string name="taste_sad">اداسی</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s گانا</item>
