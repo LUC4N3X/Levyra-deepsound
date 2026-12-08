@@ -78,3 +78,29 @@ Maintainer notes for the project settings:
 - GitHub integration in the Crowdin project, branch `main`, service branch `l10n_crowdin`. Crowdin pushes translations to that branch and opens a pull request into `main`. It never commits to `main` directly.
 - Credentials are never stored in the repository. The CLI reads `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` from the environment.
 - Do not add a GitHub Actions job that duplicates the integration. One sync path avoids duplicate pull requests.
+
+### Protecting existing translations
+
+The export fills untranslated strings with English, and the integration writes that export over the files in the repository. A translation that exists only in the repository, and was never imported into Crowdin, is therefore replaced by English at the next sync. This is what happened in pull request 1538.
+
+- Never edit `values-*` files by hand, and do not merge a pull request that adds translations for source strings Crowdin does not know yet, unless those translations are imported into Crowdin first (Crowdin project, Translations, Upload existing translations, or `crowdin upload translations`).
+- Keep `skipUntranslatedStrings` off. Turning it on deletes strings from the exported files instead of protecting them, and the translation pulse script counts the missing keys as untranslated.
+- Before enabling or resuming the GitHub integration, and before merging a pull request that touches `l10n/**`, run the guard:
+
+```bash
+CROWDIN_PROJECT_ID=<id> CROWDIN_PERSONAL_TOKEN=<token> node scripts/check-crowdin-export.mjs
+```
+
+It builds an export through the API and compares it with the files in the checkout. It fails when a translation in the repository would become English or disappear, and it prints the affected language, file and key. It needs only Node, writes nothing, and reads the credentials from the environment.
+
+### Context for translators
+
+The project carries its own translator material, so new strings need no extra work beyond a clear key name:
+
+- An AI context description on every string, derived from where the string is used in the Android, Windows and Linux code.
+- A file description for each source file, and a project description.
+- A style guide with the Levyra voice, placeholder and escaping rules, and a glossary of music and product terms (terms the glossary marks as untranslatable, such as the app name, stay in English).
+- Screenshots of the settings screens, tagged to their strings.
+- A character limit only on the four shortcut labels, which Android truncates.
+
+When a new screen or a string whose meaning is not obvious from its key lands in `l10n/`, add a screenshot or a context line in Crowdin for it.
