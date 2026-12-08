@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="158" height="48" viewBox="0 0 158 48" role="img" aria-label="Browse open help wanted issues">
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="48" viewBox="0 0 156 48" role="img" aria-label="Browse open help wanted issues">
   <title>Browse open help wanted issues</title>
-  <path d="M 24.00 0.00 H 147.50 A 9 9 0 0 1 156.50 9.00 V 39.00 A 9 9 0 0 1 147.50 48.00 H 24.00 A 24 24 0 0 1 0.00 24.00 V 24.00 A 24 24 0 0 1 24.00 0.00 Z" fill="#E0ECFF"/>
-  <g transform="translate(26 24)" style="color:#132C54">
+  <path d="M 24.00 0.00 H 145.50 A 9 9 0 0 1 154.50 9.00 V 39.00 A 9 9 0 0 1 145.50 48.00 H 24.00 A 24 24 0 0 1 0.00 24.00 V 24.00 A 24 24 0 0 1 24.00 0.00 Z" fill="#E0ECFF"/>
+  <g transform="translate(27 24)" style="color:#132C54">
     <g transform="translate(-11 -11) scale(0.9167)">
       <path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
     </g>
   </g>
-  <text x="45" y="29.3" fill="#132C54" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.05">Help wanted</text>
+  <text x="47" y="29.3" fill="#132C54" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="0.05">Help wanted</text>
 </svg>

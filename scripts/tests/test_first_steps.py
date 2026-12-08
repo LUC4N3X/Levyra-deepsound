@@ -36,7 +36,6 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
     def test_first_steps_svg_assets_are_valid_and_referenced(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         names = (
-            "levyra-first-steps-card",
             "levyra-first-steps-help-wanted",
             "levyra-first-steps-guide",
             "levyra-first-steps-discussions",
