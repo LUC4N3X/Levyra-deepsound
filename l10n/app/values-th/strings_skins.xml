@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">แนวเพลง</string>
     <string name="apple_artist_hometown">บ้านเกิด</string>
     <string name="apple_artist_top_videos">วิดีโอยอดนิยม</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">เลื่อนอัตโนมัติ</string>
     <string name="apple_lyrics_lyrics_style">รูปแบบเนื้อเพลง</string>
     <string name="apple_lyrics_original_lyrics">เนื้อเพลงต้นฉบับ</string>
     <string name="apple_lyrics_skin_default">ค่าเริ่มต้นของธีม</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">อัลบั้ม</string>
     <string name="apple_music_search_artist">ศิลปิน</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">เพลย์ลิสต์</string>
     <string name="apple_music_search_song">เพลง</string>
     <string name="apple_music_search_top_results">ผลลัพธ์ยอดนิยม</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">โหลดรายการนี้ไม่ได้</string>
     <string name="apple_music_editorial_offline">กำลังแสดงส่วนแนะนำที่บันทึกไว้ล่าสุด</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d เพลง</string>
     <string name="apple_music_songs_one">%1$d เพลง</string>
     <string name="apple_music_updated">อัปเดตแล้ว</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">ห้องฟังเพลงโทนมืด ปกแผ่นเรียงบนชั้นด้วยมิติลึกจริง และทุกแผ่นเสียงจะลงสู่เครื่องเล่นแผ่นเสียง</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">นำไปใช้</string>
     <string name="color_picker_brightness_label">ความสว่าง</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">สีใหม่</string>
     <string name="color_picker_subtitle">แตะจานสีหรือลากเพื่อปรับเฉดสี ความอิ่มตัว และความสว่าง</string>
     <string name="color_picker_title">ตัวเลือกสี</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">รวมมินิเพลเยอร์และแถบนำทางเป็นด็อกขนาดกะทัดรัดขณะเลื่อน เลื่อนขึ้นเพื่อขยายอีกครั้ง</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">วิธีที่มินิเพลเยอร์และแถบนำทางตอบสนองขณะเลื่อน</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">เอฟเฟกต์การเลื่อน</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">ปิดการนำทาง</string>
     <string name="floating_nav_expand">เปิดการนำทาง</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">แผงที่ย้ายได้บริเวณขอบหน้าจอ เพื่อเข้าถึงทุกส่วนได้อย่างรวดเร็ว ลากขึ้นหรือลง หรือลากข้ามหน้าจอเพื่อสลับด้าน</string>
     <string name="floating_nav_switch_side">ย้ายไปอีกด้าน</string>
     <string name="floating_nav_title">แถบด้านข้างแบบลอย</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">ความเบลอ</string>
     <string name="glass_studio_disabled_note">เปิด Liquid Glass ในการตั้งค่าอินเทอร์เฟซเพื่อใช้ตัวเลือกเหล่านี้</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">โทนสี</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">ความโปร่งใส</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">เพิ่ม</string>
     <string name="home_composition_albums_for_you">อัลบั้มที่เลือกจากสิ่งที่คุณฟัง</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">สี เครื่องเล่น การนำทาง และคลังเพลงทั้งหมดของคุณ</string>
     <string name="home_composition_to_add">เพิ่มได้</string>
     <string name="home_composition_trending_artists">ศิลปินที่กำลังมีคนฟังตอนนี้</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">ขั้นสูง</string>
     <string name="home_studio_apply">ใช้</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">สไตล์</string>
     <string name="home_studio_subtitle">สไตล์ ส่วน และเลย์เอาต์</string>
     <string name="home_studio_title">ปรับแต่งหน้าแรก</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">ตามการฟังของคุณ</string>
     <string name="home_subtitle_chart_market">ฟังมากที่สุดตอนนี้</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">ชื่อใหม่ให้ค้นพบ</string>
     <string name="home_subtitle_trending_artists">ยอดนิยมใกล้คุณ</string>
     <string name="home_subtitle_trending_videos">มาแรงตอนนี้</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">รูปลักษณ์</string>
     <string name="mini_player_studio_artwork_shape">รูปทรงปก</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">แบบนิตยสาร</string>
     <string name="mini_player_studio_typo_standard">มาตรฐาน</string>
     <string name="mini_player_studio_typography">ตัวอักษร</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">ประวัติ</string>
     <string name="mono_home_all">ทั้งหมด</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">สำหรับคุณ</string>
     <string name="mono_home_tracks_count">%d เพลง</string>
     <string name="mono_home_trending_overline">กำลังมาแรง</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">มินิมอลโทนมืดที่ให้เพลงเป็นพระเอก ตัวอักษรโมโนโครม สีเน้นโทนน้ำแข็งเพียงหนึ่งเดียว และด็อกที่เคลื่อนไปพร้อมกับคุณ</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">สไตล์</string>
     <string name="mood_style_values_1">ผสม</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">สดใส</string>
     <string name="mood_style_values_8">ความสูงของเส้นโค้งคือพลังงาน โทนคือความเศร้าหรือสดใสของเพลงที่จุดนี้ ทั้งสองใช้เลือกเพลงเท่านั้นและไม่เปลี่ยนความเร็วหรือระดับเสียง</string>
     <string name="mood_style_values_9">จุดที่ {n}: พลังงาน {e}%, โทน {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">ตัวเลือกขั้นสูง</string>
     <string name="navigation_studio_artwork_hint">สีจะเปลี่ยนตามปกของเพลงที่กำลังเล่น</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">เป็นกลาง</string>
     <string name="navigation_studio_tone_tonal">โทนสี</string>
     <string name="navigation_studio_tone_vivid">สดใส</string>
-
     <!-- Prism -->
     <string name="prism_accent">สีเน้น</string>
     <string name="prism_appearance">ลักษณะที่ปรากฏ</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">แผ่นกราไฟต์ เส้นทแยงคม และแถบสีเข้มที่ดึงสีจากปก</string>
     <string name="prism_translucency">เอฟเฟกต์โปร่งแสง</string>
     <string name="prism_you_tube_music_body">ธีมที่ไม่เป็นทางการ พื้นผิวสีดำ ไล่สีตามปก ชิปอารมณ์ คอลัมน์เลือกด่วน มินิเพลเยอร์แบนบนแถบแท็บ และเครื่องเล่นที่ย้อมสีตามปก ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Google หรือ YouTube</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">อัลบั้มประจำสัปดาห์</string>
     <string name="qobuz_skin_artist">ศิลปิน</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">เพลง</string>
     <string name="qobuz_skin_welcome_body">มิกซ์ที่ Levyra สร้างให้คุณคนเดียวจากเพลงที่คุณฟัง</string>
     <string name="qobuz_skin_welcome_title">ซาวด์แทร็กของฉัน</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">บัญชีและบริการ</string>
     <string name="settings_hub_advanced">ขั้นสูง</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">ระบบ</string>
     <string name="settings_hub_video">วิดีโอ</string>
     <string name="settings_hub_when_to_download">ดาวน์โหลดเมื่อใด</string>
-
     <!-- Skin -->
     <string name="skin_default_body">อินเทอร์เฟซดั้งเดิมของ Levyra พร้อมการตั้งค่าส่วนตัวของคุณ</string>
     <string name="skin_managed">Nocturne 78 จัดการรูปลักษณ์ สลับเป็น Levyra Default เพื่อเปลี่ยนแปลง การตั้งค่าเดิมของคุณจะถูกเก็บไว้</string>
     <string name="skin_nocturne_body">ดำ AMOLED กราไฟต์ และอำพัน</string>
     <string name="skin_title">สกิน</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">หูฟังบลูทูธ</string>
     <string name="smart_audio_category_bluetooth_speaker">ลำโพงบลูทูธ</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">บันทึก</string>
     <string name="smart_audio_smart_subtitle">เสียงเปลี่ยนตามอุปกรณ์ที่คุณฟัง</string>
     <string name="smart_audio_smart_title">โปรไฟล์เสียงอัจฉริยะ</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">สมดุล</string>
     <string name="smart_music_adaptive_boost_now">การเพิ่มตอนนี้</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">อ่อนโยน</string>
     <string name="smart_music_tone_tense">ตึงเครียด</string>
     <string name="smart_music_tone_warm">อบอุ่น</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">ภาพประกอบเสียง</string>
     <string name="spectrum_analyzer">ตัววิเคราะห์ (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">ความถี่ตามเวลา: ยิ่งสว่างยิ่งดัง</string>
     <string name="spectrum_subtitle">เคลื่อนไหวตามเพลงที่ด้านล่างของเพลเยอร์</string>
     <string name="spectrum_title">ภาพประกอบเสียง</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: อัปเดตเพลงที่ถูกเล่นมากที่สุดในตอนนี้ทุกวัน</string>
     <string name="spotify_chart_done">เสร็จสิ้น</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">มี %1$s และอีกมากมาย</string>
     <string name="spotify_chart_search">ค้นหา</string>
     <string name="spotify_chart_sort">จัดเรียง</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">โปรไฟล์เพลงอัจฉริยะ</string>
     <string name="spotify_home_choose_artists">ศิลปิน</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">อัลบั้มและซิงเกิล</string>
     <string name="spotify_home_popular_artists">ศิลปินมาแรง</string>
     <string name="spotify_home_popular_radio">วิทยุต่อเนื่อง</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">ตามตัวอักษร</string>
     <string name="spotify_library_creator">ผู้สร้าง</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">เพิ่มล่าสุด</string>
     <string name="spotify_library_recents">ล่าสุด</string>
     <string name="spotify_library_sort_by">จัดเรียงตาม</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">เพลงใหม่สำหรับคุณ</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">เกี่ยวกับ</string>
     <string name="spotify_skin_about_artist">เกี่ยวกับศิลปิน</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">คล้าย %s</string>
     <string name="spotify_skin_songs_by">เพลงของ %s</string>
     <string name="spotify_skin_swipe_hint">เลื่อนขึ้นเพื่อดูเพิ่มเติม</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">ท็อป %d</string>
     <string name="spotify_year_top_tracks">เพลงยอดนิยม</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">สีเน้น</string>
     <string name="theme_library_background">พื้นหลัง</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">สีรอง</string>
     <string name="theme_library_selected">เลือกอยู่</string>
     <string name="theme_library_surface">พื้นผิว</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">การครอบตัดปก</string>
     <string name="visual_craft_artwork_crop_subtitle">วิธีที่ปกซึ่งไม่ใช่สี่เหลี่ยมจัตุรัสเติมกรอบสี่เหลี่ยมจัตุรัส</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">สีจากปก</string>
     <string name="visual_craft_tone_midnight">เที่ยงคืน</string>
     <string name="visual_craft_wallpaper_colors_unavailable">อุปกรณ์นี้ไม่มีสีจากวอลเปเปอร์ จึงใช้สีธีม Levyra แทน</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">เพิ่ม</string>
     <string name="widget_studio_add_unsupported">ตัวเปิดแอปไม่รองรับการเพิ่มจากแอป กดค้างที่หน้าจอหลักแล้วเปิดวิดเจ็ต</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">บนหน้าจอหลักของคุณ</string>
     <string name="widget_studio_your_widgets_hint">แตะวิดเจ็ตเพื่อปรับแต่ง แต่ละตัวคงรูปลักษณ์ของตัวเอง</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">เกี่ยวกับ</string>
     <string name="you_tube_music_skin_daily_discovery">การค้นพบประจำวันของคุณ</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">ติดตาม</string>
     <string name="you_tube_music_skin_up_next">ถัดไป</string>
     <string name="you_tube_music_skin_video">วิดีโอ</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">สร้างโดยคุณ</string>
     <string name="youtube_music_home_load_failed">โหลดเพลงของคุณไม่ได้</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">เซสชัน YouTube Music ของคุณหมดอายุแล้ว</string>
     <string name="youtube_music_home_source">จากบัญชี YouTube Music ของคุณ</string>
     <string name="youtube_music_home_title">เพลงของคุณ</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">กำลังใช้งาน</string>
     <string name="youtube_music_link_add_account">เพิ่มบัญชี</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">เข้าถึงคอมพิวเตอร์ไม่ได้ ตรวจสอบว่าทั้งสองอยู่ในเครือข่ายเดียวกันและโค้ดยังแสดงอยู่บนหน้าจอ</string>
     <string name="youtube_music_link_use_account">ใช้บัญชีนี้</string>
     <string name="youtube_music_link_waiting">กำลังรอโทรศัพท์</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">บัญชี</string>
     <string name="youtube_music_add_account">เพิ่มบัญชี</string>
