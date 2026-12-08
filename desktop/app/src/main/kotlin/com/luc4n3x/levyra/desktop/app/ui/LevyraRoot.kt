@@ -309,7 +309,13 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                         AnimatedContent(
                                             targetState = destination,
                                             modifier = Modifier.fillMaxSize(),
-                                            transitionSpec = { LevyraMotion.destinationSwap() },
+                                            transitionSpec = {
+                                                when {
+                                                    targetState == Destination.NOW_PLAYING -> LevyraMotion.playerSheetRise()
+                                                    initialState == Destination.NOW_PLAYING -> LevyraMotion.playerSheetFall()
+                                                    else -> LevyraMotion.destinationSwap()
+                                                }
+                                            },
                                             label = "desktop-destination"
                                         ) { shown ->
                                             when (shown) {

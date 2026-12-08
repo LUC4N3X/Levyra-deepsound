@@ -2,10 +2,12 @@ package com.luc4n3x.levyra.desktop.app.ui.theme
 
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -175,6 +177,24 @@ object LevyraMotion {
         initialContentExit = fadeOut(tween(90, easing = accelerate)),
         sizeTransform = null
     )
+
+    fun playerSheetRise(): ContentTransform = ContentTransform(
+        targetContentEnter = slideInVertically(spring(dampingRatio = SHEET_DAMPING, stiffness = SHEET_STIFFNESS)) { it } +
+            fadeIn(tween(160, easing = decelerate)),
+        initialContentExit = fadeOut(tween(320, easing = accelerate)),
+        sizeTransform = null
+    )
+
+    fun playerSheetFall(): ContentTransform = ContentTransform(
+        targetContentEnter = fadeIn(tween(220, easing = decelerate)),
+        initialContentExit = slideOutVertically(spring(dampingRatio = SHEET_DAMPING, stiffness = SHEET_STIFFNESS)) { it } +
+            fadeOut(tween(160, delayMillis = 160, easing = accelerate)),
+        targetContentZIndex = -1f,
+        sizeTransform = null
+    )
+
+    private const val SHEET_DAMPING = 1f
+    private const val SHEET_STIFFNESS = 400f
 }
 
 val LocalAccentColor = compositionLocalOf { LevyraCyan }

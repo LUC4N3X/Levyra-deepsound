@@ -62,3 +62,8 @@ Hard limits and traps found in Levyra Compose code.
   trailing spaces like aapt, so a suffix such as ` : 5 titres` needs
   `\u0020`. A locale file that lacks a `<plurals>` block must not receive an
   English copy: the English categories would shadow the fallback rule.
+- A full-screen sheet that fades its whole layer while it rises lets the page
+  behind show through the artwork and reads as a crossfade, not a panel. Make
+  the layer opaque within the first ~16% of travel and fade a solid surface
+  veil off the content between 15% and 40% instead (`playerSurfaceAlpha`,
+  `playerSheetVeilAlpha`); verified frame by frame on a 120 Hz phone.

@@ -148,7 +148,7 @@ class PlayerMorphAnchors(private val expansion: () -> Float = { PlayerExpansionE
 private fun PlayerMorphAnchors.placedInLiveContainer(bounds: Rect): Rect {
     val size = playerContainer?.takeIf { it.isAttached }?.size ?: return bounds
     val width = size.width.toFloat()
-    val container = playerContainerBounds(currentExpansion(), miniCardBounds, width, size.height.toFloat(), classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic)
+    val container = playerContainerBounds(currentExpansion(), miniCardBounds, width, size.height.toFloat(), classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic, sheet = com.luc4n3x.levyra.ui.theme.LevyraPlayerOpensAsSheet)
     return bounds.placedInContainer(container, width)
 }
 

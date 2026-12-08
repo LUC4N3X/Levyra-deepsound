@@ -118,6 +118,43 @@ class PlayerExpansionTest {
     }
 
     @Test
+    fun `the sheet player rises at full size from the mini player edge`() {
+        val card = Rect(24f, 2400f, 1056f, 2560f)
+        assertEquals(Rect(0f, 2400f, 1080f, 5400f), playerContainerBounds(0f, card, 1080f, 3000f, sheet = true))
+        assertEquals(Rect(0f, 1200f, 1080f, 4200f), playerContainerBounds(0.5f, card, 1080f, 3000f, sheet = true))
+        assertEquals(Rect(0f, 0f, 1080f, 3000f), playerContainerBounds(1f, card, 1080f, 3000f, sheet = true))
+        assertEquals(Rect(0f, 0f, 1080f, 3000f), playerContainerBounds(1.2f, card, 1080f, 3000f, sheet = true))
+        assertEquals(Rect(0f, 2640f, 1080f, 5640f), playerContainerBounds(0f, null, 1080f, 3000f, sheet = true))
+        assertEquals(1f, playerBackgroundScale(0.5f, sheet = true), 0.0001f)
+        assertEquals(1f, playerBackgroundScale(1f, sheet = true), 0.0001f)
+    }
+
+    @Test
+    fun `the sheet turns solid early so the page behind never ghosts through the cover`() {
+        assertEquals(0f, playerSurfaceAlpha(0f, sheet = true), 0.0001f)
+        assertEquals(0.75f, playerSurfaceAlpha(0.08f, sheet = true), 0.0001f)
+        assertEquals(1f, playerSurfaceAlpha(0.16f, sheet = true), 0.0001f)
+        assertEquals(1f, playerSurfaceAlpha(1f, sheet = true), 0.0001f)
+        assertTrue(playerSurfaceAlpha(0.04f, sheet = true) > playerSurfaceAlpha(0.04f))
+    }
+
+    @Test
+    fun `the sheet surface rises first and the player content shows through mid travel`() {
+        assertEquals(1f, playerSheetVeilAlpha(0f), 0.0001f)
+        assertEquals(1f, playerSheetVeilAlpha(0.15f), 0.0001f)
+        assertEquals(0.5f, playerSheetVeilAlpha(0.275f), 0.0001f)
+        assertEquals(0f, playerSheetVeilAlpha(0.4f), 0.0001f)
+        assertEquals(0f, playerSheetVeilAlpha(1f), 0.0001f)
+    }
+
+    @Test
+    fun `the sheet edge follows the finger one to one`() {
+        val card = Rect(24f, 2400f, 1056f, 2560f)
+        val expansion = playerExpansionFromDrag(0f, -600f, card.top)
+        assertEquals(1800f, playerContainerBounds(expansion, card, 1080f, 3000f, sheet = true).top, 0.0001f)
+    }
+
+    @Test
     fun `the container sheds the pill corners as it opens`() {
         val card = Rect(24f, 2400f, 1056f, 2560f)
         assertEquals(80f, playerContainerCornerPx(0f, card), 0.0001f)

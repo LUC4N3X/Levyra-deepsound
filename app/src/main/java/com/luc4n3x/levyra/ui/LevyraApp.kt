@@ -2635,12 +2635,13 @@ fun LevyraApp(
                     .fillMaxSize()
                     .graphicsLayer {
                         val expansion = expansionProvider()
-                        val depth = playerBackgroundScale(expansion)
+                        val sheet = com.luc4n3x.levyra.ui.theme.LevyraPlayerOpensAsSheet
+                        val depth = playerBackgroundScale(expansion, sheet)
                         val recede = com.luc4n3x.levyra.ui.player.playerMotionProgress(expansion)
                         alpha = if (expansion >= PlayerExpansionExpanded) 0f else 1f
                         scaleX = depth
                         scaleY = depth
-                        clip = recede > 0f
+                        clip = recede > 0f && !sheet
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(com.luc4n3x.levyra.ui.player.PlayerBackgroundCorner.toPx() * recede)
                     }
                     .drawWithContent {
@@ -3065,6 +3066,7 @@ fun LevyraApp(
                 val playerViewModel: PlayerViewModel = composeViewModel(key = "levyra-player", factory = screenViewModelFactory)
                 val playerScreenState by playerViewModel.state.collectAsStateWithLifecycle()
                 val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
+                val playerSheetSurface = MaterialTheme.colorScheme.surfaceContainer
                 val playerAboveDetail = detailUnderPlayer &&
                     (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
                 Box(
@@ -3077,9 +3079,17 @@ fun LevyraApp(
                                 alpha = if (expansion > 0f) 1f else 0f
                                 return@graphicsLayer
                             }
-                            alpha = playerSurfaceAlpha(expansion, classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic)
+                            alpha = playerSurfaceAlpha(
+                                expansion,
+                                classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic,
+                                sheet = com.luc4n3x.levyra.ui.theme.LevyraPlayerOpensAsSheet
+                            )
                             val origin = morphAnchors.miniCardBounds
-                            val container = playerContainerBounds(expansion, origin, size.width, size.height, classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic)
+                            val container = playerContainerBounds(
+                                expansion, origin, size.width, size.height,
+                                classic = com.luc4n3x.levyra.ui.theme.LevyraIsAppleMusic,
+                                sheet = com.luc4n3x.levyra.ui.theme.LevyraPlayerOpensAsSheet
+                            )
                             val scale = if (size.width > 0f) container.width / size.width else 1f
                             transformOrigin = TransformOrigin(0f, 0f)
                             scaleX = scale
@@ -3097,6 +3107,13 @@ fun LevyraApp(
                             }
                         }
                         .playerMorphContainer(morphAnchors)
+                        .drawWithContent {
+                            drawContent()
+                            if (com.luc4n3x.levyra.ui.theme.LevyraPlayerOpensAsSheet) {
+                                val veil = com.luc4n3x.levyra.ui.player.playerSheetVeilAlpha(expansionProvider())
+                                if (veil > 0f) drawRect(playerSheetSurface.copy(alpha = veil))
+                            }
+                        }
                         .blockTouchesBehind()
                 ) {
                     val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)

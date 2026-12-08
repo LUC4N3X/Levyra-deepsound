@@ -26,6 +26,9 @@ private const val ChromeFadeStart = 0.02f
 private const val ChromeFadeEnd = 0.3f
 private const val SurfaceFadeStart = 0f
 private const val SurfaceFadeEnd = 0.45f
+private const val SheetSurfaceFadeEnd = 0.16f
+private const val SheetContentFadeStart = 0.15f
+private const val SheetContentFadeEnd = 0.4f
 private const val BackgroundDepth = 0.06f
 private const val BackgroundDim = 0.42f
 
@@ -78,16 +81,32 @@ fun playerMiniLiftFraction(expansion: Float): Float =
 
 fun playerTabsSlideFraction(expansion: Float): Float = 1f - playerChromeAlpha(expansion)
 
-fun playerSurfaceAlpha(expansion: Float, classic: Boolean = false): Float =
-    playerMotionProgress(normalize(expansion, SurfaceFadeStart, if (classic) ClassicSurfaceFadeEnd else SurfaceFadeEnd))
+fun playerSurfaceAlpha(expansion: Float, classic: Boolean = false, sheet: Boolean = false): Float {
+    if (sheet) {
+        val remaining = 1f - normalize(expansion, SurfaceFadeStart, SheetSurfaceFadeEnd)
+        return 1f - remaining * remaining
+    }
+    return playerMotionProgress(normalize(expansion, SurfaceFadeStart, if (classic) ClassicSurfaceFadeEnd else SurfaceFadeEnd))
+}
 
-fun playerContainerBounds(expansion: Float, origin: Rect?, width: Float, height: Float, classic: Boolean = false): Rect {
+fun playerSheetVeilAlpha(expansion: Float): Float =
+    1f - playerMotionProgress(normalize(expansion, SheetContentFadeStart, SheetContentFadeEnd))
+
+fun playerContainerBounds(
+    expansion: Float,
+    origin: Rect?,
+    width: Float,
+    height: Float,
+    classic: Boolean = false,
+    sheet: Boolean = false
+): Rect {
     val safeWidth = width.finiteOr(0f).coerceAtLeast(0f)
     val safeHeight = height.finiteOr(0f).coerceAtLeast(0f)
     val startTop = (origin?.top ?: (safeHeight * (1f - ContainerFallbackHeightFraction))).finiteOr(safeHeight).coerceIn(0f, safeHeight)
     val remaining = 1f - expansion.finiteOr(PlayerExpansionCollapsed).coerceIn(PlayerExpansionCollapsed, PlayerExpansionExpanded)
-    if (classic) {
-        val top = minOf(startTop, safeHeight * ClassicContainerTravelFraction) * remaining
+    if (classic || sheet) {
+        val travel = if (classic) minOf(startTop, safeHeight * ClassicContainerTravelFraction) else startTop
+        val top = travel * remaining
         return Rect(0f, top, safeWidth, top + safeHeight)
     }
     val scale = 1f - (1f - ContainerStartScale) * remaining
@@ -121,8 +140,8 @@ fun playerMorphActive(expansion: Float): Boolean {
 fun playerMorphFraction(expansion: Float): Float =
     playerMotionProgress(normalize(expansion, PlayerExpansionCollapsed, MorphEnd))
 
-fun playerBackgroundScale(expansion: Float): Float =
-    1f - playerMotionProgress(expansion) * BackgroundDepth
+fun playerBackgroundScale(expansion: Float, sheet: Boolean = false): Float =
+    if (sheet) 1f else 1f - playerMotionProgress(expansion) * BackgroundDepth
 
 fun playerBackgroundDim(expansion: Float): Float =
     playerMotionProgress(expansion) * BackgroundDim
