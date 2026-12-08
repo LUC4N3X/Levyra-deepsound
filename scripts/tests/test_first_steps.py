@@ -97,12 +97,12 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertRegex(workflow, r"actions/github-script@[0-9a-f]{40}")
         self.assertIn("actions: read", workflow)
         self.assertIn("contents: write", workflow)
-        self.assertIn("git add README.md", workflow)
+        self.assertIn("git add README.md docs/assets/contributors", workflow)
         self.assertIn("!endsWith(github.actor, '[bot]')", workflow)
         self.assertIn("update-readme-badges.yml", workflow)
         self.assertIn("git rebase origin/main", workflow)
 
-    def test_readme_contains_contributor_wall_without_bots(self) -> None:
+    def test_readme_contains_circular_contributor_wall_including_bots_and_weblate(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         match = re.search(
             r"<!-- LEVYRA-CONTRIBUTORS:START -->(.*?)<!-- LEVYRA-CONTRIBUTORS:END -->",
@@ -112,18 +112,30 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertIsNotNone(match)
         block = match.group(1)
         self.assertIn("https://github.com/LUC4N3X", block)
-        self.assertNotIn("[bot]", block.lower())
-        self.assertNotIn("github-actions", block.lower())
-        self.assertNotIn("dependabot", block.lower())
+        self.assertIn("weblate", block.lower())
+        self.assertIn("coderabbit", block.lower())
+        self.assertIn("github-actions", block.lower())
+        self.assertIn("dependabot", block.lower())
+        for rel in re.findall(r'src="(docs/assets/contributors/[a-z0-9-]+\.svg)\?v=1"', block):
+            asset = ROOT / rel
+            self.assertTrue(asset.is_file(), f"missing contributor avatar {rel}")
+            raw = asset.read_text(encoding="utf-8")
+            self.assertNotIn("<!DOCTYPE", raw.upper())
+            parser = _SvgValidator()
+            parser.feed(raw)
+            parser.close()
+            self.assertEqual(parser.root_tag, "svg")
+            self.assertTrue(parser.closed_svg)
 
-    def test_update_contributors_script_filters_bots_and_sorts_deterministically(self) -> None:
+    def test_update_contributors_script_includes_bots_and_sorts_deterministically(self) -> None:
         node = shutil.which("node")
         if not node:
             self.skipTest("node is not installed")
 
         fixture = [
             {"login": "github-actions[bot]", "id": 1, "type": "Bot", "contributions": 9999},
-            {"login": "dependabot[bot]", "id": 2, "type": "Bot", "contributions": 50},
+            {"login": "coderabbitai[bot]", "id": 2, "type": "Bot", "contributions": 20},
+            {"login": "weblate", "id": 3, "type": "User", "contributions": 25},
             {"login": "bob", "id": 200, "type": "User", "contributions": 3},
             {"login": "alice", "id": 100, "type": "User", "contributions": 3},
             {"login": "LUC4N3X", "id": 241364318, "type": "User", "contributions": 4047},
@@ -134,6 +146,7 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             tmp_dir = Path(tmp)
             fixture_path = tmp_dir / "contributors.json"
             readme_path = tmp_dir / "README.md"
+            avatars_dir = tmp_dir / "avatars"
             fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
             readme_path.write_text(
                 "Header\n<!-- LEVYRA-CONTRIBUTORS:START -->\n<!-- LEVYRA-CONTRIBUTORS:END -->\nFooter\n",
@@ -148,6 +161,8 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
                     str(fixture_path),
                     "--readme",
                     str(readme_path),
+                    "--avatars-dir",
+                    str(avatars_dir),
                 ],
                 cwd=ROOT,
                 capture_output=True,
@@ -157,12 +172,14 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
             updated = readme_path.read_text(encoding="utf-8")
-            self.assertNotIn("github-actions", updated)
-            self.assertNotIn("dependabot", updated)
+            self.assertIn("github-actions-bot.svg", updated)
+            self.assertIn("coderabbitai-bot.svg", updated)
+            self.assertIn("weblate.svg", updated)
             self.assertNotIn("invalid_user", updated)
             self.assertLess(updated.index("LUC4N3X"), updated.index("alice"))
             self.assertLess(updated.index("alice"), updated.index("bob"))
-            self.assertIn("https://avatars.githubusercontent.com/u/100?v=4&amp;s=72", updated)
+            self.assertLess(updated.index("bob"), updated.index("github-actions-bot.svg"))
+            self.assertTrue((avatars_dir / "alice.svg").is_file())
 
 
 if __name__ == "__main__":

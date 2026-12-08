@@ -179,6 +179,30 @@ The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` req
 ./gradlew :app:assembleDebug
 ```
 
+<div align="center">
+
+### Contributors
+
+To contribute code, translations, or docs, start with the [First Steps guide](.github/CONTRIBUTING.md).
+
+<!-- LEVYRA-CONTRIBUTORS:START -->
+<p align="center">
+  <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="docs/assets/contributors/luc4n3x.svg?v=1" width="50" height="50" alt="LUC4N3X"></a>
+  <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="docs/assets/contributors/boy-offi9.svg?v=1" width="50" height="50" alt="Boy-Offi9"></a>
+  <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="docs/assets/contributors/mvanhorn.svg?v=1" width="50" height="50" alt="mvanhorn"></a>
+  <a href="https://github.com/anandparmar" title="anandparmar"><img src="docs/assets/contributors/anandparmar.svg?v=1" width="50" height="50" alt="anandparmar"></a>
+  <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="docs/assets/contributors/kefir2105.svg?v=1" width="50" height="50" alt="Kefir2105"></a>
+  <a href="https://github.com/Mickael81" title="Mickael81"><img src="docs/assets/contributors/mickael81.svg?v=1" width="50" height="50" alt="Mickael81"></a>
+  <a href="https://github.com/apps/github-actions" title="github-actions[bot]"><img src="docs/assets/contributors/github-actions-bot.svg?v=1" width="50" height="50" alt="github-actions[bot]"></a>
+  <a href="https://github.com/apps/dependabot" title="dependabot[bot]"><img src="docs/assets/contributors/dependabot-bot.svg?v=1" width="50" height="50" alt="dependabot[bot]"></a>
+  <a href="https://hosted.weblate.org/projects/levyra/android/" title="Weblate"><img src="docs/assets/contributors/weblate.svg?v=1" width="50" height="50" alt="Weblate"></a>
+  <a href="https://github.com/apps/coderabbitai" title="CodeRabbit"><img src="docs/assets/contributors/coderabbitai-bot.svg?v=1" width="50" height="50" alt="CodeRabbit"></a>
+  <a href="https://github.com/apps/greptile-apps" title="Greptile"><img src="docs/assets/contributors/greptile-apps-bot.svg?v=1" width="50" height="50" alt="Greptile"></a>
+</p>
+<!-- LEVYRA-CONTRIBUTORS:END -->
+
+</div>
+
 ## Support development
 
 I build and maintain Levyra for Android, Windows and Linux on my own. Every feature ships free without ads or paywalls. If Levyra is your daily music player and you want to support future releases, you can sponsor the project or leave a one-time donation below.
@@ -206,19 +230,6 @@ I build and maintain Levyra for Android, Windows and Linux on my own. Every feat
 </p>
 
 </div>
-
-### Contributors
-
-<!-- LEVYRA-CONTRIBUTORS:START -->
-<p>
-  <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="https://avatars.githubusercontent.com/u/241364318?v=4&amp;s=72" width="36" height="36" alt="LUC4N3X"></a>&nbsp;
-  <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="https://avatars.githubusercontent.com/u/193658509?v=4&amp;s=72" width="36" height="36" alt="Boy-Offi9"></a>&nbsp;
-  <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="https://avatars.githubusercontent.com/u/455140?v=4&amp;s=72" width="36" height="36" alt="mvanhorn"></a>&nbsp;
-  <a href="https://github.com/anandparmar" title="anandparmar"><img src="https://avatars.githubusercontent.com/u/1748181?v=4&amp;s=72" width="36" height="36" alt="anandparmar"></a>&nbsp;
-  <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="https://avatars.githubusercontent.com/u/103105829?v=4&amp;s=72" width="36" height="36" alt="Kefir2105"></a>&nbsp;
-  <a href="https://github.com/Mickael81" title="Mickael81"><img src="https://avatars.githubusercontent.com/u/184148670?v=4&amp;s=72" width="36" height="36" alt="Mickael81"></a>
-</p>
-<!-- LEVYRA-CONTRIBUTORS:END -->
 
 ### Open-source projects
 

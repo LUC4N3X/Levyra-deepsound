@@ -54,7 +54,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -71,12 +71,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- README.md; then
+          if git diff --quiet -- README.md docs/assets/contributors && [ -z "$(git status --porcelain -- docs/assets/contributors)" ]; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md docs/assets/contributors
           git commit -m "chore: update contributor wall"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
@@ -89,8 +89,8 @@ jobs:
             git fetch origin main
             git rebase origin/main
             node scripts/update-contributors.mjs
-            if ! git diff --quiet -- README.md; then
-              git add README.md
+            if ! git diff --quiet -- README.md docs/assets/contributors || [ -n "$(git status --porcelain -- docs/assets/contributors)" ]; then
+              git add README.md docs/assets/contributors
               git commit --amend --no-edit
             fi
           done
