@@ -31,7 +31,8 @@ body:
       options:
         - Android
         - Windows Desktop
-        - Android and Windows Desktop
+        - Linux Desktop
+        - Multiple platforms (Android, Windows, or Linux)
         - Shared infrastructure or extractor
         - Not sure
     validations:
@@ -52,7 +53,7 @@ body:
         - Lyrics or metadata
         - User interface or navigation
         - Android Auto, media session, or system controls
-        - Windows integration, updater, or packaging
+        - Desktop integration, MPRIS, updater, or packaging
         - Settings, localization, RTL, or accessibility
         - Other
     validations:
@@ -114,7 +115,7 @@ body:
     attributes:
       label: Levyra version
       description: Use the version shown in Settings or About. Include the build or commit when using a development build.
-      placeholder: "Example: 2.3.11 or desktop-v1.1.0"
+      placeholder: "Example: 3.2.9"
     validations:
       required: true
 
@@ -139,6 +140,7 @@ body:
       placeholder: |
         Android: device model, Android version, stock or custom ROM
         Windows: Windows version and build, system architecture, VLC or libVLC version if relevant
+        Linux: distribution and version, desktop environment (Wayland or X11), package type (DEB, RPM, or portable), VLC or libVLC version if relevant
     validations:
       required: true
 

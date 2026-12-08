@@ -16,9 +16,9 @@
   <path d="M 40.00 118.00 H 390.00 A 10 10 0 0 1 400.00 128.00 V 188.00 A 20 20 0 0 1 380.00 208.00 H 30.00 A 10 10 0 0 1 20.00 198.00 V 138.00 A 20 20 0 0 1 40.00 118.00 Z" fill="#F4F7FE" stroke="#D8E3F6" stroke-width="1.2"/>
   <path d="M 46.90 147.31 A 5.14 5.14 0 0 1 57.10 147.31 A 5.14 5.14 0 0 1 65.35 153.30 A 5.14 5.14 0 0 1 68.50 163.00 A 5.14 5.14 0 0 1 65.35 172.70 A 5.14 5.14 0 0 1 57.10 178.69 A 5.14 5.14 0 0 1 46.90 178.69 A 5.14 5.14 0 0 1 38.65 172.70 A 5.14 5.14 0 0 1 35.50 163.00 A 5.14 5.14 0 0 1 38.65 153.30 A 5.14 5.14 0 0 1 46.90 147.31 Z" fill="#DCF6EB"/>
   <text x="52" y="169" text-anchor="middle" fill="#144230" font-size="16" font-weight="750">1</text>
-  <text x="88" y="151" fill="#161F33" font-size="15.5" font-weight="700">Pick a starter task</text>
-  <text x="88" y="172" fill="#495B7A" font-size="13" font-weight="500">Find a good first issue,</text>
-  <text x="88" y="191" fill="#495B7A" font-size="13" font-weight="500">help wanted, or Weblate task.</text>
+  <text x="88" y="151" fill="#161F33" font-size="15.5" font-weight="700">Pick a task</text>
+  <text x="88" y="172" fill="#495B7A" font-size="13" font-weight="500">Browse open issues, help wanted,</text>
+  <text x="88" y="191" fill="#495B7A" font-size="13" font-weight="500">or translate strings on Weblate.</text>
   <path d="M 40.00 220.00 H 390.00 A 10 10 0 0 1 400.00 230.00 V 290.00 A 20 20 0 0 1 380.00 310.00 H 30.00 A 10 10 0 0 1 20.00 300.00 V 240.00 A 20 20 0 0 1 40.00 220.00 Z" fill="#F4F7FE" stroke="#D8E3F6" stroke-width="1.2"/>
   <path d="M 46.90 249.31 A 5.14 5.14 0 0 1 57.10 249.31 A 5.14 5.14 0 0 1 65.35 255.30 A 5.14 5.14 0 0 1 68.50 265.00 A 5.14 5.14 0 0 1 65.35 274.70 A 5.14 5.14 0 0 1 57.10 280.69 A 5.14 5.14 0 0 1 46.90 280.69 A 5.14 5.14 0 0 1 38.65 274.70 A 5.14 5.14 0 0 1 35.50 265.00 A 5.14 5.14 0 0 1 38.65 255.30 A 5.14 5.14 0 0 1 46.90 249.31 Z" fill="#E0ECFF"/>
   <text x="52" y="271" text-anchor="middle" fill="#132C54" font-size="16" font-weight="750">2</text>

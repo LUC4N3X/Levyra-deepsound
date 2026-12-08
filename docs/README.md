@@ -15,6 +15,8 @@ docs/
 ├── REMOTE_ANNOUNCEMENTS.md          in-app announcement feed and F-Droid gating
 ├── SHARED_MEDIA_PROVIDER_DOWNLOAD_ENGINE_3.md  shared links, provider router and download engine
 ├── DUPLIX.md                        autonomous duplicate issue triage and dry-run audit
+├── PUREDIRECT.md                    PureDirect USB DAC engine and diagnostics
+├── PUREDIRECT_COMPATIBILITY.md      PureDirect DAC compatibility matrix
 ├── crash-reporting.md               private `:diagnostics` crash recovery and exports
 ├── personal-collections.md          M3U/M3U8 and JSON personal collection formats
 ├── desktop-downloads.md             Windows and Linux download and install guide

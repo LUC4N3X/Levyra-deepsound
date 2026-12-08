@@ -17,7 +17,6 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         names = (
             "levyra-first-steps-card",
-            "levyra-first-steps-contribute",
             "levyra-first-steps-help-wanted",
             "levyra-first-steps-guide",
             "levyra-first-steps-discussions",
@@ -46,15 +45,19 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertIn("github.repository_owner", workflow)
         self.assertIn("author_association != 'OWNER'", workflow)
         self.assertIn("COLLABORATOR", workflow)
+        self.assertIn("hasPreviousPr || !reachedEnd", workflow)
         self.assertRegex(workflow, r"actions/github-script@[0-9a-f]{40}")
 
     def test_update_contributors_workflow_uses_pinned_actions_and_readme_only(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "update-contributors.yml").read_text(encoding="utf-8")
         self.assertRegex(workflow, r"actions/checkout@[0-9a-f]{40}")
         self.assertRegex(workflow, r"actions/setup-node@[0-9a-f]{40}")
+        self.assertRegex(workflow, r"actions/github-script@[0-9a-f]{40}")
+        self.assertIn("actions: read", workflow)
         self.assertIn("contents: write", workflow)
         self.assertIn("git add README.md", workflow)
         self.assertIn("!endsWith(github.actor, '[bot]')", workflow)
+        self.assertIn("update-readme-badges.yml", workflow)
         self.assertIn("git rebase origin/main", workflow)
 
     def test_readme_contains_contributor_wall_without_bots(self) -> None:

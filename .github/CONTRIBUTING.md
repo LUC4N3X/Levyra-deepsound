@@ -8,9 +8,7 @@ If this is your first contribution to Levyra, start with a small, self-contained
 
 ### 1. Find a task
 
-- Open the [GitHub Contribute page](https://github.com/LUC4N3X/Levyra-deepsound/contribute) to see tasks ready for newcomers.
-- Filter by [`good first issue`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) for scoped tasks in documentation, templates, accessibility, and small UI fixes.
-- Filter by [`help wanted`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) if you already know Kotlin, Jetpack Compose, or Compose Multiplatform and want a larger task.
+- Browse open [`help wanted`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues or the general [issue tracker](https://github.com/LUC4N3X/Levyra-deepsound/issues) to find open bugs and feature requests.
 - Translate strings in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/) without any local Git setup.
 - Check the [contributor roadmap section](../docs/site/roadmap.md#open-to-contributors) to see which project tracks are open to community pull requests.
 
@@ -63,7 +61,7 @@ Before committing and before opening a pull request, run the fast quality gate:
 python3 scripts/ai_quality_gate.py --profile fast
 ```
 
-CI runs the full validation suite on your pull request. Run `python3 scripts/ai_quality_gate.py --profile full` locally when a maintainer asks for it or when your change touches multiple modules.
+CI runs the full validation suite on your pull request. Run `python3 scripts/ai_quality_gate.py --profile full` locally only when a maintainer asks for it.
 
 For Android changes affecting playback, MediaSession, startup, lifecycle, or memory use, also run `.\scripts\levyra-device-qualification.ps1` in PowerShell when a test device is available.
 

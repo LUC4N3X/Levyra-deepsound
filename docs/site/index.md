@@ -4,7 +4,7 @@
 
 # Levyra Documentation
 
-Guides, references, and technical documentation for Levyra on Android and Windows.
+Guides, references, and technical documentation for Levyra on Android, Windows, and Linux.
 
 Use these pages to get started, learn how features work, troubleshoot issues, or set up a local development environment.
 
@@ -39,7 +39,7 @@ Use these pages to get started, learn how features work, troubleshoot issues, or
 ## Learn more
 
 - [How I work on Levyra](development-notes.md) explains how changes are reviewed and checked before they ship.
-- [Architecture](architecture.md) explains how the Android and Windows apps are structured.
+- [Architecture](architecture.md) explains how the Android, Windows, and Linux apps are structured.
 - [Roadmap](roadmap.md) shows the current engineering direction.
 - [Privacy & Data](privacy.md) explains what Levyra stores locally and which network services it contacts.
 
@@ -47,4 +47,4 @@ Use these pages to get started, learn how features work, troubleshoot issues, or
 
 Levyra is an open-source music player built around native audio playback, music discovery, synced lyrics, and local-first privacy.
 
-The Android and Windows clients use different native audio backends under the hood, but share the same core design and privacy standards.
+The Android and Desktop clients use different native audio backends under the hood, but share the same core design and privacy standards.

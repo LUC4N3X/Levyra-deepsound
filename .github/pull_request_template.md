@@ -36,7 +36,7 @@ Focus on logic changes, architecture decisions, and new files.
 
 ## Scope
 
-- **Platform:** Android / Windows Desktop / Shared
+- **Platform:** Android / Windows Desktop / Linux Desktop / Shared
 - **Area:** <!-- e.g. Player, Streaming, Downloads, Library, UI, Lyrics, System integration -->
 
 ## Testing

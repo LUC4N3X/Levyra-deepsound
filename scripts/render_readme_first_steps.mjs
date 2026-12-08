@@ -48,18 +48,13 @@ function roundedCornersPath(x, y, w, h, [tl, tr, br, bl]) {
 }
 
 const palettes = {
-  contribute: { dark: ['#CBEFE0', '#144230'], light: ['#DCF6EB', '#144230'] },
   helpWanted: { dark: ['#D2E3FF', '#132C54'], light: ['#E0ECFF', '#132C54'] },
   guide: { dark: ['#E3D6FC', '#311D5A'], light: ['#ECE3FE', '#311D5A'] },
   discussions: { dark: ['#FAE3B4', '#4B3409'], light: ['#FDF0CF', '#4B3409'] },
+  stepOne: { dark: ['#CBEFE0', '#144230'], light: ['#DCF6EB', '#144230'] },
 };
 
 const icons = {
-  contribute: `
-    <g transform="translate(-11 -11) scale(0.9167)">
-      <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-3.5H7.5v-2H11V7.5h2V11h3.5v2H13v3.5h-2z"/>
-    </g>
-  `,
   helpWanted: `
     <g transform="translate(-11 -11) scale(0.9167)">
       <path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
@@ -108,10 +103,10 @@ function makeActionButton({ key, title, label, vw, mw, padLeft, padRight, corner
 const STEPS = [
   {
     number: '1',
-    title: 'Pick a starter task',
-    line1: 'Find a good first issue,',
-    line2: 'help wanted, or Weblate task.',
-    palette: palettes.contribute,
+    title: 'Pick a task',
+    line1: 'Browse open issues, help wanted,',
+    line2: 'or translate strings on Weblate.',
+    palette: palettes.stepOne,
   },
   {
     number: '2',
@@ -129,70 +124,72 @@ const STEPS = [
   },
 ];
 
-function makeFirstStepsCard({ mobile = false, light = false }) {
-  const theme = light
-    ? {
-        title: '#161F33',
-        sub: '#546584',
-        cardBg: '#F4F7FE',
-        cardStroke: '#D8E3F6',
-        cardTitle: '#161F33',
-        cardText: '#495B7A',
-        pillBg: '#DCF6EB',
-        pillFg: '#144230',
-        connector: '#C2D3EE',
-      }
-    : {
-        title: '#EEF3FC',
-        sub: '#96A7C4',
-        cardBg: '#141B2B',
-        cardStroke: '#25324B',
-        cardTitle: '#EEF3FC',
-        cardText: '#9EB0CE',
-        pillBg: '#CBEFE0',
-        pillFg: '#144230',
-        connector: '#2E3F5E',
-      };
+function getCardTheme(light) {
+  if (light) {
+    return {
+      title: '#161F33',
+      sub: '#546584',
+      cardBg: '#F4F7FE',
+      cardStroke: '#D8E3F6',
+      cardTitle: '#161F33',
+      cardText: '#495B7A',
+      pillBg: '#DCF6EB',
+      pillFg: '#144230',
+      connector: '#C2D3EE',
+    };
+  }
+  return {
+    title: '#EEF3FC',
+    sub: '#96A7C4',
+    cardBg: '#141B2B',
+    cardStroke: '#25324B',
+    cardTitle: '#EEF3FC',
+    cardText: '#9EB0CE',
+    pillBg: '#CBEFE0',
+    pillFg: '#144230',
+    connector: '#2E3F5E',
+  };
+}
 
+function makeCardHeader(theme) {
   const overlinePath = roundedCornersPath(20, 12, 198, 32, [16, 7, 16, 7]);
   const overlineRosette = scallopPath(38, 28, 8.2, 10.2, 10);
+  return `  <path d="${overlinePath}" fill="${theme.pillBg}"/>
+  <path d="${overlineRosette}" fill="${theme.pillFg}" fill-opacity="0.12"/>
+  <g transform="translate(38 28)" style="color:${theme.pillFg}">
+    ${icons.stepFlag.trim()}
+  </g>
+  <text x="55" y="32" fill="${theme.pillFg}" font-size="10.5" font-weight="700" letter-spacing="0.8">LEVYRA FIRST STEPS</text>`;
+}
 
-  if (mobile) {
-    const width = 420;
-    const height = 434;
-    const cards = STEPS.map((step, index) => {
-      const y = 118 + index * 102;
-      const [badgeBg, badgeFg] = step.palette[light ? 'light' : 'dark'];
-      const cardPath = roundedCornersPath(20, y, 380, 90, [20, 10, 20, 10]);
-      const rosette = scallopPath(52, y + 45, 16.5, 20.2, 10);
-      return `  <path d="${cardPath}" fill="${theme.cardBg}" stroke="${theme.cardStroke}" stroke-width="1.2"/>
+function makeMobileFirstStepsCard(theme, light) {
+  const cards = STEPS.map((step, index) => {
+    const y = 118 + index * 102;
+    const [badgeBg, badgeFg] = step.palette[light ? 'light' : 'dark'];
+    const cardPath = roundedCornersPath(20, y, 380, 90, [20, 10, 20, 10]);
+    const rosette = scallopPath(52, y + 45, 16.5, 20.2, 10);
+    return `  <path d="${cardPath}" fill="${theme.cardBg}" stroke="${theme.cardStroke}" stroke-width="1.2"/>
   <path d="${rosette}" fill="${badgeBg}"/>
   <text x="52" y="${y + 51}" text-anchor="middle" fill="${badgeFg}" font-size="16" font-weight="750">${step.number}</text>
   <text x="88" y="${y + 33}" fill="${theme.cardTitle}" font-size="15.5" font-weight="700">${escapeXml(step.title)}</text>
   <text x="88" y="${y + 54}" fill="${theme.cardText}" font-size="13" font-weight="500">${escapeXml(step.line1)}</text>
   <text x="88" y="${y + 73}" fill="${theme.cardText}" font-size="13" font-weight="500">${escapeXml(step.line2)}</text>`;
-    }).join('\n');
+  }).join('\n');
 
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Levyra First Steps: three steps from picking a task to opening your first pull request">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="434" viewBox="0 0 420 434" role="img" aria-label="Levyra First Steps: three steps from picking a task to opening your first pull request">
   <title>Levyra First Steps: three steps from picking a task to opening your first pull request</title>
   <style>
     text { font-family: ${FONT}; }
   </style>
-  <path d="${overlinePath}" fill="${theme.pillBg}"/>
-  <path d="${overlineRosette}" fill="${theme.pillFg}" fill-opacity="0.12"/>
-  <g transform="translate(38 28)" style="color:${theme.pillFg}">
-    ${icons.stepFlag.trim()}
-  </g>
-  <text x="55" y="32" fill="${theme.pillFg}" font-size="10.5" font-weight="700" letter-spacing="0.8">LEVYRA FIRST STEPS</text>
+${makeCardHeader(theme)}
   <text x="20" y="75" fill="${theme.title}" font-size="22" font-weight="700" letter-spacing="-0.3">Your path to a first PR</text>
   <text x="20" y="98" fill="${theme.sub}" font-size="13" font-weight="500">Android, Windows, Linux, docs, and translations.</text>
 ${cards}
 </svg>
 `;
-  }
+}
 
-  const width = 900;
-  const height = 266;
+function makeDesktopFirstStepsCard(theme, light) {
   const cardWidth = 272;
   const cardGap = 22;
   const startX = 20;
@@ -219,23 +216,23 @@ ${cards}
   <text x="${x + 20}" y="${cardY + 101}" fill="${theme.cardText}" font-size="13.2" font-weight="500">${escapeXml(step.line2)}</text>`;
   }).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Levyra First Steps: three steps from picking a task to opening your first pull request">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="266" viewBox="0 0 900 266" role="img" aria-label="Levyra First Steps: three steps from picking a task to opening your first pull request">
   <title>Levyra First Steps: three steps from picking a task to opening your first pull request</title>
   <style>
     text { font-family: ${FONT}; }
   </style>
-  <path d="${overlinePath}" fill="${theme.pillBg}"/>
-  <path d="${overlineRosette}" fill="${theme.pillFg}" fill-opacity="0.12"/>
-  <g transform="translate(38 28)" style="color:${theme.pillFg}">
-    ${icons.stepFlag.trim()}
-  </g>
-  <text x="55" y="32" fill="${theme.pillFg}" font-size="10.5" font-weight="700" letter-spacing="0.8">LEVYRA FIRST STEPS</text>
+${makeCardHeader(theme)}
   <text x="20" y="76" fill="${theme.title}" font-size="25" font-weight="700" letter-spacing="-0.4">Your path to a first pull request</text>
   <text x="20" y="100" fill="${theme.sub}" font-size="13.5" font-weight="500">Pick a task across Android, Windows, Linux, documentation, or translations.</text>
 ${connectors}
 ${cards}
 </svg>
 `;
+}
+
+function makeFirstStepsCard({ mobile = false, light = false }) {
+  const theme = getCardTheme(light);
+  return mobile ? makeMobileFirstStepsCard(theme, light) : makeDesktopFirstStepsCard(theme, light);
 }
 
 await mkdir(assetsDir, { recursive: true });
@@ -252,22 +249,6 @@ for (const light of [false, true]) {
         'utf8',
       ),
       writeFile(
-        resolve(assetsDir, `levyra-first-steps-contribute${suffix}`),
-        makeActionButton({
-          key: 'contribute',
-          title: 'Browse good first issues on GitHub Contribute',
-          label: 'Good first issues',
-          vw: 204,
-          mw: 172,
-          padLeft: 0,
-          padRight: 1.5,
-          corners: [24, 9, 9, 24],
-          mobile,
-          light,
-        }),
-        'utf8',
-      ),
-      writeFile(
         resolve(assetsDir, `levyra-first-steps-help-wanted${suffix}`),
         makeActionButton({
           key: 'helpWanted',
@@ -275,9 +256,9 @@ for (const light of [false, true]) {
           label: 'Help wanted',
           vw: 158,
           mw: 138,
-          padLeft: 1.5,
+          padLeft: 0,
           padRight: 1.5,
-          corners: [9, 9, 9, 9],
+          corners: [24, 9, 9, 24],
           mobile,
           light,
         }),

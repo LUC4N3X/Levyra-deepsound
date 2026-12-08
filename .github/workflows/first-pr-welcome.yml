@@ -69,6 +69,7 @@ jobs:
             }
 
             let hasPreviousPr = false;
+            let reachedEnd = false;
             for (let page = 1; page <= 5; page += 1) {
               const response = await github.rest.issues.listForRepo({
                 owner,
@@ -82,11 +83,14 @@ jobs:
                 hasPreviousPr = true;
                 break;
               }
-              if (response.data.length < 100) break;
+              if (response.data.length < 100) {
+                reachedEnd = true;
+                break;
+              }
             }
 
-            if (hasPreviousPr) {
-              core.info(`${login} has previous pull requests in ${owner}/${repo}; skipping.`);
+            if (hasPreviousPr || !reachedEnd) {
+              core.info(`Skipping welcome comment for ${login}: previous PR found or history exceeded pagination limit.`);
               return;
             }
 
@@ -96,7 +100,7 @@ jobs:
               '',
               'While CI checks run, please double-check that your pull request description lists what changed and how you tested it. I will review it as soon as I can.',
               '',
-              'If you need details on local builds, quality checks, or repository conventions, see the [Levyra First Steps guide](https://github.com/LUC4N3X/Levyra-deepsound/blob/main/.github/CONTRIBUTING.md). You can also browse more starter tasks on the [Contribute page](https://github.com/LUC4N3X/Levyra-deepsound/contribute) or ask questions in [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions).',
+              'If you need details on local builds, quality checks, or repository conventions, see the [Levyra First Steps guide](https://github.com/LUC4N3X/Levyra-deepsound/blob/main/.github/CONTRIBUTING.md). You can also browse open [help wanted issues](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) or ask questions in [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions).',
             ].join('\n');
 
             await github.rest.issues.createComment({

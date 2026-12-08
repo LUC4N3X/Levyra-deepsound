@@ -18,6 +18,7 @@ Test the latest official release if you can. Reports about older releases are st
 | --- | --- |
 | Latest Android release | Supported |
 | Latest Windows release | Supported |
+| Latest Linux release | Supported |
 | Older official releases | Best effort |
 | Modified or third-party builds | Not supported |
 
@@ -27,7 +28,7 @@ Test the latest official release if you can. Reports about older releases are st
 Show me how to reproduce the problem and what an attacker could do with it. Include:
 
 - The Levyra version code or commit hash.
-- Your Android or Windows version.
+- Your Android, Windows, or Linux version.
 - The affected feature or component.
 - What the vulnerability does and its potential impact.
 - Steps to reproduce it and a minimal proof of concept if needed.

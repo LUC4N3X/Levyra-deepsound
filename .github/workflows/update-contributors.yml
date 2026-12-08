@@ -24,9 +24,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
 
     steps:
+      - name: Wait for concurrent badge writer on push
+        if: github.event_name == 'push'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+            const activeStatuses = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
+            for (let attempt = 0; attempt < 9; attempt += 1) {
+              const response = await github.rest.actions.listWorkflowRuns({
+                owner,
+                repo,
+                workflow_id: 'update-readme-badges.yml',
+                head_sha: sha,
+                per_page: 5,
+              });
+              const active = response.data.workflow_runs.some(run => activeStatuses.has(run.status));
+              if (!active) break;
+              core.info(`Waiting for update-readme-badges.yml on ${sha} to finish before updating README.md.`);
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
