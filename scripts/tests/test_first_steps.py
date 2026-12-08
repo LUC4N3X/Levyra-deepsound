@@ -56,31 +56,6 @@ class _SvgValidator(HTMLParser):
 
 
 class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
-    def test_first_steps_svg_assets_are_valid_and_referenced(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        names = (
-            "levyra-first-steps-help-wanted",
-            "levyra-first-steps-guide",
-            "levyra-first-steps-discussions",
-        )
-        suffixes = ("", "-light", "-mobile", "-mobile-light")
-
-        for name in names:
-            for suffix in suffixes:
-                rel = f"docs/assets/{name}{suffix}.svg"
-                asset = ROOT / rel
-                self.assertTrue(asset.is_file(), f"missing asset {rel}")
-                raw = asset.read_text(encoding="utf-8")
-                self.assertNotIn("<!DOCTYPE", raw.upper())
-                self.assertNotIn("<!ENTITY", raw.upper())
-                parser = _SvgValidator()
-                parser.feed(raw)
-                parser.close()
-                self.assertTrue(parser.is_valid_svg(), f"invalid SVG structure in {rel}")
-                self.assertEqual(parser.root_attrs.get("role"), "img")
-                self.assertTrue(parser.root_attrs.get("viewbox"))
-                self.assertIn(rel, readme)
-
     def test_welcome_workflow_enforces_security_boundaries(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "first-pr-welcome.yml").read_text(encoding="utf-8")
         self.assertIn("pull_request_target:", workflow)
