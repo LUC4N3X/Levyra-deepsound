@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Gen</string>
     <string name="apple_artist_hometown">Orașul natal</string>
     <string name="apple_artist_top_videos">Videoclipuri de top</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Derulare automată</string>
     <string name="apple_lyrics_lyrics_style">Stilul versurilor</string>
     <string name="apple_lyrics_original_lyrics">Versuri originale</string>
     <string name="apple_lyrics_skin_default">Implicit pentru temă</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artist</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlist</string>
     <string name="apple_music_search_song">Melodie</string>
     <string name="apple_music_search_top_results">Rezultate de top</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Lista nu a putut fi încărcată.</string>
     <string name="apple_music_editorial_offline">Se afișează ultimele secțiuni editoriale salvate.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">Melodii: %1$d</string>
     <string name="apple_music_songs_one">1 melodie</string>
     <string name="apple_music_updated">Actualizat</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">O cameră de ascultare întunecată. Copertele stau pe un raft, în adâncime reală, iar fiecare disc ajunge pe un pick-up.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Aplică</string>
     <string name="color_picker_brightness_label">Luminozitate</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Nou</string>
     <string name="color_picker_subtitle">Atinge paleta sau trage pentru a regla nuanța, saturația și luminozitatea</string>
     <string name="color_picker_title">Selector de culoare</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Unește mini playerul și bara de navigare într-un dock compact în timpul derulării. Derulează în sus pentru a-l extinde din nou.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Cum reacționează mini playerul și bara de navigare în timpul derulării.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Efect la derulare</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Închide navigarea</string>
     <string name="floating_nav_expand">Deschide navigarea</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Un panou mobil pe marginea ecranului pentru acces rapid la fiecare secțiune. Trage-l în sus sau în jos, ori peste ecran pentru a schimba partea.</string>
     <string name="floating_nav_switch_side">Mută pe cealaltă parte</string>
     <string name="floating_nav_title">Bară laterală plutitoare</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Estompare</string>
     <string name="glass_studio_disabled_note">Activează Liquid Glass în setările interfeței pentru a folosi aceste opțiuni.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Nuanță</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparență</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Adaugă</string>
     <string name="home_composition_albums_for_you">Albume alese după ce asculți.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Culorile, playerul, navigarea și toată biblioteca ta.</string>
     <string name="home_composition_to_add">De adăugat</string>
     <string name="home_composition_trending_artists">Artiștii ascultați acum.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Avansat</string>
     <string name="home_studio_apply">Aplică</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stil</string>
     <string name="home_studio_subtitle">Stiluri, secțiuni și aranjamente</string>
     <string name="home_studio_title">Personalizează pagina principală</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Pe baza a ce asculți</string>
     <string name="home_subtitle_chart_market">Cele mai ascultate acum</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Nume noi de descoperit</string>
     <string name="home_subtitle_trending_artists">Populari în zona ta</string>
     <string name="home_subtitle_trending_videos">În tendințe acum</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Aspect</string>
     <string name="mini_player_studio_artwork_shape">Forma copertei</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editorială</string>
     <string name="mini_player_studio_typo_standard">Standard</string>
     <string name="mini_player_studio_typography">Tipografie</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Istoric</string>
     <string name="mono_home_all">Tot</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Pentru tine</string>
     <string name="mono_home_tracks_count">%d piese</string>
     <string name="mono_home_trending_overline">În trend</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Minimalism întunecat, cu muzica în prim-plan. Tipografie monocromă, un singur accent de gheață și un dock care se mișcă odată cu tine.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Stil</string>
     <string name="mood_style_values_1">Mixt</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Vesel</string>
     <string name="mood_style_values_8">Înălțimea curbei este energia. Tonul arată cât de melancolice sau vesele sună melodiile în acest punct. Ambele aleg doar melodii și nu schimbă niciodată viteza sau înălțimea sunetului.</string>
     <string name="mood_style_values_9">Punctul {n}: energie {e}%, ton {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Opțiuni avansate</string>
     <string name="navigation_studio_artwork_hint">Culorile urmează coperta melodiei redate.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutru</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Intens</string>
-
     <!-- Prism -->
     <string name="prism_accent">Accent</string>
     <string name="prism_appearance">Aspect</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Plăci grafit, diagonale tăioase și o bandă puternică ce preia culoarea copertei.</string>
     <string name="prism_translucency">Efecte translucide</string>
     <string name="prism_you_tube_music_body">Temă neoficială. Suprafețe negre, degradeuri colorate de copertă, cipuri de stare, coloane de alegeri rapide, un mini player plat pe bara de file și un player colorat de copertă. Neafiliată cu Google sau YouTube și neaprobată de acestea.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Albumul săptămânii</string>
     <string name="qobuz_skin_artist">Artist</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Piesă</string>
     <string name="qobuz_skin_welcome_body">Un mix pe care Levyra îl creează doar pentru tine, din ce asculți.</string>
     <string name="qobuz_skin_welcome_title">Coloana mea sonoră</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Conturi și servicii</string>
     <string name="settings_hub_advanced">Avansat</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Sistem</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Când se descarcă</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Interfața originală Levyra, cu setările tale.</string>
     <string name="skin_managed">Nocturne 78 controlează aspectul. Treci la Levyra Default pentru a-l schimba. Alegerile anterioare sunt păstrate.</string>
     <string name="skin_nocturne_body">Negru AMOLED, grafit și chihlimbar.</string>
     <string name="skin_title">Aspect</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Căști Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Boxă Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Salvează</string>
     <string name="smart_audio_smart_subtitle">Sunetul urmează dispozitivul pe care îl folosești</string>
     <string name="smart_audio_smart_title">Profiluri audio inteligente</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Echilibrată</string>
     <string name="smart_music_adaptive_boost_now">Creștere actuală</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Tandru</string>
     <string name="smart_music_tone_tense">Tensionat</string>
     <string name="smart_music_tone_warm">Cald</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Vizualizator audio</string>
     <string name="spectrum_analyzer">Analizor (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frecvențele în timp: mai luminos înseamnă mai tare</string>
     <string name="spectrum_subtitle">Se mișcă odată cu muzica în partea de jos a playerului</string>
     <string name="spectrum_title">Vizualizator</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: actualizarea ta zilnică a celor mai ascultate piese în acest moment.</string>
     <string name="spotify_chart_done">Gata</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Cu %1$s și mulți alții</string>
     <string name="spotify_chart_search">Caută</string>
     <string name="spotify_chart_sort">Sortează</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Profil muzical inteligent</string>
     <string name="spotify_home_choose_artists">Artiști</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albume și single-uri</string>
     <string name="spotify_home_popular_artists">Artiști în tendințe</string>
     <string name="spotify_home_popular_radio">Radio continuu</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabetic</string>
     <string name="spotify_library_creator">Creator</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Adăugate recent</string>
     <string name="spotify_library_recents">Recente</string>
     <string name="spotify_library_sort_by">Sortează după</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Lansări noi pentru tine</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Despre</string>
     <string name="spotify_skin_about_artist">Despre artist</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Similar cu %s</string>
     <string name="spotify_skin_songs_by">Piese de %s</string>
     <string name="spotify_skin_swipe_hint">Glisează în sus pentru a vedea mai multe</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Piese de top</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Accent</string>
     <string name="theme_library_background">Fundal</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Secundară</string>
     <string name="theme_library_selected">Selectat</string>
     <string name="theme_library_surface">Suprafețe</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Decuparea copertelor</string>
     <string name="visual_craft_artwork_crop_subtitle">Cum umplu copertele care nu sunt pătrate cadrele pătrate</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Culorile copertei</string>
     <string name="visual_craft_tone_midnight">Miezul nopții</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Culorile imaginii de fundal nu sunt disponibile pe acest dispozitiv. Se folosesc culorile temei Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Adaugă</string>
     <string name="widget_studio_add_unsupported">Launcherul nu permite adăugarea din aplicații. Ține apăsat pe ecran și deschide Widgeturi.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Pe ecranul de pornire</string>
     <string name="widget_studio_your_widgets_hint">Atinge un widget ca să-l personalizezi. Fiecare își păstrează aspectul.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Despre</string>
     <string name="you_tube_music_skin_daily_discovery">Descoperirea ta zilnică</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Abonează-te</string>
     <string name="you_tube_music_skin_up_next">Urmează</string>
     <string name="you_tube_music_skin_video">Videoclip</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Creată de tine</string>
     <string name="youtube_music_home_load_failed">Muzica ta nu a putut fi încărcată.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Sesiunea YouTube Music a expirat.</string>
     <string name="youtube_music_home_source">Din contul tău YouTube Music</string>
     <string name="youtube_music_home_title">Muzica ta</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">În uz</string>
     <string name="youtube_music_link_add_account">Adaugă cont</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Computerul nu poate fi accesat. Verifică dacă sunt în aceeași rețea și dacă codul este încă pe ecran.</string>
     <string name="youtube_music_link_use_account">Folosește acest cont</string>
     <string name="youtube_music_link_waiting">Se așteaptă telefonul</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Conturi</string>
     <string name="youtube_music_add_account">Adaugă cont</string>
