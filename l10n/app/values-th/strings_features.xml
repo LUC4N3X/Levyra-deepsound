@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">บันทึกเพลย์ลิสต์</string>
     <string name="bulk_link_capture_title">หลายลิงก์</string>
     <string name="bulk_link_capture_unrecognized">ไม่รู้จัก: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">ลำโพงเสมือนสำหรับหูฟัง เลือกเปิดได้ ปิดเพื่อใช้เสียงต้นฉบับ</string>
     <string name="headphone_audio_title">พื้นที่เสียงหูฟัง</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">ดาวน์โหลดเพลงถัดไปไว้ในแคชชั่วคราว เพื่อให้ฟังต่อได้แม้การเชื่อมต่อไม่เสถียร อาจใช้ข้อมูลและพื้นที่จัดเก็บมากขึ้น</string>
     <string name="advanced_prefetch_mobile_description">โหลดเพลงถัดไปล่วงหน้าแม้ใช้อินเทอร์เน็ตมือถือ อาจใช้ปริมาณข้อมูลมาก</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">ปิด</string>
     <string name="advanced_prefetch_title">การโหลดล่วงหน้าขั้นสูง</string>
     <string name="advanced_prefetch_tracks_template">{count} เพลง</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">เพิ่มเติมจาก %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">ยกเลิกการดาวน์โหลด</string>
     <string name="artist_catalog_cancel_download_body">เพลงที่ดาวน์โหลดแล้วจะยังอยู่ในอุปกรณ์ เพลงที่รอคิวจะไม่ถูกดาวน์โหลด</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">เริ่มดาวน์โหลดแล้ว แตะดาวน์โหลดอีกครั้งเพื่อยกเลิก</string>
     <string name="artist_catalog_keep_downloading">ดาวน์โหลดต่อ</string>
     <string name="artist_catalog_play_all_songs">เล่นเพลงทั้งหมด</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">การเล่น</string>
     <string name="audio_tabs_smart">อัจฉริยะ</string>
     <string name="audio_tabs_sound">เสียง</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">เพลงที่วิเคราะห์แล้ว</string>
     <string name="auto_mix_analysis_cache">แคชการวิเคราะห์</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">การเปลี่ยนเพลง</string>
     <string name="auto_mix_unsupported">ไม่มีในเวอร์ชันนี้ จะใช้การวิเคราะห์สัญญาณ</string>
     <string name="auto_mix_up_next">ถัดไป</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">ดาวน์โหลดเพลงที่ถูกใจอัตโนมัติ</string>
     <string name="automation_auto_download_favorites_subtitle">เพิ่มการดาวน์โหลดเข้าคิวเมื่อคุณกดถูกใจเพลง</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">นำเข้าจาก Spotify</string>
     <string name="automation_start_time">เวลาเริ่ม</string>
     <string name="automation_unmatched">จับคู่ไม่ได้</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">ตอนนี้แต่ละเมืองกำลังฟังอะไร</string>
     <string name="city_charts_title">ชาร์ตเมือง</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">ตามอารมณ์ แนวเพลง และยุค</string>
     <string name="curated_collections_browse_title">เพลย์ลิสต์เพิ่มเติม</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">ยุคสมัย</string>
     <string name="curated_collections_everyday_subtitle">เพลย์ลิสต์สำหรับวันของคุณ</string>
     <string name="curated_collections_everyday_title">ทุกช่วงเวลา</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">เพลย์ลิสต์คัดสรร</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">โหลดชาร์ตนี้ไม่สำเร็จ</string>
     <string name="daily_top100_global">ทั่วโลก</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">ลองอีกครั้ง</string>
     <string name="daily_top100_subtitle">เพลงที่ถูกเล่นมากที่สุดในแต่ละประเทศ</string>
     <string name="daily_top100_title">Top 100 · วันนี้</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">เปิดใช้งาน</string>
     <string name="device_integration_atomic_island_detail">ชื่อเพลง ศิลปิน และเวลาที่ผ่านไปบนไอแลนด์</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">เนื้อเพลงที่ซิงก์และความคืบหน้าบนไอแลนด์ระหว่างเล่น</string>
     <string name="device_integration_title">การผสานรวมกับอุปกรณ์</string>
     <string name="device_integration_unavailable">ไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">ค้นพบเพื่อคุณ</string>
     <string name="discovery_values_1">เพลงใหม่ที่เลือกตามรสนิยมของคุณ</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">หยุดตัวอย่างชั่วคราว</string>
     <string name="discovery_values_8">เล่นเพลงเต็ม</string>
     <string name="discovery_values_9">การค้นพบประจำสัปดาห์</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">ดาวน์โหลดแล้ว %1$d จาก %2$d</string>
     <string name="download_progress_failed_pattern">ล้มเหลว %1$d</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">ในคิว: %1$d</string>
     <string name="download_progress_show_details">แสดงรายละเอียดการดาวน์โหลด</string>
     <string name="download_progress_total_pattern">ทั้งหมด %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">ดีที่สุดที่มี</string>
     <string name="download_quality_checking">กำลังตรวจสอบคุณภาพที่มี</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">คุณภาพการดาวน์โหลด</string>
     <string name="download_quality_unavailable_body">ขณะนี้ไม่สามารถบันทึกเพลงนี้จากแหล่งใดได้</string>
     <string name="download_quality_unavailable_title">ไม่มีแหล่งที่ดาวน์โหลดได้</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">ลบเพลงนี้ออกจากรายการดาวน์โหลดใช่ไหม</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">เพลงใหม่</string>
     <string name="editorial_pick_label_happy">ฟีลกู๊ด</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">ศิลปินดาวรุ่ง</string>
     <string name="editorial_pick_title_urban">แร็ปและ R&amp;B</string>
     <string name="editorial_pick_title_viral">กำลังไวรัล</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">การกู้คืนและปรับปรุง</string>
     <string name="enhanced_audio_subtitle">กู้คืนรายละเอียดที่หายไประหว่างการบีบอัดแบบสูญเสีย และคงสตรีมต้นฉบับไว้เมื่อการปรับปรุงไม่ช่วย</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} วันที่แล้ว</string>
     <string name="explore_editorial_hours_ago">{count} ชม. ที่แล้ว</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">ข่าวเพลง</string>
     <string name="explore_editorial_read_story">อ่านบทความ</string>
     <string name="explore_editorial_releases_title">เพลงใหม่ประจำสัปดาห์</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">มิกซ์ที่สร้างจากการฟังของคุณ</string>
     <string name="explore_for_you_title">สำหรับคุณ</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">อะคูสติก</string>
     <string name="audio_preset_classical">คลาสสิก</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">วางลิงก์หรือเนื้อหาข้อมูลสำรอง…</string>
     <string name="playlist_import_copy_subtitle">จากบริการเพลงที่รองรับและข้อมูลสำรองที่เข้ากันได้</string>
     <string name="playlist_import_copy_title">นำเข้าเพลย์ลิสต์</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">ตลอดเวลา</string>
     <string name="fresh_discovery_allow_favorites_description">เพลงโปรดยังอาจปรากฏแม้คุณเคยฟังแล้ว</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">การค้นพบใหม่</string>
     <string name="fresh_discovery_window_description">ข้ามเพลงที่ฟังในช่วงเวลานี้</string>
     <string name="fresh_discovery_window_title">ช่วงเวลาที่ยกเว้น</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">ข้อมูลชาร์ต: Last.fm</string>
     <string name="genre_chart_genre_names_indie">อินดี้</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">แสดงน้อยลง</string>
     <string name="genre_chart_subtitle">เพลงที่ถูกเล่นมากที่สุดในแนวเพลงนี้</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">ข้อความ: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">แนวเพลงโดยสังเขป</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">ศิลปินที่น่าค้นพบ</string>
     <string name="genre_discovery_read_less">แสดงน้อยลง</string>
     <string name="genre_discovery_read_more">อ่านเพิ่มเติม</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">มิวสิกวิดีโอยอดนิยม</string>
     <string name="home_video_shelf_title">มิวสิกวิดีโอใหม่</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">ทุกภาษา</string>
     <string name="language_picker_clear_search">ล้างการค้นหา</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">ไม่พบภาษา</string>
     <string name="language_picker_search">ค้นหาภาษา</string>
     <string name="language_picker_suggested">แนะนำ</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">ยังไม่มีอัลบั้ม</string>
     <string name="library_empty_values_1">บันทึกอัลบั้มแล้วจะแสดงที่นี่</string>
     <string name="library_empty_values_2">ยังไม่มีศิลปิน</string>
     <string name="library_empty_values_3">ติดตามศิลปินเพื่อเก็บไว้ใกล้ตัว</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">ล่าสุด</string>
     <string name="queue_section_played">เล่นแล้ว</string>
     <string name="queue_section_up_next">ถัดไป</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">โฆษณา</string>
     <string name="live_radio_reconnecting">กำลังเชื่อมต่อใหม่…</string>
     <string name="live_radio_song_artwork_subtitle">แสดงปกเพลงที่กำลังออกอากาศใน Android Auto การแจ้งเตือน และหน้าจอล็อก แทนโลโก้สถานี</string>
     <string name="live_radio_song_artwork_title">ปกเพลงในวิทยุ</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">แสดงสถานีที่บันทึกไว้ระหว่างเชื่อมต่อใหม่</string>
     <string name="live_radio_categories">หมวดหมู่</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">สถานีสดจากทั่วโลก</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">ทั่วโลก</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">ตัวเลือกจังหวะเพิ่มเติม</string>
     <string name="lyrics_sync_apply">ใช้</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">จังหวะเนื้อเพลง</string>
     <string name="lyrics_sync_track_scope">เพลงนี้</string>
     <string name="lyrics_sync_track_scope_hint">บันทึกไว้สำหรับเพลงนี้เท่านั้น</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">อัตโนมัติ (ตามภาษา)</string>
     <string name="music_region_title">ภูมิภาคเพลง</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">โดย {author}</string>
     <string name="news_reader_close">ปิด</string>
     <string name="news_reader_read_on">อ่านบน {source}</string>
     <string name="news_reader_reading_time">อ่าน {count} นาที</string>
     <string name="news_reader_unavailable">ข้อความฉบับเต็มของข่าวนี้ยังไม่พร้อมใช้งานที่นี่</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">ปรับความดังระหว่างเพลงด้วยระดับคงที่ระดับเดียวต่อเพลง ช่วงเบาและช่วงดังจึงยังคงเหมือนตอนบันทึก</string>
     <string name="volume_normalization_title">ปรับระดับเสียงให้เท่ากัน</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">ฟังบ่อยที่สุด</string>
     <string name="offline_queue_offline_mixes">มิกซ์ออฟไลน์</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">กำหนดจำนวนเพลงเอง</string>
     <string name="offline_queue_preloading">กำลังโหลดล่วงหน้า</string>
     <string name="offline_queue_recently_downloaded">ดาวน์โหลดล่าสุด</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">เลือกหน้าตาของ Levyra แล้วดูผลได้ทันที</string>
     <string name="onboarding_appearance_dark">มืด</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">สว่าง</string>
     <string name="onboarding_appearance_light_body">สว่างและคมชัด เหมาะกับกลางวัน</string>
     <string name="onboarding_appearance_title">เลือกสไตล์ของคุณ</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">เลือกศิลปินที่ชอบอย่างน้อย 3 คน เราจะแนะนำเพลงใหม่จากรสนิยมของคุณ</string>
     <string name="onboarding_artist_empty">ไม่พบศิลปินในคำแนะนำเหล่านี้</string>
     <string name="onboarding_artist_title">เพลงของคุณเริ่มต้นที่นี่</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">ค้นพบศิลปิน ผลงานใหม่ และเพลงที่เข้ากับคุณ</string>
     <string name="onboarding_intro_title">ตรงใจคุณ</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">ใหม่: เชื่อมต่อ YouTube Music</string>
     <string name="onboarding_youtube_music_body">เชื่อมต่อ YouTube Music เพื่อพบเพลย์ลิสต์ เพลงที่ชอบ และคลังเพลงของคุณ</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">ลงชื่อเข้าใช้ไม่สำเร็จ ลองอีกครั้งหรือดำเนินการต่อโดยไม่ใช้บัญชี</string>
     <string name="onboarding_youtube_music_skip">ดำเนินการต่อโดยไม่ใช้บัญชี</string>
     <string name="onboarding_youtube_music_title">เพลงของคุณ อยู่ที่นี่ด้วย</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">สดใส</string>
     <string name="orbit_eq_center">กึ่งกลาง</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">ลากจุด: ยิ่งใกล้ขอบ โทนเสียงยิ่งชัด</string>
     <string name="orbit_eq_title">วงโคจร</string>
     <string name="orbit_eq_warm">อบอุ่น</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">โปรไฟล์ที่ใช้งาน</string>
     <string name="parametric_eq_add_band">เพิ่มฟิลเตอร์</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">นำฟิลเตอร์ออก</string>
     <string name="parametric_eq_reset">รีเซ็ต EQ แบบพาราเมตริก</string>
     <string name="parametric_eq_save_profile">บันทึกโปรไฟล์</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">ใช้งานอยู่</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">การตอบสนองความถี่</string>
     <string name="parametric_profile_save">บันทึก</string>
     <string name="parametric_profile_your_profiles">โปรไฟล์ของคุณ</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">คอลเลกชัน</string>
     <string name="personal_collection_values_1">คอลเลกชันส่วนตัว</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 หรือ JSON ในอุปกรณ์นี้</string>
     <string name="personal_collection_values_8">ลิงก์เพลย์ลิสต์</string>
     <string name="personal_collection_values_9">นำเข้าจากเซิร์ฟเวอร์ของคุณและอัปเดตอยู่เสมอ</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">ศิลปินที่คุณฟัง</string>
     <string name="personalized_search_back_to_album">กลับไปที่อัลบั้ม %s</string>
     <string name="personalized_search_find_more_like">ค้นหาเพลงเพิ่มเติมที่คล้าย %s</string>
     <string name="personalized_search_search_artist">ค้นหาศิลปิน %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">บัฟเฟอร์หลังการสะดุด</string>
     <string name="playback_buffer_automatic">อัตโนมัติ</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">คืนค่าอัตโนมัติ</string>
     <string name="playback_buffer_start">บัฟเฟอร์เริ่มต้น</string>
     <string name="playback_buffer_title">บัฟเฟอร์การเล่น</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">ซิงค์อัตโนมัติ</string>
     <string name="playlist_sync_auto_sync_body">หลังแก้ไขและเมื่อเปิด Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">เพลงที่ไม่มีใน YouTube Music และจะอยู่ใน Levyra เท่านั้น {count} เพลง</string>
     <string name="playlist_sync_up_to_date">เป็นปัจจุบันแล้ว</string>
     <string name="playlist_sync_waiting">การลบบางรายการกำลังรอจนกว่า YouTube Music จะส่งเพลย์ลิสต์ทั้งหมดกลับมา</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">ล้างประวัติ</string>
     <string name="podcast_continue_listening">ฟังต่อ</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">ติดตามแล้ว</string>
     <string name="podcast_subscriptions">การติดตาม</string>
     <string name="podcast_title">พอดแคสต์</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">อนุญาตให้เข้าถึงไฟล์เสียงเพื่อใช้สำเนาในเครื่อง</string>
     <string name="prefer_local_audio_subtitle">เล่นเพลงที่ตรงกันจากอุปกรณ์ก่อนสตรีม หากไม่แน่ใจ Levyra จะสตรีมแทน</string>
     <string name="prefer_local_audio_title">ใช้เสียงในเครื่องก่อน</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">มิกเซอร์ bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">ใช้แล้ว</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">ต่างจากเอาต์พุตที่ขอ</string>
     <string name="pure_direct_native_system">โทรศัพท์และ ROM</string>
     <string name="pure_direct_native_unknown">ตรวจไม่พบใน Android เวอร์ชันนี้</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">ปิดใช้ PureDirect</string>
     <string name="pure_direct_actions_enable">เปิดใช้ PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">ระดับเสียงฮาร์ดแวร์</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">ประเทศ</string>
     <string name="radio_favorite_sort_custom">ลำดับที่กำหนดเอง</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">อื่นๆ</string>
     <string name="radio_favorite_sort_sort_by">เรียงตาม</string>
     <string name="radio_favorite_sort_unknown_country">ไม่ทราบประเทศ</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">สถานีวิทยุโปรด</string>
     <string name="radio_library_values_1">สถานีของฉัน</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">ป้อนชื่อ (1–160 อักขระ)</string>
     <string name="radio_library_values_8">ป้อน URL HTTP หรือ HTTPS สาธารณะที่ไม่มีข้อมูลเข้าสู่ระบบ</string>
     <string name="radio_library_values_9">บันทึกสตรีมนี้ไว้แล้ว</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">วิทยุสำหรับคุณ</string>
     <string name="radio_tab_for_you_subtitle">สถานีไม่รู้จบจากศิลปินที่คุณฟัง</string>
     <string name="radio_tab_podcasts_subtitle">รายการของคุณ ตอนใหม่ และการค้นพบ</string>
     <string name="radio_tab_tab">วิทยุ</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">เมนูและข้อความในแอป</string>
     <string name="regional_app_language_title">ภาษาของแอป</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">ชาร์ต เพลงใหม่ และคำแนะนำ</string>
     <string name="regional_content_country_title">ประเทศของเนื้อหา</string>
     <string name="regional_fallback_note">หากเพลงไม่มีเวอร์ชันภาษานี้ ระบบจะเล่นเสียงมาตรฐาน</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">อัลบั้ม</string>
     <string name="replay_gain_clipping_protection">ป้องกันคลิป</string>
     <string name="replay_gain_peak_aware">ใช้ค่าพีก ReplayGain</string>
     <string name="replay_gain_smart">อัจฉริยะ</string>
     <string name="replay_gain_track">แทร็ก</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">วันที่มีเสียงเพลง</string>
     <string name="music_experience_chapters">บท</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">ตรวจสอบไฟล์และแทร็กเสียงบนอุปกรณ์ โดยไม่ถอดรหัสเสียงทั้งหมดหรือตรวจสอบเช็กซัม</string>
     <string name="music_experience_unavailable">ตรวจสอบไฟล์ไม่ได้</string>
     <string name="music_experience_unreadable">อ่านเสียงไม่ได้</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">นำออกจากคลังเพลง</string>
     <string name="saved_playlist_save">บันทึกลงคลังเพลง</string>
     <string name="saved_playlist_section">เพลย์ลิสต์ที่บันทึกไว้</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">เรียกดู</string>
     <string name="search_browse_levyra_picks">Levyra คัดสรร</string>
     <string name="search_browse_moods_and_genres">อารมณ์และแนวเพลง</string>
     <string name="search_browse_new_releases_detail">อัลบั้มและซิงเกิลล่าสุด</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">อัลบั้ม</string>
     <string name="search_discography_discography">ผลงานทั้งหมด</string>
     <string name="search_discography_featured_on">อยู่ในเพลย์ลิสต์</string>
     <string name="search_discography_playlist">เพลย์ลิสต์</string>
     <string name="search_discography_single">ซิงเกิล</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">เล่นซ้ำช่วงนี้</string>
     <string name="section_loop_set_end">แตะเพื่อกำหนดจุดสิ้นสุด</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">ออกจากแอป</string>
     <string name="settings_footer_legal_information">ข้อมูลทางกฎหมาย</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">แชร์จากตรงนี้</string>
     <string name="share_moment_from_template">ตั้งแต่ {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ตัวตั้งเวลาทำงานอยู่</string>
     <string name="sleep_timer_choose_duration">เลือกเวลาที่จะหยุดเพลง</string>
     <string name="sleep_timer_ends_at">สิ้นสุดเวลา</string>
     <string name="sleep_timer_fade_active">ค่อยๆ ลดเสียงตอนจบเปิดอยู่</string>
     <string name="sleep_timer_minute_unit">นาที</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">ตั้งนาฬิกาปลุกเรียบร้อยและเชื่อถือได้</string>
     <string name="smart_listening_built_in_tone_name">ท่วงทำนองรุ่งอรุณ</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">หยุดตัวอย่าง</string>
     <string name="smart_listening_timbre_softening_subtitle">ลดความคมของเสียงแหลมอย่างอ่อนโยนโดยไม่เปลี่ยนอีควอไลเซอร์ของคุณ</string>
     <string name="smart_listening_timbre_softening_title">ปรับโทนเสียงให้นุ่มนวล</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">ปักหมุดที่หน้าแรก</string>
     <string name="speed_dial_album">อัลบั้ม</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">กดค้างแล้วลากเพื่อจัดลำดับใหม่</string>
     <string name="speed_dial_song">เพลง</string>
     <string name="speed_dial_title">ปักหมุดไว้</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">การอัปเดตแต่ละครั้งใช้เวลาและแรงเยอะมาก ผมไม่ได้ขอเงิน ถ้าอยากขอบคุณ ฝากกดดาวให้บน GitHub สักดวงนะครับ ถ้ากดไปแล้ว ขอบคุณมากจริงๆ ครับ ฟังเพลงให้สนุกนะครับ</string>
     <string name="star_thanks_done">กดแล้ว ขอบคุณ</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">โลโก้ Levyra</string>
     <string name="star_thanks_star">กดดาว</string>
     <string name="star_thanks_title">Levyra ใช้ฟรี</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">โพสต์</string>
     <string name="story_post_values_1">นำเข้าโฟลเดอร์</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">เพลง</string>
     <string name="story_post_values_8">คำบรรยาย</string>
     <string name="story_post_values_9">ไม่มีคำบรรยาย</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra สร้างโดยนักพัฒนาเพียงคนเดียว ไม่มีโฆษณาและไม่มีการติดตาม หากช่วยให้การฟังเพลงของคุณดีขึ้น การบริจาคเล็กน้อยช่วยให้พัฒนาต่อได้</string>
     <string name="support_donation_one_time">บริจาคครั้งเดียว</string>
     <string name="support_donation_recurring">รายเดือนหรือครั้งเดียว</string>
     <string name="support_donation_subtitle">ฟรี ไม่มีโฆษณา ไม่มีการติดตาม การบริจาคช่วยให้เป็นแบบนี้ต่อไป</string>
     <string name="support_donation_title">สนับสนุน Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">นักฟังยามกลางวัน</string>
     <string name="taste_card_early_riser">คนตื่นเช้า</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">ภักดีต่อศิลปินที่คุณรัก</string>
     <string name="taste_card_night_owl">นกฮูกราตรี</string>
     <string name="taste_card_your_sound">เสียงของคุณ</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">อัลบั้ม</string>
     <string name="track_credits_artists">ศิลปิน</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">ไม่มีเครดิต</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">แต่งโดย</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">ไม่ชอบ</string>
     <string name="track_dislike_remove_dislike">เลิกไม่ชอบ</string>
     <string name="track_dislike_skipped">ข้ามเมื่อเล่นอัตโนมัติ</string>
     <string name="track_dislike_undo">เลิกทำ</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">เนื้อเพลงแบบซิงก์สามารถแสดงอยู่ในตัวเล่นได้โดยตรงแล้ว</string>
     <string name="update_release_highlights_2512_1">โหมดวิดีโอให้เลือกคุณภาพที่มีอยู่ได้ และจัดการสตรีมแบบปรับคุณภาพได้เสถียรขึ้น</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK อย่างเป็นทางการจาก GitHub · ตรวจสอบแพ็กเกจและลายเซ็นก่อนติดตั้ง</string>
     <string name="update_release_release_ready">อัปเดตพร้อมแล้ว</string>
     <string name="update_release_release_to">เป็น</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">เนื้อเพลงแบบซิงก์สามารถแสดงอยู่ในตัวเล่นได้โดยตรงแล้ว</string>
     <string name="update_2512_highlight_1">โหมดวิดีโอให้เลือกคุณภาพที่มีอยู่ได้ และจัดการสตรีมแบบปรับคุณภาพได้เสถียรขึ้น</string>
     <string name="update_2512_highlight_2">วิทยุ คิว และการค้นพบหลีกเลี่ยงไฟล์บันทึกซ้ำได้ดีขึ้น และจดจำเพลงที่คุณนำออก</string>
     <string name="update_2512_highlight_3">เพลย์ลิสต์จากการค้นหาและการแชร์หลายลิงก์ตรวจสอบและจัดการได้ง่ายขึ้น</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">สูญเสียสิทธิ์เข้าถึง — ลิงก์อีกครั้ง</string>
     <string name="vault_sync_file_access_refused">แอปนี้เก็บสิทธิ์เข้าถึงไฟล์ไม่ได้ โปรดเลือกตำแหน่งอื่น</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">อัปเดตเมื่อ {time}</string>
     <string name="vault_sync_file_use_existing">ใช้ไฟล์ซิงค์ที่มีอยู่</string>
     <string name="vault_sync_file_use_existing_subtitle">เลือกไฟล์ที่สร้างจากอุปกรณ์อื่น</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">มีการนำเข้าอยู่แล้ว</string>
     <string name="playlist_import_dismiss">ซ่อนคำแนะนำการนำเข้า</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">กำลังนำเข้าเพลย์ลิสต์…</string>
     <string name="playlist_import_success_partial_tpl">นำเข้า %1$d จาก %2$d เพลงไปยัง %3$s แล้ว</string>
     <string name="playlist_import_success_tpl">นำเข้า %1$d เพลงไปยัง %2$s แล้ว</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">นำเข้าเพลย์ลิสต์</string>
     <string name="playlist_import_hub_hero_title">นำเข้าเพลย์ลิสต์ของคุณ</string>
