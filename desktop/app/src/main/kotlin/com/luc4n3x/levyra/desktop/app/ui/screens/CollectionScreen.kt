@@ -98,7 +98,7 @@ fun CollectionScreen(
             item {
                 Row(modifier = gutter.padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack) {
-                        Icon(imageVector = LevyraIcons.ChevronLeft, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Icon(imageVector = LevyraIcons.ChevronLeft, contentDescription = strings.navBack, modifier = Modifier.size(20.dp))
                     }
                 }
             }

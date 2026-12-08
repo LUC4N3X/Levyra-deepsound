@@ -46,7 +46,8 @@ body:
       options:
         - Android
         - Windows Desktop
-        - Android and Windows Desktop
+        - Linux Desktop
+        - Multiple platforms (Android, Windows, or Linux)
         - Shared infrastructure or extractor
         - Not platform-specific
     validations:

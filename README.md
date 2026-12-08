@@ -167,13 +167,39 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 
 ## Contributing
 
-Contributions are always welcome, whether you want to report a bug, translate the app, fix something small or work on a feature. Check the [contributing guide](.github/CONTRIBUTING.md) before sending a pull request, and if you're planning a larger or architectural change, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first so we can talk it through together. For ideas and questions, use [GitHub Discussions](https://github.com/LUC4N3X/Levyra-deepsound/discussions), and report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
+Contributions are welcome for bug fixes, documentation, translations, accessibility, and new features. Start with the [First Steps guide](.github/CONTRIBUTING.md), check the [contributor roadmap](https://levyra.dpdns.org/docs/roadmap/#open-to-contributors), and open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) before larger or architectural changes. Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for desktop setup and packaging, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
+<p>
+  <a href="https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-light.svg?v=3"><img src="docs/assets/levyra-first-steps-help-wanted.svg?v=3" alt="Browse open help wanted issues"></picture></a><a href=".github/CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-guide-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-light.svg?v=3"><img src="docs/assets/levyra-first-steps-guide.svg?v=3" alt="Read the Levyra First Steps contributing guide"></picture></a><a href="https://github.com/LUC4N3X/Levyra-deepsound/discussions"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-discussions-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-light.svg?v=3"><img src="docs/assets/levyra-first-steps-discussions.svg?v=3" alt="Join Levyra GitHub Discussions"></picture></a>
+</p>
+
+The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for Windows and Linux setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
+
+<h2 align="center">Contributors</h2>
+
+<p align="center">
+  To contribute code, translations, or docs, start with the <a href=".github/CONTRIBUTING.md">First Steps guide</a>.
+</p>
+
+<!-- LEVYRA-CONTRIBUTORS:START -->
+<p align="center">
+  <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="docs/assets/contributors/luc4n3x.svg?v=2" width="48" height="48" alt="LUC4N3X"></a>
+  <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="docs/assets/contributors/boy-offi9.svg?v=2" width="48" height="48" alt="Boy-Offi9"></a>
+  <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="docs/assets/contributors/mvanhorn.svg?v=2" width="48" height="48" alt="mvanhorn"></a>
+  <a href="https://github.com/anandparmar" title="anandparmar"><img src="docs/assets/contributors/anandparmar.svg?v=2" width="48" height="48" alt="anandparmar"></a>
+  <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="docs/assets/contributors/kefir2105.svg?v=2" width="48" height="48" alt="Kefir2105"></a>
+  <a href="https://github.com/Mickael81" title="Mickael81"><img src="docs/assets/contributors/mickael81.svg?v=2" width="48" height="48" alt="Mickael81"></a>
+  <a href="https://github.com/apps/github-actions" title="github-actions[bot]"><img src="docs/assets/contributors/github-actions--bot.svg?v=2" width="48" height="48" alt="github-actions[bot]"></a>
+  <a href="https://github.com/apps/dependabot" title="dependabot[bot]"><img src="docs/assets/contributors/dependabot--bot.svg?v=2" width="48" height="48" alt="dependabot[bot]"></a>
+  <a href="https://hosted.weblate.org/projects/levyra/android/" title="Weblate"><img src="docs/assets/contributors/weblate.svg?v=2" width="48" height="48" alt="Weblate"></a>
+  <a href="https://github.com/apps/coderabbitai" title="CodeRabbit"><img src="docs/assets/contributors/coderabbitai--bot.svg?v=2" width="48" height="48" alt="CodeRabbit"></a>
+  <a href="https://github.com/apps/greptile-apps" title="Greptile"><img src="docs/assets/contributors/greptile-apps--bot.svg?v=2" width="48" height="48" alt="Greptile"></a>
+</p>
+<!-- LEVYRA-CONTRIBUTORS:END -->
 
 ## Support development
 

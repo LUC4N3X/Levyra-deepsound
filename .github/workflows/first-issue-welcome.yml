@@ -1,0 +1,108 @@
+name: First Issue Welcome
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions: {}
+
+concurrency:
+  group: first-issue-welcome-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    name: Welcome First-Time Issue Author
+    if: >-
+      github.event.issue.user.type == 'User' &&
+      !endsWith(github.event.issue.user.login, '[bot]') &&
+      github.event.issue.user.login != github.repository_owner &&
+      github.event.issue.author_association != 'OWNER' &&
+      github.event.issue.author_association != 'MEMBER' &&
+      github.event.issue.author_association != 'COLLABORATOR' &&
+      github.event.issue.author_association != 'MANNEQUIN'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+
+    steps:
+      - name: Post welcome comment on first issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue || !issue.user || issue.pull_request) return;
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const issueNumber = issue.number;
+            const login = String(issue.user.login || '').trim();
+            const userType = String(issue.user.type || '');
+            const association = String(issue.author_association || '');
+
+            const loginPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+            const excludedAssociations = new Set(['OWNER', 'MEMBER', 'COLLABORATOR', 'MANNEQUIN']);
+            if (
+              userType !== 'User' ||
+              !loginPattern.test(login) ||
+              login.toLowerCase().endsWith('[bot]') ||
+              login.toLowerCase() === owner.toLowerCase() ||
+              excludedAssociations.has(association)
+            ) {
+              core.info(`Skipping welcome comment for ${login || 'unknown user'}.`);
+              return;
+            }
+
+            const marker = '<!-- levyra-first-issue-welcome -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: issueNumber,
+              per_page: 100,
+            });
+            if (comments.some(comment => typeof comment.body === 'string' && comment.body.includes(marker))) {
+              core.info(`Welcome comment already exists on issue #${issueNumber}.`);
+              return;
+            }
+
+            let hasPreviousIssue = false;
+            let reachedEnd = false;
+            for (let page = 1; page <= 5; page += 1) {
+              const response = await github.rest.issues.listForRepo({
+                owner,
+                repo,
+                creator: login,
+                state: 'all',
+                per_page: 100,
+                page,
+              });
+              if (response.data.some(item => !item.pull_request && item.number !== issueNumber)) {
+                hasPreviousIssue = true;
+                break;
+              }
+              if (response.data.length < 100) {
+                reachedEnd = true;
+                break;
+              }
+            }
+
+            if (hasPreviousIssue || !reachedEnd) {
+              core.info(`Skipping welcome comment for ${login}: previous issue found or history exceeded pagination limit.`);
+              return;
+            }
+
+            const body = [
+              marker,
+              `Thanks for opening this issue, @${login}.`,
+              '',
+              'The maintainer will review it as soon as possible. If you have more details, logs, or screenshots to share, add them in a comment below.',
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issueNumber,
+              body,
+            });

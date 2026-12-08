@@ -63,7 +63,7 @@ Using the microphone for song recognition is entirely optional and only runs whe
 
 ## Exported media
 
-Tracks downloaded through Levyra are standard M4A files saved to your device storage. Uninstalling the app does not delete your exported media files from public storage directories.
+Tracks downloaded through Levyra are standard audio files (such as M4A or optional FLAC) saved to your device storage. Uninstalling the app does not delete your exported media files from public storage directories.
 
 ## Open source transparency
 

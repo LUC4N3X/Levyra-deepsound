@@ -1,6 +1,6 @@
 # Architecture
 
-Levyra keeps Android and Windows native where platform behavior matters, while sharing overarching product principles and data schemas.
+Levyra keeps Android, Windows, and Linux native where platform behavior matters, while sharing product principles and data schemas.
 
 ## High-level model
 
@@ -45,9 +45,9 @@ The data layer handles metadata caching, search queries, lyrics retrieval, strea
 
 Android playback is powered by AndroidX Media3 / ExoPlayer, backed by a persistent `PlaybackService` and MediaSession integration. The player, queue state, system notifications, and Android Auto interfaces remain synchronized at all times.
 
-## Windows Desktop
+## Desktop (Windows and Linux)
 
-The Windows client lives under:
+The shared Windows and Linux client lives under:
 
 ```text
 desktop/
@@ -60,7 +60,7 @@ desktop/
 - `app/`: Compose Multiplatform UI and desktop window lifecycle.
 - `player/`: Isolated libvlc playback runtime.
 - `core/`: Stream resolution, downloads, and desktop application services.
-- `packaging/`: Windows MSI and portable distribution packages.
+- `packaging/`: Windows MSI/EXE/portable and Linux DEB/RPM/portable distribution packages.
 
 Android, Windows, and Linux publish their downloads together under the same release version.
 
