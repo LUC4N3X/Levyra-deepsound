@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -62,6 +63,7 @@ fun LegalTermsScreen(language: AppLanguage, onAccept: () -> Unit, onDecline: () 
     val colors = MaterialTheme.colorScheme
     val uriHandler = LocalUriHandler.current
     var accepted by remember { mutableStateOf(false) }
+    var linkFailed by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -157,8 +159,23 @@ fun LegalTermsScreen(language: AppLanguage, onAccept: () -> Unit, onDecline: () 
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                TextButton(onClick = { runCatching { uriHandler.openUri(LEGAL_NOTICE_URL) } }, modifier = Modifier.heightIn(min = 48.dp)) {
+                TextButton(
+                    onClick = {
+                        linkFailed = try {
+                            uriHandler.openUri(LEGAL_NOTICE_URL)
+                            false
+                        } catch (error: Exception) {
+                            true
+                        }
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text(copy.fullNotice, color = colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                }
+                if (linkFailed) {
+                    SelectionContainer {
+                        Text(text = LEGAL_NOTICE_URL, color = colors.onSurfaceVariant, fontSize = 13.sp)
+                    }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
             }

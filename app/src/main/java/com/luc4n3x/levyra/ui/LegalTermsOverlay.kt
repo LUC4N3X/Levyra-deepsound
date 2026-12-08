@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
@@ -59,6 +61,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
@@ -79,6 +82,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraLegalTermsStrings
 import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
+import timber.log.Timber
 
 @Composable
 internal fun LegalTermsOverlay(
@@ -99,6 +103,8 @@ internal fun LegalTermsOverlay(
 }
 
 private const val LegalTermsZIndex = 100f
+private const val LegalTermsLargeFontScale = 1.3f
+private val LegalTermsCompactHeight = 520.dp
 private val LegalTermsMaxWidth = 560.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -132,7 +138,7 @@ private fun LegalTermsScreen(languageCode: String, onAccept: () -> Unit, onDecli
                 }
                 .pointerInput(Unit) {}
         ) {
-            Column(
+            BoxWithConstraints(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .widthIn(max = LegalTermsMaxWidth)
@@ -141,14 +147,33 @@ private fun LegalTermsScreen(languageCode: String, onAccept: () -> Unit, onDecli
                     .navigationBarsPadding()
                     .windowInsetsPadding(LevyraHorizontalSafeInsets)
             ) {
-                LegalTermsBody(copy = copy, modifier = Modifier.weight(1f))
-                LegalTermsFooter(
-                    copy = copy,
-                    accepted = accepted,
-                    onAcceptedChange = { accepted = it },
-                    onAccept = onAccept,
-                    onDecline = onDecline
-                )
+                val compact = maxHeight < LegalTermsCompactHeight || LocalDensity.current.fontScale > LegalTermsLargeFontScale
+                if (compact) {
+                    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        LegalTermsBody(copy = copy, modifier = Modifier)
+                        LegalTermsFooter(
+                            copy = copy,
+                            accepted = accepted,
+                            onAcceptedChange = { accepted = it },
+                            onAccept = onAccept,
+                            onDecline = onDecline
+                        )
+                    }
+                } else {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        LegalTermsBody(
+                            copy = copy,
+                            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
+                        )
+                        LegalTermsFooter(
+                            copy = copy,
+                            accepted = accepted,
+                            onAcceptedChange = { accepted = it },
+                            onAccept = onAccept,
+                            onDecline = onDecline
+                        )
+                    }
+                }
             }
         }
     }
@@ -159,10 +184,10 @@ private fun LegalTermsScreen(languageCode: String, onAccept: () -> Unit, onDecli
 private fun LegalTermsBody(copy: LegalTermsCopy, modifier: Modifier) {
     val uriHandler = LocalUriHandler.current
     val colors = MaterialTheme.colorScheme
+    var linkFailed by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
     ) {
         Spacer(modifier = Modifier.height(36.dp))
@@ -224,12 +249,25 @@ private fun LegalTermsBody(copy: LegalTermsCopy, modifier: Modifier) {
         }
         Spacer(modifier = Modifier.height(8.dp))
         TextButton(
-            onClick = { runCatching { uriHandler.openUri(LEGAL_NOTICE_URL) } },
+            onClick = {
+                linkFailed = try {
+                    uriHandler.openUri(LEGAL_NOTICE_URL)
+                    false
+                } catch (error: RuntimeException) {
+                    Timber.w(error, "Unable to open legal notice link")
+                    true
+                }
+            },
             modifier = Modifier.heightIn(min = 48.dp)
         ) {
             Icon(Icons.Rounded.Description, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(copy.fullNotice, color = colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        }
+        if (linkFailed) {
+            SelectionContainer {
+                Text(text = LEGAL_NOTICE_URL, color = colors.onSurfaceVariant, fontSize = 13.sp)
+            }
         }
         Spacer(modifier = Modifier.height(16.dp))
     }

@@ -88,6 +88,7 @@ fun main(args: Array<String>) {
         var restorePulse by remember { mutableIntStateOf(0) }
         val trayAvailable = remember { !java.awt.GraphicsEnvironment.isHeadless() && java.awt.SystemTray.isSupported() }
         val settings by container.settingsStore.settings.collectAsState()
+        val termsPending = legalTermsRequired(settings.termsAcceptedVersion)
         val library by container.libraryStore.library.collectAsState()
         val chromePlaybackFlow = remember(container) {
             container.appModel.relayController.playerState
@@ -173,14 +174,15 @@ fun main(args: Array<String>) {
             if (playback.current == null) miniPlayerVisible = false
         }
 
-        DisposableEffect(settings.globalMediaKeys) {
-            val linuxMedia = if (settings.globalMediaKeys && DesktopPlatform.isLinux) {
+        val mediaKeysEnabled = settings.globalMediaKeys && !termsPending
+        DisposableEffect(mediaKeysEnabled) {
+            val linuxMedia = if (mediaKeysEnabled && DesktopPlatform.isLinux) {
                 LinuxMprisService(container.playbackController, ::showMainWindow, ::quit, onOpen = { payload ->
                     showMainWindow()
                     DesktopLinkRouter.route(payload, container.appModel)
                 }).also { it.start() }
             } else null
-            val mediaKeys = if (settings.globalMediaKeys) {
+            val mediaKeys = if (mediaKeysEnabled) {
                 WindowsMediaKeys { action ->
                     when (action) {
                         MediaKeyAction.PLAY_PAUSE -> container.playbackController.togglePlayPause()
@@ -207,7 +209,8 @@ fun main(args: Array<String>) {
                     .ifBlank { null }
             },
             miniPlayerVisible = miniPlayerVisible,
-            playerAvailable = playback.current != null,
+            playerAvailable = playback.current != null && !termsPending,
+            playbackEnabled = !termsPending,
             onShow = ::showMainWindow,
             onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
             onQuit = ::quit
@@ -221,7 +224,7 @@ fun main(args: Array<String>) {
             icon = levyraIconPainter(),
             onKeyEvent = { event ->
                 val action = DesktopShortcuts.resolve(event, TextInputFocus.active)
-                if (action == null) {
+                if (action == null || termsPending) {
                     false
                 } else {
                     applyShortcut(
@@ -303,7 +306,7 @@ fun main(args: Array<String>) {
                         controller = container.updateController,
                         language = settings.language,
                         themeMode = settings.themeMode,
-                        enabled = settings.onboardingCompleted && !legalTermsRequired(settings.termsAcceptedVersion),
+                        enabled = settings.onboardingCompleted && !termsPending,
                         onInstallReady = ::quit
                     ) {
                         LevyraRoot(model = container.appModel, onExit = ::quit)
@@ -312,7 +315,7 @@ fun main(args: Array<String>) {
             }
         }
 
-        if (miniPlayerVisible && playback.current != null) {
+        if (miniPlayerVisible && playback.current != null && !termsPending) {
             MiniPlayerHost(
                 container = container,
                 library = library,
@@ -357,6 +360,7 @@ private fun ApplicationScope.LevyraTray(
     trackTooltip: String?,
     miniPlayerVisible: Boolean,
     playerAvailable: Boolean,
+    playbackEnabled: Boolean,
     onShow: () -> Unit,
     onToggleMiniPlayer: () -> Unit,
     onQuit: () -> Unit
@@ -368,14 +372,16 @@ private fun ApplicationScope.LevyraTray(
         onAction = onShow,
         menu = {
             Item(strings.trayShow, onClick = onShow)
-            Item(
-                strings.trayPlayPause,
-                onClick = playbackController::togglePlayPause
-            )
-            Item(
-                strings.trayNext,
-                onClick = { playbackController.next(automatic = false) }
-            )
+            if (playbackEnabled) {
+                Item(
+                    strings.trayPlayPause,
+                    onClick = playbackController::togglePlayPause
+                )
+                Item(
+                    strings.trayNext,
+                    onClick = { playbackController.next(automatic = false) }
+                )
+            }
             if (playerAvailable) {
                 Item(
                     if (miniPlayerVisible) {
