@@ -24,6 +24,7 @@
     <string name="car_connecting_player">پلیئر سے جڑ رہا ہے۔</string>
     <string name="car_now_playing">ابھی چل رہا ہے</string>
     <string name="car_queue">قطار</string>
+    <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto کے لیے موزوں موسیقی</string>
     <string name="car_home_subtitle">فوری مکسز، آف لائن اور چارٹس</string>
     <string name="car_queue_title">قطار</string>
@@ -53,6 +54,11 @@
     <string name="car_album_unavailable">البم دستیاب نہیں ہے۔</string>
     <string name="car_artist_unavailable">فنکار دستیاب نہیں ہے۔</string>
     <string name="car_item_unavailable">آئٹم دستیاب نہیں ہے۔</string>
+    <!-- Android Auto dynamic strings -->
+    <plurals name="car_tracks_count">
+        <item quantity="one">%1$d گانا</item>
+        <item quantity="other">%1$d گانے</item>
+    </plurals>
     <string name="car_artist_folder_subtitle">ٹریکس، پسندیدہ اور تجاویز</string>
     <string name="notification_favorite_add">پسندیدہ میں شامل کریں۔</string>
     <string name="notification_favorite_remove">پسندیدہ سے ہٹا دیں۔</string>
@@ -75,8 +81,4 @@
     <string name="widget_studio_immersive_desc">آرٹ ورک، قطار، دھن اور مزید</string>
     <string name="widget_studio_vinyl_desc">ریکارڈ طرز کا آرٹ ورک پلیئر</string>
     <string name="widget_studio_quick_desc">بہاؤ، پسندیدہ، ڈاؤن لوڈز اور مزید</string>
-    <plurals name="car_tracks_count">
-        <item quantity="one">%1$d گانا</item>
-        <item quantity="other">%1$d گانے</item>
-    </plurals>
 </resources>
