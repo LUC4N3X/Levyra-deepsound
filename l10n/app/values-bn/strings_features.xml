@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">প্লেলিস্ট সংরক্ষণ করুন</string>
     <string name="bulk_link_capture_title">আরও লিংক</string>
     <string name="bulk_link_capture_unrecognized">শনাক্ত হয়নি: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">হেডফোনের জন্য ভার্চুয়াল স্পিকার। ঐচ্ছিক; বন্ধ থাকলে মূল শব্দ।</string>
     <string name="headphone_audio_title">হেডফোন স্পেস</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">অস্থির সংযোগেও শোনা চালিয়ে যেতে পরের গানগুলো সাময়িকভাবে ক্যাশে ডাউনলোড করে। এতে বেশি ডেটা ও স্টোরেজ লাগতে পারে।</string>
     <string name="advanced_prefetch_mobile_description">মোবাইল ডেটাতেও পরের গানগুলো আগে থেকে লোড করুন। এতে অনেক ডেটা খরচ হতে পারে।</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">বন্ধ</string>
     <string name="advanced_prefetch_title">উন্নত প্রিফেচ</string>
     <string name="advanced_prefetch_tracks_template">গান: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s-এর আরও গান</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">ডাউনলোড বাতিল করুন</string>
     <string name="artist_catalog_cancel_download_body">আগে ডাউনলোড হওয়া গান ডিভাইসে থাকবে। সারিতে থাকা গান ডাউনলোড হবে না।</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">ডাউনলোড শুরু হয়েছে। বাতিল করতে আবার ডাউনলোডে ট্যাপ করুন</string>
     <string name="artist_catalog_keep_downloading">চালিয়ে যান</string>
     <string name="artist_catalog_play_all_songs">সব গান চালান</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">প্লেব্যাক</string>
     <string name="audio_tabs_smart">স্মার্ট</string>
     <string name="audio_tabs_sound">সাউন্ড</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">বিশ্লেষিত গান</string>
     <string name="auto_mix_analysis_cache">বিশ্লেষণ ক্যাশ</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">ট্রানজিশন</string>
     <string name="auto_mix_unsupported">এই সংস্করণে অন্তর্ভুক্ত নয়। সিগন্যাল বিশ্লেষণ ব্যবহার হয়।</string>
     <string name="auto_mix_up_next">পরবর্তী</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">এই মুহূর্তে প্রতিটি শহর কী শুনছে</string>
     <string name="city_charts_title">শহরের চার্ট</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">মুড, ধারা ও দশক অনুযায়ী</string>
     <string name="curated_collections_browse_title">আরও প্লেলিস্ট</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">দশক</string>
     <string name="curated_collections_everyday_subtitle">আপনার দিনের প্লেলিস্ট</string>
     <string name="curated_collections_everyday_title">প্রতিটি মুহূর্তের জন্য</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">বাছাই করা প্লেলিস্ট</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">এই চার্টটি লোড হয়নি</string>
     <string name="daily_top100_global">বিশ্ব</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">আবার চেষ্টা করুন</string>
     <string name="daily_top100_subtitle">দেশ অনুযায়ী সবচেয়ে বেশি শোনা গান</string>
     <string name="daily_top100_title">সেরা ১০০ · আজ</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">সক্রিয়</string>
     <string name="device_integration_atomic_island_detail">আইল্যান্ডে শিরোনাম, শিল্পী ও পেরিয়ে যাওয়া সময়</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">চলার সময় আইল্যান্ডে সিঙ্ক করা লিরিক্স ও অগ্রগতি</string>
     <string name="device_integration_title">ডিভাইস ইন্টিগ্রেশন</string>
     <string name="device_integration_unavailable">এই ডিভাইসে উপলভ্য নয়</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">আপনার জন্য আবিষ্কার</string>
     <string name="discovery_values_1">আপনার রুচি অনুযায়ী বাছাই করা নতুন গান</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">প্রিভিউ থামান</string>
     <string name="discovery_values_8">পুরো গান চালান</string>
     <string name="discovery_values_9">এই সপ্তাহের আবিষ্কার</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%2$d-এর মধ্যে %1$d ডাউনলোড হয়েছে</string>
     <string name="download_progress_failed_pattern">%1$dটি ব্যর্থ</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">সারিতে: %1$d</string>
     <string name="download_progress_show_details">ডাউনলোডের বিবরণ দেখান</string>
     <string name="download_progress_total_pattern">মোট %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">সেরা উপলভ্য</string>
     <string name="download_quality_checking">উপলভ্য মান যাচাই করা হচ্ছে</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">ডাউনলোডের মান</string>
     <string name="download_quality_unavailable_body">এই মুহূর্তে কোনো উপলভ্য উৎস থেকে গানটি সংরক্ষণ করা যাচ্ছে না।</string>
     <string name="download_quality_unavailable_title">ডাউনলোডযোগ্য কোনো উৎস নেই</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">এই গানটি ডাউনলোড থেকে সরাবেন?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">নতুন গান</string>
     <string name="editorial_pick_label_happy">ফিল গুড</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">উদীয়মান শিল্পী</string>
     <string name="editorial_pick_title_urban">র‍্যাপ ও R&amp;B</string>
     <string name="editorial_pick_title_viral">এখন ভাইরাল</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">পুনরুদ্ধার ও উন্নতি</string>
     <string name="enhanced_audio_subtitle">লসি কম্প্রেশনে হারানো খুঁটিনাটি ফিরিয়ে আনে এবং উন্নতিতে লাভ না হলে মূল স্ট্রিম অপরিবর্তিত রাখে।</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} দিন আগে</string>
     <string name="explore_editorial_hours_ago">{count} ঘণ্টা আগে</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">সংগীতের খবর</string>
     <string name="explore_editorial_read_story">নিবন্ধ পড়ুন</string>
     <string name="explore_editorial_releases_title">এই সপ্তাহের রিলিজ</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">আপনার শোনা গান থেকে তৈরি মিক্স</string>
     <string name="explore_for_you_title">আপনার জন্য</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">সবসময়</string>
     <string name="fresh_discovery_allow_favorites_description">আগে শুনে থাকলেও প্রিয় গানগুলো দেখা যেতে পারে</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">নতুন আবিষ্কার</string>
     <string name="fresh_discovery_window_description">এই সময়ের মধ্যে শোনা গানগুলো বাদ দেওয়া হয়</string>
     <string name="fresh_discovery_window_title">বাদ দেওয়ার সময়কাল</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">চার্ট ডেটা: Last.fm</string>
     <string name="genre_chart_genre_names_indie">ইন্ডি</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">কম দেখুন</string>
     <string name="genre_chart_subtitle">এই ঘরানার সবচেয়ে বেশি শোনা গান</string>
     <string name="genre_chart_title">সেরা ৫০</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">লেখা: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">এক নজরে ঘরানা</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">আবিষ্কার করার মতো শিল্পী</string>
     <string name="genre_discovery_read_less">কম দেখান</string>
     <string name="genre_discovery_read_more">আরও পড়ুন</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">জনপ্রিয় মিউজিক ভিডিও</string>
     <string name="home_video_shelf_title">নতুন মিউজিক ভিডিও</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">সব ভাষা</string>
     <string name="language_picker_clear_search">অনুসন্ধান মুছুন</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">কোনো ভাষা পাওয়া যায়নি</string>
     <string name="language_picker_search">ভাষা খুঁজুন</string>
     <string name="language_picker_suggested">প্রস্তাবিত</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">এখনও কোনো অ্যালবাম নেই</string>
     <string name="library_empty_values_1">একটি অ্যালবাম সংরক্ষণ করুন, এখানে দেখা যাবে।</string>
     <string name="library_empty_values_2">এখনও কোনো শিল্পী নেই</string>
     <string name="library_empty_values_3">কাছে রাখতে একজন শিল্পীকে অনুসরণ করুন।</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">সাম্প্রতিক</string>
     <string name="queue_section_played">শোনা হয়েছে</string>
     <string name="queue_section_up_next">এরপর</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">বিজ্ঞাপন</string>
     <string name="live_radio_reconnecting">পুনরায় সংযোগ হচ্ছে…</string>
     <string name="live_radio_song_artwork_subtitle">Android Auto, বিজ্ঞপ্তি ও লক স্ক্রিনে স্টেশনের লোগোর বদলে বাজতে থাকা গানের কভার দেখায়।</string>
     <string name="live_radio_song_artwork_title">রেডিওতে গানের কভার</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">ক্যাটালগ আবার সংযুক্ত হওয়া পর্যন্ত সংরক্ষিত স্টেশন দেখানো হচ্ছে</string>
     <string name="live_radio_categories">বিভাগ</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">সারা বিশ্বের লাইভ স্টেশন</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">সারা বিশ্ব</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">আরও সিঙ্ক বিকল্প</string>
     <string name="lyrics_sync_apply">প্রয়োগ করুন</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">গানের কথা সিঙ্ক</string>
     <string name="lyrics_sync_track_scope">এই গান</string>
     <string name="lyrics_sync_track_scope_hint">শুধু এই গানের জন্য সংরক্ষিত</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">স্বয়ংক্রিয় (ভাষা অনুযায়ী)</string>
     <string name="music_region_title">সংগীত অঞ্চল</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">লেখক: {author}</string>
     <string name="news_reader_close">বন্ধ করুন</string>
     <string name="news_reader_read_on">{source}-এ পড়ুন</string>
     <string name="news_reader_reading_time">{count} মিনিটের পড়া</string>
     <string name="news_reader_unavailable">এই খবরের পুরো লেখা এখনও এখানে পাওয়া যাচ্ছে না।</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">প্রতিটি গানে একটি নির্দিষ্ট স্তর দিয়ে ট্র্যাকগুলোর মধ্যে আওয়াজ সমান করে, ফলে নরম ও জোরালো অংশ রেকর্ডিংয়ের মতোই থাকে।</string>
     <string name="volume_normalization_title">ভলিউম সমতাকরণ</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">সবচেয়ে বেশি শোনা</string>
     <string name="offline_queue_offline_mixes">অফলাইন মিক্স</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">নিজস্ব গানের সংখ্যা</string>
     <string name="offline_queue_preloading">প্রিলোড হচ্ছে</string>
     <string name="offline_queue_recently_downloaded">সম্প্রতি ডাউনলোড করা</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Levyra কেমন লাগবে তা ঠিক করো। সঙ্গে সঙ্গে দেখতে পাবে।</string>
     <string name="onboarding_appearance_dark">ডার্ক</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">লাইট</string>
     <string name="onboarding_appearance_light_body">উজ্জ্বল ও স্পষ্ট, দিনের জন্য</string>
     <string name="onboarding_appearance_title">তোমার স্টাইল বেছে নাও</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">অন্তত ৩ জন প্রিয় শিল্পী বেছে নিন। তাঁদের ভিত্তিতে নতুন গান সুপারিশ করব।</string>
     <string name="onboarding_artist_empty">এই পরামর্শগুলিতে কোনো শিল্পী পাওয়া যায়নি।</string>
     <string name="onboarding_artist_title">আপনার সংগীত শুরু এখানেই</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">শিল্পী, নতুন গান ও আপনার পছন্দের সংগীত আবিষ্কার করুন।</string>
     <string name="onboarding_intro_title">আপনার পছন্দ অনুযায়ী</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">নতুন: YouTube Music সংযুক্ত করুন</string>
     <string name="onboarding_youtube_music_body">YouTube Music সংযুক্ত করুন এবং আপনার প্লেলিস্ট, পছন্দের গান ও লাইব্রেরি খুঁজে নিন।</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">সাইন ইন সম্পূর্ণ হয়নি। আবার চেষ্টা করুন বা অ্যাকাউন্ট ছাড়াই চালিয়ে যান।</string>
     <string name="onboarding_youtube_music_skip">অ্যাকাউন্ট ছাড়াই চালিয়ে যান</string>
     <string name="onboarding_youtube_music_title">আপনার গান, এখানেও</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">উজ্জ্বল</string>
     <string name="orbit_eq_center">কেন্দ্র</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">বিন্দুটি টানুন: প্রান্তের যত কাছে, সুর তত জোরালো</string>
     <string name="orbit_eq_title">কক্ষপথ</string>
     <string name="orbit_eq_warm">উষ্ণ</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">সক্রিয় প্রোফাইল</string>
     <string name="parametric_eq_add_band">ফিল্টার যোগ করুন</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">ফিল্টার সরান</string>
     <string name="parametric_eq_reset">প্যারামেট্রিক ইকুয়ালাইজার রিসেট করুন</string>
     <string name="parametric_eq_save_profile">প্রোফাইল সংরক্ষণ করুন</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">সক্রিয়</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">ফ্রিকোয়েন্সি রেসপন্স</string>
     <string name="parametric_profile_save">সংরক্ষণ করুন</string>
     <string name="parametric_profile_your_profiles">আপনার প্রোফাইল</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">কালেকশন</string>
     <string name="personal_collection_values_1">ব্যক্তিগত কালেকশন</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">এই ডিভাইসে M3U, M3U8 বা JSON</string>
     <string name="personal_collection_values_8">তালিকার লিংক</string>
     <string name="personal_collection_values_9">নিজের সার্ভার থেকে ইমপোর্ট করুন এবং হালনাগাদ রাখুন</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">আপনি যাঁদের শোনেন</string>
     <string name="personalized_search_back_to_album">অ্যালবাম %s-এ ফিরে যান</string>
     <string name="personalized_search_find_more_like">%s-এর মতো আরও খুঁজুন</string>
     <string name="personalized_search_search_artist">শিল্পী %s খুঁজুন</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">বিঘ্নের পরের বাফার</string>
     <string name="playback_buffer_automatic">স্বয়ংক্রিয়</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">স্বয়ংক্রিয়ে ফিরিয়ে নিন</string>
     <string name="playback_buffer_start">শুরুর বাফার</string>
     <string name="playback_buffer_title">প্লেব্যাক বাফার</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">স্বয়ংক্রিয়ভাবে সিঙ্ক করুন</string>
     <string name="playlist_sync_auto_sync_body">সম্পাদনার পরে এবং Levyra খুললে</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">যেসব গানের YouTube Music-এ সংস্করণ নেই এবং শুধু Levyra-তে থাকবে: {count}</string>
     <string name="playlist_sync_up_to_date">ইতিমধ্যে আপডেট</string>
     <string name="playlist_sync_waiting">কিছু সরানো অপেক্ষায় আছে, যতক্ষণ না YouTube Music পুরো প্লেলিস্ট দেয়</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">ইতিহাস মুছুন</string>
     <string name="podcast_continue_listening">শোনা চালিয়ে যান</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">সাবস্ক্রাইব করা হয়েছে</string>
     <string name="podcast_subscriptions">সাবস্ক্রিপশন</string>
     <string name="podcast_title">পডকাস্ট</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">লোকাল কপি ব্যবহার করতে অডিও ফাইলে অ্যাক্সেস দিন</string>
     <string name="prefer_local_audio_subtitle">স্ট্রিমিংয়ের আগে ডিভাইসে থাকা মিল থাকা গানটি চালায়। সন্দেহ হলে Levyra স্ট্রিম করে।</string>
     <string name="prefer_local_audio_title">লোকাল অডিওকে অগ্রাধিকার দিন</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">বিট-পারফেক্ট মিক্সার</string>
     <string name="pure_direct_native_bit_perfect_applied">প্রয়োগ করা হয়েছে</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">অনুরোধ করা আউটপুট থেকে ভিন্ন</string>
     <string name="pure_direct_native_system">ফোন ও ROM</string>
     <string name="pure_direct_native_unknown">এই Android সংস্করণে শনাক্ত করা যায় না</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect বন্ধ করুন</string>
     <string name="pure_direct_actions_enable">PureDirect চালু করুন</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">হার্ডওয়্যার ভলিউম</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">দেশ</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">অন্যান্য</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">অজানা দেশ</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">প্রিয় রেডিও স্টেশন</string>
     <string name="radio_library_values_1">আমার স্টেশন</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">একটি নাম লিখুন (১–১৬০ অক্ষর)।</string>
     <string name="radio_library_values_8">লগইন তথ্য ছাড়া সর্বজনীন HTTP বা HTTPS URL লিখুন।</string>
     <string name="radio_library_values_9">এই স্ট্রিম আগে থেকেই সংরক্ষিত।</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">আপনার জন্য রেডিও</string>
     <string name="radio_tab_for_you_subtitle">আপনার শোনা শিল্পীদের থেকে অফুরন্ত স্টেশন</string>
     <string name="radio_tab_podcasts_subtitle">আপনার শো, নতুন পর্ব ও আবিষ্কার</string>
     <string name="radio_tab_tab">রেডিও</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">অ্যাপের মেনু ও লেখা</string>
     <string name="regional_app_language_title">অ্যাপের ভাষা</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">চার্ট, নতুন রিলিজ ও পরামর্শ</string>
     <string name="regional_content_country_title">কনটেন্টের দেশ</string>
     <string name="regional_fallback_note">গানের এই ভাষায় সংস্করণ না থাকলে মানক অডিও বাজবে।</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">অ্যালবাম</string>
     <string name="replay_gain_clipping_protection">ক্লিপিং সুরক্ষা</string>
     <string name="replay_gain_peak_aware">ReplayGain পিক মান ব্যবহার করুন</string>
     <string name="replay_gain_smart">স্মার্ট</string>
     <string name="replay_gain_track">ট্র্যাক</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">সংগীতের সঙ্গে দিন</string>
     <string name="music_experience_chapters">অধ্যায়</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">ডিভাইসে ফাইল ও অডিও ট্র্যাক পরীক্ষা করে। সম্পূর্ণ অডিও ডিকোড বা চেকসাম যাচাই করে না।</string>
     <string name="music_experience_unavailable">ফাইল পরীক্ষা করা যায়নি</string>
     <string name="music_experience_unreadable">অডিও পড়া যাচ্ছে না</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">লাইব্রেরি থেকে সরান</string>
     <string name="saved_playlist_save">লাইব্রেরিতে সংরক্ষণ করুন</string>
     <string name="saved_playlist_section">সংরক্ষিত প্লেলিস্ট</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">ব্রাউজ করুন</string>
     <string name="search_browse_levyra_picks">Levyra-র বাছাই</string>
     <string name="search_browse_moods_and_genres">মুড ও ঘরানা</string>
     <string name="search_browse_new_releases_detail">নতুন অ্যালবাম ও সিঙ্গেল</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">অ্যালবাম</string>
     <string name="search_discography_discography">ডিস্কোগ্রাফি</string>
     <string name="search_discography_featured_on">যেখানে আছে</string>
     <string name="search_discography_playlist">প্লেলিস্ট</string>
     <string name="search_discography_single">সিঙ্গেল</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">অংশ পুনরাবৃত্তি</string>
     <string name="section_loop_set_end">শেষ বিন্দুর জন্য ট্যাপ করুন</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">অ্যাপ থেকে বের হন</string>
     <string name="settings_footer_legal_information">আইনি তথ্য</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">এখান থেকে শেয়ার করুন</string>
     <string name="share_moment_from_template">{time} থেকে</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">টাইমার চালু</string>
     <string name="sleep_timer_choose_duration">কখন গান থামবে তা বেছে নিন</string>
     <string name="sleep_timer_ends_at">শেষ হবে</string>
     <string name="sleep_timer_fade_active">ধীরে কমানো চালু</string>
     <string name="sleep_timer_minute_unit">মিনিট</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">অ্যালার্ম প্রস্তুত ও নির্ভরযোগ্য</string>
     <string name="smart_listening_built_in_tone_name">ভোরের ঐকতান</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">প্রিভিউ থামান</string>
     <string name="smart_listening_timbre_softening_subtitle">ইকুয়ালাইজার পরিবর্তন না করে উচ্চ ফ্রিকোয়েন্সি কোমল করে</string>
     <string name="smart_listening_timbre_softening_title">সুরের তীক্ষ্ণতা কমান</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">হোমে পিন করুন</string>
     <string name="speed_dial_album">অ্যালবাম</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">ক্রম বদলাতে চেপে ধরে টানুন</string>
     <string name="speed_dial_song">গান</string>
     <string name="speed_dial_title">পিন করা</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">প্রতিটি আপডেটে অনেক সময় আর পরিশ্রম লাগে। আমি টাকা চাই না: ধন্যবাদ জানাতে চাইলে GitHub-এ একটি স্টার দিন। আগেই দিয়ে থাকলে আন্তরিক ধন্যবাদ। শুনে আনন্দ পান।</string>
     <string name="star_thanks_done">দিয়েছি, ধন্যবাদ</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra-এর লোগো</string>
     <string name="star_thanks_star">স্টার দিন</string>
     <string name="star_thanks_title">Levyra বিনামূল্যে</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">পোস্ট</string>
     <string name="story_post_values_1">ফোল্ডার ইমপোর্ট</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">গান</string>
     <string name="story_post_values_8">ক্যাপশন</string>
     <string name="story_post_values_9">ক্যাপশন নেই</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra একজন ডেভেলপার তৈরি করেন, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া। এটি আপনার গান শোনা ভালো করলে, ছোট একটি অনুদান এটিকে চালিয়ে যেতে সাহায্য করে।</string>
     <string name="support_donation_one_time">একবারের অনুদান</string>
     <string name="support_donation_recurring">মাসিক বা একবার</string>
     <string name="support_donation_subtitle">ফ্রি, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া। একটি অনুদান এটিকে এভাবেই রাখে।</string>
     <string name="support_donation_title">Levyra-কে সমর্থন করুন</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">দিনের শ্রোতা</string>
     <string name="taste_card_early_riser">ভোরের পাখি</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">প্রিয় শিল্পীদের প্রতি বিশ্বস্ত।</string>
     <string name="taste_card_night_owl">রাতজাগা পাখি</string>
     <string name="taste_card_your_sound">আপনার সাউন্ড</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">অ্যালবাম</string>
     <string name="track_credits_artists">শিল্পী</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">ক্রেডিট পাওয়া যাচ্ছে না</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">লিখেছেন</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">পছন্দ নয়</string>
     <string name="track_dislike_remove_dislike">অপছন্দ সরান</string>
     <string name="track_dislike_skipped">অটোপ্লেতে বাদ দেওয়া হয়</string>
     <string name="track_dislike_undo">পূর্বাবস্থায় ফেরান</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">সিঙ্ক করা গানের কথা এখন সরাসরি প্লেয়ারের ভেতরেই থাকতে পারে।</string>
     <string name="update_release_highlights_2512_1">ভিডিও মোডে উপলব্ধ কোয়ালিটি বেছে নেওয়া যায় এবং অ্যাডাপটিভ স্ট্রিম আরও নির্ভরযোগ্যভাবে চলে।</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">অফিশিয়াল GitHub APK · ইনস্টলের আগে প্যাকেজ ও সাইনিং পরিচয় যাচাই করা হয়</string>
     <string name="update_release_release_ready">আপডেট প্রস্তুত</string>
     <string name="update_release_release_to">নতুন</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">সিঙ্ক করা গানের কথা এখন সরাসরি প্লেয়ারের ভেতরেই থাকতে পারে।</string>
     <string name="update_2512_highlight_1">ভিডিও মোডে উপলব্ধ কোয়ালিটি বেছে নেওয়া যায় এবং অ্যাডাপটিভ স্ট্রিম আরও নির্ভরযোগ্যভাবে চলে।</string>
     <string name="update_2512_highlight_2">রেডিও, সারি ও আবিষ্কার এখন ডুপ্লিকেট রেকর্ডিং আরও ভালোভাবে এড়ায় এবং সরানো গানকে সম্মান করে।</string>
     <string name="update_2512_highlight_3">সার্চের প্লেলিস্ট আর একাধিক লিংক শেয়ার করা এখন সহজে পর্যালোচনা ও পরিচালনা করা যায়।</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">অ্যাক্সেস হারিয়েছে — আবার লিংক করুন</string>
     <string name="vault_sync_file_access_refused">এই অ্যাপ ফাইলের অ্যাক্সেস রাখতে পারে না; অন্য জায়গা বেছে নিন</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">{time}-এ আপডেট হয়েছে</string>
     <string name="vault_sync_file_use_existing">বিদ্যমান সিঙ্ক ফাইল ব্যবহার করুন</string>
     <string name="vault_sync_file_use_existing_subtitle">অন্য ডিভাইসে তৈরি ফাইলটি বেছে নিন</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">প্লেলিস্ট ইমপোর্ট</string>
     <string name="playlist_import_hub_hero_title">আপনার প্লেলিস্ট ইমপোর্ট করুন</string>
