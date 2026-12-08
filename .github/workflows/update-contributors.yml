@@ -1,0 +1,99 @@
+name: Update Contributor Wall
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-contributors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Refresh README Contributor Wall
+    if: >-
+      github.event_name != 'push' ||
+      !endsWith(github.actor, '[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+
+    steps:
+      - name: Wait for concurrent badge writer on push
+        if: github.event_name == 'push'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+            const activeStatuses = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested']);
+            for (let attempt = 0; attempt < 24; attempt += 1) {
+              const response = await github.rest.actions.listWorkflowRuns({
+                owner,
+                repo,
+                workflow_id: 'update-readme-badges.yml',
+                head_sha: sha,
+                per_page: 5,
+              });
+              const active = response.data.workflow_runs.some(run => activeStatuses.has(run.status));
+              if (!active) break;
+              core.info(`Waiting for update-readme-badges.yml on ${sha} to finish before updating README.md.`);
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Update contributor wall in README
+        run: node scripts/update-contributors.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Commit updated contributor wall
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- README.md docs/assets/contributors && [ -z "$(git status --porcelain -- docs/assets/contributors)" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/assets/contributors
+          git commit -m "chore: update contributor wall"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "Failed to push contributor wall update after 3 attempts." >&2
+              exit 1
+            fi
+            git fetch origin main
+            git rebase origin/main
+            node scripts/update-contributors.mjs
+            if ! git diff --quiet -- README.md docs/assets/contributors || [ -n "$(git status --porcelain -- docs/assets/contributors)" ]; then
+              git add README.md docs/assets/contributors
+              git commit --amend --no-edit
+            fi
+          done
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}

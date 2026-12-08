@@ -341,6 +341,7 @@ private fun StationRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val strings = LocalStrings.current
     Row(
         modifier
             .clip(RoundedCornerShape(20.dp))
@@ -376,7 +377,7 @@ private fun StationRow(
         IconButton(onClick = onToggleFavorite) {
             Icon(
                 if (favorite) LevyraIcons.HeartFilled else LevyraIcons.Heart,
-                contentDescription = null,
+                contentDescription = if (favorite) strings.removeFromFavorites else strings.addToFavorites,
                 tint = if (favorite) SectionTints.Rose else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp)
             )
