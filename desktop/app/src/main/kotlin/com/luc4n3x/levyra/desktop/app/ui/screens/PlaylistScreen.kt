@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.ArtworkHeaderBackdrop
 import com.luc4n3x.levyra.desktop.app.ui.components.EmptyState
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraOption
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraOptionPicker
 import com.luc4n3x.levyra.desktop.app.ui.components.ScrollableColumn
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackRow
@@ -38,9 +40,14 @@ import com.luc4n3x.levyra.desktop.app.ui.components.TrackRowAction
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
+import com.luc4n3x.levyra.desktop.core.model.Track
 import com.luc4n3x.levyra.desktop.core.storage.LocalPlaylist
 import com.luc4n3x.levyra.desktop.core.storage.PlaylistSyncLink
+import com.luc4n3x.levyra.domain.PlaylistSortFields
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
+import com.luc4n3x.levyra.domain.sortPlaylistEntries
 import com.luc4n3x.levyra.ui.i18n.PlaylistSyncText
+import com.luc4n3x.levyra.ui.i18n.label
 import com.luc4n3x.levyra.ui.i18n.playlistSyncCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 
@@ -59,6 +66,8 @@ fun PlaylistScreen(
     syncLink: PlaylistSyncLink? = null,
     syncing: Boolean = false,
     onOpenSync: () -> Unit = {},
+    sort: PlaylistTrackSort = PlaylistTrackSort.Custom,
+    onSort: (PlaylistTrackSort) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val strings = LocalStrings.current
@@ -71,6 +80,7 @@ fun PlaylistScreen(
     }
 
     val listState = rememberLazyListState()
+    val tracks = remember(playlist.tracks, sort) { sortedPlaylistTracks(playlist.tracks, sort) }
     ScrollableColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
@@ -191,14 +201,29 @@ fun PlaylistScreen(
             item {
                 EmptyState(icon = LevyraIcons.Playlist, title = strings.playlistEmpty)
             }
+        } else if (playlist.tracks.size > 1) {
+            item(key = PLAYLIST_SORT_KEY) {
+                val sharedStrings = remember(strings.languageCode) { SharedStrings.forCode(strings.languageCode) }
+                val options = remember(sharedStrings) {
+                    PlaylistTrackSort.entries.map { LevyraOption(id = it.name, label = it.label(sharedStrings)) }
+                }
+                LevyraOptionPicker(
+                    label = sharedStrings.librarySortBy,
+                    options = options,
+                    selectedId = sort.name,
+                    contentDescription = sharedStrings.librarySortBy,
+                    onSelect = { id -> onSort(PlaylistTrackSort.fromStorage(id)) },
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
         }
 
-        itemsIndexed(playlist.tracks, key = { _, track -> track.id }) { index, track ->
+        itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
             TrackRow(
                 track = track,
                 isCurrent = track.id == actions.currentTrackId,
                 isFavorite = actions.isFavorite(track),
-                onPlay = { actions.onPlay(playlist.tracks, index) },
+                onPlay = { actions.onPlay(tracks, index) },
                 onPlayNext = { actions.onPlayNext(track) },
                 onEnqueue = { actions.onEnqueue(track) },
                 onToggleFavorite = { actions.onToggleFavorite(track) },
@@ -214,3 +239,7 @@ fun PlaylistScreen(
 }
 
 private const val PLAYLIST_HERO_KEY = "playlist-hero"
+private const val PLAYLIST_SORT_KEY = "playlist-sort"
+
+fun sortedPlaylistTracks(tracks: List<Track>, sort: PlaylistTrackSort): List<Track> =
+    sortPlaylistEntries(tracks, sort) { PlaylistSortFields(it.title, it.artist, 0L, it.durationMs) }

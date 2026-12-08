@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.core.model
 
+import com.luc4n3x.levyra.domain.boundedPlaylistTrackSorts
 import java.util.Locale
 import kotlinx.serialization.Serializable
 
@@ -181,7 +182,8 @@ data class DesktopSettings(
     val outputLatencyOffsetMs: Int = 0,
     val relayActivated: Boolean = false,
     val relayVisible: Boolean = true,
-    val relayDeviceName: String = ""
+    val relayDeviceName: String = "",
+    val playlistTrackSorts: Map<String, String> = emptyMap()
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 
@@ -205,7 +207,8 @@ data class DesktopSettings(
         vlcDirectory = vlcDirectory.trim(),
         audioOutputDeviceId = audioOutputDeviceId.trim().take(MAX_OUTPUT_DEVICE_ID_LENGTH),
         equalizer = equalizer.sanitized(),
-        outputLatencyOffsetMs = outputLatencyOffsetMs.coerceIn(-MAX_OUTPUT_LATENCY_OFFSET_MS, MAX_OUTPUT_LATENCY_OFFSET_MS)
+        outputLatencyOffsetMs = outputLatencyOffsetMs.coerceIn(-MAX_OUTPUT_LATENCY_OFFSET_MS, MAX_OUTPUT_LATENCY_OFFSET_MS),
+        playlistTrackSorts = playlistTrackSorts.boundedPlaylistTrackSorts()
     )
 
     companion object {

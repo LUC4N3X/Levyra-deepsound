@@ -1,7 +1,10 @@
 package com.luc4n3x.levyra.ui.library
 
 import com.luc4n3x.levyra.domain.PlaylistItem
+import com.luc4n3x.levyra.domain.PlaylistSortFields
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.sortPlaylistEntries
 
 internal typealias PlaylistSearchIndex = Map<String, String>
 
@@ -44,89 +47,28 @@ internal fun clearPlaylistTrackSelection(): Set<String> = emptySet()
 internal fun selectedPlaylistTracks(tracks: List<Track>, selectedKeys: Set<String>): List<Track> =
     tracks.filter { playlistEntryKey(it) in selectedKeys }
 
-internal enum class PlaylistTrackSort {
-    Custom,
-    TitleAscending,
-    TitleDescending,
-    NewestFirst,
-    OldestFirst,
-    ShortestFirst,
-    LongestFirst
-}
-
-private class PlaylistSortEntry<T>(
-    val value: T,
-    val position: Int,
-    val title: String,
-    val artist: String,
-    val addedAt: Long,
-    val durationMs: Long
-)
-
-private fun <T> playlistSortComparator(sort: PlaylistTrackSort): Comparator<PlaylistSortEntry<T>>? {
-    val titleOrder = compareBy<PlaylistSortEntry<T>> { it.title.isEmpty() }.thenBy { it.title }
-    val tieBreak = compareBy<PlaylistSortEntry<T>> { it.artist }.thenBy { it.position }
-    val durationKnown = compareBy<PlaylistSortEntry<T>> { it.durationMs <= 0L }
-    return when (sort) {
-        PlaylistTrackSort.Custom -> null
-        PlaylistTrackSort.TitleAscending -> titleOrder.then(tieBreak)
-        PlaylistTrackSort.TitleDescending -> compareBy<PlaylistSortEntry<T>> { it.title.isEmpty() }
-            .thenByDescending { it.title }
-            .then(tieBreak)
-        PlaylistTrackSort.NewestFirst -> compareByDescending<PlaylistSortEntry<T>> { it.addedAt }
-            .thenByDescending { it.position }
-        PlaylistTrackSort.OldestFirst -> compareBy<PlaylistSortEntry<T>> { it.addedAt }
-            .thenBy { it.position }
-        PlaylistTrackSort.ShortestFirst -> durationKnown
-            .thenBy { it.durationMs }
-            .then(titleOrder)
-            .then(tieBreak)
-        PlaylistTrackSort.LongestFirst -> durationKnown
-            .thenByDescending { it.durationMs }
-            .then(titleOrder)
-            .then(tieBreak)
+internal fun sortPlaylistTracks(tracks: List<Track>, sort: PlaylistTrackSort): List<Track> =
+    sortPlaylistEntries(tracks, sort) { track ->
+        PlaylistSortFields(track.title, track.artist, track.playlistAddedAt, track.durationMs)
     }
-}
 
-internal fun sortPlaylistTracks(tracks: List<Track>, sort: PlaylistTrackSort): List<Track> {
-    if (tracks.size < 2) return tracks
-    val comparator = playlistSortComparator<Track>(sort) ?: return tracks
-    return tracks.mapIndexed { index, track ->
-        PlaylistSortEntry(
-            value = track,
-            position = index,
-            title = normalizeLibraryText(track.title),
-            artist = normalizeLibraryText(track.artist),
-            addedAt = track.playlistAddedAt,
-            durationMs = track.durationMs
-        )
-    }.sortedWith(comparator).map { it.value }
-}
-
-internal fun sortPlaylistItems(items: List<PlaylistItem>, sort: PlaylistTrackSort): List<PlaylistItem> {
-    if (items.size < 2) return items
-    val comparator = playlistSortComparator<PlaylistItem>(sort) ?: return items
-    return items.mapIndexed { index, item ->
+internal fun sortPlaylistItems(items: List<PlaylistItem>, sort: PlaylistTrackSort): List<PlaylistItem> =
+    sortPlaylistEntries(items, sort) { item ->
         when (item) {
-            is PlaylistItem.Song -> PlaylistSortEntry<PlaylistItem>(
-                value = item,
-                position = index,
-                title = normalizeLibraryText(item.track.title),
-                artist = normalizeLibraryText(item.track.artist),
-                addedAt = item.track.playlistAddedAt,
-                durationMs = item.track.durationMs
+            is PlaylistItem.Song -> PlaylistSortFields(
+                item.track.title,
+                item.track.artist,
+                item.track.playlistAddedAt,
+                item.track.durationMs
             )
-            is PlaylistItem.Album -> PlaylistSortEntry<PlaylistItem>(
-                value = item,
-                position = index,
-                title = normalizeLibraryText(item.entry.album.title),
-                artist = normalizeLibraryText(item.entry.album.artist),
-                addedAt = item.entry.addedAt,
-                durationMs = item.entry.durationMs
+            is PlaylistItem.Album -> PlaylistSortFields(
+                item.entry.album.title,
+                item.entry.album.artist,
+                item.entry.addedAt,
+                item.entry.durationMs
             )
         }
-    }.sortedWith(comparator).map { it.value }
-}
+    }
 
 internal fun buildPlaylistItemSearchIndex(items: List<PlaylistItem>): PlaylistSearchIndex =
     items.associate { item ->

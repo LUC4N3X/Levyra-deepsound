@@ -137,6 +137,8 @@ import com.luc4n3x.levyra.domain.BatchDownloadState
 import com.luc4n3x.levyra.domain.OfflineDownloadTask
 import com.luc4n3x.levyra.domain.Playlist
 import com.luc4n3x.levyra.domain.PlaylistCoverMode
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
+import com.luc4n3x.levyra.ui.i18n.label
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
@@ -852,16 +854,6 @@ internal fun PlaylistCoverArt(
             )
         }
     }
-}
-
-internal fun PlaylistTrackSort.label(strings: LevyraStrings): String = when (this) {
-    PlaylistTrackSort.Custom -> strings.librarySortCustomOrder
-    PlaylistTrackSort.TitleAscending -> strings.librarySortAscending
-    PlaylistTrackSort.TitleDescending -> strings.librarySortDescending
-    PlaylistTrackSort.NewestFirst -> strings.librarySortNewestFirst
-    PlaylistTrackSort.OldestFirst -> strings.librarySortOldestFirst
-    PlaylistTrackSort.ShortestFirst -> strings.librarySortShortestFirst
-    PlaylistTrackSort.LongestFirst -> strings.librarySortLongestFirst
 }
 
 private val PlaylistTrackSort.icon: ImageVector

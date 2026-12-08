@@ -82,6 +82,7 @@ import com.luc4n3x.levyra.desktop.core.podcast.PodcastLocale
 import com.luc4n3x.levyra.desktop.app.ui.screens.NowPlayingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.OnboardingScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistScreen
+import com.luc4n3x.levyra.desktop.app.ui.screens.sortedPlaylistTracks
 import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistSyncDialog
 import com.luc4n3x.levyra.desktop.app.ui.screens.BrowseTile
 import com.luc4n3x.levyra.desktop.app.ui.screens.SearchScreen
@@ -92,6 +93,8 @@ import com.luc4n3x.levyra.desktop.app.ui.theme.LocalAccentColor
 import com.luc4n3x.levyra.desktop.core.model.SearchFilter
 import com.luc4n3x.levyra.desktop.core.model.CollectionKind
 import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
+import com.luc4n3x.levyra.domain.withPlaylistTrackSort
 import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.player.VlcNativeLocator
 import java.awt.Desktop
@@ -514,6 +517,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     val syncingPlaylists by model.playlistSync.syncing.collectAsState()
                                                     val youtubeMusicSignedIn by model.youtubeMusicAccounts.accounts.collectAsState()
                                                     var syncDialogOpen by remember(openPlaylistId) { mutableStateOf(false) }
+                                                    val playlistSort = PlaylistTrackSort.fromStorage(settings.playlistTrackSorts[openPlaylistId])
                                                     if (syncDialogOpen && playlist != null) {
                                                         PlaylistSyncDialog(
                                                             sync = model.playlistSync,
@@ -534,7 +538,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                         actions = actions,
                                                         onBack = model::back,
                                                         onPlayAll = {
-                                                            playlist?.let { actions.onPlay(it.tracks, 0) }
+                                                            playlist?.let { actions.onPlay(sortedPlaylistTracks(it.tracks, playlistSort), 0) }
                                                         },
                                                         onShuffleAll = {
                                                             playlist?.let {
@@ -584,7 +588,18 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                         },
                                                         syncLink = syncLink,
                                                         syncing = playlist?.id in syncingPlaylists,
-                                                        onOpenSync = { syncDialogOpen = true }
+                                                        onOpenSync = { syncDialogOpen = true },
+                                                        sort = playlistSort,
+                                                        onSort = { sort ->
+                                                            playlist?.let { target ->
+                                                                model.updateSettings {
+                                                                    it.copy(
+                                                                        playlistTrackSorts = it.playlistTrackSorts
+                                                                            .withPlaylistTrackSort(target.id, sort.storageValue)
+                                                                    )
+                                                                }
+                                                            }
+                                                        }
                                                     )
                                                 }
 
