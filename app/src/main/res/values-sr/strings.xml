@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Повезивање са плејером</string>
     <string name="car_now_playing">Сада свира</string>
     <string name="car_queue">Ред</string>
-    <string name="notification_favorite_add">Додај у омиљено</string>
-    <string name="notification_favorite_remove">Уклони из омиљеног</string>
-    <string name="notification_shuffle_enable">Укључи насумично</string>
-    <string name="notification_shuffle_disable">Искључи насумично</string>
-    <string name="notification_repeat_off">Понављање искључено</string>
-    <string name="notification_repeat_all">Понови све</string>
-    <string name="notification_repeat_one">Понови једну</string>
-    <string name="tile_recognize_music">Препознај музику</string>
-    <string name="tile_playback">Репродукција</string>
-    <string name="shortcut_search">Претрага</string>
-    <string name="shortcut_library">Библиотека</string>
-    <string name="shortcut_recognition">Препознај музику</string>
-    <string name="shortcut_resume">Настави репродукцију</string>
-    <string name="widget_original_label">Оригинални (подразумевани)</string>
-    <string name="widget_studio_mini_desc">Компактни плејер са омотом</string>
-    <string name="widget_studio_slim_desc">Танке контроле у једном реду</string>
-    <string name="widget_studio_expressive_desc">Потпуни плејер са напретком</string>
-    <string name="widget_studio_hero_desc">Велики омот, премиум плејер</string>
-    <string name="widget_studio_immersive_desc">Омот, ред, текстови и још</string>
-    <string name="widget_studio_vinyl_desc">Плејер са омотом у стилу винила</string>
-    <string name="widget_studio_quick_desc">Flow, омиљено, преузимања и још</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Музика оптимизована за Android Auto</string>
     <string name="car_home_subtitle">Брзи миксеви, офлајн и топ листе</string>
@@ -75,10 +54,32 @@
     <string name="car_album_unavailable">Албум није доступан</string>
     <string name="car_artist_unavailable">Извођач није доступан</string>
     <string name="car_item_unavailable">Ставка није доступна</string>
-    <string name="car_artist_folder_subtitle">Песме, омиљено и предлози</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d песма</item>
         <item quantity="few">%1$d песме</item>
         <item quantity="other">%1$d песама</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Песме, омиљено и предлози</string>
+    <string name="notification_favorite_add">Додај у омиљено</string>
+    <string name="notification_favorite_remove">Уклони из омиљеног</string>
+    <string name="notification_shuffle_enable">Укључи насумично</string>
+    <string name="notification_shuffle_disable">Искључи насумично</string>
+    <string name="notification_repeat_off">Понављање искључено</string>
+    <string name="notification_repeat_all">Понови све</string>
+    <string name="notification_repeat_one">Понови једну</string>
+    <string name="tile_recognize_music">Препознај музику</string>
+    <string name="tile_playback">Репродукција</string>
+    <string name="shortcut_search">Претрага</string>
+    <string name="shortcut_library">Библиотека</string>
+    <string name="shortcut_recognition">Препознај музику</string>
+    <string name="shortcut_resume">Настави репродукцију</string>
+    <string name="widget_original_label">Оригинални (подразумевани)</string>
+    <string name="widget_studio_mini_desc">Компактни плејер са омотом</string>
+    <string name="widget_studio_slim_desc">Танке контроле у једном реду</string>
+    <string name="widget_studio_expressive_desc">Потпуни плејер са напретком</string>
+    <string name="widget_studio_hero_desc">Велики омот, премиум плејер</string>
+    <string name="widget_studio_immersive_desc">Омот, ред, текстови и још</string>
+    <string name="widget_studio_vinyl_desc">Плејер са омотом у стилу винила</string>
+    <string name="widget_studio_quick_desc">Flow, омиљено, преузимања и још</string>
 </resources>
