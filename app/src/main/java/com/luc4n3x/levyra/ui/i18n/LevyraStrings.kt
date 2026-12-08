@@ -1807,8 +1807,10 @@ class LevyraStrings private constructor(
 
         private val builtBundles = java.util.concurrent.ConcurrentHashMap<String, LevyraStrings>()
 
-        fun cachedOrNull(code: String): LevyraStrings? =
-            builtBundles[LevyraLanguageCatalog.normalize(code)]
+        fun cachedOrNull(code: String): LevyraStrings? {
+            val normalized = LevyraLanguageCatalog.normalize(code)
+            return builtBundles[normalized]
+        }
 
         fun isLoaded(code: String): Boolean =
             cachedOrNull(code) != null && LevyraL10n.isAppLoaded(code)

@@ -182,7 +182,7 @@ fun TrackRow(
             IconButton(onClick = { menuExpanded = true }) {
                 Icon(
                     imageVector = LevyraIcons.More,
-                    contentDescription = null,
+                    contentDescription = strings.moreOptions,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )

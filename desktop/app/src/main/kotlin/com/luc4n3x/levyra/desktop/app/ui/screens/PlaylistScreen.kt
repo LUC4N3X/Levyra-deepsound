@@ -82,7 +82,7 @@ fun PlaylistScreen(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = LevyraIcons.ChevronLeft,
-                        contentDescription = null,
+                        contentDescription = strings.navBack,
                         modifier = Modifier.size(20.dp)
                     )
                 }

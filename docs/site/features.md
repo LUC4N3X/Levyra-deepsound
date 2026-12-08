@@ -5,7 +5,7 @@ Levyra brings together native media playback, discovery feeds, local downloads, 
 ## Playback
 
 - Native Media3 and ExoPlayer pipeline on Android.
-- Standalone libvlc playback engine on Windows.
+- Standalone libvlc playback engine on Windows and Linux.
 - Full queue management with shuffle, repeat, and custom Queue Spaces.
 - Gapless playback and adjustable crossfade.
 - ReplayGain and loudness normalization.
@@ -40,7 +40,7 @@ Levyra brings together native media playback, discovery feeds, local downloads, 
 
 ## Downloads and offline listening
 
-Downloaded tracks are saved as standard M4A files directly to your storage with embedded metadata:
+Downloaded tracks save to your storage as standard audio files (including optional lossless FLAC when matched) with embedded metadata:
 
 - Track title, artist, and album tags
 - High-resolution embedded artwork

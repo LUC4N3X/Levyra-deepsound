@@ -19,6 +19,8 @@ class DesktopStringsTest {
                 strings.navLibrary,
                 strings.navSettings,
                 strings.navNowPlaying,
+                strings.navBack,
+                strings.moreOptions,
                 strings.searchPlaceholder,
                 strings.searchExploreTitle,
                 strings.homeGreeting,

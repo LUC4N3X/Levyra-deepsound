@@ -1,6 +1,6 @@
 # FAQ & Troubleshooting
 
-Here are quick solutions for the most common issues on Android and Windows.
+Here are quick solutions for common issues on Android, Windows, and Linux.
 
 ## Android cannot install the APK
 
@@ -75,6 +75,16 @@ If the Windows application does not open:
 4. Download the latest release package and extract or reinstall it.
 
 If the problem continues, open an issue on GitHub including your Windows version and any error logs generated.
+
+## Linux Desktop fails to start or lacks tray controls
+
+If the Linux application does not launch or playback fails:
+
+1. Verify that system VLC and libVLC (`libvlc5` and `vlc-plugin-base` on Debian/Ubuntu, or VLC from your distribution's packages on RPM/portable installs) are installed.
+2. Check that your graphical session exposes a D-Bus session bus if MPRIS media controls are unavailable.
+3. On GNOME or desktops without a supported system tray, closing the window exits Levyra normally unless a tray extension is enabled.
+
+If the problem continues, open an issue on GitHub including your Linux distribution, desktop environment (Wayland or X11), libVLC version, and any error logs.
 
 ## Report a bug
 

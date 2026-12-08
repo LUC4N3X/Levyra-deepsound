@@ -261,6 +261,12 @@ data class LevyraStrings(
     val save: String,
     val close: String
 ) {
+    val navBack: String
+        get() = SharedLevyraStrings.forCode(languageCode).back
+
+    val moreOptions: String
+        get() = SharedLevyraStrings.forCode(languageCode).options
+
     fun formatPlaylistOverwriteConfirm(fileName: String): String {
         val safeName = fileName.trim().let { name ->
             if (LevyraLanguageCatalog.isRtl(languageCode) && name.isNotBlank()) "\u2068$name\u2069" else name
