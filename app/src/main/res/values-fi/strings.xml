@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Yhdistetään soittimeen</string>
     <string name="car_now_playing">Nyt soi</string>
     <string name="car_queue">Jono</string>
-    <string name="notification_favorite_add">Lisää suosikkeihin</string>
-    <string name="notification_favorite_remove">Poista suosikeista</string>
-    <string name="notification_shuffle_enable">Ota satunnaistoisto käyttöön</string>
-    <string name="notification_shuffle_disable">Poista satunnaistoisto käytöstä</string>
-    <string name="notification_repeat_off">Toisto pois</string>
-    <string name="notification_repeat_all">Toista kaikki</string>
-    <string name="notification_repeat_one">Toista yksi</string>
-    <string name="tile_recognize_music">Tunnista musiikki</string>
-    <string name="tile_playback">Toisto</string>
-    <string name="shortcut_search">Haku</string>
-    <string name="shortcut_library">Kirjasto</string>
-    <string name="shortcut_recognition">Tunnista musiikki</string>
-    <string name="shortcut_resume">Jatka toistoa</string>
-    <string name="widget_original_label">Alkuperäinen (oletus)</string>
-    <string name="widget_studio_mini_desc">Kompakti soitin kansikuvalla</string>
-    <string name="widget_studio_slim_desc">Ohuet säätimet yhdellä rivillä</string>
-    <string name="widget_studio_expressive_desc">Täysi soitin edistymisellä</string>
-    <string name="widget_studio_hero_desc">Suuri kansikuva, premium-soitin</string>
-    <string name="widget_studio_immersive_desc">Kansikuva, jono, sanoitukset ja muuta</string>
-    <string name="widget_studio_vinyl_desc">Vinyylityylinen soitin kansikuvalla</string>
-    <string name="widget_studio_quick_desc">Flow, suosikit, lataukset ja muuta</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Autolle optimoitua musiikkia</string>
     <string name="car_home_subtitle">Pikamiksit, offline ja listat</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Albumi ei ole saatavilla</string>
     <string name="car_artist_unavailable">Artisti ei ole saatavilla</string>
     <string name="car_item_unavailable">Kohde ei ole saatavilla</string>
-    <string name="car_artist_folder_subtitle">Kappaleet, suosikit ja ehdotukset</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d kappale</item>
         <item quantity="other">%1$d kappaletta</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Kappaleet, suosikit ja ehdotukset</string>
+    <string name="notification_favorite_add">Lisää suosikkeihin</string>
+    <string name="notification_favorite_remove">Poista suosikeista</string>
+    <string name="notification_shuffle_enable">Ota satunnaistoisto käyttöön</string>
+    <string name="notification_shuffle_disable">Poista satunnaistoisto käytöstä</string>
+    <string name="notification_repeat_off">Toisto pois</string>
+    <string name="notification_repeat_all">Toista kaikki</string>
+    <string name="notification_repeat_one">Toista yksi</string>
+    <string name="tile_recognize_music">Tunnista musiikki</string>
+    <string name="tile_playback">Toisto</string>
+    <string name="shortcut_search">Haku</string>
+    <string name="shortcut_library">Kirjasto</string>
+    <string name="shortcut_recognition">Tunnista musiikki</string>
+    <string name="shortcut_resume">Jatka toistoa</string>
+    <string name="widget_original_label">Alkuperäinen (oletus)</string>
+    <string name="widget_studio_mini_desc">Kompakti soitin kansikuvalla</string>
+    <string name="widget_studio_slim_desc">Ohuet säätimet yhdellä rivillä</string>
+    <string name="widget_studio_expressive_desc">Täysi soitin edistymisellä</string>
+    <string name="widget_studio_hero_desc">Suuri kansikuva, premium-soitin</string>
+    <string name="widget_studio_immersive_desc">Kansikuva, jono, sanoitukset ja muuta</string>
+    <string name="widget_studio_vinyl_desc">Vinyylityylinen soitin kansikuvalla</string>
+    <string name="widget_studio_quick_desc">Flow, suosikit, lataukset ja muuta</string>
 </resources>

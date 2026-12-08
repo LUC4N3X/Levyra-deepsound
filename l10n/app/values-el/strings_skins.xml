@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Είδος</string>
     <string name="apple_artist_hometown">Τόπος καταγωγής</string>
     <string name="apple_artist_top_videos">Κορυφαία βίντεο</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Αυτόματη κύλιση</string>
     <string name="apple_lyrics_lyrics_style">Στυλ στίχων</string>
     <string name="apple_lyrics_original_lyrics">Αρχικοί στίχοι</string>
     <string name="apple_lyrics_skin_default">Προεπιλογή θέματος</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Άλμπουμ</string>
     <string name="apple_music_search_artist">Καλλιτέχνης</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlist</string>
     <string name="apple_music_search_song">Τραγούδι</string>
     <string name="apple_music_search_top_results">Κορυφαία αποτελέσματα</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Δεν ήταν δυνατή η φόρτωση αυτής της λίστας.</string>
     <string name="apple_music_editorial_offline">Εμφανίζονται οι τελευταίες αποθηκευμένες ενότητες επιμέλειας.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d τραγούδια</string>
     <string name="apple_music_songs_one">1 τραγούδι</string>
     <string name="apple_music_updated">Ενημερώθηκε</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Ένα σκοτεινό δωμάτιο ακρόασης. Τα εξώφυλλα στέκονται σε ένα ράφι με πραγματικό βάθος και κάθε δίσκος προσγειώνεται σε ένα πικάπ.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Εφαρμογή</string>
     <string name="color_picker_brightness_label">Φωτεινότητα</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Νέο</string>
     <string name="color_picker_subtitle">Άγγιξε την παλέτα ή σύρε για ρύθμιση απόχρωσης, κορεσμού και φωτεινότητας</string>
     <string name="color_picker_title">Επιλογέας χρώματος</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Ενώνει το μίνι πρόγραμμα αναπαραγωγής και τη γραμμή πλοήγησης σε ένα συμπαγές dock κατά την κύλιση. Κύλισε προς τα πάνω για να το αναπτύξεις ξανά.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Πώς αντιδρούν το μίνι πρόγραμμα αναπαραγωγής και η γραμμή πλοήγησης κατά την κύλιση.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Εφέ κύλισης</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Κλείσιμο πλοήγησης</string>
     <string name="floating_nav_expand">Άνοιγμα πλοήγησης</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Ένα κινητό πάνελ στην άκρη της οθόνης για γρήγορη πρόσβαση σε κάθε ενότητα. Σύρε το πάνω ή κάτω ή κατά πλάτος της οθόνης για να αλλάξεις πλευρά.</string>
     <string name="floating_nav_switch_side">Μετακίνηση στην άλλη πλευρά</string>
     <string name="floating_nav_title">Αιωρούμενη πλαϊνή γραμμή</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Θόλωση</string>
     <string name="glass_studio_disabled_note">Ενεργοποιήστε το Liquid Glass στις ρυθμίσεις διεπαφής για να χρησιμοποιήσετε αυτές τις επιλογές.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Απόχρωση</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Διαφάνεια</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Προσθήκη</string>
     <string name="home_composition_albums_for_you">Άλμπουμ με βάση όσα ακούς.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Χρώματα, πρόγραμμα αναπαραγωγής, πλοήγηση και όλη η βιβλιοθήκη σου.</string>
     <string name="home_composition_to_add">Για προσθήκη</string>
     <string name="home_composition_trending_artists">Οι καλλιτέχνες που ακούγονται τώρα.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Για προχωρημένους</string>
     <string name="home_studio_apply">Εφαρμογή</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Στυλ</string>
     <string name="home_studio_subtitle">Στυλ, ενότητες και διατάξεις</string>
     <string name="home_studio_title">Προσαρμογή Αρχικής</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Με βάση όσα ακούς</string>
     <string name="home_subtitle_chart_market">Τα πιο ακουσμένα τώρα</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Νέα ονόματα για ανακάλυψη</string>
     <string name="home_subtitle_trending_artists">Δημοφιλείς κοντά σου</string>
     <string name="home_subtitle_trending_videos">Στις τάσεις τώρα</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Εμφάνιση</string>
     <string name="mini_player_studio_artwork_shape">Σχήμα εξωφύλλου</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Εκδοτική</string>
     <string name="mini_player_studio_typo_standard">Τυπική</string>
     <string name="mini_player_studio_typography">Τυπογραφία</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Ιστορικό</string>
     <string name="mono_home_all">Όλα</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Για σένα</string>
     <string name="mono_home_tracks_count">%d κομμάτια</string>
     <string name="mono_home_trending_overline">Τάσεις</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Σκοτεινός μινιμαλισμός με τη μουσική σε πρώτο πλάνο. Μονόχρωμη τυπογραφία, μία παγωμένη πινελιά και ένα dock που κινείται μαζί σου.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Στυλ</string>
     <string name="mood_style_values_1">Μικτό</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Χαρούμενο</string>
     <string name="mood_style_values_8">Το ύψος της καμπύλης είναι η ενέργεια. Ο τόνος δείχνει πόσο μελαγχολικά ή χαρούμενα ακούγονται τα τραγούδια σε αυτό το σημείο. Και τα δύο απλώς επιλέγουν τραγούδια και δεν αλλάζουν ποτέ ταχύτητα ή τονικό ύψος.</string>
     <string name="mood_style_values_9">Σημείο {n}: ενέργεια {e}%, τόνος {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Επιλογές για προχωρημένους</string>
     <string name="navigation_studio_artwork_hint">Τα χρώματα ακολουθούν το εξώφυλλο του τραγουδιού που παίζει.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Ουδέτερο</string>
     <string name="navigation_studio_tone_tonal">Τονικό</string>
     <string name="navigation_studio_tone_vivid">Έντονο</string>
-
     <!-- Prism -->
     <string name="prism_accent">Χρώμα έμφασης</string>
     <string name="prism_appearance">Εμφάνιση</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Πλάκες γραφίτη, κοφτές διαγώνιοι και μια έντονη ζώνη που παίρνει το χρώμα του εξωφύλλου.</string>
     <string name="prism_translucency">Ημιδιαφανή εφέ</string>
     <string name="prism_you_tube_music_body">Ανεπίσημο θέμα. Μαύρες επιφάνειες, διαβαθμίσεις στο χρώμα του εξωφύλλου, ετικέτες διάθεσης, στήλες γρήγορων επιλογών, επίπεδο μίνι πρόγραμμα αναπαραγωγής πάνω στη γραμμή καρτελών και πρόγραμμα αναπαραγωγής στο χρώμα του εξωφύλλου. Δεν συνδέεται με τη Google ή το YouTube ούτε εγκρίνεται από αυτά.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Άλμπουμ της εβδομάδας</string>
     <string name="qobuz_skin_artist">Καλλιτέχνης</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Κομμάτι</string>
     <string name="qobuz_skin_welcome_body">Ένα μιξ που το Levyra δημιουργεί μόνο για εσάς από όσα ακούτε.</string>
     <string name="qobuz_skin_welcome_title">Η μουσική μου επένδυση</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Λογαριασμοί και υπηρεσίες</string>
     <string name="settings_hub_advanced">Για προχωρημένους</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Σύστημα</string>
     <string name="settings_hub_video">Βίντεο</string>
     <string name="settings_hub_when_to_download">Πότε γίνεται λήψη</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Η αρχική διεπαφή του Levyra, με τις ρυθμίσεις σου.</string>
     <string name="skin_managed">Το Nocturne 78 ορίζει την εμφάνιση. Επιλέξτε Levyra Default για αλλαγές. Οι προηγούμενες επιλογές σας διατηρούνται.</string>
     <string name="skin_nocturne_body">Μαύρο AMOLED, γραφίτης και κεχριμπάρι.</string>
     <string name="skin_title">Εμφάνιση</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Ακουστικά Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Ηχείο Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Αποθήκευση</string>
     <string name="smart_audio_smart_subtitle">Ο ήχος ακολουθεί τη συσκευή που χρησιμοποιείς</string>
     <string name="smart_audio_smart_title">Έξυπνα προφίλ ήχου</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Ισορροπημένη</string>
     <string name="smart_music_adaptive_boost_now">Τρέχουσα ενίσχυση</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Τρυφερό</string>
     <string name="smart_music_tone_tense">Τεταμένο</string>
     <string name="smart_music_tone_warm">Ζεστό</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Οπτικοποιητής ήχου</string>
     <string name="spectrum_analyzer">Αναλυτής (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Συχνότητες στον χρόνο: πιο φωτεινό σημαίνει πιο δυνατό</string>
     <string name="spectrum_subtitle">Κινείται με τη μουσική στο κάτω μέρος του player</string>
     <string name="spectrum_title">Οπτικοποιητής</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: η καθημερινή σου ενημέρωση για τα πιο δημοφιλή κομμάτια αυτή τη στιγμή.</string>
     <string name="spotify_chart_done">Τέλος</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Με %1$s και πολλούς ακόμη</string>
     <string name="spotify_chart_search">Αναζήτηση</string>
     <string name="spotify_chart_sort">Ταξινόμηση</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Έξυπνο μουσικό προφίλ</string>
     <string name="spotify_home_choose_artists">Καλλιτέχνες</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Άλμπουμ και singles</string>
     <string name="spotify_home_popular_artists">Δημοφιλείς καλλιτέχνες</string>
     <string name="spotify_home_popular_radio">Συνεχές ραδιόφωνο</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Αλφαβητικά</string>
     <string name="spotify_library_creator">Δημιουργός</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Προστέθηκαν πρόσφατα</string>
     <string name="spotify_library_recents">Πρόσφατα</string>
     <string name="spotify_library_sort_by">Ταξινόμηση κατά</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Νέες κυκλοφορίες για σένα</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Σχετικά</string>
     <string name="spotify_skin_about_artist">Σχετικά με τον καλλιτέχνη</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Παρόμοια με %s</string>
     <string name="spotify_skin_songs_by">Τραγούδια: %s</string>
     <string name="spotify_skin_swipe_hint">Σύρε προς τα πάνω για να δεις περισσότερα</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Κορυφαία %d</string>
     <string name="spotify_year_top_tracks">Κορυφαία τραγούδια</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Έμφαση</string>
     <string name="theme_library_background">Φόντο</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Δευτερεύον</string>
     <string name="theme_library_selected">Επιλεγμένο</string>
     <string name="theme_library_surface">Επιφάνειες</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Περικοπή εξωφύλλων</string>
     <string name="visual_craft_artwork_crop_subtitle">Πώς τα μη τετράγωνα εξώφυλλα γεμίζουν τετράγωνα πλαίσια</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Χρώματα εξωφύλλου</string>
     <string name="visual_craft_tone_midnight">Μεσάνυχτα</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Τα χρώματα της ταπετσαρίας δεν είναι διαθέσιμα σε αυτή τη συσκευή. Χρησιμοποιούνται τα χρώματα του θέματος Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Προσθήκη</string>
     <string name="widget_studio_add_unsupported">Ο launcher δεν επιτρέπει προσθήκη από εφαρμογές. Πατήστε παρατεταμένα την αρχική οθόνη και ανοίξτε τα Widget.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Στην αρχική οθόνη</string>
     <string name="widget_studio_your_widgets_hint">Πατήστε ένα widget για προσαρμογή. Το καθένα κρατά την εμφάνισή του.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Πληροφορίες</string>
     <string name="you_tube_music_skin_daily_discovery">Η καθημερινή σας ανακάλυψη</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Εγγραφή</string>
     <string name="you_tube_music_skin_up_next">Ακολουθεί</string>
     <string name="you_tube_music_skin_video">Βίντεο</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Δημιουργήθηκε από εσένα</string>
     <string name="youtube_music_home_load_failed">Δεν ήταν δυνατή η φόρτωση της μουσικής σου.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Η σύνδεσή σου στο YouTube Music έληξε.</string>
     <string name="youtube_music_home_source">Από τον λογαριασμό σου στο YouTube Music</string>
     <string name="youtube_music_home_title">Η μουσική σου</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Σε χρήση</string>
     <string name="youtube_music_link_add_account">Προσθήκη λογαριασμού</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Δεν ήταν δυνατή η επικοινωνία με τον υπολογιστή. Έλεγξε ότι είναι στο ίδιο δίκτυο και ότι ο κωδικός φαίνεται ακόμη στην οθόνη.</string>
     <string name="youtube_music_link_use_account">Χρήση αυτού του λογαριασμού</string>
     <string name="youtube_music_link_waiting">Αναμονή για το τηλέφωνο</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Λογαριασμοί</string>
     <string name="youtube_music_add_account">Προσθήκη λογαριασμού</string>

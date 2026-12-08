@@ -57,7 +57,6 @@
     <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d brano</item>
-        <item quantity="many">%1$d brani</item>
         <item quantity="other">%1$d brani</item>
     </plurals>
     <string name="car_artist_folder_subtitle">Brani, preferiti e suggerimenti</string>

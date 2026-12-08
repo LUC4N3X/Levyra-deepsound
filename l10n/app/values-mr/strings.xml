@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">आपली कक्षा</string>
     <string name="core_your_sound">तुमचा आवाज</string>
     <string name="core_your_sound_subtitle">तुम्ही प्रत्यक्षात कसे ऐकता</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">ॲप फॉन्ट</string>
     <string name="core_app_font_subtitle">Levyra वर वापरलेला टाइपफेस निवडा</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">दिवस</string>
     <string name="library_duration_hour_unit">h</string>
     <string name="library_duration_minute_unit">मि</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">टर्नटेबल</string>
     <string name="player_deck_short_cinema">सिनेमा</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">सफरचंद</string>
     <string name="player_deck_short_pulse">लेट नाईट</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">मऊ आणि शांत</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">मंद भावना</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">निवांत</string>
     <string name="taste_electro">इलेक्ट्रॉनिक</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">खडक</string>
     <string name="taste_sad">खिन्नता</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s गाणे</item>
@@ -1469,6 +1464,7 @@
         <item quantity="other">%1$s गाणी जतन झाली</item>
     </plurals>
     <plurals name="core_search_results">
+        <item quantity="one">%1$s निकाल</item>
         <item quantity="other">%1$s निकाल</item>
     </plurals>
 </resources>

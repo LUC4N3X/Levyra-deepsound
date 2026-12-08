@@ -24,6 +24,7 @@
     <string name="car_connecting_player">ప్లేయర్‌కి కనెక్ట్ అవుతోంది</string>
     <string name="car_now_playing">ఇప్పుడు ప్లే అవుతోంది</string>
     <string name="car_queue">క్యూ</string>
+    <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto కోసం సంగీతం ఆప్టిమైజ్ చేయబడింది</string>
     <string name="car_home_subtitle">త్వరిత మిశ్రమాలు, ఆఫ్‌లైన్ మరియు చార్ట్‌లు</string>
     <string name="car_queue_title">క్యూ</string>
@@ -53,6 +54,11 @@
     <string name="car_album_unavailable">ఆల్బమ్ అందుబాటులో లేదు</string>
     <string name="car_artist_unavailable">కళాకారుడు అందుబాటులో లేరు</string>
     <string name="car_item_unavailable">అంశం అందుబాటులో లేదు</string>
+    <!-- Android Auto dynamic strings -->
+    <plurals name="car_tracks_count">
+        <item quantity="one">%1$d పాట</item>
+        <item quantity="other">%1$d పాటలు</item>
+    </plurals>
     <string name="car_artist_folder_subtitle">ట్రాక్‌లు, ఇష్టమైనవి మరియు సూచనలు</string>
     <string name="notification_favorite_add">ఇష్టమైన వాటికి జోడించండి</string>
     <string name="notification_favorite_remove">ఇష్టమైన వాటి నుండి తీసివేయండి</string>
@@ -75,8 +81,4 @@
     <string name="widget_studio_immersive_desc">కళాకృతి, క్యూ, సాహిత్యం మరియు మరిన్ని</string>
     <string name="widget_studio_vinyl_desc">రికార్డ్-స్టైల్ ఆర్ట్‌వర్క్ ప్లేయర్</string>
     <string name="widget_studio_quick_desc">ఫ్లో, ఇష్టమైనవి, డౌన్‌లోడ్‌లు మరియు మరిన్ని</string>
-    <plurals name="car_tracks_count">
-        <item quantity="one">%1$d పాట</item>
-        <item quantity="other">%1$d పాటలు</item>
-    </plurals>
 </resources>

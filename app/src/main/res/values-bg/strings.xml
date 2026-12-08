@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Свързване с плейъра</string>
     <string name="car_now_playing">Сега звучи</string>
     <string name="car_queue">Опашка</string>
-    <string name="notification_favorite_add">Добавяне към любими</string>
-    <string name="notification_favorite_remove">Премахване от любими</string>
-    <string name="notification_shuffle_enable">Включване на разбъркване</string>
-    <string name="notification_shuffle_disable">Изключване на разбъркване</string>
-    <string name="notification_repeat_off">Повторение изключено</string>
-    <string name="notification_repeat_all">Повтаряне на всички</string>
-    <string name="notification_repeat_one">Повтаряне на една</string>
-    <string name="tile_recognize_music">Разпознаване на музика</string>
-    <string name="tile_playback">Възпроизвеждане</string>
-    <string name="shortcut_search">Търсене</string>
-    <string name="shortcut_library">Библиотека</string>
-    <string name="shortcut_recognition">Разпознаване на музика</string>
-    <string name="shortcut_resume">Продължи възпроизвеждането</string>
-    <string name="widget_original_label">Оригинален (по подразбиране)</string>
-    <string name="widget_studio_mini_desc">Компактен плейър с обложка</string>
-    <string name="widget_studio_slim_desc">Тънки контроли на един ред</string>
-    <string name="widget_studio_expressive_desc">Пълен плейър с напредък</string>
-    <string name="widget_studio_hero_desc">Голяма обложка, премиум плейър</string>
-    <string name="widget_studio_immersive_desc">Обложка, опашка, текстове и още</string>
-    <string name="widget_studio_vinyl_desc">Плейър с обложка във винилов стил</string>
-    <string name="widget_studio_quick_desc">Flow, любими, изтегляния и още</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Музика, оптимизирана за Android Auto</string>
     <string name="car_home_subtitle">Бързи миксове, офлайн и класации</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Албумът не е наличен</string>
     <string name="car_artist_unavailable">Изпълнителят не е наличен</string>
     <string name="car_item_unavailable">Елементът не е наличен</string>
-    <string name="car_artist_folder_subtitle">Песни, любими и предложения</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d песен</item>
         <item quantity="other">%1$d песни</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Песни, любими и предложения</string>
+    <string name="notification_favorite_add">Добавяне към любими</string>
+    <string name="notification_favorite_remove">Премахване от любими</string>
+    <string name="notification_shuffle_enable">Включване на разбъркване</string>
+    <string name="notification_shuffle_disable">Изключване на разбъркване</string>
+    <string name="notification_repeat_off">Повторение изключено</string>
+    <string name="notification_repeat_all">Повтаряне на всички</string>
+    <string name="notification_repeat_one">Повтаряне на една</string>
+    <string name="tile_recognize_music">Разпознаване на музика</string>
+    <string name="tile_playback">Възпроизвеждане</string>
+    <string name="shortcut_search">Търсене</string>
+    <string name="shortcut_library">Библиотека</string>
+    <string name="shortcut_recognition">Разпознаване на музика</string>
+    <string name="shortcut_resume">Продължи възпроизвеждането</string>
+    <string name="widget_original_label">Оригинален (по подразбиране)</string>
+    <string name="widget_studio_mini_desc">Компактен плейър с обложка</string>
+    <string name="widget_studio_slim_desc">Тънки контроли на един ред</string>
+    <string name="widget_studio_expressive_desc">Пълен плейър с напредък</string>
+    <string name="widget_studio_hero_desc">Голяма обложка, премиум плейър</string>
+    <string name="widget_studio_immersive_desc">Обложка, опашка, текстове и още</string>
+    <string name="widget_studio_vinyl_desc">Плейър с обложка във винилов стил</string>
+    <string name="widget_studio_quick_desc">Flow, любими, изтегляния и още</string>
 </resources>

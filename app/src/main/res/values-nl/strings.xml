@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Verbinden met speler</string>
     <string name="car_now_playing">Wordt nu afgespeeld</string>
     <string name="car_queue">Wachtrij</string>
-    <string name="notification_favorite_add">Aan favorieten toevoegen</string>
-    <string name="notification_favorite_remove">Uit favorieten verwijderen</string>
-    <string name="notification_shuffle_enable">Willekeurig afspelen aan</string>
-    <string name="notification_shuffle_disable">Willekeurig afspelen uit</string>
-    <string name="notification_repeat_off">Herhalen uit</string>
-    <string name="notification_repeat_all">Alles herhalen</string>
-    <string name="notification_repeat_one">Nummer herhalen</string>
-    <string name="tile_recognize_music">Muziek herkennen</string>
-    <string name="tile_playback">Afspelen</string>
-    <string name="shortcut_search">Zoeken</string>
-    <string name="shortcut_library">Bibliotheek</string>
-    <string name="shortcut_recognition">Muziek herkennen</string>
-    <string name="shortcut_resume">Afspelen hervatten</string>
-    <string name="widget_original_label">Origineel (standaard)</string>
-    <string name="widget_studio_mini_desc">Compacte speler met artwork</string>
-    <string name="widget_studio_slim_desc">Slanke bediening op één rij</string>
-    <string name="widget_studio_expressive_desc">Volledige speler met voortgang</string>
-    <string name="widget_studio_hero_desc">Groot artwork, premium speler</string>
-    <string name="widget_studio_immersive_desc">Artwork, wachtrij, songteksten en meer</string>
-    <string name="widget_studio_vinyl_desc">Speler met artwork in vinylstijl</string>
-    <string name="widget_studio_quick_desc">Flow, favorieten, downloads en meer</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Muziek geoptimaliseerd voor Android Auto</string>
     <string name="car_home_subtitle">Snelle mixen, offline en hitlijsten</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Album niet beschikbaar</string>
     <string name="car_artist_unavailable">Artiest niet beschikbaar</string>
     <string name="car_item_unavailable">Item niet beschikbaar</string>
-    <string name="car_artist_folder_subtitle">Nummers, favorieten en suggesties</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d nummer</item>
         <item quantity="other">%1$d nummers</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Nummers, favorieten en suggesties</string>
+    <string name="notification_favorite_add">Aan favorieten toevoegen</string>
+    <string name="notification_favorite_remove">Uit favorieten verwijderen</string>
+    <string name="notification_shuffle_enable">Willekeurig afspelen aan</string>
+    <string name="notification_shuffle_disable">Willekeurig afspelen uit</string>
+    <string name="notification_repeat_off">Herhalen uit</string>
+    <string name="notification_repeat_all">Alles herhalen</string>
+    <string name="notification_repeat_one">Nummer herhalen</string>
+    <string name="tile_recognize_music">Muziek herkennen</string>
+    <string name="tile_playback">Afspelen</string>
+    <string name="shortcut_search">Zoeken</string>
+    <string name="shortcut_library">Bibliotheek</string>
+    <string name="shortcut_recognition">Muziek herkennen</string>
+    <string name="shortcut_resume">Afspelen hervatten</string>
+    <string name="widget_original_label">Origineel (standaard)</string>
+    <string name="widget_studio_mini_desc">Compacte speler met artwork</string>
+    <string name="widget_studio_slim_desc">Slanke bediening op één rij</string>
+    <string name="widget_studio_expressive_desc">Volledige speler met voortgang</string>
+    <string name="widget_studio_hero_desc">Groot artwork, premium speler</string>
+    <string name="widget_studio_immersive_desc">Artwork, wachtrij, songteksten en meer</string>
+    <string name="widget_studio_vinyl_desc">Speler met artwork in vinylstijl</string>
+    <string name="widget_studio_quick_desc">Flow, favorieten, downloads en meer</string>
 </resources>

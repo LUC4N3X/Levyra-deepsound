@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Ansluter till spelaren</string>
     <string name="car_now_playing">Spelas nu</string>
     <string name="car_queue">Kö</string>
-    <string name="notification_favorite_add">Lägg till i favoriter</string>
-    <string name="notification_favorite_remove">Ta bort från favoriter</string>
-    <string name="notification_shuffle_enable">Aktivera blandning</string>
-    <string name="notification_shuffle_disable">Inaktivera blandning</string>
-    <string name="notification_repeat_off">Upprepning av</string>
-    <string name="notification_repeat_all">Upprepa alla</string>
-    <string name="notification_repeat_one">Upprepa en</string>
-    <string name="tile_recognize_music">Känn igen musik</string>
-    <string name="tile_playback">Uppspelning</string>
-    <string name="shortcut_search">Sök</string>
-    <string name="shortcut_library">Bibliotek</string>
-    <string name="shortcut_recognition">Känn igen musik</string>
-    <string name="shortcut_resume">Återuppta uppspelning</string>
-    <string name="widget_original_label">Original (standard)</string>
-    <string name="widget_studio_mini_desc">Kompakt spelare med omslag</string>
-    <string name="widget_studio_slim_desc">Smala kontroller på en rad</string>
-    <string name="widget_studio_expressive_desc">Fullständig spelare med förlopp</string>
-    <string name="widget_studio_hero_desc">Stort omslag, premiumspelare</string>
-    <string name="widget_studio_immersive_desc">Omslag, kö, låttexter och mer</string>
-    <string name="widget_studio_vinyl_desc">Spelare med omslag i vinylstil</string>
-    <string name="widget_studio_quick_desc">Flow, favoriter, nedladdningar och mer</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Musik optimerad för Android Auto</string>
     <string name="car_home_subtitle">Snabba mixar, offline och topplistor</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Albumet är inte tillgängligt</string>
     <string name="car_artist_unavailable">Artisten är inte tillgänglig</string>
     <string name="car_item_unavailable">Objektet är inte tillgängligt</string>
-    <string name="car_artist_folder_subtitle">Låtar, favoriter och förslag</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d låt</item>
         <item quantity="other">%1$d låtar</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Låtar, favoriter och förslag</string>
+    <string name="notification_favorite_add">Lägg till i favoriter</string>
+    <string name="notification_favorite_remove">Ta bort från favoriter</string>
+    <string name="notification_shuffle_enable">Aktivera blandning</string>
+    <string name="notification_shuffle_disable">Inaktivera blandning</string>
+    <string name="notification_repeat_off">Upprepning av</string>
+    <string name="notification_repeat_all">Upprepa alla</string>
+    <string name="notification_repeat_one">Upprepa en</string>
+    <string name="tile_recognize_music">Känn igen musik</string>
+    <string name="tile_playback">Uppspelning</string>
+    <string name="shortcut_search">Sök</string>
+    <string name="shortcut_library">Bibliotek</string>
+    <string name="shortcut_recognition">Känn igen musik</string>
+    <string name="shortcut_resume">Återuppta uppspelning</string>
+    <string name="widget_original_label">Original (standard)</string>
+    <string name="widget_studio_mini_desc">Kompakt spelare med omslag</string>
+    <string name="widget_studio_slim_desc">Smala kontroller på en rad</string>
+    <string name="widget_studio_expressive_desc">Fullständig spelare med förlopp</string>
+    <string name="widget_studio_hero_desc">Stort omslag, premiumspelare</string>
+    <string name="widget_studio_immersive_desc">Omslag, kö, låttexter och mer</string>
+    <string name="widget_studio_vinyl_desc">Spelare med omslag i vinylstil</string>
+    <string name="widget_studio_quick_desc">Flow, favoriter, nedladdningar och mer</string>
 </resources>

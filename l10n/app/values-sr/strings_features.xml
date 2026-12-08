@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Сачувај плејлисту</string>
     <string name="bulk_link_capture_title">Више линкова</string>
     <string name="bulk_link_capture_unrecognized">Непрепознато: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Виртуелни звучници за слушалице. Опционо; изворни звук када је искључено.</string>
     <string name="headphone_audio_title">Простор у слушалицама</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Привремено преузима следеће песме у кеш како би се слушање наставило и уз нестабилну везу. Може трошити више података и простора.</string>
     <string name="advanced_prefetch_mobile_description">Унапред учитава следеће песме и преко мобилних података. Може потрошити доста података.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Искључено</string>
     <string name="advanced_prefetch_title">Напредно претходно учитавање</string>
     <string name="advanced_prefetch_tracks_template">Песме: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Још од %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Откажи преузимање</string>
     <string name="artist_catalog_cancel_download_body">Већ преузете песме остају на уређају. Песме у реду чекања неће бити преузете.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Преузимање је почело. Поново додирни Преузми да га откажеш</string>
     <string name="artist_catalog_keep_downloading">Настави</string>
     <string name="artist_catalog_play_all_songs">Пусти све песме</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Репродукција</string>
     <string name="audio_tabs_smart">Паметно</string>
     <string name="audio_tabs_sound">Звук</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Анализиране песме</string>
     <string name="auto_mix_analysis_cache">Кеш анализа</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Прелази</string>
     <string name="auto_mix_unsupported">Није укључено у ову верзију. Користи се анализа сигнала.</string>
     <string name="auto_mix_up_next">Следеће</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Шта сваки град слуша управо сада</string>
     <string name="city_charts_title">Листе градова</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">По расположењу, жанру и деценији</string>
     <string name="curated_collections_browse_title">Још плејлиста</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Деценије</string>
     <string name="curated_collections_everyday_subtitle">Плејлисте за твој дан</string>
     <string name="curated_collections_everyday_title">За сваки тренутак</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Одабране плејлисте</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Ова листа није учитана</string>
     <string name="daily_top100_global">Свет</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Покушај поново</string>
     <string name="daily_top100_subtitle">Најслушаније песме, земљу по земљу</string>
     <string name="daily_top100_title">Топ 100 · Данас</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Активно</string>
     <string name="device_integration_atomic_island_detail">Наслов, извођач и протекло време на острву</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Синхронизовани стихови и напредак на острву током репродукције</string>
     <string name="device_integration_title">Интеграција са уређајем</string>
     <string name="device_integration_unavailable">Није доступно на овом уређају</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Откриј за себе</string>
     <string name="discovery_values_1">Нова музика одабрана према твом укусу</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Паузирај исечак</string>
     <string name="discovery_values_8">Пусти целу песму</string>
     <string name="discovery_values_9">Открића недеље</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Преузето %1$d од %2$d</string>
     <string name="download_progress_failed_pattern">Неуспело: %1$d</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">На чекању: %1$d</string>
     <string name="download_progress_show_details">Прикажи детаље преузимања</string>
     <string name="download_progress_total_pattern">Укупно %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Најбољи доступан</string>
     <string name="download_quality_checking">Провера доступних квалитета</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Квалитет преузимања</string>
     <string name="download_quality_unavailable_body">Ова песма тренутно не може да се сачува ни из једног доступног извора.</string>
     <string name="download_quality_unavailable_title">Нема извора за преузимање</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Уклонити ову песму из преузимања?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Нова музика</string>
     <string name="editorial_pick_label_happy">Позитивне вибре</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Извођачи у успону</string>
     <string name="editorial_pick_title_urban">Реп и R&amp;B</string>
     <string name="editorial_pick_title_viral">Вирално сада</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Обнова и побољшање</string>
     <string name="enhanced_audio_subtitle">Враћа детаље изгубљене при компресији са губицима и оставља оригинални стрим нетакнутим када побољшање не помаже.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">пре {count} д</string>
     <string name="explore_editorial_hours_ago">пре {count} ч</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Музичке вести</string>
     <string name="explore_editorial_read_story">Прочитај чланак</string>
     <string name="explore_editorial_releases_title">Издања недеље</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Миксеви према ономе што слушаш</string>
     <string name="explore_for_you_title">За тебе</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Одувек</string>
     <string name="fresh_discovery_allow_favorites_description">Омиљене песме могу да се појаве иако сте их већ слушали</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Свежа открића</string>
     <string name="fresh_discovery_window_description">Песме слушане у овом периоду се прескачу</string>
     <string name="fresh_discovery_window_title">Период искључивања</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Подаци листе: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Инди</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Прикажи мање</string>
     <string name="genre_chart_subtitle">Најслушаније песме овог жанра</string>
     <string name="genre_chart_title">Топ 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Текст: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Жанр укратко</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Извођачи за откривање</string>
     <string name="genre_discovery_read_less">Прикажи мање</string>
     <string name="genre_discovery_read_more">Прочитај више</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Популарни музички спотови</string>
     <string name="home_video_shelf_title">Нови музички спотови</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Сви језици</string>
     <string name="language_picker_clear_search">Обриши претрагу</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Језик није пронађен</string>
     <string name="language_picker_search">Претражи језик</string>
     <string name="language_picker_suggested">Предложено</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Још нема албума</string>
     <string name="library_empty_values_1">Сачувај албум и појавиће се овде.</string>
     <string name="library_empty_values_2">Још нема извођача</string>
     <string name="library_empty_values_3">Прати извођача да ти буде при руци.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">НЕДАВНО</string>
     <string name="queue_section_played">Пуштено</string>
     <string name="queue_section_up_next">Следеће</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Оглас</string>
     <string name="live_radio_reconnecting">Поновно повезивање…</string>
     <string name="live_radio_song_artwork_subtitle">Приказује омот песме која се управо емитује у Android Auto-у, обавештењима и на закључаном екрану уместо логотипа станице.</string>
     <string name="live_radio_song_artwork_title">Омот песме на радију</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Приказују се сачуване станице док се каталог поново повезује</string>
     <string name="live_radio_categories">Категорије</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Станице уживо из целог света</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Цео свет</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Још опција усклађивања</string>
     <string name="lyrics_sync_apply">Примени</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Усклађивање текста</string>
     <string name="lyrics_sync_track_scope">Ова песма</string>
     <string name="lyrics_sync_track_scope_hint">Сачувано само за ову песму</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Аутоматски (према језику)</string>
     <string name="music_region_title">Музички регион</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Аутор: {author}</string>
     <string name="news_reader_close">Затвори</string>
     <string name="news_reader_read_on">Читај на {source}</string>
     <string name="news_reader_reading_time">{count} мин читања</string>
     <string name="news_reader_unavailable">Цео текст ове вести овде још није доступан.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Уједначава јачину звука између песама једним фиксним нивоом по песми, па тихи и гласни делови остају онакви какви су снимљени.</string>
     <string name="volume_normalization_title">Нормализација јачине звука</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Најслушаније</string>
     <string name="offline_queue_offline_mixes">Офлајн миксеви</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Прилагођен број песама</string>
     <string name="offline_queue_preloading">Претходно учитавање</string>
     <string name="offline_queue_recently_downloaded">Недавно преузето</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Одлучи какав ће бити Levyra. Видиш одмах.</string>
     <string name="onboarding_appearance_dark">Тамно</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Светло</string>
     <string name="onboarding_appearance_light_body">Светло и јасно, за дан</string>
     <string name="onboarding_appearance_title">Изабери свој стил</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Изабери бар 3 омиљена извођача. Они ће обликовати твоја открића.</string>
     <string name="onboarding_artist_empty">Нема извођача међу овим предлозима.</string>
     <string name="onboarding_artist_title">Твоја музика почиње овде</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Откриј извођаче, нова издања и музику која ти одговара.</string>
     <string name="onboarding_intro_title">По твом укусу</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Ново: повежи YouTube Music</string>
     <string name="onboarding_youtube_music_body">Повежи YouTube Music и пронађи своје плејлисте, песме које ти се свиђају и библиотеку.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Пријава није завршена. Покушај поново или настави без налога.</string>
     <string name="onboarding_youtube_music_skip">Настави без налога</string>
     <string name="onboarding_youtube_music_title">Твоја музика, и овде</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Светло</string>
     <string name="orbit_eq_center">Средина</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Превуците тачку: што ближе ивици, то јачи тон</string>
     <string name="orbit_eq_title">Орбита</string>
     <string name="orbit_eq_warm">Топло</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Активни профил</string>
     <string name="parametric_eq_add_band">Додај филтер</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Уклони филтер</string>
     <string name="parametric_eq_reset">Поништи параметарски еквилајзер</string>
     <string name="parametric_eq_save_profile">Сачувај профил</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Активан</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Фреквенцијски одзив</string>
     <string name="parametric_profile_save">Сачувај</string>
     <string name="parametric_profile_your_profiles">Твоји профили</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Збирке</string>
     <string name="personal_collection_values_1">Личне збирке</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 или JSON на овом уређају</string>
     <string name="personal_collection_values_8">Линк листе</string>
     <string name="personal_collection_values_9">Увези са свог сервера и одржавај је ажурном</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Извођачи које слушаш</string>
     <string name="personalized_search_back_to_album">Назад на албум %s</string>
     <string name="personalized_search_find_more_like">Пронађи још попут %s</string>
     <string name="personalized_search_search_artist">Потражи извођача %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Бафер после прекида</string>
     <string name="playback_buffer_automatic">Аутоматски</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Врати аутоматско</string>
     <string name="playback_buffer_start">Почетни бафер</string>
     <string name="playback_buffer_title">Бафер репродукције</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Sinhronizuj automatski</string>
     <string name="playlist_sync_auto_sync_body">Posle izmena i kad otvoriš Levyru</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Pesme bez verzije na YouTube Music-u koje ostaju samo u Levyri: {count}</string>
     <string name="playlist_sync_up_to_date">Već je ažurno</string>
     <string name="playlist_sync_waiting">Neka uklanjanja čekaju dok YouTube Music ne vrati celu listu</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Обриши историју</string>
     <string name="podcast_continue_listening">Настави слушање</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Претплаћени сте</string>
     <string name="podcast_subscriptions">Претплате</string>
     <string name="podcast_title">Подкасти</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Дозволи приступ аудио датотекама да би се користиле локалне копије</string>
     <string name="prefer_local_audio_subtitle">Пушта одговарајућу песму са уређаја пре стриминга. Ако није сигурна, Levyra користи стриминг.</string>
     <string name="prefer_local_audio_title">Дај предност локалном звуку</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect миксер</string>
     <string name="pure_direct_native_bit_perfect_applied">Примењено</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Разликује се од захтеваног излаза</string>
     <string name="pure_direct_native_system">Телефон и ROM</string>
     <string name="pure_direct_native_unknown">Није могуће открити на овој верзији Android-а</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Искључи PureDirect</string>
     <string name="pure_direct_actions_enable">Укључи PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Хардверска јачина звука</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Земља</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Остало</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">Непозната земља</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Омиљене радио-станице</string>
     <string name="radio_library_values_1">Моје станице</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Унесите назив (1–160 знакова).</string>
     <string name="radio_library_values_8">Унесите јавни HTTP или HTTPS URL без података за пријаву.</string>
     <string name="radio_library_values_9">Овај стрим је већ сачуван.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Радио за тебе</string>
     <string name="radio_tab_for_you_subtitle">Бескрајне станице извођача које слушаш</string>
     <string name="radio_tab_podcasts_subtitle">Твоје емисије, нове епизоде и открића</string>
     <string name="radio_tab_tab">Радио</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Менији и текстови у апликацији</string>
     <string name="regional_app_language_title">Језик апликације</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Топ-листе, новитети и предлози</string>
     <string name="regional_content_country_title">Земља садржаја</string>
     <string name="regional_fallback_note">Ако песма нема верзију на овом језику, пушта се стандардни звук.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Албум</string>
     <string name="replay_gain_clipping_protection">Заштита од изобличења</string>
     <string name="replay_gain_peak_aware">Користи вршне вредности ReplayGain</string>
     <string name="replay_gain_smart">Паметно</string>
     <string name="replay_gain_track">Песма</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Дани са музиком</string>
     <string name="music_experience_chapters">Поглавља</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Локално проверава датотеке и звучне записе. Без потпуног декодирања или провере контролних сума.</string>
     <string name="music_experience_unavailable">Датотеку није могуће проверити</string>
     <string name="music_experience_unreadable">Звук се не може прочитати</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Уклони из библиотеке</string>
     <string name="saved_playlist_save">Сачувај у библиотеку</string>
     <string name="saved_playlist_section">Сачуване плејлисте</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Прегледај</string>
     <string name="search_browse_levyra_picks">Levyra издваја</string>
     <string name="search_browse_moods_and_genres">Расположења и жанрови</string>
     <string name="search_browse_new_releases_detail">Најновији албуми и синглови</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Албум</string>
     <string name="search_discography_discography">Дискографија</string>
     <string name="search_discography_featured_on">Налази се у</string>
     <string name="search_discography_playlist">Плејлиста</string>
     <string name="search_discography_single">Сингл</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Понови део</string>
     <string name="section_loop_set_end">додирни за крај</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Изађи из апликације</string>
     <string name="settings_footer_legal_information">Правне информације</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Подели одавде</string>
     <string name="share_moment_from_template">од {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ТАЈМЕР АКТИВАН</string>
     <string name="sleep_timer_choose_duration">Изаберите када музика треба да стане</string>
     <string name="sleep_timer_ends_at">Завршава се у</string>
     <string name="sleep_timer_fade_active">Утишавање на крају активно</string>
     <string name="sleep_timer_minute_unit">мин</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Аларм је подешен и поуздан</string>
     <string name="smart_listening_built_in_tone_name">Хармоније зоре</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Заустави преглед</string>
     <string name="smart_listening_timbre_softening_subtitle">Нежно ублажава високе фреквенције без промене еквилајзера</string>
     <string name="smart_listening_timbre_softening_title">Омекшај боју звука</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Закачи на Почетну</string>
     <string name="speed_dial_album">Албум</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Задржи и превуци за промену редоследа</string>
     <string name="speed_dial_song">Песма</string>
     <string name="speed_dial_title">Закачено</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Свако ажурирање одузме много времена и труда. Не тражим новац: ако желиш да ми захвалиш, остави ми звездицу на GitHub-у. Ако је звездица већ ту, од срца хвала. Пријатно слушање.</string>
     <string name="star_thanks_done">Већ је ту, хвала</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Логотип Levyra</string>
     <string name="star_thanks_star">Остави звездицу</string>
     <string name="star_thanks_title">Levyra је бесплатна</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Објаве</string>
     <string name="story_post_values_1">Увези фасциклу</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Музика</string>
     <string name="story_post_values_8">Опис</string>
     <string name="story_post_values_9">Без описа</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra прави један програмер, без реклама и праћења. Ако вам побољшава музику, мала донација помаже да се настави.</string>
     <string name="support_donation_one_time">Једнократна донација</string>
     <string name="support_donation_recurring">Месечно или једнократно</string>
     <string name="support_donation_subtitle">Бесплатно, без реклама и праћења. Донација помаже да тако остане.</string>
     <string name="support_donation_title">Подржите Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Дневни слушалац</string>
     <string name="taste_card_early_riser">Раноранилац</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Веран извођачима које волиш.</string>
     <string name="taste_card_night_owl">Ноћна птица</string>
     <string name="taste_card_your_sound">Твој звук</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Izvođači</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Autori nisu dostupni</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Napisali</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Не свиђа ми се</string>
     <string name="track_dislike_remove_dislike">Уклони Не свиђа ми се</string>
     <string name="track_dislike_skipped">Прескаче се у аутоматској репродукцији</string>
     <string name="track_dislike_undo">Опозови</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Синхронизовани текстови песама сада могу да остану директно у плејеру.</string>
     <string name="update_release_highlights_2512_1">Видео режим омогућава избор доступног квалитета и поузданије обрађује прилагодљиве стримове.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Званични GitHub APK · пакет и идентитет потписа проверавају се пре инсталације</string>
     <string name="update_release_release_ready">Ажурирање је спремно</string>
     <string name="update_release_release_to">На</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Синхронизовани текстови песама сада могу да остану директно у плејеру.</string>
     <string name="update_2512_highlight_1">Видео режим омогућава избор доступног квалитета и поузданије обрађује прилагодљиве стримове.</string>
     <string name="update_2512_highlight_2">Радио, ред и откривање боље избегавају дуплиране снимке и поштују уклоњене песме.</string>
     <string name="update_2512_highlight_3">Плејлисте из претраге и дељење више линкова лакше је прегледати и њима управљати.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Приступ изгубљен — повежи поново</string>
     <string name="vault_sync_file_access_refused">Апликација не може да задржи приступ датотеци; изабери другу локацију</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Ажурирано {time}</string>
     <string name="vault_sync_file_use_existing">Користи постојећу датотеку за синхронизацију</string>
     <string name="vault_sync_file_use_existing_subtitle">Изабери датотеку направљену на другом уређају</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Увези плејлисту</string>
     <string name="playlist_import_hub_hero_title">Увези своју плејлисту</string>

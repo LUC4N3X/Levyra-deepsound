@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Gènere</string>
     <string name="apple_artist_hometown">Ciutat natal</string>
     <string name="apple_artist_top_videos">Vídeos destacats</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Desplaçament automàtic</string>
     <string name="apple_lyrics_lyrics_style">Estil de la lletra</string>
     <string name="apple_lyrics_original_lyrics">Lletra original</string>
     <string name="apple_lyrics_skin_default">Predeterminat del tema</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Àlbum</string>
     <string name="apple_music_search_artist">Artista</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Llista</string>
     <string name="apple_music_search_song">Cançó</string>
     <string name="apple_music_search_top_results">Millors resultats</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">No s\'ha pogut carregar aquesta llista.</string>
     <string name="apple_music_editorial_offline">Es mostren les últimes seccions editorials desades.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d cançons</string>
     <string name="apple_music_songs_one">1 cançó</string>
     <string name="apple_music_updated">Actualitzat</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Una sala d\'escolta fosca. Les fundes reposen en un prestatge amb profunditat real i cada disc aterra en un tocadiscos.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Aplica</string>
     <string name="color_picker_brightness_label">Brillantor</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Nou</string>
     <string name="color_picker_subtitle">Toca la paleta o arrossega per ajustar el to, la saturació i la brillantor</string>
     <string name="color_picker_title">Selector de color</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Uneix el minireproductor i la barra de navegació en un dock compacte mentre et desplaces. Desplaça\'t cap amunt per tornar-lo a expandir.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Com reaccionen el minireproductor i la barra de navegació mentre et desplaces.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Efecte en desplaçar</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Tanca la navegació</string>
     <string name="floating_nav_expand">Obre la navegació</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Un tauler mòbil a la vora de la pantalla per accedir ràpidament a cada secció. Arrossega\'l cap amunt o cap avall, o per la pantalla per canviar de costat.</string>
     <string name="floating_nav_switch_side">Mou a l\'altre costat</string>
     <string name="floating_nav_title">Barra lateral flotant</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Desenfocament</string>
     <string name="glass_studio_disabled_note">Activa Liquid Glass a la configuració de la interfície per fer servir aquests controls.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Tonalitat</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparència</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Afegeix</string>
     <string name="home_composition_albums_for_you">Àlbums triats segons el que escoltes.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Colors, reproductor, navegació i tota la teva biblioteca.</string>
     <string name="home_composition_to_add">Per afegir</string>
     <string name="home_composition_trending_artists">Els artistes que s\'escolten ara.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Avançat</string>
     <string name="home_studio_apply">Aplica</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Estil</string>
     <string name="home_studio_subtitle">Estils, seccions i disposicions</string>
     <string name="home_studio_title">Personalitza l\'inici</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Segons el que escoltes</string>
     <string name="home_subtitle_chart_market">El més escoltat ara</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Noms nous per descobrir</string>
     <string name="home_subtitle_trending_artists">Populars a prop teu</string>
     <string name="home_subtitle_trending_videos">En tendència ara</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Aparença</string>
     <string name="mini_player_studio_artwork_shape">Forma de la portada</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editorial</string>
     <string name="mini_player_studio_typo_standard">Estàndard</string>
     <string name="mini_player_studio_typography">Tipografia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Historial</string>
     <string name="mono_home_all">Tot</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Per a tu</string>
     <string name="mono_home_tracks_count">%d cançons</string>
     <string name="mono_home_trending_overline">Tendències</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Minimalisme fosc amb la música en primer pla. Tipografia monocroma, un sol accent de gel i un dock que es mou amb tu.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Estil</string>
     <string name="mood_style_values_1">Mixt</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Alegre</string>
     <string name="mood_style_values_8">L’alçada de la corba és l’energia. El to indica com de melancòliques o alegres sonen les cançons en aquest punt. Tots dos només trien cançons: mai no canvien la velocitat ni l’afinació.</string>
     <string name="mood_style_values_9">Punt {n}: energia {e}%, to {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Opcions avançades</string>
     <string name="navigation_studio_artwork_hint">Els colors segueixen la portada de la cançó que sona.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutre</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Viu</string>
-
     <!-- Prism -->
     <string name="prism_accent">Accent</string>
     <string name="prism_appearance">Aparença</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Plaques de grafit, diagonals marcades i una banda intensa que pren el color de la portada.</string>
     <string name="prism_translucency">Efectes translúcids</string>
     <string name="prism_you_tube_music_body">Tema no oficial. Superfícies negres, degradats tenyits per la portada, xips d\'estat d\'ànim, columnes de seleccions ràpides, un minireproductor pla sobre la barra de pestanyes i un reproductor tenyit per la portada. Sense afiliació ni aval de Google o YouTube.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Àlbum de la setmana</string>
     <string name="qobuz_skin_artist">Artista</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Cançó</string>
     <string name="qobuz_skin_welcome_body">Una mescla que Levyra crea només per a tu a partir del que reprodueixes.</string>
     <string name="qobuz_skin_welcome_title">La meva banda sonora</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Comptes i serveis</string>
     <string name="settings_hub_advanced">Avançat</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Sistema</string>
     <string name="settings_hub_video">Vídeo</string>
     <string name="settings_hub_when_to_download">Quan baixar</string>
-
     <!-- Skin -->
     <string name="skin_default_body">La interfície original de Levyra, amb els teus ajustos.</string>
     <string name="skin_managed">Nocturne 78 controla l\'aparença. Canvia a Levyra Default per modificar-la. Les tries anteriors es conserven.</string>
     <string name="skin_nocturne_body">Negre AMOLED, grafit i ambre.</string>
     <string name="skin_title">Aparença</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Auriculars Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Altaveu Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Desa</string>
     <string name="smart_audio_smart_subtitle">El so segueix el dispositiu que fas servir</string>
     <string name="smart_audio_smart_title">Perfils d\'àudio intel·ligents</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Equilibrada</string>
     <string name="smart_music_adaptive_boost_now">Augment actual</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Tendra</string>
     <string name="smart_music_tone_tense">Tensa</string>
     <string name="smart_music_tone_warm">Càlida</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Visualitzador d\'àudio</string>
     <string name="spectrum_analyzer">Analitzador (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Freqüències en el temps: més brillant vol dir més fort</string>
     <string name="spectrum_subtitle">Es mou amb la música a la part inferior del reproductor</string>
     <string name="spectrum_title">Visualitzador</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: la teva actualització diària de les cançons més escoltades ara mateix.</string>
     <string name="spotify_chart_done">Fet</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Amb %1$s i molts més</string>
     <string name="spotify_chart_search">Cerca</string>
     <string name="spotify_chart_sort">Ordena</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Perfil musical intel·ligent</string>
     <string name="spotify_home_choose_artists">Artistes</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Àlbums i senzills</string>
     <string name="spotify_home_popular_artists">Artistes en tendència</string>
     <string name="spotify_home_popular_radio">Ràdio contínua</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabètic</string>
     <string name="spotify_library_creator">Creador</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Afegits recentment</string>
     <string name="spotify_library_recents">Recents</string>
     <string name="spotify_library_sort_by">Ordena per</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Novetats per a tu</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Informació</string>
     <string name="spotify_skin_about_artist">Sobre l\'artista</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Semblant a %s</string>
     <string name="spotify_skin_songs_by">Cançons de %s</string>
     <string name="spotify_skin_swipe_hint">Llisca cap amunt per veure\'n més</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Cançons top</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Accent</string>
     <string name="theme_library_background">Fons</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Secundari</string>
     <string name="theme_library_selected">Seleccionat</string>
     <string name="theme_library_surface">Superfícies</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Retall de portades</string>
     <string name="visual_craft_artwork_crop_subtitle">Com omplen els marcs quadrats les portades que no són quadrades</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Colors de la portada</string>
     <string name="visual_craft_tone_midnight">Mitjanit</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Els colors del fons de pantalla no estan disponibles en aquest dispositiu. S’utilitzen els colors del tema Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Afegeix</string>
     <string name="widget_studio_add_unsupported">El llançador no permet afegir widgets des d\'apps. Mantén premuda la pantalla d\'inici i obre Widgets.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">A la pantalla d\'inici</string>
     <string name="widget_studio_your_widgets_hint">Toca un widget per personalitzar-lo. Cadascun conserva el seu aspecte.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Informació</string>
     <string name="you_tube_music_skin_daily_discovery">El teu descobriment diari</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Subscriu-t\'hi</string>
     <string name="you_tube_music_skin_up_next">A continuació</string>
     <string name="you_tube_music_skin_video">Vídeo</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Creada per tu</string>
     <string name="youtube_music_home_load_failed">No s\'ha pogut carregar la teva música.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">La sessió de YouTube Music ha caducat.</string>
     <string name="youtube_music_home_source">Del teu compte de YouTube Music</string>
     <string name="youtube_music_home_title">La teva música</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">En ús</string>
     <string name="youtube_music_link_add_account">Afegeix un compte</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">No s\'ha pogut connectar amb l\'ordinador. Comprova que tots dos siguin a la mateixa xarxa i que el codi encara es vegi a la pantalla.</string>
     <string name="youtube_music_link_use_account">Fes servir aquest compte</string>
     <string name="youtube_music_link_waiting">S\'està esperant el telèfon</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Comptes</string>
     <string name="youtube_music_add_account">Afegeix un compte</string>

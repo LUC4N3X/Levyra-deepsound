@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Жанр</string>
     <string name="apple_artist_hometown">Туған қаласы</string>
     <string name="apple_artist_top_videos">Үздік бейнелер</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Автоматты айналдыру</string>
     <string name="apple_lyrics_lyrics_style">Мәтін стилі</string>
     <string name="apple_lyrics_original_lyrics">Түпнұсқа мәтін</string>
     <string name="apple_lyrics_skin_default">Тақырып бойынша әдепкі</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Альбом</string>
     <string name="apple_music_search_artist">Орындаушы</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Плейлист</string>
     <string name="apple_music_search_song">Ән</string>
     <string name="apple_music_search_top_results">Үздік нәтижелер</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Бұл тізімді жүктеу мүмкін болмады.</string>
     <string name="apple_music_editorial_offline">Соңғы сақталған редакциялық бөлімдер көрсетілуде.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">Әндер: %1$d</string>
     <string name="apple_music_songs_one">Әндер: %1$d</string>
     <string name="apple_music_updated">Жаңартылды</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Тыңдауға арналған қараңғы бөлме. Мұқабалар сөреде шынайы тереңдікте тұрады, ал әр пластинка ойнатқышқа түседі.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Қолдану</string>
     <string name="color_picker_brightness_label">Жарықтық</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Жаңа</string>
     <string name="color_picker_subtitle">Реңкті, қанықтылықты және жарықтықты реттеу үшін палитраны түртіңіз немесе сүйреңіз</string>
     <string name="color_picker_title">Түс таңдағыш</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Айналдыру кезінде шағын ойнатқыш пен навигация жолағын ықшам докқа біріктіреді. Қайта кеңейту үшін жоғары айналдырыңыз.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Айналдыру кезінде шағын ойнатқыш пен навигация жолағы қалай әрекет етеді.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Айналдыру әсері</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Навигацияны жабу</string>
     <string name="floating_nav_expand">Навигацияны ашу</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Экран жиегіндегі жылжымалы панель кез келген бөлімге жылдам өтуге мүмкіндік береді. Оны жоғары не төмен, не жағын ауыстыру үшін экран бойымен сүйреңіз.</string>
     <string name="floating_nav_switch_side">Екінші жаққа жылжыту</string>
     <string name="floating_nav_title">Қалқымалы бүйір панелі</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Бұлыңғырлық</string>
     <string name="glass_studio_disabled_note">Бұл параметрлерді пайдалану үшін интерфейс параметрлерінде Liquid Glass-ты қосыңыз.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Реңк</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Мөлдірлік</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Қосу</string>
     <string name="home_composition_albums_for_you">Тыңдағаныңызға қарай таңдалған альбомдар.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Түстер, ойнатқыш, навигация және бүкіл кітапханаңыз.</string>
     <string name="home_composition_to_add">Қосуға болады</string>
     <string name="home_composition_trending_artists">Қазір тыңдалып жатқан әншілер.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Кеңейтілген</string>
     <string name="home_studio_apply">Қолдану</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Стиль</string>
     <string name="home_studio_subtitle">Стильдер, бөлімдер және орналасу</string>
     <string name="home_studio_title">Басты бетті баптау</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Тыңдау әдетіңізге сай</string>
     <string name="home_subtitle_chart_market">Қазір ең көп тыңдалатын</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Ашатын жаңа есімдер</string>
     <string name="home_subtitle_trending_artists">Сіздің өңірде танымал</string>
     <string name="home_subtitle_trending_videos">Қазір трендте</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Сыртқы түрі</string>
     <string name="mini_player_studio_artwork_shape">Мұқаба пішіні</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Редакциялық</string>
     <string name="mini_player_studio_typo_standard">Стандартты</string>
     <string name="mini_player_studio_typography">Типография</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Тарих</string>
     <string name="mono_home_all">Барлығы</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Сізге</string>
     <string name="mono_home_tracks_count">Тректер: %d</string>
     <string name="mono_home_trending_overline">Трендте</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Музыка алдыңғы қатарда тұратын қараңғы минимализм. Монохромды типография, бір мұзды екпін және сізбен бірге қозғалатын док.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Стиль</string>
     <string name="mood_style_values_1">Аралас</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Қуанышты</string>
     <string name="mood_style_values_8">Қисықтың биіктігі — энергия. Тон осы нүктеде әндердің қаншалықты мұңды не қуанышты естілетінін көрсетеді. Екеуі де тек ән таңдайды, қарқын мен дыбыс биіктігін ешқашан өзгертпейді.</string>
     <string name="mood_style_values_9">{n}-нүкте: энергия {e}%, тон {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Кеңейтілген параметрлер</string>
     <string name="navigation_studio_artwork_hint">Түстер ойнап тұрған әннің мұқабасына сәйкес өзгереді.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Бейтарап</string>
     <string name="navigation_studio_tone_tonal">Тондық</string>
     <string name="navigation_studio_tone_vivid">Жарқын</string>
-
     <!-- Prism -->
     <string name="prism_accent">Екпін түсі</string>
     <string name="prism_appearance">Сыртқы түрі</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Графит тақталар, өткір диагональдар және мұқаба түсін алатын батыл жолақ.</string>
     <string name="prism_translucency">Мөлдір әсерлер</string>
     <string name="prism_you_tube_music_body">Ресми емес тақырып. Қара беттер, мұқаба түсіндегі градиенттер, көңіл күй чиптері, жылдам таңдау бағандары, қойынды жолағындағы жалпақ шағын ойнатқыш және мұқаба түсіндегі ойнатқыш. Google немесе YouTube-пен байланысты емес және мақұлданбаған.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Апта альбомы</string>
     <string name="qobuz_skin_artist">Орындаушы</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Трек</string>
     <string name="qobuz_skin_welcome_body">Тыңдағаныңыз негізінде Levyra тек сіз үшін жасайтын микс.</string>
     <string name="qobuz_skin_welcome_title">Менің саундтрегім</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Аккаунттар мен қызметтер</string>
     <string name="settings_hub_advanced">Қосымша</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Жүйе</string>
     <string name="settings_hub_video">Бейне</string>
     <string name="settings_hub_when_to_download">Қашан жүктеу</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Жеке параметрлеріңіз сақталған Levyra-ның бастапқы интерфейсі.</string>
     <string name="skin_managed">Көріністі Nocturne 78 басқарады. Өзгерту үшін Levyra Default таңдаңыз. Бұрынғы таңдаулар сақталады.</string>
     <string name="skin_nocturne_body">AMOLED қара, графит және кәріптас.</string>
     <string name="skin_title">Безендіру</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth құлаққап</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth колонка</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Сақтау</string>
     <string name="smart_audio_smart_subtitle">Дыбыс сіз қолданатын құрылғыға бейімделеді</string>
     <string name="smart_audio_smart_title">Ақылды дыбыс профильдері</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Теңгерімді</string>
     <string name="smart_music_adaptive_boost_now">Қазіргі күшейту</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Нәзік</string>
     <string name="smart_music_tone_tense">Шиеленісті</string>
     <string name="smart_music_tone_warm">Жылы</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Аудио визуализатор</string>
     <string name="spectrum_analyzer">Анализатор (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Уақыт бойынша жиіліктер: неғұрлым жарық болса, соғұрлым қатты</string>
     <string name="spectrum_subtitle">Плеердің төменгі жағында музыкамен бірге қозғалады</string>
     <string name="spectrum_title">Визуализатор</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: қазіргі ең көп тыңдалған әндердің күнделікті жаңартуы.</string>
     <string name="spotify_chart_done">Дайын</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s және басқалар</string>
     <string name="spotify_chart_search">Іздеу</string>
     <string name="spotify_chart_sort">Сұрыптау</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Ақылды музыкалық профиль</string>
     <string name="spotify_home_choose_artists">Орындаушылар</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Альбомдар мен синглдар</string>
     <string name="spotify_home_popular_artists">Трендтегі орындаушылар</string>
     <string name="spotify_home_popular_radio">Үздіксіз радио</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Әліпби бойынша</string>
     <string name="spotify_library_creator">Автор</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Жақында қосылған</string>
     <string name="spotify_library_recents">Соңғылар</string>
     <string name="spotify_library_sort_by">Сұрыптау</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Сен үшін жаңа шығарылымдар</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Ақпарат</string>
     <string name="spotify_skin_about_artist">Орындаушы туралы</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s сияқты</string>
     <string name="spotify_skin_songs_by">%s әндері</string>
     <string name="spotify_skin_swipe_hint">Көбірек көру үшін жоғары сырғытыңыз</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">%d үздіктері</string>
     <string name="spotify_year_top_tracks">Үздік әндер</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Акцент</string>
     <string name="theme_library_background">Фон</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Қосымша</string>
     <string name="theme_library_selected">Таңдалған</string>
     <string name="theme_library_surface">Беттер</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Мұқабаны кесу</string>
     <string name="visual_craft_artwork_crop_subtitle">Шаршы емес мұқабалар шаршы жақтауларды қалай толтырады</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Мұқаба түстері</string>
     <string name="visual_craft_tone_midnight">Түн ортасы</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Бұл құрылғыда тұсқағаз түстері қолжетімсіз. Levyra тақырыбының түстері қолданылады.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Қосу</string>
     <string name="widget_studio_add_unsupported">Лаунчер қолданбалардан виджет қосуды қолдамайды. Басты экранды басып тұрып, Виджеттерді ашыңыз.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Басты экраныңызда</string>
     <string name="widget_studio_your_widgets_hint">Баптау үшін виджетті түртіңіз. Әрқайсысы өз көрінісін сақтайды.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Ақпарат</string>
     <string name="you_tube_music_skin_daily_discovery">Күнделікті жаңалығыңыз</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Жазылу</string>
     <string name="you_tube_music_skin_up_next">Келесі</string>
     <string name="you_tube_music_skin_video">Бейне</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Сіз жасаған</string>
     <string name="youtube_music_home_load_failed">Музыкаңызды жүктеу мүмкін болмады.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music сеансының мерзімі бітті.</string>
     <string name="youtube_music_home_source">YouTube Music аккаунтыңыздан</string>
     <string name="youtube_music_home_title">Сіздің музыкаңыз</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Пайдаланылуда</string>
     <string name="youtube_music_link_add_account">Аккаунт қосу</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Компьютерге қосылу мүмкін болмады. Екеуі бір желіде екенін және код әлі экранда екенін тексеріңіз.</string>
     <string name="youtube_music_link_use_account">Осы аккаунтты пайдалану</string>
     <string name="youtube_music_link_waiting">Телефон күтілуде</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Аккаунттар</string>
     <string name="youtube_music_add_account">Аккаунт қосу</string>

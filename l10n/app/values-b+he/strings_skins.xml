@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">ז\'אנר</string>
     <string name="apple_artist_hometown">עיר הולדת</string>
     <string name="apple_artist_top_videos">סרטונים מובילים</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">גלילה אוטומטית</string>
     <string name="apple_lyrics_lyrics_style">סגנון המילים</string>
     <string name="apple_lyrics_original_lyrics">המילים המקוריות</string>
     <string name="apple_lyrics_skin_default">ברירת המחדל של העיצוב</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">אלבום</string>
     <string name="apple_music_search_artist">אמן</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">פלייליסט</string>
     <string name="apple_music_search_song">שיר</string>
     <string name="apple_music_search_top_results">התוצאות המובילות</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">לא ניתן היה לטעון את הרשימה הזו.</string>
     <string name="apple_music_editorial_offline">מוצגים המדורים המערכתיים האחרונים שנשמרו.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d שירים</string>
     <string name="apple_music_songs_one">שיר אחד</string>
     <string name="apple_music_updated">עודכן</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">חדר האזנה כהה. העטיפות עומדות על מדף בעומק אמיתי וכל תקליט נוחת על פטיפון.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">החל</string>
     <string name="color_picker_brightness_label">בהירות</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">חדש</string>
     <string name="color_picker_subtitle">גע בלוח או גרור כדי להתאים גוון, רוויה ובהירות</string>
     <string name="color_picker_title">בורר צבעים</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">ממזג את הנגן המוקטן ואת סרגל הניווט למעגן קומפקטי בזמן גלילה. גללו למעלה כדי להרחיב אותו שוב.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">האופן שבו הנגן המוקטן וסרגל הניווט מגיבים בזמן גלילה.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">אפקט גלילה</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">סגירת הניווט</string>
     <string name="floating_nav_expand">פתיחת הניווט</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">לוח הניתן להזזה בקצה המסך לגישה מהירה לכל מדור. גררו אותו למעלה או למטה, או לרוחב המסך כדי להחליף צד.</string>
     <string name="floating_nav_switch_side">העברה לצד השני</string>
     <string name="floating_nav_title">סרגל צד צף</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">טשטוש</string>
     <string name="glass_studio_disabled_note">הפעל את Liquid Glass בהגדרות הממשק כדי להשתמש בפקדים האלה.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">גוון</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">שקיפות</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">הוספה</string>
     <string name="home_composition_albums_for_you">אלבומים שנבחרו לפי מה שאתה שומע.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">צבעים, נגן, ניווט וכל הספרייה שלך.</string>
     <string name="home_composition_to_add">להוספה</string>
     <string name="home_composition_trending_artists">האמנים שמאזינים להם עכשיו.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">מתקדם</string>
     <string name="home_studio_apply">החלה</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">סגנון</string>
     <string name="home_studio_subtitle">סגנונות, מקטעים ופריסות</string>
     <string name="home_studio_title">התאמה אישית של הבית</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">לפי ההאזנות שלך</string>
     <string name="home_subtitle_chart_market">הכי מושמעים עכשיו</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">שמות חדשים לגלות</string>
     <string name="home_subtitle_trending_artists">פופולריים באזור שלך</string>
     <string name="home_subtitle_trending_videos">בטרנד עכשיו</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">מראה</string>
     <string name="mini_player_studio_artwork_shape">צורת העטיפה</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">מגזינית</string>
     <string name="mini_player_studio_typo_standard">רגילה</string>
     <string name="mini_player_studio_typography">טיפוגרפיה</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">היסטוריה</string>
     <string name="mono_home_all">הכול</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">בשבילך</string>
     <string name="mono_home_tracks_count">%d שירים</string>
     <string name="mono_home_trending_overline">טרנדי</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">מינימליזם כהה שמציב את המוזיקה בחזית. טיפוגרפיה מונוכרומטית, נגיעת קרח אחת ומעגן שזז איתך.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">סגנון</string>
     <string name="mood_style_values_1">מעורב</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">שמח</string>
     <string name="mood_style_values_8">גובה העקומה הוא האנרגיה. הגוון מראה עד כמה השירים נשמעים עצובים או שמחים בנקודה הזו. שניהם רק בוחרים שירים ולעולם לא משנים מהירות או גובה צליל.</string>
     <string name="mood_style_values_9">נקודה {n}: אנרגיה {e}%, גוון {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">אפשרויות מתקדמות</string>
     <string name="navigation_studio_artwork_hint">הצבעים עוקבים אחר עטיפת השיר שמתנגן.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">ניטרלי</string>
     <string name="navigation_studio_tone_tonal">טונאלי</string>
     <string name="navigation_studio_tone_vivid">עז</string>
-
     <!-- Prism -->
     <string name="prism_accent">צבע הדגשה</string>
     <string name="prism_appearance">מראה</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">לוחות גרפיט, אלכסונים חדים ופס נועז שמקבל את צבעו מהעטיפה.</string>
     <string name="prism_translucency">אפקטים שקופים למחצה</string>
     <string name="prism_you_tube_music_body">ערכת נושא לא רשמית. משטחים שחורים, מעברי צבע בצבעי העטיפה, צ\'יפים של מצב רוח, עמודות של בחירות מהירות, מיני נגן שטוח מעל סרגל הכרטיסיות ונגן בצבעי העטיפה. אינה קשורה ל-Google או ל-YouTube ואינה מאושרת על ידן.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">אלבום השבוע</string>
     <string name="qobuz_skin_artist">אמן</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">רצועה</string>
     <string name="qobuz_skin_welcome_body">מיקס ש-Levyra בונה רק בשבילך לפי מה שאתה מנגן.</string>
     <string name="qobuz_skin_welcome_title">הפסקול שלי</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">חשבונות ושירותים</string>
     <string name="settings_hub_advanced">מתקדם</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">מערכת</string>
     <string name="settings_hub_video">וידאו</string>
     <string name="settings_hub_when_to_download">מתי להוריד</string>
-
     <!-- Skin -->
     <string name="skin_default_body">הממשק המקורי של Levyra עם ההגדרות האישיות שלך.</string>
     <string name="skin_managed">המראה מנוהל על ידי Nocturne 78. לשינוי, עבור אל Levyra Default. הבחירות הקודמות שלך נשמרות.</string>
     <string name="skin_nocturne_body">שחור AMOLED, גרפיט וענבר.</string>
     <string name="skin_title">עיצוב</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">אוזניות Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">רמקול Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">שמירה</string>
     <string name="smart_audio_smart_subtitle">הצליל עוקב אחרי המכשיר שבו אתם מאזינים</string>
     <string name="smart_audio_smart_title">פרופילי שמע חכמים</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">מאוזנת</string>
     <string name="smart_music_adaptive_boost_now">הגברה כעת</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">רך</string>
     <string name="smart_music_tone_tense">מתוח</string>
     <string name="smart_music_tone_warm">חמים</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">ויזואליזציית שמע</string>
     <string name="spectrum_analyzer">מנתח (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">תדרים לאורך זמן: בהיר יותר פירושו חזק יותר</string>
     <string name="spectrum_subtitle">זזה עם המוזיקה בתחתית הנגן</string>
     <string name="spectrum_title">ויזואליזציה</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: העדכון היומי שלך לשירים המושמעים ביותר כרגע.</string>
     <string name="spotify_chart_done">סיום</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">עם %1$s ועוד</string>
     <string name="spotify_chart_search">חיפוש</string>
     <string name="spotify_chart_sort">מיון</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">פרופיל מוזיקלי חכם</string>
     <string name="spotify_home_choose_artists">אמנים</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">אלבומים וסינגלים</string>
     <string name="spotify_home_popular_artists">אמנים טרנדיים</string>
     <string name="spotify_home_popular_radio">רדיו רציף</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">לפי א״ב</string>
     <string name="spotify_library_creator">יוצר</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">נוספו לאחרונה</string>
     <string name="spotify_library_recents">אחרונים</string>
     <string name="spotify_library_sort_by">מיון לפי</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">מהדורות חדשות בשבילך</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">אודות</string>
     <string name="spotify_skin_about_artist">על האמן</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">בדומה ל%s</string>
     <string name="spotify_skin_songs_by">שירים של %s</string>
     <string name="spotify_skin_swipe_hint">החליקו למעלה כדי לראות אפשרויות נוספות</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">המובילים של %d</string>
     <string name="spotify_year_top_tracks">השירים המובילים</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">הדגשה</string>
     <string name="theme_library_background">רקע</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">משני</string>
     <string name="theme_library_selected">נבחר</string>
     <string name="theme_library_surface">משטחים</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">חיתוך עטיפות</string>
     <string name="visual_craft_artwork_crop_subtitle">איך עטיפות שאינן ריבועיות ממלאות מסגרות ריבועיות</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">צבעי העטיפה</string>
     <string name="visual_craft_tone_midnight">חצות</string>
     <string name="visual_craft_wallpaper_colors_unavailable">צבעי הטפט אינם זמינים במכשיר הזה. נעשה שימוש בצבעי ערכת הנושא של Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">הוספה</string>
     <string name="widget_studio_add_unsupported">המפעיל לא תומך בהוספת ווידג\'טים מאפליקציות. לחצו לחיצה ארוכה על מסך הבית ופתחו ווידג\'טים.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">במסך הבית שלך</string>
     <string name="widget_studio_your_widgets_hint">הקישו על ווידג\'ט כדי להתאים אותו. כל אחד שומר על המראה שלו.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">מידע</string>
     <string name="you_tube_music_skin_daily_discovery">הגילוי היומי שלך</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">הרשמה כמנוי</string>
     <string name="you_tube_music_skin_up_next">הבא בתור</string>
     <string name="you_tube_music_skin_video">סרטון</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">נוצר על ידך</string>
     <string name="youtube_music_home_load_failed">לא ניתן לטעון את המוזיקה שלך.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">פג תוקף ההתחברות שלך ל-YouTube Music.</string>
     <string name="youtube_music_home_source">מחשבון YouTube Music שלך</string>
     <string name="youtube_music_home_title">המוזיקה שלך</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">בשימוש</string>
     <string name="youtube_music_link_add_account">הוספת חשבון</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">לא ניתן להגיע למחשב. יש לוודא ששניהם באותה רשת ושהקוד עדיין מוצג במסך.</string>
     <string name="youtube_music_link_use_account">שימוש בחשבון הזה</string>
     <string name="youtube_music_link_waiting">ממתינים לטלפון</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">חשבונות</string>
     <string name="youtube_music_add_account">הוספת חשבון</string>

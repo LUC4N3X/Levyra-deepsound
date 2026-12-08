@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Se conectează la player</string>
     <string name="car_now_playing">În redare</string>
     <string name="car_queue">Coadă</string>
-    <string name="notification_favorite_add">Adaugă la favorite</string>
-    <string name="notification_favorite_remove">Elimină din favorite</string>
-    <string name="notification_shuffle_enable">Activează redarea aleatorie</string>
-    <string name="notification_shuffle_disable">Dezactivează redarea aleatorie</string>
-    <string name="notification_repeat_off">Repetare dezactivată</string>
-    <string name="notification_repeat_all">Repetă tot</string>
-    <string name="notification_repeat_one">Repetă piesa</string>
-    <string name="tile_recognize_music">Recunoaște muzica</string>
-    <string name="tile_playback">Redare</string>
-    <string name="shortcut_search">Căutare</string>
-    <string name="shortcut_library">Bibliotecă</string>
-    <string name="shortcut_recognition">Recunoaște muzica</string>
-    <string name="shortcut_resume">Reia redarea</string>
-    <string name="widget_original_label">Original (implicit)</string>
-    <string name="widget_studio_mini_desc">Player compact cu copertă</string>
-    <string name="widget_studio_slim_desc">Comenzi subțiri pe un rând</string>
-    <string name="widget_studio_expressive_desc">Player complet cu progres</string>
-    <string name="widget_studio_hero_desc">Copertă mare, player premium</string>
-    <string name="widget_studio_immersive_desc">Copertă, coadă, versuri și altele</string>
-    <string name="widget_studio_vinyl_desc">Player cu copertă în stil vinil</string>
-    <string name="widget_studio_quick_desc">Flow, favorite, descărcări și altele</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Muzică optimizată pentru Android Auto</string>
     <string name="car_home_subtitle">Mixuri rapide, offline și topuri</string>
@@ -75,10 +54,32 @@
     <string name="car_album_unavailable">Album indisponibil</string>
     <string name="car_artist_unavailable">Artist indisponibil</string>
     <string name="car_item_unavailable">Element indisponibil</string>
-    <string name="car_artist_folder_subtitle">Piese, favorite și sugestii</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d piesă</item>
         <item quantity="few">%1$d piese</item>
         <item quantity="other">%1$d de piese</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Piese, favorite și sugestii</string>
+    <string name="notification_favorite_add">Adaugă la favorite</string>
+    <string name="notification_favorite_remove">Elimină din favorite</string>
+    <string name="notification_shuffle_enable">Activează redarea aleatorie</string>
+    <string name="notification_shuffle_disable">Dezactivează redarea aleatorie</string>
+    <string name="notification_repeat_off">Repetare dezactivată</string>
+    <string name="notification_repeat_all">Repetă tot</string>
+    <string name="notification_repeat_one">Repetă piesa</string>
+    <string name="tile_recognize_music">Recunoaște muzica</string>
+    <string name="tile_playback">Redare</string>
+    <string name="shortcut_search">Căutare</string>
+    <string name="shortcut_library">Bibliotecă</string>
+    <string name="shortcut_recognition">Recunoaște muzica</string>
+    <string name="shortcut_resume">Reia redarea</string>
+    <string name="widget_original_label">Original (implicit)</string>
+    <string name="widget_studio_mini_desc">Player compact cu copertă</string>
+    <string name="widget_studio_slim_desc">Comenzi subțiri pe un rând</string>
+    <string name="widget_studio_expressive_desc">Player complet cu progres</string>
+    <string name="widget_studio_hero_desc">Copertă mare, player premium</string>
+    <string name="widget_studio_immersive_desc">Copertă, coadă, versuri și altele</string>
+    <string name="widget_studio_vinyl_desc">Player cu copertă în stil vinil</string>
+    <string name="widget_studio_quick_desc">Flow, favorite, descărcări și altele</string>
 </resources>

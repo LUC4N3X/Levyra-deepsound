@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">உங்கள் சுற்றுப்பாதை</string>
     <string name="core_your_sound">உங்கள் ஒலி</string>
     <string name="core_your_sound_subtitle">நீங்கள் உண்மையில் எப்படி கேட்கிறீர்கள்</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">பயன்பாட்டு எழுத்துரு</string>
     <string name="core_app_font_subtitle">Levyra முழுவதும் பயன்படுத்தப்படும் எழுத்துருவைத் தேர்ந்தெடுக்கவும்</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">நாட்கள்</string>
     <string name="library_duration_hour_unit">h</string>
     <string name="library_duration_minute_unit">நிமிடம்</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">திருப்பக்கூடியது</string>
     <string name="player_deck_short_cinema">சினிமா</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">ஆப்பிள்</string>
     <string name="player_deck_short_pulse">லேட் நைட்</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">மென்மையான மற்றும் அமைதியான</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">மெதுவான உணர்ச்சிகள்</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">நிதானம்</string>
     <string name="taste_electro">மின்னணு</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">ஆர்&amp;பி</string>
     <string name="taste_rock">பாறை</string>
     <string name="taste_sad">மனச்சோர்வு</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s பாடல்</item>

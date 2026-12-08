@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Opretter forbindelse til afspilleren</string>
     <string name="car_now_playing">Afspilles nu</string>
     <string name="car_queue">Kø</string>
-    <string name="notification_favorite_add">Føj til favoritter</string>
-    <string name="notification_favorite_remove">Fjern fra favoritter</string>
-    <string name="notification_shuffle_enable">Slå bland til</string>
-    <string name="notification_shuffle_disable">Slå bland fra</string>
-    <string name="notification_repeat_off">Gentagelse fra</string>
-    <string name="notification_repeat_all">Gentag alle</string>
-    <string name="notification_repeat_one">Gentag én</string>
-    <string name="tile_recognize_music">Genkend musik</string>
-    <string name="tile_playback">Afspilning</string>
-    <string name="shortcut_search">Søg</string>
-    <string name="shortcut_library">Bibliotek</string>
-    <string name="shortcut_recognition">Genkend musik</string>
-    <string name="shortcut_resume">Genoptag afspilning</string>
-    <string name="widget_original_label">Original (standard)</string>
-    <string name="widget_studio_mini_desc">Kompakt afspiller med cover</string>
-    <string name="widget_studio_slim_desc">Slanke kontroller på én linje</string>
-    <string name="widget_studio_expressive_desc">Fuld afspiller med fremskridt</string>
-    <string name="widget_studio_hero_desc">Stort cover, premium-afspiller</string>
-    <string name="widget_studio_immersive_desc">Cover, kø, sangtekster og mere</string>
-    <string name="widget_studio_vinyl_desc">Afspiller med cover i vinylstil</string>
-    <string name="widget_studio_quick_desc">Flow, favoritter, downloads og mere</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Musik optimeret til Android Auto</string>
     <string name="car_home_subtitle">Hurtige mix, offline og hitlister</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Albummet er ikke tilgængeligt</string>
     <string name="car_artist_unavailable">Kunstneren er ikke tilgængelig</string>
     <string name="car_item_unavailable">Elementet er ikke tilgængeligt</string>
-    <string name="car_artist_folder_subtitle">Numre, favoritter og forslag</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d nummer</item>
         <item quantity="other">%1$d numre</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Numre, favoritter og forslag</string>
+    <string name="notification_favorite_add">Føj til favoritter</string>
+    <string name="notification_favorite_remove">Fjern fra favoritter</string>
+    <string name="notification_shuffle_enable">Slå bland til</string>
+    <string name="notification_shuffle_disable">Slå bland fra</string>
+    <string name="notification_repeat_off">Gentagelse fra</string>
+    <string name="notification_repeat_all">Gentag alle</string>
+    <string name="notification_repeat_one">Gentag én</string>
+    <string name="tile_recognize_music">Genkend musik</string>
+    <string name="tile_playback">Afspilning</string>
+    <string name="shortcut_search">Søg</string>
+    <string name="shortcut_library">Bibliotek</string>
+    <string name="shortcut_recognition">Genkend musik</string>
+    <string name="shortcut_resume">Genoptag afspilning</string>
+    <string name="widget_original_label">Original (standard)</string>
+    <string name="widget_studio_mini_desc">Kompakt afspiller med cover</string>
+    <string name="widget_studio_slim_desc">Slanke kontroller på én linje</string>
+    <string name="widget_studio_expressive_desc">Fuld afspiller med fremskridt</string>
+    <string name="widget_studio_hero_desc">Stort cover, premium-afspiller</string>
+    <string name="widget_studio_immersive_desc">Cover, kø, sangtekster og mere</string>
+    <string name="widget_studio_vinyl_desc">Afspiller med cover i vinylstil</string>
+    <string name="widget_studio_quick_desc">Flow, favoritter, downloads og mere</string>
 </resources>

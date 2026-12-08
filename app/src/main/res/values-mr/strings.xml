@@ -24,6 +24,7 @@
     <string name="car_connecting_player">प्लेअरशी कनेक्ट करत आहे</string>
     <string name="car_now_playing">आता वाजत आहे</string>
     <string name="car_queue">रांग</string>
+    <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto साठी ऑप्टिमाइझ केलेले संगीत</string>
     <string name="car_home_subtitle">द्रुत मिक्स, ऑफलाइन आणि चार्ट</string>
     <string name="car_queue_title">रांग</string>
@@ -53,6 +54,11 @@
     <string name="car_album_unavailable">अल्बम अनुपलब्ध</string>
     <string name="car_artist_unavailable">कलाकार अनुपलब्ध</string>
     <string name="car_item_unavailable">आयटम अनुपलब्ध</string>
+    <!-- Android Auto dynamic strings -->
+    <plurals name="car_tracks_count">
+        <item quantity="one">%1$d गाणे</item>
+        <item quantity="other">%1$d गाणी</item>
+    </plurals>
     <string name="car_artist_folder_subtitle">ट्रॅक, आवडी आणि सूचना</string>
     <string name="notification_favorite_add">आवडींमध्ये जोडा</string>
     <string name="notification_favorite_remove">आवडीमधून काढा</string>
@@ -75,8 +81,4 @@
     <string name="widget_studio_immersive_desc">कलाकृती, रांग, गीत आणि बरेच काही</string>
     <string name="widget_studio_vinyl_desc">रेकॉर्ड-शैलीतील आर्टवर्क प्लेयर</string>
     <string name="widget_studio_quick_desc">प्रवाह, आवडी, डाउनलोड आणि बरेच काही</string>
-    <plurals name="car_tracks_count">
-        <item quantity="one">%1$d गाणे</item>
-        <item quantity="other">%1$d गाणी</item>
-    </plurals>
 </resources>

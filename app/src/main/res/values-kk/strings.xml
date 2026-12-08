@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Ойнатқышқа қосылуда</string>
     <string name="car_now_playing">Қазір ойнап тұр</string>
     <string name="car_queue">Кезек</string>
-    <string name="notification_favorite_add">Таңдаулыларға қосу</string>
-    <string name="notification_favorite_remove">Таңдаулылардан жою</string>
-    <string name="notification_shuffle_enable">Араластыруды қосу</string>
-    <string name="notification_shuffle_disable">Араластыруды өшіру</string>
-    <string name="notification_repeat_off">Қайталау өшірулі</string>
-    <string name="notification_repeat_all">Барлығын қайталау</string>
-    <string name="notification_repeat_one">Біреуін қайталау</string>
-    <string name="tile_recognize_music">Музыканы тану</string>
-    <string name="tile_playback">Ойнату</string>
-    <string name="shortcut_search">Іздеу</string>
-    <string name="shortcut_library">Кітапхана</string>
-    <string name="shortcut_recognition">Музыканы тану</string>
-    <string name="shortcut_resume">Ойнатуды жалғастыру</string>
-    <string name="widget_original_label">Түпнұсқа (әдепкі)</string>
-    <string name="widget_studio_mini_desc">Мұқабасы бар шағын ойнатқыш</string>
-    <string name="widget_studio_slim_desc">Бір жолдағы жіңішке басқару</string>
-    <string name="widget_studio_expressive_desc">Барысы бар толық ойнатқыш</string>
-    <string name="widget_studio_hero_desc">Үлкен мұқаба, премиум ойнатқыш</string>
-    <string name="widget_studio_immersive_desc">Мұқаба, кезек, мәтіндер және т.б.</string>
-    <string name="widget_studio_vinyl_desc">Винил стиліндегі мұқабалы ойнатқыш</string>
-    <string name="widget_studio_quick_desc">Flow, таңдаулылар, жүктеулер және т.б.</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto үшін оңтайландырылған музыка</string>
     <string name="car_home_subtitle">Жылдам микстер, офлайн және чарттар</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Альбом қолжетімсіз</string>
     <string name="car_artist_unavailable">Орындаушы қолжетімсіз</string>
     <string name="car_item_unavailable">Элемент қолжетімсіз</string>
-    <string name="car_artist_folder_subtitle">Әндер, таңдаулылар және ұсыныстар</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d ән</item>
         <item quantity="other">%1$d ән</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Әндер, таңдаулылар және ұсыныстар</string>
+    <string name="notification_favorite_add">Таңдаулыларға қосу</string>
+    <string name="notification_favorite_remove">Таңдаулылардан жою</string>
+    <string name="notification_shuffle_enable">Араластыруды қосу</string>
+    <string name="notification_shuffle_disable">Араластыруды өшіру</string>
+    <string name="notification_repeat_off">Қайталау өшірулі</string>
+    <string name="notification_repeat_all">Барлығын қайталау</string>
+    <string name="notification_repeat_one">Біреуін қайталау</string>
+    <string name="tile_recognize_music">Музыканы тану</string>
+    <string name="tile_playback">Ойнату</string>
+    <string name="shortcut_search">Іздеу</string>
+    <string name="shortcut_library">Кітапхана</string>
+    <string name="shortcut_recognition">Музыканы тану</string>
+    <string name="shortcut_resume">Ойнатуды жалғастыру</string>
+    <string name="widget_original_label">Түпнұсқа (әдепкі)</string>
+    <string name="widget_studio_mini_desc">Мұқабасы бар шағын ойнатқыш</string>
+    <string name="widget_studio_slim_desc">Бір жолдағы жіңішке басқару</string>
+    <string name="widget_studio_expressive_desc">Барысы бар толық ойнатқыш</string>
+    <string name="widget_studio_hero_desc">Үлкен мұқаба, премиум ойнатқыш</string>
+    <string name="widget_studio_immersive_desc">Мұқаба, кезек, мәтіндер және т.б.</string>
+    <string name="widget_studio_vinyl_desc">Винил стиліндегі мұқабалы ойнатқыш</string>
+    <string name="widget_studio_quick_desc">Flow, таңдаулылар, жүктеулер және т.б.</string>
 </resources>

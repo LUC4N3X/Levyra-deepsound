@@ -24,27 +24,6 @@
     <string name="car_connecting_player">جارٍ الاتصال بالمشغّل</string>
     <string name="car_now_playing">قيد التشغيل</string>
     <string name="car_queue">قائمة الانتظار</string>
-    <string name="notification_favorite_add">إضافة إلى المفضلة</string>
-    <string name="notification_favorite_remove">إزالة من المفضلة</string>
-    <string name="notification_shuffle_enable">تفعيل التشغيل العشوائي</string>
-    <string name="notification_shuffle_disable">إيقاف التشغيل العشوائي</string>
-    <string name="notification_repeat_off">التكرار متوقف</string>
-    <string name="notification_repeat_all">تكرار الكل</string>
-    <string name="notification_repeat_one">تكرار المقطع</string>
-    <string name="tile_recognize_music">التعرّف على الموسيقى</string>
-    <string name="tile_playback">التشغيل</string>
-    <string name="shortcut_search">بحث</string>
-    <string name="shortcut_library">المكتبة</string>
-    <string name="shortcut_recognition">التعرّف على الموسيقى</string>
-    <string name="shortcut_resume">استئناف التشغيل</string>
-    <string name="widget_original_label">الأصلي (افتراضي)</string>
-    <string name="widget_studio_mini_desc">مشغّل مدمج مع الغلاف</string>
-    <string name="widget_studio_slim_desc">عناصر تحكّم رفيعة في صف واحد</string>
-    <string name="widget_studio_expressive_desc">مشغّل كامل مع شريط التقدّم</string>
-    <string name="widget_studio_hero_desc">غلاف كبير، مشغّل مميّز</string>
-    <string name="widget_studio_immersive_desc">الغلاف وقائمة الانتظار والكلمات والمزيد</string>
-    <string name="widget_studio_vinyl_desc">مشغّل بغلاف على طراز أسطوانة الفينيل</string>
-    <string name="widget_studio_quick_desc">Flow والمفضلة والتنزيلات والمزيد</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">موسيقى محسّنة لـ Android Auto</string>
     <string name="car_home_subtitle">مزيج سريع ودون اتصال وقوائم الأفضل</string>
@@ -75,7 +54,7 @@
     <string name="car_album_unavailable">الألبوم غير متاح</string>
     <string name="car_artist_unavailable">الفنان غير متاح</string>
     <string name="car_item_unavailable">العنصر غير متاح</string>
-    <string name="car_artist_folder_subtitle">مقاطع ومفضلة واقتراحات</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="zero">%1$d مقطع</item>
         <item quantity="one">مقطع واحد</item>
@@ -84,4 +63,26 @@
         <item quantity="many">%1$d مقطعًا</item>
         <item quantity="other">%1$d مقطع</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">مقاطع ومفضلة واقتراحات</string>
+    <string name="notification_favorite_add">إضافة إلى المفضلة</string>
+    <string name="notification_favorite_remove">إزالة من المفضلة</string>
+    <string name="notification_shuffle_enable">تفعيل التشغيل العشوائي</string>
+    <string name="notification_shuffle_disable">إيقاف التشغيل العشوائي</string>
+    <string name="notification_repeat_off">التكرار متوقف</string>
+    <string name="notification_repeat_all">تكرار الكل</string>
+    <string name="notification_repeat_one">تكرار المقطع</string>
+    <string name="tile_recognize_music">التعرّف على الموسيقى</string>
+    <string name="tile_playback">التشغيل</string>
+    <string name="shortcut_search">بحث</string>
+    <string name="shortcut_library">المكتبة</string>
+    <string name="shortcut_recognition">التعرّف على الموسيقى</string>
+    <string name="shortcut_resume">استئناف التشغيل</string>
+    <string name="widget_original_label">الأصلي (افتراضي)</string>
+    <string name="widget_studio_mini_desc">مشغّل مدمج مع الغلاف</string>
+    <string name="widget_studio_slim_desc">عناصر تحكّم رفيعة في صف واحد</string>
+    <string name="widget_studio_expressive_desc">مشغّل كامل مع شريط التقدّم</string>
+    <string name="widget_studio_hero_desc">غلاف كبير، مشغّل مميّز</string>
+    <string name="widget_studio_immersive_desc">الغلاف وقائمة الانتظار والكلمات والمزيد</string>
+    <string name="widget_studio_vinyl_desc">مشغّل بغلاف على طراز أسطوانة الفينيل</string>
+    <string name="widget_studio_quick_desc">Flow والمفضلة والتنزيلات والمزيد</string>
 </resources>

@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Simpan senarai main</string>
     <string name="bulk_link_capture_title">Beberapa pautan</string>
     <string name="bulk_link_capture_unrecognized">Tidak dikenali: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Pembesar suara maya untuk fon kepala. Pilihan; bunyi asal apabila dimatikan.</string>
     <string name="headphone_audio_title">Ruang fon kepala</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Memuat turun lagu seterusnya ke cache buat sementara supaya anda boleh terus mendengar walaupun sambungan tidak stabil. Mungkin menggunakan lebih banyak data dan storan.</string>
     <string name="advanced_prefetch_mobile_description">Pramuat lagu seterusnya juga melalui data mudah alih. Mungkin menggunakan banyak data.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Mati</string>
     <string name="advanced_prefetch_title">Pramuat lanjutan</string>
     <string name="advanced_prefetch_tracks_template">{count} lagu</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Lagi daripada %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Batalkan muat turun</string>
     <string name="artist_catalog_cancel_download_body">Lagu yang sudah dimuat turun kekal pada peranti. Lagu dalam baris gilir tidak akan dimuat turun.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Muat turun bermula. Ketik Muat turun sekali lagi untuk membatalkannya</string>
     <string name="artist_catalog_keep_downloading">Teruskan</string>
     <string name="artist_catalog_play_all_songs">Mainkan semua lagu</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Main semula</string>
     <string name="audio_tabs_smart">Pintar</string>
     <string name="audio_tabs_sound">Bunyi</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Lagu dianalisis</string>
     <string name="auto_mix_analysis_cache">Cache analisis</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Peralihan</string>
     <string name="auto_mix_unsupported">Tidak disertakan dalam versi ini. Analisis isyarat digunakan.</string>
     <string name="auto_mix_up_next">Seterusnya</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Apa yang sedang dimainkan di setiap bandar sekarang</string>
     <string name="city_charts_title">Carta bandar</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Ikut suasana, genre dan dekad</string>
     <string name="curated_collections_browse_title">Lagi senarai main</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Dekad</string>
     <string name="curated_collections_everyday_subtitle">Senarai main harian</string>
     <string name="curated_collections_everyday_title">Untuk setiap detik</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Senarai main pilihan</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Carta ini gagal dimuatkan</string>
     <string name="daily_top100_global">Global</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Cuba lagi</string>
     <string name="daily_top100_subtitle">Lagu paling banyak dimainkan mengikut negara</string>
     <string name="daily_top100_title">Top 100 · Hari ini</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Aktif</string>
     <string name="device_integration_atomic_island_detail">Tajuk, artis dan masa berlalu di pulau</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Lirik disegerakkan dan kemajuan di pulau semasa main balik</string>
     <string name="device_integration_title">Integrasi peranti</string>
     <string name="device_integration_unavailable">Tidak tersedia pada peranti ini</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Temui untuk anda</string>
     <string name="discovery_values_1">Muzik baharu dipilih mengikut citarasa anda</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Jeda pratonton</string>
     <string name="discovery_values_8">Main lagu penuh</string>
     <string name="discovery_values_9">Penemuan minggu ini</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%1$d daripada %2$d dimuat turun</string>
     <string name="download_progress_failed_pattern">%1$d gagal</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Dalam baris gilir: %1$d</string>
     <string name="download_progress_show_details">Tunjukkan butiran muat turun</string>
     <string name="download_progress_total_pattern">Jumlah %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Terbaik yang tersedia</string>
     <string name="download_quality_checking">Menyemak kualiti yang tersedia</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Kualiti muat turun</string>
     <string name="download_quality_unavailable_body">Lagu ini tidak dapat disimpan daripada mana-mana sumber yang tersedia buat masa ini.</string>
     <string name="download_quality_unavailable_title">Tiada sumber boleh dimuat turun</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Alih keluar lagu ini daripada muat turun?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Muzik baharu</string>
     <string name="editorial_pick_label_happy">Good vibes</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Artis sedang meningkat</string>
     <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">Tular sekarang</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Pemulihan dan penambahbaikan</string>
     <string name="enhanced_audio_subtitle">Memulihkan butiran yang hilang semasa pemampatan lossy dan mengekalkan strim asal jika penambahbaikan tidak membantu.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} hari lalu</string>
     <string name="explore_editorial_hours_ago">{count} jam lalu</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Berita muzik</string>
     <string name="explore_editorial_read_story">Baca artikel</string>
     <string name="explore_editorial_releases_title">Keluaran minggu ini</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mix daripada apa yang anda dengar</string>
     <string name="explore_for_you_title">Untuk anda</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Sepanjang masa</string>
     <string name="fresh_discovery_allow_favorites_description">Lagu kegemaran masih boleh muncul walaupun anda pernah mendengarnya</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Penemuan Segar</string>
     <string name="fresh_discovery_window_description">Lagu yang didengar dalam tempoh ini akan dilangkau</string>
     <string name="fresh_discovery_window_title">Tempoh pengecualian</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Data carta: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Tunjukkan kurang</string>
     <string name="genre_chart_subtitle">Lagu paling banyak dimainkan dalam genre ini</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Teks: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Genre secara ringkas</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Artis untuk diterokai</string>
     <string name="genre_discovery_read_less">Tunjukkan kurang</string>
     <string name="genre_discovery_read_more">Baca lagi</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Video muzik sohor kini</string>
     <string name="home_video_shelf_title">Video muzik baharu</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Semua bahasa</string>
     <string name="language_picker_clear_search">Kosongkan carian</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Bahasa tidak ditemui</string>
     <string name="language_picker_search">Cari bahasa</string>
     <string name="language_picker_suggested">Dicadangkan</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Belum ada album</string>
     <string name="library_empty_values_1">Simpan album dan ia akan muncul di sini.</string>
     <string name="library_empty_values_2">Belum ada artis</string>
     <string name="library_empty_values_3">Ikuti artis supaya sentiasa dekat.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">TERKINI</string>
     <string name="queue_section_played">Telah dimainkan</string>
     <string name="queue_section_up_next">Seterusnya</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Iklan</string>
     <string name="live_radio_reconnecting">Menyambung semula…</string>
     <string name="live_radio_song_artwork_subtitle">Memaparkan kulit lagu yang sedang dimainkan dalam Android Auto, pemberitahuan dan skrin kunci, bukan logo stesen.</string>
     <string name="live_radio_song_artwork_title">Kulit lagu di radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Stesen tersimpan dipaparkan sementara katalog menyambung semula</string>
     <string name="live_radio_categories">Kategori</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Stesen langsung dari seluruh dunia</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Seluruh dunia</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Lagi pilihan masa</string>
     <string name="lyrics_sync_apply">Guna</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Masa lirik</string>
     <string name="lyrics_sync_track_scope">Lagu ini</string>
     <string name="lyrics_sync_track_scope_hint">Disimpan untuk lagu ini sahaja</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automatik (ikut bahasa)</string>
     <string name="music_region_title">Rantau muzik</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Oleh {author}</string>
     <string name="news_reader_close">Tutup</string>
     <string name="news_reader_read_on">Baca di {source}</string>
     <string name="news_reader_reading_time">{count} min bacaan</string>
     <string name="news_reader_unavailable">Teks penuh berita ini belum tersedia di sini.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Menyamakan kelantangan antara lagu dengan satu tahap tetap bagi setiap lagu, supaya bahagian perlahan dan kuat kekal seperti dirakam.</string>
     <string name="volume_normalization_title">Penormalan kelantangan</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Paling kerap dimainkan</string>
     <string name="offline_queue_offline_mixes">Campuran luar talian</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Bilangan lagu tersuai</string>
     <string name="offline_queue_preloading">Pramuat</string>
     <string name="offline_queue_recently_downloaded">Dimuat turun baru-baru ini</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Tentukan rupa Levyra. Anda akan melihatnya serta-merta.</string>
     <string name="onboarding_appearance_dark">Gelap</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Cerah</string>
     <string name="onboarding_appearance_light_body">Terang dan jelas, untuk waktu siang</string>
     <string name="onboarding_appearance_title">Pilih gaya anda</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Pilih sekurang-kurangnya 3 artis kegemaran. Kami akan membentuk penemuan muzik anda.</string>
     <string name="onboarding_artist_empty">Tiada artis ditemui dalam cadangan ini.</string>
     <string name="onboarding_artist_title">Muzik anda bermula di sini</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Temui artis, keluaran baharu dan muzik yang sesuai dengan anda.</string>
     <string name="onboarding_intro_title">Mengikut cita rasa anda</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Baharu: sambungkan YouTube Music</string>
     <string name="onboarding_youtube_music_body">Sambungkan YouTube Music untuk mendapatkan senarai main, lagu yang disukai dan pustaka anda.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Log masuk tidak selesai. Cuba lagi atau teruskan tanpa akaun.</string>
     <string name="onboarding_youtube_music_skip">Teruskan tanpa akaun</string>
     <string name="onboarding_youtube_music_title">Muzik anda, di sini juga</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Terang</string>
     <string name="orbit_eq_center">Tengah</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Seret titik: makin hampir ke tepi, makin kuat nadanya</string>
     <string name="orbit_eq_title">Orbit</string>
     <string name="orbit_eq_warm">Hangat</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Profil aktif</string>
     <string name="parametric_eq_add_band">Tambah penapis</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Alih keluar penapis</string>
     <string name="parametric_eq_reset">Tetapkan semula EQ parametrik</string>
     <string name="parametric_eq_save_profile">Simpan profil</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Aktif</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Sambutan frekuensi</string>
     <string name="parametric_profile_save">Simpan</string>
     <string name="parametric_profile_your_profiles">Profil anda</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Koleksi</string>
     <string name="personal_collection_values_1">Koleksi peribadi</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 atau JSON pada peranti ini</string>
     <string name="personal_collection_values_8">Pautan senarai main</string>
     <string name="personal_collection_values_9">Import dari pelayan anda dan kekal dikemas kini</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Artis yang anda dengar</string>
     <string name="personalized_search_back_to_album">Kembali ke album %s</string>
     <string name="personalized_search_find_more_like">Cari lebih banyak seperti %s</string>
     <string name="personalized_search_search_artist">Cari artis %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Penimbal selepas gangguan</string>
     <string name="playback_buffer_automatic">Automatik</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Pulihkan automatik</string>
     <string name="playback_buffer_start">Penimbal permulaan</string>
     <string name="playback_buffer_title">Penimbal main balik</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Segerakkan secara automatik</string>
     <string name="playlist_sync_auto_sync_body">Selepas diedit dan apabila anda membuka Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">{count} lagu tiada versi di YouTube Music dan kekal di Levyra sahaja</string>
     <string name="playlist_sync_up_to_date">Sudah terkini</string>
     <string name="playlist_sync_waiting">Sesetengah pembuangan menunggu sehingga YouTube Music mengembalikan senarai main penuh</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Kosongkan sejarah</string>
     <string name="podcast_continue_listening">Teruskan mendengar</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Dilanggan</string>
     <string name="podcast_subscriptions">Langganan</string>
     <string name="podcast_title">Podcast</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Benarkan akses kepada fail audio untuk menggunakan salinan setempat</string>
     <string name="prefer_local_audio_subtitle">Memainkan lagu yang sepadan daripada peranti sebelum penstriman. Jika ragu, Levyra menstrim.</string>
     <string name="prefer_local_audio_title">Utamakan audio setempat</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Pengadun bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Digunakan</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Berbeza daripada output yang diminta</string>
     <string name="pure_direct_native_system">Telefon dan ROM</string>
     <string name="pure_direct_native_unknown">Tidak dapat dikesan pada versi Android ini</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Nyahdayakan PureDirect</string>
     <string name="pure_direct_actions_enable">Dayakan PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Kelantangan perkakasan</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Negara</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Lain-lain</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">Negara tidak diketahui</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Radio kegemaran</string>
     <string name="radio_library_values_1">Stesen saya</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Masukkan nama (1–160 aksara).</string>
     <string name="radio_library_values_8">Masukkan URL HTTP atau HTTPS awam tanpa bukti kelayakan.</string>
     <string name="radio_library_values_9">Siaran ini sudah disimpan.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio untuk anda</string>
     <string name="radio_tab_for_you_subtitle">Stesen tanpa henti daripada artis yang anda dengar</string>
     <string name="radio_tab_podcasts_subtitle">Rancangan anda, episod baharu dan penemuan</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Menu dan teks dalam aplikasi</string>
     <string name="regional_app_language_title">Bahasa aplikasi</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Carta, keluaran baharu dan cadangan</string>
     <string name="regional_content_country_title">Negara kandungan</string>
     <string name="regional_fallback_note">Jika lagu tiada versi dalam bahasa ini, audio standard akan dimainkan.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Perlindungan kliping</string>
     <string name="replay_gain_peak_aware">Menggunakan nilai puncak ReplayGain</string>
     <string name="replay_gain_smart">Pintar</string>
     <string name="replay_gain_track">Lagu</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Hari bersama muzik</string>
     <string name="music_experience_chapters">Bab</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Menyemak fail dan trek audio secara setempat. Tanpa penyahkodan audio penuh atau pengesahan checksum.</string>
     <string name="music_experience_unavailable">Fail tidak dapat disemak</string>
     <string name="music_experience_unreadable">Audio tidak boleh dibaca</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Alih keluar dari pustaka</string>
     <string name="saved_playlist_save">Simpan ke pustaka</string>
     <string name="saved_playlist_section">Senarai main disimpan</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Semak imbas</string>
     <string name="search_browse_levyra_picks">Pilihan Levyra</string>
     <string name="search_browse_moods_and_genres">Suasana &amp; genre</string>
     <string name="search_browse_new_releases_detail">Album dan single terkini</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Diskografi</string>
     <string name="search_discography_featured_on">Terdapat dalam</string>
     <string name="search_discography_playlist">Senarai main</string>
     <string name="search_discography_single">Single</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Ulang bahagian</string>
     <string name="section_loop_set_end">ketik untuk akhir</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Keluar aplikasi</string>
     <string name="settings_footer_legal_information">Maklumat undang-undang</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Kongsi dari sini</string>
     <string name="share_moment_from_template">dari {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">PEMASA AKTIF</string>
     <string name="sleep_timer_choose_duration">Pilih bila muzik perlu berhenti</string>
     <string name="sleep_timer_ends_at">Tamat pada</string>
     <string name="sleep_timer_fade_active">Pudar akhir aktif</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Penggera ditetapkan dan boleh dipercayai</string>
     <string name="smart_listening_built_in_tone_name">Harmoni Fajar</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Hentikan pratonton</string>
     <string name="smart_listening_timbre_softening_subtitle">Melembutkan frekuensi tinggi secara halus tanpa mengubah penyama</string>
     <string name="smart_listening_timbre_softening_title">Lembutkan tona bunyi</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Semat ke Laman Utama</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Tekan lama dan seret untuk menyusun semula</string>
     <string name="speed_dial_song">Lagu</string>
     <string name="speed_dial_title">Disemat</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Setiap kemas kini memerlukan banyak masa dan usaha. Saya tidak minta wang: jika mahu berterima kasih, berikan bintang di GitHub. Jika sudah, terima kasih banyak-banyak. Selamat mendengar.</string>
     <string name="star_thanks_done">Sudah, terima kasih</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Logo Levyra</string>
     <string name="star_thanks_star">Beri bintang</string>
     <string name="star_thanks_title">Levyra percuma</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Siaran</string>
     <string name="story_post_values_1">Import folder</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Muzik</string>
     <string name="story_post_values_8">Kapsyen</string>
     <string name="story_post_values_9">Tiada kapsyen</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra dibina oleh seorang pembangun, tanpa iklan dan penjejakan. Jika ia menjadikan muzik anda lebih baik, derma kecil membantu ia terus berjalan.</string>
     <string name="support_donation_one_time">Derma sekali</string>
     <string name="support_donation_recurring">Bulanan atau sekali</string>
     <string name="support_donation_subtitle">Percuma, tanpa iklan dan penjejakan. Derma mengekalkannya begitu.</string>
     <string name="support_donation_title">Sokong Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Pendengar siang</string>
     <string name="taste_card_early_riser">Si bangun awal</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Setia kepada artis yang anda sayangi.</string>
     <string name="taste_card_night_owl">Burung hantu malam</string>
     <string name="taste_card_your_sound">Bunyi anda</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Artis</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Kredit tidak tersedia</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Ditulis oleh</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Tidak suka</string>
     <string name="track_dislike_remove_dislike">Alih keluar Tidak suka</string>
     <string name="track_dislike_skipped">Dilangkau semasa main automatik</string>
     <string name="track_dislike_undo">Buat asal</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Lirik disegerakkan kini boleh kekal dipaparkan terus dalam pemain.</string>
     <string name="update_release_highlights_2512_1">Mod video kini membolehkan anda memilih kualiti yang tersedia dan mengendalikan strim adaptif dengan lebih stabil.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK GitHub rasmi · pakej dan identiti tandatangan disahkan sebelum pemasangan</string>
     <string name="update_release_release_ready">Kemas kini sedia</string>
     <string name="update_release_release_to">Ke</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Lirik disegerakkan kini boleh kekal dipaparkan terus dalam pemain.</string>
     <string name="update_2512_highlight_1">Mod video kini membolehkan anda memilih kualiti yang tersedia dan mengendalikan strim adaptif dengan lebih stabil.</string>
     <string name="update_2512_highlight_2">Radio, giliran dan penemuan lebih baik mengelakkan rakaman pendua serta menghormati lagu yang dibuang.</string>
     <string name="update_2512_highlight_3">Playlist daripada carian dan perkongsian berbilang pautan kini lebih mudah disemak dan diurus.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Akses hilang — paut semula</string>
     <string name="vault_sync_file_access_refused">Apl ini tidak dapat mengekalkan akses kepada fail; pilih lokasi lain</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Dikemas kini {time}</string>
     <string name="vault_sync_file_use_existing">Guna fail penyegerakan sedia ada</string>
     <string name="vault_sync_file_use_existing_subtitle">Pilih fail yang dicipta pada peranti lain</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Import senarai main</string>
     <string name="playlist_import_hub_hero_title">Import senarai main anda</string>

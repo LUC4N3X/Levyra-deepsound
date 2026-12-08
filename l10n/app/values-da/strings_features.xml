@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Gem playliste</string>
     <string name="bulk_link_capture_title">Flere links</string>
     <string name="bulk_link_capture_unrecognized">Ikke genkendt: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Virtuelle højttalere til hovedtelefoner. Valgfrit; originallyd når slået fra.</string>
     <string name="headphone_audio_title">Hovedtelefonrum</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Downloader midlertidigt de næste numre til cachen, så du kan lytte videre selv med en ustabil forbindelse. Kan bruge mere data og lagerplads.</string>
     <string name="advanced_prefetch_mobile_description">Forudindlæs også kommende numre via mobildata. Kan bruge meget data.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Fra</string>
     <string name="advanced_prefetch_title">Avanceret forudindlæsning</string>
     <string name="advanced_prefetch_tracks_template">{count} numre</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Mere fra %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Annuller download</string>
     <string name="artist_catalog_cancel_download_body">Sange, der allerede er downloadet, bliver på enheden. Sange i køen bliver ikke downloadet.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Downloaden er startet. Tryk på Download igen for at annullere</string>
     <string name="artist_catalog_keep_downloading">Fortsæt</string>
     <string name="artist_catalog_play_all_songs">Afspil alle sange</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Afspilning</string>
     <string name="audio_tabs_smart">Smart</string>
     <string name="audio_tabs_sound">Lyd</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Analyserede numre</string>
     <string name="auto_mix_analysis_cache">Analysecache</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Overgange</string>
     <string name="auto_mix_unsupported">Ikke inkluderet i denne version. Signalanalyse bruges.</string>
     <string name="auto_mix_up_next">Næste</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Hent automatisk sange du kan lide</string>
     <string name="automation_auto_download_favorites_subtitle">Sætter en download i kø når du synes godt om en sang</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Importér fra Spotify</string>
     <string name="automation_start_time">Starttidspunkt</string>
     <string name="automation_unmatched">Ikke fundet</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Hvad hver by lytter til lige nu</string>
     <string name="city_charts_title">Byhitlister</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Efter stemning, genre og årti</string>
     <string name="curated_collections_browse_title">Flere playlister</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Årtier</string>
     <string name="curated_collections_everyday_subtitle">Playlister til din dag</string>
     <string name="curated_collections_everyday_title">Til hvert øjeblik</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Udvalgte playlister</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Denne hitliste kunne ikke indlæses</string>
     <string name="daily_top100_global">Verden</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Prøv igen</string>
     <string name="daily_top100_subtitle">De mest spillede numre, land for land</string>
     <string name="daily_top100_title">Top 100 · I dag</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Aktiv</string>
     <string name="device_integration_atomic_island_detail">Titel, kunstner og forløbet tid i øen</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Synkroniserede sangtekster og forløb i øen under afspilning</string>
     <string name="device_integration_title">Enhedsintegration</string>
     <string name="device_integration_unavailable">Ikke tilgængelig på denne enhed</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Opdag for dig</string>
     <string name="discovery_values_1">Ny musik valgt efter din smag</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Sæt smagsprøve på pause</string>
     <string name="discovery_values_8">Afspil hele sangen</string>
     <string name="discovery_values_9">Ugens opdagelser</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%1$d af %2$d downloadet</string>
     <string name="download_progress_failed_pattern">%1$d mislykkedes</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">I kø: %1$d</string>
     <string name="download_progress_show_details">Vis downloaddetaljer</string>
     <string name="download_progress_total_pattern">I alt %1$d %%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Bedste tilgængelige</string>
     <string name="download_quality_checking">Tjekker tilgængelige kvaliteter</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Downloadkvalitet</string>
     <string name="download_quality_unavailable_body">Sangen kan ikke gemmes fra nogen tilgængelig kilde lige nu.</string>
     <string name="download_quality_unavailable_title">Ingen kilde kan downloades</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Vil du fjerne denne sang fra dine downloads?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Ny musik</string>
     <string name="editorial_pick_label_happy">Feelgood</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Kunstnere på vej frem</string>
     <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">Virale lige nu</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Gendannelse og forbedring</string>
     <string name="enhanced_audio_subtitle">Gendanner detaljer, der gik tabt ved komprimering med tab, og lader den originale stream være urørt, når forbedringen ikke hjælper.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">for {count} d. siden</string>
     <string name="explore_editorial_hours_ago">for {count} t. siden</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Musiknyheder</string>
     <string name="explore_editorial_read_story">Læs artiklen</string>
     <string name="explore_editorial_releases_title">Ugens udgivelser</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mix skabt ud fra din lytning</string>
     <string name="explore_for_you_title">Til dig</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Akustisk</string>
     <string name="audio_preset_classical">Klassisk</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Indsæt link eller sikkerhedskopi…</string>
     <string name="playlist_import_copy_subtitle">Fra understøttede musiktjenester og kompatible sikkerhedskopier</string>
     <string name="playlist_import_copy_title">Importér playliste</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Altid</string>
     <string name="fresh_discovery_allow_favorites_description">Favoritsange kan stadig vises, selv om du har hørt dem</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Friske opdagelser</string>
     <string name="fresh_discovery_window_description">Sange hørt i denne periode springes over</string>
     <string name="fresh_discovery_window_title">Udelukkelsesperiode</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Hitlistedata: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Vis færre</string>
     <string name="genre_chart_subtitle">De mest spillede numre i genren</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Tekst: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Genren kort fortalt</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Kunstnere at opdage</string>
     <string name="genre_discovery_read_less">Vis mindre</string>
     <string name="genre_discovery_read_more">Læs mere</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Populære musikvideoer</string>
     <string name="home_video_shelf_title">Nye musikvideoer</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Alle sprog</string>
     <string name="language_picker_clear_search">Ryd søgning</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Intet sprog fundet</string>
     <string name="language_picker_search">Søg efter sprog</string>
     <string name="language_picker_suggested">Forslag</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Ingen album endnu</string>
     <string name="library_empty_values_1">Gem et album, så lander det her.</string>
     <string name="library_empty_values_2">Ingen kunstnere endnu</string>
     <string name="library_empty_values_3">Følg en kunstner for at have den tæt på.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">SENESTE</string>
     <string name="queue_section_played">Afspillet</string>
     <string name="queue_section_up_next">Næste</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Reklame</string>
     <string name="live_radio_reconnecting">Genopretter forbindelsen…</string>
     <string name="live_radio_song_artwork_subtitle">Viser coveret til den sang, der spiller, i Android Auto, notifikationer og på låseskærmen i stedet for stationens logo.</string>
     <string name="live_radio_song_artwork_title">Sangcover i live radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Viser gemte stationer under genforbindelse</string>
     <string name="live_radio_categories">Kategorier</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Live-stationer fra hele verden</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Hele verden</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Flere timingindstillinger</string>
     <string name="lyrics_sync_apply">Anvend</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Sangtekstens timing</string>
     <string name="lyrics_sync_track_scope">Denne sang</string>
     <string name="lyrics_sync_track_scope_hint">Gemmes kun for dette nummer</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automatisk (følger sproget)</string>
     <string name="music_region_title">Musikregion</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Af {author}</string>
     <string name="news_reader_close">Luk</string>
     <string name="news_reader_read_on">Læs på {source}</string>
     <string name="news_reader_reading_time">{count} min. læsning</string>
     <string name="news_reader_unavailable">Den fulde tekst til denne nyhed er ikke tilgængelig her endnu.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Udligner lydstyrken mellem numre med ét fast niveau pr. sang, så stille og kraftige passager forbliver som indspillet.</string>
     <string name="volume_normalization_title">Lydstyrkenormalisering</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Mest afspillede</string>
     <string name="offline_queue_offline_mixes">Offlinemix</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Tilpasset antal numre</string>
     <string name="offline_queue_preloading">Forudindlæsning</string>
     <string name="offline_queue_recently_downloaded">Senest downloadet</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Bestem, hvordan Levyra skal føles. Du ser det med det samme.</string>
     <string name="onboarding_appearance_dark">Mørkt</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Lyst</string>
     <string name="onboarding_appearance_light_body">Lyst og skarpt, skabt til dagen</string>
     <string name="onboarding_appearance_title">Vælg din stil</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Vælg mindst 3 kunstnere, du elsker. De former dine opdagelser.</string>
     <string name="onboarding_artist_empty">Ingen kunstnere fundet i disse forslag.</string>
     <string name="onboarding_artist_title">Din musik starter her</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Opdag kunstnere, nye udgivelser og musik, der passer til dig.</string>
     <string name="onboarding_intro_title">Helt efter din smag</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Nyhed: forbind YouTube Music</string>
     <string name="onboarding_youtube_music_body">Forbind YouTube Music for at finde dine playlister, likede sange og dit bibliotek.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Login blev ikke fuldført. Prøv igen, eller fortsæt uden konto.</string>
     <string name="onboarding_youtube_music_skip">Fortsæt uden konto</string>
     <string name="onboarding_youtube_music_title">Din musik, også her</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Lys</string>
     <string name="orbit_eq_center">Midte</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Træk punktet: jo tættere på kanten, desto stærkere klang</string>
     <string name="orbit_eq_title">Kredsløb</string>
     <string name="orbit_eq_warm">Varm</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Aktiv profil</string>
     <string name="parametric_eq_add_band">Tilføj filter</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Fjern filter</string>
     <string name="parametric_eq_reset">Nulstil parametrisk EQ</string>
     <string name="parametric_eq_save_profile">Gem profil</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Aktiv</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Frekvensgang</string>
     <string name="parametric_profile_save">Gem</string>
     <string name="parametric_profile_your_profiles">Dine profiler</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Samlinger</string>
     <string name="personal_collection_values_1">Personlige samlinger</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 eller JSON på denne enhed</string>
     <string name="personal_collection_values_8">Playlistelink</string>
     <string name="personal_collection_values_9">Importér fra din server, og hold den opdateret</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Kunstnere, du lytter til</string>
     <string name="personalized_search_back_to_album">Tilbage til albummet %s</string>
     <string name="personalized_search_find_more_like">Find mere som %s</string>
     <string name="personalized_search_search_artist">Søg efter kunstneren %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Buffer efter afbrydelse</string>
     <string name="playback_buffer_automatic">Automatisk</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Gendan automatisk</string>
     <string name="playback_buffer_start">Startbuffer</string>
     <string name="playback_buffer_title">Afspilningsbuffer</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Synkroniser automatisk</string>
     <string name="playlist_sync_auto_sync_body">Efter ændringer og når du åbner Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Sange der ikke findes på YouTube Music og kun bliver i Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Allerede opdateret</string>
     <string name="playlist_sync_waiting">Nogle fjernelser venter, til YouTube Music sender hele playlisten</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Ryd historik</string>
     <string name="podcast_continue_listening">Fortsæt med at lytte</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Abonnerer</string>
     <string name="podcast_subscriptions">Abonnementer</string>
     <string name="podcast_title">Podcasts</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Giv adgang til lydfiler for at bruge lokale kopier</string>
     <string name="prefer_local_audio_subtitle">Afspiller det matchende nummer fra enheden før streaming. Ved tvivl streamer Levyra.</string>
     <string name="prefer_local_audio_title">Foretræk lokal lyd</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect-mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Anvendt</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Forskellig fra den anmodede udgang</string>
     <string name="pure_direct_native_system">Telefon og ROM</string>
     <string name="pure_direct_native_unknown">Kan ikke registreres på denne Android-version</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Deaktivér PureDirect</string>
     <string name="pure_direct_actions_enable">Aktivér PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Hardwarelydstyrke</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Land</string>
     <string name="radio_favorite_sort_custom">Egen rækkefølge</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Andet</string>
     <string name="radio_favorite_sort_sort_by">Sortér efter</string>
     <string name="radio_favorite_sort_unknown_country">Ukendt land</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Favoritradio</string>
     <string name="radio_library_values_1">Mine stationer</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Indtast et navn (1–160 tegn).</string>
     <string name="radio_library_values_8">Indtast en offentlig HTTP- eller HTTPS-URL uden loginoplysninger.</string>
     <string name="radio_library_values_9">Denne stream er allerede gemt.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio til dig</string>
     <string name="radio_tab_for_you_subtitle">Uendelige stationer fra de kunstnere, du lytter til</string>
     <string name="radio_tab_podcasts_subtitle">Dine programmer, nye afsnit og opdagelser</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Menuer og tekster i appen</string>
     <string name="regional_app_language_title">Appsprog</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Hitlister, nyheder og forslag</string>
     <string name="regional_content_country_title">Indholdsland</string>
     <string name="regional_fallback_note">Hvis en sang ikke har en version på dette sprog, afspilles standardlyden.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Beskyttelse mod clipping</string>
     <string name="replay_gain_peak_aware">Bruger ReplayGain-spidsværdier</string>
     <string name="replay_gain_smart">Smart</string>
     <string name="replay_gain_track">Nummer</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Dage med musik</string>
     <string name="music_experience_chapters">Kapitler</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Kontrollerer filer og lydspor lokalt. Ingen fuld afkodning eller kontrol af kontrolsummer.</string>
     <string name="music_experience_unavailable">Filen kunne ikke kontrolleres</string>
     <string name="music_experience_unreadable">Lyden kan ikke læses</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Fjern fra biblioteket</string>
     <string name="saved_playlist_save">Gem i biblioteket</string>
     <string name="saved_playlist_section">Gemte playlister</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Gennemse</string>
     <string name="search_browse_levyra_picks">Levyras udvalg</string>
     <string name="search_browse_moods_and_genres">Stemninger og genrer</string>
     <string name="search_browse_new_releases_detail">De nyeste album og singler</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Diskografi</string>
     <string name="search_discography_featured_on">Med i</string>
     <string name="search_discography_playlist">Playliste</string>
     <string name="search_discography_single">Single</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Gentag afsnit</string>
     <string name="section_loop_set_end">tryk for slut</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Afslut appen</string>
     <string name="settings_footer_legal_information">Juridiske oplysninger</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Del herfra</string>
     <string name="share_moment_from_template">fra {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">TIMER AKTIV</string>
     <string name="sleep_timer_choose_duration">Vælg, hvornår musikken skal stoppe</string>
     <string name="sleep_timer_ends_at">Slutter kl.</string>
     <string name="sleep_timer_fade_active">Udtoning aktiv</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Alarmen er klar og pålidelig</string>
     <string name="smart_listening_built_in_tone_name">Morgengryets harmonier</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Stop forhåndslytning</string>
     <string name="smart_listening_timbre_softening_subtitle">Dæmper høje frekvenser blidt uden at ændre din equalizer</string>
     <string name="smart_listening_timbre_softening_title">Blødgør klangen</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Fastgør på Hjem</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Hold nede og træk for at ændre rækkefølge</string>
     <string name="speed_dial_song">Sang</string>
     <string name="speed_dial_title">Fastgjort</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Hver opdatering tager meget tid og arbejde. Jeg beder ikke om penge: vil du sige tak, så giv mig en stjerne på GitHub. Har du allerede gjort det, så tusind tak. God lytning.</string>
     <string name="star_thanks_done">Allerede gjort, tak</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyras logo</string>
     <string name="star_thanks_star">Giv en stjerne</string>
     <string name="star_thanks_title">Levyra er gratis</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Opslag</string>
     <string name="story_post_values_1">Importér mappe</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Musik</string>
     <string name="story_post_values_8">Billedtekst</string>
     <string name="story_post_values_9">Ingen billedtekst</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra bliver lavet af én udvikler, uden reklamer og sporing. Hvis det gør din musik bedre, hjælper en lille donation med at holde det i gang.</string>
     <string name="support_donation_one_time">Engangsdonation</string>
     <string name="support_donation_recurring">Månedlig eller engangs</string>
     <string name="support_donation_subtitle">Gratis, uden reklamer og sporing. En donation holder det sådan.</string>
     <string name="support_donation_title">Støt Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Daglytter</string>
     <string name="taste_card_early_riser">Morgenfrisk</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Tro mod de kunstnere, du elsker.</string>
     <string name="taste_card_night_owl">Natteravn</string>
     <string name="taste_card_your_sound">Din lyd</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Kunstnere</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Krediteringer utilgængelige</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Skrevet af</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Kan ikke lide</string>
     <string name="track_dislike_remove_dislike">Fjern Kan ikke lide</string>
     <string name="track_dislike_skipped">Springes over ved automatisk afspilning</string>
     <string name="track_dislike_undo">Fortryd</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Synkroniserede sangtekster kan nu blive direkte i afspilleren.</string>
     <string name="update_release_highlights_2512_1">Videotilstand lader dig vælge den tilgængelige kvalitet og håndterer adaptive streams mere stabilt.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Officiel GitHub-APK · pakke og signeringsidentitet verificeres før installation</string>
     <string name="update_release_release_ready">Opdatering klar</string>
     <string name="update_release_release_to">Til</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Synkroniserede sangtekster kan nu blive direkte i afspilleren.</string>
     <string name="update_2512_highlight_1">Videotilstand lader dig vælge den tilgængelige kvalitet og håndterer adaptive streams mere stabilt.</string>
     <string name="update_2512_highlight_2">Radio, kø og opdagelse undgår dubletter bedre og respekterer fjernede numre.</string>
     <string name="update_2512_highlight_3">Søgeplaylister og deling af flere links er nemmere at gennemgå og administrere.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Adgang mistet — tilknyt igen</string>
     <string name="vault_sync_file_access_refused">Appen kan ikke beholde adgangen til filen; vælg en anden placering</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Opdateret {time}</string>
     <string name="vault_sync_file_use_existing">Brug en eksisterende synkroniseringsfil</string>
     <string name="vault_sync_file_use_existing_subtitle">Vælg filen, der blev oprettet på en anden enhed</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">En import er allerede i gang.</string>
     <string name="playlist_import_dismiss">Skjul importforslaget</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importerer playliste…</string>
     <string name="playlist_import_success_partial_tpl">%1$d af %2$d numre importeret til %3$s</string>
     <string name="playlist_import_success_tpl">%1$d numre importeret til %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Importér playliste</string>
     <string name="playlist_import_hub_hero_title">Importér din playliste</string>

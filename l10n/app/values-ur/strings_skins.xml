@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">نوع</string>
     <string name="apple_artist_hometown">آبائی شہر</string>
     <string name="apple_artist_top_videos">سرفہرست ویڈیوز</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">آٹو سکرول</string>
     <string name="apple_lyrics_lyrics_style">غزلوں کا انداز</string>
     <string name="apple_lyrics_original_lyrics">اصل دھن</string>
     <string name="apple_lyrics_skin_default">جلد کا ڈیفالٹ</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">البم</string>
     <string name="apple_music_search_artist">فنکار</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">پلے لسٹ</string>
     <string name="apple_music_search_song">گانا</string>
     <string name="apple_music_search_top_results">سرفہرست نتائج</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">یہ فہرست لوڈ نہیں ہو سکی۔</string>
     <string name="apple_music_editorial_offline">آخری محفوظ کردہ ادارتی شیلف دکھا رہا ہے۔</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d گانے</string>
     <string name="apple_music_songs_one">1 گانا</string>
     <string name="apple_music_updated">تازہ کاری</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">تمام ٹولز</string>
     <string name="atelier_artist_label">فنکار</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">سائیڈ A · 33⅓</string>
     <string name="atelier_skin_body">ایک تاریک سننے کا کمرہ۔ آستینیں حقیقی گہرائی میں ایک شیلف پر کھڑی ہیں اور ہر ریکارڈ ٹرن ٹیبل پر اترتا ہے۔</string>
     <string name="atelier_tracks_count">%d ٹریکس</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">نیلا</string>
     <string name="color_picker_extra_contrast">کنٹراسٹ</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">حالیہ</string>
     <string name="color_picker_extra_red">سرخ</string>
     <string name="color_picker_extra_restore_original">اصل کو بحال کریں۔</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">لگائیں</string>
     <string name="color_picker_brightness_label">چمک</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">نیا</string>
     <string name="color_picker_subtitle">رنگت، سنترپتی اور چمک کو ایڈجسٹ کرنے کے لیے پیلیٹ کو چھوئیں یا گھسیٹیں۔</string>
     <string name="color_picker_title">رنگ چننے والا</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">چاند گرہن</string>
     <string name="dock_morph_merge_subtitle">سکرول کرتے وقت منی پلیئر اور نیویگیشن بار کو ایک کمپیکٹ ڈاک میں ضم کرتا ہے۔ اسے دوبارہ پھیلانے کے لیے اوپر سکرول کریں۔</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">جب آپ اسکرول کرتے ہیں تو منی پلیئر اور نیویگیشن بار کیسے رد عمل ظاہر کرتے ہیں۔</string>
     <string name="dock_morph_tide">جوار</string>
     <string name="dock_morph_title">اسکرول اثر</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">نیویگیشن بند کریں۔</string>
     <string name="floating_nav_expand">نیویگیشن کھولیں۔</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">ہر سیکشن تک فوری رسائی کے لیے اسکرین کے کنارے پر ایک حرکت پذیر پینل۔ اسے اوپر یا نیچے گھسیٹیں، یا سائیڈ پر سوئچ کرنے کے لیے اسکرین کے پار کریں۔</string>
     <string name="floating_nav_switch_side">دوسری طرف چلے جائیں۔</string>
     <string name="floating_nav_title">تیرتی سائڈبار</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">دھندلا</string>
     <string name="glass_studio_disabled_note">ان کنٹرولز کو استعمال کرنے کے لیے انٹرفیس سیٹنگز میں مائع گلاس کو آن کریں۔</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">رنگت</string>
     <string name="glass_studio_title">اظہار کرنے والا گلاس</string>
     <string name="glass_studio_transparency">شفافیت</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">شامل کریں۔</string>
     <string name="home_composition_albums_for_you">آپ جو سنتے ہیں اس سے منتخب کردہ البمز۔</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">رنگ، پلیئر، نیویگیشن اور آپ کی پوری لائبریری۔</string>
     <string name="home_composition_to_add">شامل کرنا</string>
     <string name="home_composition_trending_artists">فنکار لوگ اب سن رہے ہیں۔</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">اعلی درجے کی</string>
     <string name="home_studio_apply">لگائیں</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">انداز</string>
     <string name="home_studio_subtitle">طرزیں، حصے اور ترتیب</string>
     <string name="home_studio_title">ہوم کو اپنی پسند کے مطابق بنائیں</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">آپ کی سننے کی بنیاد پر</string>
     <string name="home_subtitle_chart_market">ابھی سب سے زیادہ کھیلا گیا۔</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">دریافت کرنے کے لیے نئے نام</string>
     <string name="home_subtitle_trending_artists">آپ کے قریب مقبول</string>
     <string name="home_subtitle_trending_videos">ابھی ٹرینڈ ہو رہا ہے۔</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">ظاہری شکل</string>
     <string name="mini_player_studio_artwork_shape">ڈھانپنے کی شکل</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">اداریہ</string>
     <string name="mini_player_studio_typo_standard">معیاری</string>
     <string name="mini_player_studio_typography">نوع ٹائپ</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">تاریخ</string>
     <string name="mono_home_all">تمام</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">آپ کو ٹیون کیا</string>
     <string name="mono_home_tracks_count">%d ٹریکس</string>
     <string name="mono_home_trending_overline">ٹرینڈنگ</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">شو کے بارے میں</string>
     <string name="mono_media_explicit">واضح</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">فنکار کے بارے میں</string>
     <string name="mono_player_credits">کریڈٹس</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">اسی طرح</string>
     <string name="mono_player_synced_lyrics">مطابقت پذیر</string>
     <string name="mono_player_up_next">اگلا</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">کے بارے میں</string>
     <string name="mono_search_about_overline">پروفائل</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">سرفہرست نتیجہ</string>
     <string name="mono_search_videos_overline">اسکرین پر</string>
     <string name="mono_search_voice_search">صوتی تلاش</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">ایک ساتھ سنیں۔</string>
     <string name="mono_settings_jam_invite">دعوت دیں۔</string>
     <string name="mono_settings_jam_invite_hint">اسی نیٹ ورک پر کسی کے ساتھ بھی اس کوڈ کا اشتراک کریں۔</string>
     <string name="mono_settings_jam_live_session">لائیو سیشن</string>
     <string name="mono_settings_jam_radar">سیشن میں %1$d لوگ</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">سامنے موسیقی کے ساتھ گہرا minimalism۔ مونوکروم قسم، ایک برف کا لہجہ اور ایک گودی جو آپ کے ساتھ چلتی ہے۔</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">انداز</string>
     <string name="mood_style_values_1">ملا ہوا</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">خوش کن</string>
     <string name="mood_style_values_8">وکر کی اونچائی توانائی ہے۔ لہجہ یہ ہے کہ گانے اس مقام پر کتنے غمگین یا خوشی محسوس کرتے ہیں۔ دونوں صرف گانوں کا انتخاب کرتے ہیں: وہ کبھی بھی رفتار یا پچ کو تبدیل نہیں کرتے ہیں۔</string>
     <string name="mood_style_values_9">پوائنٹ {n}: انرجی {e}%، ٹون {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">اعلی درجے کے اختیارات</string>
     <string name="navigation_studio_artwork_hint">رنگ اس گانے کے سرورق کی پیروی کرتے ہیں جو چل رہا ہے۔</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">غیر جانبدار</string>
     <string name="navigation_studio_tone_tonal">ٹونل</string>
     <string name="navigation_studio_tone_vivid">وشد</string>
-
     <!-- Prism -->
     <string name="prism_accent">لہجہ</string>
     <string name="prism_appearance">ظاہری شکل</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">گریفائٹ سلیب، تیز ترچھے اور ایک بولڈ بینڈ جو کور سے اپنا رنگ لیتا ہے۔</string>
     <string name="prism_translucency">شفاف اثرات</string>
     <string name="prism_you_tube_music_body">غیر سرکاری تھیم۔ سیاہ سطحیں، آرٹ ورک کے رنگوں والے گریڈینٹ، موڈ چپس، کوئیک پِکس کالم، ٹیب بار پر ایک فلیٹ منی پلیئر اور کور سے رنگا ہوا پلیئر۔ Google یا YouTube کے ساتھ وابستہ یا تائید شدہ نہیں۔</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">ہفتے کا البم</string>
     <string name="qobuz_skin_artist">فنکار</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">ٹریک</string>
     <string name="qobuz_skin_welcome_body">آپ کی سنی ہوئی موسیقی سے Levyra صرف آپ کے لیے یہ مکس تیار کرتا ہے۔</string>
     <string name="qobuz_skin_welcome_title">میرا ساؤنڈ ٹریک</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">اکاؤنٹس اور خدمات</string>
     <string name="settings_hub_advanced">اعلی درجے کی</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">سسٹم</string>
     <string name="settings_hub_video">ویڈیو</string>
     <string name="settings_hub_when_to_download">کب ڈاؤن لوڈ کرنا ہے۔</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyra کا اصل انٹرفیس، آپ کی ذاتی ترتیبات کے ساتھ۔</string>
     <string name="skin_managed">نوکٹرن 78 ظاہری شکل کا انتظام کرتا ہے۔ اسے تبدیل کرنے کے لیے Levyra ڈیفالٹ پر جائیں۔ آپ کے سابقہ ​​انتخاب محفوظ ہو گئے ہیں۔</string>
     <string name="skin_nocturne_body">AMOLED سیاہ، گریفائٹ اور امبر۔</string>
     <string name="skin_title">انداز</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth ہیڈ فون</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth اسپیکر</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">محفوظ کریں۔</string>
     <string name="smart_audio_smart_subtitle">آپ کی آواز اس آلے کی پیروی کرتی ہے جس پر آپ سنتے ہیں۔</string>
     <string name="smart_audio_smart_title">اسمارٹ آڈیو پروفائلز</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">متوازن</string>
     <string name="smart_music_adaptive_boost_now">اب اٹھاو</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">ٹینڈر</string>
     <string name="smart_music_tone_tense">تناؤ</string>
     <string name="smart_music_tone_warm">گرم</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">آڈیو ویژولائزر</string>
     <string name="spectrum_analyzer">تجزیہ کار (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">وقت کے ساتھ فریکوئنسیوں کی تبدیلی۔ زیادہ روشن رنگ کا مطلب زیادہ آواز ہے</string>
     <string name="spectrum_subtitle">پلیئر کے نیچے موسیقی کے ساتھ حرکت کرتا ہے</string>
     <string name="spectrum_title">آڈیو ویژولائزر</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">اس وقت سب سے زیادہ چلائے جانے والے ٹریکس کی آپ کی روزانہ کی تازہ کاری - %s۔</string>
     <string name="spotify_chart_done">ہو گیا</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s اور دیگر فنکاروں کے ساتھ</string>
     <string name="spotify_chart_search">تلاش کریں</string>
     <string name="spotify_chart_sort">چھانٹنا</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">اسمارٹ میوزک پروفائل</string>
     <string name="spotify_home_choose_artists">فنکار</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">البمز اور سنگلز</string>
     <string name="spotify_home_popular_artists">رجحان ساز فنکار</string>
     <string name="spotify_home_popular_radio">مسلسل ریڈیو</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">حروف تہجی کے مطابق</string>
     <string name="spotify_library_creator">خالق</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">حال ہی میں شامل کیا گیا۔</string>
     <string name="spotify_library_recents">حالیہ</string>
     <string name="spotify_library_sort_by">ترتیب دیں</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">آپ کے لیے نئی ریلیز</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">کے بارے میں</string>
     <string name="spotify_skin_about_artist">فنکار کے بارے میں</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s کی طرح</string>
     <string name="spotify_skin_songs_by">%s کے گانے</string>
     <string name="spotify_skin_swipe_hint">مزید دیکھنے کے لیے اوپر سوائپ کریں۔</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">ٹاپ %d</string>
     <string name="spotify_year_top_tracks">ٹاپ ٹریکس</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">لہجہ</string>
     <string name="theme_library_background">پس منظر</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">ثانوی</string>
     <string name="theme_library_selected">منتخب</string>
     <string name="theme_library_surface">سطحیں</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">کور فصل</string>
     <string name="visual_craft_artwork_crop_subtitle">کس طرح احاطہ کرتا ہے جو مربع نہیں ہیں مربع فریموں کو بھریں</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">آرٹ ورک کے رنگ</string>
     <string name="visual_craft_tone_midnight">آدھی رات</string>
     <string name="visual_craft_wallpaper_colors_unavailable">وال پیپر کے رنگ اس ڈیوائس پر دستیاب نہیں ہیں۔ اس کے بجائے Levyra تھیم کے رنگ استعمال کیے گئے ہیں۔</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">شامل کریں۔</string>
     <string name="widget_studio_add_unsupported">آپ کا لانچر ایپس سے ویجٹ شامل کرنے کی حمایت نہیں کرتا ہے۔ ہوم اسکرین کو دیر تک دبائیں اور وجیٹس کھولیں۔</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">ویجیٹ اسٹوڈیو</string>
     <string name="widget_studio_your_widgets">آپ کی ہوم اسکرین پر</string>
     <string name="widget_studio_your_widgets_hint">ویجیٹ کو اپنی مرضی کے مطابق بنانے کے لیے اسے تھپتھپائیں۔ ہر ایک اپنی اپنی شکل رکھتا ہے۔</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">کے بارے میں</string>
     <string name="you_tube_music_skin_daily_discovery">آپ کی روزانہ کی دریافت</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">سبسکرائب کریں۔</string>
     <string name="you_tube_music_skin_up_next">اگلا</string>
     <string name="you_tube_music_skin_video">ویڈیو</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">آپ کے ذریعہ تخلیق کردہ</string>
     <string name="youtube_music_home_load_failed">آپ کی موسیقی لوڈ نہیں ہو سکی۔</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">آپ کے YouTube Music سیشن کی میعاد ختم ہو گئی ہے۔</string>
     <string name="youtube_music_home_source">آپ کے YouTube Music اکاؤنٹ سے</string>
     <string name="youtube_music_home_title">آپ کی موسیقی</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">استعمال میں</string>
     <string name="youtube_music_link_add_account">اکاؤنٹ شامل کریں۔</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">کمپیوٹر تک نہیں پہنچ سکا۔ چیک کریں کہ دونوں ایک ہی نیٹ ورک پر ہیں اور کوڈ ابھی بھی اسکرین پر ہے۔</string>
     <string name="youtube_music_link_use_account">اس اکاؤنٹ کو استعمال کریں۔</string>
     <string name="youtube_music_link_waiting">آپ کے فون کا انتظار ہے۔</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">اکاؤنٹس</string>
     <string name="youtube_music_add_account">اکاؤنٹ شامل کریں۔</string>

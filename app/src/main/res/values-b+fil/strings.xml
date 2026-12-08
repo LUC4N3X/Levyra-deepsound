@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Kumokonekta sa player</string>
     <string name="car_now_playing">Tumutugtog ngayon</string>
     <string name="car_queue">Pila ng kanta</string>
-    <string name="notification_favorite_add">Idagdag sa mga paborito</string>
-    <string name="notification_favorite_remove">Alisin sa mga paborito</string>
-    <string name="notification_shuffle_enable">I-on ang shuffle</string>
-    <string name="notification_shuffle_disable">I-off ang shuffle</string>
-    <string name="notification_repeat_off">Naka-off ang pag-ulit</string>
-    <string name="notification_repeat_all">Ulitin lahat</string>
-    <string name="notification_repeat_one">Ulitin ang isa</string>
-    <string name="tile_recognize_music">Kilalanin ang musika</string>
-    <string name="tile_playback">Playback</string>
-    <string name="shortcut_search">Maghanap</string>
-    <string name="shortcut_library">Library</string>
-    <string name="shortcut_recognition">Kilalanin ang musika</string>
-    <string name="shortcut_resume">Ituloy ang pag-play</string>
-    <string name="widget_original_label">Orihinal (default)</string>
-    <string name="widget_studio_mini_desc">Compact na player na may cover</string>
-    <string name="widget_studio_slim_desc">Manipis na kontrol sa isang hilera</string>
-    <string name="widget_studio_expressive_desc">Buong player na may progreso</string>
-    <string name="widget_studio_hero_desc">Malaking cover, premium na player</string>
-    <string name="widget_studio_immersive_desc">Cover, queue, lyrics at iba pa</string>
-    <string name="widget_studio_vinyl_desc">Player na may cover na istilong vinyl</string>
-    <string name="widget_studio_quick_desc">Flow, mga paborito, download at iba pa</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Musikang inayos para sa Android Auto</string>
     <string name="car_home_subtitle">Mabilisang mix, offline at chart</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Hindi available ang album</string>
     <string name="car_artist_unavailable">Hindi available ang artist</string>
     <string name="car_item_unavailable">Hindi available ang item</string>
-    <string name="car_artist_folder_subtitle">Mga kanta, paborito at mungkahi</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d kanta</item>
         <item quantity="other">%1$d kanta</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Mga kanta, paborito at mungkahi</string>
+    <string name="notification_favorite_add">Idagdag sa mga paborito</string>
+    <string name="notification_favorite_remove">Alisin sa mga paborito</string>
+    <string name="notification_shuffle_enable">I-on ang shuffle</string>
+    <string name="notification_shuffle_disable">I-off ang shuffle</string>
+    <string name="notification_repeat_off">Naka-off ang pag-ulit</string>
+    <string name="notification_repeat_all">Ulitin lahat</string>
+    <string name="notification_repeat_one">Ulitin ang isa</string>
+    <string name="tile_recognize_music">Kilalanin ang musika</string>
+    <string name="tile_playback">Playback</string>
+    <string name="shortcut_search">Maghanap</string>
+    <string name="shortcut_library">Library</string>
+    <string name="shortcut_recognition">Kilalanin ang musika</string>
+    <string name="shortcut_resume">Ituloy ang pag-play</string>
+    <string name="widget_original_label">Orihinal (default)</string>
+    <string name="widget_studio_mini_desc">Compact na player na may cover</string>
+    <string name="widget_studio_slim_desc">Manipis na kontrol sa isang hilera</string>
+    <string name="widget_studio_expressive_desc">Buong player na may progreso</string>
+    <string name="widget_studio_hero_desc">Malaking cover, premium na player</string>
+    <string name="widget_studio_immersive_desc">Cover, queue, lyrics at iba pa</string>
+    <string name="widget_studio_vinyl_desc">Player na may cover na istilong vinyl</string>
+    <string name="widget_studio_quick_desc">Flow, mga paborito, download at iba pa</string>
 </resources>

@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">ジャンル</string>
     <string name="apple_artist_hometown">出身地</string>
     <string name="apple_artist_top_videos">トップビデオ</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">自動スクロール</string>
     <string name="apple_lyrics_lyrics_style">歌詞のスタイル</string>
     <string name="apple_lyrics_original_lyrics">原文の歌詞</string>
     <string name="apple_lyrics_skin_default">スキンの既定</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">アルバム</string>
     <string name="apple_music_search_artist">アーティスト</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">プレイリスト</string>
     <string name="apple_music_search_song">曲</string>
     <string name="apple_music_search_top_results">トップ結果</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">このリストを読み込めませんでした。</string>
     <string name="apple_music_editorial_offline">最後に保存した編集部のセクションを表示しています。</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d 曲</string>
     <string name="apple_music_songs_one">%1$d 曲</string>
     <string name="apple_music_updated">更新</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">暗いリスニングルーム。ジャケットは奥行きのある棚に並び、どのレコードもターンテーブルに降り立ちます。</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">適用</string>
     <string name="color_picker_brightness_label">明度</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">選択中</string>
     <string name="color_picker_subtitle">パレットをタップまたはドラッグして色相・彩度・明度を調整</string>
     <string name="color_picker_title">カラーピッカー</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">スクロール中にミニプレーヤーとナビゲーションバーをコンパクトなドックにまとめます。上にスクロールすると再び展開します。</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">スクロール中のミニプレーヤーとナビゲーションバーの動きを選びます。</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">スクロール効果</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">ナビゲーションを閉じる</string>
     <string name="floating_nav_expand">ナビゲーションを開く</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">画面の端に置ける移動可能なパネルで、各セクションにすぐアクセスできます。上下にドラッグして位置を調整し、画面を横切ってドラッグすると左右が切り替わります。</string>
     <string name="floating_nav_switch_side">反対側へ移動</string>
     <string name="floating_nav_title">フローティングサイドバー</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">ぼかし</string>
     <string name="glass_studio_disabled_note">これらの設定を使うには、インターフェース設定で Liquid Glass をオンにしてください。</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">色味</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">透明度</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">追加</string>
     <string name="home_composition_albums_for_you">よく聴く音楽から選んだアルバム。</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">色、プレーヤー、ナビゲーション、ライブラリ全体。</string>
     <string name="home_composition_to_add">追加できるもの</string>
     <string name="home_composition_trending_artists">今よく聴かれているアーティスト。</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">詳細設定</string>
     <string name="home_studio_apply">適用</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">スタイル</string>
     <string name="home_studio_subtitle">スタイル、セクション、レイアウト</string>
     <string name="home_studio_title">ホームをカスタマイズ</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">再生傾向にもとづくおすすめ</string>
     <string name="home_subtitle_chart_market">いま最も再生されている曲</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">新しいアーティストを発見</string>
     <string name="home_subtitle_trending_artists">あなたの地域で人気</string>
     <string name="home_subtitle_trending_videos">いま話題</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">外観</string>
     <string name="mini_player_studio_artwork_shape">アートワークの形</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">エディトリアル</string>
     <string name="mini_player_studio_typo_standard">標準</string>
     <string name="mini_player_studio_typography">タイポグラフィ</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">履歴</string>
     <string name="mono_home_all">すべて</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">あなた向け</string>
     <string name="mono_home_tracks_count">%d 曲</string>
     <string name="mono_home_trending_overline">トレンド</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">音楽を主役にしたダークなミニマリズム。モノクロの文字、ひとつのアイスアクセント、そしてあなたに合わせて動くドック。</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">スタイル</string>
     <string name="mood_style_values_1">ミックス</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">明るい</string>
     <string name="mood_style_values_8">カーブの高さはエネルギーです。トーンはこの位置で曲がどれだけ切なく、または明るく感じられるかです。どちらも選曲のためだけに使われ、速さや音程は変わりません。</string>
     <string name="mood_style_values_9">ポイント {n}：エネルギー {e}%、トーン {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">詳細オプション</string>
     <string name="navigation_studio_artwork_hint">再生中の曲のジャケットに合わせて色が変わります。</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">ニュートラル</string>
     <string name="navigation_studio_tone_tonal">トーン</string>
     <string name="navigation_studio_tone_vivid">鮮やか</string>
-
     <!-- Prism -->
     <string name="prism_accent">アクセント</string>
     <string name="prism_appearance">外観</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">グラファイトの板、鋭い対角線、ジャケットの色を受けた力強い帯。</string>
     <string name="prism_translucency">半透明効果</string>
     <string name="prism_you_tube_music_body">非公式テーマ。黒い面、ジャケット色のグラデーション、ムードのチップ、クイックピックの列、タブバーに沿ったフラットなミニプレーヤー、ジャケット色のプレーヤー。Google および YouTube とは提携しておらず、承認も受けていません。</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">今週のアルバム</string>
     <string name="qobuz_skin_artist">アーティスト</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">曲</string>
     <string name="qobuz_skin_welcome_body">あなたの再生履歴から Levyra が作るあなただけのミックス。</string>
     <string name="qobuz_skin_welcome_title">マイ・サウンドトラック</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">アカウントとサービス</string>
     <string name="settings_hub_advanced">詳細設定</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">システム</string>
     <string name="settings_hub_video">動画</string>
     <string name="settings_hub_when_to_download">ダウンロードのタイミング</string>
-
     <!-- Skin -->
     <string name="skin_default_body">個人設定を反映した Levyra 本来のインターフェース。</string>
     <string name="skin_managed">外観は Nocturne 78 が管理します。変更するには Levyra Default に切り替えてください。以前の設定は保持されます。</string>
     <string name="skin_nocturne_body">AMOLED の黒、グラファイト、アンバー。</string>
     <string name="skin_title">スキン</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth ヘッドホン</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth スピーカー</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">保存</string>
     <string name="smart_audio_smart_subtitle">聴いているデバイスに合わせてサウンドが変わります</string>
     <string name="smart_audio_smart_title">スマートオーディオプロファイル</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">バランス</string>
     <string name="smart_music_adaptive_boost_now">現在のリフト</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">やさしい</string>
     <string name="smart_music_tone_tense">張りつめた</string>
     <string name="smart_music_tone_warm">あたたかい</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">オーディオビジュアライザー</string>
     <string name="spectrum_analyzer">アナライザー (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">時間ごとの周波数。明るいほど大きな音</string>
     <string name="spectrum_subtitle">プレーヤー下部で音楽に合わせて動きます</string>
     <string name="spectrum_title">ビジュアライザー</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s：今最も再生されている曲を毎日アップデート。</string>
     <string name="spotify_chart_done">完了</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$sなど</string>
     <string name="spotify_chart_search">検索</string>
     <string name="spotify_chart_sort">並べ替え</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">スマートミュージックプロフィール</string>
     <string name="spotify_home_choose_artists">アーティスト</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">アルバムとシングル</string>
     <string name="spotify_home_popular_artists">急上昇アーティスト</string>
     <string name="spotify_home_popular_radio">連続ラジオ</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">アルファベット順</string>
     <string name="spotify_library_creator">作成者</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">最近追加した項目</string>
     <string name="spotify_library_recents">最近</string>
     <string name="spotify_library_sort_by">並べ替え</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">あなたへの新着リリース</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">概要</string>
     <string name="spotify_skin_about_artist">アーティストについて</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%sに似た曲</string>
     <string name="spotify_skin_songs_by">%sの曲</string>
     <string name="spotify_skin_swipe_hint">詳細を見るには上にスワイプしてください</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">%d年トップ</string>
     <string name="spotify_year_top_tracks">トップソング</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">アクセント</string>
     <string name="theme_library_background">背景</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">セカンダリ</string>
     <string name="theme_library_selected">選択中</string>
     <string name="theme_library_surface">サーフェス</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">ジャケットの切り抜き</string>
     <string name="visual_craft_artwork_crop_subtitle">正方形でないジャケットを正方形の枠に合わせる方法</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">ジャケットの色</string>
     <string name="visual_craft_tone_midnight">ミッドナイト</string>
     <string name="visual_craft_wallpaper_colors_unavailable">このデバイスでは壁紙の色を取得できません。Levyra テーマの色を使用します。</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">追加</string>
     <string name="widget_studio_add_unsupported">このランチャーはアプリからのウィジェット追加に対応していません。ホーム画面を長押しして「ウィジェット」を開いてください。</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">ホーム画面</string>
     <string name="widget_studio_your_widgets_hint">ウィジェットをタップしてカスタマイズ。それぞれ独自の見た目を保持します。</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">概要</string>
     <string name="you_tube_music_skin_daily_discovery">今日の新しい発見</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">チャンネル登録</string>
     <string name="you_tube_music_skin_up_next">次の曲</string>
     <string name="you_tube_music_skin_video">動画</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">あなたが作成</string>
     <string name="youtube_music_home_load_failed">音楽を読み込めませんでした。</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music のセッションの有効期限が切れました。</string>
     <string name="youtube_music_home_source">YouTube Music アカウントから</string>
     <string name="youtube_music_home_title">あなたの音楽</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">使用中</string>
     <string name="youtube_music_link_add_account">アカウントを追加</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">パソコンに接続できませんでした。両方が同じネットワークにあり、コードがまだ表示されていることを確認してください。</string>
     <string name="youtube_music_link_use_account">このアカウントを使用</string>
     <string name="youtube_music_link_waiting">スマートフォンを待っています</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">アカウント</string>
     <string name="youtube_music_add_account">アカウントを追加</string>

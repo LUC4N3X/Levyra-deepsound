@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Salvează playlistul</string>
     <string name="bulk_link_capture_title">Mai multe linkuri</string>
     <string name="bulk_link_capture_unrecognized">Nerecunoscute: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Difuzoare virtuale pentru căști. Opțional; sunet original când este oprit.</string>
     <string name="headphone_audio_title">Spațiu în căști</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Descarcă temporar piesele următoare în cache pentru a continua ascultarea chiar și cu o conexiune instabilă. Poate folosi mai multe date și spațiu de stocare.</string>
     <string name="advanced_prefetch_mobile_description">Preîncarcă melodiile următoare și prin date mobile. Poate consuma mult trafic.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Dezactivată</string>
     <string name="advanced_prefetch_title">Preîncărcare avansată</string>
     <string name="advanced_prefetch_tracks_template">{count} piese</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Mai multe de la %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Anulează descărcarea</string>
     <string name="artist_catalog_cancel_download_body">Melodiile deja descărcate rămân pe dispozitiv. Cele din coadă nu vor fi descărcate.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Descărcarea a început. Atinge din nou Descarcă pentru a o anula</string>
     <string name="artist_catalog_keep_downloading">Continuă</string>
     <string name="artist_catalog_play_all_songs">Redă toate melodiile</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Redare</string>
     <string name="audio_tabs_smart">Inteligent</string>
     <string name="audio_tabs_sound">Sunet</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Piese analizate</string>
     <string name="auto_mix_analysis_cache">Cache de analiză</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Tranziții</string>
     <string name="auto_mix_unsupported">Nu este inclus în această versiune. Se folosește analiza semnalului.</string>
     <string name="auto_mix_up_next">Urmează</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Descarcă automat melodiile apreciate</string>
     <string name="automation_auto_download_favorites_subtitle">Adaugă o descărcare în coadă când apreciezi o melodie</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Importă din Spotify</string>
     <string name="automation_start_time">Ora de început</string>
     <string name="automation_unmatched">Negăsite</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Ce ascultă fiecare oraș chiar acum</string>
     <string name="city_charts_title">Clasamente pe orașe</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">După stare, gen și deceniu</string>
     <string name="curated_collections_browse_title">Mai multe playlisturi</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Decenii</string>
     <string name="curated_collections_everyday_subtitle">Playlisturi pentru ziua ta</string>
     <string name="curated_collections_everyday_title">Pentru orice moment</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Playlisturi selectate</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Acest clasament nu s-a încărcat</string>
     <string name="daily_top100_global">Global</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Încearcă din nou</string>
     <string name="daily_top100_subtitle">Cele mai ascultate piese, țară cu țară</string>
     <string name="daily_top100_title">Top 100 · Azi</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Activă</string>
     <string name="device_integration_atomic_island_detail">Titlu, artist și timp scurs în insulă</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Versuri sincronizate și progres în insulă în timpul redării</string>
     <string name="device_integration_title">Integrare cu dispozitivul</string>
     <string name="device_integration_unavailable">Indisponibilă pe acest dispozitiv</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Descoperă pentru tine</string>
     <string name="discovery_values_1">Muzică nouă aleasă după gusturile tale</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Întrerupe previzualizarea</string>
     <string name="discovery_values_8">Redă piesa completă</string>
     <string name="discovery_values_9">Descoperirile săptămânii</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Descărcate %1$d din %2$d</string>
     <string name="download_progress_failed_pattern">%1$d eșuate</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">În coadă: %1$d</string>
     <string name="download_progress_show_details">Afișează detaliile descărcărilor</string>
     <string name="download_progress_total_pattern">Total %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Cea mai bună disponibilă</string>
     <string name="download_quality_checking">Se verifică calitățile disponibile</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Calitatea descărcării</string>
     <string name="download_quality_unavailable_body">Momentan această melodie nu poate fi salvată din nicio sursă disponibilă.</string>
     <string name="download_quality_unavailable_title">Nicio sursă descărcabilă</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Elimini această melodie din descărcări?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Muzică nouă</string>
     <string name="editorial_pick_label_happy">Vibrații bune</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Artiști în ascensiune</string>
     <string name="editorial_pick_title_urban">Rap și R&amp;B</string>
     <string name="editorial_pick_title_viral">Virale acum</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Restaurare și îmbunătățire</string>
     <string name="enhanced_audio_subtitle">Restaurează detaliile pierdute la compresia cu pierderi și lasă fluxul original neatins când îmbunătățirea nu ajută.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">acum {count} z</string>
     <string name="explore_editorial_hours_ago">acum {count} h</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Știri muzicale</string>
     <string name="explore_editorial_read_story">Citește articolul</string>
     <string name="explore_editorial_releases_title">Lansările săptămânii</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mixuri create din ce asculți</string>
     <string name="explore_for_you_title">Pentru tine</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acustică</string>
     <string name="audio_preset_classical">Clasică</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Lipește linkul sau conținutul copiei…</string>
     <string name="playlist_import_copy_subtitle">Din servicii muzicale acceptate și copii de siguranță compatibile</string>
     <string name="playlist_import_copy_title">Importă playlistul</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Dintotdeauna</string>
     <string name="fresh_discovery_allow_favorites_description">Piesele favorite pot apărea chiar dacă le-ai ascultat deja</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Descoperiri proaspete</string>
     <string name="fresh_discovery_window_description">Piesele ascultate în această perioadă sunt omise</string>
     <string name="fresh_discovery_window_title">Perioadă de excludere</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Date clasament: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Arată mai puțin</string>
     <string name="genre_chart_subtitle">Cele mai ascultate piese din acest gen</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Text: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Genul pe scurt</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Artiști de descoperit</string>
     <string name="genre_discovery_read_less">Arată mai puțin</string>
     <string name="genre_discovery_read_more">Citește mai mult</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Videoclipuri în tendințe</string>
     <string name="home_video_shelf_title">Videoclipuri noi</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Toate limbile</string>
     <string name="language_picker_clear_search">Șterge căutarea</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Nicio limbă găsită</string>
     <string name="language_picker_search">Caută o limbă</string>
     <string name="language_picker_suggested">Sugerate</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Încă nu ai albume</string>
     <string name="library_empty_values_1">Salvează un album și apare aici.</string>
     <string name="library_empty_values_2">Încă nu ai artiști</string>
     <string name="library_empty_values_3">Urmărește un artist ca să-l ai aproape.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">RECENTE</string>
     <string name="queue_section_played">Redate</string>
     <string name="queue_section_up_next">Urmează</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Publicitate</string>
     <string name="live_radio_reconnecting">Se reconectează…</string>
     <string name="live_radio_song_artwork_subtitle">Afișează coperta piesei difuzate în Android Auto, notificări și pe ecranul de blocare în locul siglei postului.</string>
     <string name="live_radio_song_artwork_title">Coperta piesei la radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Se afișează posturile salvate în timpul reconectării</string>
     <string name="live_radio_categories">Categorii</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Posturi live din toată lumea</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Toată lumea</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Mai multe opțiuni de sincronizare</string>
     <string name="lyrics_sync_apply">Aplică</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Sincronizarea versurilor</string>
     <string name="lyrics_sync_track_scope">Această melodie</string>
     <string name="lyrics_sync_track_scope_hint">Salvat doar pentru această piesă</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automat (urmează limba)</string>
     <string name="music_region_title">Regiune muzicală</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">De {author}</string>
     <string name="news_reader_close">Închide</string>
     <string name="news_reader_read_on">Citește pe {source}</string>
     <string name="news_reader_reading_time">{count} min de citit</string>
     <string name="news_reader_unavailable">Textul complet al acestei știri nu este încă disponibil aici.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Egalizează volumul între piese cu un singur nivel fix pe melodie, astfel încât pasajele încete și cele puternice rămân ca la înregistrare.</string>
     <string name="volume_normalization_title">Normalizarea volumului</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Cele mai ascultate</string>
     <string name="offline_queue_offline_mixes">Mixuri offline</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Număr personalizat de piese</string>
     <string name="offline_queue_preloading">Preîncărcare</string>
     <string name="offline_queue_recently_downloaded">Descărcate recent</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Decide cum vrei să arate Levyra. Vezi imediat.</string>
     <string name="onboarding_appearance_dark">Întunecat</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Luminos</string>
     <string name="onboarding_appearance_light_body">Clar și proaspăt, pentru zi</string>
     <string name="onboarding_appearance_title">Alege-ți stilul</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Alege cel puțin 3 artiști preferați. Ei îți vor ghida descoperirile.</string>
     <string name="onboarding_artist_empty">Niciun artist găsit în aceste sugestii.</string>
     <string name="onboarding_artist_title">Muzica ta începe aici</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Descoperă artiști, noutăți și muzică potrivită pentru tine.</string>
     <string name="onboarding_intro_title">Pe gustul tău</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Nou: conectează YouTube Music</string>
     <string name="onboarding_youtube_music_body">Conectează YouTube Music ca să-ți regăsești playlisturile, melodiile apreciate și biblioteca.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Autentificarea nu a fost finalizată. Reîncearcă sau continuă fără cont.</string>
     <string name="onboarding_youtube_music_skip">Continuă fără cont</string>
     <string name="onboarding_youtube_music_title">Muzica ta, și aici</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Luminos</string>
     <string name="orbit_eq_center">Centru</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Trage punctul: cu cât e mai aproape de margine, cu atât tonul e mai puternic</string>
     <string name="orbit_eq_title">Orbită</string>
     <string name="orbit_eq_warm">Cald</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Profil activ</string>
     <string name="parametric_eq_add_band">Adaugă filtru</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Elimină filtrul</string>
     <string name="parametric_eq_reset">Resetează egalizatorul parametric</string>
     <string name="parametric_eq_save_profile">Salvează profilul</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Activ</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Răspuns în frecvență</string>
     <string name="parametric_profile_save">Salvează</string>
     <string name="parametric_profile_your_profiles">Profilurile tale</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Colecții</string>
     <string name="personal_collection_values_1">Colecții personale</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 sau JSON salvat pe acest dispozitiv</string>
     <string name="personal_collection_values_8">Link playlist</string>
     <string name="personal_collection_values_9">Importă de pe serverul tău și păstreaz-o actualizată</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Artiști pe care îi asculți</string>
     <string name="personalized_search_back_to_album">Înapoi la albumul %s</string>
     <string name="personalized_search_find_more_like">Găsește mai multe ca %s</string>
     <string name="personalized_search_search_artist">Caută artistul %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Tampon după întrerupere</string>
     <string name="playback_buffer_automatic">Automat</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Restabilește modul automat</string>
     <string name="playback_buffer_start">Tampon la pornire</string>
     <string name="playback_buffer_title">Memorie tampon pentru redare</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Sincronizează automat</string>
     <string name="playlist_sync_auto_sync_body">După ce îl editezi și când deschizi Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Melodii fără versiune pe YouTube Music, rămân doar în Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Deja actualizat</string>
     <string name="playlist_sync_waiting">Unele eliminări așteaptă ca YouTube Music să trimită tot playlistul</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Șterge istoricul</string>
     <string name="podcast_continue_listening">Continuă ascultarea</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Abonat</string>
     <string name="podcast_subscriptions">Abonamente</string>
     <string name="podcast_title">Podcasturi</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Permite accesul la fișierele audio pentru a folosi copiile locale</string>
     <string name="prefer_local_audio_subtitle">Redă melodia potrivită de pe dispozitiv înainte de streaming. În caz de îndoială, Levyra folosește streamingul.</string>
     <string name="prefer_local_audio_title">Preferă audio local</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mixer bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Aplicat</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Diferit de ieșirea solicitată</string>
     <string name="pure_direct_native_system">Telefon și ROM</string>
     <string name="pure_direct_native_unknown">Nedetectabil pe această versiune Android</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Dezactivează PureDirect</string>
     <string name="pure_direct_actions_enable">Activează PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Volum hardware</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Țară</string>
     <string name="radio_favorite_sort_custom">Ordine personalizată</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Altele</string>
     <string name="radio_favorite_sort_sort_by">Sortează după</string>
     <string name="radio_favorite_sort_unknown_country">Țară necunoscută</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Radiouri favorite</string>
     <string name="radio_library_values_1">Posturile mele</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Introdu un nume (1–160 de caractere).</string>
     <string name="radio_library_values_8">Introdu un URL HTTP sau HTTPS public fără date de autentificare.</string>
     <string name="radio_library_values_9">Acest flux este deja salvat.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio pentru tine</string>
     <string name="radio_tab_for_you_subtitle">Posturi nesfârșite din artiștii pe care îi asculți</string>
     <string name="radio_tab_podcasts_subtitle">Emisiunile tale, episoade noi și descoperiri</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Meniurile și textele aplicației</string>
     <string name="regional_app_language_title">Limba aplicației</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Topuri, noutăți și sugestii</string>
     <string name="regional_content_country_title">Țara conținutului</string>
     <string name="regional_fallback_note">Dacă o piesă nu are versiune în această limbă, se redă audio standard.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Protecție la clipping</string>
     <string name="replay_gain_peak_aware">Folosește valorile de vârf ReplayGain</string>
     <string name="replay_gain_smart">Inteligent</string>
     <string name="replay_gain_track">Piesă</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Zile cu muzică</string>
     <string name="music_experience_chapters">Capitole</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Verifică local fișierele și pistele audio. Fără decodare completă sau verificarea sumelor de control.</string>
     <string name="music_experience_unavailable">Fișierul nu a putut fi verificat</string>
     <string name="music_experience_unreadable">Sunetul nu poate fi citit</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Elimină din bibliotecă</string>
     <string name="saved_playlist_save">Salvează în bibliotecă</string>
     <string name="saved_playlist_section">Playlisturi salvate</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Răsfoiește</string>
     <string name="search_browse_levyra_picks">Selecția Levyra</string>
     <string name="search_browse_moods_and_genres">Stări și genuri</string>
     <string name="search_browse_new_releases_detail">Cele mai noi albume și single-uri</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Discografie</string>
     <string name="search_discography_featured_on">Apare în</string>
     <string name="search_discography_playlist">Playlist</string>
     <string name="search_discography_single">Single</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Repetă secțiunea</string>
     <string name="section_loop_set_end">atinge pentru final</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Închide aplicația</string>
     <string name="settings_footer_legal_information">Informații juridice</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Distribuie de aici</string>
     <string name="share_moment_from_template">de la {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">TEMPORIZATOR ACTIV</string>
     <string name="sleep_timer_choose_duration">Alege când să se oprească muzica</string>
     <string name="sleep_timer_ends_at">Se termină la</string>
     <string name="sleep_timer_fade_active">Estompare finală activă</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Alarmă configurată și fiabilă</string>
     <string name="smart_listening_built_in_tone_name">Armoniile zorilor</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Oprește previzualizarea</string>
     <string name="smart_listening_timbre_softening_subtitle">Atenuează ușor frecvențele înalte fără a modifica egalizatorul</string>
     <string name="smart_listening_timbre_softening_title">Catifelează timbrul</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Fixează pe Acasă</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Ține apăsat și trage pentru a reordona</string>
     <string name="speed_dial_song">Melodie</string>
     <string name="speed_dial_title">Fixate</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Fiecare actualizare cere mult timp și multă muncă. Nu îți cer bani: dacă vrei să-mi mulțumești, lasă-mi o stea pe GitHub. Dacă ai făcut-o deja, îți mulțumesc din suflet. Audiție plăcută.</string>
     <string name="star_thanks_done">Am făcut-o deja, mersi</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Logoul Levyra</string>
     <string name="star_thanks_star">Lasă o stea</string>
     <string name="star_thanks_title">Levyra este gratuită</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Postări</string>
     <string name="story_post_values_1">Importă dosar</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Muzică</string>
     <string name="story_post_values_8">Descriere</string>
     <string name="story_post_values_9">Fără descriere</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra este creată de un singur dezvoltator, fără reclame și fără urmărire. Dacă îți face muzica mai bună, o mică donație o ajută să continue.</string>
     <string name="support_donation_one_time">Donație unică</string>
     <string name="support_donation_recurring">Lunar sau o singură dată</string>
     <string name="support_donation_subtitle">Gratuit, fără reclame și fără urmărire. O donație o păstrează așa.</string>
     <string name="support_donation_title">Susține Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Ascultător de zi</string>
     <string name="taste_card_early_riser">Matinal</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Fidel artiștilor pe care îi iubești.</string>
     <string name="taste_card_night_owl">Pasăre de noapte</string>
     <string name="taste_card_your_sound">Sunetul tău</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Artiști</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Credite indisponibile</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Scrisă de</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Nu-mi place</string>
     <string name="track_dislike_remove_dislike">Elimină Nu-mi place</string>
     <string name="track_dislike_skipped">Omisă la redarea automată</string>
     <string name="track_dislike_undo">Anulează</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Versurile sincronizate pot rămâne acum direct în player.</string>
     <string name="update_release_highlights_2512_1">Modul video permite alegerea calității disponibile și gestionează mai fiabil fluxurile adaptive.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK oficial de pe GitHub · pachetul și identitatea semnăturii sunt verificate înainte de instalare</string>
     <string name="update_release_release_ready">Actualizare pregătită</string>
     <string name="update_release_release_to">La</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Versurile sincronizate pot rămâne acum direct în player.</string>
     <string name="update_2512_highlight_1">Modul video permite alegerea calității disponibile și gestionează mai fiabil fluxurile adaptive.</string>
     <string name="update_2512_highlight_2">Radioul, coada și descoperirea evită mai bine înregistrările duplicate și respectă eliminările.</string>
     <string name="update_2512_highlight_3">Playlisturile din căutare și distribuirea mai multor linkuri sunt mai ușor de verificat și gestionat.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Acces pierdut — conectează din nou</string>
     <string name="vault_sync_file_access_refused">Aplicația nu poate păstra accesul la fișier; alege altă locație</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Actualizat {time}</string>
     <string name="vault_sync_file_use_existing">Folosește un fișier de sincronizare existent</string>
     <string name="vault_sync_file_use_existing_subtitle">Alege fișierul creat pe alt dispozitiv</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Un import este deja în curs.</string>
     <string name="playlist_import_dismiss">Ascunde sugestia de import</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Se importă playlistul…</string>
     <string name="playlist_import_success_partial_tpl">Au fost importate %1$d din %2$d piese în %3$s</string>
     <string name="playlist_import_success_tpl">Au fost importate %1$d piese în %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Importă playlist</string>
     <string name="playlist_import_hub_hero_title">Importă-ți playlistul</string>

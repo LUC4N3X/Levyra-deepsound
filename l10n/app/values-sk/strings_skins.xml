@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Žáner</string>
     <string name="apple_artist_hometown">Rodné mesto</string>
     <string name="apple_artist_top_videos">Najlepšie videá</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automatické posúvanie</string>
     <string name="apple_lyrics_lyrics_style">Štýl textu</string>
     <string name="apple_lyrics_original_lyrics">Pôvodný text</string>
     <string name="apple_lyrics_skin_default">Predvolené pre vzhľad</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Interpret</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlist</string>
     <string name="apple_music_search_song">Skladba</string>
     <string name="apple_music_search_top_results">Najlepšie výsledky</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Tento zoznam sa nepodarilo načítať.</string>
     <string name="apple_music_editorial_offline">Zobrazujú sa naposledy uložené redakčné sekcie.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">Skladby: %1$d</string>
     <string name="apple_music_songs_one">Skladby: %1$d</string>
     <string name="apple_music_updated">Aktualizované</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Tmavá posluchová miestnosť. Obaly stoja na polici v skutočnej hĺbke a každá platňa pristane na gramofóne.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Použiť</string>
     <string name="color_picker_brightness_label">Jas</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Nová</string>
     <string name="color_picker_subtitle">Klepnite na paletu alebo ťahaním upravte odtieň, sýtosť a jas</string>
     <string name="color_picker_title">Výber farby</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Pri posúvaní spojí mini prehrávač a navigačnú lištu do kompaktného docku. Posunutím nahor ho znova rozbalíte.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Ako mini prehrávač a navigačná lišta reagujú pri posúvaní.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Efekt pri posúvaní</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Zavrieť navigáciu</string>
     <string name="floating_nav_expand">Otvoriť navigáciu</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Presunuteľný panel na okraji obrazovky na rýchly prístup ku každej sekcii. Potiahnutím nahor alebo nadol ho posuniete, potiahnutím cez obrazovku zmeníte stranu.</string>
     <string name="floating_nav_switch_side">Presunúť na druhú stranu</string>
     <string name="floating_nav_title">Plávajúci bočný panel</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Rozmazanie</string>
     <string name="glass_studio_disabled_note">Na použitie týchto ovládacích prvkov zapnite Liquid Glass v nastaveniach rozhrania.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Odtieň</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Priehľadnosť</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Pridať</string>
     <string name="home_composition_albums_for_you">Albumy vybrané podľa toho, čo počúvaš.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Farby, prehrávač, navigácia a celá tvoja knižnica.</string>
     <string name="home_composition_to_add">Na pridanie</string>
     <string name="home_composition_trending_artists">Interpreti, ktorých ľudia práve počúvajú.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Pokročilé</string>
     <string name="home_studio_apply">Použiť</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Štýl</string>
     <string name="home_studio_subtitle">Štýly, sekcie a rozloženia</string>
     <string name="home_studio_title">Prispôsobiť Domov</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Podľa vášho počúvania</string>
     <string name="home_subtitle_chart_market">Teraz najpočúvanejšie</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Nové mená na objavenie</string>
     <string name="home_subtitle_trending_artists">Obľúbení vo vašom okolí</string>
     <string name="home_subtitle_trending_videos">Práve v trende</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Vzhľad</string>
     <string name="mini_player_studio_artwork_shape">Tvar obalu</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Redakčná</string>
     <string name="mini_player_studio_typo_standard">Štandardná</string>
     <string name="mini_player_studio_typography">Typografia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">História</string>
     <string name="mono_home_all">Všetko</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Pre vás</string>
     <string name="mono_home_tracks_count">Skladby: %d</string>
     <string name="mono_home_trending_overline">Trendy</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Tmavý minimalizmus s hudbou v popredí. Monochromatické písmo, jediný ľadový akcent a dok, ktorý sa pohybuje s vami.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Štýl</string>
     <string name="mood_style_values_1">Mix</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Radostný</string>
     <string name="mood_style_values_8">Výška krivky je energia. Tón určuje, ako melancholicky alebo radostne skladby v tomto bode znejú. Oboje len vyberá skladby a nikdy nemení tempo ani výšku tónu.</string>
     <string name="mood_style_values_9">Bod {n}: energia {e} %, tón {b} %</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Rozšírené možnosti</string>
     <string name="navigation_studio_artwork_hint">Farby sa riadia obalom práve hranej skladby.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutrálna</string>
     <string name="navigation_studio_tone_tonal">Tónová</string>
     <string name="navigation_studio_tone_vivid">Výrazná</string>
-
     <!-- Prism -->
     <string name="prism_accent">Akcent</string>
     <string name="prism_appearance">Vzhľad</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafitové dosky, ostré diagonály a výrazný pás, ktorý preberá farbu obalu.</string>
     <string name="prism_translucency">Priesvitné efekty</string>
     <string name="prism_you_tube_music_body">Neoficiálny motív. Čierne plochy, prechody zafarbené obalom, čipy nálad, stĺpce rýchlych výberov, plochý mini prehrávač na paneli kariet a prehrávač zafarbený obalom. Nie je spojený s Google ani YouTube ani nimi schválený.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Album týždňa</string>
     <string name="qobuz_skin_artist">Interpret</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Skladba</string>
     <string name="qobuz_skin_welcome_body">Mix, ktorý Levyra vytvára len pre vás podľa toho, čo počúvate.</string>
     <string name="qobuz_skin_welcome_title">Môj soundtrack</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Účty a služby</string>
     <string name="settings_hub_advanced">Rozšírené</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Systém</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Kedy sťahovať</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Pôvodné rozhranie Levyra s tvojimi nastaveniami.</string>
     <string name="skin_managed">Vzhľad riadi Nocturne 78. Pre zmeny prejdi na Levyra Default. Predchádzajúce voľby zostávajú uložené.</string>
     <string name="skin_nocturne_body">Čierna AMOLED, grafit a jantár.</string>
     <string name="skin_title">Vzhľad</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Slúchadlá Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Reproduktor Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Uložiť</string>
     <string name="smart_audio_smart_subtitle">Zvuk sa riadi zariadením, ktoré používate</string>
     <string name="smart_audio_smart_title">Inteligentné zvukové profily</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Vyvážená</string>
     <string name="smart_music_adaptive_boost_now">Aktuálne zosilnenie</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Nežná</string>
     <string name="smart_music_tone_tense">Napätá</string>
     <string name="smart_music_tone_warm">Hrejivá</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Zvukový vizualizér</string>
     <string name="spectrum_analyzer">Analyzátor (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekvencie v čase: jasnejšie znamená hlasnejšie</string>
     <string name="spectrum_subtitle">Hýbe sa s hudbou v spodnej časti prehrávača</string>
     <string name="spectrum_title">Vizualizér</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: každodenný prehľad najpočúvanejších skladieb.</string>
     <string name="spotify_chart_done">Hotovo</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s a ďalší</string>
     <string name="spotify_chart_search">Hľadať</string>
     <string name="spotify_chart_sort">Zoradiť</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Inteligentný hudobný profil</string>
     <string name="spotify_home_choose_artists">Interpreti</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albumy a single</string>
     <string name="spotify_home_popular_artists">Trendoví interpreti</string>
     <string name="spotify_home_popular_radio">Nepretržité rádio</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Abecedne</string>
     <string name="spotify_library_creator">Autor</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Nedávno pridané</string>
     <string name="spotify_library_recents">Nedávne</string>
     <string name="spotify_library_sort_by">Zoradiť podľa</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Novinky pre teba</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Informácie</string>
     <string name="spotify_skin_about_artist">O interpretovi</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Podobné ako %s</string>
     <string name="spotify_skin_songs_by">Skladby: %s</string>
     <string name="spotify_skin_swipe_hint">Potiahnutím nahor zobrazíš viac</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Top skladby</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Zvýraznenie</string>
     <string name="theme_library_background">Pozadie</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Sekundárna</string>
     <string name="theme_library_selected">Vybraný</string>
     <string name="theme_library_surface">Plochy</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Orezanie obalov</string>
     <string name="visual_craft_artwork_crop_subtitle">Ako neštvorcové obaly vyplnia štvorcové rámčeky</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Farby obalu</string>
     <string name="visual_craft_tone_midnight">Polnoc</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Farby tapety nie sú na tomto zariadení dostupné. Použijú sa farby motívu Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Pridať</string>
     <string name="widget_studio_add_unsupported">Spúšťač nepodporuje pridávanie z aplikácií. Podržte plochu a otvorte Miniaplikácie.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Na vašej ploche</string>
     <string name="widget_studio_your_widgets_hint">Klepnutím na miniaplikáciu ju upravíte. Každá si drží svoj vzhľad.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Informácie</string>
     <string name="you_tube_music_skin_daily_discovery">Váš denný objav</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Odoberať</string>
     <string name="you_tube_music_skin_up_next">Ďalej v poradí</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Vytvorené tebou</string>
     <string name="youtube_music_home_load_failed">Tvoju hudbu sa nepodarilo načítať.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Relácia YouTube Music vypršala.</string>
     <string name="youtube_music_home_source">Z tvojho účtu YouTube Music</string>
     <string name="youtube_music_home_title">Tvoja hudba</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Používa sa</string>
     <string name="youtube_music_link_add_account">Pridať účet</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Počítač nie je dostupný. Skontroluj, či sú obe zariadenia v rovnakej sieti a kód je stále na obrazovke.</string>
     <string name="youtube_music_link_use_account">Použiť tento účet</string>
     <string name="youtube_music_link_waiting">Čaká sa na telefón</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Účty</string>
     <string name="youtube_music_add_account">Pridať účet</string>

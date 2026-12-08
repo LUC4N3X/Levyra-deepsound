@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Lưu danh sách phát</string>
     <string name="bulk_link_capture_title">Nhiều liên kết</string>
     <string name="bulk_link_capture_unrecognized">Không nhận dạng được: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Loa ảo dành cho tai nghe. Tùy chọn; âm thanh gốc khi tắt.</string>
     <string name="headphone_audio_title">Không gian tai nghe</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Tạm thời tải các bài tiếp theo vào bộ nhớ đệm để vẫn nghe được khi kết nối không ổn định. Có thể dùng thêm dữ liệu và dung lượng lưu trữ.</string>
     <string name="advanced_prefetch_mobile_description">Tải trước các bài tiếp theo cả khi dùng dữ liệu di động. Có thể tốn nhiều dung lượng.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Tắt</string>
     <string name="advanced_prefetch_title">Tải trước nâng cao</string>
     <string name="advanced_prefetch_tracks_template">{count} bài</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Thêm từ %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Hủy tải xuống</string>
     <string name="artist_catalog_cancel_download_body">Các bài đã tải xuống vẫn ở trên thiết bị. Các bài trong hàng đợi sẽ không được tải.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Đã bắt đầu tải xuống. Nhấn Tải xuống lần nữa để hủy</string>
     <string name="artist_catalog_keep_downloading">Tiếp tục</string>
     <string name="artist_catalog_play_all_songs">Phát tất cả bài hát</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Phát nhạc</string>
     <string name="audio_tabs_smart">Thông minh</string>
     <string name="audio_tabs_sound">Âm thanh</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Bài đã phân tích</string>
     <string name="auto_mix_analysis_cache">Bộ nhớ đệm phân tích</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Chuyển bài</string>
     <string name="auto_mix_unsupported">Không có trong bản dựng này. Hệ thống dùng phân tích tín hiệu.</string>
     <string name="auto_mix_up_next">Tiếp theo</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Tự động tải bài hát đã thích</string>
     <string name="automation_auto_download_favorites_subtitle">Thêm lượt tải vào hàng đợi khi bạn thích một bài hát</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Nhập từ Spotify</string>
     <string name="automation_start_time">Giờ bắt đầu</string>
     <string name="automation_unmatched">Không khớp</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Mỗi thành phố đang nghe gì lúc này</string>
     <string name="city_charts_title">Bảng xếp hạng thành phố</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Tâm trạng, thể loại và thập niên</string>
     <string name="curated_collections_browse_title">Thêm danh sách phát</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Thập niên</string>
     <string name="curated_collections_everyday_subtitle">Playlist cho ngày của bạn</string>
     <string name="curated_collections_everyday_title">Cho mọi khoảnh khắc</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Danh sách phát tuyển chọn</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Không tải được bảng xếp hạng này</string>
     <string name="daily_top100_global">Toàn cầu</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Thử lại</string>
     <string name="daily_top100_subtitle">Những bài hát được nghe nhiều nhất ở từng quốc gia</string>
     <string name="daily_top100_title">Top 100 · Hôm nay</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Đang bật</string>
     <string name="device_integration_atomic_island_detail">Tên bài, nghệ sĩ và thời gian đã phát trên đảo</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Lời bài hát đồng bộ và tiến trình trên đảo khi đang phát</string>
     <string name="device_integration_title">Tích hợp thiết bị</string>
     <string name="device_integration_unavailable">Không khả dụng trên thiết bị này</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Khám phá cho bạn</string>
     <string name="discovery_values_1">Nhạc mới được chọn theo gu của bạn</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Tạm dừng bản nghe thử</string>
     <string name="discovery_values_8">Phát toàn bộ bài hát</string>
     <string name="discovery_values_9">Khám phá trong tuần</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Đã tải %1$d/%2$d</string>
     <string name="download_progress_failed_pattern">%1$d lỗi</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Đang chờ: %1$d</string>
     <string name="download_progress_show_details">Hiện chi tiết tải xuống</string>
     <string name="download_progress_total_pattern">Tổng %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Tốt nhất hiện có</string>
     <string name="download_quality_checking">Đang kiểm tra chất lượng khả dụng</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Chất lượng tải xuống</string>
     <string name="download_quality_unavailable_body">Hiện không thể lưu bài hát này từ bất kỳ nguồn khả dụng nào.</string>
     <string name="download_quality_unavailable_title">Không có nguồn tải xuống được</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Xóa bài hát này khỏi mục tải xuống?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Nhạc mới</string>
     <string name="editorial_pick_label_happy">Good vibes</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Nghệ sĩ đang lên</string>
     <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">Đang viral</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Khôi phục và cải thiện</string>
     <string name="enhanced_audio_subtitle">Khôi phục chi tiết bị mất khi nén có tổn hao và giữ nguyên luồng gốc khi việc cải thiện không có lợi.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} ngày trước</string>
     <string name="explore_editorial_hours_ago">{count} giờ trước</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Tin âm nhạc</string>
     <string name="explore_editorial_read_story">Đọc bài viết</string>
     <string name="explore_editorial_releases_title">Phát hành trong tuần</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Các mix tạo từ thói quen nghe của bạn</string>
     <string name="explore_for_you_title">Dành cho bạn</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Mộc</string>
     <string name="audio_preset_classical">Cổ điển</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Dán liên kết hoặc nội dung bản sao lưu…</string>
     <string name="playlist_import_copy_subtitle">Từ các dịch vụ nhạc được hỗ trợ và bản sao lưu tương thích</string>
     <string name="playlist_import_copy_title">Nhập playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Mọi lúc</string>
     <string name="fresh_discovery_allow_favorites_description">Bài yêu thích vẫn có thể xuất hiện dù bạn đã nghe</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Khám phá mới</string>
     <string name="fresh_discovery_window_description">Bỏ qua các bài đã nghe trong khoảng thời gian này</string>
     <string name="fresh_discovery_window_title">Khoảng thời gian loại trừ</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Dữ liệu bảng xếp hạng: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Thu gọn</string>
     <string name="genre_chart_subtitle">Những bài hát được nghe nhiều nhất của thể loại</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Văn bản: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Tóm tắt về thể loại</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Nghệ sĩ để khám phá</string>
     <string name="genre_discovery_read_less">Thu gọn</string>
     <string name="genre_discovery_read_more">Đọc thêm</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Video âm nhạc thịnh hành</string>
     <string name="home_video_shelf_title">Video âm nhạc mới</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Tất cả ngôn ngữ</string>
     <string name="language_picker_clear_search">Xóa tìm kiếm</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Không tìm thấy ngôn ngữ</string>
     <string name="language_picker_search">Tìm ngôn ngữ</string>
     <string name="language_picker_suggested">Đề xuất</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Chưa có album nào</string>
     <string name="library_empty_values_1">Lưu một album và nó sẽ xuất hiện ở đây.</string>
     <string name="library_empty_values_2">Chưa có nghệ sĩ nào</string>
     <string name="library_empty_values_3">Theo dõi nghệ sĩ để luôn ở gần họ.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">GẦN ĐÂY</string>
     <string name="queue_section_played">Đã phát</string>
     <string name="queue_section_up_next">Tiếp theo</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Quảng cáo</string>
     <string name="live_radio_reconnecting">Đang kết nối lại…</string>
     <string name="live_radio_song_artwork_subtitle">Hiển thị ảnh bìa bài hát đang phát trên Android Auto, thông báo và màn hình khóa thay cho logo của đài.</string>
     <string name="live_radio_song_artwork_title">Ảnh bìa bài hát trên radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Hiển thị đài đã lưu trong khi kết nối lại</string>
     <string name="live_radio_categories">Danh mục</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Các đài phát trực tiếp trên khắp thế giới</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Toàn thế giới</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Thêm tùy chọn thời gian</string>
     <string name="lyrics_sync_apply">Áp dụng</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Thời gian lời bài hát</string>
     <string name="lyrics_sync_track_scope">Bài hát này</string>
     <string name="lyrics_sync_track_scope_hint">Chỉ lưu cho bài hát này</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Tự động (theo ngôn ngữ)</string>
     <string name="music_region_title">Khu vực âm nhạc</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Bởi {author}</string>
     <string name="news_reader_close">Đóng</string>
     <string name="news_reader_read_on">Đọc trên {source}</string>
     <string name="news_reader_reading_time">{count} phút đọc</string>
     <string name="news_reader_unavailable">Toàn văn bản tin này chưa có ở đây.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Cân bằng âm lượng giữa các bài với một mức cố định cho mỗi bài, để đoạn nhỏ và đoạn lớn vẫn giữ nguyên như bản thu.</string>
     <string name="volume_normalization_title">Chuẩn hóa âm lượng</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Nghe nhiều nhất</string>
     <string name="offline_queue_offline_mixes">Bản phối ngoại tuyến</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Số bài tùy chỉnh</string>
     <string name="offline_queue_preloading">Tải trước</string>
     <string name="offline_queue_recently_downloaded">Tải xuống gần đây</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Quyết định giao diện của Levyra. Thấy ngay lập tức.</string>
     <string name="onboarding_appearance_dark">Tối</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Sáng</string>
     <string name="onboarding_appearance_light_body">Tươi sáng và sắc nét, dành cho ban ngày</string>
     <string name="onboarding_appearance_title">Chọn phong cách</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Chọn ít nhất 3 nghệ sĩ yêu thích. Chúng tôi sẽ gợi ý nhạc dựa trên họ.</string>
     <string name="onboarding_artist_empty">Không tìm thấy nghệ sĩ trong các gợi ý này.</string>
     <string name="onboarding_artist_title">Âm nhạc của bạn bắt đầu từ đây</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Khám phá nghệ sĩ, bản phát hành mới và âm nhạc hợp với bạn.</string>
     <string name="onboarding_intro_title">Đúng gu của bạn</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Mới: kết nối YouTube Music</string>
     <string name="onboarding_youtube_music_body">Kết nối YouTube Music để tìm lại danh sách phát, bài hát đã thích và thư viện của bạn.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Chưa hoàn tất đăng nhập. Hãy thử lại hoặc tiếp tục không cần tài khoản.</string>
     <string name="onboarding_youtube_music_skip">Tiếp tục không cần tài khoản</string>
     <string name="onboarding_youtube_music_title">Nhạc của bạn, cả ở đây</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Sáng</string>
     <string name="orbit_eq_center">Giữa</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Kéo điểm: càng gần mép, âm sắc càng rõ</string>
     <string name="orbit_eq_title">Quỹ đạo</string>
     <string name="orbit_eq_warm">Ấm</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Cấu hình đang dùng</string>
     <string name="parametric_eq_add_band">Thêm bộ lọc</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Xóa bộ lọc</string>
     <string name="parametric_eq_reset">Đặt lại EQ tham số</string>
     <string name="parametric_eq_save_profile">Lưu cấu hình</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Đang dùng</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Đáp tuyến tần số</string>
     <string name="parametric_profile_save">Lưu</string>
     <string name="parametric_profile_your_profiles">Cấu hình của bạn</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Bộ sưu tập</string>
     <string name="personal_collection_values_1">Bộ sưu tập cá nhân</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 hoặc JSON trên thiết bị này</string>
     <string name="personal_collection_values_8">Liên kết danh sách phát</string>
     <string name="personal_collection_values_9">Nhập từ máy chủ của bạn và luôn cập nhật</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Nghệ sĩ bạn thường nghe</string>
     <string name="personalized_search_back_to_album">Quay lại album %s</string>
     <string name="personalized_search_find_more_like">Tìm thêm bài giống %s</string>
     <string name="personalized_search_search_artist">Tìm nghệ sĩ %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Bộ đệm sau gián đoạn</string>
     <string name="playback_buffer_automatic">Tự động</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Khôi phục tự động</string>
     <string name="playback_buffer_start">Bộ đệm khởi động</string>
     <string name="playback_buffer_title">Bộ đệm phát</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Tự động đồng bộ</string>
     <string name="playlist_sync_auto_sync_body">Sau khi chỉnh sửa và khi bạn mở Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">{count} bài hát không có phiên bản trên YouTube Music và chỉ ở lại Levyra</string>
     <string name="playlist_sync_up_to_date">Đã cập nhật</string>
     <string name="playlist_sync_waiting">Một số thao tác xóa đang chờ đến khi YouTube Music trả về toàn bộ danh sách phát</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Xóa lịch sử</string>
     <string name="podcast_continue_listening">Nghe tiếp</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Đã đăng ký</string>
     <string name="podcast_subscriptions">Đăng ký</string>
     <string name="podcast_title">Podcast</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Cho phép truy cập tệp âm thanh để dùng bản sao cục bộ</string>
     <string name="prefer_local_audio_subtitle">Phát bài hát khớp trên thiết bị trước khi phát trực tuyến. Khi không chắc chắn, Levyra sẽ phát trực tuyến.</string>
     <string name="prefer_local_audio_title">Ưu tiên âm thanh cục bộ</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bộ trộn bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Đã áp dụng</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Khác với đầu ra đã yêu cầu</string>
     <string name="pure_direct_native_system">Điện thoại và ROM</string>
     <string name="pure_direct_native_unknown">Không phát hiện được trên phiên bản Android này</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Tắt PureDirect</string>
     <string name="pure_direct_actions_enable">Bật PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Âm lượng phần cứng</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Quốc gia</string>
     <string name="radio_favorite_sort_custom">Thứ tự tùy chỉnh</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Khác</string>
     <string name="radio_favorite_sort_sort_by">Sắp xếp theo</string>
     <string name="radio_favorite_sort_unknown_country">Quốc gia không xác định</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Đài yêu thích</string>
     <string name="radio_library_values_1">Đài của tôi</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Nhập tên (1–160 ký tự).</string>
     <string name="radio_library_values_8">Nhập URL HTTP hoặc HTTPS công khai không có thông tin đăng nhập.</string>
     <string name="radio_library_values_9">Luồng này đã được lưu.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio dành cho bạn</string>
     <string name="radio_tab_for_you_subtitle">Các đài phát bất tận từ nghệ sĩ bạn nghe</string>
     <string name="radio_tab_podcasts_subtitle">Chương trình của bạn, tập mới và khám phá</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Menu và văn bản trong ứng dụng</string>
     <string name="regional_app_language_title">Ngôn ngữ ứng dụng</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Bảng xếp hạng, bản mới và gợi ý</string>
     <string name="regional_content_country_title">Quốc gia của nội dung</string>
     <string name="regional_fallback_note">Nếu bài hát không có bản bằng ngôn ngữ này, âm thanh tiêu chuẩn sẽ được phát.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Chống clipping</string>
     <string name="replay_gain_peak_aware">Dùng giá trị đỉnh ReplayGain</string>
     <string name="replay_gain_smart">Thông minh</string>
     <string name="replay_gain_track">Bài hát</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Ngày cùng âm nhạc</string>
     <string name="music_experience_chapters">Chương</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Kiểm tra tệp và rãnh âm thanh trên thiết bị. Không giải mã toàn bộ âm thanh hoặc xác minh tổng kiểm tra.</string>
     <string name="music_experience_unavailable">Không thể kiểm tra tệp</string>
     <string name="music_experience_unreadable">Không đọc được âm thanh</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Xóa khỏi thư viện</string>
     <string name="saved_playlist_save">Lưu vào thư viện</string>
     <string name="saved_playlist_section">Danh sách phát đã lưu</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Duyệt</string>
     <string name="search_browse_levyra_picks">Levyra chọn lọc</string>
     <string name="search_browse_moods_and_genres">Tâm trạng và thể loại</string>
     <string name="search_browse_new_releases_detail">Album và đĩa đơn mới nhất</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Danh sách đĩa nhạc</string>
     <string name="search_discography_featured_on">Có mặt trong</string>
     <string name="search_discography_playlist">Danh sách phát</string>
     <string name="search_discography_single">Đĩa đơn</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Lặp đoạn</string>
     <string name="section_loop_set_end">nhấn để đặt điểm cuối</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Thoát ứng dụng</string>
     <string name="settings_footer_legal_information">Thông tin pháp lý</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Chia sẻ từ đây</string>
     <string name="share_moment_from_template">từ {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">HẸN GIỜ ĐANG BẬT</string>
     <string name="sleep_timer_choose_duration">Chọn thời điểm dừng nhạc</string>
     <string name="sleep_timer_ends_at">Kết thúc lúc</string>
     <string name="sleep_timer_fade_active">Giảm dần cuối bài đang bật</string>
     <string name="sleep_timer_minute_unit">phút</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Báo thức đã sẵn sàng và đáng tin cậy</string>
     <string name="smart_listening_built_in_tone_name">Thanh âm bình minh</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Dừng nghe thử</string>
     <string name="smart_listening_timbre_softening_subtitle">Giảm nhẹ các tần số cao mà không làm thay đổi bộ chỉnh âm</string>
     <string name="smart_listening_timbre_softening_title">Làm dịu âm sắc</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Ghim vào Trang chủ</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Nhấn giữ rồi kéo để sắp xếp lại</string>
     <string name="speed_dial_song">Bài hát</string>
     <string name="speed_dial_title">Đã ghim</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Mỗi bản cập nhật tốn rất nhiều thời gian và công sức. Mình không xin tiền đâu: nếu muốn cảm ơn, bạn hãy tặng mình một ngôi sao trên GitHub nhé. Nếu bạn đã tặng rồi, cảm ơn bạn rất nhiều. Chúc bạn nghe nhạc vui.</string>
     <string name="star_thanks_done">Mình tặng rồi, cảm ơn</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Logo Levyra</string>
     <string name="star_thanks_star">Tặng một ngôi sao</string>
     <string name="star_thanks_title">Levyra miễn phí</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Bài đăng</string>
     <string name="story_post_values_1">Nhập thư mục</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Nhạc</string>
     <string name="story_post_values_8">Chú thích</string>
     <string name="story_post_values_9">Không có chú thích</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra do một nhà phát triển duy nhất làm ra, không quảng cáo và không theo dõi. Nếu ứng dụng giúp bạn nghe nhạc tốt hơn, một khoản ủng hộ nhỏ sẽ giúp nó tiếp tục.</string>
     <string name="support_donation_one_time">Ủng hộ một lần</string>
     <string name="support_donation_recurring">Hằng tháng hoặc một lần</string>
     <string name="support_donation_subtitle">Miễn phí, không quảng cáo, không theo dõi. Một khoản ủng hộ giúp giữ nguyên như vậy.</string>
     <string name="support_donation_title">Ủng hộ Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Người nghe ban ngày</string>
     <string name="taste_card_early_riser">Người dậy sớm</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Trung thành với nghệ sĩ bạn yêu.</string>
     <string name="taste_card_night_owl">Cú đêm</string>
     <string name="taste_card_your_sound">Âm thanh của bạn</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Nghệ sĩ</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Thông tin không khả dụng</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Sáng tác bởi</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Không thích</string>
     <string name="track_dislike_remove_dislike">Bỏ Không thích</string>
     <string name="track_dislike_skipped">Bị bỏ qua khi tự động phát</string>
     <string name="track_dislike_undo">Hoàn tác</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Lời bài hát đồng bộ giờ có thể hiển thị ngay trong trình phát.</string>
     <string name="update_release_highlights_2512_1">Chế độ video cho phép chọn chất lượng khả dụng và xử lý luồng thích ứng ổn định hơn.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK GitHub chính thức · gói và danh tính chữ ký được xác minh trước khi cài đặt</string>
     <string name="update_release_release_ready">Bản cập nhật đã sẵn sàng</string>
     <string name="update_release_release_to">Đến</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Lời bài hát đồng bộ giờ có thể hiển thị ngay trong trình phát.</string>
     <string name="update_2512_highlight_1">Chế độ video cho phép chọn chất lượng khả dụng và xử lý luồng thích ứng ổn định hơn.</string>
     <string name="update_2512_highlight_2">Radio, hàng đợi và khám phá tránh bản ghi trùng lặp tốt hơn và ghi nhớ các bài đã xóa.</string>
     <string name="update_2512_highlight_3">Playlist trong tìm kiếm và chia sẻ nhiều liên kết giờ dễ xem và quản lý hơn.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Mất quyền truy cập — hãy liên kết lại</string>
     <string name="vault_sync_file_access_refused">Ứng dụng không thể giữ quyền truy cập tệp; hãy chọn vị trí khác</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Đã cập nhật {time}</string>
     <string name="vault_sync_file_use_existing">Dùng tệp đồng bộ hiện có</string>
     <string name="vault_sync_file_use_existing_subtitle">Chọn tệp đã tạo trên thiết bị khác</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Một quá trình nhập đang diễn ra.</string>
     <string name="playlist_import_dismiss">Ẩn gợi ý nhập</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Đang nhập playlist…</string>
     <string name="playlist_import_success_partial_tpl">Đã nhập %1$d trong số %2$d bài hát vào %3$s</string>
     <string name="playlist_import_success_tpl">Đã nhập %1$d bài hát vào %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Nhập playlist</string>
     <string name="playlist_import_hub_hero_title">Nhập playlist của bạn</string>

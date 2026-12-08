@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">나의 오빗</string>
     <string name="core_your_sound">당신의 사운드</string>
     <string name="core_your_sound_subtitle">실제로 듣는 방식</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">앱 글꼴</string>
     <string name="core_app_font_subtitle">Levyra 전체에서 사용할 글꼴을 선택하세요</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">일</string>
     <string name="library_duration_hour_unit">시간</string>
     <string name="library_duration_minute_unit">분</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">부드럽고 편안하게</string>
     <string name="mood_chill_title">칠</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">파티</string>
     <string name="mood_sad_subtitle">천천히 흐르는 감정</string>
     <string name="mood_sad_title">감성</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">칠</string>
     <string name="taste_electro">일렉트로닉</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">록</string>
     <string name="taste_sad">감성</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="other">%1$s곡</item>

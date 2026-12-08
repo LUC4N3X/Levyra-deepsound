@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">プレイリストを保存</string>
     <string name="bulk_link_capture_title">複数のリンク</string>
     <string name="bulk_link_capture_unrecognized">認識できないリンク：{n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">ヘッドホン用の仮想スピーカー。任意機能で、オフ時は元の音です。</string>
     <string name="headphone_audio_title">ヘッドホン空間</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">次の曲を一時的にキャッシュへダウンロードし、接続が不安定でも再生を続けられるようにします。データ通信量とストレージの使用量が増える場合があります。</string>
     <string name="advanced_prefetch_mobile_description">モバイルデータ通信でも次の曲を先読みします。大量の通信量を消費する場合があります。</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">オフ</string>
     <string name="advanced_prefetch_title">高度な先読み</string>
     <string name="advanced_prefetch_tracks_template">{count} 曲</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s のその他の作品</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">ダウンロードをキャンセル</string>
     <string name="artist_catalog_cancel_download_body">ダウンロード済みの曲はこのデバイスに残ります。待機中の曲はダウンロードされません。</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">ダウンロードを開始しました。もう一度ダウンロードをタップするとキャンセルできます</string>
     <string name="artist_catalog_keep_downloading">続ける</string>
     <string name="artist_catalog_play_all_songs">すべての曲を再生</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">再生</string>
     <string name="audio_tabs_smart">スマート</string>
     <string name="audio_tabs_sound">サウンド</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">解析済みの曲</string>
     <string name="auto_mix_analysis_cache">解析キャッシュ</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">トランジション</string>
     <string name="auto_mix_unsupported">このビルドには含まれていません。信号解析を使います。</string>
     <string name="auto_mix_up_next">次の曲</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">お気に入りの曲を自動ダウンロード</string>
     <string name="automation_auto_download_favorites_subtitle">曲をお気に入りにするとダウンロードをキューに追加します</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Spotify からインポート</string>
     <string name="automation_start_time">開始時刻</string>
     <string name="automation_unmatched">不一致</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">いま各都市で聴かれている曲</string>
     <string name="city_charts_title">都市別チャート</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">ムード・ジャンル・年代別</string>
     <string name="curated_collections_browse_title">その他のプレイリスト</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">年代別</string>
     <string name="curated_collections_everyday_subtitle">毎日のプレイリスト</string>
     <string name="curated_collections_everyday_title">あらゆる瞬間に</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">厳選プレイリスト</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">このチャートを読み込めませんでした</string>
     <string name="daily_top100_global">グローバル</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">再試行</string>
     <string name="daily_top100_subtitle">国・地域ごとに最も再生された曲</string>
     <string name="daily_top100_title">今日のトップ100</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">有効</string>
     <string name="device_integration_atomic_island_detail">アイランドにタイトル、アーティスト、経過時間を表示</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">再生中にアイランドへ同期歌詞と進行状況を表示</string>
     <string name="device_integration_title">デバイス連携</string>
     <string name="device_integration_unavailable">このデバイスでは利用できません</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">あなたへのディスカバリー</string>
     <string name="discovery_values_1">好みに合わせて選んだ新しい音楽</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">試聴を一時停止</string>
     <string name="discovery_values_8">フルで再生</string>
     <string name="discovery_values_9">今週のディスカバリー</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%2$d曲中%1$d曲をダウンロード済み</string>
     <string name="download_progress_failed_pattern">%1$d件失敗</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">待機中：%1$d</string>
     <string name="download_progress_show_details">ダウンロードの詳細を表示</string>
     <string name="download_progress_total_pattern">全体 %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">最高の音質</string>
     <string name="download_quality_checking">利用可能な音質を確認中</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">ダウンロード音質</string>
     <string name="download_quality_unavailable_body">現在、利用可能などのソースからもこの曲を保存できません。</string>
     <string name="download_quality_unavailable_title">ダウンロードできるソースがありません</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">この曲をダウンロードから削除しますか？</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">新曲</string>
     <string name="editorial_pick_label_happy">フィールグッド</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">注目の新人</string>
     <string name="editorial_pick_title_urban">ヒップホップ &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">いまバズってる</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">復元と強化</string>
     <string name="enhanced_audio_subtitle">非可逆圧縮で失われたディテールを復元し、効果がない場合は元のストリームをそのまま保ちます。</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count}日前</string>
     <string name="explore_editorial_hours_ago">{count}時間前</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">音楽ニュース</string>
     <string name="explore_editorial_read_story">記事を読む</string>
     <string name="explore_editorial_releases_title">今週のリリース</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">再生履歴から作ったミックス</string>
     <string name="explore_for_you_title">あなたへ</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">アコースティック</string>
     <string name="audio_preset_classical">クラシック</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">リンクまたはバックアップ内容を貼り付け…</string>
     <string name="playlist_import_copy_subtitle">対応する音楽サービスと互換バックアップから取り込み</string>
     <string name="playlist_import_copy_title">プレイリストをインポート</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">全期間</string>
     <string name="fresh_discovery_allow_favorites_description">聴いたことがあっても、お気に入りの曲は表示される場合があります</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">フレッシュディスカバリー</string>
     <string name="fresh_discovery_window_description">この期間内に聴いた曲はスキップされます</string>
     <string name="fresh_discovery_window_title">除外期間</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">チャートデータ: Last.fm</string>
     <string name="genre_chart_genre_names_indie">インディー</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">表示を減らす</string>
     <string name="genre_chart_subtitle">このジャンルで最も再生された曲</string>
     <string name="genre_chart_title">トップ50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">テキスト: Last.fm、CC BY-SA</string>
     <string name="genre_discovery_about_title">ジャンル紹介</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">注目のアーティスト</string>
     <string name="genre_discovery_read_less">閉じる</string>
     <string name="genre_discovery_read_more">続きを読む</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">人気のミュージックビデオ</string>
     <string name="home_video_shelf_title">新着ミュージックビデオ</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">すべての言語</string>
     <string name="language_picker_clear_search">検索をクリア</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">言語が見つかりません</string>
     <string name="language_picker_search">言語を検索</string>
     <string name="language_picker_suggested">おすすめ</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">アルバムはまだありません</string>
     <string name="library_empty_values_1">アルバムを保存するとここに表示されます。</string>
     <string name="library_empty_values_2">アーティストはまだいません</string>
     <string name="library_empty_values_3">アーティストをフォローするとすぐに見つかります。</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">最近</string>
     <string name="queue_section_played">再生済み</string>
     <string name="queue_section_up_next">次に再生</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">広告</string>
     <string name="live_radio_reconnecting">再接続しています…</string>
     <string name="live_radio_song_artwork_subtitle">Android Auto、通知、ロック画面で、局のロゴの代わりに放送中の曲のジャケットを表示します。</string>
     <string name="live_radio_song_artwork_title">ラジオの曲のジャケット</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">再接続中は保存済みの局を表示します</string>
     <string name="live_radio_categories">カテゴリ</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">世界中のライブラジオ</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">世界中</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">その他のタイミング設定</string>
     <string name="lyrics_sync_apply">適用</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">歌詞のタイミング</string>
     <string name="lyrics_sync_track_scope">この曲</string>
     <string name="lyrics_sync_track_scope_hint">この曲にのみ保存されます</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">自動（言語に合わせる）</string>
     <string name="music_region_title">音楽の地域</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">文：{author}</string>
     <string name="news_reader_close">閉じる</string>
     <string name="news_reader_read_on">{source}で読む</string>
     <string name="news_reader_reading_time">{count}分で読めます</string>
     <string name="news_reader_unavailable">このニュースの全文はまだここでは読めません。</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">曲ごとに一定の音量を適用して曲間の音量差をそろえます。静かな部分と大きな部分は録音どおりに保たれます。</string>
     <string name="volume_normalization_title">音量の正規化</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">よく聴く曲</string>
     <string name="offline_queue_offline_mixes">オフラインミックス</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">曲数をカスタム</string>
     <string name="offline_queue_preloading">先読み</string>
     <string name="offline_queue_recently_downloaded">最近ダウンロードした曲</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Levyra の見た目を決めましょう。すぐに反映されます。</string>
     <string name="onboarding_appearance_dark">ダーク</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">ライト</string>
     <string name="onboarding_appearance_light_body">明るくくっきり、昼のための表示</string>
     <string name="onboarding_appearance_title">スタイルを選ぶ</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">好きなアーティストを3組以上選んでください。新しい音楽との出会いにつながります。</string>
     <string name="onboarding_artist_empty">この候補に該当するアーティストはいません。</string>
     <string name="onboarding_artist_title">あなたの音楽はここから</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">アーティストや新作、あなたらしい音楽に出会えます。</string>
     <string name="onboarding_intro_title">あなたの好みに合わせて</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">新機能：YouTube Music を連携</string>
     <string name="onboarding_youtube_music_body">YouTube Music を連携すると、プレイリスト、高く評価した曲、ライブラリを Levyra で使えます。</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">ログインが完了しませんでした。もう一度試すか、アカウントなしで続けてください。</string>
     <string name="onboarding_youtube_music_skip">アカウントなしで続ける</string>
     <string name="onboarding_youtube_music_title">あなたの音楽を、ここでも</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">ブライト</string>
     <string name="orbit_eq_center">中央</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">点をドラッグ：端に近いほど音色が強くなります</string>
     <string name="orbit_eq_title">オービット</string>
     <string name="orbit_eq_warm">ウォーム</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">有効なプロファイル</string>
     <string name="parametric_eq_add_band">フィルターを追加</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">フィルターを削除</string>
     <string name="parametric_eq_reset">パラメトリックEQをリセット</string>
     <string name="parametric_eq_save_profile">プロファイルを保存</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">使用中</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">周波数特性</string>
     <string name="parametric_profile_save">保存</string>
     <string name="parametric_profile_your_profiles">マイプロファイル</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">コレクション</string>
     <string name="personal_collection_values_1">パーソナルコレクション</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">このデバイス上の M3U、M3U8、JSON</string>
     <string name="personal_collection_values_8">プレイリストのリンク</string>
     <string name="personal_collection_values_9">自分のサーバーから読み込み、最新の状態を保ちます</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">よく聴くアーティスト</string>
     <string name="personalized_search_back_to_album">アルバム %s に戻る</string>
     <string name="personalized_search_find_more_like">%s に似た曲を探す</string>
     <string name="personalized_search_search_artist">アーティスト %s を検索</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">中断後のバッファ</string>
     <string name="playback_buffer_automatic">自動</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">自動に戻す</string>
     <string name="playback_buffer_start">開始時のバッファ</string>
     <string name="playback_buffer_title">再生バッファ</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">自動で同期</string>
     <string name="playlist_sync_auto_sync_body">編集後と Levyra を開いたとき</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">{count} 曲は YouTube Music に音源がなく、Levyra にだけ残ります</string>
     <string name="playlist_sync_up_to_date">最新の状態です</string>
     <string name="playlist_sync_waiting">一部の削除は YouTube Music がプレイリスト全体を返すまで保留されます</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">履歴を消去</string>
     <string name="podcast_continue_listening">続きを聴く</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">登録済み</string>
     <string name="podcast_subscriptions">登録済み</string>
     <string name="podcast_title">ポッドキャスト</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">ローカルのコピーを使うには音声ファイルへのアクセスを許可してください</string>
     <string name="prefer_local_audio_subtitle">ストリーミングの前に端末内の一致する曲を再生します。確信が持てない場合はストリーミングを使います。</string>
     <string name="prefer_local_audio_title">ローカル音源を優先</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">ビットパーフェクトミキサー</string>
     <string name="pure_direct_native_bit_perfect_applied">適用済み</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">要求した出力と異なります</string>
     <string name="pure_direct_native_system">スマートフォンと ROM</string>
     <string name="pure_direct_native_unknown">この Android バージョンでは検出できません</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect を無効にする</string>
     <string name="pure_direct_actions_enable">PureDirect を有効にする</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">ハードウェア音量</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">国・地域</string>
     <string name="radio_favorite_sort_custom">カスタム順</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">その他</string>
     <string name="radio_favorite_sort_sort_by">並べ替え</string>
     <string name="radio_favorite_sort_unknown_country">不明な国・地域</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">お気に入りのラジオ</string>
     <string name="radio_library_values_1">マイステーション</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">名前を入力してください（1～160文字）。</string>
     <string name="radio_library_values_8">認証情報を含まない公開HTTPまたはHTTPS URLを入力してください。</string>
     <string name="radio_library_values_9">このストリームは保存済みです。</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">あなたへのラジオ</string>
     <string name="radio_tab_for_you_subtitle">よく聴くアーティストから終わりなく続くステーション</string>
     <string name="radio_tab_podcasts_subtitle">番組、新しいエピソード、そして新たな発見</string>
     <string name="radio_tab_tab">ラジオ</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">アプリ内のメニューとテキスト</string>
     <string name="regional_app_language_title">アプリの言語</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">チャート、新着、おすすめ</string>
     <string name="regional_content_country_title">コンテンツの国</string>
     <string name="regional_fallback_note">この言語のバージョンがない曲は、標準音声を再生します。</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">アルバム</string>
     <string name="replay_gain_clipping_protection">クリッピング保護</string>
     <string name="replay_gain_peak_aware">ReplayGain のピーク値を使用</string>
     <string name="replay_gain_smart">スマート</string>
     <string name="replay_gain_track">トラック</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">音楽と過ごした日数</string>
     <string name="music_experience_chapters">チャプター</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">端末上でファイルと音声トラックを確認します。完全な音声デコードやチェックサム検証は行いません。</string>
     <string name="music_experience_unavailable">ファイルを確認できませんでした</string>
     <string name="music_experience_unreadable">音声を読み取れません</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">ライブラリから削除</string>
     <string name="saved_playlist_save">ライブラリに保存</string>
     <string name="saved_playlist_section">保存したプレイリスト</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">ブラウズ</string>
     <string name="search_browse_levyra_picks">Levyra のおすすめ</string>
     <string name="search_browse_moods_and_genres">ムードとジャンル</string>
     <string name="search_browse_new_releases_detail">最新のアルバムとシングル</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">アルバム</string>
     <string name="search_discography_discography">ディスコグラフィ</string>
     <string name="search_discography_featured_on">収録プレイリスト</string>
     <string name="search_discography_playlist">プレイリスト</string>
     <string name="search_discography_single">シングル</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">区間リピート</string>
     <string name="section_loop_set_end">タップして終点を設定</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">アプリを終了</string>
     <string name="settings_footer_legal_information">法的情報</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">ここから共有</string>
     <string name="share_moment_from_template">{time} から</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">タイマー作動中</string>
     <string name="sleep_timer_choose_duration">音楽を停止するタイミングを選択</string>
     <string name="sleep_timer_ends_at">終了時刻</string>
     <string name="sleep_timer_fade_active">フェードアウト有効</string>
     <string name="sleep_timer_minute_unit">分</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">アラームは確実に設定されています</string>
     <string name="smart_listening_built_in_tone_name">夜明けのハーモニー</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">プレビュー停止</string>
     <string name="smart_listening_timbre_softening_subtitle">イコライザー設定を変えずに高音域を穏やかに抑えます</string>
     <string name="smart_listening_timbre_softening_title">音色を柔らかくする</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">ホームにピン留め</string>
     <string name="speed_dial_album">アルバム</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">長押ししてドラッグすると並べ替えられます</string>
     <string name="speed_dial_song">曲</string>
     <string name="speed_dial_title">ピン留め</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">アップデートのたびに、たくさんの時間と手間がかかっています。お金はいただきません。お礼の気持ちがあれば、GitHubでスターをつけてもらえるとうれしいです。もうつけてくれた方、本当にありがとうございます。音楽を楽しんでください。</string>
     <string name="star_thanks_done">もうつけました、ありがとう</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyraのロゴ</string>
     <string name="star_thanks_star">スターをつける</string>
     <string name="star_thanks_title">Levyraは無料です</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">投稿</string>
     <string name="story_post_values_1">フォルダを読み込む</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">音楽</string>
     <string name="story_post_values_8">キャプション</string>
     <string name="story_post_values_9">キャプションなし</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra は一人の開発者が、広告もトラッキングもなしで作っています。音楽体験が良くなったと感じたら、少額の寄付が開発の継続を支えます。</string>
     <string name="support_donation_one_time">1回限りの寄付</string>
     <string name="support_donation_recurring">毎月または1回</string>
     <string name="support_donation_subtitle">無料・広告なし・トラッキングなし。寄付がこの形を支えます。</string>
     <string name="support_donation_title">Levyra を支援</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">利用可能な出力先</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">出力先を切り替えています…</string>
     <string name="system_player_system_managed">Android が管理</string>
     <string name="system_player_wired">有線</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">昼のリスナー</string>
     <string name="taste_card_early_riser">朝型リスナー</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">好きなアーティストに一途です。</string>
     <string name="taste_card_night_owl">夜型リスナー</string>
     <string name="taste_card_your_sound">あなたのサウンド</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">オーディオセッション</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">バーチャライザー</string>
     <string name="technical_audio_info_volume">音量</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">アルバム</string>
     <string name="track_credits_artists">アーティスト</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">クレジットを取得できません</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">作詞・作曲</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">好きじゃない</string>
     <string name="track_dislike_remove_dislike">「好きじゃない」を解除</string>
     <string name="track_dislike_skipped">自動再生でスキップ</string>
     <string name="track_dislike_undo">元に戻す</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">同期歌詞をプレーヤー上にそのまま表示できるようになりました。</string>
     <string name="update_release_highlights_2512_1">動画モードで利用可能な画質を選択でき、アダプティブストリームの処理もより安定しました。</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">公式 GitHub APK · インストール前にパッケージと署名を検証</string>
     <string name="update_release_release_ready">アップデートの準備完了</string>
     <string name="update_release_release_to">更新後</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">同期歌詞をプレーヤー上にそのまま表示できるようになりました。</string>
     <string name="update_2512_highlight_1">動画モードで利用可能な画質を選択でき、アダプティブストリームの処理もより安定しました。</string>
     <string name="update_2512_highlight_2">ラジオ、再生キュー、探索で重複する音源をより適切に避け、削除した曲も反映します。</string>
     <string name="update_2512_highlight_3">検索結果のプレイリストと複数リンクの共有を、より簡単に確認・管理できます。</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">アクセスできません。もう一度リンクしてください</string>
     <string name="vault_sync_file_access_refused">このアプリはファイルへのアクセスを保持できません。別の場所を選んでください</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">{time} に更新</string>
     <string name="vault_sync_file_use_existing">既存の同期ファイルを使用</string>
     <string name="vault_sync_file_use_existing_subtitle">別のデバイスで作成したファイルを選択します</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">すでにインポートを実行中です。</string>
     <string name="playlist_import_dismiss">インポートの案内を非表示</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">プレイリストをインポート中…</string>
     <string name="playlist_import_success_partial_tpl">%2$d 曲中 %1$d 曲を %3$s にインポートしました</string>
     <string name="playlist_import_success_tpl">%2$s に %1$d 曲をインポートしました</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">プレイリストをインポート</string>
     <string name="playlist_import_hub_hero_title">プレイリストをインポート</string>

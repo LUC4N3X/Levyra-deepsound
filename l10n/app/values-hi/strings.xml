@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">आपकी ऑर्बिट</string>
     <string name="core_your_sound">आपका साउंड</string>
     <string name="core_your_sound_subtitle">आप असल में कैसे सुनते हैं</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">ऐप फ़ॉन्ट</string>
     <string name="core_app_font_subtitle">पूरे Levyra में इस्तेमाल होने वाला फ़ॉन्ट चुनें</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">दिन</string>
     <string name="library_duration_hour_unit">घं</string>
     <string name="library_duration_minute_unit">मि</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">नरम और शांत</string>
     <string name="mood_chill_title">सुकून</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">पार्टी</string>
     <string name="mood_sad_subtitle">धीमी और भावुक धुनें</string>
     <string name="mood_sad_title">जज़्बात</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">सुकून</string>
     <string name="taste_electro">इलेक्ट्रॉनिक</string>
@@ -1454,18 +1450,21 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">रॉक</string>
     <string name="taste_sad">जज़्बात</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
+        <item quantity="one">%1$s ट्रैक</item>
         <item quantity="other">%1$s ट्रैक</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
+        <item quantity="one">%1$s ट्रैक डाउनलोड किए गए</item>
         <item quantity="other">%1$s ट्रैक डाउनलोड किए गए</item>
     </plurals>
     <plurals name="core_saved_track_count">
+        <item quantity="one">%1$s ट्रैक सहेजे गए</item>
         <item quantity="other">%1$s ट्रैक सहेजे गए</item>
     </plurals>
     <plurals name="core_search_results">
+        <item quantity="one">%1$s परिणाम</item>
         <item quantity="other">%1$s परिणाम</item>
     </plurals>
 </resources>

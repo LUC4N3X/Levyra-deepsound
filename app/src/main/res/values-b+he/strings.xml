@@ -24,27 +24,6 @@
     <string name="car_connecting_player">מתחבר לנגן</string>
     <string name="car_now_playing">מתנגן עכשיו</string>
     <string name="car_queue">תור</string>
-    <string name="notification_favorite_add">הוספה למועדפים</string>
-    <string name="notification_favorite_remove">הסרה מהמועדפים</string>
-    <string name="notification_shuffle_enable">הפעלת ערבוב</string>
-    <string name="notification_shuffle_disable">כיבוי ערבוב</string>
-    <string name="notification_repeat_off">חזרה כבויה</string>
-    <string name="notification_repeat_all">חזרה על הכול</string>
-    <string name="notification_repeat_one">חזרה על שיר אחד</string>
-    <string name="tile_recognize_music">זיהוי מוזיקה</string>
-    <string name="tile_playback">השמעה</string>
-    <string name="shortcut_search">חיפוש</string>
-    <string name="shortcut_library">ספרייה</string>
-    <string name="shortcut_recognition">זיהוי מוזיקה</string>
-    <string name="shortcut_resume">המשך השמעה</string>
-    <string name="widget_original_label">מקורי (ברירת מחדל)</string>
-    <string name="widget_studio_mini_desc">נגן קומפקטי עם עטיפה</string>
-    <string name="widget_studio_slim_desc">פקדים דקים בשורה אחת</string>
-    <string name="widget_studio_expressive_desc">נגן מלא עם התקדמות</string>
-    <string name="widget_studio_hero_desc">עטיפה גדולה, נגן פרימיום</string>
-    <string name="widget_studio_immersive_desc">עטיפה, תור, מילים ועוד</string>
-    <string name="widget_studio_vinyl_desc">נגן עם עטיפה בסגנון תקליט</string>
-    <string name="widget_studio_quick_desc">Flow, מועדפים, הורדות ועוד</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">מוזיקה מותאמת ל-Android Auto</string>
     <string name="car_home_subtitle">מיקסים מהירים, אופליין ומצעדים</string>
@@ -75,10 +54,32 @@
     <string name="car_album_unavailable">האלבום לא זמין</string>
     <string name="car_artist_unavailable">האמן לא זמין</string>
     <string name="car_item_unavailable">הפריט לא זמין</string>
-    <string name="car_artist_folder_subtitle">שירים, מועדפים והצעות</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">שיר אחד</item>
         <item quantity="two">%1$d שירים</item>
         <item quantity="other">%1$d שירים</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">שירים, מועדפים והצעות</string>
+    <string name="notification_favorite_add">הוספה למועדפים</string>
+    <string name="notification_favorite_remove">הסרה מהמועדפים</string>
+    <string name="notification_shuffle_enable">הפעלת ערבוב</string>
+    <string name="notification_shuffle_disable">כיבוי ערבוב</string>
+    <string name="notification_repeat_off">חזרה כבויה</string>
+    <string name="notification_repeat_all">חזרה על הכול</string>
+    <string name="notification_repeat_one">חזרה על שיר אחד</string>
+    <string name="tile_recognize_music">זיהוי מוזיקה</string>
+    <string name="tile_playback">השמעה</string>
+    <string name="shortcut_search">חיפוש</string>
+    <string name="shortcut_library">ספרייה</string>
+    <string name="shortcut_recognition">זיהוי מוזיקה</string>
+    <string name="shortcut_resume">המשך השמעה</string>
+    <string name="widget_original_label">מקורי (ברירת מחדל)</string>
+    <string name="widget_studio_mini_desc">נגן קומפקטי עם עטיפה</string>
+    <string name="widget_studio_slim_desc">פקדים דקים בשורה אחת</string>
+    <string name="widget_studio_expressive_desc">נגן מלא עם התקדמות</string>
+    <string name="widget_studio_hero_desc">עטיפה גדולה, נגן פרימיום</string>
+    <string name="widget_studio_immersive_desc">עטיפה, תור, מילים ועוד</string>
+    <string name="widget_studio_vinyl_desc">נגן עם עטיפה בסגנון תקליט</string>
+    <string name="widget_studio_quick_desc">Flow, מועדפים, הורדות ועוד</string>
 </resources>

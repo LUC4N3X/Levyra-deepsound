@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Ваша орбита</string>
     <string name="core_your_sound">Ваше звучание</string>
     <string name="core_your_sound_subtitle">Как вы слушаете на самом деле</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Шрифт приложения</string>
     <string name="core_app_font_subtitle">Выберите шрифт для всего Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">дн.</string>
     <string name="library_duration_hour_unit">ч</string>
     <string name="library_duration_minute_unit">мин</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">soft and calm</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">slow emotions</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Чилл</string>
     <string name="taste_electro">Электроника</string>
@@ -1454,26 +1450,29 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Рок</string>
     <string name="taste_sad">Меланхолия</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s трек</item>
         <item quantity="few">%1$s трека</item>
+        <item quantity="many">%1$s треков</item>
         <item quantity="other">%1$s треков</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">%1$s трек скачано</item>
         <item quantity="few">%1$s трека скачано</item>
+        <item quantity="many">%1$s треков скачано</item>
         <item quantity="other">%1$s треков скачано</item>
     </plurals>
     <plurals name="core_saved_track_count">
         <item quantity="one">%1$s трек сохранено</item>
         <item quantity="few">%1$s трека сохранено</item>
+        <item quantity="many">%1$s треков сохранено</item>
         <item quantity="other">%1$s треков сохранено</item>
     </plurals>
     <plurals name="core_search_results">
         <item quantity="one">%1$s результат</item>
         <item quantity="few">%1$s результата</item>
+        <item quantity="many">%1$s результатов</item>
         <item quantity="other">%1$s результатов</item>
     </plurals>
 </resources>

@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">שמירת פלייליסט</string>
     <string name="bulk_link_capture_title">קישורים מרובים</string>
     <string name="bulk_link_capture_unrecognized">לא זוהו: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">רמקולים וירטואליים לאוזניות. אופציונלי; הצליל המקורי כשהאפשרות כבויה.</string>
     <string name="headphone_audio_title">מרחב אוזניות</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">מוריד זמנית את הרצועות הבאות למטמון כדי שההאזנה תימשך גם בחיבור לא יציב. עשוי לצרוך יותר נתונים ושטח אחסון.</string>
     <string name="advanced_prefetch_mobile_description">טעינה מראש של הרצועות הבאות גם ברשת סלולרית. עשוי לצרוך נתונים רבים.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">כבוי</string>
     <string name="advanced_prefetch_title">טעינה מוקדמת מתקדמת</string>
     <string name="advanced_prefetch_tracks_template">רצועות: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">עוד מאת %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">ביטול ההורדה</string>
     <string name="artist_catalog_cancel_download_body">שירים שכבר הורדו יישארו במכשיר. שירים שבתור לא יורדו.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">ההורדה התחילה. אפשר להקיש שוב על הורדה כדי לבטל</string>
     <string name="artist_catalog_keep_downloading">המשך</string>
     <string name="artist_catalog_play_all_songs">הפעלת כל השירים</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">ניגון</string>
     <string name="audio_tabs_smart">חכם</string>
     <string name="audio_tabs_sound">סאונד</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">שירים שנותחו</string>
     <string name="auto_mix_analysis_cache">מטמון ניתוחים</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">מעברים</string>
     <string name="auto_mix_unsupported">לא כלול בגרסה הזו. נעשה שימוש בניתוח אות.</string>
     <string name="auto_mix_up_next">הבא בתור</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">הורדה אוטומטית של שירים אהובים</string>
     <string name="automation_auto_download_favorites_subtitle">מוסיף הורדה לתור כשאתה מסמן שיר כאהוב</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">ייבוא מ-Spotify</string>
     <string name="automation_start_time">שעת התחלה</string>
     <string name="automation_unmatched">לא נמצאו</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">מה כל עיר שומעת כרגע</string>
     <string name="city_charts_title">מצעדי ערים</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">לפי מצב רוח, ז\'אנר ועשור</string>
     <string name="curated_collections_browse_title">עוד פלייליסטים</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">עשורים</string>
     <string name="curated_collections_everyday_subtitle">פלייליסטים ליום שלך</string>
     <string name="curated_collections_everyday_title">לכל רגע</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">פלייליסטים נבחרים</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">המצעד לא נטען</string>
     <string name="daily_top100_global">עולמי</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">לנסות שוב</string>
     <string name="daily_top100_subtitle">השירים המושמעים ביותר בכל מדינה</string>
     <string name="daily_top100_title">טופ 100 · היום</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">פעיל</string>
     <string name="device_integration_atomic_island_detail">שם השיר, האמן והזמן שחלף באי</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">מילים מסונכרנות והתקדמות באי בזמן ההשמעה</string>
     <string name="device_integration_title">שילוב עם המכשיר</string>
     <string name="device_integration_unavailable">לא זמין במכשיר הזה</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">גילויים בשבילך</string>
     <string name="discovery_values_1">מוזיקה חדשה שנבחרה לפי הטעם שלך</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">השהיית קטע</string>
     <string name="discovery_values_8">השמעת השיר המלא</string>
     <string name="discovery_values_9">גילויי השבוע</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">הורדו %1$d מתוך %2$d</string>
     <string name="download_progress_failed_pattern">%1$d נכשלו</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">בתור: %1$d</string>
     <string name="download_progress_show_details">הצגת פרטי ההורדות</string>
     <string name="download_progress_total_pattern">סה״כ %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">הטובה ביותר הזמינה</string>
     <string name="download_quality_checking">בודקים איכויות זמינות</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">איכות הורדה</string>
     <string name="download_quality_unavailable_body">כרגע אי אפשר לשמור את השיר מאף מקור זמין.</string>
     <string name="download_quality_unavailable_title">אין מקור שאפשר להוריד ממנו</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">להסיר את השיר הזה מההורדות?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">מוזיקה חדשה</string>
     <string name="editorial_pick_label_happy">אנרגיות טובות</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">אמנים עולים</string>
     <string name="editorial_pick_title_urban">ראפ ו־R&amp;B</string>
     <string name="editorial_pick_title_viral">ויראלי עכשיו</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">שחזור ושיפור</string>
     <string name="enhanced_audio_subtitle">משחזר פרטים שאבדו בדחיסה מאבדת ומשאיר את הזרם המקורי ללא שינוי כשהשיפור לא מועיל.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">לפני {count} ימים</string>
     <string name="explore_editorial_hours_ago">לפני {count} שע׳</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">חדשות מוזיקה</string>
     <string name="explore_editorial_read_story">קריאת הכתבה</string>
     <string name="explore_editorial_releases_title">הוצאות השבוע</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">מיקסים שנוצרו מההאזנות שלך</string>
     <string name="explore_for_you_title">בשבילך</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">אקוסטי</string>
     <string name="audio_preset_classical">קלאסי</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">הדביקו קישור או תוכן גיבוי…</string>
     <string name="playlist_import_copy_subtitle">משירותי מוזיקה נתמכים ומגיבויים תואמים</string>
     <string name="playlist_import_copy_title">ייבוא פלייליסט</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">מאז ומעולם</string>
     <string name="fresh_discovery_allow_favorites_description">שירים מועדפים עדיין יכולים להופיע גם אם כבר שמעת אותם</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">גילויים טריים</string>
     <string name="fresh_discovery_window_description">שירים שנשמעו בתקופה זו יידלגו</string>
     <string name="fresh_discovery_window_title">תקופת החרגה</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">נתוני המצעד: Last.fm</string>
     <string name="genre_chart_genre_names_indie">אינדי</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">להציג פחות</string>
     <string name="genre_chart_subtitle">השירים המושמעים ביותר בז׳אנר</string>
     <string name="genre_chart_title">טופ 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">טקסט: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">הז׳אנר בקצרה</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">אמנים שכדאי לגלות</string>
     <string name="genre_discovery_read_less">הצג פחות</string>
     <string name="genre_discovery_read_more">קראו עוד</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">קליפים מוזיקליים פופולריים</string>
     <string name="home_video_shelf_title">קליפים מוזיקליים חדשים</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">כל השפות</string>
     <string name="language_picker_clear_search">ניקוי החיפוש</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">לא נמצאה שפה</string>
     <string name="language_picker_search">חיפוש שפה</string>
     <string name="language_picker_suggested">מוצעות</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">עדיין אין אלבומים</string>
     <string name="library_empty_values_1">שמרו אלבום והוא יופיע כאן.</string>
     <string name="library_empty_values_2">עדיין אין אמנים</string>
     <string name="library_empty_values_3">עקבו אחרי אמן כדי שיהיה קרוב.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">אחרונים</string>
     <string name="queue_section_played">נוגנו</string>
     <string name="queue_section_up_next">הבאים</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">פרסומת</string>
     <string name="live_radio_reconnecting">מתחבר מחדש…</string>
     <string name="live_radio_song_artwork_subtitle">מציג את עטיפת השיר המשודר ב-Android Auto, בהתראות ובמסך הנעילה במקום הלוגו של התחנה.</string>
     <string name="live_radio_song_artwork_title">עטיפת השיר ברדיו</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">מציג תחנות שמורות בזמן החיבור</string>
     <string name="live_radio_categories">קטגוריות</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">תחנות חיות מכל העולם</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">בכל העולם</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">אפשרויות תזמון נוספות</string>
     <string name="lyrics_sync_apply">החלה</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">תזמון מילות השיר</string>
     <string name="lyrics_sync_track_scope">השיר הזה</string>
     <string name="lyrics_sync_track_scope_hint">נשמר רק עבור הרצועה הזו</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">אוטומטי (לפי השפה)</string>
     <string name="music_region_title">אזור מוזיקה</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">מאת {author}</string>
     <string name="news_reader_close">סגירה</string>
     <string name="news_reader_read_on">לקריאה ב-{source}</string>
     <string name="news_reader_reading_time">{count} דק׳ קריאה</string>
     <string name="news_reader_unavailable">הטקסט המלא של הידיעה הזו עדיין לא זמין כאן.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">משווה את עוצמת השמע בין רצועות עם רמה קבועה אחת לכל שיר, כך שקטעים שקטים ורועשים נשארים כפי שהוקלטו.</string>
     <string name="volume_normalization_title">נרמול עוצמת השמע</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">הכי מושמעים</string>
     <string name="offline_queue_offline_mixes">מיקסים לא מקוונים</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">מספר רצועות מותאם</string>
     <string name="offline_queue_preloading">טעינה מראש</string>
     <string name="offline_queue_recently_downloaded">הורדו לאחרונה</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">החלט איך Levyra ירגיש. תראה את זה מיד.</string>
     <string name="onboarding_appearance_dark">כהה</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">בהיר</string>
     <string name="onboarding_appearance_light_body">בהיר וחד, לשעות היום</string>
     <string name="onboarding_appearance_title">בחר את הסגנון שלך</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">בחר לפחות 3 אמנים אהובים. הם יעצבו את התגליות שלך.</string>
     <string name="onboarding_artist_empty">לא נמצאו אמנים בהצעות האלה.</string>
     <string name="onboarding_artist_title">המוזיקה שלך מתחילה כאן</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">גלה אמנים, יצירות חדשות ומוזיקה שמתאימה לך.</string>
     <string name="onboarding_intro_title">בדיוק לטעם שלך</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">חדש: חיבור YouTube Music</string>
     <string name="onboarding_youtube_music_body">אפשר לחבר את YouTube Music כדי למצוא כאן את הפלייליסטים, השירים שאהבת והספרייה שלך.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">ההתחברות לא הושלמה. אפשר לנסות שוב או להמשיך בלי חשבון.</string>
     <string name="onboarding_youtube_music_skip">המשך בלי חשבון</string>
     <string name="onboarding_youtube_music_title">המוזיקה שלך, גם כאן</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">בהיר</string>
     <string name="orbit_eq_center">מרכז</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">גררו את הנקודה: ככל שהיא קרובה יותר לקצה, הגוון חזק יותר</string>
     <string name="orbit_eq_title">מסלול</string>
     <string name="orbit_eq_warm">חם</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">פרופיל פעיל</string>
     <string name="parametric_eq_add_band">הוספת מסנן</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">הסרת מסנן</string>
     <string name="parametric_eq_reset">איפוס האקולייזר הפרמטרי</string>
     <string name="parametric_eq_save_profile">שמירת פרופיל</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">פעיל</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">תגובת תדר</string>
     <string name="parametric_profile_save">שמירה</string>
     <string name="parametric_profile_your_profiles">הפרופילים שלך</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">אוספים</string>
     <string name="personal_collection_values_1">אוספים אישיים</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 או JSON שנשמר במכשיר</string>
     <string name="personal_collection_values_8">קישור לפלייליסט</string>
     <string name="personal_collection_values_9">ייבוא מהשרת שלך ושמירה על עדכניות</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">אמנים שבחרת להאזין להם</string>
     <string name="personalized_search_back_to_album">חזרה לאלבום %s</string>
     <string name="personalized_search_find_more_like">מציאת שירים נוספים כמו %s</string>
     <string name="personalized_search_search_artist">חיפוש האמן %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">מאגר לאחר הפרעה</string>
     <string name="playback_buffer_automatic">אוטומטי</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">שחזור מצב אוטומטי</string>
     <string name="playback_buffer_start">מאגר התחלה</string>
     <string name="playback_buffer_title">מאגר הפעלה</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">התאמת העטיפה</string>
     <string name="playlist_pro_change_cover">שינוי עטיפה</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">איפוס החיתוך</string>
     <string name="playlist_pro_zoom_in">התקרבות</string>
     <string name="playlist_pro_zoom_out">התרחקות</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">סנכרון אוטומטי</string>
     <string name="playlist_sync_auto_sync_body">אחרי עריכה וכשפותחים את Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">שירים שאין להם גרסה ב-YouTube Music ונשארים רק ב-Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">כבר מעודכן</string>
     <string name="playlist_sync_waiting">חלק מההסרות ממתינות עד ש-YouTube Music יחזיר את הפלייליסט המלא</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">ניקוי היסטוריה</string>
     <string name="podcast_continue_listening">המשך האזנה</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">רשום</string>
     <string name="podcast_subscriptions">מינויים</string>
     <string name="podcast_title">פודקאסטים</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">אפשרו גישה לקובצי אודיו כדי להשתמש בעותקים מקומיים</string>
     <string name="prefer_local_audio_subtitle">מנגן את השיר התואם מהמכשיר לפני הזרמה. במקרה של ספק, Levyra מזרים.</string>
     <string name="prefer_local_audio_title">העדפת אודיו מקומי</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">מערבל bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">הוחל</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">שונה מהפלט המבוקש</string>
     <string name="pure_direct_native_system">טלפון ו-ROM</string>
     <string name="pure_direct_native_unknown">לא ניתן לזהות בגרסת Android זו</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">כיבוי PureDirect</string>
     <string name="pure_direct_actions_enable">הפעלת PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">עוצמת קול בחומרה</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">מדינה</string>
     <string name="radio_favorite_sort_custom">סדר מותאם אישית</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">אחר</string>
     <string name="radio_favorite_sort_sort_by">מיון לפי</string>
     <string name="radio_favorite_sort_unknown_country">מדינה לא ידועה</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">תחנות רדיו מועדפות</string>
     <string name="radio_library_values_1">התחנות שלי</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">יש להזין שם (1–160 תווים).</string>
     <string name="radio_library_values_8">יש להזין כתובת HTTP או HTTPS ציבורית ללא פרטי התחברות.</string>
     <string name="radio_library_values_9">השידור הזה כבר שמור.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">רדיו בשבילך</string>
     <string name="radio_tab_for_you_subtitle">תחנות אינסופיות מהאמנים שאתה מאזין להם</string>
     <string name="radio_tab_podcasts_subtitle">התוכניות שלך, פרקים חדשים וגילויים</string>
     <string name="radio_tab_tab">רדיו</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">התפריטים והטקסטים באפליקציה</string>
     <string name="regional_app_language_title">שפת האפליקציה</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">מצעדים, חדשים והצעות</string>
     <string name="regional_content_country_title">מדינת התוכן</string>
     <string name="regional_fallback_note">אם אין לשיר גרסה בשפה זו, יושמע השמע הרגיל.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">אלבום</string>
     <string name="replay_gain_clipping_protection">הגנת clipping</string>
     <string name="replay_gain_peak_aware">משתמש בערכי השיא של ReplayGain</string>
     <string name="replay_gain_smart">חכם</string>
     <string name="replay_gain_track">רצועה</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">ימים עם מוזיקה</string>
     <string name="music_experience_chapters">פרקים</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">בודק קבצים ורצועות שמע במכשיר. ללא פענוח שמע מלא או אימות סכום ביקורת.</string>
     <string name="music_experience_unavailable">לא ניתן לבדוק את הקובץ</string>
     <string name="music_experience_unreadable">לא ניתן לקרוא את השמע</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">הסרה מהספרייה</string>
     <string name="saved_playlist_save">שמירה בספרייה</string>
     <string name="saved_playlist_section">פלייליסטים שמורים</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">עיון</string>
     <string name="search_browse_levyra_picks">הבחירות של Levyra</string>
     <string name="search_browse_moods_and_genres">מצבי רוח וז\'אנרים</string>
     <string name="search_browse_new_releases_detail">האלבומים והסינגלים החדשים ביותר</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">אלבום</string>
     <string name="search_discography_discography">דיסקוגרפיה</string>
     <string name="search_discography_featured_on">מופיע ב</string>
     <string name="search_discography_playlist">פלייליסט</string>
     <string name="search_discography_single">סינגל</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">חזרה על קטע</string>
     <string name="section_loop_set_end">הקישו לסיום</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">יציאה מהאפליקציה</string>
     <string name="settings_footer_legal_information">מידע משפטי</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">שיתוף מכאן</string>
     <string name="share_moment_from_template">החל מ-{time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">הטיימר פעיל</string>
     <string name="sleep_timer_choose_duration">בחרו מתי המוזיקה תיפסק</string>
     <string name="sleep_timer_ends_at">מסתיים ב-</string>
     <string name="sleep_timer_fade_active">דעיכה בסיום פעילה</string>
     <string name="sleep_timer_minute_unit">דק׳</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">השעון המעורר מוגדר ואמין</string>
     <string name="smart_listening_built_in_tone_name">הרמוניות שחר</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">עצור תצוגה מקדימה</string>
     <string name="smart_listening_timbre_softening_subtitle">מרכך בעדינות תדרים גבוהים מבלי לשנות את האקולייזר שלך</string>
     <string name="smart_listening_timbre_softening_title">ריכוך גוון הצליל</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">נעיצה בדף הבית</string>
     <string name="speed_dial_album">אלבום</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">לחיצה ארוכה וגרירה לשינוי הסדר</string>
     <string name="speed_dial_song">שיר</string>
     <string name="speed_dial_title">נעוצים</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">כל עדכון דורש הרבה זמן ועבודה. אני לא מבקש כסף: אם תרצו להגיד תודה, השאירו לי כוכב ב-GitHub. אם כבר עשיתם את זה, תודה מכל הלב. האזנה נעימה.</string>
     <string name="star_thanks_done">כבר עשיתי, תודה</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">הלוגו של Levyra</string>
     <string name="star_thanks_star">להשאיר כוכב</string>
     <string name="star_thanks_title">Levyra חינמית</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">פוסטים</string>
     <string name="story_post_values_1">ייבוא תיקייה</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">מוזיקה</string>
     <string name="story_post_values_8">כיתוב</string>
     <string name="story_post_values_9">אין כיתוב</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">את Levyra בונה מפתח יחיד, בלי פרסומות ובלי מעקב. אם היא משפרת את המוזיקה שלכם, תרומה קטנה עוזרת לה להמשיך.</string>
     <string name="support_donation_one_time">תרומה חד־פעמית</string>
     <string name="support_donation_recurring">חודשי או חד־פעמי</string>
     <string name="support_donation_subtitle">חינם, בלי פרסומות ובלי מעקב. תרומה שומרת על זה כך.</string>
     <string name="support_donation_title">תמכו ב-Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">מאזין יום</string>
     <string name="taste_card_early_riser">משכים קום</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">נאמן לאמנים שאתה אוהב.</string>
     <string name="taste_card_night_owl">ינשוף לילה</string>
     <string name="taste_card_your_sound">הסאונד שלך</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">אלבום</string>
     <string name="track_credits_artists">אמנים</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">הקרדיטים אינם זמינים</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">נכתב על ידי</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">לא אוהב</string>
     <string name="track_dislike_remove_dislike">הסרת לא אוהב</string>
     <string name="track_dislike_skipped">מדולג בהפעלה אוטומטית</string>
     <string name="track_dislike_undo">ביטול</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">מילים מסונכרנות יכולות כעת להישאר מוצגות ישירות בנגן.</string>
     <string name="update_release_highlights_2512_1">מצב הווידאו מאפשר לבחור את האיכות הזמינה ומטפל בצורה אמינה יותר בזרמים מסתגלים.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK רשמי מ-GitHub · החבילה וזהות החתימה מאומתות לפני ההתקנה</string>
     <string name="update_release_release_ready">העדכון מוכן</string>
     <string name="update_release_release_to">אל</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">מילים מסונכרנות יכולות כעת להישאר מוצגות ישירות בנגן.</string>
     <string name="update_2512_highlight_1">מצב הווידאו מאפשר לבחור את האיכות הזמינה ומטפל בצורה אמינה יותר בזרמים מסתגלים.</string>
     <string name="update_2512_highlight_2">הרדיו, התור והגילוי נמנעים טוב יותר מהקלטות כפולות ומכבדים שירים שהוסרו.</string>
     <string name="update_2512_highlight_3">קל יותר לבדוק ולנהל פלייליסטים מהחיפוש ושיתוף של כמה קישורים.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">הגישה אבדה — קשרו שוב</string>
     <string name="vault_sync_file_access_refused">האפליקציה לא יכולה לשמור גישה לקובץ; בחרו מיקום אחר</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">עודכן {time}</string>
     <string name="vault_sync_file_use_existing">שימוש בקובץ סנכרון קיים</string>
     <string name="vault_sync_file_use_existing_subtitle">בחרו את הקובץ שנוצר במכשיר אחר</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">ייבוא כבר מתבצע.</string>
     <string name="playlist_import_dismiss">הסתרת הצעת הייבוא</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">מייבא פלייליסט…</string>
     <string name="playlist_import_success_partial_tpl">יובאו %1$d מתוך %2$d שירים אל %3$s</string>
     <string name="playlist_import_success_tpl">יובאו %1$d שירים אל %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">ייבוא פלייליסט</string>
     <string name="playlist_import_hub_hero_title">ייבאו את הפלייליסט שלכם</string>

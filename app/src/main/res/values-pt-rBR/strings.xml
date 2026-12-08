@@ -24,6 +24,7 @@
     <string name="car_connecting_player">Conectando ao player</string>
     <string name="car_now_playing">Tocando agora</string>
     <string name="car_queue">Fila</string>
+    <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Música otimizada para Android Auto</string>
     <string name="car_home_subtitle">Mixagens rápidas, offline e gráficos</string>
     <string name="car_queue_title">Fila</string>
@@ -53,6 +54,11 @@
     <string name="car_album_unavailable">Álbum indisponível</string>
     <string name="car_artist_unavailable">Artista indisponível</string>
     <string name="car_item_unavailable">Item indisponível</string>
+    <!-- Android Auto dynamic strings -->
+    <plurals name="car_tracks_count">
+        <item quantity="one">%1$d faixa</item>
+        <item quantity="other">%1$d faixas</item>
+    </plurals>
     <string name="car_artist_folder_subtitle">Faixas, favoritos e sugestões</string>
     <string name="notification_favorite_add">Adicionar aos favoritos</string>
     <string name="notification_favorite_remove">Remover dos favoritos</string>
@@ -75,8 +81,4 @@
     <string name="widget_studio_immersive_desc">Arte, fila, letras e muito mais</string>
     <string name="widget_studio_vinyl_desc">Leitor de arte estilo disco</string>
     <string name="widget_studio_quick_desc">Fluxo, favoritos, downloads e muito mais</string>
-    <plurals name="car_tracks_count">
-        <item quantity="one">%1$d faixa</item>
-        <item quantity="other">%1$d faixas</item>
-    </plurals>
 </resources>

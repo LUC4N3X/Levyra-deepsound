@@ -24,6 +24,7 @@
     <string name="car_connecting_player">பிளேயருடன் இணைக்கிறது</string>
     <string name="car_now_playing">இப்போது இயங்குகிறது</string>
     <string name="car_queue">வரிசை</string>
+    <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Auto க்கு இசை மேம்படுத்தப்பட்டது</string>
     <string name="car_home_subtitle">விரைவான கலவைகள், ஆஃப்லைன் மற்றும் விளக்கப்படங்கள்</string>
     <string name="car_queue_title">வரிசை</string>
@@ -53,6 +54,11 @@
     <string name="car_album_unavailable">ஆல்பம் கிடைக்கவில்லை</string>
     <string name="car_artist_unavailable">கலைஞர் கிடைக்கவில்லை</string>
     <string name="car_item_unavailable">உருப்படி கிடைக்கவில்லை</string>
+    <!-- Android Auto dynamic strings -->
+    <plurals name="car_tracks_count">
+        <item quantity="one">%1$d பாடல்</item>
+        <item quantity="other">%1$d பாடல்கள்</item>
+    </plurals>
     <string name="car_artist_folder_subtitle">தடங்கள், பிடித்தவை மற்றும் பரிந்துரைகள்</string>
     <string name="notification_favorite_add">பிடித்தவைகளில் சேர்க்கவும்</string>
     <string name="notification_favorite_remove">பிடித்தவற்றிலிருந்து அகற்று</string>
@@ -75,8 +81,4 @@
     <string name="widget_studio_immersive_desc">கலைப்படைப்பு, வரிசை, பாடல் வரிகள் மற்றும் பல</string>
     <string name="widget_studio_vinyl_desc">ரெக்கார்ட்-ஸ்டைல் ஆர்ட்வொர்க் பிளேயர்</string>
     <string name="widget_studio_quick_desc">ஓட்டம், பிடித்தவை, பதிவிறக்கங்கள் மற்றும் பல</string>
-    <plurals name="car_tracks_count">
-        <item quantity="one">%1$d பாடல்</item>
-        <item quantity="other">%1$d பாடல்கள்</item>
-    </plurals>
 </resources>

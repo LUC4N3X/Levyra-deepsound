@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">儲存播放清單</string>
     <string name="bulk_link_capture_title">多個連結</string>
     <string name="bulk_link_capture_unrecognized">無法辨識：{n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">為耳機提供虛擬喇叭。選用功能；關閉後保留原始聲音。</string>
     <string name="headphone_audio_title">耳機聲場</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">將接下來的曲目暫時下載到快取中，即使連線不穩定也能繼續收聽。可能會使用更多數據和儲存空間。</string>
     <string name="advanced_prefetch_mobile_description">使用行動數據時也預先載入接下來的曲目。可能會消耗大量數據流量。</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">關閉</string>
     <string name="advanced_prefetch_title">進階預先載入</string>
     <string name="advanced_prefetch_tracks_template">{count} 首</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s 的更多作品</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">取消下載</string>
     <string name="artist_catalog_cancel_download_body">已下載的歌曲會保留在這部裝置上，佇列中的歌曲將不會下載。</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">已開始下載。再次輕觸下載即可取消</string>
     <string name="artist_catalog_keep_downloading">繼續下載</string>
     <string name="artist_catalog_play_all_songs">播放所有歌曲</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">播放</string>
     <string name="audio_tabs_smart">智慧</string>
     <string name="audio_tabs_sound">音效</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">已分析歌曲</string>
     <string name="auto_mix_analysis_cache">分析快取</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">轉場</string>
     <string name="auto_mix_unsupported">此版本未包含該模型，將使用訊號分析。</string>
     <string name="auto_mix_up_next">下一首</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">每座城市此刻正在聽什麼</string>
     <string name="city_charts_title">城市排行榜</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">依心情、曲風和年代</string>
     <string name="curated_collections_browse_title">更多播放清單</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">年代</string>
     <string name="curated_collections_everyday_subtitle">陪你度過每一天</string>
     <string name="curated_collections_everyday_title">每個時刻</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">精選歌單</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">此排行榜未能載入</string>
     <string name="daily_top100_global">全球</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">重試</string>
     <string name="daily_top100_subtitle">各國家和地區播放最多的歌曲</string>
     <string name="daily_top100_title">今日 Top 100</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">已啟用</string>
     <string name="device_integration_atomic_island_detail">在島上顯示歌名、藝人和已播放時間</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">播放時在島上顯示同步歌詞和進度</string>
     <string name="device_integration_title">裝置整合</string>
     <string name="device_integration_unavailable">此裝置無法使用</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">為你探索</string>
     <string name="discovery_values_1">依你的品味挑選的新音樂</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">暫停試聽</string>
     <string name="discovery_values_8">播放完整歌曲</string>
     <string name="discovery_values_9">本週探索</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">已下載 %1$d/%2$d</string>
     <string name="download_progress_failed_pattern">%1$d 個失敗</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">佇列中：%1$d</string>
     <string name="download_progress_show_details">顯示下載詳細資料</string>
     <string name="download_progress_total_pattern">總進度 %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">最佳可用</string>
     <string name="download_quality_checking">正在檢查可用音質</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">下載音質</string>
     <string name="download_quality_unavailable_body">目前無法從任何可用來源儲存這首歌曲。</string>
     <string name="download_quality_unavailable_title">沒有可下載的來源</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">要從下載中移除這首歌曲嗎？</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">新歌</string>
     <string name="editorial_pick_label_happy">正能量</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">新銳歌手</string>
     <string name="editorial_pick_title_urban">饒舌與 R&amp;B</string>
     <string name="editorial_pick_title_viral">正在爆紅</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">修復與增強</string>
     <string name="enhanced_audio_subtitle">恢復有損壓縮中遺失的細節，增強無益時保持原始音訊串流不變。</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} 天前</string>
     <string name="explore_editorial_hours_ago">{count} 小時前</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">音樂新聞</string>
     <string name="explore_editorial_read_story">閱讀文章</string>
     <string name="explore_editorial_releases_title">本週新歌</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">根據你的聆聽建立的合輯</string>
     <string name="explore_for_you_title">為你推薦</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">所有時間</string>
     <string name="fresh_discovery_allow_favorites_description">即使聽過，收藏的歌曲仍可能出現</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">新鮮發現</string>
     <string name="fresh_discovery_window_description">略過在此期間聽過的歌曲</string>
     <string name="fresh_discovery_window_title">排除期間</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">排行榜資料：Last.fm</string>
     <string name="genre_chart_genre_names_indie">獨立音樂</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">收起</string>
     <string name="genre_chart_subtitle">此曲風播放最多的歌曲</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">文字：Last.fm，CC BY-SA</string>
     <string name="genre_discovery_about_title">曲風速覽</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">值得探索的藝人</string>
     <string name="genre_discovery_read_less">收起</string>
     <string name="genre_discovery_read_more">閱讀更多</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">熱門音樂影片</string>
     <string name="home_video_shelf_title">新音樂影片</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">所有語言</string>
     <string name="language_picker_clear_search">清除搜尋</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">找不到語言</string>
     <string name="language_picker_search">搜尋語言</string>
     <string name="language_picker_suggested">建議</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">還沒有專輯</string>
     <string name="library_empty_values_1">儲存專輯後會顯示在這裡。</string>
     <string name="library_empty_values_2">還沒有藝人</string>
     <string name="library_empty_values_3">追蹤藝人，隨時找到他們。</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">最近</string>
     <string name="queue_section_played">已播放</string>
     <string name="queue_section_up_next">接下來</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">廣告</string>
     <string name="live_radio_reconnecting">正在重新連線…</string>
     <string name="live_radio_song_artwork_subtitle">在 Android Auto、通知和鎖定畫面上顯示正在播放歌曲的封面，而不是電台標誌。</string>
     <string name="live_radio_song_artwork_title">電台歌曲封面</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">目錄重新連線時顯示已儲存的電台</string>
     <string name="live_radio_categories">分類</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">來自世界各地的直播電台</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">全球</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">更多同步選項</string>
     <string name="lyrics_sync_apply">套用</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">歌詞同步</string>
     <string name="lyrics_sync_track_scope">這首歌</string>
     <string name="lyrics_sync_track_scope_hint">僅為這首歌儲存</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">自動（依語言）</string>
     <string name="music_region_title">音樂地區</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">作者：{author}</string>
     <string name="news_reader_close">關閉</string>
     <string name="news_reader_read_on">在 {source} 閱讀</string>
     <string name="news_reader_reading_time">閱讀約 {count} 分鐘</string>
     <string name="news_reader_unavailable">這則新聞的全文暫時無法在這裡查看。</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">為每首歌使用一個固定音量，使曲目之間的響度保持一致，輕柔與響亮的段落保留錄音原貌。</string>
     <string name="volume_normalization_title">音量標準化</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">最常播放</string>
     <string name="offline_queue_offline_mixes">離線混音</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">自訂曲目數量</string>
     <string name="offline_queue_preloading">預先載入</string>
     <string name="offline_queue_recently_downloaded">最近下載</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">決定 Levyra 的外觀，立即預覽。</string>
     <string name="onboarding_appearance_dark">深色</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">淺色</string>
     <string name="onboarding_appearance_light_body">明亮清爽，適合白天</string>
     <string name="onboarding_appearance_title">選擇你的風格</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">選擇至少3位你喜歡的藝人，我們將據此為你推薦音樂。</string>
     <string name="onboarding_artist_empty">這些推薦中未找到藝人。</string>
     <string name="onboarding_artist_title">你的音樂，從這裡開始</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">發現藝人、新作和更合你心意的音樂。</string>
     <string name="onboarding_intro_title">懂你的音樂品味</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">新功能：連結 YouTube Music</string>
     <string name="onboarding_youtube_music_body">連結 YouTube Music，找回你的播放清單、喜歡的歌曲和音樂庫。</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">登入未完成。請再試一次，或不登入繼續。</string>
     <string name="onboarding_youtube_music_skip">不登入，繼續</string>
     <string name="onboarding_youtube_music_title">你的音樂，這裡也有</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">明亮</string>
     <string name="orbit_eq_center">置中</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">拖曳圓點：越靠近邊緣，音色越明顯</string>
     <string name="orbit_eq_title">軌道</string>
     <string name="orbit_eq_warm">溫暖</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">目前設定檔</string>
     <string name="parametric_eq_add_band">新增濾波器</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">移除濾波器</string>
     <string name="parametric_eq_reset">重設參數等化器</string>
     <string name="parametric_eq_save_profile">儲存設定檔</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">使用中</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">頻率響應</string>
     <string name="parametric_profile_save">儲存</string>
     <string name="parametric_profile_your_profiles">我的設定檔</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">收藏集</string>
     <string name="personal_collection_values_1">個人收藏集</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">此裝置上的 M3U、M3U8 或 JSON</string>
     <string name="personal_collection_values_8">播放清單連結</string>
     <string name="personal_collection_values_9">從你的伺服器匯入並保持更新</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">你常聽的藝人</string>
     <string name="personalized_search_back_to_album">返回專輯 %s</string>
     <string name="personalized_search_find_more_like">尋找更多類似 %s 的歌曲</string>
     <string name="personalized_search_search_artist">搜尋藝人 %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">中斷後緩衝</string>
     <string name="playback_buffer_automatic">自動</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">恢復自動模式</string>
     <string name="playback_buffer_start">啟動緩衝</string>
     <string name="playback_buffer_title">播放緩衝區</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">自動同步</string>
     <string name="playlist_sync_auto_sync_body">編輯之後以及開啟 Levyra 時</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">{count} 首歌曲在 YouTube Music 上沒有版本，只會保留在 Levyra 中</string>
     <string name="playlist_sync_up_to_date">已是最新</string>
     <string name="playlist_sync_waiting">部分移除會等到 YouTube Music 傳回完整播放清單後再執行</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">清除記錄</string>
     <string name="podcast_continue_listening">繼續收聽</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">已訂閱</string>
     <string name="podcast_subscriptions">訂閱</string>
     <string name="podcast_title">Podcast</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">允許存取音訊檔案以使用本機副本</string>
     <string name="prefer_local_audio_subtitle">在串流播放前先播放裝置上相符的歌曲。無法確定時，Levyra 會使用串流播放。</string>
     <string name="prefer_local_audio_title">優先使用本機音訊</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">位元完美混音器</string>
     <string name="pure_direct_native_bit_perfect_applied">已套用</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">與要求的輸出不同</string>
     <string name="pure_direct_native_system">手機與 ROM</string>
     <string name="pure_direct_native_unknown">此 Android 版本無法偵測</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">停用 PureDirect</string>
     <string name="pure_direct_actions_enable">啟用 PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">硬體音量</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">國家/地區</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">其他</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">未知國家/地區</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">收藏的電台</string>
     <string name="radio_library_values_1">我的電台</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">請輸入名稱（1–160 個字元）。</string>
     <string name="radio_library_values_8">請輸入不含登入憑證的公開 HTTP 或 HTTPS 網址。</string>
     <string name="radio_library_values_9">此串流已儲存。</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">為你推薦的電台</string>
     <string name="radio_tab_for_you_subtitle">來自你常聽藝人的無盡電台</string>
     <string name="radio_tab_podcasts_subtitle">你的節目、新單集和發現</string>
     <string name="radio_tab_tab">電台</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">應用程式內的選單和文字</string>
     <string name="regional_app_language_title">應用程式語言</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">排行榜、新歌和推薦</string>
     <string name="regional_content_country_title">內容所在國家/地區</string>
     <string name="regional_fallback_note">如果歌曲沒有此語言版本，將播放標準音訊。</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">專輯</string>
     <string name="replay_gain_clipping_protection">削波保護</string>
     <string name="replay_gain_peak_aware">使用 ReplayGain 峰值資料</string>
     <string name="replay_gain_smart">智慧</string>
     <string name="replay_gain_track">單曲</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">音樂相伴的日子</string>
     <string name="music_experience_chapters">篇章</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">在裝置上檢查檔案和音軌，不進行完整音訊解碼或總和檢查碼驗證。</string>
     <string name="music_experience_unavailable">無法檢查此檔案</string>
     <string name="music_experience_unreadable">無法讀取音訊</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">從音樂庫移除</string>
     <string name="saved_playlist_save">儲存到音樂庫</string>
     <string name="saved_playlist_section">已儲存的播放清單</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">瀏覽</string>
     <string name="search_browse_levyra_picks">Levyra 精選</string>
     <string name="search_browse_moods_and_genres">心情與曲風</string>
     <string name="search_browse_new_releases_detail">最新專輯與單曲</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">專輯</string>
     <string name="search_discography_discography">唱片目錄</string>
     <string name="search_discography_featured_on">收錄於</string>
     <string name="search_discography_playlist">播放清單</string>
     <string name="search_discography_single">單曲</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">循環片段</string>
     <string name="section_loop_set_end">點按設定結束點</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">結束應用程式</string>
     <string name="settings_footer_legal_information">法律資訊</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">從此處分享</string>
     <string name="share_moment_from_template">從 {time} 開始</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">計時器已啟用</string>
     <string name="sleep_timer_choose_duration">選擇音樂何時停止</string>
     <string name="sleep_timer_ends_at">結束於</string>
     <string name="sleep_timer_fade_active">結尾淡出已啟用</string>
     <string name="sleep_timer_minute_unit">分鐘</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">鬧鐘已設定且可靠</string>
     <string name="smart_listening_built_in_tone_name">晨曦和聲</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">停止預覽</string>
     <string name="smart_listening_timbre_softening_subtitle">在漸弱期間輕柔衰減高頻，不改變您的等化器設定</string>
     <string name="smart_listening_timbre_softening_title">柔化音色</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">釘選到首頁</string>
     <string name="speed_dial_album">專輯</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">長按並拖曳即可重新排序</string>
     <string name="speed_dial_song">歌曲</string>
     <string name="speed_dial_title">已釘選</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">每次更新都要花很多時間和心力。我不跟你要錢：如果想說聲謝謝，就在 GitHub 上給我一顆星吧。如果已經給過了，真心感謝。聽歌愉快。</string>
     <string name="star_thanks_done">已經給過了，謝謝</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra 標誌</string>
     <string name="star_thanks_star">給一顆星</string>
     <string name="star_thanks_title">Levyra 是免費的</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">圖文</string>
     <string name="story_post_values_1">匯入資料夾</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">配樂</string>
     <string name="story_post_values_8">文案</string>
     <string name="story_post_values_9">沒有文案</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra 由一位開發者獨立打造，沒有廣告，也沒有追蹤。如果它讓你的音樂體驗更好，一筆小小的捐助能幫助它持續發展。</string>
     <string name="support_donation_one_time">一次性捐助</string>
     <string name="support_donation_recurring">按月或一次性</string>
     <string name="support_donation_subtitle">免費、無廣告、無追蹤。你的捐助讓它保持如此。</string>
     <string name="support_donation_title">支持 Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">白天聆聽者</string>
     <string name="taste_card_early_riser">早起鳥</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">忠於你喜愛的藝人。</string>
     <string name="taste_card_night_owl">夜貓子</string>
     <string name="taste_card_your_sound">你的聲音</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Artists</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Credits unavailable</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Written by</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">不喜歡</string>
     <string name="track_dislike_remove_dislike">取消不喜歡</string>
     <string name="track_dislike_skipped">自動播放時略過</string>
     <string name="track_dislike_undo">復原</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">同步歌詞現在可以直接顯示在播放器中。</string>
     <string name="update_release_highlights_2512_1">影片模式現在可以選擇可用畫質，並能更可靠地處理自適應串流。</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">GitHub 官方 APK · 安裝前會驗證套件與簽署身分</string>
     <string name="update_release_release_ready">更新已就緒</string>
     <string name="update_release_release_to">到</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">同步歌詞現在可以直接顯示在播放器中。</string>
     <string name="update_2512_highlight_1">影片模式現在可以選擇可用畫質，並能更可靠地處理自適應串流。</string>
     <string name="update_2512_highlight_2">電台、播放佇列與探索功能能更有效避免重複錄音，並尊重你移除的歌曲。</string>
     <string name="update_2512_highlight_3">搜尋中的播放清單與多連結分享現在更容易檢視與管理。</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">存取權已失效，請重新連結</string>
     <string name="vault_sync_file_access_refused">這個應用程式無法保留檔案存取權，請選擇其他位置</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">更新於 {time}</string>
     <string name="vault_sync_file_use_existing">使用現有同步檔案</string>
     <string name="vault_sync_file_use_existing_subtitle">選取在另一部裝置上建立的檔案</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">匯入播放清單</string>
     <string name="playlist_import_hub_hero_title">匯入你的播放清單</string>

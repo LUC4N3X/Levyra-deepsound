@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Ruaj listën e luajtjes</string>
     <string name="bulk_link_capture_title">Më shumë lidhje</string>
     <string name="bulk_link_capture_unrecognized">Të panjohura: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Altoparlantë virtualë për kufje. Opsionale; tingulli origjinal kur është çaktivizuar.</string>
     <string name="headphone_audio_title">Hapësira në kufje</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Shkarkon përkohësisht këngët e radhës në memorien e përkohshme, që dëgjimi të vazhdojë edhe me lidhje të paqëndrueshme. Mund të përdorë më shumë të dhëna dhe hapësirë.</string>
     <string name="advanced_prefetch_mobile_description">Parangarko këngët e radhës edhe me të dhëna celulare. Mund të konsumojë shumë të dhëna.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Joaktiv</string>
     <string name="advanced_prefetch_title">Parangarkim i avancuar</string>
     <string name="advanced_prefetch_tracks_template">Këngë: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Më shumë nga %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Anulo shkarkimin</string>
     <string name="artist_catalog_cancel_download_body">Këngët e shkarkuara mbeten në pajisje. Ato në radhë nuk do të shkarkohen.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Shkarkimi nisi. Prek sërish Shkarko për ta anuluar</string>
     <string name="artist_catalog_keep_downloading">Vazhdo</string>
     <string name="artist_catalog_play_all_songs">Luaj të gjitha këngët</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Luajtja</string>
     <string name="audio_tabs_smart">Smart</string>
     <string name="audio_tabs_sound">Zëri</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Këngë të analizuara</string>
     <string name="auto_mix_analysis_cache">Memoria e analizave</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Kalimet</string>
     <string name="auto_mix_unsupported">Nuk përfshihet në këtë version. Përdoret analiza e sinjalit.</string>
     <string name="auto_mix_up_next">Në vijim</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Çfarë dëgjon çdo qytet tani</string>
     <string name="city_charts_title">Listat e qyteteve</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Sipas humorit, zhanrit, dekadës</string>
     <string name="curated_collections_browse_title">Më shumë playlista</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Dekadat</string>
     <string name="curated_collections_everyday_subtitle">Playlist për ditën tënde</string>
     <string name="curated_collections_everyday_title">Për çdo moment</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Playlist të përzgjedhura</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Kjo listë nuk u ngarkua</string>
     <string name="daily_top100_global">Bota</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Provo përsëri</string>
     <string name="daily_top100_subtitle">Këngët më të dëgjuara, vend pas vendi</string>
     <string name="daily_top100_title">Top 100 · Sot</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Aktiv</string>
     <string name="device_integration_atomic_island_detail">Titulli, artisti dhe koha e kaluar në ishull</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Tekste të sinkronizuara dhe përparim në ishull gjatë luajtjes</string>
     <string name="device_integration_title">Integrimi me pajisjen</string>
     <string name="device_integration_unavailable">Nuk ofrohet në këtë pajisje</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Zbulo për ty</string>
     <string name="discovery_values_1">Muzikë e re e zgjedhur sipas shijes sate</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Ndalo pjesën paraprake</string>
     <string name="discovery_values_8">Luaj këngën e plotë</string>
     <string name="discovery_values_9">Zbulimet e javës</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Shkarkuar %1$d nga %2$d</string>
     <string name="download_progress_failed_pattern">%1$d dështuan</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Në radhë: %1$d</string>
     <string name="download_progress_show_details">Shfaq detajet e shkarkimeve</string>
     <string name="download_progress_total_pattern">Gjithsej %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Më e mira në dispozicion</string>
     <string name="download_quality_checking">Po kontrollohen cilësitë e disponueshme</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Cilësia e shkarkimit</string>
     <string name="download_quality_unavailable_body">Kjo këngë nuk mund të ruhet tani nga asnjë burim i disponueshëm.</string>
     <string name="download_quality_unavailable_title">Asnjë burim i shkarkueshëm</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Ta heqësh këtë këngë nga shkarkimet?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Muzikë e re</string>
     <string name="editorial_pick_label_happy">Vibe pozitive</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Artistë në ngritje</string>
     <string name="editorial_pick_title_urban">Rap dhe R&amp;B</string>
     <string name="editorial_pick_title_viral">Virale tani</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Rikthim dhe përmirësim</string>
     <string name="enhanced_audio_subtitle">Rikthen detajet e humbura gjatë kompresimit me humbje dhe e lë transmetimin origjinal të paprekur kur përmirësimi nuk ndihmon.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} ditë më parë</string>
     <string name="explore_editorial_hours_ago">{count} orë më parë</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Lajme muzikore</string>
     <string name="explore_editorial_read_story">Lexo artikullin</string>
     <string name="explore_editorial_releases_title">Publikimet e javës</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mikse nga ajo që dëgjon</string>
     <string name="explore_for_you_title">Për ty</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Gjithmonë</string>
     <string name="fresh_discovery_allow_favorites_description">Këngët e preferuara mund të shfaqen edhe nëse i keni dëgjuar</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Zbulime të freskëta</string>
     <string name="fresh_discovery_window_description">Këngët e dëgjuara në këtë periudhë kapërcehen</string>
     <string name="fresh_discovery_window_title">Periudha e përjashtimit</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Të dhënat e listës: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Shfaq më pak</string>
     <string name="genre_chart_subtitle">Këngët më të dëgjuara të zhanrit</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Teksti: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Zhanri shkurt</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Artistë për të zbuluar</string>
     <string name="genre_discovery_read_less">Shfaq më pak</string>
     <string name="genre_discovery_read_more">Lexo më shumë</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Videoklipe muzikore në trend</string>
     <string name="home_video_shelf_title">Videoklipe të reja muzikore</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Të gjitha gjuhët</string>
     <string name="language_picker_clear_search">Pastro kërkimin</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Nuk u gjet asnjë gjuhë</string>
     <string name="language_picker_search">Kërko gjuhën</string>
     <string name="language_picker_suggested">Të sugjeruara</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Ende nuk ka albume</string>
     <string name="library_empty_values_1">Ruaj një album dhe do të shfaqet këtu.</string>
     <string name="library_empty_values_2">Ende nuk ka artistë</string>
     <string name="library_empty_values_3">Ndiq një artist për ta pasur pranë.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">SË FUNDI</string>
     <string name="queue_section_played">Të luajtura</string>
     <string name="queue_section_up_next">Në vijim</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Reklamë</string>
     <string name="live_radio_reconnecting">Po rilidhet…</string>
     <string name="live_radio_song_artwork_subtitle">Shfaq kopertinën e këngës që po transmetohet në Android Auto, njoftime dhe ekranin e kyçjes në vend të logos së stacionit.</string>
     <string name="live_radio_song_artwork_title">Kopertina e këngës në radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Po shfaqen stacionet e ruajtura ndërsa katalogu rilidhet</string>
     <string name="live_radio_categories">Kategoritë</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Stacione live nga e gjithë bota</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Mbarë botën</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Më shumë opsione sinkronizimi</string>
     <string name="lyrics_sync_apply">Zbato</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Sinkronizimi i tekstit</string>
     <string name="lyrics_sync_track_scope">Kjo këngë</string>
     <string name="lyrics_sync_track_scope_hint">Ruajtur vetëm për këtë këngë</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automatik (sipas gjuhës)</string>
     <string name="music_region_title">Rajoni muzikor</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Nga {author}</string>
     <string name="news_reader_close">Mbyll</string>
     <string name="news_reader_read_on">Lexo në {source}</string>
     <string name="news_reader_reading_time">{count} min lexim</string>
     <string name="news_reader_unavailable">Teksti i plotë i këtij lajmi nuk është ende i disponueshëm këtu.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Barazon volumin mes këngëve me një nivel të vetëm fiks për këngë, që pjesët e qeta dhe të forta të mbeten siç janë regjistruar.</string>
     <string name="volume_normalization_title">Normalizimi i volumit</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Më të dëgjuarat</string>
     <string name="offline_queue_offline_mixes">Mikse jashtë linje</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Numër i personalizuar këngësh</string>
     <string name="offline_queue_preloading">Parangarkimi</string>
     <string name="offline_queue_recently_downloaded">Shkarkuar së fundi</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Vendos si do të ndihet Levyra. E sheh menjëherë.</string>
     <string name="onboarding_appearance_dark">I errët</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">I çelët</string>
     <string name="onboarding_appearance_light_body">I ndritshëm dhe i qartë, për ditën</string>
     <string name="onboarding_appearance_title">Zgjidh stilin tënd</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Zgjidh të paktën 3 artistë që të pëlqejnë. Ata do të udhëheqin zbulimet e tua.</string>
     <string name="onboarding_artist_empty">Nuk u gjetën artistë në këto sugjerime.</string>
     <string name="onboarding_artist_title">Muzika jote fillon këtu</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Zbulo artistë, publikime të reja dhe muzikë që të përshtatet.</string>
     <string name="onboarding_intro_title">Sipas shijes tënde</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">E re: lidh YouTube Music</string>
     <string name="onboarding_youtube_music_body">Lidh YouTube Music dhe gjej listat, këngët që të pëlqejnë dhe bibliotekën tënde.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Hyrja nuk u përfundua. Provo përsëri ose vazhdo pa llogari.</string>
     <string name="onboarding_youtube_music_skip">Vazhdo pa llogari</string>
     <string name="onboarding_youtube_music_title">Muzika jote, edhe këtu</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">I ndritshëm</string>
     <string name="orbit_eq_center">Qendra</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Tërhiq pikën: sa më afër skajit, aq më i fortë toni</string>
     <string name="orbit_eq_title">Orbita</string>
     <string name="orbit_eq_warm">I ngrohtë</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Profili aktiv</string>
     <string name="parametric_eq_add_band">Shto filtër</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Hiq filtrin</string>
     <string name="parametric_eq_reset">Rivendos ekualizuesin parametrik</string>
     <string name="parametric_eq_save_profile">Ruaj profilin</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Aktiv</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Përgjigja e frekuencës</string>
     <string name="parametric_profile_save">Ruaj</string>
     <string name="parametric_profile_your_profiles">Profilet e tua</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Koleksionet</string>
     <string name="personal_collection_values_1">Koleksione personale</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 ose JSON në këtë pajisje</string>
     <string name="personal_collection_values_8">Lidhja e listës</string>
     <string name="personal_collection_values_9">Importo nga serveri yt dhe mbaje të përditësuar</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Artistët që dëgjon</string>
     <string name="personalized_search_back_to_album">Kthehu te albumi %s</string>
     <string name="personalized_search_find_more_like">Gjej më shumë si %s</string>
     <string name="personalized_search_search_artist">Kërko artistin %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Buferi pas ndërprerjes</string>
     <string name="playback_buffer_automatic">Automatik</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Rikthe automatikun</string>
     <string name="playback_buffer_start">Buferi fillestar</string>
     <string name="playback_buffer_title">Buferi i luajtjes</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Sinkronizo automatikisht</string>
     <string name="playlist_sync_auto_sync_body">Pas ndryshimeve dhe kur hap Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Këngë pa version në YouTube Music, mbeten vetëm në Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Tashmë e përditësuar</string>
     <string name="playlist_sync_waiting">Disa heqje presin derisa YouTube Music të kthejë listën e plotë</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Pastro historikun</string>
     <string name="podcast_continue_listening">Vazhdo dëgjimin</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">I abonuar</string>
     <string name="podcast_subscriptions">Abonimet</string>
     <string name="podcast_title">Podkaste</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Lejo qasjen te skedarët audio për të përdorur kopjet lokale</string>
     <string name="prefer_local_audio_subtitle">Luan këngën përkatëse nga pajisja përpara transmetimit. Në rast dyshimi, Levyra transmeton.</string>
     <string name="prefer_local_audio_title">Prefero audion lokale</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">I zbatuar</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">E ndryshme nga dalja e kërkuar</string>
     <string name="pure_direct_native_system">Telefoni dhe ROM</string>
     <string name="pure_direct_native_unknown">I pazbulueshëm në këtë version Android</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Çaktivizo PureDirect</string>
     <string name="pure_direct_actions_enable">Aktivizo PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Volumi i harduerit</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Shteti</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Të tjera</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">Shtet i panjohur</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Radiot e preferuara</string>
     <string name="radio_library_values_1">Stacionet e mia</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Shkruaj një emër (1–160 karaktere).</string>
     <string name="radio_library_values_8">Shkruaj një URL publike HTTP ose HTTPS pa kredenciale.</string>
     <string name="radio_library_values_9">Ky transmetim është ruajtur tashmë.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio për ty</string>
     <string name="radio_tab_for_you_subtitle">Stacione pa fund nga artistët që dëgjon</string>
     <string name="radio_tab_podcasts_subtitle">Emisionet e tua, episode të reja dhe zbulime</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Menytë dhe tekstet e aplikacionit</string>
     <string name="regional_app_language_title">Gjuha e aplikacionit</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Renditje, risi dhe sugjerime</string>
     <string name="regional_content_country_title">Vendi i përmbajtjes</string>
     <string name="regional_fallback_note">Nëse një këngë nuk ka version në këtë gjuhë, luhet audioja standarde.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Mbrojtje nga shtrembërimi</string>
     <string name="replay_gain_peak_aware">Përdor vlerat kulmore ReplayGain</string>
     <string name="replay_gain_smart">E zgjuar</string>
     <string name="replay_gain_track">Këngë</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Ditë me muzikë</string>
     <string name="music_experience_chapters">Kapitujt</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Kontrollon skedarët dhe pistat audio në pajisje. Pa dekodim të plotë ose verifikim të shumës së kontrollit.</string>
     <string name="music_experience_unavailable">Skedari nuk mund të kontrollohej</string>
     <string name="music_experience_unreadable">Audioja nuk lexohet</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Hiqe nga biblioteka</string>
     <string name="saved_playlist_save">Ruaje në bibliotekë</string>
     <string name="saved_playlist_section">Playlist të ruajtura</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Shfleto</string>
     <string name="search_browse_levyra_picks">Zgjedhjet e Levyra</string>
     <string name="search_browse_moods_and_genres">Gjendje dhe zhanre</string>
     <string name="search_browse_new_releases_detail">Albumet dhe këngët më të reja</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Diskografia</string>
     <string name="search_discography_featured_on">Gjendet në</string>
     <string name="search_discography_playlist">Listë</string>
     <string name="search_discography_single">Këngë e vetme</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Përsërit pjesën</string>
     <string name="section_loop_set_end">prek për fundin</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Dil nga aplikacioni</string>
     <string name="settings_footer_legal_information">Informacione ligjore</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Ndaj nga këtu</string>
     <string name="share_moment_from_template">nga {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">KOHËMATËSI AKTIV</string>
     <string name="sleep_timer_choose_duration">Zgjidh kur të ndalojë muzika</string>
     <string name="sleep_timer_ends_at">Përfundon në</string>
     <string name="sleep_timer_fade_active">Shuarja graduale aktive</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Alarmi i konfiguruar dhe i besueshëm</string>
     <string name="smart_listening_built_in_tone_name">Harmonitë e agimit</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Ndalo provën</string>
     <string name="smart_listening_timbre_softening_subtitle">Zbut lehtë frekuencat e larta pa ndryshuar barazuesin</string>
     <string name="smart_listening_timbre_softening_title">Zbut timbrin</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Fikso në Kreu</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Mbaj dhe tërhiq për të ndryshuar renditjen</string>
     <string name="speed_dial_song">Këngë</string>
     <string name="speed_dial_title">Të fiksuara</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Çdo përditësim merr shumë kohë dhe punë. Nuk të kërkoj para: nëse do të më falënderosh, lërmë një yll në GitHub. Nëse e ke bërë tashmë, të falënderoj nga zemra. Dëgjim të këndshëm.</string>
     <string name="star_thanks_done">E kam bërë, faleminderit</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Logoja e Levyra</string>
     <string name="star_thanks_star">Lër një yll</string>
     <string name="star_thanks_title">Levyra është falas</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Postime</string>
     <string name="story_post_values_1">Importo dosje</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Muzikë</string>
     <string name="story_post_values_8">Përshkrimi</string>
     <string name="story_post_values_9">Pa përshkrim</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra ndërtohet nga një zhvillues i vetëm, pa reklama dhe pa gjurmim. Nëse e bën muzikën tënde më të mirë, një dhurim i vogël e ndihmon të vazhdojë.</string>
     <string name="support_donation_one_time">Dhurim një herë</string>
     <string name="support_donation_recurring">Mujore ose një herë</string>
     <string name="support_donation_subtitle">Falas, pa reklama dhe pa gjurmim. Një dhurim e mban kështu.</string>
     <string name="support_donation_title">Mbështet Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Dëgjues ditor</string>
     <string name="taste_card_early_riser">Mëngjesor</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Besnik ndaj artistëve që do.</string>
     <string name="taste_card_night_owl">Zog nate</string>
     <string name="taste_card_your_sound">Tingulli yt</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Albumi</string>
     <string name="track_credits_artists">Artistët</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Kreditet nuk janë të disponueshme</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Shkruar nga</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Nuk më pëlqen</string>
     <string name="track_dislike_remove_dislike">Hiq Nuk më pëlqen</string>
     <string name="track_dislike_skipped">Kapërcehet në luajtjen automatike</string>
     <string name="track_dislike_undo">Zhbëj</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Tekstet e sinkronizuara tani mund të qëndrojnë drejtpërdrejt në luajtës.</string>
     <string name="update_release_highlights_2512_1">Modaliteti video të lejon të zgjedhësh cilësinë e disponueshme dhe i trajton më mirë transmetimet përshtatëse.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">APK zyrtar nga GitHub · paketa dhe identiteti i nënshkrimit verifikohen para instalimit</string>
     <string name="update_release_release_ready">Përditësimi është gati</string>
     <string name="update_release_release_to">Në</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Tekstet e sinkronizuara tani mund të qëndrojnë drejtpërdrejt në luajtës.</string>
     <string name="update_2512_highlight_1">Modaliteti video të lejon të zgjedhësh cilësinë e disponueshme dhe i trajton më mirë transmetimet përshtatëse.</string>
     <string name="update_2512_highlight_2">Radioja, radha dhe zbulimi shmangin më mirë regjistrimet e dyfishta dhe respektojnë këngët e hequra.</string>
     <string name="update_2512_highlight_3">Listat nga kërkimi dhe ndarja e shumë lidhjeve janë më të lehta për t’u rishikuar dhe menaxhuar.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Qasja humbi — lidhe përsëri</string>
     <string name="vault_sync_file_access_refused">Aplikacioni nuk mund ta mbajë qasjen te skedari; zgjidh një vend tjetër</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Përditësuar {time}</string>
     <string name="vault_sync_file_use_existing">Përdor një skedar ekzistues sinkronizimi</string>
     <string name="vault_sync_file_use_existing_subtitle">Zgjidh skedarin e krijuar në një pajisje tjetër</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Importo listë luajtjeje</string>
     <string name="playlist_import_hub_hero_title">Importo listën tënde</string>

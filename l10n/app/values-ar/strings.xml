@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">مدارك</string>
     <string name="core_your_sound">صوتك</string>
     <string name="core_your_sound_subtitle">كيف تستمع فعلاً</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">خط التطبيق</string>
     <string name="core_app_font_subtitle">اختر الخط المستخدم في جميع أنحاء Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">يومًا</string>
     <string name="library_duration_hour_unit">س</string>
     <string name="library_duration_minute_unit">د</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">هادئ وناعم</string>
     <string name="mood_chill_title">استرخاء</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">حفلة</string>
     <string name="mood_sad_subtitle">أغانٍ هادئة وحزينة</string>
     <string name="mood_sad_title">مشاعر</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">استرخاء</string>
     <string name="taste_electro">إلكترونية</string>
@@ -1454,13 +1450,13 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">روك</string>
     <string name="taste_sad">حزينة</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="zero">لا مقاطع</item>
         <item quantity="one">مقطع واحد</item>
         <item quantity="two">مقطعان</item>
         <item quantity="few">%1$s مقاطع</item>
+        <item quantity="many">%1$s مقطعًا</item>
         <item quantity="other">%1$s مقطعًا</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
@@ -1468,6 +1464,7 @@
         <item quantity="one">تم تنزيل مقطع واحد</item>
         <item quantity="two">تم تنزيل مقطعين</item>
         <item quantity="few">تم تنزيل %1$s مقاطع</item>
+        <item quantity="many">تم تنزيل %1$s مقطعًا</item>
         <item quantity="other">تم تنزيل %1$s مقطعًا</item>
     </plurals>
     <plurals name="core_saved_track_count">
@@ -1475,6 +1472,7 @@
         <item quantity="one">تم حفظ مقطع واحد</item>
         <item quantity="two">تم حفظ مقطعين</item>
         <item quantity="few">تم حفظ %1$s مقاطع</item>
+        <item quantity="many">تم حفظ %1$s مقطعًا</item>
         <item quantity="other">تم حفظ %1$s مقطعًا</item>
     </plurals>
     <plurals name="core_search_results">
@@ -1482,6 +1480,7 @@
         <item quantity="one">نتيجة واحدة</item>
         <item quantity="two">نتيجتان</item>
         <item quantity="few">%1$s نتائج</item>
+        <item quantity="many">%1$s نتيجة</item>
         <item quantity="other">%1$s نتيجة</item>
     </plurals>
 </resources>

@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Η τροχιά σου</string>
     <string name="core_your_sound">Ο ήχος σας</string>
     <string name="core_your_sound_subtitle">Πώς ακούτε πραγματικά</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Γραμματοσειρά εφαρμογής</string>
     <string name="core_app_font_subtitle">Επίλεξε τη γραμματοσειρά για όλο το Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">ημέρες</string>
     <string name="library_duration_hour_unit">ώ</string>
     <string name="library_duration_minute_unit">λ</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">soft and calm</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">slow emotions</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Χαλάρωση</string>
     <string name="taste_electro">Ηλεκτρονική</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Ροκ</string>
     <string name="taste_sad">Μελαγχολία</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s τραγούδι</item>

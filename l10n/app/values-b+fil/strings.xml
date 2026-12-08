@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Orbit mo</string>
     <string name="core_your_sound">Ang sound mo</string>
     <string name="core_your_sound_subtitle">Kung paano ka talaga nakikinig</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Font ng app</string>
     <string name="core_app_font_subtitle">Piliin ang font na gagamitin sa buong Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">araw</string>
     <string name="library_duration_hour_unit">oras</string>
     <string name="library_duration_minute_unit">min</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">banayad at kalmado</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">mabagal at malalim na damdamin</string>
     <string name="mood_sad_title">Hugot</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Chill</string>
     <string name="taste_electro">Electronic</string>
@@ -1454,9 +1450,9 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Rock</string>
     <string name="taste_sad">Hugot</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
+        <item quantity="one">%1$s kanta</item>
         <item quantity="other">%1$s kanta</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
@@ -1468,6 +1464,7 @@
         <item quantity="other">%1$s kanta ang na-save</item>
     </plurals>
     <plurals name="core_search_results">
+        <item quantity="one">%1$s resulta</item>
         <item quantity="other">%1$s resulta</item>
     </plurals>
 </resources>
