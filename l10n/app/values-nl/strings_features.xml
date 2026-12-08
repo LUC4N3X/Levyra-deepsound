@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Playlist opslaan</string>
     <string name="bulk_link_capture_title">Meerdere links</string>
     <string name="bulk_link_capture_unrecognized">Niet herkend: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Virtuele luidsprekers voor hoofdtelefoons. Optioneel; oorspronkelijk geluid indien uit.</string>
     <string name="headphone_audio_title">Hoofdtelefoonruimte</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Downloadt de volgende nummers tijdelijk naar de cache, zodat je ook bij een instabiele verbinding kunt blijven luisteren. Kan meer data en opslagruimte gebruiken.</string>
     <string name="advanced_prefetch_mobile_description">Laad volgende nummers ook via mobiele data vooraf. Dit kan veel data verbruiken.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Uit</string>
     <string name="advanced_prefetch_title">Geavanceerd vooraf laden</string>
     <string name="advanced_prefetch_tracks_template">{count} nummers</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Meer van %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Download annuleren</string>
     <string name="artist_catalog_cancel_download_body">Al gedownloade nummers blijven op dit apparaat. Nummers in de wachtrij worden niet gedownload.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Download gestart. Tik nogmaals op downloaden om te annuleren</string>
     <string name="artist_catalog_keep_downloading">Doorgaan</string>
     <string name="artist_catalog_play_all_songs">Alle nummers afspelen</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Afspelen</string>
     <string name="audio_tabs_smart">Slim</string>
     <string name="audio_tabs_sound">Geluid</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Geanalyseerde nummers</string>
     <string name="auto_mix_analysis_cache">Analysecache</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Overgangen</string>
     <string name="auto_mix_unsupported">Niet in deze build opgenomen. Signaalanalyse wordt gebruikt.</string>
     <string name="auto_mix_up_next">Hierna</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Leuk gevonden nummers automatisch downloaden</string>
     <string name="automation_auto_download_favorites_subtitle">Zet een download in de wachtrij als je een nummer leuk vindt</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Importeren uit Spotify</string>
     <string name="automation_start_time">Starttijd</string>
     <string name="automation_unmatched">Niet gevonden</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Waar elke stad nu naar luistert</string>
     <string name="city_charts_title">Stedenlijsten</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Op stemming, genre en decennium</string>
     <string name="curated_collections_browse_title">Meer playlists</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Decennia</string>
     <string name="curated_collections_everyday_subtitle">Playlists voor je dag</string>
     <string name="curated_collections_everyday_title">Voor elk moment</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Samengestelde playlists</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Deze lijst kon niet worden geladen</string>
     <string name="daily_top100_global">Wereld</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Opnieuw proberen</string>
     <string name="daily_top100_subtitle">De meest beluisterde nummers, per land</string>
     <string name="daily_top100_title">Top 100 · Vandaag</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Actief</string>
     <string name="device_integration_atomic_island_detail">Titel, artiest en verstreken tijd in het eiland</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Gesynchroniseerde songteksten en voortgang in het eiland tijdens het afspelen</string>
     <string name="device_integration_title">Apparaatintegratie</string>
     <string name="device_integration_unavailable">Niet beschikbaar op dit apparaat</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Ontdekken voor jou</string>
     <string name="discovery_values_1">Nieuwe muziek gekozen rond jouw smaak</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Voorproefje pauzeren</string>
     <string name="discovery_values_8">Volledig nummer afspelen</string>
     <string name="discovery_values_9">Ontdekkingen van de week</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">%1$d van %2$d gedownload</string>
     <string name="download_progress_failed_pattern">%1$d mislukt</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">In wachtrij: %1$d</string>
     <string name="download_progress_show_details">Downloaddetails tonen</string>
     <string name="download_progress_total_pattern">Totaal %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Beste beschikbaar</string>
     <string name="download_quality_checking">Beschikbare kwaliteiten controleren</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Downloadkwaliteit</string>
     <string name="download_quality_unavailable_body">Dit nummer kan nu uit geen enkele beschikbare bron worden opgeslagen.</string>
     <string name="download_quality_unavailable_title">Geen downloadbare bron</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Dit nummer uit je downloads verwijderen?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Nieuwe muziek</string>
     <string name="editorial_pick_label_happy">Feelgood</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Opkomende artiesten</string>
     <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
     <string name="editorial_pick_title_viral">Nu viraal</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Herstel en verbetering</string>
     <string name="enhanced_audio_subtitle">Herstelt detail dat verloren ging bij compressie met verlies en laat de originele stream ongemoeid als verbetering niets oplevert.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} d geleden</string>
     <string name="explore_editorial_hours_ago">{count} u geleden</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Muzieknieuws</string>
     <string name="explore_editorial_read_story">Artikel lezen</string>
     <string name="explore_editorial_releases_title">Releases van de week</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Mixen op basis van wat je luistert</string>
     <string name="explore_for_you_title">Voor jou</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Akoestisch</string>
     <string name="audio_preset_classical">Klassiek</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Plak een link of back-upinhoud…</string>
     <string name="playlist_import_copy_subtitle">Van ondersteunde muziekdiensten en compatibele back-ups</string>
     <string name="playlist_import_copy_title">Playlist importeren</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Altijd</string>
     <string name="fresh_discovery_allow_favorites_description">Favoriete nummers kunnen verschijnen, ook als je ze al hebt gehoord</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Verse ontdekkingen</string>
     <string name="fresh_discovery_window_description">Nummers die je in deze periode hebt gehoord, worden overgeslagen</string>
     <string name="fresh_discovery_window_title">Uitsluitingsperiode</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Lijstgegevens: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Minder tonen</string>
     <string name="genre_chart_subtitle">De meest beluisterde nummers in dit genre</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Tekst: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Het genre in het kort</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Artiesten om te ontdekken</string>
     <string name="genre_discovery_read_less">Minder tonen</string>
     <string name="genre_discovery_read_more">Lees meer</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Trending muziekvideo\'s</string>
     <string name="home_video_shelf_title">Nieuwe muziekvideo\'s</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Alle talen</string>
     <string name="language_picker_clear_search">Zoekopdracht wissen</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Geen taal gevonden</string>
     <string name="language_picker_search">Taal zoeken</string>
     <string name="language_picker_suggested">Voorgesteld</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Nog geen albums</string>
     <string name="library_empty_values_1">Bewaar een album en het verschijnt hier.</string>
     <string name="library_empty_values_2">Nog geen artiesten</string>
     <string name="library_empty_values_3">Volg een artiest om hem dichtbij te houden.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">RECENT</string>
     <string name="queue_section_played">Afgespeeld</string>
     <string name="queue_section_up_next">Hierna</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Advertentie</string>
     <string name="live_radio_reconnecting">Opnieuw verbinden…</string>
     <string name="live_radio_song_artwork_subtitle">Toont in Android Auto, meldingen en het vergrendelscherm de hoes van het nummer dat nu speelt in plaats van het zenderlogo.</string>
     <string name="live_radio_song_artwork_title">Albumhoes op live radio</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Opgeslagen zenders worden getoond tijdens verbinden</string>
     <string name="live_radio_categories">Categorieën</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Livezenders van over de hele wereld</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Wereldwijd</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Meer timingopties</string>
     <string name="lyrics_sync_apply">Toepassen</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Songtekst-timing</string>
     <string name="lyrics_sync_track_scope">Dit nummer</string>
     <string name="lyrics_sync_track_scope_hint">Alleen voor dit nummer opgeslagen</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Automatisch (volgt de taal)</string>
     <string name="music_region_title">Muziekregio</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Door {author}</string>
     <string name="news_reader_close">Sluiten</string>
     <string name="news_reader_read_on">Lees op {source}</string>
     <string name="news_reader_reading_time">{count} min lezen</string>
     <string name="news_reader_unavailable">De volledige tekst van dit bericht is hier nog niet beschikbaar.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Maakt het volume tussen nummers gelijk met één vast niveau per nummer, zodat zachte en harde passages blijven zoals ze zijn opgenomen.</string>
     <string name="volume_normalization_title">Volumenormalisatie</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Meest beluisterd</string>
     <string name="offline_queue_offline_mixes">Offline mixen</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Aangepast aantal nummers</string>
     <string name="offline_queue_preloading">Vooraf laden</string>
     <string name="offline_queue_recently_downloaded">Recent gedownload</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Bepaal hoe Levyra voelt. Je ziet het meteen.</string>
     <string name="onboarding_appearance_dark">Donker</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Licht</string>
     <string name="onboarding_appearance_light_body">Helder en fris, gemaakt voor overdag</string>
     <string name="onboarding_appearance_title">Kies je stijl</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Kies minstens 3 artiesten die je leuk vindt. Zij vormen je ontdekkingen.</string>
     <string name="onboarding_artist_empty">Geen artiesten gevonden in deze suggesties.</string>
     <string name="onboarding_artist_title">Jouw muziek begint hier</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Ontdek artiesten, nieuwe releases en muziek die bij je past.</string>
     <string name="onboarding_intro_title">Helemaal jouw smaak</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Nieuw: koppel YouTube Music</string>
     <string name="onboarding_youtube_music_body">Koppel YouTube Music om je playlists, favoriete nummers en bibliotheek terug te vinden.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Inloggen is niet voltooid. Probeer het opnieuw of ga verder zonder account.</string>
     <string name="onboarding_youtube_music_skip">Doorgaan zonder account</string>
     <string name="onboarding_youtube_music_title">Jouw muziek, ook hier</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Helder</string>
     <string name="orbit_eq_center">Midden</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Sleep het punt: hoe dichter bij de rand, hoe sterker de klank</string>
     <string name="orbit_eq_title">Baan</string>
     <string name="orbit_eq_warm">Warm</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Actief profiel</string>
     <string name="parametric_eq_add_band">Filter toevoegen</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Filter verwijderen</string>
     <string name="parametric_eq_reset">Parametrische EQ herstellen</string>
     <string name="parametric_eq_save_profile">Profiel opslaan</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Actief</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Frequentierespons</string>
     <string name="parametric_profile_save">Opslaan</string>
     <string name="parametric_profile_your_profiles">Jouw profielen</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Collecties</string>
     <string name="personal_collection_values_1">Persoonlijke collecties</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 of JSON op dit apparaat</string>
     <string name="personal_collection_values_8">Playlistlink</string>
     <string name="personal_collection_values_9">Importeer van je server en houd hem actueel</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Artiesten waar je naar luistert</string>
     <string name="personalized_search_back_to_album">Terug naar album %s</string>
     <string name="personalized_search_find_more_like">Vind meer zoals %s</string>
     <string name="personalized_search_search_artist">Zoek artiest %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Buffer na onderbreking</string>
     <string name="playback_buffer_automatic">Automatisch</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Automatisch herstellen</string>
     <string name="playback_buffer_start">Startbuffer</string>
     <string name="playback_buffer_title">Afspeelbuffer</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Automatisch synchroniseren</string>
     <string name="playlist_sync_auto_sync_body">Na het bewerken en wanneer je Levyra opent</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Nummers zonder versie op YouTube Music, blijven alleen in Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Al up-to-date</string>
     <string name="playlist_sync_waiting">Sommige verwijderingen wachten tot YouTube Music de hele playlist teruggeeft</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Geschiedenis wissen</string>
     <string name="podcast_continue_listening">Verder luisteren</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Geabonneerd</string>
     <string name="podcast_subscriptions">Abonnementen</string>
     <string name="podcast_title">Podcasts</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Geef toegang tot audiobestanden om lokale kopieën te gebruiken</string>
     <string name="prefer_local_audio_subtitle">Speelt het overeenkomende nummer van dit apparaat af vóór streaming. Bij twijfel streamt Levyra.</string>
     <string name="prefer_local_audio_title">Lokale audio voorrang geven</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect mixer</string>
     <string name="pure_direct_native_bit_perfect_applied">Toegepast</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Anders dan de gevraagde uitvoer</string>
     <string name="pure_direct_native_system">Telefoon en ROM</string>
     <string name="pure_direct_native_unknown">Niet detecteerbaar op deze Android-versie</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect uitschakelen</string>
     <string name="pure_direct_actions_enable">PureDirect inschakelen</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Hardwarevolume</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Land</string>
     <string name="radio_favorite_sort_custom">Eigen volgorde</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Overig</string>
     <string name="radio_favorite_sort_sort_by">Sorteren op</string>
     <string name="radio_favorite_sort_unknown_country">Onbekend land</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Favoriete radiozenders</string>
     <string name="radio_library_values_1">Mijn zenders</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Voer een naam in (1–160 tekens).</string>
     <string name="radio_library_values_8">Voer een openbare HTTP- of HTTPS-URL zonder inloggegevens in.</string>
     <string name="radio_library_values_9">Deze stream is al opgeslagen.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Radio voor jou</string>
     <string name="radio_tab_for_you_subtitle">Eindeloze stations van de artiesten die je luistert</string>
     <string name="radio_tab_podcasts_subtitle">Je shows, nieuwe afleveringen en ontdekkingen</string>
     <string name="radio_tab_tab">Radio</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Menu\'s en teksten in de app</string>
     <string name="regional_app_language_title">App-taal</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Hitlijsten, nieuwe releases en suggesties</string>
     <string name="regional_content_country_title">Land van de inhoud</string>
     <string name="regional_fallback_note">Heeft een nummer geen versie in deze taal, dan wordt de standaardaudio afgespeeld.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Album</string>
     <string name="replay_gain_clipping_protection">Clippingbeveiliging</string>
     <string name="replay_gain_peak_aware">Gebruikt ReplayGain-piekwaarden</string>
     <string name="replay_gain_smart">Slim</string>
     <string name="replay_gain_track">Nummer</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Dagen met muziek</string>
     <string name="music_experience_chapters">Hoofdstukken</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Controleert bestanden en audiotracks lokaal. Geen volledige decodering of checksumcontrole.</string>
     <string name="music_experience_unavailable">Bestand kon niet worden gecontroleerd</string>
     <string name="music_experience_unreadable">Audio kan niet worden gelezen</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Verwijderen uit bibliotheek</string>
     <string name="saved_playlist_save">Opslaan in bibliotheek</string>
     <string name="saved_playlist_section">Opgeslagen playlists</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Bladeren</string>
     <string name="search_browse_levyra_picks">Levyra-selectie</string>
     <string name="search_browse_moods_and_genres">Stemmingen &amp; genres</string>
     <string name="search_browse_new_releases_detail">De nieuwste albums en singles</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Album</string>
     <string name="search_discography_discography">Discografie</string>
     <string name="search_discography_featured_on">Te horen in</string>
     <string name="search_discography_playlist">Afspeellijst</string>
     <string name="search_discography_single">Single</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Sectie herhalen</string>
     <string name="section_loop_set_end">tik voor het einde</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">App afsluiten</string>
     <string name="settings_footer_legal_information">Juridische informatie</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Delen vanaf hier</string>
     <string name="share_moment_from_template">vanaf {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">TIMER ACTIEF</string>
     <string name="sleep_timer_choose_duration">Kies wanneer de muziek moet stoppen</string>
     <string name="sleep_timer_ends_at">Eindigt om</string>
     <string name="sleep_timer_fade_active">Uitfaden actief</string>
     <string name="sleep_timer_minute_unit">min</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Wekker betrouwbaar ingesteld</string>
     <string name="smart_listening_built_in_tone_name">Dageraadharmonieën</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Voorbeeld stoppen</string>
     <string name="smart_listening_timbre_softening_subtitle">Dempt hoge tonen subtiel zonder je equalizer te wijzigen</string>
     <string name="smart_listening_timbre_softening_title">Klankkleur verzachten</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Vastzetten op Home</string>
     <string name="speed_dial_album">Album</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Houd vast en sleep om te ordenen</string>
     <string name="speed_dial_song">Nummer</string>
     <string name="speed_dial_title">Vastgezet</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Elke update kost veel tijd en werk. Ik vraag je geen geld: wil je me bedanken, laat dan een ster achter op GitHub. Heb je dat al gedaan, dan heel erg bedankt. Veel luisterplezier.</string>
     <string name="star_thanks_done">Al gedaan, bedankt</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra-logo</string>
     <string name="star_thanks_star">Geef een ster</string>
     <string name="star_thanks_title">Levyra is gratis</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Posts</string>
     <string name="story_post_values_1">Map importeren</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Muziek</string>
     <string name="story_post_values_8">Bijschrift</string>
     <string name="story_post_values_9">Geen bijschrift</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra wordt door één ontwikkelaar gemaakt, zonder advertenties of tracking. Maakt het je muziek beter, dan helpt een kleine donatie om door te gaan.</string>
     <string name="support_donation_one_time">Eenmalige donatie</string>
     <string name="support_donation_recurring">Maandelijks of eenmalig</string>
     <string name="support_donation_subtitle">Gratis, zonder advertenties of tracking. Een donatie houdt dat zo.</string>
     <string name="support_donation_title">Steun Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Dagluisteraar</string>
     <string name="taste_card_early_riser">Vroege vogel</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Trouw aan de artiesten van wie je houdt.</string>
     <string name="taste_card_night_owl">Nachtuil</string>
     <string name="taste_card_your_sound">Jouw sound</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Album</string>
     <string name="track_credits_artists">Artiesten</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Credits niet beschikbaar</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Geschreven door</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Niet leuk</string>
     <string name="track_dislike_remove_dislike">Niet leuk verwijderen</string>
     <string name="track_dislike_skipped">Overgeslagen bij automatisch afspelen</string>
     <string name="track_dislike_undo">Ongedaan maken</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Gesynchroniseerde songteksten kunnen nu rechtstreeks in de speler blijven.</string>
     <string name="update_release_highlights_2512_1">In videomodus kun je de beschikbare kwaliteit kiezen en worden adaptieve streams betrouwbaarder verwerkt.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Officiële GitHub-APK · pakket en ondertekeningsidentiteit worden vóór installatie gecontroleerd</string>
     <string name="update_release_release_ready">Update gereed</string>
     <string name="update_release_release_to">Naar</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Gesynchroniseerde songteksten kunnen nu rechtstreeks in de speler blijven.</string>
     <string name="update_2512_highlight_1">In videomodus kun je de beschikbare kwaliteit kiezen en worden adaptieve streams betrouwbaarder verwerkt.</string>
     <string name="update_2512_highlight_2">Radio, wachtrij en ontdekking vermijden dubbele opnamen beter en respecteren verwijderde nummers.</string>
     <string name="update_2512_highlight_3">Zoekplaylists en het delen van meerdere links zijn eenvoudiger te bekijken en beheren.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Toegang kwijt — koppel opnieuw</string>
     <string name="vault_sync_file_access_refused">Deze app kan geen toegang tot het bestand houden; kies een andere locatie</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Bijgewerkt {time}</string>
     <string name="vault_sync_file_use_existing">Bestaand synchronisatiebestand gebruiken</string>
     <string name="vault_sync_file_use_existing_subtitle">Kies het bestand dat op een ander apparaat is gemaakt</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Er wordt al een playlist geïmporteerd.</string>
     <string name="playlist_import_dismiss">Importsuggestie verbergen</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Playlist wordt geïmporteerd…</string>
     <string name="playlist_import_success_partial_tpl">%1$d van %2$d nummers geïmporteerd in %3$s</string>
     <string name="playlist_import_success_tpl">%1$d nummers geïmporteerd in %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Playlist importeren</string>
     <string name="playlist_import_hub_hero_title">Importeer je playlist</string>
