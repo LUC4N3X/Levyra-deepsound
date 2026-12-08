@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Žanr</string>
     <string name="apple_artist_hometown">Kodulinn</string>
     <string name="apple_artist_top_videos">Populaarseimad videod</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automaatne kerimine</string>
     <string name="apple_lyrics_lyrics_style">Laulusõnade stiil</string>
     <string name="apple_lyrics_original_lyrics">Algsed laulusõnad</string>
     <string name="apple_lyrics_skin_default">Teema vaikimisi</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Esitaja</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Esitusloend</string>
     <string name="apple_music_search_song">Lugu</string>
     <string name="apple_music_search_top_results">Parimad tulemused</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Seda loendit ei õnnestunud laadida.</string>
     <string name="apple_music_editorial_offline">Kuvatakse viimati salvestatud toimetuse rubriike.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d lugu</string>
     <string name="apple_music_songs_one">%1$d lugu</string>
     <string name="apple_music_updated">Uuendatud</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Hämar kuulamistuba. Ümbrised seisavad riiulil tõelises sügavuses ja iga plaat maandub plaadimängijale.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Rakenda</string>
     <string name="color_picker_brightness_label">Heledus</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Uus</string>
     <string name="color_picker_subtitle">Puuduta paletti või lohista tooni, küllastuse ja heleduse muutmiseks</string>
     <string name="color_picker_title">Värvivalija</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Ühendab kerimise ajal minimängija ja navigeerimisriba kompaktseks dokiks. Keri üles, et see uuesti laiendada.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Kuidas minimängija ja navigeerimisriba kerimisel reageerivad.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Kerimise efekt</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Sulge navigeerimine</string>
     <string name="floating_nav_expand">Ava navigeerimine</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Teisaldatav paneel ekraani serval, mis annab kiire juurdepääsu igale jaotisele. Lohista seda üles või alla või üle ekraani, et külge vahetada.</string>
     <string name="floating_nav_switch_side">Liiguta teisele poole</string>
     <string name="floating_nav_title">Hõljuv külgriba</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">Turn on Liquid Glass in interface settings to use these controls.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Tint</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparency</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Lisa</string>
     <string name="home_composition_albums_for_you">Albumid selle põhjal, mida kuulad.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Värvid, pleier, navigeerimine ja kogu sinu kogu.</string>
     <string name="home_composition_to_add">Lisamiseks</string>
     <string name="home_composition_trending_artists">Artistid, keda praegu kuulatakse.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Täpsemad</string>
     <string name="home_studio_apply">Rakenda</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stiil</string>
     <string name="home_studio_subtitle">Stiilid, jaotised ja paigutused</string>
     <string name="home_studio_title">Kohanda avalehte</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Sinu kuulamiste põhjal</string>
     <string name="home_subtitle_chart_market">Praegu enim kuulatud</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Uued nimed avastamiseks</string>
     <string name="home_subtitle_trending_artists">Populaarsed sinu lähedal</string>
     <string name="home_subtitle_trending_videos">Praegu trendis</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Välimus</string>
     <string name="mini_player_studio_artwork_shape">Kaanepildi kuju</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Toimetuslik</string>
     <string name="mini_player_studio_typo_standard">Tavaline</string>
     <string name="mini_player_studio_typography">Tüpograafia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Ajalugu</string>
     <string name="mono_home_all">Kõik</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Sulle</string>
     <string name="mono_home_tracks_count">%d lugu</string>
     <string name="mono_home_trending_overline">Trendis</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Tume minimalism, muusika esiplaanil. Ühevärviline kiri, üks jäine aktsent ja dokk, mis liigub sinuga kaasa.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Stiil</string>
     <string name="mood_style_values_1">Segamini</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Rõõmus</string>
     <string name="mood_style_values_8">Kõvera kõrgus on energia. Toon näitab, kui melanhoolsed või rõõmsad lood selles punktis tunduvad. Mõlemad ainult valivad lugusid ega muuda kunagi tempot ega helikõrgust.</string>
     <string name="mood_style_values_9">Punkt {n}: energia {e}%, toon {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Täpsemad valikud</string>
     <string name="navigation_studio_artwork_hint">Värvid järgivad mängiva loo kaanepilti.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutraalne</string>
     <string name="navigation_studio_tone_tonal">Toonitud</string>
     <string name="navigation_studio_tone_vivid">Erk</string>
-
     <!-- Prism -->
     <string name="prism_accent">Aktsent</string>
     <string name="prism_appearance">Välimus</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafiitplaadid, teravad diagonaalid ja julge riba, mis võtab värvi kaanepildilt.</string>
     <string name="prism_translucency">Poolläbipaistvad efektid</string>
     <string name="prism_you_tube_music_body">Mitteametlik teema. Mustad pinnad, kaanepildi värvi üleminekud, meeleolukiibid, kiirvalikute veerud, vahelehtede ribal lame minimängija ja kaanepildi värvi mängija. Pole seotud Google\'i ega YouTube\'iga ega nende heakskiidetud.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Nädala album</string>
     <string name="qobuz_skin_artist">Artist</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Lugu</string>
     <string name="qobuz_skin_welcome_body">Levyra loodud miks ainult sulle selle põhjal, mida kuulad.</string>
     <string name="qobuz_skin_welcome_title">Minu heliriba</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Kontod ja teenused</string>
     <string name="settings_hub_advanced">Täpsem</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Süsteem</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Millal alla laadida</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyra algne liides sinu isiklike seadetega.</string>
     <string name="skin_managed">Nocturne 78 määrab välimuse. Muutmiseks vali Levyra Default. Varasemad valikud säilivad.</string>
     <string name="skin_nocturne_body">AMOLED-must, grafiit ja merevaik.</string>
     <string name="skin_title">Välimus</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth-kõrvaklapid</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth-kõlar</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Salvesta</string>
     <string name="smart_audio_smart_subtitle">Heli järgib seadet, mida kuulad</string>
     <string name="smart_audio_smart_title">Nutikad heliprofiilid</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Tasakaalus</string>
     <string name="smart_music_adaptive_boost_now">Praegune tõste</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Õrn</string>
     <string name="smart_music_tone_tense">Pinges</string>
     <string name="smart_music_tone_warm">Soe</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Heli visualiseerija</string>
     <string name="spectrum_analyzer">Analüsaator (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Sagedused ajas: heledam tähendab valjemat</string>
     <string name="spectrum_subtitle">Liigub muusika saatel pleieri allservas</string>
     <string name="spectrum_title">Visualiseerija</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: igapäevane ülevaade praegu enim kuulatud lugudest.</string>
     <string name="spotify_chart_done">Valmis</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s ja paljud teised</string>
     <string name="spotify_chart_search">Otsing</string>
     <string name="spotify_chart_sort">Järjesta</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Nutikas muusikaprofiil</string>
     <string name="spotify_home_choose_artists">Esitajad</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albumid ja singlid</string>
     <string name="spotify_home_popular_artists">Populaarsed esitajad</string>
     <string name="spotify_home_popular_radio">Pidev raadio</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Tähestikuline</string>
     <string name="spotify_library_creator">Looja</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Hiljuti lisatud</string>
     <string name="spotify_library_recents">Hiljutised</string>
     <string name="spotify_library_sort_by">Sorteeri</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Uued väljalasked sulle</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Teave</string>
     <string name="spotify_skin_about_artist">Esitajast</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Sarnane: %s</string>
     <string name="spotify_skin_songs_by">Lood: %s</string>
     <string name="spotify_skin_swipe_hint">Kui soovid näha rohkem sisu, nipsa üles</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Top lood</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Rõhuvärv</string>
     <string name="theme_library_background">Taust</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Teisene</string>
     <string name="theme_library_selected">Valitud</string>
     <string name="theme_library_surface">Pinnad</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Kaanepiltide kärpimine</string>
     <string name="visual_craft_artwork_crop_subtitle">Kuidas mitte-ruudukujulised kaanepildid ruudukujulisi raame täidavad</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Kaanepildi värvid</string>
     <string name="visual_craft_tone_midnight">Kesköö</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Taustapildi värvid pole selles seadmes saadaval. Kasutatakse Levyra teema värve.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Lisa</string>
     <string name="widget_studio_add_unsupported">Käivitaja ei toeta rakendustest lisamist. Hoia avakuval sõrme ja ava Vidinad.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Sinu avakuval</string>
     <string name="widget_studio_your_widgets_hint">Kohandamiseks puuduta vidinat. Igaüks hoiab oma välimust.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Teave</string>
     <string name="you_tube_music_skin_daily_discovery">Sinu päeva avastus</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Telli</string>
     <string name="you_tube_music_skin_up_next">Järgmisena</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Sinu loodud</string>
     <string name="youtube_music_home_load_failed">Sinu muusikat ei õnnestunud laadida.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Sinu YouTube Musicu seanss on aegunud.</string>
     <string name="youtube_music_home_source">Sinu YouTube Musicu kontolt</string>
     <string name="youtube_music_home_title">Sinu muusika</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Kasutusel</string>
     <string name="youtube_music_link_add_account">Lisa konto</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Arvutiga ei saadud ühendust. Kontrolli, et mõlemad oleksid samas võrgus ja kood oleks endiselt ekraanil.</string>
     <string name="youtube_music_link_use_account">Kasuta seda kontot</string>
     <string name="youtube_music_link_waiting">Ootan telefoni</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Kontod</string>
     <string name="youtube_music_add_account">Lisa konto</string>
