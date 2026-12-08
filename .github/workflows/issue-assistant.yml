@@ -1,0 +1,68 @@
+name: Issue Assistant
+
+on:
+  issues:
+    types:
+      - opened
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to evaluate"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry-run only (print reply without posting)"
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: issue-assistant-${{ github.event.issue.number || inputs.issue_number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  respond:
+    name: Assist New Issue
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'issues' &&
+        github.event.issue.state == 'open' &&
+        github.event.issue.user.type == 'User' &&
+        !endsWith(github.event.issue.user.login, '[bot]') &&
+        github.event.issue.user.login != github.repository_owner &&
+        github.event.issue.author_association != 'OWNER' &&
+        github.event.issue.author_association != 'MEMBER' &&
+        github.event.issue.author_association != 'COLLABORATOR' &&
+        github.event.issue.author_association != 'MANNEQUIN'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      models: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Run Levyra Issue Assistant
+        run: node scripts/issue_assistant.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          INPUT_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
