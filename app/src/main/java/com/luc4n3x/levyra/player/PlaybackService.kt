@@ -1133,6 +1133,8 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    private fun termsPending(): Boolean = legalTermsRequired(LevyraPreferences(this).termsAcceptedVersion())
+
     override fun onCreate() {
         super.onCreate()
         CrashReporting.record("playback service created")
@@ -1541,7 +1543,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                if (playWhenReady && legalTermsRequired(LevyraPreferences(this@PlaybackService).termsAcceptedVersion())) {
+                if (playWhenReady && termsPending()) {
                     player.pause()
                     return
                 }
@@ -1913,6 +1915,11 @@ class PlaybackService : MediaLibraryService() {
         val forwardingPlayer = object : androidx.media3.common.ForwardingPlayer(sessionPlayer) {
             private val commandListeners = java.util.IdentityHashMap<Player.Listener, Player.Listener>()
 
+            override fun play() {
+                if (termsPending()) return
+                super.play()
+            }
+
             override fun pause() {
                 direct.recordPlayIntent(false)
                 cancelPendingPlaybackRecovery()
@@ -1921,6 +1928,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun setPlayWhenReady(playWhenReady: Boolean) {
+                if (playWhenReady && termsPending()) return
                 direct.recordPlayIntent(playWhenReady)
                 if (!playWhenReady) {
                     cancelPendingPlaybackRecovery()
