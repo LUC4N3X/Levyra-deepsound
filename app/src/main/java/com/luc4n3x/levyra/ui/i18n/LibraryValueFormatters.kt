@@ -39,39 +39,9 @@ internal fun LevyraStrings.formatLibraryBytes(bytes: Long): String {
     return "${number.format(value)} $unit".isolateForRtl(code)
 }
 
-private fun durationUnits(code: String): Pair<String, String> = when (LevyraLanguageCatalog.translationCode(code)) {
-    "de" -> "Std." to "Min."
-    "es" -> "h" to "min"
-    "fr" -> "h" to "min"
-    "pt" -> "h" to "min"
-    "nl" -> "u" to "min"
-    "pl" -> "godz." to "min"
-    "ro" -> "h" to "min"
-    "el" -> "ώ" to "λ"
-    "sv" -> "tim" to "min"
-    "da" -> "t" to "min"
-    "cs" -> "h" to "min"
-    "uk" -> "год" to "хв"
-    "ru" -> "ч" to "мин"
-    "tr" -> "sa" to "dk"
-    "ar" -> "س" to "د"
-    "zh" -> "小时" to "分钟"
-    "ja" -> "時間" to "分"
-    "ko" -> "시간" to "분"
-    "hi" -> "घं" to "मि"
-    "id" -> "j" to "mnt"
-    "vi" -> "giờ" to "ph"
-    "th" -> "ชม." to "น."
-    "fil" -> "oras" to "min"
-    "he" -> "ש׳" to "דק׳"
-    "fi" -> "t" to "min"
-    "et" -> "t" to "min"
-    "ur" -> "h" to "منٹ"
-    "ta" -> "h" to "நிமிடம்"
-    "te" -> "h" to "నిమి"
-    "mr" -> "h" to "मि"
-    "gu" -> "h" to "મિનિટ"
-    else -> "h" to "min"
+private fun durationUnits(code: String): Pair<String, String> {
+    val pack = LevyraL10n.app(code)
+    return pack["library_duration_hour_unit"] to pack["library_duration_minute_unit"]
 }
 
 private fun String.isolateForRtl(code: String): String =

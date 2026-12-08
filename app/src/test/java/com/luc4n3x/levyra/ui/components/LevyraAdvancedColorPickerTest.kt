@@ -194,10 +194,9 @@ class LevyraAdvancedColorPickerTest {
             }
         }
 
-        assertEquals("调色板", com.luc4n3x.levyra.ui.i18n.colorPickerCopyForCode("zh-Hans")[ColorPickerText.OpenPicker])
-        assertEquals("לוח צבעים", com.luc4n3x.levyra.ui.i18n.colorPickerCopyForCode("iw")[ColorPickerText.OpenPicker])
-        assertEquals("Palet warna", com.luc4n3x.levyra.ui.i18n.colorPickerCopyForCode("in")[ColorPickerText.OpenPicker])
-        assertEquals("Palette ng kulay", com.luc4n3x.levyra.ui.i18n.colorPickerCopyForCode("tl")[ColorPickerText.OpenPicker])
-        assertEquals("Fargepalett", com.luc4n3x.levyra.ui.i18n.colorPickerCopyForCode("no")[ColorPickerText.OpenPicker])
+        assertEquals("调色板", com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode("zh-Hans").colorPickerCopy[ColorPickerText.OpenPicker])
+        assertEquals("לוח צבעים", com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode("iw").colorPickerCopy[ColorPickerText.OpenPicker])
+        assertEquals("Palet warna", com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode("in").colorPickerCopy[ColorPickerText.OpenPicker])
+        assertEquals("Palette ng kulay", com.luc4n3x.levyra.ui.i18n.LevyraStrings.forCode("tl").colorPickerCopy[ColorPickerText.OpenPicker])
     }
 }

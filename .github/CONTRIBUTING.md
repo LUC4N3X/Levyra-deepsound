@@ -9,7 +9,7 @@ If this is your first contribution to Levyra, start with a small, self-contained
 ### 1. Find a task
 
 - Browse open [`help wanted`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues or the general [issue tracker](https://github.com/LUC4N3X/Levyra-deepsound/issues) to find open bugs and feature requests.
-- Translate strings in your browser on [Weblate](https://hosted.weblate.org/projects/levyra/android/) without any local Git setup.
+- Translate strings in your browser on [Crowdin](https://crowdin.com/project/levyra) without any local Git setup; see [docs/LOCALIZATION.md](../docs/LOCALIZATION.md).
 - Check the [contributor roadmap section](../docs/site/roadmap.md#open-to-contributors) to see which project tracks are open to community pull requests.
 
 Before starting on an issue, read its comments to confirm nobody is already working on it, and leave a short note if you plan to take it.

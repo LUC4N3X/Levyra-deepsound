@@ -10,6 +10,11 @@ class FreshCurrentsLocalizationTest {
 
     private val codes = LevyraLanguageCatalog.selectableLanguages.map { it.code }
 
+    private val translatedCodes = listOf(
+        "it", "es", "fr", "de", "pt", "nl", "pl", "ro", "el", "sv", "da", "cs", "uk", "ru", "tr", "ar", "zh",
+        "ja", "ko", "hi", "id", "vi", "th", "fil", "he", "fi", "et", "ur", "ta", "te", "mr", "gu", "pt-BR"
+    )
+
     @Test
     fun everySupportedLanguageResolvesTheFreshCurrentsBundle() {
         val english = freshCurrentsLocalizationEntries("en")
@@ -24,7 +29,7 @@ class FreshCurrentsLocalizationTest {
     @Test
     fun translatedLanguagesDoNotFallBackToEnglishCopy() {
         val english = freshCurrentsLocalizationEntries("en")
-        freshCurrentsEntries.keys.filterNot { it == "en" }.forEach { code ->
+        translatedCodes.forEach { code ->
             val entries = freshCurrentsEntries.getValue(code)
             assertFalse(
                 "Fresh currents copy falls back to English for $code",

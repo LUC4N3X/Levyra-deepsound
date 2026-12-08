@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Liên kết phát hiện: {n}</string>
+    <string name="bulk_link_capture_duplicates">Trùng lặp: {n}</string>
+    <string name="bulk_link_capture_found">Bài hát tìm thấy: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Không nhận dạng được bài hát nào từ các liên kết này</string>
+    <string name="bulk_link_capture_playlist_name">Liên kết đã thu thập</string>
+    <string name="bulk_link_capture_resolving">Liên kết cần kiểm tra: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Lưu danh sách phát</string>
+    <string name="bulk_link_capture_title">Nhiều liên kết</string>
+    <string name="bulk_link_capture_unrecognized">Không nhận dạng được: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Loa ảo dành cho tai nghe. Tùy chọn; âm thanh gốc khi tắt.</string>
+    <string name="headphone_audio_title">Không gian tai nghe</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Tạm thời tải các bài tiếp theo vào bộ nhớ đệm để vẫn nghe được khi kết nối không ổn định. Có thể dùng thêm dữ liệu và dung lượng lưu trữ.</string>
+    <string name="advanced_prefetch_mobile_description">Tải trước các bài tiếp theo cả khi dùng dữ liệu di động. Có thể tốn nhiều dung lượng.</string>
+    <string name="advanced_prefetch_mobile_title">Dùng dữ liệu di động</string>
+    <string name="advanced_prefetch_off">Tắt</string>
+    <string name="advanced_prefetch_title">Tải trước nâng cao</string>
+    <string name="advanced_prefetch_tracks_template">{count} bài</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Thêm từ %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Hủy tải xuống</string>
+    <string name="artist_catalog_cancel_download_body">Các bài đã tải xuống vẫn ở trên thiết bị. Các bài trong hàng đợi sẽ không được tải.</string>
+    <string name="artist_catalog_cancel_download_title">Hủy tải xuống?</string>
+    <string name="artist_catalog_download_all_songs">Tải xuống tất cả bài hát</string>
+    <string name="artist_catalog_download_started_hint">Đã bắt đầu tải xuống. Nhấn Tải xuống lần nữa để hủy</string>
+    <string name="artist_catalog_keep_downloading">Tiếp tục</string>
+    <string name="artist_catalog_play_all_songs">Phát tất cả bài hát</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Phát nhạc</string>
+    <string name="audio_tabs_smart">Thông minh</string>
+    <string name="audio_tabs_sound">Âm thanh</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Bài đã phân tích</string>
+    <string name="auto_mix_analysis_cache">Bộ nhớ đệm phân tích</string>
+    <string name="auto_mix_automatic">Kiểu tự động</string>
+    <string name="auto_mix_automatic_detail">Chọn beat mix, vòng lặp, bass swap hoặc filter sweep cho từng cặp bài</string>
+    <string name="auto_mix_balanced">Cân bằng</string>
+    <string name="auto_mix_beats">nhịp</string>
+    <string name="auto_mix_cancel">Hủy</string>
+    <string name="auto_mix_clear">Dọn sạch</string>
+    <string name="auto_mix_club">Club</string>
+    <string name="auto_mix_crossfade">Chuyển mờ chéo</string>
+    <string name="auto_mix_delete">Xóa</string>
+    <string name="auto_mix_description">Chuyển bài khớp nhịp được phân tích ngay trên thiết bị này. Khi hai bài không hợp nhau, hệ thống dùng chuyển mờ chéo thông thường.</string>
+    <string name="auto_mix_download">Tải xuống</string>
+    <string name="auto_mix_downloading">Đang tải xuống</string>
+    <string name="auto_mix_failed">Tải xuống thất bại</string>
+    <string name="auto_mix_gapless">Liền mạch</string>
+    <string name="auto_mix_harmonic">Mix hòa âm</string>
+    <string name="auto_mix_harmonic_detail">Ưu tiên chuyển bài giữa các giọng tương thích</string>
+    <string name="auto_mix_installed">Đã cài đặt</string>
+    <string name="auto_mix_intensity">Cường độ mix</string>
+    <string name="auto_mix_key">Giọng</string>
+    <string name="auto_mix_length">Độ dài</string>
+    <string name="auto_mix_loop">Vòng lặp</string>
+    <string name="auto_mix_model">Mô hình nhịp nơ-ron</string>
+    <string name="auto_mix_model_detail">Tải xuống tùy chọn. Cải thiện nhận diện nhịp và phách mạnh; nếu không có, hệ thống dùng phân tích tín hiệu.</string>
+    <string name="auto_mix_neural">Phân tích nơ-ron</string>
+    <string name="auto_mix_not_installed">Chưa cài đặt</string>
+    <string name="auto_mix_now_playing">Đang phát</string>
+    <string name="auto_mix_off">Tắt</string>
+    <string name="auto_mix_phase_analyzing">Đang phân tích bài hát</string>
+    <string name="auto_mix_phase_fallback">Đang dùng chuyển mờ chéo</string>
+    <string name="auto_mix_phase_idle">Đang chờ lần chuyển bài tiếp theo</string>
+    <string name="auto_mix_phase_mixing">Đang mix</string>
+    <string name="auto_mix_phase_off">AutoMix đang tắt</string>
+    <string name="auto_mix_phase_ready">Sẵn sàng chuyển bài</string>
+    <string name="auto_mix_phase_unavailable">Tạm dừng: không tương thích với cài đặt phát hiện tại</string>
+    <string name="auto_mix_signal">Phân tích tín hiệu</string>
+    <string name="auto_mix_smart_loop_detail">Lặp lại 4 đến 32 nhịp ở đoạn cuối khi bài tiếp theo cần đoạn mở đầu dài hơn</string>
+    <string name="auto_mix_studio_detail">Xem trực tiếp lần chuyển bài hiện tại</string>
+    <string name="auto_mix_subtle">Nhẹ nhàng</string>
+    <string name="auto_mix_tempo_change">Thay đổi tempo</string>
+    <string name="auto_mix_transition">Kiểu chuyển</string>
+    <string name="auto_mix_transition_point">Điểm chuyển bài</string>
+    <string name="auto_mix_transitions">Chuyển bài</string>
+    <string name="auto_mix_unsupported">Không có trong bản dựng này. Hệ thống dùng phân tích tín hiệu.</string>
+    <string name="auto_mix_up_next">Tiếp theo</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Tự động tải bài hát đã thích</string>
+    <string name="automation_auto_download_favorites_subtitle">Thêm lượt tải vào hàng đợi khi bạn thích một bài hát</string>
+    <string name="automation_automation">Tự động hoá</string>
+    <string name="automation_bedtime">Lịch đi ngủ</string>
+    <string name="automation_bedtime_subtitle">Tự động bắt đầu hẹn giờ ngủ</string>
+    <string name="automation_bluetooth_resume">Tiếp tục phát khi Bluetooth kết nối lại</string>
+    <string name="automation_bluetooth_resume_subtitle">Chỉ sau khi tạm dừng do mất thiết bị âm thanh</string>
+    <string name="automation_choose_csv">Chọn CSV</string>
+    <string name="automation_duration">Thời lượng</string>
+    <string name="automation_fade_out">Nhỏ dần</string>
+    <string name="automation_fade_out_subtitle">Giảm âm lượng trước khi dừng phát</string>
+    <string name="automation_import_failed">Nhập thất bại</string>
+    <string name="automation_importing">Đang nhập…</string>
+    <string name="automation_matched">Khớp</string>
+    <string name="automation_pause_on_mute">Tạm dừng khi tắt tiếng</string>
+    <string name="automation_pause_on_mute_subtitle">Tạm dừng phát khi âm lượng phương tiện về không</string>
+    <string name="automation_playlist_name_label">Tên danh sách phát</string>
+    <string name="automation_repeat">Lặp lại</string>
+    <string name="automation_skip_unrecoverable">Bỏ qua bài sau lỗi phát không thể khắc phục</string>
+    <string name="automation_skip_unrecoverable_subtitle">Chỉ sau khi các lần khôi phục thông thường thất bại</string>
+    <string name="automation_spotify_csv_subtitle">Tạo danh sách phát từ tệp CSV xuất ra từ Spotify</string>
+    <string name="automation_spotify_csv_title">Nhập từ Spotify</string>
+    <string name="automation_start_time">Giờ bắt đầu</string>
+    <string name="automation_unmatched">Không khớp</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Mỗi thành phố đang nghe gì lúc này</string>
+    <string name="city_charts_title">Bảng xếp hạng thành phố</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Tâm trạng, thể loại và thập niên</string>
+    <string name="curated_collections_browse_title">Thêm danh sách phát</string>
+    <string name="curated_collections_decades_subtitle">Âm nhạc qua các thập niên</string>
+    <string name="curated_collections_decades_title">Thập niên</string>
+    <string name="curated_collections_everyday_subtitle">Playlist cho ngày của bạn</string>
+    <string name="curated_collections_everyday_title">Cho mọi khoảnh khắc</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Danh sách phát tuyển chọn</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Không tải được bảng xếp hạng này</string>
+    <string name="daily_top100_global">Toàn cầu</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Thử lại</string>
+    <string name="daily_top100_subtitle">Những bài hát được nghe nhiều nhất ở từng quốc gia</string>
+    <string name="daily_top100_title">Top 100 · Hôm nay</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Đang bật</string>
+    <string name="device_integration_atomic_island_detail">Tên bài, nghệ sĩ và thời gian đã phát trên đảo</string>
+    <string name="device_integration_automatic">Do hệ thống quản lý</string>
+    <string name="device_integration_background_detail">Mở cài đặt pin và tự khởi động của điện thoại để hệ thống không bao giờ dừng nhạc trong nền.</string>
+    <string name="device_integration_background_title">Phát trong nền</string>
+    <string name="device_integration_notifications_off">Thông báo của Levyra đang tắt</string>
+    <string name="device_integration_now_bar_detail">Phát nhạc trên Now Bar của màn hình khóa qua MediaSession</string>
+    <string name="device_integration_open_notifications">Cài đặt thông báo</string>
+    <string name="device_integration_oplus_lyrics_detail">Lời bài hát theo thời gian cho bảng phương tiện của hệ thống</string>
+    <string name="device_integration_standard_detail">Điều khiển trên thông báo, màn hình khóa, Bluetooth và Android Auto qua MediaSession</string>
+    <string name="device_integration_subtitle">Levyra nhận diện điện thoại và tự động dùng các tính năng đa phương tiện mà hệ thống thật sự hỗ trợ.</string>
+    <string name="device_integration_super_island_detail">Lời bài hát đồng bộ và tiến trình trên đảo khi đang phát</string>
+    <string name="device_integration_title">Tích hợp thiết bị</string>
+    <string name="device_integration_unavailable">Không khả dụng trên thiết bị này</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Khám phá cho bạn</string>
+    <string name="discovery_values_1">Nhạc mới được chọn theo gu của bạn</string>
+    <string name="discovery_values_10">Đã thêm vào khám phá trong tuần</string>
+    <string name="discovery_values_11">Đã lưu tuần này</string>
+    <string name="discovery_values_12">Phát hành mới</string>
+    <string name="discovery_values_13">Từ nghệ sĩ bạn theo dõi</string>
+    <string name="discovery_values_14">Vì bạn nghe {track}</string>
+    <string name="discovery_values_15">Nghệ sĩ tương tự</string>
+    <string name="discovery_values_16">Thịnh hành gần bạn</string>
+    <string name="discovery_values_17">Biên tập viên chọn</string>
+    <string name="discovery_values_18">Đang tìm nhạc mới cho bạn…</string>
+    <string name="discovery_values_19">Không thể tải đề xuất.</string>
+    <string name="discovery_values_2">Bắt đầu khám phá</string>
+    <string name="discovery_values_20">Thử lại</string>
+    <string name="discovery_values_21">Hiện bạn đã xem hết. Hãy quay lại sau để nhận đề xuất mới.</string>
+    <string name="discovery_values_22">Không có bản nghe thử cho bài hát này.</string>
+    <string name="discovery_values_23">Vuốt phải để lưu, vuốt trái để bỏ qua</string>
+    <string name="discovery_values_24">Mở các khám phá đã lưu</string>
+    <string name="discovery_values_25">{title} của {artist}</string>
+    <string name="discovery_values_26">Không thể lưu bài hát này.</string>
+    <string name="discovery_values_27">Đóng</string>
+    <string name="discovery_values_28">Đề xuất mới</string>
+    <string name="discovery_values_29">Đang tải bản nghe thử…</string>
+    <string name="discovery_values_3">Lưu</string>
+    <string name="discovery_values_30">Khám phá hằng ngày của bạn</string>
+    <string name="discovery_values_31">Giống {track} của {artist}</string>
+    <string name="discovery_values_32">Dành cho người hâm mộ {artist}</string>
+    <string name="discovery_values_4">Bỏ qua</string>
+    <string name="discovery_values_5">Hoàn tác</string>
+    <string name="discovery_values_6">Phát bản nghe thử</string>
+    <string name="discovery_values_7">Tạm dừng bản nghe thử</string>
+    <string name="discovery_values_8">Phát toàn bộ bài hát</string>
+    <string name="discovery_values_9">Khám phá trong tuần</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Đã tải %1$d/%2$d</string>
+    <string name="download_progress_failed_pattern">%1$d lỗi</string>
+    <string name="download_progress_minimize">Thu nhỏ</string>
+    <string name="download_progress_open_downloads">Mở mục tải xuống</string>
+    <string name="download_progress_queued_pattern">Đang chờ: %1$d</string>
+    <string name="download_progress_show_details">Hiện chi tiết tải xuống</string>
+    <string name="download_progress_total_pattern">Tổng %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Tốt nhất hiện có</string>
+    <string name="download_quality_checking">Đang kiểm tra chất lượng khả dụng</string>
+    <string name="download_quality_checking_more">Đang kiểm tra thêm nguồn…</string>
+    <string name="download_quality_compact">Tiết kiệm dữ liệu</string>
+    <string name="download_quality_compressed">Đã nén</string>
+    <string name="download_quality_error_body">Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="download_quality_error_title">Không thể kiểm tra chất lượng</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Chất lượng cao</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Chất lượng đã chọn không còn khả dụng. Hãy thử lại hoặc chọn chất lượng khác.</string>
+    <string name="download_quality_retry">Thử lại</string>
+    <string name="download_quality_standard">Chất lượng tiêu chuẩn</string>
+    <string name="download_quality_title">Chất lượng tải xuống</string>
+    <string name="download_quality_unavailable_body">Hiện không thể lưu bài hát này từ bất kỳ nguồn khả dụng nào.</string>
+    <string name="download_quality_unavailable_title">Không có nguồn tải xuống được</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Xóa bài hát này khỏi mục tải xuống?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Nhạc mới</string>
+    <string name="editorial_pick_label_happy">Good vibes</string>
+    <string name="editorial_pick_label_rising">Tài năng mới</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Hit viral</string>
+    <string name="editorial_pick_title_fresh">Mới trong tuần</string>
+    <string name="editorial_pick_title_happy">Tâm trạng vui</string>
+    <string name="editorial_pick_title_rising">Nghệ sĩ đang lên</string>
+    <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">Đang viral</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Khôi phục và cải thiện</string>
+    <string name="enhanced_audio_subtitle">Khôi phục chi tiết bị mất khi nén có tổn hao và giữ nguyên luồng gốc khi việc cải thiện không có lợi.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} ngày trước</string>
+    <string name="explore_editorial_hours_ago">{count} giờ trước</string>
+    <string name="explore_editorial_just_now">Vừa xong</string>
+    <string name="explore_editorial_minutes_ago">{count} phút trước</string>
+    <string name="explore_editorial_news_more">Thêm tin</string>
+    <string name="explore_editorial_news_title">Tin âm nhạc</string>
+    <string name="explore_editorial_read_story">Đọc bài viết</string>
+    <string name="explore_editorial_releases_title">Phát hành trong tuần</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Các mix tạo từ thói quen nghe của bạn</string>
+    <string name="explore_for_you_title">Dành cho bạn</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Mộc</string>
+    <string name="audio_preset_classical">Cổ điển</string>
+    <string name="audio_preset_device_tune">Tinh chỉnh thiết bị</string>
+    <string name="audio_preset_electronic">Điện tử</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Nhập</string>
+    <string name="playlist_import_copy_body">Dán liên kết playlist từ một dịch vụ nhạc được hỗ trợ hoặc nội dung của bản sao lưu tương thích. Levyra sẽ nhận diện các bài hát và tạo playlist trong thư viện của bạn.</string>
+    <string name="playlist_import_copy_cancel">Hủy</string>
+    <string name="playlist_import_copy_note">Các bài hát đã nhập được đối chiếu với danh mục Levyra để đảm bảo phát ổn định.</string>
+    <string name="playlist_import_copy_placeholder">Dán liên kết hoặc nội dung bản sao lưu…</string>
+    <string name="playlist_import_copy_subtitle">Từ các dịch vụ nhạc được hỗ trợ và bản sao lưu tương thích</string>
+    <string name="playlist_import_copy_title">Nhập playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Mọi lúc</string>
+    <string name="fresh_discovery_allow_favorites_description">Bài yêu thích vẫn có thể xuất hiện dù bạn đã nghe</string>
+    <string name="fresh_discovery_allow_favorites_title">Cho phép bài yêu thích</string>
+    <string name="fresh_discovery_days30">30 ngày</string>
+    <string name="fresh_discovery_days7">7 ngày</string>
+    <string name="fresh_discovery_days90">90 ngày</string>
+    <string name="fresh_discovery_description">Không đề xuất lại những bài bạn đã nghe trong gợi ý và hàng đợi tự động. Bài bạn tự chọn luôn được phát.</string>
+    <string name="fresh_discovery_title">Khám phá mới</string>
+    <string name="fresh_discovery_window_description">Bỏ qua các bài đã nghe trong khoảng thời gian này</string>
+    <string name="fresh_discovery_window_title">Khoảng thời gian loại trừ</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Dữ liệu bảng xếp hạng: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Đang tạo bảng xếp hạng…</string>
+    <string name="genre_chart_shelf_subtitle">Bảng xếp hạng theo thể loại</string>
+    <string name="genre_chart_shelf_title">Hit theo thể loại</string>
+    <string name="genre_chart_show_all">Hiện tất cả</string>
+    <string name="genre_chart_show_less">Thu gọn</string>
+    <string name="genre_chart_subtitle">Những bài hát được nghe nhiều nhất của thể loại</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Văn bản: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Tóm tắt về thể loại</string>
+    <string name="genre_discovery_albums_title">Những album được yêu thích nhất</string>
+    <string name="genre_discovery_apple_credit">Tuyển chọn của biên tập viên: Apple Music</string>
+    <string name="genre_discovery_artists_title">Nghệ sĩ để khám phá</string>
+    <string name="genre_discovery_read_less">Thu gọn</string>
+    <string name="genre_discovery_read_more">Đọc thêm</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Video âm nhạc thịnh hành</string>
+    <string name="home_video_shelf_title">Video âm nhạc mới</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Tất cả ngôn ngữ</string>
+    <string name="language_picker_clear_search">Xóa tìm kiếm</string>
+    <string name="language_picker_greeting">Xin chào</string>
+    <string name="language_picker_no_results">Không tìm thấy ngôn ngữ</string>
+    <string name="language_picker_search">Tìm ngôn ngữ</string>
+    <string name="language_picker_suggested">Đề xuất</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Chưa có album nào</string>
+    <string name="library_empty_values_1">Lưu một album và nó sẽ xuất hiện ở đây.</string>
+    <string name="library_empty_values_2">Chưa có nghệ sĩ nào</string>
+    <string name="library_empty_values_3">Theo dõi nghệ sĩ để luôn ở gần họ.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">GẦN ĐÂY</string>
+    <string name="queue_section_played">Đã phát</string>
+    <string name="queue_section_up_next">Tiếp theo</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Quảng cáo</string>
+    <string name="live_radio_reconnecting">Đang kết nối lại…</string>
+    <string name="live_radio_song_artwork_subtitle">Hiển thị ảnh bìa bài hát đang phát trên Android Auto, thông báo và màn hình khóa thay cho logo của đài.</string>
+    <string name="live_radio_song_artwork_title">Ảnh bìa bài hát trên radio</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Hiển thị đài đã lưu trong khi kết nối lại</string>
+    <string name="live_radio_categories">Danh mục</string>
+    <string name="live_radio_category_labels_0">Phổ biến</string>
+    <string name="live_radio_category_labels_1">Âm nhạc</string>
+    <string name="live_radio_category_labels_10">Tin tức</string>
+    <string name="live_radio_category_labels_11">Trò chuyện</string>
+    <string name="live_radio_category_labels_12">Thể thao</string>
+    <string name="live_radio_category_labels_13">Địa phương</string>
+    <string name="live_radio_category_labels_14">Toàn thế giới</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Điện tử</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Cổ điển</string>
+    <string name="live_radio_countries">Quốc gia</string>
+    <string name="live_radio_explore_subtitle">Đài trực tiếp</string>
+    <string name="live_radio_internet_required">Cần Internet để nghe radio trực tiếp</string>
+    <string name="live_radio_languages">Ngôn ngữ</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Tải thêm</string>
+    <string name="live_radio_no_stations">Không có đài trực tiếp phù hợp</string>
+    <string name="live_radio_popular_in">Phổ biến tại %s</string>
+    <string name="live_radio_search_hint">Tìm theo tên, quốc gia, thẻ hoặc ngôn ngữ</string>
+    <string name="live_radio_stream_unavailable">Luồng trực tiếp không khả dụng</string>
+    <string name="live_radio_subtitle">Các đài phát trực tiếp trên khắp thế giới</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Toàn thế giới</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Thêm tùy chọn thời gian</string>
+    <string name="lyrics_sync_apply">Áp dụng</string>
+    <string name="lyrics_sync_device_scope">Độ trễ đầu ra âm thanh</string>
+    <string name="lyrics_sync_device_scope_hint">Áp dụng cho mọi bài hát trên đầu ra âm thanh này</string>
+    <string name="lyrics_sync_earlier_action">Lời sớm hơn</string>
+    <string name="lyrics_sync_earlier_state_template">Lời sớm hơn {value}</string>
+    <string name="lyrics_sync_hint">Giá trị dương làm lời hiện trễ hơn, giá trị âm làm lời hiện sớm hơn.</string>
+    <string name="lyrics_sync_in_sync">Lời đã đồng bộ</string>
+    <string name="lyrics_sync_invalid_input">Nhập giá trị từ −30 đến +30 giây</string>
+    <string name="lyrics_sync_later_action">Lời trễ hơn</string>
+    <string name="lyrics_sync_later_state_template">Lời trễ hơn {value}</string>
+    <string name="lyrics_sync_manual_label">Giây</string>
+    <string name="lyrics_sync_title">Thời gian lời bài hát</string>
+    <string name="lyrics_sync_track_scope">Bài hát này</string>
+    <string name="lyrics_sync_track_scope_hint">Chỉ lưu cho bài hát này</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Tự động (theo ngôn ngữ)</string>
+    <string name="music_region_title">Khu vực âm nhạc</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Bởi {author}</string>
+    <string name="news_reader_close">Đóng</string>
+    <string name="news_reader_read_on">Đọc trên {source}</string>
+    <string name="news_reader_reading_time">{count} phút đọc</string>
+    <string name="news_reader_unavailable">Toàn văn bản tin này chưa có ở đây.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Cân bằng âm lượng giữa các bài với một mức cố định cho mỗi bài, để đoạn nhỏ và đoạn lớn vẫn giữ nguyên như bản thu.</string>
+    <string name="volume_normalization_title">Chuẩn hóa âm lượng</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Nghe nhiều nhất</string>
+    <string name="offline_queue_offline_mixes">Bản phối ngoại tuyến</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Chọn từ 1 đến {max} bài tiếp theo.</string>
+    <string name="offline_queue_prefetch_custom_title">Số bài tùy chỉnh</string>
+    <string name="offline_queue_preloading">Tải trước</string>
+    <string name="offline_queue_recently_downloaded">Tải xuống gần đây</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Quyết định giao diện của Levyra. Thấy ngay lập tức.</string>
+    <string name="onboarding_appearance_dark">Tối</string>
+    <string name="onboarding_appearance_dark_body">Sâu lắng và cuốn hút, dành cho buổi tối</string>
+    <string name="onboarding_appearance_footnote">Bạn có thể đổi bất cứ lúc nào trong Theme Studio.</string>
+    <string name="onboarding_appearance_light">Sáng</string>
+    <string name="onboarding_appearance_light_body">Tươi sáng và sắc nét, dành cho ban ngày</string>
+    <string name="onboarding_appearance_title">Chọn phong cách</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Chọn ít nhất 3 nghệ sĩ yêu thích. Chúng tôi sẽ gợi ý nhạc dựa trên họ.</string>
+    <string name="onboarding_artist_empty">Không tìm thấy nghệ sĩ trong các gợi ý này.</string>
+    <string name="onboarding_artist_title">Âm nhạc của bạn bắt đầu từ đây</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Khám phá nghệ sĩ, bản phát hành mới và âm nhạc hợp với bạn.</string>
+    <string name="onboarding_intro_title">Đúng gu của bạn</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Mới: kết nối YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Kết nối YouTube Music để tìm lại danh sách phát, bài hát đã thích và thư viện của bạn.</string>
+    <string name="onboarding_youtube_music_checking">Đang kiểm tra tài khoản…</string>
+    <string name="onboarding_youtube_music_connect">Kết nối YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Duyệt và nhập danh sách phát cùng bài hát đã thích bất cứ lúc nào.</string>
+    <string name="onboarding_youtube_music_connected_title">Đã kết nối tài khoản</string>
+    <string name="onboarding_youtube_music_generic_error">Kết nối không thành công. Hãy thử lại hoặc tiếp tục không cần tài khoản.</string>
+    <string name="onboarding_youtube_music_login">Đăng nhập YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">Không thể kết nối với YouTube Music. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra vẫn hoạt động khi không có tài khoản. Bạn có thể kết nối sau trong Cài đặt.</string>
+    <string name="onboarding_youtube_music_optional_title">Hoàn toàn tùy chọn</string>
+    <string name="onboarding_youtube_music_retry">Thử lại</string>
+    <string name="onboarding_youtube_music_secure_body">Bạn đăng nhập trên trang của Google, không phải biểu mẫu của Levyra. Phiên được mã hóa trên thiết bị này.</string>
+    <string name="onboarding_youtube_music_secure_title">Đăng nhập bằng Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Chưa hoàn tất đăng nhập. Hãy thử lại hoặc tiếp tục không cần tài khoản.</string>
+    <string name="onboarding_youtube_music_skip">Tiếp tục không cần tài khoản</string>
+    <string name="onboarding_youtube_music_title">Nhạc của bạn, cả ở đây</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Sáng</string>
+    <string name="orbit_eq_center">Giữa</string>
+    <string name="orbit_eq_compare">Nhấn giữ để so sánh</string>
+    <string name="orbit_eq_forward">Gần</string>
+    <string name="orbit_eq_headroom">Khoảng dự trữ</string>
+    <string name="orbit_eq_open">Thoáng</string>
+    <string name="orbit_eq_pad_description">Quỹ đạo âm sắc</string>
+    <string name="orbit_eq_reset_poles">Đặt lại các cực</string>
+    <string name="orbit_eq_save">Lưu thành cấu hình</string>
+    <string name="orbit_eq_subtitle">Kéo điểm: càng gần mép, âm sắc càng rõ</string>
+    <string name="orbit_eq_title">Quỹ đạo</string>
+    <string name="orbit_eq_warm">Ấm</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Cấu hình đang dùng</string>
+    <string name="parametric_eq_add_band">Thêm bộ lọc</string>
+    <string name="parametric_eq_bands">Bộ lọc</string>
+    <string name="parametric_eq_frequency">Tần số</string>
+    <string name="parametric_eq_gain">Độ lợi</string>
+    <string name="parametric_eq_graphic_eq">EQ đồ họa</string>
+    <string name="parametric_eq_high_shelf">Kệ cao</string>
+    <string name="parametric_eq_import_hint">Dán cấu hình GraphicEQ hoặc ParametricEQ, hoặc mở tệp văn bản</string>
+    <string name="parametric_eq_invalid_detail">Kiểm tra loại bộ lọc, tần số, độ lợi và giá trị Q</string>
+    <string name="parametric_eq_low_shelf">Kệ thấp</string>
+    <string name="parametric_eq_parametric_eq">EQ tham số</string>
+    <string name="parametric_eq_parametric_subtitle">Bộ lọc chính xác cho AutoEQ và tinh chỉnh tùy chỉnh</string>
+    <string name="parametric_eq_peak">Đỉnh</string>
+    <string name="parametric_eq_q_factor">Hệ số Q</string>
+    <string name="parametric_eq_remove_band">Xóa bộ lọc</string>
+    <string name="parametric_eq_reset">Đặt lại EQ tham số</string>
+    <string name="parametric_eq_save_profile">Lưu cấu hình</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Đang dùng</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Dải %d</string>
+    <string name="parametric_profile_built_in">Tích hợp</string>
+    <string name="parametric_profile_copy_name">Bản sao %s</string>
+    <string name="parametric_profile_copy_name_numbered">Bản sao %1$s %2$d</string>
+    <string name="parametric_profile_delete">Xóa</string>
+    <string name="parametric_profile_delete_message">Cấu hình này sẽ bị xóa khỏi thiết bị.</string>
+    <string name="parametric_profile_delete_title">Xóa “%s”?</string>
+    <string name="parametric_profile_discard">Bỏ</string>
+    <string name="parametric_profile_discard_message">Các thay đổi của cấu hình này chưa được lưu.</string>
+    <string name="parametric_profile_discard_title">Bỏ thay đổi?</string>
+    <string name="parametric_profile_duplicate">Nhân bản</string>
+    <string name="parametric_profile_edit">Chỉnh sửa</string>
+    <string name="parametric_profile_empty_custom">Tạo hoặc nhân bản cấu hình để định hình âm thanh của bạn</string>
+    <string name="parametric_profile_flat">Phẳng</string>
+    <string name="parametric_profile_invalid_number">Nhập một số hợp lệ</string>
+    <string name="parametric_profile_keep_editing">Tiếp tục chỉnh sửa</string>
+    <string name="parametric_profile_limit_reached">Bạn có thể giữ tối đa 24 cấu hình</string>
+    <string name="parametric_profile_name_required">Nhập tên</string>
+    <string name="parametric_profile_name_taken">Bạn đã có cấu hình trùng tên</string>
+    <string name="parametric_profile_new_profile">Cấu hình mới</string>
+    <string name="parametric_profile_previewing">Bạn nghe thay đổi trực tiếp cho đến khi lưu</string>
+    <string name="parametric_profile_profile_name">Tên cấu hình</string>
+    <string name="parametric_profile_profile_options">Tùy chọn cấu hình</string>
+    <string name="parametric_profile_profiles">Cấu hình</string>
+    <string name="parametric_profile_range">Từ %1$s đến %2$s</string>
+    <string name="parametric_profile_rename">Đổi tên</string>
+    <string name="parametric_profile_response_curve">Đáp tuyến tần số</string>
+    <string name="parametric_profile_save">Lưu</string>
+    <string name="parametric_profile_your_profiles">Cấu hình của bạn</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Bộ sưu tập</string>
+    <string name="personal_collection_values_1">Bộ sưu tập cá nhân</string>
+    <string name="personal_collection_values_10">URL danh sách phát</string>
+    <string name="personal_collection_values_11">Tên người dùng (tùy chọn)</string>
+    <string name="personal_collection_values_12">Mật khẩu (tùy chọn)</string>
+    <string name="personal_collection_values_13">Levyra chỉ kết nối với máy chủ của bạn. Liên kết và mật khẩu ở lại trên thiết bị này.</string>
+    <string name="personal_collection_values_14">Cho phép HTTP không mã hóa</string>
+    <string name="personal_collection_values_15">Chỉ dùng cho máy chủ đáng tin cậy, như máy chủ trong mạng gia đình.</string>
+    <string name="personal_collection_values_16">Tiếp tục</string>
+    <string name="personal_collection_values_17">Đang đọc danh sách phát…</string>
+    <string name="personal_collection_values_18">Tên bộ sưu tập</string>
+    <string name="personal_collection_values_19">Mục đã bỏ qua: {n}</string>
+    <string name="personal_collection_values_2">Chưa có bộ sưu tập</string>
+    <string name="personal_collection_values_20">Mục trùng đã gộp: {n}</string>
+    <string name="personal_collection_values_21">Bản nhạc dùng HTTP: {n}</string>
+    <string name="personal_collection_values_22">Tự động làm mới</string>
+    <string name="personal_collection_values_23">Kiểm tra thay đổi khoảng hai lần mỗi ngày khi trực tuyến</string>
+    <string name="personal_collection_values_24">Nhập</string>
+    <string name="personal_collection_values_25">Tải xuống tất cả</string>
+    <string name="personal_collection_values_26">Làm mới</string>
+    <string name="personal_collection_values_27">Đang làm mới…</string>
+    <string name="personal_collection_values_28">Cài đặt bộ sưu tập</string>
+    <string name="personal_collection_values_29">Xóa bộ sưu tập</string>
+    <string name="personal_collection_values_3">Phát trực tuyến và tải nhạc của riêng bạn từ máy chủ web bằng danh sách phát M3U hoặc JSON.</string>
+    <string name="personal_collection_values_30">Xóa “{name}”?</string>
+    <string name="personal_collection_values_31">Bộ sưu tập sẽ rời khỏi thư viện. Bài hát đã tải xuống vẫn ở trên thiết bị.</string>
+    <string name="personal_collection_values_32">Xóa bản tải xuống</string>
+    <string name="personal_collection_values_33">Xóa {n} bài hát đã tải xuống khỏi thiết bị này?</string>
+    <string name="personal_collection_values_34">Đã cập nhật {date}</string>
+    <string name="personal_collection_values_35">Ngoại tuyến: {n}</string>
+    <string name="personal_collection_values_36">Nhập từ tệp</string>
+    <string name="personal_collection_values_37">Đang hiển thị bản đã lưu</string>
+    <string name="personal_collection_values_38">Đã là mới nhất</string>
+    <string name="personal_collection_values_39">Thêm {added} · Xóa {removed}</string>
+    <string name="personal_collection_values_4">Thêm bộ sưu tập</string>
+    <string name="personal_collection_values_40">Bộ sưu tập này không có bản nhạc</string>
+    <string name="personal_collection_values_41">Chỉ có thể phát trực tuyến bản nhạc này</string>
+    <string name="personal_collection_values_42">Máy chủ không gửi tệp âm thanh</string>
+    <string name="personal_collection_values_43">Không thể kết nối máy chủ. Hãy kiểm tra kết nối.</string>
+    <string name="personal_collection_values_44">Máy chủ phản hồi quá lâu.</string>
+    <string name="personal_collection_values_45">Truy cập bị từ chối. Hãy kiểm tra tên người dùng và mật khẩu.</string>
+    <string name="personal_collection_values_46">Không tìm thấy danh sách phát trên máy chủ.</string>
+    <string name="personal_collection_values_47">Máy chủ trả về lỗi.</string>
+    <string name="personal_collection_values_48">Kết nối bảo mật thất bại. Chứng chỉ không đáng tin cậy.</string>
+    <string name="personal_collection_values_49">Liên kết này dùng HTTP không mã hóa. Hãy cho phép HTTP để tiếp tục.</string>
+    <string name="personal_collection_values_5">Bộ sưu tập mới</string>
+    <string name="personal_collection_values_50">Địa chỉ mạng cục bộ không được phép cho bộ sưu tập này.</string>
+    <string name="personal_collection_values_51">Không thể dùng địa chỉ này.</string>
+    <string name="personal_collection_values_52">Danh sách phát quá lớn.</string>
+    <string name="personal_collection_values_53">Liên kết mở ra trang web, không phải danh sách phát.</string>
+    <string name="personal_collection_values_54">Danh sách phát trống.</string>
+    <string name="personal_collection_values_55">Đây là tệp kê khai phát trực tuyến HLS, không phải danh sách nhạc.</string>
+    <string name="personal_collection_values_56">Không phải danh sách phát M3U hoặc JSON hợp lệ.</string>
+    <string name="personal_collection_values_57">Không có bản nhạc phát được. Đường dẫn tương đối cần liên kết danh sách phát hoặc baseUrl.</string>
+    <string name="personal_collection_values_58">Không thể lưu bộ sưu tập.</string>
+    <string name="personal_collection_values_59">Đã xảy ra lỗi. Hãy thử lại.</string>
+    <string name="personal_collection_values_6">Tệp danh sách phát</string>
+    <string name="personal_collection_values_60">Cho phép truy cập mạng cục bộ</string>
+    <string name="personal_collection_values_61">Levyra cần quyền này để kết nối với máy chủ trong mạng gia đình của bạn.</string>
+    <string name="personal_collection_values_62">Cho phép</string>
+    <string name="personal_collection_values_7">M3U, M3U8 hoặc JSON trên thiết bị này</string>
+    <string name="personal_collection_values_8">Liên kết danh sách phát</string>
+    <string name="personal_collection_values_9">Nhập từ máy chủ của bạn và luôn cập nhật</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Nghệ sĩ bạn thường nghe</string>
+    <string name="personalized_search_back_to_album">Quay lại album %s</string>
+    <string name="personalized_search_find_more_like">Tìm thêm bài giống %s</string>
+    <string name="personalized_search_search_artist">Tìm nghệ sĩ %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Bộ đệm sau gián đoạn</string>
+    <string name="playback_buffer_automatic">Tự động</string>
+    <string name="playback_buffer_automatic_detail">Dùng cùng cơ chế đệm thích ứng mà Levyra thường chọn cho thiết bị này.</string>
+    <string name="playback_buffer_balanced">Cân bằng</string>
+    <string name="playback_buffer_custom">Tùy chỉnh</string>
+    <string name="playback_buffer_custom_detail">Được lưu ngay và áp dụng vào lần khởi động trình phát tiếp theo. Nội dung đang phát không bị gián đoạn; quá trình khôi phục có thể tạm thời tăng bộ đệm.</string>
+    <string name="playback_buffer_description">Chọn lượng nội dung Levyra chuẩn bị trước. Bộ đệm lớn hơn có thể xử lý gián đoạn tốt hơn, nhưng dùng nhiều bộ nhớ hơn và có thể làm chậm lúc bắt đầu.</string>
+    <string name="playback_buffer_high">Cao</string>
+    <string name="playback_buffer_maximum">Bộ đệm tối đa</string>
+    <string name="playback_buffer_minimum">Bộ đệm tối thiểu</string>
+    <string name="playback_buffer_presets">Cấu hình sẵn</string>
+    <string name="playback_buffer_reduced">Thấp</string>
+    <string name="playback_buffer_restore_automatic">Khôi phục tự động</string>
+    <string name="playback_buffer_start">Bộ đệm khởi động</string>
+    <string name="playback_buffer_title">Bộ đệm phát</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Tự động đồng bộ</string>
+    <string name="playlist_sync_auto_sync_body">Sau khi chỉnh sửa và khi bạn mở Levyra</string>
+    <string name="playlist_sync_complete">Đã đồng bộ xong</string>
+    <string name="playlist_sync_create_new">Tạo danh sách phát mới</string>
+    <string name="playlist_sync_create_new_body">Riêng tư, trên {name}</string>
+    <string name="playlist_sync_error_account">Danh sách phát này được đồng bộ với một tài khoản YouTube Music khác.</string>
+    <string name="playlist_sync_error_already_linked">Danh sách phát đó đã được đồng bộ với một danh sách phát khác của Levyra.</string>
+    <string name="playlist_sync_error_missing">Danh sách phát trên YouTube Music không còn nữa. Dừng đồng bộ để liên kết danh sách khác.</string>
+    <string name="playlist_sync_error_network">Không có kết nối. Hãy thử lại sau.</string>
+    <string name="playlist_sync_error_service">YouTube Music không chấp nhận yêu cầu. Hãy thử lại sau.</string>
+    <string name="playlist_sync_error_sign_in">Phiên YouTube Music của bạn đã hết hạn. Hãy đăng nhập lại.</string>
+    <string name="playlist_sync_intro">Giữ danh sách phát này giống nhau trên Levyra và YouTube Music. Bài hát thêm hoặc xóa ở một bên cũng xuất hiện ở bên kia.</string>
+    <string name="playlist_sync_keep_synced">Luôn đồng bộ</string>
+    <string name="playlist_sync_kept_albums">{count} bài hát bị xóa trên YouTube Music thuộc các album ở đây và vẫn ở lại Levyra</string>
+    <string name="playlist_sync_last_synced">Lần đồng bộ cuối {time}</string>
+    <string name="playlist_sync_link_existing">Hoặc liên kết một danh sách phát của bạn</string>
+    <string name="playlist_sync_linked">Đã đồng bộ với YouTube Music</string>
+    <string name="playlist_sync_loading">Đang tải danh sách phát của bạn…</string>
+    <string name="playlist_sync_menu_action">Đồng bộ với YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Bạn chưa có danh sách phát nào để liên kết</string>
+    <string name="playlist_sync_not_synced">Chưa đồng bộ</string>
+    <string name="playlist_sync_open">Mở trong YouTube Music</string>
+    <string name="playlist_sync_ready">{count} bài hát sẵn sàng đồng bộ</string>
+    <string name="playlist_sync_rejected">YouTube Music không chấp nhận {count} bài hát</string>
+    <string name="playlist_sync_retry">Thử lại</string>
+    <string name="playlist_sync_sign_in">Đăng nhập</string>
+    <string name="playlist_sync_signed_out_body">Đăng nhập tài khoản YouTube Music để đồng bộ danh sách phát này.</string>
+    <string name="playlist_sync_signed_out_title">Kết nối YouTube Music</string>
+    <string name="playlist_sync_sync_now">Đồng bộ ngay</string>
+    <string name="playlist_sync_syncing">Đang đồng bộ…</string>
+    <string name="playlist_sync_title">Đồng bộ YouTube Music</string>
+    <string name="playlist_sync_unlink">Dừng đồng bộ</string>
+    <string name="playlist_sync_unlink_body">Cả hai danh sách phát giữ nguyên</string>
+    <string name="playlist_sync_unmatched">{count} bài hát không có phiên bản trên YouTube Music và chỉ ở lại Levyra</string>
+    <string name="playlist_sync_up_to_date">Đã cập nhật</string>
+    <string name="playlist_sync_waiting">Một số thao tác xóa đang chờ đến khi YouTube Music trả về toàn bộ danh sách phát</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Xóa lịch sử</string>
+    <string name="podcast_continue_listening">Nghe tiếp</string>
+    <string name="podcast_discover">Khám phá</string>
+    <string name="podcast_empty_library">Đăng ký chương trình để lưu tại đây</string>
+    <string name="podcast_episodes">Tập</string>
+    <string name="podcast_history">Lịch sử</string>
+    <string name="podcast_load_failed">Không tải được podcast. Hãy kiểm tra kết nối.</string>
+    <string name="podcast_load_more">Tải thêm tập</string>
+    <string name="podcast_mark_played">Đánh dấu đã nghe</string>
+    <string name="podcast_mark_unplayed">Đánh dấu chưa nghe</string>
+    <string name="podcast_minutes_left">Còn %d phút</string>
+    <string name="podcast_no_results">Không tìm thấy podcast</string>
+    <string name="podcast_played">Đã nghe</string>
+    <string name="podcast_remove_from_history">Xóa khỏi lịch sử</string>
+    <string name="podcast_search_hint">Tìm podcast</string>
+    <string name="podcast_subscribe">Đăng ký</string>
+    <string name="podcast_subscribed">Đã đăng ký</string>
+    <string name="podcast_subscriptions">Đăng ký</string>
+    <string name="podcast_title">Podcast</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Cho phép truy cập tệp âm thanh để dùng bản sao cục bộ</string>
+    <string name="prefer_local_audio_subtitle">Phát bài hát khớp trên thiết bị trước khi phát trực tuyến. Khi không chắc chắn, Levyra sẽ phát trực tuyến.</string>
+    <string name="prefer_local_audio_title">Ưu tiên âm thanh cục bộ</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bộ trộn bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">Đã áp dụng</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Không được cung cấp cho đầu ra này</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Bị Android từ chối</string>
+    <string name="pure_direct_native_bit_perfect_requires">Cần Android 14</string>
+    <string name="pure_direct_native_declared">Đã khai báo</string>
+    <string name="pure_direct_native_declared_caps">Khả năng đã khai báo</string>
+    <string name="pure_direct_native_direct_profile">Hồ sơ trực tiếp cho định dạng này</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Tắt: bộ cân bằng, chuẩn hóa, AutoMix và tốc độ được bỏ qua</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Không khả dụng khi truyền, phát video hoặc Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Đầu ra đã ngắt kết nối. Đã tạm dừng phát.</string>
+    <string name="pure_direct_native_fallback_error">Lỗi đầu ra Android. Đã khôi phục đầu ra chuẩn.</string>
+    <string name="pure_direct_native_fallback_format">Android không chấp nhận định dạng. Đã khôi phục đầu ra chuẩn.</string>
+    <string name="pure_direct_native_float">float 32 bit</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Không công khai cho ứng dụng</string>
+    <string name="pure_direct_native_native_note">Thử nghiệm. Android chọn đường cuối cùng; Levyra chỉ hiển thị những gì có thể xác nhận.</string>
+    <string name="pure_direct_native_no_output">Kết nối DAC USB hoặc tai nghe có dây để dùng PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Kết nối tai nghe có dây để dùng PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Chưa khai báo</string>
+    <string name="pure_direct_native_not_reported">Không có thông tin</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Bộ trộn bit-perfect được Android xác nhận</string>
+    <string name="pure_direct_native_obtained_direct">Dự kiến xuất trực tiếp, không thể xác minh</string>
+    <string name="pure_direct_native_obtained_mixer">Bộ trộn Android (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Đường nhận được</string>
+    <string name="pure_direct_native_obtained_unknown">Không thể xác minh</string>
+    <string name="pure_direct_native_output_device">Đầu ra</string>
+    <string name="pure_direct_native_output_line">Đầu ra line</string>
+    <string name="pure_direct_native_output_wired">Tai nghe có dây</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Đường yêu cầu</string>
+    <string name="pure_direct_native_resampling">Lấy mẫu lại</string>
+    <string name="pure_direct_native_resampling_likely">Có thể: bộ trộn Android ở %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Cùng tần số với bộ trộn Android (%1$d Hz); không loại trừ việc trộn</string>
+    <string name="pure_direct_native_resampling_none">Không có trong framework Android</string>
+    <string name="pure_direct_native_routed">Thiết bị đang dùng</string>
+    <string name="pure_direct_native_routed_other">Khác với đầu ra đã yêu cầu</string>
+    <string name="pure_direct_native_system">Điện thoại và ROM</string>
+    <string name="pure_direct_native_unknown">Không phát hiện được trên phiên bản Android này</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Tắt PureDirect</string>
+    <string name="pure_direct_actions_enable">Bật PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Bộ đệm</string>
+    <string name="pure_direct_copy_cancel">Hủy</string>
+    <string name="pure_direct_copy_clock">Xung nhịp</string>
+    <string name="pure_direct_copy_connected">DAC USB</string>
+    <string name="pure_direct_copy_decoded">PCM đã giải mã</string>
+    <string name="pure_direct_copy_decrease">Giảm</string>
+    <string name="pure_direct_copy_denied">Quyền USB bị từ chối</string>
+    <string name="pure_direct_copy_diagnostics">Đang chạy kiểm tra USB</string>
+    <string name="pure_direct_copy_direct">PCM USB trực tiếp</string>
+    <string name="pure_direct_copy_disconnected">DAC đã ngắt kết nối. Đã tạm dừng phát.</string>
+    <string name="pure_direct_copy_driver">Trình điều khiển</string>
+    <string name="pure_direct_copy_effective">PCM USB</string>
+    <string name="pure_direct_copy_error">Lỗi USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect đã dừng</string>
+    <string name="pure_direct_copy_feedback_locked">Phản hồi USB đã đồng bộ</string>
+    <string name="pure_direct_copy_feedback_pending">Đang chờ phản hồi USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Gói phản hồi bị loại bỏ</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d khung</string>
+    <string name="pure_direct_copy_github">Sao chép báo cáo và mở GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Đã sao chép báo cáo. Không thể mở GitHub.</string>
+    <string name="pure_direct_copy_hardware">Xác minh bit-perfect bằng phần cứng</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Không có cấu hình âm thanh USB được hỗ trợ</string>
+    <string name="pure_direct_copy_increase">Tăng</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Kết nối DAC USB để dùng PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Định thời danh định của gói USB</string>
+    <string name="pure_direct_copy_not_available">Không khả dụng</string>
+    <string name="pure_direct_copy_output">Đường âm thanh</string>
+    <string name="pure_direct_copy_packets">Gói USB đã hoàn tất</string>
+    <string name="pure_direct_copy_pcm">Tính toàn vẹn PCM</string>
+    <string name="pure_direct_copy_pending_format">Đang chờ PCM đã giải mã</string>
+    <string name="pure_direct_copy_permission">Đang chờ quyền USB</string>
+    <string name="pure_direct_copy_probing">Đang đọc khả năng âm thanh USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · lỗi USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · đã cấu hình</string>
+    <string name="pure_direct_copy_rates">Dải tần số đã khai báo</string>
+    <string name="pure_direct_copy_read_volume">Đọc âm lượng DAC</string>
+    <string name="pure_direct_copy_refresh">Phát hiện DAC</string>
+    <string name="pure_direct_copy_report">Xuất báo cáo chẩn đoán</string>
+    <string name="pure_direct_copy_report_clipboard">Đã sao chép báo cáo chẩn đoán.</string>
+    <string name="pure_direct_copy_report_exported">Đã lưu báo cáo chẩn đoán.</string>
+    <string name="pure_direct_copy_report_failed">Không thể ghi báo cáo chẩn đoán.</string>
+    <string name="pure_direct_copy_requested">Đã yêu cầu đầu ra trực tiếp</string>
+    <string name="pure_direct_copy_source">Định dạng nguồn</string>
+    <string name="pure_direct_copy_standard">Đầu ra tiêu chuẩn</string>
+    <string name="pure_direct_copy_test_rates">Kiểm tra cấu hình và tần số USB</string>
+    <string name="pure_direct_copy_timeouts">Hết thời gian chờ</string>
+    <string name="pure_direct_copy_title">PureDirect · Thử nghiệm</string>
+    <string name="pure_direct_copy_tone">Phát tín hiệu tham chiếu</string>
+    <string name="pure_direct_copy_tone_confirm">Hãy giảm âm lượng của DAC hoặc bộ khuếch đại trước khi tiếp tục. Tín hiệu 997 Hz sẽ phát trong hai giây ở mức −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Kiểm tra tín hiệu tham chiếu thất bại</string>
+    <string name="pure_direct_copy_tone_pass">Đã truyền tín hiệu tham chiếu</string>
+    <string name="pure_direct_copy_underruns">Cạn bộ đệm</string>
+    <string name="pure_direct_copy_unverified">Chưa xác minh</string>
+    <string name="pure_direct_copy_verified">Đã xác minh nội bộ đến các gói USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Âm lượng phần cứng</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Quốc gia</string>
+    <string name="radio_favorite_sort_custom">Thứ tự tùy chỉnh</string>
+    <string name="radio_favorite_sort_genre">Thể loại</string>
+    <string name="radio_favorite_sort_name_ascending">A đến Z</string>
+    <string name="radio_favorite_sort_name_descending">Z đến A</string>
+    <string name="radio_favorite_sort_newest">Mới nhất trước</string>
+    <string name="radio_favorite_sort_oldest">Cũ nhất trước</string>
+    <string name="radio_favorite_sort_other_genre">Khác</string>
+    <string name="radio_favorite_sort_sort_by">Sắp xếp theo</string>
+    <string name="radio_favorite_sort_unknown_country">Quốc gia không xác định</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Đài yêu thích</string>
+    <string name="radio_library_values_1">Đài của tôi</string>
+    <string name="radio_library_values_10">Không thể lưu thay đổi. Vui lòng thử lại.</string>
+    <string name="radio_library_values_11">Đã đạt giới hạn số đài.</string>
+    <string name="radio_library_values_12">Thử tên khác hoặc thêm đài bằng URL luồng phát.</string>
+    <string name="radio_library_values_13">Không thể tải một số kết quả. Tải thêm để thử lại.</string>
+    <string name="radio_library_values_14">Xóa đài này và xóa khỏi danh sách yêu thích?</string>
+    <string name="radio_library_values_15">Nhập danh sách M3U</string>
+    <string name="radio_library_values_16">Đã thêm {added} · bỏ qua {skipped} (trùng hoặc không hợp lệ)</string>
+    <string name="radio_library_values_17">Tệp không có đài hợp lệ. Chọn danh sách M3U hoặc M3U8 tối đa 1 MB.</string>
+    <string name="radio_library_values_2">Thêm đài</string>
+    <string name="radio_library_values_3">Chỉnh sửa đài</string>
+    <string name="radio_library_values_4">Tên đài</string>
+    <string name="radio_library_values_5">URL luồng phát</string>
+    <string name="radio_library_values_6">URL hình ảnh (tùy chọn)</string>
+    <string name="radio_library_values_7">Nhập tên (1–160 ký tự).</string>
+    <string name="radio_library_values_8">Nhập URL HTTP hoặc HTTPS công khai không có thông tin đăng nhập.</string>
+    <string name="radio_library_values_9">Luồng này đã được lưu.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radio dành cho bạn</string>
+    <string name="radio_tab_for_you_subtitle">Các đài phát bất tận từ nghệ sĩ bạn nghe</string>
+    <string name="radio_tab_podcasts_subtitle">Chương trình của bạn, tập mới và khám phá</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menu và văn bản trong ứng dụng</string>
+    <string name="regional_app_language_title">Ngôn ngữ ứng dụng</string>
+    <string name="regional_audio_language_body">Phiên bản được phát khi bài hát có nhiều bản</string>
+    <string name="regional_audio_language_title">Ngôn ngữ âm thanh ưu tiên</string>
+    <string name="regional_automatic">Tự động</string>
+    <string name="regional_automatic_body">Phát âm thanh tiêu chuẩn của từng bài hát</string>
+    <string name="regional_content_country_body">Bảng xếp hạng, bản mới và gợi ý</string>
+    <string name="regional_content_country_title">Quốc gia của nội dung</string>
+    <string name="regional_fallback_note">Nếu bài hát không có bản bằng ngôn ngữ này, âm thanh tiêu chuẩn sẽ được phát.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Chống clipping</string>
+    <string name="replay_gain_peak_aware">Dùng giá trị đỉnh ReplayGain</string>
+    <string name="replay_gain_smart">Thông minh</string>
+    <string name="replay_gain_track">Bài hát</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Ngày cùng âm nhạc</string>
+    <string name="music_experience_chapters">Chương</string>
+    <string name="music_experience_coverage">Dựa trên lịch sử nghe đã lưu: %s</string>
+    <string name="music_experience_empty">Tệp trống</string>
+    <string name="music_experience_health_subtitle">Âm nhạc của bạn, sẵn sàng lên đường.</string>
+    <string name="music_experience_health_title">Tình trạng bản tải xuống</string>
+    <string name="music_experience_incomplete">Âm thanh có thể chưa đầy đủ</string>
+    <string name="music_experience_issues">Cần chú ý</string>
+    <string name="music_experience_missing">Thiếu tệp</string>
+    <string name="music_experience_permission">Khôi phục quyền truy cập thư mục</string>
+    <string name="music_experience_private">Trên thiết bị, chỉ dành cho bạn.</string>
+    <string name="music_experience_repair">Sửa chữa</string>
+    <string name="music_experience_repair_body">Tải bản sao mới theo cài đặt của bạn. Tệp hiện có vẫn nguyên vẹn. Kiểm tra lại khi hoàn tất.</string>
+    <string name="music_experience_rewind_subtitle">Một năm mang âm sắc của bạn.</string>
+    <string name="music_experience_scan">Kiểm tra bản tải xuống</string>
+    <string name="music_experience_scan_hint">Kiểm tra tệp và rãnh âm thanh trên thiết bị. Không giải mã toàn bộ âm thanh hoặc xác minh tổng kiểm tra.</string>
+    <string name="music_experience_unavailable">Không thể kiểm tra tệp</string>
+    <string name="music_experience_unreadable">Không đọc được âm thanh</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Xóa khỏi thư viện</string>
+    <string name="saved_playlist_save">Lưu vào thư viện</string>
+    <string name="saved_playlist_section">Danh sách phát đã lưu</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Duyệt</string>
+    <string name="search_browse_levyra_picks">Levyra chọn lọc</string>
+    <string name="search_browse_moods_and_genres">Tâm trạng và thể loại</string>
+    <string name="search_browse_new_releases_detail">Album và đĩa đơn mới nhất</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Danh sách đĩa nhạc</string>
+    <string name="search_discography_featured_on">Có mặt trong</string>
+    <string name="search_discography_playlist">Danh sách phát</string>
+    <string name="search_discography_single">Đĩa đơn</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Lặp đoạn</string>
+    <string name="section_loop_set_end">nhấn để đặt điểm cuối</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Thoát ứng dụng</string>
+    <string name="settings_footer_legal_information">Thông tin pháp lý</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Chia sẻ từ đây</string>
+    <string name="share_moment_from_template">từ {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">HẸN GIỜ ĐANG BẬT</string>
+    <string name="sleep_timer_choose_duration">Chọn thời điểm dừng nhạc</string>
+    <string name="sleep_timer_ends_at">Kết thúc lúc</string>
+    <string name="sleep_timer_fade_active">Giảm dần cuối bài đang bật</string>
+    <string name="sleep_timer_minute_unit">phút</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Báo thức đã sẵn sàng và đáng tin cậy</string>
+    <string name="smart_listening_built_in_tone_name">Thanh âm bình minh</string>
+    <string name="smart_listening_built_in_tone_subtitle">Giai điệu êm dịu tích hợp luôn sẵn sàng ngoại tuyến</string>
+    <string name="smart_listening_classic_timer_mode">Hẹn giờ tiêu chuẩn</string>
+    <string name="smart_listening_crescendo_label">Thời lượng tăng âm</string>
+    <string name="smart_listening_emergency_fallback_notice">Không thể truy cập nguồn nhạc: đang phát âm báo dự phòng</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Hãy cấp quyền báo thức chính xác trong cài đặt Android để hoạt động ổn định trong chế độ Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Đặt điện thoại úp màn hình xuống để tạm dừng. Không tự phát lại khi lật lên</string>
+    <string name="smart_listening_flip_to_pause_title">Úp máy để tạm dừng</string>
+    <string name="smart_listening_gentle_wake_days_label">Các ngày trong tuần</string>
+    <string name="smart_listening_gentle_wake_enable">Bật báo thức “Đánh thức nhẹ nhàng”</string>
+    <string name="smart_listening_gentle_wake_source_label">Nhạc báo thức</string>
+    <string name="smart_listening_gentle_wake_subtitle">Báo thức âm nhạc tăng dần âm lượng êm dịu</string>
+    <string name="smart_listening_gentle_wake_time_label">Giờ báo thức</string>
+    <string name="smart_listening_gentle_wake_title">Đánh thức nhẹ nhàng</string>
+    <string name="smart_listening_grant_permission_action">Bật ngay</string>
+    <string name="smart_listening_hub_subtitle">Điều khiển chuyển động · “Đánh thức nhẹ nhàng” · Ngủ cùng âm nhạc</string>
+    <string name="smart_listening_hub_title">Nghe thông minh</string>
+    <string name="smart_listening_link_morning_to_wake_title">Liên kết với giờ “Đánh thức nhẹ nhàng”</string>
+    <string name="smart_listening_max_volume_label">Âm lượng tối đa</string>
+    <string name="smart_listening_morning_prompt_action_later">Để sau</string>
+    <string name="smart_listening_morning_prompt_action_resume">Nghe tiếp</string>
+    <string name="smart_listening_morning_prompt_title">Chào buổi sáng. Bạn có muốn nghe tiếp nhạc của mình không?</string>
+    <string name="smart_listening_morning_resume_subtitle">Lưu bài hát, vị trí và danh sách chờ để tiếp tục khi thức dậy</string>
+    <string name="smart_listening_morning_resume_title">Nghe tiếp vào buổi sáng</string>
+    <string name="smart_listening_motion_master_subtitle">Cảm biến chỉ hoạt động khi đang phát nhạc</string>
+    <string name="smart_listening_motion_master_title">Bật điều khiển chuyển động</string>
+    <string name="smart_listening_motion_section_subtitle">Điều khiển phát nhạc bằng các cử chỉ vật lý tự nhiên</string>
+    <string name="smart_listening_motion_section_title">Điều khiển chuyển động</string>
+    <string name="smart_listening_notification_permission_hint">Hãy bật thông báo để hiển thị điều khiển báo thức trên màn hình khóa</string>
+    <string name="smart_listening_permission_required_banner">Thiếu quyền cần thiết</string>
+    <string name="smart_listening_preview_crescendo">Nghe thử tiến trình</string>
+    <string name="smart_listening_screen_off_hint">Lắc cũng hoạt động khi tắt màn hình. Úp máy để tạm dừng luôn hoạt động</string>
+    <string name="smart_listening_screen_off_title">Hoạt động khi tắt màn hình</string>
+    <string name="smart_listening_sensitivity_high">Cao</string>
+    <string name="smart_listening_sensitivity_label">Độ nhạy khi lắc</string>
+    <string name="smart_listening_sensitivity_low">Thấp</string>
+    <string name="smart_listening_sensitivity_normal">Bình thường</string>
+    <string name="smart_listening_sensors_unavailable_hint">Cảm biến chuyển động không khả dụng trên thiết bị này</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Cử chỉ lắc chủ đích sẽ chuyển bài và lọc bỏ rung động khi đi bộ</string>
+    <string name="smart_listening_shake_to_skip_title">Lắc để chuyển bài tiếp theo</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Nhỏ dần tự nhiên, âm sắc ấm hơn và lời mời nghe tiếp vào buổi sáng</string>
+    <string name="smart_listening_sleep_with_music_title">Ngủ cùng âm nhạc</string>
+    <string name="smart_listening_smart_sleep_mode">Ngủ cùng âm nhạc</string>
+    <string name="smart_listening_snooze_action">Thêm 5 phút</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Âm báo tích hợp</string>
+    <string name="smart_listening_source_local_audio">Âm thanh cục bộ</string>
+    <string name="smart_listening_source_playlist">Danh sách phát</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Tắt báo thức hôm nay</string>
+    <string name="smart_listening_stop_preview">Dừng nghe thử</string>
+    <string name="smart_listening_timbre_softening_subtitle">Giảm nhẹ các tần số cao mà không làm thay đổi bộ chỉnh âm</string>
+    <string name="smart_listening_timbre_softening_title">Làm dịu âm sắc</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Ghim vào Trang chủ</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Nghệ sĩ</string>
+    <string name="speed_dial_move_earlier">Di chuyển lên trước</string>
+    <string name="speed_dial_move_later">Di chuyển ra sau</string>
+    <string name="speed_dial_playlist">Danh sách phát</string>
+    <string name="speed_dial_remove_from_home">Bỏ ghim khỏi Trang chủ</string>
+    <string name="speed_dial_reorder_hint">Nhấn giữ rồi kéo để sắp xếp lại</string>
+    <string name="speed_dial_song">Bài hát</string>
+    <string name="speed_dial_title">Đã ghim</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Mỗi bản cập nhật tốn rất nhiều thời gian và công sức. Mình không xin tiền đâu: nếu muốn cảm ơn, bạn hãy tặng mình một ngôi sao trên GitHub nhé. Nếu bạn đã tặng rồi, cảm ơn bạn rất nhiều. Chúc bạn nghe nhạc vui.</string>
+    <string name="star_thanks_done">Mình tặng rồi, cảm ơn</string>
+    <string name="star_thanks_later">Để sau</string>
+    <string name="star_thanks_logo_description">Logo Levyra</string>
+    <string name="star_thanks_star">Tặng một ngôi sao</string>
+    <string name="star_thanks_title">Levyra miễn phí</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Bài đăng</string>
+    <string name="story_post_values_1">Nhập thư mục</string>
+    <string name="story_post_values_10">Đang đọc tệp…</string>
+    <string name="story_post_values_11">Đang lưu…</string>
+    <string name="story_post_values_12">Xóa bài đăng này?</string>
+    <string name="story_post_values_13">Levyra chỉ xóa bản sao của mình. Tệp gốc vẫn được giữ nguyên.</string>
+    <string name="story_post_values_14">Ảnh {n}/{total}</string>
+    <string name="story_post_values_15">Tệp video</string>
+    <string name="story_post_values_16">Không thể nhập bài đăng</string>
+    <string name="story_post_values_17">Không mở được ZIP này.</string>
+    <string name="story_post_values_18">ZIP này chứa đường dẫn không an toàn nên không giải nén gì.</string>
+    <string name="story_post_values_19">Bài đăng quá lớn.</string>
+    <string name="story_post_values_2">Nhập ZIP</string>
+    <string name="story_post_values_20">Không tìm thấy ảnh kèm nhạc hoặc video.</string>
+    <string name="story_post_values_21">Có ảnh nhưng không có tệp nhạc.</string>
+    <string name="story_post_values_22">Levyra không đọc được các tệp này.</string>
+    <string name="story_post_values_23">Không đủ dung lượng trống.</string>
+    <string name="story_post_values_3">Mở lại bài đăng đã lưu: thư mục hoặc ZIP có ảnh, chú thích và nhạc, hoặc một video.</string>
+    <string name="story_post_values_4">Xem trước bài đăng</string>
+    <string name="story_post_values_5">{n} ảnh</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Nhạc</string>
+    <string name="story_post_values_8">Chú thích</string>
+    <string name="story_post_values_9">Không có chú thích</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra do một nhà phát triển duy nhất làm ra, không quảng cáo và không theo dõi. Nếu ứng dụng giúp bạn nghe nhạc tốt hơn, một khoản ủng hộ nhỏ sẽ giúp nó tiếp tục.</string>
+    <string name="support_donation_one_time">Ủng hộ một lần</string>
+    <string name="support_donation_recurring">Hằng tháng hoặc một lần</string>
+    <string name="support_donation_subtitle">Miễn phí, không quảng cáo, không theo dõi. Một khoản ủng hộ giúp giữ nguyên như vậy.</string>
+    <string name="support_donation_title">Ủng hộ Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">HẸN GIỜ ĐANG BẬT</string>
+    <string name="system_player_sleep_add_fifteen">+15 phút</string>
+    <string name="system_player_sleep_choose_duration">Chọn thời điểm dừng nhạc</string>
+    <string name="system_player_sleep_ends_at">Kết thúc lúc</string>
+    <string name="system_player_sleep_fade_active">Giảm dần cuối bài đang bật</string>
+    <string name="system_player_sleep_minute_unit">phút</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Người nghe ban ngày</string>
+    <string name="taste_card_early_riser">Người dậy sớm</string>
+    <string name="taste_card_evening">Người nghe buổi tối</string>
+    <string name="taste_card_explorer">Luôn tìm kiếm nghệ sĩ mới.</string>
+    <string name="taste_card_loyal">Trung thành với nghệ sĩ bạn yêu.</string>
+    <string name="taste_card_night_owl">Cú đêm</string>
+    <string name="taste_card_your_sound">Âm thanh của bạn</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Nghệ sĩ</string>
+    <string name="track_credits_composition">Sáng tác và lời</string>
+    <string name="track_credits_copyright">Bản quyền</string>
+    <string name="track_credits_empty_body">Các nguồn đã kết nối không ghi thông tin cho bản thu này.</string>
+    <string name="track_credits_empty_title">Không có thông tin đã xác minh</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Hãng đĩa</string>
+    <string name="track_credits_loading">Đang tìm thông tin</string>
+    <string name="track_credits_main_artist">Nghệ sĩ chính</string>
+    <string name="track_credits_open_artist">Mở nghệ sĩ</string>
+    <string name="track_credits_other_credits">Thông tin khác</string>
+    <string name="track_credits_participating_artist">Nghệ sĩ tham gia</string>
+    <string name="track_credits_performance">Người biểu diễn và nhạc công</string>
+    <string name="track_credits_phonographic_copyright">Bản quyền bản ghi</string>
+    <string name="track_credits_production">Sản xuất và kỹ thuật</string>
+    <string name="track_credits_release">Thông tin phát hành</string>
+    <string name="track_credits_release_date">Phát hành</string>
+    <string name="track_credits_retry">Thử lại</string>
+    <string name="track_credits_source_prefix">Nguồn</string>
+    <string name="track_credits_title">Thông tin sáng tác</string>
+    <string name="track_credits_unavailable_body">Không thể tìm hoặc xác minh thông tin của bản thu này.</string>
+    <string name="track_credits_unavailable_title">Thông tin không khả dụng</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Sáng tác bởi</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Không thích</string>
+    <string name="track_dislike_remove_dislike">Bỏ Không thích</string>
+    <string name="track_dislike_skipped">Bị bỏ qua khi tự động phát</string>
+    <string name="track_dislike_undo">Hoàn tác</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Lời bài hát đồng bộ giờ có thể hiển thị ngay trong trình phát.</string>
+    <string name="update_release_highlights_2512_1">Chế độ video cho phép chọn chất lượng khả dụng và xử lý luồng thích ứng ổn định hơn.</string>
+    <string name="update_release_highlights_2512_2">Radio, hàng đợi và khám phá tránh bản ghi trùng lặp tốt hơn và ghi nhớ các bài đã xóa.</string>
+    <string name="update_release_highlights_2512_3">Playlist trong tìm kiếm và chia sẻ nhiều liên kết giờ dễ xem và quản lý hơn.</string>
+    <string name="update_release_release_from">Từ</string>
+    <string name="update_release_release_highlights">Thay đổi chính</string>
+    <string name="update_release_release_protection">Bản cập nhật được bảo vệ</string>
+    <string name="update_release_release_protection_detail">APK GitHub chính thức · gói và danh tính chữ ký được xác minh trước khi cài đặt</string>
+    <string name="update_release_release_ready">Bản cập nhật đã sẵn sàng</string>
+    <string name="update_release_release_to">Đến</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Lời bài hát đồng bộ giờ có thể hiển thị ngay trong trình phát.</string>
+    <string name="update_2512_highlight_1">Chế độ video cho phép chọn chất lượng khả dụng và xử lý luồng thích ứng ổn định hơn.</string>
+    <string name="update_2512_highlight_2">Radio, hàng đợi và khám phá tránh bản ghi trùng lặp tốt hơn và ghi nhớ các bài đã xóa.</string>
+    <string name="update_2512_highlight_3">Playlist trong tìm kiếm và chia sẻ nhiều liên kết giờ dễ xem và quản lý hơn.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Mất quyền truy cập — hãy liên kết lại</string>
+    <string name="vault_sync_file_access_refused">Ứng dụng không thể giữ quyền truy cập tệp; hãy chọn vị trí khác</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Đã lưu bản sao lưu, chưa cập nhật tệp đồng bộ</string>
+    <string name="vault_sync_file_create">Tạo tệp đồng bộ</string>
+    <string name="vault_sync_file_create_subtitle">Lưu bản sao lưu vào Google Drive hoặc ứng dụng đám mây khác</string>
+    <string name="vault_sync_file_link_failed">Không thể liên kết tệp đồng bộ</string>
+    <string name="vault_sync_file_never_updated">Chưa cập nhật</string>
+    <string name="vault_sync_file_paused">Tạm dừng cập nhật cho đến khi bạn khôi phục hoặc nhấn Cập nhật ngay</string>
+    <string name="vault_sync_file_restore">Khôi phục từ tệp đồng bộ</string>
+    <string name="vault_sync_file_restore_subtitle">Kiểm tra tệp trước khi thay dữ liệu của bạn</string>
+    <string name="vault_sync_file_section">Thiết bị khác</string>
+    <string name="vault_sync_file_steps">1. Tạo tệp đồng bộ và chọn Google Drive trong trình chọn.\n2. Levyra cập nhật tệp sau mỗi lần sao lưu.\n3. Trên thiết bị kia, nhấn “Dùng tệp đồng bộ hiện có” rồi khôi phục.</string>
+    <string name="vault_sync_file_title">Tệp đồng bộ (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Hủy liên kết</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra ngừng cập nhật; tệp vẫn ở trên đám mây</string>
+    <string name="vault_sync_file_update_done">Đã cập nhật tệp đồng bộ</string>
+    <string name="vault_sync_file_update_failed">Không thể cập nhật tệp đồng bộ</string>
+    <string name="vault_sync_file_update_now">Cập nhật ngay</string>
+    <string name="vault_sync_file_update_now_subtitle">Ghi bản sao lưu mới vào tệp đồng bộ</string>
+    <string name="vault_sync_file_updated_format">Đã cập nhật {time}</string>
+    <string name="vault_sync_file_use_existing">Dùng tệp đồng bộ hiện có</string>
+    <string name="vault_sync_file_use_existing_subtitle">Chọn tệp đã tạo trên thiết bị khác</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Một quá trình nhập đang diễn ra.</string>
+    <string name="playlist_import_dismiss">Ẩn gợi ý nhập</string>
+    <string name="playlist_import_failure">Không thể nhập. Hãy kiểm tra liên kết hoặc bản sao lưu rồi thử lại.</string>
+    <string name="playlist_import_failure_auth_required">Dịch vụ này không đọc được nếu không có tài khoản. Hãy xuất playlist ra tệp và nhập tại đây.</string>
+    <string name="playlist_import_failure_file_malformed">Không đọc được tệp. Hãy kiểm tra đó là tệp xuất playlist hợp lệ.</string>
+    <string name="playlist_import_failure_invalid_input">Không nhận dạng được liên kết hoặc bản sao lưu. Hãy kiểm tra rồi thử lại.</string>
+    <string name="playlist_import_failure_network">Đã xảy ra lỗi mạng khi nhập. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="playlist_import_failure_no_matches">Không tìm thấy bài hát tương thích phù hợp trong danh mục Levyra.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Không tìm thấy bài nào trong playlist này.</string>
+    <string name="playlist_import_failure_not_a_playlist">Liên kết này trỏ tới bài hát, album hoặc nghệ sĩ, không phải playlist.</string>
+    <string name="playlist_import_failure_not_available">Không thể đọc playlist này. Hãy đảm bảo playlist ở chế độ công khai và có thể truy cập.</string>
+    <string name="playlist_import_failure_provider_changed">Dịch vụ nhạc trả về định dạng không nhận dạng được. Hãy thử lại sau hoặc dùng bản sao lưu tương thích.</string>
+    <string name="playlist_import_failure_rate_limited">Dịch vụ đang giới hạn yêu cầu. Hãy đợi một chút rồi thử lại.</string>
+    <string name="playlist_import_failure_storage">Không thể lưu playlist. Hãy thử lại.</string>
+    <string name="playlist_import_failure_too_large">Playlist này vượt quá giới hạn nhập được hỗ trợ{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Dịch vụ này không đọc được nếu không có tài khoản. Hãy xuất playlist ra tệp và nhập tại đây.</string>
+    <string name="playlist_import_limit_suffix">: tối đa %1$d bài hát</string>
+    <string name="playlist_import_started">Đang nhập playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Đã nhập %1$d trong số %2$d bài hát vào %3$s</string>
+    <string name="playlist_import_success_tpl">Đã nhập %1$d bài hát vào %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Nhập playlist</string>
+    <string name="playlist_import_hub_hero_title">Nhập playlist của bạn</string>
+    <string name="playlist_import_hub_hero_subtitle">Dán liên kết hoặc chọn tệp. Levyra nhận diện dịch vụ, tìm từng bản ghi và cho bạn kiểm tra mục chưa chắc chắn trước khi lưu.</string>
+    <string name="playlist_import_hub_input_placeholder">Dán liên kết playlist</string>
+    <string name="playlist_import_hub_paste">Dán</string>
+    <string name="playlist_import_hub_choose_file">Chọn tệp</string>
+    <string name="playlist_import_hub_start">Đọc playlist</string>
+    <string name="playlist_import_hub_detected">Đã nhận diện {source}</string>
+    <string name="playlist_import_hub_supported_title">Hoạt động với</string>
+    <string name="playlist_import_hub_share_hint">Mẹo: trong Spotify, YouTube Music hoặc trình duyệt, nhấn Chia sẻ rồi chọn Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud và Amazon Music cần tài khoản để đọc playlist. Hãy xuất sang CSV rồi nhập tệp.</string>
+    <string name="playlist_import_hub_resume_title">Tiếp tục nhập playlist</string>
+    <string name="playlist_import_hub_resume">Tiếp tục</string>
+    <string name="playlist_import_hub_discard">Hủy bỏ</string>
+    <string name="playlist_import_hub_resume_progress">Đã kiểm tra {done}/{total}</string>
+    <string name="playlist_import_hub_preference_title">Ưu tiên khớp</string>
+    <string name="playlist_import_hub_pref_smart">Thông minh</string>
+    <string name="playlist_import_hub_pref_local">Ưu tiên cục bộ</string>
+    <string name="playlist_import_hub_pref_online">Ưu tiên trực tuyến</string>
+    <string name="playlist_import_hub_pref_smart_hint">Chỉ dùng tệp cục bộ khi là cùng bản ghi</string>
+    <string name="playlist_import_hub_reading">Đang đọc playlist {source}</string>
+    <string name="playlist_import_hub_fetched">Đã đọc {done}/{total} bài</string>
+    <string name="playlist_import_hub_fetched_unknown">Đã đọc {done} bài</string>
+    <string name="playlist_import_hub_matching">Đang khớp {done}/{total}</string>
+    <string name="playlist_import_hub_checking">Đang kiểm tra kết quả chưa chắc</string>
+    <string name="playlist_import_hub_preparing">Đang chuẩn bị xem lại</string>
+    <string name="playlist_import_hub_cancel">Hủy</string>
+    <string name="playlist_import_hub_hide">Tiếp tục ở nền</string>
+    <string name="playlist_import_hub_incomplete_title">Playlist chỉ đọc được một phần</string>
+    <string name="playlist_import_hub_incomplete_body">Chỉ đọc được {read} trên {total} bài từ {source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} chỉ trả về {read} bài đầu tiên của playlist này.</string>
+    <string name="playlist_import_hub_incomplete_hint">Để có playlist đầy đủ, hãy xuất sang CSV (ví dụ bằng Exportify hoặc TuneMyMusic) rồi nhập tệp.</string>
+    <string name="playlist_import_hub_import_partial">Nhập {read} bài này</string>
+    <string name="playlist_import_hub_review_title">Xem lại việc nhập</string>
+    <string name="playlist_import_hub_match_percent">Khớp {percent}%</string>
+    <string name="playlist_import_hub_filter_all">Tất cả</string>
+    <string name="playlist_import_hub_filter_matched">Đã khớp</string>
+    <string name="playlist_import_hub_filter_review">Cần xem</string>
+    <string name="playlist_import_hub_filter_missing">Thiếu</string>
+    <string name="playlist_import_hub_filter_repeats">Lặp lại</string>
+    <string name="playlist_import_hub_status_matched">Đã khớp</string>
+    <string name="playlist_import_hub_status_review">Kiểm tra</string>
+    <string name="playlist_import_hub_status_missing">Không tìm thấy</string>
+    <string name="playlist_import_hub_status_skipped">Đã bỏ qua</string>
+    <string name="playlist_import_hub_conf_exact">Khớp chính xác</string>
+    <string name="playlist_import_hub_conf_excellent">Khớp rất tốt</string>
+    <string name="playlist_import_hub_conf_good">Khớp tốt</string>
+    <string name="playlist_import_hub_conf_review">Cần xem lại</string>
+    <string name="playlist_import_hub_conf_unresolved">Chưa giải quyết</string>
+    <string name="playlist_import_hub_local">Cục bộ</string>
+    <string name="playlist_import_hub_online">Trực tuyến</string>
+    <string name="playlist_import_hub_repeated_note">Lặp lại trong nguồn</string>
+    <string name="playlist_import_hub_collision_note">Trùng kết quả với bài khác</string>
+    <string name="playlist_import_hub_ready_attention">{ready} sẵn sàng · {attention} cần kiểm tra</string>
+    <string name="playlist_import_hub_import_action">Nhập {count} bài</string>
+    <string name="playlist_import_hub_accept_suggestions">Chấp nhận {count} gợi ý</string>
+    <string name="playlist_import_hub_merged_note">{count} mục lặp lại sẽ được thêm một lần</string>
+    <string name="playlist_import_hub_playlist_name">Tên playlist</string>
+    <string name="playlist_import_hub_sheet_source">Trong nguồn</string>
+    <string name="playlist_import_hub_sheet_selected">Đã chọn</string>
+    <string name="playlist_import_hub_sheet_alternatives">Ứng viên khác</string>
+    <string name="playlist_import_hub_use_match">Dùng kết quả này</string>
+    <string name="playlist_import_hub_search_manually">Tìm thủ công</string>
+    <string name="playlist_import_hub_search_local">Thư viện cục bộ</string>
+    <string name="playlist_import_hub_search_online">Danh mục trực tuyến</string>
+    <string name="playlist_import_hub_search_placeholder">Tên bài, nghệ sĩ</string>
+    <string name="playlist_import_hub_skip_track">Bỏ qua bài này</string>
+    <string name="playlist_import_hub_restore_auto">Khôi phục lựa chọn tự động</string>
+    <string name="playlist_import_hub_no_results">Không có kết quả</string>
+    <string name="playlist_import_hub_why_title">Vì sao khớp</string>
+    <string name="playlist_import_hub_r_title_exact">Tên bài trùng khớp</string>
+    <string name="playlist_import_hub_r_title_close">Tên bài rất giống</string>
+    <string name="playlist_import_hub_r_title_weak">Tên bài giống một phần</string>
+    <string name="playlist_import_hub_r_artist_exact">Nghệ sĩ trùng khớp</string>
+    <string name="playlist_import_hub_r_artist_partial">Nghệ sĩ giống một phần</string>
+    <string name="playlist_import_hub_r_artist_featured">Nghệ sĩ nguồn chỉ là khách mời</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Nghệ sĩ khác</string>
+    <string name="playlist_import_hub_r_album_same">Cùng album</string>
+    <string name="playlist_import_hub_r_album_different">Album hoặc tuyển tập khác</string>
+    <string name="playlist_import_hub_r_duration">Thời lượng {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Không rõ thời lượng</string>
+    <string name="playlist_import_hub_r_version_match">Cùng phiên bản</string>
+    <string name="playlist_import_hub_r_version_conflict">Phiên bản khác: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Bản explicit và clean khác nhau</string>
+    <string name="playlist_import_hub_r_isrc">Cùng mã ISRC</string>
+    <string name="playlist_import_hub_r_direct">Cùng bài với nguồn</string>
+    <string name="playlist_import_hub_r_song">Bản phát hành chính thức</string>
+    <string name="playlist_import_hub_r_video">Video người dùng tải lên</string>
+    <string name="playlist_import_hub_r_unavailable">Không khả dụng</string>
+    <string name="playlist_import_hub_summary_title">Đã nhập playlist</string>
+    <string name="playlist_import_hub_summary_updated">Đã cập nhật playlist</string>
+    <string name="playlist_import_hub_summary_imported">Đã nhập {count} bài</string>
+    <string name="playlist_import_hub_summary_skipped">Bỏ qua {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">Không tìm thấy {count}</string>
+    <string name="playlist_import_hub_summary_review">Còn {count} cần xem</string>
+    <string name="playlist_import_hub_summary_manual">Bạn đã đổi {count}</string>
+    <string name="playlist_import_hub_view_playlist">Xem playlist</string>
+    <string name="playlist_import_hub_fix_missing">Sửa bài thiếu</string>
+    <string name="playlist_import_hub_retry_unresolved">Thử lại mục chưa giải quyết</string>
+    <string name="playlist_import_hub_copy_report">Sao chép báo cáo</string>
+    <string name="playlist_import_hub_report_copied">Đã sao chép báo cáo</string>
+    <string name="playlist_import_hub_done">Xong</string>
+    <string name="playlist_import_hub_failure_title">Không thể tiếp tục nhập</string>
+    <string name="playlist_import_hub_retry">Thử lại</string>
+    <string name="playlist_import_hub_back">Quay lại</string>
+    <string name="playlist_import_hub_f_unsupported">Dịch vụ này không đọc được nếu không có tài khoản. Hãy xuất playlist ra tệp và nhập tại đây.</string>
+    <string name="playlist_import_hub_f_auth">{source} yêu cầu tài khoản để đọc playlist. Levyra không bao giờ yêu cầu: hãy xuất playlist sang CSV rồi nhập tệp.</string>
+    <string name="playlist_import_hub_f_not_playlist">Liên kết này trỏ tới bài hát, album hoặc nghệ sĩ, không phải playlist.</string>
+    <string name="playlist_import_hub_f_rate_limited">Dịch vụ đang giới hạn yêu cầu. Hãy đợi một chút rồi thử lại.</string>
+    <string name="playlist_import_hub_f_malformed">Không đọc được tệp. Hãy kiểm tra đó là tệp xuất playlist hợp lệ.</string>
+    <string name="playlist_import_hub_f_no_tracks">Không tìm thấy bài nào trong playlist này.</string>
+    <string name="playlist_import_hub_change_match">Đổi kết quả khớp</string>
+    <string name="playlist_import_hub_change_match_conflict">Bài này đã có trong playlist.</string>
+    <string name="playlist_import_hub_status_description">Trạng thái khớp: {status}</string>
+    <string name="playlist_import_hub_import_another">Nhập playlist khác</string>
+    <string name="playlist_import_hub_status_error">Tìm kiếm không khả dụng</string>
+</resources>

@@ -28,3 +28,12 @@ internal fun localizedBundleOrEnglish(
 
 internal fun supportedLocalizationCodes(): Set<String> =
     LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet()
+
+internal fun coreOverlayEntries(code: String, keys: Iterable<String>): Map<String, String> {
+    val pack = LevyraL10n.app(code)
+    return buildMap {
+        for (key in keys) {
+            put(key, pack[LevyraL10n.camelToXmlKey("core", key)])
+        }
+    }
+}

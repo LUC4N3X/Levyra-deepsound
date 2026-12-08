@@ -132,6 +132,7 @@ import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicAccount
 import com.luc4n3x.levyra.ui.i18n.LevyraOnboardingYoutubeMusicStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.OnboardingYoutubeMusicCopy
 import com.luc4n3x.levyra.ui.i18n.youtubeMusicCopy
 import com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicLoginScreen
@@ -221,8 +222,8 @@ internal fun OnboardingOverlay(
     var name by rememberSaveable { mutableStateOf("") }
     var step by rememberSaveable { mutableStateOf(OnboardingStep.Intro) }
     var languageCode by rememberSaveable(deviceLanguageCode) { mutableStateOf(deviceLanguageCode) }
-    val strings = LevyraStrings.forCode(languageCode)
-    val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(languageCode)
+    val strings = rememberLevyraStrings(languageCode) ?: return
+    val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(strings.code)
     val youtubeMusicAccount = youtubeMusic.active
     val youtubeMusicError = youtubeMusic.error?.takeIf { youtubeMusicAccount == null && !youtubeMusic.restoring }
     val animated = LocalAnimationsEnabled.current
@@ -304,7 +305,7 @@ internal fun OnboardingOverlay(
             }
             if (youtubeMusic.showLogin) {
                 SetupYoutubeMusicLogin(
-                    languageCode = languageCode,
+                    languageCode = strings.code,
                     backLabel = strings.back,
                     copy = youtubeMusicCopy,
                     state = youtubeMusic,
@@ -363,7 +364,7 @@ private fun SetupStepContent(
             onLanguage = onLanguage
         )
         OnboardingStep.Appearance -> SetupAppearanceStage(
-            copy = LevyraOnboardingAppearanceStrings.forCode(languageCode),
+            copy = LevyraOnboardingAppearanceStrings.forCode(strings.code),
             light = LevyraIsLight,
             accent = accent,
             onLight = onAppearance
@@ -376,7 +377,7 @@ private fun SetupStepContent(
             onSubmit = onSubmit
         )
         OnboardingStep.Taste -> SetupArtistStage(
-            languageCode = languageCode,
+            languageCode = strings.code,
             artwork = artwork,
             selected = selected,
             accent = accent,

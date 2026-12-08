@@ -14,7 +14,6 @@ class UpdateReleaseLocalizationTest {
         val catalogCodes = LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet()
         assertEquals(47, catalogCodes.size)
         assertEquals(catalogCodes, updateReleaseLocalizationCodes())
-        assertEquals(catalogCodes, update2512HighlightLocalizationCodes())
 
         catalogCodes.forEach { code ->
             val strings = LevyraStrings.forCode(code)

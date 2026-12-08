@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Wykryte linki: {n}</string>
+    <string name="bulk_link_capture_duplicates">Duplikaty: {n}</string>
+    <string name="bulk_link_capture_found">Znalezione utwory: {n}</string>
+    <string name="bulk_link_capture_no_tracks">W tych linkach nie rozpoznano żadnego utworu</string>
+    <string name="bulk_link_capture_playlist_name">Zapisane linki</string>
+    <string name="bulk_link_capture_resolving">Linki do sprawdzenia: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Zapisz playlistę</string>
+    <string name="bulk_link_capture_title">Wiele linków</string>
+    <string name="bulk_link_capture_unrecognized">Nierozpoznane: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Wirtualne głośniki dla słuchawek. Opcjonalne; oryginalny dźwięk po wyłączeniu.</string>
+    <string name="headphone_audio_title">Przestrzeń w słuchawkach</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Tymczasowo pobiera kolejne utwory do pamięci podręcznej, aby słuchanie trwało nawet przy niestabilnym połączeniu. Może zużywać więcej danych i miejsca.</string>
+    <string name="advanced_prefetch_mobile_description">Wstępnie ładuj kolejne utwory także przez dane mobilne. Może zużywać dużo transferu.</string>
+    <string name="advanced_prefetch_mobile_title">Używaj danych mobilnych</string>
+    <string name="advanced_prefetch_off">Wyłączone</string>
+    <string name="advanced_prefetch_title">Zaawansowane wczytywanie z wyprzedzeniem</string>
+    <string name="advanced_prefetch_tracks_template">Utwory: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Więcej od %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Anuluj pobieranie</string>
+    <string name="artist_catalog_cancel_download_body">Pobrane utwory zostaną na urządzeniu. Utwory w kolejce nie zostaną pobrane.</string>
+    <string name="artist_catalog_cancel_download_title">Anulować pobieranie?</string>
+    <string name="artist_catalog_download_all_songs">Pobierz wszystkie utwory</string>
+    <string name="artist_catalog_download_started_hint">Pobieranie rozpoczęte. Dotknij Pobierz ponownie, aby anulować</string>
+    <string name="artist_catalog_keep_downloading">Kontynuuj</string>
+    <string name="artist_catalog_play_all_songs">Odtwórz wszystkie utwory</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Odtwarzanie</string>
+    <string name="audio_tabs_smart">Smart</string>
+    <string name="audio_tabs_sound">Dźwięk</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Przeanalizowane utwory</string>
+    <string name="auto_mix_analysis_cache">Pamięć analiz</string>
+    <string name="auto_mix_automatic">Styl automatyczny</string>
+    <string name="auto_mix_automatic_detail">Wybiera beat mix, pętlę, bass swap lub filter sweep dla każdej pary utworów</string>
+    <string name="auto_mix_balanced">Zrównoważona</string>
+    <string name="auto_mix_beats">uderzeń</string>
+    <string name="auto_mix_cancel">Anuluj</string>
+    <string name="auto_mix_clear">Wyczyść</string>
+    <string name="auto_mix_club">Klubowa</string>
+    <string name="auto_mix_crossfade">Przenikanie</string>
+    <string name="auto_mix_delete">Usuń</string>
+    <string name="auto_mix_description">Przejścia zgrane z rytmem, analizowane na tym urządzeniu. Gdy dwa utwory do siebie nie pasują, używane jest zwykłe przenikanie.</string>
+    <string name="auto_mix_download">Pobierz</string>
+    <string name="auto_mix_downloading">Pobieranie</string>
+    <string name="auto_mix_failed">Pobieranie nie powiodło się</string>
+    <string name="auto_mix_gapless">Bez przerw</string>
+    <string name="auto_mix_harmonic">Miksowanie harmoniczne</string>
+    <string name="auto_mix_harmonic_detail">Preferuje przejścia między zgodnymi tonacjami</string>
+    <string name="auto_mix_installed">Zainstalowany</string>
+    <string name="auto_mix_intensity">Intensywność miksu</string>
+    <string name="auto_mix_key">Tonacja</string>
+    <string name="auto_mix_length">Długość</string>
+    <string name="auto_mix_loop">Pętla</string>
+    <string name="auto_mix_model">Neuronowy model rytmu</string>
+    <string name="auto_mix_model_detail">Opcjonalne pobranie. Poprawia wykrywanie uderzeń i początków taktów; bez niego używana jest analiza sygnału.</string>
+    <string name="auto_mix_neural">Analiza neuronowa</string>
+    <string name="auto_mix_not_installed">Niezainstalowany</string>
+    <string name="auto_mix_now_playing">Teraz odtwarzane</string>
+    <string name="auto_mix_off">Wyłączone</string>
+    <string name="auto_mix_phase_analyzing">Analiza utworów</string>
+    <string name="auto_mix_phase_fallback">Zwykłe przenikanie</string>
+    <string name="auto_mix_phase_idle">Oczekiwanie na następne przejście</string>
+    <string name="auto_mix_phase_mixing">Miksowanie</string>
+    <string name="auto_mix_phase_off">AutoMix jest wyłączony</string>
+    <string name="auto_mix_phase_ready">Przejście gotowe</string>
+    <string name="auto_mix_phase_unavailable">Wstrzymano: niezgodne z bieżącymi ustawieniami odtwarzania</string>
+    <string name="auto_mix_signal">Analiza sygnału</string>
+    <string name="auto_mix_smart_loop_detail">Zapętla 4–32 uderzenia końcówki, gdy następny utwór potrzebuje dłuższego wstępu</string>
+    <string name="auto_mix_studio_detail">Podgląd na żywo bieżącego przejścia</string>
+    <string name="auto_mix_subtle">Subtelna</string>
+    <string name="auto_mix_tempo_change">Zmiana tempa</string>
+    <string name="auto_mix_transition">Przejście</string>
+    <string name="auto_mix_transition_point">Punkt przejścia</string>
+    <string name="auto_mix_transitions">Przejścia</string>
+    <string name="auto_mix_unsupported">Niedostępny w tej wersji. Używana jest analiza sygnału.</string>
+    <string name="auto_mix_up_next">Następny</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Automatycznie pobieraj polubione utwory</string>
+    <string name="automation_auto_download_favorites_subtitle">Dodaje pobieranie do kolejki po polubieniu utworu</string>
+    <string name="automation_automation">Automatyzacje</string>
+    <string name="automation_bedtime">Harmonogram nocny</string>
+    <string name="automation_bedtime_subtitle">Automatycznie uruchamia wyłącznik czasowy</string>
+    <string name="automation_bluetooth_resume">Wznów odtwarzanie po ponownym połączeniu Bluetooth</string>
+    <string name="automation_bluetooth_resume_subtitle">Tylko po pauzie spowodowanej utratą urządzenia audio</string>
+    <string name="automation_choose_csv">Wybierz CSV</string>
+    <string name="automation_duration">Czas trwania</string>
+    <string name="automation_fade_out">Wyciszanie</string>
+    <string name="automation_fade_out_subtitle">Obniża głośność przed zatrzymaniem odtwarzania</string>
+    <string name="automation_import_failed">Import nie powiódł się</string>
+    <string name="automation_importing">Importowanie…</string>
+    <string name="automation_matched">Dopasowane</string>
+    <string name="automation_pause_on_mute">Wstrzymaj przy wyciszeniu</string>
+    <string name="automation_pause_on_mute_subtitle">Wstrzymuje odtwarzanie, gdy głośność multimediów spadnie do zera</string>
+    <string name="automation_playlist_name_label">Nazwa playlisty</string>
+    <string name="automation_repeat">Powtarzaj</string>
+    <string name="automation_skip_unrecoverable">Pomiń utwór po nieodwracalnym błędzie</string>
+    <string name="automation_skip_unrecoverable_subtitle">Tylko po niepowodzeniu zwykłych prób odzyskiwania</string>
+    <string name="automation_spotify_csv_subtitle">Utwórz playlistę z wyeksportowanego pliku CSV ze Spotify</string>
+    <string name="automation_spotify_csv_title">Importuj ze Spotify</string>
+    <string name="automation_start_time">Godzina rozpoczęcia</string>
+    <string name="automation_unmatched">Niedopasowane</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Czego teraz słucha każde miasto</string>
+    <string name="city_charts_title">Listy miast</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Wg nastroju, gatunku i dekady</string>
+    <string name="curated_collections_browse_title">Więcej playlist</string>
+    <string name="curated_collections_decades_subtitle">Muzyka różnych dekad</string>
+    <string name="curated_collections_decades_title">Dekady</string>
+    <string name="curated_collections_everyday_subtitle">Playlisty na cały dzień</string>
+    <string name="curated_collections_everyday_title">Na każdą chwilę</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Wyselekcjonowane playlisty</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Nie udało się wczytać tej listy</string>
+    <string name="daily_top100_global">Świat</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Spróbuj ponownie</string>
+    <string name="daily_top100_subtitle">Najczęściej słuchane utwory w każdym kraju</string>
+    <string name="daily_top100_title">Top 100 · Dziś</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktywna</string>
+    <string name="device_integration_atomic_island_detail">Tytuł, wykonawca i upływający czas na wyspie</string>
+    <string name="device_integration_automatic">Zarządzana przez system</string>
+    <string name="device_integration_background_detail">Otwórz ustawienia baterii i autostartu telefonu, aby system nigdy nie zatrzymywał muzyki w tle.</string>
+    <string name="device_integration_background_title">Odtwarzanie w tle</string>
+    <string name="device_integration_notifications_off">Powiadomienia Levyra są wyłączone</string>
+    <string name="device_integration_now_bar_detail">Odtwarzanie na pasku Now Bar ekranu blokady dzięki MediaSession</string>
+    <string name="device_integration_open_notifications">Ustawienia powiadomień</string>
+    <string name="device_integration_oplus_lyrics_detail">Zsynchronizowany tekst dla systemowego panelu multimediów</string>
+    <string name="device_integration_standard_detail">Sterowanie w powiadomieniu, na ekranie blokady, przez Bluetooth i w Android Auto dzięki MediaSession</string>
+    <string name="device_integration_subtitle">Levyra rozpoznaje telefon i automatycznie korzysta z funkcji multimedialnych, które naprawdę oferuje jego system.</string>
+    <string name="device_integration_super_island_detail">Zsynchronizowany tekst i postęp na wyspie podczas odtwarzania</string>
+    <string name="device_integration_title">Integracja z urządzeniem</string>
+    <string name="device_integration_unavailable">Niedostępna na tym urządzeniu</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Odkrywaj dla siebie</string>
+    <string name="discovery_values_1">Nowa muzyka dobrana do Twojego gustu</string>
+    <string name="discovery_values_10">Dodano do odkryć tygodnia</string>
+    <string name="discovery_values_11">Zapisane w tym tygodniu</string>
+    <string name="discovery_values_12">Nowe wydanie</string>
+    <string name="discovery_values_13">Od artysty, którego obserwujesz</string>
+    <string name="discovery_values_14">Bo słuchasz {track}</string>
+    <string name="discovery_values_15">Podobni artyści</string>
+    <string name="discovery_values_16">Popularne w Twojej okolicy</string>
+    <string name="discovery_values_17">Wybór redakcji</string>
+    <string name="discovery_values_18">Szukam dla Ciebie nowej muzyki…</string>
+    <string name="discovery_values_19">Nie udało się wczytać rekomendacji.</string>
+    <string name="discovery_values_2">Zacznij odkrywać</string>
+    <string name="discovery_values_20">Spróbuj ponownie</string>
+    <string name="discovery_values_21">Na razie to wszystko. Wróć później po nowe propozycje.</string>
+    <string name="discovery_values_22">Fragment tego utworu jest niedostępny.</string>
+    <string name="discovery_values_23">Przesuń w prawo, aby zapisać, w lewo, aby pominąć</string>
+    <string name="discovery_values_24">Otwórz zapisane odkrycia</string>
+    <string name="discovery_values_25">{title} – {artist}</string>
+    <string name="discovery_values_26">Nie udało się zapisać tego utworu.</string>
+    <string name="discovery_values_27">Zamknij</string>
+    <string name="discovery_values_28">Nowe propozycje</string>
+    <string name="discovery_values_29">Wczytywanie fragmentu…</string>
+    <string name="discovery_values_3">Zapisz</string>
+    <string name="discovery_values_30">Twoje codzienne odkrycie</string>
+    <string name="discovery_values_31">Podobne do {track} – {artist}</string>
+    <string name="discovery_values_32">Dla fanów: {artist}</string>
+    <string name="discovery_values_4">Pomiń</string>
+    <string name="discovery_values_5">Cofnij</string>
+    <string name="discovery_values_6">Odtwórz fragment</string>
+    <string name="discovery_values_7">Wstrzymaj fragment</string>
+    <string name="discovery_values_8">Odtwórz cały utwór</string>
+    <string name="discovery_values_9">Odkrycia tygodnia</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Pobrano %1$d z %2$d</string>
+    <string name="download_progress_failed_pattern">Nieudane: %1$d</string>
+    <string name="download_progress_minimize">Minimalizuj</string>
+    <string name="download_progress_open_downloads">Otwórz pobrane</string>
+    <string name="download_progress_queued_pattern">W kolejce: %1$d</string>
+    <string name="download_progress_show_details">Pokaż szczegóły pobierania</string>
+    <string name="download_progress_total_pattern">Łącznie %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Najlepsza dostępna</string>
+    <string name="download_quality_checking">Sprawdzanie dostępnych jakości</string>
+    <string name="download_quality_checking_more">Sprawdzanie kolejnych źródeł…</string>
+    <string name="download_quality_compact">Oszczędzanie danych</string>
+    <string name="download_quality_compressed">Skompresowany</string>
+    <string name="download_quality_error_body">Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="download_quality_error_title">Nie udało się sprawdzić jakości</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Wysoka jakość</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Wybrana jakość nie jest już dostępna. Spróbuj ponownie lub wybierz inną.</string>
+    <string name="download_quality_retry">Spróbuj ponownie</string>
+    <string name="download_quality_standard">Jakość standardowa</string>
+    <string name="download_quality_title">Jakość pobierania</string>
+    <string name="download_quality_unavailable_body">Tego utworu nie można teraz zapisać z żadnego dostępnego źródła.</string>
+    <string name="download_quality_unavailable_title">Brak źródła do pobrania</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Usunąć ten utwór z pobranych?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Nowa muzyka</string>
+    <string name="editorial_pick_label_happy">Dobre wibracje</string>
+    <string name="editorial_pick_label_rising">Debiuty</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Viralowe hity</string>
+    <string name="editorial_pick_title_fresh">Nowości tygodnia</string>
+    <string name="editorial_pick_title_happy">Dobry humor</string>
+    <string name="editorial_pick_title_rising">Wschodzące gwiazdy</string>
+    <string name="editorial_pick_title_urban">Rap i R&amp;B</string>
+    <string name="editorial_pick_title_viral">Viralowe teraz</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Przywracanie i ulepszanie</string>
+    <string name="enhanced_audio_subtitle">Przywraca szczegóły utracone podczas kompresji stratnej i pozostawia oryginalny strumień bez zmian, gdy ulepszenie nic nie daje.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} dn. temu</string>
+    <string name="explore_editorial_hours_ago">{count} godz. temu</string>
+    <string name="explore_editorial_just_now">Przed chwilą</string>
+    <string name="explore_editorial_minutes_ago">{count} min temu</string>
+    <string name="explore_editorial_news_more">Więcej wiadomości</string>
+    <string name="explore_editorial_news_title">Wiadomości muzyczne</string>
+    <string name="explore_editorial_read_story">Czytaj artykuł</string>
+    <string name="explore_editorial_releases_title">Premiery tygodnia</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Miksy tworzone na podstawie twoich odsłuchań</string>
+    <string name="explore_for_you_title">Dla ciebie</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Akustyczna</string>
+    <string name="audio_preset_classical">Klasyczna</string>
+    <string name="audio_preset_device_tune">Strojenie urządzenia</string>
+    <string name="audio_preset_electronic">Elektroniczna</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Importuj</string>
+    <string name="playlist_import_copy_body">Wklej link do playlisty z obsługiwanego serwisu muzycznego albo zawartość zgodnej kopii zapasowej. Levyra rozpozna utwory i utworzy playlistę w Twojej bibliotece.</string>
+    <string name="playlist_import_copy_cancel">Anuluj</string>
+    <string name="playlist_import_copy_note">Zaimportowane utwory są dopasowywane do katalogu Levyra, aby zapewnić niezawodne odtwarzanie.</string>
+    <string name="playlist_import_copy_placeholder">Wklej link lub zawartość kopii…</string>
+    <string name="playlist_import_copy_subtitle">Z obsługiwanych serwisów muzycznych i zgodnych kopii zapasowych</string>
+    <string name="playlist_import_copy_title">Importuj playlistę</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Od zawsze</string>
+    <string name="fresh_discovery_allow_favorites_description">Ulubione utwory mogą się pojawiać, nawet jeśli już ich słuchano</string>
+    <string name="fresh_discovery_allow_favorites_title">Zezwalaj na ulubione</string>
+    <string name="fresh_discovery_days30">30 dni</string>
+    <string name="fresh_discovery_days7">7 dni</string>
+    <string name="fresh_discovery_days90">90 dni</string>
+    <string name="fresh_discovery_description">Nie proponuje ponownie już słuchanych utworów w rekomendacjach i automatycznych kolejkach. Utwory wybrane przez Ciebie zawsze są odtwarzane.</string>
+    <string name="fresh_discovery_title">Świeże odkrycia</string>
+    <string name="fresh_discovery_window_description">Utwory słuchane w tym okresie są pomijane</string>
+    <string name="fresh_discovery_window_title">Okres wykluczenia</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Dane listy: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Tworzymy listę…</string>
+    <string name="genre_chart_shelf_subtitle">Listy według gatunku</string>
+    <string name="genre_chart_shelf_title">Hity gatunków</string>
+    <string name="genre_chart_show_all">Pokaż wszystkie</string>
+    <string name="genre_chart_show_less">Pokaż mniej</string>
+    <string name="genre_chart_subtitle">Najczęściej słuchane utwory w tym gatunku</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Tekst: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Gatunek w skrócie</string>
+    <string name="genre_discovery_albums_title">Najbardziej lubiane albumy</string>
+    <string name="genre_discovery_apple_credit">Wybór redakcji: Apple Music</string>
+    <string name="genre_discovery_artists_title">Artyści do odkrycia</string>
+    <string name="genre_discovery_read_less">Pokaż mniej</string>
+    <string name="genre_discovery_read_more">Czytaj dalej</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Popularne teledyski</string>
+    <string name="home_video_shelf_title">Nowe teledyski</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Wszystkie języki</string>
+    <string name="language_picker_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="language_picker_greeting">Cześć</string>
+    <string name="language_picker_no_results">Nie znaleziono języka</string>
+    <string name="language_picker_search">Szukaj języka</string>
+    <string name="language_picker_suggested">Sugerowane</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Brak albumów</string>
+    <string name="library_empty_values_1">Zapisz album, a pojawi się tutaj.</string>
+    <string name="library_empty_values_2">Brak wykonawców</string>
+    <string name="library_empty_values_3">Obserwuj wykonawcę, aby mieć go pod ręką.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">OSTATNIE</string>
+    <string name="queue_section_played">Odtworzone</string>
+    <string name="queue_section_up_next">Następne</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Reklama</string>
+    <string name="live_radio_reconnecting">Ponowne łączenie…</string>
+    <string name="live_radio_song_artwork_subtitle">Pokazuje okładkę granego utworu w Android Auto, powiadomieniach i na ekranie blokady zamiast logo stacji.</string>
+    <string name="live_radio_song_artwork_title">Okładka utworu w radiu</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Pokazujemy zapisane stacje podczas ponownego łączenia</string>
+    <string name="live_radio_categories">Kategorie</string>
+    <string name="live_radio_category_labels_0">Popularne</string>
+    <string name="live_radio_category_labels_1">Muzyka</string>
+    <string name="live_radio_category_labels_10">Wiadomości</string>
+    <string name="live_radio_category_labels_11">Rozmowy</string>
+    <string name="live_radio_category_labels_12">Sport</string>
+    <string name="live_radio_category_labels_13">Lokalne</string>
+    <string name="live_radio_category_labels_14">Świat</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Elektroniczna</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klasyczna</string>
+    <string name="live_radio_countries">Kraje</string>
+    <string name="live_radio_explore_subtitle">Stacje na żywo</string>
+    <string name="live_radio_internet_required">Radio na żywo wymaga Internetu</string>
+    <string name="live_radio_languages">Języki</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Wczytaj więcej</string>
+    <string name="live_radio_no_stations">Brak pasujących stacji</string>
+    <string name="live_radio_popular_in">Popularne w %s</string>
+    <string name="live_radio_search_hint">Szukaj po nazwie, kraju, tagu lub języku</string>
+    <string name="live_radio_stream_unavailable">Strumień na żywo niedostępny</string>
+    <string name="live_radio_subtitle">Stacje na żywo z całego świata</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Cały świat</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Więcej opcji synchronizacji</string>
+    <string name="lyrics_sync_apply">Zastosuj</string>
+    <string name="lyrics_sync_device_scope">Opóźnienie wyjścia audio</string>
+    <string name="lyrics_sync_device_scope_hint">Dotyczy wszystkich utworów na tym wyjściu audio</string>
+    <string name="lyrics_sync_earlier_action">Tekst wcześniej</string>
+    <string name="lyrics_sync_earlier_state_template">Tekst wcześniej o {value}</string>
+    <string name="lyrics_sync_hint">Wartości dodatnie opóźniają tekst, a ujemne pokazują go wcześniej.</string>
+    <string name="lyrics_sync_in_sync">Tekst zsynchronizowany</string>
+    <string name="lyrics_sync_invalid_input">Wpisz wartość od −30 do +30 sekund</string>
+    <string name="lyrics_sync_later_action">Tekst później</string>
+    <string name="lyrics_sync_later_state_template">Tekst później o {value}</string>
+    <string name="lyrics_sync_manual_label">Sekundy</string>
+    <string name="lyrics_sync_title">Synchronizacja tekstu</string>
+    <string name="lyrics_sync_track_scope">Ten utwór</string>
+    <string name="lyrics_sync_track_scope_hint">Zapisane tylko dla tego utworu</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automatycznie (według języka)</string>
+    <string name="music_region_title">Region muzyczny</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Autor: {author}</string>
+    <string name="news_reader_close">Zamknij</string>
+    <string name="news_reader_read_on">Czytaj w {source}</string>
+    <string name="news_reader_reading_time">{count} min czytania</string>
+    <string name="news_reader_unavailable">Pełna treść tej wiadomości nie jest tu jeszcze dostępna.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Wyrównuje głośność między utworami jednym stałym poziomem na utwór, więc ciche i głośne fragmenty brzmią tak, jak je nagrano.</string>
+    <string name="volume_normalization_title">Normalizacja głośności</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Najczęściej słuchane</string>
+    <string name="offline_queue_offline_mixes">Miksy offline</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Wybierz od 1 do {max} kolejnych utworów.</string>
+    <string name="offline_queue_prefetch_custom_title">Własna liczba utworów</string>
+    <string name="offline_queue_preloading">Wczytywanie z wyprzedzeniem</string>
+    <string name="offline_queue_recently_downloaded">Ostatnio pobrane</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Zdecyduj, jak ma wyglądać Levyra. Zobaczysz to od razu.</string>
+    <string name="onboarding_appearance_dark">Ciemny</string>
+    <string name="onboarding_appearance_dark_body">Głęboki i wciągający, stworzony na wieczór</string>
+    <string name="onboarding_appearance_footnote">Możesz to zmienić w każdej chwili w Theme Studio.</string>
+    <string name="onboarding_appearance_light">Jasny</string>
+    <string name="onboarding_appearance_light_body">Jasny i wyraźny, stworzony na dzień</string>
+    <string name="onboarding_appearance_title">Wybierz swój styl</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Wybierz co najmniej 3 ulubionych artystów. Od nich zaczną się twoje odkrycia.</string>
+    <string name="onboarding_artist_empty">Nie znaleziono artystów w tych propozycjach.</string>
+    <string name="onboarding_artist_title">Tu zaczyna się twoja muzyka</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Odkrywaj artystów, nowości i muzykę, która do ciebie pasuje.</string>
+    <string name="onboarding_intro_title">W twoim guście</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Nowość: połącz YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Połącz YouTube Music, aby odzyskać swoje playlisty, polubione utwory i bibliotekę.</string>
+    <string name="onboarding_youtube_music_checking">Sprawdzanie konta…</string>
+    <string name="onboarding_youtube_music_connect">Połącz YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Przeglądaj i importuj playlisty oraz polubione utwory, kiedy chcesz.</string>
+    <string name="onboarding_youtube_music_connected_title">Konto połączone</string>
+    <string name="onboarding_youtube_music_generic_error">Nie udało się połączyć. Spróbuj ponownie lub kontynuuj bez konta.</string>
+    <string name="onboarding_youtube_music_login">Zaloguj się do YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">Nie można połączyć się z YouTube Music. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra działa bez konta. Możesz je połączyć później w Ustawieniach.</string>
+    <string name="onboarding_youtube_music_optional_title">Całkowicie opcjonalne</string>
+    <string name="onboarding_youtube_music_retry">Spróbuj ponownie</string>
+    <string name="onboarding_youtube_music_secure_body">Logujesz się na stronie Google, a nie w formularzu Levyra. Sesja pozostaje zaszyfrowana na tym urządzeniu.</string>
+    <string name="onboarding_youtube_music_secure_title">Logowanie przez Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Logowanie nie zostało dokończone. Spróbuj ponownie lub kontynuuj bez konta.</string>
+    <string name="onboarding_youtube_music_skip">Kontynuuj bez konta</string>
+    <string name="onboarding_youtube_music_title">Twoja muzyka, także tutaj</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Jasno</string>
+    <string name="orbit_eq_center">Środek</string>
+    <string name="orbit_eq_compare">Przytrzymaj, aby porównać</string>
+    <string name="orbit_eq_forward">Blisko</string>
+    <string name="orbit_eq_headroom">Zapas</string>
+    <string name="orbit_eq_open">Przestrzennie</string>
+    <string name="orbit_eq_pad_description">Orbita barwy</string>
+    <string name="orbit_eq_reset_poles">Przywróć bieguny</string>
+    <string name="orbit_eq_save">Zapisz jako profil</string>
+    <string name="orbit_eq_subtitle">Przeciągnij punkt: im bliżej krawędzi, tym mocniejsza barwa</string>
+    <string name="orbit_eq_title">Orbita</string>
+    <string name="orbit_eq_warm">Ciepło</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktywny profil</string>
+    <string name="parametric_eq_add_band">Dodaj filtr</string>
+    <string name="parametric_eq_bands">Filtry</string>
+    <string name="parametric_eq_frequency">Częstotliwość</string>
+    <string name="parametric_eq_gain">Wzmocnienie</string>
+    <string name="parametric_eq_graphic_eq">Korektor graficzny</string>
+    <string name="parametric_eq_high_shelf">Półka górna</string>
+    <string name="parametric_eq_import_hint">Wklej profil GraphicEQ lub ParametricEQ albo otwórz plik tekstowy</string>
+    <string name="parametric_eq_invalid_detail">Sprawdź typ filtra, częstotliwość, wzmocnienie i wartości Q</string>
+    <string name="parametric_eq_low_shelf">Półka dolna</string>
+    <string name="parametric_eq_parametric_eq">Korektor parametryczny</string>
+    <string name="parametric_eq_parametric_subtitle">Precyzyjne filtry AutoEQ i własne strojenie</string>
+    <string name="parametric_eq_peak">Szczytowy</string>
+    <string name="parametric_eq_q_factor">Współczynnik Q</string>
+    <string name="parametric_eq_remove_band">Usuń filtr</string>
+    <string name="parametric_eq_reset">Resetuj korektor parametryczny</string>
+    <string name="parametric_eq_save_profile">Zapisz profil</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktywny</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Pasmo %d</string>
+    <string name="parametric_profile_built_in">Wbudowane</string>
+    <string name="parametric_profile_copy_name">%s kopia</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s kopia %2$d</string>
+    <string name="parametric_profile_delete">Usuń</string>
+    <string name="parametric_profile_delete_message">Ten profil zostanie usunięty z tego urządzenia.</string>
+    <string name="parametric_profile_delete_title">Usunąć „%s”?</string>
+    <string name="parametric_profile_discard">Odrzuć</string>
+    <string name="parametric_profile_discard_message">Zmiany w tym profilu nie zostały zapisane.</string>
+    <string name="parametric_profile_discard_title">Odrzucić zmiany?</string>
+    <string name="parametric_profile_duplicate">Duplikuj</string>
+    <string name="parametric_profile_edit">Edytuj</string>
+    <string name="parametric_profile_empty_custom">Utwórz lub zduplikuj profil, aby nadać brzmieniu własny charakter</string>
+    <string name="parametric_profile_flat">Płaski</string>
+    <string name="parametric_profile_invalid_number">Wpisz prawidłową liczbę</string>
+    <string name="parametric_profile_keep_editing">Edytuj dalej</string>
+    <string name="parametric_profile_limit_reached">Możesz mieć maksymalnie 24 profile</string>
+    <string name="parametric_profile_name_required">Wpisz nazwę</string>
+    <string name="parametric_profile_name_taken">Masz już profil o tej nazwie</string>
+    <string name="parametric_profile_new_profile">Nowy profil</string>
+    <string name="parametric_profile_previewing">Słyszysz zmiany na żywo, dopóki nie zapiszesz</string>
+    <string name="parametric_profile_profile_name">Nazwa profilu</string>
+    <string name="parametric_profile_profile_options">Opcje profilu</string>
+    <string name="parametric_profile_profiles">Profile</string>
+    <string name="parametric_profile_range">Od %1$s do %2$s</string>
+    <string name="parametric_profile_rename">Zmień nazwę</string>
+    <string name="parametric_profile_response_curve">Charakterystyka częstotliwościowa</string>
+    <string name="parametric_profile_save">Zapisz</string>
+    <string name="parametric_profile_your_profiles">Twoje profile</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Kolekcje</string>
+    <string name="personal_collection_values_1">Kolekcje osobiste</string>
+    <string name="personal_collection_values_10">Adres URL playlisty</string>
+    <string name="personal_collection_values_11">Nazwa użytkownika (opcjonalnie)</string>
+    <string name="personal_collection_values_12">Hasło (opcjonalnie)</string>
+    <string name="personal_collection_values_13">Levyra łączy się tylko z Twoim serwerem. Linki i hasła pozostają na tym urządzeniu.</string>
+    <string name="personal_collection_values_14">Zezwól na nieszyfrowane HTTP</string>
+    <string name="personal_collection_values_15">Tylko dla zaufanych serwerów, np. w sieci domowej.</string>
+    <string name="personal_collection_values_16">Dalej</string>
+    <string name="personal_collection_values_17">Odczytywanie playlisty…</string>
+    <string name="personal_collection_values_18">Nazwa kolekcji</string>
+    <string name="personal_collection_values_19">Pominięte pozycje: {n}</string>
+    <string name="personal_collection_values_2">Brak kolekcji</string>
+    <string name="personal_collection_values_20">Scalone duplikaty: {n}</string>
+    <string name="personal_collection_values_21">Utwory przez HTTP: {n}</string>
+    <string name="personal_collection_values_22">Odświeżaj automatycznie</string>
+    <string name="personal_collection_values_23">Sprawdza zmiany około dwa razy dziennie, gdy jest połączenie</string>
+    <string name="personal_collection_values_24">Importuj</string>
+    <string name="personal_collection_values_25">Pobierz wszystko</string>
+    <string name="personal_collection_values_26">Odśwież</string>
+    <string name="personal_collection_values_27">Odświeżanie…</string>
+    <string name="personal_collection_values_28">Ustawienia kolekcji</string>
+    <string name="personal_collection_values_29">Usuń kolekcję</string>
+    <string name="personal_collection_values_3">Słuchaj i pobieraj własną muzykę z serwera WWW za pomocą playlist M3U lub JSON.</string>
+    <string name="personal_collection_values_30">Usunąć „{name}”?</string>
+    <string name="personal_collection_values_31">Kolekcja zniknie z biblioteki. Pobrane utwory zostaną na urządzeniu.</string>
+    <string name="personal_collection_values_32">Usuń pobrane</string>
+    <string name="personal_collection_values_33">Usunąć z urządzenia pobrane utwory ({n})?</string>
+    <string name="personal_collection_values_34">Zaktualizowano {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Zaimportowano z pliku</string>
+    <string name="personal_collection_values_37">Wyświetlana jest zapisana kopia</string>
+    <string name="personal_collection_values_38">Wszystko aktualne</string>
+    <string name="personal_collection_values_39">Dodano: {added} · Usunięto: {removed}</string>
+    <string name="personal_collection_values_4">Dodaj kolekcję</string>
+    <string name="personal_collection_values_40">Ta kolekcja nie zawiera utworów</string>
+    <string name="personal_collection_values_41">Ten utwór można tylko odtwarzać strumieniowo</string>
+    <string name="personal_collection_values_42">Serwer nie wysłał pliku audio</string>
+    <string name="personal_collection_values_43">Nie można połączyć się z serwerem. Sprawdź połączenie.</string>
+    <string name="personal_collection_values_44">Serwer odpowiadał zbyt długo.</string>
+    <string name="personal_collection_values_45">Odmowa dostępu. Sprawdź nazwę użytkownika i hasło.</string>
+    <string name="personal_collection_values_46">Nie znaleziono playlisty na serwerze.</string>
+    <string name="personal_collection_values_47">Serwer zwrócił błąd.</string>
+    <string name="personal_collection_values_48">Bezpieczne połączenie nie powiodło się. Certyfikat nie jest zaufany.</string>
+    <string name="personal_collection_values_49">Ten link używa nieszyfrowanego HTTP. Zezwól na HTTP, aby kontynuować.</string>
+    <string name="personal_collection_values_5">Nowa kolekcja</string>
+    <string name="personal_collection_values_50">Adresy sieci lokalnej nie są dozwolone w tej kolekcji.</string>
+    <string name="personal_collection_values_51">Tego adresu nie można użyć.</string>
+    <string name="personal_collection_values_52">Playlista jest za duża.</string>
+    <string name="personal_collection_values_53">Link otworzył stronę WWW, a nie playlistę.</string>
+    <string name="personal_collection_values_54">Playlista jest pusta.</string>
+    <string name="personal_collection_values_55">To manifest strumienia HLS, a nie playlista muzyczna.</string>
+    <string name="personal_collection_values_56">To nie jest prawidłowa playlista M3U ani JSON.</string>
+    <string name="personal_collection_values_57">Brak utworów do odtworzenia. Ścieżki względne wymagają linku do playlisty lub baseUrl.</string>
+    <string name="personal_collection_values_58">Nie udało się zapisać kolekcji.</string>
+    <string name="personal_collection_values_59">Coś poszło nie tak. Spróbuj ponownie.</string>
+    <string name="personal_collection_values_6">Plik playlisty</string>
+    <string name="personal_collection_values_60">Zezwól na dostęp do sieci lokalnej</string>
+    <string name="personal_collection_values_61">Levyra potrzebuje tego uprawnienia, aby łączyć się z serwerami w sieci domowej.</string>
+    <string name="personal_collection_values_62">Zezwól</string>
+    <string name="personal_collection_values_7">M3U, M3U8 lub JSON zapisany na tym urządzeniu</string>
+    <string name="personal_collection_values_8">Link do playlisty</string>
+    <string name="personal_collection_values_9">Importuj z własnego serwera i aktualizuj</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Artyści, których słuchasz</string>
+    <string name="personalized_search_back_to_album">Wróć do albumu %s</string>
+    <string name="personalized_search_find_more_like">Znajdź więcej utworów podobnych do %s</string>
+    <string name="personalized_search_search_artist">Wyszukaj wykonawcę %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Bufor po przerwie</string>
+    <string name="playback_buffer_automatic">Automatyczny</string>
+    <string name="playback_buffer_automatic_detail">Używa tego samego adaptacyjnego buforowania, które Levyra zwykle dobiera dla tego urządzenia.</string>
+    <string name="playback_buffer_balanced">Zrównoważony</string>
+    <string name="playback_buffer_custom">Niestandardowy</string>
+    <string name="playback_buffer_custom_detail">Ustawienie jest zapisywane teraz i stosowane przy następnym uruchomieniu odtwarzacza. Bieżące odtwarzanie nie zostanie przerwane; odzyskiwanie może chwilowo zwiększyć bufor.</string>
+    <string name="playback_buffer_description">Wybierz, ile danych Levyra przygotowuje z wyprzedzeniem. Większy bufor może lepiej radzić sobie z przerwami, ale zużywa więcej pamięci i może opóźniać start.</string>
+    <string name="playback_buffer_high">Duży</string>
+    <string name="playback_buffer_maximum">Bufor maksymalny</string>
+    <string name="playback_buffer_minimum">Bufor minimalny</string>
+    <string name="playback_buffer_presets">Ustawienia wstępne</string>
+    <string name="playback_buffer_reduced">Mały</string>
+    <string name="playback_buffer_restore_automatic">Przywróć automatyczny</string>
+    <string name="playback_buffer_start">Bufor startowy</string>
+    <string name="playback_buffer_title">Bufor odtwarzania</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Synchronizuj automatycznie</string>
+    <string name="playlist_sync_auto_sync_body">Po edycji i przy otwarciu Levyra</string>
+    <string name="playlist_sync_complete">Synchronizacja zakończona</string>
+    <string name="playlist_sync_create_new">Utwórz nową playlistę</string>
+    <string name="playlist_sync_create_new_body">Prywatna, na koncie {name}</string>
+    <string name="playlist_sync_error_account">Ta playlista jest zsynchronizowana z innym kontem YouTube Music.</string>
+    <string name="playlist_sync_error_already_linked">Ta playlista jest już zsynchronizowana z inną playlistą Levyra.</string>
+    <string name="playlist_sync_error_missing">Playlista w YouTube Music już nie istnieje. Zatrzymaj synchronizację, aby połączyć inną.</string>
+    <string name="playlist_sync_error_network">Brak połączenia. Spróbuj później.</string>
+    <string name="playlist_sync_error_service">YouTube Music nie przyjął żądania. Spróbuj później.</string>
+    <string name="playlist_sync_error_sign_in">Sesja YouTube Music wygasła. Zaloguj się ponownie.</string>
+    <string name="playlist_sync_intro">Utrzymuj tę playlistę taką samą w Levyra i w YouTube Music. Utwory dodane lub usunięte po jednej stronie pojawiają się po drugiej.</string>
+    <string name="playlist_sync_keep_synced">Synchronizuj na bieżąco</string>
+    <string name="playlist_sync_kept_albums">Utwory usunięte w YouTube Music, które należą tu do albumów i zostają w Levyra: {count}</string>
+    <string name="playlist_sync_last_synced">Ostatnia synchronizacja {time}</string>
+    <string name="playlist_sync_link_existing">Albo połącz jedną ze swoich playlist</string>
+    <string name="playlist_sync_linked">Zsynchronizowano z YouTube Music</string>
+    <string name="playlist_sync_loading">Wczytywanie twoich playlist…</string>
+    <string name="playlist_sync_menu_action">Synchronizuj z YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Nie masz jeszcze playlist do połączenia</string>
+    <string name="playlist_sync_not_synced">Jeszcze nie zsynchronizowano</string>
+    <string name="playlist_sync_open">Otwórz w YouTube Music</string>
+    <string name="playlist_sync_ready">Utwory gotowe do synchronizacji: {count}</string>
+    <string name="playlist_sync_rejected">YouTube Music nie przyjął utworów: {count}</string>
+    <string name="playlist_sync_retry">Spróbuj ponownie</string>
+    <string name="playlist_sync_sign_in">Zaloguj się</string>
+    <string name="playlist_sync_signed_out_body">Zaloguj się na konto YouTube Music, aby synchronizować tę playlistę.</string>
+    <string name="playlist_sync_signed_out_title">Połącz YouTube Music</string>
+    <string name="playlist_sync_sync_now">Synchronizuj teraz</string>
+    <string name="playlist_sync_syncing">Synchronizacja…</string>
+    <string name="playlist_sync_title">Synchronizacja z YouTube Music</string>
+    <string name="playlist_sync_unlink">Zatrzymaj synchronizację</string>
+    <string name="playlist_sync_unlink_body">Obie playlisty zostają bez zmian</string>
+    <string name="playlist_sync_unmatched">Utwory bez wersji w YouTube Music, które zostają tylko w Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">Wszystko aktualne</string>
+    <string name="playlist_sync_waiting">Część usunięć czeka, aż YouTube Music zwróci całą playlistę</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Wyczyść historię</string>
+    <string name="podcast_continue_listening">Słuchaj dalej</string>
+    <string name="podcast_discover">Odkrywaj</string>
+    <string name="podcast_empty_library">Subskrybuj audycje, aby mieć je tutaj</string>
+    <string name="podcast_episodes">Odcinki</string>
+    <string name="podcast_history">Historia</string>
+    <string name="podcast_load_failed">Nie udało się wczytać podcastów. Sprawdź połączenie.</string>
+    <string name="podcast_load_more">Wczytaj więcej odcinków</string>
+    <string name="podcast_mark_played">Oznacz jako odsłuchany</string>
+    <string name="podcast_mark_unplayed">Oznacz jako nieodsłuchany</string>
+    <string name="podcast_minutes_left">Zostało %d min</string>
+    <string name="podcast_no_results">Nie znaleziono podcastów</string>
+    <string name="podcast_played">Odsłuchany</string>
+    <string name="podcast_remove_from_history">Usuń z historii</string>
+    <string name="podcast_search_hint">Szukaj podcastów</string>
+    <string name="podcast_subscribe">Subskrybuj</string>
+    <string name="podcast_subscribed">Subskrybujesz</string>
+    <string name="podcast_subscriptions">Subskrypcje</string>
+    <string name="podcast_title">Podcasty</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Zezwól na dostęp do plików audio, aby używać lokalnych kopii</string>
+    <string name="prefer_local_audio_subtitle">Odtwarza pasujący utwór z urządzenia przed streamingiem. W razie wątpliwości Levyra używa streamingu.</string>
+    <string name="prefer_local_audio_title">Preferuj lokalne audio</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">Zastosowany</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Nieoferowany dla tego wyjścia</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Odrzucony przez Androida</string>
+    <string name="pure_direct_native_bit_perfect_requires">Wymaga Androida 14</string>
+    <string name="pure_direct_native_declared">Zadeklarowany</string>
+    <string name="pure_direct_native_declared_caps">Zadeklarowane możliwości</string>
+    <string name="pure_direct_native_direct_profile">Profil bezpośredni dla tego formatu</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Wyłączone: korektor, normalizacja, AutoMix i prędkość są pomijane</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Niedostępne podczas przesyłania, wideo lub Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Wyjście odłączone. Odtwarzanie wstrzymane.</string>
+    <string name="pure_direct_native_fallback_error">Błąd wyjścia Androida. Przywrócono standardowe wyjście.</string>
+    <string name="pure_direct_native_fallback_format">Format nieakceptowany przez Androida. Przywrócono standardowe wyjście.</string>
+    <string name="pure_direct_native_float">32-bitowy float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Niedostępna dla aplikacji</string>
+    <string name="pure_direct_native_native_note">Eksperymentalne. Android wybiera ostateczną ścieżkę; Levyra pokazuje tylko to, co może potwierdzić.</string>
+    <string name="pure_direct_native_no_output">Podłącz przetwornik USB DAC lub słuchawki przewodowe, aby używać PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Podłącz słuchawki przewodowe, aby używać PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Niezadeklarowany</string>
+    <string name="pure_direct_native_not_reported">Nie podano</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Mikser bit-perfect potwierdzony przez Androida</string>
+    <string name="pure_direct_native_obtained_direct">Oczekiwane wyjście bezpośrednie, nie do zweryfikowania</string>
+    <string name="pure_direct_native_obtained_mixer">Mikser Androida (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Uzyskana ścieżka</string>
+    <string name="pure_direct_native_obtained_unknown">Nie do zweryfikowania</string>
+    <string name="pure_direct_native_output_device">Wyjście</string>
+    <string name="pure_direct_native_output_line">Wyjście liniowe</string>
+    <string name="pure_direct_native_output_wired">Słuchawki przewodowe</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Żądana ścieżka</string>
+    <string name="pure_direct_native_resampling">Przepróbkowanie</string>
+    <string name="pure_direct_native_resampling_likely">Prawdopodobne: mikser Androida przy %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Ta sama częstotliwość co mikser Androida (%1$d Hz); miksowanie niewykluczone</string>
+    <string name="pure_direct_native_resampling_none">Brak we frameworku Androida</string>
+    <string name="pure_direct_native_routed">Używane urządzenie</string>
+    <string name="pure_direct_native_routed_other">Inne niż żądane wyjście</string>
+    <string name="pure_direct_native_system">Telefon i ROM</string>
+    <string name="pure_direct_native_unknown">Niewykrywalne w tej wersji Androida</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Wyłącz PureDirect</string>
+    <string name="pure_direct_actions_enable">Włącz PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Bufor</string>
+    <string name="pure_direct_copy_cancel">Anuluj</string>
+    <string name="pure_direct_copy_clock">Zegar</string>
+    <string name="pure_direct_copy_connected">DAC USB</string>
+    <string name="pure_direct_copy_decoded">Zdekodowany PCM</string>
+    <string name="pure_direct_copy_decrease">Zmniejsz</string>
+    <string name="pure_direct_copy_denied">Odmówiono uprawnienia USB</string>
+    <string name="pure_direct_copy_diagnostics">Trwają testy USB</string>
+    <string name="pure_direct_copy_direct">Bezpośredni PCM przez USB</string>
+    <string name="pure_direct_copy_disconnected">DAC odłączony. Odtwarzanie wstrzymane.</string>
+    <string name="pure_direct_copy_driver">Sterownik</string>
+    <string name="pure_direct_copy_effective">PCM USB</string>
+    <string name="pure_direct_copy_error">Błąd USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect zatrzymany</string>
+    <string name="pure_direct_copy_feedback_locked">Sprzężenie zwrotne USB zsynchronizowane</string>
+    <string name="pure_direct_copy_feedback_pending">Oczekiwanie na sprzężenie zwrotne USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Odrzucone pakiety sprzężenia zwrotnego</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d ramek</string>
+    <string name="pure_direct_copy_github">Skopiuj raport i otwórz GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Raport skopiowany. Nie udało się otworzyć GitHub.</string>
+    <string name="pure_direct_copy_hardware">Sprzętowa weryfikacja bit-perfect</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Brak obsługiwanego profilu audio USB</string>
+    <string name="pure_direct_copy_increase">Zwiększ</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Podłącz DAC USB, aby używać PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Nominalne taktowanie pakietów USB</string>
+    <string name="pure_direct_copy_not_available">Niedostępne</string>
+    <string name="pure_direct_copy_output">Ścieżka audio</string>
+    <string name="pure_direct_copy_packets">Ukończone pakiety USB</string>
+    <string name="pure_direct_copy_pcm">Integralność PCM</string>
+    <string name="pure_direct_copy_pending_format">Oczekiwanie na zdekodowany PCM</string>
+    <string name="pure_direct_copy_permission">Oczekiwanie na uprawnienie USB</string>
+    <string name="pure_direct_copy_probing">Odczytywanie możliwości audio USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · błąd USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · skonfigurowano</string>
+    <string name="pure_direct_copy_rates">Deklarowane zakresy częstotliwości</string>
+    <string name="pure_direct_copy_read_volume">Odczytaj głośność DAC</string>
+    <string name="pure_direct_copy_refresh">Wykryj przetworniki DAC</string>
+    <string name="pure_direct_copy_report">Eksportuj raport diagnostyczny</string>
+    <string name="pure_direct_copy_report_clipboard">Skopiowano raport diagnostyczny.</string>
+    <string name="pure_direct_copy_report_exported">Zapisano raport diagnostyczny.</string>
+    <string name="pure_direct_copy_report_failed">Nie udało się zapisać raportu diagnostycznego.</string>
+    <string name="pure_direct_copy_requested">Zażądano wyjścia bezpośredniego</string>
+    <string name="pure_direct_copy_source">Format źródła</string>
+    <string name="pure_direct_copy_standard">Wyjście standardowe</string>
+    <string name="pure_direct_copy_test_rates">Testuj konfigurację i częstotliwości USB</string>
+    <string name="pure_direct_copy_timeouts">Przekroczenia czasu</string>
+    <string name="pure_direct_copy_title">PureDirect · Eksperymentalne</string>
+    <string name="pure_direct_copy_tone">Odtwórz sygnał referencyjny</string>
+    <string name="pure_direct_copy_tone_confirm">Przed kontynuowaniem ustaw niską głośność DAC lub wzmacniacza. Zostanie odtworzony dwusekundowy sygnał 997 Hz o poziomie −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Test sygnału referencyjnego nie powiódł się</string>
+    <string name="pure_direct_copy_tone_pass">Sygnał referencyjny przesłany</string>
+    <string name="pure_direct_copy_underruns">Niedopełnienia bufora</string>
+    <string name="pure_direct_copy_unverified">Niezweryfikowana</string>
+    <string name="pure_direct_copy_verified">Zweryfikowana wewnętrznie aż do pakietów USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Głośność sprzętowa</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Kraj</string>
+    <string name="radio_favorite_sort_custom">Własna kolejność</string>
+    <string name="radio_favorite_sort_genre">Gatunek</string>
+    <string name="radio_favorite_sort_name_ascending">Od A do Z</string>
+    <string name="radio_favorite_sort_name_descending">Od Z do A</string>
+    <string name="radio_favorite_sort_newest">Najpierw najnowsze</string>
+    <string name="radio_favorite_sort_oldest">Najpierw najstarsze</string>
+    <string name="radio_favorite_sort_other_genre">Inne</string>
+    <string name="radio_favorite_sort_sort_by">Sortuj według</string>
+    <string name="radio_favorite_sort_unknown_country">Nieznany kraj</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Ulubione radia</string>
+    <string name="radio_library_values_1">Moje stacje</string>
+    <string name="radio_library_values_10">Nie udało się zapisać zmian. Spróbuj ponownie.</string>
+    <string name="radio_library_values_11">Osiągnięto limit stacji.</string>
+    <string name="radio_library_values_12">Spróbuj innej nazwy lub dodaj stację przez URL strumienia.</string>
+    <string name="radio_library_values_13">Nie udało się wczytać części wyników. Wczytaj więcej, aby ponowić.</string>
+    <string name="radio_library_values_14">Usunąć tę stację również z ulubionych?</string>
+    <string name="radio_library_values_15">Importuj playlistę M3U</string>
+    <string name="radio_library_values_16">Dodano {added} · pominięto {skipped} (duplikaty lub nieprawidłowe)</string>
+    <string name="radio_library_values_17">Plik nie zawiera prawidłowych stacji. Wybierz listę M3U lub M3U8 do 1 MB.</string>
+    <string name="radio_library_values_2">Dodaj stację</string>
+    <string name="radio_library_values_3">Edytuj stację</string>
+    <string name="radio_library_values_4">Nazwa stacji</string>
+    <string name="radio_library_values_5">URL strumienia</string>
+    <string name="radio_library_values_6">URL obrazu (opcjonalnie)</string>
+    <string name="radio_library_values_7">Wpisz nazwę (1–160 znaków).</string>
+    <string name="radio_library_values_8">Wpisz publiczny URL HTTP lub HTTPS bez danych logowania.</string>
+    <string name="radio_library_values_9">Ten strumień jest już zapisany.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radio dla ciebie</string>
+    <string name="radio_tab_for_you_subtitle">Niekończące się stacje od artystów, których słuchasz</string>
+    <string name="radio_tab_podcasts_subtitle">Twoje audycje, nowe odcinki i odkrycia</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menu i teksty w aplikacji</string>
+    <string name="regional_app_language_title">Język aplikacji</string>
+    <string name="regional_audio_language_body">Wersja odtwarzana, gdy utwór ma ich kilka</string>
+    <string name="regional_audio_language_title">Preferowany język dźwięku</string>
+    <string name="regional_automatic">Automatycznie</string>
+    <string name="regional_automatic_body">Odtwarza standardowy dźwięk każdego utworu</string>
+    <string name="regional_content_country_body">Listy przebojów, nowości i sugestie</string>
+    <string name="regional_content_country_title">Kraj treści</string>
+    <string name="regional_fallback_note">Jeśli utwór nie ma wersji w tym języku, odtwarzany jest standardowy dźwięk.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Ochrona przed przesterowaniem</string>
+    <string name="replay_gain_peak_aware">Używa wartości szczytowych ReplayGain</string>
+    <string name="replay_gain_smart">Inteligentny</string>
+    <string name="replay_gain_track">Utwór</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Dni z muzyką</string>
+    <string name="music_experience_chapters">Rozdziały</string>
+    <string name="music_experience_coverage">Na podstawie zapisanych odsłuchów: %s</string>
+    <string name="music_experience_empty">Pusty plik</string>
+    <string name="music_experience_health_subtitle">Twoja muzyka, zawsze gotowa.</string>
+    <string name="music_experience_health_title">Stan pobranych plików</string>
+    <string name="music_experience_incomplete">Dźwięk może być niekompletny</string>
+    <string name="music_experience_issues">Wymaga uwagi</string>
+    <string name="music_experience_missing">Brak pliku</string>
+    <string name="music_experience_permission">Przywróć dostęp do folderu</string>
+    <string name="music_experience_private">Na Twoim urządzeniu. Tylko dla Ciebie.</string>
+    <string name="music_experience_repair">Napraw</string>
+    <string name="music_experience_repair_body">Pobiera nową kopię zgodnie z ustawieniami. Istniejący plik pozostaje bez zmian. Sprawdź ponownie po zakończeniu.</string>
+    <string name="music_experience_rewind_subtitle">Rok, który brzmi jak Ty.</string>
+    <string name="music_experience_scan">Sprawdź pobrane pliki</string>
+    <string name="music_experience_scan_hint">Lokalnie sprawdza pliki i ścieżki audio. Bez pełnego dekodowania ani weryfikacji sum kontrolnych.</string>
+    <string name="music_experience_unavailable">Nie udało się sprawdzić pliku</string>
+    <string name="music_experience_unreadable">Nie można odczytać dźwięku</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Usuń z biblioteki</string>
+    <string name="saved_playlist_save">Zapisz w bibliotece</string>
+    <string name="saved_playlist_section">Zapisane playlisty</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Przeglądaj</string>
+    <string name="search_browse_levyra_picks">Wybór Levyra</string>
+    <string name="search_browse_moods_and_genres">Nastroje i gatunki</string>
+    <string name="search_browse_new_releases_detail">Najnowsze albumy i single</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Dyskografia</string>
+    <string name="search_discography_featured_on">Występuje w</string>
+    <string name="search_discography_playlist">Playlista</string>
+    <string name="search_discography_single">Singiel</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Zapętl fragment</string>
+    <string name="section_loop_set_end">dotknij, aby ustawić koniec</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Zamknij aplikację</string>
+    <string name="settings_footer_legal_information">Informacje prawne</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Udostępnij od tego miejsca</string>
+    <string name="share_moment_from_template">od {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">WYŁĄCZNIK AKTYWNY</string>
+    <string name="sleep_timer_choose_duration">Wybierz, kiedy muzyka ma się zatrzymać</string>
+    <string name="sleep_timer_ends_at">Koniec o</string>
+    <string name="sleep_timer_fade_active">Wyciszanie na końcu aktywne</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Budzik skonfigurowany i niezawodny</string>
+    <string name="smart_listening_built_in_tone_name">Harmonie świtu</string>
+    <string name="smart_listening_built_in_tone_subtitle">Wbudowany łagodny dźwięk zawsze dostępny offline</string>
+    <string name="smart_listening_classic_timer_mode">Klasyczny wyłącznik</string>
+    <string name="smart_listening_crescendo_label">Czas narastania</string>
+    <string name="smart_listening_emergency_fallback_notice">Źródło niedostępne: odtwarzanie wbudowanego dźwięku awaryjnego</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Włącz dokładne alarmy w ustawieniach Androida, aby budzik zadziałał w trybie Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Połóż telefon ekranem w dół, aby wstrzymać muzykę. Odwrócenie nie wznawia automatycznie</string>
+    <string name="smart_listening_flip_to_pause_title">Odwróć, aby wstrzymać</string>
+    <string name="smart_listening_gentle_wake_days_label">Dni tygodnia</string>
+    <string name="smart_listening_gentle_wake_enable">Włącz budzik „Łagodna pobudka”</string>
+    <string name="smart_listening_gentle_wake_source_label">Muzyka na pobudkę</string>
+    <string name="smart_listening_gentle_wake_subtitle">Muzyczny budzik ze stopniowym narastaniem głośności</string>
+    <string name="smart_listening_gentle_wake_time_label">Godzina budzenia</string>
+    <string name="smart_listening_gentle_wake_title">Łagodna pobudka</string>
+    <string name="smart_listening_grant_permission_action">Włącz teraz</string>
+    <string name="smart_listening_hub_subtitle">Sterowanie ruchem · „Łagodna pobudka” · Zasypiaj z muzyką</string>
+    <string name="smart_listening_hub_title">Inteligentne słuchanie</string>
+    <string name="smart_listening_link_morning_to_wake_title">Połącz przypomnienie z „Łagodna pobudka”</string>
+    <string name="smart_listening_max_volume_label">Maksymalna głośność</string>
+    <string name="smart_listening_morning_prompt_action_later">Nie teraz</string>
+    <string name="smart_listening_morning_prompt_action_resume">Wznów</string>
+    <string name="smart_listening_morning_prompt_title">Dzień dobry. Chcesz wznowić swoją muzykę?</string>
+    <string name="smart_listening_morning_resume_subtitle">Zapamiętuje utwór, pozycję i kolejkę na poranek</string>
+    <string name="smart_listening_morning_resume_title">Wznów rano</string>
+    <string name="smart_listening_motion_master_subtitle">Czujniki działają tylko podczas aktywnego odtwarzania</string>
+    <string name="smart_listening_motion_master_title">Włącz sterowanie ruchem</string>
+    <string name="smart_listening_motion_section_subtitle">Steruj odtwarzaniem naturalnymi gestami telefonu</string>
+    <string name="smart_listening_motion_section_title">Sterowanie ruchem</string>
+    <string name="smart_listening_notification_permission_hint">Włącz powiadomienia, aby wyświetlać sterowanie budzikiem na ekranie blokady</string>
+    <string name="smart_listening_permission_required_banner">Brak wymaganego uprawnienia</string>
+    <string name="smart_listening_preview_crescendo">Podgląd narastania</string>
+    <string name="smart_listening_screen_off_hint">Potrząsanie działa też przy wyłączonym ekranie. Odwrócenie, by wstrzymać, działa zawsze</string>
+    <string name="smart_listening_screen_off_title">Działaj przy wyłączonym ekranie</string>
+    <string name="smart_listening_sensitivity_high">Wysoka</string>
+    <string name="smart_listening_sensitivity_label">Czułość potrząsania</string>
+    <string name="smart_listening_sensitivity_low">Niska</string>
+    <string name="smart_listening_sensitivity_normal">Normalna</string>
+    <string name="smart_listening_sensors_unavailable_hint">Czujniki ruchu są niedostępne na tym urządzeniu</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Celowe potrząśnięcie przełącza utwór, ignorując chód i bieg</string>
+    <string name="smart_listening_shake_to_skip_title">Potrząśnij, aby przejść do następnego utworu</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Płynne wyciszanie, cieplejsza barwa i wznowienie rano</string>
+    <string name="smart_listening_sleep_with_music_title">Zasypiaj z muzyką</string>
+    <string name="smart_listening_smart_sleep_mode">Zasypiaj z muzyką</string>
+    <string name="smart_listening_snooze_action">Jeszcze 5 minut</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Wbudowany dźwięk</string>
+    <string name="smart_listening_source_local_audio">Lokalne audio</string>
+    <string name="smart_listening_source_playlist">Playlista</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Wyłącz dzisiejszy budzik</string>
+    <string name="smart_listening_stop_preview">Zatrzymaj podgląd</string>
+    <string name="smart_listening_timbre_softening_subtitle">Delikatnie przycisza wysokie tony bez zmiany ustawień korektora</string>
+    <string name="smart_listening_timbre_softening_title">Złagodź barwę dźwięku</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Przypnij do strony głównej</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Wykonawca</string>
+    <string name="speed_dial_move_earlier">Przesuń wcześniej</string>
+    <string name="speed_dial_move_later">Przesuń później</string>
+    <string name="speed_dial_playlist">Playlista</string>
+    <string name="speed_dial_remove_from_home">Odepnij od strony głównej</string>
+    <string name="speed_dial_reorder_hint">Przytrzymaj i przeciągnij, aby zmienić kolejność</string>
+    <string name="speed_dial_song">Utwór</string>
+    <string name="speed_dial_title">Przypięte</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Każda aktualizacja to mnóstwo czasu i pracy. Nie proszę o pieniądze: jeśli chcesz mi podziękować, zostaw gwiazdkę na GitHubie. Jeśli gwiazdka już tam jest, z całego serca dziękuję. Miłego słuchania.</string>
+    <string name="star_thanks_done">Gwiazdka już jest, dzięki</string>
+    <string name="star_thanks_later">Później</string>
+    <string name="star_thanks_logo_description">Logo Levyry</string>
+    <string name="star_thanks_star">Zostaw gwiazdkę</string>
+    <string name="star_thanks_title">Levyra jest darmowa</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Posty</string>
+    <string name="story_post_values_1">Importuj folder</string>
+    <string name="story_post_values_10">Odczytywanie plików…</string>
+    <string name="story_post_values_11">Zapisywanie…</string>
+    <string name="story_post_values_12">Usunąć ten post?</string>
+    <string name="story_post_values_13">Levyra usunie swoją kopię. Oryginalne pliki pozostaną nietknięte.</string>
+    <string name="story_post_values_14">Zdjęcie {n} z {total}</string>
+    <string name="story_post_values_15">Plik wideo</string>
+    <string name="story_post_values_16">Nie udało się zaimportować posta</string>
+    <string name="story_post_values_17">Nie można otworzyć tego pliku ZIP.</string>
+    <string name="story_post_values_18">Ten ZIP zawiera niebezpieczne ścieżki, więc nic nie rozpakowano.</string>
+    <string name="story_post_values_19">Post jest zbyt duży.</string>
+    <string name="story_post_values_2">Importuj ZIP</string>
+    <string name="story_post_values_20">Nie znaleziono zdjęć z muzyką ani wideo.</string>
+    <string name="story_post_values_21">Są zdjęcia, ale brak pliku muzycznego.</string>
+    <string name="story_post_values_22">Levyra nie może odczytać tych plików.</string>
+    <string name="story_post_values_23">Za mało wolnego miejsca.</string>
+    <string name="story_post_values_3">Odzyskaj zapisane posty: folder lub ZIP ze zdjęciami, opisem i muzyką albo wideo.</string>
+    <string name="story_post_values_4">Podgląd posta</string>
+    <string name="story_post_values_5">Zdjęcia: {n}</string>
+    <string name="story_post_values_6">Wideo</string>
+    <string name="story_post_values_7">Muzyka</string>
+    <string name="story_post_values_8">Opis</string>
+    <string name="story_post_values_9">Brak opisu</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra tworzy jedna osoba, bez reklam i śledzenia. Jeśli sprawia, że Twoja muzyka jest lepsza, niewielka darowizna pomaga ją rozwijać.</string>
+    <string name="support_donation_one_time">Jednorazowa darowizna</string>
+    <string name="support_donation_recurring">Co miesiąc lub jednorazowo</string>
+    <string name="support_donation_subtitle">Za darmo, bez reklam i śledzenia. Darowizna pomaga to utrzymać.</string>
+    <string name="support_donation_title">Wesprzyj Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">WYŁĄCZNIK AKTYWNY</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Wybierz, kiedy muzyka ma się zatrzymać</string>
+    <string name="system_player_sleep_ends_at">Koniec o</string>
+    <string name="system_player_sleep_fade_active">Wyciszanie na końcu aktywne</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Słuchacz dzienny</string>
+    <string name="taste_card_early_riser">Ranny ptaszek</string>
+    <string name="taste_card_evening">Słuchacz wieczorny</string>
+    <string name="taste_card_explorer">Wciąż szukasz nowych artystów.</string>
+    <string name="taste_card_loyal">Wierny artystom, których kochasz.</string>
+    <string name="taste_card_night_owl">Nocny marek</string>
+    <string name="taste_card_your_sound">Twoje brzmienie</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Wykonawcy</string>
+    <string name="track_credits_composition">Kompozycja i tekst</string>
+    <string name="track_credits_copyright">Prawa autorskie</string>
+    <string name="track_credits_empty_body">Połączone źródła nie podają twórców tego nagrania.</string>
+    <string name="track_credits_empty_title">Brak zweryfikowanych twórców</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Wytwórnia</string>
+    <string name="track_credits_loading">Wyszukiwanie twórców</string>
+    <string name="track_credits_main_artist">Główny wykonawca</string>
+    <string name="track_credits_open_artist">Otwórz wykonawcę</string>
+    <string name="track_credits_other_credits">Pozostali twórcy</string>
+    <string name="track_credits_participating_artist">Gościnnie</string>
+    <string name="track_credits_performance">Wykonawcy i muzycy</string>
+    <string name="track_credits_phonographic_copyright">Prawa do fonogramu</string>
+    <string name="track_credits_production">Produkcja i realizacja</string>
+    <string name="track_credits_release">Informacje o wydaniu</string>
+    <string name="track_credits_release_date">Data wydania</string>
+    <string name="track_credits_retry">Spróbuj ponownie</string>
+    <string name="track_credits_source_prefix">Źródło</string>
+    <string name="track_credits_title">Twórcy utworu</string>
+    <string name="track_credits_unavailable_body">Nie udało się znaleźć ani zweryfikować twórców tego nagrania.</string>
+    <string name="track_credits_unavailable_title">Twórcy niedostępni</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Autorzy</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Nie podoba mi się</string>
+    <string name="track_dislike_remove_dislike">Usuń Nie podoba mi się</string>
+    <string name="track_dislike_skipped">Pomijany w automatycznym odtwarzaniu</string>
+    <string name="track_dislike_undo">Cofnij</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Zsynchronizowane teksty mogą teraz pozostać bezpośrednio w odtwarzaczu.</string>
+    <string name="update_release_highlights_2512_1">Tryb wideo pozwala wybrać dostępną jakość i lepiej obsługuje strumienie adaptacyjne.</string>
+    <string name="update_release_highlights_2512_2">Radio, kolejka i odkrywanie skuteczniej unikają duplikatów nagrań i uwzględniają usunięte utwory.</string>
+    <string name="update_release_highlights_2512_3">Playlisty z wyszukiwania i udostępnianie wielu linków są łatwiejsze do przeglądania i zarządzania.</string>
+    <string name="update_release_release_from">Z</string>
+    <string name="update_release_release_highlights">Najważniejsze zmiany</string>
+    <string name="update_release_release_protection">Chroniona aktualizacja</string>
+    <string name="update_release_release_protection_detail">Oficjalny plik APK z GitHub · pakiet i tożsamość podpisu są weryfikowane przed instalacją</string>
+    <string name="update_release_release_ready">Aktualizacja gotowa</string>
+    <string name="update_release_release_to">Do</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Zsynchronizowane teksty mogą teraz pozostać bezpośrednio w odtwarzaczu.</string>
+    <string name="update_2512_highlight_1">Tryb wideo pozwala wybrać dostępną jakość i lepiej obsługuje strumienie adaptacyjne.</string>
+    <string name="update_2512_highlight_2">Radio, kolejka i odkrywanie skuteczniej unikają duplikatów nagrań i uwzględniają usunięte utwory.</string>
+    <string name="update_2512_highlight_3">Playlisty z wyszukiwania i udostępnianie wielu linków są łatwiejsze do przeglądania i zarządzania.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Utracono dostęp — połącz ponownie</string>
+    <string name="vault_sync_file_access_refused">Ta aplikacja nie może zachować dostępu do pliku; wybierz inne miejsce</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Kopia zapisana, plik synchronizacji nie został zaktualizowany</string>
+    <string name="vault_sync_file_create">Utwórz plik synchronizacji</string>
+    <string name="vault_sync_file_create_subtitle">Zapisuje kopię w Google Drive lub innej aplikacji chmurowej</string>
+    <string name="vault_sync_file_link_failed">Nie udało się połączyć pliku synchronizacji</string>
+    <string name="vault_sync_file_never_updated">Jeszcze nie zaktualizowano</string>
+    <string name="vault_sync_file_paused">Aktualizacje wstrzymane do czasu przywrócenia lub stuknięcia Aktualizuj teraz</string>
+    <string name="vault_sync_file_restore">Przywróć z pliku synchronizacji</string>
+    <string name="vault_sync_file_restore_subtitle">Sprawdza plik przed zastąpieniem danych</string>
+    <string name="vault_sync_file_section">Inne urządzenia</string>
+    <string name="vault_sync_file_steps">1. Utwórz plik synchronizacji i wybierz Google Drive w oknie wyboru.\n2. Levyra aktualizuje go po każdej kopii zapasowej.\n3. Na drugim urządzeniu stuknij „Użyj istniejącego pliku synchronizacji” i przywróć dane.</string>
+    <string name="vault_sync_file_title">Plik synchronizacji (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Odłącz</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra przestanie go aktualizować; plik zostanie w chmurze</string>
+    <string name="vault_sync_file_update_done">Plik synchronizacji zaktualizowany</string>
+    <string name="vault_sync_file_update_failed">Nie udało się zaktualizować pliku synchronizacji</string>
+    <string name="vault_sync_file_update_now">Aktualizuj teraz</string>
+    <string name="vault_sync_file_update_now_subtitle">Zapisuje świeżą kopię w pliku synchronizacji</string>
+    <string name="vault_sync_file_updated_format">Zaktualizowano {time}</string>
+    <string name="vault_sync_file_use_existing">Użyj istniejącego pliku synchronizacji</string>
+    <string name="vault_sync_file_use_existing_subtitle">Wybierz plik utworzony na innym urządzeniu</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Import playlisty już trwa.</string>
+    <string name="playlist_import_dismiss">Ukryj sugestię importu</string>
+    <string name="playlist_import_failure">Import nie powiódł się. Sprawdź link lub kopię zapasową i spróbuj ponownie.</string>
+    <string name="playlist_import_failure_auth_required">Tego serwisu nie da się odczytać bez konta. Wyeksportuj playlistę do pliku i zaimportuj go tutaj.</string>
+    <string name="playlist_import_failure_file_malformed">Nie udało się odczytać pliku. Sprawdź, czy to prawidłowy eksport playlisty.</string>
+    <string name="playlist_import_failure_invalid_input">Link lub kopia zapasowa nie zostały rozpoznane. Sprawdź je i spróbuj ponownie.</string>
+    <string name="playlist_import_failure_network">Podczas importu wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="playlist_import_failure_no_matches">Nie udało się dopasować żadnych zgodnych utworów w katalogu Levyra.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Nie znaleziono utworów w tej playliście.</string>
+    <string name="playlist_import_failure_not_a_playlist">Ten link prowadzi do utworu, albumu lub wykonawcy, a nie do playlisty.</string>
+    <string name="playlist_import_failure_not_available">Nie można odczytać tej playlisty. Sprawdź, czy jest publiczna i dostępna.</string>
+    <string name="playlist_import_failure_provider_changed">Serwis muzyczny zwrócił nierozpoznany format. Spróbuj później lub użyj zgodnej kopii zapasowej.</string>
+    <string name="playlist_import_failure_rate_limited">Serwis ogranicza żądania. Poczekaj chwilę i spróbuj ponownie.</string>
+    <string name="playlist_import_failure_storage">Nie udało się zapisać playlisty. Spróbuj ponownie.</string>
+    <string name="playlist_import_failure_too_large">Ta playlista przekracza obsługiwany limit importu{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Tego serwisu nie da się odczytać bez konta. Wyeksportuj playlistę do pliku i zaimportuj go tutaj.</string>
+    <string name="playlist_import_limit_suffix">: maksymalnie %1$d utworów</string>
+    <string name="playlist_import_started">Importowanie playlisty…</string>
+    <string name="playlist_import_success_partial_tpl">Zaimportowano %1$d z %2$d utworów do %3$s</string>
+    <string name="playlist_import_success_tpl">Zaimportowano %1$d utworów do %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Importuj playlistę</string>
+    <string name="playlist_import_hub_hero_title">Zaimportuj swoją playlistę</string>
+    <string name="playlist_import_hub_hero_subtitle">Wklej link lub wybierz plik. Levyra rozpozna serwis, znajdzie każde nagranie i pozwoli sprawdzić niepewne pozycje przed zapisaniem.</string>
+    <string name="playlist_import_hub_input_placeholder">Wklej link do playlisty</string>
+    <string name="playlist_import_hub_paste">Wklej</string>
+    <string name="playlist_import_hub_choose_file">Wybierz plik</string>
+    <string name="playlist_import_hub_start">Odczytaj playlistę</string>
+    <string name="playlist_import_hub_detected">Wykryto {source}</string>
+    <string name="playlist_import_hub_supported_title">Działa z</string>
+    <string name="playlist_import_hub_share_hint">Wskazówka: w Spotify, YouTube Music lub przeglądarce stuknij Udostępnij i wybierz Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud i Amazon Music wymagają konta do odczytu playlist. Wyeksportuj je do CSV i zaimportuj plik.</string>
+    <string name="playlist_import_hub_resume_title">Wznów import playlisty</string>
+    <string name="playlist_import_hub_resume">Wznów</string>
+    <string name="playlist_import_hub_discard">Odrzuć</string>
+    <string name="playlist_import_hub_resume_progress">Sprawdzono {done} z {total}</string>
+    <string name="playlist_import_hub_preference_title">Priorytet dopasowania</string>
+    <string name="playlist_import_hub_pref_smart">Inteligentny</string>
+    <string name="playlist_import_hub_pref_local">Preferuj lokalne</string>
+    <string name="playlist_import_hub_pref_online">Preferuj online</string>
+    <string name="playlist_import_hub_pref_smart_hint">Używa pliku lokalnego tylko, gdy to to samo nagranie</string>
+    <string name="playlist_import_hub_reading">Odczyt playlisty {source}</string>
+    <string name="playlist_import_hub_fetched">Odczytano {done} z {total} utworów</string>
+    <string name="playlist_import_hub_fetched_unknown">Odczytano {done} utworów</string>
+    <string name="playlist_import_hub_matching">Dopasowywanie {done} z {total}</string>
+    <string name="playlist_import_hub_checking">Sprawdzanie niepewnych dopasowań</string>
+    <string name="playlist_import_hub_preparing">Przygotowywanie przeglądu</string>
+    <string name="playlist_import_hub_cancel">Anuluj</string>
+    <string name="playlist_import_hub_hide">Kontynuuj w tle</string>
+    <string name="playlist_import_hub_incomplete_title">Playlista czytelna tylko częściowo</string>
+    <string name="playlist_import_hub_incomplete_body">Z {source} udało się odczytać tylko {read} z {total} utworów.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} zwrócił tylko pierwsze {read} utworów tej playlisty.</string>
+    <string name="playlist_import_hub_incomplete_hint">Aby mieć pełną playlistę, wyeksportuj ją do CSV (np. przez Exportify lub TuneMyMusic) i zaimportuj plik.</string>
+    <string name="playlist_import_hub_import_partial">Importuj te {read} utwory</string>
+    <string name="playlist_import_hub_review_title">Przegląd importu</string>
+    <string name="playlist_import_hub_match_percent">Dopasowano {percent}%</string>
+    <string name="playlist_import_hub_filter_all">Wszystkie</string>
+    <string name="playlist_import_hub_filter_matched">Dopasowane</string>
+    <string name="playlist_import_hub_filter_review">Do sprawdzenia</string>
+    <string name="playlist_import_hub_filter_missing">Brakujące</string>
+    <string name="playlist_import_hub_filter_repeats">Powtórzone</string>
+    <string name="playlist_import_hub_status_matched">Dopasowano</string>
+    <string name="playlist_import_hub_status_review">Sprawdź</string>
+    <string name="playlist_import_hub_status_missing">Nie znaleziono</string>
+    <string name="playlist_import_hub_status_skipped">Pominięto</string>
+    <string name="playlist_import_hub_conf_exact">Dokładne dopasowanie</string>
+    <string name="playlist_import_hub_conf_excellent">Świetne dopasowanie</string>
+    <string name="playlist_import_hub_conf_good">Dobre dopasowanie</string>
+    <string name="playlist_import_hub_conf_review">Wymaga sprawdzenia</string>
+    <string name="playlist_import_hub_conf_unresolved">Nierozwiązane</string>
+    <string name="playlist_import_hub_local">Lokalne</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Powtórzone w źródle</string>
+    <string name="playlist_import_hub_collision_note">To samo dopasowanie co inny utwór</string>
+    <string name="playlist_import_hub_ready_attention">Gotowe: {ready} · do sprawdzenia: {attention}</string>
+    <string name="playlist_import_hub_import_action">Importuj {count} utworów</string>
+    <string name="playlist_import_hub_accept_suggestions">Akceptuj {count} sugestii</string>
+    <string name="playlist_import_hub_merged_note">{count} powtórzonych pozycji zostanie dodanych raz</string>
+    <string name="playlist_import_hub_playlist_name">Nazwa playlisty</string>
+    <string name="playlist_import_hub_sheet_source">W źródle</string>
+    <string name="playlist_import_hub_sheet_selected">Wybrane</string>
+    <string name="playlist_import_hub_sheet_alternatives">Inni kandydaci</string>
+    <string name="playlist_import_hub_use_match">Użyj tego dopasowania</string>
+    <string name="playlist_import_hub_search_manually">Szukaj ręcznie</string>
+    <string name="playlist_import_hub_search_local">Biblioteka lokalna</string>
+    <string name="playlist_import_hub_search_online">Katalog online</string>
+    <string name="playlist_import_hub_search_placeholder">Tytuł, wykonawca</string>
+    <string name="playlist_import_hub_skip_track">Pomiń ten utwór</string>
+    <string name="playlist_import_hub_restore_auto">Przywróć wybór automatyczny</string>
+    <string name="playlist_import_hub_no_results">Brak wyników</string>
+    <string name="playlist_import_hub_why_title">Dlaczego to dopasowanie</string>
+    <string name="playlist_import_hub_r_title_exact">Tytuł się zgadza</string>
+    <string name="playlist_import_hub_r_title_close">Tytuł bardzo podobny</string>
+    <string name="playlist_import_hub_r_title_weak">Tytuł podobny tylko częściowo</string>
+    <string name="playlist_import_hub_r_artist_exact">Wykonawca się zgadza</string>
+    <string name="playlist_import_hub_r_artist_partial">Wykonawca częściowo podobny</string>
+    <string name="playlist_import_hub_r_artist_featured">Wykonawca ze źródła jest tylko gościem</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Inny wykonawca</string>
+    <string name="playlist_import_hub_r_album_same">Ten sam album</string>
+    <string name="playlist_import_hub_r_album_different">Inny album lub składanka</string>
+    <string name="playlist_import_hub_r_duration">Długość {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Nieznana długość</string>
+    <string name="playlist_import_hub_r_version_match">Ta sama wersja</string>
+    <string name="playlist_import_hub_r_version_conflict">Inna wersja: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Wersje explicit i czysta się różnią</string>
+    <string name="playlist_import_hub_r_isrc">Ten sam kod ISRC</string>
+    <string name="playlist_import_hub_r_direct">Ten sam utwór co w źródle</string>
+    <string name="playlist_import_hub_r_song">Oficjalne wydanie</string>
+    <string name="playlist_import_hub_r_video">Film przesłany przez użytkownika</string>
+    <string name="playlist_import_hub_r_unavailable">Niedostępne</string>
+    <string name="playlist_import_hub_summary_title">Zaimportowano playlistę</string>
+    <string name="playlist_import_hub_summary_updated">Zaktualizowano playlistę</string>
+    <string name="playlist_import_hub_summary_imported">Zaimportowano {count} utworów</string>
+    <string name="playlist_import_hub_summary_skipped">Pominięto {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">Nie znaleziono {count}</string>
+    <string name="playlist_import_hub_summary_review">{count} do sprawdzenia</string>
+    <string name="playlist_import_hub_summary_manual">{count} zmienionych przez ciebie</string>
+    <string name="playlist_import_hub_view_playlist">Otwórz playlistę</string>
+    <string name="playlist_import_hub_fix_missing">Popraw brakujące</string>
+    <string name="playlist_import_hub_retry_unresolved">Ponów nierozwiązane</string>
+    <string name="playlist_import_hub_copy_report">Kopiuj raport</string>
+    <string name="playlist_import_hub_report_copied">Skopiowano raport</string>
+    <string name="playlist_import_hub_done">Gotowe</string>
+    <string name="playlist_import_hub_failure_title">Nie można kontynuować importu</string>
+    <string name="playlist_import_hub_retry">Spróbuj ponownie</string>
+    <string name="playlist_import_hub_back">Wstecz</string>
+    <string name="playlist_import_hub_f_unsupported">Tego serwisu nie da się odczytać bez konta. Wyeksportuj playlistę do pliku i zaimportuj go tutaj.</string>
+    <string name="playlist_import_hub_f_auth">{source} wymaga konta do odczytu playlist. Levyra nigdy o nie nie prosi: wyeksportuj playlistę do CSV i zaimportuj plik.</string>
+    <string name="playlist_import_hub_f_not_playlist">Ten link prowadzi do utworu, albumu lub wykonawcy, a nie do playlisty.</string>
+    <string name="playlist_import_hub_f_rate_limited">Serwis ogranicza żądania. Poczekaj chwilę i spróbuj ponownie.</string>
+    <string name="playlist_import_hub_f_malformed">Nie udało się odczytać pliku. Sprawdź, czy to prawidłowy eksport playlisty.</string>
+    <string name="playlist_import_hub_f_no_tracks">Nie znaleziono utworów w tej playliście.</string>
+    <string name="playlist_import_hub_change_match">Zmień dopasowanie</string>
+    <string name="playlist_import_hub_change_match_conflict">Ten utwór jest już na playliście.</string>
+    <string name="playlist_import_hub_status_description">Stan dopasowania: {status}</string>
+    <string name="playlist_import_hub_import_another">Importuj kolejną playlistę</string>
+    <string name="playlist_import_hub_status_error">Wyszukiwanie niedostępne</string>
+</resources>

@@ -30,9 +30,37 @@ val generateDesktopVersionResource = tasks.register("generateDesktopVersionResou
     }
 }
 
+apply(from = rootProject.file("../gradle/levyra-l10n.gradle.kts"))
+
+@Suppress("UNCHECKED_CAST")
+val registerLevyraL10nCompile = extra["registerLevyraL10nCompile"] as (
+    String,
+    String,
+    java.io.File,
+    org.gradle.api.provider.Provider<org.gradle.api.file.Directory>
+) -> org.gradle.api.tasks.TaskProvider<out org.gradle.api.Task>
+
+val generatedAppL10nResources = layout.buildDirectory.dir("generated/resources/levyraL10nApp")
+val compileAppL10n = registerLevyraL10nCompile(
+    "compileAppL10n",
+    "app",
+    rootProject.file("../l10n/app"),
+    generatedAppL10nResources
+)
+
+val generatedDesktopL10nResources = layout.buildDirectory.dir("generated/resources/levyraL10nDesktop")
+val compileDesktopL10n = registerLevyraL10nCompile(
+    "compileDesktopL10n",
+    "desktop",
+    rootProject.file("../l10n/desktop"),
+    generatedDesktopL10nResources
+)
+
 tasks.named<ProcessResources>("processResources") {
-    dependsOn(generateDesktopVersionResource)
+    dependsOn(generateDesktopVersionResource, compileAppL10n, compileDesktopL10n)
     from(generatedVersionResources)
+    from(generatedAppL10nResources)
+    from(generatedDesktopL10nResources)
 }
 
 kotlin {

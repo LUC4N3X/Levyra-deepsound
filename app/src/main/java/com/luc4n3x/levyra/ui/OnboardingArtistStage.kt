@@ -75,6 +75,7 @@ import com.luc4n3x.levyra.domain.OnboardingArtist
 import com.luc4n3x.levyra.domain.OnboardingArtistSection
 import com.luc4n3x.levyra.domain.OnboardingArtists
 import com.luc4n3x.levyra.ui.i18n.LevyraOnboardingArtistStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import java.text.Normalizer
 import java.util.Locale
@@ -93,9 +94,9 @@ internal fun SetupArtistStage(
     onRequestArtwork: (String, Set<String>) -> Unit,
     onToggle: (String) -> Unit
 ) {
-    val catalog = remember(languageCode) { OnboardingArtists.sections(languageCode) }
-    val copy = LevyraOnboardingArtistStrings.forCode(languageCode)
-    val strings = LevyraStrings.forCode(languageCode)
+    val strings = rememberLevyraStrings(languageCode) ?: return
+    val catalog = remember(strings.code) { OnboardingArtists.sections(strings.code) }
+    val copy = LevyraOnboardingArtistStrings.forCode(strings.code)
     val sections = remember(catalog, selected, strings.artists) {
         val knownIds = catalog.flatMap { it.artists }.map { it.id }.toSet()
         val otherSelections = OnboardingArtists.selectedNames(selected).map(::OnboardingArtist).filter { it.id !in knownIds }
@@ -180,8 +181,8 @@ private fun ArtistStageIntro(
     muted: Color,
     onQueryChange: (String) -> Unit
 ) {
-    val copy = LevyraOnboardingArtistStrings.forCode(languageCode)
-    val strings = LevyraStrings.forCode(languageCode)
+    val strings = rememberLevyraStrings(languageCode) ?: return
+    val copy = LevyraOnboardingArtistStrings.forCode(strings.code)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(copy.title, color = ink, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold,
             modifier = Modifier.semantics { heading() })

@@ -1,10 +1,19 @@
 package com.luc4n3x.levyra.desktop.app.ui.i18n
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.luc4n3x.levyra.desktop.core.model.AppLanguage
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
+import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedLevyraStrings
 import java.time.LocalTime
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class LevyraStrings(
     val languageCode: String,
@@ -266,6 +275,39 @@ data class LevyraStrings(
     }
 }
 
+fun preloadDesktopStrings(language: AppLanguage) {
+    LevyraL10n.preloadApp(language.tag)
+    LevyraL10n.preloadDesktop(language.tag)
+    SharedLevyraStrings.preload(language.tag)
+}
+
+@Composable
+fun rememberDesktopStrings(
+    language: AppLanguage,
+    displayName: String = "",
+    hour: Int = LocalTime.now().hour
+): LevyraStrings? {
+    var loadedLanguage by remember {
+        mutableStateOf(
+            if (LevyraL10n.isAppLoaded(language.tag) && LevyraL10n.isDesktopLoaded(language.tag)) {
+                language
+            } else {
+                null
+            }
+        )
+    }
+    LaunchedEffect(language) {
+        if (loadedLanguage != language) {
+            withContext(Dispatchers.IO) {
+                preloadDesktopStrings(language)
+            }
+            loadedLanguage = language
+        }
+    }
+    val active = loadedLanguage ?: return null
+    return remember(active, displayName, hour) { stringsFor(active, displayName, hour) }
+}
+
 fun stringsFor(
     language: AppLanguage,
     displayName: String = "",
@@ -523,28 +565,6 @@ fun stringsFor(
     )
 }
 
-private fun localizedSubscriberLabel(tag: String): String = when (LevyraLanguageCatalog.normalize(tag)) {
-    "it" -> "iscritti"
-    "es" -> "suscriptores"
-    "fr" -> "abonnés"
-    "de" -> "Abonnenten"
-    "pt" -> "inscritos"
-    "ru" -> "подписчиков"
-    "tr" -> "abone"
-    "ar" -> "مشترك"
-    "hi" -> "सब्सक्राइबर"
-    "ja" -> "登録者"
-    "ko" -> "구독자"
-    "zh" -> "订阅者"
-    "fi" -> "tilaajaa"
-    "et" -> "tellijat"
-    "ur" -> "سبسکرائبرز"
-    "ta" -> "சந்தாதாரர்கள்"
-    "te" -> "చందాదారులు"
-    "mr" -> "सदस्य"
-    "gu" -> "સબ્સ્ક્રાઇબર્સ"
-    "pt-BR" -> "assinantes"
-    else -> "subscribers"
-}
+private fun localizedSubscriberLabel(tag: String): String = LevyraL10n.desktop(tag)["desktop_artist_subscribers"]
 
 val LocalStrings = staticCompositionLocalOf { stringsFor(AppLanguage.ENGLISH) }

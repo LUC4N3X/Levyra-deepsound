@@ -11,9 +11,9 @@ class FloatingNavLocalizationTest {
     fun everySelectableLanguageHasItsOwnFloatingNavCopy() {
         val codes = LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet()
         assertEquals(47, codes.size)
-        assertEquals(codes, floatingNavCopies.keys)
-        val english = floatingNavCopies.getValue("en")
-        floatingNavCopies.forEach { (code, copy) ->
+        val english = LevyraStrings.forCode("en").floatingNav()
+        codes.forEach { code ->
+            val copy = LevyraStrings.forCode(code).floatingNav()
             assertTrue(
                 code,
                 listOf(
@@ -26,7 +26,6 @@ class FloatingNavLocalizationTest {
                 assertNotEquals(code, english.subtitle, copy.subtitle)
                 assertNotEquals(code, english.hideBottomBarSubtitle, copy.hideBottomBarSubtitle)
             }
-            assertEquals(code, copy, LevyraStrings.forCode(code).floatingNav())
         }
     }
 
@@ -34,7 +33,6 @@ class FloatingNavLocalizationTest {
     fun brazilianPortugueseIsWrittenSeparatelyFromEuropeanPortuguese() {
         val european = LevyraStrings.forCode("pt").floatingNav()
         val brazilian = LevyraStrings.forCode(LevyraLanguageCatalog.BRAZILIAN_PORTUGUESE).floatingNav()
-        assertEquals(floatingNavCopies.getValue("pt-BR"), brazilian)
         listOf(
             european.title to brazilian.title,
             european.subtitle to brazilian.subtitle,

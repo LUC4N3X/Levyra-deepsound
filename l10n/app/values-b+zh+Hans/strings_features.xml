@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">检测到的链接：{n}</string>
+    <string name="bulk_link_capture_duplicates">重复：{n}</string>
+    <string name="bulk_link_capture_found">找到的歌曲：{n}</string>
+    <string name="bulk_link_capture_no_tracks">这些链接中没有识别到歌曲</string>
+    <string name="bulk_link_capture_playlist_name">已捕获的链接</string>
+    <string name="bulk_link_capture_resolving">待检查链接：{n}</string>
+    <string name="bulk_link_capture_save_playlist">保存歌单</string>
+    <string name="bulk_link_capture_title">多个链接</string>
+    <string name="bulk_link_capture_unrecognized">无法识别：{n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">为耳机提供虚拟扬声器。可选功能；关闭后保留原始声音。</string>
+    <string name="headphone_audio_title">耳机声场</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">将接下来的曲目临时下载到缓存中，即使网络不稳定也能继续收听。可能会消耗更多流量和存储空间。</string>
+    <string name="advanced_prefetch_mobile_description">使用移动数据时也预加载后续曲目。可能会消耗大量流量。</string>
+    <string name="advanced_prefetch_mobile_title">使用移动数据</string>
+    <string name="advanced_prefetch_off">关闭</string>
+    <string name="advanced_prefetch_title">高级预加载</string>
+    <string name="advanced_prefetch_tracks_template">{count} 首</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">%1$s 的更多作品</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">取消下载</string>
+    <string name="artist_catalog_cancel_download_body">已下载的歌曲会保留在此设备上，队列中的歌曲将不会下载。</string>
+    <string name="artist_catalog_cancel_download_title">要取消下载吗？</string>
+    <string name="artist_catalog_download_all_songs">下载全部歌曲</string>
+    <string name="artist_catalog_download_started_hint">已开始下载。再次点按下载即可取消</string>
+    <string name="artist_catalog_keep_downloading">继续下载</string>
+    <string name="artist_catalog_play_all_songs">播放全部歌曲</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">播放</string>
+    <string name="audio_tabs_smart">智能</string>
+    <string name="audio_tabs_sound">音效</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">已分析歌曲</string>
+    <string name="auto_mix_analysis_cache">分析缓存</string>
+    <string name="auto_mix_automatic">自动风格</string>
+    <string name="auto_mix_automatic_detail">为每两首相邻歌曲选择节拍混音、循环、低音交换或滤波扫频</string>
+    <string name="auto_mix_balanced">均衡</string>
+    <string name="auto_mix_beats">拍</string>
+    <string name="auto_mix_cancel">取消</string>
+    <string name="auto_mix_clear">清除</string>
+    <string name="auto_mix_club">俱乐部</string>
+    <string name="auto_mix_crossfade">交叉淡入淡出</string>
+    <string name="auto_mix_delete">删除</string>
+    <string name="auto_mix_description">在本设备上分析并按节拍对齐的过渡。两首歌曲不适合衔接时，会使用普通交叉淡入淡出。</string>
+    <string name="auto_mix_download">下载</string>
+    <string name="auto_mix_downloading">正在下载</string>
+    <string name="auto_mix_failed">下载失败</string>
+    <string name="auto_mix_gapless">无缝播放</string>
+    <string name="auto_mix_harmonic">和声混音</string>
+    <string name="auto_mix_harmonic_detail">优先在相容的调性之间过渡</string>
+    <string name="auto_mix_installed">已安装</string>
+    <string name="auto_mix_intensity">混音强度</string>
+    <string name="auto_mix_key">调性</string>
+    <string name="auto_mix_length">时长</string>
+    <string name="auto_mix_loop">循环</string>
+    <string name="auto_mix_model">神经节拍模型</string>
+    <string name="auto_mix_model_detail">可选下载。可提升节拍和强拍识别；未安装时使用信号分析。</string>
+    <string name="auto_mix_neural">神经分析</string>
+    <string name="auto_mix_not_installed">未安装</string>
+    <string name="auto_mix_now_playing">正在播放</string>
+    <string name="auto_mix_off">关闭</string>
+    <string name="auto_mix_phase_analyzing">正在分析歌曲</string>
+    <string name="auto_mix_phase_fallback">正在使用交叉淡入淡出</string>
+    <string name="auto_mix_phase_idle">等待下一次过渡</string>
+    <string name="auto_mix_phase_mixing">正在混音</string>
+    <string name="auto_mix_phase_off">AutoMix 已关闭</string>
+    <string name="auto_mix_phase_ready">过渡已就绪</string>
+    <string name="auto_mix_phase_unavailable">已暂停：与当前播放设置不兼容</string>
+    <string name="auto_mix_signal">信号分析</string>
+    <string name="auto_mix_smart_loop_detail">下一首歌需要更长的前奏时，循环结尾的 4 到 32 拍</string>
+    <string name="auto_mix_studio_detail">当前过渡的实时视图</string>
+    <string name="auto_mix_subtle">轻柔</string>
+    <string name="auto_mix_tempo_change">速度变化</string>
+    <string name="auto_mix_transition">过渡方式</string>
+    <string name="auto_mix_transition_point">过渡点</string>
+    <string name="auto_mix_transitions">过渡</string>
+    <string name="auto_mix_unsupported">此版本不包含该模型，将使用信号分析。</string>
+    <string name="auto_mix_up_next">下一首</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">自动下载喜欢的歌曲</string>
+    <string name="automation_auto_download_favorites_subtitle">喜欢一首歌时将下载加入队列</string>
+    <string name="automation_automation">自动化</string>
+    <string name="automation_bedtime">就寝计划</string>
+    <string name="automation_bedtime_subtitle">自动启动睡眠定时器</string>
+    <string name="automation_bluetooth_resume">蓝牙重新连接时恢复播放</string>
+    <string name="automation_bluetooth_resume_subtitle">仅在因音频设备丢失而暂停后</string>
+    <string name="automation_choose_csv">选择 CSV</string>
+    <string name="automation_duration">时长</string>
+    <string name="automation_fade_out">淡出</string>
+    <string name="automation_fade_out_subtitle">停止播放前逐渐降低音量</string>
+    <string name="automation_import_failed">导入失败</string>
+    <string name="automation_importing">正在导入…</string>
+    <string name="automation_matched">已匹配</string>
+    <string name="automation_pause_on_mute">静音时暂停</string>
+    <string name="automation_pause_on_mute_subtitle">媒体音量降为零时暂停播放</string>
+    <string name="automation_playlist_name_label">播放列表名称</string>
+    <string name="automation_repeat">重复</string>
+    <string name="automation_skip_unrecoverable">无法恢复的播放错误后跳过</string>
+    <string name="automation_skip_unrecoverable_subtitle">仅在常规恢复尝试失败后</string>
+    <string name="automation_spotify_csv_subtitle">用导出的 Spotify CSV 创建播放列表</string>
+    <string name="automation_spotify_csv_title">从 Spotify 导入</string>
+    <string name="automation_start_time">开始时间</string>
+    <string name="automation_unmatched">未匹配</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">每座城市此刻正在听什么</string>
+    <string name="city_charts_title">城市榜单</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">按心情、流派和年代</string>
+    <string name="curated_collections_browse_title">更多歌单</string>
+    <string name="curated_collections_decades_subtitle">穿越年代的音乐</string>
+    <string name="curated_collections_decades_title">年代</string>
+    <string name="curated_collections_everyday_subtitle">陪你度过每一天</string>
+    <string name="curated_collections_everyday_title">每个时刻</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">精选歌单</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">此榜单未能加载</string>
+    <string name="daily_top100_global">全球</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">重试</string>
+    <string name="daily_top100_subtitle">各国家和地区播放最多的歌曲</string>
+    <string name="daily_top100_title">今日 Top 100</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">已启用</string>
+    <string name="device_integration_atomic_island_detail">在岛上显示歌名、艺人和已播放时长</string>
+    <string name="device_integration_automatic">由系统管理</string>
+    <string name="device_integration_background_detail">打开手机的电池与自启动设置，确保系统不会在后台停止音乐。</string>
+    <string name="device_integration_background_title">后台播放</string>
+    <string name="device_integration_notifications_off">Levyra 的通知已关闭</string>
+    <string name="device_integration_now_bar_detail">通过 MediaSession 在锁屏 Now Bar 中显示播放</string>
+    <string name="device_integration_open_notifications">通知设置</string>
+    <string name="device_integration_oplus_lyrics_detail">为系统媒体面板提供逐行时间歌词</string>
+    <string name="device_integration_standard_detail">通过 MediaSession 在通知、锁屏、蓝牙和 Android Auto 中控制播放</string>
+    <string name="device_integration_subtitle">Levyra 会识别你的手机，并自动使用系统真正提供的媒体功能。</string>
+    <string name="device_integration_super_island_detail">播放时在岛上显示同步歌词和进度</string>
+    <string name="device_integration_title">设备集成</string>
+    <string name="device_integration_unavailable">此设备不可用</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">为你发现</string>
+    <string name="discovery_values_1">根据你的品味挑选的新音乐</string>
+    <string name="discovery_values_10">已添加到本周发现</string>
+    <string name="discovery_values_11">本周已保存</string>
+    <string name="discovery_values_12">新发行</string>
+    <string name="discovery_values_13">来自你关注的艺人</string>
+    <string name="discovery_values_14">因为你在听《{track}》</string>
+    <string name="discovery_values_15">相似艺人</string>
+    <string name="discovery_values_16">你附近的热门</string>
+    <string name="discovery_values_17">编辑精选</string>
+    <string name="discovery_values_18">正在为你寻找新音乐…</string>
+    <string name="discovery_values_19">无法加载推荐。</string>
+    <string name="discovery_values_2">开始发现</string>
+    <string name="discovery_values_20">重试</string>
+    <string name="discovery_values_21">暂时都看完了，稍后再来看看新推荐。</string>
+    <string name="discovery_values_22">这首歌暂无试听。</string>
+    <string name="discovery_values_23">向右滑动保存，向左滑动跳过</string>
+    <string name="discovery_values_24">打开已保存的发现</string>
+    <string name="discovery_values_25">{artist}《{title}》</string>
+    <string name="discovery_values_26">无法保存这首歌。</string>
+    <string name="discovery_values_27">关闭</string>
+    <string name="discovery_values_28">新推荐</string>
+    <string name="discovery_values_29">正在加载试听…</string>
+    <string name="discovery_values_3">保存</string>
+    <string name="discovery_values_30">你的每日发现</string>
+    <string name="discovery_values_31">类似 {artist} 的《{track}》</string>
+    <string name="discovery_values_32">献给 {artist} 的粉丝</string>
+    <string name="discovery_values_4">跳过</string>
+    <string name="discovery_values_5">撤销</string>
+    <string name="discovery_values_6">播放试听</string>
+    <string name="discovery_values_7">暂停试听</string>
+    <string name="discovery_values_8">播放完整歌曲</string>
+    <string name="discovery_values_9">本周发现</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">已下载 %1$d/%2$d</string>
+    <string name="download_progress_failed_pattern">%1$d 个失败</string>
+    <string name="download_progress_minimize">最小化</string>
+    <string name="download_progress_open_downloads">打开下载</string>
+    <string name="download_progress_queued_pattern">排队中：%1$d</string>
+    <string name="download_progress_show_details">显示下载详情</string>
+    <string name="download_progress_total_pattern">总进度 %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">最佳可用</string>
+    <string name="download_quality_checking">正在检查可用音质</string>
+    <string name="download_quality_checking_more">正在检查更多来源…</string>
+    <string name="download_quality_compact">省流量</string>
+    <string name="download_quality_compressed">有损压缩</string>
+    <string name="download_quality_error_body">请检查网络连接后重试。</string>
+    <string name="download_quality_error_title">无法检查音质</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res 无损</string>
+    <string name="download_quality_high">高音质</string>
+    <string name="download_quality_lossless">无损</string>
+    <string name="download_quality_quality_lost">所选音质已不可用。请重试或选择其他音质。</string>
+    <string name="download_quality_retry">重试</string>
+    <string name="download_quality_standard">标准音质</string>
+    <string name="download_quality_title">下载音质</string>
+    <string name="download_quality_unavailable_body">目前无法从任何可用来源保存这首歌曲。</string>
+    <string name="download_quality_unavailable_title">没有可下载的来源</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">要从下载中移除这首歌曲吗？</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">新歌</string>
+    <string name="editorial_pick_label_happy">正能量</string>
+    <string name="editorial_pick_label_rising">新锐</string>
+    <string name="editorial_pick_label_urban">都市</string>
+    <string name="editorial_pick_label_viral">热门爆款</string>
+    <string name="editorial_pick_title_fresh">本周新歌</string>
+    <string name="editorial_pick_title_happy">好心情</string>
+    <string name="editorial_pick_title_rising">新锐歌手</string>
+    <string name="editorial_pick_title_urban">说唱与 R&amp;B</string>
+    <string name="editorial_pick_title_viral">正在爆红</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">修复与增强</string>
+    <string name="enhanced_audio_subtitle">恢复有损压缩中丢失的细节，增强无益时保持原始音频流不变。</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} 天前</string>
+    <string name="explore_editorial_hours_ago">{count} 小时前</string>
+    <string name="explore_editorial_just_now">刚刚</string>
+    <string name="explore_editorial_minutes_ago">{count} 分钟前</string>
+    <string name="explore_editorial_news_more">更多新闻</string>
+    <string name="explore_editorial_news_title">音乐新闻</string>
+    <string name="explore_editorial_read_story">阅读文章</string>
+    <string name="explore_editorial_releases_title">本周新歌</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">根据你的聆听创建的合辑</string>
+    <string name="explore_for_you_title">为你推荐</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">原声</string>
+    <string name="audio_preset_classical">古典</string>
+    <string name="audio_preset_device_tune">设备调音</string>
+    <string name="audio_preset_electronic">电子</string>
+    <string name="audio_preset_jazz">爵士</string>
+    <string name="audio_preset_pop">流行</string>
+    <string name="audio_preset_rock">摇滚</string>
+    <string name="playlist_import_copy_action">导入</string>
+    <string name="playlist_import_copy_body">粘贴来自受支持音乐服务的播放列表链接，或粘贴兼容备份的内容。Levyra 会识别歌曲并在你的音乐库中创建播放列表。</string>
+    <string name="playlist_import_copy_cancel">取消</string>
+    <string name="playlist_import_copy_note">导入的歌曲会与 Levyra 曲库进行匹配，以确保稳定播放。</string>
+    <string name="playlist_import_copy_placeholder">粘贴链接或备份内容…</string>
+    <string name="playlist_import_copy_subtitle">支持的音乐服务与兼容备份均可导入</string>
+    <string name="playlist_import_copy_title">导入播放列表</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">全部时间</string>
+    <string name="fresh_discovery_allow_favorites_description">即使听过，收藏的歌曲仍可能出现</string>
+    <string name="fresh_discovery_allow_favorites_title">允许收藏歌曲</string>
+    <string name="fresh_discovery_days30">30 天</string>
+    <string name="fresh_discovery_days7">7 天</string>
+    <string name="fresh_discovery_days90">90 天</string>
+    <string name="fresh_discovery_description">不在推荐和自动队列中重复推送你已听过的歌曲。你主动选择的歌曲始终会播放。</string>
+    <string name="fresh_discovery_title">新鲜发现</string>
+    <string name="fresh_discovery_window_description">跳过在此期间听过的歌曲</string>
+    <string name="fresh_discovery_window_title">排除期限</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">榜单数据：Last.fm</string>
+    <string name="genre_chart_genre_names_indie">独立音乐</string>
+    <string name="genre_chart_genre_names_jazz">爵士</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">金属</string>
+    <string name="genre_chart_loading">正在生成榜单…</string>
+    <string name="genre_chart_shelf_subtitle">按曲风划分的榜单</string>
+    <string name="genre_chart_shelf_title">曲风热歌</string>
+    <string name="genre_chart_show_all">显示全部</string>
+    <string name="genre_chart_show_less">收起</string>
+    <string name="genre_chart_subtitle">该曲风播放最多的歌曲</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">文字：Last.fm，CC BY-SA</string>
+    <string name="genre_discovery_about_title">曲风速览</string>
+    <string name="genre_discovery_albums_title">最受喜爱的专辑</string>
+    <string name="genre_discovery_apple_credit">编辑精选：Apple Music</string>
+    <string name="genre_discovery_artists_title">值得发现的艺人</string>
+    <string name="genre_discovery_read_less">收起</string>
+    <string name="genre_discovery_read_more">阅读更多</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">热门音乐视频</string>
+    <string name="home_video_shelf_title">新音乐视频</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">所有语言</string>
+    <string name="language_picker_clear_search">清除搜索</string>
+    <string name="language_picker_greeting">你好</string>
+    <string name="language_picker_no_results">未找到语言</string>
+    <string name="language_picker_search">搜索语言</string>
+    <string name="language_picker_suggested">推荐</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">还没有专辑</string>
+    <string name="library_empty_values_1">保存专辑后会显示在这里。</string>
+    <string name="library_empty_values_2">还没有艺人</string>
+    <string name="library_empty_values_3">关注艺人，随时找到他们。</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">最近</string>
+    <string name="queue_section_played">已播放</string>
+    <string name="queue_section_up_next">接下来</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">广告</string>
+    <string name="live_radio_reconnecting">正在重新连接…</string>
+    <string name="live_radio_song_artwork_subtitle">在 Android Auto、通知和锁屏上显示正在播放歌曲的封面，而不是电台标志。</string>
+    <string name="live_radio_song_artwork_title">电台歌曲封面</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">重新连接时显示已保存的电台</string>
+    <string name="live_radio_categories">分类</string>
+    <string name="live_radio_category_labels_0">热门</string>
+    <string name="live_radio_category_labels_1">音乐</string>
+    <string name="live_radio_category_labels_10">新闻</string>
+    <string name="live_radio_category_labels_11">谈话</string>
+    <string name="live_radio_category_labels_12">体育</string>
+    <string name="live_radio_category_labels_13">本地</string>
+    <string name="live_radio_category_labels_14">全球</string>
+    <string name="live_radio_category_labels_2">流行</string>
+    <string name="live_radio_category_labels_3">摇滚</string>
+    <string name="live_radio_category_labels_4">嘻哈</string>
+    <string name="live_radio_category_labels_5">电子</string>
+    <string name="live_radio_category_labels_6">舞曲</string>
+    <string name="live_radio_category_labels_7">轻松</string>
+    <string name="live_radio_category_labels_8">爵士</string>
+    <string name="live_radio_category_labels_9">古典</string>
+    <string name="live_radio_countries">国家和地区</string>
+    <string name="live_radio_explore_subtitle">直播电台</string>
+    <string name="live_radio_internet_required">收听直播电台需要网络</string>
+    <string name="live_radio_languages">语言</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">加载更多</string>
+    <string name="live_radio_no_stations">未找到匹配的直播电台</string>
+    <string name="live_radio_popular_in">%s 热门</string>
+    <string name="live_radio_search_hint">按名称、国家、标签或语言搜索</string>
+    <string name="live_radio_stream_unavailable">直播流不可用</string>
+    <string name="live_radio_subtitle">来自世界各地的直播电台</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">全球</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">更多同步选项</string>
+    <string name="lyrics_sync_apply">应用</string>
+    <string name="lyrics_sync_device_scope">音频输出延迟</string>
+    <string name="lyrics_sync_device_scope_hint">适用于此音频输出上的所有歌曲</string>
+    <string name="lyrics_sync_earlier_action">歌词提前</string>
+    <string name="lyrics_sync_earlier_state_template">歌词提前 {value}</string>
+    <string name="lyrics_sync_hint">正值会延后歌词，负值会提前显示歌词。</string>
+    <string name="lyrics_sync_in_sync">歌词已同步</string>
+    <string name="lyrics_sync_invalid_input">请输入 −30 到 +30 秒之间的值</string>
+    <string name="lyrics_sync_later_action">歌词延后</string>
+    <string name="lyrics_sync_later_state_template">歌词延后 {value}</string>
+    <string name="lyrics_sync_manual_label">秒</string>
+    <string name="lyrics_sync_title">歌词同步</string>
+    <string name="lyrics_sync_track_scope">这首歌</string>
+    <string name="lyrics_sync_track_scope_hint">仅为这首歌保存</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">自动（跟随语言）</string>
+    <string name="music_region_title">音乐地区</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">作者：{author}</string>
+    <string name="news_reader_close">关闭</string>
+    <string name="news_reader_read_on">在 {source} 阅读</string>
+    <string name="news_reader_reading_time">阅读约 {count} 分钟</string>
+    <string name="news_reader_unavailable">这篇新闻的全文暂时无法在这里查看。</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">为每首歌使用一个固定音量，使曲目之间的响度保持一致，轻柔与响亮的段落保留录音原貌。</string>
+    <string name="volume_normalization_title">音量标准化</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">最常播放</string>
+    <string name="offline_queue_offline_mixes">离线混音</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">选择 1 到 {max} 首接下来的曲目。</string>
+    <string name="offline_queue_prefetch_custom_title">自定义曲目数量</string>
+    <string name="offline_queue_preloading">预加载</string>
+    <string name="offline_queue_recently_downloaded">最近下载</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">决定 Levyra 的外观，立即预览。</string>
+    <string name="onboarding_appearance_dark">深色</string>
+    <string name="onboarding_appearance_dark_body">沉浸深邃，适合夜晚</string>
+    <string name="onboarding_appearance_footnote">随时可在 Theme Studio 中更改。</string>
+    <string name="onboarding_appearance_light">浅色</string>
+    <string name="onboarding_appearance_light_body">明亮清爽，适合白天</string>
+    <string name="onboarding_appearance_title">选择你的风格</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">选择至少3位你喜欢的艺人，我们将据此为你推荐音乐。</string>
+    <string name="onboarding_artist_empty">这些推荐中未找到艺人。</string>
+    <string name="onboarding_artist_title">你的音乐，从这里开始</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">发现艺人、新作和更合你心意的音乐。</string>
+    <string name="onboarding_intro_title">懂你的音乐品味</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">新功能：连接 YouTube Music</string>
+    <string name="onboarding_youtube_music_body">连接 YouTube Music，找回你的播放列表、喜欢的歌曲和音乐库。</string>
+    <string name="onboarding_youtube_music_checking">正在验证账号…</string>
+    <string name="onboarding_youtube_music_connect">连接 YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">随时浏览并导入你的播放列表和喜欢的歌曲。</string>
+    <string name="onboarding_youtube_music_connected_title">账号已连接</string>
+    <string name="onboarding_youtube_music_generic_error">连接失败。请重试，或不登录继续。</string>
+    <string name="onboarding_youtube_music_login">登录 YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">无法连接到 YouTube Music。请检查网络后重试。</string>
+    <string name="onboarding_youtube_music_optional_body">不登录也能完整使用 Levyra，之后可随时在设置中连接。</string>
+    <string name="onboarding_youtube_music_optional_title">完全可选</string>
+    <string name="onboarding_youtube_music_retry">重试</string>
+    <string name="onboarding_youtube_music_secure_body">你将在 Google 页面登录，而不是在 Levyra 的表单中。会话会加密保存在本设备上。</string>
+    <string name="onboarding_youtube_music_secure_title">通过 Google 登录</string>
+    <string name="onboarding_youtube_music_sign_in_error">登录未完成。请重试，或不登录继续。</string>
+    <string name="onboarding_youtube_music_skip">不登录，继续</string>
+    <string name="onboarding_youtube_music_title">你的音乐，这里也有</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">明亮</string>
+    <string name="orbit_eq_center">居中</string>
+    <string name="orbit_eq_compare">按住以对比</string>
+    <string name="orbit_eq_forward">前凸</string>
+    <string name="orbit_eq_headroom">余量</string>
+    <string name="orbit_eq_open">开阔</string>
+    <string name="orbit_eq_pad_description">音色轨道</string>
+    <string name="orbit_eq_reset_poles">重置极点</string>
+    <string name="orbit_eq_save">另存为配置</string>
+    <string name="orbit_eq_subtitle">拖动圆点：越靠近边缘，音色越明显</string>
+    <string name="orbit_eq_title">轨道</string>
+    <string name="orbit_eq_warm">温暖</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">当前配置</string>
+    <string name="parametric_eq_add_band">添加滤波器</string>
+    <string name="parametric_eq_bands">滤波器</string>
+    <string name="parametric_eq_frequency">频率</string>
+    <string name="parametric_eq_gain">增益</string>
+    <string name="parametric_eq_graphic_eq">图形均衡器</string>
+    <string name="parametric_eq_high_shelf">高架</string>
+    <string name="parametric_eq_import_hint">粘贴 GraphicEQ 或 ParametricEQ 配置，或打开文本文件</string>
+    <string name="parametric_eq_invalid_detail">请检查滤波器类型、频率、增益和 Q 值</string>
+    <string name="parametric_eq_low_shelf">低架</string>
+    <string name="parametric_eq_parametric_eq">参数均衡器</string>
+    <string name="parametric_eq_parametric_subtitle">用于 AutoEQ 和自定义调音的精确滤波器</string>
+    <string name="parametric_eq_peak">峰值</string>
+    <string name="parametric_eq_q_factor">Q 值</string>
+    <string name="parametric_eq_remove_band">移除滤波器</string>
+    <string name="parametric_eq_reset">重置参数均衡器</string>
+    <string name="parametric_eq_save_profile">保存配置</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">使用中</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">频段 %d</string>
+    <string name="parametric_profile_built_in">内置</string>
+    <string name="parametric_profile_copy_name">%s 副本</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s 副本 %2$d</string>
+    <string name="parametric_profile_delete">删除</string>
+    <string name="parametric_profile_delete_message">此配置将从这台设备上移除。</string>
+    <string name="parametric_profile_delete_title">删除“%s”？</string>
+    <string name="parametric_profile_discard">放弃</string>
+    <string name="parametric_profile_discard_message">此配置的更改尚未保存。</string>
+    <string name="parametric_profile_discard_title">放弃更改？</string>
+    <string name="parametric_profile_duplicate">复制</string>
+    <string name="parametric_profile_edit">编辑</string>
+    <string name="parametric_profile_empty_custom">新建或复制配置，打造你自己的声音</string>
+    <string name="parametric_profile_flat">平直</string>
+    <string name="parametric_profile_invalid_number">请输入有效数字</string>
+    <string name="parametric_profile_keep_editing">继续编辑</string>
+    <string name="parametric_profile_limit_reached">最多可保留 24 个配置</string>
+    <string name="parametric_profile_name_required">请输入名称</string>
+    <string name="parametric_profile_name_taken">已有同名配置</string>
+    <string name="parametric_profile_new_profile">新建配置</string>
+    <string name="parametric_profile_previewing">保存前你会实时听到更改</string>
+    <string name="parametric_profile_profile_name">配置名称</string>
+    <string name="parametric_profile_profile_options">配置选项</string>
+    <string name="parametric_profile_profiles">配置</string>
+    <string name="parametric_profile_range">%1$s 至 %2$s 之间</string>
+    <string name="parametric_profile_rename">重命名</string>
+    <string name="parametric_profile_response_curve">频率响应</string>
+    <string name="parametric_profile_save">保存</string>
+    <string name="parametric_profile_your_profiles">我的配置</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">收藏集</string>
+    <string name="personal_collection_values_1">个人收藏集</string>
+    <string name="personal_collection_values_10">播放列表网址</string>
+    <string name="personal_collection_values_11">用户名（可选）</string>
+    <string name="personal_collection_values_12">密码（可选）</string>
+    <string name="personal_collection_values_13">Levyra 只会连接你的服务器。链接和密码保留在此设备上。</string>
+    <string name="personal_collection_values_14">允许未加密的 HTTP</string>
+    <string name="personal_collection_values_15">仅用于你信任的服务器，例如家庭网络中的服务器。</string>
+    <string name="personal_collection_values_16">继续</string>
+    <string name="personal_collection_values_17">正在读取播放列表…</string>
+    <string name="personal_collection_values_18">收藏集名称</string>
+    <string name="personal_collection_values_19">已跳过条目：{n}</string>
+    <string name="personal_collection_values_2">还没有收藏集</string>
+    <string name="personal_collection_values_20">已合并重复项：{n}</string>
+    <string name="personal_collection_values_21">使用 HTTP 的曲目：{n}</string>
+    <string name="personal_collection_values_22">自动刷新</string>
+    <string name="personal_collection_values_23">联网时每天约检查两次更新</string>
+    <string name="personal_collection_values_24">导入</string>
+    <string name="personal_collection_values_25">全部下载</string>
+    <string name="personal_collection_values_26">刷新</string>
+    <string name="personal_collection_values_27">正在刷新…</string>
+    <string name="personal_collection_values_28">收藏集设置</string>
+    <string name="personal_collection_values_29">移除收藏集</string>
+    <string name="personal_collection_values_3">使用 M3U 或 JSON 播放列表，从网络服务器串流和下载你自己的音乐。</string>
+    <string name="personal_collection_values_30">要移除“{name}”吗？</string>
+    <string name="personal_collection_values_31">收藏集将从资料库中移除。已下载的歌曲会保留在设备上。</string>
+    <string name="personal_collection_values_32">删除下载内容</string>
+    <string name="personal_collection_values_33">要从此设备删除 {n} 首已下载歌曲吗？</string>
+    <string name="personal_collection_values_34">更新于 {date}</string>
+    <string name="personal_collection_values_35">离线：{n}</string>
+    <string name="personal_collection_values_36">从文件导入</string>
+    <string name="personal_collection_values_37">正在显示已保存的副本</string>
+    <string name="personal_collection_values_38">已是最新</string>
+    <string name="personal_collection_values_39">新增 {added} · 移除 {removed}</string>
+    <string name="personal_collection_values_4">添加收藏集</string>
+    <string name="personal_collection_values_40">此收藏集没有曲目</string>
+    <string name="personal_collection_values_41">此曲目只能串流播放</string>
+    <string name="personal_collection_values_42">服务器没有发送音频文件</string>
+    <string name="personal_collection_values_43">无法连接服务器。请检查网络连接。</string>
+    <string name="personal_collection_values_44">服务器响应时间过长。</string>
+    <string name="personal_collection_values_45">访问被拒绝。请检查用户名和密码。</string>
+    <string name="personal_collection_values_46">服务器上找不到该播放列表。</string>
+    <string name="personal_collection_values_47">服务器返回了错误。</string>
+    <string name="personal_collection_values_48">安全连接失败。证书不受信任。</string>
+    <string name="personal_collection_values_49">此链接使用未加密的 HTTP。请允许 HTTP 以继续。</string>
+    <string name="personal_collection_values_5">新建收藏集</string>
+    <string name="personal_collection_values_50">此收藏集不允许使用本地网络地址。</string>
+    <string name="personal_collection_values_51">无法使用此地址。</string>
+    <string name="personal_collection_values_52">播放列表过大。</string>
+    <string name="personal_collection_values_53">链接打开的是网页，而不是播放列表。</string>
+    <string name="personal_collection_values_54">播放列表为空。</string>
+    <string name="personal_collection_values_55">这是 HLS 串流清单，不是音乐播放列表。</string>
+    <string name="personal_collection_values_56">这不是有效的 M3U 或 JSON 播放列表。</string>
+    <string name="personal_collection_values_57">没有可播放的曲目。相对路径需要播放列表链接或 baseUrl。</string>
+    <string name="personal_collection_values_58">无法保存收藏集。</string>
+    <string name="personal_collection_values_59">出了点问题。请重试。</string>
+    <string name="personal_collection_values_6">播放列表文件</string>
+    <string name="personal_collection_values_60">允许访问本地网络</string>
+    <string name="personal_collection_values_61">Levyra 需要此权限才能连接家庭网络中的服务器。</string>
+    <string name="personal_collection_values_62">允许</string>
+    <string name="personal_collection_values_7">此设备上的 M3U、M3U8 或 JSON</string>
+    <string name="personal_collection_values_8">播放列表链接</string>
+    <string name="personal_collection_values_9">从你的服务器导入并保持更新</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">你常听的艺人</string>
+    <string name="personalized_search_back_to_album">返回专辑 %s</string>
+    <string name="personalized_search_find_more_like">查找更多类似 %s 的歌曲</string>
+    <string name="personalized_search_search_artist">搜索艺人 %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">中断后缓冲</string>
+    <string name="playback_buffer_automatic">自动</string>
+    <string name="playback_buffer_automatic_detail">使用 Levyra 通常为此设备选择的相同自适应缓冲逻辑。</string>
+    <string name="playback_buffer_balanced">均衡</string>
+    <string name="playback_buffer_custom">自定义</string>
+    <string name="playback_buffer_custom_detail">设置会立即保存，并在播放器下次启动时应用。当前播放不会中断；恢复期间可能会暂时扩大缓冲区。</string>
+    <string name="playback_buffer_description">选择 Levyra 提前准备的媒体量。较大的缓冲区可能更好地应对中断，但会占用更多内存，并可能延迟开始播放。</string>
+    <string name="playback_buffer_high">较高</string>
+    <string name="playback_buffer_maximum">最大缓冲</string>
+    <string name="playback_buffer_minimum">最小缓冲</string>
+    <string name="playback_buffer_presets">预设</string>
+    <string name="playback_buffer_reduced">较低</string>
+    <string name="playback_buffer_restore_automatic">恢复自动模式</string>
+    <string name="playback_buffer_start">启动缓冲</string>
+    <string name="playback_buffer_title">播放缓冲区</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">自动同步</string>
+    <string name="playlist_sync_auto_sync_body">编辑之后以及打开 Levyra 时</string>
+    <string name="playlist_sync_complete">同步完成</string>
+    <string name="playlist_sync_create_new">创建新歌单</string>
+    <string name="playlist_sync_create_new_body">私密，位于 {name}</string>
+    <string name="playlist_sync_error_account">这个歌单已与另一个 YouTube Music 账号同步。</string>
+    <string name="playlist_sync_error_already_linked">那个歌单已与 Levyra 中的另一个歌单同步。</string>
+    <string name="playlist_sync_error_missing">这个 YouTube Music 歌单已不存在。停止同步后可以关联其他歌单。</string>
+    <string name="playlist_sync_error_network">无网络连接，请稍后再试。</string>
+    <string name="playlist_sync_error_service">YouTube Music 未接受该请求，请稍后再试。</string>
+    <string name="playlist_sync_error_sign_in">你的 YouTube Music 登录已过期，请重新登录。</string>
+    <string name="playlist_sync_intro">让这个歌单在 Levyra 和 YouTube Music 上保持一致。在一边添加或移除的歌曲也会出现在另一边。</string>
+    <string name="playlist_sync_keep_synced">保持同步</string>
+    <string name="playlist_sync_kept_albums">{count} 首在 YouTube Music 上移除的歌曲属于这里的专辑，会保留在 Levyra 中</string>
+    <string name="playlist_sync_last_synced">上次同步 {time}</string>
+    <string name="playlist_sync_link_existing">或关联你的一个歌单</string>
+    <string name="playlist_sync_linked">已与 YouTube Music 同步</string>
+    <string name="playlist_sync_loading">正在加载你的歌单…</string>
+    <string name="playlist_sync_menu_action">与 YouTube Music 同步</string>
+    <string name="playlist_sync_no_playlists">你还没有可以关联的歌单</string>
+    <string name="playlist_sync_not_synced">尚未同步</string>
+    <string name="playlist_sync_open">在 YouTube Music 中打开</string>
+    <string name="playlist_sync_ready">{count} 首歌曲可以同步</string>
+    <string name="playlist_sync_rejected">YouTube Music 未接受 {count} 首歌曲</string>
+    <string name="playlist_sync_retry">重试</string>
+    <string name="playlist_sync_sign_in">登录</string>
+    <string name="playlist_sync_signed_out_body">登录你的 YouTube Music 账号来同步这个歌单。</string>
+    <string name="playlist_sync_signed_out_title">连接 YouTube Music</string>
+    <string name="playlist_sync_sync_now">立即同步</string>
+    <string name="playlist_sync_syncing">正在同步…</string>
+    <string name="playlist_sync_title">YouTube Music 同步</string>
+    <string name="playlist_sync_unlink">停止同步</string>
+    <string name="playlist_sync_unlink_body">两个歌单都保持现状</string>
+    <string name="playlist_sync_unmatched">{count} 首歌曲在 YouTube Music 上没有版本，只保留在 Levyra 中</string>
+    <string name="playlist_sync_up_to_date">已是最新</string>
+    <string name="playlist_sync_waiting">部分移除会等到 YouTube Music 返回完整歌单后再执行</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">清除历史记录</string>
+    <string name="podcast_continue_listening">继续收听</string>
+    <string name="podcast_discover">发现</string>
+    <string name="podcast_empty_library">订阅节目即可在此查看</string>
+    <string name="podcast_episodes">单集</string>
+    <string name="podcast_history">历史记录</string>
+    <string name="podcast_load_failed">无法加载播客，请检查网络连接。</string>
+    <string name="podcast_load_more">加载更多单集</string>
+    <string name="podcast_mark_played">标记为已听</string>
+    <string name="podcast_mark_unplayed">标记为未听</string>
+    <string name="podcast_minutes_left">剩余 %d 分钟</string>
+    <string name="podcast_no_results">未找到播客</string>
+    <string name="podcast_played">已听</string>
+    <string name="podcast_remove_from_history">从历史记录中移除</string>
+    <string name="podcast_search_hint">搜索播客</string>
+    <string name="podcast_subscribe">订阅</string>
+    <string name="podcast_subscribed">已订阅</string>
+    <string name="podcast_subscriptions">订阅</string>
+    <string name="podcast_title">播客</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">允许访问音频文件以使用本地副本</string>
+    <string name="prefer_local_audio_subtitle">在流式播放前先播放设备上匹配的歌曲。无法确定时，Levyra 会使用流式播放。</string>
+    <string name="prefer_local_audio_title">优先使用本地音频</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">比特完美混音器</string>
+    <string name="pure_direct_native_bit_perfect_applied">已应用</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">此输出不提供</string>
+    <string name="pure_direct_native_bit_perfect_rejected">被 Android 拒绝</string>
+    <string name="pure_direct_native_bit_perfect_requires">需要 Android 14</string>
+    <string name="pure_direct_native_declared">已声明</string>
+    <string name="pure_direct_native_declared_caps">已声明的能力</string>
+    <string name="pure_direct_native_direct_profile">此格式的直接配置文件</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">关闭：均衡器、音量标准化、AutoMix 和速度均被绕过</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">投放、视频或 Gentle Wake 期间不可用</string>
+    <string name="pure_direct_native_fallback_disconnected">输出已断开。播放已暂停。</string>
+    <string name="pure_direct_native_fallback_error">Android 输出错误。已恢复标准输出。</string>
+    <string name="pure_direct_native_fallback_format">Android 不接受该格式。已恢复标准输出。</string>
+    <string name="pure_direct_native_float">32 位浮点</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">不向应用公开</string>
+    <string name="pure_direct_native_native_note">实验性功能。最终路径由 Android 决定；Levyra 只显示能够确认的信息。</string>
+    <string name="pure_direct_native_no_output">连接 USB DAC 或有线耳机以使用 PureDirect。</string>
+    <string name="pure_direct_native_no_wired">连接有线耳机以使用 PureDirect。</string>
+    <string name="pure_direct_native_not_declared">未声明</string>
+    <string name="pure_direct_native_not_reported">未提供</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Android 已确认比特完美混音器</string>
+    <string name="pure_direct_native_obtained_direct">预计为直接输出，无法验证</string>
+    <string name="pure_direct_native_obtained_mixer">Android 混音器（Android Relay）</string>
+    <string name="pure_direct_native_obtained_path">获得的路径</string>
+    <string name="pure_direct_native_obtained_unknown">无法验证</string>
+    <string name="pure_direct_native_output_device">输出</string>
+    <string name="pure_direct_native_output_line">线路输出</string>
+    <string name="pure_direct_native_output_wired">有线耳机</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">请求的路径</string>
+    <string name="pure_direct_native_resampling">重采样</string>
+    <string name="pure_direct_native_resampling_likely">可能：Android 混音器为 %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">与 Android 混音器频率相同（%1$d Hz）；不排除混音</string>
+    <string name="pure_direct_native_resampling_none">Android 框架中无</string>
+    <string name="pure_direct_native_routed">使用中的设备</string>
+    <string name="pure_direct_native_routed_other">与请求的输出不同</string>
+    <string name="pure_direct_native_system">手机与 ROM</string>
+    <string name="pure_direct_native_unknown">此 Android 版本无法检测</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">停用 PureDirect</string>
+    <string name="pure_direct_actions_enable">启用 PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">缓冲区</string>
+    <string name="pure_direct_copy_cancel">取消</string>
+    <string name="pure_direct_copy_clock">时钟</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">解码后的 PCM</string>
+    <string name="pure_direct_copy_decrease">减小</string>
+    <string name="pure_direct_copy_denied">USB 权限被拒绝</string>
+    <string name="pure_direct_copy_diagnostics">正在运行 USB 测试</string>
+    <string name="pure_direct_copy_direct">USB 直连 PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC 已断开。播放已暂停。</string>
+    <string name="pure_direct_copy_driver">驱动程序</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB 错误 %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect 已停止</string>
+    <string name="pure_direct_copy_feedback_locked">USB 反馈已同步</string>
+    <string name="pure_direct_copy_feedback_pending">正在等待 USB 反馈</string>
+    <string name="pure_direct_copy_feedback_rejected">被拒绝的反馈数据包</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d 帧</string>
+    <string name="pure_direct_copy_github">复制报告并打开 GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">报告已复制。无法打开 GitHub。</string>
+    <string name="pure_direct_copy_hardware">硬件 bit-perfect 校验</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">没有受支持的 USB 音频配置</string>
+    <string name="pure_direct_copy_increase">增大</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">连接 USB DAC 以使用 PureDirect。</string>
+    <string name="pure_direct_copy_nominal">标称 USB 数据包时序</string>
+    <string name="pure_direct_copy_not_available">不可用</string>
+    <string name="pure_direct_copy_output">音频路径</string>
+    <string name="pure_direct_copy_packets">已完成的 USB 数据包</string>
+    <string name="pure_direct_copy_pcm">PCM 完整性</string>
+    <string name="pure_direct_copy_pending_format">正在等待解码后的 PCM</string>
+    <string name="pure_direct_copy_permission">正在等待 USB 权限</string>
+    <string name="pure_direct_copy_probing">正在读取 USB 音频能力</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB 错误 %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · 已配置</string>
+    <string name="pure_direct_copy_rates">声明的频率范围</string>
+    <string name="pure_direct_copy_read_volume">读取 DAC 音量</string>
+    <string name="pure_direct_copy_refresh">检测 DAC</string>
+    <string name="pure_direct_copy_report">导出诊断报告</string>
+    <string name="pure_direct_copy_report_clipboard">诊断报告已复制。</string>
+    <string name="pure_direct_copy_report_exported">诊断报告已保存。</string>
+    <string name="pure_direct_copy_report_failed">无法写入诊断报告。</string>
+    <string name="pure_direct_copy_requested">已请求直接输出</string>
+    <string name="pure_direct_copy_source">源格式</string>
+    <string name="pure_direct_copy_standard">标准输出</string>
+    <string name="pure_direct_copy_test_rates">测试 USB 配置和采样率</string>
+    <string name="pure_direct_copy_timeouts">超时</string>
+    <string name="pure_direct_copy_title">PureDirect · 实验性</string>
+    <string name="pure_direct_copy_tone">播放参考信号</string>
+    <string name="pure_direct_copy_tone_confirm">继续之前，请调低 DAC 或放大器的音量。将以 −36 dBFS 播放两秒钟的 997 Hz 信号。</string>
+    <string name="pure_direct_copy_tone_failed">参考信号测试失败</string>
+    <string name="pure_direct_copy_tone_pass">参考信号已传输</string>
+    <string name="pure_direct_copy_underruns">缓冲区欠载</string>
+    <string name="pure_direct_copy_unverified">未校验</string>
+    <string name="pure_direct_copy_verified">已在内部校验至 USB 数据包</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">硬件音量</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">国家/地区</string>
+    <string name="radio_favorite_sort_custom">自定义顺序</string>
+    <string name="radio_favorite_sort_genre">类型</string>
+    <string name="radio_favorite_sort_name_ascending">升序</string>
+    <string name="radio_favorite_sort_name_descending">降序</string>
+    <string name="radio_favorite_sort_newest">最新优先</string>
+    <string name="radio_favorite_sort_oldest">最早优先</string>
+    <string name="radio_favorite_sort_other_genre">其他</string>
+    <string name="radio_favorite_sort_sort_by">排序方式</string>
+    <string name="radio_favorite_sort_unknown_country">未知国家/地区</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">收藏的电台</string>
+    <string name="radio_library_values_1">我的电台</string>
+    <string name="radio_library_values_10">无法保存更改，请重试。</string>
+    <string name="radio_library_values_11">已达到电台数量上限。</string>
+    <string name="radio_library_values_12">请尝试其他名称，或通过流媒体网址添加电台。</string>
+    <string name="radio_library_values_13">部分结果未能加载，请加载更多以重试。</string>
+    <string name="radio_library_values_14">删除此电台并将其从收藏中移除？</string>
+    <string name="radio_library_values_15">导入 M3U 列表</string>
+    <string name="radio_library_values_16">已添加 {added} 个 · 已跳过 {skipped} 个（重复或无效）</string>
+    <string name="radio_library_values_17">此文件没有有效电台。请选择不超过 1 MB 的 M3U 或 M3U8 列表。</string>
+    <string name="radio_library_values_2">添加电台</string>
+    <string name="radio_library_values_3">编辑电台</string>
+    <string name="radio_library_values_4">电台名称</string>
+    <string name="radio_library_values_5">流媒体网址</string>
+    <string name="radio_library_values_6">图片网址（可选）</string>
+    <string name="radio_library_values_7">请输入名称（1–160 个字符）。</string>
+    <string name="radio_library_values_8">请输入不含登录凭据的公共 HTTP 或 HTTPS 网址。</string>
+    <string name="radio_library_values_9">此流媒体已保存。</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">为你推荐的电台</string>
+    <string name="radio_tab_for_you_subtitle">来自你常听艺人的无尽电台</string>
+    <string name="radio_tab_podcasts_subtitle">你的节目、新单集和发现</string>
+    <string name="radio_tab_tab">电台</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">应用内的菜单和文字</string>
+    <string name="regional_app_language_title">应用语言</string>
+    <string name="regional_audio_language_body">歌曲有多个版本时播放的版本</string>
+    <string name="regional_audio_language_title">首选音频语言</string>
+    <string name="regional_automatic">自动</string>
+    <string name="regional_automatic_body">播放每首歌曲的标准音频</string>
+    <string name="regional_content_country_body">排行榜、新歌和推荐</string>
+    <string name="regional_content_country_title">内容所在国家/地区</string>
+    <string name="regional_fallback_note">如果歌曲没有此语言版本，将播放标准音频。</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">专辑</string>
+    <string name="replay_gain_clipping_protection">削波保护</string>
+    <string name="replay_gain_peak_aware">使用 ReplayGain 峰值数据</string>
+    <string name="replay_gain_smart">智能</string>
+    <string name="replay_gain_track">单曲</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">音乐相伴的日子</string>
+    <string name="music_experience_chapters">篇章</string>
+    <string name="music_experience_coverage">根据已保存的收听记录：%s</string>
+    <string name="music_experience_empty">空文件</string>
+    <string name="music_experience_health_subtitle">你的音乐，随时出发。</string>
+    <string name="music_experience_health_title">下载健康中心</string>
+    <string name="music_experience_incomplete">音频可能不完整</string>
+    <string name="music_experience_issues">需要处理</string>
+    <string name="music_experience_missing">文件丢失</string>
+    <string name="music_experience_permission">恢复文件夹访问权限</string>
+    <string name="music_experience_private">留在设备上，只属于你。</string>
+    <string name="music_experience_repair">修复</string>
+    <string name="music_experience_repair_body">按你的下载设置获取新副本。现有文件保持不变。完成后请再次检查。</string>
+    <string name="music_experience_rewind_subtitle">这一年，听见你的模样。</string>
+    <string name="music_experience_scan">检查我的下载</string>
+    <string name="music_experience_scan_hint">在设备上检查文件和音轨，不进行完整音频解码或校验和验证。</string>
+    <string name="music_experience_unavailable">无法检查此文件</string>
+    <string name="music_experience_unreadable">无法读取音频</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">从音乐库移除</string>
+    <string name="saved_playlist_save">保存到音乐库</string>
+    <string name="saved_playlist_section">已保存的歌单</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">浏览</string>
+    <string name="search_browse_levyra_picks">Levyra 精选</string>
+    <string name="search_browse_moods_and_genres">心情与流派</string>
+    <string name="search_browse_new_releases_detail">最新专辑与单曲</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">专辑</string>
+    <string name="search_discography_discography">唱片目录</string>
+    <string name="search_discography_featured_on">收录于</string>
+    <string name="search_discography_playlist">歌单</string>
+    <string name="search_discography_single">单曲</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">循环片段</string>
+    <string name="section_loop_set_end">点按设置结束点</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">退出应用</string>
+    <string name="settings_footer_legal_information">法律信息</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">从此处分享</string>
+    <string name="share_moment_from_template">从 {time} 开始</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">定时器已开启</string>
+    <string name="sleep_timer_choose_duration">选择音乐何时停止</string>
+    <string name="sleep_timer_ends_at">结束于</string>
+    <string name="sleep_timer_fade_active">结尾淡出已开启</string>
+    <string name="sleep_timer_minute_unit">分钟</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">闹钟已就绪且可靠</string>
+    <string name="smart_listening_built_in_tone_name">晨曦和弦</string>
+    <string name="smart_listening_built_in_tone_subtitle">内置舒缓环境音，离线随时可用</string>
+    <string name="smart_listening_classic_timer_mode">标准定时</string>
+    <string name="smart_listening_crescendo_label">渐强时长</string>
+    <string name="smart_listening_emergency_fallback_notice">无法访问所选音源：正在播放内置备用铃音</string>
+    <string name="smart_listening_exact_alarm_permission_hint">请在系统设置中允许精确闹钟，以确保在休眠模式下准时唤醒</string>
+    <string name="smart_listening_flip_to_pause_subtitle">将手机屏幕朝下平放即可暂停音乐，再次翻回不会自动恢复播放</string>
+    <string name="smart_listening_flip_to_pause_title">翻转暂停</string>
+    <string name="smart_listening_gentle_wake_days_label">重复日期</string>
+    <string name="smart_listening_gentle_wake_enable">启用 “温柔唤醒” 闹钟</string>
+    <string name="smart_listening_gentle_wake_source_label">唤醒音乐</string>
+    <string name="smart_listening_gentle_wake_subtitle">音量渐强的柔和音乐闹钟</string>
+    <string name="smart_listening_gentle_wake_time_label">唤醒时间</string>
+    <string name="smart_listening_gentle_wake_title">温柔唤醒</string>
+    <string name="smart_listening_grant_permission_action">立即开启</string>
+    <string name="smart_listening_hub_subtitle">体感控制 · “温柔唤醒” · 伴乐入眠</string>
+    <string name="smart_listening_hub_title">智能聆听</string>
+    <string name="smart_listening_link_morning_to_wake_title">将清晨提示与 “温柔唤醒” 时间联动</string>
+    <string name="smart_listening_max_volume_label">最大音量上限</string>
+    <string name="smart_listening_morning_prompt_action_later">暂不</string>
+    <string name="smart_listening_morning_prompt_action_resume">继续播放</string>
+    <string name="smart_listening_morning_prompt_title">早安，要继续播放昨晚的音乐吗？</string>
+    <string name="smart_listening_morning_resume_subtitle">保存当前歌曲、播放进度与队列，醒来后一键继续聆听</string>
+    <string name="smart_listening_morning_resume_title">清晨续播提示</string>
+    <string name="smart_listening_motion_master_subtitle">传感器仅在音乐播放期间按需激活</string>
+    <string name="smart_listening_motion_master_title">启用体感控制</string>
+    <string name="smart_listening_motion_section_subtitle">在播放音乐时通过自然的手机动作控制播放</string>
+    <string name="smart_listening_motion_section_title">体感控制</string>
+    <string name="smart_listening_notification_permission_hint">请允许通知权限以在锁屏界面显示闹钟控制</string>
+    <string name="smart_listening_permission_required_banner">缺少必要权限</string>
+    <string name="smart_listening_preview_crescendo">预览音量渐强</string>
+    <string name="smart_listening_screen_off_hint">息屏时也可摇动切歌。翻转暂停始终可用</string>
+    <string name="smart_listening_screen_off_title">息屏时可用</string>
+    <string name="smart_listening_sensitivity_high">高</string>
+    <string name="smart_listening_sensitivity_label">摇动灵敏度</string>
+    <string name="smart_listening_sensitivity_low">低</string>
+    <string name="smart_listening_sensitivity_normal">标准</string>
+    <string name="smart_listening_sensors_unavailable_hint">此设备不支持运动传感器</string>
+    <string name="smart_listening_shake_to_skip_subtitle">有意识地摇动手机即可跳至下一首，自动过滤步行与颠簸</string>
+    <string name="smart_listening_shake_to_skip_title">摇一摇切歌</string>
+    <string name="smart_listening_sleep_with_music_subtitle">柔和非线性渐弱、温暖音色柔化与清晨续播邀请</string>
+    <string name="smart_listening_sleep_with_music_title">伴乐入眠</string>
+    <string name="smart_listening_smart_sleep_mode">伴乐入眠</string>
+    <string name="smart_listening_snooze_action">再睡 5 分钟</string>
+    <string name="smart_listening_source_album">专辑</string>
+    <string name="smart_listening_source_built_in_tone">内置铃音</string>
+    <string name="smart_listening_source_local_audio">本地音频</string>
+    <string name="smart_listening_source_playlist">歌单</string>
+    <string name="smart_listening_source_radio">电台</string>
+    <string name="smart_listening_stop_alarm_for_today">关闭今日闹钟</string>
+    <string name="smart_listening_stop_preview">停止预览</string>
+    <string name="smart_listening_timbre_softening_subtitle">在渐弱期间温和衰减高频，不改变您的均衡器设置</string>
+    <string name="smart_listening_timbre_softening_title">柔化高频音色</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">固定到主页</string>
+    <string name="speed_dial_album">专辑</string>
+    <string name="speed_dial_artist">艺人</string>
+    <string name="speed_dial_move_earlier">前移</string>
+    <string name="speed_dial_move_later">后移</string>
+    <string name="speed_dial_playlist">播放列表</string>
+    <string name="speed_dial_remove_from_home">从主页移除</string>
+    <string name="speed_dial_reorder_hint">长按并拖动以重新排序</string>
+    <string name="speed_dial_song">歌曲</string>
+    <string name="speed_dial_title">已固定</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">每次更新都要花很多时间和精力。我不向你要钱：如果想说声谢谢，就在 GitHub 上给我点个星吧。如果已经点过了，真心谢谢你。听歌愉快。</string>
+    <string name="star_thanks_done">已经点过了，谢谢</string>
+    <string name="star_thanks_later">以后再说</string>
+    <string name="star_thanks_logo_description">Levyra 标志</string>
+    <string name="star_thanks_star">点个星</string>
+    <string name="star_thanks_title">Levyra 是免费的</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">图文</string>
+    <string name="story_post_values_1">导入文件夹</string>
+    <string name="story_post_values_10">正在读取文件…</string>
+    <string name="story_post_values_11">正在保存…</string>
+    <string name="story_post_values_12">删除这条作品？</string>
+    <string name="story_post_values_13">Levyra 只会删除自己的副本，原始文件保持不变。</string>
+    <string name="story_post_values_14">第 {n} 张，共 {total} 张</string>
+    <string name="story_post_values_15">视频文件</string>
+    <string name="story_post_values_16">无法导入这条作品</string>
+    <string name="story_post_values_17">无法打开这个 ZIP。</string>
+    <string name="story_post_values_18">这个 ZIP 含有不安全的路径，未解压任何内容。</string>
+    <string name="story_post_values_19">作品太大，无法导入。</string>
+    <string name="story_post_values_2">导入 ZIP</string>
+    <string name="story_post_values_20">没有找到带配乐的图片，也没有视频。</string>
+    <string name="story_post_values_21">找到了图片，但没有音乐文件。</string>
+    <string name="story_post_values_22">Levyra 无法读取这些文件。</string>
+    <string name="story_post_values_23">可用空间不足。</string>
+    <string name="story_post_values_3">找回已保存的作品：包含图片、文案和配乐的文件夹或 ZIP，或者一段视频。</string>
+    <string name="story_post_values_4">作品预览</string>
+    <string name="story_post_values_5">{n} 张图片</string>
+    <string name="story_post_values_6">视频</string>
+    <string name="story_post_values_7">配乐</string>
+    <string name="story_post_values_8">文案</string>
+    <string name="story_post_values_9">无文案</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra 由一位开发者独立打造，没有广告，也没有追踪。如果它让你的音乐体验更好，一笔小小的捐助能帮助它持续发展。</string>
+    <string name="support_donation_one_time">一次性捐助</string>
+    <string name="support_donation_recurring">按月或一次性</string>
+    <string name="support_donation_subtitle">免费、无广告、无追踪。你的捐助让它保持如此。</string>
+    <string name="support_donation_title">支持 Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">定时器已开启</string>
+    <string name="system_player_sleep_add_fifteen">+15 分钟</string>
+    <string name="system_player_sleep_choose_duration">选择音乐何时停止</string>
+    <string name="system_player_sleep_ends_at">结束于</string>
+    <string name="system_player_sleep_fade_active">结尾淡出已开启</string>
+    <string name="system_player_sleep_minute_unit">分钟</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">白天聆听者</string>
+    <string name="taste_card_early_riser">早起鸟</string>
+    <string name="taste_card_evening">傍晚聆听者</string>
+    <string name="taste_card_explorer">总在寻找新艺人。</string>
+    <string name="taste_card_loyal">忠于你喜爱的艺人。</string>
+    <string name="taste_card_night_owl">夜猫子</string>
+    <string name="taste_card_your_sound">你的声音</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">专辑</string>
+    <string name="track_credits_artists">艺人</string>
+    <string name="track_credits_composition">作曲与作词</string>
+    <string name="track_credits_copyright">版权</string>
+    <string name="track_credits_empty_body">已连接的来源未列出此录音的制作人员。</string>
+    <string name="track_credits_empty_title">没有经过核实的制作人员</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">唱片公司</string>
+    <string name="track_credits_loading">正在查找制作人员</string>
+    <string name="track_credits_main_artist">主艺人</string>
+    <string name="track_credits_open_artist">打开艺人</string>
+    <string name="track_credits_other_credits">其他人员</string>
+    <string name="track_credits_participating_artist">合作艺人</string>
+    <string name="track_credits_performance">演唱与乐手</string>
+    <string name="track_credits_phonographic_copyright">录音制品版权</string>
+    <string name="track_credits_production">制作与工程</string>
+    <string name="track_credits_release">发行信息</string>
+    <string name="track_credits_release_date">发行日期</string>
+    <string name="track_credits_retry">重试</string>
+    <string name="track_credits_source_prefix">来源</string>
+    <string name="track_credits_title">歌曲制作人员</string>
+    <string name="track_credits_unavailable_body">无法找到或核实此录音的制作人员。</string>
+    <string name="track_credits_unavailable_title">制作人员信息不可用</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">词曲作者</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">不喜欢</string>
+    <string name="track_dislike_remove_dislike">取消不喜欢</string>
+    <string name="track_dislike_skipped">自动播放时跳过</string>
+    <string name="track_dislike_undo">撤销</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">同步歌词现在可以直接显示在播放器中。</string>
+    <string name="update_release_highlights_2512_1">视频模式现在可以选择可用画质，并能更可靠地处理自适应流。</string>
+    <string name="update_release_highlights_2512_2">电台、播放队列和发现功能能更好地避免重复录音，并尊重你移除的歌曲。</string>
+    <string name="update_release_highlights_2512_3">搜索中的播放列表和多链接分享现在更易于查看和管理。</string>
+    <string name="update_release_release_from">从</string>
+    <string name="update_release_release_highlights">主要变化</string>
+    <string name="update_release_release_protection">受保护的更新</string>
+    <string name="update_release_release_protection_detail">GitHub 官方 APK · 安装前会验证软件包和签名身份</string>
+    <string name="update_release_release_ready">更新已就绪</string>
+    <string name="update_release_release_to">到</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">同步歌词现在可以直接显示在播放器中。</string>
+    <string name="update_2512_highlight_1">视频模式现在可以选择可用画质，并能更可靠地处理自适应流。</string>
+    <string name="update_2512_highlight_2">电台、播放队列和发现功能能更好地避免重复录音，并尊重你移除的歌曲。</string>
+    <string name="update_2512_highlight_3">搜索中的播放列表和多链接分享现在更易于查看和管理。</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">访问权限已失效，请重新关联</string>
+    <string name="vault_sync_file_access_refused">此应用无法保留文件访问权限，请选择其他位置</string>
+    <string name="vault_sync_file_backup_saved_not_synced">备份已保存，同步文件未更新</string>
+    <string name="vault_sync_file_create">创建同步文件</string>
+    <string name="vault_sync_file_create_subtitle">将备份保存到 Google Drive 或其他云端应用</string>
+    <string name="vault_sync_file_link_failed">无法关联同步文件</string>
+    <string name="vault_sync_file_never_updated">尚未更新</string>
+    <string name="vault_sync_file_paused">更新已暂停，直到你恢复或点按“立即更新”</string>
+    <string name="vault_sync_file_restore">从同步文件恢复</string>
+    <string name="vault_sync_file_restore_subtitle">替换数据前会先检查文件</string>
+    <string name="vault_sync_file_section">其他设备</string>
+    <string name="vault_sync_file_steps">1. 创建同步文件，并在选择器中选择 Google Drive。\n2. 每次备份后 Levyra 都会更新它。\n3. 在另一台设备上点按“使用现有同步文件”并恢复。</string>
+    <string name="vault_sync_file_title">同步文件（Google Drive）</string>
+    <string name="vault_sync_file_unlink">取消关联</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra 将停止更新，文件仍保留在云端</string>
+    <string name="vault_sync_file_update_done">同步文件已更新</string>
+    <string name="vault_sync_file_update_failed">无法更新同步文件</string>
+    <string name="vault_sync_file_update_now">立即更新</string>
+    <string name="vault_sync_file_update_now_subtitle">向同步文件写入最新备份</string>
+    <string name="vault_sync_file_updated_format">更新于 {time}</string>
+    <string name="vault_sync_file_use_existing">使用现有同步文件</string>
+    <string name="vault_sync_file_use_existing_subtitle">选择在另一台设备上创建的文件</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">已有导入任务正在进行。</string>
+    <string name="playlist_import_dismiss">隐藏导入提示</string>
+    <string name="playlist_import_failure">导入失败。请检查链接或备份内容后重试。</string>
+    <string name="playlist_import_failure_auth_required">此服务无需账户无法读取。请将播放列表导出为文件并在此导入。</string>
+    <string name="playlist_import_failure_file_malformed">无法读取文件。请确认它是有效的播放列表导出文件。</string>
+    <string name="playlist_import_failure_invalid_input">无法识别该链接或备份。请检查后重试。</string>
+    <string name="playlist_import_failure_network">导入时发生网络错误。请检查网络连接后重试。</string>
+    <string name="playlist_import_failure_no_matches">无法在 Levyra 曲库中匹配到兼容歌曲。</string>
+    <string name="playlist_import_failure_no_usable_tracks">此播放列表中没有找到曲目。</string>
+    <string name="playlist_import_failure_not_a_playlist">此链接指向歌曲、专辑或艺人，而不是播放列表。</string>
+    <string name="playlist_import_failure_not_available">无法读取此播放列表。请确认它是公开且可访问的。</string>
+    <string name="playlist_import_failure_provider_changed">音乐服务返回了无法识别的格式。请稍后重试或使用兼容备份。</string>
+    <string name="playlist_import_failure_rate_limited">服务正在限制请求。请稍后重试。</string>
+    <string name="playlist_import_failure_storage">无法保存播放列表。请重试。</string>
+    <string name="playlist_import_failure_too_large">此播放列表超过支持的导入限制{limit}。</string>
+    <string name="playlist_import_failure_unsupported_source">此服务无需账户无法读取。请将播放列表导出为文件并在此导入。</string>
+    <string name="playlist_import_limit_suffix">：最多 %1$d 首歌曲</string>
+    <string name="playlist_import_started">正在导入播放列表…</string>
+    <string name="playlist_import_success_partial_tpl">已将 %2$d 首中的 %1$d 首导入 %3$s</string>
+    <string name="playlist_import_success_tpl">已将 %1$d 首歌曲导入 %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">导入播放列表</string>
+    <string name="playlist_import_hub_hero_title">导入你的播放列表</string>
+    <string name="playlist_import_hub_hero_subtitle">粘贴链接或选择文件。Levyra 会识别服务、找到每个录音，并让你在保存前检查不确定的项目。</string>
+    <string name="playlist_import_hub_input_placeholder">粘贴播放列表链接</string>
+    <string name="playlist_import_hub_paste">粘贴</string>
+    <string name="playlist_import_hub_choose_file">选择文件</string>
+    <string name="playlist_import_hub_start">读取播放列表</string>
+    <string name="playlist_import_hub_detected">已识别 {source}</string>
+    <string name="playlist_import_hub_supported_title">支持</string>
+    <string name="playlist_import_hub_share_hint">提示：在 Spotify、YouTube Music 或浏览器中点按“分享”并选择 Levyra。</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL、SoundCloud 和 Amazon Music 需要账户才能读取播放列表。请导出为 CSV 后导入文件。</string>
+    <string name="playlist_import_hub_resume_title">继续导入播放列表</string>
+    <string name="playlist_import_hub_resume">继续</string>
+    <string name="playlist_import_hub_discard">放弃</string>
+    <string name="playlist_import_hub_resume_progress">已检查 {done}/{total}</string>
+    <string name="playlist_import_hub_preference_title">匹配优先级</string>
+    <string name="playlist_import_hub_pref_smart">智能</string>
+    <string name="playlist_import_hub_pref_local">优先本地</string>
+    <string name="playlist_import_hub_pref_online">优先在线</string>
+    <string name="playlist_import_hub_pref_smart_hint">仅当是同一录音时才使用本地文件</string>
+    <string name="playlist_import_hub_reading">正在读取 {source} 播放列表</string>
+    <string name="playlist_import_hub_fetched">已读取 {done}/{total} 首</string>
+    <string name="playlist_import_hub_fetched_unknown">已读取 {done} 首</string>
+    <string name="playlist_import_hub_matching">正在匹配 {done}/{total}</string>
+    <string name="playlist_import_hub_checking">正在检查不确定的匹配</string>
+    <string name="playlist_import_hub_preparing">正在准备检查</string>
+    <string name="playlist_import_hub_cancel">取消</string>
+    <string name="playlist_import_hub_hide">在后台继续</string>
+    <string name="playlist_import_hub_incomplete_title">播放列表仅部分可读</string>
+    <string name="playlist_import_hub_incomplete_body">只能从 {source} 读取 {total} 首中的 {read} 首。</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} 只返回了此播放列表的前 {read} 首。</string>
+    <string name="playlist_import_hub_incomplete_hint">如需完整播放列表，请导出为 CSV（例如使用 Exportify 或 TuneMyMusic）并导入文件。</string>
+    <string name="playlist_import_hub_import_partial">导入这 {read} 首</string>
+    <string name="playlist_import_hub_review_title">检查导入</string>
+    <string name="playlist_import_hub_match_percent">已匹配 {percent}%</string>
+    <string name="playlist_import_hub_filter_all">全部</string>
+    <string name="playlist_import_hub_filter_matched">已匹配</string>
+    <string name="playlist_import_hub_filter_review">待检查</string>
+    <string name="playlist_import_hub_filter_missing">缺失</string>
+    <string name="playlist_import_hub_filter_repeats">重复</string>
+    <string name="playlist_import_hub_status_matched">已匹配</string>
+    <string name="playlist_import_hub_status_review">检查</string>
+    <string name="playlist_import_hub_status_missing">未找到</string>
+    <string name="playlist_import_hub_status_skipped">已跳过</string>
+    <string name="playlist_import_hub_conf_exact">完全匹配</string>
+    <string name="playlist_import_hub_conf_excellent">极佳匹配</string>
+    <string name="playlist_import_hub_conf_good">良好匹配</string>
+    <string name="playlist_import_hub_conf_review">需要检查</string>
+    <string name="playlist_import_hub_conf_unresolved">未解决</string>
+    <string name="playlist_import_hub_local">本地</string>
+    <string name="playlist_import_hub_online">在线</string>
+    <string name="playlist_import_hub_repeated_note">在来源中重复</string>
+    <string name="playlist_import_hub_collision_note">与另一首歌匹配相同</string>
+    <string name="playlist_import_hub_ready_attention">{ready} 首就绪 · {attention} 首待检查</string>
+    <string name="playlist_import_hub_import_action">导入 {count} 首</string>
+    <string name="playlist_import_hub_accept_suggestions">接受 {count} 条建议</string>
+    <string name="playlist_import_hub_merged_note">{count} 个重复条目将只添加一次</string>
+    <string name="playlist_import_hub_playlist_name">播放列表名称</string>
+    <string name="playlist_import_hub_sheet_source">来源中</string>
+    <string name="playlist_import_hub_sheet_selected">已选择</string>
+    <string name="playlist_import_hub_sheet_alternatives">其他候选</string>
+    <string name="playlist_import_hub_use_match">使用此匹配</string>
+    <string name="playlist_import_hub_search_manually">手动搜索</string>
+    <string name="playlist_import_hub_search_local">本地资料库</string>
+    <string name="playlist_import_hub_search_online">在线目录</string>
+    <string name="playlist_import_hub_search_placeholder">标题、艺人</string>
+    <string name="playlist_import_hub_skip_track">跳过此曲目</string>
+    <string name="playlist_import_hub_restore_auto">恢复自动选择</string>
+    <string name="playlist_import_hub_no_results">无结果</string>
+    <string name="playlist_import_hub_why_title">匹配原因</string>
+    <string name="playlist_import_hub_r_title_exact">标题一致</string>
+    <string name="playlist_import_hub_r_title_close">标题非常相似</string>
+    <string name="playlist_import_hub_r_title_weak">标题部分相似</string>
+    <string name="playlist_import_hub_r_artist_exact">艺人一致</string>
+    <string name="playlist_import_hub_r_artist_partial">艺人部分相似</string>
+    <string name="playlist_import_hub_r_artist_featured">来源艺人仅为合作艺人</string>
+    <string name="playlist_import_hub_r_artist_mismatch">艺人不同</string>
+    <string name="playlist_import_hub_r_album_same">同一专辑</string>
+    <string name="playlist_import_hub_r_album_different">不同专辑或合辑</string>
+    <string name="playlist_import_hub_r_duration">时长 {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">时长未知</string>
+    <string name="playlist_import_hub_r_version_match">同一版本</string>
+    <string name="playlist_import_hub_r_version_conflict">版本不同：{detail}</string>
+    <string name="playlist_import_hub_r_explicit">显式版与净化版不同</string>
+    <string name="playlist_import_hub_r_isrc">ISRC 代码相同</string>
+    <string name="playlist_import_hub_r_direct">与来源为同一曲目</string>
+    <string name="playlist_import_hub_r_song">官方发行</string>
+    <string name="playlist_import_hub_r_video">用户上传的视频</string>
+    <string name="playlist_import_hub_r_unavailable">不可用</string>
+    <string name="playlist_import_hub_summary_title">播放列表已导入</string>
+    <string name="playlist_import_hub_summary_updated">播放列表已更新</string>
+    <string name="playlist_import_hub_summary_imported">已导入 {count} 首</string>
+    <string name="playlist_import_hub_summary_skipped">已跳过 {count} 首</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} 首未找到</string>
+    <string name="playlist_import_hub_summary_review">{count} 首待检查</string>
+    <string name="playlist_import_hub_summary_manual">你修改了 {count} 首</string>
+    <string name="playlist_import_hub_view_playlist">查看播放列表</string>
+    <string name="playlist_import_hub_fix_missing">修复缺失曲目</string>
+    <string name="playlist_import_hub_retry_unresolved">重试未解决项</string>
+    <string name="playlist_import_hub_copy_report">复制报告</string>
+    <string name="playlist_import_hub_report_copied">报告已复制</string>
+    <string name="playlist_import_hub_done">完成</string>
+    <string name="playlist_import_hub_failure_title">导入无法继续</string>
+    <string name="playlist_import_hub_retry">重试</string>
+    <string name="playlist_import_hub_back">返回</string>
+    <string name="playlist_import_hub_f_unsupported">此服务无需账户无法读取。请将播放列表导出为文件并在此导入。</string>
+    <string name="playlist_import_hub_f_auth">{source} 需要账户才能读取播放列表。Levyra 从不索取账户：请导出为 CSV 后导入文件。</string>
+    <string name="playlist_import_hub_f_not_playlist">此链接指向歌曲、专辑或艺人，而不是播放列表。</string>
+    <string name="playlist_import_hub_f_rate_limited">服务正在限制请求。请稍后重试。</string>
+    <string name="playlist_import_hub_f_malformed">无法读取文件。请确认它是有效的播放列表导出文件。</string>
+    <string name="playlist_import_hub_f_no_tracks">此播放列表中没有找到曲目。</string>
+    <string name="playlist_import_hub_change_match">更改匹配</string>
+    <string name="playlist_import_hub_change_match_conflict">该曲目已在播放列表中。</string>
+    <string name="playlist_import_hub_status_description">匹配状态：{status}</string>
+    <string name="playlist_import_hub_import_another">导入另一个播放列表</string>
+    <string name="playlist_import_hub_status_error">搜索暂不可用</string>
+</resources>

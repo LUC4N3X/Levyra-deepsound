@@ -1,8 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.ui.i18n
 
-import java.io.InputStreamReader
-import java.nio.charset.StandardCharsets
-import java.util.Properties
+import com.luc4n3x.levyra.ui.i18n.LevyraL10n
+import java.util.concurrent.ConcurrentHashMap
 
 data class DesktopExtraStrings(
     val sleepTimer: String,
@@ -65,105 +64,72 @@ data class DesktopExtraStrings(
 )
 
 internal object DesktopExtras {
+    private val cache = ConcurrentHashMap<String, DesktopExtraStrings>()
 
-    fun forTag(tag: String): DesktopExtraStrings = catalog[tag] ?: catalog.getValue(FALLBACK_TAG)
-
-    fun supportedTags(): Set<String> = catalog.keys
-
-    private const val RESOURCE = "/i18n/desktop-extras.properties"
-    private const val PRESET_TRANSLATIONS_RESOURCE = "/i18n/desktop-preset-translations.properties"
-    private const val FALLBACK_TAG = "en"
-
-    private val catalog: Map<String, DesktopExtraStrings> by lazy { load() }
-
-    private fun load(): Map<String, DesktopExtraStrings> {
-        val entries = readEntries()
-        val tags = entries.stringPropertyNames()
-            .mapNotNull { name -> name.substringBefore('.', "").takeIf { it.isNotBlank() } }
-            .toSortedSet()
-        require(FALLBACK_TAG in tags) { "Desktop extra strings are missing the $FALLBACK_TAG bundle" }
-        return tags.associateWith { tag -> bundle(entries, tag) }
+    fun forTag(tag: String): DesktopExtraStrings {
+        val pack = LevyraL10n.desktop(tag)
+        cache[pack.code]?.let { return it }
+        val built = DesktopExtraStrings(
+            sleepTimer = pack["desktop_sleep_timer"],
+            sleepTimerOff = pack["desktop_sleep_timer_off"],
+            sleepTimerEndOfTrack = pack["desktop_sleep_timer_end_of_track"],
+            playbackSpeed = pack["desktop_playback_speed"],
+            preloadNext = pack["desktop_preload_next"],
+            preloadNextBody = pack["desktop_preload_next_body"],
+            mediaKeys = pack["desktop_media_keys"],
+            mediaKeysBody = pack["desktop_media_keys_body"],
+            shortcuts = pack["desktop_shortcuts"],
+            seek = pack["desktop_seek"],
+            miniPlayer = pack["desktop_mini_player"],
+            windowMinimize = pack["desktop_window_minimize"],
+            windowMaximize = pack["desktop_window_maximize"],
+            windowRestore = pack["desktop_window_restore"],
+            customTitleBar = pack["desktop_custom_title_bar"],
+            customTitleBarBody = pack["desktop_custom_title_bar_body"],
+            waveformSeekBar = pack["desktop_waveform_seek_bar"],
+            waveformSeekBarBody = pack["desktop_waveform_seek_bar_body"],
+            audioOutput = pack["desktop_audio_output"],
+            audioOutputBody = pack["desktop_audio_output_body"],
+            audioOutputSystemDefault = pack["desktop_audio_output_system_default"],
+            audioOutputRefresh = pack["desktop_audio_output_refresh"],
+            audioOutputUnavailable = pack["desktop_audio_output_unavailable"],
+            audioOutputEmpty = pack["desktop_audio_output_empty"],
+            equalizerPreset = pack["desktop_equalizer_preset"],
+            equalizerPresetFlat = pack["desktop_equalizer_preset_flat"],
+            equalizerPresetBassBoost = pack["desktop_equalizer_preset_bass_boost"],
+            equalizerPresetVocal = pack["desktop_equalizer_preset_vocal"],
+            equalizerPresetRock = pack["desktop_equalizer_preset_rock"],
+            equalizerPresetPop = pack["desktop_equalizer_preset_pop"],
+            equalizerPresetElectronic = pack["desktop_equalizer_preset_electronic"],
+            equalizerPresetHipHop = pack["desktop_equalizer_preset_hip_hop"],
+            equalizerPresetClassical = pack["desktop_equalizer_preset_classical"],
+            equalizerPresetAcoustic = pack["desktop_equalizer_preset_acoustic"],
+            equalizerPresetNight = pack["desktop_equalizer_preset_night"],
+            equalizerPresetCustom = pack["desktop_equalizer_preset_custom"],
+            localMusic = pack["desktop_local_music"],
+            localMusicSubtitle = pack["desktop_local_music_subtitle"],
+            localMusicAddFolder = pack["desktop_local_music_add_folder"],
+            localMusicEmptyTitle = pack["desktop_local_music_empty_title"],
+            localMusicScan = pack["desktop_local_music_scan"],
+            localMusicDeepScan = pack["desktop_local_music_deep_scan"],
+            localMusicScanning = pack["desktop_local_music_scanning"],
+            localMusicMissingFiles = pack["desktop_local_music_missing_files"],
+            localMusicForgetMissing = pack["desktop_local_music_forget_missing"],
+            localMusicRemoveFolder = pack["desktop_local_music_remove_folder"],
+            playlistImport = pack["desktop_playlist_import"],
+            playlistExport = pack["desktop_playlist_export"],
+            playlistOverwriteTitle = pack["desktop_playlist_overwrite_title"],
+            playlistOverwriteConfirm = pack["desktop_playlist_overwrite_confirm"],
+            playlistExportSuccess = pack["desktop_playlist_export_success"],
+            playlistExportFailed = pack["desktop_playlist_export_failed"],
+            playlistSkippedEntries = pack["desktop_playlist_skipped_entries"],
+            crossfade = pack["desktop_crossfade"],
+            crossfadeBody = pack["desktop_crossfade_body"],
+            smartCrossfade = pack["desktop_smart_crossfade"],
+            smartCrossfadeBody = pack["desktop_smart_crossfade_body"]
+        )
+        return cache.putIfAbsent(pack.code, built) ?: built
     }
 
-    private fun readEntries(): Properties = Properties().apply {
-        loadResource(RESOURCE, required = true)
-        loadResource(PRESET_TRANSLATIONS_RESOURCE, required = true)
-        loadResource("/i18n/desktop-expanded-translations.properties", required = true)
-    }
-
-    private fun Properties.loadResource(resource: String, required: Boolean) {
-        val stream = DesktopExtras::class.java.getResourceAsStream(resource)
-        if (stream == null) {
-            require(!required) { "Desktop extra strings resource not found: $resource" }
-            return
-        }
-        stream.use { source -> load(InputStreamReader(source, StandardCharsets.UTF_8)) }
-    }
-
-    private fun bundle(entries: Properties, tag: String): DesktopExtraStrings = DesktopExtraStrings(
-        sleepTimer = value(entries, tag, "sleepTimer"),
-        sleepTimerOff = value(entries, tag, "sleepTimerOff"),
-        sleepTimerEndOfTrack = value(entries, tag, "sleepTimerEndOfTrack"),
-        playbackSpeed = value(entries, tag, "playbackSpeed"),
-        preloadNext = value(entries, tag, "preloadNext"),
-        preloadNextBody = value(entries, tag, "preloadNextBody"),
-        mediaKeys = value(entries, tag, "mediaKeys"),
-        mediaKeysBody = value(entries, tag, "mediaKeysBody"),
-        shortcuts = value(entries, tag, "shortcuts"),
-        seek = value(entries, tag, "seek"),
-        miniPlayer = value(entries, tag, "miniPlayer"),
-        windowMinimize = value(entries, tag, "windowMinimize"),
-        windowMaximize = value(entries, tag, "windowMaximize"),
-        windowRestore = value(entries, tag, "windowRestore"),
-        customTitleBar = value(entries, tag, "customTitleBar"),
-        customTitleBarBody = value(entries, tag, "customTitleBarBody"),
-        waveformSeekBar = value(entries, tag, "waveformSeekBar"),
-        waveformSeekBarBody = value(entries, tag, "waveformSeekBarBody"),
-        audioOutput = value(entries, tag, "audioOutput"),
-        audioOutputBody = value(entries, tag, "audioOutputBody"),
-        audioOutputSystemDefault = value(entries, tag, "audioOutputSystemDefault"),
-        audioOutputRefresh = value(entries, tag, "audioOutputRefresh"),
-        audioOutputUnavailable = value(entries, tag, "audioOutputUnavailable"),
-        audioOutputEmpty = value(entries, tag, "audioOutputEmpty"),
-        equalizerPreset = value(entries, tag, "equalizerPreset"),
-        equalizerPresetFlat = value(entries, tag, "equalizerPresetFlat"),
-        equalizerPresetBassBoost = value(entries, tag, "equalizerPresetBassBoost"),
-        equalizerPresetVocal = value(entries, tag, "equalizerPresetVocal"),
-        equalizerPresetRock = value(entries, tag, "equalizerPresetRock"),
-        equalizerPresetPop = value(entries, tag, "equalizerPresetPop"),
-        equalizerPresetElectronic = value(entries, tag, "equalizerPresetElectronic"),
-        equalizerPresetHipHop = value(entries, tag, "equalizerPresetHipHop"),
-        equalizerPresetClassical = value(entries, tag, "equalizerPresetClassical"),
-        equalizerPresetAcoustic = value(entries, tag, "equalizerPresetAcoustic"),
-        equalizerPresetNight = value(entries, tag, "equalizerPresetNight"),
-        equalizerPresetCustom = value(entries, tag, "equalizerPresetCustom"),
-        localMusic = value(entries, tag, "localMusic"),
-        localMusicSubtitle = value(entries, tag, "localMusicSubtitle"),
-        localMusicAddFolder = value(entries, tag, "localMusicAddFolder"),
-        localMusicEmptyTitle = value(entries, tag, "localMusicEmptyTitle"),
-        localMusicScan = value(entries, tag, "localMusicScan"),
-        localMusicDeepScan = value(entries, tag, "localMusicDeepScan"),
-        localMusicScanning = value(entries, tag, "localMusicScanning"),
-        localMusicMissingFiles = value(entries, tag, "localMusicMissingFiles"),
-        localMusicForgetMissing = value(entries, tag, "localMusicForgetMissing"),
-        localMusicRemoveFolder = value(entries, tag, "localMusicRemoveFolder"),
-        playlistImport = value(entries, tag, "playlistImport"),
-        playlistExport = value(entries, tag, "playlistExport"),
-        playlistOverwriteTitle = value(entries, tag, "playlistOverwriteTitle"),
-        playlistOverwriteConfirm = value(entries, tag, "playlistOverwriteConfirm"),
-        playlistExportSuccess = value(entries, tag, "playlistExportSuccess"),
-        playlistExportFailed = value(entries, tag, "playlistExportFailed"),
-        playlistSkippedEntries = value(entries, tag, "playlistSkippedEntries"),
-        crossfade = value(entries, tag, "crossfade"),
-        crossfadeBody = value(entries, tag, "crossfadeBody"),
-        smartCrossfade = value(entries, tag, "smartCrossfade"),
-        smartCrossfadeBody = value(entries, tag, "smartCrossfadeBody")
-    )
-
-    private fun value(entries: Properties, tag: String, key: String): String {
-        entries.getProperty("$tag.$key")?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
-        val fallback = entries.getProperty("$FALLBACK_TAG.$key")?.trim().orEmpty()
-        require(fallback.isNotEmpty()) { "Desktop extra string $key is missing for $tag and $FALLBACK_TAG" }
-        return fallback
-    }
+    fun supportedTags(): Set<String> = LevyraL10n.desktopLocales()
 }

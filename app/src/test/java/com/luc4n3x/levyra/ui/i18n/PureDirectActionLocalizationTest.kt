@@ -6,30 +6,28 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PureDirectActionLocalizationTest {
+    private val codes = LevyraLanguageCatalog.selectableLanguages.map { it.code }
+    private val placeholder = Regex("""%\d+\$[a-z.0-9]+""")
+
     @Test
     fun bothActionsAreTranslatedForEverySelectableLanguage() {
-        assertEquals(LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet(), pureDirectActionStrings.keys)
-        assertTrue(pureDirectActionStrings.values.all { actions ->
-            actions.enable.contains("PureDirect") && actions.disable.contains("PureDirect") &&
-                actions.enable != actions.disable
-        })
-        assertEquals(PureDirectActions("Abilita PureDirect", "Disabilita PureDirect"), pureDirectActionStrings["it"])
+        codes.forEach { code ->
+            val actions = pureDirectActions(code)
+            assertTrue(code, actions.enable.contains("PureDirect") && actions.disable.contains("PureDirect"))
+            assertTrue(code, actions.enable != actions.disable)
+        }
+        assertEquals(PureDirectActions("Abilita PureDirect", "Disabilita PureDirect"), pureDirectActions("it"))
     }
 
     @Test
-    fun everyPureDirectTextIsTranslatedWithMatchingPlaceholders() {
-        val placeholder = Regex("""%\d+\$[a-z.0-9]+""")
-        assertEquals(
-            LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet(),
-            pureDirectCopyTranslations.keys + setOf("en", "it")
-        )
-        pureDirectCopyTranslations.forEach { (language, texts) ->
-            assertEquals(language, translatablePureDirectCopy.size, texts.size)
-            translatablePureDirectCopy.zip(texts).forEach { (copy, text) ->
-                assertTrue("$language ${copy.name}", text.isNotBlank())
+    fun everyPureDirectTextKeepsEnglishPlaceholders() {
+        codes.forEach { code ->
+            PureDirectCopy.entries.forEach { copy ->
+                val text = localizedPureDirectCopy(copy, code)
+                assertTrue("$code ${copy.name}", text.isNotBlank())
                 assertEquals(
-                    "$language ${copy.name}",
-                    placeholder.findAll(copy.english).map { it.value }.sorted().toList(),
+                    "$code ${copy.name}",
+                    placeholder.findAll(localizedPureDirectCopy(copy, "en")).map { it.value }.sorted().toList(),
                     placeholder.findAll(text).map { it.value }.sorted().toList()
                 )
             }
@@ -45,19 +43,14 @@ class PureDirectActionLocalizationTest {
     }
 
     @Test
-    fun everyNativeTextIsTranslatedWithMatchingPlaceholders() {
-        val placeholder = Regex("""%\d+\$[a-z.0-9]+""")
-        assertEquals(
-            LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet(),
-            pureDirectNativeTranslations.keys + setOf("en", "it")
-        )
-        pureDirectNativeTranslations.forEach { (language, texts) ->
-            assertEquals(language, translatablePureDirectNativeCopy.size, texts.size)
-            translatablePureDirectNativeCopy.zip(texts).forEach { (copy, text) ->
-                assertTrue("$language ${copy.name}", text.isNotBlank())
+    fun everyNativeTextKeepsEnglishPlaceholders() {
+        codes.forEach { code ->
+            PureDirectNativeCopy.entries.forEach { copy ->
+                val text = localizedPureDirectNativeCopy(copy, code)
+                assertTrue("$code ${copy.name}", text.isNotBlank())
                 assertEquals(
-                    "$language ${copy.name}",
-                    placeholder.findAll(copy.english).map { it.value }.sorted().toList(),
+                    "$code ${copy.name}",
+                    placeholder.findAll(localizedPureDirectNativeCopy(copy, "en")).map { it.value }.sorted().toList(),
                     placeholder.findAll(text).map { it.value }.sorted().toList()
                 )
             }

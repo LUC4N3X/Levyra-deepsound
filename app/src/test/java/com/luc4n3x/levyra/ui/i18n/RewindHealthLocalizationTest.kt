@@ -6,12 +6,12 @@ import org.junit.Test
 
 class RewindHealthLocalizationTest {
     @Test fun everySupportedLanguageHasEveryTextAndMatchingCoveragePlaceholder() {
-        assertEquals(LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet(), musicExperienceCopies.keys)
-        musicExperienceCopies.forEach { (code, copy) ->
-            assertEquals(code, MusicExperienceText.entries.toSet(), copy.keys)
-            assertTrue(code, copy.values.all { it.isNotBlank() })
-            assertEquals(code, 1, copy.getValue(MusicExperienceText.Coverage).windowed(2).count { it == "%s" })
-            assertEquals(code, copy.getValue(MusicExperienceText.Chapters), LevyraStrings.forCode(code).musicExperience(MusicExperienceText.Chapters))
+        LevyraLanguageCatalog.selectableLanguages.map { it.code }.forEach { code ->
+            val strings = LevyraStrings.forCode(code)
+            MusicExperienceText.entries.forEach { text ->
+                assertTrue("$code ${text.name}", strings.musicExperience(text).isNotBlank())
+            }
+            assertEquals(code, 1, strings.musicExperience(MusicExperienceText.Coverage).windowed(2).count { it == "%s" })
         }
     }
 }

@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">లింక్‌లు కనుగొనబడ్డాయి: {n}</string>
+    <string name="bulk_link_capture_duplicates">నకిలీలు: {n}</string>
+    <string name="bulk_link_capture_found">ట్రాక్‌లు కనుగొనబడ్డాయి: {n}</string>
+    <string name="bulk_link_capture_no_tracks">ఈ లింక్‌లలో ఏ ట్రాక్ గుర్తించబడలేదు</string>
+    <string name="bulk_link_capture_playlist_name">సంగ్రహించిన లింక్‌లు</string>
+    <string name="bulk_link_capture_resolving">తనిఖీ చేయడానికి లింక్‌లు: {n}</string>
+    <string name="bulk_link_capture_save_playlist">ప్లేజాబితాను సేవ్ చేయండి</string>
+    <string name="bulk_link_capture_title">బహుళ లింక్‌లు</string>
+    <string name="bulk_link_capture_unrecognized">గుర్తించబడలేదు: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">హెడ్‌ఫోన్ల కోసం వర్చువల్ స్పీకర్లు. ఐచ్ఛికం; ఆఫ్ చేస్తే అసలు ధ్వని.</string>
+    <string name="headphone_audio_title">హెడ్‌ఫోన్ స్థలం</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">కాష్‌కి రాబోయే ట్రాక్‌లను తాత్కాలికంగా డౌన్‌లోడ్ చేస్తుంది కాబట్టి అస్థిర కనెక్షన్‌లో వినడం కొనసాగుతుంది. మరింత డేటా మరియు నిల్వను ఉపయోగించవచ్చు.</string>
+    <string name="advanced_prefetch_mobile_description">మొబైల్ డేటాలో రాబోయే ట్రాక్‌లను కూడా ప్రీలోడ్ చేయండి. ఇది చాలా డేటాను ఉపయోగించవచ్చు.</string>
+    <string name="advanced_prefetch_mobile_title">మొబైల్ డేటాను ఉపయోగించండి</string>
+    <string name="advanced_prefetch_off">ఆఫ్</string>
+    <string name="advanced_prefetch_title">అధునాతన ప్రీలోడింగ్</string>
+    <string name="advanced_prefetch_tracks_template">{count} ట్రాక్‌లు</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">%1$s ద్వారా మరిన్ని</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">డౌన్‌లోడ్ రద్దు చేయండి</string>
+    <string name="artist_catalog_cancel_download_body">ఇప్పటికే డౌన్‌లోడ్ చేయబడిన పాటలు ఈ పరికరంలో ఉంటాయి. వరుసలో ఉన్న పాటలు డౌన్‌లోడ్ చేయబడవు.</string>
+    <string name="artist_catalog_cancel_download_title">డౌన్‌లోడ్‌ను రద్దు చేయాలా?</string>
+    <string name="artist_catalog_download_all_songs">అన్ని పాటలను డౌన్‌లోడ్ చేయండి</string>
+    <string name="artist_catalog_download_started_hint">డౌన్‌లోడ్ ప్రారంభించబడింది. దీన్ని రద్దు చేయడానికి డౌన్‌లోడ్ మళ్లీ నొక్కండి</string>
+    <string name="artist_catalog_keep_downloading">డౌన్‌లోడ్ చేస్తూ ఉండండి</string>
+    <string name="artist_catalog_play_all_songs">అన్ని పాటలను ప్లే చేయండి</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">ప్లేబ్యాక్</string>
+    <string name="audio_tabs_smart">తెలివైన</string>
+    <string name="audio_tabs_sound">ధ్వని</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">విశ్లేషించిన పాటలు</string>
+    <string name="auto_mix_analysis_cache">విశ్లేషణ కాష్</string>
+    <string name="auto_mix_automatic">ఆటోమేటిక్ శైలి</string>
+    <string name="auto_mix_automatic_detail">ప్రతి పాటల జతకు బీట్ మిక్స్, లూప్, బేస్ స్వాప్ లేదా ఫిల్టర్ స్వీప్ ఎంచుకుంటుంది</string>
+    <string name="auto_mix_balanced">సమతుల్యం</string>
+    <string name="auto_mix_beats">బీట్‌లు</string>
+    <string name="auto_mix_cancel">రద్దు చేయండి</string>
+    <string name="auto_mix_clear">క్లియర్ చేయండి</string>
+    <string name="auto_mix_club">క్లబ్</string>
+    <string name="auto_mix_crossfade">క్రాస్‌ఫేడ్</string>
+    <string name="auto_mix_delete">తొలగించండి</string>
+    <string name="auto_mix_description">ఈ పరికరంలోనే విశ్లేషించి, బీట్‌కు సరిపోల్చే ట్రాన్సిషన్‌లు. రెండు పాటలు సరిపోకపోతే సాధారణ క్రాస్‌ఫేడ్ ఉపయోగిస్తుంది.</string>
+    <string name="auto_mix_download">డౌన్‌లోడ్ చేయండి</string>
+    <string name="auto_mix_downloading">డౌన్‌లోడ్ అవుతోంది</string>
+    <string name="auto_mix_failed">డౌన్‌లోడ్ విఫలమైంది</string>
+    <string name="auto_mix_gapless">విరామం లేకుండా</string>
+    <string name="auto_mix_harmonic">హార్మోనిక్ మిక్సింగ్</string>
+    <string name="auto_mix_harmonic_detail">సరిపోయే స్కేల్‌ల మధ్య ట్రాన్సిషన్‌లకు ప్రాధాన్యం ఇస్తుంది</string>
+    <string name="auto_mix_installed">ఇన్‌స్టాల్ అయింది</string>
+    <string name="auto_mix_intensity">మిక్స్ తీవ్రత</string>
+    <string name="auto_mix_key">స్కేల్</string>
+    <string name="auto_mix_length">నిడివి</string>
+    <string name="auto_mix_loop">లూప్</string>
+    <string name="auto_mix_model">న్యూరల్ బీట్ మోడల్</string>
+    <string name="auto_mix_model_detail">ఐచ్ఛిక డౌన్‌లోడ్. బీట్ మరియు మొదటి తాళం గుర్తింపును మెరుగుపరుస్తుంది; ఇది లేకపోతే సిగ్నల్ విశ్లేషణ ఉపయోగిస్తుంది.</string>
+    <string name="auto_mix_neural">న్యూరల్ విశ్లేషణ</string>
+    <string name="auto_mix_not_installed">ఇన్‌స్టాల్ కాలేదు</string>
+    <string name="auto_mix_now_playing">ఇప్పుడు ప్లే అవుతోంది</string>
+    <string name="auto_mix_off">ఆఫ్</string>
+    <string name="auto_mix_phase_analyzing">పాటలను విశ్లేషిస్తోంది</string>
+    <string name="auto_mix_phase_fallback">క్రాస్‌ఫేడ్ ఉపయోగిస్తోంది</string>
+    <string name="auto_mix_phase_idle">తర్వాతి ట్రాన్సిషన్ కోసం వేచి ఉంది</string>
+    <string name="auto_mix_phase_mixing">మిక్స్ చేస్తోంది</string>
+    <string name="auto_mix_phase_off">AutoMix ఆఫ్‌లో ఉంది</string>
+    <string name="auto_mix_phase_ready">ట్రాన్సిషన్ సిద్ధంగా ఉంది</string>
+    <string name="auto_mix_phase_unavailable">పాజ్ చేయబడింది: ప్రస్తుత ప్లేబ్యాక్ సెట్టింగ్‌లకు అనుకూలం కాదు</string>
+    <string name="auto_mix_signal">సిగ్నల్ విశ్లేషణ</string>
+    <string name="auto_mix_smart_loop_detail">తర్వాతి పాటకు పొడవైన ప్రారంభం అవసరమైనప్పుడు చివరి 4 నుండి 32 బీట్‌లను మళ్లీ ప్లే చేస్తుంది</string>
+    <string name="auto_mix_studio_detail">ప్రస్తుత ట్రాన్సిషన్ లైవ్ వీక్షణ</string>
+    <string name="auto_mix_subtle">సున్నితం</string>
+    <string name="auto_mix_tempo_change">టెంపో మార్పు</string>
+    <string name="auto_mix_transition">ట్రాన్సిషన్</string>
+    <string name="auto_mix_transition_point">ట్రాన్సిషన్ పాయింట్</string>
+    <string name="auto_mix_transitions">ట్రాన్సిషన్‌లు</string>
+    <string name="auto_mix_unsupported">ఈ బిల్డ్‌లో చేర్చలేదు. సిగ్నల్ విశ్లేషణ ఉపయోగిస్తుంది.</string>
+    <string name="auto_mix_up_next">తర్వాత</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">ఇష్టపడ్డ పాటలను ఆటోమేటిక్‌గా డౌన్‌లోడ్ చేసుకోండి</string>
+    <string name="automation_auto_download_favorites_subtitle">మీకు పాట నచ్చినప్పుడు డౌన్‌లోడ్‌ను క్యూలో ఉంచండి</string>
+    <string name="automation_automation">ఆటోమేషన్</string>
+    <string name="automation_bedtime">నిద్రవేళ షెడ్యూల్</string>
+    <string name="automation_bedtime_subtitle">స్వయంచాలకంగా నిద్ర టైమర్‌ను ప్రారంభించండి</string>
+    <string name="automation_bluetooth_resume">Bluetooth రీకనెక్ట్‌లో ప్లేబ్యాక్‌ను పునఃప్రారంభించండి</string>
+    <string name="automation_bluetooth_resume_subtitle">ఆడియో పరికరాన్ని కోల్పోవడం వల్ల పాజ్ తర్వాత మాత్రమే</string>
+    <string name="automation_choose_csv">CSVని ఎంచుకోండి</string>
+    <string name="automation_duration">వ్యవధి</string>
+    <string name="automation_fade_out">ఫేడ్ అవుట్</string>
+    <string name="automation_fade_out_subtitle">ప్లేబ్యాక్ ఆపే ముందు వాల్యూమ్‌ను తగ్గించండి</string>
+    <string name="automation_import_failed">దిగుమతి విఫలమైంది</string>
+    <string name="automation_importing">దిగుమతి చేస్తోంది...</string>
+    <string name="automation_matched">సరిపోలింది</string>
+    <string name="automation_pause_on_mute">వాల్యూమ్ మ్యూట్ అయినప్పుడు పాజ్ చేయండి</string>
+    <string name="automation_pause_on_mute_subtitle">మీడియా వాల్యూమ్ సున్నాకి చేరుకున్నప్పుడు ప్లేబ్యాక్‌ను పాజ్ చేయండి</string>
+    <string name="automation_playlist_name_label">ప్లేజాబితా పేరు</string>
+    <string name="automation_repeat">పునరావృతం చేయండి</string>
+    <string name="automation_skip_unrecoverable">పునరుద్ధరించలేని ప్లేబ్యాక్ లోపం తర్వాత ట్రాక్‌ని దాటవేయి</string>
+    <string name="automation_skip_unrecoverable_subtitle">సాధారణ రికవరీ ప్రయత్నాలు విఫలమైన తర్వాత మాత్రమే</string>
+    <string name="automation_spotify_csv_subtitle">ఎగుమతి చేయబడిన Spotify CSV నుండి ప్లేజాబితాను సృష్టించండి</string>
+    <string name="automation_spotify_csv_title">Spotify నుండి దిగుమతి</string>
+    <string name="automation_start_time">ప్రారంభ సమయం</string>
+    <string name="automation_unmatched">సరిపోలలేదు</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">ప్రస్తుతం ప్రతి నగరంలో ఎక్కువగా వింటున్న పాటలు</string>
+    <string name="city_charts_title">నగర పటాలు</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix వ్యవధిని సర్దుబాటు చేస్తుంది</string>
+    <string name="crossfade_lab_equal_power">సమాన శక్తి</string>
+    <string name="crossfade_lab_fixed_duration">స్థిర వ్యవధి</string>
+    <string name="crossfade_lab_gapless_required">క్రాస్‌ఫేడ్‌ని ఉపయోగించడానికి గ్యాప్‌లెస్ ప్లేబ్యాక్‌ని ప్రారంభించండి</string>
+    <string name="crossfade_lab_incoming">ఇన్కమింగ్</string>
+    <string name="crossfade_lab_off">క్రాస్‌ఫేడ్ ఆఫ్</string>
+    <string name="crossfade_lab_outgoing">అవుట్గోయింగ్</string>
+    <string name="crossfade_lab_same_release_policy">ఒకే ఆల్బమ్ నుండి వరుస ట్రాక్‌లు ఖాళీ లేకుండా ఉంటాయి</string>
+    <string name="crossfade_lab_title">కర్వ్ ల్యాబ్</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">మూడ్, జానర్, దశాబ్దం</string>
+    <string name="curated_collections_browse_title">మరిన్ని ప్లేజాబితాలు</string>
+    <string name="curated_collections_decades_subtitle">దశాబ్దాల సంగీతం</string>
+    <string name="curated_collections_decades_title">దశాబ్దాలు</string>
+    <string name="curated_collections_everyday_subtitle">మీ రోజు కోసం ప్లేజాబితాలు</string>
+    <string name="curated_collections_everyday_title">ప్రతి క్షణం కోసం</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">క్యూరేటెడ్ ప్లేజాబితాలు</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">ఈ చార్ట్ లోడ్ కాలేదు</string>
+    <string name="daily_top100_global">గ్లోబల్</string>
+    <string name="daily_top100_mark">టాప్</string>
+    <string name="daily_top100_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="daily_top100_subtitle">దేశం వారీగా ఎక్కువగా ప్లే చేయబడిన పాటలు</string>
+    <string name="daily_top100_title">టాప్ 100 · ఈరోజు</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">చురుకుగా</string>
+    <string name="device_integration_atomic_island_detail">ద్వీపంలో శీర్షిక, కళాకారుడు మరియు గడిచిన సమయం</string>
+    <string name="device_integration_automatic">సిస్టమ్ ద్వారా నిర్వహించబడుతుంది</string>
+    <string name="device_integration_background_detail">మీ ఫోన్ బ్యాటరీ మరియు ఆటో-స్టార్ట్ సెట్టింగ్‌లను తెరవండి, తద్వారా సిస్టమ్ బ్యాక్‌గ్రౌండ్‌లో సంగీతాన్ని ఎప్పుడూ ఆపదు.</string>
+    <string name="device_integration_background_title">నేపథ్యంలో ప్లేబ్యాక్</string>
+    <string name="device_integration_notifications_off">Levyra కోసం నోటిఫికేషన్‌లు ఆఫ్ చేయబడ్డాయి</string>
+    <string name="device_integration_now_bar_detail">మీడియా సెషన్ ద్వారా లాక్ స్క్రీన్ నౌ బార్‌లో ప్లేబ్యాక్</string>
+    <string name="device_integration_open_notifications">నోటిఫికేషన్ సెట్టింగ్‌లు</string>
+    <string name="device_integration_oplus_lyrics_detail">సిస్టమ్ మీడియా ప్యానెల్ కోసం సమయానుకూల సాహిత్యం</string>
+    <string name="device_integration_standard_detail">మీడియా సెషన్ ద్వారా నోటిఫికేషన్, లాక్ స్క్రీన్, Bluetooth మరియు Android Auto నియంత్రణలు</string>
+    <string name="device_integration_subtitle">Levyra మీ ఫోన్‌ని గుర్తించి, దాని సిస్టమ్ నిజంగా అందించే మీడియా ఫీచర్‌లను స్వయంచాలకంగా ఉపయోగిస్తుంది.</string>
+    <string name="device_integration_super_island_detail">సంగీతం ప్లే అవుతున్నప్పుడు ద్వీపంలో సమకాలీకరించబడిన సాహిత్యం మరియు పురోగతి</string>
+    <string name="device_integration_title">పరికర ఏకీకరణ</string>
+    <string name="device_integration_unavailable">ఈ పరికరంలో అందుబాటులో లేదు</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">మీ కోసం కనుగొనండి</string>
+    <string name="discovery_values_1">మీ అభిరుచికి అనుగుణంగా కొత్త సంగీతం ఎంచుకోబడింది</string>
+    <string name="discovery_values_10">మీ వారపు ఆవిష్కరణలకు జోడించబడింది</string>
+    <string name="discovery_values_11">ఈ వారం సేవ్ చేయబడింది</string>
+    <string name="discovery_values_12">కొత్త విడుదల</string>
+    <string name="discovery_values_13">మీరు అనుసరించే కళాకారుడి నుండి</string>
+    <string name="discovery_values_14">మీరు {track} వింటున్నందున</string>
+    <string name="discovery_values_15">ఇలాంటి కళాకారులు</string>
+    <string name="discovery_values_16">మీకు సమీపంలో ట్రెండింగ్‌లో ఉంది</string>
+    <string name="discovery_values_17">సంపాదకుల ఎంపిక</string>
+    <string name="discovery_values_18">మీ కోసం కొత్త సంగీతాన్ని కనుగొంటోంది…</string>
+    <string name="discovery_values_19">సిఫార్సులను లోడ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="discovery_values_2">కనుగొనడం ప్రారంభించండి</string>
+    <string name="discovery_values_20">మళ్లీ ప్రయత్నించండి</string>
+    <string name="discovery_values_21">మీరు ప్రస్తుతానికి ప్రతిదీ చూశారు. కొత్త ఎంపికల కోసం తర్వాత తిరిగి రండి.</string>
+    <string name="discovery_values_22">ఈ పాటకు ప్రివ్యూ అందుబాటులో లేదు.</string>
+    <string name="discovery_values_23">సేవ్ చేయడానికి కుడికి, దాటవేయడానికి ఎడమకు స్వైప్ చేయండి</string>
+    <string name="discovery_values_24">సేవ్ చేసిన ఆవిష్కరణలను తెరవండి</string>
+    <string name="discovery_values_25">{artist} ద్వారా {title}</string>
+    <string name="discovery_values_26">ఈ పాటను సేవ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="discovery_values_27">మూసివేయి</string>
+    <string name="discovery_values_28">కొత్త ఎంపికలు</string>
+    <string name="discovery_values_29">ప్రివ్యూ లోడ్ అవుతోంది…</string>
+    <string name="discovery_values_3">సేవ్ చేయండి</string>
+    <string name="discovery_values_30">మీ రోజువారీ ఆవిష్కరణ</string>
+    <string name="discovery_values_31">{artist} ద్వారా {track} వలె</string>
+    <string name="discovery_values_32">{artist} అభిమానుల కోసం</string>
+    <string name="discovery_values_4">దాటవేయి</string>
+    <string name="discovery_values_5">అన్డు</string>
+    <string name="discovery_values_6">ప్రివ్యూ ప్లే చేయండి</string>
+    <string name="discovery_values_7">ప్రివ్యూను పాజ్ చేయండి</string>
+    <string name="discovery_values_8">పూర్తి పాటను ప్లే చేయండి</string>
+    <string name="discovery_values_9">వారం యొక్క ఆవిష్కరణలు</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">%2$dలో %1$d డౌన్‌లోడ్ చేయబడింది</string>
+    <string name="download_progress_failed_pattern">%1$d విఫలమయ్యాయి</string>
+    <string name="download_progress_minimize">కనిష్టీకరించు</string>
+    <string name="download_progress_open_downloads">డౌన్‌లోడ్‌లను తెరవండి</string>
+    <string name="download_progress_queued_pattern">క్యూలో: %1$d</string>
+    <string name="download_progress_show_details">డౌన్‌లోడ్ వివరాలు చూపు</string>
+    <string name="download_progress_total_pattern">మొత్తం %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">ఉత్తమంగా అందుబాటులో ఉంది</string>
+    <string name="download_quality_checking">అందుబాటులో ఉన్న లక్షణాలను తనిఖీ చేస్తోంది</string>
+    <string name="download_quality_checking_more">మరిన్ని మూలాధారాలను తనిఖీ చేస్తోంది…</string>
+    <string name="download_quality_compact">డేటా సేవర్</string>
+    <string name="download_quality_compressed">కంప్రెస్ చేయబడింది</string>
+    <string name="download_quality_error_body">మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="download_quality_error_title">క్వాలిటీలను చెక్ చేయడం సాధ్యపడలేదు</string>
+    <string name="download_quality_hi_res_lossless">హై-రెస్ లాస్‌లెస్</string>
+    <string name="download_quality_high">అధిక నాణ్యత</string>
+    <string name="download_quality_lossless">నష్టం లేని</string>
+    <string name="download_quality_quality_lost">ఎంచుకున్న నాణ్యత ఇప్పుడు అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి లేదా మరొక నాణ్యతను ఎంచుకోండి.</string>
+    <string name="download_quality_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="download_quality_standard">ప్రామాణిక నాణ్యత</string>
+    <string name="download_quality_title">డౌన్‌లోడ్ నాణ్యత</string>
+    <string name="download_quality_unavailable_body">ఈ పాట ప్రస్తుతం అందుబాటులో ఉన్న ఏ మూలం నుండి అయినా సేవ్ చేయబడదు.</string>
+    <string name="download_quality_unavailable_title">డౌన్‌లోడ్ చేయదగిన మూలం లేదు</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">మీ డౌన్‌లోడ్‌ల నుండి ఈ పాటను తీసివేయాలా?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">కొత్త సంగీతం</string>
+    <string name="editorial_pick_label_happy">ఫీల్ గుడ్</string>
+    <string name="editorial_pick_label_rising">ఎదుగుతున్నవారు</string>
+    <string name="editorial_pick_label_urban">అర్బన్</string>
+    <string name="editorial_pick_label_viral">వైరల్ హిట్స్</string>
+    <string name="editorial_pick_title_fresh">ఈ వారం కొత్తవి</string>
+    <string name="editorial_pick_title_happy">సంతోషకరమైన మూడ్</string>
+    <string name="editorial_pick_title_rising">ఎదుగుతున్న కళాకారులు</string>
+    <string name="editorial_pick_title_urban">ర్యాప్ &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">ఇప్పుడు వైరల్</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">పునరుద్ధరణ &amp; మెరుగుదల</string>
+    <string name="enhanced_audio_subtitle">మెరుగుదల ప్రయోజనకరంగా లేనప్పుడు ఒరిజినల్ స్ట్రీమ్‌ను తాకకుండా ఉంచేటప్పుడు లాస్సీ కంప్రెషన్ సమయంలో కోల్పోయిన వివరాలను పునరుద్ధరిస్తుంది.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} d క్రితం</string>
+    <string name="explore_editorial_hours_ago">{count} h క్రితం</string>
+    <string name="explore_editorial_just_now">ఇప్పుడే</string>
+    <string name="explore_editorial_minutes_ago">{count} నిమి క్రితం</string>
+    <string name="explore_editorial_news_more">మరిన్ని కథలు</string>
+    <string name="explore_editorial_news_title">సంగీత వార్తలు</string>
+    <string name="explore_editorial_read_story">కథ చదవండి</string>
+    <string name="explore_editorial_releases_title">ఈ వారం విడుదలలు</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">మీ వినడం నుండి మిక్స్‌లు తయారు చేయబడ్డాయి</string>
+    <string name="explore_for_you_title">మీ కోసం</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">అకౌస్టిక్</string>
+    <string name="audio_preset_classical">క్లాసికల్</string>
+    <string name="audio_preset_device_tune">పరికర ట్యూన్</string>
+    <string name="audio_preset_electronic">ఎలక్ట్రానిక్</string>
+    <string name="audio_preset_jazz">జాజ్</string>
+    <string name="audio_preset_pop">పాప్</string>
+    <string name="audio_preset_rock">రాక్</string>
+    <string name="playlist_import_copy_action">దిగుమతి</string>
+    <string name="playlist_import_copy_body">మద్దతు ఉన్న సంగీత సేవ నుండి ప్లేజాబితా లింక్‌ను లేదా అనుకూల బ్యాకప్‌లోని కంటెంట్‌లను అతికించండి. Levyra ట్రాక్‌లను గుర్తిస్తుంది మరియు మీ లైబ్రరీలో ప్లేజాబితాను సృష్టిస్తుంది.</string>
+    <string name="playlist_import_copy_cancel">రద్దు చేయి</string>
+    <string name="playlist_import_copy_note">దిగుమతి చేసుకున్న ట్రాక్‌లు నమ్మదగిన ప్లేబ్యాక్ కోసం Levyra కేటలాగ్‌కి సరిపోలాయి.</string>
+    <string name="playlist_import_copy_placeholder">లింక్ లేదా బ్యాకప్ కంటెంట్‌ను అతికించండి...</string>
+    <string name="playlist_import_copy_subtitle">మద్దతు ఉన్న సంగీత సేవలు మరియు అనుకూల బ్యాకప్‌ల నుండి</string>
+    <string name="playlist_import_copy_title">ప్లేజాబితాని దిగుమతి చేయండి</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">అన్ని సమయం</string>
+    <string name="fresh_discovery_allow_favorites_description">మీరు విన్నప్పటికీ ఇష్టమైన పాటలు కనిపిస్తాయి</string>
+    <string name="fresh_discovery_allow_favorites_title">ఇష్టమైన వాటిని అనుమతించండి</string>
+    <string name="fresh_discovery_days30">30 రోజులు</string>
+    <string name="fresh_discovery_days7">7 రోజులు</string>
+    <string name="fresh_discovery_days90">90 రోజులు</string>
+    <string name="fresh_discovery_description">మీరు ఇప్పటికే విన్న పాటలను సిఫార్సులు మరియు ఆటోమేటిక్ క్యూల నుండి దూరంగా ఉంచుతుంది. మీరే ఎంచుకునే పాటలు ఎల్లప్పుడూ ప్లే అవుతాయి.</string>
+    <string name="fresh_discovery_title">తాజా ఆవిష్కరణ</string>
+    <string name="fresh_discovery_window_description">ఈ లోపు విన్న పాటలు దాటవేయబడ్డాయి</string>
+    <string name="fresh_discovery_window_title">మినహాయింపు కాలం</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">చార్ట్ డేటా: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">ఇండీ</string>
+    <string name="genre_chart_genre_names_jazz">జాజ్</string>
+    <string name="genre_chart_genre_names_kpop">K-పాప్</string>
+    <string name="genre_chart_genre_names_metal">మెటల్</string>
+    <string name="genre_chart_loading">చార్ట్‌ను రూపొందిస్తోంది…</string>
+    <string name="genre_chart_shelf_subtitle">జానర్ వారీగా చార్ట్‌లు</string>
+    <string name="genre_chart_shelf_title">జానర్ హిట్స్</string>
+    <string name="genre_chart_show_all">అన్నీ చూపించు</string>
+    <string name="genre_chart_show_less">తక్కువ చూపించు</string>
+    <string name="genre_chart_subtitle">ఈ జానర్‌లో ఎక్కువగా ప్లే చేయబడిన పాటలు</string>
+    <string name="genre_chart_title">టాప్ 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">వచనం: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">క్లుప్తంగా శైలి</string>
+    <string name="genre_discovery_albums_title">అభిమానులు ఇష్టపడే ఆల్బమ్‌లు</string>
+    <string name="genre_discovery_apple_credit">సంపాదకీయ ఎంపికలు: Apple Music</string>
+    <string name="genre_discovery_artists_title">కనుగొనడానికి కళాకారులు</string>
+    <string name="genre_discovery_read_less">తక్కువ చూపించు</string>
+    <string name="genre_discovery_read_more">మరింత చదవండి</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">ట్రెండింగ్ మ్యూజిక్ వీడియోలు</string>
+    <string name="home_video_shelf_title">కొత్త మ్యూజిక్ వీడియోలు</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">అన్ని భాషలు</string>
+    <string name="language_picker_clear_search">శోధనను క్లియర్ చేయండి</string>
+    <string name="language_picker_greeting">నమస్కారం</string>
+    <string name="language_picker_no_results">భాష కనుగొనబడలేదు</string>
+    <string name="language_picker_search">భాషలను శోధించండి</string>
+    <string name="language_picker_suggested">సూచించారు</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">ఇంకా ఇక్కడ ఏదీ లేదు: Last.fmలో ట్రాక్‌లను వినండి లేదా ప్రేమించండి.</string>
+    <string name="last_fm_import">Levyraలోకి దిగుమతి చేయండి</string>
+    <string name="last_fm_kind_loved">Last.fmలో మీకు ఇష్టమైన ట్రాక్‌లు</string>
+    <string name="last_fm_kind_site">మీ Last.fm ప్లేజాబితా</string>
+    <string name="last_fm_kind_top">మీ Last.fm స్క్రోబుల్స్ నుండి</string>
+    <string name="last_fm_loved">ట్రాక్‌లు నచ్చాయి</string>
+    <string name="last_fm_nothing_to_import">ఈ Last.fm ప్లేజాబితాలో దిగుమతి చేయడానికి ట్రాక్‌లు లేవు</string>
+    <string name="last_fm_refresh">రిఫ్రెష్ చేయండి</string>
+    <string name="last_fm_subtitle">మీ Last.fm ప్రొఫైల్ నుండి. దీన్ని Levyraకి దిగుమతి చేయడానికి ఒకదాన్ని నొక్కండి.</string>
+    <string name="last_fm_title">మీ Last.fm ప్లేజాబితాలు</string>
+    <string name="last_fm_top_all_time">అన్ని సమయాలలో ఎక్కువగా ఆడారు</string>
+    <string name="last_fm_top_month">ఈ నెలలో ఎక్కువగా ఆడారు</string>
+    <string name="last_fm_top_week">ఈ వారం ఎక్కువగా ఆడారు</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">ఇంకా ఆల్బమ్‌లు లేవు</string>
+    <string name="library_empty_values_1">ఆల్బమ్‌ను సేవ్ చేయండి మరియు అది ఇక్కడ ల్యాండ్ అవుతుంది.</string>
+    <string name="library_empty_values_2">ఇంకా కళాకారులు లేరు</string>
+    <string name="library_empty_values_3">కళాకారుడిని దగ్గరగా ఉంచడానికి వారిని అనుసరించండి.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">ఇటీవలి</string>
+    <string name="queue_section_played">ఆడింది</string>
+    <string name="queue_section_up_next">తదుపరి</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">అందరిలాగే</string>
+    <string name="like_all_already_liked">అన్ని ట్రాక్‌లు ఇప్పటికే లైక్ చేయబడ్డాయి</string>
+    <string name="like_all_failed">ట్రాక్‌లు నచ్చలేదు</string>
+    <string name="like_all_liked_format">{count} ట్రాక్‌లను ఇష్టపడ్డారు</string>
+    <string name="like_all_liked_one">1 ట్రాక్ ఇష్టపడ్డారు</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">ఇంకా ప్లేజాబితాలు లేవు: వింటూ ఉండండి మరియు ListenBrainz వాటిని రూపొందిస్తుంది.</string>
+    <string name="listen_brainz_import">Levyraలోకి దిగుమతి చేయండి</string>
+    <string name="listen_brainz_kind_created_for">ListenBrainz ద్వారా మీ కోసం రూపొందించబడింది</string>
+    <string name="listen_brainz_kind_own">మీ ListenBrainz ప్లేజాబితా</string>
+    <string name="listen_brainz_kind_top">మీ ListenBrainz వినడం నుండి</string>
+    <string name="listen_brainz_nothing_to_import">ఈ ListenBrainz ప్లేజాబితాలో దిగుమతి చేయడానికి ట్రాక్‌లు లేవు</string>
+    <string name="listen_brainz_refresh">రిఫ్రెష్ చేయండి</string>
+    <string name="listen_brainz_subtitle">మీ వినడం నుండి రూపొందించబడింది. దీన్ని Levyraకి దిగుమతి చేయడానికి ఒకదాన్ని నొక్కండి.</string>
+    <string name="listen_brainz_title">మీ ListenBrainz ప్లేజాబితాలు</string>
+    <string name="listen_brainz_top_month">ఈ నెలలో ఎక్కువగా ఆడారు</string>
+    <string name="listen_brainz_top_week">ఈ వారం ఎక్కువగా ఆడారు</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">ప్రకటన</string>
+    <string name="live_radio_reconnecting">మళ్లీ కనెక్ట్ చేస్తోంది...</string>
+    <string name="live_radio_song_artwork_subtitle">Android Auto, నోటిఫికేషన్‌లు మరియు లాక్ స్క్రీన్‌లో స్టేషన్ లోగోకు బదులుగా ప్రసారమవుతున్న పాట కవర్‌ను చూపుతుంది.</string>
+    <string name="live_radio_song_artwork_title">రేడియోలో పాట కవర్</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">కేటలాగ్ మళ్లీ కనెక్ట్ అవుతున్నప్పుడు సేవ్ చేయబడిన స్టేషన్‌లను చూపుతోంది</string>
+    <string name="live_radio_categories">వర్గాలు</string>
+    <string name="live_radio_category_labels_0">జనాదరణ పొందినది</string>
+    <string name="live_radio_category_labels_1">సంగీతం</string>
+    <string name="live_radio_category_labels_10">వార్తలు</string>
+    <string name="live_radio_category_labels_11">మాట్లాడండి</string>
+    <string name="live_radio_category_labels_12">క్రీడ</string>
+    <string name="live_radio_category_labels_13">స్థానిక</string>
+    <string name="live_radio_category_labels_14">ప్రపంచవ్యాప్తంగా</string>
+    <string name="live_radio_category_labels_2">పాప్</string>
+    <string name="live_radio_category_labels_3">రాక్</string>
+    <string name="live_radio_category_labels_4">హిప్-హాప్</string>
+    <string name="live_radio_category_labels_5">ఎలక్ట్రానిక్</string>
+    <string name="live_radio_category_labels_6">నృత్యం</string>
+    <string name="live_radio_category_labels_7">ప్రశాంతం</string>
+    <string name="live_radio_category_labels_8">జాజ్</string>
+    <string name="live_radio_category_labels_9">క్లాసికల్</string>
+    <string name="live_radio_countries">దేశాలు</string>
+    <string name="live_radio_explore_subtitle">ప్రత్యక్ష స్టేషన్లు</string>
+    <string name="live_radio_internet_required">ప్రత్యక్ష రేడియోను ప్లే చేయడానికి ఇంటర్నెట్ కనెక్షన్ అవసరం</string>
+    <string name="live_radio_languages">భాషలు</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">మరింత లోడ్ చేయండి</string>
+    <string name="live_radio_no_stations">సరిపోలే లైవ్ స్టేషన్‌లు లేవు</string>
+    <string name="live_radio_popular_in">%sలో జనాదరణ పొందినది</string>
+    <string name="live_radio_search_hint">పేరు, దేశం, ట్యాగ్ లేదా భాష ద్వారా శోధించండి</string>
+    <string name="live_radio_stream_unavailable">ప్రత్యక్ష ప్రసారం అందుబాటులో లేదు</string>
+    <string name="live_radio_subtitle">ప్రపంచం నలుమూలల నుండి ప్రత్యక్ష స్టేషన్లు</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">ప్రపంచవ్యాప్తంగా</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">మరిన్ని సమయ ఎంపికలు</string>
+    <string name="lyrics_sync_apply">దరఖాస్తు చేసుకోండి</string>
+    <string name="lyrics_sync_device_scope">ఆడియో అవుట్‌పుట్ ఆలస్యం</string>
+    <string name="lyrics_sync_device_scope_hint">ఈ ఆడియో అవుట్‌పుట్‌లోని ప్రతి పాటకు వర్తిస్తుంది</string>
+    <string name="lyrics_sync_earlier_action">అంతకుముందు సాహిత్యం</string>
+    <string name="lyrics_sync_earlier_state_template">సాహిత్యం {value} మునుపటి</string>
+    <string name="lyrics_sync_hint">సానుకూల విలువలు సాహిత్యాన్ని ఆలస్యం చేస్తాయి, ప్రతికూల విలువలు వాటిని త్వరగా చూపుతాయి.</string>
+    <string name="lyrics_sync_in_sync">లిరిక్స్ సింక్‌లో ఉన్నాయి</string>
+    <string name="lyrics_sync_invalid_input">−30 మరియు +30 సెకన్ల మధ్య విలువను నమోదు చేయండి</string>
+    <string name="lyrics_sync_later_action">తర్వాత సాహిత్యం</string>
+    <string name="lyrics_sync_later_state_template">సాహిత్యం {value} తర్వాత</string>
+    <string name="lyrics_sync_manual_label">సెకన్లు</string>
+    <string name="lyrics_sync_title">లిరిక్స్ టైమింగ్</string>
+    <string name="lyrics_sync_track_scope">ఈ పాట</string>
+    <string name="lyrics_sync_track_scope_hint">ఈ ట్రాక్ కోసం మాత్రమే సేవ్ చేయబడింది</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">స్వయంచాలక (భాషను అనుసరిస్తుంది)</string>
+    <string name="music_region_title">సంగీత ప్రాంతం</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">{author} ద్వారా</string>
+    <string name="news_reader_close">మూసివేయి</string>
+    <string name="news_reader_read_on">{source}లో చదవండి</string>
+    <string name="news_reader_reading_time">{count} నిమి చదవబడింది</string>
+    <string name="news_reader_unavailable">ఈ కథనం యొక్క పూర్తి పాఠం ఇంకా ఇక్కడ అందుబాటులో లేదు.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">ఒక్కో పాటకు ఒక స్థిర స్థాయితో ట్రాక్‌ల మధ్య శబ్దాన్ని సమం చేస్తుంది, కాబట్టి నిశ్శబ్దంగా మరియు బిగ్గరగా ఉండే పాసేజ్‌లు రికార్డ్ చేయబడినట్లుగానే ఉంటాయి.</string>
+    <string name="volume_normalization_title">వాల్యూమ్ సాధారణీకరణ</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">ఎక్కువగా ఆడారు</string>
+    <string name="offline_queue_offline_mixes">ఆఫ్‌లైన్ మిక్స్‌లు</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">1 మరియు {max} రాబోయే ట్రాక్‌ల మధ్య ఎంచుకోండి.</string>
+    <string name="offline_queue_prefetch_custom_title">ట్రాక్‌ల అనుకూల సంఖ్య</string>
+    <string name="offline_queue_preloading">ప్రీలోడింగ్</string>
+    <string name="offline_queue_recently_downloaded">ఇటీవల డౌన్‌లోడ్ చేయబడింది</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Levyra ఎలా అనిపిస్తుందో ఎంచుకోండి. మీరు వెంటనే చూస్తారు.</string>
+    <string name="onboarding_appearance_dark">చీకటి</string>
+    <string name="onboarding_appearance_dark_body">లోతైన మరియు లీనమయ్యే, రాత్రి కోసం తయారు చేయబడింది</string>
+    <string name="onboarding_appearance_footnote">మీరు దీన్ని ఎప్పుడైనా థీమ్ స్టూడియోలో మార్చవచ్చు.</string>
+    <string name="onboarding_appearance_light">కాంతి</string>
+    <string name="onboarding_appearance_light_body">ప్రకాశవంతమైన మరియు స్ఫుటమైనది, రోజు కోసం తయారు చేయబడింది</string>
+    <string name="onboarding_appearance_title">మీ రూపాన్ని ఎంచుకోండి</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">మీరు ఇష్టపడే కనీసం 3 మంది కళాకారులను ఎంచుకోండి. మేము వాటి చుట్టూ మీ ఆవిష్కరణలను రూపొందిస్తాము.</string>
+    <string name="onboarding_artist_empty">ఈ సూచనలలో కళాకారులు ఎవరూ కనుగొనబడలేదు.</string>
+    <string name="onboarding_artist_title">మీ సంగీతం ఇక్కడ ప్రారంభమవుతుంది</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">మీకు నచ్చే కళాకారులను, కొత్త విడుదలలను, పాటలను కనుగొనండి.</string>
+    <string name="onboarding_intro_title">మీ అభిరుచికి తగిన సంగీతం</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">కొత్తది: YouTube Musicని కనెక్ట్ చేయండి</string>
+    <string name="onboarding_youtube_music_body">మీ ప్లేజాబితాలు, ఇష్టపడిన పాటలు మరియు లైబ్రరీని తీసుకురావడానికి YouTube Musicని కనెక్ట్ చేయండి.</string>
+    <string name="onboarding_youtube_music_checking">మీ ఖాతాను తనిఖీ చేస్తోంది...</string>
+    <string name="onboarding_youtube_music_connect">YouTube Musicని కనెక్ట్ చేయండి</string>
+    <string name="onboarding_youtube_music_connected_body">మీకు నచ్చినప్పుడల్లా మీ ప్లేజాబితాలు మరియు ఇష్టపడిన పాటలను బ్రౌజ్ చేయండి మరియు దిగుమతి చేసుకోండి.</string>
+    <string name="onboarding_youtube_music_connected_title">ఖాతా కనెక్ట్ చేయబడింది</string>
+    <string name="onboarding_youtube_music_generic_error">కనెక్ట్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి లేదా ఖాతా లేకుండా కొనసాగించండి.</string>
+    <string name="onboarding_youtube_music_login">YouTube Musicకి సైన్ ఇన్ చేయండి</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Musicని చేరుకోవడం సాధ్యపడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra ఖాతా లేకుండా పూర్తిగా పని చేస్తుంది. మీరు సెట్టింగ్‌లలో ఒకదాన్ని తర్వాత కనెక్ట్ చేయవచ్చు.</string>
+    <string name="onboarding_youtube_music_optional_title">పూర్తిగా ఐచ్ఛికం</string>
+    <string name="onboarding_youtube_music_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="onboarding_youtube_music_secure_body">మీరు Google పేజీలో సైన్ ఇన్ చేస్తారు, Levyra ఫారమ్‌లో కాదు. సెషన్ ఈ పరికరంలో గుప్తీకరించబడి ఉంటుంది.</string>
+    <string name="onboarding_youtube_music_secure_title">Googleతో సైన్ ఇన్ చేయండి</string>
+    <string name="onboarding_youtube_music_sign_in_error">సైన్-ఇన్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి లేదా ఖాతా లేకుండా కొనసాగించండి.</string>
+    <string name="onboarding_youtube_music_skip">ఖాతా లేకుండానే కొనసాగించండి</string>
+    <string name="onboarding_youtube_music_title">మీ సంగీతం, ఇక్కడ కూడా</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">ప్రకాశవంతమైన</string>
+    <string name="orbit_eq_center">కేంద్రం</string>
+    <string name="orbit_eq_compare">పోల్చడానికి పట్టుకోండి</string>
+    <string name="orbit_eq_forward">ముందుకు</string>
+    <string name="orbit_eq_headroom">హెడ్‌రూమ్</string>
+    <string name="orbit_eq_open">తెరవండి</string>
+    <string name="orbit_eq_pad_description">టోన్ కక్ష్య</string>
+    <string name="orbit_eq_reset_poles">స్తంభాలను రీసెట్ చేయండి</string>
+    <string name="orbit_eq_save">ప్రొఫైల్‌గా సేవ్ చేయండి</string>
+    <string name="orbit_eq_subtitle">పాయింట్‌ని లాగండి: అంచుకు దగ్గరగా, టోన్ బలంగా ఉంటుంది</string>
+    <string name="orbit_eq_title">కక్ష్య</string>
+    <string name="orbit_eq_warm">వెచ్చగా</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">క్రియాశీల ప్రొఫైల్</string>
+    <string name="parametric_eq_add_band">ఫిల్టర్‌ని జోడించండి</string>
+    <string name="parametric_eq_bands">ఫిల్టర్లు</string>
+    <string name="parametric_eq_frequency">ఫ్రీక్వెన్సీ</string>
+    <string name="parametric_eq_gain">లాభం</string>
+    <string name="parametric_eq_graphic_eq">గ్రాఫిక్ EQ</string>
+    <string name="parametric_eq_high_shelf">హై షెల్ఫ్</string>
+    <string name="parametric_eq_import_hint">GraphicEQ లేదా ParametricEQ ప్రొఫైల్‌ను అతికించండి లేదా టెక్స్ట్ ఫైల్‌ను తెరవండి</string>
+    <string name="parametric_eq_invalid_detail">ఫిల్టర్ రకం, ఫ్రీక్వెన్సీ, లాభం మరియు Q విలువలను తనిఖీ చేయండి</string>
+    <string name="parametric_eq_low_shelf">తక్కువ షెల్ఫ్</string>
+    <string name="parametric_eq_parametric_eq">పారామెట్రిక్ EQ</string>
+    <string name="parametric_eq_parametric_subtitle">AutoEQ మరియు అనుకూల ట్యూనింగ్ కోసం ఖచ్చితమైన ఫిల్టర్‌లు</string>
+    <string name="parametric_eq_peak">శిఖరం</string>
+    <string name="parametric_eq_q_factor">Q కారకం</string>
+    <string name="parametric_eq_remove_band">ఫిల్టర్‌ని తీసివేయండి</string>
+    <string name="parametric_eq_reset">పారామెట్రిక్ EQని రీసెట్ చేయండి</string>
+    <string name="parametric_eq_save_profile">ప్రొఫైల్‌ను సేవ్ చేయండి</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">చురుకుగా</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">బ్యాండ్ %d</string>
+    <string name="parametric_profile_built_in">అంతర్నిర్మిత</string>
+    <string name="parametric_profile_copy_name">%s కాపీ</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s కాపీ %2$d</string>
+    <string name="parametric_profile_delete">తొలగించు</string>
+    <string name="parametric_profile_delete_message">ఈ పరికరం నుండి ఈ ప్రొఫైల్ తీసివేయబడుతుంది.</string>
+    <string name="parametric_profile_delete_title">\"%s\"ని తొలగించాలా?</string>
+    <string name="parametric_profile_discard">విస్మరించండి</string>
+    <string name="parametric_profile_discard_message">ఈ ప్రొఫైల్‌కు మీరు చేసిన సవరణలు సేవ్ చేయబడలేదు.</string>
+    <string name="parametric_profile_discard_title">మార్పులను విస్మరించాలా?</string>
+    <string name="parametric_profile_duplicate">నకిలీ</string>
+    <string name="parametric_profile_edit">సవరించు</string>
+    <string name="parametric_profile_empty_custom">మీ స్వంత ధ్వనిని ఆకృతి చేయడానికి ప్రొఫైల్‌ను సృష్టించండి లేదా నకిలీని సృష్టించండి</string>
+    <string name="parametric_profile_flat">ఫ్లాట్</string>
+    <string name="parametric_profile_invalid_number">చెల్లుబాటు అయ్యే నంబర్‌ను నమోదు చేయండి</string>
+    <string name="parametric_profile_keep_editing">ఎడిట్ చేస్తూ ఉండండి</string>
+    <string name="parametric_profile_limit_reached">మీరు గరిష్టంగా 24 ప్రొఫైల్‌లను ఉంచుకోవచ్చు</string>
+    <string name="parametric_profile_name_required">పేరును నమోదు చేయండి</string>
+    <string name="parametric_profile_name_taken">మీరు ఇప్పటికే ఈ పేరుతో ప్రొఫైల్‌ని కలిగి ఉన్నారు</string>
+    <string name="parametric_profile_new_profile">కొత్త ప్రొఫైల్</string>
+    <string name="parametric_profile_previewing">మీరు సేవ్ చేసే వరకు మీరు మీ సవరణలను ప్రత్యక్షంగా వింటున్నారు</string>
+    <string name="parametric_profile_profile_name">ప్రొఫైల్ పేరు</string>
+    <string name="parametric_profile_profile_options">ప్రొఫైల్ ఎంపికలు</string>
+    <string name="parametric_profile_profiles">ప్రొఫైల్స్</string>
+    <string name="parametric_profile_range">%1$s మరియు %2$s మధ్య</string>
+    <string name="parametric_profile_rename">పేరు మార్చండి</string>
+    <string name="parametric_profile_response_curve">ఫ్రీక్వెన్సీ ప్రతిస్పందన</string>
+    <string name="parametric_profile_save">సేవ్ చేయండి</string>
+    <string name="parametric_profile_your_profiles">మీ ప్రొఫైల్‌లు</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">సేకరణలు</string>
+    <string name="personal_collection_values_1">వ్యక్తిగత సేకరణలు</string>
+    <string name="personal_collection_values_10">ప్లేజాబితా URL</string>
+    <string name="personal_collection_values_11">వినియోగదారు పేరు (ఐచ్ఛికం)</string>
+    <string name="personal_collection_values_12">పాస్‌వర్డ్ (ఐచ్ఛికం)</string>
+    <string name="personal_collection_values_13">ఆధారాలు ఈ పరికరంలో నిల్వ చేయబడతాయి మరియు వాటి సరిపోలే సర్వర్‌కు మాత్రమే పంపబడతాయి.</string>
+    <string name="personal_collection_values_14">ఎన్‌క్రిప్ట్ చేయని HTTPని అనుమతించండి</string>
+    <string name="personal_collection_values_15">మీ హోమ్ నెట్‌వర్క్‌లో ఒకటి వంటి మీరు విశ్వసించే సర్వర్‌ల కోసం మాత్రమే ఉపయోగించండి.</string>
+    <string name="personal_collection_values_16">కొనసాగించు</string>
+    <string name="personal_collection_values_17">ప్లేజాబితాను చదువుతోంది...</string>
+    <string name="personal_collection_values_18">సేకరణ పేరు</string>
+    <string name="personal_collection_values_19">దాటవేయబడిన ఎంట్రీలు: {n}</string>
+    <string name="personal_collection_values_2">ఇంకా కలెక్షన్లు లేవు</string>
+    <string name="personal_collection_values_20">నకిలీలు విలీనం చేయబడ్డాయి: {n}</string>
+    <string name="personal_collection_values_21">HTTP ఉపయోగించి ట్రాక్‌లు: {n}</string>
+    <string name="personal_collection_values_22">స్వయంచాలకంగా రిఫ్రెష్ చేయండి</string>
+    <string name="personal_collection_values_23">ఆన్‌లైన్‌లో ఉన్నప్పుడు రోజుకు రెండుసార్లు మార్పుల కోసం తనిఖీ చేస్తుంది</string>
+    <string name="personal_collection_values_24">దిగుమతి</string>
+    <string name="personal_collection_values_25">అన్నింటినీ డౌన్‌లోడ్ చేయండి</string>
+    <string name="personal_collection_values_26">రిఫ్రెష్ చేయండి</string>
+    <string name="personal_collection_values_27">రిఫ్రెష్ అవుతోంది…</string>
+    <string name="personal_collection_values_28">సేకరణ సెట్టింగ్‌లు</string>
+    <string name="personal_collection_values_29">సేకరణను తీసివేయండి</string>
+    <string name="personal_collection_values_3">M3U లేదా JSON ప్లేజాబితాలను ఉపయోగించి వెబ్ సర్వర్ నుండి మీ స్వంత సంగీతాన్ని ప్రసారం చేయండి మరియు డౌన్‌లోడ్ చేయండి.</string>
+    <string name="personal_collection_values_30">\"{name}\"ని తీసివేయాలా?</string>
+    <string name="personal_collection_values_31">సేకరణ మీ లైబ్రరీని వదిలివేస్తుంది. డౌన్‌లోడ్ చేసిన పాటలు ఈ పరికరంలో ఉంటాయి.</string>
+    <string name="personal_collection_values_32">డౌన్‌లోడ్‌లను తొలగించండి</string>
+    <string name="personal_collection_values_33">ఈ పరికరం నుండి {n} డౌన్‌లోడ్ చేసిన పాటలను తొలగించాలా?</string>
+    <string name="personal_collection_values_34">{date} నవీకరించబడింది</string>
+    <string name="personal_collection_values_35">ఆఫ్‌లైన్: {n}</string>
+    <string name="personal_collection_values_36">ఫైల్ నుండి దిగుమతి చేయబడింది</string>
+    <string name="personal_collection_values_37">సేవ్ చేసిన కాపీని చూపుతోంది</string>
+    <string name="personal_collection_values_38">ఇప్పటికే తాజాగా ఉంది</string>
+    <string name="personal_collection_values_39">{added} జోడించబడింది · {removed} తీసివేయబడింది</string>
+    <string name="personal_collection_values_4">సేకరణను జోడించండి</string>
+    <string name="personal_collection_values_40">ఈ సేకరణకు ట్రాక్‌లు లేవు</string>
+    <string name="personal_collection_values_41">ఈ ట్రాక్ మాత్రమే ప్రసారం చేయబడుతుంది</string>
+    <string name="personal_collection_values_42">సర్వర్ ఆడియో ఫైల్‌ను పంపలేదు</string>
+    <string name="personal_collection_values_43">సర్వర్‌ని చేరుకోవడం సాధ్యపడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేయండి.</string>
+    <string name="personal_collection_values_44">సర్వర్ ప్రతిస్పందించడానికి చాలా సమయం పట్టింది.</string>
+    <string name="personal_collection_values_45">యాక్సెస్ నిరాకరించబడింది. వినియోగదారు పేరు మరియు పాస్‌వర్డ్‌ను తనిఖీ చేయండి.</string>
+    <string name="personal_collection_values_46">సర్వర్‌లో ప్లేజాబితా కనుగొనబడలేదు.</string>
+    <string name="personal_collection_values_47">సర్వర్ లోపంతో సమాధానం ఇచ్చింది.</string>
+    <string name="personal_collection_values_48">సురక్షిత కనెక్షన్ విఫలమైంది. ప్రమాణపత్రం నమ్మదగినది కాదు.</string>
+    <string name="personal_collection_values_49">ఈ లింక్ ఎన్‌క్రిప్ట్ చేయని HTTPని ఉపయోగిస్తుంది. కొనసాగడానికి HTTPని అనుమతించండి.</string>
+    <string name="personal_collection_values_5">కొత్త సేకరణ</string>
+    <string name="personal_collection_values_50">ఈ సేకరణ కోసం స్థానిక నెట్‌వర్క్ చిరునామాలు అనుమతించబడవు.</string>
+    <string name="personal_collection_values_51">ఈ చిరునామా ఉపయోగించబడదు.</string>
+    <string name="personal_collection_values_52">ప్లేజాబితా చాలా పెద్దది.</string>
+    <string name="personal_collection_values_53">లింక్ వెబ్ పేజీని తెరిచింది, ప్లేజాబితా కాదు.</string>
+    <string name="personal_collection_values_54">ప్లేజాబితా ఖాళీగా ఉంది.</string>
+    <string name="personal_collection_values_55">ఇది HLS స్ట్రీమ్ మానిఫెస్ట్, మ్యూజిక్ ప్లేలిస్ట్ కాదు.</string>
+    <string name="personal_collection_values_56">ఇది చెల్లుబాటు అయ్యే M3U లేదా JSON ప్లేజాబితా కాదు.</string>
+    <string name="personal_collection_values_57">ప్లే చేయగల ట్రాక్‌లు ఏవీ కనుగొనబడలేదు. సంబంధిత మార్గాలకు ప్లేజాబితా లింక్ లేదా బేస్యూఆర్‌ఎల్ అవసరం.</string>
+    <string name="personal_collection_values_58">సేకరణను సేవ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="personal_collection_values_59">ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="personal_collection_values_6">ప్లేజాబితా ఫైల్</string>
+    <string name="personal_collection_values_60">స్థానిక నెట్‌వర్క్ యాక్సెస్‌ని అనుమతించండి</string>
+    <string name="personal_collection_values_61">మీ హోమ్ నెట్‌వర్క్‌లోని సర్వర్‌లను చేరుకోవడానికి Levyraకి ఈ అనుమతి అవసరం.</string>
+    <string name="personal_collection_values_62">అనుమతించు</string>
+    <string name="personal_collection_values_7">M3U, M3U8 లేదా JSON ఈ పరికరంలో నిల్వ చేయబడింది</string>
+    <string name="personal_collection_values_8">ప్లేజాబితా లింక్</string>
+    <string name="personal_collection_values_9">మీ సర్వర్ నుండి దిగుమతి చేసుకోండి మరియు దానిని తాజాగా ఉంచండి</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">మీరు వినే కళాకారులు</string>
+    <string name="personalized_search_back_to_album">ఆల్బమ్ %sకి తిరిగి వెళ్ళు</string>
+    <string name="personalized_search_find_more_like">%s వంటి మరిన్ని కనుగొనండి</string>
+    <string name="personalized_search_search_artist">శోధన కళాకారుడు %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">అంతరాయం తర్వాత బఫర్</string>
+    <string name="playback_buffer_automatic">ఆటోమేటిక్</string>
+    <string name="playback_buffer_automatic_detail">ఈ పరికరం కోసం సాధారణంగా ఎంచుకునే Levyra అదే అనుకూల బఫరింగ్‌ని ఉపయోగిస్తుంది.</string>
+    <string name="playback_buffer_balanced">సమతుల్యం</string>
+    <string name="playback_buffer_custom">కస్టమ్</string>
+    <string name="playback_buffer_custom_detail">ఇప్పుడు సేవ్ చేయబడింది మరియు ప్లేయర్ ప్రారంభించిన తదుపరిసారి వర్తించబడుతుంది. ప్రస్తుత ప్లేబ్యాక్‌కు అంతరాయం లేదు; రికవరీ తాత్కాలికంగా బఫర్‌ని పొడిగించవచ్చు.</string>
+    <string name="playback_buffer_description">Levyra ఎంత మీడియాను సిద్ధం చేస్తుందో ఎంచుకోండి. పెద్ద బఫర్‌లు అంతరాయాలను మెరుగ్గా నిర్వహించవచ్చు, కానీ ఎక్కువ మెమరీని ఉపయోగించుకోవచ్చు మరియు ప్రారంభాన్ని ఆలస్యం చేయవచ్చు.</string>
+    <string name="playback_buffer_high">అధిక</string>
+    <string name="playback_buffer_maximum">గరిష్ట బఫర్</string>
+    <string name="playback_buffer_minimum">కనిష్ట బఫర్</string>
+    <string name="playback_buffer_presets">ప్రీసెట్లు</string>
+    <string name="playback_buffer_reduced">తగ్గించబడింది</string>
+    <string name="playback_buffer_restore_automatic">స్వయంచాలకంగా పునరుద్ధరించండి</string>
+    <string name="playback_buffer_start">స్టార్టప్ బఫర్</string>
+    <string name="playback_buffer_title">ప్లేబ్యాక్ బఫర్</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">ప్లేజాబితాకు ఆల్బమ్‌ని జోడించండి</string>
+    <string name="playlist_album_add_failed">ఆల్బమ్‌ని జోడించడం సాధ్యపడలేదు</string>
+    <string name="playlist_album_added_to_template">ఆల్బమ్ %sకి జోడించబడింది</string>
+    <string name="playlist_album_album_label">ఆల్బమ్</string>
+    <string name="playlist_album_album_unavailable">ఆల్బమ్ ప్రస్తుతం అందుబాటులో లేదు</string>
+    <string name="playlist_album_already_in_playlist">ఈ ఆల్బమ్ ఇప్పటికే ప్లేజాబితాలో ఉంది</string>
+    <string name="playlist_album_in_playlist">ఇప్పటికే జోడించబడింది</string>
+    <string name="playlist_album_many_albums">%d ఆల్బమ్‌లు</string>
+    <string name="playlist_album_one_album">1 ఆల్బమ్</string>
+    <string name="playlist_album_open_album">ఆల్బమ్‌ని తెరవండి</string>
+    <string name="playlist_album_play_album">ఆల్బమ్ ప్లే చేయండి</string>
+    <string name="playlist_album_remove_album">ప్లేజాబితా నుండి ఆల్బమ్‌ను తీసివేయండి</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">ప్లేజాబితాను ఎగుమతి చేయండి</string>
+    <string name="playlist_export_back">వెనక్కి</string>
+    <string name="playlist_export_cancel">రద్దు చేయి</string>
+    <string name="playlist_export_cancelled">%1$d నిర్ధారించిన ట్రాక్‌ల తర్వాత ఎగుమతి రద్దు చేయబడింది</string>
+    <string name="playlist_export_csv_description">స్ప్రెడ్‌షీట్‌లు మరియు బదిలీ సాధనాలు</string>
+    <string name="playlist_export_csv_label">CSV ఫైల్</string>
+    <string name="playlist_export_done">పూర్తయింది</string>
+    <string name="playlist_export_duplicates">%1$d నకిలీలు ఒకసారి జోడించబడతాయి</string>
+    <string name="playlist_export_empty_playlist">ఈ ప్లేజాబితా ఖాళీగా ఉంది: దీన్ని ఎగుమతి చేయడానికి ట్రాక్‌లను జోడించండి</string>
+    <string name="playlist_export_file_failed">ఫైల్‌ని సేవ్ చేయడం సాధ్యపడలేదు</string>
+    <string name="playlist_export_file_saved">ఫైల్ సేవ్ చేయబడింది</string>
+    <string name="playlist_export_files">ఫైల్‌లు</string>
+    <string name="playlist_export_listen_brainz_connected">MusicBrainz ID ద్వారా ప్రతి ట్రాక్‌ను సరిపోల్చండి మరియు మీ ఖాతాకు ప్రైవేట్ ప్లేజాబితాను సేవ్ చేయండి</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainzకి సరిపోలికలు ఏవీ కనుగొనబడలేదు లేదా సేవ్ చేయడాన్ని నిర్ధారించలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_export_listen_brainz_matching">MusicBrainzలో ట్రాక్‌లు సరిపోలుతున్నాయి…</string>
+    <string name="playlist_export_listen_brainz_open">ListenBrainzలో తెరవండి</string>
+    <string name="playlist_export_listen_brainz_partial">ఎగుమతి ఆగిపోయింది: ListenBrainz ప్లేజాబితా %1$d %2$d ట్రాక్‌లతో సృష్టించబడింది</string>
+    <string name="playlist_export_listen_brainz_sent">ListenBrainzకి సేవ్ చేయబడింది: %2$d యొక్క %1$d ట్రాక్‌లు MusicBrainz IDతో సరిపోలాయి</string>
+    <string name="playlist_export_listen_brainz_signed_out">మీ ListenBrainz టోకెన్‌ని సెట్టింగ్‌లు › ఇంటిగ్రేషన్‌లలో జోడించండి</string>
+    <string name="playlist_export_m3u_description">ప్లేయర్‌లు, బ్యాకప్‌లు మరియు ఇతర సేవలు. శీర్షిక, కళాకారుడు మరియు క్రమాన్ని ఉంచుతుంది.</string>
+    <string name="playlist_export_m3u_label">M3U8 ఫైల్</string>
+    <string name="playlist_export_network_error">కనెక్ట్ చేయడం సాధ్యపడలేదు. కాసేపట్లో మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_export_open">YouTube Musicలో తెరవండి</string>
+    <string name="playlist_export_partial">ఎగుమతి నిలిపివేయబడింది: YouTube Music %2$d ట్రాక్‌ల %1$d నిర్ధారించబడింది</string>
+    <string name="playlist_export_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="playlist_export_sending">%2$d యొక్క %1$d జోడించబడింది…</string>
+    <string name="playlist_export_sent">%1$d ట్రాక్‌లతో YouTube Musicలో ప్లేజాబితా సృష్టించబడింది</string>
+    <string name="playlist_export_service_error">YouTube Music అభ్యర్థనను నిర్ధారించలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_export_services">సంగీత సేవలు</string>
+    <string name="playlist_export_sign_in_error">మీ YouTube Music సెషన్ గడువు ముగిసింది. సెట్టింగ్‌ల నుండి మళ్లీ సైన్ ఇన్ చేయండి.</string>
+    <string name="playlist_export_summary">%1$d ట్రాక్‌లు · YouTube Music కోసం %2$d సిద్ధంగా ఉంది</string>
+    <string name="playlist_export_title">ప్లేజాబితాను ఎగుమతి చేయండి</string>
+    <string name="playlist_export_unmatched">YouTube Music మ్యాచ్ లేకుండా %1$d: అవి ఎగుమతి చేసిన ఫైల్‌లలో ఉంటాయి</string>
+    <string name="playlist_export_youtube_connected">%1$sలో ప్రైవేట్ ప్లేజాబితాని సృష్టించండి</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">ఈ ప్లేజాబితాలోని ఏ ట్రాక్‌లోనూ YouTube Music సూచన లేదు</string>
+    <string name="playlist_export_youtube_signed_out">ఇక్కడ ఎగుమతి చేయడానికి సెట్టింగ్‌లలో YouTube Musicని కనెక్ట్ చేయండి</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">కవర్ సర్దుబాటు</string>
+    <string name="playlist_pro_change_cover">కవర్ మార్చండి</string>
+    <string name="playlist_pro_confirm_cover">కవర్ ఉపయోగించండి</string>
+    <string name="playlist_pro_cover_preview">ప్లేజాబితా కవర్ ప్రివ్యూ</string>
+    <string name="playlist_pro_cover_update_failed">కవర్‌ను అప్‌డేట్ చేయడం సాధ్యపడలేదు</string>
+    <string name="playlist_pro_crop_hint">స్థానానికి లాగండి మరియు జూమ్ చేయడానికి చిటికెడు</string>
+    <string name="playlist_pro_move_cover_down">కవర్ క్రిందికి తరలించండి</string>
+    <string name="playlist_pro_move_cover_left">కవర్‌ను ఎడమకు తరలించండి</string>
+    <string name="playlist_pro_move_cover_right">కవర్‌ను కుడివైపుకి తరలించండి</string>
+    <string name="playlist_pro_move_cover_up">కవర్ పైకి తరలించండి</string>
+    <string name="playlist_pro_no_search_results">మీ శోధనకు సరిపోలే ట్రాక్‌లు ఏవీ లేవు</string>
+    <string name="playlist_pro_reset_automatic_cover">ఆటోమేటిక్ కవర్‌కి రీసెట్ చేయండి</string>
+    <string name="playlist_pro_reset_crop">క్రాప్‌ని రీసెట్ చేయండి</string>
+    <string name="playlist_pro_zoom_in">జూమ్ ఇన్ చేయండి</string>
+    <string name="playlist_pro_zoom_out">జూమ్ అవుట్ చేయండి</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">ఆటోమేటిక్‌గా సింక్ చేయండి</string>
+    <string name="playlist_sync_auto_sync_body">ఎడిట్ చేసిన తర్వాత మరియు Levyra తెరిచినప్పుడు</string>
+    <string name="playlist_sync_complete">సింక్ పూర్తయింది</string>
+    <string name="playlist_sync_create_new">కొత్త ప్లేలిస్ట్ సృష్టించండి</string>
+    <string name="playlist_sync_create_new_body">ప్రైవేట్, {name}లో</string>
+    <string name="playlist_sync_error_account">ఈ ప్లేలిస్ట్ వేరే YouTube Music ఖాతాతో సింక్ అయి ఉంది.</string>
+    <string name="playlist_sync_error_already_linked">ఆ ప్లేలిస్ట్ ఇప్పటికే Levyraలోని వేరే ప్లేలిస్ట్‌తో సింక్ అయి ఉంది.</string>
+    <string name="playlist_sync_error_missing">YouTube Music ప్లేలిస్ట్ ఇక లేదు. వేరొకటి లింక్ చేయడానికి సింక్ ఆపండి.</string>
+    <string name="playlist_sync_error_network">కనెక్షన్ లేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_sync_error_service">YouTube Music అభ్యర్థనను అంగీకరించలేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_sync_error_sign_in">మీ YouTube Music సెషన్ ముగిసింది. మళ్లీ సైన్ ఇన్ చేయండి.</string>
+    <string name="playlist_sync_intro">ఈ ప్లేలిస్ట్‌ను Levyraలో మరియు YouTube Musicలో ఒకేలా ఉంచండి. ఒక వైపు జోడించిన లేదా తీసివేసిన పాటలు మరో వైపు కూడా కనిపిస్తాయి.</string>
+    <string name="playlist_sync_keep_synced">సింక్‌లో ఉంచండి</string>
+    <string name="playlist_sync_kept_albums">YouTube Musicలో తీసివేసి, ఇక్కడ ఆల్బమ్‌లలో భాగమై Levyraలో ఉండే పాటలు: {count}</string>
+    <string name="playlist_sync_last_synced">చివరి సింక్ {time}</string>
+    <string name="playlist_sync_link_existing">లేదా మీ ప్లేలిస్ట్‌లలో ఒకదాన్ని లింక్ చేయండి</string>
+    <string name="playlist_sync_linked">YouTube Musicతో సింక్ అయింది</string>
+    <string name="playlist_sync_loading">మీ ప్లేలిస్ట్‌లు లోడ్ అవుతున్నాయి…</string>
+    <string name="playlist_sync_menu_action">YouTube Musicతో సింక్ చేయండి</string>
+    <string name="playlist_sync_no_playlists">లింక్ చేయడానికి ఇంకా ప్లేలిస్ట్‌లు లేవు</string>
+    <string name="playlist_sync_not_synced">ఇంకా సింక్ కాలేదు</string>
+    <string name="playlist_sync_open">YouTube Musicలో తెరవండి</string>
+    <string name="playlist_sync_ready">సింక్‌కు సిద్ధంగా ఉన్న పాటలు: {count}</string>
+    <string name="playlist_sync_rejected">YouTube Music అంగీకరించని పాటలు: {count}</string>
+    <string name="playlist_sync_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="playlist_sync_sign_in">సైన్ ఇన్</string>
+    <string name="playlist_sync_signed_out_body">ఈ ప్లేలిస్ట్‌ను సింక్ చేయడానికి మీ YouTube Music ఖాతాలోకి సైన్ ఇన్ చేయండి.</string>
+    <string name="playlist_sync_signed_out_title">YouTube Musicను కనెక్ట్ చేయండి</string>
+    <string name="playlist_sync_sync_now">ఇప్పుడే సింక్ చేయండి</string>
+    <string name="playlist_sync_syncing">సింక్ అవుతోంది…</string>
+    <string name="playlist_sync_title">YouTube Music సింక్</string>
+    <string name="playlist_sync_unlink">సింక్ ఆపండి</string>
+    <string name="playlist_sync_unlink_body">రెండు ప్లేలిస్ట్‌లు అలాగే ఉంటాయి</string>
+    <string name="playlist_sync_unmatched">YouTube Musicలో వెర్షన్ లేక Levyraలో మాత్రమే ఉండే పాటలు: {count}</string>
+    <string name="playlist_sync_up_to_date">ఇప్పటికే అప్‌డేట్‌గా ఉంది</string>
+    <string name="playlist_sync_waiting">YouTube Music పూర్తి ప్లేలిస్ట్ ఇచ్చే వరకు కొన్ని తొలగింపులు వేచి ఉన్నాయి</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">చరిత్రను క్లియర్ చేయండి</string>
+    <string name="podcast_continue_listening">వినడం కొనసాగించండి</string>
+    <string name="podcast_discover">కనుగొనండి</string>
+    <string name="podcast_empty_library">షోలను ఇక్కడ ఉంచడానికి వాటికి సభ్యత్వం పొందండి</string>
+    <string name="podcast_episodes">ఎపిసోడ్‌లు</string>
+    <string name="podcast_history">చరిత్ర</string>
+    <string name="podcast_load_failed">పాడ్‌క్యాస్ట్‌లను లోడ్ చేయడం సాధ్యపడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేయండి.</string>
+    <string name="podcast_load_more">మరిన్ని ఎపిసోడ్‌లను లోడ్ చేయండి</string>
+    <string name="podcast_mark_played">ఆడినట్లు గుర్తు పెట్టండి</string>
+    <string name="podcast_mark_unplayed">ప్లే చేయనిదిగా గుర్తించండి</string>
+    <string name="podcast_minutes_left">%d నిమి మిగిలి ఉంది</string>
+    <string name="podcast_no_results">పాడ్‌క్యాస్ట్‌లు ఏవీ కనుగొనబడలేదు</string>
+    <string name="podcast_played">ఆడింది</string>
+    <string name="podcast_remove_from_history">చరిత్ర నుండి తీసివేయండి</string>
+    <string name="podcast_search_hint">పాడ్‌కాస్ట్‌లను శోధించండి</string>
+    <string name="podcast_subscribe">సభ్యత్వం పొందండి</string>
+    <string name="podcast_subscribed">సభ్యత్వం పొందారు</string>
+    <string name="podcast_subscriptions">చందాలు</string>
+    <string name="podcast_title">పాడ్‌కాస్ట్‌లు</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">స్థానిక కాపీలను ఉపయోగించడానికి ఆడియో ఫైల్‌లకు యాక్సెస్‌ను అనుమతించండి</string>
+    <string name="prefer_local_audio_subtitle">ఈ పరికరం ప్రసారం చేయడానికి ముందు దాని నుండి సరిపోలే పాటను ప్లే చేస్తుంది. ఖచ్చితంగా తెలియకుంటే, Levyra స్ట్రీమ్‌లు.</string>
+    <string name="prefer_local_audio_title">స్థానిక ఆడియోకు ప్రాధాన్యత ఇవ్వండి</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">బిట్-పర్ఫెక్ట్ మిక్సర్</string>
+    <string name="pure_direct_native_bit_perfect_applied">వర్తింపజేయబడింది</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">ఈ అవుట్‌పుట్‌కు అందుబాటులో లేదు</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android తిరస్కరించింది</string>
+    <string name="pure_direct_native_bit_perfect_requires">Android 14 అవసరం</string>
+    <string name="pure_direct_native_declared">ప్రకటించబడింది</string>
+    <string name="pure_direct_native_declared_caps">ప్రకటించిన సామర్థ్యాలు</string>
+    <string name="pure_direct_native_direct_profile">ఈ ఫార్మాట్‌కు నేరుగా ప్రొఫైల్</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">ఆఫ్: ఈక్వలైజర్, నార్మలైజేషన్, AutoMix, వేగం దాటవేయబడతాయి</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">క్యాస్టింగ్, వీడియో లేదా Gentle Wake సమయంలో అందుబాటులో లేదు</string>
+    <string name="pure_direct_native_fallback_disconnected">అవుట్‌పుట్ డిస్‌కనెక్ట్ అయింది. ప్లేబ్యాక్ పాజ్ అయింది.</string>
+    <string name="pure_direct_native_fallback_error">Android అవుట్‌పుట్ లోపం. ప్రామాణిక అవుట్‌పుట్ పునరుద్ధరించబడింది.</string>
+    <string name="pure_direct_native_fallback_format">Android ఫార్మాట్‌ను అంగీకరించలేదు. ప్రామాణిక అవుట్‌పుట్ పునరుద్ధరించబడింది.</string>
+    <string name="pure_direct_native_float">32-బిట్ ఫ్లోట్</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">యాప్‌లకు అందుబాటులో లేదు</string>
+    <string name="pure_direct_native_native_note">ప్రయోగాత్మకం. తుది మార్గాన్ని Android ఎంచుకుంటుంది; Levyra నిర్ధారించగలిగినదే చూపిస్తుంది.</string>
+    <string name="pure_direct_native_no_output">PureDirectను ఉపయోగించడానికి USB DAC లేదా వైర్డ్ హెడ్‌ఫోన్‌లను కనెక్ట్ చేయండి.</string>
+    <string name="pure_direct_native_no_wired">PureDirectను ఉపయోగించడానికి వైర్డ్ హెడ్‌ఫోన్‌లను కనెక్ట్ చేయండి.</string>
+    <string name="pure_direct_native_not_declared">ప్రకటించబడలేదు</string>
+    <string name="pure_direct_native_not_reported">తెలియజేయలేదు</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Android నిర్ధారించిన బిట్-పర్ఫెక్ట్ మిక్సర్</string>
+    <string name="pure_direct_native_obtained_direct">నేరుగా అవుట్‌పుట్ అంచనా, ధృవీకరించలేము</string>
+    <string name="pure_direct_native_obtained_mixer">Android మిక్సర్ (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">పొందిన మార్గం</string>
+    <string name="pure_direct_native_obtained_unknown">ధృవీకరించలేము</string>
+    <string name="pure_direct_native_output_device">అవుట్‌పుట్</string>
+    <string name="pure_direct_native_output_line">లైన్ అవుట్‌పుట్</string>
+    <string name="pure_direct_native_output_wired">వైర్డ్ హెడ్‌ఫోన్‌లు</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">అభ్యర్థించిన మార్గం</string>
+    <string name="pure_direct_native_resampling">రీశాంప్లింగ్</string>
+    <string name="pure_direct_native_resampling_likely">అవకాశం: Android మిక్సర్ %1$d Hz వద్ద</string>
+    <string name="pure_direct_native_resampling_match">Android మిక్సర్ లాంటి అదే ఫ్రీక్వెన్సీ (%1$d Hz); మిక్సింగ్‌ను తోసిపుచ్చలేము</string>
+    <string name="pure_direct_native_resampling_none">Android ఫ్రేమ్‌వర్క్‌లో లేదు</string>
+    <string name="pure_direct_native_routed">వాడుతున్న పరికరం</string>
+    <string name="pure_direct_native_routed_other">అభ్యర్థించిన అవుట్‌పుట్‌కు భిన్నం</string>
+    <string name="pure_direct_native_system">ఫోన్ మరియు ROM</string>
+    <string name="pure_direct_native_unknown">ఈ Android వెర్షన్‌లో గుర్తించలేము</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">PureDirectను నిలిపివేయండి</string>
+    <string name="pure_direct_actions_enable">PureDirectను ప్రారంభించండి</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">బఫర్</string>
+    <string name="pure_direct_copy_cancel">రద్దు చేయండి</string>
+    <string name="pure_direct_copy_clock">క్లాక్</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">డీకోడ్ చేసిన PCM</string>
+    <string name="pure_direct_copy_decrease">తగ్గించండి</string>
+    <string name="pure_direct_copy_denied">USB అనుమతి తిరస్కరించబడింది</string>
+    <string name="pure_direct_copy_diagnostics">USB పరీక్షలు నడుస్తున్నాయి</string>
+    <string name="pure_direct_copy_direct">డైరెక్ట్ USB PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC డిస్‌కనెక్ట్ అయింది. ప్లేబ్యాక్ పాజ్ చేయబడింది.</string>
+    <string name="pure_direct_copy_driver">డ్రైవర్</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB లోపం %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect ఆగిపోయింది</string>
+    <string name="pure_direct_copy_feedback_locked">USB ఫీడ్‌బ్యాక్ సింక్ అయింది</string>
+    <string name="pure_direct_copy_feedback_pending">USB ఫీడ్‌బ్యాక్ కోసం వేచి ఉంది</string>
+    <string name="pure_direct_copy_feedback_rejected">తిరస్కరించిన ఫీడ్‌బ్యాక్ ప్యాకెట్లు</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d ఫ్రేమ్‌లు</string>
+    <string name="pure_direct_copy_github">నివేదికను కాపీ చేసి GitHub తెరవండి</string>
+    <string name="pure_direct_copy_github_unavailable">నివేదిక కాపీ చేయబడింది. GitHub తెరవలేకపోయాం.</string>
+    <string name="pure_direct_copy_hardware">హార్డ్‌వేర్ bit-perfect ధృవీకరణ</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">మద్దతు ఉన్న USB ఆడియో ప్రొఫైల్ లేదు</string>
+    <string name="pure_direct_copy_increase">పెంచండి</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">PureDirectను ఉపయోగించడానికి USB DACను కనెక్ట్ చేయండి.</string>
+    <string name="pure_direct_copy_nominal">USB ప్యాకెట్ల నామమాత్ర సమయం</string>
+    <string name="pure_direct_copy_not_available">అందుబాటులో లేదు</string>
+    <string name="pure_direct_copy_output">ఆడియో మార్గం</string>
+    <string name="pure_direct_copy_packets">పూర్తయిన USB ప్యాకెట్లు</string>
+    <string name="pure_direct_copy_pcm">PCM సమగ్రత</string>
+    <string name="pure_direct_copy_pending_format">డీకోడ్ చేసిన PCM కోసం వేచి ఉంది</string>
+    <string name="pure_direct_copy_permission">USB అనుమతి కోసం వేచి ఉంది</string>
+    <string name="pure_direct_copy_probing">USB ఆడియో సామర్థ్యాలను చదువుతోంది</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB లోపం %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · కాన్ఫిగర్ చేయబడింది</string>
+    <string name="pure_direct_copy_rates">ప్రకటించిన ఫ్రీక్వెన్సీ పరిధులు</string>
+    <string name="pure_direct_copy_read_volume">DAC వాల్యూమ్ చదవండి</string>
+    <string name="pure_direct_copy_refresh">DACలను గుర్తించండి</string>
+    <string name="pure_direct_copy_report">డయాగ్నస్టిక్ నివేదికను ఎగుమతి చేయండి</string>
+    <string name="pure_direct_copy_report_clipboard">డయాగ్నస్టిక్ నివేదిక కాపీ చేయబడింది.</string>
+    <string name="pure_direct_copy_report_exported">డయాగ్నస్టిక్ నివేదిక సేవ్ చేయబడింది.</string>
+    <string name="pure_direct_copy_report_failed">డయాగ్నస్టిక్ నివేదికను రాయలేకపోయాం.</string>
+    <string name="pure_direct_copy_requested">డైరెక్ట్ అవుట్‌పుట్ అభ్యర్థించబడింది</string>
+    <string name="pure_direct_copy_source">మూల ఫార్మాట్</string>
+    <string name="pure_direct_copy_standard">ప్రామాణిక అవుట్‌పుట్</string>
+    <string name="pure_direct_copy_test_rates">USB కాన్ఫిగరేషన్ మరియు ఫ్రీక్వెన్సీలను పరీక్షించండి</string>
+    <string name="pure_direct_copy_timeouts">టైమ్‌అవుట్‌లు</string>
+    <string name="pure_direct_copy_title">PureDirect · ప్రయోగాత్మకం</string>
+    <string name="pure_direct_copy_tone">రిఫరెన్స్ సిగ్నల్ ప్లే చేయండి</string>
+    <string name="pure_direct_copy_tone_confirm">కొనసాగించే ముందు DAC లేదా యాంప్లిఫైయర్ వాల్యూమ్ తగ్గించండి. −36 dBFS వద్ద రెండు సెకన్ల 997 Hz సిగ్నల్ ప్లే అవుతుంది.</string>
+    <string name="pure_direct_copy_tone_failed">రిఫరెన్స్ సిగ్నల్ పరీక్ష విఫలమైంది</string>
+    <string name="pure_direct_copy_tone_pass">రిఫరెన్స్ సిగ్నల్ బదిలీ అయింది</string>
+    <string name="pure_direct_copy_underruns">బఫర్ అండర్‌రన్‌లు</string>
+    <string name="pure_direct_copy_unverified">ధృవీకరించబడలేదు</string>
+    <string name="pure_direct_copy_verified">USB ప్యాకెట్ల వరకు అంతర్గతంగా ధృవీకరించబడింది</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">హార్డ్‌వేర్ వాల్యూమ్</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">దేశం</string>
+    <string name="radio_favorite_sort_custom">కస్టమ్ ఆర్డర్</string>
+    <string name="radio_favorite_sort_genre">శైలి</string>
+    <string name="radio_favorite_sort_name_ascending">A నుండి Z</string>
+    <string name="radio_favorite_sort_name_descending">Z నుండి A</string>
+    <string name="radio_favorite_sort_newest">మొదటిది సరికొత్తది</string>
+    <string name="radio_favorite_sort_oldest">మొదటిది పురాతనమైనది</string>
+    <string name="radio_favorite_sort_other_genre">ఇతర</string>
+    <string name="radio_favorite_sort_sort_by">క్రమబద్ధీకరించు</string>
+    <string name="radio_favorite_sort_unknown_country">తెలియని దేశం</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">ఇష్టమైన రేడియో స్టేషన్లు</string>
+    <string name="radio_library_values_1">నా స్టేషన్లు</string>
+    <string name="radio_library_values_10">మార్పులను సేవ్ చేయడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="radio_library_values_11">స్టేషన్ పరిమితిని చేరుకున్నారు.</string>
+    <string name="radio_library_values_12">మరొక పేరును ప్రయత్నించండి లేదా దాని స్ట్రీమ్ URLని ఉపయోగించి స్టేషన్‌ను జోడించండి.</string>
+    <string name="radio_library_values_13">కొన్ని ఫలితాలు లోడ్ చేయబడలేదు. మళ్లీ ప్రయత్నించడానికి మరింత లోడ్ చేయండి.</string>
+    <string name="radio_library_values_14">ఈ స్టేషన్‌ని తొలగించి, ఇష్టమైన వాటి నుండి తీసివేయాలా?</string>
+    <string name="radio_library_values_15">M3U ప్లేజాబితాని దిగుమతి చేయండి</string>
+    <string name="radio_library_values_16">{added} జోడించబడింది · {skipped} దాటవేయబడింది (నకిలీలు లేదా చెల్లనివి)</string>
+    <string name="radio_library_values_17">ఈ ఫైల్‌కు చెల్లుబాటు అయ్యే స్టేషన్‌లు లేవు. 1 MB వరకు M3U లేదా M3U8 స్టేషన్ జాబితాను ఎంచుకోండి.</string>
+    <string name="radio_library_values_2">స్టేషన్ జోడించండి</string>
+    <string name="radio_library_values_3">స్టేషన్‌ని సవరించండి</string>
+    <string name="radio_library_values_4">స్టేషన్ పేరు</string>
+    <string name="radio_library_values_5">URLని ప్రసారం చేయండి</string>
+    <string name="radio_library_values_6">చిత్రం URL (ఐచ్ఛికం)</string>
+    <string name="radio_library_values_7">పేరును నమోదు చేయండి (1–160 అక్షరాలు).</string>
+    <string name="radio_library_values_8">ఆధారాలు లేకుండా పబ్లిక్ HTTP లేదా HTTPS URLని నమోదు చేయండి.</string>
+    <string name="radio_library_values_9">ఈ స్ట్రీమ్ ఇప్పటికే సేవ్ చేయబడింది.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">మీ కోసం రేడియో</string>
+    <string name="radio_tab_for_you_subtitle">మీరు వినే కళాకారుల పాటలతో నిరంతర స్టేషన్‌లు</string>
+    <string name="radio_tab_podcasts_subtitle">మీ ప్రదర్శనలు, కొత్త ఎపిసోడ్‌లు మరియు ఆవిష్కరణలు</string>
+    <string name="radio_tab_tab">రేడియో</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">యాప్‌లో మెనూలు మరియు వచనం</string>
+    <string name="regional_app_language_title">యాప్ భాష</string>
+    <string name="regional_audio_language_body">అనేక పాటలు ఉన్నప్పుడు ప్లే చేయడానికి వెర్షన్</string>
+    <string name="regional_audio_language_title">ప్రాధాన్య ఆడియో భాష</string>
+    <string name="regional_automatic">ఆటోమేటిక్</string>
+    <string name="regional_automatic_body">ప్రతి పాట యొక్క ప్రామాణిక ఆడియోను ప్లే చేస్తుంది</string>
+    <string name="regional_content_country_body">చార్ట్‌లు, కొత్త విడుదలలు మరియు సూచనలు</string>
+    <string name="regional_content_country_title">కంటెంట్ దేశం</string>
+    <string name="regional_fallback_note">పాటకు ఈ భాషలో వెర్షన్ లేకపోతే, ప్రామాణిక ఆడియో ప్లే అవుతుంది.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">ఆల్బమ్</string>
+    <string name="replay_gain_clipping_protection">క్లిప్పింగ్ రక్షణ</string>
+    <string name="replay_gain_peak_aware">ReplayGain గరిష్ట విలువలను ఉపయోగిస్తుంది</string>
+    <string name="replay_gain_smart">తెలివైన</string>
+    <string name="replay_gain_track">పాట</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">సంగీతంతో రోజులు</string>
+    <string name="music_experience_chapters">అధ్యాయాలు</string>
+    <string name="music_experience_coverage">సేవ్ చేసిన లిజనింగ్ ఆధారంగా: %s</string>
+    <string name="music_experience_empty">ఖాళీ ఫైల్</string>
+    <string name="music_experience_health_subtitle">మీ సంగీతాన్ని సిద్ధంగా ఉంచుకోండి.</string>
+    <string name="music_experience_health_title">ఆరోగ్య కేంద్రాన్ని డౌన్‌లోడ్ చేయండి</string>
+    <string name="music_experience_incomplete">ఆడియో అసంపూర్ణంగా ఉండవచ్చు</string>
+    <string name="music_experience_issues">శ్రద్ధ అవసరం</string>
+    <string name="music_experience_missing">ఫైల్ లేదు</string>
+    <string name="music_experience_permission">ఫోల్డర్ యాక్సెస్‌ని పునరుద్ధరించండి</string>
+    <string name="music_experience_private">మీ పరికరంలో. మీ కోసమే.</string>
+    <string name="music_experience_repair">మరమ్మత్తు</string>
+    <string name="music_experience_repair_body">మీ డౌన్‌లోడ్ సెట్టింగ్‌లను ఉపయోగించి తాజా కాపీని డౌన్‌లోడ్ చేయండి. ఇప్పటికే ఉన్న ఫైల్ తాకబడదు. డౌన్‌లోడ్ పూర్తయినప్పుడు మళ్లీ తనిఖీ చేయండి.</string>
+    <string name="music_experience_rewind_subtitle">మీలాగే ఒక సంవత్సరం.</string>
+    <string name="music_experience_scan">నా డౌన్‌లోడ్‌లను తనిఖీ చేయండి</string>
+    <string name="music_experience_scan_hint">సేవ్ చేసిన ఫైల్‌లు మరియు ఆడియో ట్రాక్‌లను స్థానికంగా తనిఖీ చేస్తుంది. ఇది పూర్తి ఆడియో డీకోడ్ లేదా చెక్‌సమ్ ధృవీకరణ కాదు.</string>
+    <string name="music_experience_unavailable">ఈ ఫైల్‌ని తనిఖీ చేయడం సాధ్యపడలేదు</string>
+    <string name="music_experience_unreadable">ఆడియో చదవడం సాధ్యం కాదు</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">లైబ్రరీ నుండి తీసివేయండి</string>
+    <string name="saved_playlist_save">లైబ్రరీకి సేవ్ చేయండి</string>
+    <string name="saved_playlist_section">సేవ్ చేయబడిన ప్లేజాబితాలు</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">బ్రౌజ్ చేయండి</string>
+    <string name="search_browse_levyra_picks">Levyra ఎంపికలు</string>
+    <string name="search_browse_moods_and_genres">మూడ్‌లు &amp; శైలులు</string>
+    <string name="search_browse_new_releases_detail">తాజా ఆల్బమ్‌లు మరియు సింగిల్స్</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">ఆల్బమ్</string>
+    <string name="search_discography_discography">డిస్కోగ్రఫీ</string>
+    <string name="search_discography_featured_on">ఫీచర్ చేయబడింది</string>
+    <string name="search_discography_playlist">ప్లేజాబితా</string>
+    <string name="search_discography_single">సింగిల్</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">లూప్ విభాగం</string>
+    <string name="section_loop_set_end">ముగింపు సెట్ చేయడానికి నొక్కండి</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">అప్లికేషన్ నుండి నిష్క్రమించండి</string>
+    <string name="settings_footer_legal_information">చట్టపరమైన సమాచారం</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">ఇక్కడ నుండి భాగస్వామ్యం చేయండి</string>
+    <string name="share_moment_from_template">{time} నుండి</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">టైమర్ యాక్టివ్</string>
+    <string name="sleep_timer_choose_duration">సంగీతం ఎప్పుడు ఆగిపోవాలో ఎంచుకోండి</string>
+    <string name="sleep_timer_ends_at">వద్ద ముగుస్తుంది</string>
+    <string name="sleep_timer_fade_active">ఎండ్ ఫేడ్ యాక్టివ్</string>
+    <string name="sleep_timer_minute_unit">నిమి</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">అలారం షెడ్యూల్ చేయబడింది మరియు నమ్మదగినది</string>
+    <string name="smart_listening_built_in_tone_name">అరోరా హార్మోనిక్స్</string>
+    <string name="smart_listening_built_in_tone_subtitle">అంతర్నిర్మిత పరిసర మేల్కొలుపు ధ్వని ఎల్లప్పుడూ ఆఫ్‌లైన్‌లో అందుబాటులో ఉంటుంది</string>
+    <string name="smart_listening_classic_timer_mode">క్లాసిక్ టైమర్</string>
+    <string name="smart_listening_crescendo_label">క్రెసెండో వ్యవధి</string>
+    <string name="smart_listening_emergency_fallback_notice">మూలం చేరుకోలేదు: అంతర్నిర్మిత ఎమర్జెన్సీ వేక్ సౌండ్ ప్లే అవుతోంది</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Android సెట్టింగ్‌లలో ఖచ్చితమైన అలారాలను ప్రారంభించండి, తద్వారా డోజ్ మోడ్‌లో కూడా జెంటిల్ వేక్ విశ్వసనీయంగా ట్రిగ్గర్ అవుతుంది.</string>
+    <string name="smart_listening_flip_to_pause_subtitle">ప్లేబ్యాక్‌ను పాజ్ చేయడానికి మీ ఫోన్ ముఖాన్ని క్రిందికి ఉంచండి. దీన్ని బ్యాకప్ చేయడం స్వయంచాలకంగా తిరిగి ప్రారంభించబడదు</string>
+    <string name="smart_listening_flip_to_pause_title">పాజ్ చేయడానికి ఫ్లిప్ చేయండి</string>
+    <string name="smart_listening_gentle_wake_days_label">క్రియాశీల రోజులు</string>
+    <string name="smart_listening_gentle_wake_enable">జెంటిల్ వేక్ అలారాన్ని ప్రారంభించండి</string>
+    <string name="smart_listening_gentle_wake_source_label">మేల్కొలుపు సంగీతం</string>
+    <string name="smart_listening_gentle_wake_subtitle">ప్రోగ్రెసివ్ వాల్యూమ్ మరియు సాఫ్ట్ స్నూజ్‌తో క్రమంగా మ్యూజికల్ అలారం</string>
+    <string name="smart_listening_gentle_wake_time_label">మేల్కొనే సమయం</string>
+    <string name="smart_listening_gentle_wake_title">జెంటిల్ వేక్</string>
+    <string name="smart_listening_grant_permission_action">ఇప్పుడే ప్రారంభించండి</string>
+    <string name="smart_listening_hub_subtitle">చలన నియంత్రణలు · సున్నితమైన మేల్కొలుపు · సంగీతంతో నిద్ర</string>
+    <string name="smart_listening_hub_title">స్మార్ట్ లిజనింగ్</string>
+    <string name="smart_listening_link_morning_to_wake_title">ఉదయం ప్రాంప్ట్‌ని జెంటిల్ వేక్‌కి లింక్ చేయండి</string>
+    <string name="smart_listening_max_volume_label">గరిష్ట వాల్యూమ్ పరిమితి</string>
+    <string name="smart_listening_morning_prompt_action_later">ఇప్పుడు కాదు</string>
+    <string name="smart_listening_morning_prompt_action_resume">పునఃప్రారంభించండి</string>
+    <string name="smart_listening_morning_prompt_title">శుభోదయం. మీరు మీ సంగీతాన్ని పునఃప్రారంభించాలనుకుంటున్నారా?</string>
+    <string name="smart_listening_morning_resume_subtitle">ట్రాక్, పొజిషన్ మరియు క్యూలను సేవ్ చేస్తుంది కాబట్టి మీరు నిద్ర లేవగానే వినడం కొనసాగించవచ్చు</string>
+    <string name="smart_listening_morning_resume_title">ఉదయం పునఃప్రారంభం</string>
+    <string name="smart_listening_motion_master_subtitle">సున్నా నిష్క్రియ కాలువతో సక్రియ ప్లేబ్యాక్ సమయంలో మాత్రమే సెన్సార్‌లు నమోదు చేయబడతాయి</string>
+    <string name="smart_listening_motion_master_title">చలన నియంత్రణలను ప్రారంభించండి</string>
+    <string name="smart_listening_motion_section_subtitle">వింటున్నప్పుడు సహజ భౌతిక సంజ్ఞల ద్వారా ప్లేబ్యాక్‌ని నియంత్రించండి</string>
+    <string name="smart_listening_motion_section_title">మోషన్ నియంత్రణలు</string>
+    <string name="smart_listening_notification_permission_hint">లాక్ స్క్రీన్‌పై అలారం నియంత్రణలను చూపడానికి నోటిఫికేషన్‌లను ప్రారంభించండి</string>
+    <string name="smart_listening_permission_required_banner">అనివార్యమైన అనుమతి అవసరం</string>
+    <string name="smart_listening_preview_crescendo">పురోగతిని పరిదృశ్యం చేయండి</string>
+    <string name="smart_listening_screen_off_hint">షేక్ స్క్రీన్ ఆఫ్‌లో కూడా పని చేస్తుంది. పాజ్ చేయడానికి ఫ్లిప్ ఎల్లప్పుడూ పని చేస్తుంది</string>
+    <string name="smart_listening_screen_off_title">స్క్రీన్ ఆఫ్‌తో పని చేయండి</string>
+    <string name="smart_listening_sensitivity_high">అధిక</string>
+    <string name="smart_listening_sensitivity_label">షేక్ సున్నితత్వం</string>
+    <string name="smart_listening_sensitivity_low">తక్కువ</string>
+    <string name="smart_listening_sensitivity_normal">సాధారణ</string>
+    <string name="smart_listening_sensors_unavailable_hint">ఈ పరికరంలో మోషన్ సెన్సార్‌లు అందుబాటులో లేవు</string>
+    <string name="smart_listening_shake_to_skip_subtitle">నడక మరియు రవాణాను ఫిల్టర్ చేస్తున్నప్పుడు ఉద్దేశపూర్వక షేక్ తదుపరి ట్రాక్‌కి స్కిప్ అవుతుంది</string>
+    <string name="smart_listening_shake_to_skip_title">తదుపరి దాటవేయడానికి షేక్ చేయండి</string>
+    <string name="smart_listening_sleep_with_music_subtitle">సహజ నాన్-లీనియర్ ఫేడ్-అవుట్, వెచ్చని టింబ్రే మృదుత్వం మరియు విచక్షణతో కూడిన ఉదయం రెజ్యూమ్</string>
+    <string name="smart_listening_sleep_with_music_title">సంగీతంతో నిద్రించండి</string>
+    <string name="smart_listening_smart_sleep_mode">సంగీతంతో నిద్రించండి</string>
+    <string name="smart_listening_snooze_action">మరో 5 నిమిషాలు</string>
+    <string name="smart_listening_source_album">ఆల్బమ్</string>
+    <string name="smart_listening_source_built_in_tone">అంతర్నిర్మిత ధ్వని</string>
+    <string name="smart_listening_source_local_audio">స్థానిక ఆడియో</string>
+    <string name="smart_listening_source_playlist">ప్లేజాబితా</string>
+    <string name="smart_listening_source_radio">రేడియో</string>
+    <string name="smart_listening_stop_alarm_for_today">నేటి అలారంను తీసివేయండి</string>
+    <string name="smart_listening_stop_preview">ప్రివ్యూను ఆపండి</string>
+    <string name="smart_listening_timbre_softening_subtitle">మీ ఈక్వలైజర్‌ని మార్చకుండా ఫేడ్ సమయంలో అధిక పౌనఃపున్యాలను సున్నితంగా పెంచుతుంది</string>
+    <string name="smart_listening_timbre_softening_title">టింబ్రేను మృదువుగా చేయండి</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">హోమ్‌కు పిన్ చేయండి</string>
+    <string name="speed_dial_album">ఆల్బమ్</string>
+    <string name="speed_dial_artist">కళాకారుడు</string>
+    <string name="speed_dial_move_earlier">ముందుగా తరలించు</string>
+    <string name="speed_dial_move_later">తర్వాత తరలించు</string>
+    <string name="speed_dial_playlist">ప్లేజాబితా</string>
+    <string name="speed_dial_remove_from_home">ఇంటి నుండి అన్‌పిన్ చేయండి</string>
+    <string name="speed_dial_reorder_hint">మళ్లీ ఆర్డర్ చేయడానికి పట్టుకుని లాగండి</string>
+    <string name="speed_dial_song">పాట</string>
+    <string name="speed_dial_title">పిన్ చేయబడింది</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">ప్రతి నవీకరణకు చాలా సమయం మరియు పని పడుతుంది. నేను డబ్బు అడగడం లేదు: మీరు కృతజ్ఞతలు చెప్పాలనుకుంటే, GitHubలో నక్షత్రాన్ని ఉంచండి. మీరు ఇప్పటికే కలిగి ఉంటే, చాలా ధన్యవాదాలు. వినడం ఆనందంగా ఉంది.</string>
+    <string name="star_thanks_done">నేను ఇప్పటికే చేసాను, ధన్యవాదాలు</string>
+    <string name="star_thanks_later">బహుశా తర్వాత</string>
+    <string name="star_thanks_logo_description">Levyra లోగో</string>
+    <string name="star_thanks_star">ఒక నక్షత్రాన్ని వదిలివేయండి</string>
+    <string name="star_thanks_title">Levyra ఉచితం</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">పోస్ట్‌లు</string>
+    <string name="story_post_values_1">దిగుమతి ఫోల్డర్</string>
+    <string name="story_post_values_10">ఫైల్‌లను చదువుతోంది...</string>
+    <string name="story_post_values_11">సేవ్ చేస్తోంది...</string>
+    <string name="story_post_values_12">ఈ పోస్ట్‌ను తొలగించాలా?</string>
+    <string name="story_post_values_13">Levyra దాని సేవ్ చేయబడిన కాపీని తీసివేస్తుంది. మీ అసలు ఫైల్‌లు తాకబడవు.</string>
+    <string name="story_post_values_14">{total} యొక్క ఫోటో {n}</string>
+    <string name="story_post_values_15">వీడియో ఫైల్</string>
+    <string name="story_post_values_16">ఈ పోస్ట్‌ను దిగుమతి చేయడం సాధ్యపడలేదు</string>
+    <string name="story_post_values_17">ఈ ZIP తెరవబడదు.</string>
+    <string name="story_post_values_18">ఈ ZIP అసురక్షిత మార్గాలను కలిగి ఉంది, కాబట్టి ఏమీ సంగ్రహించబడలేదు.</string>
+    <string name="story_post_values_19">ఈ పోస్ట్ దిగుమతి చేయడానికి చాలా పెద్దది.</string>
+    <string name="story_post_values_2">ZIPని దిగుమతి చేయండి</string>
+    <string name="story_post_values_20">సంగీతంతో ఫోటోలు మరియు వీడియో కనుగొనబడలేదు.</string>
+    <string name="story_post_values_21">ఫోటోలు కనుగొనబడ్డాయి, కానీ సంగీత ఫైల్ లేదు.</string>
+    <string name="story_post_values_22">Levyra ఈ ఫైల్‌లను చదవలేకపోయింది.</string>
+    <string name="story_post_values_23">తగినంత ఖాళీ స్థలం లేదు.</string>
+    <string name="story_post_values_3">సేవ్ చేసిన పోస్ట్‌లను తిరిగి తీసుకురండి: ఫోటోలు, శీర్షిక మరియు వాటి సంగీతం లేదా వీడియోతో కూడిన ఫోల్డర్ లేదా ZIP.</string>
+    <string name="story_post_values_4">ప్రివ్యూను పోస్ట్ చేయండి</string>
+    <string name="story_post_values_5">{n} ఫోటోలు</string>
+    <string name="story_post_values_6">వీడియో</string>
+    <string name="story_post_values_7">సంగీతం</string>
+    <string name="story_post_values_8">శీర్షిక</string>
+    <string name="story_post_values_9">శీర్షిక లేదు</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra ప్రకటనలు లేదా ట్రాకింగ్ లేకుండా ఒక డెవలపర్ ద్వారా నిర్మించబడింది. ఇది మీ సంగీతాన్ని మెరుగుపరచినట్లయితే, చిన్న విరాళం దానిని కొనసాగించడంలో సహాయపడుతుంది.</string>
+    <string name="support_donation_one_time">ఒక్కసారి విరాళం</string>
+    <string name="support_donation_recurring">నెలవారీ లేదా ఒక సారి</string>
+    <string name="support_donation_subtitle">ఉచితం, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. విరాళం దానిని అలాగే ఉంచుతుంది.</string>
+    <string name="support_donation_title">మద్దతు Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">అందుబాటులో ఉన్న అవుట్‌పుట్‌లు</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">ఛానెల్‌లు</string>
+    <string name="system_player_choose_output">అవుట్‌పుట్‌ని ఎంచుకోండి</string>
+    <string name="system_player_current_output">ప్లే అవుతోంది</string>
+    <string name="system_player_dsp_active">డీఎస్పీ యాక్టివ్</string>
+    <string name="system_player_dsp_off">DSP నిష్క్రియ</string>
+    <string name="system_player_external">బాహ్య</string>
+    <string name="system_player_no_outputs">అవుట్‌పుట్‌లు అందుబాటులో లేవు</string>
+    <string name="system_player_open_system_output">సిస్టమ్ అవుట్‌పుట్ పికర్‌ని తెరవండి</string>
+    <string name="system_player_output_change_failed">అవుట్‌పుట్‌ని మార్చడం సాధ్యపడలేదు</string>
+    <string name="system_player_output_subtitle">Levyra నిజమైన ఆడియో పాత్‌ని ఉపయోగిస్తున్నారు</string>
+    <string name="system_player_output_title">ఆడియో అవుట్‌పుట్</string>
+    <string name="system_player_release_from">నుండి</string>
+    <string name="system_player_release_highlights">కీలక మార్పులు</string>
+    <string name="system_player_release_protection">రక్షిత నవీకరణ</string>
+    <string name="system_player_release_protection_detail">అధికారిక GitHub APK · ఇన్‌స్టాల్ చేయడానికి ముందు ప్యాకేజీ మరియు సంతకం గుర్తింపు ధృవీకరించబడ్డాయి</string>
+    <string name="system_player_release_ready">అప్‌డేట్ సిద్ధంగా ఉంది</string>
+    <string name="system_player_release_to">కు</string>
+    <string name="system_player_sample_rates">నమూనా రేట్లు</string>
+    <string name="system_player_sleep_active">టైమర్ యాక్టివ్</string>
+    <string name="system_player_sleep_add_fifteen">+15 నిమి</string>
+    <string name="system_player_sleep_choose_duration">సంగీతం ఎప్పుడు ఆగిపోవాలో ఎంచుకోండి</string>
+    <string name="system_player_sleep_ends_at">వద్ద ముగుస్తుంది</string>
+    <string name="system_player_sleep_fade_active">ఎండ్ ఫేడ్ యాక్టివ్</string>
+    <string name="system_player_sleep_minute_unit">నిమి</string>
+    <string name="system_player_speaker">స్పీకర్</string>
+    <string name="system_player_stream_quality">స్ట్రీమ్ నాణ్యత</string>
+    <string name="system_player_switching_output">అవుట్‌పుట్ మారుతోంది…</string>
+    <string name="system_player_system_managed">Android ద్వారా నిర్వహించబడుతుంది</string>
+    <string name="system_player_wired">వైర్డు</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">పగటిపూట వినేవాడు</string>
+    <string name="taste_card_early_riser">ప్రారంభ రైసర్</string>
+    <string name="taste_card_evening">సాయంత్రం వినేవాడు</string>
+    <string name="taste_card_explorer">ఎప్పుడూ కొత్త ఆర్టిస్టుల వెంటపడుతుంది.</string>
+    <string name="taste_card_loyal">మీరు ఇష్టపడే కళాకారులకు నమ్మకంగా ఉండండి.</string>
+    <string name="taste_card_night_owl">రాత్రి గుడ్లగూబ</string>
+    <string name="taste_card_your_sound">మీ ధ్వని</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">ఆడియో సెషన్</string>
+    <string name="technical_audio_info_bit_depth">బిట్ లోతు</string>
+    <string name="technical_audio_info_bitrate">బిట్రేట్</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">ఛానెల్‌లు</string>
+    <string name="technical_audio_info_codec">కోడెక్</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">విశ్వాసం</string>
+    <string name="technical_audio_info_container">కంటైనర్</string>
+    <string name="technical_audio_info_delivery">డెలివరీ</string>
+    <string name="technical_audio_info_engine">ఇంజిన్</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">ఈక్వలైజర్</string>
+    <string name="technical_audio_info_fallback">ఫాల్ బ్యాక్</string>
+    <string name="technical_audio_info_limiter">పరిమితి</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">శబ్దము</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">ఏదీ లేదు</string>
+    <string name="technical_audio_info_normalization">సాధారణీకరణ</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">అవుట్‌పుట్</string>
+    <string name="technical_audio_info_output_and_dsp">అవుట్‌పుట్ &amp; DSP</string>
+    <string name="technical_audio_info_path">పైప్లైన్</string>
+    <string name="technical_audio_info_preamp">ప్రీయాంప్</string>
+    <string name="technical_audio_info_processing">ప్రాసెసింగ్</string>
+    <string name="technical_audio_info_provider">ప్రొవైడర్</string>
+    <string name="technical_audio_info_quality">నాణ్యత</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">అభ్యర్థించారు</string>
+    <string name="technical_audio_info_route">మార్గం</string>
+    <string name="technical_audio_info_runtime">ఇప్పుడు ప్లే అవుతోంది</string>
+    <string name="technical_audio_info_sample_rate">నమూనా రేటు</string>
+    <string name="technical_audio_info_source">మూలం</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">స్ట్రీమ్</string>
+    <string name="technical_audio_info_subtitle">ప్రత్యక్ష ప్లేబ్యాక్ ఫార్మాట్, మూలం మరియు సిగ్నల్ మార్గం</string>
+    <string name="technical_audio_info_title">సాంకేతిక ఆడియో సమాచారం</string>
+    <string name="technical_audio_info_unavailable">నివేదించబడలేదు</string>
+    <string name="technical_audio_info_verified_source">ధృవీకరించబడిన మూలం</string>
+    <string name="technical_audio_info_virtualizer">వర్చువలైజర్</string>
+    <string name="technical_audio_info_volume">వాల్యూమ్</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">ఆల్బమ్</string>
+    <string name="track_credits_artists">కళాకారులు</string>
+    <string name="track_credits_composition">కూర్పు మరియు సాహిత్యం</string>
+    <string name="track_credits_copyright">కాపీరైట్</string>
+    <string name="track_credits_empty_body">కనెక్ట్ చేయబడిన మూలాధారాలు ఈ రికార్డింగ్ కోసం క్రెడిట్‌లను జాబితా చేయలేదు.</string>
+    <string name="track_credits_empty_title">ధృవీకరించబడిన క్రెడిట్‌లు లేవు</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">లేబుల్</string>
+    <string name="track_credits_loading">క్రెడిట్‌లను వెతుకుతోంది</string>
+    <string name="track_credits_main_artist">ప్రధాన కళాకారుడు</string>
+    <string name="track_credits_open_artist">ఓపెన్ ఆర్టిస్ట్</string>
+    <string name="track_credits_other_credits">ఇతర క్రెడిట్‌లు</string>
+    <string name="track_credits_participating_artist">ఫీచర్ చేసిన కళాకారుడు</string>
+    <string name="track_credits_performance">ప్రదర్శకులు మరియు సంగీతకారులు</string>
+    <string name="track_credits_phonographic_copyright">ఫోనోగ్రాఫిక్ కాపీరైట్</string>
+    <string name="track_credits_production">ఉత్పత్తి మరియు ఇంజనీరింగ్</string>
+    <string name="track_credits_release">సమాచారాన్ని విడుదల చేయండి</string>
+    <string name="track_credits_release_date">విడుదలైంది</string>
+    <string name="track_credits_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="track_credits_source_prefix">మూలం</string>
+    <string name="track_credits_title">పాట క్రెడిట్స్</string>
+    <string name="track_credits_unavailable_body">ఈ రికార్డింగ్ కోసం క్రెడిట్‌లు కనుగొనబడలేదు లేదా ధృవీకరించబడలేదు.</string>
+    <string name="track_credits_unavailable_title">క్రెడిట్‌లు అందుబాటులో లేవు</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">వ్రాసినది</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">ఇష్టం లేదు</string>
+    <string name="track_dislike_remove_dislike">అయిష్టాన్ని తొలగించండి</string>
+    <string name="track_dislike_skipped">ఆటోప్లేలో దాటవేయబడింది</string>
+    <string name="track_dislike_undo">అన్డు</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">సమకాలీకరించబడిన సాహిత్యం ఇప్పుడు ప్లేయర్‌లోనే ఉంటుంది.</string>
+    <string name="update_release_highlights_2512_1">వీడియో మోడ్ ఇప్పుడు అందుబాటులో ఉన్న నాణ్యతను ఎంచుకోవడానికి మిమ్మల్ని అనుమతిస్తుంది మరియు అనుకూల ప్రసారాలను మరింత విశ్వసనీయంగా నిర్వహిస్తుంది.</string>
+    <string name="update_release_highlights_2512_2">రేడియో, క్యూ మరియు డిస్కవరీ డూప్లికేట్ రికార్డింగ్‌లను నివారించడం మరియు తీసివేతలను గౌరవించడంలో మెరుగైన పనిని చేస్తాయి.</string>
+    <string name="update_release_highlights_2512_3">శోధన ప్లేజాబితాలు మరియు బహుళ-లింక్ భాగస్వామ్యం తనిఖీ మరియు నిర్వహించడం సులభం.</string>
+    <string name="update_release_release_from">నుండి</string>
+    <string name="update_release_release_highlights">కీలక మార్పులు</string>
+    <string name="update_release_release_protection">రక్షిత నవీకరణ</string>
+    <string name="update_release_release_protection_detail">అధికారిక GitHub APK · ఇన్‌స్టాల్ చేయడానికి ముందు ప్యాకేజీ మరియు సంతకం గుర్తింపు ధృవీకరించబడ్డాయి</string>
+    <string name="update_release_release_ready">అప్‌డేట్ సిద్ధంగా ఉంది</string>
+    <string name="update_release_release_to">కు</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">సమకాలీకరించబడిన సాహిత్యం ఇప్పుడు ప్లేయర్‌లోనే ఉంటుంది.</string>
+    <string name="update_2512_highlight_1">వీడియో మోడ్ ఇప్పుడు అందుబాటులో ఉన్న నాణ్యతను ఎంచుకోవడానికి మిమ్మల్ని అనుమతిస్తుంది మరియు అనుకూల ప్రసారాలను మరింత విశ్వసనీయంగా నిర్వహిస్తుంది.</string>
+    <string name="update_2512_highlight_2">రేడియో, క్యూ మరియు డిస్కవరీ డూప్లికేట్ రికార్డింగ్‌లను నివారించడం మరియు తీసివేతలను గౌరవించడంలో మెరుగైన పనిని చేస్తాయి.</string>
+    <string name="update_2512_highlight_3">శోధన ప్లేజాబితాలు మరియు బహుళ-లింక్ భాగస్వామ్యం తనిఖీ మరియు నిర్వహించడం సులభం.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">యాక్సెస్ కోల్పోయింది - మళ్లీ లింక్</string>
+    <string name="vault_sync_file_access_refused">ఈ యాప్ ఫైల్‌కి యాక్సెస్‌ని ఉంచలేదు; మరొక స్థానాన్ని ఎంచుకోండి</string>
+    <string name="vault_sync_file_backup_saved_not_synced">బ్యాకప్ సేవ్ చేయబడింది, సమకాలీకరణ ఫైల్ నవీకరించబడలేదు</string>
+    <string name="vault_sync_file_create">సమకాలీకరణ ఫైల్‌ను సృష్టించండి</string>
+    <string name="vault_sync_file_create_subtitle">Google డిస్క్ లేదా మరొక క్లౌడ్ యాప్‌లో బ్యాకప్‌ను సేవ్ చేస్తుంది</string>
+    <string name="vault_sync_file_link_failed">సమకాలీకరణ ఫైల్‌ని లింక్ చేయడం సాధ్యపడలేదు</string>
+    <string name="vault_sync_file_never_updated">ఇంకా అప్‌డేట్ కాలేదు</string>
+    <string name="vault_sync_file_paused">మీరు పునరుద్ధరించే వరకు నవీకరణలు పాజ్ చేయబడతాయి లేదా ఇప్పుడే నవీకరించు నొక్కండి</string>
+    <string name="vault_sync_file_restore">సమకాలీకరణ ఫైల్ నుండి పునరుద్ధరించండి</string>
+    <string name="vault_sync_file_restore_subtitle">మీ డేటాను భర్తీ చేయడానికి ముందు ఫైల్‌ని తనిఖీ చేస్తుంది</string>
+    <string name="vault_sync_file_section">ఇతర పరికరాలు</string>
+    <string name="vault_sync_file_steps">1. సమకాలీకరణ ఫైల్‌ను సృష్టించండి మరియు పికర్‌లో Google డిస్క్‌ని ఎంచుకోండి.\n2. Levyra ప్రతి బ్యాకప్ తర్వాత దానిని నవీకరిస్తుంది.\n3. మీ ఇతర పరికరంలో \"ఇప్పటికే ఉన్న సమకాలీకరణ ఫైల్‌ను ఉపయోగించండి\"ని నొక్కండి మరియు పునరుద్ధరించండి.</string>
+    <string name="vault_sync_file_title">సమకాలీకరణ ఫైల్ (Google డిస్క్)</string>
+    <string name="vault_sync_file_unlink">అన్‌లింక్ చేయండి</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra దీన్ని నవీకరించడం ఆపివేస్తుంది; ఫైల్ క్లౌడ్‌లో ఉంటుంది</string>
+    <string name="vault_sync_file_update_done">సమకాలీకరణ ఫైల్ నవీకరించబడింది</string>
+    <string name="vault_sync_file_update_failed">సమకాలీకరణ ఫైల్‌ను అప్‌డేట్ చేయడం సాధ్యపడలేదు</string>
+    <string name="vault_sync_file_update_now">ఇప్పుడే నవీకరించండి</string>
+    <string name="vault_sync_file_update_now_subtitle">సమకాలీకరణ ఫైల్‌కి తాజా బ్యాకప్‌ను వ్రాస్తుంది</string>
+    <string name="vault_sync_file_updated_format">{time} నవీకరించబడింది</string>
+    <string name="vault_sync_file_use_existing">ఇప్పటికే ఉన్న సమకాలీకరణ ఫైల్‌ని ఉపయోగించండి</string>
+    <string name="vault_sync_file_use_existing_subtitle">మరొక పరికరంలో సృష్టించబడిన ఫైల్‌ను ఎంచుకోండి</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">ఇప్పటికే దిగుమతి ప్రోగ్రెస్‌లో ఉంది.</string>
+    <string name="playlist_import_dismiss">దిగుమతి సూచనను దాచండి</string>
+    <string name="playlist_import_failure">దిగుమతి విఫలమైంది. లింక్ లేదా బ్యాకప్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_failure_auth_required">ఖాతా లేకుండా ఈ సేవ చదవబడదు. ప్లేజాబితాను ఫైల్‌కి ఎగుమతి చేయండి మరియు దానిని ఇక్కడ దిగుమతి చేయండి.</string>
+    <string name="playlist_import_failure_file_malformed">ఫైల్ చదవడం సాధ్యం కాలేదు. ఇది చెల్లుబాటు అయ్యే ప్లేజాబితా ఎగుమతి అని తనిఖీ చేయండి.</string>
+    <string name="playlist_import_failure_invalid_input">లింక్ లేదా బ్యాకప్ గుర్తించబడలేదు. దాన్ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_failure_network">దిగుమతి చేస్తున్నప్పుడు నెట్‌వర్క్ లోపం సంభవించింది. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_failure_no_matches">Levyra కేటలాగ్‌లో అనుకూల ట్రాక్‌లు ఏవీ సరిపోలలేదు.</string>
+    <string name="playlist_import_failure_no_usable_tracks">ఈ ప్లేజాబితాలో ట్రాక్‌లు ఏవీ కనుగొనబడలేదు.</string>
+    <string name="playlist_import_failure_not_a_playlist">ఈ లింక్ పాట, ఆల్బమ్ లేదా ఆర్టిస్ట్‌ని సూచిస్తుంది, ప్లేజాబితా కాదు.</string>
+    <string name="playlist_import_failure_not_available">ఈ ప్లేజాబితా చదవబడదు. ఇది పబ్లిక్ మరియు యాక్సెస్ చేయగలదని నిర్ధారించుకోండి.</string>
+    <string name="playlist_import_failure_provider_changed">సంగీత సేవ గుర్తించబడని ఆకృతిని అందించింది. తర్వాత మళ్లీ ప్రయత్నించండి లేదా అనుకూల బ్యాకప్‌ని ఉపయోగించండి.</string>
+    <string name="playlist_import_failure_rate_limited">సేవ అభ్యర్థనలను పరిమితం చేస్తోంది. ఒక క్షణం వేచి ఉండి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_failure_storage">ప్లేజాబితా సేవ్ చేయబడలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_failure_too_large">ఈ ప్లేజాబితా మద్దతు ఉన్న దిగుమతి పరిమితిని మించిపోయింది{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">ఖాతా లేకుండా ఈ సేవ చదవబడదు. ప్లేజాబితాను ఫైల్‌కి ఎగుమతి చేయండి మరియు దానిని ఇక్కడ దిగుమతి చేయండి.</string>
+    <string name="playlist_import_limit_suffix">: గరిష్ట %1$d ట్రాక్‌లు</string>
+    <string name="playlist_import_started">ప్లేజాబితాను దిగుమతి చేస్తోంది...</string>
+    <string name="playlist_import_success_partial_tpl">%2$d యొక్క %1$d ట్రాక్‌లు %3$sలోకి దిగుమతి చేయబడ్డాయి</string>
+    <string name="playlist_import_success_tpl">%1$d ట్రాక్‌లు %2$sలోకి దిగుమతి చేయబడ్డాయి</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">ప్లేజాబితాని దిగుమతి చేయండి</string>
+    <string name="playlist_import_hub_hero_title">మీ ప్లేజాబితాను దిగుమతి చేసుకోండి</string>
+    <string name="playlist_import_hub_hero_subtitle">లింక్‌ను అతికించండి లేదా ఫైల్‌ను ఎంచుకోండి. Levyra సేవను గుర్తిస్తుంది, ప్రతి రికార్డింగ్‌ను కనుగొంటుంది మరియు సేవ్ చేయడానికి ముందు ఏదైనా అనిశ్చితంగా తనిఖీ చేయడానికి మిమ్మల్ని అనుమతిస్తుంది.</string>
+    <string name="playlist_import_hub_input_placeholder">ప్లేజాబితా లింక్‌ను అతికించండి</string>
+    <string name="playlist_import_hub_paste">అతికించండి</string>
+    <string name="playlist_import_hub_choose_file">ఫైల్‌ని ఎంచుకోండి</string>
+    <string name="playlist_import_hub_start">ప్లేజాబితాను చదవండి</string>
+    <string name="playlist_import_hub_detected">{source} కనుగొనబడింది</string>
+    <string name="playlist_import_hub_supported_title">తో పని చేస్తుంది</string>
+    <string name="playlist_import_hub_share_hint">చిట్కా: Spotify, YouTube Music లేదా మీ బ్రౌజర్‌లో, భాగస్వామ్యం నొక్కండి మరియు Levyraని ఎంచుకోండి.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud మరియు Amazon Music ప్లేజాబితాలను చదవడానికి ఖాతా అవసరం. వాటిని CSVకి ఎగుమతి చేయండి మరియు ఫైల్‌ను దిగుమతి చేయండి.</string>
+    <string name="playlist_import_hub_resume_title">ప్లేజాబితా దిగుమతిని పునఃప్రారంభించండి</string>
+    <string name="playlist_import_hub_resume">పునఃప్రారంభించండి</string>
+    <string name="playlist_import_hub_discard">విస్మరించండి</string>
+    <string name="playlist_import_hub_resume_progress">{total} యొక్క {done} తనిఖీ చేయబడింది</string>
+    <string name="playlist_import_hub_preference_title">మ్యాచ్ ప్రాధాన్యత</string>
+    <string name="playlist_import_hub_pref_smart">తెలివైన</string>
+    <string name="playlist_import_hub_pref_local">స్థానికంగా ప్రాధాన్యత ఇవ్వండి</string>
+    <string name="playlist_import_hub_pref_online">ఆన్‌లైన్‌లో ప్రాధాన్యత ఇవ్వండి</string>
+    <string name="playlist_import_hub_pref_smart_hint">అదే రికార్డింగ్ అయినప్పుడు మాత్రమే స్థానిక ఫైల్‌ని ఉపయోగిస్తుంది</string>
+    <string name="playlist_import_hub_reading">{source} ప్లేజాబితాను చదవడం</string>
+    <string name="playlist_import_hub_fetched">{total} యొక్క {done} ట్రాక్‌లు చదవబడ్డాయి</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} ట్రాక్‌లు చదవబడ్డాయి</string>
+    <string name="playlist_import_hub_matching">{total} యొక్క {done} సరిపోలిక</string>
+    <string name="playlist_import_hub_checking">అనిశ్చిత సరిపోలికలను తనిఖీ చేస్తోంది</string>
+    <string name="playlist_import_hub_preparing">సమీక్షను సిద్ధం చేస్తోంది</string>
+    <string name="playlist_import_hub_cancel">రద్దు చేయి</string>
+    <string name="playlist_import_hub_hide">నేపథ్యంలో కొనసాగించండి</string>
+    <string name="playlist_import_hub_incomplete_title">ప్లేజాబితా పాక్షికంగా మాత్రమే చదవదగినది</string>
+    <string name="playlist_import_hub_incomplete_body">{total} ట్రాక్‌లలో {read} మాత్రమే {source} నుండి చదవబడుతుంది.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} ఈ ప్లేజాబితా యొక్క మొదటి {read} ట్రాక్‌లను మాత్రమే అందించింది.</string>
+    <string name="playlist_import_hub_incomplete_hint">పూర్తి ప్లేజాబితా కోసం, దానిని CSVకి ఎగుమతి చేయండి (ఉదాహరణకు Exportify లేదా TuneMyMusicతో) మరియు ఫైల్‌ను దిగుమతి చేయండి.</string>
+    <string name="playlist_import_hub_import_partial">ఈ {read} ట్రాక్‌లను దిగుమతి చేయండి</string>
+    <string name="playlist_import_hub_review_title">దిగుమతిని సమీక్షించండి</string>
+    <string name="playlist_import_hub_match_percent">{percent}% సరిపోలింది</string>
+    <string name="playlist_import_hub_filter_all">అన్నీ</string>
+    <string name="playlist_import_hub_filter_matched">సరిపోలింది</string>
+    <string name="playlist_import_hub_filter_review">సమీక్షించండి</string>
+    <string name="playlist_import_hub_filter_missing">తప్పిపోయింది</string>
+    <string name="playlist_import_hub_filter_repeats">పునరావృతమవుతుంది</string>
+    <string name="playlist_import_hub_status_matched">సరిపోలింది</string>
+    <string name="playlist_import_hub_status_review">తనిఖీ చేయండి</string>
+    <string name="playlist_import_hub_status_missing">దొరకలేదు</string>
+    <string name="playlist_import_hub_status_skipped">దాటవేయబడింది</string>
+    <string name="playlist_import_hub_conf_exact">ఖచ్చితమైన మ్యాచ్</string>
+    <string name="playlist_import_hub_conf_excellent">అద్భుతమైన మ్యాచ్</string>
+    <string name="playlist_import_hub_conf_good">మంచి మ్యాచ్</string>
+    <string name="playlist_import_hub_conf_review">సమీక్ష అవసరం</string>
+    <string name="playlist_import_hub_conf_unresolved">పరిష్కరించబడలేదు</string>
+    <string name="playlist_import_hub_local">స్థానిక</string>
+    <string name="playlist_import_hub_online">ఆన్‌లైన్</string>
+    <string name="playlist_import_hub_repeated_note">మూలంలో పునరావృతమైంది</string>
+    <string name="playlist_import_hub_collision_note">మరో పాటకి అదే మ్యాచ్</string>
+    <string name="playlist_import_hub_ready_attention">{ready} సిద్ధంగా ఉంది · {attention}కి శ్రద్ధ అవసరం</string>
+    <string name="playlist_import_hub_import_action">{count} ట్రాక్‌లను దిగుమతి చేయండి</string>
+    <string name="playlist_import_hub_accept_suggestions">{count} సూచనలను ఆమోదించండి</string>
+    <string name="playlist_import_hub_merged_note">{count} పునరావృత ఎంట్రీలు ఒకసారి జోడించబడతాయి</string>
+    <string name="playlist_import_hub_playlist_name">ప్లేజాబితా పేరు</string>
+    <string name="playlist_import_hub_sheet_source">మూలం లో</string>
+    <string name="playlist_import_hub_sheet_selected">ఎంపిక చేయబడింది</string>
+    <string name="playlist_import_hub_sheet_alternatives">ఇతర అభ్యర్థులు</string>
+    <string name="playlist_import_hub_use_match">ఈ మ్యాచ్ ఉపయోగించండి</string>
+    <string name="playlist_import_hub_search_manually">మానవీయంగా శోధించండి</string>
+    <string name="playlist_import_hub_search_local">స్థానిక లైబ్రరీ</string>
+    <string name="playlist_import_hub_search_online">ఆన్‌లైన్ కేటలాగ్</string>
+    <string name="playlist_import_hub_search_placeholder">శీర్షిక, కళాకారుడు</string>
+    <string name="playlist_import_hub_skip_track">ఈ ట్రాక్‌ని దాటవేయి</string>
+    <string name="playlist_import_hub_restore_auto">స్వయంచాలక ఎంపికను పునరుద్ధరించండి</string>
+    <string name="playlist_import_hub_no_results">ఫలితాలు లేవు</string>
+    <string name="playlist_import_hub_why_title">ఎందుకు ఈ మ్యాచ్</string>
+    <string name="playlist_import_hub_r_title_exact">టైటిల్ మ్యాచ్‌లు</string>
+    <string name="playlist_import_hub_r_title_close">టైటిల్ చాలా పోలి ఉంటుంది</string>
+    <string name="playlist_import_hub_r_title_weak">శీర్షిక పాక్షికంగా మాత్రమే సరిపోతుంది</string>
+    <string name="playlist_import_hub_r_artist_exact">ఆర్టిస్ట్ మ్యాచ్‌లు</string>
+    <string name="playlist_import_hub_r_artist_partial">కళాకారుడు పాక్షికంగా సరిపోలాడు</string>
+    <string name="playlist_import_hub_r_artist_featured">మూల కళాకారుడు మాత్రమే ఫీచర్ చేయబడ్డాడు</string>
+    <string name="playlist_import_hub_r_artist_mismatch">విభిన్న కళాకారుడు</string>
+    <string name="playlist_import_hub_r_album_same">అదే ఆల్బమ్</string>
+    <string name="playlist_import_hub_r_album_different">విభిన్న ఆల్బమ్ లేదా సంకలనం</string>
+    <string name="playlist_import_hub_r_duration">పొడవు {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">పొడవు తెలియదు</string>
+    <string name="playlist_import_hub_r_version_match">అదే వెర్షన్</string>
+    <string name="playlist_import_hub_r_version_conflict">విభిన్న వెర్షన్: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">స్పష్టమైన మరియు శుభ్రమైన సంస్కరణలు విభిన్నంగా ఉంటాయి</string>
+    <string name="playlist_import_hub_r_isrc">అదే ISRC రికార్డింగ్ కోడ్</string>
+    <string name="playlist_import_hub_r_direct">మూలం వలె అదే ట్రాక్</string>
+    <string name="playlist_import_hub_r_song">అఫీషియల్ సాంగ్ రిలీజ్</string>
+    <string name="playlist_import_hub_r_video">వినియోగదారు అప్‌లోడ్ చేసిన వీడియో</string>
+    <string name="playlist_import_hub_r_unavailable">అందుబాటులో లేదు</string>
+    <string name="playlist_import_hub_summary_title">ప్లేజాబితా దిగుమతి చేయబడింది</string>
+    <string name="playlist_import_hub_summary_updated">ప్లేజాబితా నవీకరించబడింది</string>
+    <string name="playlist_import_hub_summary_imported">{count} ట్రాక్‌లు దిగుమతి చేయబడ్డాయి</string>
+    <string name="playlist_import_hub_summary_skipped">{count} దాటవేయబడింది</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} కనుగొనబడలేదు</string>
+    <string name="playlist_import_hub_summary_review">{count} సమీక్షకు మిగిలి ఉంది</string>
+    <string name="playlist_import_hub_summary_manual">{count} మీరు మార్చారు</string>
+    <string name="playlist_import_hub_view_playlist">ప్లేజాబితాను వీక్షించండి</string>
+    <string name="playlist_import_hub_fix_missing">తప్పిపోయిన ట్రాక్‌లను పరిష్కరించండి</string>
+    <string name="playlist_import_hub_retry_unresolved">పరిష్కరించబడలేదు</string>
+    <string name="playlist_import_hub_copy_report">నివేదికను కాపీ చేయండి</string>
+    <string name="playlist_import_hub_report_copied">నివేదిక కాపీ చేయబడింది</string>
+    <string name="playlist_import_hub_done">పూర్తయింది</string>
+    <string name="playlist_import_hub_failure_title">దిగుమతిని కొనసాగించడం సాధ్యం కాలేదు</string>
+    <string name="playlist_import_hub_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="playlist_import_hub_back">వెనక్కి</string>
+    <string name="playlist_import_hub_f_unsupported">ఖాతా లేకుండా ఈ సేవ చదవబడదు. ప్లేజాబితాను ఫైల్‌కి ఎగుమతి చేయండి మరియు దానిని ఇక్కడ దిగుమతి చేయండి.</string>
+    <string name="playlist_import_hub_f_auth">{source} ప్లేజాబితాలను చదవడానికి ఖాతా అవసరం. Levyra దీన్ని ఎప్పుడూ అడగదు: ప్లేజాబితాను CSVకి ఎగుమతి చేయండి మరియు ఫైల్‌ను దిగుమతి చేయండి.</string>
+    <string name="playlist_import_hub_f_not_playlist">ఈ లింక్ పాట, ఆల్బమ్ లేదా ఆర్టిస్ట్‌ని సూచిస్తుంది, ప్లేజాబితా కాదు.</string>
+    <string name="playlist_import_hub_f_rate_limited">సేవ అభ్యర్థనలను పరిమితం చేస్తోంది. ఒక క్షణం వేచి ఉండి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="playlist_import_hub_f_malformed">ఫైల్ చదవడం సాధ్యం కాలేదు. ఇది చెల్లుబాటు అయ్యే ప్లేజాబితా ఎగుమతి అని తనిఖీ చేయండి.</string>
+    <string name="playlist_import_hub_f_no_tracks">ఈ ప్లేజాబితాలో ట్రాక్‌లు ఏవీ కనుగొనబడలేదు.</string>
+    <string name="playlist_import_hub_change_match">మ్యాచ్ మార్చండి</string>
+    <string name="playlist_import_hub_change_match_conflict">ఆ ట్రాక్ ఇప్పటికే ఈ ప్లేజాబితాలో ఉంది.</string>
+    <string name="playlist_import_hub_status_description">మ్యాచ్ స్థితి: {status}</string>
+    <string name="playlist_import_hub_import_another">మరొక ప్లేజాబితాను దిగుమతి చేయండి</string>
+    <string name="playlist_import_hub_status_error">శోధన అందుబాటులో లేదు</string>
+</resources>

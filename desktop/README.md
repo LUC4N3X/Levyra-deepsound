@@ -119,7 +119,7 @@ Desktop releases are created with `--latest=false`, so the Android release remai
 
 ## Languages
 
-The desktop version compiles the same localization catalog used by the Android APK. All 47 selectable languages are supported:
+The desktop version compiles the same `l10n/app` translations used by the Android APK, plus `l10n/desktop` for the Windows and Linux only labels. All 47 selectable languages are supported:
 
 - English
 - Italiano

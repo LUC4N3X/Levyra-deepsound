@@ -45,7 +45,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.LevyraTitleBar
 import com.luc4n3x.levyra.desktop.app.ui.components.TextInputFocus
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraIconPainter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
-import com.luc4n3x.levyra.desktop.app.ui.i18n.stringsFor
+import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
 import com.luc4n3x.levyra.desktop.app.ui.player.MiniPlayerWindow
 import com.luc4n3x.levyra.desktop.app.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.desktop.core.model.ThemeMode
@@ -96,7 +96,7 @@ fun main(args: Array<String>) {
         val playback by chromePlaybackFlow.collectAsState(
             initial = container.appModel.relayController.playerState.value.withoutTransientUiTicks()
         )
-        val strings = stringsFor(settings.language)
+        val strings = rememberDesktopStrings(settings.language)
 
         setSingletonImageLoaderFactory { context ->
             ImageLoader.Builder(context)
@@ -194,8 +194,10 @@ fun main(args: Array<String>) {
             onDispose { mediaKeys?.stop(); linuxMedia?.close() }
         }
 
+        val activeStrings = strings ?: return@application
+
         LevyraTray(
-            strings = strings,
+            strings = activeStrings,
             playbackController = container.playbackController,
             trackTooltip = playback.current?.let { track ->
                 listOf(track.title, track.artist)
@@ -214,7 +216,7 @@ fun main(args: Array<String>) {
             onCloseRequest = ::closeWindow,
             state = windowState,
             visible = windowVisible,
-            title = strings.appName,
+            title = activeStrings.appName,
             icon = levyraIconPainter(),
             onKeyEvent = { event ->
                 val action = DesktopShortcuts.resolve(event, TextInputFocus.active)
@@ -273,14 +275,14 @@ fun main(args: Array<String>) {
                     LevyraTheme(themeMode = settings.themeMode) {
                         LevyraTitleBar(
                             caption = activeCaption,
-                            searchLabel = strings.searchPlaceholder,
-                            miniPlayerLabel = strings.miniPlayer.takeIf { playback.current != null },
+                            searchLabel = activeStrings.searchPlaceholder,
+                            miniPlayerLabel = activeStrings.miniPlayer.takeIf { playback.current != null },
                             miniPlayerActive = miniPlayerVisible,
                             maximized = windowState.placement == WindowPlacement.Maximized,
-                            minimizeLabel = strings.windowMinimize,
-                            maximizeLabel = strings.windowMaximize,
-                            restoreLabel = strings.windowRestore,
-                            closeLabel = strings.close,
+                            minimizeLabel = activeStrings.windowMinimize,
+                            maximizeLabel = activeStrings.windowMaximize,
+                            restoreLabel = activeStrings.windowRestore,
+                            closeLabel = activeStrings.close,
                             onSearch = { container.appModel.navigate(Destination.SEARCH) },
                             onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
                             onMinimize = { windowState.isMinimized = true },
@@ -313,7 +315,7 @@ fun main(args: Array<String>) {
             MiniPlayerHost(
                 container = container,
                 library = library,
-                strings = strings,
+                strings = activeStrings,
                 themeMode = settings.themeMode,
                 onOpenMain = ::showMainWindow,
                 onClose = { miniPlayerVisible = false }

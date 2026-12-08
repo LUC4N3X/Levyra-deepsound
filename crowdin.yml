@@ -1,0 +1,163 @@
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+base_path: .
+base_url: https://api.crowdin.com
+preserve_hierarchy: true
+
+commit_message: 'l10n: update translations from Crowdin'
+append_commit_message: false
+
+files:
+  - source: /l10n/app/values/*.xml
+    translation: /l10n/app/values-%android_code%/%original_file_name%
+    type: android
+    languages_mapping:
+      android_code:
+        ar: ar
+        bg: bg
+        bn: bn
+        ca: ca
+        cs: cs
+        da: da
+        de: de
+        el: el
+        es-ES: es
+        et: et
+        fa: fa
+        fi: fi
+        fil: b+fil
+        fr: fr
+        gu-IN: gu
+        he: b+he
+        hi: hi
+        hr: hr
+        hu: hu
+        id: b+id
+        it: it
+        ja: ja
+        kk: kk
+        ko: ko
+        mr: mr
+        ms: ms
+        nb: nb
+        nl: nl
+        pl: pl
+        pt-BR: pt-rBR
+        pt-PT: pt
+        ro: ro
+        ru: ru
+        sk: sk
+        sq: sq
+        sr: sr
+        sv-SE: sv
+        ta: ta
+        te: te
+        th: th
+        tr: tr
+        uk: uk
+        ur-PK: ur
+        vi: vi
+        zh-CN: b+zh+Hans
+        zh-TW: b+zh+Hant
+  - source: /l10n/desktop/values/*.xml
+    translation: /l10n/desktop/values-%android_code%/%original_file_name%
+    type: android
+    languages_mapping:
+      android_code:
+        ar: ar
+        bg: bg
+        bn: bn
+        ca: ca
+        cs: cs
+        da: da
+        de: de
+        el: el
+        es-ES: es
+        et: et
+        fa: fa
+        fi: fi
+        fil: b+fil
+        fr: fr
+        gu-IN: gu
+        he: b+he
+        hi: hi
+        hr: hr
+        hu: hu
+        id: b+id
+        it: it
+        ja: ja
+        kk: kk
+        ko: ko
+        mr: mr
+        ms: ms
+        nb: nb
+        nl: nl
+        pl: pl
+        pt-BR: pt-rBR
+        pt-PT: pt
+        ro: ro
+        ru: ru
+        sk: sk
+        sq: sq
+        sr: sr
+        sv-SE: sv
+        ta: ta
+        te: te
+        th: th
+        tr: tr
+        uk: uk
+        ur-PK: ur
+        vi: vi
+        zh-CN: b+zh+Hans
+        zh-TW: b+zh+Hant
+  - source: /app/src/main/res/values/strings.xml
+    translation: /app/src/main/res/values-%android_code%/%original_file_name%
+    type: android
+    languages_mapping:
+      android_code:
+        ar: ar
+        bg: bg
+        bn: bn
+        ca: ca
+        cs: cs
+        da: da
+        de: de
+        el: el
+        es-ES: es
+        et: et
+        fa: fa
+        fi: fi
+        fil: b+fil
+        fr: fr
+        gu-IN: gu
+        he: b+he
+        hi: hi
+        hr: hr
+        hu: hu
+        id: b+id
+        it: it
+        ja: ja
+        kk: kk
+        ko: ko
+        mr: mr
+        ms: ms
+        nb: nb
+        nl: nl
+        pl: pl
+        pt-BR: pt-rBR
+        pt-PT: pt
+        ro: ro
+        ru: ru
+        sk: sk
+        sq: sq
+        sr: sr
+        sv-SE: sv
+        ta: ta
+        te: te
+        th: th
+        tr: tr
+        uk: uk
+        ur-PK: ur
+        vi: vi
+        zh-CN: b+zh+Hans
+        zh-TW: b+zh+Hant

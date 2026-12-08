@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Hittade länkar: {n}</string>
+    <string name="bulk_link_capture_duplicates">Dubbletter: {n}</string>
+    <string name="bulk_link_capture_found">Hittade låtar: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Ingen låt kändes igen i länkarna</string>
+    <string name="bulk_link_capture_playlist_name">Fångade länkar</string>
+    <string name="bulk_link_capture_resolving">Länkar att kontrollera: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Spara spellista</string>
+    <string name="bulk_link_capture_title">Flera länkar</string>
+    <string name="bulk_link_capture_unrecognized">Känns inte igen: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Virtuella högtalare för hörlurar. Valfritt; originalljud när det är avstängt.</string>
+    <string name="headphone_audio_title">Hörlursrymd</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Laddar tillfälligt ned kommande låtar till cachen så att lyssnandet fortsätter även med instabil anslutning. Kan använda mer data och lagringsutrymme.</string>
+    <string name="advanced_prefetch_mobile_description">Förladda kommande låtar även via mobildata. Kan använda mycket data.</string>
+    <string name="advanced_prefetch_mobile_title">Använd mobildata</string>
+    <string name="advanced_prefetch_off">Av</string>
+    <string name="advanced_prefetch_title">Avancerad förinläsning</string>
+    <string name="advanced_prefetch_tracks_template">{count} låtar</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Mer av %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Avbryt nedladdning</string>
+    <string name="artist_catalog_cancel_download_body">Låtar som redan laddats ned finns kvar på enheten. Låtar i kön laddas inte ned.</string>
+    <string name="artist_catalog_cancel_download_title">Avbryta nedladdningen?</string>
+    <string name="artist_catalog_download_all_songs">Ladda ned alla låtar</string>
+    <string name="artist_catalog_download_started_hint">Nedladdningen har startat. Tryck på Ladda ned igen för att avbryta</string>
+    <string name="artist_catalog_keep_downloading">Fortsätt</string>
+    <string name="artist_catalog_play_all_songs">Spela alla låtar</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Uppspelning</string>
+    <string name="audio_tabs_smart">Smart</string>
+    <string name="audio_tabs_sound">Ljud</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Analyserade låtar</string>
+    <string name="auto_mix_analysis_cache">Analyscache</string>
+    <string name="auto_mix_automatic">Automatisk stil</string>
+    <string name="auto_mix_automatic_detail">Väljer beatmix, loop, bass swap eller filter sweep för varje låtpar</string>
+    <string name="auto_mix_balanced">Balanserad</string>
+    <string name="auto_mix_beats">slag</string>
+    <string name="auto_mix_cancel">Avbryt</string>
+    <string name="auto_mix_clear">Rensa</string>
+    <string name="auto_mix_club">Klubb</string>
+    <string name="auto_mix_crossfade">Övertoning</string>
+    <string name="auto_mix_delete">Radera</string>
+    <string name="auto_mix_description">Taktmatchade övergångar som analyseras på den här enheten. När två låtar inte passar ihop används en vanlig övertoning.</string>
+    <string name="auto_mix_download">Ladda ned</string>
+    <string name="auto_mix_downloading">Laddar ned</string>
+    <string name="auto_mix_failed">Nedladdningen misslyckades</string>
+    <string name="auto_mix_gapless">Utan pauser</string>
+    <string name="auto_mix_harmonic">Harmonisk mixning</string>
+    <string name="auto_mix_harmonic_detail">Föredrar övergångar mellan kompatibla tonarter</string>
+    <string name="auto_mix_installed">Installerad</string>
+    <string name="auto_mix_intensity">Mixintensitet</string>
+    <string name="auto_mix_key">Tonart</string>
+    <string name="auto_mix_length">Längd</string>
+    <string name="auto_mix_loop">Loop</string>
+    <string name="auto_mix_model">Neural taktmodell</string>
+    <string name="auto_mix_model_detail">Valfri nedladdning. Förbättrar identifieringen av slag och taktettor; utan den används signalanalys.</string>
+    <string name="auto_mix_neural">Neural analys</string>
+    <string name="auto_mix_not_installed">Inte installerad</string>
+    <string name="auto_mix_now_playing">Spelas nu</string>
+    <string name="auto_mix_off">Av</string>
+    <string name="auto_mix_phase_analyzing">Analyserar låtar</string>
+    <string name="auto_mix_phase_fallback">Använder vanlig övertoning</string>
+    <string name="auto_mix_phase_idle">Väntar på nästa övergång</string>
+    <string name="auto_mix_phase_mixing">Mixar</string>
+    <string name="auto_mix_phase_off">AutoMix är av</string>
+    <string name="auto_mix_phase_ready">Övergången är klar</string>
+    <string name="auto_mix_phase_unavailable">Pausad: inte kompatibel med nuvarande uppspelningsinställningar</string>
+    <string name="auto_mix_signal">Signalanalys</string>
+    <string name="auto_mix_smart_loop_detail">Loopar 4–32 slag av slutet när nästa låt behöver ett längre intro</string>
+    <string name="auto_mix_studio_detail">Live-vy av den aktuella övergången</string>
+    <string name="auto_mix_subtle">Diskret</string>
+    <string name="auto_mix_tempo_change">Tempoändring</string>
+    <string name="auto_mix_transition">Övergång</string>
+    <string name="auto_mix_transition_point">Övergångspunkt</string>
+    <string name="auto_mix_transitions">Övergångar</string>
+    <string name="auto_mix_unsupported">Ingår inte i den här versionen. Signalanalys används.</string>
+    <string name="auto_mix_up_next">Härnäst</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Ladda ned gillade låtar automatiskt</string>
+    <string name="automation_auto_download_favorites_subtitle">Köar en nedladdning när du gillar en låt</string>
+    <string name="automation_automation">Automatiseringar</string>
+    <string name="automation_bedtime">Nattschema</string>
+    <string name="automation_bedtime_subtitle">Startar sovtimern automatiskt</string>
+    <string name="automation_bluetooth_resume">Återuppta uppspelning vid Bluetooth-återanslutning</string>
+    <string name="automation_bluetooth_resume_subtitle">Endast efter en paus orsakad av förlorad ljudenhet</string>
+    <string name="automation_choose_csv">Välj CSV</string>
+    <string name="automation_duration">Längd</string>
+    <string name="automation_fade_out">Tona ut</string>
+    <string name="automation_fade_out_subtitle">Sänker volymen innan uppspelningen stoppas</string>
+    <string name="automation_import_failed">Importen misslyckades</string>
+    <string name="automation_importing">Importerar…</string>
+    <string name="automation_matched">Hittade</string>
+    <string name="automation_pause_on_mute">Pausa när volymen är avstängd</string>
+    <string name="automation_pause_on_mute_subtitle">Pausar uppspelningen när medievolymen når noll</string>
+    <string name="automation_playlist_name_label">Spellistans namn</string>
+    <string name="automation_repeat">Upprepa</string>
+    <string name="automation_skip_unrecoverable">Hoppa över spår efter ett oåterkalleligt fel</string>
+    <string name="automation_skip_unrecoverable_subtitle">Endast efter att de vanliga återställningsförsöken misslyckats</string>
+    <string name="automation_spotify_csv_subtitle">Skapa en spellista från en exporterad Spotify-CSV</string>
+    <string name="automation_spotify_csv_title">Importera från Spotify</string>
+    <string name="automation_start_time">Starttid</string>
+    <string name="automation_unmatched">Hittades inte</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Vad varje stad lyssnar på just nu</string>
+    <string name="city_charts_title">Stadslistor</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Efter stämning, genre, decennium</string>
+    <string name="curated_collections_browse_title">Fler spellistor</string>
+    <string name="curated_collections_decades_subtitle">Musik genom decennierna</string>
+    <string name="curated_collections_decades_title">Decennier</string>
+    <string name="curated_collections_everyday_subtitle">Spellistor för din dag</string>
+    <string name="curated_collections_everyday_title">För varje stund</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Utvalda spellistor</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Den här listan kunde inte läsas in</string>
+    <string name="daily_top100_global">Världen</string>
+    <string name="daily_top100_mark">Topp</string>
+    <string name="daily_top100_retry">Försök igen</string>
+    <string name="daily_top100_subtitle">De mest spelade låtarna, land för land</string>
+    <string name="daily_top100_title">Topp 100 · I dag</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktiv</string>
+    <string name="device_integration_atomic_island_detail">Titel, artist och förfluten tid i ön</string>
+    <string name="device_integration_automatic">Hanteras av systemet</string>
+    <string name="device_integration_background_detail">Öppna telefonens inställningar för batteri och autostart så att systemet aldrig stoppar musiken i bakgrunden.</string>
+    <string name="device_integration_background_title">Uppspelning i bakgrunden</string>
+    <string name="device_integration_notifications_off">Aviseringar för Levyra är avstängda</string>
+    <string name="device_integration_now_bar_detail">Uppspelning i låsskärmens Now Bar genom MediaSession</string>
+    <string name="device_integration_open_notifications">Aviseringsinställningar</string>
+    <string name="device_integration_oplus_lyrics_detail">Tidsatta låttexter för systemets mediepanel</string>
+    <string name="device_integration_standard_detail">Kontroller i aviseringen, på låsskärmen, via Bluetooth och i Android Auto genom MediaSession</string>
+    <string name="device_integration_subtitle">Levyra känner igen din telefon och använder automatiskt de mediefunktioner som systemet verkligen erbjuder.</string>
+    <string name="device_integration_super_island_detail">Synkade låttexter och förlopp i ön under uppspelning</string>
+    <string name="device_integration_title">Enhetsintegration</string>
+    <string name="device_integration_unavailable">Inte tillgänglig på den här enheten</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Upptäck för dig</string>
+    <string name="discovery_values_1">Ny musik vald efter din smak</string>
+    <string name="discovery_values_10">Tillagd i veckans upptäckter</string>
+    <string name="discovery_values_11">Sparade den här veckan</string>
+    <string name="discovery_values_12">Nysläpp</string>
+    <string name="discovery_values_13">Från en artist du följer</string>
+    <string name="discovery_values_14">För att du lyssnar på {track}</string>
+    <string name="discovery_values_15">Liknande artister</string>
+    <string name="discovery_values_16">Populärt nära dig</string>
+    <string name="discovery_values_17">Redaktionens val</string>
+    <string name="discovery_values_18">Letar efter ny musik åt dig…</string>
+    <string name="discovery_values_19">Rekommendationerna kunde inte laddas.</string>
+    <string name="discovery_values_2">Börja upptäcka</string>
+    <string name="discovery_values_20">Försök igen</string>
+    <string name="discovery_values_21">Du har sett allt för tillfället. Kom tillbaka senare för nya tips.</string>
+    <string name="discovery_values_22">Förhandslyssning saknas för den här låten.</string>
+    <string name="discovery_values_23">Svep höger för att spara, vänster för att hoppa över</string>
+    <string name="discovery_values_24">Öppna sparade upptäckter</string>
+    <string name="discovery_values_25">{title} av {artist}</string>
+    <string name="discovery_values_26">Låten kunde inte sparas.</string>
+    <string name="discovery_values_27">Stäng</string>
+    <string name="discovery_values_28">Nya tips</string>
+    <string name="discovery_values_29">Laddar förhandslyssning…</string>
+    <string name="discovery_values_3">Spara</string>
+    <string name="discovery_values_30">Din dagliga upptäckt</string>
+    <string name="discovery_values_31">Liknar {track} av {artist}</string>
+    <string name="discovery_values_32">För fans av {artist}</string>
+    <string name="discovery_values_4">Hoppa över</string>
+    <string name="discovery_values_5">Ångra</string>
+    <string name="discovery_values_6">Spela förhandslyssning</string>
+    <string name="discovery_values_7">Pausa förhandslyssning</string>
+    <string name="discovery_values_8">Spela hela låten</string>
+    <string name="discovery_values_9">Veckans upptäckter</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">%1$d av %2$d nedladdade</string>
+    <string name="download_progress_failed_pattern">%1$d misslyckades</string>
+    <string name="download_progress_minimize">Minimera</string>
+    <string name="download_progress_open_downloads">Öppna nedladdningar</string>
+    <string name="download_progress_queued_pattern">I kö: %1$d</string>
+    <string name="download_progress_show_details">Visa nedladdningsdetaljer</string>
+    <string name="download_progress_total_pattern">Totalt %1$d %%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Bästa tillgängliga</string>
+    <string name="download_quality_checking">Kontrollerar tillgängliga kvaliteter</string>
+    <string name="download_quality_checking_more">Kontrollerar fler källor…</string>
+    <string name="download_quality_compact">Datasparläge</string>
+    <string name="download_quality_compressed">Komprimerad</string>
+    <string name="download_quality_error_body">Kontrollera anslutningen och försök igen.</string>
+    <string name="download_quality_error_title">Det gick inte att kontrollera kvaliteter</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Hög kvalitet</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Den valda kvaliteten är inte längre tillgänglig. Försök igen eller välj en annan.</string>
+    <string name="download_quality_retry">Försök igen</string>
+    <string name="download_quality_standard">Standardkvalitet</string>
+    <string name="download_quality_title">Nedladdningskvalitet</string>
+    <string name="download_quality_unavailable_body">Låten kan inte sparas från någon tillgänglig källa just nu.</string>
+    <string name="download_quality_unavailable_title">Ingen nedladdningsbar källa</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Ta bort låten från dina nedladdningar?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Ny musik</string>
+    <string name="editorial_pick_label_happy">Feelgood</string>
+    <string name="editorial_pick_label_rising">Nykomlingar</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Virala hits</string>
+    <string name="editorial_pick_title_fresh">Nytt den här veckan</string>
+    <string name="editorial_pick_title_happy">På gott humör</string>
+    <string name="editorial_pick_title_rising">Kommande artister</string>
+    <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">Virala just nu</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Återställning och förbättring</string>
+    <string name="enhanced_audio_subtitle">Återställer detaljer som gått förlorade vid förstörande komprimering och lämnar originalströmmen orörd när förbättringen inte hjälper.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} d sedan</string>
+    <string name="explore_editorial_hours_ago">{count} tim sedan</string>
+    <string name="explore_editorial_just_now">Just nu</string>
+    <string name="explore_editorial_minutes_ago">{count} min sedan</string>
+    <string name="explore_editorial_news_more">Fler nyheter</string>
+    <string name="explore_editorial_news_title">Musiknyheter</string>
+    <string name="explore_editorial_read_story">Läs artikeln</string>
+    <string name="explore_editorial_releases_title">Veckans släpp</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mixar skapade av ditt lyssnande</string>
+    <string name="explore_for_you_title">För dig</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Akustiskt</string>
+    <string name="audio_preset_classical">Klassiskt</string>
+    <string name="audio_preset_device_tune">Enhetsanpassning</string>
+    <string name="audio_preset_electronic">Elektroniskt</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Importera</string>
+    <string name="playlist_import_copy_body">Klistra in länken till en spellista från en stödd musiktjänst eller innehållet i en kompatibel säkerhetskopia. Levyra identifierar låtarna och skapar en spellista i ditt bibliotek.</string>
+    <string name="playlist_import_copy_cancel">Avbryt</string>
+    <string name="playlist_import_copy_note">Importerade låtar matchas mot Levyras katalog för tillförlitlig uppspelning.</string>
+    <string name="playlist_import_copy_placeholder">Klistra in länk eller säkerhetskopia…</string>
+    <string name="playlist_import_copy_subtitle">Från stödda musiktjänster och kompatibla säkerhetskopior</string>
+    <string name="playlist_import_copy_title">Importera spellista</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Hela tiden</string>
+    <string name="fresh_discovery_allow_favorites_description">Favoritlåtar kan visas även om du redan har hört dem</string>
+    <string name="fresh_discovery_allow_favorites_title">Tillåt favoriter</string>
+    <string name="fresh_discovery_days30">30 dagar</string>
+    <string name="fresh_discovery_days7">7 dagar</string>
+    <string name="fresh_discovery_days90">90 dagar</string>
+    <string name="fresh_discovery_description">Håller låtar du redan har hört borta från rekommendationer och automatiska köer. Låtar du själv väljer spelas alltid.</string>
+    <string name="fresh_discovery_title">Färska upptäckter</string>
+    <string name="fresh_discovery_window_description">Låtar som hörts under den här perioden hoppas över</string>
+    <string name="fresh_discovery_window_title">Uteslutningsperiod</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Listdata: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Listan byggs…</string>
+    <string name="genre_chart_shelf_subtitle">Topplistor per genre</string>
+    <string name="genre_chart_shelf_title">Genrehits</string>
+    <string name="genre_chart_show_all">Visa alla</string>
+    <string name="genre_chart_show_less">Visa färre</string>
+    <string name="genre_chart_subtitle">De mest spelade låtarna i genren</string>
+    <string name="genre_chart_title">Topp 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Text: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Genren i korthet</string>
+    <string name="genre_discovery_albums_title">De mest älskade albumen</string>
+    <string name="genre_discovery_apple_credit">Redaktionella urval: Apple Music</string>
+    <string name="genre_discovery_artists_title">Artister att upptäcka</string>
+    <string name="genre_discovery_read_less">Visa mindre</string>
+    <string name="genre_discovery_read_more">Läs mer</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Trendande musikvideor</string>
+    <string name="home_video_shelf_title">Nya musikvideor</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Alla språk</string>
+    <string name="language_picker_clear_search">Rensa sökning</string>
+    <string name="language_picker_greeting">Hej</string>
+    <string name="language_picker_no_results">Inget språk hittades</string>
+    <string name="language_picker_search">Sök språk</string>
+    <string name="language_picker_suggested">Förslag</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Inga album än</string>
+    <string name="library_empty_values_1">Spara ett album så hamnar det här.</string>
+    <string name="library_empty_values_2">Inga artister än</string>
+    <string name="library_empty_values_3">Följ en artist för att ha den nära.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">SENASTE</string>
+    <string name="queue_section_played">Spelade</string>
+    <string name="queue_section_up_next">Nästa</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Reklam</string>
+    <string name="live_radio_reconnecting">Återansluter…</string>
+    <string name="live_radio_song_artwork_subtitle">Visar omslaget till låten som spelas i Android Auto, aviseringar och på låsskärmen i stället för stationens logotyp.</string>
+    <string name="live_radio_song_artwork_title">Låtomslag i liveradio</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Visar sparade stationer under återanslutning</string>
+    <string name="live_radio_categories">Kategorier</string>
+    <string name="live_radio_category_labels_0">Populärt</string>
+    <string name="live_radio_category_labels_1">Musik</string>
+    <string name="live_radio_category_labels_10">Nyheter</string>
+    <string name="live_radio_category_labels_11">Prat</string>
+    <string name="live_radio_category_labels_12">Sport</string>
+    <string name="live_radio_category_labels_13">Lokalt</string>
+    <string name="live_radio_category_labels_14">Världen</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Elektroniskt</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klassiskt</string>
+    <string name="live_radio_countries">Länder</string>
+    <string name="live_radio_explore_subtitle">Livestationer</string>
+    <string name="live_radio_internet_required">Internet krävs för live-radio</string>
+    <string name="live_radio_languages">Språk</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Ladda fler</string>
+    <string name="live_radio_no_stations">Inga matchande stationer</string>
+    <string name="live_radio_popular_in">Populärt i %s</string>
+    <string name="live_radio_search_hint">Sök på namn, land, tagg eller språk</string>
+    <string name="live_radio_stream_unavailable">Liveströmmen är inte tillgänglig</string>
+    <string name="live_radio_subtitle">Livestationer från hela världen</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Hela världen</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Fler timingalternativ</string>
+    <string name="lyrics_sync_apply">Använd</string>
+    <string name="lyrics_sync_device_scope">Fördröjning för ljudutgång</string>
+    <string name="lyrics_sync_device_scope_hint">Gäller alla låtar på den här ljudutgången</string>
+    <string name="lyrics_sync_earlier_action">Texten tidigare</string>
+    <string name="lyrics_sync_earlier_state_template">Texten {value} tidigare</string>
+    <string name="lyrics_sync_hint">Positiva värden fördröjer texten, negativa värden visar den tidigare.</string>
+    <string name="lyrics_sync_in_sync">Texten är synkad</string>
+    <string name="lyrics_sync_invalid_input">Ange ett värde mellan −30 och +30 sekunder</string>
+    <string name="lyrics_sync_later_action">Texten senare</string>
+    <string name="lyrics_sync_later_state_template">Texten {value} senare</string>
+    <string name="lyrics_sync_manual_label">Sekunder</string>
+    <string name="lyrics_sync_title">Låttextens timing</string>
+    <string name="lyrics_sync_track_scope">Den här låten</string>
+    <string name="lyrics_sync_track_scope_hint">Sparas bara för det här spåret</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automatisk (följer språket)</string>
+    <string name="music_region_title">Musikregion</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Av {author}</string>
+    <string name="news_reader_close">Stäng</string>
+    <string name="news_reader_read_on">Läs på {source}</string>
+    <string name="news_reader_reading_time">{count} min läsning</string>
+    <string name="news_reader_unavailable">Hela texten till den här nyheten finns inte här än.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Jämnar ut volymen mellan spår med en fast nivå per låt, så att lugna och starka partier låter som de spelades in.</string>
+    <string name="volume_normalization_title">Volymnormalisering</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Mest spelade</string>
+    <string name="offline_queue_offline_mixes">Offlinemixar</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Välj mellan 1 och {max} kommande låtar.</string>
+    <string name="offline_queue_prefetch_custom_title">Eget antal låtar</string>
+    <string name="offline_queue_preloading">Förladdning</string>
+    <string name="offline_queue_recently_downloaded">Nyligen nedladdade</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Bestäm hur Levyra ska kännas. Du ser det direkt.</string>
+    <string name="onboarding_appearance_dark">Mörkt</string>
+    <string name="onboarding_appearance_dark_body">Djupt och uppslukande, gjort för kvällen</string>
+    <string name="onboarding_appearance_footnote">Du kan ändra det när som helst i Theme Studio.</string>
+    <string name="onboarding_appearance_light">Ljust</string>
+    <string name="onboarding_appearance_light_body">Ljust och skarpt, gjort för dagen</string>
+    <string name="onboarding_appearance_title">Välj din stil</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Välj minst 3 artister du gillar. De formar dina upptäckter.</string>
+    <string name="onboarding_artist_empty">Inga artister hittades bland dessa förslag.</string>
+    <string name="onboarding_artist_title">Din musik börjar här</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Upptäck artister, nya släpp och musik som passar dig.</string>
+    <string name="onboarding_intro_title">Helt i din smak</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Nyhet: anslut YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Anslut YouTube Music för att hitta dina spellistor, gillade låtar och ditt bibliotek.</string>
+    <string name="onboarding_youtube_music_checking">Kontrollerar kontot…</string>
+    <string name="onboarding_youtube_music_connect">Anslut YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Bläddra bland och importera dina spellistor och gillade låtar när du vill.</string>
+    <string name="onboarding_youtube_music_connected_title">Kontot är anslutet</string>
+    <string name="onboarding_youtube_music_generic_error">Anslutningen misslyckades. Försök igen eller fortsätt utan konto.</string>
+    <string name="onboarding_youtube_music_login">Logga in på YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">Det gick inte att nå YouTube Music. Kontrollera anslutningen och försök igen.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra fungerar utan konto. Du kan ansluta det senare under Inställningar.</string>
+    <string name="onboarding_youtube_music_optional_title">Helt valfritt</string>
+    <string name="onboarding_youtube_music_retry">Försök igen</string>
+    <string name="onboarding_youtube_music_secure_body">Du loggar in på Googles sida, inte i ett formulär i Levyra. Sessionen förblir krypterad på den här enheten.</string>
+    <string name="onboarding_youtube_music_secure_title">Inloggning via Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Inloggningen slutfördes inte. Försök igen eller fortsätt utan konto.</string>
+    <string name="onboarding_youtube_music_skip">Fortsätt utan konto</string>
+    <string name="onboarding_youtube_music_title">Din musik, även här</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Ljus</string>
+    <string name="orbit_eq_center">Mitten</string>
+    <string name="orbit_eq_compare">Håll in för att jämföra</string>
+    <string name="orbit_eq_forward">Framträdande</string>
+    <string name="orbit_eq_headroom">Marginal</string>
+    <string name="orbit_eq_open">Öppen</string>
+    <string name="orbit_eq_pad_description">Klangomlopp</string>
+    <string name="orbit_eq_reset_poles">Återställ poler</string>
+    <string name="orbit_eq_save">Spara som profil</string>
+    <string name="orbit_eq_subtitle">Dra punkten: ju närmare kanten, desto starkare klang</string>
+    <string name="orbit_eq_title">Omlopp</string>
+    <string name="orbit_eq_warm">Varm</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktiv profil</string>
+    <string name="parametric_eq_add_band">Lägg till filter</string>
+    <string name="parametric_eq_bands">Filter</string>
+    <string name="parametric_eq_frequency">Frekvens</string>
+    <string name="parametric_eq_gain">Förstärkning</string>
+    <string name="parametric_eq_graphic_eq">Grafisk EQ</string>
+    <string name="parametric_eq_high_shelf">Hög hylla</string>
+    <string name="parametric_eq_import_hint">Klistra in en GraphicEQ- eller ParametricEQ-profil eller öppna en textfil</string>
+    <string name="parametric_eq_invalid_detail">Kontrollera filtertyp, frekvens, förstärkning och Q-värden</string>
+    <string name="parametric_eq_low_shelf">Låg hylla</string>
+    <string name="parametric_eq_parametric_eq">Parametrisk EQ</string>
+    <string name="parametric_eq_parametric_subtitle">Exakta filter för AutoEQ och egen ljudjustering</string>
+    <string name="parametric_eq_peak">Topp</string>
+    <string name="parametric_eq_q_factor">Q-faktor</string>
+    <string name="parametric_eq_remove_band">Ta bort filter</string>
+    <string name="parametric_eq_reset">Återställ parametrisk EQ</string>
+    <string name="parametric_eq_save_profile">Spara profil</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktiv</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Band %d</string>
+    <string name="parametric_profile_built_in">Inbyggda</string>
+    <string name="parametric_profile_copy_name">%s kopia</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s kopia %2$d</string>
+    <string name="parametric_profile_delete">Ta bort</string>
+    <string name="parametric_profile_delete_message">Profilen tas bort från den här enheten.</string>
+    <string name="parametric_profile_delete_title">Ta bort ”%s”?</string>
+    <string name="parametric_profile_discard">Förkasta</string>
+    <string name="parametric_profile_discard_message">Ändringarna i profilen har inte sparats.</string>
+    <string name="parametric_profile_discard_title">Förkasta ändringar?</string>
+    <string name="parametric_profile_duplicate">Duplicera</string>
+    <string name="parametric_profile_edit">Redigera</string>
+    <string name="parametric_profile_empty_custom">Skapa eller duplicera en profil för att forma ditt ljud</string>
+    <string name="parametric_profile_flat">Neutral</string>
+    <string name="parametric_profile_invalid_number">Ange ett giltigt tal</string>
+    <string name="parametric_profile_keep_editing">Fortsätt redigera</string>
+    <string name="parametric_profile_limit_reached">Du kan ha upp till 24 profiler</string>
+    <string name="parametric_profile_name_required">Ange ett namn</string>
+    <string name="parametric_profile_name_taken">Du har redan en profil med det här namnet</string>
+    <string name="parametric_profile_new_profile">Ny profil</string>
+    <string name="parametric_profile_previewing">Du hör ändringarna live tills du sparar</string>
+    <string name="parametric_profile_profile_name">Profilnamn</string>
+    <string name="parametric_profile_profile_options">Profilalternativ</string>
+    <string name="parametric_profile_profiles">Profiler</string>
+    <string name="parametric_profile_range">Mellan %1$s och %2$s</string>
+    <string name="parametric_profile_rename">Byt namn</string>
+    <string name="parametric_profile_response_curve">Frekvensgång</string>
+    <string name="parametric_profile_save">Spara</string>
+    <string name="parametric_profile_your_profiles">Dina profiler</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Samlingar</string>
+    <string name="personal_collection_values_1">Egna samlingar</string>
+    <string name="personal_collection_values_10">Spellistans URL</string>
+    <string name="personal_collection_values_11">Användarnamn (valfritt)</string>
+    <string name="personal_collection_values_12">Lösenord (valfritt)</string>
+    <string name="personal_collection_values_13">Levyra ansluter bara till din server. Länkar och lösenord stannar på den här enheten.</string>
+    <string name="personal_collection_values_14">Tillåt okrypterad HTTP</string>
+    <string name="personal_collection_values_15">Endast för servrar du litar på, till exempel i hemnätverket.</string>
+    <string name="personal_collection_values_16">Fortsätt</string>
+    <string name="personal_collection_values_17">Läser spellistan…</string>
+    <string name="personal_collection_values_18">Samlingens namn</string>
+    <string name="personal_collection_values_19">Överhoppade poster: {n}</string>
+    <string name="personal_collection_values_2">Inga samlingar ännu</string>
+    <string name="personal_collection_values_20">Sammanslagna dubbletter: {n}</string>
+    <string name="personal_collection_values_21">Spår via HTTP: {n}</string>
+    <string name="personal_collection_values_22">Uppdatera automatiskt</string>
+    <string name="personal_collection_values_23">Söker efter ändringar ungefär två gånger om dagen när du är online</string>
+    <string name="personal_collection_values_24">Importera</string>
+    <string name="personal_collection_values_25">Ladda ner alla</string>
+    <string name="personal_collection_values_26">Uppdatera</string>
+    <string name="personal_collection_values_27">Uppdaterar…</string>
+    <string name="personal_collection_values_28">Samlingsinställningar</string>
+    <string name="personal_collection_values_29">Ta bort samling</string>
+    <string name="personal_collection_values_3">Strömma och ladda ner din egen musik från en webbserver med M3U- eller JSON-spellistor.</string>
+    <string name="personal_collection_values_30">Ta bort ”{name}”?</string>
+    <string name="personal_collection_values_31">Samlingen försvinner från biblioteket. Nedladdade låtar stannar på enheten.</string>
+    <string name="personal_collection_values_32">Radera nedladdningar</string>
+    <string name="personal_collection_values_33">Radera {n} nedladdade låtar från enheten?</string>
+    <string name="personal_collection_values_34">Uppdaterad {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Importerad från en fil</string>
+    <string name="personal_collection_values_37">Visar den sparade kopian</string>
+    <string name="personal_collection_values_38">Redan uppdaterad</string>
+    <string name="personal_collection_values_39">{added} tillagda · {removed} borttagna</string>
+    <string name="personal_collection_values_4">Lägg till samling</string>
+    <string name="personal_collection_values_40">Samlingen innehåller inga spår</string>
+    <string name="personal_collection_values_41">Det här spåret kan bara strömmas</string>
+    <string name="personal_collection_values_42">Servern skickade ingen ljudfil</string>
+    <string name="personal_collection_values_43">Servern går inte att nå. Kontrollera anslutningen.</string>
+    <string name="personal_collection_values_44">Servern svarade för långsamt.</string>
+    <string name="personal_collection_values_45">Åtkomst nekad. Kontrollera användarnamn och lösenord.</string>
+    <string name="personal_collection_values_46">Spellistan hittades inte på servern.</string>
+    <string name="personal_collection_values_47">Servern svarade med ett fel.</string>
+    <string name="personal_collection_values_48">Säker anslutning misslyckades. Certifikatet är inte betrott.</string>
+    <string name="personal_collection_values_49">Länken använder okrypterad HTTP. Tillåt HTTP för att fortsätta.</string>
+    <string name="personal_collection_values_5">Ny samling</string>
+    <string name="personal_collection_values_50">Adresser i lokalt nätverk är inte tillåtna för den här samlingen.</string>
+    <string name="personal_collection_values_51">Adressen kan inte användas.</string>
+    <string name="personal_collection_values_52">Spellistan är för stor.</string>
+    <string name="personal_collection_values_53">Länken öppnade en webbsida, inte en spellista.</string>
+    <string name="personal_collection_values_54">Spellistan är tom.</string>
+    <string name="personal_collection_values_55">Det här är ett HLS-strömningsmanifest, inte en musikspellista.</string>
+    <string name="personal_collection_values_56">Ingen giltig M3U- eller JSON-spellista.</string>
+    <string name="personal_collection_values_57">Inga spelbara spår. Relativa sökvägar kräver en spellistelänk eller en baseUrl.</string>
+    <string name="personal_collection_values_58">Samlingen kunde inte sparas.</string>
+    <string name="personal_collection_values_59">Något gick fel. Försök igen.</string>
+    <string name="personal_collection_values_6">Spellistefil</string>
+    <string name="personal_collection_values_60">Tillåt åtkomst till lokalt nätverk</string>
+    <string name="personal_collection_values_61">Levyra behöver den här behörigheten för att nå servrar i ditt hemnätverk.</string>
+    <string name="personal_collection_values_62">Tillåt</string>
+    <string name="personal_collection_values_7">M3U, M3U8 eller JSON på den här enheten</string>
+    <string name="personal_collection_values_8">Spellistelänk</string>
+    <string name="personal_collection_values_9">Importera från din server och håll den uppdaterad</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Artister du lyssnar på</string>
+    <string name="personalized_search_back_to_album">Tillbaka till albumet %s</string>
+    <string name="personalized_search_find_more_like">Hitta mer som %s</string>
+    <string name="personalized_search_search_artist">Sök efter artisten %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Buffert efter avbrott</string>
+    <string name="playback_buffer_automatic">Automatisk</string>
+    <string name="playback_buffer_automatic_detail">Använder samma adaptiva buffring som Levyra normalt väljer för den här enheten.</string>
+    <string name="playback_buffer_balanced">Balanserad</string>
+    <string name="playback_buffer_custom">Anpassad</string>
+    <string name="playback_buffer_custom_detail">Sparas nu och används nästa gång spelaren startar. Den pågående uppspelningen avbryts inte; återställning kan tillfälligt utöka bufferten.</string>
+    <string name="playback_buffer_description">Välj hur mycket media Levyra förbereder i förväg. En större buffert kan hantera avbrott bättre, men använder mer minne och kan fördröja starten.</string>
+    <string name="playback_buffer_high">Hög</string>
+    <string name="playback_buffer_maximum">Största buffert</string>
+    <string name="playback_buffer_minimum">Minsta buffert</string>
+    <string name="playback_buffer_presets">Förinställningar</string>
+    <string name="playback_buffer_reduced">Minskad</string>
+    <string name="playback_buffer_restore_automatic">Återställ automatisk</string>
+    <string name="playback_buffer_start">Startbuffert</string>
+    <string name="playback_buffer_title">Uppspelningsbuffert</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Synka automatiskt</string>
+    <string name="playlist_sync_auto_sync_body">Efter ändringar och när du öppnar Levyra</string>
+    <string name="playlist_sync_complete">Synkningen är klar</string>
+    <string name="playlist_sync_create_new">Skapa en ny spellista</string>
+    <string name="playlist_sync_create_new_body">Privat, på {name}</string>
+    <string name="playlist_sync_error_account">Spellistan är synkad med ett annat YouTube Music-konto.</string>
+    <string name="playlist_sync_error_already_linked">Den spellistan är redan synkad med en annan spellista i Levyra.</string>
+    <string name="playlist_sync_error_missing">Spellistan på YouTube Music finns inte längre. Sluta synka för att länka en annan.</string>
+    <string name="playlist_sync_error_network">Ingen anslutning. Försök igen senare.</string>
+    <string name="playlist_sync_error_service">YouTube Music godtog inte begäran. Försök igen senare.</string>
+    <string name="playlist_sync_error_sign_in">Din YouTube Music-session har gått ut. Logga in igen.</string>
+    <string name="playlist_sync_intro">Håll spellistan likadan i Levyra och på YouTube Music. Låtar som läggs till eller tas bort på ena sidan dyker upp på den andra.</string>
+    <string name="playlist_sync_keep_synced">Håll synkad</string>
+    <string name="playlist_sync_kept_albums">Låtar borttagna på YouTube Music som stannar här eftersom de ingår i album: {count}</string>
+    <string name="playlist_sync_last_synced">Senast synkad {time}</string>
+    <string name="playlist_sync_link_existing">Eller länka en av dina spellistor</string>
+    <string name="playlist_sync_linked">Synkad med YouTube Music</string>
+    <string name="playlist_sync_loading">Läser in dina spellistor…</string>
+    <string name="playlist_sync_menu_action">Synka med YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Du har inga spellistor att länka än</string>
+    <string name="playlist_sync_not_synced">Inte synkad än</string>
+    <string name="playlist_sync_open">Öppna i YouTube Music</string>
+    <string name="playlist_sync_ready">Låtar redo att synkas: {count}</string>
+    <string name="playlist_sync_rejected">Låtar som YouTube Music inte godtog: {count}</string>
+    <string name="playlist_sync_retry">Försök igen</string>
+    <string name="playlist_sync_sign_in">Logga in</string>
+    <string name="playlist_sync_signed_out_body">Logga in på ditt YouTube Music-konto för att synka spellistan.</string>
+    <string name="playlist_sync_signed_out_title">Anslut YouTube Music</string>
+    <string name="playlist_sync_sync_now">Synka nu</string>
+    <string name="playlist_sync_syncing">Synkar…</string>
+    <string name="playlist_sync_title">YouTube Music-synk</string>
+    <string name="playlist_sync_unlink">Sluta synka</string>
+    <string name="playlist_sync_unlink_body">Båda spellistorna förblir som de är</string>
+    <string name="playlist_sync_unmatched">Låtar som saknas på YouTube Music och bara stannar i Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">Redan uppdaterad</string>
+    <string name="playlist_sync_waiting">Vissa borttagningar väntar tills YouTube Music skickar hela spellistan</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Rensa historik</string>
+    <string name="podcast_continue_listening">Fortsätt lyssna</string>
+    <string name="podcast_discover">Upptäck</string>
+    <string name="podcast_empty_library">Prenumerera på program för att spara dem här</string>
+    <string name="podcast_episodes">Avsnitt</string>
+    <string name="podcast_history">Historik</string>
+    <string name="podcast_load_failed">Det gick inte att läsa in poddar. Kontrollera anslutningen.</string>
+    <string name="podcast_load_more">Läs in fler avsnitt</string>
+    <string name="podcast_mark_played">Markera som lyssnat</string>
+    <string name="podcast_mark_unplayed">Markera som olyssnat</string>
+    <string name="podcast_minutes_left">%d min kvar</string>
+    <string name="podcast_no_results">Inga poddar hittades</string>
+    <string name="podcast_played">Lyssnat</string>
+    <string name="podcast_remove_from_history">Ta bort från historik</string>
+    <string name="podcast_search_hint">Sök poddar</string>
+    <string name="podcast_subscribe">Prenumerera</string>
+    <string name="podcast_subscribed">Prenumererar</string>
+    <string name="podcast_subscriptions">Prenumerationer</string>
+    <string name="podcast_title">Poddar</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Ge åtkomst till ljudfiler för att använda lokala kopior</string>
+    <string name="prefer_local_audio_subtitle">Spelar den matchande låten från enheten innan den streamas. Vid osäkerhet streamar Levyra.</string>
+    <string name="prefer_local_audio_title">Föredra lokalt ljud</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect-mixer</string>
+    <string name="pure_direct_native_bit_perfect_applied">Tillämpad</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Erbjuds inte för denna utgång</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Avvisad av Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Kräver Android 14</string>
+    <string name="pure_direct_native_declared">Angiven</string>
+    <string name="pure_direct_native_declared_caps">Angivna funktioner</string>
+    <string name="pure_direct_native_direct_profile">Direktprofil för detta format</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Av: equalizer, normalisering, AutoMix och hastighet kringgås</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Inte tillgängligt vid casting, video eller Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Utgången kopplades från. Uppspelningen pausad.</string>
+    <string name="pure_direct_native_fallback_error">Fel i Android-utgången. Standardutgången återställd.</string>
+    <string name="pure_direct_native_fallback_format">Formatet godtas inte av Android. Standardutgången återställd.</string>
+    <string name="pure_direct_native_float">32-bitars float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Inte tillgänglig för appar</string>
+    <string name="pure_direct_native_native_note">Experimentellt. Android väljer den slutliga vägen; Levyra visar bara det som kan bekräftas.</string>
+    <string name="pure_direct_native_no_output">Anslut en USB-DAC eller trådbundna hörlurar för att använda PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Anslut trådbundna hörlurar för att använda PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Inte angiven</string>
+    <string name="pure_direct_native_not_reported">Inte angivna</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Bit-perfect-mixer bekräftad av Android</string>
+    <string name="pure_direct_native_obtained_direct">Direkt utgång förväntad, kan inte verifieras</string>
+    <string name="pure_direct_native_obtained_mixer">Android-mixer (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Erhållen väg</string>
+    <string name="pure_direct_native_obtained_unknown">Kan inte verifieras</string>
+    <string name="pure_direct_native_output_device">Utgång</string>
+    <string name="pure_direct_native_output_line">Linjeutgång</string>
+    <string name="pure_direct_native_output_wired">Trådbundna hörlurar</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Begärd väg</string>
+    <string name="pure_direct_native_resampling">Omsampling</string>
+    <string name="pure_direct_native_resampling_likely">Trolig: Android-mixer på %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Samma frekvens som Android-mixern (%1$d Hz); mixning inte utesluten</string>
+    <string name="pure_direct_native_resampling_none">Ingen i Android-ramverket</string>
+    <string name="pure_direct_native_routed">Enhet som används</string>
+    <string name="pure_direct_native_routed_other">Skiljer sig från begärd utgång</string>
+    <string name="pure_direct_native_system">Telefon och ROM</string>
+    <string name="pure_direct_native_unknown">Kan inte identifieras på denna Android-version</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Inaktivera PureDirect</string>
+    <string name="pure_direct_actions_enable">Aktivera PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Buffert</string>
+    <string name="pure_direct_copy_cancel">Avbryt</string>
+    <string name="pure_direct_copy_clock">Klocka</string>
+    <string name="pure_direct_copy_connected">USB-DAC</string>
+    <string name="pure_direct_copy_decoded">Avkodad PCM</string>
+    <string name="pure_direct_copy_decrease">Sänk</string>
+    <string name="pure_direct_copy_denied">USB-behörighet nekad</string>
+    <string name="pure_direct_copy_diagnostics">USB-tester körs</string>
+    <string name="pure_direct_copy_direct">Direkt USB-PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC frånkopplad. Uppspelningen pausad.</string>
+    <string name="pure_direct_copy_driver">Drivrutin</string>
+    <string name="pure_direct_copy_effective">USB-PCM</string>
+    <string name="pure_direct_copy_error">USB-fel %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect stoppat</string>
+    <string name="pure_direct_copy_feedback_locked">USB-återkoppling synkroniserad</string>
+    <string name="pure_direct_copy_feedback_pending">Väntar på USB-återkoppling</string>
+    <string name="pure_direct_copy_feedback_rejected">Avvisade återkopplingspaket</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d ramar</string>
+    <string name="pure_direct_copy_github">Kopiera rapporten och öppna GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Rapporten kopierad. Det gick inte att öppna GitHub.</string>
+    <string name="pure_direct_copy_hardware">Bitperfekt hårdvaruverifiering</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Ingen USB-ljudprofil som stöds</string>
+    <string name="pure_direct_copy_increase">Höj</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Anslut en USB-DAC för att använda PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Nominell USB-pakettiming</string>
+    <string name="pure_direct_copy_not_available">Inte tillgängligt</string>
+    <string name="pure_direct_copy_output">Ljudväg</string>
+    <string name="pure_direct_copy_packets">Slutförda USB-paket</string>
+    <string name="pure_direct_copy_pcm">PCM-integritet</string>
+    <string name="pure_direct_copy_pending_format">Väntar på avkodad PCM</string>
+    <string name="pure_direct_copy_permission">Väntar på USB-behörighet</string>
+    <string name="pure_direct_copy_probing">Läser USB-ljudfunktioner</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB-fel %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · konfigurerad</string>
+    <string name="pure_direct_copy_rates">Angivna frekvensintervall</string>
+    <string name="pure_direct_copy_read_volume">Läs DAC-volym</string>
+    <string name="pure_direct_copy_refresh">Identifiera DAC-enheter</string>
+    <string name="pure_direct_copy_report">Exportera diagnostikrapport</string>
+    <string name="pure_direct_copy_report_clipboard">Diagnostikrapporten har kopierats.</string>
+    <string name="pure_direct_copy_report_exported">Diagnostikrapporten har sparats.</string>
+    <string name="pure_direct_copy_report_failed">Det gick inte att skriva diagnostikrapporten.</string>
+    <string name="pure_direct_copy_requested">Direkt utgång begärd</string>
+    <string name="pure_direct_copy_source">Källformat</string>
+    <string name="pure_direct_copy_standard">Standardutgång</string>
+    <string name="pure_direct_copy_test_rates">Testa USB-konfiguration och samplingsfrekvenser</string>
+    <string name="pure_direct_copy_timeouts">Tidsgränser</string>
+    <string name="pure_direct_copy_title">PureDirect · Experimentell</string>
+    <string name="pure_direct_copy_tone">Spela referenssignal</string>
+    <string name="pure_direct_copy_tone_confirm">Sänk volymen på DAC:n eller förstärkaren innan du fortsätter. En signal på 997 Hz spelas i två sekunder på −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Testet av referenssignalen misslyckades</string>
+    <string name="pure_direct_copy_tone_pass">Referenssignalen överförd</string>
+    <string name="pure_direct_copy_underruns">Buffertunderskridanden</string>
+    <string name="pure_direct_copy_unverified">Inte verifierad</string>
+    <string name="pure_direct_copy_verified">Internt verifierad fram till USB-paketen</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Hårdvaruvolym</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Land</string>
+    <string name="radio_favorite_sort_custom">Egen ordning</string>
+    <string name="radio_favorite_sort_genre">Genre</string>
+    <string name="radio_favorite_sort_name_ascending">A till Ö</string>
+    <string name="radio_favorite_sort_name_descending">Ö till A</string>
+    <string name="radio_favorite_sort_newest">Nyaste först</string>
+    <string name="radio_favorite_sort_oldest">Äldsta först</string>
+    <string name="radio_favorite_sort_other_genre">Övrigt</string>
+    <string name="radio_favorite_sort_sort_by">Sortera efter</string>
+    <string name="radio_favorite_sort_unknown_country">Okänt land</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Favoritradio</string>
+    <string name="radio_library_values_1">Mina stationer</string>
+    <string name="radio_library_values_10">Kunde inte spara ändringarna. Försök igen.</string>
+    <string name="radio_library_values_11">Stationsgränsen har nåtts.</string>
+    <string name="radio_library_values_12">Prova ett annat namn eller lägg till en station med strömmens URL.</string>
+    <string name="radio_library_values_13">Vissa resultat kunde inte laddas. Ladda fler för att försöka igen.</string>
+    <string name="radio_library_values_14">Ta bort stationen även från favoriter?</string>
+    <string name="radio_library_values_15">Importera M3U-spellista</string>
+    <string name="radio_library_values_16">{added} tillagda · {skipped} hoppades över (dubbletter eller ogiltiga)</string>
+    <string name="radio_library_values_17">Filen innehåller inga giltiga stationer. Välj en M3U- eller M3U8-lista på högst 1 MB.</string>
+    <string name="radio_library_values_2">Lägg till station</string>
+    <string name="radio_library_values_3">Redigera station</string>
+    <string name="radio_library_values_4">Stationsnamn</string>
+    <string name="radio_library_values_5">Strömmens URL</string>
+    <string name="radio_library_values_6">Bildens URL (valfritt)</string>
+    <string name="radio_library_values_7">Ange ett namn (1–160 tecken).</string>
+    <string name="radio_library_values_8">Ange en offentlig HTTP- eller HTTPS-URL utan inloggningsuppgifter.</string>
+    <string name="radio_library_values_9">Denna ström är redan sparad.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radio för dig</string>
+    <string name="radio_tab_for_you_subtitle">Oändliga stationer från artisterna du lyssnar på</string>
+    <string name="radio_tab_podcasts_subtitle">Dina program, nya avsnitt och upptäckter</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menyer och texter i appen</string>
+    <string name="regional_app_language_title">Appspråk</string>
+    <string name="regional_audio_language_body">Version som spelas när en låt har flera</string>
+    <string name="regional_audio_language_title">Önskat ljudspråk</string>
+    <string name="regional_automatic">Automatiskt</string>
+    <string name="regional_automatic_body">Spelar standardljudet för varje låt</string>
+    <string name="regional_content_country_body">Topplistor, nyheter och förslag</string>
+    <string name="regional_content_country_title">Innehållsland</string>
+    <string name="regional_fallback_note">Om en låt saknar version på det här språket spelas standardljudet.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Klippskydd</string>
+    <string name="replay_gain_peak_aware">Använder ReplayGain-toppvärden</string>
+    <string name="replay_gain_smart">Smart</string>
+    <string name="replay_gain_track">Spår</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Dagar med musik</string>
+    <string name="music_experience_chapters">Kapitel</string>
+    <string name="music_experience_coverage">Baserat på sparat lyssnande: %s</string>
+    <string name="music_experience_empty">Tom fil</string>
+    <string name="music_experience_health_subtitle">Din musik, redo att följa med.</string>
+    <string name="music_experience_health_title">Nedladdningarnas skick</string>
+    <string name="music_experience_incomplete">Ljudet kan vara ofullständigt</string>
+    <string name="music_experience_issues">Behöver ses över</string>
+    <string name="music_experience_missing">Filen saknas</string>
+    <string name="music_experience_permission">Återställ åtkomst till mappen</string>
+    <string name="music_experience_private">På din enhet. Bara för dig.</string>
+    <string name="music_experience_repair">Reparera</string>
+    <string name="music_experience_repair_body">Laddar ner en ny kopia med dina inställningar. Den befintliga filen lämnas orörd. Kontrollera igen när det är klart.</string>
+    <string name="music_experience_rewind_subtitle">Ett år som låter som du.</string>
+    <string name="music_experience_scan">Kontrollera nedladdningar</string>
+    <string name="music_experience_scan_hint">Kontrollerar filer och ljudspår lokalt. Ingen fullständig avkodning eller kontroll av kontrollsummor.</string>
+    <string name="music_experience_unavailable">Filen kunde inte kontrolleras</string>
+    <string name="music_experience_unreadable">Ljudet kan inte läsas</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Ta bort från biblioteket</string>
+    <string name="saved_playlist_save">Spara i biblioteket</string>
+    <string name="saved_playlist_section">Sparade spellistor</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Bläddra</string>
+    <string name="search_browse_levyra_picks">Levyras urval</string>
+    <string name="search_browse_moods_and_genres">Stämningar och genrer</string>
+    <string name="search_browse_new_releases_detail">De senaste albumen och singlarna</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diskografi</string>
+    <string name="search_discography_featured_on">Finns i</string>
+    <string name="search_discography_playlist">Spellista</string>
+    <string name="search_discography_single">Singel</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Upprepa avsnitt</string>
+    <string name="section_loop_set_end">tryck för slutet</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Avsluta appen</string>
+    <string name="settings_footer_legal_information">Juridisk information</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Dela härifrån</string>
+    <string name="share_moment_from_template">från {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">TIMER AKTIV</string>
+    <string name="sleep_timer_choose_duration">Välj när musiken ska sluta</string>
+    <string name="sleep_timer_ends_at">Slutar kl.</string>
+    <string name="sleep_timer_fade_active">Uttoning aktiv</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Larmet är inställt och tillförlitligt</string>
+    <string name="smart_listening_built_in_tone_name">Gryningsharmonier</string>
+    <string name="smart_listening_built_in_tone_subtitle">Inbyggt ambientljud alltid tillgängligt offline</string>
+    <string name="smart_listening_classic_timer_mode">Klassisk timer</string>
+    <string name="smart_listening_crescendo_label">Crescendolängd</string>
+    <string name="smart_listening_emergency_fallback_notice">Källan kan inte nås: spelar inbyggt reservljud</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Tillåt exakta larm i Android-inställningarna för pålitlig väckning i Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Lägg telefonen med skärmen nedåt för att pausa. Startar inte automatiskt när du vänder tillbaka den</string>
+    <string name="smart_listening_flip_to_pause_title">Vänd för att pausa</string>
+    <string name="smart_listening_gentle_wake_days_label">Veckodagar</string>
+    <string name="smart_listening_gentle_wake_enable">Aktivera ”Mjukt uppvaknande”</string>
+    <string name="smart_listening_gentle_wake_source_label">Väckningsmusik</string>
+    <string name="smart_listening_gentle_wake_subtitle">Harmoniskt musiklarm med gradvis stigande volym</string>
+    <string name="smart_listening_gentle_wake_time_label">Väckningstid</string>
+    <string name="smart_listening_gentle_wake_title">Mjukt uppvaknande</string>
+    <string name="smart_listening_grant_permission_action">Aktivera nu</string>
+    <string name="smart_listening_hub_subtitle">Rörelsekontroller · ”Mjukt uppvaknande” · Somna med musik</string>
+    <string name="smart_listening_hub_title">Smart lyssning</string>
+    <string name="smart_listening_link_morning_to_wake_title">Koppla morgonfrågan till ”Mjukt uppvaknande”</string>
+    <string name="smart_listening_max_volume_label">Maxvolym</string>
+    <string name="smart_listening_morning_prompt_action_later">Inte nu</string>
+    <string name="smart_listening_morning_prompt_action_resume">Fortsätt</string>
+    <string name="smart_listening_morning_prompt_title">God morgon. Vill du fortsätta lyssna på din musik?</string>
+    <string name="smart_listening_morning_resume_subtitle">Sparar låt, position och kö till morgonen</string>
+    <string name="smart_listening_morning_resume_title">Återuppta på morgonen</string>
+    <string name="smart_listening_motion_master_subtitle">Sensorer är endast aktiva under pågående uppspelning</string>
+    <string name="smart_listening_motion_master_title">Aktivera rörelsekontroller</string>
+    <string name="smart_listening_motion_section_subtitle">Styr uppspelningen med naturliga rörelser</string>
+    <string name="smart_listening_motion_section_title">Rörelsekontroller</string>
+    <string name="smart_listening_notification_permission_hint">Tillåt aviseringar för att visa larmet på låsskärmen</string>
+    <string name="smart_listening_permission_required_banner">Nödvändig behörighet saknas</string>
+    <string name="smart_listening_preview_crescendo">Förhandslyssna på stegring</string>
+    <string name="smart_listening_screen_off_hint">Skakning fungerar även med skärmen avstängd. Vänd för att pausa fungerar alltid</string>
+    <string name="smart_listening_screen_off_title">Fungera med släckt skärm</string>
+    <string name="smart_listening_sensitivity_high">Hög</string>
+    <string name="smart_listening_sensitivity_label">Skakkänslighet</string>
+    <string name="smart_listening_sensitivity_low">Låg</string>
+    <string name="smart_listening_sensitivity_normal">Normal</string>
+    <string name="smart_listening_sensors_unavailable_hint">Rörelsesensorer saknas på den här enheten</string>
+    <string name="smart_listening_shake_to_skip_subtitle">En tydlig skakning byter låt och filtrerar bort promenader</string>
+    <string name="smart_listening_shake_to_skip_title">Skaka för nästa spår</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Mjuk uttoning, varmare klang och återupptagning på morgonen</string>
+    <string name="smart_listening_sleep_with_music_title">Somna med musik</string>
+    <string name="smart_listening_smart_sleep_mode">Somna med musik</string>
+    <string name="smart_listening_snooze_action">5 minuter till</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Inbyggt ljud</string>
+    <string name="smart_listening_source_local_audio">Lokalt ljud</string>
+    <string name="smart_listening_source_playlist">Spellista</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Stäng av dagens larm</string>
+    <string name="smart_listening_stop_preview">Stoppa förhandslyssning</string>
+    <string name="smart_listening_timbre_softening_subtitle">Dämpar diskanten varsamt utan att ändra din equalizer</string>
+    <string name="smart_listening_timbre_softening_title">Mjuka upp klangen</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Fäst på Hem</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Artist</string>
+    <string name="speed_dial_move_earlier">Flytta tidigare</string>
+    <string name="speed_dial_move_later">Flytta senare</string>
+    <string name="speed_dial_playlist">Spellista</string>
+    <string name="speed_dial_remove_from_home">Lossa från Hem</string>
+    <string name="speed_dial_reorder_hint">Håll ned och dra för att ändra ordning</string>
+    <string name="speed_dial_song">Låt</string>
+    <string name="speed_dial_title">Fästa</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Varje uppdatering tar mycket tid och arbete. Jag ber inte om pengar: vill du tacka mig, lämna gärna en stjärna på GitHub. Har du redan gjort det, tack så hjärtligt. Trevlig lyssning.</string>
+    <string name="star_thanks_done">Redan gjort, tack</string>
+    <string name="star_thanks_later">Senare</string>
+    <string name="star_thanks_logo_description">Levyras logotyp</string>
+    <string name="star_thanks_star">Ge en stjärna</string>
+    <string name="star_thanks_title">Levyra är gratis</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Inlägg</string>
+    <string name="story_post_values_1">Importera mapp</string>
+    <string name="story_post_values_10">Läser filer…</string>
+    <string name="story_post_values_11">Sparar…</string>
+    <string name="story_post_values_12">Radera inlägget?</string>
+    <string name="story_post_values_13">Levyra tar bort sin kopia. Dina originalfiler lämnas orörda.</string>
+    <string name="story_post_values_14">Foto {n} av {total}</string>
+    <string name="story_post_values_15">Videofil</string>
+    <string name="story_post_values_16">Inlägget kunde inte importeras</string>
+    <string name="story_post_values_17">Den här ZIP-filen kan inte öppnas.</string>
+    <string name="story_post_values_18">ZIP-filen innehåller osäkra sökvägar, så inget packades upp.</string>
+    <string name="story_post_values_19">Inlägget är för stort.</string>
+    <string name="story_post_values_2">Importera ZIP</string>
+    <string name="story_post_values_20">Inga foton med musik och ingen video hittades.</string>
+    <string name="story_post_values_21">Foton finns, men ingen musikfil.</string>
+    <string name="story_post_values_22">Levyra kan inte läsa filerna.</string>
+    <string name="story_post_values_23">Inte tillräckligt med ledigt utrymme.</string>
+    <string name="story_post_values_3">Ta tillbaka sparade inlägg: en mapp eller ZIP med foton, bildtext och musik, eller en video.</string>
+    <string name="story_post_values_4">Förhandsvisning</string>
+    <string name="story_post_values_5">{n} foton</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Musik</string>
+    <string name="story_post_values_8">Bildtext</string>
+    <string name="story_post_values_9">Ingen bildtext</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra byggs av en enda utvecklare, utan reklam och spårning. Om det gör din musik bättre hjälper en liten donation att hålla det igång.</string>
+    <string name="support_donation_one_time">Engångsdonation</string>
+    <string name="support_donation_recurring">Månadsvis eller engångs</string>
+    <string name="support_donation_subtitle">Gratis, utan reklam och spårning. En donation håller det så.</string>
+    <string name="support_donation_title">Stöd Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">TIMER AKTIV</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Välj när musiken ska sluta</string>
+    <string name="system_player_sleep_ends_at">Slutar kl.</string>
+    <string name="system_player_sleep_fade_active">Uttoning aktiv</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Daglyssnare</string>
+    <string name="taste_card_early_riser">Morgonpigg</string>
+    <string name="taste_card_evening">Kvällslyssnare</string>
+    <string name="taste_card_explorer">Alltid på jakt efter nya artister.</string>
+    <string name="taste_card_loyal">Trogen artisterna du älskar.</string>
+    <string name="taste_card_night_owl">Nattuggla</string>
+    <string name="taste_card_your_sound">Ditt sound</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Artister</string>
+    <string name="track_credits_composition">Komposition och text</string>
+    <string name="track_credits_copyright">Upphovsrätt</string>
+    <string name="track_credits_empty_body">Anslutna källor anger inga medverkande för den här inspelningen.</string>
+    <string name="track_credits_empty_title">Inga verifierade medverkande</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Skivbolag</string>
+    <string name="track_credits_loading">Söker medverkande</string>
+    <string name="track_credits_main_artist">Huvudartist</string>
+    <string name="track_credits_open_artist">Öppna artist</string>
+    <string name="track_credits_other_credits">Övriga medverkande</string>
+    <string name="track_credits_participating_artist">Medverkande artist</string>
+    <string name="track_credits_performance">Artister och musiker</string>
+    <string name="track_credits_phonographic_copyright">Fonogramrättigheter</string>
+    <string name="track_credits_production">Produktion och teknik</string>
+    <string name="track_credits_release">Utgivningsinformation</string>
+    <string name="track_credits_release_date">Utgiven</string>
+    <string name="track_credits_retry">Försök igen</string>
+    <string name="track_credits_source_prefix">Källa</string>
+    <string name="track_credits_title">Låtmedverkande</string>
+    <string name="track_credits_unavailable_body">Medverkande för den här inspelningen kunde inte hittas eller verifieras.</string>
+    <string name="track_credits_unavailable_title">Medverkande otillgängliga</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Skriven av</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Gillar inte</string>
+    <string name="track_dislike_remove_dislike">Ta bort Gillar inte</string>
+    <string name="track_dislike_skipped">Hoppas över vid automatisk uppspelning</string>
+    <string name="track_dislike_undo">Ångra</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Synkroniserade låttexter kan nu visas direkt i spelaren.</string>
+    <string name="update_release_highlights_2512_1">Videoläget låter dig välja tillgänglig kvalitet och hanterar adaptiva strömmar mer tillförlitligt.</string>
+    <string name="update_release_highlights_2512_2">Radio, kö och upptäckt undviker dubbletter bättre och respekterar borttagna låtar.</string>
+    <string name="update_release_highlights_2512_3">Sökspellistor och delning av flera länkar är enklare att granska och hantera.</string>
+    <string name="update_release_release_from">Från</string>
+    <string name="update_release_release_highlights">Viktigaste ändringarna</string>
+    <string name="update_release_release_protection">Skyddad uppdatering</string>
+    <string name="update_release_release_protection_detail">Officiell GitHub-APK · paket och signeringsidentitet verifieras före installation</string>
+    <string name="update_release_release_ready">Uppdatering klar</string>
+    <string name="update_release_release_to">Till</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Synkroniserade låttexter kan nu visas direkt i spelaren.</string>
+    <string name="update_2512_highlight_1">Videoläget låter dig välja tillgänglig kvalitet och hanterar adaptiva strömmar mer tillförlitligt.</string>
+    <string name="update_2512_highlight_2">Radio, kö och upptäckt undviker dubbletter bättre och respekterar borttagna låtar.</string>
+    <string name="update_2512_highlight_3">Sökspellistor och delning av flera länkar är enklare att granska och hantera.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Åtkomst förlorad — koppla igen</string>
+    <string name="vault_sync_file_access_refused">Appen kan inte behålla åtkomsten till filen; välj en annan plats</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Säkerhetskopian sparades, synkfilen uppdaterades inte</string>
+    <string name="vault_sync_file_create">Skapa synkfil</string>
+    <string name="vault_sync_file_create_subtitle">Sparar säkerhetskopian i Google Drive eller en annan molnapp</string>
+    <string name="vault_sync_file_link_failed">Det gick inte att koppla synkfilen</string>
+    <string name="vault_sync_file_never_updated">Inte uppdaterad än</string>
+    <string name="vault_sync_file_paused">Uppdateringar pausade tills du återställer eller trycker på Uppdatera nu</string>
+    <string name="vault_sync_file_restore">Återställ från synkfil</string>
+    <string name="vault_sync_file_restore_subtitle">Kontrollerar filen innan dina data ersätts</string>
+    <string name="vault_sync_file_section">Andra enheter</string>
+    <string name="vault_sync_file_steps">1. Skapa synkfilen och välj Google Drive i väljaren.\n2. Levyra uppdaterar den efter varje säkerhetskopia.\n3. Tryck på ”Använd en befintlig synkfil” på din andra enhet och återställ.</string>
+    <string name="vault_sync_file_title">Synkfil (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Koppla från</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra slutar uppdatera den; filen finns kvar i molnet</string>
+    <string name="vault_sync_file_update_done">Synkfilen har uppdaterats</string>
+    <string name="vault_sync_file_update_failed">Det gick inte att uppdatera synkfilen</string>
+    <string name="vault_sync_file_update_now">Uppdatera nu</string>
+    <string name="vault_sync_file_update_now_subtitle">Skriver en ny säkerhetskopia till synkfilen</string>
+    <string name="vault_sync_file_updated_format">Uppdaterad {time}</string>
+    <string name="vault_sync_file_use_existing">Använd en befintlig synkfil</string>
+    <string name="vault_sync_file_use_existing_subtitle">Välj filen som skapades på en annan enhet</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">En import pågår redan.</string>
+    <string name="playlist_import_dismiss">Dölj importförslaget</string>
+    <string name="playlist_import_failure">Importen misslyckades. Kontrollera länken eller säkerhetskopian och försök igen.</string>
+    <string name="playlist_import_failure_auth_required">Tjänsten kan inte läsas utan konto. Exportera spellistan till en fil och importera den här.</string>
+    <string name="playlist_import_failure_file_malformed">Filen kunde inte läsas. Kontrollera att det är en giltig spellisteexport.</string>
+    <string name="playlist_import_failure_invalid_input">Länken eller säkerhetskopian känns inte igen. Kontrollera den och försök igen.</string>
+    <string name="playlist_import_failure_network">Ett nätverksfel inträffade under importen. Kontrollera anslutningen och försök igen.</string>
+    <string name="playlist_import_failure_no_matches">Inga kompatibla låtar kunde matchas i Levyra-katalogen.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Inga låtar hittades i spellistan.</string>
+    <string name="playlist_import_failure_not_a_playlist">Länken pekar på en låt, ett album eller en artist, inte en spellista.</string>
+    <string name="playlist_import_failure_not_available">Spellistan kan inte läsas. Kontrollera att den är offentlig och tillgänglig.</string>
+    <string name="playlist_import_failure_provider_changed">Musiktjänsten returnerade ett okänt format. Försök senare eller använd en kompatibel säkerhetskopia.</string>
+    <string name="playlist_import_failure_rate_limited">Tjänsten begränsar förfrågningar. Vänta en stund och försök igen.</string>
+    <string name="playlist_import_failure_storage">Spellistan kunde inte sparas. Försök igen.</string>
+    <string name="playlist_import_failure_too_large">Spellistan överskrider den importgräns som stöds{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Tjänsten kan inte läsas utan konto. Exportera spellistan till en fil och importera den här.</string>
+    <string name="playlist_import_limit_suffix">: högst %1$d låtar</string>
+    <string name="playlist_import_started">Importerar spellista…</string>
+    <string name="playlist_import_success_partial_tpl">%1$d av %2$d låtar importerades till %3$s</string>
+    <string name="playlist_import_success_tpl">%1$d låtar importerades till %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Importera spellista</string>
+    <string name="playlist_import_hub_hero_title">Importera din spellista</string>
+    <string name="playlist_import_hub_hero_subtitle">Klistra in en länk eller välj en fil. Levyra känner igen tjänsten, hittar varje inspelning och låter dig kontrollera det osäkra innan du sparar.</string>
+    <string name="playlist_import_hub_input_placeholder">Klistra in en spellistelänk</string>
+    <string name="playlist_import_hub_paste">Klistra in</string>
+    <string name="playlist_import_hub_choose_file">Välj fil</string>
+    <string name="playlist_import_hub_start">Läs spellistan</string>
+    <string name="playlist_import_hub_detected">{source} identifierad</string>
+    <string name="playlist_import_hub_supported_title">Fungerar med</string>
+    <string name="playlist_import_hub_share_hint">Tips: tryck på Dela i Spotify, YouTube Music eller webbläsaren och välj Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud och Amazon Music kräver konto för att läsa spellistor. Exportera dem till CSV och importera filen.</string>
+    <string name="playlist_import_hub_resume_title">Återuppta import</string>
+    <string name="playlist_import_hub_resume">Återuppta</string>
+    <string name="playlist_import_hub_discard">Släng</string>
+    <string name="playlist_import_hub_resume_progress">{done} av {total} kontrollerade</string>
+    <string name="playlist_import_hub_preference_title">Matchningsprioritet</string>
+    <string name="playlist_import_hub_pref_smart">Smart</string>
+    <string name="playlist_import_hub_pref_local">Föredra lokalt</string>
+    <string name="playlist_import_hub_pref_online">Föredra online</string>
+    <string name="playlist_import_hub_pref_smart_hint">Använder en lokal fil bara om det är samma inspelning</string>
+    <string name="playlist_import_hub_reading">Läser spellista från {source}</string>
+    <string name="playlist_import_hub_fetched">{done} av {total} låtar lästa</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} låtar lästa</string>
+    <string name="playlist_import_hub_matching">Matchar {done} av {total}</string>
+    <string name="playlist_import_hub_checking">Kontrollerar osäkra matchningar</string>
+    <string name="playlist_import_hub_preparing">Förbereder granskning</string>
+    <string name="playlist_import_hub_cancel">Avbryt</string>
+    <string name="playlist_import_hub_hide">Fortsätt i bakgrunden</string>
+    <string name="playlist_import_hub_incomplete_title">Spellistan kunde bara delvis läsas</string>
+    <string name="playlist_import_hub_incomplete_body">Endast {read} av {total} låtar kunde läsas från {source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} returnerade bara de första {read} låtarna.</string>
+    <string name="playlist_import_hub_incomplete_hint">För hela spellistan, exportera den till CSV (t.ex. med Exportify eller TuneMyMusic) och importera filen.</string>
+    <string name="playlist_import_hub_import_partial">Importera dessa {read} låtar</string>
+    <string name="playlist_import_hub_review_title">Granska import</string>
+    <string name="playlist_import_hub_match_percent">{percent} % matchade</string>
+    <string name="playlist_import_hub_filter_all">Alla</string>
+    <string name="playlist_import_hub_filter_matched">Matchade</string>
+    <string name="playlist_import_hub_filter_review">Granska</string>
+    <string name="playlist_import_hub_filter_missing">Saknas</string>
+    <string name="playlist_import_hub_filter_repeats">Upprepade</string>
+    <string name="playlist_import_hub_status_matched">Matchad</string>
+    <string name="playlist_import_hub_status_review">Granska</string>
+    <string name="playlist_import_hub_status_missing">Hittades inte</string>
+    <string name="playlist_import_hub_status_skipped">Hoppad över</string>
+    <string name="playlist_import_hub_conf_exact">Exakt matchning</string>
+    <string name="playlist_import_hub_conf_excellent">Utmärkt matchning</string>
+    <string name="playlist_import_hub_conf_good">Bra matchning</string>
+    <string name="playlist_import_hub_conf_review">Behöver granskas</string>
+    <string name="playlist_import_hub_conf_unresolved">Olöst</string>
+    <string name="playlist_import_hub_local">Lokal</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Upprepad i källan</string>
+    <string name="playlist_import_hub_collision_note">Samma matchning som en annan låt</string>
+    <string name="playlist_import_hub_ready_attention">{ready} klara · {attention} att granska</string>
+    <string name="playlist_import_hub_import_action">Importera {count} låtar</string>
+    <string name="playlist_import_hub_accept_suggestions">Godkänn {count} förslag</string>
+    <string name="playlist_import_hub_merged_note">{count} upprepade poster läggs till en gång</string>
+    <string name="playlist_import_hub_playlist_name">Spellistans namn</string>
+    <string name="playlist_import_hub_sheet_source">I källan</string>
+    <string name="playlist_import_hub_sheet_selected">Vald</string>
+    <string name="playlist_import_hub_sheet_alternatives">Andra kandidater</string>
+    <string name="playlist_import_hub_use_match">Använd denna matchning</string>
+    <string name="playlist_import_hub_search_manually">Sök manuellt</string>
+    <string name="playlist_import_hub_search_local">Lokalt bibliotek</string>
+    <string name="playlist_import_hub_search_online">Onlinekatalog</string>
+    <string name="playlist_import_hub_search_placeholder">Titel, artist</string>
+    <string name="playlist_import_hub_skip_track">Hoppa över låten</string>
+    <string name="playlist_import_hub_restore_auto">Återställ automatiskt val</string>
+    <string name="playlist_import_hub_no_results">Inga resultat</string>
+    <string name="playlist_import_hub_why_title">Varför denna matchning</string>
+    <string name="playlist_import_hub_r_title_exact">Titeln stämmer</string>
+    <string name="playlist_import_hub_r_title_close">Titeln är mycket lik</string>
+    <string name="playlist_import_hub_r_title_weak">Titeln är delvis lik</string>
+    <string name="playlist_import_hub_r_artist_exact">Artisten stämmer</string>
+    <string name="playlist_import_hub_r_artist_partial">Artisten är delvis lik</string>
+    <string name="playlist_import_hub_r_artist_featured">Källans artist medverkar bara</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Annan artist</string>
+    <string name="playlist_import_hub_r_album_same">Samma album</string>
+    <string name="playlist_import_hub_r_album_different">Annat album eller samling</string>
+    <string name="playlist_import_hub_r_duration">Längd {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Okänd längd</string>
+    <string name="playlist_import_hub_r_version_match">Samma version</string>
+    <string name="playlist_import_hub_r_version_conflict">Annan version: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Explicit och ren version skiljer sig</string>
+    <string name="playlist_import_hub_r_isrc">Samma ISRC-kod</string>
+    <string name="playlist_import_hub_r_direct">Samma låt som källan</string>
+    <string name="playlist_import_hub_r_song">Officiell låt</string>
+    <string name="playlist_import_hub_r_video">Användaruppladdad video</string>
+    <string name="playlist_import_hub_r_unavailable">Inte tillgänglig</string>
+    <string name="playlist_import_hub_summary_title">Spellistan importerad</string>
+    <string name="playlist_import_hub_summary_updated">Spellistan uppdaterad</string>
+    <string name="playlist_import_hub_summary_imported">{count} låtar importerade</string>
+    <string name="playlist_import_hub_summary_skipped">{count} överhoppade</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} hittades inte</string>
+    <string name="playlist_import_hub_summary_review">{count} kvar att granska</string>
+    <string name="playlist_import_hub_summary_manual">{count} ändrade av dig</string>
+    <string name="playlist_import_hub_view_playlist">Visa spellistan</string>
+    <string name="playlist_import_hub_fix_missing">Åtgärda saknade</string>
+    <string name="playlist_import_hub_retry_unresolved">Försök igen med olösta</string>
+    <string name="playlist_import_hub_copy_report">Kopiera rapport</string>
+    <string name="playlist_import_hub_report_copied">Rapport kopierad</string>
+    <string name="playlist_import_hub_done">Klar</string>
+    <string name="playlist_import_hub_failure_title">Importen kunde inte fortsätta</string>
+    <string name="playlist_import_hub_retry">Försök igen</string>
+    <string name="playlist_import_hub_back">Tillbaka</string>
+    <string name="playlist_import_hub_f_unsupported">Tjänsten kan inte läsas utan konto. Exportera spellistan till en fil och importera den här.</string>
+    <string name="playlist_import_hub_f_auth">{source} kräver konto för att läsa spellistor. Levyra ber aldrig om det: exportera spellistan till CSV och importera filen.</string>
+    <string name="playlist_import_hub_f_not_playlist">Länken pekar på en låt, ett album eller en artist, inte en spellista.</string>
+    <string name="playlist_import_hub_f_rate_limited">Tjänsten begränsar förfrågningar. Vänta en stund och försök igen.</string>
+    <string name="playlist_import_hub_f_malformed">Filen kunde inte läsas. Kontrollera att det är en giltig spellisteexport.</string>
+    <string name="playlist_import_hub_f_no_tracks">Inga låtar hittades i spellistan.</string>
+    <string name="playlist_import_hub_change_match">Ändra matchning</string>
+    <string name="playlist_import_hub_change_match_conflict">Låten finns redan i spellistan.</string>
+    <string name="playlist_import_hub_status_description">Matchningsstatus: {status}</string>
+    <string name="playlist_import_hub_import_another">Importera en annan spellista</string>
+    <string name="playlist_import_hub_status_error">Sökning ej tillgänglig</string>
+</resources>

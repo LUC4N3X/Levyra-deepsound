@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.LevyraOnboardingAppearanceStrings
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.animateColorAsState
@@ -32,11 +33,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -626,45 +625,10 @@ private enum class OnboardingStep(val accent: Color, val glyph: ImageVector) {
 private data class TasteOption(val id: String, val emoji: String, val label: String)
 
 private fun tasteOptions(language: AppLanguage): List<TasteOption> {
-    val labels = tasteLabels[language.tag] ?: tasteLabels.getValue("en")
+    val pack = LevyraL10n.desktop(language.tag)
     val ids = listOf("hits", "rap", "local", "pop", "gym", "chill", "focus", "sad", "party", "rock", "electro", "rnb")
     val emojis = listOf("🔥", "🎤", "", "✨", "🏋️", "😌", "🎧", "💔", "🎉", "🎸", "🎛️", "🕺")
-    return ids.indices.map { index -> TasteOption(ids[index], emojis[index], labels[index]) }
+    return ids.indices.map { index -> TasteOption(ids[index], emojis[index], pack["desktop_taste_${ids[index]}"]) }
 }
-
-private val tasteLabels = mapOf(
-    "en" to listOf("Hits", "Rap", "Local", "Pop", "Workout", "Chill", "Focus", "Melancholy", "Party", "Rock", "Electronic", "R&B"),
-    "it" to listOf("Hit", "Rap", "Italiana", "Pop", "Allenamento", "Chill", "Focus", "Malinconia", "Festa", "Rock", "Elettronica", "R&B"),
-    "es" to listOf("Éxitos", "Rap", "Local", "Pop", "Entrenamiento", "Relax", "Concentración", "Melancolía", "Fiesta", "Rock", "Electrónica", "R&B"),
-    "fr" to listOf("Hits", "Rap", "Locale", "Pop", "Sport", "Détente", "Concentration", "Mélancolie", "Fête", "Rock", "Électro", "R&B"),
-    "de" to listOf("Hits", "Rap", "Lokal", "Pop", "Training", "Chill", "Fokus", "Melancholie", "Party", "Rock", "Elektronisch", "R&B"),
-    "pt" to listOf("Hits", "Rap", "Local", "Pop", "Treino", "Relax", "Foco", "Melancolia", "Festa", "Rock", "Eletrônica", "R&B"),
-    "nl" to listOf("Hits", "Rap", "Lokaal", "Pop", "Training", "Chill", "Focus", "Melancholie", "Feest", "Rock", "Elektronisch", "R&B"),
-    "pl" to listOf("Hity", "Rap", "Lokalne", "Pop", "Trening", "Chill", "Skupienie", "Melancholia", "Impreza", "Rock", "Elektronika", "R&B"),
-    "ro" to listOf("Hituri", "Rap", "Local", "Pop", "Antrenament", "Relaxare", "Concentrare", "Melancolie", "Petrecere", "Rock", "Electronică", "R&B"),
-    "el" to listOf("Επιτυχίες", "Ραπ", "Τοπικά", "Ποπ", "Προπόνηση", "Χαλάρωση", "Συγκέντρωση", "Μελαγχολία", "Πάρτι", "Ροκ", "Ηλεκτρονική", "R&B"),
-    "sv" to listOf("Hits", "Rap", "Lokalt", "Pop", "Träning", "Chill", "Fokus", "Melankoli", "Fest", "Rock", "Elektroniskt", "R&B"),
-    "da" to listOf("Hits", "Rap", "Lokalt", "Pop", "Træning", "Chill", "Fokus", "Melankoli", "Fest", "Rock", "Elektronisk", "R&B"),
-    "cs" to listOf("Hity", "Rap", "Místní", "Pop", "Trénink", "Chill", "Soustředění", "Melancholie", "Párty", "Rock", "Elektronika", "R&B"),
-    "uk" to listOf("Хіти", "Реп", "Українське", "Поп", "Тренування", "Релакс", "Фокус", "Меланхолія", "Вечірка", "Рок", "Електроніка", "R&B"),
-    "ru" to listOf("Хиты", "Рэп", "Местное", "Поп", "Тренировка", "Релакс", "Фокус", "Меланхолия", "Вечеринка", "Рок", "Электроника", "R&B"),
-    "tr" to listOf("Hitler", "Rap", "Yerel", "Pop", "Antrenman", "Rahat", "Odak", "Melankoli", "Parti", "Rock", "Elektronik", "R&B"),
-    "ar" to listOf("الأكثر رواجًا", "راب", "محلي", "بوب", "تمارين", "استرخاء", "تركيز", "حزن", "حفلة", "روك", "إلكترونية", "R&B"),
-    "zh" to listOf("热门", "说唱", "华语", "流行", "健身", "放松", "专注", "伤感", "派对", "摇滚", "电子", "R&B"),
-    "ja" to listOf("ヒット", "ラップ", "邦楽", "ポップ", "ワークアウト", "チル", "集中", "メランコリー", "パーティー", "ロック", "エレクトロ", "R&B"),
-    "ko" to listOf("인기곡", "랩", "국내 음악", "팝", "운동", "휴식", "집중", "감성", "파티", "록", "일렉트로닉", "R&B"),
-    "hi" to listOf("हिट", "रैप", "स्थानीय", "पॉप", "वर्कआउट", "चिल", "फोकस", "उदासी", "पार्टी", "रॉक", "इलेक्ट्रॉनिक", "R&B"),
-    "id" to listOf("Hits", "Rap", "Lokal", "Pop", "Olahraga", "Santai", "Fokus", "Melankolis", "Pesta", "Rock", "Elektronik", "R&B"),
-    "vi" to listOf("Thịnh hành", "Rap", "Nhạc Việt", "Pop", "Tập luyện", "Thư giãn", "Tập trung", "Tâm trạng", "Tiệc", "Rock", "Điện tử", "R&B"),
-    "th" to listOf("เพลงฮิต", "แรป", "เพลงไทย", "ป๊อป", "ออกกำลังกาย", "ชิล", "โฟกัส", "เศร้า", "ปาร์ตี้", "ร็อก", "อิเล็กทรอนิกส์", "R&B"),
-    "fil" to listOf("Mga hit", "Rap", "OPM", "Pop", "Workout", "Chill", "Focus", "Malungkot", "Party", "Rock", "Electronic", "R&B"),
-    "he" to listOf("להיטים", "ראפ", "מקומי", "פופ", "אימון", "רגוע", "ריכוז", "מלנכוליה", "מסיבה", "רוק", "אלקטרוני", "R&B"),
-    "ur" to listOf("ہٹ", "ریپ", "مقامی", "پاپ", "ورزش", "سکون", "فوکس", "اداسی", "پارٹی", "چٹان", "الیکٹرانک", "آر اینڈ بی"),
-    "ta" to listOf("ஹிட்ஸ்", "ராப்", "உள்ளூர்", "பாப்", "உடற்பயிற்சி", "நிதானம்", "கவனம்", "மனச்சோர்வு", "பார்ட்டி", "பாறை", "மின்னணு", "ஆர்&பி"),
-    "te" to listOf("హిట్స్", "ర్యాప్", "స్థానిక", "పాప్", "వ్యాయామం", "ప్రశాంతం", "దృష్టి పెట్టండి", "ముచ్చట", "పార్టీ", "రాక్", "ఎలక్ట్రానిక్", "R&B"),
-    "mr" to listOf("हिट्स", "रॅप", "स्थानिक", "पॉप", "कसरत", "निवांत", "लक्ष केंद्रित करा", "खिन्नता", "पार्टी", "खडक", "इलेक्ट्रॉनिक", "R&B"),
-    "gu" to listOf("હિટ", "રેપ", "સ્થાનિક", "પૉપ", "વર્કઆઉટ", "હળવાશ", "ફોકસ કરો", "ખિન્નતા", "પાર્ટી", "રોક", "ઈલેક્ટ્રોનિક", "આર એન્ડ બી"),
-    "pt-BR" to listOf("Acessos", "Rap", "Locais", "Pop", "Treino", "Relaxe", "Foco", "Melancolia", "Festa", "Rocha", "Eletrônica", "R&B")
-)
 
 private const val MIN_TASTES = 3

@@ -2,10 +2,9 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const output = resolve('docs/assets');
-const KT_DIR = 'app/src/main/java/com/luc4n3x/levyra/ui/i18n';
-const BASE_XML = 'app/src/main/res/values/strings.xml';
+const APP_SOURCE_DIR = 'l10n/app/values';
+const DESKTOP_SOURCE_DIR = 'l10n/desktop/values';
 const LOCALE_CONFIG = 'app/src/main/res/xml/locales_config.xml';
-const DESKTOP_KT = 'desktop/app/src/main/kotlin/com/luc4n3x/levyra/desktop/app/ui/i18n/Strings.kt';
 
 const FONT = "Roboto,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
 
@@ -27,7 +26,7 @@ const escapeXml = value => String(value)
   .replaceAll("'", '&apos;');
 
 function domainFor(file, key) {
-  const s = `${file} ${key}`.toLowerCase();
+  const s = `${file} ${key}`.toLowerCase().replace(/[_-]/g, '');
   if (/skin|prism|atelier|qobuz|spotify.*skin|youtubemusic.*skin|theme|glass|colorpicker|miniplayerstudio|navigationstudio|widgetstudio|visualcraft|dockmorph|floatingnav/.test(s)) return 'Skins & Studios';
   if (/lyric|storypost|sharemoment|trackcredit/.test(s)) return 'Lyrics & Share';
   if (/eq\b|autoeq|parametric|crossfade|replaygain|audio|smartlistening|smartaudio|normalization|mixlab|sectionloop|pitch|bitrate|flac/.test(s)) return 'Audio & DSP';
@@ -45,7 +44,7 @@ function domainFor(file, key) {
 }
 
 function layerFor(key) {
-  const k = key.toLowerCase();
+  const k = key.toLowerCase().replace(/_/g, '');
   if (/title|header|headline|heading|section|tab\b|screen|page|hub/.test(k)) return 'Headers & Tabs';
   if (/desc|subtitle|summary|body|hint|helper|message|guide|intro|about|note|explain|tip|detail|reason|warning|notice/.test(k)) return 'Guides & Subtitles';
   if (/action|button|btn|cta|apply|save|cancel|delete|remove|add|open|close|start|stop|toggle|enable|disable|select|choose|share|export|import|retry|reset|play|pause|skip|next|prev|copy|edit|create|clear|refresh|search|connect|disconnect/.test(k)) return 'Actions & Controls';
@@ -54,12 +53,22 @@ function layerFor(key) {
   return 'Core Labels';
 }
 
+async function readSourceStrings(dir) {
+  const strings = [];
+  for (const file of (await readdir(dir)).filter(name => name.endsWith('.xml')).sort()) {
+    const xml = await readFile(join(dir, file), 'utf8');
+    for (const m of xml.matchAll(/<string\s+name="([^"]+)"([^>]*)>/g)) {
+      if (!m[2].includes('translatable="false"')) strings.push({ file, key: m[1] });
+    }
+  }
+  return strings;
+}
+
 async function collectDataset() {
-  const [ktFiles, baseXml, localeXml, deskKt] = await Promise.all([
-    readdir(KT_DIR),
-    readFile(BASE_XML, 'utf8'),
+  const [appStrings, desktopStrings, localeXml] = await Promise.all([
+    readSourceStrings(APP_SOURCE_DIR),
+    readSourceStrings(DESKTOP_SOURCE_DIR),
     readFile(LOCALE_CONFIG, 'utf8'),
-    readFile(DESKTOP_KT, 'utf8'),
   ]);
 
   const localeCount = Array.from(localeXml.matchAll(/<locale\s+android:name="([^"]+)"\s*\/>/g)).length;
@@ -74,27 +83,12 @@ async function collectDataset() {
     seriesTotals[layer] = (seriesTotals[layer] || 0) + 1;
   };
 
-  for (const f of ktFiles.filter(name => name.endsWith('.kt'))) {
-    const src = await readFile(join(KT_DIR, f), 'utf8');
-    const keys = [
-      ...Array.from(src.matchAll(/get\(\)\s*=\s*value\("([^"]+)"\)/g), m => m[1]),
-      ...Array.from(src.matchAll(/val\s+([A-Za-z0-9_]+)\s*:\s*String\b/g), m => m[1]),
-    ];
-    for (const k of keys) {
-      const id = `${f}:${k}`;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      record(domainFor(f, k), layerFor(k));
-    }
+  for (const { file, key } of appStrings) {
+    record(domainFor(file, key), layerFor(key));
   }
 
-  for (const m of baseXml.matchAll(/<string\s+name="([^"]+)"([^>]*)>/g)) {
-    if (m[2].includes('translatable="false"')) continue;
-    record(domainFor('strings.xml', m[1]), layerFor(m[1]));
-  }
-
-  for (const m of deskKt.matchAll(/val\s+([A-Za-z0-9_]+)\s*:\s*String\b/g)) {
-    record(domainFor('Desktop', m[1]), 'Desktop App');
+  for (const { key } of desktopStrings) {
+    record(domainFor('Desktop', key), 'Desktop App');
   }
 
   const columns = Object.values(domains).sort((a, b) => b.total - a.total);

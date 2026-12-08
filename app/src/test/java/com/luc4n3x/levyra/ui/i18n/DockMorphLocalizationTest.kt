@@ -11,15 +11,14 @@ class DockMorphLocalizationTest {
     fun everySupportedLanguageHasItsOwnDockMorphCopy() {
         val codes = LevyraLanguageCatalog.selectableLanguages.map { it.code }.toSet()
         assertEquals(47, codes.size)
-        assertEquals(codes, dockMorphCopies.keys)
-        val english = dockMorphCopies.getValue("en")
-        dockMorphCopies.forEach { (code, copy) ->
+        val english = LevyraStrings.forCode("en").dockMorph()
+        codes.forEach { code ->
+            val copy = LevyraStrings.forCode(code).dockMorph()
             assertTrue(code, listOf(copy.title, copy.subtitle, copy.tide, copy.merge, copy.mergeSubtitle, copy.off).all { it.isNotBlank() })
             if (code != "en") {
                 assertNotEquals(code, english.subtitle, copy.subtitle)
                 assertNotEquals(code, english.mergeSubtitle, copy.mergeSubtitle)
             }
-            assertEquals(code, copy, LevyraStrings.forCode(code).dockMorph())
         }
     }
 }

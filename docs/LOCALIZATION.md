@@ -1,0 +1,80 @@
+# Localization
+
+Levyra's text for Android, Windows and Linux lives in Android XML resource files under `l10n/`. Translators work on Crowdin. Nobody needs to edit Kotlin to add or fix a translation.
+
+Project page: https://crowdin.com/project/levyra
+
+## Translating
+
+1. Open the Crowdin project and pick your language.
+2. Translate or review strings in the editor. Context, character limits and placeholders are shown next to each string.
+3. Crowdin opens a pull request with the finished translations. A maintainer reviews and merges it.
+
+If your language is missing, ask for it in an issue and a maintainer will add it to the project.
+
+Rules for translators:
+
+- Keep placeholders exactly as they appear: `%1$d`, `%2$s`, `%s`, `%d`, `{name}`, `{count}`. You can move them to fit your grammar.
+- Keep `%%` as is. It prints a single percent sign.
+- Plurals use the plural forms of your language. Fill every form Crowdin shows.
+- Some strings contain product names (Levyra, YouTube Music, Qobuz). Leave those as they are.
+- A text that is the same in your language as in English still needs a translation entry. Confirm it as is.
+
+## Layout
+
+```
+l10n/
+  app/                shared by Android, Windows and Linux
+    values/           English source (strings.xml, strings_features.xml, strings_skins.xml)
+    values-<locale>/  translations, one folder per language
+  desktop/            labels that exist only on Windows and Linux
+    values/
+    values-<locale>/
+app/src/main/res/
+  values/             Android system surfaces: widgets, Android Auto, notifications, shortcuts
+  values-<locale>/
+```
+
+The last folders are normal Android resources because the system reads them directly. They are in the same Crowdin project.
+
+Folder names follow Android qualifiers: `values-pt-rBR` for Brazilian Portuguese, `values-pt` for European Portuguese, `values-b+zh+Hans` and `values-b+zh+Hant` for Chinese, `values-b+he`, `values-b+id` and `values-b+fil` for Hebrew, Indonesian and Filipino. `crowdin.yml` maps each Crowdin language to its folder.
+
+There are 47 languages. English is the source and the final fallback.
+
+## Keys
+
+- Keys are snake_case and start with the feature name: `player_queue_empty`, `core_download_progress_format`.
+- Desktop-only keys start with `desktop_`.
+- A list of values uses numbered keys: `mood_style_values_0`, `mood_style_values_1`.
+- A string with a count has a plain key for the general case and a `_one` key when the singular differs, for example `qobuz_skin_items_count` and `qobuz_skin_items_count_one`. Strings that need real plural rules use `<plurals>`.
+- Text inserted by code uses numbered placeholders, `%1$s` and `%1$d`, or named ones, `{name}`, when the text is filled in by hand.
+
+## Adding or changing a string
+
+1. Add the key to the English file in `l10n/app/values/` (or `l10n/desktop/values/` for Windows and Linux only).
+2. Read it through the existing accessor in `app/src/main/java/com/luc4n3x/levyra/ui/i18n/`. Packs are loaded by `LevyraL10n.app(code)` and `LevyraL10n.desktop(code)`.
+3. Do not write translations by hand. Crowdin picks up the new English string and translators fill the rest. Until then every language falls back to English for that key.
+4. Do not add a user-visible string in Kotlin. Text that the system reads directly (a widget label, an Android Auto row, a notification action, a shortcut) goes in `app/src/main/res/values/strings.xml`.
+
+Escaping follows Android rules: `\'` for an apostrophe, `\"` for a quote, `\n` for a line break, `\u0020` (or enclosing double quotes) to keep a leading or trailing space, `&amp;` and `&lt;` in XML. A literal `%` in a formatted string is written `%%`.
+
+## How it reaches the app
+
+A Gradle task, `compileAppL10n` (and `compileDesktopL10n` on desktop), reads the XML at build time and writes one compact binary pack per language. The app opens the pack for the selected language and falls back per key: the language, then the regional base (Brazilian Portuguese falls back to Portuguese), then English. Nothing parses XML at runtime, so there is no startup cost and no new dependency.
+
+Values identical to English are dropped from the packs, so a Crowdin export that fills untranslated strings with English does not grow the APK.
+
+## Checks
+
+- `LevyraL10nParityTest` verifies that every translated key exists in the source file, that placeholders match the English string, that XML is well formed and that all 47 languages resolve every key.
+- The build fails on malformed XML or on duplicate keys inside a language folder.
+- `node scripts/update-translation-pulse.mjs` rebuilds the coverage graphic from `l10n/`. The README badge workflow runs it when `l10n/**` changes on `main`.
+
+## Crowdin integration
+
+Maintainer notes for the project settings:
+
+- Source language English. `crowdin.yml` at the repository root holds the file mapping.
+- GitHub integration in the Crowdin project, branch `main`, service branch `l10n_crowdin`. Crowdin pushes translations to that branch and opens a pull request into `main`. It never commits to `main` directly.
+- Credentials are never stored in the repository. The CLI reads `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` from the environment.
+- Do not add a GitHub Actions job that duplicates the integration. One sync path avoids duplicate pull requests.

@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Табылған сілтемелер: {n}</string>
+    <string name="bulk_link_capture_duplicates">Қайталанғандар: {n}</string>
+    <string name="bulk_link_capture_found">Табылған әндер: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Бұл сілтемелерден бірде-бір ән танылмады</string>
+    <string name="bulk_link_capture_playlist_name">Жиналған сілтемелер</string>
+    <string name="bulk_link_capture_resolving">Тексерілетін сілтемелер: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Ойнату тізімін сақтау</string>
+    <string name="bulk_link_capture_title">Бірнеше сілтеме</string>
+    <string name="bulk_link_capture_unrecognized">Танылмағандар: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Құлаққапқа арналған виртуалды динамиктер. Міндетті емес; өшірілсе бастапқы дыбыс.</string>
+    <string name="headphone_audio_title">Құлаққап кеңістігі</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Байланыс тұрақсыз болса да тыңдау жалғасуы үшін келесі әндерді уақытша кэшке жүктейді. Көбірек дерек пен жад жұмсалуы мүмкін.</string>
+    <string name="advanced_prefetch_mobile_description">Келесі тректерді мобильді интернет арқылы да алдын ала жүктеу. Көп трафик жұмсалуы мүмкін.</string>
+    <string name="advanced_prefetch_mobile_title">Мобильді интернетті пайдалану</string>
+    <string name="advanced_prefetch_off">Өшірулі</string>
+    <string name="advanced_prefetch_title">Кеңейтілген алдын ала жүктеу</string>
+    <string name="advanced_prefetch_tracks_template">Әндер: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">%1$s: тағы</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Жүктеуді тоқтату</string>
+    <string name="artist_catalog_cancel_download_body">Жүктеліп қойған әндер құрылғыда қалады. Кезектегі әндер жүктелмейді.</string>
+    <string name="artist_catalog_cancel_download_title">Жүктеу тоқтатылсын ба?</string>
+    <string name="artist_catalog_download_all_songs">Барлық әнді жүктеп алу</string>
+    <string name="artist_catalog_download_started_hint">Жүктеу басталды. Тоқтату үшін «Жүктеп алу» түймесін қайта түртіңіз</string>
+    <string name="artist_catalog_keep_downloading">Жалғастыру</string>
+    <string name="artist_catalog_play_all_songs">Барлық әнді ойнату</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Ойнату</string>
+    <string name="audio_tabs_smart">Ақылды</string>
+    <string name="audio_tabs_sound">Дыбыс</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Талданған тректер</string>
+    <string name="auto_mix_analysis_cache">Талдау кэші</string>
+    <string name="auto_mix_automatic">Автоматты стиль</string>
+    <string name="auto_mix_automatic_detail">Әр трек жұбы үшін beat mix, цикл, bass swap немесе filter sweep таңдайды</string>
+    <string name="auto_mix_balanced">Теңгерімді</string>
+    <string name="auto_mix_beats">соққы</string>
+    <string name="auto_mix_cancel">Бас тарту</string>
+    <string name="auto_mix_clear">Тазалау</string>
+    <string name="auto_mix_club">Клуб</string>
+    <string name="auto_mix_crossfade">Біртіндеп ауысу</string>
+    <string name="auto_mix_delete">Жою</string>
+    <string name="auto_mix_description">Осы құрылғыда талданатын ырғаққа сай ауысулар. Екі трек үйлеспесе, кәдімгі біртіндеп ауысу қолданылады.</string>
+    <string name="auto_mix_download">Жүктеу</string>
+    <string name="auto_mix_downloading">Жүктелуде</string>
+    <string name="auto_mix_failed">Жүктеу сәтсіз аяқталды</string>
+    <string name="auto_mix_gapless">Үзіліссіз</string>
+    <string name="auto_mix_harmonic">Гармониялық микс</string>
+    <string name="auto_mix_harmonic_detail">Үйлесімді тональдықтар арасындағы ауысуларды таңдайды</string>
+    <string name="auto_mix_installed">Орнатылған</string>
+    <string name="auto_mix_intensity">Микс қарқыны</string>
+    <string name="auto_mix_key">Тональдық</string>
+    <string name="auto_mix_length">Ұзақтығы</string>
+    <string name="auto_mix_loop">Цикл</string>
+    <string name="auto_mix_model">Ырғақтың нейрондық моделі</string>
+    <string name="auto_mix_model_detail">Қосымша жүктеу. Соққылар мен күшті үлестерді анықтауды жақсартады; онсыз сигнал талдауы қолданылады.</string>
+    <string name="auto_mix_neural">Нейрондық талдау</string>
+    <string name="auto_mix_not_installed">Орнатылмаған</string>
+    <string name="auto_mix_now_playing">Қазір ойнап тұр</string>
+    <string name="auto_mix_off">Өшірулі</string>
+    <string name="auto_mix_phase_analyzing">Тректер талдануда</string>
+    <string name="auto_mix_phase_fallback">Кәдімгі ауысу қолданылуда</string>
+    <string name="auto_mix_phase_idle">Келесі ауысуды күтуде</string>
+    <string name="auto_mix_phase_mixing">Микстелуде</string>
+    <string name="auto_mix_phase_off">AutoMix өшірулі</string>
+    <string name="auto_mix_phase_ready">Ауысу дайын</string>
+    <string name="auto_mix_phase_unavailable">Кідіртілді: ағымдағы ойнату баптауларымен үйлесімсіз</string>
+    <string name="auto_mix_signal">Сигнал талдауы</string>
+    <string name="auto_mix_smart_loop_detail">Келесі трекке ұзағырақ кіріспе керек болса, соңындағы 4–32 соққыны қайталайды</string>
+    <string name="auto_mix_studio_detail">Ағымдағы ауысудың тікелей көрінісі</string>
+    <string name="auto_mix_subtle">Нәзік</string>
+    <string name="auto_mix_tempo_change">Темп өзгерісі</string>
+    <string name="auto_mix_transition">Ауысу</string>
+    <string name="auto_mix_transition_point">Ауысу нүктесі</string>
+    <string name="auto_mix_transitions">Ауысулар</string>
+    <string name="auto_mix_unsupported">Бұл нұсқада жоқ. Сигнал талдауы қолданылады.</string>
+    <string name="auto_mix_up_next">Келесі</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Download liked songs automatically</string>
+    <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
+    <string name="automation_automation">Automation</string>
+    <string name="automation_bedtime">Bedtime schedule</string>
+    <string name="automation_bedtime_subtitle">Start the sleep timer automatically</string>
+    <string name="automation_bluetooth_resume">Resume playback on Bluetooth reconnect</string>
+    <string name="automation_bluetooth_resume_subtitle">Only after a pause caused by losing the audio device</string>
+    <string name="automation_choose_csv">Choose CSV</string>
+    <string name="automation_duration">Duration</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Lower the volume before playback stops</string>
+    <string name="automation_import_failed">Import failed</string>
+    <string name="automation_importing">Importing…</string>
+    <string name="automation_matched">Matched</string>
+    <string name="automation_pause_on_mute">Pause when volume is muted</string>
+    <string name="automation_pause_on_mute_subtitle">Pause playback when the media volume reaches zero</string>
+    <string name="automation_playlist_name_label">Playlist name</string>
+    <string name="automation_repeat">Repeat</string>
+    <string name="automation_skip_unrecoverable">Skip track after unrecoverable playback error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Only after the normal recovery attempts have failed</string>
+    <string name="automation_spotify_csv_subtitle">Create a playlist from an exported Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Import from Spotify</string>
+    <string name="automation_start_time">Start time</string>
+    <string name="automation_unmatched">Not matched</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Қазір әр қала не тыңдап жатыр</string>
+    <string name="city_charts_title">Қалалар чарттары</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Көңіл күй, жанр және онжылдық</string>
+    <string name="curated_collections_browse_title">Көбірек плейлист</string>
+    <string name="curated_collections_decades_subtitle">Әр онжылдықтың музыкасы</string>
+    <string name="curated_collections_decades_title">Онжылдықтар</string>
+    <string name="curated_collections_everyday_subtitle">Күніңізге арналған плейлистер</string>
+    <string name="curated_collections_everyday_title">Әр сәтке</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Іріктелген плейлистер</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Бұл чарт жүктелмеді</string>
+    <string name="daily_top100_global">Әлем</string>
+    <string name="daily_top100_mark">Топ</string>
+    <string name="daily_top100_retry">Қайталау</string>
+    <string name="daily_top100_subtitle">Әр елдегі ең көп тыңдалған әндер</string>
+    <string name="daily_top100_title">Топ-100 · Бүгін</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Белсенді</string>
+    <string name="device_integration_atomic_island_detail">Аралдағы атау, орындаушы және өткен уақыт</string>
+    <string name="device_integration_automatic">Жүйе басқарады</string>
+    <string name="device_integration_background_detail">Жүйе музыканы фонда ешқашан тоқтатпауы үшін телефонның батарея және автоіске қосу параметрлерін аш.</string>
+    <string name="device_integration_background_title">Фонда ойнату</string>
+    <string name="device_integration_notifications_off">Levyra хабарландырулары өшірулі</string>
+    <string name="device_integration_now_bar_detail">MediaSession арқылы құлып экранының Now Bar жолағында ойнату</string>
+    <string name="device_integration_open_notifications">Хабарландыру параметрлері</string>
+    <string name="device_integration_oplus_lyrics_detail">Жүйенің медиа панеліне арналған уақытпен үйлестірілген мәтін</string>
+    <string name="device_integration_standard_detail">Хабарландырудағы, құлып экранындағы, Bluetooth және Android Auto басқару элементтері MediaSession арқылы</string>
+    <string name="device_integration_subtitle">Levyra телефоныңды анықтап, жүйе шынымен ұсынатын мультимедиа мүмкіндіктерін автоматты түрде пайдаланады.</string>
+    <string name="device_integration_super_island_detail">Ойнату кезінде аралдағы синхрондалған мәтін мен барыс</string>
+    <string name="device_integration_title">Құрылғымен біріктіру</string>
+    <string name="device_integration_unavailable">Бұл құрылғыда қолжетімсіз</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Сіз үшін жаңалықтар</string>
+    <string name="discovery_values_1">Талғамыңызға сай таңдалған жаңа музыка</string>
+    <string name="discovery_values_10">Аптаның жаңалықтарына қосылды</string>
+    <string name="discovery_values_11">Осы аптада сақталғандар</string>
+    <string name="discovery_values_12">Жаңа шығарылым</string>
+    <string name="discovery_values_13">Сіз жазылған әртістен</string>
+    <string name="discovery_values_14">Себебі сіз {track} тыңдайсыз</string>
+    <string name="discovery_values_15">Ұқсас әртістер</string>
+    <string name="discovery_values_16">Жаныңызда танымал</string>
+    <string name="discovery_values_17">Редакция таңдауы</string>
+    <string name="discovery_values_18">Сізге жаңа музыка іздеп жатырмыз…</string>
+    <string name="discovery_values_19">Ұсыныстар жүктелмеді.</string>
+    <string name="discovery_values_2">Ашуды бастау</string>
+    <string name="discovery_values_20">Қайталау</string>
+    <string name="discovery_values_21">Әзірге бәрін көрдіңіз. Жаңа ұсыныстар үшін кейінірек оралыңыз.</string>
+    <string name="discovery_values_22">Бұл әннің үзіндісі қолжетімсіз.</string>
+    <string name="discovery_values_23">Сақтау үшін оңға, өткізу үшін солға сырғытыңыз</string>
+    <string name="discovery_values_24">Сақталған жаңалықтарды ашу</string>
+    <string name="discovery_values_25">{title} — {artist}</string>
+    <string name="discovery_values_26">Әнді сақтау мүмкін болмады.</string>
+    <string name="discovery_values_27">Жабу</string>
+    <string name="discovery_values_28">Жаңа ұсыныстар</string>
+    <string name="discovery_values_29">Үзінді жүктелуде…</string>
+    <string name="discovery_values_3">Сақтау</string>
+    <string name="discovery_values_30">Сіздің күнделікті ашылымыңыз</string>
+    <string name="discovery_values_31">«{track}» – {artist} әніне ұқсас</string>
+    <string name="discovery_values_32">{artist} жанкүйерлеріне</string>
+    <string name="discovery_values_4">Өткізіп жіберу</string>
+    <string name="discovery_values_5">Болдырмау</string>
+    <string name="discovery_values_6">Үзіндіні ойнату</string>
+    <string name="discovery_values_7">Үзіндіні кідірту</string>
+    <string name="discovery_values_8">Әнді толық ойнату</string>
+    <string name="discovery_values_9">Аптаның жаңалықтары</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Жүктелді: %1$d / %2$d</string>
+    <string name="download_progress_failed_pattern">Сәтсіз: %1$d</string>
+    <string name="download_progress_minimize">Кішірейту</string>
+    <string name="download_progress_open_downloads">Жүктеулерді ашу</string>
+    <string name="download_progress_queued_pattern">Кезекте: %1$d</string>
+    <string name="download_progress_show_details">Жүктеу мәліметтерін көрсету</string>
+    <string name="download_progress_total_pattern">Барлығы %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Ең жақсы қолжетімді</string>
+    <string name="download_quality_checking">Қолжетімді сапалар тексерілуде</string>
+    <string name="download_quality_checking_more">Басқа көздер тексерілуде…</string>
+    <string name="download_quality_compact">Трафикті үнемдеу</string>
+    <string name="download_quality_compressed">Сығылған</string>
+    <string name="download_quality_error_body">Қосылымды тексеріп, қайталап көріңіз.</string>
+    <string name="download_quality_error_title">Сапаларды тексеру мүмкін болмады</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Жоғары сапа</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Таңдалған сапа енді қолжетімді емес. Қайталап көріңіз немесе басқасын таңдаңыз.</string>
+    <string name="download_quality_retry">Қайталау</string>
+    <string name="download_quality_standard">Стандартты сапа</string>
+    <string name="download_quality_title">Жүктеу сапасы</string>
+    <string name="download_quality_unavailable_body">Қазір бұл әнді ешбір қолжетімді көзден сақтау мүмкін емес.</string>
+    <string name="download_quality_unavailable_title">Жүктеуге болатын көз жоқ</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Бұл әнді жүктеп алулардан жою керек пе?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Жаңа музыка</string>
+    <string name="editorial_pick_label_happy">Позитив</string>
+    <string name="editorial_pick_label_rising">Жаңа есімдер</string>
+    <string name="editorial_pick_label_urban">Урбан</string>
+    <string name="editorial_pick_label_viral">Вирусты хиттер</string>
+    <string name="editorial_pick_title_fresh">Апта жаңалықтары</string>
+    <string name="editorial_pick_title_happy">Жақсы көңіл-күй</string>
+    <string name="editorial_pick_title_rising">Жаңа есімдер</string>
+    <string name="editorial_pick_title_urban">Рэп және R&amp;B</string>
+    <string name="editorial_pick_title_viral">Қазір вирусты</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Қалпына келтіру және жақсарту</string>
+    <string name="enhanced_audio_subtitle">Шығынмен сығу кезінде жоғалған бөлшектерді қалпына келтіреді, ал жақсарту пайда бермесе, бастапқы ағынды өзгертпейді.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} күн бұрын</string>
+    <string name="explore_editorial_hours_ago">{count} сағ бұрын</string>
+    <string name="explore_editorial_just_now">Жаңа ғана</string>
+    <string name="explore_editorial_minutes_ago">{count} мин бұрын</string>
+    <string name="explore_editorial_news_more">Тағы жаңалықтар</string>
+    <string name="explore_editorial_news_title">Музыка жаңалықтары</string>
+    <string name="explore_editorial_read_story">Мақаланы оқу</string>
+    <string name="explore_editorial_releases_title">Аптаның релиздері</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Тыңдағаныңнан жасалған микстер</string>
+    <string name="explore_for_you_title">Саған арналған</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Device tune</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Import</string>
+    <string name="playlist_import_copy_body">Paste a playlist link from a supported music service or the contents of a compatible backup. Levyra will identify the tracks and create a playlist in your library.</string>
+    <string name="playlist_import_copy_cancel">Cancel</string>
+    <string name="playlist_import_copy_note">Imported tracks are matched to Levyra\'s catalog for reliable playback.</string>
+    <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
+    <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
+    <string name="playlist_import_copy_title">Import playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Барлық уақыт</string>
+    <string name="fresh_discovery_allow_favorites_description">Таңдаулы әндер бұрын тыңдалған болса да шыға береді</string>
+    <string name="fresh_discovery_allow_favorites_title">Таңдаулыларға рұқсат беру</string>
+    <string name="fresh_discovery_days30">30 күн</string>
+    <string name="fresh_discovery_days7">7 күн</string>
+    <string name="fresh_discovery_days90">90 күн</string>
+    <string name="fresh_discovery_description">Бұрын тыңдалған әндерді ұсыныстар мен автоматты кезектерде қайта ұсынбайды. Өзіңіз таңдаған әндер әрқашан ойнатылады.</string>
+    <string name="fresh_discovery_title">Жаңа ашылымдар</string>
+    <string name="fresh_discovery_window_description">Осы кезеңде тыңдалған әндер өткізіп жіберіледі</string>
+    <string name="fresh_discovery_window_title">Шығарып тастау кезеңі</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Чарт деректері: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Инди</string>
+    <string name="genre_chart_genre_names_jazz">Джаз</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Метал</string>
+    <string name="genre_chart_loading">Чарт жасалуда…</string>
+    <string name="genre_chart_shelf_subtitle">Жанр чарттары</string>
+    <string name="genre_chart_shelf_title">Жанр хиттері</string>
+    <string name="genre_chart_show_all">Барлығын көрсету</string>
+    <string name="genre_chart_show_less">Азырақ көрсету</string>
+    <string name="genre_chart_subtitle">Осы жанрдың ең көп тыңдалған әндері</string>
+    <string name="genre_chart_title">Топ-50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Мәтін: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Жанр қысқаша</string>
+    <string name="genre_discovery_albums_title">Ең сүйікті альбомдар</string>
+    <string name="genre_discovery_apple_credit">Редакция таңдауы: Apple Music</string>
+    <string name="genre_discovery_artists_title">Танысуға тұрарлық орындаушылар</string>
+    <string name="genre_discovery_read_less">Азырақ көрсету</string>
+    <string name="genre_discovery_read_more">Толығырақ оқу</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Танымал музыкалық бейнеклиптер</string>
+    <string name="home_video_shelf_title">Жаңа музыкалық бейнеклиптер</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Барлық тілдер</string>
+    <string name="language_picker_clear_search">Іздеуді тазалау</string>
+    <string name="language_picker_greeting">Сәлем</string>
+    <string name="language_picker_no_results">Тіл табылмады</string>
+    <string name="language_picker_search">Тілді іздеу</string>
+    <string name="language_picker_suggested">Ұсынылған</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Әзірге альбом жоқ</string>
+    <string name="library_empty_values_1">Альбомды сақтаңыз, ол осында пайда болады.</string>
+    <string name="library_empty_values_2">Әзірге орындаушы жоқ</string>
+    <string name="library_empty_values_3">Орындаушыны жақын ұстау үшін оған жазылыңыз.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">СОҢҒЫ</string>
+    <string name="queue_section_played">Ойнатылды</string>
+    <string name="queue_section_up_next">Келесі</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Жарнама</string>
+    <string name="live_radio_reconnecting">Қайта қосылуда…</string>
+    <string name="live_radio_song_artwork_subtitle">Android Auto-да, хабарландыруларда және құлып экранында станция логотипінің орнына эфирдегі әннің мұқабасын көрсетеді.</string>
+    <string name="live_radio_song_artwork_title">Радиодағы ән мұқабасы</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Каталог қайта қосылғанша сақталған станциялар көрсетілуде</string>
+    <string name="live_radio_categories">Санаттар</string>
+    <string name="live_radio_category_labels_0">Танымал</string>
+    <string name="live_radio_category_labels_1">Музыка</string>
+    <string name="live_radio_category_labels_10">Жаңалықтар</string>
+    <string name="live_radio_category_labels_11">Сұхбат</string>
+    <string name="live_radio_category_labels_12">Спорт</string>
+    <string name="live_radio_category_labels_13">Жергілікті</string>
+    <string name="live_radio_category_labels_14">Бүкіл әлем</string>
+    <string name="live_radio_category_labels_2">Поп</string>
+    <string name="live_radio_category_labels_3">Рок</string>
+    <string name="live_radio_category_labels_4">Хип-хоп</string>
+    <string name="live_radio_category_labels_5">Электроника</string>
+    <string name="live_radio_category_labels_6">Би музыкасы</string>
+    <string name="live_radio_category_labels_7">Чилл</string>
+    <string name="live_radio_category_labels_8">Джаз</string>
+    <string name="live_radio_category_labels_9">Классика</string>
+    <string name="live_radio_countries">Елдер</string>
+    <string name="live_radio_explore_subtitle">Тікелей эфир станциялары</string>
+    <string name="live_radio_internet_required">Тікелей радио тыңдау үшін интернет байланысы қажет</string>
+    <string name="live_radio_languages">Тілдер</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Тағы жүктеу</string>
+    <string name="live_radio_no_stations">Сәйкес тікелей эфир станциялары жоқ</string>
+    <string name="live_radio_popular_in">%s елінде танымал</string>
+    <string name="live_radio_search_hint">Атауы, елі, тегі немесе тілі бойынша іздеу</string>
+    <string name="live_radio_stream_unavailable">Тікелей эфир қолжетімсіз</string>
+    <string name="live_radio_subtitle">Әлемнің түкпір-түкпіріндегі тікелей эфир станциялары</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Бүкіл әлем</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Қосымша үндестіру опциялары</string>
+    <string name="lyrics_sync_apply">Қолдану</string>
+    <string name="lyrics_sync_device_scope">Дыбыс шығысының кідірісі</string>
+    <string name="lyrics_sync_device_scope_hint">Осы дыбыс шығысындағы барлық әнге қолданылады</string>
+    <string name="lyrics_sync_earlier_action">Мәтін ертерек</string>
+    <string name="lyrics_sync_earlier_state_template">Мәтін {value} ертерек</string>
+    <string name="lyrics_sync_hint">Оң мәндер мәтінді кешіктіреді, теріс мәндер ертерек көрсетеді.</string>
+    <string name="lyrics_sync_in_sync">Мәтін үндестірілді</string>
+    <string name="lyrics_sync_invalid_input">−30 мен +30 секунд аралығындағы мәнді енгізіңіз</string>
+    <string name="lyrics_sync_later_action">Мәтін кешірек</string>
+    <string name="lyrics_sync_later_state_template">Мәтін {value} кешірек</string>
+    <string name="lyrics_sync_manual_label">Секунд</string>
+    <string name="lyrics_sync_title">Мәтінді үндестіру</string>
+    <string name="lyrics_sync_track_scope">Осы ән</string>
+    <string name="lyrics_sync_track_scope_hint">Тек осы ән үшін сақталды</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Автоматты (тіл бойынша)</string>
+    <string name="music_region_title">Музыкалық аймақ</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Авторы: {author}</string>
+    <string name="news_reader_close">Жабу</string>
+    <string name="news_reader_read_on">{source} сайтында оқу</string>
+    <string name="news_reader_reading_time">{count} мин оқу</string>
+    <string name="news_reader_unavailable">Бұл жаңалықтың толық мәтіні мұнда әлі қолжетімді емес.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Әр әнге бір тұрақты деңгей беріп, тректер арасындағы дыбысты теңестіреді, сондықтан ақырын және қатты бөліктер жазылған күйінде қалады.</string>
+    <string name="volume_normalization_title">Дыбыс деңгейін қалыпқа келтіру</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Ең көп тыңдалғандар</string>
+    <string name="offline_queue_offline_mixes">Офлайн микстер</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Келесі 1–{max} тректі таңдаңыз.</string>
+    <string name="offline_queue_prefetch_custom_title">Тректердің өз саны</string>
+    <string name="offline_queue_preloading">Алдын ала жүктеу</string>
+    <string name="offline_queue_recently_downloaded">Жақында жүктелгендер</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Levyra қалай көрінетінін шеш. Бірден көресің.</string>
+    <string name="onboarding_appearance_dark">Қараңғы</string>
+    <string name="onboarding_appearance_dark_body">Терең әрі әсерлі, кешке арналған</string>
+    <string name="onboarding_appearance_footnote">Оны кез келген уақытта Theme Studio-да өзгерте аласың.</string>
+    <string name="onboarding_appearance_light">Жарық</string>
+    <string name="onboarding_appearance_light_body">Жарық әрі анық, күндізге арналған</string>
+    <string name="onboarding_appearance_title">Стиліңді таңда</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Кемінде 3 сүйікті орындаушыңды таңда. Жаңа музыканы соларға қарай ұсынамыз.</string>
+    <string name="onboarding_artist_empty">Бұл ұсыныстардан орындаушылар табылмады.</string>
+    <string name="onboarding_artist_title">Музыкаң осы жерден басталады</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Өзіңе ұнайтын орындаушыларды, жаңа туындыларды және музыканы тап.</string>
+    <string name="onboarding_intro_title">Талғамыңа сай</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Жаңа: YouTube Music-ті қосыңыз</string>
+    <string name="onboarding_youtube_music_body">YouTube Music-ті қосып, ойнату тізімдеріңізді, ұнаған әндеріңізді және кітапханаңызды табыңыз.</string>
+    <string name="onboarding_youtube_music_checking">Аккаунт тексерілуде…</string>
+    <string name="onboarding_youtube_music_connect">YouTube Music-ті қосу</string>
+    <string name="onboarding_youtube_music_connected_body">Ойнату тізімдері мен ұнаған әндерді кез келген уақытта шолып, импорттаңыз.</string>
+    <string name="onboarding_youtube_music_connected_title">Аккаунт қосылды</string>
+    <string name="onboarding_youtube_music_generic_error">Қосылу сәтсіз аяқталды. Қайталап көріңіз немесе аккаунтсыз жалғастырыңыз.</string>
+    <string name="onboarding_youtube_music_login">YouTube Music-ке кіру</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Music қолжетімсіз. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra аккаунтсыз да жұмыс істейді. Оны кейін Баптауларда қоса аласыз.</string>
+    <string name="onboarding_youtube_music_optional_title">Мүлдем міндетті емес</string>
+    <string name="onboarding_youtube_music_retry">Қайталау</string>
+    <string name="onboarding_youtube_music_secure_body">Сіз Levyra пішінінде емес, Google бетінде кіресіз. Сеанс осы құрылғыда шифрланған күйде қалады.</string>
+    <string name="onboarding_youtube_music_secure_title">Google арқылы кіру</string>
+    <string name="onboarding_youtube_music_sign_in_error">Кіру аяқталмады. Қайталап көріңіз немесе аккаунтсыз жалғастырыңыз.</string>
+    <string name="onboarding_youtube_music_skip">Аккаунтсыз жалғастыру</string>
+    <string name="onboarding_youtube_music_title">Музыкаңыз мұнда да</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Ашық</string>
+    <string name="orbit_eq_center">Орта</string>
+    <string name="orbit_eq_compare">Салыстыру үшін басып тұрыңыз</string>
+    <string name="orbit_eq_forward">Алдыңғы</string>
+    <string name="orbit_eq_headroom">Қор</string>
+    <string name="orbit_eq_open">Кең</string>
+    <string name="orbit_eq_pad_description">Дыбыс орбитасы</string>
+    <string name="orbit_eq_reset_poles">Полюстерді қалпына келтіру</string>
+    <string name="orbit_eq_save">Профиль ретінде сақтау</string>
+    <string name="orbit_eq_subtitle">Нүктені сүйреңіз: жиекке жақындаған сайын дыбыс күшейеді</string>
+    <string name="orbit_eq_title">Орбита</string>
+    <string name="orbit_eq_warm">Жылы</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Белсенді профиль</string>
+    <string name="parametric_eq_add_band">Сүзгі қосу</string>
+    <string name="parametric_eq_bands">Сүзгілер</string>
+    <string name="parametric_eq_frequency">Жиілік</string>
+    <string name="parametric_eq_gain">Күшейту</string>
+    <string name="parametric_eq_graphic_eq">Графикалық эквалайзер</string>
+    <string name="parametric_eq_high_shelf">Жоғарғы сөре</string>
+    <string name="parametric_eq_import_hint">GraphicEQ немесе ParametricEQ профилін қойыңыз не мәтіндік файлды ашыңыз</string>
+    <string name="parametric_eq_invalid_detail">Сүзгі түрін, жиілікті, күшейтуді және Q мәндерін тексеріңіз</string>
+    <string name="parametric_eq_low_shelf">Төменгі сөре</string>
+    <string name="parametric_eq_parametric_eq">Параметрлік эквалайзер</string>
+    <string name="parametric_eq_parametric_subtitle">AutoEQ және өзіндік баптауға арналған дәл сүзгілер</string>
+    <string name="parametric_eq_peak">Шың</string>
+    <string name="parametric_eq_q_factor">Q факторы</string>
+    <string name="parametric_eq_remove_band">Сүзгіні жою</string>
+    <string name="parametric_eq_reset">Параметрлік эквалайзерді қалпына келтіру</string>
+    <string name="parametric_eq_save_profile">Профильді сақтау</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Белсенді</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">%d-жолақ</string>
+    <string name="parametric_profile_built_in">Кіріктірілген</string>
+    <string name="parametric_profile_copy_name">%s көшірмесі</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s көшірмесі %2$d</string>
+    <string name="parametric_profile_delete">Жою</string>
+    <string name="parametric_profile_delete_message">Профиль осы құрылғыдан жойылады.</string>
+    <string name="parametric_profile_delete_title">«%s» жойылсын ба?</string>
+    <string name="parametric_profile_discard">Бас тарту</string>
+    <string name="parametric_profile_discard_message">Бұл профильдің өзгерістері сақталмаған.</string>
+    <string name="parametric_profile_discard_title">Өзгерістерден бас тарту керек пе?</string>
+    <string name="parametric_profile_duplicate">Көшірмесін жасау</string>
+    <string name="parametric_profile_edit">Өңдеу</string>
+    <string name="parametric_profile_empty_custom">Профиль жасаңыз немесе көшіріп, өз дыбысыңызды қалыптастырыңыз</string>
+    <string name="parametric_profile_flat">Тегіс</string>
+    <string name="parametric_profile_invalid_number">Жарамды сан енгізіңіз</string>
+    <string name="parametric_profile_keep_editing">Өңдеуді жалғастыру</string>
+    <string name="parametric_profile_limit_reached">Ең көбі 24 профиль болуы мүмкін</string>
+    <string name="parametric_profile_name_required">Атауын енгізіңіз</string>
+    <string name="parametric_profile_name_taken">Бұл атаумен профиліңіз бұрыннан бар</string>
+    <string name="parametric_profile_new_profile">Жаңа профиль</string>
+    <string name="parametric_profile_previewing">Сақтағанша өзгерістерді тікелей естисіз</string>
+    <string name="parametric_profile_profile_name">Профиль атауы</string>
+    <string name="parametric_profile_profile_options">Профиль опциялары</string>
+    <string name="parametric_profile_profiles">Профильдер</string>
+    <string name="parametric_profile_range">%1$s мен %2$s аралығында</string>
+    <string name="parametric_profile_rename">Атын өзгерту</string>
+    <string name="parametric_profile_response_curve">Жиілік сипаттамасы</string>
+    <string name="parametric_profile_save">Сақтау</string>
+    <string name="parametric_profile_your_profiles">Сіздің профильдеріңіз</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Жинақтар</string>
+    <string name="personal_collection_values_1">Жеке жинақтар</string>
+    <string name="personal_collection_values_10">Тізім URL мекенжайы</string>
+    <string name="personal_collection_values_11">Пайдаланушы аты (міндетті емес)</string>
+    <string name="personal_collection_values_12">Құпиясөз (міндетті емес)</string>
+    <string name="personal_collection_values_13">Levyra тек сіздің серверіңізге қосылады. Сілтемелер мен құпиясөздер осы құрылғыда қалады.</string>
+    <string name="personal_collection_values_14">Шифрланбаған HTTP-ге рұқсат беру</string>
+    <string name="personal_collection_values_15">Тек сенімді серверлер үшін, мысалы, үй желісінде.</string>
+    <string name="personal_collection_values_16">Жалғастыру</string>
+    <string name="personal_collection_values_17">Тізім оқылуда…</string>
+    <string name="personal_collection_values_18">Жинақ атауы</string>
+    <string name="personal_collection_values_19">Өткізілген жазбалар: {n}</string>
+    <string name="personal_collection_values_2">Әзірге жинақтар жоқ</string>
+    <string name="personal_collection_values_20">Біріктірілген қайталанғандар: {n}</string>
+    <string name="personal_collection_values_21">HTTP арқылы әндер: {n}</string>
+    <string name="personal_collection_values_22">Автоматты жаңарту</string>
+    <string name="personal_collection_values_23">Желіде болғанда өзгерістерді күніне шамамен екі рет тексереді</string>
+    <string name="personal_collection_values_24">Импорттау</string>
+    <string name="personal_collection_values_25">Барлығын жүктеп алу</string>
+    <string name="personal_collection_values_26">Жаңарту</string>
+    <string name="personal_collection_values_27">Жаңартылуда…</string>
+    <string name="personal_collection_values_28">Жинақ баптаулары</string>
+    <string name="personal_collection_values_29">Жинақты жою</string>
+    <string name="personal_collection_values_3">M3U немесе JSON тізімдері арқылы веб-серверден өз музыкаңызды тыңдап, жүктеп алыңыз.</string>
+    <string name="personal_collection_values_30">«{name}» жойылсын ба?</string>
+    <string name="personal_collection_values_31">Жинақ кітапханадан жоғалады. Жүктеп алынған әндер құрылғыда қалады.</string>
+    <string name="personal_collection_values_32">Жүктеп алуларды жою</string>
+    <string name="personal_collection_values_33">Жүктеп алынған әндер құрылғыдан жойылсын ба ({n})?</string>
+    <string name="personal_collection_values_34">Жаңартылды: {date}</string>
+    <string name="personal_collection_values_35">Офлайн: {n}</string>
+    <string name="personal_collection_values_36">Файлдан импортталған</string>
+    <string name="personal_collection_values_37">Сақталған көшірме көрсетілуде</string>
+    <string name="personal_collection_values_38">Жаңартылған</string>
+    <string name="personal_collection_values_39">Қосылды: {added} · Жойылды: {removed}</string>
+    <string name="personal_collection_values_4">Жинақ қосу</string>
+    <string name="personal_collection_values_40">Бұл жинақта әндер жоқ</string>
+    <string name="personal_collection_values_41">Бұл әнді тек ағынмен тыңдауға болады</string>
+    <string name="personal_collection_values_42">Сервер дыбыс файлын жібермеді</string>
+    <string name="personal_collection_values_43">Сервер қолжетімсіз. Байланысты тексеріңіз.</string>
+    <string name="personal_collection_values_44">Сервер тым ұзақ жауап берді.</string>
+    <string name="personal_collection_values_45">Кіруге рұқсат жоқ. Пайдаланушы аты мен құпиясөзді тексеріңіз.</string>
+    <string name="personal_collection_values_46">Тізім серверден табылмады.</string>
+    <string name="personal_collection_values_47">Сервер қате қайтарды.</string>
+    <string name="personal_collection_values_48">Қауіпсіз байланыс орнамады. Сертификат сенімсіз.</string>
+    <string name="personal_collection_values_49">Бұл сілтеме шифрланбаған HTTP пайдаланады. Жалғастыру үшін HTTP-ге рұқсат беріңіз.</string>
+    <string name="personal_collection_values_5">Жаңа жинақ</string>
+    <string name="personal_collection_values_50">Бұл жинақ үшін жергілікті желі мекенжайларына рұқсат жоқ.</string>
+    <string name="personal_collection_values_51">Бұл мекенжайды пайдалану мүмкін емес.</string>
+    <string name="personal_collection_values_52">Тізім тым үлкен.</string>
+    <string name="personal_collection_values_53">Сілтеме тізімді емес, веб-бетті ашты.</string>
+    <string name="personal_collection_values_54">Тізім бос.</string>
+    <string name="personal_collection_values_55">Бұл музыка тізімі емес, HLS ағын манифесі.</string>
+    <string name="personal_collection_values_56">Жарамды M3U немесе JSON тізімі емес.</string>
+    <string name="personal_collection_values_57">Ойнатуға әндер жоқ. Салыстырмалы жолдар үшін тізім сілтемесі немесе baseUrl қажет.</string>
+    <string name="personal_collection_values_58">Жинақ сақталмады.</string>
+    <string name="personal_collection_values_59">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
+    <string name="personal_collection_values_6">Тізім файлы</string>
+    <string name="personal_collection_values_60">Жергілікті желіге рұқсат беру</string>
+    <string name="personal_collection_values_61">Үй желісіндегі серверлерге қосылу үшін Levyra-ға бұл рұқсат қажет.</string>
+    <string name="personal_collection_values_62">Рұқсат беру</string>
+    <string name="personal_collection_values_7">Осы құрылғыдағы M3U, M3U8 немесе JSON</string>
+    <string name="personal_collection_values_8">Тізім сілтемесі</string>
+    <string name="personal_collection_values_9">Өз серверіңізден импорттап, жаңартып отырыңыз</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Сіз тыңдайтын орындаушылар</string>
+    <string name="personalized_search_back_to_album">%s альбомына оралу</string>
+    <string name="personalized_search_find_more_like">%s сияқты тағы табу</string>
+    <string name="personalized_search_search_artist">%s орындаушысын іздеу</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Үзілістен кейінгі буфер</string>
+    <string name="playback_buffer_automatic">Автоматты</string>
+    <string name="playback_buffer_automatic_detail">Levyra осы құрылғы үшін әдетте таңдайтын бейімделгіш буферлеуді пайдаланады.</string>
+    <string name="playback_buffer_balanced">Теңгерімді</string>
+    <string name="playback_buffer_custom">Өзіндік</string>
+    <string name="playback_buffer_custom_detail">Баптау қазір сақталып, ойнатқыш келесі рет іске қосылғанда қолданылады. Ағымдағы ойнату үзілмейді; қалпына келтіру буферді уақытша ұлғайтуы мүмкін.</string>
+    <string name="playback_buffer_description">Levyra алдын ала қанша медиа дайындайтынын таңдаңыз. Үлкен буфер үзілістерді жақсырақ көтереді, бірақ көбірек жад жұмсайды және басталуды кешіктіруі мүмкін.</string>
+    <string name="playback_buffer_high">Жоғары</string>
+    <string name="playback_buffer_maximum">Ең көп буфер</string>
+    <string name="playback_buffer_minimum">Ең аз буфер</string>
+    <string name="playback_buffer_presets">Әдепкі</string>
+    <string name="playback_buffer_reduced">Азайтылған</string>
+    <string name="playback_buffer_restore_automatic">Автоматтыға қайтару</string>
+    <string name="playback_buffer_start">Бастапқы буфер</string>
+    <string name="playback_buffer_title">Ойнату буфері</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Автоматты синхрондау</string>
+    <string name="playlist_sync_auto_sync_body">Өзгерістерден кейін және Levyra ашылғанда</string>
+    <string name="playlist_sync_complete">Синхрондау аяқталды</string>
+    <string name="playlist_sync_create_new">Жаңа тізім жасау</string>
+    <string name="playlist_sync_create_new_body">Жеке, {name} аккаунтында</string>
+    <string name="playlist_sync_error_account">Бұл тізім басқа YouTube Music аккаунтымен синхрондалған.</string>
+    <string name="playlist_sync_error_already_linked">Бұл тізім Levyra-дағы басқа тізіммен синхрондалып қойған.</string>
+    <string name="playlist_sync_error_missing">YouTube Music-тегі тізім енді жоқ. Басқасын байланыстыру үшін синхрондауды тоқтатыңыз.</string>
+    <string name="playlist_sync_error_network">Байланыс жоқ. Кейінірек қайталаңыз.</string>
+    <string name="playlist_sync_error_service">YouTube Music сұрауды қабылдамады. Кейінірек қайталаңыз.</string>
+    <string name="playlist_sync_error_sign_in">YouTube Music сеансыңыз аяқталды. Қайта кіріңіз.</string>
+    <string name="playlist_sync_intro">Бұл ойнату тізімін Levyra мен YouTube Music-те бірдей ұстаңыз. Бір жақта қосылған не өшірілген әндер екінші жақта да пайда болады.</string>
+    <string name="playlist_sync_keep_synced">Синхронды ұстау</string>
+    <string name="playlist_sync_kept_albums">YouTube Music-те өшірілген, бірақ мұнда альбомдарға кіретін және Levyra-да қалатын әндер: {count}</string>
+    <string name="playlist_sync_last_synced">Соңғы синхрондау {time}</string>
+    <string name="playlist_sync_link_existing">Немесе өз тізімдеріңіздің бірін байланыстырыңыз</string>
+    <string name="playlist_sync_linked">YouTube Music-пен синхрондалған</string>
+    <string name="playlist_sync_loading">Тізімдеріңіз жүктелуде…</string>
+    <string name="playlist_sync_menu_action">YouTube Music-пен синхрондау</string>
+    <string name="playlist_sync_no_playlists">Байланыстыратын тізіміңіз әзірге жоқ</string>
+    <string name="playlist_sync_not_synced">Әлі синхрондалмаған</string>
+    <string name="playlist_sync_open">YouTube Music-те ашу</string>
+    <string name="playlist_sync_ready">Синхрондауға дайын әндер: {count}</string>
+    <string name="playlist_sync_rejected">YouTube Music қабылдамаған әндер: {count}</string>
+    <string name="playlist_sync_retry">Қайталау</string>
+    <string name="playlist_sync_sign_in">Кіру</string>
+    <string name="playlist_sync_signed_out_body">Бұл тізімді синхрондау үшін YouTube Music аккаунтыңызға кіріңіз.</string>
+    <string name="playlist_sync_signed_out_title">YouTube Music қосу</string>
+    <string name="playlist_sync_sync_now">Қазір синхрондау</string>
+    <string name="playlist_sync_syncing">Синхрондалуда…</string>
+    <string name="playlist_sync_title">YouTube Music синхрондауы</string>
+    <string name="playlist_sync_unlink">Синхрондауды тоқтату</string>
+    <string name="playlist_sync_unlink_body">Екі тізім де өзгеріссіз қалады</string>
+    <string name="playlist_sync_unmatched">YouTube Music-те нұсқасы жоқ, тек Levyra-да қалатын әндер: {count}</string>
+    <string name="playlist_sync_up_to_date">Қазірдің өзінде жаңартылған</string>
+    <string name="playlist_sync_waiting">Кейбір өшірулер YouTube Music толық тізімді қайтарғанша күтеді</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Тарихты тазалау</string>
+    <string name="podcast_continue_listening">Тыңдауды жалғастыру</string>
+    <string name="podcast_discover">Ашу</string>
+    <string name="podcast_empty_library">Бағдарламаларды осында сақтау үшін жазылыңыз</string>
+    <string name="podcast_episodes">Эпизодтар</string>
+    <string name="podcast_history">Тарих</string>
+    <string name="podcast_load_failed">Подкасттар жүктелмеді. Байланысты тексеріңіз.</string>
+    <string name="podcast_load_more">Көбірек эпизод жүктеу</string>
+    <string name="podcast_mark_played">Тыңдалды деп белгілеу</string>
+    <string name="podcast_mark_unplayed">Тыңдалмады деп белгілеу</string>
+    <string name="podcast_minutes_left">%d мин қалды</string>
+    <string name="podcast_no_results">Подкаст табылмады</string>
+    <string name="podcast_played">Тыңдалды</string>
+    <string name="podcast_remove_from_history">Тарихтан өшіру</string>
+    <string name="podcast_search_hint">Подкаст іздеу</string>
+    <string name="podcast_subscribe">Жазылу</string>
+    <string name="podcast_subscribed">Жазылдыңыз</string>
+    <string name="podcast_subscriptions">Жазылымдар</string>
+    <string name="podcast_title">Подкасттар</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Жергілікті көшірмелерді пайдалану үшін аудиофайлдарға рұқсат беріңіз</string>
+    <string name="prefer_local_audio_subtitle">Стримингтен бұрын құрылғыдағы сәйкес әнді ойнатады. Күмән болса, Levyra стримингті қолданады.</string>
+    <string name="prefer_local_audio_title">Жергілікті аудиоға басымдық беру</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
+    <string name="pure_direct_native_bit_perfect_applied">Қолданылды</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Бұл шығыс үшін ұсынылмайды</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android қабылдамады</string>
+    <string name="pure_direct_native_bit_perfect_requires">Android 14 қажет</string>
+    <string name="pure_direct_native_declared">Мәлімделген</string>
+    <string name="pure_direct_native_declared_caps">Мәлімделген мүмкіндіктер</string>
+    <string name="pure_direct_native_direct_profile">Осы пішімге арналған тікелей профиль</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Өшірулі: эквалайзер, қалыпқа келтіру, AutoMix және жылдамдық айналып өтіледі</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Тарату, бейне немесе Gentle Wake кезінде қолжетімсіз</string>
+    <string name="pure_direct_native_fallback_disconnected">Шығыс ажыратылды. Ойнату кідіртілді.</string>
+    <string name="pure_direct_native_fallback_error">Android шығысының қатесі. Стандартты шығыс қалпына келтірілді.</string>
+    <string name="pure_direct_native_fallback_format">Android пішімді қабылдамады. Стандартты шығыс қалпына келтірілді.</string>
+    <string name="pure_direct_native_float">32 биттік float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Қолданбаларға қолжетімсіз</string>
+    <string name="pure_direct_native_native_note">Тәжірибелік. Соңғы жолды Android таңдайды; Levyra тек растай алатынын көрсетеді.</string>
+    <string name="pure_direct_native_no_output">PureDirect қолдану үшін USB DAC немесе сымды құлаққап жалғаңыз.</string>
+    <string name="pure_direct_native_no_wired">PureDirect қолдану үшін сымды құлаққап жалғаңыз.</string>
+    <string name="pure_direct_native_not_declared">Мәлімделмеген</string>
+    <string name="pure_direct_native_not_reported">Көрсетілмеген</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Android растаған bit-perfect микшер</string>
+    <string name="pure_direct_native_obtained_direct">Тікелей шығыс күтіледі, тексеру мүмкін емес</string>
+    <string name="pure_direct_native_obtained_mixer">Android микшері (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Алынған жол</string>
+    <string name="pure_direct_native_obtained_unknown">Тексеру мүмкін емес</string>
+    <string name="pure_direct_native_output_device">Шығыс</string>
+    <string name="pure_direct_native_output_line">Желілік шығыс</string>
+    <string name="pure_direct_native_output_wired">Сымды құлаққап</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Сұралған жол</string>
+    <string name="pure_direct_native_resampling">Қайта дискреттеу</string>
+    <string name="pure_direct_native_resampling_likely">Ықтимал: Android микшері %1$d Гц жиілікте</string>
+    <string name="pure_direct_native_resampling_match">Android микшерімен бірдей жиілік (%1$d Гц); араластыру жоққа шығарылмайды</string>
+    <string name="pure_direct_native_resampling_none">Android framework-те жоқ</string>
+    <string name="pure_direct_native_routed">Қолданыстағы құрылғы</string>
+    <string name="pure_direct_native_routed_other">Сұралған шығыстан өзгеше</string>
+    <string name="pure_direct_native_system">Телефон және ROM</string>
+    <string name="pure_direct_native_unknown">Android-тың бұл нұсқасында анықталмайды</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">PureDirect режимін өшіру</string>
+    <string name="pure_direct_actions_enable">PureDirect режимін қосу</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Буфер</string>
+    <string name="pure_direct_copy_cancel">Бас тарту</string>
+    <string name="pure_direct_copy_clock">Такт</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">Декодталған PCM</string>
+    <string name="pure_direct_copy_decrease">Азайту</string>
+    <string name="pure_direct_copy_denied">USB рұқсаты қабылданбады</string>
+    <string name="pure_direct_copy_diagnostics">USB сынақтары орындалуда</string>
+    <string name="pure_direct_copy_direct">USB арқылы тікелей PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC ажыратылды. Ойнату кідіртілді.</string>
+    <string name="pure_direct_copy_driver">Драйвер</string>
+    <string name="pure_direct_copy_effective">USB арқылы PCM</string>
+    <string name="pure_direct_copy_error">USB қатесі %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect тоқтады</string>
+    <string name="pure_direct_copy_feedback_locked">USB кері байланысы синхрондалды</string>
+    <string name="pure_direct_copy_feedback_pending">USB кері байланысын күту</string>
+    <string name="pure_direct_copy_feedback_rejected">Қабылданбаған кері байланыс пакеттері</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d кадр</string>
+    <string name="pure_direct_copy_github">Есепті көшіріп, GitHub ашу</string>
+    <string name="pure_direct_copy_github_unavailable">Есеп көшірілді. GitHub ашу мүмкін болмады.</string>
+    <string name="pure_direct_copy_hardware">Аппараттық bit-perfect тексеру</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Қолдау көрсетілетін USB аудио профилі жоқ</string>
+    <string name="pure_direct_copy_increase">Арттыру</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">PureDirect пайдалану үшін USB DAC қосыңыз.</string>
+    <string name="pure_direct_copy_nominal">USB пакеттерінің номиналды уақыты</string>
+    <string name="pure_direct_copy_not_available">Қолжетімсіз</string>
+    <string name="pure_direct_copy_output">Аудио жол</string>
+    <string name="pure_direct_copy_packets">Аяқталған USB пакеттері</string>
+    <string name="pure_direct_copy_pcm">PCM тұтастығы</string>
+    <string name="pure_direct_copy_pending_format">Декодталған PCM күтілуде</string>
+    <string name="pure_direct_copy_permission">USB рұқсатын күту</string>
+    <string name="pure_direct_copy_probing">USB аудио мүмкіндіктерін оқу</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB қатесі %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · бапталды</string>
+    <string name="pure_direct_copy_rates">Мәлімделген жиілік ауқымдары</string>
+    <string name="pure_direct_copy_read_volume">DAC дыбыс деңгейін оқу</string>
+    <string name="pure_direct_copy_refresh">DAC құрылғыларын анықтау</string>
+    <string name="pure_direct_copy_report">Диагностикалық есепті экспорттау</string>
+    <string name="pure_direct_copy_report_clipboard">Диагностикалық есеп көшірілді.</string>
+    <string name="pure_direct_copy_report_exported">Диагностикалық есеп сақталды.</string>
+    <string name="pure_direct_copy_report_failed">Диагностикалық есепті жазу мүмкін болмады.</string>
+    <string name="pure_direct_copy_requested">Тікелей шығыс сұралды</string>
+    <string name="pure_direct_copy_source">Дереккөз пішімі</string>
+    <string name="pure_direct_copy_standard">Стандартты шығыс</string>
+    <string name="pure_direct_copy_test_rates">USB конфигурациясы мен жиіліктерін сынау</string>
+    <string name="pure_direct_copy_timeouts">Күту уақыты аяқталды</string>
+    <string name="pure_direct_copy_title">PureDirect · Тәжірибелік</string>
+    <string name="pure_direct_copy_tone">Эталондық сигналды ойнату</string>
+    <string name="pure_direct_copy_tone_confirm">Жалғастыру алдында DAC немесе күшейткіштің дыбысын азайтыңыз. 997 Гц сигнал −36 dBFS деңгейінде екі секунд ойнатылады.</string>
+    <string name="pure_direct_copy_tone_failed">Эталондық сигнал сынағы сәтсіз аяқталды</string>
+    <string name="pure_direct_copy_tone_pass">Эталондық сигнал жіберілді</string>
+    <string name="pure_direct_copy_underruns">Буфердің босауы</string>
+    <string name="pure_direct_copy_unverified">Тексерілмеген</string>
+    <string name="pure_direct_copy_verified">USB пакеттеріне дейін іштей тексерілді</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Аппараттық дыбыс деңгейі</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Ел</string>
+    <string name="radio_favorite_sort_custom">Custom order</string>
+    <string name="radio_favorite_sort_genre">Жанр</string>
+    <string name="radio_favorite_sort_name_ascending">A to Z</string>
+    <string name="radio_favorite_sort_name_descending">Z to A</string>
+    <string name="radio_favorite_sort_newest">Newest first</string>
+    <string name="radio_favorite_sort_oldest">Oldest first</string>
+    <string name="radio_favorite_sort_other_genre">Басқа</string>
+    <string name="radio_favorite_sort_sort_by">Sort by</string>
+    <string name="radio_favorite_sort_unknown_country">Белгісіз ел</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Таңдаулы радиостанциялар</string>
+    <string name="radio_library_values_1">Менің станцияларым</string>
+    <string name="radio_library_values_10">Өзгерістер сақталмады. Қайталап көріңіз.</string>
+    <string name="radio_library_values_11">Станциялар шегіне жетті.</string>
+    <string name="radio_library_values_12">Басқа атауды іздеңіз немесе ағын URL мекенжайы арқылы қосыңыз.</string>
+    <string name="radio_library_values_13">Кейбір нәтижелер жүктелмеді. Қайталау үшін тағы жүктеңіз.</string>
+    <string name="radio_library_values_14">Бұл станцияны таңдаулылардан да жою керек пе?</string>
+    <string name="radio_library_values_15">M3U тізімін импорттау</string>
+    <string name="radio_library_values_16">Қосылды {added} · өткізілді {skipped} (қайталанған не жарамсыз)</string>
+    <string name="radio_library_values_17">Файлда жарамды станция жоқ. 1 МБ-қа дейінгі M3U не M3U8 тізімін таңдаңыз.</string>
+    <string name="radio_library_values_2">Станция қосу</string>
+    <string name="radio_library_values_3">Станцияны өңдеу</string>
+    <string name="radio_library_values_4">Станция атауы</string>
+    <string name="radio_library_values_5">Ағын URL мекенжайы</string>
+    <string name="radio_library_values_6">Сурет URL мекенжайы (міндетті емес)</string>
+    <string name="radio_library_values_7">Атау енгізіңіз (1–160 таңба).</string>
+    <string name="radio_library_values_8">Тіркелгі деректерінсіз жалпыға ашық HTTP не HTTPS URL енгізіңіз.</string>
+    <string name="radio_library_values_9">Бұл ағын сақталған.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Саған арналған радио</string>
+    <string name="radio_tab_for_you_subtitle">Сен тыңдайтын әртістерден шексіз станциялар</string>
+    <string name="radio_tab_podcasts_subtitle">Сенің шоуларың, жаңа эпизодтар және жаңалықтар</string>
+    <string name="radio_tab_tab">Радио</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Қолданбадағы мәзірлер мен мәтіндер</string>
+    <string name="regional_app_language_title">Қолданба тілі</string>
+    <string name="regional_audio_language_body">Әннің бірнеше нұсқасы болса, ойнатылатын нұсқа</string>
+    <string name="regional_audio_language_title">Қалаулы аудио тілі</string>
+    <string name="regional_automatic">Автоматты</string>
+    <string name="regional_automatic_body">Әр әннің стандартты аудиосын ойнатады</string>
+    <string name="regional_content_country_body">Чарттар, жаңалықтар және ұсыныстар</string>
+    <string name="regional_content_country_title">Контент елі</string>
+    <string name="regional_fallback_note">Әннің бұл тілдегі нұсқасы болмаса, стандартты аудио ойнатылады.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Альбом</string>
+    <string name="replay_gain_clipping_protection">Бұрмаланудан қорғау</string>
+    <string name="replay_gain_peak_aware">ReplayGain шың мәндерін пайдалану</string>
+    <string name="replay_gain_smart">Ақылды</string>
+    <string name="replay_gain_track">Трек</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Музыка тыңдалған күндер</string>
+    <string name="music_experience_chapters">Бөлімдер</string>
+    <string name="music_experience_coverage">Сақталған тыңдаулар негізінде: %s</string>
+    <string name="music_experience_empty">Бос файл</string>
+    <string name="music_experience_health_subtitle">Музыкаң жолға дайын.</string>
+    <string name="music_experience_health_title">Жүктеулер күйі</string>
+    <string name="music_experience_incomplete">Аудио толық болмауы мүмкін</string>
+    <string name="music_experience_issues">Назар аудару керек</string>
+    <string name="music_experience_missing">Файл жоқ</string>
+    <string name="music_experience_permission">Қалтаға рұқсатты қалпына келтір</string>
+    <string name="music_experience_private">Өз құрылғыңда. Тек өзің үшін.</string>
+    <string name="music_experience_repair">Қалпына келтіру</string>
+    <string name="music_experience_repair_body">Параметрлеріңмен жаңа көшірме жүктейді. Бар файл өзгермейді. Аяқталған соң қайта тексер.</string>
+    <string name="music_experience_rewind_subtitle">Өзіңе ұқсайтын әуенді жыл.</string>
+    <string name="music_experience_scan">Жүктеулерді тексеру</string>
+    <string name="music_experience_scan_hint">Файлдар мен аудио жолдарды құрылғыда тексереді. Толық декодтау не бақылау сомасын тексеру жүргізілмейді.</string>
+    <string name="music_experience_unavailable">Файлды тексеру мүмкін болмады</string>
+    <string name="music_experience_unreadable">Аудио оқылмайды</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Кітапханадан жою</string>
+    <string name="saved_playlist_save">Кітапханаға сақтау</string>
+    <string name="saved_playlist_section">Сақталған плейлистер</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Шолу</string>
+    <string name="search_browse_levyra_picks">Levyra таңдауы</string>
+    <string name="search_browse_moods_and_genres">Көңіл-күй және жанрлар</string>
+    <string name="search_browse_new_releases_detail">Ең жаңа альбомдар мен синглдар</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Альбом</string>
+    <string name="search_discography_discography">Дискография</string>
+    <string name="search_discography_featured_on">Қамтылған</string>
+    <string name="search_discography_playlist">Плейлист</string>
+    <string name="search_discography_single">Сингл</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Бөлікті қайталау</string>
+    <string name="section_loop_set_end">соңын таңдау үшін түртіңіз</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Қолданбадан шығу</string>
+    <string name="settings_footer_legal_information">Құқықтық ақпарат</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Осы жерден бөлісу</string>
+    <string name="share_moment_from_template">басталуы: {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">ТАЙМЕР ҚОСУЛЫ</string>
+    <string name="sleep_timer_choose_duration">Музыка қашан тоқтайтынын таңдаңыз</string>
+    <string name="sleep_timer_ends_at">Аяқталады</string>
+    <string name="sleep_timer_fade_active">Соңғы бәсеңдеу қосулы</string>
+    <string name="sleep_timer_minute_unit">мин</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Оятқыш бапталған және сенімді</string>
+    <string name="smart_listening_built_in_tone_name">Таңғы үйлесім</string>
+    <string name="smart_listening_built_in_tone_subtitle">Кірістірілген әуен офлайн режимде әрдайым қолжетімді</string>
+    <string name="smart_listening_classic_timer_mode">Қалыпты таймер</string>
+    <string name="smart_listening_crescendo_label">Күшею ұзақтығы</string>
+    <string name="smart_listening_emergency_fallback_notice">Дереккөз қолжетімсіз: қосалқы дыбыс ойнатылуда</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Оятқыш уақытылы қосылуы үшін Android баптауларында дәл оятқыштарға рұқсат беріңіз</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Кідірту үшін телефонды экранын төмен қаратып қойыңыз. Қайта бұрғанда өзі қосылмайды</string>
+    <string name="smart_listening_flip_to_pause_title">Кідірту үшін төңкеру</string>
+    <string name="smart_listening_gentle_wake_days_label">Апта күндері</string>
+    <string name="smart_listening_gentle_wake_enable">«Жұмсақ ояну» оятқышын қосу</string>
+    <string name="smart_listening_gentle_wake_source_label">Ояту музыкасы</string>
+    <string name="smart_listening_gentle_wake_subtitle">Дыбысы біртіндеп күшейетін музыкалық оятқыш</string>
+    <string name="smart_listening_gentle_wake_time_label">Ояту уақыты</string>
+    <string name="smart_listening_gentle_wake_title">Жұмсақ ояну</string>
+    <string name="smart_listening_grant_permission_action">Қазір қосу</string>
+    <string name="smart_listening_hub_subtitle">Қозғалыспен басқару · «Жұмсақ ояну» · Музыкамен ұйықтау</string>
+    <string name="smart_listening_hub_title">Ақылды тыңдау</string>
+    <string name="smart_listening_link_morning_to_wake_title">Таңғы ұсынысты «Жұмсақ ояну»-пен байланыстыру</string>
+    <string name="smart_listening_max_volume_label">Ең жоғары дыбыс деңгейі</string>
+    <string name="smart_listening_morning_prompt_action_later">Қазір емес</string>
+    <string name="smart_listening_morning_prompt_action_resume">Жалғастыру</string>
+    <string name="smart_listening_morning_prompt_title">Қайырлы таң. Музыканы жалғастырғыңыз келе ме?</string>
+    <string name="smart_listening_morning_resume_subtitle">Әнді, уақытын және кезекті таңға дейін сақтайды</string>
+    <string name="smart_listening_morning_resume_title">Таңертең жалғастыру</string>
+    <string name="smart_listening_motion_master_subtitle">Датчиктер тек музыка ойнап тұрғанда ғана қосылады</string>
+    <string name="smart_listening_motion_master_title">Қозғалыспен басқаруды қосу</string>
+    <string name="smart_listening_motion_section_subtitle">Ойнатуды табиғи қимылдармен басқарыңыз</string>
+    <string name="smart_listening_motion_section_title">Қозғалыспен басқару</string>
+    <string name="smart_listening_notification_permission_hint">Құлыпталған экранда көрсету үшін хабарландыруларға рұқсат беріңіз</string>
+    <string name="smart_listening_permission_required_banner">Қажетті рұқсат жоқ</string>
+    <string name="smart_listening_preview_crescendo">Күшеюді тыңдап көру</string>
+    <string name="smart_listening_screen_off_hint">Сілку экран өшірулі кезде де жұмыс істейді. Аударып кідірту әрқашан жұмыс істейді</string>
+    <string name="smart_listening_screen_off_title">Экран өшірулі кезде жұмыс істеу</string>
+    <string name="smart_listening_sensitivity_high">Жоғары</string>
+    <string name="smart_listening_sensitivity_label">Сілку сезімталдығы</string>
+    <string name="smart_listening_sensitivity_low">Төмен</string>
+    <string name="smart_listening_sensitivity_normal">Қалыпты</string>
+    <string name="smart_listening_sensors_unavailable_hint">Қозғалыс датчиктері қолжетімсіз</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Әдейі сілку қадамдарды елемей келесі әнге ауыстырады</string>
+    <string name="smart_listening_shake_to_skip_title">Келесі ән үшін сілку</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Бірқалыпты бәсеңдеу, жұмсақ тембр және таңертең жалғастыру</string>
+    <string name="smart_listening_sleep_with_music_title">Музыкамен ұйықтау</string>
+    <string name="smart_listening_smart_sleep_mode">Музыкамен ұйықтау</string>
+    <string name="smart_listening_snooze_action">Тағы 5 минут</string>
+    <string name="smart_listening_source_album">Альбом</string>
+    <string name="smart_listening_source_built_in_tone">Кірістірілген дыбыс</string>
+    <string name="smart_listening_source_local_audio">Жергілікті аудио</string>
+    <string name="smart_listening_source_playlist">Плейлист</string>
+    <string name="smart_listening_source_radio">Радио</string>
+    <string name="smart_listening_stop_alarm_for_today">Бүгінгі оятқышты өшіру</string>
+    <string name="smart_listening_stop_preview">Тыңдауды тоқтату</string>
+    <string name="smart_listening_timbre_softening_subtitle">Эквалайзерді өзгертпей жоғары жиіліктерді жұмсартады</string>
+    <string name="smart_listening_timbre_softening_title">Тембрді жұмсарту</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Басты бетке бекіту</string>
+    <string name="speed_dial_album">Альбом</string>
+    <string name="speed_dial_artist">Орындаушы</string>
+    <string name="speed_dial_move_earlier">Ертерек жылжыту</string>
+    <string name="speed_dial_move_later">Кейінірек жылжыту</string>
+    <string name="speed_dial_playlist">Ойнату тізімі</string>
+    <string name="speed_dial_remove_from_home">Басты беттен босату</string>
+    <string name="speed_dial_reorder_hint">Ретін өзгерту үшін басып тұрып сүйреңіз</string>
+    <string name="speed_dial_song">Ән</string>
+    <string name="speed_dial_title">Бекітілген</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Әр жаңарту көп уақыт пен еңбекті қажет етеді. Мен ақша сұрамаймын: алғыс айтқың келсе, GitHub-та жұлдыз қой. Жұлдыз қойған болсаң, шын жүректен рахмет. Музыканы рахаттанып тыңда.</string>
+    <string name="star_thanks_done">Қойдым, рахмет</string>
+    <string name="star_thanks_later">Кейінірек</string>
+    <string name="star_thanks_logo_description">Levyra логотипі</string>
+    <string name="star_thanks_star">Жұлдыз қою</string>
+    <string name="star_thanks_title">Levyra тегін</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Жазбалар</string>
+    <string name="story_post_values_1">Қалтаны импорттау</string>
+    <string name="story_post_values_10">Файлдар оқылуда…</string>
+    <string name="story_post_values_11">Сақталуда…</string>
+    <string name="story_post_values_12">Бұл жазбаны жою керек пе?</string>
+    <string name="story_post_values_13">Levyra тек өз көшірмесін жояды. Түпнұсқа файлдар өзгермейді.</string>
+    <string name="story_post_values_14">{total} суреттің {n}-сі</string>
+    <string name="story_post_values_15">Бейне файл</string>
+    <string name="story_post_values_16">Жазбаны импорттау мүмкін болмады</string>
+    <string name="story_post_values_17">Бұл ZIP ашылмайды.</string>
+    <string name="story_post_values_18">Бұл ZIP ішінде қауіпті жолдар бар, сондықтан ештеңе шығарылмады.</string>
+    <string name="story_post_values_19">Жазба тым үлкен.</string>
+    <string name="story_post_values_2">ZIP импорттау</string>
+    <string name="story_post_values_20">Әуені бар суреттер де, бейне де табылмады.</string>
+    <string name="story_post_values_21">Суреттер бар, бірақ әуен файлы жоқ.</string>
+    <string name="story_post_values_22">Levyra бұл файлдарды оқи алмайды.</string>
+    <string name="story_post_values_23">Бос орын жеткіліксіз.</string>
+    <string name="story_post_values_3">Сақталған жазбаларды қайтарыңыз: суреттері, сипаттамасы мен әуені бар қалта не ZIP немесе бейне.</string>
+    <string name="story_post_values_4">Жазбаны алдын ала қарау</string>
+    <string name="story_post_values_5">{n} сурет</string>
+    <string name="story_post_values_6">Бейне</string>
+    <string name="story_post_values_7">Әуен</string>
+    <string name="story_post_values_8">Сипаттама</string>
+    <string name="story_post_values_9">Сипаттама жоқ</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra-ны бір әзірлеуші жасайды, жарнамасыз және бақылаусыз. Егер ол музыкаңызды жақсартса, шағын қайырымдылық оның дамуына көмектеседі.</string>
+    <string name="support_donation_one_time">Бір реттік қайырымдылық</string>
+    <string name="support_donation_recurring">Ай сайын немесе бір рет</string>
+    <string name="support_donation_subtitle">Тегін, жарнамасыз және бақылаусыз. Қайырымдылық оны солай сақтайды.</string>
+    <string name="support_donation_title">Levyra-ны қолдау</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">ТАЙМЕР ҚОСУЛЫ</string>
+    <string name="system_player_sleep_add_fifteen">+15 мин</string>
+    <string name="system_player_sleep_choose_duration">Музыка қашан тоқтайтынын таңдаңыз</string>
+    <string name="system_player_sleep_ends_at">Аяқталады</string>
+    <string name="system_player_sleep_fade_active">Соңғы бәсеңдеу қосулы</string>
+    <string name="system_player_sleep_minute_unit">мин</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Күндізгі тыңдаушы</string>
+    <string name="taste_card_early_riser">Ерте тұратын</string>
+    <string name="taste_card_evening">Кешкі тыңдаушы</string>
+    <string name="taste_card_explorer">Әрдайым жаңа орындаушыларды іздейсің.</string>
+    <string name="taste_card_loyal">Сүйікті орындаушыларыңа адалсың.</string>
+    <string name="taste_card_night_owl">Түнгі үкі</string>
+    <string name="taste_card_your_sound">Сенің дыбысың</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Альбом</string>
+    <string name="track_credits_artists">Орындаушылар</string>
+    <string name="track_credits_composition">Әуен және сөз</string>
+    <string name="track_credits_copyright">Авторлық құқық</string>
+    <string name="track_credits_empty_body">Қосылған дереккөздер бұл жазбаның авторларын көрсетпейді.</string>
+    <string name="track_credits_empty_title">Тексерілген авторлар жоқ</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Лейбл</string>
+    <string name="track_credits_loading">Авторлар ізделуде</string>
+    <string name="track_credits_main_artist">Негізгі орындаушы</string>
+    <string name="track_credits_open_artist">Орындаушыны ашу</string>
+    <string name="track_credits_other_credits">Басқа қатысушылар</string>
+    <string name="track_credits_participating_artist">Шақырылған орындаушы</string>
+    <string name="track_credits_performance">Орындаушылар мен музыканттар</string>
+    <string name="track_credits_phonographic_copyright">Фонограмма құқығы</string>
+    <string name="track_credits_production">Продюсерлік және дыбыс режиссурасы</string>
+    <string name="track_credits_release">Шығарылым туралы ақпарат</string>
+    <string name="track_credits_release_date">Шыққан күні</string>
+    <string name="track_credits_retry">Қайталау</string>
+    <string name="track_credits_source_prefix">Дереккөз</string>
+    <string name="track_credits_title">Ән авторлары</string>
+    <string name="track_credits_unavailable_body">Бұл жазбаның авторларын табу не тексеру мүмкін болмады.</string>
+    <string name="track_credits_unavailable_title">Авторлар қолжетімсіз</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Авторлары</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Ұнамайды</string>
+    <string name="track_dislike_remove_dislike">Ұнамайды белгісін алу</string>
+    <string name="track_dislike_skipped">Автоойнатуда өткізіледі</string>
+    <string name="track_dislike_undo">Болдырмау</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Үндестірілген ән мәтіндері енді тікелей ойнатқышта қала алады.</string>
+    <string name="update_release_highlights_2512_1">Бейне режимінде қолжетімді сапаны таңдауға болады, бейімделгіш ағындар сенімдірек өңделеді.</string>
+    <string name="update_release_highlights_2512_2">Радио, кезек және жаңалық ашу қайталанған жазбалардан жақсырақ аулақ болып, жойылған әндерді ескереді.</string>
+    <string name="update_release_highlights_2512_3">Іздеудегі ойнату тізімдері мен бірнеше сілтемемен бөлісуді шолу және басқару оңайырақ.</string>
+    <string name="update_release_release_from">Қазіргі</string>
+    <string name="update_release_release_highlights">Негізгі өзгерістер</string>
+    <string name="update_release_release_protection">Қорғалған жаңарту</string>
+    <string name="update_release_release_protection_detail">Ресми GitHub APK · орнату алдында бума мен қолтаңба сәйкестігі тексеріледі</string>
+    <string name="update_release_release_ready">Жаңарту дайын</string>
+    <string name="update_release_release_to">Жаңа</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Үндестірілген ән мәтіндері енді тікелей ойнатқышта қала алады.</string>
+    <string name="update_2512_highlight_1">Бейне режимінде қолжетімді сапаны таңдауға болады, бейімделгіш ағындар сенімдірек өңделеді.</string>
+    <string name="update_2512_highlight_2">Радио, кезек және жаңалық ашу қайталанған жазбалардан жақсырақ аулақ болып, жойылған әндерді ескереді.</string>
+    <string name="update_2512_highlight_3">Іздеудегі ойнату тізімдері мен бірнеше сілтемемен бөлісуді шолу және басқару оңайырақ.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Қатынас жоғалды — қайта байланыстырыңыз</string>
+    <string name="vault_sync_file_access_refused">Қолданба файлға қатынасты сақтай алмайды; басқа орынды таңдаңыз</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Сақтық көшірме сақталды, синхрондау файлы жаңартылмады</string>
+    <string name="vault_sync_file_create">Синхрондау файлын жасау</string>
+    <string name="vault_sync_file_create_subtitle">Сақтық көшірмені Google Drive-қа не басқа бұлттық қолданбаға сақтайды</string>
+    <string name="vault_sync_file_link_failed">Синхрондау файлын байланыстыру мүмкін болмады</string>
+    <string name="vault_sync_file_never_updated">Әлі жаңартылмаған</string>
+    <string name="vault_sync_file_paused">Қалпына келтіргенше не «Қазір жаңарту» түймесін түрткенше жаңарту тоқтатылды</string>
+    <string name="vault_sync_file_restore">Синхрондау файлынан қалпына келтіру</string>
+    <string name="vault_sync_file_restore_subtitle">Деректерді ауыстырмас бұрын файлды тексереді</string>
+    <string name="vault_sync_file_section">Басқа құрылғылар</string>
+    <string name="vault_sync_file_steps">1. Синхрондау файлын жасап, таңдау терезесінде Google Drive-ты таңдаңыз.\n2. Levyra оны әр сақтық көшірмеден кейін жаңартады.\n3. Басқа құрылғыда «Бар синхрондау файлын пайдалану» түймесін түртіп, қалпына келтіріңіз.</string>
+    <string name="vault_sync_file_title">Синхрондау файлы (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Ажырату</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra оны енді жаңартпайды; файл бұлтта қалады</string>
+    <string name="vault_sync_file_update_done">Синхрондау файлы жаңартылды</string>
+    <string name="vault_sync_file_update_failed">Синхрондау файлын жаңарту мүмкін болмады</string>
+    <string name="vault_sync_file_update_now">Қазір жаңарту</string>
+    <string name="vault_sync_file_update_now_subtitle">Синхрондау файлына жаңа сақтық көшірме жазады</string>
+    <string name="vault_sync_file_updated_format">Жаңартылды: {time}</string>
+    <string name="vault_sync_file_use_existing">Бар синхрондау файлын пайдалану</string>
+    <string name="vault_sync_file_use_existing_subtitle">Басқа құрылғыда жасалған файлды таңдаңыз</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">An import is already in progress.</string>
+    <string name="playlist_import_dismiss">Hide import suggestion</string>
+    <string name="playlist_import_failure">Import failed. Check the link or backup and try again.</string>
+    <string name="playlist_import_failure_auth_required">Бұл қызметті аккаунтсыз оқу мүмкін емес. Ойнату тізімін файлға экспорттап, осында импорттаңыз.</string>
+    <string name="playlist_import_failure_file_malformed">Файлды оқу мүмкін емес. Оның жарамды ойнату тізімі экспорты екенін тексеріңіз.</string>
+    <string name="playlist_import_failure_invalid_input">The link or backup is not recognized. Check it and try again.</string>
+    <string name="playlist_import_failure_network">A network error occurred while importing. Check your connection and try again.</string>
+    <string name="playlist_import_failure_no_matches">No compatible tracks could be matched in the Levyra catalog.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Бұл ойнату тізімінде әндер жоқ.</string>
+    <string name="playlist_import_failure_not_a_playlist">Бұл сілтеме ойнату тізіміне емес, әнге, альбомға немесе орындаушыға апарады.</string>
+    <string name="playlist_import_failure_not_available">This playlist cannot be read. Make sure it is public and accessible.</string>
+    <string name="playlist_import_failure_provider_changed">The music service returned an unrecognized format. Try again later or use a compatible backup.</string>
+    <string name="playlist_import_failure_rate_limited">Қызмет сұрауларды шектеп жатыр. Сәл күтіп, қайталап көріңіз.</string>
+    <string name="playlist_import_failure_storage">The playlist could not be saved. Try again.</string>
+    <string name="playlist_import_failure_too_large">This playlist exceeds the supported import limit{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Бұл қызметті аккаунтсыз оқу мүмкін емес. Ойнату тізімін файлға экспорттап, осында импорттаңыз.</string>
+    <string name="playlist_import_limit_suffix">: maximum %1$d tracks</string>
+    <string name="playlist_import_started">Importing playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
+    <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Ойнату тізімін импорттау</string>
+    <string name="playlist_import_hub_hero_title">Ойнату тізіміңізді импорттаңыз</string>
+    <string name="playlist_import_hub_hero_subtitle">Сілтемені қойыңыз немесе файлды таңдаңыз. Levyra қызметті таниды, әр жазбаны табады және сақтамас бұрын күмәнділерін тексеруге мүмкіндік береді.</string>
+    <string name="playlist_import_hub_input_placeholder">Ойнату тізімінің сілтемесін қойыңыз</string>
+    <string name="playlist_import_hub_paste">Қою</string>
+    <string name="playlist_import_hub_choose_file">Файлды таңдау</string>
+    <string name="playlist_import_hub_start">Ойнату тізімін оқу</string>
+    <string name="playlist_import_hub_detected">Танылды: {source}</string>
+    <string name="playlist_import_hub_supported_title">Қолдау көрсетілетіндер</string>
+    <string name="playlist_import_hub_share_hint">Кеңес: Spotify, YouTube Music немесе браузерде «Бөлісу» түймесін басып, Levyra-ны таңдаңыз.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud және Amazon Music ойнату тізімдерін оқу үшін аккаунт талап етеді. Оларды CSV-ге экспорттап, файлды импорттаңыз.</string>
+    <string name="playlist_import_hub_resume_title">Импортты жалғастыру</string>
+    <string name="playlist_import_hub_resume">Жалғастыру</string>
+    <string name="playlist_import_hub_discard">Бас тарту</string>
+    <string name="playlist_import_hub_resume_progress">{total} ішінен {done} тексерілді</string>
+    <string name="playlist_import_hub_preference_title">Сәйкестік басымдығы</string>
+    <string name="playlist_import_hub_pref_smart">Ақылды</string>
+    <string name="playlist_import_hub_pref_local">Жергіліктіге басымдық</string>
+    <string name="playlist_import_hub_pref_online">Онлайнға басымдық</string>
+    <string name="playlist_import_hub_pref_smart_hint">Жергілікті файлды тек жазба бірдей болса ғана пайдалану</string>
+    <string name="playlist_import_hub_reading">{source} ойнату тізімі оқылуда</string>
+    <string name="playlist_import_hub_fetched">{total} әннің {done} оқылды</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} ән оқылды</string>
+    <string name="playlist_import_hub_matching">{total} ішінен {done} сәйкестендірілуде</string>
+    <string name="playlist_import_hub_checking">Күмәнді сәйкестіктер тексерілуде</string>
+    <string name="playlist_import_hub_preparing">Шолу дайындалуда</string>
+    <string name="playlist_import_hub_cancel">Бас тарту</string>
+    <string name="playlist_import_hub_hide">Фонда жалғастыру</string>
+    <string name="playlist_import_hub_incomplete_title">Ойнату тізімі ішінара ғана оқылды</string>
+    <string name="playlist_import_hub_incomplete_body">{source} қызметінен {total} әннің тек {read} оқылды.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} бұл ойнату тізімінің тек алғашқы {read} әнін қайтарды.</string>
+    <string name="playlist_import_hub_incomplete_hint">Толық ойнату тізімі үшін оны CSV-ге экспорттаңыз (мысалы, Exportify немесе TuneMyMusic арқылы) және файлды импорттаңыз.</string>
+    <string name="playlist_import_hub_import_partial">Осы {read} әнді импорттау</string>
+    <string name="playlist_import_hub_review_title">Импортты шолу</string>
+    <string name="playlist_import_hub_match_percent">{percent} % табылды</string>
+    <string name="playlist_import_hub_filter_all">Барлығы</string>
+    <string name="playlist_import_hub_filter_matched">Табылғандар</string>
+    <string name="playlist_import_hub_filter_review">Тексеруге</string>
+    <string name="playlist_import_hub_filter_missing">Жоқтар</string>
+    <string name="playlist_import_hub_filter_repeats">Қайталанғандар</string>
+    <string name="playlist_import_hub_status_matched">Табылды</string>
+    <string name="playlist_import_hub_status_review">Тексеру</string>
+    <string name="playlist_import_hub_status_missing">Табылмады</string>
+    <string name="playlist_import_hub_status_skipped">Өткізілді</string>
+    <string name="playlist_import_hub_conf_exact">Дәл сәйкестік</string>
+    <string name="playlist_import_hub_conf_excellent">Тамаша сәйкестік</string>
+    <string name="playlist_import_hub_conf_good">Жақсы сәйкестік</string>
+    <string name="playlist_import_hub_conf_review">Тексеру қажет</string>
+    <string name="playlist_import_hub_conf_unresolved">Шешілмеген</string>
+    <string name="playlist_import_hub_local">Жергілікті</string>
+    <string name="playlist_import_hub_online">Онлайн</string>
+    <string name="playlist_import_hub_repeated_note">Дереккөзде қайталанады</string>
+    <string name="playlist_import_hub_collision_note">Басқа әнмен бірдей сәйкестік</string>
+    <string name="playlist_import_hub_ready_attention">{ready} дайын · {attention} тексеруге</string>
+    <string name="playlist_import_hub_import_action">{count} әнді импорттау</string>
+    <string name="playlist_import_hub_accept_suggestions">{count} ұсынысты қабылдау</string>
+    <string name="playlist_import_hub_merged_note">{count} қайталанған жазба бір рет қосылады</string>
+    <string name="playlist_import_hub_playlist_name">Ойнату тізімінің атауы</string>
+    <string name="playlist_import_hub_sheet_source">Дереккөзде</string>
+    <string name="playlist_import_hub_sheet_selected">Таңдалған</string>
+    <string name="playlist_import_hub_sheet_alternatives">Басқа үміткерлер</string>
+    <string name="playlist_import_hub_use_match">Осы сәйкестікті пайдалану</string>
+    <string name="playlist_import_hub_search_manually">Қолмен іздеу</string>
+    <string name="playlist_import_hub_search_local">Жергілікті жинақ</string>
+    <string name="playlist_import_hub_search_online">Онлайн каталог</string>
+    <string name="playlist_import_hub_search_placeholder">Атауы, орындаушы</string>
+    <string name="playlist_import_hub_skip_track">Әнді өткізу</string>
+    <string name="playlist_import_hub_restore_auto">Автоматты таңдауды қайтару</string>
+    <string name="playlist_import_hub_no_results">Нәтиже жоқ</string>
+    <string name="playlist_import_hub_why_title">Неге бұл сәйкестік</string>
+    <string name="playlist_import_hub_r_title_exact">Атауы сәйкес келеді</string>
+    <string name="playlist_import_hub_r_title_close">Атауы өте ұқсас</string>
+    <string name="playlist_import_hub_r_title_weak">Атауы ішінара ұқсас</string>
+    <string name="playlist_import_hub_r_artist_exact">Орындаушы сәйкес келеді</string>
+    <string name="playlist_import_hub_r_artist_partial">Орындаушы ішінара ұқсас</string>
+    <string name="playlist_import_hub_r_artist_featured">Дереккөздегі орындаушы тек қонақ</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Басқа орындаушы</string>
+    <string name="playlist_import_hub_r_album_same">Бірдей альбом</string>
+    <string name="playlist_import_hub_r_album_different">Басқа альбом немесе жинақ</string>
+    <string name="playlist_import_hub_r_duration">Ұзақтығы {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Ұзақтығы белгісіз</string>
+    <string name="playlist_import_hub_r_version_match">Бірдей нұсқа</string>
+    <string name="playlist_import_hub_r_version_conflict">Басқа нұсқа: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Explicit және clean нұсқалары әртүрлі</string>
+    <string name="playlist_import_hub_r_isrc">Бірдей ISRC коды</string>
+    <string name="playlist_import_hub_r_direct">Дереккөздегідей бірдей ән</string>
+    <string name="playlist_import_hub_r_song">Ресми шығарылым</string>
+    <string name="playlist_import_hub_r_video">Пайдаланушы бейнесі</string>
+    <string name="playlist_import_hub_r_unavailable">Қолжетімсіз</string>
+    <string name="playlist_import_hub_summary_title">Ойнату тізімі импортталды</string>
+    <string name="playlist_import_hub_summary_updated">Ойнату тізімі жаңартылды</string>
+    <string name="playlist_import_hub_summary_imported">{count} ән импортталды</string>
+    <string name="playlist_import_hub_summary_skipped">{count} өткізілді</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} табылмады</string>
+    <string name="playlist_import_hub_summary_review">{count} тексеруге</string>
+    <string name="playlist_import_hub_summary_manual">{count} өзгерттіңіз</string>
+    <string name="playlist_import_hub_view_playlist">Ойнату тізімін көрсету</string>
+    <string name="playlist_import_hub_fix_missing">Жоқтарын түзету</string>
+    <string name="playlist_import_hub_retry_unresolved">Шешілмегендерді қайталау</string>
+    <string name="playlist_import_hub_copy_report">Есепті көшіру</string>
+    <string name="playlist_import_hub_report_copied">Есеп көшірілді</string>
+    <string name="playlist_import_hub_done">Дайын</string>
+    <string name="playlist_import_hub_failure_title">Импорт жалғаса алмады</string>
+    <string name="playlist_import_hub_retry">Қайталау</string>
+    <string name="playlist_import_hub_back">Артқа</string>
+    <string name="playlist_import_hub_f_unsupported">Бұл қызметті аккаунтсыз оқу мүмкін емес. Ойнату тізімін файлға экспорттап, осында импорттаңыз.</string>
+    <string name="playlist_import_hub_f_auth">{source} ойнату тізімдерін оқу үшін аккаунт талап етеді. Levyra оны ешқашан сұрамайды: ойнату тізімін CSV-ге экспорттап, файлды импорттаңыз.</string>
+    <string name="playlist_import_hub_f_not_playlist">Бұл сілтеме ойнату тізіміне емес, әнге, альбомға немесе орындаушыға апарады.</string>
+    <string name="playlist_import_hub_f_rate_limited">Қызмет сұрауларды шектеп жатыр. Сәл күтіп, қайталап көріңіз.</string>
+    <string name="playlist_import_hub_f_malformed">Файлды оқу мүмкін емес. Оның жарамды ойнату тізімі экспорты екенін тексеріңіз.</string>
+    <string name="playlist_import_hub_f_no_tracks">Бұл ойнату тізімінде әндер жоқ.</string>
+    <string name="playlist_import_hub_change_match">Сәйкестікті өзгерту</string>
+    <string name="playlist_import_hub_change_match_conflict">Бұл ән ойнату тізімінде бұрыннан бар.</string>
+    <string name="playlist_import_hub_status_description">Сәйкестік күйі: {status}</string>
+    <string name="playlist_import_hub_import_another">Басқа ойнату тізімін импорттау</string>
+    <string name="playlist_import_hub_status_error">Search unavailable</string>
+</resources>

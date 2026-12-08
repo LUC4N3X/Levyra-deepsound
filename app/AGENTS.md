@@ -98,7 +98,7 @@ A fresh install on a 4 GB device peaks at about 0.7-0.8 GB through setup and the
 
 - Keep orchestration outside composables and observe the smallest stable state required by each screen.
 - Use stable keys for lazy content and correctly keyed effects with deterministic cleanup.
-- Add every user-facing string to the localization system and verify long text, RTL, font scaling, accessibility, and restoration.
+- Add every user-facing string as a key in `l10n/app/values` (see `docs/LOCALIZATION.md`), never as a per-language Kotlin table, and verify long text, RTL, font scaling, accessibility, and restoration.
 - Preserve cached or real content during refresh when safe; avoid blank loading regressions.
 - Treat existing UI as a redesign by default: preserve behavior, navigation, gestures and state ownership, then improve hierarchy, rhythm and visual consistency before adding decorative effects.
 - Reuse Levyra theme tokens and existing components before introducing one-off colors, radii, spacing values, visual primitives or dependencies.

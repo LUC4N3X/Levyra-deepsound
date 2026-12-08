@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Найдено ссылок: {n}</string>
+    <string name="bulk_link_capture_duplicates">Дубликатов: {n}</string>
+    <string name="bulk_link_capture_found">Найдено треков: {n}</string>
+    <string name="bulk_link_capture_no_tracks">В этих ссылках не распознано ни одного трека</string>
+    <string name="bulk_link_capture_playlist_name">Собранные ссылки</string>
+    <string name="bulk_link_capture_resolving">Ссылок на проверку: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Сохранить плейлист</string>
+    <string name="bulk_link_capture_title">Несколько ссылок</string>
+    <string name="bulk_link_capture_unrecognized">Не распознано: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Виртуальные колонки для наушников. По желанию; исходный звук при отключении.</string>
+    <string name="headphone_audio_title">Пространство в наушниках</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Временно загружает следующие треки в кеш, чтобы прослушивание продолжалось даже при нестабильном соединении. Может расходовать больше трафика и места.</string>
+    <string name="advanced_prefetch_mobile_description">Заранее загружать следующие треки и через мобильный интернет. Может расходоваться много трафика.</string>
+    <string name="advanced_prefetch_mobile_title">Использовать мобильный интернет</string>
+    <string name="advanced_prefetch_off">Выключено</string>
+    <string name="advanced_prefetch_title">Расширенная предзагрузка</string>
+    <string name="advanced_prefetch_tracks_template">Треков: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Ещё от %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Отменить загрузку</string>
+    <string name="artist_catalog_cancel_download_body">Уже скачанные треки останутся на устройстве. Треки в очереди скачаны не будут.</string>
+    <string name="artist_catalog_cancel_download_title">Отменить загрузку?</string>
+    <string name="artist_catalog_download_all_songs">Скачать все песни</string>
+    <string name="artist_catalog_download_started_hint">Загрузка началась. Нажмите «Скачать» ещё раз, чтобы отменить</string>
+    <string name="artist_catalog_keep_downloading">Продолжить</string>
+    <string name="artist_catalog_play_all_songs">Слушать все песни</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Воспроизведение</string>
+    <string name="audio_tabs_smart">Умное</string>
+    <string name="audio_tabs_sound">Звук</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Проанализировано треков</string>
+    <string name="auto_mix_analysis_cache">Кэш анализа</string>
+    <string name="auto_mix_automatic">Автоматический стиль</string>
+    <string name="auto_mix_automatic_detail">Выбирает beat mix, петлю, bass swap или filter sweep для каждой пары треков</string>
+    <string name="auto_mix_balanced">Сбалансированная</string>
+    <string name="auto_mix_beats">ударов</string>
+    <string name="auto_mix_cancel">Отмена</string>
+    <string name="auto_mix_clear">Очистить</string>
+    <string name="auto_mix_club">Клубная</string>
+    <string name="auto_mix_crossfade">Плавный переход</string>
+    <string name="auto_mix_delete">Удалить</string>
+    <string name="auto_mix_description">Переходы в такт, проанализированные на этом устройстве. Если два трека не подходят друг другу, используется обычный плавный переход.</string>
+    <string name="auto_mix_download">Скачать</string>
+    <string name="auto_mix_downloading">Загрузка</string>
+    <string name="auto_mix_failed">Не удалось скачать</string>
+    <string name="auto_mix_gapless">Без пауз</string>
+    <string name="auto_mix_harmonic">Гармоничное сведение</string>
+    <string name="auto_mix_harmonic_detail">Предпочитает переходы между совместимыми тональностями</string>
+    <string name="auto_mix_installed">Установлена</string>
+    <string name="auto_mix_intensity">Интенсивность микса</string>
+    <string name="auto_mix_key">Тональность</string>
+    <string name="auto_mix_length">Длительность</string>
+    <string name="auto_mix_loop">Петля</string>
+    <string name="auto_mix_model">Нейросетевая модель ритма</string>
+    <string name="auto_mix_model_detail">Необязательная загрузка. Улучшает распознавание долей и сильных долей; без неё используется анализ сигнала.</string>
+    <string name="auto_mix_neural">Нейросетевой анализ</string>
+    <string name="auto_mix_not_installed">Не установлена</string>
+    <string name="auto_mix_now_playing">Сейчас играет</string>
+    <string name="auto_mix_off">Выключены</string>
+    <string name="auto_mix_phase_analyzing">Анализ треков</string>
+    <string name="auto_mix_phase_fallback">Используется обычный переход</string>
+    <string name="auto_mix_phase_idle">Ожидание следующего перехода</string>
+    <string name="auto_mix_phase_mixing">Сведение</string>
+    <string name="auto_mix_phase_off">AutoMix выключен</string>
+    <string name="auto_mix_phase_ready">Переход готов</string>
+    <string name="auto_mix_phase_unavailable">Приостановлено: несовместимо с текущими настройками воспроизведения</string>
+    <string name="auto_mix_signal">Анализ сигнала</string>
+    <string name="auto_mix_smart_loop_detail">Повторяет 4–32 удара из концовки, когда следующему треку нужно более длинное вступление</string>
+    <string name="auto_mix_studio_detail">Текущий переход в реальном времени</string>
+    <string name="auto_mix_subtle">Деликатная</string>
+    <string name="auto_mix_tempo_change">Изменение темпа</string>
+    <string name="auto_mix_transition">Переход</string>
+    <string name="auto_mix_transition_point">Точка перехода</string>
+    <string name="auto_mix_transitions">Переходы</string>
+    <string name="auto_mix_unsupported">Не входит в эту сборку. Используется анализ сигнала.</string>
+    <string name="auto_mix_up_next">Далее</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Автоматически скачивать понравившиеся песни</string>
+    <string name="automation_auto_download_favorites_subtitle">Добавляет загрузку в очередь, когда вы отмечаете песню</string>
+    <string name="automation_automation">Автоматизации</string>
+    <string name="automation_bedtime">Ночное расписание</string>
+    <string name="automation_bedtime_subtitle">Автоматически запускает таймер сна</string>
+    <string name="automation_bluetooth_resume">Возобновлять воспроизведение при переподключении Bluetooth</string>
+    <string name="automation_bluetooth_resume_subtitle">Только после паузы из-за потери аудиоустройства</string>
+    <string name="automation_choose_csv">Выбрать CSV</string>
+    <string name="automation_duration">Длительность</string>
+    <string name="automation_fade_out">Затухание</string>
+    <string name="automation_fade_out_subtitle">Снижает громкость перед остановкой воспроизведения</string>
+    <string name="automation_import_failed">Не удалось импортировать</string>
+    <string name="automation_importing">Импорт…</string>
+    <string name="automation_matched">Найдено</string>
+    <string name="automation_pause_on_mute">Пауза при выключенном звуке</string>
+    <string name="automation_pause_on_mute_subtitle">Ставит на паузу, когда громкость медиа достигает нуля</string>
+    <string name="automation_playlist_name_label">Название плейлиста</string>
+    <string name="automation_repeat">Повторять</string>
+    <string name="automation_skip_unrecoverable">Пропускать трек после неустранимой ошибки</string>
+    <string name="automation_skip_unrecoverable_subtitle">Только после неудачи обычных попыток восстановления</string>
+    <string name="automation_spotify_csv_subtitle">Создайте плейлист из экспортированного CSV Spotify</string>
+    <string name="automation_spotify_csv_title">Импорт из Spotify</string>
+    <string name="automation_start_time">Время начала</string>
+    <string name="automation_unmatched">Не найдено</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Что сейчас слушает каждый город</string>
+    <string name="city_charts_title">Чарты городов</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">По настроению, жанру и эпохе</string>
+    <string name="curated_collections_browse_title">Больше плейлистов</string>
+    <string name="curated_collections_decades_subtitle">Музыка разных десятилетий</string>
+    <string name="curated_collections_decades_title">Десятилетия</string>
+    <string name="curated_collections_everyday_subtitle">Плейлисты на весь день</string>
+    <string name="curated_collections_everyday_title">На каждый момент</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Подборки плейлистов</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Этот чарт не загрузился</string>
+    <string name="daily_top100_global">Мир</string>
+    <string name="daily_top100_mark">Топ</string>
+    <string name="daily_top100_retry">Повторить</string>
+    <string name="daily_top100_subtitle">Самые популярные песни в каждой стране</string>
+    <string name="daily_top100_title">Топ-100 · Сегодня</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Активна</string>
+    <string name="device_integration_atomic_island_detail">Название, исполнитель и прошедшее время на острове</string>
+    <string name="device_integration_automatic">Управляется системой</string>
+    <string name="device_integration_background_detail">Откройте настройки батареи и автозапуска телефона, чтобы система никогда не останавливала музыку в фоне.</string>
+    <string name="device_integration_background_title">Воспроизведение в фоне</string>
+    <string name="device_integration_notifications_off">Уведомления Levyra отключены</string>
+    <string name="device_integration_now_bar_detail">Воспроизведение на панели Now Bar экрана блокировки через MediaSession</string>
+    <string name="device_integration_open_notifications">Настройки уведомлений</string>
+    <string name="device_integration_oplus_lyrics_detail">Синхронизированные тексты для системной медиапанели</string>
+    <string name="device_integration_standard_detail">Управление в уведомлении, на экране блокировки, через Bluetooth и в Android Auto с помощью MediaSession</string>
+    <string name="device_integration_subtitle">Levyra распознаёт ваш телефон и автоматически использует мультимедийные функции, которые действительно предлагает система.</string>
+    <string name="device_integration_super_island_detail">Синхронизированные тексты и прогресс на острове во время воспроизведения</string>
+    <string name="device_integration_title">Интеграция с устройством</string>
+    <string name="device_integration_unavailable">Недоступна на этом устройстве</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Открытия для вас</string>
+    <string name="discovery_values_1">Новая музыка по вашему вкусу</string>
+    <string name="discovery_values_10">Добавлено в открытия недели</string>
+    <string name="discovery_values_11">Сохранено на этой неделе</string>
+    <string name="discovery_values_12">Новый релиз</string>
+    <string name="discovery_values_13">От исполнителя, на которого вы подписаны</string>
+    <string name="discovery_values_14">Потому что вы слушаете {track}</string>
+    <string name="discovery_values_15">Похожие исполнители</string>
+    <string name="discovery_values_16">Популярно рядом с вами</string>
+    <string name="discovery_values_17">Выбор редакции</string>
+    <string name="discovery_values_18">Ищем для вас новую музыку…</string>
+    <string name="discovery_values_19">Не удалось загрузить рекомендации.</string>
+    <string name="discovery_values_2">Начать открывать</string>
+    <string name="discovery_values_20">Повторить</string>
+    <string name="discovery_values_21">Пока вы посмотрели всё. Возвращайтесь позже за новыми подборками.</string>
+    <string name="discovery_values_22">Отрывок этой песни недоступен.</string>
+    <string name="discovery_values_23">Проведите вправо, чтобы сохранить, влево — чтобы пропустить</string>
+    <string name="discovery_values_24">Открыть сохранённые открытия</string>
+    <string name="discovery_values_25">{title} — {artist}</string>
+    <string name="discovery_values_26">Не удалось сохранить песню.</string>
+    <string name="discovery_values_27">Закрыть</string>
+    <string name="discovery_values_28">Новые подборки</string>
+    <string name="discovery_values_29">Загрузка отрывка…</string>
+    <string name="discovery_values_3">Сохранить</string>
+    <string name="discovery_values_30">Ваше открытие дня</string>
+    <string name="discovery_values_31">Похоже на «{track}» – {artist}</string>
+    <string name="discovery_values_32">Для поклонников: {artist}</string>
+    <string name="discovery_values_4">Пропустить</string>
+    <string name="discovery_values_5">Отменить</string>
+    <string name="discovery_values_6">Включить отрывок</string>
+    <string name="discovery_values_7">Приостановить отрывок</string>
+    <string name="discovery_values_8">Включить всю песню</string>
+    <string name="discovery_values_9">Открытия недели</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Загружено %1$d из %2$d</string>
+    <string name="download_progress_failed_pattern">Ошибок: %1$d</string>
+    <string name="download_progress_minimize">Свернуть</string>
+    <string name="download_progress_open_downloads">Открыть загрузки</string>
+    <string name="download_progress_queued_pattern">В очереди: %1$d</string>
+    <string name="download_progress_show_details">Показать подробности загрузок</string>
+    <string name="download_progress_total_pattern">Всего %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Лучшее доступное</string>
+    <string name="download_quality_checking">Проверка доступных вариантов качества</string>
+    <string name="download_quality_checking_more">Проверка других источников…</string>
+    <string name="download_quality_compact">Экономия трафика</string>
+    <string name="download_quality_compressed">Сжатый</string>
+    <string name="download_quality_error_body">Проверьте подключение и повторите попытку.</string>
+    <string name="download_quality_error_title">Не удалось проверить качество</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Высокое качество</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Выбранное качество больше недоступно. Повторите попытку или выберите другое.</string>
+    <string name="download_quality_retry">Повторить</string>
+    <string name="download_quality_standard">Стандартное качество</string>
+    <string name="download_quality_title">Качество загрузки</string>
+    <string name="download_quality_unavailable_body">Сейчас эту песню нельзя сохранить ни из одного доступного источника.</string>
+    <string name="download_quality_unavailable_title">Нет источника для загрузки</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Удалить эту песню из загрузок?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Новая музыка</string>
+    <string name="editorial_pick_label_happy">Позитив</string>
+    <string name="editorial_pick_label_rising">Новые имена</string>
+    <string name="editorial_pick_label_urban">Урбан</string>
+    <string name="editorial_pick_label_viral">Вирусные хиты</string>
+    <string name="editorial_pick_title_fresh">Новинки недели</string>
+    <string name="editorial_pick_title_happy">Хорошее настроение</string>
+    <string name="editorial_pick_title_rising">Восходящие звёзды</string>
+    <string name="editorial_pick_title_urban">Рэп и R&amp;B</string>
+    <string name="editorial_pick_title_viral">Вирусное сейчас</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Восстановление и улучшение</string>
+    <string name="enhanced_audio_subtitle">Восстанавливает детали, потерянные при сжатии с потерями, и оставляет исходный поток без изменений, когда улучшение не помогает.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} дн назад</string>
+    <string name="explore_editorial_hours_ago">{count} ч назад</string>
+    <string name="explore_editorial_just_now">Только что</string>
+    <string name="explore_editorial_minutes_ago">{count} мин назад</string>
+    <string name="explore_editorial_news_more">Ещё новости</string>
+    <string name="explore_editorial_news_title">Музыкальные новости</string>
+    <string name="explore_editorial_read_story">Читать статью</string>
+    <string name="explore_editorial_releases_title">Релизы недели</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Миксы на основе того, что вы слушаете</string>
+    <string name="explore_for_you_title">Для вас</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Акустика</string>
+    <string name="audio_preset_classical">Классика</string>
+    <string name="audio_preset_device_tune">Настройка устройства</string>
+    <string name="audio_preset_electronic">Электроника</string>
+    <string name="audio_preset_jazz">Джаз</string>
+    <string name="audio_preset_pop">Поп</string>
+    <string name="audio_preset_rock">Рок</string>
+    <string name="playlist_import_copy_action">Импортировать</string>
+    <string name="playlist_import_copy_body">Вставьте ссылку на плейлист из поддерживаемого музыкального сервиса или содержимое совместимой резервной копии. Levyra распознает треки и создаст плейлист в вашей медиатеке.</string>
+    <string name="playlist_import_copy_cancel">Отмена</string>
+    <string name="playlist_import_copy_note">Импортированные треки сопоставляются с каталогом Levyra для надежного воспроизведения.</string>
+    <string name="playlist_import_copy_placeholder">Вставьте ссылку или содержимое резервной копии…</string>
+    <string name="playlist_import_copy_subtitle">Из поддерживаемых музыкальных сервисов и совместимых резервных копий</string>
+    <string name="playlist_import_copy_title">Импортировать плейлист</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">За всё время</string>
+    <string name="fresh_discovery_allow_favorites_description">Избранные треки могут появляться, даже если вы их уже слушали</string>
+    <string name="fresh_discovery_allow_favorites_title">Разрешить избранное</string>
+    <string name="fresh_discovery_days30">30 дней</string>
+    <string name="fresh_discovery_days7">7 дней</string>
+    <string name="fresh_discovery_days90">90 дней</string>
+    <string name="fresh_discovery_description">Не предлагает повторно уже прослушанные треки в рекомендациях и автоматических очередях. Треки, которые вы выбираете сами, воспроизводятся всегда.</string>
+    <string name="fresh_discovery_title">Свежие открытия</string>
+    <string name="fresh_discovery_window_description">Треки, прослушанные за этот период, пропускаются</string>
+    <string name="fresh_discovery_window_title">Период исключения</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Данные чарта: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Инди</string>
+    <string name="genre_chart_genre_names_jazz">Джаз</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Метал</string>
+    <string name="genre_chart_loading">Собираем чарт…</string>
+    <string name="genre_chart_shelf_subtitle">Чарты по жанрам</string>
+    <string name="genre_chart_shelf_title">Хиты жанров</string>
+    <string name="genre_chart_show_all">Показать все</string>
+    <string name="genre_chart_show_less">Свернуть</string>
+    <string name="genre_chart_subtitle">Самые популярные песни этого жанра</string>
+    <string name="genre_chart_title">Топ-50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Текст: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Жанр вкратце</string>
+    <string name="genre_discovery_albums_title">Самые любимые альбомы</string>
+    <string name="genre_discovery_apple_credit">Подборки редакции: Apple Music</string>
+    <string name="genre_discovery_artists_title">Исполнители, которых стоит открыть</string>
+    <string name="genre_discovery_read_less">Свернуть</string>
+    <string name="genre_discovery_read_more">Читать далее</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Популярные музыкальные клипы</string>
+    <string name="home_video_shelf_title">Новые музыкальные клипы</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Все языки</string>
+    <string name="language_picker_clear_search">Очистить поиск</string>
+    <string name="language_picker_greeting">Привет</string>
+    <string name="language_picker_no_results">Язык не найден</string>
+    <string name="language_picker_search">Поиск языка</string>
+    <string name="language_picker_suggested">Рекомендуемые</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Пока пусто: слушайте музыку или отмечайте любимые треки на Last.fm.</string>
+    <string name="last_fm_import">Импортировать в Levyra</string>
+    <string name="last_fm_kind_loved">Ваши любимые треки на Last.fm</string>
+    <string name="last_fm_kind_site">Ваш плейлист на Last.fm</string>
+    <string name="last_fm_kind_top">По вашим скробблам на Last.fm</string>
+    <string name="last_fm_loved">Любимые треки</string>
+    <string name="last_fm_nothing_to_import">В этом плейлисте Last.fm нет треков для импорта</string>
+    <string name="last_fm_refresh">Обновить</string>
+    <string name="last_fm_subtitle">Из вашего профиля Last.fm. Нажмите, чтобы импортировать в Levyra.</string>
+    <string name="last_fm_title">Ваши плейлисты Last.fm</string>
+    <string name="last_fm_top_all_time">Самое прослушиваемое за всё время</string>
+    <string name="last_fm_top_month">Самое прослушиваемое за месяц</string>
+    <string name="last_fm_top_week">Самое прослушиваемое за неделю</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Альбомов пока нет</string>
+    <string name="library_empty_values_1">Сохраните альбом, и он появится здесь.</string>
+    <string name="library_empty_values_2">Исполнителей пока нет</string>
+    <string name="library_empty_values_3">Подпишитесь на исполнителя, чтобы он был под рукой.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">НЕДАВНИЕ</string>
+    <string name="queue_section_played">Прослушано</string>
+    <string name="queue_section_up_next">Далее</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">Плейлистов пока нет: слушайте дальше, и ListenBrainz их создаст.</string>
+    <string name="listen_brainz_import">Импортировать в Levyra</string>
+    <string name="listen_brainz_kind_created_for">Создан для вас ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Ваш плейлист ListenBrainz</string>
+    <string name="listen_brainz_kind_top">По вашим прослушиваниям в ListenBrainz</string>
+    <string name="listen_brainz_nothing_to_import">В этом плейлисте ListenBrainz нет треков для импорта</string>
+    <string name="listen_brainz_refresh">Обновить</string>
+    <string name="listen_brainz_subtitle">Созданы по вашим прослушиваниям. Нажмите, чтобы импортировать в Levyra.</string>
+    <string name="listen_brainz_title">Ваши плейлисты ListenBrainz</string>
+    <string name="listen_brainz_top_month">Самое прослушиваемое за месяц</string>
+    <string name="listen_brainz_top_week">Самое прослушиваемое за неделю</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Реклама</string>
+    <string name="live_radio_reconnecting">Переподключение…</string>
+    <string name="live_radio_song_artwork_subtitle">Показывает обложку трека в эфире в Android Auto, уведомлениях и на экране блокировки вместо логотипа станции.</string>
+    <string name="live_radio_song_artwork_title">Обложка трека на радио</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Показаны сохранённые станции</string>
+    <string name="live_radio_categories">Категории</string>
+    <string name="live_radio_category_labels_0">Популярное</string>
+    <string name="live_radio_category_labels_1">Музыка</string>
+    <string name="live_radio_category_labels_10">Новости</string>
+    <string name="live_radio_category_labels_11">Разговорное</string>
+    <string name="live_radio_category_labels_12">Спорт</string>
+    <string name="live_radio_category_labels_13">Местное</string>
+    <string name="live_radio_category_labels_14">Весь мир</string>
+    <string name="live_radio_category_labels_2">Поп</string>
+    <string name="live_radio_category_labels_3">Рок</string>
+    <string name="live_radio_category_labels_4">Хип-хоп</string>
+    <string name="live_radio_category_labels_5">Электронная</string>
+    <string name="live_radio_category_labels_6">Танцевальная</string>
+    <string name="live_radio_category_labels_7">Чилл</string>
+    <string name="live_radio_category_labels_8">Джаз</string>
+    <string name="live_radio_category_labels_9">Классика</string>
+    <string name="live_radio_countries">Страны</string>
+    <string name="live_radio_explore_subtitle">Онлайн-радио</string>
+    <string name="live_radio_internet_required">Для радио нужен интернет</string>
+    <string name="live_radio_languages">Языки</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Загрузить ещё</string>
+    <string name="live_radio_no_stations">Станции не найдены</string>
+    <string name="live_radio_popular_in">Популярно в %s</string>
+    <string name="live_radio_search_hint">Поиск по названию, стране, тегу или языку</string>
+    <string name="live_radio_stream_unavailable">Прямая трансляция недоступна</string>
+    <string name="live_radio_subtitle">Радиостанции со всего мира</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Весь мир</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Другие параметры синхронизации</string>
+    <string name="lyrics_sync_apply">Применить</string>
+    <string name="lyrics_sync_device_scope">Задержка аудиовыхода</string>
+    <string name="lyrics_sync_device_scope_hint">Действует для всех треков на этом аудиовыходе</string>
+    <string name="lyrics_sync_earlier_action">Текст раньше</string>
+    <string name="lyrics_sync_earlier_state_template">Текст раньше на {value}</string>
+    <string name="lyrics_sync_hint">Положительные значения задерживают текст, отрицательные показывают его раньше.</string>
+    <string name="lyrics_sync_in_sync">Текст синхронизирован</string>
+    <string name="lyrics_sync_invalid_input">Введите значение от −30 до +30 секунд</string>
+    <string name="lyrics_sync_later_action">Текст позже</string>
+    <string name="lyrics_sync_later_state_template">Текст позже на {value}</string>
+    <string name="lyrics_sync_manual_label">Секунды</string>
+    <string name="lyrics_sync_title">Синхронизация текста</string>
+    <string name="lyrics_sync_track_scope">Этот трек</string>
+    <string name="lyrics_sync_track_scope_hint">Сохраняется только для этого трека</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Автоматически (по языку)</string>
+    <string name="music_region_title">Музыкальный регион</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Автор: {author}</string>
+    <string name="news_reader_close">Закрыть</string>
+    <string name="news_reader_read_on">Читать на {source}</string>
+    <string name="news_reader_reading_time">{count} мин чтения</string>
+    <string name="news_reader_unavailable">Полный текст этой новости здесь пока недоступен.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Выравнивает громкость между треками одним фиксированным уровнем для каждой песни, поэтому тихие и громкие фрагменты звучат так, как записаны.</string>
+    <string name="volume_normalization_title">Нормализация громкости</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Самые прослушиваемые</string>
+    <string name="offline_queue_offline_mixes">Офлайн-миксы</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Выберите от 1 до {max} следующих треков.</string>
+    <string name="offline_queue_prefetch_custom_title">Своё количество треков</string>
+    <string name="offline_queue_preloading">Предзагрузка</string>
+    <string name="offline_queue_recently_downloaded">Недавно загруженные</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Решите, каким будет Levyra. Увидите сразу.</string>
+    <string name="onboarding_appearance_dark">Тёмная</string>
+    <string name="onboarding_appearance_dark_body">Глубокая и атмосферная, для вечера</string>
+    <string name="onboarding_appearance_footnote">Изменить можно в любой момент в Theme Studio.</string>
+    <string name="onboarding_appearance_light">Светлая</string>
+    <string name="onboarding_appearance_light_body">Яркая и чёткая, для дня</string>
+    <string name="onboarding_appearance_title">Выберите свой стиль</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Выберите хотя бы 3 любимых исполнителей. Они определят ваши открытия.</string>
+    <string name="onboarding_artist_empty">Среди этих предложений исполнители не найдены.</string>
+    <string name="onboarding_artist_title">Ваша музыка начинается здесь</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Открывайте исполнителей, новые релизы и музыку, которая вам подходит.</string>
+    <string name="onboarding_intro_title">На ваш вкус</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Новое: подключите YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Подключите YouTube Music, чтобы найти свои плейлисты, понравившиеся треки и библиотеку.</string>
+    <string name="onboarding_youtube_music_checking">Проверка аккаунта…</string>
+    <string name="onboarding_youtube_music_connect">Подключить YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Просматривайте и импортируйте плейлисты и понравившиеся треки в любое время.</string>
+    <string name="onboarding_youtube_music_connected_title">Аккаунт подключён</string>
+    <string name="onboarding_youtube_music_generic_error">Не удалось подключиться. Попробуйте снова или продолжите без аккаунта.</string>
+    <string name="onboarding_youtube_music_login">Вход в YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">Не удалось связаться с YouTube Music. Проверьте подключение и попробуйте снова.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra работает и без аккаунта. Подключить его можно позже в Настройках.</string>
+    <string name="onboarding_youtube_music_optional_title">Совершенно необязательно</string>
+    <string name="onboarding_youtube_music_retry">Повторить</string>
+    <string name="onboarding_youtube_music_secure_body">Вы входите на странице Google, а не в форме Levyra. Сессия хранится в зашифрованном виде на этом устройстве.</string>
+    <string name="onboarding_youtube_music_secure_title">Вход через Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Вход не завершён. Попробуйте снова или продолжите без аккаунта.</string>
+    <string name="onboarding_youtube_music_skip">Продолжить без аккаунта</string>
+    <string name="onboarding_youtube_music_title">Ваша музыка — и здесь</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Яркий</string>
+    <string name="orbit_eq_center">Центр</string>
+    <string name="orbit_eq_compare">Удерживайте, чтобы сравнить</string>
+    <string name="orbit_eq_forward">Близкий</string>
+    <string name="orbit_eq_headroom">Запас</string>
+    <string name="orbit_eq_open">Просторный</string>
+    <string name="orbit_eq_pad_description">Орбита тембра</string>
+    <string name="orbit_eq_reset_poles">Сбросить полюса</string>
+    <string name="orbit_eq_save">Сохранить как профиль</string>
+    <string name="orbit_eq_subtitle">Перетащите точку: чем ближе к краю, тем сильнее тембр</string>
+    <string name="orbit_eq_title">Орбита</string>
+    <string name="orbit_eq_warm">Тёплый</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Активный профиль</string>
+    <string name="parametric_eq_add_band">Добавить фильтр</string>
+    <string name="parametric_eq_bands">Фильтры</string>
+    <string name="parametric_eq_frequency">Частота</string>
+    <string name="parametric_eq_gain">Усиление</string>
+    <string name="parametric_eq_graphic_eq">Графический эквалайзер</string>
+    <string name="parametric_eq_high_shelf">Высокая полка</string>
+    <string name="parametric_eq_import_hint">Вставьте профиль GraphicEQ или ParametricEQ либо откройте текстовый файл</string>
+    <string name="parametric_eq_invalid_detail">Проверьте тип фильтра, частоту, усиление и значения Q</string>
+    <string name="parametric_eq_low_shelf">Низкая полка</string>
+    <string name="parametric_eq_parametric_eq">Параметрический эквалайзер</string>
+    <string name="parametric_eq_parametric_subtitle">Точные фильтры для AutoEQ и ручной настройки</string>
+    <string name="parametric_eq_peak">Пиковый</string>
+    <string name="parametric_eq_q_factor">Добротность Q</string>
+    <string name="parametric_eq_remove_band">Удалить фильтр</string>
+    <string name="parametric_eq_reset">Сбросить параметрический эквалайзер</string>
+    <string name="parametric_eq_save_profile">Сохранить профиль</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Активен</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Полоса %d</string>
+    <string name="parametric_profile_built_in">Встроенные</string>
+    <string name="parametric_profile_copy_name">%s копия</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s копия %2$d</string>
+    <string name="parametric_profile_delete">Удалить</string>
+    <string name="parametric_profile_delete_message">Профиль будет удалён с этого устройства.</string>
+    <string name="parametric_profile_delete_title">Удалить «%s»?</string>
+    <string name="parametric_profile_discard">Отменить</string>
+    <string name="parametric_profile_discard_message">Изменения в этом профиле не сохранены.</string>
+    <string name="parametric_profile_discard_title">Отменить изменения?</string>
+    <string name="parametric_profile_duplicate">Дублировать</string>
+    <string name="parametric_profile_edit">Изменить</string>
+    <string name="parametric_profile_empty_custom">Создайте или продублируйте профиль, чтобы настроить свой звук</string>
+    <string name="parametric_profile_flat">Ровный</string>
+    <string name="parametric_profile_invalid_number">Введите корректное число</string>
+    <string name="parametric_profile_keep_editing">Продолжить</string>
+    <string name="parametric_profile_limit_reached">Можно хранить до 24 профилей</string>
+    <string name="parametric_profile_name_required">Введите название</string>
+    <string name="parametric_profile_name_taken">У вас уже есть профиль с таким названием</string>
+    <string name="parametric_profile_new_profile">Новый профиль</string>
+    <string name="parametric_profile_previewing">Вы слышите изменения вживую, пока не сохраните</string>
+    <string name="parametric_profile_profile_name">Название профиля</string>
+    <string name="parametric_profile_profile_options">Параметры профиля</string>
+    <string name="parametric_profile_profiles">Профили</string>
+    <string name="parametric_profile_range">От %1$s до %2$s</string>
+    <string name="parametric_profile_rename">Переименовать</string>
+    <string name="parametric_profile_response_curve">АЧХ</string>
+    <string name="parametric_profile_save">Сохранить</string>
+    <string name="parametric_profile_your_profiles">Ваши профили</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Коллекции</string>
+    <string name="personal_collection_values_1">Личные коллекции</string>
+    <string name="personal_collection_values_10">URL плейлиста</string>
+    <string name="personal_collection_values_11">Имя пользователя (необязательно)</string>
+    <string name="personal_collection_values_12">Пароль (необязательно)</string>
+    <string name="personal_collection_values_13">Levyra подключается только к вашему серверу. Ссылки и пароли остаются на этом устройстве.</string>
+    <string name="personal_collection_values_14">Разрешить незашифрованный HTTP</string>
+    <string name="personal_collection_values_15">Только для доверенных серверов, например в домашней сети.</string>
+    <string name="personal_collection_values_16">Продолжить</string>
+    <string name="personal_collection_values_17">Чтение плейлиста…</string>
+    <string name="personal_collection_values_18">Название коллекции</string>
+    <string name="personal_collection_values_19">Пропущено записей: {n}</string>
+    <string name="personal_collection_values_2">Коллекций пока нет</string>
+    <string name="personal_collection_values_20">Объединено дубликатов: {n}</string>
+    <string name="personal_collection_values_21">Треков по HTTP: {n}</string>
+    <string name="personal_collection_values_22">Обновлять автоматически</string>
+    <string name="personal_collection_values_23">Проверяет изменения примерно дважды в день при подключении</string>
+    <string name="personal_collection_values_24">Импортировать</string>
+    <string name="personal_collection_values_25">Скачать всё</string>
+    <string name="personal_collection_values_26">Обновить</string>
+    <string name="personal_collection_values_27">Обновление…</string>
+    <string name="personal_collection_values_28">Настройки коллекции</string>
+    <string name="personal_collection_values_29">Удалить коллекцию</string>
+    <string name="personal_collection_values_3">Слушайте и скачивайте свою музыку с веб-сервера с помощью плейлистов M3U или JSON.</string>
+    <string name="personal_collection_values_30">Удалить «{name}»?</string>
+    <string name="personal_collection_values_31">Коллекция исчезнет из медиатеки. Скачанные песни останутся на устройстве.</string>
+    <string name="personal_collection_values_32">Удалить загрузки</string>
+    <string name="personal_collection_values_33">Удалить скачанные песни с устройства ({n})?</string>
+    <string name="personal_collection_values_34">Обновлено {date}</string>
+    <string name="personal_collection_values_35">Офлайн: {n}</string>
+    <string name="personal_collection_values_36">Импортировано из файла</string>
+    <string name="personal_collection_values_37">Показана сохранённая копия</string>
+    <string name="personal_collection_values_38">Уже актуальна</string>
+    <string name="personal_collection_values_39">Добавлено: {added} · Удалено: {removed}</string>
+    <string name="personal_collection_values_4">Добавить коллекцию</string>
+    <string name="personal_collection_values_40">В этой коллекции нет треков</string>
+    <string name="personal_collection_values_41">Этот трек доступен только в потоковом режиме</string>
+    <string name="personal_collection_values_42">Сервер не прислал аудиофайл</string>
+    <string name="personal_collection_values_43">Сервер недоступен. Проверьте подключение.</string>
+    <string name="personal_collection_values_44">Сервер отвечал слишком долго.</string>
+    <string name="personal_collection_values_45">Доступ запрещён. Проверьте имя пользователя и пароль.</string>
+    <string name="personal_collection_values_46">Плейлист не найден на сервере.</string>
+    <string name="personal_collection_values_47">Сервер вернул ошибку.</string>
+    <string name="personal_collection_values_48">Не удалось установить защищённое соединение. Сертификат не доверенный.</string>
+    <string name="personal_collection_values_49">Эта ссылка использует незашифрованный HTTP. Разрешите HTTP, чтобы продолжить.</string>
+    <string name="personal_collection_values_5">Новая коллекция</string>
+    <string name="personal_collection_values_50">Адреса локальной сети запрещены для этой коллекции.</string>
+    <string name="personal_collection_values_51">Этот адрес нельзя использовать.</string>
+    <string name="personal_collection_values_52">Плейлист слишком большой.</string>
+    <string name="personal_collection_values_53">Ссылка открыла веб-страницу, а не плейлист.</string>
+    <string name="personal_collection_values_54">Плейлист пуст.</string>
+    <string name="personal_collection_values_55">Это манифест потока HLS, а не музыкальный плейлист.</string>
+    <string name="personal_collection_values_56">Это не корректный плейлист M3U или JSON.</string>
+    <string name="personal_collection_values_57">Нет воспроизводимых треков. Для относительных путей нужна ссылка на плейлист или baseUrl.</string>
+    <string name="personal_collection_values_58">Не удалось сохранить коллекцию.</string>
+    <string name="personal_collection_values_59">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="personal_collection_values_6">Файл плейлиста</string>
+    <string name="personal_collection_values_60">Разрешить доступ к локальной сети</string>
+    <string name="personal_collection_values_61">Levyra нужно это разрешение, чтобы подключаться к серверам в домашней сети.</string>
+    <string name="personal_collection_values_62">Разрешить</string>
+    <string name="personal_collection_values_7">M3U, M3U8 или JSON на этом устройстве</string>
+    <string name="personal_collection_values_8">Ссылка на плейлист</string>
+    <string name="personal_collection_values_9">Импорт с вашего сервера с обновлением</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Исполнители, которых вы слушаете</string>
+    <string name="personalized_search_back_to_album">Вернуться к альбому %s</string>
+    <string name="personalized_search_find_more_like">Найти больше похожего на %s</string>
+    <string name="personalized_search_search_artist">Найти исполнителя %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Буфер после прерывания</string>
+    <string name="playback_buffer_automatic">Автоматически</string>
+    <string name="playback_buffer_automatic_detail">Использует ту же адаптивную буферизацию, которую Levyra обычно выбирает для этого устройства.</string>
+    <string name="playback_buffer_balanced">Сбалансированный</string>
+    <string name="playback_buffer_custom">Вручную</string>
+    <string name="playback_buffer_custom_detail">Настройка сохраняется сейчас и применяется при следующем запуске проигрывателя. Текущее воспроизведение не прерывается; при восстановлении буфер может временно увеличиваться.</string>
+    <string name="playback_buffer_description">Выберите, сколько медиаданных Levyra подготавливает заранее. Больший буфер может лучше справляться с прерываниями, но использует больше памяти и может задерживать запуск.</string>
+    <string name="playback_buffer_high">Высокий</string>
+    <string name="playback_buffer_maximum">Максимальный буфер</string>
+    <string name="playback_buffer_minimum">Минимальный буфер</string>
+    <string name="playback_buffer_presets">Предустановки</string>
+    <string name="playback_buffer_reduced">Малый</string>
+    <string name="playback_buffer_restore_automatic">Восстановить автоматически</string>
+    <string name="playback_buffer_start">Начальный буфер</string>
+    <string name="playback_buffer_title">Буфер воспроизведения</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Добавить альбом в плейлист</string>
+    <string name="playlist_album_add_failed">Не удалось добавить альбом</string>
+    <string name="playlist_album_added_to_template">Альбом добавлен в %s</string>
+    <string name="playlist_album_album_label">Альбом</string>
+    <string name="playlist_album_album_unavailable">Один из альбомов сейчас недоступен</string>
+    <string name="playlist_album_already_in_playlist">Альбом уже есть в этом плейлисте</string>
+    <string name="playlist_album_in_playlist">Уже добавлен</string>
+    <string name="playlist_album_many_albums">Альбомов: %d</string>
+    <string name="playlist_album_one_album">1 альбом</string>
+    <string name="playlist_album_open_album">Открыть альбом</string>
+    <string name="playlist_album_play_album">Слушать альбом</string>
+    <string name="playlist_album_remove_album">Удалить альбом из плейлиста</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Экспорт плейлиста</string>
+    <string name="playlist_export_back">Назад</string>
+    <string name="playlist_export_cancel">Отмена</string>
+    <string name="playlist_export_cancelled">Экспорт отменён, подтверждено треков: %1$d</string>
+    <string name="playlist_export_csv_description">Таблицы и сервисы переноса</string>
+    <string name="playlist_export_csv_label">Файл CSV</string>
+    <string name="playlist_export_done">Готово</string>
+    <string name="playlist_export_duplicates">Повторы (%1$d) будут добавлены один раз</string>
+    <string name="playlist_export_empty_playlist">Плейлист пуст: добавьте треки, чтобы экспортировать его</string>
+    <string name="playlist_export_file_failed">Не удалось сохранить файл</string>
+    <string name="playlist_export_file_saved">Файл сохранён</string>
+    <string name="playlist_export_files">Файлы</string>
+    <string name="playlist_export_listen_brainz_connected">Сопоставить каждый трек по MusicBrainz ID и сохранить приватный плейлист в вашем аккаунте</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz не нашёл совпадений или не подтвердил сохранение. Повторите.</string>
+    <string name="playlist_export_listen_brainz_matching">Сопоставление треков в MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Открыть в ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Экспорт прерван: плейлист в ListenBrainz создан, сохранено %1$d из %2$d</string>
+    <string name="playlist_export_listen_brainz_sent">Плейлист сохранён в ListenBrainz: сопоставлено по MusicBrainz ID %1$d из %2$d</string>
+    <string name="playlist_export_listen_brainz_signed_out">Добавьте токен ListenBrainz в Настройки › Интеграции</string>
+    <string name="playlist_export_m3u_description">Плееры, резервные копии и другие сервисы. Сохраняет название, исполнителя и порядок.</string>
+    <string name="playlist_export_m3u_label">Файл M3U8</string>
+    <string name="playlist_export_network_error">Не удалось подключиться. Повторите позже.</string>
+    <string name="playlist_export_open">Открыть в YouTube Music</string>
+    <string name="playlist_export_partial">Экспорт прерван: YouTube Music подтвердил %1$d из %2$d</string>
+    <string name="playlist_export_retry">Повторить</string>
+    <string name="playlist_export_sending">Добавлено %1$d из %2$d…</string>
+    <string name="playlist_export_sent">Плейлист создан в YouTube Music, треков: %1$d</string>
+    <string name="playlist_export_service_error">YouTube Music не подтвердил операцию. Повторите.</string>
+    <string name="playlist_export_services">Музыкальные сервисы</string>
+    <string name="playlist_export_sign_in_error">Сессия YouTube Music истекла. Войдите снова в настройках.</string>
+    <string name="playlist_export_summary">Треков: %1$d · готово для YouTube Music: %2$d</string>
+    <string name="playlist_export_title">Экспорт плейлиста</string>
+    <string name="playlist_export_unmatched">Без соответствия в YouTube Music: %1$d. Они останутся в файлах экспорта</string>
+    <string name="playlist_export_youtube_connected">Создать приватный плейлист в аккаунте %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">В этом плейлисте нет треков с идентификатором YouTube Music</string>
+    <string name="playlist_export_youtube_signed_out">Подключите YouTube Music в настройках, чтобы экспортировать сюда</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Синхронизировать автоматически</string>
+    <string name="playlist_sync_auto_sync_body">После изменений и при открытии Levyra</string>
+    <string name="playlist_sync_complete">Синхронизация завершена</string>
+    <string name="playlist_sync_create_new">Создать новый плейлист</string>
+    <string name="playlist_sync_create_new_body">Личный, в аккаунте {name}</string>
+    <string name="playlist_sync_error_account">Этот плейлист синхронизирован с другим аккаунтом YouTube Music.</string>
+    <string name="playlist_sync_error_already_linked">Этот плейлист уже синхронизирован с другим плейлистом Levyra.</string>
+    <string name="playlist_sync_error_missing">Плейлиста в YouTube Music больше нет. Остановите синхронизацию, чтобы связать другой.</string>
+    <string name="playlist_sync_error_network">Нет подключения. Попробуйте позже.</string>
+    <string name="playlist_sync_error_service">YouTube Music не принял запрос. Попробуйте позже.</string>
+    <string name="playlist_sync_error_sign_in">Сессия YouTube Music истекла. Войдите снова.</string>
+    <string name="playlist_sync_intro">Держите этот плейлист одинаковым в Levyra и в YouTube Music. Треки, добавленные или удалённые с одной стороны, появляются и с другой.</string>
+    <string name="playlist_sync_keep_synced">Синхронизировать постоянно</string>
+    <string name="playlist_sync_kept_albums">Треков, удалённых в YouTube Music, которые здесь входят в альбомы и останутся в Levyra: {count}</string>
+    <string name="playlist_sync_last_synced">Последняя синхронизация {time}</string>
+    <string name="playlist_sync_link_existing">Или свяжите один из своих плейлистов</string>
+    <string name="playlist_sync_linked">Синхронизирован с YouTube Music</string>
+    <string name="playlist_sync_loading">Загрузка ваших плейлистов…</string>
+    <string name="playlist_sync_menu_action">Синхронизировать с YouTube Music</string>
+    <string name="playlist_sync_no_playlists">У вас пока нет плейлистов для связи</string>
+    <string name="playlist_sync_not_synced">Ещё не синхронизирован</string>
+    <string name="playlist_sync_open">Открыть в YouTube Music</string>
+    <string name="playlist_sync_ready">Треков, готовых к синхронизации: {count}</string>
+    <string name="playlist_sync_rejected">YouTube Music не принял треков: {count}</string>
+    <string name="playlist_sync_retry">Повторить</string>
+    <string name="playlist_sync_sign_in">Войти</string>
+    <string name="playlist_sync_signed_out_body">Войдите в аккаунт YouTube Music, чтобы синхронизировать этот плейлист.</string>
+    <string name="playlist_sync_signed_out_title">Подключите YouTube Music</string>
+    <string name="playlist_sync_sync_now">Синхронизировать сейчас</string>
+    <string name="playlist_sync_syncing">Синхронизация…</string>
+    <string name="playlist_sync_title">Синхронизация с YouTube Music</string>
+    <string name="playlist_sync_unlink">Остановить синхронизацию</string>
+    <string name="playlist_sync_unlink_body">Оба плейлиста останутся как есть</string>
+    <string name="playlist_sync_unmatched">Треков без версии в YouTube Music, которые останутся только в Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">Уже актуален</string>
+    <string name="playlist_sync_waiting">Часть удалений ждёт, пока YouTube Music вернёт весь плейлист</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Очистить историю</string>
+    <string name="podcast_continue_listening">Продолжить слушать</string>
+    <string name="podcast_discover">Открыть</string>
+    <string name="podcast_empty_library">Подпишитесь на передачи, чтобы держать их здесь</string>
+    <string name="podcast_episodes">Выпуски</string>
+    <string name="podcast_history">История</string>
+    <string name="podcast_load_failed">Не удалось загрузить подкасты. Проверьте соединение.</string>
+    <string name="podcast_load_more">Загрузить ещё выпуски</string>
+    <string name="podcast_mark_played">Отметить как прослушанный</string>
+    <string name="podcast_mark_unplayed">Отметить как непрослушанный</string>
+    <string name="podcast_minutes_left">Осталось %d мин</string>
+    <string name="podcast_no_results">Подкасты не найдены</string>
+    <string name="podcast_played">Прослушано</string>
+    <string name="podcast_remove_from_history">Удалить из истории</string>
+    <string name="podcast_search_hint">Поиск подкастов</string>
+    <string name="podcast_subscribe">Подписаться</string>
+    <string name="podcast_subscribed">Вы подписаны</string>
+    <string name="podcast_subscriptions">Подписки</string>
+    <string name="podcast_title">Подкасты</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Разрешите доступ к аудиофайлам, чтобы использовать локальные копии</string>
+    <string name="prefer_local_audio_subtitle">Воспроизводит совпадающую песню с устройства перед стримингом. При сомнении Levyra использует стриминг.</string>
+    <string name="prefer_local_audio_title">Предпочитать локальное аудио</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
+    <string name="pure_direct_native_bit_perfect_applied">Применён</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Не предлагается для этого выхода</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Отклонён Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Требуется Android 14</string>
+    <string name="pure_direct_native_declared">Заявлено</string>
+    <string name="pure_direct_native_declared_caps">Заявленные возможности</string>
+    <string name="pure_direct_native_direct_profile">Прямой профиль для этого формата</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Выключено: эквалайзер, нормализация, AutoMix и скорость обходятся</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Недоступно во время трансляции, видео или Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Выход отключён. Воспроизведение на паузе.</string>
+    <string name="pure_direct_native_fallback_error">Ошибка выхода Android. Стандартный выход восстановлен.</string>
+    <string name="pure_direct_native_fallback_format">Android не принял формат. Стандартный выход восстановлен.</string>
+    <string name="pure_direct_native_float">32-битный float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Недоступно приложениям</string>
+    <string name="pure_direct_native_native_note">Экспериментально. Итоговый путь выбирает Android; Levyra показывает только то, что может подтвердить.</string>
+    <string name="pure_direct_native_no_output">Подключите USB DAC или проводные наушники, чтобы использовать PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Подключите проводные наушники, чтобы использовать PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Не заявлено</string>
+    <string name="pure_direct_native_not_reported">Не указаны</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Bit-perfect микшер подтверждён Android</string>
+    <string name="pure_direct_native_obtained_direct">Ожидается прямой выход, проверить невозможно</string>
+    <string name="pure_direct_native_obtained_mixer">Микшер Android (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Полученный путь</string>
+    <string name="pure_direct_native_obtained_unknown">Невозможно проверить</string>
+    <string name="pure_direct_native_output_device">Выход</string>
+    <string name="pure_direct_native_output_line">Линейный выход</string>
+    <string name="pure_direct_native_output_wired">Проводные наушники</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Запрошенный путь</string>
+    <string name="pure_direct_native_resampling">Передискретизация</string>
+    <string name="pure_direct_native_resampling_likely">Вероятно: микшер Android на %1$d Гц</string>
+    <string name="pure_direct_native_resampling_match">Та же частота, что у микшера Android (%1$d Гц); микширование не исключено</string>
+    <string name="pure_direct_native_resampling_none">Нет во фреймворке Android</string>
+    <string name="pure_direct_native_routed">Используемое устройство</string>
+    <string name="pure_direct_native_routed_other">Отличается от запрошенного выхода</string>
+    <string name="pure_direct_native_system">Телефон и ROM</string>
+    <string name="pure_direct_native_unknown">Не определяется в этой версии Android</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Выключить PureDirect</string>
+    <string name="pure_direct_actions_enable">Включить PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Буфер</string>
+    <string name="pure_direct_copy_cancel">Отмена</string>
+    <string name="pure_direct_copy_clock">Тактирование</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">Декодированный PCM</string>
+    <string name="pure_direct_copy_decrease">Уменьшить</string>
+    <string name="pure_direct_copy_denied">В разрешении USB отказано</string>
+    <string name="pure_direct_copy_diagnostics">Выполняются тесты USB</string>
+    <string name="pure_direct_copy_direct">Прямой PCM через USB</string>
+    <string name="pure_direct_copy_disconnected">DAC отключён. Воспроизведение приостановлено.</string>
+    <string name="pure_direct_copy_driver">Драйвер</string>
+    <string name="pure_direct_copy_effective">PCM через USB</string>
+    <string name="pure_direct_copy_error">Ошибка USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect остановлен</string>
+    <string name="pure_direct_copy_feedback_locked">Обратная связь USB синхронизирована</string>
+    <string name="pure_direct_copy_feedback_pending">Ожидание обратной связи USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Отклонённые пакеты обратной связи</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d кадров</string>
+    <string name="pure_direct_copy_github">Скопировать отчёт и открыть GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Отчёт скопирован. Не удалось открыть GitHub.</string>
+    <string name="pure_direct_copy_hardware">Аппаратная проверка bit-perfect</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Нет поддерживаемого аудиопрофиля USB</string>
+    <string name="pure_direct_copy_increase">Увеличить</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Подключите USB DAC, чтобы использовать PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Номинальная синхронизация пакетов USB</string>
+    <string name="pure_direct_copy_not_available">Недоступно</string>
+    <string name="pure_direct_copy_output">Аудиотракт</string>
+    <string name="pure_direct_copy_packets">Завершённые пакеты USB</string>
+    <string name="pure_direct_copy_pcm">Целостность PCM</string>
+    <string name="pure_direct_copy_pending_format">Ожидание декодированного PCM</string>
+    <string name="pure_direct_copy_permission">Ожидание разрешения USB</string>
+    <string name="pure_direct_copy_probing">Чтение аудиовозможностей USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · ошибка USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · настроено</string>
+    <string name="pure_direct_copy_rates">Заявленные диапазоны частот</string>
+    <string name="pure_direct_copy_read_volume">Считать громкость DAC</string>
+    <string name="pure_direct_copy_refresh">Найти DAC</string>
+    <string name="pure_direct_copy_report">Экспортировать диагностический отчёт</string>
+    <string name="pure_direct_copy_report_clipboard">Диагностический отчёт скопирован.</string>
+    <string name="pure_direct_copy_report_exported">Диагностический отчёт сохранён.</string>
+    <string name="pure_direct_copy_report_failed">Не удалось записать диагностический отчёт.</string>
+    <string name="pure_direct_copy_requested">Запрошен прямой вывод</string>
+    <string name="pure_direct_copy_source">Формат источника</string>
+    <string name="pure_direct_copy_standard">Стандартный вывод</string>
+    <string name="pure_direct_copy_test_rates">Проверить конфигурацию и частоты USB</string>
+    <string name="pure_direct_copy_timeouts">Тайм-ауты</string>
+    <string name="pure_direct_copy_title">PureDirect · Экспериментально</string>
+    <string name="pure_direct_copy_tone">Воспроизвести опорный сигнал</string>
+    <string name="pure_direct_copy_tone_confirm">Перед продолжением уменьшите громкость на DAC или усилителе. Будет воспроизведён сигнал 997 Гц длительностью две секунды на уровне −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Тест опорного сигнала не пройден</string>
+    <string name="pure_direct_copy_tone_pass">Опорный сигнал передан</string>
+    <string name="pure_direct_copy_underruns">Опустошения буфера</string>
+    <string name="pure_direct_copy_unverified">Не проверено</string>
+    <string name="pure_direct_copy_verified">Проверено внутри вплоть до пакетов USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Аппаратная громкость</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Страна</string>
+    <string name="radio_favorite_sort_custom">Свой порядок</string>
+    <string name="radio_favorite_sort_genre">Жанр</string>
+    <string name="radio_favorite_sort_name_ascending">От А до Я</string>
+    <string name="radio_favorite_sort_name_descending">От Я до А</string>
+    <string name="radio_favorite_sort_newest">Сначала новые</string>
+    <string name="radio_favorite_sort_oldest">Сначала старые</string>
+    <string name="radio_favorite_sort_other_genre">Другое</string>
+    <string name="radio_favorite_sort_sort_by">Сортировать по</string>
+    <string name="radio_favorite_sort_unknown_country">Неизвестная страна</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Избранные радиостанции</string>
+    <string name="radio_library_values_1">Мои станции</string>
+    <string name="radio_library_values_10">Не удалось сохранить изменения. Повторите попытку.</string>
+    <string name="radio_library_values_11">Достигнут лимит станций.</string>
+    <string name="radio_library_values_12">Попробуйте другое название или добавьте станцию по URL потока.</string>
+    <string name="radio_library_values_13">Некоторые результаты не загружены. Загрузите ещё для повторной попытки.</string>
+    <string name="radio_library_values_14">Удалить эту станцию также из избранного?</string>
+    <string name="radio_library_values_15">Импортировать плейлист M3U</string>
+    <string name="radio_library_values_16">Добавлено {added} · пропущено {skipped} (повторы или неверные)</string>
+    <string name="radio_library_values_17">В файле нет подходящих станций. Выберите список M3U или M3U8 до 1 МБ.</string>
+    <string name="radio_library_values_2">Добавить станцию</string>
+    <string name="radio_library_values_3">Изменить станцию</string>
+    <string name="radio_library_values_4">Название станции</string>
+    <string name="radio_library_values_5">URL потока</string>
+    <string name="radio_library_values_6">URL изображения (необязательно)</string>
+    <string name="radio_library_values_7">Введите название (1–160 символов).</string>
+    <string name="radio_library_values_8">Введите публичный HTTP или HTTPS URL без учётных данных.</string>
+    <string name="radio_library_values_9">Этот поток уже сохранён.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Радио для вас</string>
+    <string name="radio_tab_for_you_subtitle">Бесконечные станции от исполнителей, которых вы слушаете</string>
+    <string name="radio_tab_podcasts_subtitle">Ваши шоу, новые выпуски и открытия</string>
+    <string name="radio_tab_tab">Радио</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Меню и тексты приложения</string>
+    <string name="regional_app_language_title">Язык приложения</string>
+    <string name="regional_audio_language_body">Какую версию включать, если у песни их несколько</string>
+    <string name="regional_audio_language_title">Предпочитаемый язык аудио</string>
+    <string name="regional_automatic">Автоматически</string>
+    <string name="regional_automatic_body">Воспроизводит стандартное аудио каждой песни</string>
+    <string name="regional_content_country_body">Чарты, новинки и рекомендации</string>
+    <string name="regional_content_country_title">Страна контента</string>
+    <string name="regional_fallback_note">Если у песни нет версии на этом языке, воспроизводится стандартное аудио.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Альбом</string>
+    <string name="replay_gain_clipping_protection">Защита от клиппинга</string>
+    <string name="replay_gain_peak_aware">Использует пиковые значения ReplayGain</string>
+    <string name="replay_gain_smart">Умный</string>
+    <string name="replay_gain_track">Трек</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Дни с музыкой</string>
+    <string name="music_experience_chapters">Главы</string>
+    <string name="music_experience_coverage">На основе сохранённых прослушиваний: %s</string>
+    <string name="music_experience_empty">Пустой файл</string>
+    <string name="music_experience_health_subtitle">Ваша музыка, готова в дорогу.</string>
+    <string name="music_experience_health_title">Состояние загрузок</string>
+    <string name="music_experience_incomplete">Аудио может быть неполным</string>
+    <string name="music_experience_issues">Требует внимания</string>
+    <string name="music_experience_missing">Файл отсутствует</string>
+    <string name="music_experience_permission">Восстановите доступ к папке</string>
+    <string name="music_experience_private">На вашем устройстве. Только для вас.</string>
+    <string name="music_experience_repair">Восстановить</string>
+    <string name="music_experience_repair_body">Загрузит новую копию с вашими настройками. Существующий файл останется нетронутым. Проверьте снова после завершения.</string>
+    <string name="music_experience_rewind_subtitle">Год, который звучит как вы.</string>
+    <string name="music_experience_scan">Проверить загрузки</string>
+    <string name="music_experience_scan_hint">Проверяет файлы и аудиодорожки локально. Без полного декодирования или проверки контрольных сумм.</string>
+    <string name="music_experience_unavailable">Не удалось проверить файл</string>
+    <string name="music_experience_unreadable">Не удалось прочитать аудио</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Удалить из медиатеки</string>
+    <string name="saved_playlist_save">Сохранить в медиатеку</string>
+    <string name="saved_playlist_section">Сохранённые плейлисты</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Обзор</string>
+    <string name="search_browse_levyra_picks">Выбор Levyra</string>
+    <string name="search_browse_moods_and_genres">Настроения и жанры</string>
+    <string name="search_browse_new_releases_detail">Свежие альбомы и синглы</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Альбом</string>
+    <string name="search_discography_discography">Дискография</string>
+    <string name="search_discography_featured_on">Входит в</string>
+    <string name="search_discography_playlist">Плейлист</string>
+    <string name="search_discography_single">Сингл</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Повторять фрагмент</string>
+    <string name="section_loop_set_end">нажмите для конца</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Выйти из приложения</string>
+    <string name="settings_footer_legal_information">Правовая информация</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Поделиться с этого места</string>
+    <string name="share_moment_from_template">с {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">ТАЙМЕР АКТИВЕН</string>
+    <string name="sleep_timer_choose_duration">Выберите, когда остановить музыку</string>
+    <string name="sleep_timer_ends_at">Закончится в</string>
+    <string name="sleep_timer_fade_active">Затухание включено</string>
+    <string name="sleep_timer_minute_unit">мин</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Будильник настроен и надёжен</string>
+    <string name="smart_listening_built_in_tone_name">Гармонии рассвета</string>
+    <string name="smart_listening_built_in_tone_subtitle">Встроенный атмосферный звук всегда доступен офлайн</string>
+    <string name="smart_listening_classic_timer_mode">Обычный таймер</string>
+    <string name="smart_listening_crescendo_label">Длительность нарастания</string>
+    <string name="smart_listening_emergency_fallback_notice">Источник недоступен: воспроизводится встроенный резервный звук</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Разрешите точные будильники в настройках Android для надёжного срабатывания в режиме Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Положите телефон экраном вниз для паузы. При перевороте обратно воспроизведение само не возобновляется</string>
+    <string name="smart_listening_flip_to_pause_title">Перевернуть для паузы</string>
+    <string name="smart_listening_gentle_wake_days_label">Дни недели</string>
+    <string name="smart_listening_gentle_wake_enable">Включить будильник «Мягкое пробуждение»</string>
+    <string name="smart_listening_gentle_wake_source_label">Музыка для пробуждения</string>
+    <string name="smart_listening_gentle_wake_subtitle">Музыкальный будильник с плавным нарастанием громкости</string>
+    <string name="smart_listening_gentle_wake_time_label">Время пробуждения</string>
+    <string name="smart_listening_gentle_wake_title">Мягкое пробуждение</string>
+    <string name="smart_listening_grant_permission_action">Включить сейчас</string>
+    <string name="smart_listening_hub_subtitle">Управление движением · «Мягкое пробуждение» · Засыпание под музыку</string>
+    <string name="smart_listening_hub_title">Умное прослушивание</string>
+    <string name="smart_listening_link_morning_to_wake_title">Связать утреннее предложение с «Мягкое пробуждение»</string>
+    <string name="smart_listening_max_volume_label">Максимальная громкость</string>
+    <string name="smart_listening_morning_prompt_action_later">Не сейчас</string>
+    <string name="smart_listening_morning_prompt_action_resume">Продолжить</string>
+    <string name="smart_listening_morning_prompt_title">Доброе утро. Хотите продолжить слушать музыку?</string>
+    <string name="smart_listening_morning_resume_subtitle">Сохраняет трек, позицию и очередь до утра</string>
+    <string name="smart_listening_morning_resume_title">Продолжить утром</string>
+    <string name="smart_listening_motion_master_subtitle">Датчики активны только во время воспроизведения музыки</string>
+    <string name="smart_listening_motion_master_title">Включить управление движением</string>
+    <string name="smart_listening_motion_section_subtitle">Управляйте воспроизведением естественными жестами телефона</string>
+    <string name="smart_listening_motion_section_title">Управление движением</string>
+    <string name="smart_listening_notification_permission_hint">Разрешите уведомления для отображения на экране блокировки</string>
+    <string name="smart_listening_permission_required_banner">Отсутствует необходимое разрешение</string>
+    <string name="smart_listening_preview_crescendo">Предпросмотр нарастания</string>
+    <string name="smart_listening_screen_off_hint">Встряхивание работает и при выключенном экране. Пауза переворотом работает всегда</string>
+    <string name="smart_listening_screen_off_title">Работать при выключенном экране</string>
+    <string name="smart_listening_sensitivity_high">Высокая</string>
+    <string name="smart_listening_sensitivity_label">Чувствительность встряхивания</string>
+    <string name="smart_listening_sensitivity_low">Низкая</string>
+    <string name="smart_listening_sensitivity_normal">Обычная</string>
+    <string name="smart_listening_sensors_unavailable_hint">Датчики движения недоступны на этом устройстве</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Намеренное встряхивание переключает трек, отфильтровывая шаги</string>
+    <string name="smart_listening_shake_to_skip_title">Встряхнуть для следующего трека</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Плавное затухание, мягкий тембр и продолжение утром</string>
+    <string name="smart_listening_sleep_with_music_title">Засыпание под музыку</string>
+    <string name="smart_listening_smart_sleep_mode">Засыпание под музыку</string>
+    <string name="smart_listening_snooze_action">Ещё 5 минут</string>
+    <string name="smart_listening_source_album">Альбом</string>
+    <string name="smart_listening_source_built_in_tone">Встроенный звук</string>
+    <string name="smart_listening_source_local_audio">Локальное аудио</string>
+    <string name="smart_listening_source_playlist">Плейлист</string>
+    <string name="smart_listening_source_radio">Радио</string>
+    <string name="smart_listening_stop_alarm_for_today">Отключить будильник на сегодня</string>
+    <string name="smart_listening_stop_preview">Остановить предпросмотр</string>
+    <string name="smart_listening_timbre_softening_subtitle">Деликатно смягчает высокие частоты без изменения эквалайзера</string>
+    <string name="smart_listening_timbre_softening_title">Смягчить тембр</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Закрепить на главной</string>
+    <string name="speed_dial_album">Альбом</string>
+    <string name="speed_dial_artist">Исполнитель</string>
+    <string name="speed_dial_move_earlier">Переместить раньше</string>
+    <string name="speed_dial_move_later">Переместить позже</string>
+    <string name="speed_dial_playlist">Плейлист</string>
+    <string name="speed_dial_remove_from_home">Открепить с главной</string>
+    <string name="speed_dial_reorder_hint">Удерживайте и перетаскивайте, чтобы изменить порядок</string>
+    <string name="speed_dial_song">Трек</string>
+    <string name="speed_dial_title">Закреплённые</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Каждое обновление отнимает много времени и сил. Я не прошу денег: если хотите сказать спасибо, поставьте звезду на GitHub. Если звезда уже стоит, огромное спасибо. Приятного прослушивания.</string>
+    <string name="star_thanks_done">Уже стоит, спасибо</string>
+    <string name="star_thanks_later">Позже</string>
+    <string name="star_thanks_logo_description">Логотип Levyra</string>
+    <string name="star_thanks_star">Поставить звезду</string>
+    <string name="star_thanks_title">Levyra бесплатна</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Посты</string>
+    <string name="story_post_values_1">Импорт папки</string>
+    <string name="story_post_values_10">Чтение файлов…</string>
+    <string name="story_post_values_11">Сохранение…</string>
+    <string name="story_post_values_12">Удалить этот пост?</string>
+    <string name="story_post_values_13">Levyra удалит свою копию. Исходные файлы останутся нетронутыми.</string>
+    <string name="story_post_values_14">Фото {n} из {total}</string>
+    <string name="story_post_values_15">Видеофайл</string>
+    <string name="story_post_values_16">Не удалось импортировать пост</string>
+    <string name="story_post_values_17">Этот ZIP не открывается.</string>
+    <string name="story_post_values_18">В этом ZIP есть небезопасные пути, поэтому ничего не извлечено.</string>
+    <string name="story_post_values_19">Пост слишком большой.</string>
+    <string name="story_post_values_2">Импорт ZIP</string>
+    <string name="story_post_values_20">Не найдено ни фото с музыкой, ни видео.</string>
+    <string name="story_post_values_21">Фото есть, но нет музыкального файла.</string>
+    <string name="story_post_values_22">Levyra не может прочитать эти файлы.</string>
+    <string name="story_post_values_23">Недостаточно свободного места.</string>
+    <string name="story_post_values_3">Верните сохранённые посты: папку или ZIP с фото, подписью и музыкой либо видео.</string>
+    <string name="story_post_values_4">Предпросмотр</string>
+    <string name="story_post_values_5">Фото: {n}</string>
+    <string name="story_post_values_6">Видео</string>
+    <string name="story_post_values_7">Музыка</string>
+    <string name="story_post_values_8">Подпись</string>
+    <string name="story_post_values_9">Без подписи</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra делает один разработчик, без рекламы и слежки. Если приложение делает вашу музыку лучше, небольшой донат помогает ему развиваться.</string>
+    <string name="support_donation_one_time">Разовый донат</string>
+    <string name="support_donation_recurring">Ежемесячно или разово</string>
+    <string name="support_donation_subtitle">Бесплатно, без рекламы и слежки. Донат помогает так и оставаться.</string>
+    <string name="support_donation_title">Поддержать Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">ТАЙМЕР АКТИВЕН</string>
+    <string name="system_player_sleep_add_fifteen">+15 мин</string>
+    <string name="system_player_sleep_choose_duration">Выберите, когда остановить музыку</string>
+    <string name="system_player_sleep_ends_at">Закончится в</string>
+    <string name="system_player_sleep_fade_active">Затухание включено</string>
+    <string name="system_player_sleep_minute_unit">мин</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Дневной слушатель</string>
+    <string name="taste_card_early_riser">Жаворонок</string>
+    <string name="taste_card_evening">Вечерний слушатель</string>
+    <string name="taste_card_explorer">Всегда в поиске новых исполнителей.</string>
+    <string name="taste_card_loyal">Верен исполнителям, которых любите.</string>
+    <string name="taste_card_night_owl">Сова</string>
+    <string name="taste_card_your_sound">Ваш звук</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Альбом</string>
+    <string name="track_credits_artists">Исполнители</string>
+    <string name="track_credits_composition">Музыка и слова</string>
+    <string name="track_credits_copyright">Авторские права</string>
+    <string name="track_credits_empty_body">Подключённые источники не указывают авторов этой записи.</string>
+    <string name="track_credits_empty_title">Нет проверенных авторов</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Лейбл</string>
+    <string name="track_credits_loading">Поиск авторов</string>
+    <string name="track_credits_main_artist">Основной исполнитель</string>
+    <string name="track_credits_open_artist">Открыть исполнителя</string>
+    <string name="track_credits_other_credits">Другие участники</string>
+    <string name="track_credits_participating_artist">Приглашённый исполнитель</string>
+    <string name="track_credits_performance">Исполнители и музыканты</string>
+    <string name="track_credits_phonographic_copyright">Права на фонограмму</string>
+    <string name="track_credits_production">Продюсирование и звукорежиссура</string>
+    <string name="track_credits_release">Информация о релизе</string>
+    <string name="track_credits_release_date">Дата выхода</string>
+    <string name="track_credits_retry">Повторить</string>
+    <string name="track_credits_source_prefix">Источник</string>
+    <string name="track_credits_title">Авторы песни</string>
+    <string name="track_credits_unavailable_body">Не удалось найти или проверить авторов этой записи.</string>
+    <string name="track_credits_unavailable_title">Авторы недоступны</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Авторы песни</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Не нравится</string>
+    <string name="track_dislike_remove_dislike">Убрать Не нравится</string>
+    <string name="track_dislike_skipped">Пропускается при автовоспроизведении</string>
+    <string name="track_dislike_undo">Отменить</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Синхронизированный текст теперь можно смотреть прямо в плеере.</string>
+    <string name="update_release_highlights_2512_1">В режиме видео можно выбирать доступное качество, а адаптивные потоки обрабатываются надёжнее.</string>
+    <string name="update_release_highlights_2512_2">Радио, очередь и рекомендации лучше избегают дубликатов записей и учитывают удалённые треки.</string>
+    <string name="update_release_highlights_2512_3">Плейлисты из поиска и отправку нескольких ссылок стало проще просматривать и управлять ими.</string>
+    <string name="update_release_release_from">С версии</string>
+    <string name="update_release_release_highlights">Основные изменения</string>
+    <string name="update_release_release_protection">Защищённое обновление</string>
+    <string name="update_release_release_protection_detail">Официальный APK из GitHub · пакет и подпись проверяются перед установкой</string>
+    <string name="update_release_release_ready">Обновление готово</string>
+    <string name="update_release_release_to">До версии</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Синхронизированный текст теперь можно смотреть прямо в плеере.</string>
+    <string name="update_2512_highlight_1">В режиме видео можно выбирать доступное качество, а адаптивные потоки обрабатываются надёжнее.</string>
+    <string name="update_2512_highlight_2">Радио, очередь и рекомендации лучше избегают дубликатов записей и учитывают удалённые треки.</string>
+    <string name="update_2512_highlight_3">Плейлисты из поиска и отправку нескольких ссылок стало проще просматривать и управлять ими.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Доступ потерян — привяжите снова</string>
+    <string name="vault_sync_file_access_refused">Это приложение не может сохранить доступ к файлу; выберите другое место</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Копия сохранена, файл синхронизации не обновлён</string>
+    <string name="vault_sync_file_create">Создать файл синхронизации</string>
+    <string name="vault_sync_file_create_subtitle">Сохраняет копию в Google Drive или другом облачном приложении</string>
+    <string name="vault_sync_file_link_failed">Не удалось привязать файл синхронизации</string>
+    <string name="vault_sync_file_never_updated">Ещё не обновлялся</string>
+    <string name="vault_sync_file_paused">Обновления приостановлены, пока вы не восстановите данные или не нажмёте «Обновить сейчас»</string>
+    <string name="vault_sync_file_restore">Восстановить из файла синхронизации</string>
+    <string name="vault_sync_file_restore_subtitle">Проверьте файл перед заменой данных</string>
+    <string name="vault_sync_file_section">Другие устройства</string>
+    <string name="vault_sync_file_steps">1. Создайте файл синхронизации и выберите Google Drive в окне выбора.\n2. Levyra обновляет его после каждой резервной копии.\n3. На другом устройстве нажмите «Использовать существующий файл синхронизации» и восстановите данные.</string>
+    <string name="vault_sync_file_title">Файл синхронизации (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Отвязать</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra перестанет его обновлять; файл останется в облаке</string>
+    <string name="vault_sync_file_update_done">Файл синхронизации обновлён</string>
+    <string name="vault_sync_file_update_failed">Не удалось обновить файл синхронизации</string>
+    <string name="vault_sync_file_update_now">Обновить сейчас</string>
+    <string name="vault_sync_file_update_now_subtitle">Записывает свежую копию в файл синхронизации</string>
+    <string name="vault_sync_file_updated_format">Обновлено {time}</string>
+    <string name="vault_sync_file_use_existing">Использовать существующий файл синхронизации</string>
+    <string name="vault_sync_file_use_existing_subtitle">Выберите файл, созданный на другом устройстве</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Импорт уже выполняется.</string>
+    <string name="playlist_import_dismiss">Скрыть подсказку импорта</string>
+    <string name="playlist_import_failure">Не удалось импортировать. Проверьте ссылку или резервную копию и повторите попытку.</string>
+    <string name="playlist_import_failure_auth_required">Этот сервис нельзя прочитать без аккаунта. Экспортируйте плейлист в файл и импортируйте его здесь.</string>
+    <string name="playlist_import_failure_file_malformed">Не удалось прочитать файл. Проверьте, что это корректный экспорт плейлиста.</string>
+    <string name="playlist_import_failure_invalid_input">Ссылка или резервная копия не распознаны. Проверьте их и повторите попытку.</string>
+    <string name="playlist_import_failure_network">Во время импорта произошла сетевая ошибка. Проверьте подключение и повторите попытку.</string>
+    <string name="playlist_import_failure_no_matches">В каталоге Levyra не удалось найти подходящие треки.</string>
+    <string name="playlist_import_failure_no_usable_tracks">В этом плейлисте не найдено треков.</string>
+    <string name="playlist_import_failure_not_a_playlist">Эта ссылка ведёт на трек, альбом или исполнителя, а не на плейлист.</string>
+    <string name="playlist_import_failure_not_available">Не удаётся прочитать этот плейлист. Убедитесь, что он общедоступен и доступен.</string>
+    <string name="playlist_import_failure_provider_changed">Музыкальный сервис вернул неизвестный формат. Попробуйте позже или используйте совместимую резервную копию.</string>
+    <string name="playlist_import_failure_rate_limited">Сервис ограничивает запросы. Подождите немного и повторите.</string>
+    <string name="playlist_import_failure_storage">Не удалось сохранить плейлист. Повторите попытку.</string>
+    <string name="playlist_import_failure_too_large">Этот плейлист превышает поддерживаемый лимит импорта{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Этот сервис нельзя прочитать без аккаунта. Экспортируйте плейлист в файл и импортируйте его здесь.</string>
+    <string name="playlist_import_limit_suffix">: максимум %1$d треков</string>
+    <string name="playlist_import_started">Импорт плейлиста…</string>
+    <string name="playlist_import_success_partial_tpl">Импортировано %1$d из %2$d треков в %3$s</string>
+    <string name="playlist_import_success_tpl">Импортировано %1$d треков в %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Импорт плейлиста</string>
+    <string name="playlist_import_hub_hero_title">Импортируйте свой плейлист</string>
+    <string name="playlist_import_hub_hero_subtitle">Вставьте ссылку или выберите файл. Levyra распознает сервис, найдёт каждую запись и даст проверить сомнительное перед сохранением.</string>
+    <string name="playlist_import_hub_input_placeholder">Вставьте ссылку на плейлист</string>
+    <string name="playlist_import_hub_paste">Вставить</string>
+    <string name="playlist_import_hub_choose_file">Выбрать файл</string>
+    <string name="playlist_import_hub_start">Прочитать плейлист</string>
+    <string name="playlist_import_hub_detected">Обнаружен {source}</string>
+    <string name="playlist_import_hub_supported_title">Работает с</string>
+    <string name="playlist_import_hub_share_hint">Совет: в Spotify, YouTube Music или браузере нажмите «Поделиться» и выберите Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud и Amazon Music требуют аккаунт для чтения плейлистов. Экспортируйте их в CSV и импортируйте файл.</string>
+    <string name="playlist_import_hub_resume_title">Продолжить импорт</string>
+    <string name="playlist_import_hub_resume">Продолжить</string>
+    <string name="playlist_import_hub_discard">Удалить</string>
+    <string name="playlist_import_hub_resume_progress">Проверено {done} из {total}</string>
+    <string name="playlist_import_hub_preference_title">Приоритет совпадений</string>
+    <string name="playlist_import_hub_pref_smart">Умный</string>
+    <string name="playlist_import_hub_pref_local">Сначала локальные</string>
+    <string name="playlist_import_hub_pref_online">Сначала онлайн</string>
+    <string name="playlist_import_hub_pref_smart_hint">Использует локальный файл, только если это та же запись</string>
+    <string name="playlist_import_hub_reading">Чтение плейлиста {source}</string>
+    <string name="playlist_import_hub_fetched">Прочитано {done} из {total} треков</string>
+    <string name="playlist_import_hub_fetched_unknown">Прочитано {done} треков</string>
+    <string name="playlist_import_hub_matching">Поиск совпадений {done} из {total}</string>
+    <string name="playlist_import_hub_checking">Проверка сомнительных совпадений</string>
+    <string name="playlist_import_hub_preparing">Подготовка проверки</string>
+    <string name="playlist_import_hub_cancel">Отмена</string>
+    <string name="playlist_import_hub_hide">Продолжить в фоне</string>
+    <string name="playlist_import_hub_incomplete_title">Плейлист прочитан частично</string>
+    <string name="playlist_import_hub_incomplete_body">Из {source} удалось прочитать только {read} из {total} треков.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} вернул только первые {read} треков этого плейлиста.</string>
+    <string name="playlist_import_hub_incomplete_hint">Для полного плейлиста экспортируйте его в CSV (например, через Exportify или TuneMyMusic) и импортируйте файл.</string>
+    <string name="playlist_import_hub_import_partial">Импортировать эти {read} треков</string>
+    <string name="playlist_import_hub_review_title">Проверка импорта</string>
+    <string name="playlist_import_hub_match_percent">Найдено {percent}%</string>
+    <string name="playlist_import_hub_filter_all">Все</string>
+    <string name="playlist_import_hub_filter_matched">Найдены</string>
+    <string name="playlist_import_hub_filter_review">Проверить</string>
+    <string name="playlist_import_hub_filter_missing">Отсутствуют</string>
+    <string name="playlist_import_hub_filter_repeats">Повторы</string>
+    <string name="playlist_import_hub_status_matched">Найдено</string>
+    <string name="playlist_import_hub_status_review">Проверить</string>
+    <string name="playlist_import_hub_status_missing">Не найдено</string>
+    <string name="playlist_import_hub_status_skipped">Пропущено</string>
+    <string name="playlist_import_hub_conf_exact">Точное совпадение</string>
+    <string name="playlist_import_hub_conf_excellent">Отличное совпадение</string>
+    <string name="playlist_import_hub_conf_good">Хорошее совпадение</string>
+    <string name="playlist_import_hub_conf_review">Нужна проверка</string>
+    <string name="playlist_import_hub_conf_unresolved">Не решено</string>
+    <string name="playlist_import_hub_local">Локально</string>
+    <string name="playlist_import_hub_online">Онлайн</string>
+    <string name="playlist_import_hub_repeated_note">Повторяется в источнике</string>
+    <string name="playlist_import_hub_collision_note">То же совпадение, что у другого трека</string>
+    <string name="playlist_import_hub_ready_attention">Готово {ready} · проверить {attention}</string>
+    <string name="playlist_import_hub_import_action">Импортировать {count} треков</string>
+    <string name="playlist_import_hub_accept_suggestions">Принять {count} предложений</string>
+    <string name="playlist_import_hub_merged_note">{count} повторяющихся записей будут добавлены один раз</string>
+    <string name="playlist_import_hub_playlist_name">Название плейлиста</string>
+    <string name="playlist_import_hub_sheet_source">В источнике</string>
+    <string name="playlist_import_hub_sheet_selected">Выбрано</string>
+    <string name="playlist_import_hub_sheet_alternatives">Другие кандидаты</string>
+    <string name="playlist_import_hub_use_match">Использовать это совпадение</string>
+    <string name="playlist_import_hub_search_manually">Искать вручную</string>
+    <string name="playlist_import_hub_search_local">Локальная библиотека</string>
+    <string name="playlist_import_hub_search_online">Онлайн-каталог</string>
+    <string name="playlist_import_hub_search_placeholder">Название, исполнитель</string>
+    <string name="playlist_import_hub_skip_track">Пропустить трек</string>
+    <string name="playlist_import_hub_restore_auto">Вернуть автоматический выбор</string>
+    <string name="playlist_import_hub_no_results">Нет результатов</string>
+    <string name="playlist_import_hub_why_title">Почему это совпадение</string>
+    <string name="playlist_import_hub_r_title_exact">Название совпадает</string>
+    <string name="playlist_import_hub_r_title_close">Название очень похоже</string>
+    <string name="playlist_import_hub_r_title_weak">Название похоже частично</string>
+    <string name="playlist_import_hub_r_artist_exact">Исполнитель совпадает</string>
+    <string name="playlist_import_hub_r_artist_partial">Исполнитель похож частично</string>
+    <string name="playlist_import_hub_r_artist_featured">Исполнитель из источника только гость</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Другой исполнитель</string>
+    <string name="playlist_import_hub_r_album_same">Тот же альбом</string>
+    <string name="playlist_import_hub_r_album_different">Другой альбом или сборник</string>
+    <string name="playlist_import_hub_r_duration">Длительность {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Длительность неизвестна</string>
+    <string name="playlist_import_hub_r_version_match">Та же версия</string>
+    <string name="playlist_import_hub_r_version_conflict">Другая версия: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Различаются explicit и clean версии</string>
+    <string name="playlist_import_hub_r_isrc">Тот же код ISRC</string>
+    <string name="playlist_import_hub_r_direct">Тот же трек, что в источнике</string>
+    <string name="playlist_import_hub_r_song">Официальный релиз</string>
+    <string name="playlist_import_hub_r_video">Видео от пользователя</string>
+    <string name="playlist_import_hub_r_unavailable">Недоступно</string>
+    <string name="playlist_import_hub_summary_title">Плейлист импортирован</string>
+    <string name="playlist_import_hub_summary_updated">Плейлист обновлён</string>
+    <string name="playlist_import_hub_summary_imported">Импортировано {count} треков</string>
+    <string name="playlist_import_hub_summary_skipped">Пропущено {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">Не найдено {count}</string>
+    <string name="playlist_import_hub_summary_review">{count} на проверку</string>
+    <string name="playlist_import_hub_summary_manual">{count} изменено вами</string>
+    <string name="playlist_import_hub_view_playlist">Открыть плейлист</string>
+    <string name="playlist_import_hub_fix_missing">Исправить отсутствующие</string>
+    <string name="playlist_import_hub_retry_unresolved">Повторить нерешённые</string>
+    <string name="playlist_import_hub_copy_report">Копировать отчёт</string>
+    <string name="playlist_import_hub_report_copied">Отчёт скопирован</string>
+    <string name="playlist_import_hub_done">Готово</string>
+    <string name="playlist_import_hub_failure_title">Не удалось продолжить импорт</string>
+    <string name="playlist_import_hub_retry">Повторить</string>
+    <string name="playlist_import_hub_back">Назад</string>
+    <string name="playlist_import_hub_f_unsupported">Этот сервис нельзя прочитать без аккаунта. Экспортируйте плейлист в файл и импортируйте его здесь.</string>
+    <string name="playlist_import_hub_f_auth">{source} требует аккаунт для чтения плейлистов. Levyra никогда его не просит: экспортируйте плейлист в CSV и импортируйте файл.</string>
+    <string name="playlist_import_hub_f_not_playlist">Эта ссылка ведёт на трек, альбом или исполнителя, а не на плейлист.</string>
+    <string name="playlist_import_hub_f_rate_limited">Сервис ограничивает запросы. Подождите немного и повторите.</string>
+    <string name="playlist_import_hub_f_malformed">Не удалось прочитать файл. Проверьте, что это корректный экспорт плейлиста.</string>
+    <string name="playlist_import_hub_f_no_tracks">В этом плейлисте не найдено треков.</string>
+    <string name="playlist_import_hub_change_match">Изменить совпадение</string>
+    <string name="playlist_import_hub_change_match_conflict">Этот трек уже есть в плейлисте.</string>
+    <string name="playlist_import_hub_status_description">Статус совпадения: {status}</string>
+    <string name="playlist_import_hub_import_another">Импортировать другой плейлист</string>
+    <string name="playlist_import_hub_status_error">Поиск недоступен</string>
+</resources>

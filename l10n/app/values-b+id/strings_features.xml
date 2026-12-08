@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Tautan terdeteksi: {n}</string>
+    <string name="bulk_link_capture_duplicates">Duplikat: {n}</string>
+    <string name="bulk_link_capture_found">Lagu ditemukan: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Tidak ada lagu yang dikenali dari tautan ini</string>
+    <string name="bulk_link_capture_playlist_name">Tautan yang ditangkap</string>
+    <string name="bulk_link_capture_resolving">Tautan diperiksa: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Simpan playlist</string>
+    <string name="bulk_link_capture_title">Beberapa tautan</string>
+    <string name="bulk_link_capture_unrecognized">Tidak dikenali: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Speaker virtual untuk headphone. Opsional; suara asli saat dimatikan.</string>
+    <string name="headphone_audio_title">Ruang headphone</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Mengunduh sementara lagu berikutnya ke cache agar Anda tetap bisa mendengarkan meski koneksi tidak stabil. Dapat menggunakan lebih banyak data dan penyimpanan.</string>
+    <string name="advanced_prefetch_mobile_description">Pramuat lagu berikutnya juga saat memakai data seluler. Dapat menghabiskan banyak kuota.</string>
+    <string name="advanced_prefetch_mobile_title">Gunakan data seluler</string>
+    <string name="advanced_prefetch_off">Nonaktif</string>
+    <string name="advanced_prefetch_title">Pramuat lanjutan</string>
+    <string name="advanced_prefetch_tracks_template">{count} lagu</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Lainnya dari %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Batalkan download</string>
+    <string name="artist_catalog_cancel_download_body">Lagu yang sudah didownload tetap ada di perangkat. Lagu dalam antrean tidak akan didownload.</string>
+    <string name="artist_catalog_cancel_download_title">Batalkan download?</string>
+    <string name="artist_catalog_download_all_songs">Download semua lagu</string>
+    <string name="artist_catalog_download_started_hint">Download dimulai. Ketuk Download lagi untuk membatalkan</string>
+    <string name="artist_catalog_keep_downloading">Lanjutkan</string>
+    <string name="artist_catalog_play_all_songs">Putar semua lagu</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Pemutaran</string>
+    <string name="audio_tabs_smart">Pintar</string>
+    <string name="audio_tabs_sound">Suara</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Lagu yang dianalisis</string>
+    <string name="auto_mix_analysis_cache">Cache analisis</string>
+    <string name="auto_mix_automatic">Gaya otomatis</string>
+    <string name="auto_mix_automatic_detail">Memilih beat mix, loop, bass swap, atau filter sweep untuk setiap pasangan lagu</string>
+    <string name="auto_mix_balanced">Seimbang</string>
+    <string name="auto_mix_beats">ketukan</string>
+    <string name="auto_mix_cancel">Batal</string>
+    <string name="auto_mix_clear">Bersihkan</string>
+    <string name="auto_mix_club">Klub</string>
+    <string name="auto_mix_crossfade">Crossfade</string>
+    <string name="auto_mix_delete">Hapus</string>
+    <string name="auto_mix_description">Transisi yang diselaraskan dengan ketukan dan dianalisis di perangkat ini. Jika dua lagu tidak cocok, crossfade biasa digunakan.</string>
+    <string name="auto_mix_download">Unduh</string>
+    <string name="auto_mix_downloading">Mengunduh</string>
+    <string name="auto_mix_failed">Unduhan gagal</string>
+    <string name="auto_mix_gapless">Tanpa jeda</string>
+    <string name="auto_mix_harmonic">Mixing harmonis</string>
+    <string name="auto_mix_harmonic_detail">Mengutamakan transisi antara nada dasar yang cocok</string>
+    <string name="auto_mix_installed">Terpasang</string>
+    <string name="auto_mix_intensity">Intensitas mix</string>
+    <string name="auto_mix_key">Nada dasar</string>
+    <string name="auto_mix_length">Durasi</string>
+    <string name="auto_mix_loop">Loop</string>
+    <string name="auto_mix_model">Model ketukan neural</string>
+    <string name="auto_mix_model_detail">Unduhan opsional. Meningkatkan deteksi ketukan dan ketukan pertama birama; tanpanya, analisis sinyal digunakan.</string>
+    <string name="auto_mix_neural">Analisis neural</string>
+    <string name="auto_mix_not_installed">Belum terpasang</string>
+    <string name="auto_mix_now_playing">Sedang diputar</string>
+    <string name="auto_mix_off">Nonaktif</string>
+    <string name="auto_mix_phase_analyzing">Menganalisis lagu</string>
+    <string name="auto_mix_phase_fallback">Menggunakan crossfade</string>
+    <string name="auto_mix_phase_idle">Menunggu transisi berikutnya</string>
+    <string name="auto_mix_phase_mixing">Sedang mixing</string>
+    <string name="auto_mix_phase_off">AutoMix nonaktif</string>
+    <string name="auto_mix_phase_ready">Transisi siap</string>
+    <string name="auto_mix_phase_unavailable">Dijeda: tidak kompatibel dengan setelan pemutaran saat ini</string>
+    <string name="auto_mix_signal">Analisis sinyal</string>
+    <string name="auto_mix_smart_loop_detail">Mengulang 4 hingga 32 ketukan akhir saat lagu berikutnya butuh intro lebih panjang</string>
+    <string name="auto_mix_studio_detail">Tampilan langsung transisi saat ini</string>
+    <string name="auto_mix_subtle">Halus</string>
+    <string name="auto_mix_tempo_change">Perubahan tempo</string>
+    <string name="auto_mix_transition">Transisi</string>
+    <string name="auto_mix_transition_point">Titik transisi</string>
+    <string name="auto_mix_transitions">Transisi</string>
+    <string name="auto_mix_unsupported">Tidak disertakan dalam versi ini. Analisis sinyal digunakan.</string>
+    <string name="auto_mix_up_next">Berikutnya</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Unduh otomatis lagu yang disukai</string>
+    <string name="automation_auto_download_favorites_subtitle">Menambahkan unduhan ke antrean saat kamu menyukai lagu</string>
+    <string name="automation_automation">Otomatisasi</string>
+    <string name="automation_bedtime">Jadwal tidur</string>
+    <string name="automation_bedtime_subtitle">Memulai sleep timer secara otomatis</string>
+    <string name="automation_bluetooth_resume">Lanjutkan pemutaran saat Bluetooth tersambung lagi</string>
+    <string name="automation_bluetooth_resume_subtitle">Hanya setelah jeda karena perangkat audio terputus</string>
+    <string name="automation_choose_csv">Pilih CSV</string>
+    <string name="automation_duration">Durasi</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Menurunkan volume sebelum pemutaran berhenti</string>
+    <string name="automation_import_failed">Impor gagal</string>
+    <string name="automation_importing">Mengimpor…</string>
+    <string name="automation_matched">Cocok</string>
+    <string name="automation_pause_on_mute">Jeda saat volume dibisukan</string>
+    <string name="automation_pause_on_mute_subtitle">Menjeda pemutaran saat volume media mencapai nol</string>
+    <string name="automation_playlist_name_label">Nama playlist</string>
+    <string name="automation_repeat">Ulangi</string>
+    <string name="automation_skip_unrecoverable">Lewati lagu setelah galat yang tak dapat dipulihkan</string>
+    <string name="automation_skip_unrecoverable_subtitle">Hanya setelah upaya pemulihan normal gagal</string>
+    <string name="automation_spotify_csv_subtitle">Buat playlist dari CSV Spotify yang diekspor</string>
+    <string name="automation_spotify_csv_title">Impor dari Spotify</string>
+    <string name="automation_start_time">Waktu mulai</string>
+    <string name="automation_unmatched">Tidak cocok</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Yang sedang diputar di tiap kota sekarang</string>
+    <string name="city_charts_title">Tangga lagu kota</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Menurut suasana, genre, dekade</string>
+    <string name="curated_collections_browse_title">Playlist lainnya</string>
+    <string name="curated_collections_decades_subtitle">Musik lintas dekade</string>
+    <string name="curated_collections_decades_title">Dekade</string>
+    <string name="curated_collections_everyday_subtitle">Playlist untuk harimu</string>
+    <string name="curated_collections_everyday_title">Untuk setiap momen</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Playlist pilihan</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Tangga lagu ini gagal dimuat</string>
+    <string name="daily_top100_global">Global</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Coba lagi</string>
+    <string name="daily_top100_subtitle">Lagu paling banyak diputar di tiap negara</string>
+    <string name="daily_top100_title">Top 100 · Hari ini</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktif</string>
+    <string name="device_integration_atomic_island_detail">Judul, artis, dan waktu berjalan di pulau</string>
+    <string name="device_integration_automatic">Dikelola sistem</string>
+    <string name="device_integration_background_detail">Buka setelan baterai dan mulai otomatis ponsel agar sistem tidak pernah menghentikan musik di latar belakang.</string>
+    <string name="device_integration_background_title">Pemutaran di latar belakang</string>
+    <string name="device_integration_notifications_off">Notifikasi Levyra nonaktif</string>
+    <string name="device_integration_now_bar_detail">Pemutaran di Now Bar layar kunci melalui MediaSession</string>
+    <string name="device_integration_open_notifications">Setelan notifikasi</string>
+    <string name="device_integration_oplus_lyrics_detail">Lirik berwaktu untuk panel media sistem</string>
+    <string name="device_integration_standard_detail">Kontrol di notifikasi, layar kunci, Bluetooth, dan Android Auto melalui MediaSession</string>
+    <string name="device_integration_subtitle">Levyra mengenali ponselmu dan otomatis memakai fitur media yang benar-benar disediakan sistemnya.</string>
+    <string name="device_integration_super_island_detail">Lirik tersinkron dan progres di pulau selama pemutaran</string>
+    <string name="device_integration_title">Integrasi perangkat</string>
+    <string name="device_integration_unavailable">Tidak tersedia di perangkat ini</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Temukan untukmu</string>
+    <string name="discovery_values_1">Musik baru yang dipilih sesuai seleramu</string>
+    <string name="discovery_values_10">Ditambahkan ke temuan minggu ini</string>
+    <string name="discovery_values_11">Disimpan minggu ini</string>
+    <string name="discovery_values_12">Rilisan baru</string>
+    <string name="discovery_values_13">Dari artis yang kamu ikuti</string>
+    <string name="discovery_values_14">Karena kamu mendengarkan {track}</string>
+    <string name="discovery_values_15">Artis serupa</string>
+    <string name="discovery_values_16">Sedang tren di dekatmu</string>
+    <string name="discovery_values_17">Pilihan editor</string>
+    <string name="discovery_values_18">Mencari musik baru untukmu…</string>
+    <string name="discovery_values_19">Rekomendasi tidak dapat dimuat.</string>
+    <string name="discovery_values_2">Mulai menemukan</string>
+    <string name="discovery_values_20">Coba lagi</string>
+    <string name="discovery_values_21">Untuk saat ini kamu sudah melihat semuanya. Kembali lagi nanti untuk saran baru.</string>
+    <string name="discovery_values_22">Pratinjau tidak tersedia untuk lagu ini.</string>
+    <string name="discovery_values_23">Geser ke kanan untuk menyimpan, ke kiri untuk melewati</string>
+    <string name="discovery_values_24">Buka temuan tersimpan</string>
+    <string name="discovery_values_25">{title} oleh {artist}</string>
+    <string name="discovery_values_26">Lagu ini tidak dapat disimpan.</string>
+    <string name="discovery_values_27">Tutup</string>
+    <string name="discovery_values_28">Saran baru</string>
+    <string name="discovery_values_29">Memuat pratinjau…</string>
+    <string name="discovery_values_3">Simpan</string>
+    <string name="discovery_values_30">Temuan harianmu</string>
+    <string name="discovery_values_31">Mirip {track} oleh {artist}</string>
+    <string name="discovery_values_32">Untuk penggemar {artist}</string>
+    <string name="discovery_values_4">Lewati</string>
+    <string name="discovery_values_5">Urungkan</string>
+    <string name="discovery_values_6">Putar pratinjau</string>
+    <string name="discovery_values_7">Jeda pratinjau</string>
+    <string name="discovery_values_8">Putar lagu lengkap</string>
+    <string name="discovery_values_9">Temuan minggu ini</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">%1$d dari %2$d diunduh</string>
+    <string name="download_progress_failed_pattern">%1$d gagal</string>
+    <string name="download_progress_minimize">Perkecil</string>
+    <string name="download_progress_open_downloads">Buka unduhan</string>
+    <string name="download_progress_queued_pattern">Dalam antrean: %1$d</string>
+    <string name="download_progress_show_details">Tampilkan detail unduhan</string>
+    <string name="download_progress_total_pattern">Total %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Terbaik yang tersedia</string>
+    <string name="download_quality_checking">Memeriksa kualitas yang tersedia</string>
+    <string name="download_quality_checking_more">Memeriksa sumber lain…</string>
+    <string name="download_quality_compact">Hemat data</string>
+    <string name="download_quality_compressed">Terkompresi</string>
+    <string name="download_quality_error_body">Periksa koneksi lalu coba lagi.</string>
+    <string name="download_quality_error_title">Tidak dapat memeriksa kualitas</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Kualitas tinggi</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Kualitas yang dipilih sudah tidak tersedia. Coba lagi atau pilih kualitas lain.</string>
+    <string name="download_quality_retry">Coba lagi</string>
+    <string name="download_quality_standard">Kualitas standar</string>
+    <string name="download_quality_title">Kualitas unduhan</string>
+    <string name="download_quality_unavailable_body">Lagu ini saat ini tidak bisa disimpan dari sumber mana pun.</string>
+    <string name="download_quality_unavailable_title">Tidak ada sumber yang bisa diunduh</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Hapus lagu ini dari unduhan?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Musik baru</string>
+    <string name="editorial_pick_label_happy">Good vibes</string>
+    <string name="editorial_pick_label_rising">Pendatang baru</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Hit viral</string>
+    <string name="editorial_pick_title_fresh">Rilisan baru minggu ini</string>
+    <string name="editorial_pick_title_happy">Suasana ceria</string>
+    <string name="editorial_pick_title_rising">Artis pendatang baru</string>
+    <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">Lagi viral</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Pemulihan dan peningkatan</string>
+    <string name="enhanced_audio_subtitle">Memulihkan detail yang hilang saat kompresi lossy dan membiarkan stream asli tetap utuh jika peningkatan tidak bermanfaat.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} hr lalu</string>
+    <string name="explore_editorial_hours_ago">{count} jam lalu</string>
+    <string name="explore_editorial_just_now">Baru saja</string>
+    <string name="explore_editorial_minutes_ago">{count} mnt lalu</string>
+    <string name="explore_editorial_news_more">Berita lainnya</string>
+    <string name="explore_editorial_news_title">Berita musik</string>
+    <string name="explore_editorial_read_story">Baca artikel</string>
+    <string name="explore_editorial_releases_title">Rilisan minggu ini</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mix dari kebiasaan dengarmu</string>
+    <string name="explore_for_you_title">Untukmu</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Akustik</string>
+    <string name="audio_preset_classical">Klasik</string>
+    <string name="audio_preset_device_tune">Penyetelan perangkat</string>
+    <string name="audio_preset_electronic">Elektronik</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Impor</string>
+    <string name="playlist_import_copy_body">Tempel tautan playlist dari layanan musik yang didukung atau isi cadangan yang kompatibel. Levyra akan mengenali lagu dan membuat playlist di koleksi Anda.</string>
+    <string name="playlist_import_copy_cancel">Batal</string>
+    <string name="playlist_import_copy_note">Lagu yang diimpor dicocokkan dengan katalog Levyra agar pemutaran tetap andal.</string>
+    <string name="playlist_import_copy_placeholder">Tempel tautan atau isi cadangan…</string>
+    <string name="playlist_import_copy_subtitle">Dari layanan musik yang didukung dan cadangan yang kompatibel</string>
+    <string name="playlist_import_copy_title">Impor playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Sepanjang waktu</string>
+    <string name="fresh_discovery_allow_favorites_description">Lagu favorit tetap bisa muncul meski sudah pernah kamu dengar</string>
+    <string name="fresh_discovery_allow_favorites_title">Izinkan favorit</string>
+    <string name="fresh_discovery_days30">30 hari</string>
+    <string name="fresh_discovery_days7">7 hari</string>
+    <string name="fresh_discovery_days90">90 hari</string>
+    <string name="fresh_discovery_description">Tidak menampilkan lagi lagu yang sudah kamu dengar di rekomendasi dan antrean otomatis. Lagu yang kamu pilih sendiri selalu diputar.</string>
+    <string name="fresh_discovery_title">Penemuan Segar</string>
+    <string name="fresh_discovery_window_description">Lagu yang didengar dalam periode ini dilewati</string>
+    <string name="fresh_discovery_window_title">Periode pengecualian</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Data tangga lagu: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Menyusun tangga lagu…</string>
+    <string name="genre_chart_shelf_subtitle">Tangga lagu per genre</string>
+    <string name="genre_chart_shelf_title">Hit per genre</string>
+    <string name="genre_chart_show_all">Tampilkan semua</string>
+    <string name="genre_chart_show_less">Tampilkan lebih sedikit</string>
+    <string name="genre_chart_subtitle">Lagu paling banyak diputar di genre ini</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Teks: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Sekilas tentang genre</string>
+    <string name="genre_discovery_albums_title">Album paling disukai</string>
+    <string name="genre_discovery_apple_credit">Pilihan editorial: Apple Music</string>
+    <string name="genre_discovery_artists_title">Artis untuk ditemukan</string>
+    <string name="genre_discovery_read_less">Tampilkan lebih sedikit</string>
+    <string name="genre_discovery_read_more">Baca selengkapnya</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Video musik populer</string>
+    <string name="home_video_shelf_title">Video musik baru</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Semua bahasa</string>
+    <string name="language_picker_clear_search">Hapus pencarian</string>
+    <string name="language_picker_greeting">Halo</string>
+    <string name="language_picker_no_results">Bahasa tidak ditemukan</string>
+    <string name="language_picker_search">Cari bahasa</string>
+    <string name="language_picker_suggested">Disarankan</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Belum ada album</string>
+    <string name="library_empty_values_1">Simpan album dan album itu akan muncul di sini.</string>
+    <string name="library_empty_values_2">Belum ada artis</string>
+    <string name="library_empty_values_3">Ikuti artis agar selalu dekat.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">TERBARU</string>
+    <string name="queue_section_played">Sudah diputar</string>
+    <string name="queue_section_up_next">Berikutnya</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Iklan</string>
+    <string name="live_radio_reconnecting">Menyambungkan ulang…</string>
+    <string name="live_radio_song_artwork_subtitle">Menampilkan sampul lagu yang sedang diputar di Android Auto, notifikasi, dan layar kunci, bukan logo stasiun.</string>
+    <string name="live_radio_song_artwork_title">Sampul lagu di radio</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Menampilkan stasiun tersimpan saat menyambung kembali</string>
+    <string name="live_radio_categories">Kategori</string>
+    <string name="live_radio_category_labels_0">Populer</string>
+    <string name="live_radio_category_labels_1">Musik</string>
+    <string name="live_radio_category_labels_10">Berita</string>
+    <string name="live_radio_category_labels_11">Bincang</string>
+    <string name="live_radio_category_labels_12">Olahraga</string>
+    <string name="live_radio_category_labels_13">Lokal</string>
+    <string name="live_radio_category_labels_14">Seluruh dunia</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Elektronik</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klasik</string>
+    <string name="live_radio_countries">Negara</string>
+    <string name="live_radio_explore_subtitle">Stasiun langsung</string>
+    <string name="live_radio_internet_required">Internet diperlukan untuk radio langsung</string>
+    <string name="live_radio_languages">Bahasa</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Muat lainnya</string>
+    <string name="live_radio_no_stations">Tidak ada stasiun langsung yang cocok</string>
+    <string name="live_radio_popular_in">Populer di %s</string>
+    <string name="live_radio_search_hint">Cari berdasarkan nama, negara, tag, atau bahasa</string>
+    <string name="live_radio_stream_unavailable">Streaming langsung tidak tersedia</string>
+    <string name="live_radio_subtitle">Stasiun langsung dari seluruh dunia</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Seluruh dunia</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Opsi waktu lainnya</string>
+    <string name="lyrics_sync_apply">Terapkan</string>
+    <string name="lyrics_sync_device_scope">Jeda output audio</string>
+    <string name="lyrics_sync_device_scope_hint">Berlaku untuk semua lagu di output audio ini</string>
+    <string name="lyrics_sync_earlier_action">Lirik lebih awal</string>
+    <string name="lyrics_sync_earlier_state_template">Lirik {value} lebih awal</string>
+    <string name="lyrics_sync_hint">Nilai positif menunda lirik, nilai negatif menampilkannya lebih awal.</string>
+    <string name="lyrics_sync_in_sync">Lirik sudah sinkron</string>
+    <string name="lyrics_sync_invalid_input">Masukkan nilai antara −30 dan +30 detik</string>
+    <string name="lyrics_sync_later_action">Lirik lebih lambat</string>
+    <string name="lyrics_sync_later_state_template">Lirik {value} lebih lambat</string>
+    <string name="lyrics_sync_manual_label">Detik</string>
+    <string name="lyrics_sync_title">Waktu lirik</string>
+    <string name="lyrics_sync_track_scope">Lagu ini</string>
+    <string name="lyrics_sync_track_scope_hint">Disimpan hanya untuk lagu ini</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Otomatis (mengikuti bahasa)</string>
+    <string name="music_region_title">Wilayah musik</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Oleh {author}</string>
+    <string name="news_reader_close">Tutup</string>
+    <string name="news_reader_read_on">Baca di {source}</string>
+    <string name="news_reader_reading_time">{count} mnt baca</string>
+    <string name="news_reader_unavailable">Teks lengkap berita ini belum tersedia di sini.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Menyamakan volume antarlagu dengan satu level tetap per lagu, sehingga bagian pelan dan keras tetap seperti saat direkam.</string>
+    <string name="volume_normalization_title">Normalisasi volume</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Paling sering diputar</string>
+    <string name="offline_queue_offline_mixes">Mix offline</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Pilih antara 1 dan {max} lagu berikutnya.</string>
+    <string name="offline_queue_prefetch_custom_title">Jumlah lagu khusus</string>
+    <string name="offline_queue_preloading">Pramuat</string>
+    <string name="offline_queue_recently_downloaded">Baru diunduh</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Tentukan tampilan Levyra. Langsung terlihat.</string>
+    <string name="onboarding_appearance_dark">Gelap</string>
+    <string name="onboarding_appearance_dark_body">Dalam dan imersif, untuk malam hari</string>
+    <string name="onboarding_appearance_footnote">Kamu bisa mengubahnya kapan saja di Theme Studio.</string>
+    <string name="onboarding_appearance_light">Terang</string>
+    <string name="onboarding_appearance_light_body">Cerah dan tajam, untuk siang hari</string>
+    <string name="onboarding_appearance_title">Pilih gayamu</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Pilih minimal 3 artis favorit. Kami akan menyesuaikan penemuan musikmu.</string>
+    <string name="onboarding_artist_empty">Tidak ada artis dalam saran ini.</string>
+    <string name="onboarding_artist_title">Musikmu dimulai di sini</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Temukan artis, rilisan baru, dan musik yang cocok untukmu.</string>
+    <string name="onboarding_intro_title">Sesuai seleramu</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Baru: hubungkan YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Hubungkan YouTube Music untuk menemukan playlist, lagu yang kamu sukai, dan koleksimu.</string>
+    <string name="onboarding_youtube_music_checking">Memeriksa akun…</string>
+    <string name="onboarding_youtube_music_connect">Hubungkan YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Jelajahi dan impor playlist serta lagu yang kamu sukai kapan saja.</string>
+    <string name="onboarding_youtube_music_connected_title">Akun terhubung</string>
+    <string name="onboarding_youtube_music_generic_error">Gagal menghubungkan. Coba lagi atau lanjut tanpa akun.</string>
+    <string name="onboarding_youtube_music_login">Masuk ke YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Music tidak dapat dijangkau. Periksa koneksi lalu coba lagi.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra tetap bisa dipakai tanpa akun. Kamu bisa menghubungkannya nanti di Setelan.</string>
+    <string name="onboarding_youtube_music_optional_title">Sepenuhnya opsional</string>
+    <string name="onboarding_youtube_music_retry">Coba lagi</string>
+    <string name="onboarding_youtube_music_secure_body">Kamu masuk di halaman Google, bukan di formulir Levyra. Sesi tetap terenkripsi di perangkat ini.</string>
+    <string name="onboarding_youtube_music_secure_title">Masuk dengan Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Proses masuk belum selesai. Coba lagi atau lanjut tanpa akun.</string>
+    <string name="onboarding_youtube_music_skip">Lanjut tanpa akun</string>
+    <string name="onboarding_youtube_music_title">Musikmu, di sini juga</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Terang</string>
+    <string name="orbit_eq_center">Tengah</string>
+    <string name="orbit_eq_compare">Tahan untuk membandingkan</string>
+    <string name="orbit_eq_forward">Maju</string>
+    <string name="orbit_eq_headroom">Ruang aman</string>
+    <string name="orbit_eq_open">Lapang</string>
+    <string name="orbit_eq_pad_description">Orbit nada</string>
+    <string name="orbit_eq_reset_poles">Atur ulang kutub</string>
+    <string name="orbit_eq_save">Simpan sebagai profil</string>
+    <string name="orbit_eq_subtitle">Seret titik: makin dekat ke tepi, makin kuat nadanya</string>
+    <string name="orbit_eq_title">Orbit</string>
+    <string name="orbit_eq_warm">Hangat</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Profil aktif</string>
+    <string name="parametric_eq_add_band">Tambah filter</string>
+    <string name="parametric_eq_bands">Filter</string>
+    <string name="parametric_eq_frequency">Frekuensi</string>
+    <string name="parametric_eq_gain">Gain</string>
+    <string name="parametric_eq_graphic_eq">EQ grafis</string>
+    <string name="parametric_eq_high_shelf">Rak tinggi</string>
+    <string name="parametric_eq_import_hint">Tempel profil GraphicEQ atau ParametricEQ, atau buka berkas teks</string>
+    <string name="parametric_eq_invalid_detail">Periksa jenis filter, frekuensi, gain, dan nilai Q</string>
+    <string name="parametric_eq_low_shelf">Rak rendah</string>
+    <string name="parametric_eq_parametric_eq">EQ parametrik</string>
+    <string name="parametric_eq_parametric_subtitle">Filter presisi untuk AutoEQ dan penyetelan khusus</string>
+    <string name="parametric_eq_peak">Puncak</string>
+    <string name="parametric_eq_q_factor">Faktor Q</string>
+    <string name="parametric_eq_remove_band">Hapus filter</string>
+    <string name="parametric_eq_reset">Atur ulang EQ parametrik</string>
+    <string name="parametric_eq_save_profile">Simpan profil</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktif</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Band %d</string>
+    <string name="parametric_profile_built_in">Bawaan</string>
+    <string name="parametric_profile_copy_name">%s salinan</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s salinan %2$d</string>
+    <string name="parametric_profile_delete">Hapus</string>
+    <string name="parametric_profile_delete_message">Profil ini akan dihapus dari perangkat ini.</string>
+    <string name="parametric_profile_delete_title">Hapus “%s”?</string>
+    <string name="parametric_profile_discard">Buang</string>
+    <string name="parametric_profile_discard_message">Perubahan pada profil ini belum disimpan.</string>
+    <string name="parametric_profile_discard_title">Buang perubahan?</string>
+    <string name="parametric_profile_duplicate">Duplikat</string>
+    <string name="parametric_profile_edit">Edit</string>
+    <string name="parametric_profile_empty_custom">Buat atau duplikat profil untuk membentuk suara Anda</string>
+    <string name="parametric_profile_flat">Datar</string>
+    <string name="parametric_profile_invalid_number">Masukkan angka yang valid</string>
+    <string name="parametric_profile_keep_editing">Lanjut mengedit</string>
+    <string name="parametric_profile_limit_reached">Anda dapat menyimpan hingga 24 profil</string>
+    <string name="parametric_profile_name_required">Masukkan nama</string>
+    <string name="parametric_profile_name_taken">Anda sudah punya profil dengan nama ini</string>
+    <string name="parametric_profile_new_profile">Profil baru</string>
+    <string name="parametric_profile_previewing">Anda mendengar perubahan secara langsung sampai disimpan</string>
+    <string name="parametric_profile_profile_name">Nama profil</string>
+    <string name="parametric_profile_profile_options">Opsi profil</string>
+    <string name="parametric_profile_profiles">Profil</string>
+    <string name="parametric_profile_range">Antara %1$s dan %2$s</string>
+    <string name="parametric_profile_rename">Ganti nama</string>
+    <string name="parametric_profile_response_curve">Respons frekuensi</string>
+    <string name="parametric_profile_save">Simpan</string>
+    <string name="parametric_profile_your_profiles">Profil Anda</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Koleksi</string>
+    <string name="personal_collection_values_1">Koleksi pribadi</string>
+    <string name="personal_collection_values_10">URL playlist</string>
+    <string name="personal_collection_values_11">Nama pengguna (opsional)</string>
+    <string name="personal_collection_values_12">Sandi (opsional)</string>
+    <string name="personal_collection_values_13">Levyra hanya terhubung ke servermu. Link dan sandi tetap di perangkat ini.</string>
+    <string name="personal_collection_values_14">Izinkan HTTP tanpa enkripsi</string>
+    <string name="personal_collection_values_15">Hanya untuk server tepercaya, misalnya di jaringan rumah.</string>
+    <string name="personal_collection_values_16">Lanjut</string>
+    <string name="personal_collection_values_17">Membaca playlist…</string>
+    <string name="personal_collection_values_18">Nama koleksi</string>
+    <string name="personal_collection_values_19">Entri dilewati: {n}</string>
+    <string name="personal_collection_values_2">Belum ada koleksi</string>
+    <string name="personal_collection_values_20">Duplikat digabung: {n}</string>
+    <string name="personal_collection_values_21">Lagu lewat HTTP: {n}</string>
+    <string name="personal_collection_values_22">Perbarui otomatis</string>
+    <string name="personal_collection_values_23">Memeriksa perubahan sekitar dua kali sehari saat online</string>
+    <string name="personal_collection_values_24">Impor</string>
+    <string name="personal_collection_values_25">Unduh semua</string>
+    <string name="personal_collection_values_26">Perbarui</string>
+    <string name="personal_collection_values_27">Memperbarui…</string>
+    <string name="personal_collection_values_28">Setelan koleksi</string>
+    <string name="personal_collection_values_29">Hapus koleksi</string>
+    <string name="personal_collection_values_3">Streaming dan unduh musikmu sendiri dari server web dengan playlist M3U atau JSON.</string>
+    <string name="personal_collection_values_30">Hapus “{name}”?</string>
+    <string name="personal_collection_values_31">Koleksi keluar dari koleksimu. Lagu yang diunduh tetap ada di perangkat.</string>
+    <string name="personal_collection_values_32">Hapus unduhan</string>
+    <string name="personal_collection_values_33">Hapus {n} lagu yang diunduh dari perangkat ini?</string>
+    <string name="personal_collection_values_34">Diperbarui {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Diimpor dari file</string>
+    <string name="personal_collection_values_37">Menampilkan salinan tersimpan</string>
+    <string name="personal_collection_values_38">Sudah terbaru</string>
+    <string name="personal_collection_values_39">{added} ditambahkan · {removed} dihapus</string>
+    <string name="personal_collection_values_4">Tambah koleksi</string>
+    <string name="personal_collection_values_40">Koleksi ini tidak berisi lagu</string>
+    <string name="personal_collection_values_41">Lagu ini hanya bisa di-streaming</string>
+    <string name="personal_collection_values_42">Server tidak mengirim file audio</string>
+    <string name="personal_collection_values_43">Server tidak dapat dijangkau. Periksa koneksi.</string>
+    <string name="personal_collection_values_44">Server terlalu lama merespons.</string>
+    <string name="personal_collection_values_45">Akses ditolak. Periksa nama pengguna dan sandi.</string>
+    <string name="personal_collection_values_46">Playlist tidak ditemukan di server.</string>
+    <string name="personal_collection_values_47">Server mengembalikan error.</string>
+    <string name="personal_collection_values_48">Koneksi aman gagal. Sertifikat tidak tepercaya.</string>
+    <string name="personal_collection_values_49">Link ini memakai HTTP tanpa enkripsi. Izinkan HTTP untuk melanjutkan.</string>
+    <string name="personal_collection_values_5">Koleksi baru</string>
+    <string name="personal_collection_values_50">Alamat jaringan lokal tidak diizinkan untuk koleksi ini.</string>
+    <string name="personal_collection_values_51">Alamat ini tidak dapat digunakan.</string>
+    <string name="personal_collection_values_52">Playlist terlalu besar.</string>
+    <string name="personal_collection_values_53">Link membuka halaman web, bukan playlist.</string>
+    <string name="personal_collection_values_54">Playlist kosong.</string>
+    <string name="personal_collection_values_55">Ini manifes streaming HLS, bukan playlist musik.</string>
+    <string name="personal_collection_values_56">Bukan playlist M3U atau JSON yang valid.</string>
+    <string name="personal_collection_values_57">Tidak ada lagu yang bisa diputar. Path relatif memerlukan link playlist atau baseUrl.</string>
+    <string name="personal_collection_values_58">Koleksi tidak dapat disimpan.</string>
+    <string name="personal_collection_values_59">Terjadi kesalahan. Coba lagi.</string>
+    <string name="personal_collection_values_6">File playlist</string>
+    <string name="personal_collection_values_60">Izinkan akses jaringan lokal</string>
+    <string name="personal_collection_values_61">Levyra memerlukan izin ini untuk menjangkau server di jaringan rumahmu.</string>
+    <string name="personal_collection_values_62">Izinkan</string>
+    <string name="personal_collection_values_7">M3U, M3U8, atau JSON di perangkat ini</string>
+    <string name="personal_collection_values_8">Link playlist</string>
+    <string name="personal_collection_values_9">Impor dari servermu dan tetap terbarui</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Artis yang Anda dengarkan</string>
+    <string name="personalized_search_back_to_album">Kembali ke album %s</string>
+    <string name="personalized_search_find_more_like">Temukan lebih banyak seperti %s</string>
+    <string name="personalized_search_search_artist">Cari artis %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Buffer setelah gangguan</string>
+    <string name="playback_buffer_automatic">Otomatis</string>
+    <string name="playback_buffer_automatic_detail">Menggunakan buffer adaptif yang sama seperti yang biasanya dipilih Levyra untuk perangkat ini.</string>
+    <string name="playback_buffer_balanced">Seimbang</string>
+    <string name="playback_buffer_custom">Kustom</string>
+    <string name="playback_buffer_custom_detail">Disimpan sekarang dan diterapkan saat pemutar dimulai lagi. Pemutaran saat ini tidak terganggu; pemulihan dapat memperbesar buffer untuk sementara.</string>
+    <string name="playback_buffer_description">Pilih jumlah media yang disiapkan Levyra sebelumnya. Buffer yang lebih besar mungkin lebih tahan terhadap gangguan, tetapi memakai lebih banyak memori dan dapat menunda pemutaran.</string>
+    <string name="playback_buffer_high">Tinggi</string>
+    <string name="playback_buffer_maximum">Buffer maksimum</string>
+    <string name="playback_buffer_minimum">Buffer minimum</string>
+    <string name="playback_buffer_presets">Prasetel</string>
+    <string name="playback_buffer_reduced">Rendah</string>
+    <string name="playback_buffer_restore_automatic">Pulihkan otomatis</string>
+    <string name="playback_buffer_start">Buffer awal</string>
+    <string name="playback_buffer_title">Buffer pemutaran</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Sinkronkan otomatis</string>
+    <string name="playlist_sync_auto_sync_body">Setelah diedit dan saat Anda membuka Levyra</string>
+    <string name="playlist_sync_complete">Sinkronisasi selesai</string>
+    <string name="playlist_sync_create_new">Buat playlist baru</string>
+    <string name="playlist_sync_create_new_body">Pribadi, di {name}</string>
+    <string name="playlist_sync_error_account">Playlist ini tersinkron dengan akun YouTube Music lain.</string>
+    <string name="playlist_sync_error_already_linked">Playlist itu sudah tersinkron dengan playlist Levyra lain.</string>
+    <string name="playlist_sync_error_missing">Playlist YouTube Music sudah tidak ada. Hentikan sinkronisasi untuk menautkan yang lain.</string>
+    <string name="playlist_sync_error_network">Tidak ada koneksi. Coba lagi nanti.</string>
+    <string name="playlist_sync_error_service">YouTube Music tidak menerima permintaan. Coba lagi nanti.</string>
+    <string name="playlist_sync_error_sign_in">Sesi YouTube Music Anda berakhir. Masuk lagi.</string>
+    <string name="playlist_sync_intro">Jaga playlist ini tetap sama di Levyra dan di YouTube Music. Lagu yang ditambahkan atau dihapus di satu sisi muncul juga di sisi lain.</string>
+    <string name="playlist_sync_keep_synced">Tetap sinkron</string>
+    <string name="playlist_sync_kept_albums">{count} lagu yang dihapus di YouTube Music adalah bagian dari album di sini dan tetap di Levyra</string>
+    <string name="playlist_sync_last_synced">Terakhir disinkronkan {time}</string>
+    <string name="playlist_sync_link_existing">Atau tautkan salah satu playlist Anda</string>
+    <string name="playlist_sync_linked">Tersinkron dengan YouTube Music</string>
+    <string name="playlist_sync_loading">Memuat playlist Anda…</string>
+    <string name="playlist_sync_menu_action">Sinkronkan dengan YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Anda belum punya playlist untuk ditautkan</string>
+    <string name="playlist_sync_not_synced">Belum disinkronkan</string>
+    <string name="playlist_sync_open">Buka di YouTube Music</string>
+    <string name="playlist_sync_ready">{count} lagu siap disinkronkan</string>
+    <string name="playlist_sync_rejected">YouTube Music tidak menerima {count} lagu</string>
+    <string name="playlist_sync_retry">Coba lagi</string>
+    <string name="playlist_sync_sign_in">Masuk</string>
+    <string name="playlist_sync_signed_out_body">Masuk ke akun YouTube Music untuk menyinkronkan playlist ini.</string>
+    <string name="playlist_sync_signed_out_title">Hubungkan YouTube Music</string>
+    <string name="playlist_sync_sync_now">Sinkronkan sekarang</string>
+    <string name="playlist_sync_syncing">Menyinkronkan…</string>
+    <string name="playlist_sync_title">Sinkronisasi YouTube Music</string>
+    <string name="playlist_sync_unlink">Hentikan sinkronisasi</string>
+    <string name="playlist_sync_unlink_body">Kedua playlist tetap seperti apa adanya</string>
+    <string name="playlist_sync_unmatched">{count} lagu tidak punya versi di YouTube Music dan hanya tetap di Levyra</string>
+    <string name="playlist_sync_up_to_date">Sudah terbaru</string>
+    <string name="playlist_sync_waiting">Beberapa penghapusan menunggu sampai YouTube Music mengembalikan playlist lengkap</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Hapus riwayat</string>
+    <string name="podcast_continue_listening">Lanjutkan mendengarkan</string>
+    <string name="podcast_discover">Jelajahi</string>
+    <string name="podcast_empty_library">Berlangganan acara agar tersimpan di sini</string>
+    <string name="podcast_episodes">Episode</string>
+    <string name="podcast_history">Riwayat</string>
+    <string name="podcast_load_failed">Gagal memuat podcast. Periksa koneksi.</string>
+    <string name="podcast_load_more">Muat episode lainnya</string>
+    <string name="podcast_mark_played">Tandai sudah didengar</string>
+    <string name="podcast_mark_unplayed">Tandai belum didengar</string>
+    <string name="podcast_minutes_left">Sisa %d mnt</string>
+    <string name="podcast_no_results">Podcast tidak ditemukan</string>
+    <string name="podcast_played">Sudah didengar</string>
+    <string name="podcast_remove_from_history">Hapus dari riwayat</string>
+    <string name="podcast_search_hint">Cari podcast</string>
+    <string name="podcast_subscribe">Langganan</string>
+    <string name="podcast_subscribed">Berlangganan</string>
+    <string name="podcast_subscriptions">Langganan</string>
+    <string name="podcast_title">Podcast</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Izinkan akses ke file audio untuk memakai salinan lokal</string>
+    <string name="prefer_local_audio_subtitle">Memutar lagu yang cocok dari perangkat sebelum streaming. Jika ragu, Levyra melakukan streaming.</string>
+    <string name="prefer_local_audio_title">Utamakan audio lokal</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Mixer bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">Diterapkan</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Tidak ditawarkan untuk output ini</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Ditolak Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Memerlukan Android 14</string>
+    <string name="pure_direct_native_declared">Dideklarasikan</string>
+    <string name="pure_direct_native_declared_caps">Kemampuan yang dideklarasikan</string>
+    <string name="pure_direct_native_direct_profile">Profil langsung untuk format ini</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Nonaktif: equalizer, normalisasi, AutoMix, dan kecepatan dilewati</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Tidak tersedia saat casting, video, atau Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Output terputus. Pemutaran dijeda.</string>
+    <string name="pure_direct_native_fallback_error">Kesalahan output Android. Output standar dipulihkan.</string>
+    <string name="pure_direct_native_fallback_format">Format tidak diterima Android. Output standar dipulihkan.</string>
+    <string name="pure_direct_native_float">float 32-bit</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Tidak diekspos ke aplikasi</string>
+    <string name="pure_direct_native_native_note">Eksperimental. Android memilih jalur akhir; Levyra hanya menampilkan apa yang dapat dikonfirmasi.</string>
+    <string name="pure_direct_native_no_output">Hubungkan DAC USB atau headphone berkabel untuk menggunakan PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Hubungkan headphone berkabel untuk menggunakan PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Tidak dideklarasikan</string>
+    <string name="pure_direct_native_not_reported">Tidak dilaporkan</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Mixer bit-perfect dikonfirmasi Android</string>
+    <string name="pure_direct_native_obtained_direct">Output langsung diperkirakan, tidak dapat diverifikasi</string>
+    <string name="pure_direct_native_obtained_mixer">Mixer Android (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Jalur yang diperoleh</string>
+    <string name="pure_direct_native_obtained_unknown">Tidak dapat diverifikasi</string>
+    <string name="pure_direct_native_output_device">Output</string>
+    <string name="pure_direct_native_output_line">Output line</string>
+    <string name="pure_direct_native_output_wired">Headphone berkabel</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Jalur yang diminta</string>
+    <string name="pure_direct_native_resampling">Resampling</string>
+    <string name="pure_direct_native_resampling_likely">Kemungkinan: mixer Android di %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Frekuensi sama dengan mixer Android (%1$d Hz); pencampuran tidak dapat dikesampingkan</string>
+    <string name="pure_direct_native_resampling_none">Tidak ada di framework Android</string>
+    <string name="pure_direct_native_routed">Perangkat yang digunakan</string>
+    <string name="pure_direct_native_routed_other">Berbeda dari output yang diminta</string>
+    <string name="pure_direct_native_system">Ponsel dan ROM</string>
+    <string name="pure_direct_native_unknown">Tidak terdeteksi di versi Android ini</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Nonaktifkan PureDirect</string>
+    <string name="pure_direct_actions_enable">Aktifkan PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Buffer</string>
+    <string name="pure_direct_copy_cancel">Batal</string>
+    <string name="pure_direct_copy_clock">Clock</string>
+    <string name="pure_direct_copy_connected">DAC USB</string>
+    <string name="pure_direct_copy_decoded">PCM terdekode</string>
+    <string name="pure_direct_copy_decrease">Turunkan</string>
+    <string name="pure_direct_copy_denied">Izin USB ditolak</string>
+    <string name="pure_direct_copy_diagnostics">Menjalankan pengujian USB</string>
+    <string name="pure_direct_copy_direct">PCM USB langsung</string>
+    <string name="pure_direct_copy_disconnected">DAC terputus. Pemutaran dijeda.</string>
+    <string name="pure_direct_copy_driver">Driver</string>
+    <string name="pure_direct_copy_effective">PCM USB</string>
+    <string name="pure_direct_copy_error">Kesalahan USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect berhenti</string>
+    <string name="pure_direct_copy_feedback_locked">Umpan balik USB tersinkron</string>
+    <string name="pure_direct_copy_feedback_pending">Menunggu umpan balik USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Paket umpan balik ditolak</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d frame</string>
+    <string name="pure_direct_copy_github">Salin laporan dan buka GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Laporan disalin. GitHub tidak dapat dibuka.</string>
+    <string name="pure_direct_copy_hardware">Verifikasi bit-perfect perangkat keras</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Tidak ada profil audio USB yang didukung</string>
+    <string name="pure_direct_copy_increase">Naikkan</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Hubungkan DAC USB untuk menggunakan PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Pewaktuan nominal paket USB</string>
+    <string name="pure_direct_copy_not_available">Tidak tersedia</string>
+    <string name="pure_direct_copy_output">Jalur audio</string>
+    <string name="pure_direct_copy_packets">Paket USB selesai</string>
+    <string name="pure_direct_copy_pcm">Integritas PCM</string>
+    <string name="pure_direct_copy_pending_format">Menunggu PCM terdekode</string>
+    <string name="pure_direct_copy_permission">Menunggu izin USB</string>
+    <string name="pure_direct_copy_probing">Membaca kemampuan audio USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · kesalahan USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · dikonfigurasi</string>
+    <string name="pure_direct_copy_rates">Rentang frekuensi yang dinyatakan</string>
+    <string name="pure_direct_copy_read_volume">Baca volume DAC</string>
+    <string name="pure_direct_copy_refresh">Deteksi DAC</string>
+    <string name="pure_direct_copy_report">Ekspor laporan diagnostik</string>
+    <string name="pure_direct_copy_report_clipboard">Laporan diagnostik disalin.</string>
+    <string name="pure_direct_copy_report_exported">Laporan diagnostik disimpan.</string>
+    <string name="pure_direct_copy_report_failed">Laporan diagnostik tidak dapat ditulis.</string>
+    <string name="pure_direct_copy_requested">Output langsung diminta</string>
+    <string name="pure_direct_copy_source">Format sumber</string>
+    <string name="pure_direct_copy_standard">Output standar</string>
+    <string name="pure_direct_copy_test_rates">Uji konfigurasi dan frekuensi USB</string>
+    <string name="pure_direct_copy_timeouts">Waktu habis</string>
+    <string name="pure_direct_copy_title">PureDirect · Eksperimental</string>
+    <string name="pure_direct_copy_tone">Putar sinyal referensi</string>
+    <string name="pure_direct_copy_tone_confirm">Kecilkan volume DAC atau amplifier sebelum melanjutkan. Sinyal 997 Hz akan diputar selama dua detik pada −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Uji sinyal referensi gagal</string>
+    <string name="pure_direct_copy_tone_pass">Sinyal referensi ditransfer</string>
+    <string name="pure_direct_copy_underruns">Buffer kosong</string>
+    <string name="pure_direct_copy_unverified">Belum diverifikasi</string>
+    <string name="pure_direct_copy_verified">Diverifikasi secara internal hingga paket USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Volume perangkat keras</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Negara</string>
+    <string name="radio_favorite_sort_custom">Urutan kustom</string>
+    <string name="radio_favorite_sort_genre">Genre</string>
+    <string name="radio_favorite_sort_name_ascending">A ke Z</string>
+    <string name="radio_favorite_sort_name_descending">Z ke A</string>
+    <string name="radio_favorite_sort_newest">Terbaru dulu</string>
+    <string name="radio_favorite_sort_oldest">Terlama dulu</string>
+    <string name="radio_favorite_sort_other_genre">Lainnya</string>
+    <string name="radio_favorite_sort_sort_by">Urutkan menurut</string>
+    <string name="radio_favorite_sort_unknown_country">Negara tidak diketahui</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Radio favorit</string>
+    <string name="radio_library_values_1">Stasiun saya</string>
+    <string name="radio_library_values_10">Perubahan tidak dapat disimpan. Coba lagi.</string>
+    <string name="radio_library_values_11">Batas stasiun tercapai.</string>
+    <string name="radio_library_values_12">Coba nama lain atau tambahkan stasiun melalui URL siarannya.</string>
+    <string name="radio_library_values_13">Sebagian hasil tidak dapat dimuat. Muat lagi untuk mencoba ulang.</string>
+    <string name="radio_library_values_14">Hapus stasiun ini juga dari favorit?</string>
+    <string name="radio_library_values_15">Impor daftar M3U</string>
+    <string name="radio_library_values_16">{added} ditambahkan · {skipped} dilewati (duplikat atau tidak valid)</string>
+    <string name="radio_library_values_17">File ini tidak berisi stasiun valid. Pilih daftar M3U atau M3U8 maksimal 1 MB.</string>
+    <string name="radio_library_values_2">Tambah stasiun</string>
+    <string name="radio_library_values_3">Edit stasiun</string>
+    <string name="radio_library_values_4">Nama stasiun</string>
+    <string name="radio_library_values_5">URL siaran</string>
+    <string name="radio_library_values_6">URL gambar (opsional)</string>
+    <string name="radio_library_values_7">Masukkan nama (1–160 karakter).</string>
+    <string name="radio_library_values_8">Masukkan URL HTTP atau HTTPS publik tanpa kredensial.</string>
+    <string name="radio_library_values_9">Siaran ini sudah disimpan.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radio untukmu</string>
+    <string name="radio_tab_for_you_subtitle">Stasiun tanpa henti dari artis yang kamu dengarkan</string>
+    <string name="radio_tab_podcasts_subtitle">Acaramu, episode baru, dan penemuan</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menu dan teks di aplikasi</string>
+    <string name="regional_app_language_title">Bahasa aplikasi</string>
+    <string name="regional_audio_language_body">Versi yang diputar jika lagu memiliki beberapa versi</string>
+    <string name="regional_audio_language_title">Bahasa audio pilihan</string>
+    <string name="regional_automatic">Otomatis</string>
+    <string name="regional_automatic_body">Memutar audio standar setiap lagu</string>
+    <string name="regional_content_country_body">Tangga lagu, rilisan baru, dan saran</string>
+    <string name="regional_content_country_title">Negara konten</string>
+    <string name="regional_fallback_note">Jika lagu tidak memiliki versi dalam bahasa ini, audio standar akan diputar.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Perlindungan clipping</string>
+    <string name="replay_gain_peak_aware">Menggunakan nilai puncak ReplayGain</string>
+    <string name="replay_gain_smart">Cerdas</string>
+    <string name="replay_gain_track">Lagu</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Hari bersama musik</string>
+    <string name="music_experience_chapters">Bab</string>
+    <string name="music_experience_coverage">Berdasarkan riwayat dengar tersimpan: %s</string>
+    <string name="music_experience_empty">Berkas kosong</string>
+    <string name="music_experience_health_subtitle">Musikmu, siap menemani.</string>
+    <string name="music_experience_health_title">Kondisi unduhan</string>
+    <string name="music_experience_incomplete">Audio mungkin tidak lengkap</string>
+    <string name="music_experience_issues">Perlu diperhatikan</string>
+    <string name="music_experience_missing">Berkas hilang</string>
+    <string name="music_experience_permission">Pulihkan akses folder</string>
+    <string name="music_experience_private">Di perangkatmu. Hanya untukmu.</string>
+    <string name="music_experience_repair">Perbaiki</string>
+    <string name="music_experience_repair_body">Mengunduh salinan baru sesuai pengaturanmu. Berkas lama tetap utuh. Periksa lagi setelah selesai.</string>
+    <string name="music_experience_rewind_subtitle">Setahun yang terdengar sepertimu.</string>
+    <string name="music_experience_scan">Periksa unduhanku</string>
+    <string name="music_experience_scan_hint">Memeriksa berkas dan trek audio secara lokal. Tanpa dekode audio penuh atau verifikasi checksum.</string>
+    <string name="music_experience_unavailable">Berkas tidak dapat diperiksa</string>
+    <string name="music_experience_unreadable">Audio tidak dapat dibaca</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Hapus dari koleksi</string>
+    <string name="saved_playlist_save">Simpan ke koleksi</string>
+    <string name="saved_playlist_section">Playlist tersimpan</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Jelajahi</string>
+    <string name="search_browse_levyra_picks">Pilihan Levyra</string>
+    <string name="search_browse_moods_and_genres">Suasana &amp; genre</string>
+    <string name="search_browse_new_releases_detail">Album dan single terbaru</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diskografi</string>
+    <string name="search_discography_featured_on">Ada di</string>
+    <string name="search_discography_playlist">Playlist</string>
+    <string name="search_discography_single">Single</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Ulangi bagian</string>
+    <string name="section_loop_set_end">ketuk untuk akhir</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Keluar dari aplikasi</string>
+    <string name="settings_footer_legal_information">Informasi hukum</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Bagikan dari sini</string>
+    <string name="share_moment_from_template">dari {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">TIMER AKTIF</string>
+    <string name="sleep_timer_choose_duration">Pilih kapan musik berhenti</string>
+    <string name="sleep_timer_ends_at">Berakhir pukul</string>
+    <string name="sleep_timer_fade_active">Fade akhir aktif</string>
+    <string name="sleep_timer_minute_unit">mnt</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Alarm terjadwal dan andal</string>
+    <string name="smart_listening_built_in_tone_name">Harmoni Fajar</string>
+    <string name="smart_listening_built_in_tone_subtitle">Nada ambien bawaan selalu tersedia secara offline</string>
+    <string name="smart_listening_classic_timer_mode">Timer standar</string>
+    <string name="smart_listening_crescendo_label">Durasi crescendo</string>
+    <string name="smart_listening_emergency_fallback_notice">Sumber tidak terjangkau: memutar suara cadangan bawaan</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Izinkan alarm tepat di pengaturan Android agar tetap berbunyi saat mode Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Letakkan ponsel menghadap ke bawah untuk menjeda. Tidak otomatis lanjut saat dibalik kembali</string>
+    <string name="smart_listening_flip_to_pause_title">Balik untuk menjeda</string>
+    <string name="smart_listening_gentle_wake_days_label">Hari aktif</string>
+    <string name="smart_listening_gentle_wake_enable">Aktifkan alarm “Bangun lembut”</string>
+    <string name="smart_listening_gentle_wake_source_label">Musik pembangun</string>
+    <string name="smart_listening_gentle_wake_subtitle">Alarm musik bertahap dengan volume yang naik perlahan</string>
+    <string name="smart_listening_gentle_wake_time_label">Waktu bangun</string>
+    <string name="smart_listening_gentle_wake_title">Bangun lembut</string>
+    <string name="smart_listening_grant_permission_action">Aktifkan sekarang</string>
+    <string name="smart_listening_hub_subtitle">Kontrol gerakan · “Bangun lembut” · Tidur dengan musik</string>
+    <string name="smart_listening_hub_title">Mendengarkan cerdas</string>
+    <string name="smart_listening_link_morning_to_wake_title">Hubungkan ke waktu “Bangun lembut”</string>
+    <string name="smart_listening_max_volume_label">Batas volume maksimum</string>
+    <string name="smart_listening_morning_prompt_action_later">Nanti saja</string>
+    <string name="smart_listening_morning_prompt_action_resume">Lanjutkan</string>
+    <string name="smart_listening_morning_prompt_title">Selamat pagi. Ingin melanjutkan musikmu?</string>
+    <string name="smart_listening_morning_resume_subtitle">Menyimpan lagu, posisi, dan antrean untuk dilanjutkan saat bangun</string>
+    <string name="smart_listening_morning_resume_title">Lanjutkan di pagi hari</string>
+    <string name="smart_listening_motion_master_subtitle">Sensor hanya aktif saat musik sedang diputar</string>
+    <string name="smart_listening_motion_master_title">Aktifkan kontrol gerakan</string>
+    <string name="smart_listening_motion_section_subtitle">Kendalikan pemutaran dengan gerakan fisik alami saat musik diputar</string>
+    <string name="smart_listening_motion_section_title">Kontrol gerakan</string>
+    <string name="smart_listening_notification_permission_hint">Izinkan notifikasi untuk menampilkan kontrol alarm di layar kunci</string>
+    <string name="smart_listening_permission_required_banner">Izin penting belum diberikan</string>
+    <string name="smart_listening_preview_crescendo">Pratinjau progres</string>
+    <string name="smart_listening_screen_off_hint">Guncang juga berfungsi saat layar mati. Balik untuk jeda selalu berfungsi</string>
+    <string name="smart_listening_screen_off_title">Berfungsi saat layar mati</string>
+    <string name="smart_listening_sensitivity_high">Tinggi</string>
+    <string name="smart_listening_sensitivity_label">Sensitivitas goyangan</string>
+    <string name="smart_listening_sensitivity_low">Rendah</string>
+    <string name="smart_listening_sensitivity_normal">Normal</string>
+    <string name="smart_listening_sensors_unavailable_hint">Sensor gerakan tidak tersedia di perangkat ini</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Goyangan sengaja melompat ke lagu berikutnya dan menyaring langkah kaki</string>
+    <string name="smart_listening_shake_to_skip_title">Goyang untuk lagu berikutnya</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Fade-out lembut, warna suara lebih hangat, dan lanjutkan di pagi hari</string>
+    <string name="smart_listening_sleep_with_music_title">Tidur dengan musik</string>
+    <string name="smart_listening_smart_sleep_mode">Tidur dengan musik</string>
+    <string name="smart_listening_snooze_action">5 menit lagi</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Suara bawaan</string>
+    <string name="smart_listening_source_local_audio">Audio lokal</string>
+    <string name="smart_listening_source_playlist">Playlist</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Matikan alarm hari ini</string>
+    <string name="smart_listening_stop_preview">Hentikan pratinjau</string>
+    <string name="smart_listening_timbre_softening_subtitle">Meredam frekuensi tinggi secara halus tanpa mengubah equalizer</string>
+    <string name="smart_listening_timbre_softening_title">Lembutkan warna suara</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Sematkan ke Beranda</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Artis</string>
+    <string name="speed_dial_move_earlier">Pindah lebih awal</string>
+    <string name="speed_dial_move_later">Pindah lebih akhir</string>
+    <string name="speed_dial_playlist">Playlist</string>
+    <string name="speed_dial_remove_from_home">Lepas dari Beranda</string>
+    <string name="speed_dial_reorder_hint">Tahan lalu seret untuk mengurutkan</string>
+    <string name="speed_dial_song">Lagu</string>
+    <string name="speed_dial_title">Disematkan</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Setiap pembaruan butuh banyak waktu dan kerja. Aku tidak minta uang: kalau mau berterima kasih, beri bintang di GitHub, ya. Kalau sudah, terima kasih banyak. Selamat mendengarkan.</string>
+    <string name="star_thanks_done">Sudah, terima kasih</string>
+    <string name="star_thanks_later">Nanti saja</string>
+    <string name="star_thanks_logo_description">Logo Levyra</string>
+    <string name="star_thanks_star">Beri bintang</string>
+    <string name="star_thanks_title">Levyra gratis</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Postingan</string>
+    <string name="story_post_values_1">Impor folder</string>
+    <string name="story_post_values_10">Membaca file…</string>
+    <string name="story_post_values_11">Menyimpan…</string>
+    <string name="story_post_values_12">Hapus postingan ini?</string>
+    <string name="story_post_values_13">Levyra menghapus salinannya. File aslimu tetap utuh.</string>
+    <string name="story_post_values_14">Foto {n} dari {total}</string>
+    <string name="story_post_values_15">File video</string>
+    <string name="story_post_values_16">Postingan tidak dapat diimpor</string>
+    <string name="story_post_values_17">ZIP ini tidak dapat dibuka.</string>
+    <string name="story_post_values_18">ZIP ini berisi jalur tidak aman, jadi tidak ada yang diekstrak.</string>
+    <string name="story_post_values_19">Postingan terlalu besar.</string>
+    <string name="story_post_values_2">Impor ZIP</string>
+    <string name="story_post_values_20">Tidak ada foto bermusik maupun video.</string>
+    <string name="story_post_values_21">Ada foto, tetapi tidak ada file musik.</string>
+    <string name="story_post_values_22">Levyra tidak dapat membaca file ini.</string>
+    <string name="story_post_values_23">Ruang kosong tidak cukup.</string>
+    <string name="story_post_values_3">Hadirkan lagi postingan tersimpan: folder atau ZIP berisi foto, keterangan, dan musiknya, atau video.</string>
+    <string name="story_post_values_4">Pratinjau</string>
+    <string name="story_post_values_5">{n} foto</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Musik</string>
+    <string name="story_post_values_8">Keterangan</string>
+    <string name="story_post_values_9">Tanpa keterangan</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra dibuat oleh satu pengembang, tanpa iklan dan pelacakan. Jika membuat musikmu lebih baik, donasi kecil membantunya terus berjalan.</string>
+    <string name="support_donation_one_time">Donasi sekali</string>
+    <string name="support_donation_recurring">Bulanan atau sekali</string>
+    <string name="support_donation_subtitle">Gratis, tanpa iklan, tanpa pelacakan. Donasi menjaganya tetap begitu.</string>
+    <string name="support_donation_title">Dukung Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">TIMER AKTIF</string>
+    <string name="system_player_sleep_add_fifteen">+15 mnt</string>
+    <string name="system_player_sleep_choose_duration">Pilih kapan musik berhenti</string>
+    <string name="system_player_sleep_ends_at">Berakhir pukul</string>
+    <string name="system_player_sleep_fade_active">Fade akhir aktif</string>
+    <string name="system_player_sleep_minute_unit">mnt</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Pendengar siang</string>
+    <string name="taste_card_early_riser">Si bangun pagi</string>
+    <string name="taste_card_evening">Pendengar sore</string>
+    <string name="taste_card_explorer">Selalu mencari artis baru.</string>
+    <string name="taste_card_loyal">Setia pada artis yang kamu cintai.</string>
+    <string name="taste_card_night_owl">Si burung hantu</string>
+    <string name="taste_card_your_sound">Suaramu</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Artis</string>
+    <string name="track_credits_composition">Komposisi dan lirik</string>
+    <string name="track_credits_copyright">Hak cipta</string>
+    <string name="track_credits_empty_body">Sumber yang terhubung tidak mencantumkan kredit untuk rekaman ini.</string>
+    <string name="track_credits_empty_title">Tidak ada kredit terverifikasi</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Label</string>
+    <string name="track_credits_loading">Mencari kredit</string>
+    <string name="track_credits_main_artist">Artis utama</string>
+    <string name="track_credits_open_artist">Buka artis</string>
+    <string name="track_credits_other_credits">Kredit lainnya</string>
+    <string name="track_credits_participating_artist">Artis tamu</string>
+    <string name="track_credits_performance">Penampil dan musisi</string>
+    <string name="track_credits_phonographic_copyright">Hak cipta fonogram</string>
+    <string name="track_credits_production">Produksi dan teknik</string>
+    <string name="track_credits_release">Informasi rilis</string>
+    <string name="track_credits_release_date">Dirilis</string>
+    <string name="track_credits_retry">Coba lagi</string>
+    <string name="track_credits_source_prefix">Sumber</string>
+    <string name="track_credits_title">Kredit lagu</string>
+    <string name="track_credits_unavailable_body">Kredit untuk rekaman ini tidak dapat ditemukan atau diverifikasi.</string>
+    <string name="track_credits_unavailable_title">Kredit tidak tersedia</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Ditulis oleh</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Tidak suka</string>
+    <string name="track_dislike_remove_dislike">Hapus Tidak suka</string>
+    <string name="track_dislike_skipped">Dilewati saat putar otomatis</string>
+    <string name="track_dislike_undo">Urungkan</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Lirik tersinkron kini dapat tetap tampil langsung di pemutar.</string>
+    <string name="update_release_highlights_2512_1">Mode video kini memungkinkan Anda memilih kualitas yang tersedia dan menangani stream adaptif dengan lebih andal.</string>
+    <string name="update_release_highlights_2512_2">Radio, antrean, dan penemuan lebih baik dalam menghindari rekaman duplikat serta menghormati lagu yang dihapus.</string>
+    <string name="update_release_highlights_2512_3">Playlist dari pencarian dan berbagi beberapa tautan kini lebih mudah diperiksa dan dikelola.</string>
+    <string name="update_release_release_from">Dari</string>
+    <string name="update_release_release_highlights">Perubahan utama</string>
+    <string name="update_release_release_protection">Pembaruan terlindungi</string>
+    <string name="update_release_release_protection_detail">APK resmi GitHub · paket dan identitas tanda tangan diverifikasi sebelum instalasi</string>
+    <string name="update_release_release_ready">Pembaruan siap</string>
+    <string name="update_release_release_to">Ke</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Lirik tersinkron kini dapat tetap tampil langsung di pemutar.</string>
+    <string name="update_2512_highlight_1">Mode video kini memungkinkan Anda memilih kualitas yang tersedia dan menangani stream adaptif dengan lebih andal.</string>
+    <string name="update_2512_highlight_2">Radio, antrean, dan penemuan lebih baik dalam menghindari rekaman duplikat serta menghormati lagu yang dihapus.</string>
+    <string name="update_2512_highlight_3">Playlist dari pencarian dan berbagi beberapa tautan kini lebih mudah diperiksa dan dikelola.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Akses hilang — tautkan lagi</string>
+    <string name="vault_sync_file_access_refused">Aplikasi ini tidak dapat mempertahankan akses ke file; pilih lokasi lain</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Cadangan tersimpan, file sinkronisasi tidak diperbarui</string>
+    <string name="vault_sync_file_create">Buat file sinkronisasi</string>
+    <string name="vault_sync_file_create_subtitle">Menyimpan cadangan ke Google Drive atau aplikasi cloud lain</string>
+    <string name="vault_sync_file_link_failed">Tidak dapat menautkan file sinkronisasi</string>
+    <string name="vault_sync_file_never_updated">Belum diperbarui</string>
+    <string name="vault_sync_file_paused">Pembaruan dijeda sampai Anda memulihkan atau mengetuk Perbarui sekarang</string>
+    <string name="vault_sync_file_restore">Pulihkan dari file sinkronisasi</string>
+    <string name="vault_sync_file_restore_subtitle">Memeriksa file sebelum mengganti data Anda</string>
+    <string name="vault_sync_file_section">Perangkat lain</string>
+    <string name="vault_sync_file_steps">1. Buat file sinkronisasi dan pilih Google Drive di pemilih.\n2. Levyra memperbaruinya setelah setiap pencadangan.\n3. Di perangkat lain, ketuk “Gunakan file sinkronisasi yang ada” lalu pulihkan.</string>
+    <string name="vault_sync_file_title">File sinkronisasi (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Putuskan tautan</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra berhenti memperbaruinya; file tetap ada di cloud</string>
+    <string name="vault_sync_file_update_done">File sinkronisasi diperbarui</string>
+    <string name="vault_sync_file_update_failed">Tidak dapat memperbarui file sinkronisasi</string>
+    <string name="vault_sync_file_update_now">Perbarui sekarang</string>
+    <string name="vault_sync_file_update_now_subtitle">Menulis cadangan terbaru ke file sinkronisasi</string>
+    <string name="vault_sync_file_updated_format">Diperbarui {time}</string>
+    <string name="vault_sync_file_use_existing">Gunakan file sinkronisasi yang ada</string>
+    <string name="vault_sync_file_use_existing_subtitle">Pilih file yang dibuat di perangkat lain</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Proses impor sedang berlangsung.</string>
+    <string name="playlist_import_dismiss">Sembunyikan saran impor</string>
+    <string name="playlist_import_failure">Impor gagal. Periksa tautan atau cadangan lalu coba lagi.</string>
+    <string name="playlist_import_failure_auth_required">Layanan ini tidak dapat dibaca tanpa akun. Ekspor playlist ke file lalu impor di sini.</string>
+    <string name="playlist_import_failure_file_malformed">File tidak dapat dibaca. Pastikan ini ekspor playlist yang valid.</string>
+    <string name="playlist_import_failure_invalid_input">Tautan atau cadangan tidak dikenali. Periksa lalu coba lagi.</string>
+    <string name="playlist_import_failure_network">Terjadi kesalahan jaringan saat mengimpor. Periksa koneksi lalu coba lagi.</string>
+    <string name="playlist_import_failure_no_matches">Tidak ada lagu kompatibel yang cocok di katalog Levyra.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Tidak ada lagu di playlist ini.</string>
+    <string name="playlist_import_failure_not_a_playlist">Tautan ini mengarah ke lagu, album, atau artis, bukan playlist.</string>
+    <string name="playlist_import_failure_not_available">Playlist ini tidak dapat dibaca. Pastikan playlist bersifat publik dan dapat diakses.</string>
+    <string name="playlist_import_failure_provider_changed">Layanan musik mengembalikan format yang tidak dikenali. Coba lagi nanti atau gunakan cadangan yang kompatibel.</string>
+    <string name="playlist_import_failure_rate_limited">Layanan membatasi permintaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="playlist_import_failure_storage">Playlist tidak dapat disimpan. Coba lagi.</string>
+    <string name="playlist_import_failure_too_large">Playlist ini melebihi batas impor yang didukung{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Layanan ini tidak dapat dibaca tanpa akun. Ekspor playlist ke file lalu impor di sini.</string>
+    <string name="playlist_import_limit_suffix">: maksimum %1$d lagu</string>
+    <string name="playlist_import_started">Mengimpor playlist…</string>
+    <string name="playlist_import_success_partial_tpl">%1$d dari %2$d lagu diimpor ke %3$s</string>
+    <string name="playlist_import_success_tpl">%1$d lagu diimpor ke %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Impor playlist</string>
+    <string name="playlist_import_hub_hero_title">Impor playlist kamu</string>
+    <string name="playlist_import_hub_hero_subtitle">Tempel tautan atau pilih file. Levyra mengenali layanan, menemukan setiap rekaman, dan membiarkan kamu memeriksa yang belum pasti sebelum menyimpan.</string>
+    <string name="playlist_import_hub_input_placeholder">Tempel tautan playlist</string>
+    <string name="playlist_import_hub_paste">Tempel</string>
+    <string name="playlist_import_hub_choose_file">Pilih file</string>
+    <string name="playlist_import_hub_start">Baca playlist</string>
+    <string name="playlist_import_hub_detected">{source} terdeteksi</string>
+    <string name="playlist_import_hub_supported_title">Bekerja dengan</string>
+    <string name="playlist_import_hub_share_hint">Tips: di Spotify, YouTube Music, atau browser, ketuk Bagikan lalu pilih Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud, dan Amazon Music memerlukan akun untuk membaca playlist. Ekspor ke CSV lalu impor filenya.</string>
+    <string name="playlist_import_hub_resume_title">Lanjutkan impor playlist</string>
+    <string name="playlist_import_hub_resume">Lanjutkan</string>
+    <string name="playlist_import_hub_discard">Buang</string>
+    <string name="playlist_import_hub_resume_progress">{done} dari {total} diperiksa</string>
+    <string name="playlist_import_hub_preference_title">Prioritas pencocokan</string>
+    <string name="playlist_import_hub_pref_smart">Pintar</string>
+    <string name="playlist_import_hub_pref_local">Utamakan lokal</string>
+    <string name="playlist_import_hub_pref_online">Utamakan online</string>
+    <string name="playlist_import_hub_pref_smart_hint">Memakai file lokal hanya jika rekamannya sama</string>
+    <string name="playlist_import_hub_reading">Membaca playlist {source}</string>
+    <string name="playlist_import_hub_fetched">{done} dari {total} lagu dibaca</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} lagu dibaca</string>
+    <string name="playlist_import_hub_matching">Mencocokkan {done} dari {total}</string>
+    <string name="playlist_import_hub_checking">Memeriksa kecocokan yang ragu</string>
+    <string name="playlist_import_hub_preparing">Menyiapkan tinjauan</string>
+    <string name="playlist_import_hub_cancel">Batal</string>
+    <string name="playlist_import_hub_hide">Lanjutkan di latar belakang</string>
+    <string name="playlist_import_hub_incomplete_title">Playlist hanya terbaca sebagian</string>
+    <string name="playlist_import_hub_incomplete_body">Hanya {read} dari {total} lagu yang dapat dibaca dari {source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} hanya mengembalikan {read} lagu pertama dari playlist ini.</string>
+    <string name="playlist_import_hub_incomplete_hint">Untuk playlist lengkap, ekspor ke CSV (misalnya dengan Exportify atau TuneMyMusic) lalu impor filenya.</string>
+    <string name="playlist_import_hub_import_partial">Impor {read} lagu ini</string>
+    <string name="playlist_import_hub_review_title">Tinjau impor</string>
+    <string name="playlist_import_hub_match_percent">{percent}% cocok</string>
+    <string name="playlist_import_hub_filter_all">Semua</string>
+    <string name="playlist_import_hub_filter_matched">Cocok</string>
+    <string name="playlist_import_hub_filter_review">Tinjau</string>
+    <string name="playlist_import_hub_filter_missing">Hilang</string>
+    <string name="playlist_import_hub_filter_repeats">Berulang</string>
+    <string name="playlist_import_hub_status_matched">Cocok</string>
+    <string name="playlist_import_hub_status_review">Periksa</string>
+    <string name="playlist_import_hub_status_missing">Tidak ditemukan</string>
+    <string name="playlist_import_hub_status_skipped">Dilewati</string>
+    <string name="playlist_import_hub_conf_exact">Cocok persis</string>
+    <string name="playlist_import_hub_conf_excellent">Kecocokan sangat baik</string>
+    <string name="playlist_import_hub_conf_good">Kecocokan baik</string>
+    <string name="playlist_import_hub_conf_review">Perlu ditinjau</string>
+    <string name="playlist_import_hub_conf_unresolved">Belum terselesaikan</string>
+    <string name="playlist_import_hub_local">Lokal</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Berulang di sumber</string>
+    <string name="playlist_import_hub_collision_note">Kecocokan sama dengan lagu lain</string>
+    <string name="playlist_import_hub_ready_attention">{ready} siap · {attention} perlu diperiksa</string>
+    <string name="playlist_import_hub_import_action">Impor {count} lagu</string>
+    <string name="playlist_import_hub_accept_suggestions">Terima {count} saran</string>
+    <string name="playlist_import_hub_merged_note">{count} entri berulang akan ditambahkan sekali</string>
+    <string name="playlist_import_hub_playlist_name">Nama playlist</string>
+    <string name="playlist_import_hub_sheet_source">Di sumber</string>
+    <string name="playlist_import_hub_sheet_selected">Dipilih</string>
+    <string name="playlist_import_hub_sheet_alternatives">Kandidat lain</string>
+    <string name="playlist_import_hub_use_match">Gunakan kecocokan ini</string>
+    <string name="playlist_import_hub_search_manually">Cari manual</string>
+    <string name="playlist_import_hub_search_local">Pustaka lokal</string>
+    <string name="playlist_import_hub_search_online">Katalog online</string>
+    <string name="playlist_import_hub_search_placeholder">Judul, artis</string>
+    <string name="playlist_import_hub_skip_track">Lewati lagu ini</string>
+    <string name="playlist_import_hub_restore_auto">Pulihkan pilihan otomatis</string>
+    <string name="playlist_import_hub_no_results">Tidak ada hasil</string>
+    <string name="playlist_import_hub_why_title">Mengapa cocok</string>
+    <string name="playlist_import_hub_r_title_exact">Judul sama</string>
+    <string name="playlist_import_hub_r_title_close">Judul sangat mirip</string>
+    <string name="playlist_import_hub_r_title_weak">Judul hanya sebagian mirip</string>
+    <string name="playlist_import_hub_r_artist_exact">Artis sama</string>
+    <string name="playlist_import_hub_r_artist_partial">Artis sebagian mirip</string>
+    <string name="playlist_import_hub_r_artist_featured">Artis sumber hanya bintang tamu</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Artis berbeda</string>
+    <string name="playlist_import_hub_r_album_same">Album sama</string>
+    <string name="playlist_import_hub_r_album_different">Album atau kompilasi berbeda</string>
+    <string name="playlist_import_hub_r_duration">Durasi {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Durasi tidak diketahui</string>
+    <string name="playlist_import_hub_r_version_match">Versi sama</string>
+    <string name="playlist_import_hub_r_version_conflict">Versi berbeda: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Versi eksplisit dan bersih berbeda</string>
+    <string name="playlist_import_hub_r_isrc">Kode ISRC sama</string>
+    <string name="playlist_import_hub_r_direct">Lagu sama dengan sumber</string>
+    <string name="playlist_import_hub_r_song">Rilisan resmi</string>
+    <string name="playlist_import_hub_r_video">Video unggahan pengguna</string>
+    <string name="playlist_import_hub_r_unavailable">Tidak tersedia</string>
+    <string name="playlist_import_hub_summary_title">Playlist diimpor</string>
+    <string name="playlist_import_hub_summary_updated">Playlist diperbarui</string>
+    <string name="playlist_import_hub_summary_imported">{count} lagu diimpor</string>
+    <string name="playlist_import_hub_summary_skipped">{count} dilewati</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} tidak ditemukan</string>
+    <string name="playlist_import_hub_summary_review">{count} perlu ditinjau</string>
+    <string name="playlist_import_hub_summary_manual">{count} diubah olehmu</string>
+    <string name="playlist_import_hub_view_playlist">Lihat playlist</string>
+    <string name="playlist_import_hub_fix_missing">Perbaiki lagu hilang</string>
+    <string name="playlist_import_hub_retry_unresolved">Coba lagi yang belum selesai</string>
+    <string name="playlist_import_hub_copy_report">Salin laporan</string>
+    <string name="playlist_import_hub_report_copied">Laporan disalin</string>
+    <string name="playlist_import_hub_done">Selesai</string>
+    <string name="playlist_import_hub_failure_title">Impor tidak dapat dilanjutkan</string>
+    <string name="playlist_import_hub_retry">Coba lagi</string>
+    <string name="playlist_import_hub_back">Kembali</string>
+    <string name="playlist_import_hub_f_unsupported">Layanan ini tidak dapat dibaca tanpa akun. Ekspor playlist ke file lalu impor di sini.</string>
+    <string name="playlist_import_hub_f_auth">{source} memerlukan akun untuk membaca playlist. Levyra tidak pernah memintanya: ekspor playlist ke CSV lalu impor filenya.</string>
+    <string name="playlist_import_hub_f_not_playlist">Tautan ini mengarah ke lagu, album, atau artis, bukan playlist.</string>
+    <string name="playlist_import_hub_f_rate_limited">Layanan membatasi permintaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="playlist_import_hub_f_malformed">File tidak dapat dibaca. Pastikan ini ekspor playlist yang valid.</string>
+    <string name="playlist_import_hub_f_no_tracks">Tidak ada lagu di playlist ini.</string>
+    <string name="playlist_import_hub_change_match">Ubah kecocokan</string>
+    <string name="playlist_import_hub_change_match_conflict">Lagu itu sudah ada di playlist.</string>
+    <string name="playlist_import_hub_status_description">Status kecocokan: {status}</string>
+    <string name="playlist_import_hub_import_another">Impor playlist lain</string>
+    <string name="playlist_import_hub_status_error">Pencarian tidak tersedia</string>
+</resources>

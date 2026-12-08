@@ -15,7 +15,7 @@ For any visual redesign, UI polish, hierarchy, spacing, typography, color, shape
 - `core/` remains pure Kotlin/JVM and must not depend on Compose or native VLC APIs.
 - `player/` owns the audio-player abstraction and queue; native libvlc access remains isolated in its implementation.
 - `app/` owns dependency wiring, windows, Compose UI, lifecycle, onboarding, updates, protocol handling, and packaging.
-- Reuse the shared extractor and localization catalog; do not fork Android logic or translations into divergent copies.
+- Reuse the shared extractor and the shared `l10n/app` strings; Windows and Linux only labels go in `l10n/desktop`. Do not fork Android logic or translations into divergent copies.
 - Preserve one source of truth for playback shared by the main window, tray/background behavior, and mini player.
 - Treat existing UI as a redesign by default: preserve behavior, navigation, keyboard/focus semantics and state ownership, then improve hierarchy, rhythm and visual consistency before adding decorative effects.
 - Reuse Levyra theme tokens and existing components before introducing one-off colors, radii, spacing values, visual primitives or dependencies.
