@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Ойнату тізімін сақтау</string>
     <string name="bulk_link_capture_title">Бірнеше сілтеме</string>
     <string name="bulk_link_capture_unrecognized">Танылмағандар: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Құлаққапқа арналған виртуалды динамиктер. Міндетті емес; өшірілсе бастапқы дыбыс.</string>
     <string name="headphone_audio_title">Құлаққап кеңістігі</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Байланыс тұрақсыз болса да тыңдау жалғасуы үшін келесі әндерді уақытша кэшке жүктейді. Көбірек дерек пен жад жұмсалуы мүмкін.</string>
     <string name="advanced_prefetch_mobile_description">Келесі тректерді мобильді интернет арқылы да алдын ала жүктеу. Көп трафик жұмсалуы мүмкін.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Өшірулі</string>
     <string name="advanced_prefetch_title">Кеңейтілген алдын ала жүктеу</string>
     <string name="advanced_prefetch_tracks_template">Әндер: {count}</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">%1$s: тағы</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Жүктеуді тоқтату</string>
     <string name="artist_catalog_cancel_download_body">Жүктеліп қойған әндер құрылғыда қалады. Кезектегі әндер жүктелмейді.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Жүктеу басталды. Тоқтату үшін «Жүктеп алу» түймесін қайта түртіңіз</string>
     <string name="artist_catalog_keep_downloading">Жалғастыру</string>
     <string name="artist_catalog_play_all_songs">Барлық әнді ойнату</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Ойнату</string>
     <string name="audio_tabs_smart">Ақылды</string>
     <string name="audio_tabs_sound">Дыбыс</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Талданған тректер</string>
     <string name="auto_mix_analysis_cache">Талдау кэші</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Ауысулар</string>
     <string name="auto_mix_unsupported">Бұл нұсқада жоқ. Сигнал талдауы қолданылады.</string>
     <string name="auto_mix_up_next">Келесі</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Download liked songs automatically</string>
     <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Import from Spotify</string>
     <string name="automation_start_time">Start time</string>
     <string name="automation_unmatched">Not matched</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Қазір әр қала не тыңдап жатыр</string>
     <string name="city_charts_title">Қалалар чарттары</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Көңіл күй, жанр және онжылдық</string>
     <string name="curated_collections_browse_title">Көбірек плейлист</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Онжылдықтар</string>
     <string name="curated_collections_everyday_subtitle">Күніңізге арналған плейлистер</string>
     <string name="curated_collections_everyday_title">Әр сәтке</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Іріктелген плейлистер</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Бұл чарт жүктелмеді</string>
     <string name="daily_top100_global">Әлем</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Қайталау</string>
     <string name="daily_top100_subtitle">Әр елдегі ең көп тыңдалған әндер</string>
     <string name="daily_top100_title">Топ-100 · Бүгін</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Белсенді</string>
     <string name="device_integration_atomic_island_detail">Аралдағы атау, орындаушы және өткен уақыт</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Ойнату кезінде аралдағы синхрондалған мәтін мен барыс</string>
     <string name="device_integration_title">Құрылғымен біріктіру</string>
     <string name="device_integration_unavailable">Бұл құрылғыда қолжетімсіз</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Сіз үшін жаңалықтар</string>
     <string name="discovery_values_1">Талғамыңызға сай таңдалған жаңа музыка</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Үзіндіні кідірту</string>
     <string name="discovery_values_8">Әнді толық ойнату</string>
     <string name="discovery_values_9">Аптаның жаңалықтары</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Жүктелді: %1$d / %2$d</string>
     <string name="download_progress_failed_pattern">Сәтсіз: %1$d</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Кезекте: %1$d</string>
     <string name="download_progress_show_details">Жүктеу мәліметтерін көрсету</string>
     <string name="download_progress_total_pattern">Барлығы %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Ең жақсы қолжетімді</string>
     <string name="download_quality_checking">Қолжетімді сапалар тексерілуде</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Жүктеу сапасы</string>
     <string name="download_quality_unavailable_body">Қазір бұл әнді ешбір қолжетімді көзден сақтау мүмкін емес.</string>
     <string name="download_quality_unavailable_title">Жүктеуге болатын көз жоқ</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Бұл әнді жүктеп алулардан жою керек пе?</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Жаңа музыка</string>
     <string name="editorial_pick_label_happy">Позитив</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Жаңа есімдер</string>
     <string name="editorial_pick_title_urban">Рэп және R&amp;B</string>
     <string name="editorial_pick_title_viral">Қазір вирусты</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Қалпына келтіру және жақсарту</string>
     <string name="enhanced_audio_subtitle">Шығынмен сығу кезінде жоғалған бөлшектерді қалпына келтіреді, ал жақсарту пайда бермесе, бастапқы ағынды өзгертпейді.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">{count} күн бұрын</string>
     <string name="explore_editorial_hours_ago">{count} сағ бұрын</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Музыка жаңалықтары</string>
     <string name="explore_editorial_read_story">Мақаланы оқу</string>
     <string name="explore_editorial_releases_title">Аптаның релиздері</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Тыңдағаныңнан жасалған микстер</string>
     <string name="explore_for_you_title">Саған арналған</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Acoustic</string>
     <string name="audio_preset_classical">Classical</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
     <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
     <string name="playlist_import_copy_title">Import playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Барлық уақыт</string>
     <string name="fresh_discovery_allow_favorites_description">Таңдаулы әндер бұрын тыңдалған болса да шыға береді</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Жаңа ашылымдар</string>
     <string name="fresh_discovery_window_description">Осы кезеңде тыңдалған әндер өткізіп жіберіледі</string>
     <string name="fresh_discovery_window_title">Шығарып тастау кезеңі</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Чарт деректері: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Инди</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Азырақ көрсету</string>
     <string name="genre_chart_subtitle">Осы жанрдың ең көп тыңдалған әндері</string>
     <string name="genre_chart_title">Топ-50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Мәтін: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Жанр қысқаша</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Танысуға тұрарлық орындаушылар</string>
     <string name="genre_discovery_read_less">Азырақ көрсету</string>
     <string name="genre_discovery_read_more">Толығырақ оқу</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Танымал музыкалық бейнеклиптер</string>
     <string name="home_video_shelf_title">Жаңа музыкалық бейнеклиптер</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Барлық тілдер</string>
     <string name="language_picker_clear_search">Іздеуді тазалау</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Тіл табылмады</string>
     <string name="language_picker_search">Тілді іздеу</string>
     <string name="language_picker_suggested">Ұсынылған</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Әзірге альбом жоқ</string>
     <string name="library_empty_values_1">Альбомды сақтаңыз, ол осында пайда болады.</string>
     <string name="library_empty_values_2">Әзірге орындаушы жоқ</string>
     <string name="library_empty_values_3">Орындаушыны жақын ұстау үшін оған жазылыңыз.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">СОҢҒЫ</string>
     <string name="queue_section_played">Ойнатылды</string>
     <string name="queue_section_up_next">Келесі</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Жарнама</string>
     <string name="live_radio_reconnecting">Қайта қосылуда…</string>
     <string name="live_radio_song_artwork_subtitle">Android Auto-да, хабарландыруларда және құлып экранында станция логотипінің орнына эфирдегі әннің мұқабасын көрсетеді.</string>
     <string name="live_radio_song_artwork_title">Радиодағы ән мұқабасы</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Каталог қайта қосылғанша сақталған станциялар көрсетілуде</string>
     <string name="live_radio_categories">Санаттар</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Әлемнің түкпір-түкпіріндегі тікелей эфир станциялары</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Бүкіл әлем</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Қосымша үндестіру опциялары</string>
     <string name="lyrics_sync_apply">Қолдану</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Мәтінді үндестіру</string>
     <string name="lyrics_sync_track_scope">Осы ән</string>
     <string name="lyrics_sync_track_scope_hint">Тек осы ән үшін сақталды</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Автоматты (тіл бойынша)</string>
     <string name="music_region_title">Музыкалық аймақ</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Авторы: {author}</string>
     <string name="news_reader_close">Жабу</string>
     <string name="news_reader_read_on">{source} сайтында оқу</string>
     <string name="news_reader_reading_time">{count} мин оқу</string>
     <string name="news_reader_unavailable">Бұл жаңалықтың толық мәтіні мұнда әлі қолжетімді емес.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Әр әнге бір тұрақты деңгей беріп, тректер арасындағы дыбысты теңестіреді, сондықтан ақырын және қатты бөліктер жазылған күйінде қалады.</string>
     <string name="volume_normalization_title">Дыбыс деңгейін қалыпқа келтіру</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Ең көп тыңдалғандар</string>
     <string name="offline_queue_offline_mixes">Офлайн микстер</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Тректердің өз саны</string>
     <string name="offline_queue_preloading">Алдын ала жүктеу</string>
     <string name="offline_queue_recently_downloaded">Жақында жүктелгендер</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Levyra қалай көрінетінін шеш. Бірден көресің.</string>
     <string name="onboarding_appearance_dark">Қараңғы</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Жарық</string>
     <string name="onboarding_appearance_light_body">Жарық әрі анық, күндізге арналған</string>
     <string name="onboarding_appearance_title">Стиліңді таңда</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Кемінде 3 сүйікті орындаушыңды таңда. Жаңа музыканы соларға қарай ұсынамыз.</string>
     <string name="onboarding_artist_empty">Бұл ұсыныстардан орындаушылар табылмады.</string>
     <string name="onboarding_artist_title">Музыкаң осы жерден басталады</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Өзіңе ұнайтын орындаушыларды, жаңа туындыларды және музыканы тап.</string>
     <string name="onboarding_intro_title">Талғамыңа сай</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Жаңа: YouTube Music-ті қосыңыз</string>
     <string name="onboarding_youtube_music_body">YouTube Music-ті қосып, ойнату тізімдеріңізді, ұнаған әндеріңізді және кітапханаңызды табыңыз.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Кіру аяқталмады. Қайталап көріңіз немесе аккаунтсыз жалғастырыңыз.</string>
     <string name="onboarding_youtube_music_skip">Аккаунтсыз жалғастыру</string>
     <string name="onboarding_youtube_music_title">Музыкаңыз мұнда да</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Ашық</string>
     <string name="orbit_eq_center">Орта</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Нүктені сүйреңіз: жиекке жақындаған сайын дыбыс күшейеді</string>
     <string name="orbit_eq_title">Орбита</string>
     <string name="orbit_eq_warm">Жылы</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Белсенді профиль</string>
     <string name="parametric_eq_add_band">Сүзгі қосу</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Сүзгіні жою</string>
     <string name="parametric_eq_reset">Параметрлік эквалайзерді қалпына келтіру</string>
     <string name="parametric_eq_save_profile">Профильді сақтау</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Белсенді</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Жиілік сипаттамасы</string>
     <string name="parametric_profile_save">Сақтау</string>
     <string name="parametric_profile_your_profiles">Сіздің профильдеріңіз</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Жинақтар</string>
     <string name="personal_collection_values_1">Жеке жинақтар</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">Осы құрылғыдағы M3U, M3U8 немесе JSON</string>
     <string name="personal_collection_values_8">Тізім сілтемесі</string>
     <string name="personal_collection_values_9">Өз серверіңізден импорттап, жаңартып отырыңыз</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Сіз тыңдайтын орындаушылар</string>
     <string name="personalized_search_back_to_album">%s альбомына оралу</string>
     <string name="personalized_search_find_more_like">%s сияқты тағы табу</string>
     <string name="personalized_search_search_artist">%s орындаушысын іздеу</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Үзілістен кейінгі буфер</string>
     <string name="playback_buffer_automatic">Автоматты</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Автоматтыға қайтару</string>
     <string name="playback_buffer_start">Бастапқы буфер</string>
     <string name="playback_buffer_title">Ойнату буфері</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Автоматты синхрондау</string>
     <string name="playlist_sync_auto_sync_body">Өзгерістерден кейін және Levyra ашылғанда</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">YouTube Music-те нұсқасы жоқ, тек Levyra-да қалатын әндер: {count}</string>
     <string name="playlist_sync_up_to_date">Қазірдің өзінде жаңартылған</string>
     <string name="playlist_sync_waiting">Кейбір өшірулер YouTube Music толық тізімді қайтарғанша күтеді</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Тарихты тазалау</string>
     <string name="podcast_continue_listening">Тыңдауды жалғастыру</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Жазылдыңыз</string>
     <string name="podcast_subscriptions">Жазылымдар</string>
     <string name="podcast_title">Подкасттар</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Жергілікті көшірмелерді пайдалану үшін аудиофайлдарға рұқсат беріңіз</string>
     <string name="prefer_local_audio_subtitle">Стримингтен бұрын құрылғыдағы сәйкес әнді ойнатады. Күмән болса, Levyra стримингті қолданады.</string>
     <string name="prefer_local_audio_title">Жергілікті аудиоға басымдық беру</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Bit-perfect микшер</string>
     <string name="pure_direct_native_bit_perfect_applied">Қолданылды</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Сұралған шығыстан өзгеше</string>
     <string name="pure_direct_native_system">Телефон және ROM</string>
     <string name="pure_direct_native_unknown">Android-тың бұл нұсқасында анықталмайды</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">PureDirect режимін өшіру</string>
     <string name="pure_direct_actions_enable">PureDirect режимін қосу</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Аппараттық дыбыс деңгейі</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Ел</string>
     <string name="radio_favorite_sort_custom">Custom order</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Басқа</string>
     <string name="radio_favorite_sort_sort_by">Sort by</string>
     <string name="radio_favorite_sort_unknown_country">Белгісіз ел</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Таңдаулы радиостанциялар</string>
     <string name="radio_library_values_1">Менің станцияларым</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Атау енгізіңіз (1–160 таңба).</string>
     <string name="radio_library_values_8">Тіркелгі деректерінсіз жалпыға ашық HTTP не HTTPS URL енгізіңіз.</string>
     <string name="radio_library_values_9">Бұл ағын сақталған.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Саған арналған радио</string>
     <string name="radio_tab_for_you_subtitle">Сен тыңдайтын әртістерден шексіз станциялар</string>
     <string name="radio_tab_podcasts_subtitle">Сенің шоуларың, жаңа эпизодтар және жаңалықтар</string>
     <string name="radio_tab_tab">Радио</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Қолданбадағы мәзірлер мен мәтіндер</string>
     <string name="regional_app_language_title">Қолданба тілі</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Чарттар, жаңалықтар және ұсыныстар</string>
     <string name="regional_content_country_title">Контент елі</string>
     <string name="regional_fallback_note">Әннің бұл тілдегі нұсқасы болмаса, стандартты аудио ойнатылады.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Альбом</string>
     <string name="replay_gain_clipping_protection">Бұрмаланудан қорғау</string>
     <string name="replay_gain_peak_aware">ReplayGain шың мәндерін пайдалану</string>
     <string name="replay_gain_smart">Ақылды</string>
     <string name="replay_gain_track">Трек</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Музыка тыңдалған күндер</string>
     <string name="music_experience_chapters">Бөлімдер</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Файлдар мен аудио жолдарды құрылғыда тексереді. Толық декодтау не бақылау сомасын тексеру жүргізілмейді.</string>
     <string name="music_experience_unavailable">Файлды тексеру мүмкін болмады</string>
     <string name="music_experience_unreadable">Аудио оқылмайды</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Кітапханадан жою</string>
     <string name="saved_playlist_save">Кітапханаға сақтау</string>
     <string name="saved_playlist_section">Сақталған плейлистер</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Шолу</string>
     <string name="search_browse_levyra_picks">Levyra таңдауы</string>
     <string name="search_browse_moods_and_genres">Көңіл-күй және жанрлар</string>
     <string name="search_browse_new_releases_detail">Ең жаңа альбомдар мен синглдар</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Альбом</string>
     <string name="search_discography_discography">Дискография</string>
     <string name="search_discography_featured_on">Қамтылған</string>
     <string name="search_discography_playlist">Плейлист</string>
     <string name="search_discography_single">Сингл</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Бөлікті қайталау</string>
     <string name="section_loop_set_end">соңын таңдау үшін түртіңіз</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Қолданбадан шығу</string>
     <string name="settings_footer_legal_information">Құқықтық ақпарат</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Осы жерден бөлісу</string>
     <string name="share_moment_from_template">басталуы: {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ТАЙМЕР ҚОСУЛЫ</string>
     <string name="sleep_timer_choose_duration">Музыка қашан тоқтайтынын таңдаңыз</string>
     <string name="sleep_timer_ends_at">Аяқталады</string>
     <string name="sleep_timer_fade_active">Соңғы бәсеңдеу қосулы</string>
     <string name="sleep_timer_minute_unit">мин</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Оятқыш бапталған және сенімді</string>
     <string name="smart_listening_built_in_tone_name">Таңғы үйлесім</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Тыңдауды тоқтату</string>
     <string name="smart_listening_timbre_softening_subtitle">Эквалайзерді өзгертпей жоғары жиіліктерді жұмсартады</string>
     <string name="smart_listening_timbre_softening_title">Тембрді жұмсарту</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Басты бетке бекіту</string>
     <string name="speed_dial_album">Альбом</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Ретін өзгерту үшін басып тұрып сүйреңіз</string>
     <string name="speed_dial_song">Ән</string>
     <string name="speed_dial_title">Бекітілген</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Әр жаңарту көп уақыт пен еңбекті қажет етеді. Мен ақша сұрамаймын: алғыс айтқың келсе, GitHub-та жұлдыз қой. Жұлдыз қойған болсаң, шын жүректен рахмет. Музыканы рахаттанып тыңда.</string>
     <string name="star_thanks_done">Қойдым, рахмет</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Levyra логотипі</string>
     <string name="star_thanks_star">Жұлдыз қою</string>
     <string name="star_thanks_title">Levyra тегін</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Жазбалар</string>
     <string name="story_post_values_1">Қалтаны импорттау</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Әуен</string>
     <string name="story_post_values_8">Сипаттама</string>
     <string name="story_post_values_9">Сипаттама жоқ</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra-ны бір әзірлеуші жасайды, жарнамасыз және бақылаусыз. Егер ол музыкаңызды жақсартса, шағын қайырымдылық оның дамуына көмектеседі.</string>
     <string name="support_donation_one_time">Бір реттік қайырымдылық</string>
     <string name="support_donation_recurring">Ай сайын немесе бір рет</string>
     <string name="support_donation_subtitle">Тегін, жарнамасыз және бақылаусыз. Қайырымдылық оны солай сақтайды.</string>
     <string name="support_donation_title">Levyra-ны қолдау</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Күндізгі тыңдаушы</string>
     <string name="taste_card_early_riser">Ерте тұратын</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Сүйікті орындаушыларыңа адалсың.</string>
     <string name="taste_card_night_owl">Түнгі үкі</string>
     <string name="taste_card_your_sound">Сенің дыбысың</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Альбом</string>
     <string name="track_credits_artists">Орындаушылар</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Авторлар қолжетімсіз</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Авторлары</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Ұнамайды</string>
     <string name="track_dislike_remove_dislike">Ұнамайды белгісін алу</string>
     <string name="track_dislike_skipped">Автоойнатуда өткізіледі</string>
     <string name="track_dislike_undo">Болдырмау</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Үндестірілген ән мәтіндері енді тікелей ойнатқышта қала алады.</string>
     <string name="update_release_highlights_2512_1">Бейне режимінде қолжетімді сапаны таңдауға болады, бейімделгіш ағындар сенімдірек өңделеді.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Ресми GitHub APK · орнату алдында бума мен қолтаңба сәйкестігі тексеріледі</string>
     <string name="update_release_release_ready">Жаңарту дайын</string>
     <string name="update_release_release_to">Жаңа</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Үндестірілген ән мәтіндері енді тікелей ойнатқышта қала алады.</string>
     <string name="update_2512_highlight_1">Бейне режимінде қолжетімді сапаны таңдауға болады, бейімделгіш ағындар сенімдірек өңделеді.</string>
     <string name="update_2512_highlight_2">Радио, кезек және жаңалық ашу қайталанған жазбалардан жақсырақ аулақ болып, жойылған әндерді ескереді.</string>
     <string name="update_2512_highlight_3">Іздеудегі ойнату тізімдері мен бірнеше сілтемемен бөлісуді шолу және басқару оңайырақ.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Қатынас жоғалды — қайта байланыстырыңыз</string>
     <string name="vault_sync_file_access_refused">Қолданба файлға қатынасты сақтай алмайды; басқа орынды таңдаңыз</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Жаңартылды: {time}</string>
     <string name="vault_sync_file_use_existing">Бар синхрондау файлын пайдалану</string>
     <string name="vault_sync_file_use_existing_subtitle">Басқа құрылғыда жасалған файлды таңдаңыз</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">An import is already in progress.</string>
     <string name="playlist_import_dismiss">Hide import suggestion</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Importing playlist…</string>
     <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
     <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Ойнату тізімін импорттау</string>
     <string name="playlist_import_hub_hero_title">Ойнату тізіміңізді импорттаңыз</string>
