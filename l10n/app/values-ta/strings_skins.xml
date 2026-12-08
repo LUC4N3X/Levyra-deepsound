@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">வகை</string>
     <string name="apple_artist_hometown">சொந்த ஊர்</string>
     <string name="apple_artist_top_videos">சிறந்த வீடியோக்கள்</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">தானாக உருட்டும்</string>
     <string name="apple_lyrics_lyrics_style">பாடல் வரிகள் நடை</string>
     <string name="apple_lyrics_original_lyrics">அசல் பாடல் வரிகள்</string>
     <string name="apple_lyrics_skin_default">தோல் இயல்புநிலை</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">ஆல்பம்</string>
     <string name="apple_music_search_artist">கலைஞர்</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">பிளேலிஸ்ட்</string>
     <string name="apple_music_search_song">பாடல்</string>
     <string name="apple_music_search_top_results">சிறந்த முடிவுகள்</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">இந்தப் பட்டியலை ஏற்ற முடியவில்லை.</string>
     <string name="apple_music_editorial_offline">கடைசியாக சேமித்த தலையங்க அலமாரிகளைக் காட்டுகிறது.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d பாடல்கள்</string>
     <string name="apple_music_songs_one">1 பாடல்</string>
     <string name="apple_music_updated">புதுப்பிக்கப்பட்டது</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">அனைத்து கருவிகளும்</string>
     <string name="atelier_artist_label">கலைஞர்</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">பக்க A · 33⅓</string>
     <string name="atelier_skin_body">ஒரு இருண்ட கேட்கும் அறை. ஸ்லீவ்ஸ் உண்மையான ஆழத்தில் ஒரு அலமாரியில் நிற்கிறது மற்றும் ஒவ்வொரு பதிவும் ஒரு டர்ன்டேபிள் மீது இறங்குகிறது.</string>
     <string name="atelier_tracks_count">%d தடங்கள்</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">நீலம்</string>
     <string name="color_picker_extra_contrast">மாறுபாடு</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">சமீபத்திய</string>
     <string name="color_picker_extra_red">சிவப்பு</string>
     <string name="color_picker_extra_restore_original">அசல் மீட்டமை</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">விண்ணப்பிக்கவும்</string>
     <string name="color_picker_brightness_label">பிரகாசம்</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">புதியது</string>
     <string name="color_picker_subtitle">சாயல், செறிவு மற்றும் பிரகாசத்தை சரிசெய்ய தட்டுகளைத் தொடவும் அல்லது இழுக்கவும்</string>
     <string name="color_picker_title">வண்ணம் எடுப்பவர்</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">கிரகணம்</string>
     <string name="dock_morph_merge_subtitle">ஸ்க்ரோலிங் செய்யும் போது மினி பிளேயர் மற்றும் நேவிகேஷன் பட்டியை ஒரு சிறிய டாக்கில் இணைக்கிறது. அதை மீண்டும் விரிவாக்க மேலே உருட்டவும்.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">நீங்கள் உருட்டும் போது மினி பிளேயர் மற்றும் வழிசெலுத்தல் பட்டி எவ்வாறு செயல்படுகிறது.</string>
     <string name="dock_morph_tide">அலை</string>
     <string name="dock_morph_title">உருள் விளைவு</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">வழிசெலுத்தலை மூடு</string>
     <string name="floating_nav_expand">வழிசெலுத்தலைத் திறக்கவும்</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">ஒவ்வொரு பிரிவிற்கும் விரைவான அணுகலுக்கு திரையின் விளிம்பில் ஒரு நகரக்கூடிய பேனல். பக்கத்தை மாற்ற, மேல் அல்லது கீழ் அல்லது திரை முழுவதும் இழுக்கவும்.</string>
     <string name="floating_nav_switch_side">மறுபுறம் நகர்த்தவும்</string>
     <string name="floating_nav_title">மிதக்கும் பக்கப்பட்டி</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">தெளிவின்மை</string>
     <string name="glass_studio_disabled_note">இந்தக் கட்டுப்பாடுகளைப் பயன்படுத்த இடைமுக அமைப்புகளில் லிக்விட் கிளாஸை இயக்கவும்.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">சாயல்</string>
     <string name="glass_studio_title">வெளிப்படுத்தும் கண்ணாடி</string>
     <string name="glass_studio_transparency">வெளிப்படைத்தன்மை</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">சேர்</string>
     <string name="home_composition_albums_for_you">நீங்கள் கேட்பதிலிருந்து தேர்ந்தெடுக்கப்பட்ட ஆல்பங்கள்.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">வண்ணங்கள், பிளேயர், வழிசெலுத்தல் மற்றும் உங்கள் முழு நூலகம்.</string>
     <string name="home_composition_to_add">சேர்க்க</string>
     <string name="home_composition_trending_artists">கலைஞர்கள் இப்போது மக்கள் கேட்கிறார்கள்.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">மேம்பட்டது</string>
     <string name="home_studio_apply">விண்ணப்பிக்கவும்</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">உடை</string>
     <string name="home_studio_subtitle">பாங்குகள், பிரிவுகள் மற்றும் தளவமைப்புகள்</string>
     <string name="home_studio_title">முகப்பைத் தனிப்பயனாக்குங்கள்</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">நீங்கள் கேட்டதன் அடிப்படையில்</string>
     <string name="home_subtitle_chart_market">தற்போது அதிகம் விளையாடியது</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">கண்டுபிடிக்க புதிய பெயர்கள்</string>
     <string name="home_subtitle_trending_artists">உங்களுக்கு அருகில் பிரபலமானது</string>
     <string name="home_subtitle_trending_videos">இப்போது டிரெண்டிங்</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">தோற்றம்</string>
     <string name="mini_player_studio_artwork_shape">கவர் வடிவம்</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">தலையங்கம்</string>
     <string name="mini_player_studio_typo_standard">தரநிலை</string>
     <string name="mini_player_studio_typography">அச்சுக்கலை</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">வரலாறு</string>
     <string name="mono_home_all">அனைத்து</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">உங்களுக்கு ஏற்றது</string>
     <string name="mono_home_tracks_count">%d தடங்கள்</string>
     <string name="mono_home_trending_overline">டிரெண்டிங்</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">நிகழ்ச்சி பற்றி</string>
     <string name="mono_media_explicit">வெளிப்படையானது</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">கலைஞர் பற்றி</string>
     <string name="mono_player_credits">கடன்கள்</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">ஒத்த</string>
     <string name="mono_player_synced_lyrics">ஒத்திசைக்கப்பட்டது</string>
     <string name="mono_player_up_next">அடுத்தது</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">பற்றி</string>
     <string name="mono_search_about_overline">சுயவிவரம்</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">சிறந்த முடிவு</string>
     <string name="mono_search_videos_overline">திரையில்</string>
     <string name="mono_search_voice_search">குரல் தேடல்</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">ஒன்றாகக் கேளுங்கள்</string>
     <string name="mono_settings_jam_invite">அழைக்கவும்</string>
     <string name="mono_settings_jam_invite_hint">ஒரே நெட்வொர்க்கில் உள்ள எவருடனும் இந்தக் குறியீட்டைப் பகிரவும்.</string>
     <string name="mono_settings_jam_live_session">நேரடி அமர்வு</string>
     <string name="mono_settings_jam_radar">அமர்வில் %1$d நபர்கள்</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">டார்க் மினிமலிசம் இசையுடன் முன்னால். மோனோக்ரோம் வகை, ஒரு பனி உச்சரிப்பு மற்றும் உங்களுடன் நகரும் கப்பல்துறை.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">உடை</string>
     <string name="mood_style_values_1">கலப்பு</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">மகிழ்ச்சியான</string>
     <string name="mood_style_values_8">வளைவின் உயரம் ஆற்றல். இந்த நேரத்தில் பாடல்கள் எவ்வளவு சோகமாக அல்லது மகிழ்ச்சியாக உணர்கிறது என்பது தொனி. இருவரும் பாடல்களை மட்டுமே தேர்வு செய்கிறார்கள்: அவர்கள் வேகம் அல்லது சுருதியை மாற்ற மாட்டார்கள்.</string>
     <string name="mood_style_values_9">புள்ளி {n}: ஆற்றல் {e}%, தொனி {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">மேம்பட்ட விருப்பங்கள்</string>
     <string name="navigation_studio_artwork_hint">ஒலிக்கும் பாடலின் அட்டையை வண்ணங்கள் பின்பற்றுகின்றன.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">நடுநிலை</string>
     <string name="navigation_studio_tone_tonal">டோனல்</string>
     <string name="navigation_studio_tone_vivid">தெளிவான</string>
-
     <!-- Prism -->
     <string name="prism_accent">உச்சரிப்பு</string>
     <string name="prism_appearance">தோற்றம்</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">கிராஃபைட் அடுக்குகள், கூர்மையான மூலைவிட்டங்கள் மற்றும் அட்டையில் இருந்து அதன் நிறத்தை எடுக்கும் ஒரு தடித்த இசைக்குழு.</string>
     <string name="prism_translucency">ஒளிஊடுருவக்கூடிய விளைவுகள்</string>
     <string name="prism_you_tube_music_body">அதிகாரப்பூர்வமற்ற தீம். கறுப்புப் பரப்புகள், ஆர்ட்வொர்க்-டின்ட் கிரேடியண்ட்ஸ், மூட் சிப்ஸ், குயிக் பிக்ஸ் நெடுவரிசைகள், டேப் பாரில் டாக் செய்யப்பட்ட பிளாட் மினி பிளேயர் மற்றும் கவரால் டின்ட் செய்யப்பட்ட பிளேயர். Google அல்லது YouTube உடன் இணைக்கப்படவில்லை அல்லது அங்கீகரிக்கப்படவில்லை.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">வாரத்தின் ஆல்பம்</string>
     <string name="qobuz_skin_artist">கலைஞர்</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">பாடல்</string>
     <string name="qobuz_skin_welcome_body">நீங்கள் கேட்கும் இசையை வைத்து Levyra உங்களுக்காக உருவாக்கும் கலவை.</string>
     <string name="qobuz_skin_welcome_title">எனது ஒலிப்பதிவு</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">கணக்குகள் மற்றும் சேவைகள்</string>
     <string name="settings_hub_advanced">மேம்பட்டது</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">அமைப்பு</string>
     <string name="settings_hub_video">வீடியோ</string>
     <string name="settings_hub_when_to_download">எப்போது பதிவிறக்கம் செய்ய வேண்டும்</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyra இன் அசல் இடைமுகம், உங்கள் தனிப்பட்ட அமைப்புகளுடன்.</string>
     <string name="skin_managed">நோக்டர்ன் 78 தோற்றத்தை நிர்வகிக்கிறது. அதை மாற்ற, Levyra இயல்புநிலைக்கு மாறவும். உங்கள் முந்தைய தேர்வுகள் சேமிக்கப்பட்டன.</string>
     <string name="skin_nocturne_body">AMOLED கருப்பு, கிராஃபைட் மற்றும் அம்பர்.</string>
     <string name="skin_title">தோற்றம்</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth ஹெட்ஃபோன்கள்</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth ஸ்பீக்கர்</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">சேமிக்கவும்</string>
     <string name="smart_audio_smart_subtitle">உங்கள் ஒலி நீங்கள் கேட்கும் சாதனத்தைப் பின்பற்றுகிறது</string>
     <string name="smart_audio_smart_title">ஸ்மார்ட் ஆடியோ சுயவிவரங்கள்</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">சமநிலையானது</string>
     <string name="smart_music_adaptive_boost_now">இப்போது தூக்குங்கள்</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">டெண்டர்</string>
     <string name="smart_music_tone_tense">பதற்றம்</string>
     <string name="smart_music_tone_warm">சூடான</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">ஒலிக் காட்சிப்படுத்தி</string>
     <string name="spectrum_analyzer">பகுப்பான் (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">காலப்போக்கில் அதிர்வெண்கள். அதிக ஒளிர்வு அதிக ஒலியைக் குறிக்கும்</string>
     <string name="spectrum_subtitle">பிளேயரின் கீழே இசைக்கேற்ப அசையும்</string>
     <string name="spectrum_title">ஒலிக் காட்சிப்படுத்தி</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">இப்போது அதிகம் இயக்கப்பட்ட டிராக்குகளின் தினசரி புதுப்பிப்பு - %s.</string>
     <string name="spotify_chart_done">முடிந்தது</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s மற்றும் பிற கலைஞர்களுடன்</string>
     <string name="spotify_chart_search">தேடுங்கள்</string>
     <string name="spotify_chart_sort">வரிசைப்படுத்து</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">ஸ்மார்ட் மியூசிக் சுயவிவரம்</string>
     <string name="spotify_home_choose_artists">கலைஞர்கள்</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">ஆல்பங்கள் மற்றும் சிங்கிள்கள்</string>
     <string name="spotify_home_popular_artists">பிரபல கலைஞர்கள்</string>
     <string name="spotify_home_popular_radio">தொடர்ச்சியான வானொலி</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">அகரவரிசைப்படி</string>
     <string name="spotify_library_creator">படைப்பாளி</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">சமீபத்தில் சேர்க்கப்பட்டது</string>
     <string name="spotify_library_recents">சமீபத்தியவை</string>
     <string name="spotify_library_sort_by">வரிசைப்படுத்து</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">உங்களுக்கான புதிய வெளியீடுகள்</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">பற்றி</string>
     <string name="spotify_skin_about_artist">கலைஞர் பற்றி</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s போன்றது</string>
     <string name="spotify_skin_songs_by">%s இன் பாடல்கள்</string>
     <string name="spotify_skin_swipe_hint">மேலும் பார்க்க மேலே ஸ்வைப் செய்யவும்</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">மேல் %d</string>
     <string name="spotify_year_top_tracks">சிறந்த தடங்கள்</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">உச்சரிப்பு</string>
     <string name="theme_library_background">பின்னணி</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">இரண்டாம் நிலை</string>
     <string name="theme_library_selected">தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="theme_library_surface">மேற்பரப்புகள்</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">மூடி பயிர் செய்தல்</string>
     <string name="visual_craft_artwork_crop_subtitle">சதுரமாக இல்லாத அட்டைகள் எப்படி சதுர சட்டங்களை நிரப்புகின்றன</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">கலைப்படைப்பு வண்ணங்கள்</string>
     <string name="visual_craft_tone_midnight">நள்ளிரவு</string>
     <string name="visual_craft_wallpaper_colors_unavailable">இந்தச் சாதனத்தில் வால்பேப்பர் வண்ணங்கள் இல்லை. Levyra தீம் வண்ணங்கள் பதிலாக பயன்படுத்தப்படுகின்றன.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">சேர்</string>
     <string name="widget_studio_add_unsupported">பயன்பாடுகளிலிருந்து விட்ஜெட்களைச் சேர்ப்பதை உங்கள் துவக்கி ஆதரிக்காது. முகப்புத் திரையை நீண்ட நேரம் அழுத்தி விட்ஜெட்களைத் திறக்கவும்.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">விட்ஜெட் ஸ்டுடியோ</string>
     <string name="widget_studio_your_widgets">உங்கள் முகப்புத் திரையில்</string>
     <string name="widget_studio_your_widgets_hint">தனிப்பயனாக்க விட்ஜெட்டைத் தட்டவும். ஒவ்வொன்றும் அதன் சொந்த தோற்றத்தை வைத்திருக்கிறது.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">பற்றி</string>
     <string name="you_tube_music_skin_daily_discovery">உங்கள் தினசரி கண்டுபிடிப்பு</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">குழுசேர்</string>
     <string name="you_tube_music_skin_up_next">அடுத்தது</string>
     <string name="you_tube_music_skin_video">வீடியோ</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">உங்களால் உருவாக்கப்பட்டது</string>
     <string name="youtube_music_home_load_failed">உங்கள் இசையை ஏற்ற முடியவில்லை.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">உங்கள் YouTube Music அமர்வு காலாவதியானது.</string>
     <string name="youtube_music_home_source">உங்கள் YouTube Music கணக்கிலிருந்து</string>
     <string name="youtube_music_home_title">உங்கள் இசை</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">பயன்பாட்டில் உள்ளது</string>
     <string name="youtube_music_link_add_account">கணக்கைச் சேர்க்கவும்</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">கணினியை அணுக முடியவில்லை. இரண்டும் ஒரே நெட்வொர்க்கில் இருப்பதையும் குறியீடு இன்னும் திரையில் இருப்பதையும் சரிபார்க்கவும்.</string>
     <string name="youtube_music_link_use_account">இந்தக் கணக்கைப் பயன்படுத்தவும்</string>
     <string name="youtube_music_link_waiting">உங்கள் ஃபோனுக்காகக் காத்திருக்கிறது</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">கணக்குகள்</string>
     <string name="youtube_music_add_account">கணக்கைச் சேர்க்கவும்</string>
