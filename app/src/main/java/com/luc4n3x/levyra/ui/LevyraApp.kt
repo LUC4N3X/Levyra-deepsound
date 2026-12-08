@@ -7200,7 +7200,7 @@ private fun shareJamInvite(
 private fun openExternalUrl(
     context: android.content.Context,
     url: String,
-    strings: LevyraStrings = LevyraStrings.forCode("en")
+    strings: LevyraStrings
 ) {
     if (url.isBlank()) {
         Toast.makeText(context, strings.externalLinkUnavailable, Toast.LENGTH_LONG).show()

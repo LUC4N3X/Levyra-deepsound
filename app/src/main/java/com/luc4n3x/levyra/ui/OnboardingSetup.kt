@@ -132,6 +132,7 @@ import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.data.youtubemusic.YoutubeMusicAccount
 import com.luc4n3x.levyra.ui.i18n.LevyraOnboardingYoutubeMusicStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.OnboardingYoutubeMusicCopy
 import com.luc4n3x.levyra.ui.i18n.youtubeMusicCopy
 import com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicLoginScreen
@@ -221,7 +222,7 @@ internal fun OnboardingOverlay(
     var name by rememberSaveable { mutableStateOf("") }
     var step by rememberSaveable { mutableStateOf(OnboardingStep.Intro) }
     var languageCode by rememberSaveable(deviceLanguageCode) { mutableStateOf(deviceLanguageCode) }
-    val strings = LevyraStrings.forCode(languageCode)
+    val strings = rememberLevyraStrings(languageCode) ?: return
     val youtubeMusicCopy = LevyraOnboardingYoutubeMusicStrings.forCode(languageCode)
     val youtubeMusicAccount = youtubeMusic.active
     val youtubeMusicError = youtubeMusic.error?.takeIf { youtubeMusicAccount == null && !youtubeMusic.restoring }

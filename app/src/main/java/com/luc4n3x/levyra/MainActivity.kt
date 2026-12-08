@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -156,23 +157,10 @@ class MainActivity : ComponentActivity() {
         configureFastImageLoader()
         requestNotificationPermission()
         requestLegacyStoragePermission()
-        val startPalette = LevyraThemes.byId(LevyraThemes.APPLE_MUSIC)
-        LevyraThemeController.apply(startPalette.id)
-        WindowCompat.enableEdgeToEdge(window)
-        preferHighestRefreshRate()
-        window.setBackgroundDrawable(ColorDrawable(if (startPalette.isLight) Color.WHITE else Color.BLACK))
-        WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = startPalette.isLight
-            isAppearanceLightNavigationBars = startPalette.isLight
-        }
+        configureWindowChrome()
         val fluidPulseRequested = FluidPulseLaunch.claim(savedInstanceState, intent)
         LevyraLaunchActions.consumeFrom(intent)
         handleRecognitionLaunchRequest()
-        if (Build.VERSION.SDK_INT >= 28) {
-            val params = window.attributes
-            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            window.attributes = params
-        }
         LevyraPipBridge.bind(
             enter = ::enterPictureInPicture,
             update = ::updatePictureInPictureParams
@@ -192,123 +180,162 @@ class MainActivity : ComponentActivity() {
                 fontPreset = activityUiState.fontPreset,
                 animationsEnabled = activityUiState.animationsEnabled
             ) {
-                var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
-                val fluidPulse = rememberFluidPulseSplashState(
-                    requested = fluidPulseRequested,
-                    startupAnimation = activityUiState.startupAnimation,
-                    animationsEnabled = activityUiState.animationsEnabled
+                MainActivityContent(
+                    activityUiState = activityUiState,
+                    fluidPulseRequested = fluidPulseRequested
                 )
-                LaunchedEffect(activityUiState.startupAnimation, activityUiState.animationsEnabled) {
-                    FluidPulseLaunch.syncSystemSplash(
-                        this@MainActivity,
-                        activityUiState.startupAnimation && activityUiState.animationsEnabled
+            }
+        }
+    }
+
+    private fun configureWindowChrome() {
+        val startPalette = LevyraThemes.byId(LevyraThemes.APPLE_MUSIC)
+        LevyraThemeController.apply(startPalette.id)
+        WindowCompat.enableEdgeToEdge(window)
+        preferHighestRefreshRate()
+        window.setBackgroundDrawable(ColorDrawable(if (startPalette.isLight) Color.WHITE else Color.BLACK))
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = startPalette.isLight
+            isAppearanceLightNavigationBars = startPalette.isLight
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            val params = window.attributes
+            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = params
+        }
+    }
+
+    @Composable
+    private fun MainActivityContent(
+        activityUiState: MainActivityUiSlice,
+        fluidPulseRequested: Boolean
+    ) {
+        var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        val fluidPulse = rememberFluidPulseSplashState(
+            requested = fluidPulseRequested,
+            startupAnimation = activityUiState.startupAnimation,
+            animationsEnabled = activityUiState.animationsEnabled
+        )
+        LaunchedEffect(activityUiState.startupAnimation, activityUiState.animationsEnabled) {
+            FluidPulseLaunch.syncSystemSplash(
+                this@MainActivity,
+                activityUiState.startupAnimation && activityUiState.animationsEnabled
+            )
+        }
+        LaunchedEffect(Unit) {
+            withFrameNanos { }
+            withFrameNanos { }
+            window.setBackgroundDrawable(null)
+        }
+        var previousLanguageCode by remember { mutableStateOf(activityUiState.languageCode) }
+
+        LaunchedEffect(activityUiState.languageCode) {
+            val currentLanguageCode = activityUiState.languageCode
+            if (currentLanguageCode == previousLanguageCode) return@LaunchedEffect
+            previousLanguageCode = currentLanguageCode
+            val defaultRegionId = ChartsCatalog.defaultRegionForLanguage(currentLanguageCode).id
+            if (viewModel.state.value.selectedChartId != defaultRegionId) {
+                viewModel.selectChart(defaultRegionId)
+            }
+        }
+
+        val loadedStrings = rememberLevyraStrings(activityUiState.languageCode)
+
+        CompositionLocalProvider(
+            LocalLevyraLiquidGlassEnabled provides activityUiState.liquidGlassEnabled,
+            LocalLevyraGlassStyle provides activityUiState.glassStyle
+        ) {
+            Box(modifier = Modifier.fillMaxSize().fluidPulseContentEntrance(fluidPulse)) {
+                if (fluidPulse.contentReady && loadedStrings != null) LevyraApp(
+                    viewModel = viewModel,
+                    onExitApplication = {
+                        viewModel.exitApplication { terminateProcess ->
+                            exitApplicationRequested = terminateProcess
+                            finishAndRemoveTask()
+                        }
+                    },
+                    isInPictureInPicture = pipMode.value,
+                    onRetryPreUpdateBackup = ::retryPreUpdateBackup,
+                    onContinueUpdateWithoutBackup = ::continueUpdateWithoutBackup
+                )
+                MusicNewsReaderOverlay(activityUiState.languageCode, fluidPulse.contentReady, pipMode.value)
+            }
+        }
+        RemoteAnnouncementGate(
+            enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings &&
+                supportPromptThisLaunch == false,
+            languageCode = activityUiState.languageCode
+        )
+        LevyraSupportPromptGate(
+            enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings,
+            languageCode = activityUiState.languageCode,
+            onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
+            onClosed = { supportPromptThisLaunch = false }
+        )
+        if (
+            BuildConfig.UPSTREAM_UPDATES_ENABLED &&
+            !pipMode.value &&
+            !activityUiState.showOnboarding &&
+            loadedStrings != null
+        ) {
+            UpdateOverlayHost(
+                activityUiState = activityUiState,
+                loadedStrings = loadedStrings
+            )
+        }
+        FluidPulseSplash(
+            state = fluidPulse,
+            background = MaterialTheme.colorScheme.background,
+            accent = MaterialTheme.colorScheme.primary
+        )
+    }
+
+    @Composable
+    private fun UpdateOverlayHost(
+        activityUiState: MainActivityUiSlice,
+        loadedStrings: LevyraStrings
+    ) {
+        val phase = updatePhase.value
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            AnimatedVisibility(
+                visible = phase !is LevyraUpdatePhase.Idle,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { it / 2 }
+            ) {
+                LevyraUpdateBanner(
+                    phase = phase,
+                    strings = loadedStrings,
+                    onUpdate = {
+                        activityUiState.updateInfo?.let(::startUpdateFromBanner)
+                    },
+                    onCancel = ::cancelInAppUpdate,
+                    onRetry = ::retryInAppUpdate,
+                    onDismiss = ::dismissUpdateBanner,
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                )
+            }
+        }
+        val available = activityUiState.updateInfo
+            ?.takeIf { activityUiState.showUpdatePrompt && it.isNewer }
+            ?.takeIf { phase is LevyraUpdatePhase.Idle }
+        AnimatedVisibility(
+            visible = available != null,
+            enter = fadeIn(),
+            exit = fadeOut()
+        ) {
+            available?.let { info ->
+                BackHandler { viewModel.dismissUpdatePrompt() }
+                CompositionLocalProvider(LocalAnimationsEnabled provides activityUiState.animationsEnabled) {
+                    LevyraUpdateScreen(
+                        update = info,
+                        strings = loadedStrings,
+                        languageCode = activityUiState.languageCode,
+                        onUpdate = { startUpdateFromBanner(info) },
+                        onLater = viewModel::dismissUpdatePrompt
                     )
                 }
-                LaunchedEffect(Unit) {
-                    withFrameNanos { }
-                    withFrameNanos { }
-                    window.setBackgroundDrawable(null)
-                }
-                var previousLanguageCode by remember { mutableStateOf(activityUiState.languageCode) }
-
-                LaunchedEffect(activityUiState.languageCode) {
-                    val currentLanguageCode = activityUiState.languageCode
-                    if (currentLanguageCode == previousLanguageCode) return@LaunchedEffect
-                    previousLanguageCode = currentLanguageCode
-                    val defaultRegionId = ChartsCatalog.defaultRegionForLanguage(currentLanguageCode).id
-                    if (viewModel.state.value.selectedChartId != defaultRegionId) {
-                        viewModel.selectChart(defaultRegionId)
-                    }
-                }
-
-                val loadedStrings = rememberLevyraStrings(activityUiState.languageCode)
-
-                CompositionLocalProvider(
-                    LocalLevyraLiquidGlassEnabled provides activityUiState.liquidGlassEnabled,
-                    LocalLevyraGlassStyle provides activityUiState.glassStyle
-                ) {
-                    Box(modifier = Modifier.fillMaxSize().fluidPulseContentEntrance(fluidPulse)) {
-                        if (fluidPulse.contentReady && loadedStrings != null) LevyraApp(
-                            viewModel = viewModel,
-                            onExitApplication = {
-                                viewModel.exitApplication { terminateProcess ->
-                                    exitApplicationRequested = terminateProcess
-                                    finishAndRemoveTask()
-                                }
-                            },
-                            isInPictureInPicture = pipMode.value,
-                            onRetryPreUpdateBackup = ::retryPreUpdateBackup,
-                            onContinueUpdateWithoutBackup = ::continueUpdateWithoutBackup
-                        )
-                        MusicNewsReaderOverlay(activityUiState.languageCode, fluidPulse.contentReady, pipMode.value)
-                    }
-                }
-                RemoteAnnouncementGate(
-                    enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings &&
-                        supportPromptThisLaunch == false,
-                    languageCode = activityUiState.languageCode
-                )
-                LevyraSupportPromptGate(
-                    enabled = !activityUiState.showOnboarding && !pipMode.value && !activityUiState.showSettings,
-                    languageCode = activityUiState.languageCode,
-                    onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
-                    onClosed = { supportPromptThisLaunch = false }
-                )
-                if (
-                    BuildConfig.UPSTREAM_UPDATES_ENABLED &&
-                    !pipMode.value &&
-                    !activityUiState.showOnboarding &&
-                    loadedStrings != null
-                ) {
-                    val phase = updatePhase.value
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-                        AnimatedVisibility(
-                            visible = phase !is LevyraUpdatePhase.Idle,
-                            enter = fadeIn() + slideInVertically { it / 2 },
-                            exit = fadeOut() + slideOutVertically { it / 2 }
-                        ) {
-                            LevyraUpdateBanner(
-                                phase = phase,
-                                strings = loadedStrings,
-                                onUpdate = {
-                                    activityUiState.updateInfo?.let(::startUpdateFromBanner)
-                                },
-                                onCancel = ::cancelInAppUpdate,
-                                onRetry = ::retryInAppUpdate,
-                                onDismiss = ::dismissUpdateBanner,
-                                modifier = Modifier
-                                    .navigationBarsPadding()
-                                    .padding(horizontal = 14.dp, vertical = 12.dp)
-                            )
-                        }
-                    }
-                    val available = activityUiState.updateInfo
-                        ?.takeIf { activityUiState.showUpdatePrompt && it.isNewer }
-                        ?.takeIf { phase is LevyraUpdatePhase.Idle }
-                    AnimatedVisibility(
-                        visible = available != null,
-                        enter = fadeIn(),
-                        exit = fadeOut()
-                    ) {
-                        available?.let { info ->
-                            BackHandler { viewModel.dismissUpdatePrompt() }
-                            CompositionLocalProvider(LocalAnimationsEnabled provides activityUiState.animationsEnabled) {
-                                LevyraUpdateScreen(
-                                    update = info,
-                                    strings = loadedStrings,
-                                    languageCode = activityUiState.languageCode,
-                                    onUpdate = { startUpdateFromBanner(info) },
-                                    onLater = viewModel::dismissUpdatePrompt
-                                )
-                            }
-                        }
-                    }
-                }
-                FluidPulseSplash(
-                    state = fluidPulse,
-                    background = MaterialTheme.colorScheme.background,
-                    accent = MaterialTheme.colorScheme.primary
-                )
             }
         }
     }

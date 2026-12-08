@@ -47,6 +47,9 @@ class LevyraApplication : Application() {
             val startupLanguage = preferences.languageCode()
             startupScope.launch(Dispatchers.IO) {
                 com.luc4n3x.levyra.ui.i18n.LevyraStrings.preload(startupLanguage)
+                if (startupLanguage != "en") {
+                    com.luc4n3x.levyra.ui.i18n.LevyraStrings.preload("en")
+                }
             }
         }
         LevyraArtworkStartupMetrics.beginSession()
