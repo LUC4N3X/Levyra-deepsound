@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Zhanri</string>
     <string name="apple_artist_hometown">Vendlindja</string>
     <string name="apple_artist_top_videos">Videot kryesore</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Lëvizje automatike</string>
     <string name="apple_lyrics_lyrics_style">Stili i teksteve</string>
     <string name="apple_lyrics_original_lyrics">Teksti origjinal</string>
     <string name="apple_lyrics_skin_default">Parazgjedhja e lëkurës</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artist</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Listë luajtjeje</string>
     <string name="apple_music_search_song">Këngë</string>
     <string name="apple_music_search_top_results">Rezultatet kryesore</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Kjo listë nuk mund të ngarkohej.</string>
     <string name="apple_music_editorial_offline">Po shfaqen seksionet editoriale të ruajtura së fundi.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d këngë</string>
     <string name="apple_music_songs_one">%1$d këngë</string>
     <string name="apple_music_updated">Përditësuar</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Një dhomë e errët dëgjimi. Kopertinat qëndrojnë në një raft me thellësi të vërtetë dhe çdo disk ulet mbi një gramafon.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Zbato</string>
     <string name="color_picker_brightness_label">Ndriçimi</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">E re</string>
     <string name="color_picker_subtitle">Prek paletën ose tërhiq për të rregulluar nuancën, ngopjen dhe ndriçimin</string>
     <string name="color_picker_title">Zgjedhësi i ngjyrës</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Bashkon mini-luajtësin dhe shiritin e navigimit në një dok kompakt gjatë rrëshqitjes. Rrëshqit lart për ta zgjeruar përsëri.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Si reagojnë mini-luajtësi dhe shiriti i navigimit gjatë rrëshqitjes.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Efekti i rrëshqitjes</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Mbyll navigimin</string>
     <string name="floating_nav_expand">Hap navigimin</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Një panel i lëvizshëm në skajin e ekranit për qasje të shpejtë në çdo seksion. Tërhiqe lart ose poshtë, ose nëpër ekran për të ndërruar anën.</string>
     <string name="floating_nav_switch_side">Zhvendose në anën tjetër</string>
     <string name="floating_nav_title">Shiriti anësor lundrues</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Turbullimi</string>
     <string name="glass_studio_disabled_note">Aktivizo Liquid Glass te cilësimet e ndërfaqes për t\'i përdorur këto kontrolle.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Ngjyrimi</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Tejdukshmëria</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Shto</string>
     <string name="home_composition_albums_for_you">Albume të zgjedhura sipas asaj që dëgjon.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Ngjyrat, luajtësi, navigimi dhe gjithë biblioteka jote.</string>
     <string name="home_composition_to_add">Për t\'u shtuar</string>
     <string name="home_composition_trending_artists">Artistët që dëgjohen tani.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Të avancuara</string>
     <string name="home_studio_apply">Zbato</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stili</string>
     <string name="home_studio_subtitle">Stile, seksione dhe paraqitje</string>
     <string name="home_studio_title">Përshtat kreun</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Sipas dëgjimeve të tua</string>
     <string name="home_subtitle_chart_market">Më të dëgjuarat tani</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Emra të rinj për të zbuluar</string>
     <string name="home_subtitle_trending_artists">Të njohur pranë teje</string>
     <string name="home_subtitle_trending_videos">Në trend tani</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Pamja</string>
     <string name="mini_player_studio_artwork_shape">Forma e kopertinës</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editoriale</string>
     <string name="mini_player_studio_typo_standard">Standarde</string>
     <string name="mini_player_studio_typography">Tipografia</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Historiku</string>
     <string name="mono_home_all">Të gjitha</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Për ty</string>
     <string name="mono_home_tracks_count">%d këngë</string>
     <string name="mono_home_trending_overline">Në trend</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Minimalizëm i errët me muzikën në plan të parë. Tipografi monokrome, një theks i vetëm akulli dhe një dok që lëviz me ty.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Stili</string>
     <string name="mood_style_values_1">I përzier</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">I gëzueshëm</string>
     <string name="mood_style_values_8">Lartësia e kurbës është energjia. Toni tregon sa melankolike ose të gëzueshme tingëllojnë këngët në këtë pikë. Të dyja vetëm zgjedhin këngë dhe nuk ndryshojnë kurrë shpejtësinë ose lartësinë e zërit.</string>
     <string name="mood_style_values_9">Pika {n}: energjia {e}%, toni {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Opsione të avancuara</string>
     <string name="navigation_studio_artwork_hint">Ngjyrat ndjekin kopertinën e këngës që po luhet.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutrale</string>
     <string name="navigation_studio_tone_tonal">Tonale</string>
     <string name="navigation_studio_tone_vivid">E gjallë</string>
-
     <!-- Prism -->
     <string name="prism_accent">Theksi</string>
     <string name="prism_appearance">Pamja</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Pllaka grafiti, diagonale të mprehta dhe një brez i fortë që merr ngjyrën e kopertinës.</string>
     <string name="prism_translucency">Efekte të tejdukshme</string>
     <string name="prism_you_tube_music_body">Temë jozyrtare. Sipërfaqe të zeza, gradientë të ngjyrosur nga kopertina, çipe gjendjeje, kolona zgjedhjesh të shpejta, mini luajtës i sheshtë mbi shiritin e skedave dhe luajtës i ngjyrosur nga kopertina. Pa lidhje me Google ose YouTube dhe pa miratimin e tyre.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Albumi i javës</string>
     <string name="qobuz_skin_artist">Artisti</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Kënga</string>
     <string name="qobuz_skin_welcome_body">Një miks që Levyra e krijon vetëm për ty nga ajo që dëgjon.</string>
     <string name="qobuz_skin_welcome_title">Kolona ime zanore</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Llogaritë dhe shërbimet</string>
     <string name="settings_hub_advanced">Të avancuara</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Sistemi</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Kur të shkarkohet</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Ndërfaqja origjinale e Levyra me cilësimet e tua.</string>
     <string name="skin_managed">Nocturne 78 përcakton pamjen. Kalo te Levyra Default për ta ndryshuar. Zgjedhjet e mëparshme ruhen.</string>
     <string name="skin_nocturne_body">E zezë AMOLED, grafit dhe qelibar.</string>
     <string name="skin_title">Pamja</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Kufje Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Altoparlant Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Ruaj</string>
     <string name="smart_audio_smart_subtitle">Tingulli ndjek pajisjen ku dëgjon</string>
     <string name="smart_audio_smart_title">Profile audio inteligjente</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">E balancuar</string>
     <string name="smart_music_adaptive_boost_now">Ngritja tani</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">E butë</string>
     <string name="smart_music_tone_tense">E tensionuar</string>
     <string name="smart_music_tone_warm">E ngrohtë</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Vizualizues audio</string>
     <string name="spectrum_analyzer">Analizues (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekuencat në kohë: më e ndritshme do të thotë më e fortë</string>
     <string name="spectrum_subtitle">Lëviz me muzikën në fund të luajtësit</string>
     <string name="spectrum_title">Vizualizues</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: përditësimi yt ditor i këngëve më të dëgjuara tani.</string>
     <string name="spotify_chart_done">U krye</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Me %1$s dhe të tjerë</string>
     <string name="spotify_chart_search">Kërko</string>
     <string name="spotify_chart_sort">Rendit</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Profil muzikor i zgjuar</string>
     <string name="spotify_home_choose_artists">Artistët</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Albume dhe këngë të vetme</string>
     <string name="spotify_home_popular_artists">Artistë në trend</string>
     <string name="spotify_home_popular_radio">Radio e vazhdueshme</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabetikisht</string>
     <string name="spotify_library_creator">Krijuesi</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Shtuar së fundi</string>
     <string name="spotify_library_recents">Të fundit</string>
     <string name="spotify_library_sort_by">Rendit sipas</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Publikime të reja për ty</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Rreth</string>
     <string name="spotify_skin_about_artist">Rreth artistit</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Ngjashëm me %s</string>
     <string name="spotify_skin_songs_by">Këngë nga %s</string>
     <string name="spotify_skin_swipe_hint">Rrëshqit lart për të parë më shumë</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Më të mirat e %d</string>
     <string name="spotify_year_top_tracks">Këngët kryesore</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Theksi</string>
     <string name="theme_library_background">Sfondi</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Dytësore</string>
     <string name="theme_library_selected">I zgjedhur</string>
     <string name="theme_library_surface">Sipërfaqet</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Prerja e kopertinave</string>
     <string name="visual_craft_artwork_crop_subtitle">Si i mbushin kornizat katrore kopertinat që nuk janë katrore</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Ngjyrat e kopertinës</string>
     <string name="visual_craft_tone_midnight">Mesnatë</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Ngjyrat e sfondit nuk ofrohen në këtë pajisje. Përdoren ngjyrat e temës Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Shto</string>
     <string name="widget_studio_add_unsupported">Nisësi nuk lejon shtimin nga aplikacionet. Mbaj shtypur ekranin bazë dhe hap Miniaplikacionet.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Në ekranin bazë</string>
     <string name="widget_studio_your_widgets_hint">Prek një miniaplikacion për ta personalizuar. Secili ruan pamjen e vet.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Rreth</string>
     <string name="you_tube_music_skin_daily_discovery">Zbulimi yt i përditshëm</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Abonohu</string>
     <string name="you_tube_music_skin_up_next">Në vijim</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Krijuar nga ti</string>
     <string name="youtube_music_home_load_failed">Muzika jote nuk u ngarkua.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Seanca jote e YouTube Music ka skaduar.</string>
     <string name="youtube_music_home_source">Nga llogaria jote e YouTube Music</string>
     <string name="youtube_music_home_title">Muzika jote</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Në përdorim</string>
     <string name="youtube_music_link_add_account">Shto llogari</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Kompjuteri nuk u arrit. Kontrollo që të dy të jenë në të njëjtin rrjet dhe që kodi të jetë ende në ekran.</string>
     <string name="youtube_music_link_use_account">Përdor këtë llogari</string>
     <string name="youtube_music_link_waiting">Në pritje të telefonit</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Llogaritë</string>
     <string name="youtube_music_add_account">Shto llogari</string>
