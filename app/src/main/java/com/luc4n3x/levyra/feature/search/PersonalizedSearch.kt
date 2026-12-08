@@ -105,6 +105,11 @@ internal fun buildSearchPlaceholderCycle(
     return candidates.toList()
 }
 
+private fun String.isShouted(): Boolean {
+    val letters = filter(Char::isLetter)
+    return letters.length >= 2 && letters.all(Char::isUpperCase)
+}
+
 internal fun buildSearchTasteHints(
     prompts: List<PersonalizedSearchPrompt>,
     fallbacks: List<String>,
@@ -118,7 +123,7 @@ internal fun buildSearchTasteHints(
 
     fun add(value: String): Boolean {
         val trimmed = value.trim()
-        if (trimmed.isEmpty()) return false
+        if (trimmed.isEmpty() || trimmed.isShouted()) return false
         val identity = trimmed.lowercase(Locale.ROOT)
         if (!identities.add(identity)) return false
         result += trimmed

@@ -1,8 +1,5 @@
 package com.luc4n3x.levyra.ui
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.LinearEasing
@@ -11,12 +8,9 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -67,18 +61,19 @@ import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import kotlinx.coroutines.delay
 
 private val ToolPill = RoundedCornerShape(50)
-private val ToolMedallion = 44.dp
-private val ToolRise = 72.dp
-private val ToolRiseStep = 68.dp
-private val ToolDrift = 14.dp
-private const val ToolLaunchDelayMs = 140L
-private const val ToolStaggerMs = 70L
+private val ToolMedallion = 36.dp
+private val ToolRise = 40.dp
+private val ToolRiseStep = 32.dp
+private val ToolDrift = 6.dp
+private const val ToolLaunchDelayMs = 120L
+private const val ToolStaggerMs = 60L
 
 private class SearchTool(
     val label: String,
     val icon: ImageVector,
     val seed: Color,
     val shape: Shape,
+    val primary: Boolean,
     val spinning: Boolean,
     val onClick: () -> Unit
 )
@@ -100,17 +95,16 @@ internal fun DefaultSearchToolsFlight(
     val strings = LocalLevyraStrings.current
     val animated = LocalAnimationsEnabled.current
     val actions = rememberSearchVoiceActions(recognitionBusy, onRecognize, onCancelRecognition, onQuery, onSearch)
-    val visible = recognitionBusy || (show && !WindowInsets.isImeVisible)
+    val visible = recognitionBusy || (show && !collapsed() && !WindowInsets.isImeVisible)
     val tools = buildList {
         if (onLyrics != null) {
-            add(SearchTool(strings.lyrics, Icons.Rounded.FormatQuote, LevyraPastelLavender, MaterialShapes.Cookie4Sided.toShape(), false, onLyrics))
+            add(SearchTool(strings.lyrics, Icons.Rounded.FormatQuote, LevyraPastelLavender, MaterialShapes.Cookie4Sided.toShape(), false, false, onLyrics))
         }
         if (recognitionAvailable) {
-            add(SearchTool(strings.recognizeMusic, Icons.Rounded.GraphicEq, LevyraUtilitySeed, MaterialShapes.Cookie9Sided.toShape(), recognitionBusy, actions.recognize))
+            add(SearchTool(strings.recognizeMusic, Icons.Rounded.GraphicEq, LevyraUtilitySeed, MaterialShapes.Cookie9Sided.toShape(), true, recognitionBusy, actions.recognize))
         }
     }
     if (tools.isEmpty()) return
-    val expanded = !collapsed()
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.End,
@@ -125,7 +119,6 @@ internal fun DefaultSearchToolsFlight(
                     tool = tool,
                     flight = { flight.value },
                     rise = ToolRise + ToolRiseStep * launchOrder,
-                    expanded = expanded,
                     enabled = visible,
                     animated = animated
                 )
@@ -145,7 +138,7 @@ private fun rememberToolFlight(visible: Boolean, launchOrder: Int, exitOrder: In
         }
         if (visible) {
             delay(ToolLaunchDelayMs + launchOrder * ToolStaggerMs)
-            flight.animateTo(target, spring(dampingRatio = 0.55f, stiffness = 320f))
+            flight.animateTo(target, spring(dampingRatio = 0.68f, stiffness = 400f))
         } else {
             delay(exitOrder * ToolStaggerMs / 2)
             flight.animateTo(target, spring(dampingRatio = 1f, stiffness = 700f))
@@ -160,7 +153,6 @@ private fun FlyingSearchTool(
     tool: SearchTool,
     flight: () -> Float,
     rise: Dp,
-    expanded: Boolean,
     enabled: Boolean,
     animated: Boolean
 ) {
@@ -175,7 +167,10 @@ private fun FlyingSearchTool(
     } else {
         null
     }
-    val turn = { (1f - flight()) * -150f + (spin?.value ?: 0f) }
+    val scheme = MaterialTheme.colorScheme
+    val medallionFill = if (tool.primary) tone.accent else tone.container
+    val medallionInk = if (tool.primary) tone.onAccent else tone.onContainer
+    val turn = { (1f - flight()) * -70f + (spin?.value ?: 0f) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -185,13 +180,14 @@ private fun FlyingSearchTool(
                 transformOrigin = TransformOrigin(1f, 1f)
                 translationY = remaining * rise.toPx()
                 translationX = remaining * ToolDrift.toPx()
-                scaleX = 0.35f + 0.65f * progress
-                scaleY = 0.35f + 0.65f * progress
+                scaleX = 0.82f + 0.18f * progress
+                scaleY = 0.82f + 0.18f * progress
                 alpha = progress.coerceIn(0f, 1f)
             }
-            .shadow(6.dp, ToolPill)
+            .shadow(3.dp, ToolPill)
             .clip(ToolPill)
-            .background(tone.container)
+            .background(scheme.surfaceContainerHigh)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), ToolPill)
             .levyraPressable(
                 onClick = tool.onClick,
                 enabled = enabled,
@@ -201,39 +197,33 @@ private fun FlyingSearchTool(
             .clearAndSetSemantics {
                 contentDescription = tool.label
                 role = Role.Button
-                onClick { tool.onClick(); true }
+                if (enabled) onClick { tool.onClick(); true }
             }
-            .heightIn(min = 56.dp)
+            .heightIn(min = 48.dp)
             .padding(6.dp)
     ) {
-        AnimatedVisibility(
-            visible = expanded,
-            enter = if (animated) fadeIn() + expandHorizontally(expandFrom = Alignment.End) else EnterTransition.None,
-            exit = if (animated) fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.End) else ExitTransition.None
-        ) {
-            Text(
-                text = tool.label,
-                color = tone.onContainer,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                modifier = Modifier.padding(start = 14.dp, end = 10.dp)
-            )
-        }
+        Text(
+            text = tool.label,
+            color = scheme.onSurface,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            modifier = Modifier.padding(start = 12.dp, end = 10.dp)
+        )
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(ToolMedallion)
                 .graphicsLayer { rotationZ = turn() }
                 .clip(tool.shape)
-                .background(tone.accent)
+                .background(medallionFill)
         ) {
             Icon(
                 imageVector = tool.icon,
                 contentDescription = null,
-                tint = tone.onAccent,
+                tint = medallionInk,
                 modifier = Modifier
-                    .size(20.dp)
+                    .size(18.dp)
                     .graphicsLayer { rotationZ = -turn() }
             )
         }
