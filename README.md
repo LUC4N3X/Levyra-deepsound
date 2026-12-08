@@ -167,32 +167,17 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 
 ## Contributing
 
-Contributions are welcome for bug fixes, documentation, translations, accessibility, and new features. Start with the [First Steps guide](.github/CONTRIBUTING.md) for local setup and pull request checks, browse open [`help wanted`](https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) tasks, or check the [contributor roadmap](https://levyra.dpdns.org/docs/roadmap/#open-to-contributors).
+Contributions are welcome for bug fixes, documentation, translations, accessibility, and new features. Start with the [First Steps guide](.github/CONTRIBUTING.md), check the [contributor roadmap](https://levyra.dpdns.org/docs/roadmap/#open-to-contributors), and open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) before larger or architectural changes. Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
-<p align="center">
-  <a href="https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile-light.svg?v=2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-light.svg?v=2"><img src="docs/assets/levyra-first-steps-help-wanted.svg?v=2" alt="Browse open help wanted issues"></picture></a><a href=".github/CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-mobile-light.svg?v=2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-guide-mobile.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-light.svg?v=2"><img src="docs/assets/levyra-first-steps-guide.svg?v=2" alt="Read the Levyra First Steps contributing guide"></picture></a><a href="https://github.com/LUC4N3X/Levyra-deepsound/discussions"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-mobile-light.svg?v=2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-discussions-mobile.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-light.svg?v=2"><img src="docs/assets/levyra-first-steps-discussions.svg?v=2" alt="Join Levyra GitHub Discussions"></picture></a>
+<p>
+  <a href="https://github.com/LUC4N3X/Levyra-deepsound/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-help-wanted-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-help-wanted-light.svg?v=3"><img src="docs/assets/levyra-first-steps-help-wanted.svg?v=3" alt="Browse open help wanted issues"></picture></a><a href=".github/CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-guide-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-guide-light.svg?v=3"><img src="docs/assets/levyra-first-steps-guide.svg?v=3" alt="Read the Levyra First Steps contributing guide"></picture></a><a href="https://github.com/LUC4N3X/Levyra-deepsound/discussions"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-mobile-light.svg?v=3"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-first-steps-discussions-mobile.svg?v=3"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-first-steps-discussions-light.svg?v=3"><img src="docs/assets/levyra-first-steps-discussions.svg?v=3" alt="Join Levyra GitHub Discussions"></picture></a>
 </p>
-
-If you plan a larger or architectural change, open an [issue](https://github.com/LUC4N3X/Levyra-deepsound/issues) first so we can agree on the approach. Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
 
 The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for Windows and Linux setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://levyra.dpdns.org/docs/) for developer guides.
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
-
-### Contributors
-
-<!-- LEVYRA-CONTRIBUTORS:START -->
-<p align="center">
-  <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="https://avatars.githubusercontent.com/u/241364318?v=4&amp;s=112" width="56" height="56" alt="LUC4N3X"></a>
-  <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="https://avatars.githubusercontent.com/u/193658509?v=4&amp;s=112" width="56" height="56" alt="Boy-Offi9"></a>
-  <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="https://avatars.githubusercontent.com/u/455140?v=4&amp;s=112" width="56" height="56" alt="mvanhorn"></a>
-  <a href="https://github.com/anandparmar" title="anandparmar"><img src="https://avatars.githubusercontent.com/u/1748181?v=4&amp;s=112" width="56" height="56" alt="anandparmar"></a>
-  <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="https://avatars.githubusercontent.com/u/103105829?v=4&amp;s=112" width="56" height="56" alt="Kefir2105"></a>
-  <a href="https://github.com/Mickael81" title="Mickael81"><img src="https://avatars.githubusercontent.com/u/184148670?v=4&amp;s=112" width="56" height="56" alt="Mickael81"></a>
-</p>
-<!-- LEVYRA-CONTRIBUTORS:END -->
 
 ## Support development
 
@@ -221,6 +206,19 @@ I build and maintain Levyra for Android, Windows and Linux on my own. Every feat
 </p>
 
 </div>
+
+### Contributors
+
+<!-- LEVYRA-CONTRIBUTORS:START -->
+<p>
+  <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="https://avatars.githubusercontent.com/u/241364318?v=4&amp;s=72" width="36" height="36" alt="LUC4N3X"></a>&nbsp;
+  <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="https://avatars.githubusercontent.com/u/193658509?v=4&amp;s=72" width="36" height="36" alt="Boy-Offi9"></a>&nbsp;
+  <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="https://avatars.githubusercontent.com/u/455140?v=4&amp;s=72" width="36" height="36" alt="mvanhorn"></a>&nbsp;
+  <a href="https://github.com/anandparmar" title="anandparmar"><img src="https://avatars.githubusercontent.com/u/1748181?v=4&amp;s=72" width="36" height="36" alt="anandparmar"></a>&nbsp;
+  <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="https://avatars.githubusercontent.com/u/103105829?v=4&amp;s=72" width="36" height="36" alt="Kefir2105"></a>&nbsp;
+  <a href="https://github.com/Mickael81" title="Mickael81"><img src="https://avatars.githubusercontent.com/u/184148670?v=4&amp;s=72" width="36" height="36" alt="Mickael81"></a>
+</p>
+<!-- LEVYRA-CONTRIBUTORS:END -->
 
 ### Open-source projects
 

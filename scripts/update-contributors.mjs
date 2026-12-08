@@ -50,13 +50,13 @@ export function renderContributorWall(contributors) {
   const items = contributors.map(({ login, id }) => {
     const safeLogin = escapeHtml(login);
     const profileUrl = `https://github.com/${encodeURIComponent(login)}`;
-    const avatarUrl = `https://avatars.githubusercontent.com/u/${id}?v=4&amp;s=112`;
-    return `  <a href="${profileUrl}" title="${safeLogin}"><img src="${avatarUrl}" width="56" height="56" alt="${safeLogin}"></a>`;
+    const avatarUrl = `https://avatars.githubusercontent.com/u/${id}?v=4&amp;s=72`;
+    return `  <a href="${profileUrl}" title="${safeLogin}"><img src="${avatarUrl}" width="36" height="36" alt="${safeLogin}"></a>`;
   });
 
   return [
-    '<p align="center">',
-    ...items,
+    '<p>',
+    items.join('&nbsp;\n'),
     '</p>',
   ].join('\n');
 }

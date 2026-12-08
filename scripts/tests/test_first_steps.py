@@ -148,7 +148,7 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
             self.assertNotIn("invalid_user", updated)
             self.assertLess(updated.index("LUC4N3X"), updated.index("alice"))
             self.assertLess(updated.index("alice"), updated.index("bob"))
-            self.assertIn("https://avatars.githubusercontent.com/u/100?v=4&amp;s=112", updated)
+            self.assertIn("https://avatars.githubusercontent.com/u/100?v=4&amp;s=72", updated)
 
 
 if __name__ == "__main__":
