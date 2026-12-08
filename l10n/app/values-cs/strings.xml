@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">Tvoje oběžná dráha</string>
     <string name="core_your_sound">Váš zvuk</string>
     <string name="core_your_sound_subtitle">Jak doopravdy posloucháte</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">Písmo aplikace</string>
     <string name="core_app_font_subtitle">Vyberte písmo používané v celé aplikaci Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">dní</string>
     <string name="library_duration_hour_unit">h</string>
     <string name="library_duration_minute_unit">min</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">soft and calm</string>
     <string name="mood_chill_title">Chill</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">Party</string>
     <string name="mood_sad_subtitle">slow emotions</string>
     <string name="mood_sad_title">Melancholy</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">Chill</string>
     <string name="taste_electro">Elektronika</string>
@@ -1454,26 +1450,29 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">Rock</string>
     <string name="taste_sad">Melancholie</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="one">%1$s skladba</item>
         <item quantity="few">%1$s skladby</item>
+        <item quantity="many">%1$s skladeb</item>
         <item quantity="other">%1$s skladeb</item>
     </plurals>
     <plurals name="core_downloaded_track_count">
         <item quantity="one">%1$s skladba staženo</item>
         <item quantity="few">%1$s skladby staženo</item>
+        <item quantity="many">%1$s skladeb staženo</item>
         <item quantity="other">%1$s skladeb staženo</item>
     </plurals>
     <plurals name="core_saved_track_count">
         <item quantity="one">%1$s skladba uloženo</item>
         <item quantity="few">%1$s skladby uloženo</item>
+        <item quantity="many">%1$s skladeb uloženo</item>
         <item quantity="other">%1$s skladeb uloženo</item>
     </plurals>
     <plurals name="core_search_results">
         <item quantity="one">%1$s výsledek</item>
         <item quantity="few">%1$s výsledky</item>
+        <item quantity="many">%1$s výsledků</item>
         <item quantity="other">%1$s výsledků</item>
     </plurals>
 </resources>
