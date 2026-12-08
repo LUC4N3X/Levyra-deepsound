@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">શૈલી</string>
     <string name="apple_artist_hometown">વતન</string>
     <string name="apple_artist_top_videos">ટોચની વિડિઓઝ</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">સ્વતઃ સ્ક્રોલ કરો</string>
     <string name="apple_lyrics_lyrics_style">ગીતની શૈલી</string>
     <string name="apple_lyrics_original_lyrics">મૂળ ગીતો</string>
     <string name="apple_lyrics_skin_default">ત્વચા ડિફોલ્ટ</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">આલ્બમ</string>
     <string name="apple_music_search_artist">કલાકાર</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">પ્લેલિસ્ટ</string>
     <string name="apple_music_search_song">ગીત</string>
     <string name="apple_music_search_top_results">ટોચના પરિણામો</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">આ સૂચિ લોડ કરી શકાઈ નથી.</string>
     <string name="apple_music_editorial_offline">છેલ્લે સાચવેલ સંપાદકીય છાજલીઓ બતાવી રહ્યું છે.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d ગીતો</string>
     <string name="apple_music_songs_one">1 ગીત</string>
     <string name="apple_music_updated">અપડેટ કરેલ</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">બધાં સાધનો</string>
     <string name="atelier_artist_label">કલાકાર</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">સાઇડ A · 33⅓</string>
     <string name="atelier_skin_body">શ્યામ સાંભળવાનો ઓરડો. સ્લીવ્ઝ વાસ્તવિક ઊંડાણમાં શેલ્ફ પર ઊભા છે અને દરેક રેકોર્ડ ટર્નટેબલ પર ઉતરે છે.</string>
     <string name="atelier_tracks_count">%d ટ્રેક</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">વાદળી</string>
     <string name="color_picker_extra_contrast">કોન્ટ્રાસ્ટ</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">તાજેતરના</string>
     <string name="color_picker_extra_red">લાલ</string>
     <string name="color_picker_extra_restore_original">મૂળ પુનઃસ્થાપિત કરો</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">અરજી કરો</string>
     <string name="color_picker_brightness_label">તેજ</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">નવી</string>
     <string name="color_picker_subtitle">રંગ, સંતૃપ્તિ અને તેજને સમાયોજિત કરવા માટે પેલેટને ટચ કરો અથવા ખેંચો</string>
     <string name="color_picker_title">રંગ પીકર</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">ગ્રહણ</string>
     <string name="dock_morph_merge_subtitle">સ્ક્રોલ કરતી વખતે મિની પ્લેયર અને નેવિગેશન બારને કોમ્પેક્ટ ડોકમાં મર્જ કરે છે. તેને ફરીથી વિસ્તૃત કરવા માટે ઉપર સ્ક્રોલ કરો.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">જ્યારે તમે સ્ક્રોલ કરો ત્યારે મિની પ્લેયર અને નેવિગેશન બાર કેવી રીતે પ્રતિક્રિયા આપે છે.</string>
     <string name="dock_morph_tide">ભરતી</string>
     <string name="dock_morph_title">સ્ક્રોલ અસર</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">નેવિગેશન બંધ કરો</string>
     <string name="floating_nav_expand">નેવિગેશન ખોલો</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">દરેક વિભાગમાં ઝડપી ઍક્સેસ માટે સ્ક્રીનની ધાર પર એક જંગમ પેનલ. બાજુ પર સ્વિચ કરવા માટે તેને ઉપર અથવા નીચે ખેંચો અથવા સમગ્ર સ્ક્રીન પર ખેંચો.</string>
     <string name="floating_nav_switch_side">બીજી બાજુ ખસેડો</string>
     <string name="floating_nav_title">ફ્લોટિંગ સાઇડબાર</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">અસ્પષ્ટતા</string>
     <string name="glass_studio_disabled_note">આ નિયંત્રણોનો ઉપયોગ કરવા માટે ઇન્ટરફેસ સેટિંગ્સમાં લિક્વિડ ગ્લાસ ચાલુ કરો.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">રંગભેદ</string>
     <string name="glass_studio_title">અભિવ્યક્ત કાચ</string>
     <string name="glass_studio_transparency">પારદર્શિતા</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">ઉમેરો</string>
     <string name="home_composition_albums_for_you">તમે જે સાંભળો છો તેમાંથી પસંદ કરેલ આલ્બમ્સ.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">રંગો, પ્લેયર, નેવિગેશન અને તમારી આખી લાઇબ્રેરી.</string>
     <string name="home_composition_to_add">ઉમેરવા માટે</string>
     <string name="home_composition_trending_artists">કલાકારોને લોકો હવે સાંભળી રહ્યા છે.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">ઉન્નત</string>
     <string name="home_studio_apply">અરજી કરો</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">શૈલી</string>
     <string name="home_studio_subtitle">શૈલીઓ, વિભાગો અને લેઆઉટ</string>
     <string name="home_studio_title">મુખ્ય પાનું તમારી પસંદ મુજબ ગોઠવો</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">તમારા સાંભળવાના આધારે</string>
     <string name="home_subtitle_chart_market">અત્યારે સૌથી વધુ રમાય છે</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">શોધવા માટે નવા નામો</string>
     <string name="home_subtitle_trending_artists">તમારી નજીકમાં લોકપ્રિય</string>
     <string name="home_subtitle_trending_videos">અત્યારે વલણમાં છે</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">દેખાવ</string>
     <string name="mini_player_studio_artwork_shape">કવર આકાર</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">સંપાદકીય</string>
     <string name="mini_player_studio_typo_standard">ધોરણ</string>
     <string name="mini_player_studio_typography">ટાઇપોગ્રાફી</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">ઈતિહાસ</string>
     <string name="mono_home_all">બધા</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">તમારા માટે ટ્યુન</string>
     <string name="mono_home_tracks_count">%d ટ્રેક</string>
     <string name="mono_home_trending_overline">વલણમાં છે</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">શો વિશે</string>
     <string name="mono_media_explicit">સ્પષ્ટ</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">કલાકાર વિશે</string>
     <string name="mono_player_credits">શ્રેય</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">સમાન</string>
     <string name="mono_player_synced_lyrics">સમન્વયિત</string>
     <string name="mono_player_up_next">આગળ</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">વિશે</string>
     <string name="mono_search_about_overline">પ્રોફાઇલ</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">ટોચનું પરિણામ</string>
     <string name="mono_search_videos_overline">સ્ક્રીન પર</string>
     <string name="mono_search_voice_search">વૉઇસ શોધ</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">સાથે સાંભળો</string>
     <string name="mono_settings_jam_invite">આમંત્રણ આપો</string>
     <string name="mono_settings_jam_invite_hint">સમાન નેટવર્ક પર કોઈપણ સાથે આ કોડ શેર કરો.</string>
     <string name="mono_settings_jam_live_session">જીવંત સત્ર</string>
     <string name="mono_settings_jam_radar">સત્રમાં %1$d લોકો</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">આગળ સંગીત સાથે ડાર્ક મિનિમલિઝમ. મોનોક્રોમ પ્રકાર, એક બરફનો ઉચ્ચાર અને એક ડોક જે તમારી સાથે ફરે છે.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">શૈલી</string>
     <string name="mood_style_values_1">મિશ્ર</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">આનંદકારક</string>
     <string name="mood_style_values_8">વળાંકની ઊંચાઈ ઊર્જા છે. આ સમયે ગીતો કેટલા ઉદાસી કે આનંદદાયક લાગે છે તે ટોન છે. બંને માત્ર ગીતો પસંદ કરે છે: તેઓ ક્યારેય ઝડપ કે પિચ બદલતા નથી.</string>
     <string name="mood_style_values_9">બિંદુ {n}: ઊર્જા {e}%, ટોન {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">અદ્યતન વિકલ્પો</string>
     <string name="navigation_studio_artwork_hint">જે ગીત ચાલી રહ્યું છે તેના કવરને કલર્સ ફોલો કરે છે.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">તટસ્થ</string>
     <string name="navigation_studio_tone_tonal">ટોનલ</string>
     <string name="navigation_studio_tone_vivid">આબેહૂબ</string>
-
     <!-- Prism -->
     <string name="prism_accent">ઉચ્ચાર</string>
     <string name="prism_appearance">દેખાવ</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">ગ્રેફાઇટ સ્લેબ, તીક્ષ્ણ કર્ણ અને બોલ્ડ બેન્ડ જે કવરમાંથી તેનો રંગ લે છે.</string>
     <string name="prism_translucency">અર્ધપારદર્શક અસરો</string>
     <string name="prism_you_tube_music_body">બિનસત્તાવાર થીમ. કાળી સપાટીઓ, આર્ટવર્ક-ટિન્ટેડ ગ્રેડિયન્ટ્સ, મૂડ ચિપ્સ, ક્વિક પિક્સ કૉલમ્સ, ટેબ બાર પર ડોક કરેલું ફ્લેટ મિની પ્લેયર અને કવર દ્વારા ટીન્ટેડ પ્લેયર. Google અથવા YouTube સાથે સંલગ્ન અથવા સમર્થન નથી.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">અઠવાડિયાનું આલ્બમ</string>
     <string name="qobuz_skin_artist">કલાકાર</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">ગીત</string>
     <string name="qobuz_skin_welcome_body">તમે સાંભળો છો એ સંગીત પરથી Levyraએ ખાસ તમારા માટે તૈયાર કરેલો મિક્સ.</string>
     <string name="qobuz_skin_welcome_title">મારી સાઉન્ડટ્રેક</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">એકાઉન્ટ્સ અને સેવાઓ</string>
     <string name="settings_hub_advanced">ઉન્નત</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">સિસ્ટમ</string>
     <string name="settings_hub_video">વિડિયો</string>
     <string name="settings_hub_when_to_download">ક્યારે ડાઉનલોડ કરવું</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyra નું મૂળ ઈન્ટરફેસ, તમારી વ્યક્તિગત સેટિંગ્સ સાથે.</string>
     <string name="skin_managed">નિશાચર 78 દેખાવનું સંચાલન કરે છે. તેને બદલવા માટે Levyra ડિફોલ્ટ પર સ્વિચ કરો. તમારી અગાઉની પસંદગીઓ સાચવવામાં આવી છે.</string>
     <string name="skin_nocturne_body">AMOLED બ્લેક, ગ્રેફાઇટ અને એમ્બર.</string>
     <string name="skin_title">દેખાવ</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth હેડફોન્સ</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth સ્પીકર</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">સાચવો</string>
     <string name="smart_audio_smart_subtitle">તમારો અવાજ તમે જે ઉપકરણ પર સાંભળો છો તેને અનુસરે છે</string>
     <string name="smart_audio_smart_title">સ્માર્ટ ઑડિઓ પ્રોફાઇલ્સ</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">સંતુલિત</string>
     <string name="smart_music_adaptive_boost_now">હવે લિફ્ટ કરો</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">ટેન્ડર</string>
     <string name="smart_music_tone_tense">તંગ</string>
     <string name="smart_music_tone_warm">ગરમ</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">ઑડિયો વિઝ્યુઅલાઇઝર</string>
     <string name="spectrum_analyzer">વિશ્લેષક (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">સમય સાથે બદલાતી આવૃત્તિઓ. વધુ તેજસ્વી એટલે વધુ મોટો અવાજ</string>
     <string name="spectrum_subtitle">પ્લેયરની નીચે સંગીતના તાલે હલે છે</string>
     <string name="spectrum_title">ઑડિયો વિઝ્યુઅલાઇઝર</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">અત્યારે સૌથી વધુ વગાડવામાં આવેલા ટ્રૅક્સનું તમારું દૈનિક અપડેટ - %s.</string>
     <string name="spotify_chart_done">થઈ ગયું</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">%1$s અને અન્ય કલાકારો સાથે</string>
     <string name="spotify_chart_search">શોધો</string>
     <string name="spotify_chart_sort">સૉર્ટ કરો</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">સ્માર્ટ સંગીત પ્રોફાઇલ</string>
     <string name="spotify_home_choose_artists">કલાકારો</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">આલ્બમ્સ અને સિંગલ્સ</string>
     <string name="spotify_home_popular_artists">ટ્રેન્ડીંગ કલાકારો</string>
     <string name="spotify_home_popular_radio">સતત રેડિયો</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">આલ્ફાબેટીકલ</string>
     <string name="spotify_library_creator">સર્જક</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">તાજેતરમાં ઉમેર્યું</string>
     <string name="spotify_library_recents">તાજેતરના</string>
     <string name="spotify_library_sort_by">દ્વારા સૉર્ટ કરો</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">તમારા માટે નવી રિલીઝ</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">વિશે</string>
     <string name="spotify_skin_about_artist">કલાકાર વિશે</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">%s જેવું જ</string>
     <string name="spotify_skin_songs_by">%s દ્વારા ગીતો</string>
     <string name="spotify_skin_swipe_hint">વધુ જોવા માટે ઉપર સ્વાઇપ કરો</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">ટોચના %d</string>
     <string name="spotify_year_top_tracks">ટોચના ટ્રેક્સ</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">ઉચ્ચાર</string>
     <string name="theme_library_background">પૃષ્ઠભૂમિ</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">માધ્યમિક</string>
     <string name="theme_library_selected">પસંદ કરેલ</string>
     <string name="theme_library_surface">સપાટીઓ</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">કવર પાક</string>
     <string name="visual_craft_artwork_crop_subtitle">કેવી રીતે આવરી લે છે કે જે ચોરસ નથી ચોરસ ફ્રેમ ભરો</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">આર્ટવર્ક રંગો</string>
     <string name="visual_craft_tone_midnight">મધરાત</string>
     <string name="visual_craft_wallpaper_colors_unavailable">આ ઉપકરણ પર વૉલપેપરના રંગો ઉપલબ્ધ નથી. તેના બદલે Levyra થીમ રંગોનો ઉપયોગ કરવામાં આવે છે.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">ઉમેરો</string>
     <string name="widget_studio_add_unsupported">તમારું લોન્ચર એપ્સમાંથી વિજેટ્સ ઉમેરવાનું સમર્થન કરતું નથી. હોમ સ્ક્રીનને લાંબા સમય સુધી દબાવો અને વિજેટ્સ ખોલો.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">વિજેટ સ્ટુડિયો</string>
     <string name="widget_studio_your_widgets">તમારી હોમ સ્ક્રીન પર</string>
     <string name="widget_studio_your_widgets_hint">વિજેટને કસ્ટમાઇઝ કરવા માટે તેને ટેપ કરો. દરેક પોતાનો દેખાવ જાળવી રાખે છે.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">વિશે</string>
     <string name="you_tube_music_skin_daily_discovery">તમારી દૈનિક શોધ</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">સબ્સ્ક્રાઇબ કરો</string>
     <string name="you_tube_music_skin_up_next">આગળ</string>
     <string name="you_tube_music_skin_video">વિડિયો</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">તમારા દ્વારા બનાવવામાં આવેલ</string>
     <string name="youtube_music_home_load_failed">તમારું સંગીત લોડ કરી શકાયું નથી.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">તમારું YouTube Music સત્ર સમાપ્ત થઈ ગયું છે.</string>
     <string name="youtube_music_home_source">તમારા YouTube Music એકાઉન્ટમાંથી</string>
     <string name="youtube_music_home_title">તમારું સંગીત</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">ઉપયોગમાં છે</string>
     <string name="youtube_music_link_add_account">એકાઉન્ટ ઉમેરો</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">કમ્પ્યુટર સુધી પહોંચી શકાયું નથી. તપાસો કે બંને એક જ નેટવર્ક પર છે અને કોડ હજુ પણ સ્ક્રીન પર છે.</string>
     <string name="youtube_music_link_use_account">આ એકાઉન્ટનો ઉપયોગ કરો</string>
     <string name="youtube_music_link_waiting">તમારા ફોનની રાહ જુએ છે</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">એકાઉન્ટ્સ</string>
     <string name="youtube_music_add_account">એકાઉન્ટ ઉમેરો</string>
