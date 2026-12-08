@@ -164,7 +164,7 @@ private fun FlyingSearchTool(
         val startMillis = withFrameMillis { it }
         while (true) {
             val now = withFrameMillis { it }
-            spin.floatValue = ((now - startMillis) % ToolSpinMillis) * 360f / ToolSpinMillis
+            spin.floatValue = (now - startMillis) % ToolSpinMillis * 360f / ToolSpinMillis
             delay(MiniPlayerSpinStepMillis)
         }
     }
