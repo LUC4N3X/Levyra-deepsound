@@ -69,6 +69,8 @@ import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
@@ -131,6 +133,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.jam.JamRole
 import com.luc4n3x.levyra.ui.i18n.trackDislikeCopy
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import com.luc4n3x.levyra.feature.radio.liveRadioSkipAvailable
 import com.luc4n3x.levyra.feature.radio.LiveRadioViewModel
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.player.LevyraPipBridge
@@ -1093,6 +1096,7 @@ private fun LevyraNowPlayingContent(
 
         val transportBlock: @Composable () -> Unit = {
             if (liveRadio) {
+                val radioFavorites by viewModel.favoriteRadioStations.collectAsStateWithLifecycle(initialValue = emptyList())
                 PlayerLiveRadioTransport(
                     isPlaying = state.isPlaying,
                     isResolving = state.isResolving,
@@ -1100,8 +1104,11 @@ private fun LevyraNowPlayingContent(
                     compact = compactPlayer,
                     animated = animated,
                     strings = strings,
+                    canSkip = liveRadioSkipAvailable(radioFavorites, track?.id),
                     onStop = viewModel::closePlayer,
-                    onToggle = viewModel::togglePlay
+                    onPrevious = viewModel::previous,
+                    onToggle = viewModel::togglePlay,
+                    onNext = viewModel::next
                 )
             } else {
                 PlayerTransportBar(
@@ -2271,9 +2278,13 @@ private fun PlayerLiveRadioTransport(
     compact: Boolean,
     animated: Boolean,
     strings: LevyraStrings,
+    canSkip: Boolean,
     onStop: () -> Unit,
-    onToggle: () -> Unit
+    onPrevious: () -> Unit,
+    onToggle: () -> Unit,
+    onNext: () -> Unit
 ) {
+    val outline = if (surfaces.amoled) surfaces.outline else Color.Transparent
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -2287,13 +2298,28 @@ private fun PlayerLiveRadioTransport(
             innerCorner = LevyraPlayerDesign.TransportInnerCorner,
             contentDescription = strings.close,
             animated = animated,
-            outline = if (surfaces.amoled) surfaces.outline else Color.Transparent,
+            outline = outline,
             onClick = onStop
         ) {
             PlayerIcon(Icons.Rounded.Stop, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
         }
+        if (canSkip) {
+            PlayerSegmentButton(
+                position = LevyraSegment.Middle,
+                weight = 1f,
+                container = surfaces.control,
+                innerCorner = LevyraPlayerDesign.TransportInnerCorner,
+                contentDescription = strings.previous,
+                animated = animated,
+                outline = outline,
+                haptic = LevyraHapticAction.Transport,
+                onClick = onPrevious
+            ) {
+                PlayerIcon(Icons.Rounded.SkipPrevious, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
+            }
+        }
         PlayerSegmentButton(
-            position = LevyraSegment.Trailing,
+            position = if (canSkip) LevyraSegment.Middle else LevyraSegment.Trailing,
             weight = 2f,
             container = surfaces.hero,
             innerCorner = LevyraPlayerDesign.TransportInnerCorner,
@@ -2308,6 +2334,21 @@ private fun PlayerLiveRadioTransport(
                 tint = surfaces.heroContent,
                 modifier = Modifier.size(LevyraPlayerDesign.TransportPlayGlyph)
             )
+        }
+        if (canSkip) {
+            PlayerSegmentButton(
+                position = LevyraSegment.Trailing,
+                weight = 1f,
+                container = surfaces.control,
+                innerCorner = LevyraPlayerDesign.TransportInnerCorner,
+                contentDescription = strings.next,
+                animated = animated,
+                outline = outline,
+                haptic = LevyraHapticAction.Transport,
+                onClick = onNext
+            ) {
+                PlayerIcon(Icons.Rounded.SkipNext, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
+            }
         }
     }
 }
