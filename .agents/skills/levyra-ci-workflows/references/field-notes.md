@@ -35,3 +35,10 @@
   clean base.
 - Bash heredocs containing apostrophes break the command hook here; write files
   with an editor tool or a script file instead.
+
+## Issue assistant
+- GitHub Models was retired on 2026-07-30. `models.github.ai` now answers
+  `200 text/plain` `OK` to every path, so `issue_assistant.mjs` always falls
+  back to `buildFallbackReply` (#1536). That reply must read the title too:
+  app crash reports put the version in the title and carry logs and device in
+  the body.

@@ -122,3 +122,21 @@ caused real regressions.
   belongs to. The GitHub preview keeps the whole summary at the top and the
   runtime/memory tail at the bottom; the middle of the full trace is what gets
   cut.
+- Library ANR/OOM (#1536): `LevyraLibraryScreen` rebuilt the whole catalog in
+  composition whenever `LibraryViewModel.browse` was still null, while the
+  view model built the same snapshot on `Dispatchers.Default`. Reproduced with
+  the signed 3.2.9 APK on the 4 GB API 34 AVD (192 MB heap) and an inflated DB
+  (5,000 favorites, 20,000 playlist rows, 30,000 listens): tapping Library 4 s
+  after a cold start froze the main thread for about 11 s (Davey 15.5 s, 666
+  skipped frames) with the heap at 192 of 196 MB. Opening Library after the
+  startup burst settled at 77 MB. Show a loader until the view model snapshot
+  exists; never build it during composition. A/B on F-Droid R8 builds of the
+  same main, 8 runs each: before, 4 runs froze 12-16 s; after, none passed
+  5 s. One run after the fix still hit OOM at 192 MB: the startup live set
+  (all 30,000 listen events loaded through Room, 40 playlists at 27.5 MB) is
+  the remaining small-heap risk. Loading the 365-day `eventsWindow` after
+  `mostPlayedTracks` in `refreshListeningPulse` did not help (8 runs: median
+  peak 168 MB and 1 OOM, against 143 MB and 0 OOM); only paging or SQL
+  aggregation of listen history would shrink that set. Sample `kill -3` every ~1.2 s
+  during a freeze and retrace with the release `mapping.txt` artifact of the
+  release run: one sample can blame unrelated startup work.
