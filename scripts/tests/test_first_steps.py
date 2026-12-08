@@ -6,10 +6,30 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+class _SvgValidator(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.root_tag: str | None = None
+        self.root_attrs: dict[str, str | None] = {}
+        self.closed_svg = False
+        self.has_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self.root_tag is None:
+            self.root_tag = tag
+            self.root_attrs = dict(attrs)
+        if tag == "title":
+            self.has_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "svg":
+            self.closed_svg = True
 
 
 class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
@@ -28,8 +48,17 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
                 rel = f"docs/assets/{name}{suffix}.svg"
                 asset = ROOT / rel
                 self.assertTrue(asset.is_file(), f"missing asset {rel}")
-                root = ET.fromstring(asset.read_text(encoding="utf-8"))
-                self.assertTrue(root.tag.endswith("svg"))
+                raw = asset.read_text(encoding="utf-8")
+                self.assertNotIn("<!DOCTYPE", raw.upper())
+                self.assertNotIn("<!ENTITY", raw.upper())
+                parser = _SvgValidator()
+                parser.feed(raw)
+                parser.close()
+                self.assertEqual(parser.root_tag, "svg")
+                self.assertTrue(parser.closed_svg)
+                self.assertTrue(parser.has_title)
+                self.assertEqual(parser.root_attrs.get("role"), "img")
+                self.assertTrue(parser.root_attrs.get("viewbox"))
                 self.assertIn(rel, readme)
 
     def test_welcome_workflow_enforces_security_boundaries(self) -> None:
