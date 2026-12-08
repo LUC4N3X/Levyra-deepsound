@@ -1371,7 +1371,6 @@
     <string name="core_your_orbit_setting">วงโคจรของคุณ</string>
     <string name="core_your_sound">เสียงของคุณ</string>
     <string name="core_your_sound_subtitle">วิธีที่คุณฟังจริง ๆ</string>
-
     <!-- Runtime messages, states and units -->
     <string name="core_app_font">แบบอักษรของแอป</string>
     <string name="core_app_font_subtitle">เลือกแบบอักษรที่ใช้ทั่วทั้ง Levyra</string>
@@ -1411,7 +1410,6 @@
     <string name="core_replay_period_day_unit">วัน</string>
     <string name="library_duration_hour_unit">ชม.</string>
     <string name="library_duration_minute_unit">น.</string>
-
     <!-- Player deck short labels -->
     <string name="player_deck_short_artwork">Turntable</string>
     <string name="player_deck_short_cinema">Cinema</string>
@@ -1422,7 +1420,6 @@
     <string name="player_deck_short_immersive">Apple</string>
     <string name="player_deck_short_pulse">Late Night</string>
     <string name="player_deck_short_stack">Stack</string>
-
     <!-- Moods -->
     <string name="mood_chill_subtitle">นุ่มนวลและสงบ</string>
     <string name="mood_chill_title">ชิลล์</string>
@@ -1440,7 +1437,6 @@
     <string name="mood_party_title">ปาร์ตี้</string>
     <string name="mood_sad_subtitle">ความรู้สึกที่ค่อย ๆ ไหล</string>
     <string name="mood_sad_title">อารมณ์เศร้า</string>
-
     <!-- Music tastes -->
     <string name="taste_chill">ชิลล์</string>
     <string name="taste_electro">อิเล็กทรอนิกส์</string>
@@ -1454,7 +1450,6 @@
     <string name="taste_rnb">R&amp;B</string>
     <string name="taste_rock">ร็อก</string>
     <string name="taste_sad">เพลงเศร้า</string>
-
     <!-- Plurals -->
     <plurals name="core_track_count">
         <item quantity="other">%1$s เพลง</item>
