@@ -529,6 +529,7 @@
     "a8a2a618": { "sig": "Ka(26,8738,INPUT)", "nClass": "Ja", "sts": 20789, "aliases": ["cc815c41"] },
     "e68c4230": { "sig": "fh(26,8738,INPUT)", "nClass": "eh", "sts": 20789, "aliases": ["a68f836a"] },
     "81440408": { "sig": "dEa(1,5671,INPUT)", "nClass": "mi", "sts": 20790, "aliases": ["db42851b"] },
-    "4650dcd7": { "sig": "YR(16,278,INPUT)", "nClass": "Ou", "sts": 20791, "aliases": ["be5e899b"] }
+    "4650dcd7": { "sig": "YR(16,278,INPUT)", "nClass": "Ou", "sts": 20791, "aliases": ["be5e899b"] },
+    "65ba00d2": { "sig": "Pd(40,4051,INPUT)", "nClass": "mz", "sts": 20793, "aliases": ["e55db50d"] }
   }
 }
