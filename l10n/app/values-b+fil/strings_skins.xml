@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Genre</string>
     <string name="apple_artist_hometown">Bayang pinagmulan</string>
     <string name="apple_artist_top_videos">Mga nangungunang video</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Awtomatikong pag-scroll</string>
     <string name="apple_lyrics_lyrics_style">Estilo ng lyrics</string>
     <string name="apple_lyrics_original_lyrics">Orihinal na lyrics</string>
     <string name="apple_lyrics_skin_default">Default ng tema</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artist</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Playlist</string>
     <string name="apple_music_search_song">Kanta</string>
     <string name="apple_music_search_top_results">Mga nangungunang resulta</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Hindi ma-load ang listahang ito.</string>
     <string name="apple_music_editorial_offline">Ipinapakita ang mga huling na-save na editorial na seksyon.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d kanta</string>
     <string name="apple_music_songs_one">%1$d kanta</string>
     <string name="apple_music_updated">Na-update</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Isang madilim na listening room. Nakatayo ang mga sleeve sa istante na may tunay na lalim at bawat record ay lumalapag sa turntable.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Ilapat</string>
     <string name="color_picker_brightness_label">Liwanag</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Bago</string>
     <string name="color_picker_subtitle">Pindutin ang palette o i-drag para baguhin ang tono, tingkad at liwanag</string>
     <string name="color_picker_title">Tagapili ng kulay</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Pinagsasama ang mini player at navigation bar sa isang compact na dock habang nag-i-scroll. Mag-scroll pataas para palakihin itong muli.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Kung paano tumutugon ang mini player at navigation bar habang nag-i-scroll ka.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Epekto sa pag-scroll</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Isara ang navigation</string>
     <string name="floating_nav_expand">Buksan ang navigation</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Isang nalilipat na panel sa gilid ng screen para mabilis na marating ang bawat seksyon. I-drag ito pataas o pababa, o sa kabuuan ng screen para magpalit ng gilid.</string>
     <string name="floating_nav_switch_side">Ilipat sa kabilang gilid</string>
     <string name="floating_nav_title">Lumulutang na sidebar</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">I-on ang Liquid Glass sa interface settings para magamit ang mga kontrol na ito.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Tint</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Transparency</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Idagdag</string>
     <string name="home_composition_albums_for_you">Mga album na pinili mula sa pinakikinggan mo.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Mga kulay, player, navigation at buong library mo.</string>
     <string name="home_composition_to_add">Puwedeng idagdag</string>
     <string name="home_composition_trending_artists">Mga artist na pinakikinggan ngayon.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Advanced</string>
     <string name="home_studio_apply">Ilapat</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Istilo</string>
     <string name="home_studio_subtitle">Mga istilo, seksyon at layout</string>
     <string name="home_studio_title">I-customize ang Home</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Batay sa iyong pinapakinggan</string>
     <string name="home_subtitle_chart_market">Pinakapinakikinggan ngayon</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Mga bagong pangalang tuklasin</string>
     <string name="home_subtitle_trending_artists">Sikat malapit sa iyo</string>
     <string name="home_subtitle_trending_videos">Trending ngayon</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Hitsura</string>
     <string name="mini_player_studio_artwork_shape">Hugis ng cover</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editorial</string>
     <string name="mini_player_studio_typo_standard">Karaniwan</string>
     <string name="mini_player_studio_typography">Typography</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">History</string>
     <string name="mono_home_all">Lahat</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Para sa iyo</string>
     <string name="mono_home_tracks_count">%d kanta</string>
     <string name="mono_home_trending_overline">Trending</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Madilim na minimalismo na inuuna ang musika. Monochrome na typography, iisang ice accent at dock na sumasabay sa iyo.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Estilo</string>
     <string name="mood_style_values_1">Halo</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Masaya</string>
     <string name="mood_style_values_8">Ang taas ng kurba ay ang enerhiya. Ang tono ay kung gaano kalungkot o kasaya ang dating ng mga kanta sa puntong ito. Pareho lang silang pumipili ng kanta at hindi kailanman binabago ang bilis o tono ng tunog.</string>
     <string name="mood_style_values_9">Punto {n}: enerhiya {e}%, tono {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Mga advanced na opsyon</string>
     <string name="navigation_studio_artwork_hint">Sinusundan ng mga kulay ang cover ng kantang tumutugtog.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutral</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Matingkad</string>
-
     <!-- Prism -->
     <string name="prism_accent">Accent</string>
     <string name="prism_appearance">Hitsura</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Mga graphite na slab, matatalim na diagonal at matapang na banda na kumukuha ng kulay mula sa cover.</string>
     <string name="prism_translucency">Mga translucent na effect</string>
     <string name="prism_you_tube_music_body">Hindi opisyal na tema. Itim na surface, mga gradient na kinulayan ng cover, mga mood chip, mga column ng mabilisang pili, patag na mini player sa tab bar at player na kinulayan ng cover. Hindi kaanib o inendorso ng Google o YouTube.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Album ng linggo</string>
     <string name="qobuz_skin_artist">Artist</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Kanta</string>
     <string name="qobuz_skin_welcome_body">Isang mix na ginagawa ng Levyra para lang sa iyo mula sa mga pinakikinggan mo.</string>
     <string name="qobuz_skin_welcome_title">Aking Soundtrack</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Mga account at serbisyo</string>
     <string name="settings_hub_advanced">Advanced</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">System</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Kailan magda-download</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Ang orihinal na interface ng Levyra kasama ang personal mong mga setting.</string>
     <string name="skin_managed">Nocturne 78 ang namamahala sa hitsura. Lumipat sa Levyra Default para baguhin ito. Naka-save ang mga dati mong pinili.</string>
     <string name="skin_nocturne_body">AMOLED na itim, graphite at amber.</string>
     <string name="skin_title">Hitsura</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth headphones</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth speaker</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">I-save</string>
     <string name="smart_audio_smart_subtitle">Sumusunod ang tunog sa device na ginagamit mo</string>
     <string name="smart_audio_smart_title">Mga Smart Audio Profile</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Balanse</string>
     <string name="smart_music_adaptive_boost_now">Lakas ngayon</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Malambing</string>
     <string name="smart_music_tone_tense">Tensiyonado</string>
     <string name="smart_music_tone_warm">Mainit</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Audio visualizer</string>
     <string name="spectrum_analyzer">Analyzer (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Mga frequency sa paglipas ng oras: mas maliwanag, mas malakas</string>
     <string name="spectrum_subtitle">Gumagalaw kasabay ng musika sa ibaba ng player</string>
     <string name="spectrum_title">Visualizer</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: ang araw-araw mong update ng pinakapinapakinggang mga kanta ngayon.</string>
     <string name="spotify_chart_done">Tapos na</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Kasama ang %1$s at marami pa</string>
     <string name="spotify_chart_search">Maghanap</string>
     <string name="spotify_chart_sort">I-sort</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Smart Music Profile</string>
     <string name="spotify_home_choose_artists">Mga artist</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Mga album at single</string>
     <string name="spotify_home_popular_artists">Mga trending na artist</string>
     <string name="spotify_home_popular_radio">Tuloy-tuloy na radyo</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alpabetiko</string>
     <string name="spotify_library_creator">Gumawa</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Kamakailang idinagdag</string>
     <string name="spotify_library_recents">Kamakailan</string>
     <string name="spotify_library_sort_by">Ayusin ayon sa</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Mga bagong release para sa iyo</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Tungkol</string>
     <string name="spotify_skin_about_artist">Tungkol sa artist</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Katulad ng %s</string>
     <string name="spotify_skin_songs_by">Mga kanta ni %s</string>
     <string name="spotify_skin_swipe_hint">Mag-swipe pataas para makakita pa</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Mga top na kanta</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Accent</string>
     <string name="theme_library_background">Background</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Pangalawa</string>
     <string name="theme_library_selected">Napili</string>
     <string name="theme_library_surface">Mga surface</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Pag-crop ng cover</string>
     <string name="visual_craft_artwork_crop_subtitle">Paano pinupuno ng mga cover na hindi parisukat ang mga parisukat na frame</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Mga kulay ng cover</string>
     <string name="visual_craft_tone_midnight">Hatinggabi</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Hindi available ang mga kulay ng wallpaper sa device na ito. Ginagamit ang mga kulay ng tema ng Levyra.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Idagdag</string>
     <string name="widget_studio_add_unsupported">Hindi sinusuportahan ng launcher ang pagdagdag mula sa app. Pindutin nang matagal ang home screen at buksan ang Widgets.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Sa iyong home screen</string>
     <string name="widget_studio_your_widgets_hint">I-tap ang widget para i-customize. Bawat isa ay may sariling itsura.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Tungkol</string>
     <string name="you_tube_music_skin_daily_discovery">Ang pang-araw-araw mong tuklas</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Mag-subscribe</string>
     <string name="you_tube_music_skin_up_next">Susunod</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Ginawa mo</string>
     <string name="youtube_music_home_load_failed">Hindi ma-load ang musika mo.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Nag-expire na ang session mo sa YouTube Music.</string>
     <string name="youtube_music_home_source">Mula sa YouTube Music account mo</string>
     <string name="youtube_music_home_title">Ang musika mo</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Ginagamit</string>
     <string name="youtube_music_link_add_account">Magdagdag ng account</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Hindi maabot ang computer. Tiyaking nasa iisang network ang dalawa at nasa screen pa ang code.</string>
     <string name="youtube_music_link_use_account">Gamitin ang account na ito</string>
     <string name="youtube_music_link_waiting">Hinihintay ang phone mo</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Mga account</string>
     <string name="youtube_music_add_account">Magdagdag ng account</string>
