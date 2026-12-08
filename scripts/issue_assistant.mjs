@@ -109,9 +109,15 @@ export function buildFallbackReply(issue) {
     return 'Thanks for sharing this suggestion. The maintainer will review it as soon as possible.';
   }
 
+  const report = `${String(issue?.title ?? '')}\n${body}`;
+  const hasVersion = /\b\d+\.\d+\.\d+\b/.test(report);
+  if (hasVersion && isLevyraCrashReport(body)) {
+    return 'Thanks for sending this crash report. It already includes the logs, the Levyra version and the device details the maintainer needs to investigate.';
+  }
+
   const missing = [];
-  if (!/\b\d+\.\d+\.\d+\b/.test(body)) missing.push('your Levyra version');
-  if (!/(android|windows|linux|ubuntu|fedora|debian|pixel|samsung|xiaomi|oneplus)/i.test(body)) {
+  if (!hasVersion) missing.push('your Levyra version');
+  if (!/(android|windows|linux|ubuntu|fedora|debian|pixel|samsung|xiaomi|oneplus)/i.test(report)) {
     missing.push('your device or OS');
   }
   const hasSteps = /(?:^\s*(?:\d+[.)]|[-*])\s+\S|\b(?:steps to reproduce|how to reproduce|reproduction|repro|when i|after i|if i)\b)/im.test(body);
@@ -121,6 +127,10 @@ export function buildFallbackReply(issue) {
     return `Thanks for reporting this. Could you reply with ${missing.join(', ')} so the maintainer can investigate faster?`;
   }
   return 'Thanks for reporting this issue and sharing the details. If you have crash logs or a short screen recording to add, reply here.';
+}
+
+export function isLevyraCrashReport(body) {
+  return /^Crash time \(UTC\):/m.test(String(body ?? ''));
 }
 
 export function selectTrustedReply(rawModelReply, issue) {

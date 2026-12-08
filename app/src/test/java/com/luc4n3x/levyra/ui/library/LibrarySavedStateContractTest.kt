@@ -33,6 +33,16 @@ class LibrarySavedStateContractTest {
     }
 
     @Test
+    fun `library catalog is never built during composition`() {
+        val dispatcher = functionBody("internal fun LevyraLibraryScreen(")
+
+        assertTrue(dispatcher.contains("viewModel.browse.collectAsStateWithLifecycle()"))
+        assertFalse(dispatcher.contains("buildSnapshot("))
+        assertFalse(dispatcher.contains("buildLibraryCatalog("))
+        assertTrue(dispatcher.contains("LibraryCatalogLoading()"))
+    }
+
+    @Test
     fun `browse screen owns its launchers and never returns early`() {
         val browse = functionBody("private fun LevyraLibraryBrowseScreen(")
 

@@ -104,6 +104,7 @@ import com.luc4n3x.levyra.domain.offlineDownloadStageOf
 import com.luc4n3x.levyra.ui.LevyraHorizontalSafeInsets
 import com.luc4n3x.levyra.ui.components.LevyraConnectedPosition
 import com.luc4n3x.levyra.ui.components.LevyraExpressiveScrollbar
+import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.domain.DownloadedTrack
 import com.luc4n3x.levyra.domain.DownloadOwnership
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
@@ -136,7 +137,6 @@ import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 import com.luc4n3x.levyra.viewmodel.LibraryViewModel
-import com.luc4n3x.levyra.viewmodel.libraryBrowseInput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.ui.i18n.LevyraStoryPostCatalog
 import com.luc4n3x.levyra.viewmodel.StoryPostImportState
@@ -312,21 +312,7 @@ internal fun LevyraLibraryScreen(
     backEnabled: Boolean = true,
     atelierShelf: @Composable (onOpenCollection: () -> Unit) -> Unit = {}
 ) {
-    val preparedBrowse by viewModel.browse.collectAsStateWithLifecycle()
-    val browse = preparedBrowse ?: remember(
-        state.favorites,
-        state.favoriteTimestamps,
-        state.playlists,
-        state.downloads,
-        state.recentListens,
-        state.mostPlayedTracks,
-        state.followedArtists,
-        state.interfaceSettings.librarySort,
-        state.interfaceSettings.librarySortDirection
-    ) {
-        libraryBrowseInput(state).buildSnapshot()
-    }
-    val catalog = browse.catalog
+    val browse = viewModel.browse.collectAsStateWithLifecycle().value
 
     var qobuzTools by rememberSaveable { mutableStateOf(false) }
     var atelierOnShelf by rememberSaveable { mutableStateOf(true) }
@@ -334,31 +320,39 @@ internal fun LevyraLibraryScreen(
     var categoryName by categoryNameState
     if (com.luc4n3x.levyra.ui.theme.LevyraIsAtelier && !qobuzTools) {
         BackHandler(enabled = backEnabled && !atelierOnShelf) { atelierOnShelf = true }
-        if (atelierOnShelf) {
-            atelierShelf { atelierOnShelf = false }
-        } else {
-            AtelierLibraryScreen(viewModel, state, catalog, onOpenDownloads, { qobuzTools = true }, { atelierOnShelf = true }, backEnabled)
+        when {
+            atelierOnShelf -> atelierShelf { atelierOnShelf = false }
+            browse == null -> LibraryCatalogLoading()
+            else -> AtelierLibraryScreen(viewModel, state, browse.catalog, onOpenDownloads, { qobuzTools = true }, { atelierOnShelf = true }, backEnabled)
         }
         return
     }
     if (com.luc4n3x.levyra.ui.theme.LevyraIsQobuz && !qobuzTools) {
-        QobuzLibraryScreen(
-            viewModel = viewModel,
-            state = state,
-            catalog = catalog,
-            onOpenDownloads = onOpenDownloads,
-            onOpenDevice = {
-                categoryName = LibraryCategory.Device.name
-                qobuzTools = true
-            },
-            onOpenTools = {
-                categoryName = LibraryCategory.Overview.name
-                qobuzTools = true
-            }
-        )
+        if (browse == null) {
+            LibraryCatalogLoading()
+        } else {
+            QobuzLibraryScreen(
+                viewModel = viewModel,
+                state = state,
+                catalog = browse.catalog,
+                onOpenDownloads = onOpenDownloads,
+                onOpenDevice = {
+                    categoryName = LibraryCategory.Device.name
+                    qobuzTools = true
+                },
+                onOpenTools = {
+                    categoryName = LibraryCategory.Overview.name
+                    qobuzTools = true
+                }
+            )
+        }
         return
     }
     BackHandler(enabled = backEnabled && (com.luc4n3x.levyra.ui.theme.LevyraIsQobuz || com.luc4n3x.levyra.ui.theme.LevyraIsAtelier) && qobuzTools) { qobuzTools = false }
+    if (browse == null) {
+        LibraryCatalogLoading()
+        return
+    }
     LevyraLibraryBrowseScreen(
         viewModel = viewModel,
         state = state,
@@ -368,6 +362,13 @@ internal fun LevyraLibraryScreen(
         onOpenYoutubeMusic = onOpenYoutubeMusic,
         backEnabled = backEnabled
     )
+}
+
+@Composable
+private fun LibraryCatalogLoading() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        LevyraLoadingIndicator(modifier = Modifier.size(48.dp))
+    }
 }
 
 @Composable
