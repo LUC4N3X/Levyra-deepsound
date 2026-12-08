@@ -1331,6 +1331,7 @@ class PlaybackService : MediaLibraryService() {
             )
             .setHandleAudioBecomingNoisy(true)
             .build()
+            .raisePlaybackThreadPriority()
         player.addListener(stabilitySignals)
         player.addListener(loadControl)
         player.addAnalyticsListener(stabilitySignals)
@@ -3655,6 +3656,7 @@ class PlaybackService : MediaLibraryService() {
         }
         return builder
             .build()
+            .raisePlaybackThreadPriority()
             .also { transitionPlayer ->
                 preferredAudioRouteKey
                     ?.let { findLevyraAudioOutputDevice(audioManager, it) }
