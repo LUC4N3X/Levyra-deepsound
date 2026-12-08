@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Genre</string>
     <string name="apple_artist_hometown">Kampung halaman</string>
     <string name="apple_artist_top_videos">Video teratas</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Tatal automatik</string>
     <string name="apple_lyrics_lyrics_style">Gaya lirik</string>
     <string name="apple_lyrics_original_lyrics">Lirik asal</string>
     <string name="apple_lyrics_skin_default">Lalai tema</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artis</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Senarai main</string>
     <string name="apple_music_search_song">Lagu</string>
     <string name="apple_music_search_top_results">Hasil teratas</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Senarai ini tidak dapat dimuatkan.</string>
     <string name="apple_music_editorial_offline">Menunjukkan bahagian editorial terakhir yang disimpan.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d lagu</string>
     <string name="apple_music_songs_one">%1$d lagu</string>
     <string name="apple_music_updated">Dikemas kini</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Bilik dengar yang gelap. Sampul berdiri di rak dengan kedalaman sebenar dan setiap piring hitam mendarat di atas pemain piring.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Guna</string>
     <string name="color_picker_brightness_label">Kecerahan</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Baharu</string>
     <string name="color_picker_subtitle">Sentuh palet atau seret untuk melaraskan rona, ketepuan dan kecerahan</string>
     <string name="color_picker_title">Pemilih warna</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Menggabungkan pemain mini dan bar navigasi menjadi dok padat semasa menatal. Tatal ke atas untuk mengembangkannya semula.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Cara pemain mini dan bar navigasi bertindak balas semasa anda menatal.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Kesan tatal</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Tutup navigasi</string>
     <string name="floating_nav_expand">Buka navigasi</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Panel boleh alih di tepi skrin untuk akses pantas ke setiap bahagian. Seret ke atas atau bawah, atau merentasi skrin untuk bertukar sisi.</string>
     <string name="floating_nav_switch_side">Alih ke sisi lain</string>
     <string name="floating_nav_title">Bar sisi terapung</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Kabur</string>
     <string name="glass_studio_disabled_note">Hidupkan Liquid Glass dalam tetapan antara muka untuk menggunakan kawalan ini.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Rona</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Ketelusan</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Tambah</string>
     <string name="home_composition_albums_for_you">Album dipilih daripada apa yang anda dengar.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Warna, pemain, navigasi dan seluruh pustaka anda.</string>
     <string name="home_composition_to_add">Untuk ditambah</string>
     <string name="home_composition_trending_artists">Artis yang sedang didengari orang.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Lanjutan</string>
     <string name="home_studio_apply">Guna</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Gaya</string>
     <string name="home_studio_subtitle">Gaya, bahagian dan susun atur</string>
     <string name="home_studio_title">Sesuaikan Laman Utama</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Berdasarkan pendengaran anda</string>
     <string name="home_subtitle_chart_market">Paling banyak dimainkan kini</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Nama baharu untuk diterokai</string>
     <string name="home_subtitle_trending_artists">Popular berhampiran anda</string>
     <string name="home_subtitle_trending_videos">Sohor kini</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Penampilan</string>
     <string name="mini_player_studio_artwork_shape">Bentuk kulit album</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Editorial</string>
     <string name="mini_player_studio_typo_standard">Standard</string>
     <string name="mini_player_studio_typography">Tipografi</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Sejarah</string>
     <string name="mono_home_all">Semua</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Untuk anda</string>
     <string name="mono_home_tracks_count">%d lagu</string>
     <string name="mono_home_trending_overline">Sohor kini</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Minimalisme gelap dengan muzik di hadapan. Tipografi monokrom, satu aksen ais dan dok yang bergerak bersama anda.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Gaya</string>
     <string name="mood_style_values_1">Campuran</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Ceria</string>
     <string name="mood_style_values_8">Ketinggian lengkung ialah tenaga. Nada menunjukkan sejauh mana lagu terasa sayu atau ceria pada titik ini. Kedua-duanya hanya memilih lagu dan tidak pernah mengubah tempo atau pic.</string>
     <string name="mood_style_values_9">Titik {n}: tenaga {e}%, nada {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Pilihan lanjutan</string>
     <string name="navigation_studio_artwork_hint">Warna mengikut kulit album lagu yang sedang dimainkan.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Neutral</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Terang</string>
-
     <!-- Prism -->
     <string name="prism_accent">Aksen</string>
     <string name="prism_appearance">Penampilan</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Kepingan grafit, pepenjuru tajam dan jalur berani yang mengambil warna daripada kulit album.</string>
     <string name="prism_translucency">Kesan lut sinar</string>
     <string name="prism_you_tube_music_body">Tema tidak rasmi. Permukaan hitam, gradien yang diwarnakan kulit album, cip suasana, lajur pilihan pantas, pemain mini rata di atas bar tab dan pemain yang diwarnakan kulit album. Tidak bergabung dengan atau disokong oleh Google atau YouTube.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Album minggu ini</string>
     <string name="qobuz_skin_artist">Artis</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Lagu</string>
     <string name="qobuz_skin_welcome_body">Campuran yang Levyra bina khas untuk anda daripada apa yang anda mainkan.</string>
     <string name="qobuz_skin_welcome_title">Runut Bunyi Saya</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Akaun dan perkhidmatan</string>
     <string name="settings_hub_advanced">Lanjutan</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Sistem</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Bila hendak muat turun</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Antara muka asal Levyra dengan tetapan peribadi anda.</string>
     <string name="skin_managed">Rupa diuruskan oleh Nocturne 78. Tukar kepada Levyra Default untuk mengubahnya. Pilihan terdahulu disimpan.</string>
     <string name="skin_nocturne_body">Hitam AMOLED, grafit dan ambar.</string>
     <string name="skin_title">Rupa</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Fon kepala Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Pembesar suara Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Simpan</string>
     <string name="smart_audio_smart_subtitle">Bunyi mengikut peranti yang anda gunakan</string>
     <string name="smart_audio_smart_title">Profil audio pintar</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Seimbang</string>
     <string name="smart_music_adaptive_boost_now">Kenaikan semasa</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Lembut</string>
     <string name="smart_music_tone_tense">Tegang</string>
     <string name="smart_music_tone_warm">Hangat</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Visualizer audio</string>
     <string name="spectrum_analyzer">Penganalisis (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekuensi mengikut masa: lebih terang bermakna lebih kuat</string>
     <string name="spectrum_subtitle">Bergerak mengikut muzik di bahagian bawah pemain</string>
     <string name="spectrum_title">Visualizer</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: kemas kini harian lagu paling banyak dimainkan sekarang.</string>
     <string name="spotify_chart_done">Selesai</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Dengan %1$s dan banyak lagi</string>
     <string name="spotify_chart_search">Cari</string>
     <string name="spotify_chart_sort">Susun</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Profil muzik pintar</string>
     <string name="spotify_home_choose_artists">Artis</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Album dan single</string>
     <string name="spotify_home_popular_artists">Artis sohor kini</string>
     <string name="spotify_home_popular_radio">Radio berterusan</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Abjad</string>
     <string name="spotify_library_creator">Pencipta</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Baru ditambah</string>
     <string name="spotify_library_recents">Terkini</string>
     <string name="spotify_library_sort_by">Isih mengikut</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Keluaran baharu untuk anda</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Perihal</string>
     <string name="spotify_skin_about_artist">Perihal artis</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Serupa dengan %s</string>
     <string name="spotify_skin_songs_by">Lagu oleh %s</string>
     <string name="spotify_skin_swipe_hint">Leret ke atas untuk melihat lagi</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Lagu teratas</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Aksen</string>
     <string name="theme_library_background">Latar belakang</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Sekunder</string>
     <string name="theme_library_selected">Dipilih</string>
     <string name="theme_library_surface">Permukaan</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Pemangkasan kulit album</string>
     <string name="visual_craft_artwork_crop_subtitle">Cara kulit album yang bukan segi empat sama mengisi bingkai segi empat sama</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Warna kulit album</string>
     <string name="visual_craft_tone_midnight">Tengah malam</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Warna kertas dinding tidak tersedia pada peranti ini. Warna tema Levyra digunakan sebaliknya.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Tambah</string>
     <string name="widget_studio_add_unsupported">Pelancar tidak menyokong penambahan dari apl. Tekan lama skrin utama dan buka Widget.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Pada skrin utama anda</string>
     <string name="widget_studio_your_widgets_hint">Ketik widget untuk menyesuaikannya. Setiap satu kekal dengan rupanya.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Perihal</string>
     <string name="you_tube_music_skin_daily_discovery">Penemuan harian anda</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Langgan</string>
     <string name="you_tube_music_skin_up_next">Seterusnya</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Dicipta oleh anda</string>
     <string name="youtube_music_home_load_failed">Muzik anda tidak dapat dimuatkan.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Sesi YouTube Music anda telah tamat.</string>
     <string name="youtube_music_home_source">Daripada akaun YouTube Music anda</string>
     <string name="youtube_music_home_title">Muzik anda</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Sedang digunakan</string>
     <string name="youtube_music_link_add_account">Tambah akaun</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Tidak dapat menghubungi komputer. Pastikan kedua-duanya pada rangkaian yang sama dan kod masih dipaparkan.</string>
     <string name="youtube_music_link_use_account">Gunakan akaun ini</string>
     <string name="youtube_music_link_waiting">Menunggu telefon anda</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Akaun</string>
     <string name="youtube_music_add_account">Tambah akaun</string>
