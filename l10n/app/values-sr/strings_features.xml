@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Откривени линкови: {n}</string>
+    <string name="bulk_link_capture_duplicates">Дупликати: {n}</string>
+    <string name="bulk_link_capture_found">Пронађене песме: {n}</string>
+    <string name="bulk_link_capture_no_tracks">У овим линковима није препозната ниједна песма</string>
+    <string name="bulk_link_capture_playlist_name">Прикупљени линкови</string>
+    <string name="bulk_link_capture_resolving">Линкови за проверу: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Сачувај плејлисту</string>
+    <string name="bulk_link_capture_title">Више линкова</string>
+    <string name="bulk_link_capture_unrecognized">Непрепознато: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Виртуелни звучници за слушалице. Опционо; изворни звук када је искључено.</string>
+    <string name="headphone_audio_title">Простор у слушалицама</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Привремено преузима следеће песме у кеш како би се слушање наставило и уз нестабилну везу. Може трошити више података и простора.</string>
+    <string name="advanced_prefetch_mobile_description">Унапред учитава следеће песме и преко мобилних података. Може потрошити доста података.</string>
+    <string name="advanced_prefetch_mobile_title">Користи мобилне податке</string>
+    <string name="advanced_prefetch_off">Искључено</string>
+    <string name="advanced_prefetch_title">Напредно претходно учитавање</string>
+    <string name="advanced_prefetch_tracks_template">Песме: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Још од %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Откажи преузимање</string>
+    <string name="artist_catalog_cancel_download_body">Већ преузете песме остају на уређају. Песме у реду чекања неће бити преузете.</string>
+    <string name="artist_catalog_cancel_download_title">Отказати преузимање?</string>
+    <string name="artist_catalog_download_all_songs">Преузми све песме</string>
+    <string name="artist_catalog_download_started_hint">Преузимање је почело. Поново додирни Преузми да га откажеш</string>
+    <string name="artist_catalog_keep_downloading">Настави</string>
+    <string name="artist_catalog_play_all_songs">Пусти све песме</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Репродукција</string>
+    <string name="audio_tabs_smart">Паметно</string>
+    <string name="audio_tabs_sound">Звук</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Анализиране песме</string>
+    <string name="auto_mix_analysis_cache">Кеш анализа</string>
+    <string name="auto_mix_automatic">Аутоматски стил</string>
+    <string name="auto_mix_automatic_detail">Бира beat mix, петљу, bass swap или filter sweep за сваки пар песама</string>
+    <string name="auto_mix_balanced">Уравнотежен</string>
+    <string name="auto_mix_beats">откуцаја</string>
+    <string name="auto_mix_cancel">Откажи</string>
+    <string name="auto_mix_clear">Обриши</string>
+    <string name="auto_mix_club">Клупски</string>
+    <string name="auto_mix_crossfade">Претапање</string>
+    <string name="auto_mix_delete">Избриши</string>
+    <string name="auto_mix_description">Прелази усклађени са ритмом, анализирани на овом уређају. Када се две песме не уклапају, користи се обично претапање.</string>
+    <string name="auto_mix_download">Преузми</string>
+    <string name="auto_mix_downloading">Преузимање</string>
+    <string name="auto_mix_failed">Преузимање није успело</string>
+    <string name="auto_mix_gapless">Без пауза</string>
+    <string name="auto_mix_harmonic">Хармонијско миксовање</string>
+    <string name="auto_mix_harmonic_detail">Даје предност прелазима између компатибилних тоналитета</string>
+    <string name="auto_mix_installed">Инсталирано</string>
+    <string name="auto_mix_intensity">Интензитет микса</string>
+    <string name="auto_mix_key">Тоналитет</string>
+    <string name="auto_mix_length">Трајање</string>
+    <string name="auto_mix_loop">Петља</string>
+    <string name="auto_mix_model">Неуронски модел ритма</string>
+    <string name="auto_mix_model_detail">Опционо преузимање. Побољшава препознавање откуцаја и првих доба такта; без њега се користи анализа сигнала.</string>
+    <string name="auto_mix_neural">Неуронска анализа</string>
+    <string name="auto_mix_not_installed">Није инсталирано</string>
+    <string name="auto_mix_now_playing">Сада свира</string>
+    <string name="auto_mix_off">Искључено</string>
+    <string name="auto_mix_phase_analyzing">Анализа песама</string>
+    <string name="auto_mix_phase_fallback">Користи се обично претапање</string>
+    <string name="auto_mix_phase_idle">Чека се следећи прелаз</string>
+    <string name="auto_mix_phase_mixing">Миксовање</string>
+    <string name="auto_mix_phase_off">AutoMix је искључен</string>
+    <string name="auto_mix_phase_ready">Прелаз је спреман</string>
+    <string name="auto_mix_phase_unavailable">Паузирано: није компатибилно са тренутним подешавањима репродукције</string>
+    <string name="auto_mix_signal">Анализа сигнала</string>
+    <string name="auto_mix_smart_loop_detail">Понавља 4 до 32 откуцаја краја када следећој песми треба дужи увод</string>
+    <string name="auto_mix_studio_detail">Приказ уживо тренутног прелаза</string>
+    <string name="auto_mix_subtle">Суптилан</string>
+    <string name="auto_mix_tempo_change">Промена темпа</string>
+    <string name="auto_mix_transition">Прелаз</string>
+    <string name="auto_mix_transition_point">Тачка прелаза</string>
+    <string name="auto_mix_transitions">Прелази</string>
+    <string name="auto_mix_unsupported">Није укључено у ову верзију. Користи се анализа сигнала.</string>
+    <string name="auto_mix_up_next">Следеће</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Download liked songs automatically</string>
+    <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
+    <string name="automation_automation">Automation</string>
+    <string name="automation_bedtime">Bedtime schedule</string>
+    <string name="automation_bedtime_subtitle">Start the sleep timer automatically</string>
+    <string name="automation_bluetooth_resume">Resume playback on Bluetooth reconnect</string>
+    <string name="automation_bluetooth_resume_subtitle">Only after a pause caused by losing the audio device</string>
+    <string name="automation_choose_csv">Choose CSV</string>
+    <string name="automation_duration">Duration</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Lower the volume before playback stops</string>
+    <string name="automation_import_failed">Import failed</string>
+    <string name="automation_importing">Importing…</string>
+    <string name="automation_matched">Matched</string>
+    <string name="automation_pause_on_mute">Pause when volume is muted</string>
+    <string name="automation_pause_on_mute_subtitle">Pause playback when the media volume reaches zero</string>
+    <string name="automation_playlist_name_label">Playlist name</string>
+    <string name="automation_repeat">Repeat</string>
+    <string name="automation_skip_unrecoverable">Skip track after unrecoverable playback error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Only after the normal recovery attempts have failed</string>
+    <string name="automation_spotify_csv_subtitle">Create a playlist from an exported Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Import from Spotify</string>
+    <string name="automation_start_time">Start time</string>
+    <string name="automation_unmatched">Not matched</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Шта сваки град слуша управо сада</string>
+    <string name="city_charts_title">Листе градова</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">По расположењу, жанру и деценији</string>
+    <string name="curated_collections_browse_title">Још плејлиста</string>
+    <string name="curated_collections_decades_subtitle">Музика кроз деценије</string>
+    <string name="curated_collections_decades_title">Деценије</string>
+    <string name="curated_collections_everyday_subtitle">Плејлисте за твој дан</string>
+    <string name="curated_collections_everyday_title">За сваки тренутак</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Одабране плејлисте</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Ова листа није учитана</string>
+    <string name="daily_top100_global">Свет</string>
+    <string name="daily_top100_mark">Топ</string>
+    <string name="daily_top100_retry">Покушај поново</string>
+    <string name="daily_top100_subtitle">Најслушаније песме, земљу по земљу</string>
+    <string name="daily_top100_title">Топ 100 · Данас</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Активно</string>
+    <string name="device_integration_atomic_island_detail">Наслов, извођач и протекло време на острву</string>
+    <string name="device_integration_automatic">Њиме управља систем</string>
+    <string name="device_integration_background_detail">Отвори подешавања батерије и аутоматског покретања телефона како систем никада не би зауставио музику у позадини.</string>
+    <string name="device_integration_background_title">Репродукција у позадини</string>
+    <string name="device_integration_notifications_off">Обавештења за Levyra су искључена</string>
+    <string name="device_integration_now_bar_detail">Репродукција у Now Bar траци закључаног екрана помоћу MediaSession</string>
+    <string name="device_integration_open_notifications">Подешавања обавештења</string>
+    <string name="device_integration_oplus_lyrics_detail">Временски усклађени стихови за системски панел медија</string>
+    <string name="device_integration_standard_detail">Контроле у обавештењу, на закључаном екрану, преко Bluetooth-а и у Android Auto-у помоћу MediaSession</string>
+    <string name="device_integration_subtitle">Levyra препознаје твој телефон и аутоматски користи мултимедијалне функције које систем заиста нуди.</string>
+    <string name="device_integration_super_island_detail">Синхронизовани стихови и напредак на острву током репродукције</string>
+    <string name="device_integration_title">Интеграција са уређајем</string>
+    <string name="device_integration_unavailable">Није доступно на овом уређају</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Откриј за себе</string>
+    <string name="discovery_values_1">Нова музика одабрана према твом укусу</string>
+    <string name="discovery_values_10">Додато у открића недеље</string>
+    <string name="discovery_values_11">Сачувано ове недеље</string>
+    <string name="discovery_values_12">Ново издање</string>
+    <string name="discovery_values_13">Од извођача ког пратиш</string>
+    <string name="discovery_values_14">Зато што слушаш {track}</string>
+    <string name="discovery_values_15">Слични извођачи</string>
+    <string name="discovery_values_16">Популарно у твојој близини</string>
+    <string name="discovery_values_17">Избор уредника</string>
+    <string name="discovery_values_18">Тражим нову музику за тебе…</string>
+    <string name="discovery_values_19">Препоруке нису учитане.</string>
+    <string name="discovery_values_2">Почни откривање</string>
+    <string name="discovery_values_20">Покушај поново</string>
+    <string name="discovery_values_21">Засад си видео све. Врати се касније по нове предлоге.</string>
+    <string name="discovery_values_22">Исечак ове песме није доступан.</string>
+    <string name="discovery_values_23">Превуци удесно за чување, улево за прескакање</string>
+    <string name="discovery_values_24">Отвори сачувана открића</string>
+    <string name="discovery_values_25">{title} – {artist}</string>
+    <string name="discovery_values_26">Песма није сачувана.</string>
+    <string name="discovery_values_27">Затвори</string>
+    <string name="discovery_values_28">Нови предлози</string>
+    <string name="discovery_values_29">Учитавање исечка…</string>
+    <string name="discovery_values_3">Сачувај</string>
+    <string name="discovery_values_30">Твоје дневно откриће</string>
+    <string name="discovery_values_31">Слично као {track} – {artist}</string>
+    <string name="discovery_values_32">За обожаваоце: {artist}</string>
+    <string name="discovery_values_4">Прескочи</string>
+    <string name="discovery_values_5">Опозови</string>
+    <string name="discovery_values_6">Пусти исечак</string>
+    <string name="discovery_values_7">Паузирај исечак</string>
+    <string name="discovery_values_8">Пусти целу песму</string>
+    <string name="discovery_values_9">Открића недеље</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Преузето %1$d од %2$d</string>
+    <string name="download_progress_failed_pattern">Неуспело: %1$d</string>
+    <string name="download_progress_minimize">Умањи</string>
+    <string name="download_progress_open_downloads">Отвори преузимања</string>
+    <string name="download_progress_queued_pattern">На чекању: %1$d</string>
+    <string name="download_progress_show_details">Прикажи детаље преузимања</string>
+    <string name="download_progress_total_pattern">Укупно %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Најбољи доступан</string>
+    <string name="download_quality_checking">Провера доступних квалитета</string>
+    <string name="download_quality_checking_more">Провера још извора…</string>
+    <string name="download_quality_compact">Уштеда података</string>
+    <string name="download_quality_compressed">Компримовано</string>
+    <string name="download_quality_error_body">Провери везу и покушај поново.</string>
+    <string name="download_quality_error_title">Провера квалитета није успела</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Висок квалитет</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Изабрани квалитет више није доступан. Покушај поново или изабери други.</string>
+    <string name="download_quality_retry">Покушај поново</string>
+    <string name="download_quality_standard">Стандардни квалитет</string>
+    <string name="download_quality_title">Квалитет преузимања</string>
+    <string name="download_quality_unavailable_body">Ова песма тренутно не може да се сачува ни из једног доступног извора.</string>
+    <string name="download_quality_unavailable_title">Нема извора за преузимање</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Уклонити ову песму из преузимања?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Нова музика</string>
+    <string name="editorial_pick_label_happy">Позитивне вибре</string>
+    <string name="editorial_pick_label_rising">Нова имена</string>
+    <string name="editorial_pick_label_urban">Урбано</string>
+    <string name="editorial_pick_label_viral">Вирални хитови</string>
+    <string name="editorial_pick_title_fresh">Ново ове недеље</string>
+    <string name="editorial_pick_title_happy">Добро расположење</string>
+    <string name="editorial_pick_title_rising">Извођачи у успону</string>
+    <string name="editorial_pick_title_urban">Реп и R&amp;B</string>
+    <string name="editorial_pick_title_viral">Вирално сада</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Обнова и побољшање</string>
+    <string name="enhanced_audio_subtitle">Враћа детаље изгубљене при компресији са губицима и оставља оригинални стрим нетакнутим када побољшање не помаже.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">пре {count} д</string>
+    <string name="explore_editorial_hours_ago">пре {count} ч</string>
+    <string name="explore_editorial_just_now">Управо сада</string>
+    <string name="explore_editorial_minutes_ago">пре {count} мин</string>
+    <string name="explore_editorial_news_more">Још вести</string>
+    <string name="explore_editorial_news_title">Музичке вести</string>
+    <string name="explore_editorial_read_story">Прочитај чланак</string>
+    <string name="explore_editorial_releases_title">Издања недеље</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Миксеви према ономе што слушаш</string>
+    <string name="explore_for_you_title">За тебе</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Device tune</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Import</string>
+    <string name="playlist_import_copy_body">Paste a playlist link from a supported music service or the contents of a compatible backup. Levyra will identify the tracks and create a playlist in your library.</string>
+    <string name="playlist_import_copy_cancel">Cancel</string>
+    <string name="playlist_import_copy_note">Imported tracks are matched to Levyra\'s catalog for reliable playback.</string>
+    <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
+    <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
+    <string name="playlist_import_copy_title">Import playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Одувек</string>
+    <string name="fresh_discovery_allow_favorites_description">Омиљене песме могу да се појаве иако сте их већ слушали</string>
+    <string name="fresh_discovery_allow_favorites_title">Дозволи омиљене</string>
+    <string name="fresh_discovery_days30">30 дана</string>
+    <string name="fresh_discovery_days7">7 дана</string>
+    <string name="fresh_discovery_days90">90 дана</string>
+    <string name="fresh_discovery_description">Не нуди поново већ слушане песме у препорукама и аутоматским редовима. Песме које сами изаберете увек се пуштају.</string>
+    <string name="fresh_discovery_title">Свежа открића</string>
+    <string name="fresh_discovery_window_description">Песме слушане у овом периоду се прескачу</string>
+    <string name="fresh_discovery_window_title">Период искључивања</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Подаци листе: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Инди</string>
+    <string name="genre_chart_genre_names_jazz">Џез</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Метал</string>
+    <string name="genre_chart_loading">Слажемо листу…</string>
+    <string name="genre_chart_shelf_subtitle">Листе по жанровима</string>
+    <string name="genre_chart_shelf_title">Хитови по жанровима</string>
+    <string name="genre_chart_show_all">Прикажи све</string>
+    <string name="genre_chart_show_less">Прикажи мање</string>
+    <string name="genre_chart_subtitle">Најслушаније песме овог жанра</string>
+    <string name="genre_chart_title">Топ 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Текст: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Жанр укратко</string>
+    <string name="genre_discovery_albums_title">Најомиљенији албуми</string>
+    <string name="genre_discovery_apple_credit">Уреднички избор: Apple Music</string>
+    <string name="genre_discovery_artists_title">Извођачи за откривање</string>
+    <string name="genre_discovery_read_less">Прикажи мање</string>
+    <string name="genre_discovery_read_more">Прочитај више</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Популарни музички спотови</string>
+    <string name="home_video_shelf_title">Нови музички спотови</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Сви језици</string>
+    <string name="language_picker_clear_search">Обриши претрагу</string>
+    <string name="language_picker_greeting">Здраво</string>
+    <string name="language_picker_no_results">Језик није пронађен</string>
+    <string name="language_picker_search">Претражи језик</string>
+    <string name="language_picker_suggested">Предложено</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Још нема албума</string>
+    <string name="library_empty_values_1">Сачувај албум и појавиће се овде.</string>
+    <string name="library_empty_values_2">Још нема извођача</string>
+    <string name="library_empty_values_3">Прати извођача да ти буде при руци.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">НЕДАВНО</string>
+    <string name="queue_section_played">Пуштено</string>
+    <string name="queue_section_up_next">Следеће</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Оглас</string>
+    <string name="live_radio_reconnecting">Поновно повезивање…</string>
+    <string name="live_radio_song_artwork_subtitle">Приказује омот песме која се управо емитује у Android Auto-у, обавештењима и на закључаном екрану уместо логотипа станице.</string>
+    <string name="live_radio_song_artwork_title">Омот песме на радију</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Приказују се сачуване станице док се каталог поново повезује</string>
+    <string name="live_radio_categories">Категорије</string>
+    <string name="live_radio_category_labels_0">Популарно</string>
+    <string name="live_radio_category_labels_1">Музика</string>
+    <string name="live_radio_category_labels_10">Вести</string>
+    <string name="live_radio_category_labels_11">Разговор</string>
+    <string name="live_radio_category_labels_12">Спорт</string>
+    <string name="live_radio_category_labels_13">Локално</string>
+    <string name="live_radio_category_labels_14">Цео свет</string>
+    <string name="live_radio_category_labels_2">Поп</string>
+    <string name="live_radio_category_labels_3">Рок</string>
+    <string name="live_radio_category_labels_4">Хип-хоп</string>
+    <string name="live_radio_category_labels_5">Електронска</string>
+    <string name="live_radio_category_labels_6">Денс</string>
+    <string name="live_radio_category_labels_7">Чил</string>
+    <string name="live_radio_category_labels_8">Џез</string>
+    <string name="live_radio_category_labels_9">Класична</string>
+    <string name="live_radio_countries">Земље</string>
+    <string name="live_radio_explore_subtitle">Станице уживо</string>
+    <string name="live_radio_internet_required">За слушање радија уживо потребна је интернет веза</string>
+    <string name="live_radio_languages">Језици</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Учитај још</string>
+    <string name="live_radio_no_stations">Нема одговарајућих станица уживо</string>
+    <string name="live_radio_popular_in">Популарно у %s</string>
+    <string name="live_radio_search_hint">Претражи по називу, земљи, ознаци или језику</string>
+    <string name="live_radio_stream_unavailable">Пренос уживо није доступан</string>
+    <string name="live_radio_subtitle">Станице уживо из целог света</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Цео свет</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Још опција усклађивања</string>
+    <string name="lyrics_sync_apply">Примени</string>
+    <string name="lyrics_sync_device_scope">Кашњење аудио излаза</string>
+    <string name="lyrics_sync_device_scope_hint">Важи за све песме на овом аудио излазу</string>
+    <string name="lyrics_sync_earlier_action">Текст раније</string>
+    <string name="lyrics_sync_earlier_state_template">Текст {value} раније</string>
+    <string name="lyrics_sync_hint">Позитивне вредности одлажу текст, а негативне га приказују раније.</string>
+    <string name="lyrics_sync_in_sync">Текст је усклађен</string>
+    <string name="lyrics_sync_invalid_input">Унеси вредност од −30 до +30 секунди</string>
+    <string name="lyrics_sync_later_action">Текст касније</string>
+    <string name="lyrics_sync_later_state_template">Текст {value} касније</string>
+    <string name="lyrics_sync_manual_label">Секунде</string>
+    <string name="lyrics_sync_title">Усклађивање текста</string>
+    <string name="lyrics_sync_track_scope">Ова песма</string>
+    <string name="lyrics_sync_track_scope_hint">Сачувано само за ову песму</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Аутоматски (према језику)</string>
+    <string name="music_region_title">Музички регион</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Аутор: {author}</string>
+    <string name="news_reader_close">Затвори</string>
+    <string name="news_reader_read_on">Читај на {source}</string>
+    <string name="news_reader_reading_time">{count} мин читања</string>
+    <string name="news_reader_unavailable">Цео текст ове вести овде још није доступан.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Уједначава јачину звука између песама једним фиксним нивоом по песми, па тихи и гласни делови остају онакви какви су снимљени.</string>
+    <string name="volume_normalization_title">Нормализација јачине звука</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Најслушаније</string>
+    <string name="offline_queue_offline_mixes">Офлајн миксеви</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Изаберите од 1 до {max} следећих песама.</string>
+    <string name="offline_queue_prefetch_custom_title">Прилагођен број песама</string>
+    <string name="offline_queue_preloading">Претходно учитавање</string>
+    <string name="offline_queue_recently_downloaded">Недавно преузето</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Одлучи какав ће бити Levyra. Видиш одмах.</string>
+    <string name="onboarding_appearance_dark">Тамно</string>
+    <string name="onboarding_appearance_dark_body">Дубоко и упечатљиво, за вече</string>
+    <string name="onboarding_appearance_footnote">Можеш да га промениш било када у Theme Studio.</string>
+    <string name="onboarding_appearance_light">Светло</string>
+    <string name="onboarding_appearance_light_body">Светло и јасно, за дан</string>
+    <string name="onboarding_appearance_title">Изабери свој стил</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Изабери бар 3 омиљена извођача. Они ће обликовати твоја открића.</string>
+    <string name="onboarding_artist_empty">Нема извођача међу овим предлозима.</string>
+    <string name="onboarding_artist_title">Твоја музика почиње овде</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Откриј извођаче, нова издања и музику која ти одговара.</string>
+    <string name="onboarding_intro_title">По твом укусу</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Ново: повежи YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Повежи YouTube Music и пронађи своје плејлисте, песме које ти се свиђају и библиотеку.</string>
+    <string name="onboarding_youtube_music_checking">Провера налога…</string>
+    <string name="onboarding_youtube_music_connect">Повежи YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Прегледај и увези своје плејлисте и омиљене песме кад год желиш.</string>
+    <string name="onboarding_youtube_music_connected_title">Налог је повезан</string>
+    <string name="onboarding_youtube_music_generic_error">Повезивање није успело. Покушај поново или настави без налога.</string>
+    <string name="onboarding_youtube_music_login">Пријава на YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Music није доступан. Провери везу и покушај поново.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra ради и без налога. Можеш да га повежеш касније у Подешавањима.</string>
+    <string name="onboarding_youtube_music_optional_title">Потпуно опционо</string>
+    <string name="onboarding_youtube_music_retry">Покушај поново</string>
+    <string name="onboarding_youtube_music_secure_body">Пријављујеш се на Google-овој страници, а не у Levyra обрасцу. Сесија остаје шифрована на овом уређају.</string>
+    <string name="onboarding_youtube_music_secure_title">Пријава преко Google-а</string>
+    <string name="onboarding_youtube_music_sign_in_error">Пријава није завршена. Покушај поново или настави без налога.</string>
+    <string name="onboarding_youtube_music_skip">Настави без налога</string>
+    <string name="onboarding_youtube_music_title">Твоја музика, и овде</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Светло</string>
+    <string name="orbit_eq_center">Средина</string>
+    <string name="orbit_eq_compare">Задржите за поређење</string>
+    <string name="orbit_eq_forward">Близу</string>
+    <string name="orbit_eq_headroom">Резерва</string>
+    <string name="orbit_eq_open">Отворено</string>
+    <string name="orbit_eq_pad_description">Орбита тона</string>
+    <string name="orbit_eq_reset_poles">Врати полове</string>
+    <string name="orbit_eq_save">Сачувај као профил</string>
+    <string name="orbit_eq_subtitle">Превуците тачку: што ближе ивици, то јачи тон</string>
+    <string name="orbit_eq_title">Орбита</string>
+    <string name="orbit_eq_warm">Топло</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Активни профил</string>
+    <string name="parametric_eq_add_band">Додај филтер</string>
+    <string name="parametric_eq_bands">Филтри</string>
+    <string name="parametric_eq_frequency">Фреквенција</string>
+    <string name="parametric_eq_gain">Појачање</string>
+    <string name="parametric_eq_graphic_eq">Графички еквилајзер</string>
+    <string name="parametric_eq_high_shelf">Висока полица</string>
+    <string name="parametric_eq_import_hint">Налепи GraphicEQ или ParametricEQ профил или отвори текстуалну датотеку</string>
+    <string name="parametric_eq_invalid_detail">Провери тип филтера, фреквенцију, појачање и Q вредности</string>
+    <string name="parametric_eq_low_shelf">Ниска полица</string>
+    <string name="parametric_eq_parametric_eq">Параметарски еквилајзер</string>
+    <string name="parametric_eq_parametric_subtitle">Прецизни филтри за AutoEQ и прилагођено подешавање</string>
+    <string name="parametric_eq_peak">Вршни</string>
+    <string name="parametric_eq_q_factor">Q фактор</string>
+    <string name="parametric_eq_remove_band">Уклони филтер</string>
+    <string name="parametric_eq_reset">Поништи параметарски еквилајзер</string>
+    <string name="parametric_eq_save_profile">Сачувај профил</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Активан</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Опсег %d</string>
+    <string name="parametric_profile_built_in">Уграђени</string>
+    <string name="parametric_profile_copy_name">%s копија</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s копија %2$d</string>
+    <string name="parametric_profile_delete">Избриши</string>
+    <string name="parametric_profile_delete_message">Профил ће бити уклоњен са овог уређаја.</string>
+    <string name="parametric_profile_delete_title">Избрисати „%s“?</string>
+    <string name="parametric_profile_discard">Одбаци</string>
+    <string name="parametric_profile_discard_message">Промене овог профила нису сачуване.</string>
+    <string name="parametric_profile_discard_title">Одбацити промене?</string>
+    <string name="parametric_profile_duplicate">Дуплирај</string>
+    <string name="parametric_profile_edit">Уреди</string>
+    <string name="parametric_profile_empty_custom">Направи или дуплирај профил и обликуј сопствени звук</string>
+    <string name="parametric_profile_flat">Раван</string>
+    <string name="parametric_profile_invalid_number">Унеси важећи број</string>
+    <string name="parametric_profile_keep_editing">Настави уређивање</string>
+    <string name="parametric_profile_limit_reached">Можеш имати до 24 профила</string>
+    <string name="parametric_profile_name_required">Унеси назив</string>
+    <string name="parametric_profile_name_taken">Већ имаш профил са тим називом</string>
+    <string name="parametric_profile_new_profile">Нови профил</string>
+    <string name="parametric_profile_previewing">Промене чујеш уживо док не сачуваш</string>
+    <string name="parametric_profile_profile_name">Назив профила</string>
+    <string name="parametric_profile_profile_options">Опције профила</string>
+    <string name="parametric_profile_profiles">Профили</string>
+    <string name="parametric_profile_range">Између %1$s и %2$s</string>
+    <string name="parametric_profile_rename">Преименуј</string>
+    <string name="parametric_profile_response_curve">Фреквенцијски одзив</string>
+    <string name="parametric_profile_save">Сачувај</string>
+    <string name="parametric_profile_your_profiles">Твоји профили</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Збирке</string>
+    <string name="personal_collection_values_1">Личне збирке</string>
+    <string name="personal_collection_values_10">URL листе</string>
+    <string name="personal_collection_values_11">Корисничко име (опционо)</string>
+    <string name="personal_collection_values_12">Лозинка (опционо)</string>
+    <string name="personal_collection_values_13">Levyra се повезује само са твојим сервером. Линкови и лозинке остају на овом уређају.</string>
+    <string name="personal_collection_values_14">Дозволи нешифровани HTTP</string>
+    <string name="personal_collection_values_15">Само за сервере којима верујеш, нпр. у кућној мрежи.</string>
+    <string name="personal_collection_values_16">Настави</string>
+    <string name="personal_collection_values_17">Читање листе…</string>
+    <string name="personal_collection_values_18">Назив збирке</string>
+    <string name="personal_collection_values_19">Прескочени уноси: {n}</string>
+    <string name="personal_collection_values_2">Још нема збирки</string>
+    <string name="personal_collection_values_20">Спојени дупликати: {n}</string>
+    <string name="personal_collection_values_21">Песме преко HTTP-а: {n}</string>
+    <string name="personal_collection_values_22">Аутоматски освежи</string>
+    <string name="personal_collection_values_23">Проверава промене отприлике двапут дневно кад си на мрежи</string>
+    <string name="personal_collection_values_24">Увези</string>
+    <string name="personal_collection_values_25">Преузми све</string>
+    <string name="personal_collection_values_26">Освежи</string>
+    <string name="personal_collection_values_27">Освежавање…</string>
+    <string name="personal_collection_values_28">Подешавања збирке</string>
+    <string name="personal_collection_values_29">Уклони збирку</string>
+    <string name="personal_collection_values_3">Слушај и преузимај сопствену музику са веб сервера помоћу M3U или JSON листа.</string>
+    <string name="personal_collection_values_30">Уклонити „{name}“?</string>
+    <string name="personal_collection_values_31">Збирка нестаје из библиотеке. Преузете песме остају на уређају.</string>
+    <string name="personal_collection_values_32">Избриши преузимања</string>
+    <string name="personal_collection_values_33">Избрисати преузете песме са уређаја ({n})?</string>
+    <string name="personal_collection_values_34">Ажурирано {date}</string>
+    <string name="personal_collection_values_35">Офлајн: {n}</string>
+    <string name="personal_collection_values_36">Увезено из датотеке</string>
+    <string name="personal_collection_values_37">Приказује се сачувана копија</string>
+    <string name="personal_collection_values_38">Већ ажурно</string>
+    <string name="personal_collection_values_39">Додато: {added} · Уклоњено: {removed}</string>
+    <string name="personal_collection_values_4">Додај збирку</string>
+    <string name="personal_collection_values_40">Ова збирка нема песама</string>
+    <string name="personal_collection_values_41">Ова песма може само да се стримује</string>
+    <string name="personal_collection_values_42">Сервер није послао аудио датотеку</string>
+    <string name="personal_collection_values_43">Сервер није доступан. Провери везу.</string>
+    <string name="personal_collection_values_44">Серверу је требало предуго да одговори.</string>
+    <string name="personal_collection_values_45">Приступ одбијен. Провери корисничко име и лозинку.</string>
+    <string name="personal_collection_values_46">Листа није пронађена на серверу.</string>
+    <string name="personal_collection_values_47">Сервер је вратио грешку.</string>
+    <string name="personal_collection_values_48">Безбедна веза није успела. Сертификат није поуздан.</string>
+    <string name="personal_collection_values_49">Овај линк користи нешифровани HTTP. Дозволи HTTP да би наставио.</string>
+    <string name="personal_collection_values_5">Нова збирка</string>
+    <string name="personal_collection_values_50">Адресе локалне мреже нису дозвољене за ову збирку.</string>
+    <string name="personal_collection_values_51">Ова адреса не може да се користи.</string>
+    <string name="personal_collection_values_52">Листа је превелика.</string>
+    <string name="personal_collection_values_53">Линк је отворио веб страницу, а не листу.</string>
+    <string name="personal_collection_values_54">Листа је празна.</string>
+    <string name="personal_collection_values_55">Ово је HLS манифест за стримовање, а не музичка листа.</string>
+    <string name="personal_collection_values_56">Није важећа M3U или JSON листа.</string>
+    <string name="personal_collection_values_57">Нема песама за пуштање. Релативне путање захтевају линк листе или baseUrl.</string>
+    <string name="personal_collection_values_58">Збирка није сачувана.</string>
+    <string name="personal_collection_values_59">Нешто није у реду. Покушај поново.</string>
+    <string name="personal_collection_values_6">Датотека листе</string>
+    <string name="personal_collection_values_60">Дозволи приступ локалној мрежи</string>
+    <string name="personal_collection_values_61">Levyri је потребна ова дозвола за приступ серверима у кућној мрежи.</string>
+    <string name="personal_collection_values_62">Дозволи</string>
+    <string name="personal_collection_values_7">M3U, M3U8 или JSON на овом уређају</string>
+    <string name="personal_collection_values_8">Линк листе</string>
+    <string name="personal_collection_values_9">Увези са свог сервера и одржавај је ажурном</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Извођачи које слушаш</string>
+    <string name="personalized_search_back_to_album">Назад на албум %s</string>
+    <string name="personalized_search_find_more_like">Пронађи још попут %s</string>
+    <string name="personalized_search_search_artist">Потражи извођача %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Бафер после прекида</string>
+    <string name="playback_buffer_automatic">Аутоматски</string>
+    <string name="playback_buffer_automatic_detail">Користи исто прилагодљиво баферовање које Levyra обично бира за овај уређај.</string>
+    <string name="playback_buffer_balanced">Уравнотежено</string>
+    <string name="playback_buffer_custom">Прилагођено</string>
+    <string name="playback_buffer_custom_detail">Подешавање се чува сада и примењује при следећем покретању плејера. Тренутна репродукција неће бити прекинута; опоравак може привремено да повећа бафер.</string>
+    <string name="playback_buffer_description">Изабери колико медија Levyra припрема унапред. Већи бафер боље подноси прекиде, али троши више меморије и може да одложи почетак.</string>
+    <string name="playback_buffer_high">Високо</string>
+    <string name="playback_buffer_maximum">Највећи бафер</string>
+    <string name="playback_buffer_minimum">Најмањи бафер</string>
+    <string name="playback_buffer_presets">Подразумевано</string>
+    <string name="playback_buffer_reduced">Смањено</string>
+    <string name="playback_buffer_restore_automatic">Врати аутоматско</string>
+    <string name="playback_buffer_start">Почетни бафер</string>
+    <string name="playback_buffer_title">Бафер репродукције</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Sinhronizuj automatski</string>
+    <string name="playlist_sync_auto_sync_body">Posle izmena i kad otvoriš Levyru</string>
+    <string name="playlist_sync_complete">Sinhronizacija završena</string>
+    <string name="playlist_sync_create_new">Napravi novu listu</string>
+    <string name="playlist_sync_create_new_body">Privatna, na nalogu {name}</string>
+    <string name="playlist_sync_error_account">Ova lista je sinhronizovana sa drugim YouTube Music nalogom.</string>
+    <string name="playlist_sync_error_already_linked">Ta lista je već sinhronizovana sa drugom listom u Levyri.</string>
+    <string name="playlist_sync_error_missing">Lista na YouTube Music-u više ne postoji. Prekini sinhronizaciju da povežeš drugu.</string>
+    <string name="playlist_sync_error_network">Nema veze. Pokušaj kasnije.</string>
+    <string name="playlist_sync_error_service">YouTube Music nije prihvatio zahtev. Pokušaj kasnije.</string>
+    <string name="playlist_sync_error_sign_in">Tvoja YouTube Music sesija je istekla. Prijavi se ponovo.</string>
+    <string name="playlist_sync_intro">Neka ova lista bude ista u Levyri i na YouTube Music-u. Pesme dodate ili uklonjene na jednoj strani pojavljuju se i na drugoj.</string>
+    <string name="playlist_sync_keep_synced">Drži sinhronizovano</string>
+    <string name="playlist_sync_kept_albums">Pesme uklonjene na YouTube Music-u koje ovde pripadaju albumima i ostaju u Levyri: {count}</string>
+    <string name="playlist_sync_last_synced">Poslednja sinhronizacija {time}</string>
+    <string name="playlist_sync_link_existing">Ili poveži jednu od svojih lista</string>
+    <string name="playlist_sync_linked">Sinhronizovano sa YouTube Music-om</string>
+    <string name="playlist_sync_loading">Učitavanje tvojih lista…</string>
+    <string name="playlist_sync_menu_action">Sinhronizuj sa YouTube Music-om</string>
+    <string name="playlist_sync_no_playlists">Još nemaš lista za povezivanje</string>
+    <string name="playlist_sync_not_synced">Još nije sinhronizovano</string>
+    <string name="playlist_sync_open">Otvori u YouTube Music-u</string>
+    <string name="playlist_sync_ready">Pesme spremne za sinhronizaciju: {count}</string>
+    <string name="playlist_sync_rejected">YouTube Music nije prihvatio pesme: {count}</string>
+    <string name="playlist_sync_retry">Pokušaj ponovo</string>
+    <string name="playlist_sync_sign_in">Prijavi se</string>
+    <string name="playlist_sync_signed_out_body">Prijavi se na svoj YouTube Music nalog da sinhronizuješ ovu listu.</string>
+    <string name="playlist_sync_signed_out_title">Poveži YouTube Music</string>
+    <string name="playlist_sync_sync_now">Sinhronizuj sada</string>
+    <string name="playlist_sync_syncing">Sinhronizacija…</string>
+    <string name="playlist_sync_title">Sinhronizacija sa YouTube Music-om</string>
+    <string name="playlist_sync_unlink">Prekini sinhronizaciju</string>
+    <string name="playlist_sync_unlink_body">Obe liste ostaju kakve jesu</string>
+    <string name="playlist_sync_unmatched">Pesme bez verzije na YouTube Music-u koje ostaju samo u Levyri: {count}</string>
+    <string name="playlist_sync_up_to_date">Već je ažurno</string>
+    <string name="playlist_sync_waiting">Neka uklanjanja čekaju dok YouTube Music ne vrati celu listu</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Обриши историју</string>
+    <string name="podcast_continue_listening">Настави слушање</string>
+    <string name="podcast_discover">Откриј</string>
+    <string name="podcast_empty_library">Претплатите се на емисије да бисте их чували овде</string>
+    <string name="podcast_episodes">Епизоде</string>
+    <string name="podcast_history">Историја</string>
+    <string name="podcast_load_failed">Подкасти нису учитани. Проверите везу.</string>
+    <string name="podcast_load_more">Учитај још епизода</string>
+    <string name="podcast_mark_played">Означи као преслушано</string>
+    <string name="podcast_mark_unplayed">Означи као непреслушано</string>
+    <string name="podcast_minutes_left">Још %d мин</string>
+    <string name="podcast_no_results">Нема пронађених подкаста</string>
+    <string name="podcast_played">Преслушано</string>
+    <string name="podcast_remove_from_history">Уклони из историје</string>
+    <string name="podcast_search_hint">Претражи подкасте</string>
+    <string name="podcast_subscribe">Претплати се</string>
+    <string name="podcast_subscribed">Претплаћени сте</string>
+    <string name="podcast_subscriptions">Претплате</string>
+    <string name="podcast_title">Подкасти</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Дозволи приступ аудио датотекама да би се користиле локалне копије</string>
+    <string name="prefer_local_audio_subtitle">Пушта одговарајућу песму са уређаја пре стриминга. Ако није сигурна, Levyra користи стриминг.</string>
+    <string name="prefer_local_audio_title">Дај предност локалном звуку</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect миксер</string>
+    <string name="pure_direct_native_bit_perfect_applied">Примењено</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Није понуђено за овај излаз</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android је одбио</string>
+    <string name="pure_direct_native_bit_perfect_requires">Захтева Android 14</string>
+    <string name="pure_direct_native_declared">Декларисано</string>
+    <string name="pure_direct_native_declared_caps">Декларисане могућности</string>
+    <string name="pure_direct_native_direct_profile">Директан профил за овај формат</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Искључено: еквилајзер, нормализација, AutoMix и брзина се заобилазе</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Није доступно током емитовања, видеа или Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Излаз је искључен. Репродукција је паузирана.</string>
+    <string name="pure_direct_native_fallback_error">Грешка Android излаза. Стандардни излаз враћен.</string>
+    <string name="pure_direct_native_fallback_format">Android није прихватио формат. Стандардни излаз враћен.</string>
+    <string name="pure_direct_native_float">32-битни float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Није доступно апликацијама</string>
+    <string name="pure_direct_native_native_note">Експериментално. Android бира коначну путању; Levyra приказује само оно што може да потврди.</string>
+    <string name="pure_direct_native_no_output">За PureDirect повежите USB DAC или жичане слушалице.</string>
+    <string name="pure_direct_native_no_wired">За PureDirect повежите жичане слушалице.</string>
+    <string name="pure_direct_native_not_declared">Није декларисано</string>
+    <string name="pure_direct_native_not_reported">Није наведено</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Bit-perfect миксер потврђен од Android-а</string>
+    <string name="pure_direct_native_obtained_direct">Очекиван директан излаз, није проверљиво</string>
+    <string name="pure_direct_native_obtained_mixer">Android миксер (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Добијена путања</string>
+    <string name="pure_direct_native_obtained_unknown">Није проверљиво</string>
+    <string name="pure_direct_native_output_device">Излаз</string>
+    <string name="pure_direct_native_output_line">Линијски излаз</string>
+    <string name="pure_direct_native_output_wired">Жичане слушалице</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Захтевана путања</string>
+    <string name="pure_direct_native_resampling">Поновно узорковање</string>
+    <string name="pure_direct_native_resampling_likely">Вероватно: Android миксер на %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Иста фреквенција као Android миксер (%1$d Hz); мешање није искључено</string>
+    <string name="pure_direct_native_resampling_none">Нема га у Android framework-у</string>
+    <string name="pure_direct_native_routed">Уређај у употреби</string>
+    <string name="pure_direct_native_routed_other">Разликује се од захтеваног излаза</string>
+    <string name="pure_direct_native_system">Телефон и ROM</string>
+    <string name="pure_direct_native_unknown">Није могуће открити на овој верзији Android-а</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Искључи PureDirect</string>
+    <string name="pure_direct_actions_enable">Укључи PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Бафер</string>
+    <string name="pure_direct_copy_cancel">Откажи</string>
+    <string name="pure_direct_copy_clock">Такт</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">Декодирани PCM</string>
+    <string name="pure_direct_copy_decrease">Смањи</string>
+    <string name="pure_direct_copy_denied">USB дозвола је одбијена</string>
+    <string name="pure_direct_copy_diagnostics">USB тестови су у току</string>
+    <string name="pure_direct_copy_direct">Директан USB PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC је искључен. Репродукција је паузирана.</string>
+    <string name="pure_direct_copy_driver">Драјвер</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB грешка %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect је заустављен</string>
+    <string name="pure_direct_copy_feedback_locked">USB повратна спрега синхронизована</string>
+    <string name="pure_direct_copy_feedback_pending">Чека се USB повратна спрега</string>
+    <string name="pure_direct_copy_feedback_rejected">Одбијени пакети повратне спреге</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d оквира</string>
+    <string name="pure_direct_copy_github">Копирај извештај и отвори GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Извештај је копиран. Није могуће отворити GitHub.</string>
+    <string name="pure_direct_copy_hardware">Хардверска bit-perfect провера</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Нема подржаног USB аудио профила</string>
+    <string name="pure_direct_copy_increase">Појачај</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Повежите USB DAC да бисте користили PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Номинални распоред USB пакета</string>
+    <string name="pure_direct_copy_not_available">Није доступно</string>
+    <string name="pure_direct_copy_output">Аудио путања</string>
+    <string name="pure_direct_copy_packets">Довршени USB пакети</string>
+    <string name="pure_direct_copy_pcm">Интегритет PCM-а</string>
+    <string name="pure_direct_copy_pending_format">Чека се декодирани PCM</string>
+    <string name="pure_direct_copy_permission">Чека се USB дозвола</string>
+    <string name="pure_direct_copy_probing">Читање USB аудио могућности</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB грешка %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · конфигурисано</string>
+    <string name="pure_direct_copy_rates">Декларисани опсези фреквенција</string>
+    <string name="pure_direct_copy_read_volume">Очитај јачину звука DAC-а</string>
+    <string name="pure_direct_copy_refresh">Пронађи DAC уређаје</string>
+    <string name="pure_direct_copy_report">Извези дијагностички извештај</string>
+    <string name="pure_direct_copy_report_clipboard">Дијагностички извештај је копиран.</string>
+    <string name="pure_direct_copy_report_exported">Дијагностички извештај је сачуван.</string>
+    <string name="pure_direct_copy_report_failed">Није могуће уписати дијагностички извештај.</string>
+    <string name="pure_direct_copy_requested">Затражен директан излаз</string>
+    <string name="pure_direct_copy_source">Изворни формат</string>
+    <string name="pure_direct_copy_standard">Стандардни излаз</string>
+    <string name="pure_direct_copy_test_rates">Тестирај USB конфигурацију и фреквенције</string>
+    <string name="pure_direct_copy_timeouts">Истекла времена</string>
+    <string name="pure_direct_copy_title">PureDirect · Експериментално</string>
+    <string name="pure_direct_copy_tone">Пусти референтни сигнал</string>
+    <string name="pure_direct_copy_tone_confirm">Пре наставка подесите ниску јачину звука на DAC-у или појачалу. Пустиће се сигнал од 997 Hz у трајању од две секунде на −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Тест референтног сигнала није успео</string>
+    <string name="pure_direct_copy_tone_pass">Референтни сигнал је пренет</string>
+    <string name="pure_direct_copy_underruns">Пражњења бафера</string>
+    <string name="pure_direct_copy_unverified">Није проверено</string>
+    <string name="pure_direct_copy_verified">Интерно проверено до USB пакета</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Хардверска јачина звука</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Земља</string>
+    <string name="radio_favorite_sort_custom">Custom order</string>
+    <string name="radio_favorite_sort_genre">Жанр</string>
+    <string name="radio_favorite_sort_name_ascending">A to Z</string>
+    <string name="radio_favorite_sort_name_descending">Z to A</string>
+    <string name="radio_favorite_sort_newest">Newest first</string>
+    <string name="radio_favorite_sort_oldest">Oldest first</string>
+    <string name="radio_favorite_sort_other_genre">Остало</string>
+    <string name="radio_favorite_sort_sort_by">Sort by</string>
+    <string name="radio_favorite_sort_unknown_country">Непозната земља</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Омиљене радио-станице</string>
+    <string name="radio_library_values_1">Моје станице</string>
+    <string name="radio_library_values_10">Није могуће сачувати измене. Покушајте поново.</string>
+    <string name="radio_library_values_11">Достигнуто је ограничење станица.</string>
+    <string name="radio_library_values_12">Пробајте други назив или додајте станицу преко URL-а стрима.</string>
+    <string name="radio_library_values_13">Неки резултати нису учитани. Учитајте још за нови покушај.</string>
+    <string name="radio_library_values_14">Избрисати ову станицу и уклонити је из омиљених?</string>
+    <string name="radio_library_values_15">Увези M3U листу</string>
+    <string name="radio_library_values_16">Додато {added} · прескочено {skipped} (дупликати или неважеће)</string>
+    <string name="radio_library_values_17">Датотека нема важећих станица. Изаберите M3U или M3U8 листу до 1 MB.</string>
+    <string name="radio_library_values_2">Додај станицу</string>
+    <string name="radio_library_values_3">Уреди станицу</string>
+    <string name="radio_library_values_4">Назив станице</string>
+    <string name="radio_library_values_5">URL стрима</string>
+    <string name="radio_library_values_6">URL слике (опционо)</string>
+    <string name="radio_library_values_7">Унесите назив (1–160 знакова).</string>
+    <string name="radio_library_values_8">Унесите јавни HTTP или HTTPS URL без података за пријаву.</string>
+    <string name="radio_library_values_9">Овај стрим је већ сачуван.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Радио за тебе</string>
+    <string name="radio_tab_for_you_subtitle">Бескрајне станице извођача које слушаш</string>
+    <string name="radio_tab_podcasts_subtitle">Твоје емисије, нове епизоде и открића</string>
+    <string name="radio_tab_tab">Радио</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Менији и текстови у апликацији</string>
+    <string name="regional_app_language_title">Језик апликације</string>
+    <string name="regional_audio_language_body">Верзија која се пушта кад песма има више верзија</string>
+    <string name="regional_audio_language_title">Жељени језик звука</string>
+    <string name="regional_automatic">Аутоматски</string>
+    <string name="regional_automatic_body">Пушта стандардни звук сваке песме</string>
+    <string name="regional_content_country_body">Топ-листе, новитети и предлози</string>
+    <string name="regional_content_country_title">Земља садржаја</string>
+    <string name="regional_fallback_note">Ако песма нема верзију на овом језику, пушта се стандардни звук.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Албум</string>
+    <string name="replay_gain_clipping_protection">Заштита од изобличења</string>
+    <string name="replay_gain_peak_aware">Користи вршне вредности ReplayGain</string>
+    <string name="replay_gain_smart">Паметно</string>
+    <string name="replay_gain_track">Песма</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Дани са музиком</string>
+    <string name="music_experience_chapters">Поглавља</string>
+    <string name="music_experience_coverage">На основу сачуваних слушања: %s</string>
+    <string name="music_experience_empty">Празна датотека</string>
+    <string name="music_experience_health_subtitle">Твоја музика, спремна за пут.</string>
+    <string name="music_experience_health_title">Стање преузимања</string>
+    <string name="music_experience_incomplete">Звук можда није потпун</string>
+    <string name="music_experience_issues">Потребна је пажња</string>
+    <string name="music_experience_missing">Датотека недостаје</string>
+    <string name="music_experience_permission">Врати приступ фасцикли</string>
+    <string name="music_experience_private">На твом уређају. Само за тебе.</string>
+    <string name="music_experience_repair">Поправи</string>
+    <string name="music_experience_repair_body">Преузима нову копију према твојим подешавањима. Постојећа датотека остаје нетакнута. Провери поново након завршетка.</string>
+    <string name="music_experience_rewind_subtitle">Година која звучи као ти.</string>
+    <string name="music_experience_scan">Провери преузимања</string>
+    <string name="music_experience_scan_hint">Локално проверава датотеке и звучне записе. Без потпуног декодирања или провере контролних сума.</string>
+    <string name="music_experience_unavailable">Датотеку није могуће проверити</string>
+    <string name="music_experience_unreadable">Звук се не може прочитати</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Уклони из библиотеке</string>
+    <string name="saved_playlist_save">Сачувај у библиотеку</string>
+    <string name="saved_playlist_section">Сачуване плејлисте</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Прегледај</string>
+    <string name="search_browse_levyra_picks">Levyra издваја</string>
+    <string name="search_browse_moods_and_genres">Расположења и жанрови</string>
+    <string name="search_browse_new_releases_detail">Најновији албуми и синглови</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Албум</string>
+    <string name="search_discography_discography">Дискографија</string>
+    <string name="search_discography_featured_on">Налази се у</string>
+    <string name="search_discography_playlist">Плејлиста</string>
+    <string name="search_discography_single">Сингл</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Понови део</string>
+    <string name="section_loop_set_end">додирни за крај</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Изађи из апликације</string>
+    <string name="settings_footer_legal_information">Правне информације</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Подели одавде</string>
+    <string name="share_moment_from_template">од {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">ТАЈМЕР АКТИВАН</string>
+    <string name="sleep_timer_choose_duration">Изаберите када музика треба да стане</string>
+    <string name="sleep_timer_ends_at">Завршава се у</string>
+    <string name="sleep_timer_fade_active">Утишавање на крају активно</string>
+    <string name="sleep_timer_minute_unit">мин</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Аларм је подешен и поуздан</string>
+    <string name="smart_listening_built_in_tone_name">Хармоније зоре</string>
+    <string name="smart_listening_built_in_tone_subtitle">Уграђени амбијентални звук увек доступан офлајн</string>
+    <string name="smart_listening_classic_timer_mode">Класични тајмер</string>
+    <string name="smart_listening_crescendo_label">Трајање појачавања</string>
+    <string name="smart_listening_emergency_fallback_notice">Извор није доступан: пушта се резервни звук</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Омогућите тачне аларме у подешавањима Андроида за поуздано буђење</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Спустите телефон екраном надоле за паузу. Не наставља сам када га окренете</string>
+    <string name="smart_listening_flip_to_pause_title">Окрени за паузу</string>
+    <string name="smart_listening_gentle_wake_days_label">Дани у недељи</string>
+    <string name="smart_listening_gentle_wake_enable">Укључи „Нежно буђење“ аларм</string>
+    <string name="smart_listening_gentle_wake_source_label">Музика за буђење</string>
+    <string name="smart_listening_gentle_wake_subtitle">Музички будилник са постепеним појачавањем звука</string>
+    <string name="smart_listening_gentle_wake_time_label">Време буђења</string>
+    <string name="smart_listening_gentle_wake_title">Нежно буђење</string>
+    <string name="smart_listening_grant_permission_action">Омогући сада</string>
+    <string name="smart_listening_hub_subtitle">Контроле покретом · „Нежно буђење“ · Заспи уз музику</string>
+    <string name="smart_listening_hub_title">Паметно слушање</string>
+    <string name="smart_listening_link_morning_to_wake_title">Повежи јутарњи позив са „Нежно буђење“</string>
+    <string name="smart_listening_max_volume_label">Максимална јачина</string>
+    <string name="smart_listening_morning_prompt_action_later">Не сада</string>
+    <string name="smart_listening_morning_prompt_action_resume">Настави</string>
+    <string name="smart_listening_morning_prompt_title">Добро јутро. Желиш ли да наставиш своју музику?</string>
+    <string name="smart_listening_morning_resume_subtitle">Чува песму, позицију и ред чекања за јутро</string>
+    <string name="smart_listening_morning_resume_title">Наставак ујутру</string>
+    <string name="smart_listening_motion_master_subtitle">Сензори су активни само током репродукције</string>
+    <string name="smart_listening_motion_master_title">Укључи контроле покретом</string>
+    <string name="smart_listening_motion_section_subtitle">Контролишите репродукцију природним покретима телефона</string>
+    <string name="smart_listening_motion_section_title">Контроле покретом</string>
+    <string name="smart_listening_notification_permission_hint">Омогућите обавештења за приказ на закључаном екрану</string>
+    <string name="smart_listening_permission_required_banner">Недостаје неопходна дозвола</string>
+    <string name="smart_listening_preview_crescendo">Преглед појачавања</string>
+    <string name="smart_listening_screen_off_hint">Протресање ради и када је екран искључен. Окретање за паузу ради увек</string>
+    <string name="smart_listening_screen_off_title">Ради са искљученим екраном</string>
+    <string name="smart_listening_sensitivity_high">Висока</string>
+    <string name="smart_listening_sensitivity_label">Осетљивост протресања</string>
+    <string name="smart_listening_sensitivity_low">Ниска</string>
+    <string name="smart_listening_sensitivity_normal">Нормална</string>
+    <string name="smart_listening_sensors_unavailable_hint">Сензори покрета нису доступни на овом уређају</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Намерно протресање пребацује песму уз филтрирање ходања</string>
+    <string name="smart_listening_shake_to_skip_title">Протреси за следећу песму</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Глатко утишавање, мекши тон и наставак ујутру</string>
+    <string name="smart_listening_sleep_with_music_title">Заспи уз музику</string>
+    <string name="smart_listening_smart_sleep_mode">Заспи уз музику</string>
+    <string name="smart_listening_snooze_action">Још 5 минута</string>
+    <string name="smart_listening_source_album">Албум</string>
+    <string name="smart_listening_source_built_in_tone">Уграђени тон</string>
+    <string name="smart_listening_source_local_audio">Локални звук</string>
+    <string name="smart_listening_source_playlist">Плејлиста</string>
+    <string name="smart_listening_source_radio">Радио</string>
+    <string name="smart_listening_stop_alarm_for_today">Искључи данашњи аларм</string>
+    <string name="smart_listening_stop_preview">Заустави преглед</string>
+    <string name="smart_listening_timbre_softening_subtitle">Нежно ублажава високе фреквенције без промене еквилајзера</string>
+    <string name="smart_listening_timbre_softening_title">Омекшај боју звука</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Закачи на Почетну</string>
+    <string name="speed_dial_album">Албум</string>
+    <string name="speed_dial_artist">Извођач</string>
+    <string name="speed_dial_move_earlier">Помери раније</string>
+    <string name="speed_dial_move_later">Помери касније</string>
+    <string name="speed_dial_playlist">Плејлиста</string>
+    <string name="speed_dial_remove_from_home">Откачи са Почетне</string>
+    <string name="speed_dial_reorder_hint">Задржи и превуци за промену редоследа</string>
+    <string name="speed_dial_song">Песма</string>
+    <string name="speed_dial_title">Закачено</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Свако ажурирање одузме много времена и труда. Не тражим новац: ако желиш да ми захвалиш, остави ми звездицу на GitHub-у. Ако је звездица већ ту, од срца хвала. Пријатно слушање.</string>
+    <string name="star_thanks_done">Већ је ту, хвала</string>
+    <string name="star_thanks_later">Касније</string>
+    <string name="star_thanks_logo_description">Логотип Levyra</string>
+    <string name="star_thanks_star">Остави звездицу</string>
+    <string name="star_thanks_title">Levyra је бесплатна</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Објаве</string>
+    <string name="story_post_values_1">Увези фасциклу</string>
+    <string name="story_post_values_10">Читање датотека…</string>
+    <string name="story_post_values_11">Чување…</string>
+    <string name="story_post_values_12">Обрисати ову објаву?</string>
+    <string name="story_post_values_13">Levyra брише своју копију. Оригиналне датотеке остају нетакнуте.</string>
+    <string name="story_post_values_14">Фотографија {n} од {total}</string>
+    <string name="story_post_values_15">Видео датотека</string>
+    <string name="story_post_values_16">Објава није увезена</string>
+    <string name="story_post_values_17">Овај ZIP не може да се отвори.</string>
+    <string name="story_post_values_18">Овај ZIP садржи небезбедне путање, па ништа није распаковано.</string>
+    <string name="story_post_values_19">Објава је превелика.</string>
+    <string name="story_post_values_2">Увези ZIP</string>
+    <string name="story_post_values_20">Нису пронађене фотографије са музиком ни видео.</string>
+    <string name="story_post_values_21">Има фотографија, али нема музичке датотеке.</string>
+    <string name="story_post_values_22">Levyra не може да прочита ове датотеке.</string>
+    <string name="story_post_values_23">Нема довољно слободног простора.</string>
+    <string name="story_post_values_3">Врати сачуване објаве: фасцикла или ZIP са фотографијама, описом и музиком, или видео.</string>
+    <string name="story_post_values_4">Преглед објаве</string>
+    <string name="story_post_values_5">Фотографија: {n}</string>
+    <string name="story_post_values_6">Видео</string>
+    <string name="story_post_values_7">Музика</string>
+    <string name="story_post_values_8">Опис</string>
+    <string name="story_post_values_9">Без описа</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra прави један програмер, без реклама и праћења. Ако вам побољшава музику, мала донација помаже да се настави.</string>
+    <string name="support_donation_one_time">Једнократна донација</string>
+    <string name="support_donation_recurring">Месечно или једнократно</string>
+    <string name="support_donation_subtitle">Бесплатно, без реклама и праћења. Донација помаже да тако остане.</string>
+    <string name="support_donation_title">Подржите Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">ТАЈМЕР АКТИВАН</string>
+    <string name="system_player_sleep_add_fifteen">+15 мин</string>
+    <string name="system_player_sleep_choose_duration">Изаберите када музика треба да стане</string>
+    <string name="system_player_sleep_ends_at">Завршава се у</string>
+    <string name="system_player_sleep_fade_active">Утишавање на крају активно</string>
+    <string name="system_player_sleep_minute_unit">мин</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Дневни слушалац</string>
+    <string name="taste_card_early_riser">Раноранилац</string>
+    <string name="taste_card_evening">Вечерњи слушалац</string>
+    <string name="taste_card_explorer">Увек у потрази за новим извођачима.</string>
+    <string name="taste_card_loyal">Веран извођачима које волиш.</string>
+    <string name="taste_card_night_owl">Ноћна птица</string>
+    <string name="taste_card_your_sound">Твој звук</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Izvođači</string>
+    <string name="track_credits_composition">Muzika i tekst</string>
+    <string name="track_credits_copyright">Autorska prava</string>
+    <string name="track_credits_empty_body">Povezani izvori ne navode autore za ovaj snimak.</string>
+    <string name="track_credits_empty_title">Nema proverenih autora</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Izdavačka kuća</string>
+    <string name="track_credits_loading">Traže se autori</string>
+    <string name="track_credits_main_artist">Glavni izvođač</string>
+    <string name="track_credits_open_artist">Otvori izvođača</string>
+    <string name="track_credits_other_credits">Ostali saradnici</string>
+    <string name="track_credits_participating_artist">Gostujući izvođač</string>
+    <string name="track_credits_performance">Izvođači i muzičari</string>
+    <string name="track_credits_phonographic_copyright">Prava na fonogram</string>
+    <string name="track_credits_production">Produkcija i inženjering</string>
+    <string name="track_credits_release">Informacije o izdanju</string>
+    <string name="track_credits_release_date">Objavljeno</string>
+    <string name="track_credits_retry">Pokušaj ponovo</string>
+    <string name="track_credits_source_prefix">Izvor</string>
+    <string name="track_credits_title">Autori pesme</string>
+    <string name="track_credits_unavailable_body">Autori ovog snimka nisu pronađeni niti provereni.</string>
+    <string name="track_credits_unavailable_title">Autori nisu dostupni</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Napisali</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Не свиђа ми се</string>
+    <string name="track_dislike_remove_dislike">Уклони Не свиђа ми се</string>
+    <string name="track_dislike_skipped">Прескаче се у аутоматској репродукцији</string>
+    <string name="track_dislike_undo">Опозови</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Синхронизовани текстови песама сада могу да остану директно у плејеру.</string>
+    <string name="update_release_highlights_2512_1">Видео режим омогућава избор доступног квалитета и поузданије обрађује прилагодљиве стримове.</string>
+    <string name="update_release_highlights_2512_2">Радио, ред и откривање боље избегавају дуплиране снимке и поштују уклоњене песме.</string>
+    <string name="update_release_highlights_2512_3">Плејлисте из претраге и дељење више линкова лакше је прегледати и њима управљати.</string>
+    <string name="update_release_release_from">Са</string>
+    <string name="update_release_release_highlights">Главне промене</string>
+    <string name="update_release_release_protection">Заштићено ажурирање</string>
+    <string name="update_release_release_protection_detail">Званични GitHub APK · пакет и идентитет потписа проверавају се пре инсталације</string>
+    <string name="update_release_release_ready">Ажурирање је спремно</string>
+    <string name="update_release_release_to">На</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Синхронизовани текстови песама сада могу да остану директно у плејеру.</string>
+    <string name="update_2512_highlight_1">Видео режим омогућава избор доступног квалитета и поузданије обрађује прилагодљиве стримове.</string>
+    <string name="update_2512_highlight_2">Радио, ред и откривање боље избегавају дуплиране снимке и поштују уклоњене песме.</string>
+    <string name="update_2512_highlight_3">Плејлисте из претраге и дељење више линкова лакше је прегледати и њима управљати.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Приступ изгубљен — повежи поново</string>
+    <string name="vault_sync_file_access_refused">Апликација не може да задржи приступ датотеци; изабери другу локацију</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Резервна копија сачувана, датотека за синхронизацију није ажурирана</string>
+    <string name="vault_sync_file_create">Направи датотеку за синхронизацију</string>
+    <string name="vault_sync_file_create_subtitle">Чува резервну копију на Google Drive или у другој апликацији у облаку</string>
+    <string name="vault_sync_file_link_failed">Повезивање датотеке није успело</string>
+    <string name="vault_sync_file_never_updated">Још није ажурирано</string>
+    <string name="vault_sync_file_paused">Ажурирања су паузирана док не вратиш податке или додирнеш Ажурирај сада</string>
+    <string name="vault_sync_file_restore">Врати из датотеке за синхронизацију</string>
+    <string name="vault_sync_file_restore_subtitle">Проверава датотеку пре замене података</string>
+    <string name="vault_sync_file_section">Други уређаји</string>
+    <string name="vault_sync_file_steps">1. Направи датотеку за синхронизацију и у бирачу изабери Google Drive.\n2. Levyra је ажурира после сваке резервне копије.\n3. На другом уређају додирни „Користи постојећу датотеку за синхронизацију“ и врати податке.</string>
+    <string name="vault_sync_file_title">Датотека за синхронизацију (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Прекини везу</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra престаје да је ажурира; датотека остаје у облаку</string>
+    <string name="vault_sync_file_update_done">Датотека за синхронизацију је ажурирана</string>
+    <string name="vault_sync_file_update_failed">Ажурирање датотеке није успело</string>
+    <string name="vault_sync_file_update_now">Ажурирај сада</string>
+    <string name="vault_sync_file_update_now_subtitle">Уписује нову резервну копију у датотеку за синхронизацију</string>
+    <string name="vault_sync_file_updated_format">Ажурирано {time}</string>
+    <string name="vault_sync_file_use_existing">Користи постојећу датотеку за синхронизацију</string>
+    <string name="vault_sync_file_use_existing_subtitle">Изабери датотеку направљену на другом уређају</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">An import is already in progress.</string>
+    <string name="playlist_import_dismiss">Hide import suggestion</string>
+    <string name="playlist_import_failure">Import failed. Check the link or backup and try again.</string>
+    <string name="playlist_import_failure_auth_required">Ова услуга не може да се чита без налога. Извези плејлисту у датотеку и увези је овде.</string>
+    <string name="playlist_import_failure_file_malformed">Датотека не може да се прочита. Провери да ли је то важећи извоз плејлисте.</string>
+    <string name="playlist_import_failure_invalid_input">The link or backup is not recognized. Check it and try again.</string>
+    <string name="playlist_import_failure_network">A network error occurred while importing. Check your connection and try again.</string>
+    <string name="playlist_import_failure_no_matches">No compatible tracks could be matched in the Levyra catalog.</string>
+    <string name="playlist_import_failure_no_usable_tracks">У овој плејлисти нема песама.</string>
+    <string name="playlist_import_failure_not_a_playlist">Овај линк води на песму, албум или извођача, а не на плејлисту.</string>
+    <string name="playlist_import_failure_not_available">This playlist cannot be read. Make sure it is public and accessible.</string>
+    <string name="playlist_import_failure_provider_changed">The music service returned an unrecognized format. Try again later or use a compatible backup.</string>
+    <string name="playlist_import_failure_rate_limited">Услуга ограничава захтеве. Сачекај мало и покушај поново.</string>
+    <string name="playlist_import_failure_storage">The playlist could not be saved. Try again.</string>
+    <string name="playlist_import_failure_too_large">This playlist exceeds the supported import limit{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Ова услуга не може да се чита без налога. Извези плејлисту у датотеку и увези је овде.</string>
+    <string name="playlist_import_limit_suffix">: maximum %1$d tracks</string>
+    <string name="playlist_import_started">Importing playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
+    <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Увези плејлисту</string>
+    <string name="playlist_import_hub_hero_title">Увези своју плејлисту</string>
+    <string name="playlist_import_hub_hero_subtitle">Налепи линк или изабери датотеку. Levyra препознаје услугу, проналази сваки снимак и даје ти да провериш несигурне пре чувања.</string>
+    <string name="playlist_import_hub_input_placeholder">Налепи линк плејлисте</string>
+    <string name="playlist_import_hub_paste">Налепи</string>
+    <string name="playlist_import_hub_choose_file">Изабери датотеку</string>
+    <string name="playlist_import_hub_start">Прочитај плејлисту</string>
+    <string name="playlist_import_hub_detected">Препознато: {source}</string>
+    <string name="playlist_import_hub_supported_title">Ради са</string>
+    <string name="playlist_import_hub_share_hint">Савет: у Spotify-ју, YouTube Music-у или прегледачу додирни Дели и изабери Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud и Amazon Music траже налог за читање плејлиста. Извези их у CSV и увези датотеку.</string>
+    <string name="playlist_import_hub_resume_title">Настави увоз</string>
+    <string name="playlist_import_hub_resume">Настави</string>
+    <string name="playlist_import_hub_discard">Одбаци</string>
+    <string name="playlist_import_hub_resume_progress">Проверено {done} од {total}</string>
+    <string name="playlist_import_hub_preference_title">Приоритет подударања</string>
+    <string name="playlist_import_hub_pref_smart">Паметно</string>
+    <string name="playlist_import_hub_pref_local">Предност локалном</string>
+    <string name="playlist_import_hub_pref_online">Предност онлајн</string>
+    <string name="playlist_import_hub_pref_smart_hint">Локалну датотеку користи само ако је исти снимак</string>
+    <string name="playlist_import_hub_reading">Читање плејлисте {source}</string>
+    <string name="playlist_import_hub_fetched">Прочитано {done} од {total} песама</string>
+    <string name="playlist_import_hub_fetched_unknown">Прочитано {done} песама</string>
+    <string name="playlist_import_hub_matching">Подударање {done} од {total}</string>
+    <string name="playlist_import_hub_checking">Провера несигурних подударања</string>
+    <string name="playlist_import_hub_preparing">Припрема прегледа</string>
+    <string name="playlist_import_hub_cancel">Откажи</string>
+    <string name="playlist_import_hub_hide">Настави у позадини</string>
+    <string name="playlist_import_hub_incomplete_title">Плејлиста је само делимично читљива</string>
+    <string name="playlist_import_hub_incomplete_body">Из услуге {source} могло је да се прочита само {read} од {total} песама.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} је вратио само првих {read} песама ове плејлисте.</string>
+    <string name="playlist_import_hub_incomplete_hint">За целу плејлисту извези је у CSV (нпр. помоћу Exportify или TuneMyMusic) и увези датотеку.</string>
+    <string name="playlist_import_hub_import_partial">Увези ових {read} песама</string>
+    <string name="playlist_import_hub_review_title">Преглед увоза</string>
+    <string name="playlist_import_hub_match_percent">Пронађено {percent} %</string>
+    <string name="playlist_import_hub_filter_all">Све</string>
+    <string name="playlist_import_hub_filter_matched">Пронађене</string>
+    <string name="playlist_import_hub_filter_review">За проверу</string>
+    <string name="playlist_import_hub_filter_missing">Недостају</string>
+    <string name="playlist_import_hub_filter_repeats">Поновљене</string>
+    <string name="playlist_import_hub_status_matched">Пронађено</string>
+    <string name="playlist_import_hub_status_review">Провери</string>
+    <string name="playlist_import_hub_status_missing">Није пронађено</string>
+    <string name="playlist_import_hub_status_skipped">Прескочено</string>
+    <string name="playlist_import_hub_conf_exact">Тачно подударање</string>
+    <string name="playlist_import_hub_conf_excellent">Одлично подударање</string>
+    <string name="playlist_import_hub_conf_good">Добро подударање</string>
+    <string name="playlist_import_hub_conf_review">Потребна провера</string>
+    <string name="playlist_import_hub_conf_unresolved">Нерешено</string>
+    <string name="playlist_import_hub_local">Локално</string>
+    <string name="playlist_import_hub_online">Онлајн</string>
+    <string name="playlist_import_hub_repeated_note">Понавља се у извору</string>
+    <string name="playlist_import_hub_collision_note">Исто подударање као друга песма</string>
+    <string name="playlist_import_hub_ready_attention">{ready} спремно · {attention} за проверу</string>
+    <string name="playlist_import_hub_import_action">Увези {count} песама</string>
+    <string name="playlist_import_hub_accept_suggestions">Прихвати {count} предлога</string>
+    <string name="playlist_import_hub_merged_note">{count} поновљених уноса биће додато једном</string>
+    <string name="playlist_import_hub_playlist_name">Назив плејлисте</string>
+    <string name="playlist_import_hub_sheet_source">У извору</string>
+    <string name="playlist_import_hub_sheet_selected">Изабрано</string>
+    <string name="playlist_import_hub_sheet_alternatives">Други кандидати</string>
+    <string name="playlist_import_hub_use_match">Користи ово подударање</string>
+    <string name="playlist_import_hub_search_manually">Тражи ручно</string>
+    <string name="playlist_import_hub_search_local">Локална збирка</string>
+    <string name="playlist_import_hub_search_online">Онлајн каталог</string>
+    <string name="playlist_import_hub_search_placeholder">Наслов, извођач</string>
+    <string name="playlist_import_hub_skip_track">Прескочи песму</string>
+    <string name="playlist_import_hub_restore_auto">Врати аутоматски избор</string>
+    <string name="playlist_import_hub_no_results">Нема резултата</string>
+    <string name="playlist_import_hub_why_title">Зашто ово подударање</string>
+    <string name="playlist_import_hub_r_title_exact">Наслов се подудара</string>
+    <string name="playlist_import_hub_r_title_close">Наслов је веома сличан</string>
+    <string name="playlist_import_hub_r_title_weak">Наслов је делимично сличан</string>
+    <string name="playlist_import_hub_r_artist_exact">Извођач се подудара</string>
+    <string name="playlist_import_hub_r_artist_partial">Извођач је делимично сличан</string>
+    <string name="playlist_import_hub_r_artist_featured">Извођач из извора је само гост</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Други извођач</string>
+    <string name="playlist_import_hub_r_album_same">Исти албум</string>
+    <string name="playlist_import_hub_r_album_different">Други албум или компилација</string>
+    <string name="playlist_import_hub_r_duration">Трајање {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Непознато трајање</string>
+    <string name="playlist_import_hub_r_version_match">Иста верзија</string>
+    <string name="playlist_import_hub_r_version_conflict">Друга верзија: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Експлицитна и чиста верзија се разликују</string>
+    <string name="playlist_import_hub_r_isrc">Исти ISRC код</string>
+    <string name="playlist_import_hub_r_direct">Иста песма као у извору</string>
+    <string name="playlist_import_hub_r_song">Званично издање</string>
+    <string name="playlist_import_hub_r_video">Видео корисника</string>
+    <string name="playlist_import_hub_r_unavailable">Није доступно</string>
+    <string name="playlist_import_hub_summary_title">Плејлиста је увезена</string>
+    <string name="playlist_import_hub_summary_updated">Плејлиста је ажурирана</string>
+    <string name="playlist_import_hub_summary_imported">Увезено {count} песама</string>
+    <string name="playlist_import_hub_summary_skipped">Прескочено {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">Није пронађено {count}</string>
+    <string name="playlist_import_hub_summary_review">{count} за проверу</string>
+    <string name="playlist_import_hub_summary_manual">{count} си променио</string>
+    <string name="playlist_import_hub_view_playlist">Прикажи плејлисту</string>
+    <string name="playlist_import_hub_fix_missing">Поправи недостајуће</string>
+    <string name="playlist_import_hub_retry_unresolved">Понови нерешене</string>
+    <string name="playlist_import_hub_copy_report">Копирај извештај</string>
+    <string name="playlist_import_hub_report_copied">Извештај је копиран</string>
+    <string name="playlist_import_hub_done">Готово</string>
+    <string name="playlist_import_hub_failure_title">Увоз није могао да се настави</string>
+    <string name="playlist_import_hub_retry">Покушај поново</string>
+    <string name="playlist_import_hub_back">Назад</string>
+    <string name="playlist_import_hub_f_unsupported">Ова услуга не може да се чита без налога. Извези плејлисту у датотеку и увези је овде.</string>
+    <string name="playlist_import_hub_f_auth">{source} тражи налог за читање плејлиста. Levyra га никад не тражи: извези плејлисту у CSV и увези датотеку.</string>
+    <string name="playlist_import_hub_f_not_playlist">Овај линк води на песму, албум или извођача, а не на плејлисту.</string>
+    <string name="playlist_import_hub_f_rate_limited">Услуга ограничава захтеве. Сачекај мало и покушај поново.</string>
+    <string name="playlist_import_hub_f_malformed">Датотека не може да се прочита. Провери да ли је то важећи извоз плејлисте.</string>
+    <string name="playlist_import_hub_f_no_tracks">У овој плејлисти нема песама.</string>
+    <string name="playlist_import_hub_change_match">Промени подударање</string>
+    <string name="playlist_import_hub_change_match_conflict">Та песма је већ у плејлисти.</string>
+    <string name="playlist_import_hub_status_description">Стање подударања: {status}</string>
+    <string name="playlist_import_hub_import_another">Увези другу плејлисту</string>
+    <string name="playlist_import_hub_status_error">Претрага није доступна</string>
+</resources>

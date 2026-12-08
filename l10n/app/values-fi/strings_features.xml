@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Tunnistetut linkit: {n}</string>
+    <string name="bulk_link_capture_duplicates">Kaksoiskappaleet: {n}</string>
+    <string name="bulk_link_capture_found">Löydetyt kappaleet: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Linkeistä ei tunnistettu kappaleita</string>
+    <string name="bulk_link_capture_playlist_name">Kerätyt linkit</string>
+    <string name="bulk_link_capture_resolving">Tarkistettavat linkit: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Tallenna soittolista</string>
+    <string name="bulk_link_capture_title">Useita linkkejä</string>
+    <string name="bulk_link_capture_unrecognized">Tunnistamattomat: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Virtuaalikaiuttimet kuulokkeille. Valinnainen; alkuperäinen ääni pois käytöstä.</string>
+    <string name="headphone_audio_title">Kuuloketila</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Lataa seuraavat kappaleet tilapäisesti välimuistiin, jotta kuuntelu jatkuu epävakaallakin yhteydellä. Voi käyttää enemmän dataa ja tallennustilaa.</string>
+    <string name="advanced_prefetch_mobile_description">Esilataa seuraavat kappaleet myös mobiilidatalla. Voi kuluttaa paljon dataa.</string>
+    <string name="advanced_prefetch_mobile_title">Käytä mobiilidataa</string>
+    <string name="advanced_prefetch_off">Pois</string>
+    <string name="advanced_prefetch_title">Edistynyt esilataus</string>
+    <string name="advanced_prefetch_tracks_template">Kappaleita: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Lisää artistilta %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Peru lataus</string>
+    <string name="artist_catalog_cancel_download_body">Jo ladatut kappaleet jäävät laitteelle. Jonossa olevia ei ladata.</string>
+    <string name="artist_catalog_cancel_download_title">Perutaanko lataus?</string>
+    <string name="artist_catalog_download_all_songs">Lataa kaikki kappaleet</string>
+    <string name="artist_catalog_download_started_hint">Lataus alkoi. Peru napauttamalla Lataa uudelleen</string>
+    <string name="artist_catalog_keep_downloading">Jatka</string>
+    <string name="artist_catalog_play_all_songs">Toista kaikki kappaleet</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Toisto</string>
+    <string name="audio_tabs_smart">Älykäs</string>
+    <string name="audio_tabs_sound">Ääni</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Analysoidut kappaleet</string>
+    <string name="auto_mix_analysis_cache">Analyysivälimuisti</string>
+    <string name="auto_mix_automatic">Automaattinen tyyli</string>
+    <string name="auto_mix_automatic_detail">Valitsee jokaiselle kappaleparille beat mixin, silmukan, bass swapin tai filter sweepin</string>
+    <string name="auto_mix_balanced">Tasapainoinen</string>
+    <string name="auto_mix_beats">iskua</string>
+    <string name="auto_mix_cancel">Peruuta</string>
+    <string name="auto_mix_clear">Tyhjennä</string>
+    <string name="auto_mix_club">Klubi</string>
+    <string name="auto_mix_crossfade">Ristihäivytys</string>
+    <string name="auto_mix_delete">Poista</string>
+    <string name="auto_mix_description">Tahtiin sovitetut siirtymät, jotka analysoidaan tällä laitteella. Kun kaksi kappaletta eivät sovi yhteen, käytetään tavallista ristihäivytystä.</string>
+    <string name="auto_mix_download">Lataa</string>
+    <string name="auto_mix_downloading">Ladataan</string>
+    <string name="auto_mix_failed">Lataus epäonnistui</string>
+    <string name="auto_mix_gapless">Tauoton</string>
+    <string name="auto_mix_harmonic">Harmoninen miksaus</string>
+    <string name="auto_mix_harmonic_detail">Suosii siirtymiä yhteensopivien sävellajien välillä</string>
+    <string name="auto_mix_installed">Asennettu</string>
+    <string name="auto_mix_intensity">Miksauksen voimakkuus</string>
+    <string name="auto_mix_key">Sävellaji</string>
+    <string name="auto_mix_length">Kesto</string>
+    <string name="auto_mix_loop">Silmukka</string>
+    <string name="auto_mix_model">Neuroverkkoinen tahtimalli</string>
+    <string name="auto_mix_model_detail">Valinnainen lataus. Parantaa iskujen ja tahdin alkujen tunnistusta; ilman sitä käytetään signaalianalyysia.</string>
+    <string name="auto_mix_neural">Neuroverkkoanalyysi</string>
+    <string name="auto_mix_not_installed">Ei asennettu</string>
+    <string name="auto_mix_now_playing">Nyt soi</string>
+    <string name="auto_mix_off">Pois</string>
+    <string name="auto_mix_phase_analyzing">Analysoidaan kappaleita</string>
+    <string name="auto_mix_phase_fallback">Käytetään tavallista häivytystä</string>
+    <string name="auto_mix_phase_idle">Odotetaan seuraavaa siirtymää</string>
+    <string name="auto_mix_phase_mixing">Miksataan</string>
+    <string name="auto_mix_phase_off">AutoMix on pois päältä</string>
+    <string name="auto_mix_phase_ready">Siirtymä valmis</string>
+    <string name="auto_mix_phase_unavailable">Keskeytetty: ei yhteensopiva nykyisten toistoasetusten kanssa</string>
+    <string name="auto_mix_signal">Signaalianalyysi</string>
+    <string name="auto_mix_smart_loop_detail">Toistaa lopusta 4–32 iskua, kun seuraava kappale tarvitsee pidemmän intron</string>
+    <string name="auto_mix_studio_detail">Nykyisen siirtymän live-näkymä</string>
+    <string name="auto_mix_subtle">Hienovarainen</string>
+    <string name="auto_mix_tempo_change">Tempon muutos</string>
+    <string name="auto_mix_transition">Siirtymä</string>
+    <string name="auto_mix_transition_point">Siirtymäkohta</string>
+    <string name="auto_mix_transitions">Siirtymät</string>
+    <string name="auto_mix_unsupported">Ei sisälly tähän versioon. Käytetään signaalianalyysia.</string>
+    <string name="auto_mix_up_next">Seuraavaksi</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Lataa suosikit automaattisesti</string>
+    <string name="automation_auto_download_favorites_subtitle">Lisää latauksen jonoon, kun tykkäät kappaleesta</string>
+    <string name="automation_automation">Automaatiot</string>
+    <string name="automation_bedtime">Uniaikataulu</string>
+    <string name="automation_bedtime_subtitle">Aktivoi uniajastimen automaattisesti</string>
+    <string name="automation_bluetooth_resume">Jatka toistoa yhdistettäessä Bluetoothiin</string>
+    <string name="automation_bluetooth_resume_subtitle">Vain äänilaitteen katoamisen aiheuttaman tauon jälkeen</string>
+    <string name="automation_choose_csv">Valitse CSV</string>
+    <string name="automation_duration">Kesto</string>
+    <string name="automation_fade_out">Häivytys</string>
+    <string name="automation_fade_out_subtitle">Laskee äänenvoimakkuutta vähitellen ennen toiston pysäyttämistä</string>
+    <string name="automation_import_failed">Tuonti epäonnistui</string>
+    <string name="automation_importing">Tuodaan…</string>
+    <string name="automation_matched">Löytyi</string>
+    <string name="automation_pause_on_mute">Keskeytä mykistettäessä</string>
+    <string name="automation_pause_on_mute_subtitle">Keskeyttää toiston, kun median äänenvoimakkuus laskee nollaan</string>
+    <string name="automation_playlist_name_label">Soittolistan nimi</string>
+    <string name="automation_repeat">Toista</string>
+    <string name="automation_skip_unrecoverable">Ohita kappale korjaamattoman virheen jälkeen</string>
+    <string name="automation_skip_unrecoverable_subtitle">Vain sen jälkeen, kun tavalliset palautusyritykset ovat epäonnistuneet</string>
+    <string name="automation_spotify_csv_subtitle">Luo soittolista Spotifysta viedystä CSV-tiedostosta</string>
+    <string name="automation_spotify_csv_title">Tuo Spotifysta</string>
+    <string name="automation_start_time">Alkamisaika</string>
+    <string name="automation_unmatched">Ei löytynyt</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Mitä kukin kaupunki kuuntelee juuri nyt</string>
+    <string name="city_charts_title">Kaupunkien listat</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Tunnelman, tyylin ja ajan mukaan</string>
+    <string name="curated_collections_browse_title">Lisää soittolistoja</string>
+    <string name="curated_collections_decades_subtitle">Musiikkia vuosikymmeniltä</string>
+    <string name="curated_collections_decades_title">Vuosikymmenet</string>
+    <string name="curated_collections_everyday_subtitle">Soittolistat päivääsi</string>
+    <string name="curated_collections_everyday_title">Joka hetkeen</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Valikoidut soittolistat</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Listaa ei voitu ladata</string>
+    <string name="daily_top100_global">Maailma</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Yritä uudelleen</string>
+    <string name="daily_top100_subtitle">Kuunnelluimmat kappaleet maittain</string>
+    <string name="daily_top100_title">Top 100 · Tänään</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Käytössä</string>
+    <string name="device_integration_atomic_island_detail">Kappale, esittäjä ja kulunut aika saarekkeessa</string>
+    <string name="device_integration_automatic">Järjestelmän hallinnassa</string>
+    <string name="device_integration_background_detail">Avaa puhelimen akku- ja automaattikäynnistysasetukset, jotta järjestelmä ei koskaan pysäytä musiikkia taustalla.</string>
+    <string name="device_integration_background_title">Toisto taustalla</string>
+    <string name="device_integration_notifications_off">Levyran ilmoitukset ovat pois päältä</string>
+    <string name="device_integration_now_bar_detail">Toisto lukitusnäytön Now Barissa MediaSessionin kautta</string>
+    <string name="device_integration_open_notifications">Ilmoitusasetukset</string>
+    <string name="device_integration_oplus_lyrics_detail">Ajastetut sanoitukset järjestelmän mediapaneeliin</string>
+    <string name="device_integration_standard_detail">Ohjaimet ilmoituksessa, lukitusnäytöllä, Bluetoothissa ja Android Autossa MediaSessionin kautta</string>
+    <string name="device_integration_subtitle">Levyra tunnistaa puhelimesi ja käyttää automaattisesti mediaominaisuuksia, joita järjestelmä todella tarjoaa.</string>
+    <string name="device_integration_super_island_detail">Synkronoidut sanoitukset ja edistyminen saarekkeessa toiston aikana</string>
+    <string name="device_integration_title">Laiteintegraatio</string>
+    <string name="device_integration_unavailable">Ei saatavilla tällä laitteella</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Löydöt sinulle</string>
+    <string name="discovery_values_1">Uutta musiikkia makusi mukaan</string>
+    <string name="discovery_values_10">Lisätty viikon löytöihin</string>
+    <string name="discovery_values_11">Tallennettu tällä viikolla</string>
+    <string name="discovery_values_12">Uusi julkaisu</string>
+    <string name="discovery_values_13">Seuraamaltasi artistilta</string>
+    <string name="discovery_values_14">Koska kuuntelet kappaletta {track}</string>
+    <string name="discovery_values_15">Samankaltaiset artistit</string>
+    <string name="discovery_values_16">Suosittua lähelläsi</string>
+    <string name="discovery_values_17">Toimituksen valinta</string>
+    <string name="discovery_values_18">Etsitään sinulle uutta musiikkia…</string>
+    <string name="discovery_values_19">Suosituksia ei voitu ladata.</string>
+    <string name="discovery_values_2">Aloita löytäminen</string>
+    <string name="discovery_values_20">Yritä uudelleen</string>
+    <string name="discovery_values_21">Olet nähnyt kaiken toistaiseksi. Palaa myöhemmin uusien ehdotusten pariin.</string>
+    <string name="discovery_values_22">Tälle kappaleelle ei ole esikuuntelua.</string>
+    <string name="discovery_values_23">Pyyhkäise oikealle tallentaaksesi, vasemmalle ohittaaksesi</string>
+    <string name="discovery_values_24">Avaa tallennetut löydöt</string>
+    <string name="discovery_values_25">{title} – {artist}</string>
+    <string name="discovery_values_26">Kappaletta ei voitu tallentaa.</string>
+    <string name="discovery_values_27">Sulje</string>
+    <string name="discovery_values_28">Uusia ehdotuksia</string>
+    <string name="discovery_values_29">Ladataan esikuuntelua…</string>
+    <string name="discovery_values_3">Tallenna</string>
+    <string name="discovery_values_30">Päivän löytösi</string>
+    <string name="discovery_values_31">Muistuttaa kappaletta {track} – {artist}</string>
+    <string name="discovery_values_32">Faneille: {artist}</string>
+    <string name="discovery_values_4">Ohita</string>
+    <string name="discovery_values_5">Kumoa</string>
+    <string name="discovery_values_6">Toista esikuuntelu</string>
+    <string name="discovery_values_7">Keskeytä esikuuntelu</string>
+    <string name="discovery_values_8">Toista koko kappale</string>
+    <string name="discovery_values_9">Viikon löydöt</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Ladattu %1$d/%2$d</string>
+    <string name="download_progress_failed_pattern">Epäonnistui: %1$d</string>
+    <string name="download_progress_minimize">Pienennä</string>
+    <string name="download_progress_open_downloads">Avaa lataukset</string>
+    <string name="download_progress_queued_pattern">Jonossa: %1$d</string>
+    <string name="download_progress_show_details">Näytä lataustiedot</string>
+    <string name="download_progress_total_pattern">Yhteensä %1$d %%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Paras saatavilla</string>
+    <string name="download_quality_checking">Tarkistetaan saatavilla olevia laatuja</string>
+    <string name="download_quality_checking_more">Tarkistetaan lisää lähteitä…</string>
+    <string name="download_quality_compact">Datansäästö</string>
+    <string name="download_quality_compressed">Pakattu</string>
+    <string name="download_quality_error_body">Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="download_quality_error_title">Laatuja ei voitu tarkistaa</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Korkea laatu</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Valittu laatu ei ole enää saatavilla. Yritä uudelleen tai valitse toinen.</string>
+    <string name="download_quality_retry">Yritä uudelleen</string>
+    <string name="download_quality_standard">Vakiolaatu</string>
+    <string name="download_quality_title">Latauksen laatu</string>
+    <string name="download_quality_unavailable_body">Kappaletta ei voi juuri nyt tallentaa mistään saatavilla olevasta lähteestä.</string>
+    <string name="download_quality_unavailable_title">Ei ladattavaa lähdettä</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Poistetaanko tämä kappale latauksista?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Uutta musiikkia</string>
+    <string name="editorial_pick_label_happy">Hyvän mielen</string>
+    <string name="editorial_pick_label_rising">Nousijat</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Viraalihitit</string>
+    <string name="editorial_pick_title_fresh">Viikon uutuudet</string>
+    <string name="editorial_pick_title_happy">Hyvällä tuulella</string>
+    <string name="editorial_pick_title_rising">Nousevat artistit</string>
+    <string name="editorial_pick_title_urban">Rap &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">Viraalit nyt</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Palautus ja parannus</string>
+    <string name="enhanced_audio_subtitle">Palauttaa häviöllisessä pakkauksessa kadonneita yksityiskohtia ja jättää alkuperäisen virran ennalleen, kun parannuksesta ei ole hyötyä.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} pv sitten</string>
+    <string name="explore_editorial_hours_ago">{count} t sitten</string>
+    <string name="explore_editorial_just_now">Juuri nyt</string>
+    <string name="explore_editorial_minutes_ago">{count} min sitten</string>
+    <string name="explore_editorial_news_more">Lisää uutisia</string>
+    <string name="explore_editorial_news_title">Musiikkiuutiset</string>
+    <string name="explore_editorial_read_story">Lue artikkeli</string>
+    <string name="explore_editorial_releases_title">Viikon julkaisut</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Kuunteluistasi tehdyt miksaukset</string>
+    <string name="explore_for_you_title">Sinulle</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Akustinen</string>
+    <string name="audio_preset_classical">Klassinen</string>
+    <string name="audio_preset_device_tune">Laitteen viritys</string>
+    <string name="audio_preset_electronic">Elektroninen</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Tuo</string>
+    <string name="playlist_import_copy_body">Liitä tuetun musiikkipalvelun soittolistan linkki tai yhteensopivan varmuuskopion sisältö. Levyra tunnistaa kappaleet ja luo soittolistan kirjastoosi.</string>
+    <string name="playlist_import_copy_cancel">Peruuta</string>
+    <string name="playlist_import_copy_note">Tuodut kappaleet yhdistetään Levyran luetteloon luotettavan toiston varmistamiseksi.</string>
+    <string name="playlist_import_copy_placeholder">Liitä linkki tai varmuuskopion sisältö…</string>
+    <string name="playlist_import_copy_subtitle">Tuetuista musiikkipalveluista ja yhteensopivista varmuuskopioista</string>
+    <string name="playlist_import_copy_title">Tuo soittolista</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Koko historia</string>
+    <string name="fresh_discovery_allow_favorites_description">Suosikkikappaleita voi näkyä, vaikka olisit jo kuunnellut ne</string>
+    <string name="fresh_discovery_allow_favorites_title">Salli suosikit</string>
+    <string name="fresh_discovery_days30">30 päivää</string>
+    <string name="fresh_discovery_days7">7 päivää</string>
+    <string name="fresh_discovery_days90">90 päivää</string>
+    <string name="fresh_discovery_description">Pitää jo kuunnellut kappaleet poissa suosituksista ja automaattisista jonoista. Itse valitsemasi kappaleet soivat aina.</string>
+    <string name="fresh_discovery_title">Tuoreet löydöt</string>
+    <string name="fresh_discovery_window_description">Tällä jaksolla kuunnellut kappaleet ohitetaan</string>
+    <string name="fresh_discovery_window_title">Poissulkemisjakso</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Listan tiedot: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metalli</string>
+    <string name="genre_chart_loading">Kootaan listaa…</string>
+    <string name="genre_chart_shelf_subtitle">Listat tyylilajeittain</string>
+    <string name="genre_chart_shelf_title">Tyylilajien hitit</string>
+    <string name="genre_chart_show_all">Näytä kaikki</string>
+    <string name="genre_chart_show_less">Näytä vähemmän</string>
+    <string name="genre_chart_subtitle">Tyylilajin kuunnelluimmat kappaleet</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Teksti: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Tyylilaji lyhyesti</string>
+    <string name="genre_discovery_albums_title">Rakastetuimmat albumit</string>
+    <string name="genre_discovery_apple_credit">Toimituksen valinnat: Apple Music</string>
+    <string name="genre_discovery_artists_title">Löydettäviä artisteja</string>
+    <string name="genre_discovery_read_less">Näytä vähemmän</string>
+    <string name="genre_discovery_read_more">Lue lisää</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Suositut musiikkivideot</string>
+    <string name="home_video_shelf_title">Uudet musiikkivideot</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Kaikki kielet</string>
+    <string name="language_picker_clear_search">Tyhjennä haku</string>
+    <string name="language_picker_greeting">Moi</string>
+    <string name="language_picker_no_results">Kieltä ei löytynyt</string>
+    <string name="language_picker_search">Etsi kieltä</string>
+    <string name="language_picker_suggested">Ehdotetut</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Ei vielä albumeja</string>
+    <string name="library_empty_values_1">Tallenna albumi, niin se näkyy täällä.</string>
+    <string name="library_empty_values_2">Ei vielä artisteja</string>
+    <string name="library_empty_values_3">Seuraa artistia, niin pidät sen lähellä.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">VIIMEISIMMÄT</string>
+    <string name="queue_section_played">Toistetut</string>
+    <string name="queue_section_up_next">Seuraavaksi</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Mainos</string>
+    <string name="live_radio_reconnecting">Yhdistetään uudelleen…</string>
+    <string name="live_radio_song_artwork_subtitle">Näyttää soivan kappaleen kansikuvan Android Autossa, ilmoituksissa ja lukitusnäytöllä aseman logon sijaan.</string>
+    <string name="live_radio_song_artwork_title">Kappaleen kansikuva radiossa</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Tallennetut asemat näytetään, kun luettelo muodostaa yhteyttä uudelleen</string>
+    <string name="live_radio_categories">Kategoriat</string>
+    <string name="live_radio_category_labels_0">Suositut</string>
+    <string name="live_radio_category_labels_1">Musiikki</string>
+    <string name="live_radio_category_labels_10">Uutiset</string>
+    <string name="live_radio_category_labels_11">Puhe</string>
+    <string name="live_radio_category_labels_12">Urheilu</string>
+    <string name="live_radio_category_labels_13">Paikallinen</string>
+    <string name="live_radio_category_labels_14">Maailmanlaajuinen</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-hop</string>
+    <string name="live_radio_category_labels_5">Elektroninen</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klassinen</string>
+    <string name="live_radio_countries">Maat</string>
+    <string name="live_radio_explore_subtitle">Suorat asemat</string>
+    <string name="live_radio_internet_required">Suoran radion kuuntelu vaatii internetyhteyden</string>
+    <string name="live_radio_languages">Kielet</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Lataa lisää</string>
+    <string name="live_radio_no_stations">Ei vastaavia suoria asemia</string>
+    <string name="live_radio_popular_in">Suosittu maassa %s</string>
+    <string name="live_radio_search_hint">Hae nimellä, maalla, tunnisteella tai kielellä</string>
+    <string name="live_radio_stream_unavailable">Suoratoisto ei ole saatavilla</string>
+    <string name="live_radio_subtitle">Suoria radioasemia ympäri maailmaa</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Maailmanlaajuinen</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Lisää ajoitusasetuksia</string>
+    <string name="lyrics_sync_apply">Käytä</string>
+    <string name="lyrics_sync_device_scope">Äänilähdön viive</string>
+    <string name="lyrics_sync_device_scope_hint">Koskee kaikkia kappaleita tässä äänilähdössä</string>
+    <string name="lyrics_sync_earlier_action">Sanoitukset aiemmin</string>
+    <string name="lyrics_sync_earlier_state_template">Sanoitukset {value} aiemmin</string>
+    <string name="lyrics_sync_hint">Positiiviset arvot viivästävät sanoituksia, negatiiviset näyttävät ne aiemmin.</string>
+    <string name="lyrics_sync_in_sync">Sanoitukset ovat tahdissa</string>
+    <string name="lyrics_sync_invalid_input">Anna arvo väliltä −30 ja +30 sekuntia</string>
+    <string name="lyrics_sync_later_action">Sanoitukset myöhemmin</string>
+    <string name="lyrics_sync_later_state_template">Sanoitukset {value} myöhemmin</string>
+    <string name="lyrics_sync_manual_label">Sekunnit</string>
+    <string name="lyrics_sync_title">Sanoitusten ajoitus</string>
+    <string name="lyrics_sync_track_scope">Tämä kappale</string>
+    <string name="lyrics_sync_track_scope_hint">Tallennetaan vain tälle kappaleelle</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automaattinen (kielen mukaan)</string>
+    <string name="music_region_title">Musiikkialue</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Kirjoittanut {author}</string>
+    <string name="news_reader_close">Sulje</string>
+    <string name="news_reader_read_on">Lue palvelussa {source}</string>
+    <string name="news_reader_reading_time">{count} min lukuaika</string>
+    <string name="news_reader_unavailable">Uutisen koko teksti ei ole vielä saatavilla täällä.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Tasoittaa äänenvoimakkuuden kappaleiden välillä yhdellä kiinteällä tasolla kappaletta kohden, joten hiljaiset ja voimakkaat kohdat säilyvät tallennetun kaltaisina.</string>
+    <string name="volume_normalization_title">Äänenvoimakkuuden tasoitus</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Kuunnelluimmat</string>
+    <string name="offline_queue_offline_mixes">Offline-miksaukset</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Valitse 1–{max} tulevaa kappaletta.</string>
+    <string name="offline_queue_prefetch_custom_title">Oma kappalemäärä</string>
+    <string name="offline_queue_preloading">Esilataus</string>
+    <string name="offline_queue_recently_downloaded">Äskettäin ladatut</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Päätä, miltä Levyra tuntuu. Näet sen heti.</string>
+    <string name="onboarding_appearance_dark">Tumma</string>
+    <string name="onboarding_appearance_dark_body">Syvä ja mukaansatempaava, illoille</string>
+    <string name="onboarding_appearance_footnote">Voit vaihtaa sen milloin tahansa Theme Studiossa.</string>
+    <string name="onboarding_appearance_light">Vaalea</string>
+    <string name="onboarding_appearance_light_body">Kirkas ja selkeä, päiville</string>
+    <string name="onboarding_appearance_title">Valitse tyylisi</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Valitse vähintään 3 suosikkiartistia. He ohjaavat uusia löytöjäsi.</string>
+    <string name="onboarding_artist_empty">Näistä ehdotuksista ei löytynyt artisteja.</string>
+    <string name="onboarding_artist_title">Musiikkisi alkaa tästä</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Löydä artisteja, uutuuksia ja sinulle sopivaa musiikkia.</string>
+    <string name="onboarding_intro_title">Juuri sinun makuusi</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Uutta: yhdistä YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Yhdistä YouTube Music ja löydä soittolistasi, tykätyt kappaleesi ja kirjastosi.</string>
+    <string name="onboarding_youtube_music_checking">Tarkistetaan tiliä…</string>
+    <string name="onboarding_youtube_music_connect">Yhdistä YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Selaa ja tuo soittolistasi ja tykätyt kappaleesi milloin haluat.</string>
+    <string name="onboarding_youtube_music_connected_title">Tili yhdistetty</string>
+    <string name="onboarding_youtube_music_generic_error">Yhdistäminen epäonnistui. Yritä uudelleen tai jatka ilman tiliä.</string>
+    <string name="onboarding_youtube_music_login">Kirjaudu YouTube Musiciin</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Musiciin ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra toimii ilman tiliä. Voit yhdistää sen myöhemmin Asetuksista.</string>
+    <string name="onboarding_youtube_music_optional_title">Täysin valinnainen</string>
+    <string name="onboarding_youtube_music_retry">Yritä uudelleen</string>
+    <string name="onboarding_youtube_music_secure_body">Kirjaudut Googlen sivulla, et Levyran lomakkeella. Istunto pysyy salattuna tällä laitteella.</string>
+    <string name="onboarding_youtube_music_secure_title">Kirjautuminen Googlella</string>
+    <string name="onboarding_youtube_music_sign_in_error">Kirjautuminen jäi kesken. Yritä uudelleen tai jatka ilman tiliä.</string>
+    <string name="onboarding_youtube_music_skip">Jatka ilman tiliä</string>
+    <string name="onboarding_youtube_music_title">Musiikkisi, myös täällä</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Kirkas</string>
+    <string name="orbit_eq_center">Keskikohta</string>
+    <string name="orbit_eq_compare">Pidä painettuna vertailuun</string>
+    <string name="orbit_eq_forward">Läheinen</string>
+    <string name="orbit_eq_headroom">Varaus</string>
+    <string name="orbit_eq_open">Avara</string>
+    <string name="orbit_eq_pad_description">Sävyrata</string>
+    <string name="orbit_eq_reset_poles">Palauta navat</string>
+    <string name="orbit_eq_save">Tallenna profiiliksi</string>
+    <string name="orbit_eq_subtitle">Vedä pistettä: mitä lähempänä reunaa, sitä vahvempi sävy</string>
+    <string name="orbit_eq_title">Kiertorata</string>
+    <string name="orbit_eq_warm">Lämmin</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktiivinen profiili</string>
+    <string name="parametric_eq_add_band">Lisää suodatin</string>
+    <string name="parametric_eq_bands">Suodattimet</string>
+    <string name="parametric_eq_frequency">Taajuus</string>
+    <string name="parametric_eq_gain">Vahvistus</string>
+    <string name="parametric_eq_graphic_eq">Graafinen EQ</string>
+    <string name="parametric_eq_high_shelf">Ylähylly</string>
+    <string name="parametric_eq_import_hint">Liitä GraphicEQ- tai ParametricEQ-profiili tai avaa tekstitiedosto</string>
+    <string name="parametric_eq_invalid_detail">Tarkista suodatintyyppi, taajuus, vahvistus ja Q-arvot</string>
+    <string name="parametric_eq_low_shelf">Alahylly</string>
+    <string name="parametric_eq_parametric_eq">Parametrinen EQ</string>
+    <string name="parametric_eq_parametric_subtitle">Tarkat suodattimet AutoEQ:lle ja omille säädöille</string>
+    <string name="parametric_eq_peak">Huippu</string>
+    <string name="parametric_eq_q_factor">Q-kerroin</string>
+    <string name="parametric_eq_remove_band">Poista suodatin</string>
+    <string name="parametric_eq_reset">Palauta parametrinen EQ</string>
+    <string name="parametric_eq_save_profile">Tallenna profiili</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Käytössä</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Kaista %d</string>
+    <string name="parametric_profile_built_in">Valmiit</string>
+    <string name="parametric_profile_copy_name">%s kopio</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s kopio %2$d</string>
+    <string name="parametric_profile_delete">Poista</string>
+    <string name="parametric_profile_delete_message">Profiili poistetaan tältä laitteelta.</string>
+    <string name="parametric_profile_delete_title">Poistetaanko ”%s”?</string>
+    <string name="parametric_profile_discard">Hylkää</string>
+    <string name="parametric_profile_discard_message">Profiilin muutoksia ei ole tallennettu.</string>
+    <string name="parametric_profile_discard_title">Hylätäänkö muutokset?</string>
+    <string name="parametric_profile_duplicate">Monista</string>
+    <string name="parametric_profile_edit">Muokkaa</string>
+    <string name="parametric_profile_empty_custom">Luo tai monista profiili ja muotoile oma soundisi</string>
+    <string name="parametric_profile_flat">Tasainen</string>
+    <string name="parametric_profile_invalid_number">Anna kelvollinen luku</string>
+    <string name="parametric_profile_keep_editing">Jatka muokkausta</string>
+    <string name="parametric_profile_limit_reached">Voit pitää enintään 24 profiilia</string>
+    <string name="parametric_profile_name_required">Anna nimi</string>
+    <string name="parametric_profile_name_taken">Sinulla on jo samanniminen profiili</string>
+    <string name="parametric_profile_new_profile">Uusi profiili</string>
+    <string name="parametric_profile_previewing">Kuulet muutokset suorana, kunnes tallennat</string>
+    <string name="parametric_profile_profile_name">Profiilin nimi</string>
+    <string name="parametric_profile_profile_options">Profiilin valinnat</string>
+    <string name="parametric_profile_profiles">Profiilit</string>
+    <string name="parametric_profile_range">Välillä %1$s–%2$s</string>
+    <string name="parametric_profile_rename">Nimeä uudelleen</string>
+    <string name="parametric_profile_response_curve">Taajuusvaste</string>
+    <string name="parametric_profile_save">Tallenna</string>
+    <string name="parametric_profile_your_profiles">Omat profiilit</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Kokoelmat</string>
+    <string name="personal_collection_values_1">Omat kokoelmat</string>
+    <string name="personal_collection_values_10">Soittolistan URL</string>
+    <string name="personal_collection_values_11">Käyttäjänimi (valinnainen)</string>
+    <string name="personal_collection_values_12">Salasana (valinnainen)</string>
+    <string name="personal_collection_values_13">Levyra muodostaa yhteyden vain palvelimeesi. Linkit ja salasanat pysyvät tällä laitteella.</string>
+    <string name="personal_collection_values_14">Salli salaamaton HTTP</string>
+    <string name="personal_collection_values_15">Vain luotetuille palvelimille, esimerkiksi kotiverkossa.</string>
+    <string name="personal_collection_values_16">Jatka</string>
+    <string name="personal_collection_values_17">Luetaan soittolistaa…</string>
+    <string name="personal_collection_values_18">Kokoelman nimi</string>
+    <string name="personal_collection_values_19">Ohitetut kohteet: {n}</string>
+    <string name="personal_collection_values_2">Ei vielä kokoelmia</string>
+    <string name="personal_collection_values_20">Yhdistetyt kaksoiskappaleet: {n}</string>
+    <string name="personal_collection_values_21">Kappaleet HTTP:n kautta: {n}</string>
+    <string name="personal_collection_values_22">Päivitä automaattisesti</string>
+    <string name="personal_collection_values_23">Tarkistaa muutokset noin kaksi kertaa päivässä verkossa</string>
+    <string name="personal_collection_values_24">Tuo</string>
+    <string name="personal_collection_values_25">Lataa kaikki</string>
+    <string name="personal_collection_values_26">Päivitä</string>
+    <string name="personal_collection_values_27">Päivitetään…</string>
+    <string name="personal_collection_values_28">Kokoelman asetukset</string>
+    <string name="personal_collection_values_29">Poista kokoelma</string>
+    <string name="personal_collection_values_3">Suoratoista ja lataa omaa musiikkiasi verkkopalvelimelta M3U- tai JSON-soittolistoilla.</string>
+    <string name="personal_collection_values_30">Poistetaanko ”{name}”?</string>
+    <string name="personal_collection_values_31">Kokoelma poistuu kirjastosta. Ladatut kappaleet jäävät laitteelle.</string>
+    <string name="personal_collection_values_32">Poista lataukset</string>
+    <string name="personal_collection_values_33">Poistetaanko ladatut kappaleet laitteelta ({n})?</string>
+    <string name="personal_collection_values_34">Päivitetty {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Tuotu tiedostosta</string>
+    <string name="personal_collection_values_37">Näytetään tallennettu kopio</string>
+    <string name="personal_collection_values_38">Jo ajan tasalla</string>
+    <string name="personal_collection_values_39">Lisätty: {added} · Poistettu: {removed}</string>
+    <string name="personal_collection_values_4">Lisää kokoelma</string>
+    <string name="personal_collection_values_40">Kokoelmassa ei ole kappaleita</string>
+    <string name="personal_collection_values_41">Tätä kappaletta voi vain suoratoistaa</string>
+    <string name="personal_collection_values_42">Palvelin ei lähettänyt äänitiedostoa</string>
+    <string name="personal_collection_values_43">Palvelimeen ei saada yhteyttä. Tarkista yhteys.</string>
+    <string name="personal_collection_values_44">Palvelin vastasi liian hitaasti.</string>
+    <string name="personal_collection_values_45">Pääsy estetty. Tarkista käyttäjänimi ja salasana.</string>
+    <string name="personal_collection_values_46">Soittolistaa ei löytynyt palvelimelta.</string>
+    <string name="personal_collection_values_47">Palvelin palautti virheen.</string>
+    <string name="personal_collection_values_48">Suojattu yhteys epäonnistui. Varmenne ei ole luotettu.</string>
+    <string name="personal_collection_values_49">Linkki käyttää salaamatonta HTTP:tä. Salli HTTP jatkaaksesi.</string>
+    <string name="personal_collection_values_5">Uusi kokoelma</string>
+    <string name="personal_collection_values_50">Lähiverkon osoitteet eivät ole sallittuja tässä kokoelmassa.</string>
+    <string name="personal_collection_values_51">Tätä osoitetta ei voi käyttää.</string>
+    <string name="personal_collection_values_52">Soittolista on liian suuri.</string>
+    <string name="personal_collection_values_53">Linkki avasi verkkosivun, ei soittolistaa.</string>
+    <string name="personal_collection_values_54">Soittolista on tyhjä.</string>
+    <string name="personal_collection_values_55">Tämä on HLS-suoratoistomanifesti, ei musiikkisoittolista.</string>
+    <string name="personal_collection_values_56">Ei kelvollinen M3U- tai JSON-soittolista.</string>
+    <string name="personal_collection_values_57">Toistettavia kappaleita ei löytynyt. Suhteelliset polut vaativat soittolistan linkin tai baseUrl-arvon.</string>
+    <string name="personal_collection_values_58">Kokoelmaa ei voitu tallentaa.</string>
+    <string name="personal_collection_values_59">Jokin meni vikaan. Yritä uudelleen.</string>
+    <string name="personal_collection_values_6">Soittolistatiedosto</string>
+    <string name="personal_collection_values_60">Salli lähiverkon käyttö</string>
+    <string name="personal_collection_values_61">Levyra tarvitsee tämän luvan tavoittaakseen kotiverkon palvelimet.</string>
+    <string name="personal_collection_values_62">Salli</string>
+    <string name="personal_collection_values_7">M3U, M3U8 tai JSON tällä laitteella</string>
+    <string name="personal_collection_values_8">Soittolistan linkki</string>
+    <string name="personal_collection_values_9">Tuo omalta palvelimelta ja pidä ajan tasalla</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Kuuntelemasi artistit</string>
+    <string name="personalized_search_back_to_album">Takaisin albumiin %s</string>
+    <string name="personalized_search_find_more_like">Löydä lisää kappaleen %s kaltaisia</string>
+    <string name="personalized_search_search_artist">Hae artistia %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Puskuri katkon jälkeen</string>
+    <string name="playback_buffer_automatic">Automaattinen</string>
+    <string name="playback_buffer_automatic_detail">Käyttää samaa mukautuvaa puskurointia, jonka Levyra tavallisesti valitsee tälle laitteelle.</string>
+    <string name="playback_buffer_balanced">Tasapainoinen</string>
+    <string name="playback_buffer_custom">Mukautettu</string>
+    <string name="playback_buffer_custom_detail">Tallennetaan nyt ja otetaan käyttöön, kun soitin käynnistyy seuraavan kerran. Nykyistä toistoa ei keskeytetä; palautus voi kasvattaa puskuria tilapäisesti.</string>
+    <string name="playback_buffer_description">Valitse, kuinka paljon mediaa Levyra valmistelee etukäteen. Suurempi puskuri voi kestää katkoja paremmin, mutta käyttää enemmän muistia ja voi viivästyttää käynnistystä.</string>
+    <string name="playback_buffer_high">Suuri</string>
+    <string name="playback_buffer_maximum">Enimmäispuskuri</string>
+    <string name="playback_buffer_minimum">Vähimmäispuskuri</string>
+    <string name="playback_buffer_presets">Esiasetukset</string>
+    <string name="playback_buffer_reduced">Pieni</string>
+    <string name="playback_buffer_restore_automatic">Palauta automaattinen</string>
+    <string name="playback_buffer_start">Käynnistyspuskuri</string>
+    <string name="playback_buffer_title">Toistopuskuri</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Säädä kansikuvaa</string>
+    <string name="playlist_pro_change_cover">Vaihda kansikuva</string>
+    <string name="playlist_pro_confirm_cover">Käytä kansikuvaa</string>
+    <string name="playlist_pro_cover_preview">Soittolistan kansikuvan esikatselu</string>
+    <string name="playlist_pro_cover_update_failed">Kansikuvaa ei voitu päivittää</string>
+    <string name="playlist_pro_crop_hint">Vedä sijoittaaksesi ja nipistä zoomataksesi</string>
+    <string name="playlist_pro_move_cover_down">Siirrä kansikuvaa alas</string>
+    <string name="playlist_pro_move_cover_left">Siirrä kansikuvaa vasemmalle</string>
+    <string name="playlist_pro_move_cover_right">Siirrä kansikuvaa oikealle</string>
+    <string name="playlist_pro_move_cover_up">Siirrä kansikuvaa ylös</string>
+    <string name="playlist_pro_no_search_results">Yksikään kappale ei vastaa hakuasi</string>
+    <string name="playlist_pro_reset_automatic_cover">Palauta automaattinen kansikuva</string>
+    <string name="playlist_pro_reset_crop">Palauta rajaus</string>
+    <string name="playlist_pro_zoom_in">Lähennä</string>
+    <string name="playlist_pro_zoom_out">Loitonna</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Synkronoi automaattisesti</string>
+    <string name="playlist_sync_auto_sync_body">Muokkausten jälkeen ja kun avaat Levyran</string>
+    <string name="playlist_sync_complete">Synkronointi valmis</string>
+    <string name="playlist_sync_create_new">Luo uusi soittolista</string>
+    <string name="playlist_sync_create_new_body">Yksityinen, tilillä {name}</string>
+    <string name="playlist_sync_error_account">Tämä soittolista on synkronoitu toisen YouTube Music -tilin kanssa.</string>
+    <string name="playlist_sync_error_already_linked">Se soittolista on jo synkronoitu toisen Levyra-soittolistan kanssa.</string>
+    <string name="playlist_sync_error_missing">YouTube Music -soittolistaa ei enää ole. Lopeta synkronointi yhdistääksesi toisen.</string>
+    <string name="playlist_sync_error_network">Ei yhteyttä. Yritä myöhemmin uudelleen.</string>
+    <string name="playlist_sync_error_service">YouTube Music ei hyväksynyt pyyntöä. Yritä myöhemmin uudelleen.</string>
+    <string name="playlist_sync_error_sign_in">YouTube Music -istuntosi vanheni. Kirjaudu uudelleen.</string>
+    <string name="playlist_sync_intro">Pidä tämä soittolista samana Levyrassa ja YouTube Musicissa. Toisella puolella lisätyt tai poistetut kappaleet näkyvät myös toisella.</string>
+    <string name="playlist_sync_keep_synced">Pidä synkronoituna</string>
+    <string name="playlist_sync_kept_albums">YouTube Musicista poistetut kappaleet, jotka jäävät tänne albumien osana: {count}</string>
+    <string name="playlist_sync_last_synced">Viimeksi synkronoitu {time}</string>
+    <string name="playlist_sync_link_existing">Tai yhdistä yksi soittolistoistasi</string>
+    <string name="playlist_sync_linked">Synkronoitu YouTube Musicin kanssa</string>
+    <string name="playlist_sync_loading">Ladataan soittolistojasi…</string>
+    <string name="playlist_sync_menu_action">Synkronoi YouTube Musicin kanssa</string>
+    <string name="playlist_sync_no_playlists">Sinulla ei ole vielä yhdistettäviä soittolistoja</string>
+    <string name="playlist_sync_not_synced">Ei vielä synkronoitu</string>
+    <string name="playlist_sync_open">Avaa YouTube Musicissa</string>
+    <string name="playlist_sync_ready">Synkronointiin valmiit kappaleet: {count}</string>
+    <string name="playlist_sync_rejected">Kappaleet, joita YouTube Music ei hyväksynyt: {count}</string>
+    <string name="playlist_sync_retry">Yritä uudelleen</string>
+    <string name="playlist_sync_sign_in">Kirjaudu</string>
+    <string name="playlist_sync_signed_out_body">Kirjaudu YouTube Music -tilillesi synkronoidaksesi tämän soittolistan.</string>
+    <string name="playlist_sync_signed_out_title">Yhdistä YouTube Music</string>
+    <string name="playlist_sync_sync_now">Synkronoi nyt</string>
+    <string name="playlist_sync_syncing">Synkronoidaan…</string>
+    <string name="playlist_sync_title">YouTube Music -synkronointi</string>
+    <string name="playlist_sync_unlink">Lopeta synkronointi</string>
+    <string name="playlist_sync_unlink_body">Molemmat soittolistat pysyvät ennallaan</string>
+    <string name="playlist_sync_unmatched">Kappaleet, joilla ei ole versiota YouTube Musicissa ja jotka jäävät vain Levyraan: {count}</string>
+    <string name="playlist_sync_up_to_date">Jo ajan tasalla</string>
+    <string name="playlist_sync_waiting">Osa poistoista odottaa, kunnes YouTube Music palauttaa koko soittolistan</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Tyhjennä historia</string>
+    <string name="podcast_continue_listening">Jatka kuuntelua</string>
+    <string name="podcast_discover">Löydä</string>
+    <string name="podcast_empty_library">Tilaa ohjelmia, niin ne pysyvät tässä</string>
+    <string name="podcast_episodes">Jaksot</string>
+    <string name="podcast_history">Historia</string>
+    <string name="podcast_load_failed">Podcasteja ei voitu ladata. Tarkista yhteys.</string>
+    <string name="podcast_load_more">Lataa lisää jaksoja</string>
+    <string name="podcast_mark_played">Merkitse kuunnelluksi</string>
+    <string name="podcast_mark_unplayed">Merkitse kuuntelemattomaksi</string>
+    <string name="podcast_minutes_left">%d min jäljellä</string>
+    <string name="podcast_no_results">Podcasteja ei löytynyt</string>
+    <string name="podcast_played">Kuunneltu</string>
+    <string name="podcast_remove_from_history">Poista historiasta</string>
+    <string name="podcast_search_hint">Hae podcasteja</string>
+    <string name="podcast_subscribe">Tilaa</string>
+    <string name="podcast_subscribed">Tilattu</string>
+    <string name="podcast_subscriptions">Tilaukset</string>
+    <string name="podcast_title">Podcastit</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Salli pääsy äänitiedostoihin paikallisten kopioiden käyttämiseksi</string>
+    <string name="prefer_local_audio_subtitle">Toistaa vastaavan kappaleen laitteelta ennen suoratoistoa. Epävarmoissa tapauksissa Levyra suoratoistaa.</string>
+    <string name="prefer_local_audio_title">Suosi paikallista ääntä</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect-mikseri</string>
+    <string name="pure_direct_native_bit_perfect_applied">Käytössä</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Ei tarjolla tälle lähdölle</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android hylkäsi</string>
+    <string name="pure_direct_native_bit_perfect_requires">Vaatii Android 14:n</string>
+    <string name="pure_direct_native_declared">Ilmoitettu</string>
+    <string name="pure_direct_native_declared_caps">Ilmoitetut ominaisuudet</string>
+    <string name="pure_direct_native_direct_profile">Suora profiili tälle muodolle</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Pois: taajuuskorjain, normalisointi, AutoMix ja nopeus ohitetaan</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Ei käytettävissä suoratoiston, videon tai Gentle Waken aikana</string>
+    <string name="pure_direct_native_fallback_disconnected">Lähtö irrotettu. Toisto keskeytetty.</string>
+    <string name="pure_direct_native_fallback_error">Androidin lähtövirhe. Vakiolähtö palautettu.</string>
+    <string name="pure_direct_native_fallback_format">Android ei hyväksynyt muotoa. Vakiolähtö palautettu.</string>
+    <string name="pure_direct_native_float">32-bittinen float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Ei sovellusten saatavilla</string>
+    <string name="pure_direct_native_native_note">Kokeellinen. Android valitsee lopullisen reitin; Levyra näyttää vain sen, minkä voi vahvistaa.</string>
+    <string name="pure_direct_native_no_output">Liitä USB-DAC tai langalliset kuulokkeet käyttääksesi PureDirectiä.</string>
+    <string name="pure_direct_native_no_wired">Liitä langalliset kuulokkeet käyttääksesi PureDirectiä.</string>
+    <string name="pure_direct_native_not_declared">Ei ilmoitettu</string>
+    <string name="pure_direct_native_not_reported">Ei ilmoitettu</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Androidin vahvistama bit-perfect-mikseri</string>
+    <string name="pure_direct_native_obtained_direct">Suora lähtö odotettavissa, ei varmennettavissa</string>
+    <string name="pure_direct_native_obtained_mixer">Androidin mikseri (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Saatu reitti</string>
+    <string name="pure_direct_native_obtained_unknown">Ei varmennettavissa</string>
+    <string name="pure_direct_native_output_device">Lähtö</string>
+    <string name="pure_direct_native_output_line">Linjalähtö</string>
+    <string name="pure_direct_native_output_wired">Langalliset kuulokkeet</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Pyydetty reitti</string>
+    <string name="pure_direct_native_resampling">Uudelleennäytteistys</string>
+    <string name="pure_direct_native_resampling_likely">Todennäköinen: Androidin mikseri %1$d Hz:ssä</string>
+    <string name="pure_direct_native_resampling_match">Sama taajuus kuin Androidin mikserillä (%1$d Hz); miksausta ei voi sulkea pois</string>
+    <string name="pure_direct_native_resampling_none">Ei Android-kehyksessä</string>
+    <string name="pure_direct_native_routed">Käytössä oleva laite</string>
+    <string name="pure_direct_native_routed_other">Eri kuin pyydetty lähtö</string>
+    <string name="pure_direct_native_system">Puhelin ja ROM</string>
+    <string name="pure_direct_native_unknown">Ei havaittavissa tässä Android-versiossa</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Poista PureDirect käytöstä</string>
+    <string name="pure_direct_actions_enable">Ota PureDirect käyttöön</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Puskuri</string>
+    <string name="pure_direct_copy_cancel">Peruuta</string>
+    <string name="pure_direct_copy_clock">Kello</string>
+    <string name="pure_direct_copy_connected">USB-DAC</string>
+    <string name="pure_direct_copy_decoded">Dekoodattu PCM</string>
+    <string name="pure_direct_copy_decrease">Vähennä</string>
+    <string name="pure_direct_copy_denied">USB-lupa evätty</string>
+    <string name="pure_direct_copy_diagnostics">USB-testit käynnissä</string>
+    <string name="pure_direct_copy_direct">Suora USB-PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC irrotettu. Toisto keskeytetty.</string>
+    <string name="pure_direct_copy_driver">Ajuri</string>
+    <string name="pure_direct_copy_effective">USB-PCM</string>
+    <string name="pure_direct_copy_error">USB-virhe %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect pysähtyi</string>
+    <string name="pure_direct_copy_feedback_locked">USB-takaisinkytkentä synkronoitu</string>
+    <string name="pure_direct_copy_feedback_pending">Odotetaan USB-takaisinkytkentää</string>
+    <string name="pure_direct_copy_feedback_rejected">Hylätyt takaisinkytkentäpaketit</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d kehystä</string>
+    <string name="pure_direct_copy_github">Kopioi raportti ja avaa GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Raportti kopioitu. GitHubia ei voitu avata.</string>
+    <string name="pure_direct_copy_hardware">Laitteiston bittitarkka varmennus</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Ei tuettua USB-ääniprofiilia</string>
+    <string name="pure_direct_copy_increase">Lisää</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Liitä USB-DAC käyttääksesi PureDirectiä.</string>
+    <string name="pure_direct_copy_nominal">Nimellinen USB-pakettien ajoitus</string>
+    <string name="pure_direct_copy_not_available">Ei käytettävissä</string>
+    <string name="pure_direct_copy_output">Äänipolku</string>
+    <string name="pure_direct_copy_packets">Valmiit USB-paketit</string>
+    <string name="pure_direct_copy_pcm">PCM-eheys</string>
+    <string name="pure_direct_copy_pending_format">Odotetaan dekoodattua PCM:ää</string>
+    <string name="pure_direct_copy_permission">Odotetaan USB-lupaa</string>
+    <string name="pure_direct_copy_probing">Luetaan USB-ääniominaisuuksia</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB-virhe %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · määritetty</string>
+    <string name="pure_direct_copy_rates">Ilmoitetut taajuusalueet</string>
+    <string name="pure_direct_copy_read_volume">Lue DAC:n äänenvoimakkuus</string>
+    <string name="pure_direct_copy_refresh">Tunnista DAC-laitteet</string>
+    <string name="pure_direct_copy_report">Vie diagnostiikkaraportti</string>
+    <string name="pure_direct_copy_report_clipboard">Diagnostiikkaraportti kopioitu.</string>
+    <string name="pure_direct_copy_report_exported">Diagnostiikkaraportti tallennettu.</string>
+    <string name="pure_direct_copy_report_failed">Diagnostiikkaraporttia ei voitu kirjoittaa.</string>
+    <string name="pure_direct_copy_requested">Suoraa ulostuloa pyydetty</string>
+    <string name="pure_direct_copy_source">Lähdemuoto</string>
+    <string name="pure_direct_copy_standard">Vakioulostulo</string>
+    <string name="pure_direct_copy_test_rates">Testaa USB-määritys ja näytteenottotaajuudet</string>
+    <string name="pure_direct_copy_timeouts">Aikakatkaisut</string>
+    <string name="pure_direct_copy_title">PureDirect · Kokeellinen</string>
+    <string name="pure_direct_copy_tone">Toista vertailusignaali</string>
+    <string name="pure_direct_copy_tone_confirm">Aseta DAC:n tai vahvistimen äänenvoimakkuus pieneksi ennen jatkamista. Toistetaan kahden sekunnin 997 Hz:n signaali tasolla −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Vertailusignaalin testi epäonnistui</string>
+    <string name="pure_direct_copy_tone_pass">Vertailusignaali siirretty</string>
+    <string name="pure_direct_copy_underruns">Puskurin alivuodot</string>
+    <string name="pure_direct_copy_unverified">Ei tarkistettu</string>
+    <string name="pure_direct_copy_verified">Tarkistettu sisäisesti USB-paketteihin asti</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Laitteiston äänenvoimakkuus</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Maa</string>
+    <string name="radio_favorite_sort_custom">Oma järjestys</string>
+    <string name="radio_favorite_sort_genre">Tyylilaji</string>
+    <string name="radio_favorite_sort_name_ascending">A–Ö</string>
+    <string name="radio_favorite_sort_name_descending">Ö–A</string>
+    <string name="radio_favorite_sort_newest">Uusin ensin</string>
+    <string name="radio_favorite_sort_oldest">Vanhin ensin</string>
+    <string name="radio_favorite_sort_other_genre">Muut</string>
+    <string name="radio_favorite_sort_sort_by">Järjestä</string>
+    <string name="radio_favorite_sort_unknown_country">Tuntematon maa</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Suosikkiradiot</string>
+    <string name="radio_library_values_1">Omat asemat</string>
+    <string name="radio_library_values_10">Muutoksia ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="radio_library_values_11">Asemien enimmäismäärä saavutettu.</string>
+    <string name="radio_library_values_12">Kokeile toista nimeä tai lisää asema sen suoratoisto-URL:llä.</string>
+    <string name="radio_library_values_13">Joitakin tuloksia ei voitu ladata. Lataa lisää yrittääksesi uudelleen.</string>
+    <string name="radio_library_values_14">Poistetaanko asema myös suosikeista?</string>
+    <string name="radio_library_values_15">Tuo M3U-soittolista</string>
+    <string name="radio_library_values_16">{added} lisätty · {skipped} ohitettu (kaksoiskappaleet tai virheelliset)</string>
+    <string name="radio_library_values_17">Tiedostossa ei ole kelvollisia asemia. Valitse enintään 1 Mt:n M3U- tai M3U8-lista.</string>
+    <string name="radio_library_values_2">Lisää asema</string>
+    <string name="radio_library_values_3">Muokkaa asemaa</string>
+    <string name="radio_library_values_4">Aseman nimi</string>
+    <string name="radio_library_values_5">Suoratoiston URL</string>
+    <string name="radio_library_values_6">Kuvan URL (valinnainen)</string>
+    <string name="radio_library_values_7">Anna nimi (1–160 merkkiä).</string>
+    <string name="radio_library_values_8">Anna julkinen HTTP- tai HTTPS-URL ilman tunnistetietoja.</string>
+    <string name="radio_library_values_9">Tämä suoratoisto on jo tallennettu.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radiota sinulle</string>
+    <string name="radio_tab_for_you_subtitle">Loputtomia asemia kuuntelemiltasi artisteilta</string>
+    <string name="radio_tab_podcasts_subtitle">Ohjelmasi, uudet jaksot ja löydöt</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Sovelluksen valikot ja tekstit</string>
+    <string name="regional_app_language_title">Sovelluksen kieli</string>
+    <string name="regional_audio_language_body">Toistettava versio, jos kappaleella on useita</string>
+    <string name="regional_audio_language_title">Ensisijainen äänen kieli</string>
+    <string name="regional_automatic">Automaattinen</string>
+    <string name="regional_automatic_body">Toistaa jokaisen kappaleen vakioäänen</string>
+    <string name="regional_content_country_body">Listat, uutuudet ja ehdotukset</string>
+    <string name="regional_content_country_title">Sisällön maa</string>
+    <string name="regional_fallback_note">Jos kappaleesta ei ole versiota tällä kielellä, toistetaan vakioääni.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Albumi</string>
+    <string name="replay_gain_clipping_protection">Leikkautumisen esto</string>
+    <string name="replay_gain_peak_aware">Käyttää ReplayGain-huippuarvoja</string>
+    <string name="replay_gain_smart">Älykäs</string>
+    <string name="replay_gain_track">Kappale</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Musiikkipäivät</string>
+    <string name="music_experience_chapters">Luvut</string>
+    <string name="music_experience_coverage">Tallennettujen kuuntelujen perusteella: %s</string>
+    <string name="music_experience_empty">Tyhjä tiedosto</string>
+    <string name="music_experience_health_subtitle">Musiikkisi, valmiina matkaan.</string>
+    <string name="music_experience_health_title">Latausten kunto</string>
+    <string name="music_experience_incomplete">Ääni voi olla puutteellinen</string>
+    <string name="music_experience_issues">Vaatii huomiota</string>
+    <string name="music_experience_missing">Tiedosto puuttuu</string>
+    <string name="music_experience_permission">Palauta kansion käyttöoikeus</string>
+    <string name="music_experience_private">Laitteellasi. Vain sinulle.</string>
+    <string name="music_experience_repair">Korjaa</string>
+    <string name="music_experience_repair_body">Lataa uuden kopion asetuksillasi. Nykyinen tiedosto säilyy ennallaan. Tarkista uudelleen latauksen valmistuttua.</string>
+    <string name="music_experience_rewind_subtitle">Vuosi, joka kuulostaa sinulta.</string>
+    <string name="music_experience_scan">Tarkista lataukset</string>
+    <string name="music_experience_scan_hint">Tarkistaa tiedostot ja ääniraidat paikallisesti. Ei täydellistä dekoodausta tai tarkistussumman tarkistusta.</string>
+    <string name="music_experience_unavailable">Tiedostoa ei voitu tarkistaa</string>
+    <string name="music_experience_unreadable">Ääntä ei voi lukea</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Poista kirjastosta</string>
+    <string name="saved_playlist_save">Tallenna kirjastoon</string>
+    <string name="saved_playlist_section">Tallennetut soittolistat</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Selaa</string>
+    <string name="search_browse_levyra_picks">Levyran valinnat</string>
+    <string name="search_browse_moods_and_genres">Tunnelmat ja tyylilajit</string>
+    <string name="search_browse_new_releases_detail">Uusimmat albumit ja singlet</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Albumi</string>
+    <string name="search_discography_discography">Diskografia</string>
+    <string name="search_discography_featured_on">Mukana listoilla</string>
+    <string name="search_discography_playlist">Soittolista</string>
+    <string name="search_discography_single">Single</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Toista osio</string>
+    <string name="section_loop_set_end">napauta loppukohtaa</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Sulje sovellus</string>
+    <string name="settings_footer_legal_information">Oikeudelliset tiedot</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Jaa tästä kohdasta</string>
+    <string name="share_moment_from_template">kohdasta {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">AJASTIN PÄÄLLÄ</string>
+    <string name="sleep_timer_choose_duration">Valitse milloin musiikin tulisi pysähtyä</string>
+    <string name="sleep_timer_ends_at">Päättyy klo</string>
+    <string name="sleep_timer_fade_active">Loppuhäivytys päällä</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Herätys asetettu ja luotettava</string>
+    <string name="smart_listening_built_in_tone_name">Aamunkoiton harmoniat</string>
+    <string name="smart_listening_built_in_tone_subtitle">Sisäänrakennettu rauhallinen ääni aina käytettävissä offline-tilassa</string>
+    <string name="smart_listening_classic_timer_mode">Perinteinen ajastin</string>
+    <string name="smart_listening_crescendo_label">Voimistumisen kesto</string>
+    <string name="smart_listening_emergency_fallback_notice">Lähde ei ole tavoitettavissa: soitetaan varasävelmää</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Salli tarkat hälytykset Androidin asetuksissa luotettavaa herätystä varten</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Aseta puhelin näyttö alaspäin taukoa varten. Toisto ei jatku itsestään käännettäessä</string>
+    <string name="smart_listening_flip_to_pause_title">Käännä keskeyttääksesi</string>
+    <string name="smart_listening_gentle_wake_days_label">Viikonpäivät</string>
+    <string name="smart_listening_gentle_wake_enable">Ota ”Pehmeä herätys” käyttöön</string>
+    <string name="smart_listening_gentle_wake_source_label">Herätysmusiikki</string>
+    <string name="smart_listening_gentle_wake_subtitle">Musiikkiherätys vähitellen voimistuvalla äänellä</string>
+    <string name="smart_listening_gentle_wake_time_label">Herätysaika</string>
+    <string name="smart_listening_gentle_wake_title">Pehmeä herätys</string>
+    <string name="smart_listening_grant_permission_action">Ota käyttöön</string>
+    <string name="smart_listening_hub_subtitle">Liikeohjaus · ”Pehmeä herätys” · Nukahtaminen musiikkiin</string>
+    <string name="smart_listening_hub_title">Älykäs kuuntelu</string>
+    <string name="smart_listening_link_morning_to_wake_title">Yhdistä aamuilmoitus ”Pehmeä herätys”en</string>
+    <string name="smart_listening_max_volume_label">Enimmäisvoimakkuus</string>
+    <string name="smart_listening_morning_prompt_action_later">Ei nyt</string>
+    <string name="smart_listening_morning_prompt_action_resume">Jatka</string>
+    <string name="smart_listening_morning_prompt_title">Hyvää huomenta. Haluatko jatkaa musiikin kuuntelua?</string>
+    <string name="smart_listening_morning_resume_subtitle">Tallentaa kappaleen, kohdan ja jonon aamua varten</string>
+    <string name="smart_listening_morning_resume_title">Jatka aamulla</string>
+    <string name="smart_listening_motion_master_subtitle">Anturit ovat käytössä vain musiikin soidessa</string>
+    <string name="smart_listening_motion_master_title">Ota liikeohjaus käyttöön</string>
+    <string name="smart_listening_motion_section_subtitle">Ohjaa toistoa luonnollisilla liikkeillä</string>
+    <string name="smart_listening_motion_section_title">Liikeohjaus</string>
+    <string name="smart_listening_notification_permission_hint">Salli ilmoitukset lukitusnäytön säätimiä varten</string>
+    <string name="smart_listening_permission_required_banner">Tarvittava lupa puuttuu</string>
+    <string name="smart_listening_preview_crescendo">Esikuuntele voimistuminen</string>
+    <string name="smart_listening_screen_off_hint">Ravistus toimii myös näytön ollessa pois päältä. Kääntäminen tauolle toimii aina</string>
+    <string name="smart_listening_screen_off_title">Toimi näyttö sammutettuna</string>
+    <string name="smart_listening_sensitivity_high">Korkea</string>
+    <string name="smart_listening_sensitivity_label">Ravistusherkkyys</string>
+    <string name="smart_listening_sensitivity_low">Matala</string>
+    <string name="smart_listening_sensitivity_normal">Normaali</string>
+    <string name="smart_listening_sensors_unavailable_hint">Liikeantureita ei ole saatavilla tällä laitteella</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Selkeä ravistus vaihtaa kappaletta ja suodattaa kävelyn</string>
+    <string name="smart_listening_shake_to_skip_title">Ravista seuraavaan kappaleeseen</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Pehmeä häivytys, lämpimämpi sävy ja jatkaminen aamulla</string>
+    <string name="smart_listening_sleep_with_music_title">Nukahtaminen musiikkiin</string>
+    <string name="smart_listening_smart_sleep_mode">Nukahtaminen musiikkiin</string>
+    <string name="smart_listening_snooze_action">Vielä 5 minuuttia</string>
+    <string name="smart_listening_source_album">Albumi</string>
+    <string name="smart_listening_source_built_in_tone">Sisäänrakennettu ääni</string>
+    <string name="smart_listening_source_local_audio">Paikallinen ääni</string>
+    <string name="smart_listening_source_playlist">Soittolista</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Poista tämän päivän herätys</string>
+    <string name="smart_listening_stop_preview">Pysäytä esikuuntelu</string>
+    <string name="smart_listening_timbre_softening_subtitle">Vaimentaa korkeita taajuuksia hellävaraisesti muuttamatta taajuuskorjainta</string>
+    <string name="smart_listening_timbre_softening_title">Pehmennä äänensävyä</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Kiinnitä etusivulle</string>
+    <string name="speed_dial_album">Albumi</string>
+    <string name="speed_dial_artist">Artisti</string>
+    <string name="speed_dial_move_earlier">Siirrä aiemmaksi</string>
+    <string name="speed_dial_move_later">Siirrä myöhemmäksi</string>
+    <string name="speed_dial_playlist">Soittolista</string>
+    <string name="speed_dial_remove_from_home">Irrota etusivulta</string>
+    <string name="speed_dial_reorder_hint">Pidä painettuna ja vedä järjestääksesi</string>
+    <string name="speed_dial_song">Kappale</string>
+    <string name="speed_dial_title">Kiinnitetyt</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Jokainen päivitys vie paljon aikaa ja työtä. En pyydä rahaa: jos haluat kiittää, anna tähti GitHubissa. Jos olet jo antanut, kiitos tosi paljon. Mukavia kuunteluhetkiä.</string>
+    <string name="star_thanks_done">Annoin jo, kiitos</string>
+    <string name="star_thanks_later">Myöhemmin</string>
+    <string name="star_thanks_logo_description">Levyran logo</string>
+    <string name="star_thanks_star">Anna tähti</string>
+    <string name="star_thanks_title">Levyra on ilmainen</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Julkaisut</string>
+    <string name="story_post_values_1">Tuo kansio</string>
+    <string name="story_post_values_10">Luetaan tiedostoja…</string>
+    <string name="story_post_values_11">Tallennetaan…</string>
+    <string name="story_post_values_12">Poistetaanko julkaisu?</string>
+    <string name="story_post_values_13">Levyra poistaa oman kopionsa. Alkuperäiset tiedostot säilyvät ennallaan.</string>
+    <string name="story_post_values_14">Kuva {n}/{total}</string>
+    <string name="story_post_values_15">Videotiedosto</string>
+    <string name="story_post_values_16">Julkaisua ei voitu tuoda</string>
+    <string name="story_post_values_17">Tätä ZIP-tiedostoa ei voi avata.</string>
+    <string name="story_post_values_18">ZIP sisältää vaarallisia polkuja, joten mitään ei purettu.</string>
+    <string name="story_post_values_19">Julkaisu on liian suuri.</string>
+    <string name="story_post_values_2">Tuo ZIP</string>
+    <string name="story_post_values_20">Kuvia musiikin kanssa tai videota ei löytynyt.</string>
+    <string name="story_post_values_21">Kuvia löytyi, mutta ei musiikkitiedostoa.</string>
+    <string name="story_post_values_22">Levyra ei pysty lukemaan näitä tiedostoja.</string>
+    <string name="story_post_values_23">Vapaata tilaa ei ole tarpeeksi.</string>
+    <string name="story_post_values_3">Palauta tallennetut julkaisut: kansio tai ZIP, jossa on kuvat, kuvateksti ja musiikki, tai video.</string>
+    <string name="story_post_values_4">Esikatselu</string>
+    <string name="story_post_values_5">{n} kuvaa</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Musiikki</string>
+    <string name="story_post_values_8">Kuvateksti</string>
+    <string name="story_post_values_9">Ei kuvatekstiä</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyraa tekee yksi kehittäjä, ilman mainoksia ja seurantaa. Jos se tekee musiikistasi parempaa, pieni lahjoitus auttaa jatkamaan.</string>
+    <string name="support_donation_one_time">Kertalahjoitus</string>
+    <string name="support_donation_recurring">Kuukausittain tai kerran</string>
+    <string name="support_donation_subtitle">Ilmainen, ilman mainoksia ja seurantaa. Lahjoitus pitää sen sellaisena.</string>
+    <string name="support_donation_title">Tue Levyraa</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">KÄYTETTÄVISSÄ OLEVAT LÄHDÖT</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Kanavat</string>
+    <string name="system_player_choose_output">Valitse lähtö</string>
+    <string name="system_player_current_output">TOISTETAAN LAITTEESSA</string>
+    <string name="system_player_dsp_active">DSP aktiivinen</string>
+    <string name="system_player_dsp_off">DSP ei käytössä</string>
+    <string name="system_player_external">Ulkoinen</string>
+    <string name="system_player_no_outputs">Lähtöjä ei ole käytettävissä</string>
+    <string name="system_player_open_system_output">Avaa järjestelmän valitsin</string>
+    <string name="system_player_output_change_failed">Lähtöä ei voitu vaihtaa</string>
+    <string name="system_player_output_subtitle">Todellinen äänipolku, jota Levyra käyttää</string>
+    <string name="system_player_output_title">Äänilähtö</string>
+    <string name="system_player_release_from">Alkaen</string>
+    <string name="system_player_release_highlights">Tärkeimmät muutokset</string>
+    <string name="system_player_release_protection">Suojattu päivitys</string>
+    <string name="system_player_release_protection_detail">Virallinen GitHub APK · paketti ja allekirjoitus varmistettu ennen asennusta</string>
+    <string name="system_player_release_ready">Päivitys valmis</string>
+    <string name="system_player_release_to">Päättyen</string>
+    <string name="system_player_sample_rates">Taajuudet</string>
+    <string name="system_player_sleep_active">AJASTIN PÄÄLLÄ</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Valitse milloin musiikin tulisi pysähtyä</string>
+    <string name="system_player_sleep_ends_at">Päättyy klo</string>
+    <string name="system_player_sleep_fade_active">Loppuhäivytys päällä</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Kaiutin</string>
+    <string name="system_player_stream_quality">Suoratoiston laatu</string>
+    <string name="system_player_switching_output">Vaihdetaan lähtöä…</string>
+    <string name="system_player_system_managed">Androidin hallitsema</string>
+    <string name="system_player_wired">Langallinen</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Päiväkuuntelija</string>
+    <string name="taste_card_early_riser">Aamuvirkku</string>
+    <string name="taste_card_evening">Iltakuuntelija</string>
+    <string name="taste_card_explorer">Aina uusien artistien perässä.</string>
+    <string name="taste_card_loyal">Uskollinen rakastamillesi artisteille.</string>
+    <string name="taste_card_night_owl">Yökyöpeli</string>
+    <string name="taste_card_your_sound">Sinun soundisi</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Ääni-istunto</string>
+    <string name="technical_audio_info_bit_depth">Bittisyvyys</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Kanavat</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec-tunnus</string>
+    <string name="technical_audio_info_confidence">Luotettavuus</string>
+    <string name="technical_audio_info_container">Säiliö</string>
+    <string name="technical_audio_info_delivery">Toimitus</string>
+    <string name="technical_audio_info_engine">Moottori</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Taajuuskorjain</string>
+    <string name="technical_audio_info_fallback">Varatoiminto</string>
+    <string name="technical_audio_info_limiter">Rajoitin</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">Ei mitään</string>
+    <string name="technical_audio_info_normalization">Normalisointi</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Lähtö</string>
+    <string name="technical_audio_info_output_and_dsp">LÄHTÖ &amp; DSP</string>
+    <string name="technical_audio_info_path">Putki</string>
+    <string name="technical_audio_info_preamp">Esivahvistin</string>
+    <string name="technical_audio_info_processing">Käsittely</string>
+    <string name="technical_audio_info_provider">Tarjoaja</string>
+    <string name="technical_audio_info_quality">Laatu</string>
+    <string name="technical_audio_info_receiver_managed">Vastaanottimen hallinnassa</string>
+    <string name="technical_audio_info_remote_playback">Etätoisto</string>
+    <string name="technical_audio_info_requested">Pyydetty</string>
+    <string name="technical_audio_info_route">Reitti</string>
+    <string name="technical_audio_info_runtime">NYT TOISTETAAN</string>
+    <string name="technical_audio_info_sample_rate">Näytteenottotaajuus</string>
+    <string name="technical_audio_info_source">LÄHDE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Toiston todellinen muoto, lähde ja signaalipolku</string>
+    <string name="technical_audio_info_title">Tekniset äänitiedot</string>
+    <string name="technical_audio_info_unavailable">Ei ilmoitettu</string>
+    <string name="technical_audio_info_verified_source">Varmennettu lähde</string>
+    <string name="technical_audio_info_virtualizer">Virtualisoija</string>
+    <string name="technical_audio_info_volume">Äänenvoimakkuus</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Albumi</string>
+    <string name="track_credits_artists">Artistit</string>
+    <string name="track_credits_composition">Sävellys ja sanat</string>
+    <string name="track_credits_copyright">Tekijänoikeus</string>
+    <string name="track_credits_empty_body">Yhdistetyt lähteet eivät ilmoita tekijöitä tälle äänitteelle.</string>
+    <string name="track_credits_empty_title">Ei vahvistettuja tekijätietoja</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Levy-yhtiö</string>
+    <string name="track_credits_loading">Haetaan tekijätietoja</string>
+    <string name="track_credits_main_artist">Pääartisti</string>
+    <string name="track_credits_open_artist">Avaa artisti</string>
+    <string name="track_credits_other_credits">Muut tekijät</string>
+    <string name="track_credits_participating_artist">Vierasartisti</string>
+    <string name="track_credits_performance">Esittäjät ja muusikot</string>
+    <string name="track_credits_phonographic_copyright">Äänitteen tekijänoikeus</string>
+    <string name="track_credits_production">Tuotanto ja tekniikka</string>
+    <string name="track_credits_release">Julkaisutiedot</string>
+    <string name="track_credits_release_date">Julkaistu</string>
+    <string name="track_credits_retry">Yritä uudelleen</string>
+    <string name="track_credits_source_prefix">Lähde</string>
+    <string name="track_credits_title">Kappaleen tekijät</string>
+    <string name="track_credits_unavailable_body">Tämän äänitteen tekijätietoja ei löytynyt tai niitä ei voitu vahvistaa.</string>
+    <string name="track_credits_unavailable_title">Tekijätiedot eivät ole saatavilla</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Tekijä</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">En pidä</string>
+    <string name="track_dislike_remove_dislike">Poista En pidä</string>
+    <string name="track_dislike_skipped">Ohitetaan automaattisessa toistossa</string>
+    <string name="track_dislike_undo">Kumoa</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Synkronoidut sanoitukset voivat nyt näkyä suoraan soittimessa.</string>
+    <string name="update_release_highlights_2512_1">Videotilassa voi valita saatavilla olevan laadun, ja mukautuvat suoratoistot toimivat luotettavammin.</string>
+    <string name="update_release_highlights_2512_2">Radio, jono ja löytötoiminnot välttävät kaksoistallenteita paremmin ja huomioivat poistetut kappaleet.</string>
+    <string name="update_release_highlights_2512_3">Haun soittolistoja ja useiden linkkien jakamista on helpompi tarkastella ja hallita.</string>
+    <string name="update_release_release_from">Alkaen</string>
+    <string name="update_release_release_highlights">Tärkeimmät muutokset</string>
+    <string name="update_release_release_protection">Suojattu päivitys</string>
+    <string name="update_release_release_protection_detail">Virallinen GitHub APK · paketti ja allekirjoitus varmistetaan ennen asennusta</string>
+    <string name="update_release_release_ready">Päivitys valmis</string>
+    <string name="update_release_release_to">Päättyen</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Synkronoidut sanoitukset voivat nyt näkyä suoraan soittimessa.</string>
+    <string name="update_2512_highlight_1">Videotilassa voi valita saatavilla olevan laadun, ja mukautuvat suoratoistot toimivat luotettavammin.</string>
+    <string name="update_2512_highlight_2">Radio, jono ja löytötoiminnot välttävät kaksoistallenteita paremmin ja huomioivat poistetut kappaleet.</string>
+    <string name="update_2512_highlight_3">Haun soittolistoja ja useiden linkkien jakamista on helpompi tarkastella ja hallita.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Käyttöoikeus menetetty — linkitä uudelleen</string>
+    <string name="vault_sync_file_access_refused">Sovellus ei voi säilyttää tiedoston käyttöoikeutta; valitse toinen sijainti</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Varmuuskopio tallennettu, synkronointitiedostoa ei päivitetty</string>
+    <string name="vault_sync_file_create">Luo synkronointitiedosto</string>
+    <string name="vault_sync_file_create_subtitle">Tallentaa varmuuskopion Google Driveen tai muuhun pilvisovellukseen</string>
+    <string name="vault_sync_file_link_failed">Synkronointitiedoston linkitys epäonnistui</string>
+    <string name="vault_sync_file_never_updated">Ei vielä päivitetty</string>
+    <string name="vault_sync_file_paused">Päivitykset tauolla, kunnes palautat tai napautat Päivitä nyt</string>
+    <string name="vault_sync_file_restore">Palauta synkronointitiedostosta</string>
+    <string name="vault_sync_file_restore_subtitle">Tarkistaa tiedoston ennen tietojesi korvaamista</string>
+    <string name="vault_sync_file_section">Muut laitteet</string>
+    <string name="vault_sync_file_steps">1. Luo synkronointitiedosto ja valitse valitsimesta Google Drive.\n2. Levyra päivittää sen jokaisen varmuuskopion jälkeen.\n3. Napauta toisella laitteella ”Käytä olemassa olevaa synkronointitiedostoa” ja palauta.</string>
+    <string name="vault_sync_file_title">Synkronointitiedosto (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Poista linkitys</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra lopettaa sen päivittämisen; tiedosto jää pilveen</string>
+    <string name="vault_sync_file_update_done">Synkronointitiedosto päivitetty</string>
+    <string name="vault_sync_file_update_failed">Synkronointitiedoston päivitys epäonnistui</string>
+    <string name="vault_sync_file_update_now">Päivitä nyt</string>
+    <string name="vault_sync_file_update_now_subtitle">Kirjoittaa uuden varmuuskopion synkronointitiedostoon</string>
+    <string name="vault_sync_file_updated_format">Päivitetty {time}</string>
+    <string name="vault_sync_file_use_existing">Käytä olemassa olevaa synkronointitiedostoa</string>
+    <string name="vault_sync_file_use_existing_subtitle">Valitse toisella laitteella luotu tiedosto</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Tuonti on jo käynnissä.</string>
+    <string name="playlist_import_dismiss">Piilota tuontiehdotus</string>
+    <string name="playlist_import_failure">Tuonti epäonnistui. Tarkista linkki tai varmuuskopio ja yritä uudelleen.</string>
+    <string name="playlist_import_failure_auth_required">Tätä palvelua ei voi lukea ilman tiliä. Vie soittolista tiedostoon ja tuo se tänne.</string>
+    <string name="playlist_import_failure_file_malformed">Tiedostoa ei voitu lukea. Tarkista, että se on kelvollinen soittolistan vienti.</string>
+    <string name="playlist_import_failure_invalid_input">Linkkiä tai varmuuskopiota ei tunnisteta. Tarkista se ja yritä uudelleen.</string>
+    <string name="playlist_import_failure_network">Tuonnin aikana tapahtui verkkovirhe. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="playlist_import_failure_no_matches">Levyran luettelosta ei löytynyt yhteensopivia kappaleita.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Soittolistasta ei löytynyt kappaleita.</string>
+    <string name="playlist_import_failure_not_a_playlist">Linkki osoittaa kappaleeseen, albumiin tai esittäjään, ei soittolistaan.</string>
+    <string name="playlist_import_failure_not_available">Tätä soittolistaa ei voida lukea. Varmista, että se on julkinen ja käytettävissä.</string>
+    <string name="playlist_import_failure_provider_changed">Musiikkipalvelu palautti tuntemattoman muodon. Yritä myöhemmin uudelleen tai käytä yhteensopivaa varmuuskopiota.</string>
+    <string name="playlist_import_failure_rate_limited">Palvelu rajoittaa pyyntöjä. Odota hetki ja yritä uudelleen.</string>
+    <string name="playlist_import_failure_storage">Soittolistaa ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="playlist_import_failure_too_large">Tämä soittolista ylittää tuetun tuontirajan{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Tätä palvelua ei voi lukea ilman tiliä. Vie soittolista tiedostoon ja tuo se tänne.</string>
+    <string name="playlist_import_limit_suffix">: enintään %1$d kappaletta</string>
+    <string name="playlist_import_started">Tuodaan soittolistaa…</string>
+    <string name="playlist_import_success_partial_tpl">Tuotiin %1$d/%2$d kappaletta soittolistaan %3$s</string>
+    <string name="playlist_import_success_tpl">Tuotiin %1$d kappaletta soittolistaan %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Tuo soittolista</string>
+    <string name="playlist_import_hub_hero_title">Tuo soittolistasi</string>
+    <string name="playlist_import_hub_hero_subtitle">Liitä linkki tai valitse tiedosto. Levyra tunnistaa palvelun, löytää jokaisen tallenteen ja antaa tarkistaa epävarmat ennen tallennusta.</string>
+    <string name="playlist_import_hub_input_placeholder">Liitä soittolistan linkki</string>
+    <string name="playlist_import_hub_paste">Liitä</string>
+    <string name="playlist_import_hub_choose_file">Valitse tiedosto</string>
+    <string name="playlist_import_hub_start">Lue soittolista</string>
+    <string name="playlist_import_hub_detected">{source} tunnistettu</string>
+    <string name="playlist_import_hub_supported_title">Toimii näiden kanssa</string>
+    <string name="playlist_import_hub_share_hint">Vinkki: napauta Spotifyssa, YouTube Musicissa tai selaimessa Jaa ja valitse Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud ja Amazon Music vaativat tilin soittolistojen lukemiseen. Vie ne CSV:ksi ja tuo tiedosto.</string>
+    <string name="playlist_import_hub_resume_title">Jatka tuontia</string>
+    <string name="playlist_import_hub_resume">Jatka</string>
+    <string name="playlist_import_hub_discard">Hylkää</string>
+    <string name="playlist_import_hub_resume_progress">{done}/{total} tarkistettu</string>
+    <string name="playlist_import_hub_preference_title">Täsmäyksen etusija</string>
+    <string name="playlist_import_hub_pref_smart">Älykäs</string>
+    <string name="playlist_import_hub_pref_local">Suosi paikallista</string>
+    <string name="playlist_import_hub_pref_online">Suosi verkkoa</string>
+    <string name="playlist_import_hub_pref_smart_hint">Käyttää paikallista tiedostoa vain samalle tallenteelle</string>
+    <string name="playlist_import_hub_reading">Luetaan {source}-soittolistaa</string>
+    <string name="playlist_import_hub_fetched">{done}/{total} kappaletta luettu</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} kappaletta luettu</string>
+    <string name="playlist_import_hub_matching">Täsmätään {done}/{total}</string>
+    <string name="playlist_import_hub_checking">Tarkistetaan epävarmoja osumia</string>
+    <string name="playlist_import_hub_preparing">Valmistellaan tarkistusta</string>
+    <string name="playlist_import_hub_cancel">Peruuta</string>
+    <string name="playlist_import_hub_hide">Jatka taustalla</string>
+    <string name="playlist_import_hub_incomplete_title">Soittolista luettiin vain osittain</string>
+    <string name="playlist_import_hub_incomplete_body">Palvelusta {source} voitiin lukea vain {read}/{total} kappaletta.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} palautti vain soittolistan ensimmäiset {read} kappaletta.</string>
+    <string name="playlist_import_hub_incomplete_hint">Koko soittolistaa varten vie se CSV:ksi (esim. Exportifylla tai TuneMyMusicilla) ja tuo tiedosto.</string>
+    <string name="playlist_import_hub_import_partial">Tuo nämä {read} kappaletta</string>
+    <string name="playlist_import_hub_review_title">Tarkista tuonti</string>
+    <string name="playlist_import_hub_match_percent">{percent} % löydetty</string>
+    <string name="playlist_import_hub_filter_all">Kaikki</string>
+    <string name="playlist_import_hub_filter_matched">Löydetyt</string>
+    <string name="playlist_import_hub_filter_review">Tarkistettavat</string>
+    <string name="playlist_import_hub_filter_missing">Puuttuvat</string>
+    <string name="playlist_import_hub_filter_repeats">Toistuvat</string>
+    <string name="playlist_import_hub_status_matched">Löydetty</string>
+    <string name="playlist_import_hub_status_review">Tarkista</string>
+    <string name="playlist_import_hub_status_missing">Ei löytynyt</string>
+    <string name="playlist_import_hub_status_skipped">Ohitettu</string>
+    <string name="playlist_import_hub_conf_exact">Täsmällinen osuma</string>
+    <string name="playlist_import_hub_conf_excellent">Erinomainen osuma</string>
+    <string name="playlist_import_hub_conf_good">Hyvä osuma</string>
+    <string name="playlist_import_hub_conf_review">Vaatii tarkistuksen</string>
+    <string name="playlist_import_hub_conf_unresolved">Ratkaisematta</string>
+    <string name="playlist_import_hub_local">Paikallinen</string>
+    <string name="playlist_import_hub_online">Verkko</string>
+    <string name="playlist_import_hub_repeated_note">Toistuu lähteessä</string>
+    <string name="playlist_import_hub_collision_note">Sama osuma kuin toisella kappaleella</string>
+    <string name="playlist_import_hub_ready_attention">{ready} valmiina · {attention} tarkistettavana</string>
+    <string name="playlist_import_hub_import_action">Tuo {count} kappaletta</string>
+    <string name="playlist_import_hub_accept_suggestions">Hyväksy {count} ehdotusta</string>
+    <string name="playlist_import_hub_merged_note">{count} toistuvaa merkintää lisätään kerran</string>
+    <string name="playlist_import_hub_playlist_name">Soittolistan nimi</string>
+    <string name="playlist_import_hub_sheet_source">Lähteessä</string>
+    <string name="playlist_import_hub_sheet_selected">Valittu</string>
+    <string name="playlist_import_hub_sheet_alternatives">Muut ehdokkaat</string>
+    <string name="playlist_import_hub_use_match">Käytä tätä osumaa</string>
+    <string name="playlist_import_hub_search_manually">Hae itse</string>
+    <string name="playlist_import_hub_search_local">Paikallinen kirjasto</string>
+    <string name="playlist_import_hub_search_online">Verkkoluettelo</string>
+    <string name="playlist_import_hub_search_placeholder">Nimi, esittäjä</string>
+    <string name="playlist_import_hub_skip_track">Ohita kappale</string>
+    <string name="playlist_import_hub_restore_auto">Palauta automaattinen valinta</string>
+    <string name="playlist_import_hub_no_results">Ei tuloksia</string>
+    <string name="playlist_import_hub_why_title">Miksi tämä osuma</string>
+    <string name="playlist_import_hub_r_title_exact">Nimi täsmää</string>
+    <string name="playlist_import_hub_r_title_close">Nimi on hyvin samankaltainen</string>
+    <string name="playlist_import_hub_r_title_weak">Nimi on osittain samankaltainen</string>
+    <string name="playlist_import_hub_r_artist_exact">Esittäjä täsmää</string>
+    <string name="playlist_import_hub_r_artist_partial">Esittäjä osittain samankaltainen</string>
+    <string name="playlist_import_hub_r_artist_featured">Lähteen esittäjä on vain vierailija</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Eri esittäjä</string>
+    <string name="playlist_import_hub_r_album_same">Sama albumi</string>
+    <string name="playlist_import_hub_r_album_different">Eri albumi tai kokoelma</string>
+    <string name="playlist_import_hub_r_duration">Kesto {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Tuntematon kesto</string>
+    <string name="playlist_import_hub_r_version_match">Sama versio</string>
+    <string name="playlist_import_hub_r_version_conflict">Eri versio: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Eksplisiittinen ja siistitty versio eroavat</string>
+    <string name="playlist_import_hub_r_isrc">Sama ISRC-koodi</string>
+    <string name="playlist_import_hub_r_direct">Sama kappale kuin lähteessä</string>
+    <string name="playlist_import_hub_r_song">Virallinen julkaisu</string>
+    <string name="playlist_import_hub_r_video">Käyttäjän lataama video</string>
+    <string name="playlist_import_hub_r_unavailable">Ei saatavilla</string>
+    <string name="playlist_import_hub_summary_title">Soittolista tuotu</string>
+    <string name="playlist_import_hub_summary_updated">Soittolista päivitetty</string>
+    <string name="playlist_import_hub_summary_imported">{count} kappaletta tuotu</string>
+    <string name="playlist_import_hub_summary_skipped">{count} ohitettu</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} ei löytynyt</string>
+    <string name="playlist_import_hub_summary_review">{count} tarkistamatta</string>
+    <string name="playlist_import_hub_summary_manual">{count} muutit itse</string>
+    <string name="playlist_import_hub_view_playlist">Näytä soittolista</string>
+    <string name="playlist_import_hub_fix_missing">Korjaa puuttuvat</string>
+    <string name="playlist_import_hub_retry_unresolved">Yritä ratkaisemattomia uudelleen</string>
+    <string name="playlist_import_hub_copy_report">Kopioi raportti</string>
+    <string name="playlist_import_hub_report_copied">Raportti kopioitu</string>
+    <string name="playlist_import_hub_done">Valmis</string>
+    <string name="playlist_import_hub_failure_title">Tuonti ei voinut jatkua</string>
+    <string name="playlist_import_hub_retry">Yritä uudelleen</string>
+    <string name="playlist_import_hub_back">Takaisin</string>
+    <string name="playlist_import_hub_f_unsupported">Tätä palvelua ei voi lukea ilman tiliä. Vie soittolista tiedostoon ja tuo se tänne.</string>
+    <string name="playlist_import_hub_f_auth">{source} vaatii tilin soittolistojen lukemiseen. Levyra ei koskaan pyydä sitä: vie soittolista CSV:ksi ja tuo tiedosto.</string>
+    <string name="playlist_import_hub_f_not_playlist">Linkki osoittaa kappaleeseen, albumiin tai esittäjään, ei soittolistaan.</string>
+    <string name="playlist_import_hub_f_rate_limited">Palvelu rajoittaa pyyntöjä. Odota hetki ja yritä uudelleen.</string>
+    <string name="playlist_import_hub_f_malformed">Tiedostoa ei voitu lukea. Tarkista, että se on kelvollinen soittolistan vienti.</string>
+    <string name="playlist_import_hub_f_no_tracks">Soittolistasta ei löytynyt kappaleita.</string>
+    <string name="playlist_import_hub_change_match">Vaihda osuma</string>
+    <string name="playlist_import_hub_change_match_conflict">Kappale on jo soittolistassa.</string>
+    <string name="playlist_import_hub_status_description">Osuman tila: {status}</string>
+    <string name="playlist_import_hub_import_another">Tuo toinen soittolista</string>
+    <string name="playlist_import_hub_status_error">Haku ei ole käytettävissä</string>
+</resources>

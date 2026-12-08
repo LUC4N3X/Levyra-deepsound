@@ -11,15 +11,15 @@ internal data class SpotifyHomeCopy(
 )
 
 internal object LevyraSpotifyHomeStrings {
-    fun forCode(code: String): SpotifyHomeCopy {
-        val strings = LevyraStrings.forCode(code)
-        if (strings.code == "it") return SpotifyHomeCopy(
-            "Stazioni radio più popolari", "Album e singoli popolari", "Artisti più popolari", "Ultime uscite",
-            "Ricevi consigli più accurati", "Facci sapere quali sono i tuoi artisti preferiti e ti aiuteremo a scoprire altra musica che ti piacerà.", "Scegli gli artisti"
-        )
-        return SpotifyHomeCopy(
-            strings.continuousRadio, strings.albumsAndSingles, strings.trendingArtists, strings.newReleases,
-            strings.smartMusicProfile, strings.followedArtistsSubtitle, strings.artists
+    fun forCode(code: String): SpotifyHomeCopy = LevyraL10n.app(code).memo("spotify_home") { p ->
+        SpotifyHomeCopy(
+            popularRadio = p["spotify_home_popular_radio"],
+            popularAlbums = p["spotify_home_popular_albums"],
+            popularArtists = p["spotify_home_popular_artists"],
+            latestReleases = p["spotify_home_latest_releases"],
+            betterRecommendations = p["spotify_home_better_recommendations"],
+            chooseDescription = p["spotify_home_choose_description"],
+            chooseArtists = p["spotify_home_choose_artists"]
         )
     }
 }

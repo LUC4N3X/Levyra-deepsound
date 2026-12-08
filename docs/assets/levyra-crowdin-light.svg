@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="48" viewBox="0 0 242 48" role="img" aria-label="Help translate Levyra on Crowdin">
+  <title>Help translate Levyra on Crowdin</title>
+  <path d="M 24.00 0.00 H 218.00 A 24 24 0 0 1 242.00 24.00 V 24.00 A 24 24 0 0 1 218.00 48.00 H 24.00 A 24 24 0 0 1 0.00 24.00 V 24.00 A 24 24 0 0 1 24.00 0.00 Z" fill="#E0ECFF"/>
+  <path d="M 23.36 9.73 A 4.67 4.67 0 0 1 32.64 9.73 A 4.67 4.67 0 0 1 40.14 15.18 A 4.67 4.67 0 0 1 43.00 24.00 A 4.67 4.67 0 0 1 40.14 32.82 A 4.67 4.67 0 0 1 32.64 38.27 A 4.67 4.67 0 0 1 23.36 38.27 A 4.67 4.67 0 0 1 15.86 32.82 A 4.67 4.67 0 0 1 13.00 24.00 A 4.67 4.67 0 0 1 15.86 15.18 A 4.67 4.67 0 0 1 23.36 9.73 Z" fill="#132C54" fill-opacity="0.11"/>
+  <g transform="translate(28 24)" style="color:#132C54">
+    <g transform="translate(-11 -11) scale(0.9167)">
+      <path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+    </g>
+  </g>
+  <text x="54" y="29.2" fill="#132C54" font-family="Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.05">Translate on Crowdin</text>
+</svg>

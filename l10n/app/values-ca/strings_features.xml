@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Enllaços detectats: {n}</string>
+    <string name="bulk_link_capture_duplicates">Duplicats: {n}</string>
+    <string name="bulk_link_capture_found">Cançons trobades: {n}</string>
+    <string name="bulk_link_capture_no_tracks">No s\'ha reconegut cap cançó en aquests enllaços</string>
+    <string name="bulk_link_capture_playlist_name">Enllaços capturats</string>
+    <string name="bulk_link_capture_resolving">Enllaços per revisar: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Desa la llista</string>
+    <string name="bulk_link_capture_title">Diversos enllaços</string>
+    <string name="bulk_link_capture_unrecognized">No reconeguts: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Altaveus virtuals per a auriculars. Opcional; so original quan es desactiva.</string>
+    <string name="headphone_audio_title">Espai als auriculars</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Baixa temporalment les cançons següents a la memòria cau per continuar escoltant fins i tot amb una connexió inestable. Pot utilitzar més dades i emmagatzematge.</string>
+    <string name="advanced_prefetch_mobile_description">Precarrega també les cançons següents amb dades mòbils. Pot consumir moltes dades.</string>
+    <string name="advanced_prefetch_mobile_title">Utilitza les dades mòbils</string>
+    <string name="advanced_prefetch_off">Desactivada</string>
+    <string name="advanced_prefetch_title">Precàrrega avançada</string>
+    <string name="advanced_prefetch_tracks_template">{count} cançons</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Més de %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Cancel·la la baixada</string>
+    <string name="artist_catalog_cancel_download_body">Les cançons ja baixades es queden al dispositiu. Les de la cua no es baixaran.</string>
+    <string name="artist_catalog_cancel_download_title">Vols cancel·lar la baixada?</string>
+    <string name="artist_catalog_download_all_songs">Baixa totes les cançons</string>
+    <string name="artist_catalog_download_started_hint">La baixada ha començat. Torna a tocar Baixa per cancel·lar-la</string>
+    <string name="artist_catalog_keep_downloading">Continua</string>
+    <string name="artist_catalog_play_all_songs">Reprodueix totes les cançons</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Reproducció</string>
+    <string name="audio_tabs_smart">Intel·ligent</string>
+    <string name="audio_tabs_sound">So</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Cançons analitzades</string>
+    <string name="auto_mix_analysis_cache">Memòria cau d\'anàlisi</string>
+    <string name="auto_mix_automatic">Estil automàtic</string>
+    <string name="auto_mix_automatic_detail">Tria beat mix, bucle, bass swap o filter sweep per a cada parell de cançons</string>
+    <string name="auto_mix_balanced">Equilibrada</string>
+    <string name="auto_mix_beats">temps</string>
+    <string name="auto_mix_cancel">Cancel·la</string>
+    <string name="auto_mix_clear">Buida</string>
+    <string name="auto_mix_club">Club</string>
+    <string name="auto_mix_crossfade">Fosa encreuada</string>
+    <string name="auto_mix_delete">Suprimeix</string>
+    <string name="auto_mix_description">Transicions sincronitzades amb el ritme, analitzades en aquest dispositiu. Quan dues cançons no encaixen, s\'utilitza una fosa normal.</string>
+    <string name="auto_mix_download">Baixa</string>
+    <string name="auto_mix_downloading">S\'està baixant</string>
+    <string name="auto_mix_failed">La baixada ha fallat</string>
+    <string name="auto_mix_gapless">Sense pauses</string>
+    <string name="auto_mix_harmonic">Mescla harmònica</string>
+    <string name="auto_mix_harmonic_detail">Prefereix transicions entre tonalitats compatibles</string>
+    <string name="auto_mix_installed">Instal·lat</string>
+    <string name="auto_mix_intensity">Intensitat de la mescla</string>
+    <string name="auto_mix_key">Tonalitat</string>
+    <string name="auto_mix_length">Durada</string>
+    <string name="auto_mix_loop">Bucle</string>
+    <string name="auto_mix_model">Model neuronal de temps</string>
+    <string name="auto_mix_model_detail">Baixada opcional. Millora la detecció de temps i temps forts; sense el model s\'utilitza l\'anàlisi del senyal.</string>
+    <string name="auto_mix_neural">Anàlisi neuronal</string>
+    <string name="auto_mix_not_installed">No instal·lat</string>
+    <string name="auto_mix_now_playing">S\'està reproduint</string>
+    <string name="auto_mix_off">Desactivades</string>
+    <string name="auto_mix_phase_analyzing">S\'estan analitzant les cançons</string>
+    <string name="auto_mix_phase_fallback">S\'utilitza una fosa normal</string>
+    <string name="auto_mix_phase_idle">Esperant la transició següent</string>
+    <string name="auto_mix_phase_mixing">Mesclant</string>
+    <string name="auto_mix_phase_off">L\'AutoMix està desactivat</string>
+    <string name="auto_mix_phase_ready">Transició preparada</string>
+    <string name="auto_mix_phase_unavailable">En pausa: no és compatible amb la configuració de reproducció actual</string>
+    <string name="auto_mix_signal">Anàlisi del senyal</string>
+    <string name="auto_mix_smart_loop_detail">Repeteix de 4 a 32 temps del final quan la cançó següent necessita una introducció més llarga</string>
+    <string name="auto_mix_studio_detail">Vista en directe de la transició actual</string>
+    <string name="auto_mix_subtle">Suau</string>
+    <string name="auto_mix_tempo_change">Canvi de tempo</string>
+    <string name="auto_mix_transition">Transició</string>
+    <string name="auto_mix_transition_point">Punt de transició</string>
+    <string name="auto_mix_transitions">Transicions</string>
+    <string name="auto_mix_unsupported">No s\'inclou en aquesta versió. S\'utilitza l\'anàlisi del senyal.</string>
+    <string name="auto_mix_up_next">A continuació</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Download liked songs automatically</string>
+    <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
+    <string name="automation_automation">Automation</string>
+    <string name="automation_bedtime">Bedtime schedule</string>
+    <string name="automation_bedtime_subtitle">Start the sleep timer automatically</string>
+    <string name="automation_bluetooth_resume">Resume playback on Bluetooth reconnect</string>
+    <string name="automation_bluetooth_resume_subtitle">Only after a pause caused by losing the audio device</string>
+    <string name="automation_choose_csv">Choose CSV</string>
+    <string name="automation_duration">Duration</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Lower the volume before playback stops</string>
+    <string name="automation_import_failed">Import failed</string>
+    <string name="automation_importing">Importing…</string>
+    <string name="automation_matched">Matched</string>
+    <string name="automation_pause_on_mute">Pause when volume is muted</string>
+    <string name="automation_pause_on_mute_subtitle">Pause playback when the media volume reaches zero</string>
+    <string name="automation_playlist_name_label">Playlist name</string>
+    <string name="automation_repeat">Repeat</string>
+    <string name="automation_skip_unrecoverable">Skip track after unrecoverable playback error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Only after the normal recovery attempts have failed</string>
+    <string name="automation_spotify_csv_subtitle">Create a playlist from an exported Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Import from Spotify</string>
+    <string name="automation_start_time">Start time</string>
+    <string name="automation_unmatched">Not matched</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Què escolta ara cada ciutat</string>
+    <string name="city_charts_title">Llistes per ciutat</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Per estat, gènere i dècada</string>
+    <string name="curated_collections_browse_title">Més llistes</string>
+    <string name="curated_collections_decades_subtitle">Música de cada dècada</string>
+    <string name="curated_collections_decades_title">Dècades</string>
+    <string name="curated_collections_everyday_subtitle">Llistes per al teu dia</string>
+    <string name="curated_collections_everyday_title">Per a cada moment</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Llistes seleccionades</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Aquesta llista no s\'ha carregat</string>
+    <string name="daily_top100_global">Món</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Torna-ho a provar</string>
+    <string name="daily_top100_subtitle">Les cançons més escoltades, país per país</string>
+    <string name="daily_top100_title">Top 100 · Avui</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Activa</string>
+    <string name="device_integration_atomic_island_detail">Títol, artista i temps transcorregut a l\'illa</string>
+    <string name="device_integration_automatic">Gestionada pel sistema</string>
+    <string name="device_integration_background_detail">Obre la configuració de bateria i inici automàtic del telèfon perquè el sistema no aturi mai la música en segon pla.</string>
+    <string name="device_integration_background_title">Reproducció en segon pla</string>
+    <string name="device_integration_notifications_off">Les notificacions de Levyra estan desactivades</string>
+    <string name="device_integration_now_bar_detail">Reproducció a la Now Bar de la pantalla de bloqueig mitjançant MediaSession</string>
+    <string name="device_integration_open_notifications">Configuració de notificacions</string>
+    <string name="device_integration_oplus_lyrics_detail">Lletres sincronitzades per al tauler multimèdia del sistema</string>
+    <string name="device_integration_standard_detail">Controls a la notificació, la pantalla de bloqueig, Bluetooth i Android Auto mitjançant MediaSession</string>
+    <string name="device_integration_subtitle">Levyra detecta el teu telèfon i fa servir automàticament les funcions multimèdia que el sistema ofereix de debò.</string>
+    <string name="device_integration_super_island_detail">Lletres sincronitzades i progrés a l\'illa durant la reproducció</string>
+    <string name="device_integration_title">Integració amb el dispositiu</string>
+    <string name="device_integration_unavailable">No disponible en aquest dispositiu</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Descobreix per a tu</string>
+    <string name="discovery_values_1">Música nova triada segons els teus gustos</string>
+    <string name="discovery_values_10">Afegida a les descobertes de la setmana</string>
+    <string name="discovery_values_11">Desades aquesta setmana</string>
+    <string name="discovery_values_12">Nova publicació</string>
+    <string name="discovery_values_13">D’un artista que segueixes</string>
+    <string name="discovery_values_14">Perquè escoltes {track}</string>
+    <string name="discovery_values_15">Artistes similars</string>
+    <string name="discovery_values_16">Tendència a prop teu</string>
+    <string name="discovery_values_17">Tria de la redacció</string>
+    <string name="discovery_values_18">S’està cercant música nova per a tu…</string>
+    <string name="discovery_values_19">No s’han pogut carregar les recomanacions.</string>
+    <string name="discovery_values_2">Comença a descobrir</string>
+    <string name="discovery_values_20">Torna-ho a provar</string>
+    <string name="discovery_values_21">De moment ho has vist tot. Torna més tard per a noves propostes.</string>
+    <string name="discovery_values_22">Avançament no disponible per a aquesta cançó.</string>
+    <string name="discovery_values_23">Llisca a la dreta per desar i a l’esquerra per descartar</string>
+    <string name="discovery_values_24">Obre les descobertes desades</string>
+    <string name="discovery_values_25">{title} de {artist}</string>
+    <string name="discovery_values_26">No s’ha pogut desar aquesta cançó.</string>
+    <string name="discovery_values_27">Tanca</string>
+    <string name="discovery_values_28">Noves propostes</string>
+    <string name="discovery_values_29">S’està carregant l’avançament…</string>
+    <string name="discovery_values_3">Desa</string>
+    <string name="discovery_values_30">El teu descobriment diari</string>
+    <string name="discovery_values_31">S\'assembla a {track} de {artist}</string>
+    <string name="discovery_values_32">Per als fans de {artist}</string>
+    <string name="discovery_values_4">Descarta</string>
+    <string name="discovery_values_5">Desfés</string>
+    <string name="discovery_values_6">Escolta l’avançament</string>
+    <string name="discovery_values_7">Posa en pausa l’avançament</string>
+    <string name="discovery_values_8">Reprodueix la cançó sencera</string>
+    <string name="discovery_values_9">Descobertes de la setmana</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Baixades %1$d de %2$d</string>
+    <string name="download_progress_failed_pattern">%1$d amb errors</string>
+    <string name="download_progress_minimize">Minimitza</string>
+    <string name="download_progress_open_downloads">Obre les baixades</string>
+    <string name="download_progress_queued_pattern">A la cua: %1$d</string>
+    <string name="download_progress_show_details">Mostra els detalls de les baixades</string>
+    <string name="download_progress_total_pattern">Total %1$d %%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">La millor disponible</string>
+    <string name="download_quality_checking">Comprovant les qualitats disponibles</string>
+    <string name="download_quality_checking_more">Comprovant més fonts…</string>
+    <string name="download_quality_compact">Estalvi de dades</string>
+    <string name="download_quality_compressed">Comprimit</string>
+    <string name="download_quality_error_body">Revisa la connexió i torna-ho a provar.</string>
+    <string name="download_quality_error_title">No s\'han pogut comprovar les qualitats</string>
+    <string name="download_quality_hi_res_lossless">Lossless Hi-Res</string>
+    <string name="download_quality_high">Alta qualitat</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">La qualitat triada ja no està disponible. Torna-ho a provar o tria\'n una altra.</string>
+    <string name="download_quality_retry">Torna-ho a provar</string>
+    <string name="download_quality_standard">Qualitat estàndard</string>
+    <string name="download_quality_title">Qualitat de baixada</string>
+    <string name="download_quality_unavailable_body">Ara mateix aquesta cançó no es pot desar des de cap font disponible.</string>
+    <string name="download_quality_unavailable_title">Cap font baixable</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Vols treure aquesta cançó de les baixades?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Música nova</string>
+    <string name="editorial_pick_label_happy">Bon rotllo</string>
+    <string name="editorial_pick_label_rising">Emergents</string>
+    <string name="editorial_pick_label_urban">Urbà</string>
+    <string name="editorial_pick_label_viral">Èxits virals</string>
+    <string name="editorial_pick_title_fresh">Novetats de la setmana</string>
+    <string name="editorial_pick_title_happy">De bon humor</string>
+    <string name="editorial_pick_title_rising">Artistes emergents</string>
+    <string name="editorial_pick_title_urban">Rap i R&amp;B</string>
+    <string name="editorial_pick_title_viral">Virals ara</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Restauració i millora</string>
+    <string name="enhanced_audio_subtitle">Restaura els detalls perduts en la compressió amb pèrdua i deixa el flux original intacte quan la millora no aporta res.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">fa {count} d</string>
+    <string name="explore_editorial_hours_ago">fa {count} h</string>
+    <string name="explore_editorial_just_now">Ara mateix</string>
+    <string name="explore_editorial_minutes_ago">fa {count} min</string>
+    <string name="explore_editorial_news_more">Més notícies</string>
+    <string name="explore_editorial_news_title">Notícies musicals</string>
+    <string name="explore_editorial_read_story">Llegeix l\'article</string>
+    <string name="explore_editorial_releases_title">Novetats de la setmana</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mescles creades amb el que escoltes</string>
+    <string name="explore_for_you_title">Per a tu</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Device tune</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Import</string>
+    <string name="playlist_import_copy_body">Paste a playlist link from a supported music service or the contents of a compatible backup. Levyra will identify the tracks and create a playlist in your library.</string>
+    <string name="playlist_import_copy_cancel">Cancel</string>
+    <string name="playlist_import_copy_note">Imported tracks are matched to Levyra\'s catalog for reliable playback.</string>
+    <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
+    <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
+    <string name="playlist_import_copy_title">Import playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Des de sempre</string>
+    <string name="fresh_discovery_allow_favorites_description">Les cançons preferides poden aparèixer encara que ja les hagis escoltat</string>
+    <string name="fresh_discovery_allow_favorites_title">Permet les preferides</string>
+    <string name="fresh_discovery_days30">30 dies</string>
+    <string name="fresh_discovery_days7">7 dies</string>
+    <string name="fresh_discovery_days90">90 dies</string>
+    <string name="fresh_discovery_description">Evita tornar a proposar cançons que ja has escoltat a les recomanacions i a les cues automàtiques. Les cançons que tries tu sempre es reprodueixen.</string>
+    <string name="fresh_discovery_title">Descobriment fresc</string>
+    <string name="fresh_discovery_window_description">S’ometen les cançons escoltades en aquest període</string>
+    <string name="fresh_discovery_window_title">Període d’exclusió</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Dades de la llista: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Preparant la llista…</string>
+    <string name="genre_chart_shelf_subtitle">Llistes per gènere</string>
+    <string name="genre_chart_shelf_title">Èxits per gènere</string>
+    <string name="genre_chart_show_all">Mostra-les totes</string>
+    <string name="genre_chart_show_less">Mostra\'n menys</string>
+    <string name="genre_chart_subtitle">Les cançons més escoltades d\'aquest gènere</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Text: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">El gènere en breu</string>
+    <string name="genre_discovery_albums_title">Els àlbums més estimats</string>
+    <string name="genre_discovery_apple_credit">Seleccions editorials: Apple Music</string>
+    <string name="genre_discovery_artists_title">Artistes per descobrir</string>
+    <string name="genre_discovery_read_less">Mostra\'n menys</string>
+    <string name="genre_discovery_read_more">Llegeix-ne més</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Videoclips en tendència</string>
+    <string name="home_video_shelf_title">Nous videoclips</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Tots els idiomes</string>
+    <string name="language_picker_clear_search">Esborra la cerca</string>
+    <string name="language_picker_greeting">Hola</string>
+    <string name="language_picker_no_results">No s\'ha trobat cap idioma</string>
+    <string name="language_picker_search">Cerca un idioma</string>
+    <string name="language_picker_suggested">Suggerits</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Encara no hi ha àlbums</string>
+    <string name="library_empty_values_1">Desa un àlbum i apareixerà aquí.</string>
+    <string name="library_empty_values_2">Encara no hi ha artistes</string>
+    <string name="library_empty_values_3">Segueix un artista per tenir-lo a prop.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">RECENTS</string>
+    <string name="queue_section_played">Reproduïts</string>
+    <string name="queue_section_up_next">A continuació</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Publicitat</string>
+    <string name="live_radio_reconnecting">S\'està tornant a connectar…</string>
+    <string name="live_radio_song_artwork_subtitle">Mostra la portada de la cançó en antena a Android Auto, a les notificacions i a la pantalla de bloqueig en lloc del logotip de l\'emissora.</string>
+    <string name="live_radio_song_artwork_title">Portada de la cançó a la ràdio</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Es mostren les emissores desades mentre el catàleg es torna a connectar</string>
+    <string name="live_radio_categories">Categories</string>
+    <string name="live_radio_category_labels_0">Popular</string>
+    <string name="live_radio_category_labels_1">Música</string>
+    <string name="live_radio_category_labels_10">Notícies</string>
+    <string name="live_radio_category_labels_11">Parla</string>
+    <string name="live_radio_category_labels_12">Esports</string>
+    <string name="live_radio_category_labels_13">Local</string>
+    <string name="live_radio_category_labels_14">Tot el món</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-hop</string>
+    <string name="live_radio_category_labels_5">Electrònica</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Clàssica</string>
+    <string name="live_radio_countries">Països</string>
+    <string name="live_radio_explore_subtitle">Emissores en directe</string>
+    <string name="live_radio_internet_required">Cal connexió a internet per reproduir ràdio en directe</string>
+    <string name="live_radio_languages">Idiomes</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Carrega\'n més</string>
+    <string name="live_radio_no_stations">No hi ha emissores en directe que coincideixin</string>
+    <string name="live_radio_popular_in">Popular a %s</string>
+    <string name="live_radio_search_hint">Cerca per nom, país, etiqueta o idioma</string>
+    <string name="live_radio_stream_unavailable">L\'emissió en directe no està disponible</string>
+    <string name="live_radio_subtitle">Emissores en directe d\'arreu del món</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Tot el món</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Més opcions de sincronització</string>
+    <string name="lyrics_sync_apply">Aplica</string>
+    <string name="lyrics_sync_device_scope">Retard de la sortida d\'àudio</string>
+    <string name="lyrics_sync_device_scope_hint">S\'aplica a totes les cançons en aquesta sortida d\'àudio</string>
+    <string name="lyrics_sync_earlier_action">Avançar la lletra</string>
+    <string name="lyrics_sync_earlier_state_template">Lletra avançada {value}</string>
+    <string name="lyrics_sync_hint">Els valors positius endarrereixen la lletra i els negatius l\'avancen.</string>
+    <string name="lyrics_sync_in_sync">Lletra sincronitzada</string>
+    <string name="lyrics_sync_invalid_input">Introdueix un valor entre −30 i +30 segons</string>
+    <string name="lyrics_sync_later_action">Endarrerir la lletra</string>
+    <string name="lyrics_sync_later_state_template">Lletra endarrerida {value}</string>
+    <string name="lyrics_sync_manual_label">Segons</string>
+    <string name="lyrics_sync_title">Sincronització de la lletra</string>
+    <string name="lyrics_sync_track_scope">Aquesta cançó</string>
+    <string name="lyrics_sync_track_scope_hint">Desat només per a aquesta cançó</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automàtica (segons l\'idioma)</string>
+    <string name="music_region_title">Regió musical</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Per {author}</string>
+    <string name="news_reader_close">Tanca</string>
+    <string name="news_reader_read_on">Llegeix a {source}</string>
+    <string name="news_reader_reading_time">{count} min de lectura</string>
+    <string name="news_reader_unavailable">El text complet d\'aquesta notícia encara no està disponible aquí.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Iguala el volum entre pistes amb un únic nivell fix per cançó, de manera que els passatges suaus i forts queden tal com es van enregistrar.</string>
+    <string name="volume_normalization_title">Normalització del volum</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Les més escoltades</string>
+    <string name="offline_queue_offline_mixes">Mescles sense connexió</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Tria entre 1 i {max} cançons següents.</string>
+    <string name="offline_queue_prefetch_custom_title">Nombre de cançons personalitzat</string>
+    <string name="offline_queue_preloading">Precàrrega</string>
+    <string name="offline_queue_recently_downloaded">Baixades recentment</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Decideix com vols sentir Levyra. Ho veuràs a l\'instant.</string>
+    <string name="onboarding_appearance_dark">Fosc</string>
+    <string name="onboarding_appearance_dark_body">Profund i immersiu, pensat per al vespre</string>
+    <string name="onboarding_appearance_footnote">El pots canviar quan vulguis a Theme Studio.</string>
+    <string name="onboarding_appearance_light">Clar</string>
+    <string name="onboarding_appearance_light_body">Lluminós i nítid, pensat per al dia</string>
+    <string name="onboarding_appearance_title">Tria el teu estil</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Tria almenys 3 artistes que t\'agradin. Els teus descobriments començaran amb ells.</string>
+    <string name="onboarding_artist_empty">No s\'han trobat artistes entre aquests suggeriments.</string>
+    <string name="onboarding_artist_title">La teva música comença aquí</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Descobreix artistes, novetats i música que va amb tu.</string>
+    <string name="onboarding_intro_title">Al teu gust</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Novetat: connecta YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Connecta YouTube Music per recuperar les teves llistes, les cançons que t’agraden i la teva biblioteca.</string>
+    <string name="onboarding_youtube_music_checking">S’està comprovant el compte…</string>
+    <string name="onboarding_youtube_music_connect">Connecta YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Explora i importa les teves llistes i cançons preferides quan vulguis.</string>
+    <string name="onboarding_youtube_music_connected_title">Compte connectat</string>
+    <string name="onboarding_youtube_music_generic_error">No s’ha pogut connectar. Torna-ho a provar o continua sense compte.</string>
+    <string name="onboarding_youtube_music_login">Inicia la sessió a YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">No s’ha pogut connectar amb YouTube Music. Comprova la connexió i torna-ho a provar.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra funciona sense compte. El pots connectar més endavant des de Configuració.</string>
+    <string name="onboarding_youtube_music_optional_title">Totalment opcional</string>
+    <string name="onboarding_youtube_music_retry">Torna-ho a provar</string>
+    <string name="onboarding_youtube_music_secure_body">Inicies la sessió a la pàgina de Google, no en un formulari de Levyra. La sessió es desa xifrada en aquest dispositiu.</string>
+    <string name="onboarding_youtube_music_secure_title">Accés amb Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">No s’ha completat l’inici de sessió. Torna-ho a provar o continua sense compte.</string>
+    <string name="onboarding_youtube_music_skip">Continua sense compte</string>
+    <string name="onboarding_youtube_music_title">La teva música, també aquí</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Brillant</string>
+    <string name="orbit_eq_center">Centre</string>
+    <string name="orbit_eq_compare">Mantén premut per comparar</string>
+    <string name="orbit_eq_forward">Present</string>
+    <string name="orbit_eq_headroom">Marge</string>
+    <string name="orbit_eq_open">Obert</string>
+    <string name="orbit_eq_pad_description">Òrbita del to</string>
+    <string name="orbit_eq_reset_poles">Restableix els pols</string>
+    <string name="orbit_eq_save">Desa com a perfil</string>
+    <string name="orbit_eq_subtitle">Arrossega el punt: com més a prop de la vora, més canvia el to</string>
+    <string name="orbit_eq_title">Òrbita</string>
+    <string name="orbit_eq_warm">Càlid</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Perfil actiu</string>
+    <string name="parametric_eq_add_band">Afegeix un filtre</string>
+    <string name="parametric_eq_bands">Filtres</string>
+    <string name="parametric_eq_frequency">Freqüència</string>
+    <string name="parametric_eq_gain">Guany</string>
+    <string name="parametric_eq_graphic_eq">EQ gràfic</string>
+    <string name="parametric_eq_high_shelf">Prestatge d’aguts</string>
+    <string name="parametric_eq_import_hint">Enganxa un perfil GraphicEQ o ParametricEQ, o obre un fitxer de text</string>
+    <string name="parametric_eq_invalid_detail">Comprova el tipus de filtre, la freqüència, el guany i els valors Q</string>
+    <string name="parametric_eq_low_shelf">Prestatge de greus</string>
+    <string name="parametric_eq_parametric_eq">EQ paramètric</string>
+    <string name="parametric_eq_parametric_subtitle">Filtres precisos per a AutoEQ i ajustos personalitzats</string>
+    <string name="parametric_eq_peak">Pic</string>
+    <string name="parametric_eq_q_factor">Factor Q</string>
+    <string name="parametric_eq_remove_band">Elimina el filtre</string>
+    <string name="parametric_eq_reset">Restableix l’EQ paramètric</string>
+    <string name="parametric_eq_save_profile">Desa el perfil</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Actiu</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Banda %d</string>
+    <string name="parametric_profile_built_in">Integrats</string>
+    <string name="parametric_profile_copy_name">%s còpia</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s còpia %2$d</string>
+    <string name="parametric_profile_delete">Suprimeix</string>
+    <string name="parametric_profile_delete_message">Aquest perfil se suprimirà d’aquest dispositiu.</string>
+    <string name="parametric_profile_delete_title">Vols suprimir «%s»?</string>
+    <string name="parametric_profile_discard">Descarta</string>
+    <string name="parametric_profile_discard_message">Els canvis d’aquest perfil no s’han desat.</string>
+    <string name="parametric_profile_discard_title">Vols descartar els canvis?</string>
+    <string name="parametric_profile_duplicate">Duplica</string>
+    <string name="parametric_profile_edit">Edita</string>
+    <string name="parametric_profile_empty_custom">Crea o duplica un perfil per donar forma al teu so</string>
+    <string name="parametric_profile_flat">Pla</string>
+    <string name="parametric_profile_invalid_number">Escriu un número vàlid</string>
+    <string name="parametric_profile_keep_editing">Continua editant</string>
+    <string name="parametric_profile_limit_reached">Pots tenir fins a 24 perfils</string>
+    <string name="parametric_profile_name_required">Escriu un nom</string>
+    <string name="parametric_profile_name_taken">Ja tens un perfil amb aquest nom</string>
+    <string name="parametric_profile_new_profile">Perfil nou</string>
+    <string name="parametric_profile_previewing">Sents els canvis en directe fins que desis</string>
+    <string name="parametric_profile_profile_name">Nom del perfil</string>
+    <string name="parametric_profile_profile_options">Opcions del perfil</string>
+    <string name="parametric_profile_profiles">Perfils</string>
+    <string name="parametric_profile_range">Entre %1$s i %2$s</string>
+    <string name="parametric_profile_rename">Canvia el nom</string>
+    <string name="parametric_profile_response_curve">Resposta en freqüència</string>
+    <string name="parametric_profile_save">Desa</string>
+    <string name="parametric_profile_your_profiles">Els teus perfils</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Col·leccions</string>
+    <string name="personal_collection_values_1">Col·leccions personals</string>
+    <string name="personal_collection_values_10">URL de la llista</string>
+    <string name="personal_collection_values_11">Nom d\'usuari (opcional)</string>
+    <string name="personal_collection_values_12">Contrasenya (opcional)</string>
+    <string name="personal_collection_values_13">Levyra només es connecta al teu servidor. Els enllaços i contrasenyes es queden en aquest dispositiu.</string>
+    <string name="personal_collection_values_14">Permet HTTP sense xifrar</string>
+    <string name="personal_collection_values_15">Només per a servidors de confiança, com un de la xarxa de casa.</string>
+    <string name="personal_collection_values_16">Continua</string>
+    <string name="personal_collection_values_17">S\'està llegint la llista…</string>
+    <string name="personal_collection_values_18">Nom de la col·lecció</string>
+    <string name="personal_collection_values_19">Entrades omeses: {n}</string>
+    <string name="personal_collection_values_2">Encara no hi ha col·leccions</string>
+    <string name="personal_collection_values_20">Duplicats units: {n}</string>
+    <string name="personal_collection_values_21">Pistes per HTTP: {n}</string>
+    <string name="personal_collection_values_22">Actualitza automàticament</string>
+    <string name="personal_collection_values_23">Cerca canvis unes dues vegades al dia amb connexió</string>
+    <string name="personal_collection_values_24">Importa</string>
+    <string name="personal_collection_values_25">Baixa-ho tot</string>
+    <string name="personal_collection_values_26">Actualitza</string>
+    <string name="personal_collection_values_27">S\'està actualitzant…</string>
+    <string name="personal_collection_values_28">Configuració de la col·lecció</string>
+    <string name="personal_collection_values_29">Treu la col·lecció</string>
+    <string name="personal_collection_values_3">Escolta i baixa la teva pròpia música des d\'un servidor web amb llistes M3U o JSON.</string>
+    <string name="personal_collection_values_30">Vols treure «{name}»?</string>
+    <string name="personal_collection_values_31">La col·lecció surt de la biblioteca. Les cançons baixades es queden al dispositiu.</string>
+    <string name="personal_collection_values_32">Suprimeix les baixades</string>
+    <string name="personal_collection_values_33">Vols suprimir {n} cançons baixades d\'aquest dispositiu?</string>
+    <string name="personal_collection_values_34">Actualitzada {date}</string>
+    <string name="personal_collection_values_35">Sense connexió: {n}</string>
+    <string name="personal_collection_values_36">Importada des d\'un fitxer</string>
+    <string name="personal_collection_values_37">Es mostra la còpia desada</string>
+    <string name="personal_collection_values_38">Ja està actualitzada</string>
+    <string name="personal_collection_values_39">{added} afegides · {removed} tretes</string>
+    <string name="personal_collection_values_4">Afegeix una col·lecció</string>
+    <string name="personal_collection_values_40">Aquesta col·lecció no té pistes</string>
+    <string name="personal_collection_values_41">Aquesta pista només es pot reproduir en streaming</string>
+    <string name="personal_collection_values_42">El servidor no ha enviat cap fitxer d\'àudio</string>
+    <string name="personal_collection_values_43">No es pot contactar amb el servidor. Revisa la connexió.</string>
+    <string name="personal_collection_values_44">El servidor ha trigat massa a respondre.</string>
+    <string name="personal_collection_values_45">Accés denegat. Revisa l\'usuari i la contrasenya.</string>
+    <string name="personal_collection_values_46">No s\'ha trobat la llista al servidor.</string>
+    <string name="personal_collection_values_47">El servidor ha respost amb un error.</string>
+    <string name="personal_collection_values_48">La connexió segura ha fallat. El certificat no és de confiança.</string>
+    <string name="personal_collection_values_49">Aquest enllaç fa servir HTTP sense xifrar. Permet HTTP per continuar.</string>
+    <string name="personal_collection_values_5">Col·lecció nova</string>
+    <string name="personal_collection_values_50">Les adreces de la xarxa local no estan permeses en aquesta col·lecció.</string>
+    <string name="personal_collection_values_51">Aquesta adreça no es pot fer servir.</string>
+    <string name="personal_collection_values_52">La llista és massa gran.</string>
+    <string name="personal_collection_values_53">L\'enllaç ha obert una pàgina web, no una llista.</string>
+    <string name="personal_collection_values_54">La llista és buida.</string>
+    <string name="personal_collection_values_55">És un manifest de streaming HLS, no una llista de música.</string>
+    <string name="personal_collection_values_56">No és una llista M3U o JSON vàlida.</string>
+    <string name="personal_collection_values_57">No hi ha pistes reproduïbles. Els camins relatius necessiten un enllaç de llista o un baseUrl.</string>
+    <string name="personal_collection_values_58">No s\'ha pogut desar la col·lecció.</string>
+    <string name="personal_collection_values_59">Alguna cosa ha fallat. Torna-ho a provar.</string>
+    <string name="personal_collection_values_6">Fitxer de llista</string>
+    <string name="personal_collection_values_60">Permet l\'accés a la xarxa local</string>
+    <string name="personal_collection_values_61">Levyra necessita aquest permís per connectar-se a servidors de la xarxa de casa.</string>
+    <string name="personal_collection_values_62">Permet</string>
+    <string name="personal_collection_values_7">M3U, M3U8 o JSON desat en aquest dispositiu</string>
+    <string name="personal_collection_values_8">Enllaç de llista</string>
+    <string name="personal_collection_values_9">Importa des del teu servidor i mantén-la actualitzada</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Artistes que escoltes</string>
+    <string name="personalized_search_back_to_album">Torna a l\'àlbum %s</string>
+    <string name="personalized_search_find_more_like">Troba més música com %s</string>
+    <string name="personalized_search_search_artist">Cerca l\'artista %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Memòria després d’una interrupció</string>
+    <string name="playback_buffer_automatic">Automàtic</string>
+    <string name="playback_buffer_automatic_detail">Utilitza la mateixa memòria intermèdia adaptativa que Levyra selecciona normalment per a aquest dispositiu.</string>
+    <string name="playback_buffer_balanced">Equilibrat</string>
+    <string name="playback_buffer_custom">Personalitzat</string>
+    <string name="playback_buffer_custom_detail">Es desa ara i s’aplica la pròxima vegada que s’inicia el reproductor. La reproducció actual no s’interromp; la recuperació pot ampliar temporalment la memòria.</string>
+    <string name="playback_buffer_description">Tria quants continguts prepara Levyra per endavant. Una memòria més gran pot gestionar millor les interrupcions, però utilitza més memòria i pot retardar l’inici.</string>
+    <string name="playback_buffer_high">Alt</string>
+    <string name="playback_buffer_maximum">Memòria màxima</string>
+    <string name="playback_buffer_minimum">Memòria mínima</string>
+    <string name="playback_buffer_presets">Predefinits</string>
+    <string name="playback_buffer_reduced">Reduït</string>
+    <string name="playback_buffer_restore_automatic">Restaura l’automàtic</string>
+    <string name="playback_buffer_start">Memòria d’inici</string>
+    <string name="playback_buffer_title">Memòria intermèdia de reproducció</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Sincronitza automàticament</string>
+    <string name="playlist_sync_auto_sync_body">Després d\'editar-la i en obrir Levyra</string>
+    <string name="playlist_sync_complete">Sincronització completada</string>
+    <string name="playlist_sync_create_new">Crea una llista nova</string>
+    <string name="playlist_sync_create_new_body">Privada, a {name}</string>
+    <string name="playlist_sync_error_account">Aquesta llista està sincronitzada amb un altre compte de YouTube Music.</string>
+    <string name="playlist_sync_error_already_linked">Aquesta llista ja està sincronitzada amb una altra llista de Levyra.</string>
+    <string name="playlist_sync_error_missing">La llista de YouTube Music ja no existeix. Deixa de sincronitzar per vincular-ne una altra.</string>
+    <string name="playlist_sync_error_network">Sense connexió. Torna-ho a provar més tard.</string>
+    <string name="playlist_sync_error_service">YouTube Music no ha acceptat la sol·licitud. Torna-ho a provar més tard.</string>
+    <string name="playlist_sync_error_sign_in">La sessió de YouTube Music ha caducat. Torna a iniciar la sessió.</string>
+    <string name="playlist_sync_intro">Mantén aquesta llista igual a Levyra i a YouTube Music. Les cançons que afegeixis o treguis en un costat apareixen a l\'altre.</string>
+    <string name="playlist_sync_keep_synced">Mantén sincronitzada</string>
+    <string name="playlist_sync_kept_albums">Cançons tretes a YouTube Music que es queden aquí perquè formen part d\'àlbums: {count}</string>
+    <string name="playlist_sync_last_synced">Última sincronització {time}</string>
+    <string name="playlist_sync_link_existing">O vincula una de les teves llistes</string>
+    <string name="playlist_sync_linked">Sincronitzada amb YouTube Music</string>
+    <string name="playlist_sync_loading">S\'estan carregant les teves llistes…</string>
+    <string name="playlist_sync_menu_action">Sincronitza amb YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Encara no tens llistes per vincular</string>
+    <string name="playlist_sync_not_synced">Encara no sincronitzada</string>
+    <string name="playlist_sync_open">Obre a YouTube Music</string>
+    <string name="playlist_sync_ready">Cançons a punt per sincronitzar: {count}</string>
+    <string name="playlist_sync_rejected">Cançons que YouTube Music no ha acceptat: {count}</string>
+    <string name="playlist_sync_retry">Torna-ho a provar</string>
+    <string name="playlist_sync_sign_in">Inicia la sessió</string>
+    <string name="playlist_sync_signed_out_body">Inicia la sessió al teu compte de YouTube Music per sincronitzar aquesta llista.</string>
+    <string name="playlist_sync_signed_out_title">Connecta YouTube Music</string>
+    <string name="playlist_sync_sync_now">Sincronitza ara</string>
+    <string name="playlist_sync_syncing">S\'està sincronitzant…</string>
+    <string name="playlist_sync_title">Sincronització amb YouTube Music</string>
+    <string name="playlist_sync_unlink">Deixa de sincronitzar</string>
+    <string name="playlist_sync_unlink_body">Les dues llistes es queden com estan</string>
+    <string name="playlist_sync_unmatched">Cançons sense versió a YouTube Music, es queden només a Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">Ja està al dia</string>
+    <string name="playlist_sync_waiting">Algunes eliminacions esperen que YouTube Music retorni la llista completa</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Esborra l\'historial</string>
+    <string name="podcast_continue_listening">Continua escoltant</string>
+    <string name="podcast_discover">Descobreix</string>
+    <string name="podcast_empty_library">Subscriu-te a programes per tenir-los aquí</string>
+    <string name="podcast_episodes">Episodis</string>
+    <string name="podcast_history">Historial</string>
+    <string name="podcast_load_failed">No s\'han pogut carregar els pòdcasts. Revisa la connexió.</string>
+    <string name="podcast_load_more">Carrega més episodis</string>
+    <string name="podcast_mark_played">Marca com a escoltat</string>
+    <string name="podcast_mark_unplayed">Marca com a no escoltat</string>
+    <string name="podcast_minutes_left">Queden %d min</string>
+    <string name="podcast_no_results">No s\'han trobat pòdcasts</string>
+    <string name="podcast_played">Escoltat</string>
+    <string name="podcast_remove_from_history">Treu de l\'historial</string>
+    <string name="podcast_search_hint">Cerca pòdcasts</string>
+    <string name="podcast_subscribe">Subscriu-t\'hi</string>
+    <string name="podcast_subscribed">Subscrit</string>
+    <string name="podcast_subscriptions">Subscripcions</string>
+    <string name="podcast_title">Pòdcasts</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Permet l\'accés als fitxers d\'àudio per fer servir còpies locals</string>
+    <string name="prefer_local_audio_subtitle">Reprodueix la cançó coincident des del dispositiu abans del streaming. En cas de dubte, Levyra fa streaming.</string>
+    <string name="prefer_local_audio_title">Prefereix l\'àudio local</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Mesclador bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">Aplicat</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">No s’ofereix per a aquesta sortida</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Rebutjat per Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Requereix Android 14</string>
+    <string name="pure_direct_native_declared">Declarat</string>
+    <string name="pure_direct_native_declared_caps">Capacitats declarades</string>
+    <string name="pure_direct_native_direct_profile">Perfil directe per a aquest format</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Desactivat: equalitzador, normalització, AutoMix i velocitat queden exclosos</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">No disponible durant la difusió, el vídeo o Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Sortida desconnectada. Reproducció en pausa.</string>
+    <string name="pure_direct_native_fallback_error">Error de la sortida d’Android. S’ha restaurat la sortida estàndard.</string>
+    <string name="pure_direct_native_fallback_format">Format no acceptat per Android. S’ha restaurat la sortida estàndard.</string>
+    <string name="pure_direct_native_float">float de 32 bits</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">No exposada a les aplicacions</string>
+    <string name="pure_direct_native_native_note">Experimental. Android tria el camí final; Levyra només mostra el que pot confirmar.</string>
+    <string name="pure_direct_native_no_output">Connecta un DAC USB o uns auriculars amb cable per fer servir PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Connecta uns auriculars amb cable per fer servir PureDirect.</string>
+    <string name="pure_direct_native_not_declared">No declarat</string>
+    <string name="pure_direct_native_not_reported">No indicades</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Mesclador bit-perfect confirmat per Android</string>
+    <string name="pure_direct_native_obtained_direct">Sortida directa prevista, no verificable</string>
+    <string name="pure_direct_native_obtained_mixer">Mesclador d’Android (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Camí obtingut</string>
+    <string name="pure_direct_native_obtained_unknown">No verificable</string>
+    <string name="pure_direct_native_output_device">Sortida</string>
+    <string name="pure_direct_native_output_line">Sortida de línia</string>
+    <string name="pure_direct_native_output_wired">Auriculars amb cable</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Camí sol·licitat</string>
+    <string name="pure_direct_native_resampling">Remostreig</string>
+    <string name="pure_direct_native_resampling_likely">Probable: mesclador d’Android a %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Mateixa freqüència que el mesclador d’Android (%1$d Hz); no es descarta la mescla</string>
+    <string name="pure_direct_native_resampling_none">Cap al framework d’Android</string>
+    <string name="pure_direct_native_routed">Dispositiu en ús</string>
+    <string name="pure_direct_native_routed_other">Diferent de la sortida sol·licitada</string>
+    <string name="pure_direct_native_system">Telèfon i ROM</string>
+    <string name="pure_direct_native_unknown">No detectable en aquesta versió d’Android</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Desactiva PureDirect</string>
+    <string name="pure_direct_actions_enable">Activa PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Memòria intermèdia</string>
+    <string name="pure_direct_copy_cancel">Cancel·la</string>
+    <string name="pure_direct_copy_clock">Rellotge</string>
+    <string name="pure_direct_copy_connected">DAC USB</string>
+    <string name="pure_direct_copy_decoded">PCM descodificat</string>
+    <string name="pure_direct_copy_decrease">Abaixa</string>
+    <string name="pure_direct_copy_denied">Permís USB denegat</string>
+    <string name="pure_direct_copy_diagnostics">S’estan executant proves USB</string>
+    <string name="pure_direct_copy_direct">PCM USB directe</string>
+    <string name="pure_direct_copy_disconnected">DAC desconnectat. Reproducció en pausa.</string>
+    <string name="pure_direct_copy_driver">Controlador</string>
+    <string name="pure_direct_copy_effective">PCM USB</string>
+    <string name="pure_direct_copy_error">Error USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect aturat</string>
+    <string name="pure_direct_copy_feedback_locked">Retroalimentació USB sincronitzada</string>
+    <string name="pure_direct_copy_feedback_pending">S’està esperant la retroalimentació USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Paquets de retroalimentació rebutjats</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d trames</string>
+    <string name="pure_direct_copy_github">Copia l’informe i obre GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Informe copiat. No s’ha pogut obrir GitHub.</string>
+    <string name="pure_direct_copy_hardware">Verificació bit-perfect per maquinari</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Cap perfil d’àudio USB compatible</string>
+    <string name="pure_direct_copy_increase">Apuja</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Connecta un DAC USB per utilitzar PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Temporització nominal dels paquets USB</string>
+    <string name="pure_direct_copy_not_available">No disponible</string>
+    <string name="pure_direct_copy_output">Ruta d’àudio</string>
+    <string name="pure_direct_copy_packets">Paquets USB completats</string>
+    <string name="pure_direct_copy_pcm">Integritat PCM</string>
+    <string name="pure_direct_copy_pending_format">S’està esperant el PCM descodificat</string>
+    <string name="pure_direct_copy_permission">S’està esperant el permís USB</string>
+    <string name="pure_direct_copy_probing">S’estan llegint les capacitats d’àudio USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · error USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · configurada</string>
+    <string name="pure_direct_copy_rates">Intervals de freqüència declarats</string>
+    <string name="pure_direct_copy_read_volume">Llegeix el volum del DAC</string>
+    <string name="pure_direct_copy_refresh">Detecta DAC</string>
+    <string name="pure_direct_copy_report">Exporta l’informe de diagnòstic</string>
+    <string name="pure_direct_copy_report_clipboard">Informe de diagnòstic copiat.</string>
+    <string name="pure_direct_copy_report_exported">Informe de diagnòstic desat.</string>
+    <string name="pure_direct_copy_report_failed">No s’ha pogut escriure l’informe de diagnòstic.</string>
+    <string name="pure_direct_copy_requested">Sortida directa sol·licitada</string>
+    <string name="pure_direct_copy_source">Format d’origen</string>
+    <string name="pure_direct_copy_standard">Sortida estàndard</string>
+    <string name="pure_direct_copy_test_rates">Prova la configuració i les freqüències USB</string>
+    <string name="pure_direct_copy_timeouts">Temps d’espera esgotats</string>
+    <string name="pure_direct_copy_title">PureDirect · Experimental</string>
+    <string name="pure_direct_copy_tone">Reprodueix el senyal de referència</string>
+    <string name="pure_direct_copy_tone_confirm">Abaixa el volum del DAC o de l’amplificador abans de continuar. Es reproduirà un senyal de 997 Hz durant dos segons a −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">La prova del senyal de referència ha fallat</string>
+    <string name="pure_direct_copy_tone_pass">Senyal de referència transferit</string>
+    <string name="pure_direct_copy_underruns">Buidatges de la memòria intermèdia</string>
+    <string name="pure_direct_copy_unverified">Sense verificar</string>
+    <string name="pure_direct_copy_verified">Verificada internament fins als paquets USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Volum per maquinari</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">País</string>
+    <string name="radio_favorite_sort_custom">Custom order</string>
+    <string name="radio_favorite_sort_genre">Gènere</string>
+    <string name="radio_favorite_sort_name_ascending">A to Z</string>
+    <string name="radio_favorite_sort_name_descending">Z to A</string>
+    <string name="radio_favorite_sort_newest">Newest first</string>
+    <string name="radio_favorite_sort_oldest">Oldest first</string>
+    <string name="radio_favorite_sort_other_genre">Altres</string>
+    <string name="radio_favorite_sort_sort_by">Sort by</string>
+    <string name="radio_favorite_sort_unknown_country">País desconegut</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Ràdios preferides</string>
+    <string name="radio_library_values_1">Les meves emissores</string>
+    <string name="radio_library_values_10">No s’han pogut desar els canvis. Torna-ho a provar.</string>
+    <string name="radio_library_values_11">S’ha assolit el límit d’emissores.</string>
+    <string name="radio_library_values_12">Prova un altre nom o afegeix una emissora amb l’URL de l’emissió.</string>
+    <string name="radio_library_values_13">No s’han pogut carregar alguns resultats. Carrega’n més per tornar-ho a provar.</string>
+    <string name="radio_library_values_14">Vols suprimir aquesta emissora també dels preferits?</string>
+    <string name="radio_library_values_15">Importa una llista M3U</string>
+    <string name="radio_library_values_16">{added} afegides · {skipped} omeses (duplicades o no vàlides)</string>
+    <string name="radio_library_values_17">El fitxer no té emissores vàlides. Tria una llista M3U o M3U8 de fins a 1 MB.</string>
+    <string name="radio_library_values_2">Afegeix una emissora</string>
+    <string name="radio_library_values_3">Edita l’emissora</string>
+    <string name="radio_library_values_4">Nom de l’emissora</string>
+    <string name="radio_library_values_5">URL de l’emissió</string>
+    <string name="radio_library_values_6">URL de la imatge (opcional)</string>
+    <string name="radio_library_values_7">Introdueix un nom (1–160 caràcters).</string>
+    <string name="radio_library_values_8">Introdueix un URL HTTP o HTTPS públic sense credencials.</string>
+    <string name="radio_library_values_9">Aquesta emissió ja està desada.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Ràdio per a tu</string>
+    <string name="radio_tab_for_you_subtitle">Emissores infinites dels artistes que escoltes</string>
+    <string name="radio_tab_podcasts_subtitle">Els teus programes, episodis nous i descobertes</string>
+    <string name="radio_tab_tab">Ràdio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menús i textos de l\'app</string>
+    <string name="regional_app_language_title">Idioma de l\'app</string>
+    <string name="regional_audio_language_body">Versió que sona si una cançó en té diverses</string>
+    <string name="regional_audio_language_title">Idioma d\'àudio preferit</string>
+    <string name="regional_automatic">Automàtic</string>
+    <string name="regional_automatic_body">Reprodueix l\'àudio estàndard de cada cançó</string>
+    <string name="regional_content_country_body">Llistes, novetats i suggeriments</string>
+    <string name="regional_content_country_title">País del contingut</string>
+    <string name="regional_fallback_note">Si una cançó no té versió en aquest idioma, es reprodueix l\'àudio estàndard.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Àlbum</string>
+    <string name="replay_gain_clipping_protection">Protecció contra saturació</string>
+    <string name="replay_gain_peak_aware">Utilitza els valors de pic de ReplayGain</string>
+    <string name="replay_gain_smart">Intel·ligent</string>
+    <string name="replay_gain_track">Pista</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Dies amb música</string>
+    <string name="music_experience_chapters">Capítols</string>
+    <string name="music_experience_coverage">Basat en escoltes desades: %s</string>
+    <string name="music_experience_empty">Fitxer buit</string>
+    <string name="music_experience_health_subtitle">La teva música, a punt per sortir.</string>
+    <string name="music_experience_health_title">Estat de les baixades</string>
+    <string name="music_experience_incomplete">L\'àudio podria ser incomplet</string>
+    <string name="music_experience_issues">Cal revisar</string>
+    <string name="music_experience_missing">Falta el fitxer</string>
+    <string name="music_experience_permission">Restaura l\'accés a la carpeta</string>
+    <string name="music_experience_private">Al teu dispositiu. Només per a tu.</string>
+    <string name="music_experience_repair">Repara</string>
+    <string name="music_experience_repair_body">Baixa una còpia nova amb els teus ajustos. El fitxer existent queda intacte. Torna a comprovar-ho en acabar.</string>
+    <string name="music_experience_rewind_subtitle">Un any que sona com tu.</string>
+    <string name="music_experience_scan">Comprova les baixades</string>
+    <string name="music_experience_scan_hint">Comprova fitxers i pistes d\'àudio localment. Sense descodificació completa ni verificació de sumes de comprovació.</string>
+    <string name="music_experience_unavailable">No s\'ha pogut comprovar el fitxer</string>
+    <string name="music_experience_unreadable">No es pot llegir l\'àudio</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Treu de la biblioteca</string>
+    <string name="saved_playlist_save">Desa a la biblioteca</string>
+    <string name="saved_playlist_section">Llistes desades</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Explora</string>
+    <string name="search_browse_levyra_picks">Selecció de Levyra</string>
+    <string name="search_browse_moods_and_genres">Estats d\'ànim i gèneres</string>
+    <string name="search_browse_new_releases_detail">Els últims àlbums i senzills</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Àlbum</string>
+    <string name="search_discography_discography">Discografia</string>
+    <string name="search_discography_featured_on">Apareix a</string>
+    <string name="search_discography_playlist">Llista</string>
+    <string name="search_discography_single">Senzill</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Repeteix la secció</string>
+    <string name="section_loop_set_end">toca per al final</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Surt de l’aplicació</string>
+    <string name="settings_footer_legal_information">Informació legal</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Comparteix des d\'aquí</string>
+    <string name="share_moment_from_template">des de {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">TEMPORITZADOR ACTIU</string>
+    <string name="sleep_timer_choose_duration">Tria quan s\'ha d\'aturar la música</string>
+    <string name="sleep_timer_ends_at">Acaba a les</string>
+    <string name="sleep_timer_fade_active">Esvaïment final actiu</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Alarma configurada i fiable</string>
+    <string name="smart_listening_built_in_tone_name">Harmonies de l’alba</string>
+    <string name="smart_listening_built_in_tone_subtitle">So ambiental integrat sempre disponible fora de línia</string>
+    <string name="smart_listening_classic_timer_mode">Temporitzador clàssic</string>
+    <string name="smart_listening_crescendo_label">Durada del crescendo</string>
+    <string name="smart_listening_emergency_fallback_notice">Font no disponible: reproduint el so local de reserva</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Activa les alarmes exactes a la configuració d’Android per despertar puntualment</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Deixa el telèfon amb la pantalla cap avall per pausar. No es reprèn sol en girar-lo</string>
+    <string name="smart_listening_flip_to_pause_title">Capgira per posar en pausa</string>
+    <string name="smart_listening_gentle_wake_days_label">Dies de la setmana</string>
+    <string name="smart_listening_gentle_wake_enable">Activa l’alarma «Despertar suau»</string>
+    <string name="smart_listening_gentle_wake_source_label">Música per despertar</string>
+    <string name="smart_listening_gentle_wake_subtitle">Despertador musical amb volum progressiu</string>
+    <string name="smart_listening_gentle_wake_time_label">Hora de despertar</string>
+    <string name="smart_listening_gentle_wake_title">Despertar suau</string>
+    <string name="smart_listening_grant_permission_action">Activa ara</string>
+    <string name="smart_listening_hub_subtitle">Controls per moviment · «Despertar suau» · Adormir-se amb música</string>
+    <string name="smart_listening_hub_title">Escolta intel·ligent</string>
+    <string name="smart_listening_link_morning_to_wake_title">Vincula la invitació a «Despertar suau»</string>
+    <string name="smart_listening_max_volume_label">Volum màxim</string>
+    <string name="smart_listening_morning_prompt_action_later">Ara no</string>
+    <string name="smart_listening_morning_prompt_action_resume">Reprèn</string>
+    <string name="smart_listening_morning_prompt_title">Bon dia. Vols reprendre la teva música?</string>
+    <string name="smart_listening_morning_resume_subtitle">Desa la cançó, la posició i la cua per reprendre l’escolta al matí</string>
+    <string name="smart_listening_morning_resume_title">Represa al matí</string>
+    <string name="smart_listening_motion_master_subtitle">Els sensors només s’activen durant la reproducció</string>
+    <string name="smart_listening_motion_master_title">Activa els controls per moviment</string>
+    <string name="smart_listening_motion_section_subtitle">Controla la reproducció amb gestos físics naturals</string>
+    <string name="smart_listening_motion_section_title">Controls per moviment</string>
+    <string name="smart_listening_notification_permission_hint">Activa les notificacions per mostrar l’alarma a la pantalla de bloqueig</string>
+    <string name="smart_listening_permission_required_banner">Falta un permís indispensable</string>
+    <string name="smart_listening_preview_crescendo">Previsualitza la progressió</string>
+    <string name="smart_listening_screen_off_hint">Sacsejar també funciona amb la pantalla apagada. Girar per pausar funciona sempre</string>
+    <string name="smart_listening_screen_off_title">Funciona amb la pantalla apagada</string>
+    <string name="smart_listening_sensitivity_high">Alta</string>
+    <string name="smart_listening_sensitivity_label">Sensibilitat de sacsejada</string>
+    <string name="smart_listening_sensitivity_low">Baixa</string>
+    <string name="smart_listening_sensitivity_normal">Normal</string>
+    <string name="smart_listening_sensors_unavailable_hint">Sensors de moviment no disponibles en aquest dispositiu</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Una sacsejada intencionada passa a la cançó següent filtrant els passos</string>
+    <string name="smart_listening_shake_to_skip_title">Sacseja per passar a la pista següent</string>
+    <string name="smart_listening_sleep_with_music_subtitle">" Esvaïment progressiu suau, timbre més càlid i represa al matí"</string>
+    <string name="smart_listening_sleep_with_music_title">Adormir-se amb música</string>
+    <string name="smart_listening_smart_sleep_mode">Adormir-se amb música</string>
+    <string name="smart_listening_snooze_action">5 minuts més</string>
+    <string name="smart_listening_source_album">Àlbum</string>
+    <string name="smart_listening_source_built_in_tone">So integrat</string>
+    <string name="smart_listening_source_local_audio">Àudio local</string>
+    <string name="smart_listening_source_playlist">Playlist</string>
+    <string name="smart_listening_source_radio">Ràdio</string>
+    <string name="smart_listening_stop_alarm_for_today">Desactiva l’alarma d’avui</string>
+    <string name="smart_listening_stop_preview">Atura la previsualització</string>
+    <string name="smart_listening_timbre_softening_subtitle">Atenua delicadament els aguts sense modificar l’equalitzador</string>
+    <string name="smart_listening_timbre_softening_title">Suavitza el timbre</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Fixa a l’Inici</string>
+    <string name="speed_dial_album">Àlbum</string>
+    <string name="speed_dial_artist">Artista</string>
+    <string name="speed_dial_move_earlier">Mou abans</string>
+    <string name="speed_dial_move_later">Mou després</string>
+    <string name="speed_dial_playlist">Llista</string>
+    <string name="speed_dial_remove_from_home">Treu de l’Inici</string>
+    <string name="speed_dial_reorder_hint">Mantén premut i arrossega per reordenar</string>
+    <string name="speed_dial_song">Cançó</string>
+    <string name="speed_dial_title">Fixats</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Cada actualització demana molt de temps i feina. No et demano diners: si em vols donar les gràcies, deixa\'m una estrella a GitHub. Si ja ho has fet, moltíssimes gràcies. Gaudeix de la música.</string>
+    <string name="star_thanks_done">Ja ho he fet, gràcies</string>
+    <string name="star_thanks_later">Més tard</string>
+    <string name="star_thanks_logo_description">Logotip de Levyra</string>
+    <string name="star_thanks_star">Deixar una estrella</string>
+    <string name="star_thanks_title">Levyra és gratuïta</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Publicacions</string>
+    <string name="story_post_values_1">Importa una carpeta</string>
+    <string name="story_post_values_10">S’estan llegint els fitxers…</string>
+    <string name="story_post_values_11">S’està desant…</string>
+    <string name="story_post_values_12">Vols suprimir aquesta publicació?</string>
+    <string name="story_post_values_13">Levyra elimina la seva còpia. Els fitxers originals queden intactes.</string>
+    <string name="story_post_values_14">Foto {n} de {total}</string>
+    <string name="story_post_values_15">Fitxer de vídeo</string>
+    <string name="story_post_values_16">No s’ha pogut importar la publicació</string>
+    <string name="story_post_values_17">Aquest ZIP no es pot obrir.</string>
+    <string name="story_post_values_18">Aquest ZIP conté camins no segurs, així que no s’ha extret res.</string>
+    <string name="story_post_values_19">La publicació és massa gran.</string>
+    <string name="story_post_values_2">Importa un ZIP</string>
+    <string name="story_post_values_20">No s’han trobat fotos amb música ni cap vídeo.</string>
+    <string name="story_post_values_21">Hi ha fotos, però cap fitxer de música.</string>
+    <string name="story_post_values_22">Levyra no pot llegir aquests fitxers.</string>
+    <string name="story_post_values_23">No hi ha prou espai lliure.</string>
+    <string name="story_post_values_3">Recupera publicacions desades: una carpeta o un ZIP amb fotos, descripció i la seva música, o un vídeo.</string>
+    <string name="story_post_values_4">Previsualització</string>
+    <string name="story_post_values_5">{n} fotos</string>
+    <string name="story_post_values_6">Vídeo</string>
+    <string name="story_post_values_7">Música</string>
+    <string name="story_post_values_8">Descripció</string>
+    <string name="story_post_values_9">Sense descripció</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra el fa una sola persona, sense anuncis ni seguiment. Si millora la teva música, una petita donació ajuda que continuï.</string>
+    <string name="support_donation_one_time">Donació puntual</string>
+    <string name="support_donation_recurring">Mensual o puntual</string>
+    <string name="support_donation_subtitle">Gratuït, sense anuncis ni seguiment. Una donació el manté així.</string>
+    <string name="support_donation_title">Dona suport a Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">TEMPORITZADOR ACTIU</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Tria quan s\'ha d\'aturar la música</string>
+    <string name="system_player_sleep_ends_at">Acaba a les</string>
+    <string name="system_player_sleep_fade_active">Esvaïment final actiu</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Oient de dia</string>
+    <string name="taste_card_early_riser">Matiner</string>
+    <string name="taste_card_evening">Oient de vespre</string>
+    <string name="taste_card_explorer">Sempre a la recerca de nous artistes.</string>
+    <string name="taste_card_loyal">Fidel als artistes que estimes.</string>
+    <string name="taste_card_night_owl">Mussol nocturn</string>
+    <string name="taste_card_your_sound">El teu so</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Àlbum</string>
+    <string name="track_credits_artists">Artistes</string>
+    <string name="track_credits_composition">Composició i lletra</string>
+    <string name="track_credits_copyright">Copyright</string>
+    <string name="track_credits_empty_body">Les fonts connectades no indiquen crèdits per a aquest enregistrament.</string>
+    <string name="track_credits_empty_title">Cap crèdit verificat</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Segell</string>
+    <string name="track_credits_loading">Cercant els crèdits</string>
+    <string name="track_credits_main_artist">Artista principal</string>
+    <string name="track_credits_open_artist">Obre l\'artista</string>
+    <string name="track_credits_other_credits">Altres crèdits</string>
+    <string name="track_credits_participating_artist">Artista convidat</string>
+    <string name="track_credits_performance">Intèrprets i músics</string>
+    <string name="track_credits_phonographic_copyright">Copyright fonogràfic</string>
+    <string name="track_credits_production">Producció i enginyeria</string>
+    <string name="track_credits_release">Informació del llançament</string>
+    <string name="track_credits_release_date">Publicació</string>
+    <string name="track_credits_retry">Torna-ho a provar</string>
+    <string name="track_credits_source_prefix">Font</string>
+    <string name="track_credits_title">Crèdits de la cançó</string>
+    <string name="track_credits_unavailable_body">No s\'han pogut trobar ni verificar els crèdits d\'aquest enregistrament.</string>
+    <string name="track_credits_unavailable_title">Crèdits no disponibles</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Escrita per</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">No m\'agrada</string>
+    <string name="track_dislike_remove_dislike">Treu No m\'agrada</string>
+    <string name="track_dislike_skipped">S\'omet a la reproducció automàtica</string>
+    <string name="track_dislike_undo">Desfés</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Les lletres sincronitzades ara poden quedar-se directament al reproductor.</string>
+    <string name="update_release_highlights_2512_1">El mode de vídeo permet triar la qualitat disponible i gestiona millor els streams adaptatius.</string>
+    <string name="update_release_highlights_2512_2">La ràdio, la cua i el descobriment eviten millor les gravacions duplicades i respecten les eliminacions.</string>
+    <string name="update_release_highlights_2512_3">Les playlists de la cerca i la compartició de diversos enllaços són més fàcils de revisar i gestionar.</string>
+    <string name="update_release_release_from">De</string>
+    <string name="update_release_release_highlights">Canvis principals</string>
+    <string name="update_release_release_protection">Actualització protegida</string>
+    <string name="update_release_release_protection_detail">APK oficial de GitHub · el paquet i la identitat de signatura es verifiquen abans d\'instal·lar</string>
+    <string name="update_release_release_ready">Actualització preparada</string>
+    <string name="update_release_release_to">A</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Les lletres sincronitzades ara poden quedar-se directament al reproductor.</string>
+    <string name="update_2512_highlight_1">El mode de vídeo permet triar la qualitat disponible i gestiona millor els streams adaptatius.</string>
+    <string name="update_2512_highlight_2">La ràdio, la cua i el descobriment eviten millor les gravacions duplicades i respecten les eliminacions.</string>
+    <string name="update_2512_highlight_3">Les playlists de la cerca i la compartició de diversos enllaços són més fàcils de revisar i gestionar.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Accés perdut — torna a vincular-lo</string>
+    <string name="vault_sync_file_access_refused">Aquesta aplicació no pot mantenir l\'accés al fitxer; tria una altra ubicació</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Còpia desada, el fitxer de sincronització no s\'ha actualitzat</string>
+    <string name="vault_sync_file_create">Crea el fitxer de sincronització</string>
+    <string name="vault_sync_file_create_subtitle">Desa la còpia a Google Drive o a una altra aplicació al núvol</string>
+    <string name="vault_sync_file_link_failed">No s\'ha pogut vincular el fitxer de sincronització</string>
+    <string name="vault_sync_file_never_updated">Encara no s\'ha actualitzat</string>
+    <string name="vault_sync_file_paused">Actualitzacions en pausa fins que restauris o toquis Actualitza ara</string>
+    <string name="vault_sync_file_restore">Restaura des del fitxer de sincronització</string>
+    <string name="vault_sync_file_restore_subtitle">Comprova el fitxer abans de substituir les dades</string>
+    <string name="vault_sync_file_section">Altres dispositius</string>
+    <string name="vault_sync_file_steps">1. Crea el fitxer de sincronització i tria Google Drive al selector.\n2. Levyra l\'actualitza després de cada còpia.\n3. A l\'altre dispositiu toca “Utilitza un fitxer de sincronització existent” i restaura.</string>
+    <string name="vault_sync_file_title">Fitxer de sincronització (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Desvincula</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra deixa d\'actualitzar-lo; el fitxer es queda al núvol</string>
+    <string name="vault_sync_file_update_done">Fitxer de sincronització actualitzat</string>
+    <string name="vault_sync_file_update_failed">No s\'ha pogut actualitzar el fitxer de sincronització</string>
+    <string name="vault_sync_file_update_now">Actualitza ara</string>
+    <string name="vault_sync_file_update_now_subtitle">Escriu una còpia nova al fitxer de sincronització</string>
+    <string name="vault_sync_file_updated_format">Actualitzat {time}</string>
+    <string name="vault_sync_file_use_existing">Utilitza un fitxer de sincronització existent</string>
+    <string name="vault_sync_file_use_existing_subtitle">Tria el fitxer creat en un altre dispositiu</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">An import is already in progress.</string>
+    <string name="playlist_import_dismiss">Hide import suggestion</string>
+    <string name="playlist_import_failure">Import failed. Check the link or backup and try again.</string>
+    <string name="playlist_import_failure_auth_required">Aquest servei no es pot llegir sense compte. Exporta la llista a un fitxer i importa’l aquí.</string>
+    <string name="playlist_import_failure_file_malformed">No s’ha pogut llegir el fitxer. Comprova que sigui una exportació de llista vàlida.</string>
+    <string name="playlist_import_failure_invalid_input">The link or backup is not recognized. Check it and try again.</string>
+    <string name="playlist_import_failure_network">A network error occurred while importing. Check your connection and try again.</string>
+    <string name="playlist_import_failure_no_matches">No compatible tracks could be matched in the Levyra catalog.</string>
+    <string name="playlist_import_failure_no_usable_tracks">No s’han trobat cançons en aquesta llista.</string>
+    <string name="playlist_import_failure_not_a_playlist">Aquest enllaç porta a una cançó, àlbum o artista, no a una llista.</string>
+    <string name="playlist_import_failure_not_available">This playlist cannot be read. Make sure it is public and accessible.</string>
+    <string name="playlist_import_failure_provider_changed">The music service returned an unrecognized format. Try again later or use a compatible backup.</string>
+    <string name="playlist_import_failure_rate_limited">El servei limita les sol·licituds. Espera un moment i torna-ho a provar.</string>
+    <string name="playlist_import_failure_storage">The playlist could not be saved. Try again.</string>
+    <string name="playlist_import_failure_too_large">This playlist exceeds the supported import limit{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Aquest servei no es pot llegir sense compte. Exporta la llista a un fitxer i importa’l aquí.</string>
+    <string name="playlist_import_limit_suffix">: maximum %1$d tracks</string>
+    <string name="playlist_import_started">Importing playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
+    <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Importa una llista</string>
+    <string name="playlist_import_hub_hero_title">Importa la teva llista</string>
+    <string name="playlist_import_hub_hero_subtitle">Enganxa un enllaç o tria un fitxer. Levyra reconeix el servei, troba cada enregistrament i et deixa revisar el que és dubtós abans de desar.</string>
+    <string name="playlist_import_hub_input_placeholder">Enganxa l’enllaç d’una llista</string>
+    <string name="playlist_import_hub_paste">Enganxa</string>
+    <string name="playlist_import_hub_choose_file">Tria un fitxer</string>
+    <string name="playlist_import_hub_start">Llegeix la llista</string>
+    <string name="playlist_import_hub_detected">{source} detectat</string>
+    <string name="playlist_import_hub_supported_title">Funciona amb</string>
+    <string name="playlist_import_hub_share_hint">Consell: a Spotify, YouTube Music o el navegador, toca Comparteix i tria Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud i Amazon Music necessiten un compte per llegir llistes. Exporta-les a CSV i importa el fitxer.</string>
+    <string name="playlist_import_hub_resume_title">Reprèn la importació</string>
+    <string name="playlist_import_hub_resume">Reprèn</string>
+    <string name="playlist_import_hub_discard">Descarta</string>
+    <string name="playlist_import_hub_resume_progress">{done} de {total} revisades</string>
+    <string name="playlist_import_hub_preference_title">Prioritat de coincidència</string>
+    <string name="playlist_import_hub_pref_smart">Intel·ligent</string>
+    <string name="playlist_import_hub_pref_local">Prefereix local</string>
+    <string name="playlist_import_hub_pref_online">Prefereix en línia</string>
+    <string name="playlist_import_hub_pref_smart_hint">Fa servir un fitxer local només si és el mateix enregistrament</string>
+    <string name="playlist_import_hub_reading">Llegint la llista de {source}</string>
+    <string name="playlist_import_hub_fetched">{done} de {total} cançons llegides</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} cançons llegides</string>
+    <string name="playlist_import_hub_matching">Cercant {done} de {total}</string>
+    <string name="playlist_import_hub_checking">Revisant coincidències dubtoses</string>
+    <string name="playlist_import_hub_preparing">Preparant la revisió</string>
+    <string name="playlist_import_hub_cancel">Cancel·la</string>
+    <string name="playlist_import_hub_hide">Continua en segon pla</string>
+    <string name="playlist_import_hub_incomplete_title">Llista llegible només en part</string>
+    <string name="playlist_import_hub_incomplete_body">Només s’han pogut llegir {read} de {total} cançons de {source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} només ha retornat les primeres {read} cançons d’aquesta llista.</string>
+    <string name="playlist_import_hub_incomplete_hint">Per a la llista completa, exporta-la a CSV (per exemple amb Exportify o TuneMyMusic) i importa el fitxer.</string>
+    <string name="playlist_import_hub_import_partial">Importa aquestes {read} cançons</string>
+    <string name="playlist_import_hub_review_title">Revisa la importació</string>
+    <string name="playlist_import_hub_match_percent">{percent}% trobat</string>
+    <string name="playlist_import_hub_filter_all">Totes</string>
+    <string name="playlist_import_hub_filter_matched">Trobades</string>
+    <string name="playlist_import_hub_filter_review">Revisa</string>
+    <string name="playlist_import_hub_filter_missing">Falten</string>
+    <string name="playlist_import_hub_filter_repeats">Repetides</string>
+    <string name="playlist_import_hub_status_matched">Trobada</string>
+    <string name="playlist_import_hub_status_review">Revisa</string>
+    <string name="playlist_import_hub_status_missing">No trobada</string>
+    <string name="playlist_import_hub_status_skipped">Omesa</string>
+    <string name="playlist_import_hub_conf_exact">Coincidència exacta</string>
+    <string name="playlist_import_hub_conf_excellent">Coincidència excel·lent</string>
+    <string name="playlist_import_hub_conf_good">Bona coincidència</string>
+    <string name="playlist_import_hub_conf_review">Cal revisar</string>
+    <string name="playlist_import_hub_conf_unresolved">Sense resoldre</string>
+    <string name="playlist_import_hub_local">Local</string>
+    <string name="playlist_import_hub_online">En línia</string>
+    <string name="playlist_import_hub_repeated_note">Repetida a l’origen</string>
+    <string name="playlist_import_hub_collision_note">Mateixa coincidència que una altra cançó</string>
+    <string name="playlist_import_hub_ready_attention">{ready} a punt · {attention} per revisar</string>
+    <string name="playlist_import_hub_import_action">Importa {count} cançons</string>
+    <string name="playlist_import_hub_accept_suggestions">Accepta {count} suggeriments</string>
+    <string name="playlist_import_hub_merged_note">{count} entrades repetides s’afegiran una vegada</string>
+    <string name="playlist_import_hub_playlist_name">Nom de la llista</string>
+    <string name="playlist_import_hub_sheet_source">A l’origen</string>
+    <string name="playlist_import_hub_sheet_selected">Seleccionada</string>
+    <string name="playlist_import_hub_sheet_alternatives">Altres candidats</string>
+    <string name="playlist_import_hub_use_match">Fes servir aquesta coincidència</string>
+    <string name="playlist_import_hub_search_manually">Cerca manualment</string>
+    <string name="playlist_import_hub_search_local">Biblioteca local</string>
+    <string name="playlist_import_hub_search_online">Catàleg en línia</string>
+    <string name="playlist_import_hub_search_placeholder">Títol, artista</string>
+    <string name="playlist_import_hub_skip_track">Omet aquesta cançó</string>
+    <string name="playlist_import_hub_restore_auto">Restaura l’elecció automàtica</string>
+    <string name="playlist_import_hub_no_results">Cap resultat</string>
+    <string name="playlist_import_hub_why_title">Per què aquesta coincidència</string>
+    <string name="playlist_import_hub_r_title_exact">El títol coincideix</string>
+    <string name="playlist_import_hub_r_title_close">Títol molt semblant</string>
+    <string name="playlist_import_hub_r_title_weak">Títol semblant només en part</string>
+    <string name="playlist_import_hub_r_artist_exact">L’artista coincideix</string>
+    <string name="playlist_import_hub_r_artist_partial">Artista semblant en part</string>
+    <string name="playlist_import_hub_r_artist_featured">L’artista de l’origen només hi col·labora</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Artista diferent</string>
+    <string name="playlist_import_hub_r_album_same">Mateix àlbum</string>
+    <string name="playlist_import_hub_r_album_different">Un altre àlbum o recopilatori</string>
+    <string name="playlist_import_hub_r_duration">Durada {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Durada desconeguda</string>
+    <string name="playlist_import_hub_r_version_match">Mateixa versió</string>
+    <string name="playlist_import_hub_r_version_conflict">Versió diferent: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Versions explícita i neta diferents</string>
+    <string name="playlist_import_hub_r_isrc">Mateix codi ISRC</string>
+    <string name="playlist_import_hub_r_direct">Mateixa cançó que l’origen</string>
+    <string name="playlist_import_hub_r_song">Llançament oficial</string>
+    <string name="playlist_import_hub_r_video">Vídeo pujat per un usuari</string>
+    <string name="playlist_import_hub_r_unavailable">No disponible</string>
+    <string name="playlist_import_hub_summary_title">Llista importada</string>
+    <string name="playlist_import_hub_summary_updated">Llista actualitzada</string>
+    <string name="playlist_import_hub_summary_imported">{count} cançons importades</string>
+    <string name="playlist_import_hub_summary_skipped">{count} omeses</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} no trobades</string>
+    <string name="playlist_import_hub_summary_review">{count} per revisar</string>
+    <string name="playlist_import_hub_summary_manual">{count} canviades per tu</string>
+    <string name="playlist_import_hub_view_playlist">Mostra la llista</string>
+    <string name="playlist_import_hub_fix_missing">Corregeix les que falten</string>
+    <string name="playlist_import_hub_retry_unresolved">Torna a provar les pendents</string>
+    <string name="playlist_import_hub_copy_report">Copia l’informe</string>
+    <string name="playlist_import_hub_report_copied">Informe copiat</string>
+    <string name="playlist_import_hub_done">Fet</string>
+    <string name="playlist_import_hub_failure_title">No s’ha pogut continuar la importació</string>
+    <string name="playlist_import_hub_retry">Torna-ho a provar</string>
+    <string name="playlist_import_hub_back">Enrere</string>
+    <string name="playlist_import_hub_f_unsupported">Aquest servei no es pot llegir sense compte. Exporta la llista a un fitxer i importa’l aquí.</string>
+    <string name="playlist_import_hub_f_auth">{source} necessita un compte per llegir llistes. Levyra no el demana mai: exporta la llista a CSV i importa el fitxer.</string>
+    <string name="playlist_import_hub_f_not_playlist">Aquest enllaç porta a una cançó, àlbum o artista, no a una llista.</string>
+    <string name="playlist_import_hub_f_rate_limited">El servei limita les sol·licituds. Espera un moment i torna-ho a provar.</string>
+    <string name="playlist_import_hub_f_malformed">No s’ha pogut llegir el fitxer. Comprova que sigui una exportació de llista vàlida.</string>
+    <string name="playlist_import_hub_f_no_tracks">No s’han trobat cançons en aquesta llista.</string>
+    <string name="playlist_import_hub_change_match">Canvia la coincidència</string>
+    <string name="playlist_import_hub_change_match_conflict">Aquesta cançó ja és a la llista.</string>
+    <string name="playlist_import_hub_status_description">Estat de la coincidència: {status}</string>
+    <string name="playlist_import_hub_import_another">Importa una altra llista</string>
+    <string name="playlist_import_hub_status_error">Cerca no disponible</string>
+</resources>

@@ -19,8 +19,7 @@ on:
       - README.md
       - scripts/update-readme-badges.mjs
       - scripts/update-translation-pulse.mjs
-      - app/src/main/res/values/strings.xml
-      - app/src/main/res/values-*/strings.xml
+      - l10n/**
       - app/src/main/res/xml/locales_config.xml
       - .github/workflows/update-readme-badges.yml
 

@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">קישורים שזוהו: {n}</string>
+    <string name="bulk_link_capture_duplicates">כפולים: {n}</string>
+    <string name="bulk_link_capture_found">שירים שנמצאו: {n}</string>
+    <string name="bulk_link_capture_no_tracks">לא זוהה שיר בקישורים האלה</string>
+    <string name="bulk_link_capture_playlist_name">קישורים שנאספו</string>
+    <string name="bulk_link_capture_resolving">קישורים לבדיקה: {n}</string>
+    <string name="bulk_link_capture_save_playlist">שמירת פלייליסט</string>
+    <string name="bulk_link_capture_title">קישורים מרובים</string>
+    <string name="bulk_link_capture_unrecognized">לא זוהו: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">רמקולים וירטואליים לאוזניות. אופציונלי; הצליל המקורי כשהאפשרות כבויה.</string>
+    <string name="headphone_audio_title">מרחב אוזניות</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">מוריד זמנית את הרצועות הבאות למטמון כדי שההאזנה תימשך גם בחיבור לא יציב. עשוי לצרוך יותר נתונים ושטח אחסון.</string>
+    <string name="advanced_prefetch_mobile_description">טעינה מראש של הרצועות הבאות גם ברשת סלולרית. עשוי לצרוך נתונים רבים.</string>
+    <string name="advanced_prefetch_mobile_title">שימוש בנתונים סלולריים</string>
+    <string name="advanced_prefetch_off">כבוי</string>
+    <string name="advanced_prefetch_title">טעינה מוקדמת מתקדמת</string>
+    <string name="advanced_prefetch_tracks_template">רצועות: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">עוד מאת %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">ביטול ההורדה</string>
+    <string name="artist_catalog_cancel_download_body">שירים שכבר הורדו יישארו במכשיר. שירים שבתור לא יורדו.</string>
+    <string name="artist_catalog_cancel_download_title">לבטל את ההורדה?</string>
+    <string name="artist_catalog_download_all_songs">הורדת כל השירים</string>
+    <string name="artist_catalog_download_started_hint">ההורדה התחילה. אפשר להקיש שוב על הורדה כדי לבטל</string>
+    <string name="artist_catalog_keep_downloading">המשך</string>
+    <string name="artist_catalog_play_all_songs">הפעלת כל השירים</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">ניגון</string>
+    <string name="audio_tabs_smart">חכם</string>
+    <string name="audio_tabs_sound">סאונד</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">שירים שנותחו</string>
+    <string name="auto_mix_analysis_cache">מטמון ניתוחים</string>
+    <string name="auto_mix_automatic">סגנון אוטומטי</string>
+    <string name="auto_mix_automatic_detail">בוחר beat mix, לולאה, bass swap או filter sweep לכל זוג שירים</string>
+    <string name="auto_mix_balanced">מאוזנת</string>
+    <string name="auto_mix_beats">פעימות</string>
+    <string name="auto_mix_cancel">ביטול</string>
+    <string name="auto_mix_clear">ניקוי</string>
+    <string name="auto_mix_club">מועדון</string>
+    <string name="auto_mix_crossfade">מעבר הדרגתי</string>
+    <string name="auto_mix_delete">מחיקה</string>
+    <string name="auto_mix_description">מעברים מסונכרנים לקצב שמנותחים במכשיר הזה. כששני שירים לא מתאימים זה לזה, נעשה שימוש במעבר הדרגתי רגיל.</string>
+    <string name="auto_mix_download">הורדה</string>
+    <string name="auto_mix_downloading">מוריד</string>
+    <string name="auto_mix_failed">ההורדה נכשלה</string>
+    <string name="auto_mix_gapless">ללא הפסקות</string>
+    <string name="auto_mix_harmonic">מיקס הרמוני</string>
+    <string name="auto_mix_harmonic_detail">מעדיף מעברים בין סולמות תואמים</string>
+    <string name="auto_mix_installed">מותקן</string>
+    <string name="auto_mix_intensity">עוצמת המיקס</string>
+    <string name="auto_mix_key">סולם</string>
+    <string name="auto_mix_length">משך</string>
+    <string name="auto_mix_loop">לולאה</string>
+    <string name="auto_mix_model">מודל פעימות נוירוני</string>
+    <string name="auto_mix_model_detail">הורדה אופציונלית. משפר זיהוי פעימות ופעמות חזקות; בלעדיו נעשה שימוש בניתוח אות.</string>
+    <string name="auto_mix_neural">ניתוח נוירוני</string>
+    <string name="auto_mix_not_installed">לא מותקן</string>
+    <string name="auto_mix_now_playing">מתנגן עכשיו</string>
+    <string name="auto_mix_off">כבוי</string>
+    <string name="auto_mix_phase_analyzing">מנתח שירים</string>
+    <string name="auto_mix_phase_fallback">נעשה שימוש במעבר הדרגתי</string>
+    <string name="auto_mix_phase_idle">ממתין למעבר הבא</string>
+    <string name="auto_mix_phase_mixing">מערבב</string>
+    <string name="auto_mix_phase_off">AutoMix כבוי</string>
+    <string name="auto_mix_phase_ready">המעבר מוכן</string>
+    <string name="auto_mix_phase_unavailable">מושהה: לא תואם להגדרות ההשמעה הנוכחיות</string>
+    <string name="auto_mix_signal">ניתוח אות</string>
+    <string name="auto_mix_smart_loop_detail">חוזר על 4 עד 32 פעימות מהסיום כשהשיר הבא צריך פתיחה ארוכה יותר</string>
+    <string name="auto_mix_studio_detail">תצוגה חיה של המעבר הנוכחי</string>
+    <string name="auto_mix_subtle">עדינה</string>
+    <string name="auto_mix_tempo_change">שינוי קצב</string>
+    <string name="auto_mix_transition">מעבר</string>
+    <string name="auto_mix_transition_point">נקודת מעבר</string>
+    <string name="auto_mix_transitions">מעברים</string>
+    <string name="auto_mix_unsupported">לא כלול בגרסה הזו. נעשה שימוש בניתוח אות.</string>
+    <string name="auto_mix_up_next">הבא בתור</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">הורדה אוטומטית של שירים אהובים</string>
+    <string name="automation_auto_download_favorites_subtitle">מוסיף הורדה לתור כשאתה מסמן שיר כאהוב</string>
+    <string name="automation_automation">אוטומציות</string>
+    <string name="automation_bedtime">לוח זמנים לשינה</string>
+    <string name="automation_bedtime_subtitle">מפעיל את טיימר השינה אוטומטית</string>
+    <string name="automation_bluetooth_resume">חידוש השמעה בחיבור Bluetooth מחדש</string>
+    <string name="automation_bluetooth_resume_subtitle">רק אחרי השהיה שנגרמה מאובדן התקן השמע</string>
+    <string name="automation_choose_csv">בחר CSV</string>
+    <string name="automation_duration">משך</string>
+    <string name="automation_fade_out">עמעום</string>
+    <string name="automation_fade_out_subtitle">מנמיך את עוצמת הקול לפני עצירת ההשמעה</string>
+    <string name="automation_import_failed">הייבוא נכשל</string>
+    <string name="automation_importing">מייבא…</string>
+    <string name="automation_matched">נמצאו</string>
+    <string name="automation_pause_on_mute">השהיה כשעוצמת הקול מושתקת</string>
+    <string name="automation_pause_on_mute_subtitle">משהה את ההשמעה כשעוצמת המדיה מגיעה לאפס</string>
+    <string name="automation_playlist_name_label">שם הפלייליסט</string>
+    <string name="automation_repeat">חזרה</string>
+    <string name="automation_skip_unrecoverable">דילוג על רצועה אחרי שגיאה בלתי הפיכה</string>
+    <string name="automation_skip_unrecoverable_subtitle">רק לאחר כישלון ניסיונות השחזור הרגילים</string>
+    <string name="automation_spotify_csv_subtitle">צור פלייליסט מקובץ CSV שיוצא מ-Spotify</string>
+    <string name="automation_spotify_csv_title">ייבוא מ-Spotify</string>
+    <string name="automation_start_time">שעת התחלה</string>
+    <string name="automation_unmatched">לא נמצאו</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">מה כל עיר שומעת כרגע</string>
+    <string name="city_charts_title">מצעדי ערים</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">לפי מצב רוח, ז\'אנר ועשור</string>
+    <string name="curated_collections_browse_title">עוד פלייליסטים</string>
+    <string name="curated_collections_decades_subtitle">מוזיקה לאורך העשורים</string>
+    <string name="curated_collections_decades_title">עשורים</string>
+    <string name="curated_collections_everyday_subtitle">פלייליסטים ליום שלך</string>
+    <string name="curated_collections_everyday_title">לכל רגע</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">פלייליסטים נבחרים</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">המצעד לא נטען</string>
+    <string name="daily_top100_global">עולמי</string>
+    <string name="daily_top100_mark">טופ</string>
+    <string name="daily_top100_retry">לנסות שוב</string>
+    <string name="daily_top100_subtitle">השירים המושמעים ביותר בכל מדינה</string>
+    <string name="daily_top100_title">טופ 100 · היום</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">פעיל</string>
+    <string name="device_integration_atomic_island_detail">שם השיר, האמן והזמן שחלף באי</string>
+    <string name="device_integration_automatic">מנוהל על ידי המערכת</string>
+    <string name="device_integration_background_detail">פתח את הגדרות הסוללה וההפעלה האוטומטית של הטלפון כדי שהמערכת לעולם לא תעצור את המוזיקה ברקע.</string>
+    <string name="device_integration_background_title">השמעה ברקע</string>
+    <string name="device_integration_notifications_off">ההתראות של Levyra כבויות</string>
+    <string name="device_integration_now_bar_detail">השמעה ב-Now Bar של מסך הנעילה באמצעות MediaSession</string>
+    <string name="device_integration_open_notifications">הגדרות התראות</string>
+    <string name="device_integration_oplus_lyrics_detail">מילים מתוזמנות ללוח המדיה של המערכת</string>
+    <string name="device_integration_standard_detail">פקדים בהתראה, במסך הנעילה, ב-Bluetooth וב-Android Auto באמצעות MediaSession</string>
+    <string name="device_integration_subtitle">Levyra מזהה את הטלפון שלך ומשתמשת אוטומטית ביכולות המדיה שהמערכת באמת מציעה.</string>
+    <string name="device_integration_super_island_detail">מילים מסונכרנות והתקדמות באי בזמן ההשמעה</string>
+    <string name="device_integration_title">שילוב עם המכשיר</string>
+    <string name="device_integration_unavailable">לא זמין במכשיר הזה</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">גילויים בשבילך</string>
+    <string name="discovery_values_1">מוזיקה חדשה שנבחרה לפי הטעם שלך</string>
+    <string name="discovery_values_10">נוסף לגילויי השבוע</string>
+    <string name="discovery_values_11">נשמרו השבוע</string>
+    <string name="discovery_values_12">יצירה חדשה</string>
+    <string name="discovery_values_13">מאמן שבמעקב שלך</string>
+    <string name="discovery_values_14">כי האזנת ל{track}</string>
+    <string name="discovery_values_15">אמנים דומים</string>
+    <string name="discovery_values_16">פופולרי בסביבתך</string>
+    <string name="discovery_values_17">בחירת העורכים</string>
+    <string name="discovery_values_18">מחפשים לך מוזיקה חדשה…</string>
+    <string name="discovery_values_19">לא ניתן לטעון את ההמלצות.</string>
+    <string name="discovery_values_2">להתחיל לגלות</string>
+    <string name="discovery_values_20">לנסות שוב</string>
+    <string name="discovery_values_21">ראית הכול בינתיים. כדאי לחזור מאוחר יותר להמלצות חדשות.</string>
+    <string name="discovery_values_22">אין קטע לשיר הזה.</string>
+    <string name="discovery_values_23">יש להחליק ימינה לשמירה ושמאלה לדילוג</string>
+    <string name="discovery_values_24">פתיחת הגילויים השמורים</string>
+    <string name="discovery_values_25">{title} מאת {artist}</string>
+    <string name="discovery_values_26">לא ניתן לשמור את השיר.</string>
+    <string name="discovery_values_27">סגירה</string>
+    <string name="discovery_values_28">המלצות חדשות</string>
+    <string name="discovery_values_29">הקטע נטען…</string>
+    <string name="discovery_values_3">שמירה</string>
+    <string name="discovery_values_30">הגילוי היומי שלך</string>
+    <string name="discovery_values_31">דומה ל-{track} של {artist}</string>
+    <string name="discovery_values_32">למעריצי {artist}</string>
+    <string name="discovery_values_4">דילוג</string>
+    <string name="discovery_values_5">ביטול</string>
+    <string name="discovery_values_6">השמעת קטע</string>
+    <string name="discovery_values_7">השהיית קטע</string>
+    <string name="discovery_values_8">השמעת השיר המלא</string>
+    <string name="discovery_values_9">גילויי השבוע</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">הורדו %1$d מתוך %2$d</string>
+    <string name="download_progress_failed_pattern">%1$d נכשלו</string>
+    <string name="download_progress_minimize">מזעור</string>
+    <string name="download_progress_open_downloads">פתיחת ההורדות</string>
+    <string name="download_progress_queued_pattern">בתור: %1$d</string>
+    <string name="download_progress_show_details">הצגת פרטי ההורדות</string>
+    <string name="download_progress_total_pattern">סה״כ %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">הטובה ביותר הזמינה</string>
+    <string name="download_quality_checking">בודקים איכויות זמינות</string>
+    <string name="download_quality_checking_more">בודקים מקורות נוספים…</string>
+    <string name="download_quality_compact">חיסכון בנתונים</string>
+    <string name="download_quality_compressed">דחוס</string>
+    <string name="download_quality_error_body">כדאי לבדוק את החיבור ולנסות שוב.</string>
+    <string name="download_quality_error_title">לא ניתן היה לבדוק איכויות</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">איכות גבוהה</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">האיכות שנבחרה כבר לא זמינה. אפשר לנסות שוב או לבחור איכות אחרת.</string>
+    <string name="download_quality_retry">ניסיון חוזר</string>
+    <string name="download_quality_standard">איכות רגילה</string>
+    <string name="download_quality_title">איכות הורדה</string>
+    <string name="download_quality_unavailable_body">כרגע אי אפשר לשמור את השיר מאף מקור זמין.</string>
+    <string name="download_quality_unavailable_title">אין מקור שאפשר להוריד ממנו</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">להסיר את השיר הזה מההורדות?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">מוזיקה חדשה</string>
+    <string name="editorial_pick_label_happy">אנרגיות טובות</string>
+    <string name="editorial_pick_label_rising">כוכבים עולים</string>
+    <string name="editorial_pick_label_urban">אורבן</string>
+    <string name="editorial_pick_label_viral">להיטים ויראליים</string>
+    <string name="editorial_pick_title_fresh">חדש השבוע</string>
+    <string name="editorial_pick_title_happy">מצב רוח טוב</string>
+    <string name="editorial_pick_title_rising">אמנים עולים</string>
+    <string name="editorial_pick_title_urban">ראפ ו־R&amp;B</string>
+    <string name="editorial_pick_title_viral">ויראלי עכשיו</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">שחזור ושיפור</string>
+    <string name="enhanced_audio_subtitle">משחזר פרטים שאבדו בדחיסה מאבדת ומשאיר את הזרם המקורי ללא שינוי כשהשיפור לא מועיל.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">לפני {count} ימים</string>
+    <string name="explore_editorial_hours_ago">לפני {count} שע׳</string>
+    <string name="explore_editorial_just_now">הרגע</string>
+    <string name="explore_editorial_minutes_ago">לפני {count} דק׳</string>
+    <string name="explore_editorial_news_more">עוד כתבות</string>
+    <string name="explore_editorial_news_title">חדשות מוזיקה</string>
+    <string name="explore_editorial_read_story">קריאת הכתבה</string>
+    <string name="explore_editorial_releases_title">הוצאות השבוע</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">מיקסים שנוצרו מההאזנות שלך</string>
+    <string name="explore_for_you_title">בשבילך</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">אקוסטי</string>
+    <string name="audio_preset_classical">קלאסי</string>
+    <string name="audio_preset_device_tune">כיוון למכשיר</string>
+    <string name="audio_preset_electronic">אלקטרוני</string>
+    <string name="audio_preset_jazz">ג׳אז</string>
+    <string name="audio_preset_pop">פופ</string>
+    <string name="audio_preset_rock">רוק</string>
+    <string name="playlist_import_copy_action">ייבוא</string>
+    <string name="playlist_import_copy_body">הדביקו קישור לפלייליסט משירות מוזיקה נתמך או את התוכן של גיבוי תואם. Levyra יזהה את השירים ויצור פלייליסט בספרייה שלכם.</string>
+    <string name="playlist_import_copy_cancel">ביטול</string>
+    <string name="playlist_import_copy_note">השירים המיובאים מותאמים לקטלוג של Levyra כדי לשמור על הפעלה אמינה.</string>
+    <string name="playlist_import_copy_placeholder">הדביקו קישור או תוכן גיבוי…</string>
+    <string name="playlist_import_copy_subtitle">משירותי מוזיקה נתמכים ומגיבויים תואמים</string>
+    <string name="playlist_import_copy_title">ייבוא פלייליסט</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">מאז ומעולם</string>
+    <string name="fresh_discovery_allow_favorites_description">שירים מועדפים עדיין יכולים להופיע גם אם כבר שמעת אותם</string>
+    <string name="fresh_discovery_allow_favorites_title">לאפשר מועדפים</string>
+    <string name="fresh_discovery_days30">30 ימים</string>
+    <string name="fresh_discovery_days7">7 ימים</string>
+    <string name="fresh_discovery_days90">90 ימים</string>
+    <string name="fresh_discovery_description">לא מציע שוב שירים ששמעת בהמלצות ובתורים אוטומטיים. שירים שבחרת בעצמך תמיד מתנגנים.</string>
+    <string name="fresh_discovery_title">גילויים טריים</string>
+    <string name="fresh_discovery_window_description">שירים שנשמעו בתקופה זו יידלגו</string>
+    <string name="fresh_discovery_window_title">תקופת החרגה</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">נתוני המצעד: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">אינדי</string>
+    <string name="genre_chart_genre_names_jazz">ג׳אז</string>
+    <string name="genre_chart_genre_names_kpop">קיי-פופ</string>
+    <string name="genre_chart_genre_names_metal">מטאל</string>
+    <string name="genre_chart_loading">בונים את המצעד…</string>
+    <string name="genre_chart_shelf_subtitle">מצעדים לפי ז׳אנר</string>
+    <string name="genre_chart_shelf_title">להיטים לפי ז׳אנר</string>
+    <string name="genre_chart_show_all">להציג הכול</string>
+    <string name="genre_chart_show_less">להציג פחות</string>
+    <string name="genre_chart_subtitle">השירים המושמעים ביותר בז׳אנר</string>
+    <string name="genre_chart_title">טופ 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">טקסט: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">הז׳אנר בקצרה</string>
+    <string name="genre_discovery_albums_title">האלבומים האהובים ביותר</string>
+    <string name="genre_discovery_apple_credit">בחירות העורכים: Apple Music</string>
+    <string name="genre_discovery_artists_title">אמנים שכדאי לגלות</string>
+    <string name="genre_discovery_read_less">הצג פחות</string>
+    <string name="genre_discovery_read_more">קראו עוד</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">קליפים מוזיקליים פופולריים</string>
+    <string name="home_video_shelf_title">קליפים מוזיקליים חדשים</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">כל השפות</string>
+    <string name="language_picker_clear_search">ניקוי החיפוש</string>
+    <string name="language_picker_greeting">שלום</string>
+    <string name="language_picker_no_results">לא נמצאה שפה</string>
+    <string name="language_picker_search">חיפוש שפה</string>
+    <string name="language_picker_suggested">מוצעות</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">עדיין אין אלבומים</string>
+    <string name="library_empty_values_1">שמרו אלבום והוא יופיע כאן.</string>
+    <string name="library_empty_values_2">עדיין אין אמנים</string>
+    <string name="library_empty_values_3">עקבו אחרי אמן כדי שיהיה קרוב.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">אחרונים</string>
+    <string name="queue_section_played">נוגנו</string>
+    <string name="queue_section_up_next">הבאים</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">פרסומת</string>
+    <string name="live_radio_reconnecting">מתחבר מחדש…</string>
+    <string name="live_radio_song_artwork_subtitle">מציג את עטיפת השיר המשודר ב-Android Auto, בהתראות ובמסך הנעילה במקום הלוגו של התחנה.</string>
+    <string name="live_radio_song_artwork_title">עטיפת השיר ברדיו</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">מציג תחנות שמורות בזמן החיבור</string>
+    <string name="live_radio_categories">קטגוריות</string>
+    <string name="live_radio_category_labels_0">פופולרי</string>
+    <string name="live_radio_category_labels_1">מוזיקה</string>
+    <string name="live_radio_category_labels_10">חדשות</string>
+    <string name="live_radio_category_labels_11">שיחות</string>
+    <string name="live_radio_category_labels_12">ספורט</string>
+    <string name="live_radio_category_labels_13">מקומי</string>
+    <string name="live_radio_category_labels_14">כל העולם</string>
+    <string name="live_radio_category_labels_2">פופ</string>
+    <string name="live_radio_category_labels_3">רוק</string>
+    <string name="live_radio_category_labels_4">היפ-הופ</string>
+    <string name="live_radio_category_labels_5">אלקטרוני</string>
+    <string name="live_radio_category_labels_6">דאנס</string>
+    <string name="live_radio_category_labels_7">צ\'יל</string>
+    <string name="live_radio_category_labels_8">ג\'אז</string>
+    <string name="live_radio_category_labels_9">קלאסי</string>
+    <string name="live_radio_countries">מדינות</string>
+    <string name="live_radio_explore_subtitle">תחנות חיות</string>
+    <string name="live_radio_internet_required">נדרש אינטרנט לרדיו חי</string>
+    <string name="live_radio_languages">שפות</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">טען עוד</string>
+    <string name="live_radio_no_stations">לא נמצאו תחנות חיות</string>
+    <string name="live_radio_popular_in">פופולרי ב%s</string>
+    <string name="live_radio_search_hint">חיפוש לפי שם, מדינה, תגית או שפה</string>
+    <string name="live_radio_stream_unavailable">השידור החי אינו זמין</string>
+    <string name="live_radio_subtitle">תחנות חיות מכל העולם</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">בכל העולם</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">אפשרויות תזמון נוספות</string>
+    <string name="lyrics_sync_apply">החלה</string>
+    <string name="lyrics_sync_device_scope">השהיית פלט השמע</string>
+    <string name="lyrics_sync_device_scope_hint">חל על כל השירים בפלט השמע הזה</string>
+    <string name="lyrics_sync_earlier_action">מילים מוקדם יותר</string>
+    <string name="lyrics_sync_earlier_state_template">המילים מוקדמות ב-{value}</string>
+    <string name="lyrics_sync_hint">ערכים חיוביים מעכבים את המילים, וערכים שליליים מציגים אותן מוקדם יותר.</string>
+    <string name="lyrics_sync_in_sync">המילים מסונכרנות</string>
+    <string name="lyrics_sync_invalid_input">יש להזין ערך בין −30 ל-+30 שניות</string>
+    <string name="lyrics_sync_later_action">מילים מאוחר יותר</string>
+    <string name="lyrics_sync_later_state_template">המילים מאוחרות ב-{value}</string>
+    <string name="lyrics_sync_manual_label">שניות</string>
+    <string name="lyrics_sync_title">תזמון מילות השיר</string>
+    <string name="lyrics_sync_track_scope">השיר הזה</string>
+    <string name="lyrics_sync_track_scope_hint">נשמר רק עבור הרצועה הזו</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">אוטומטי (לפי השפה)</string>
+    <string name="music_region_title">אזור מוזיקה</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">מאת {author}</string>
+    <string name="news_reader_close">סגירה</string>
+    <string name="news_reader_read_on">לקריאה ב-{source}</string>
+    <string name="news_reader_reading_time">{count} דק׳ קריאה</string>
+    <string name="news_reader_unavailable">הטקסט המלא של הידיעה הזו עדיין לא זמין כאן.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">משווה את עוצמת השמע בין רצועות עם רמה קבועה אחת לכל שיר, כך שקטעים שקטים ורועשים נשארים כפי שהוקלטו.</string>
+    <string name="volume_normalization_title">נרמול עוצמת השמע</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">הכי מושמעים</string>
+    <string name="offline_queue_offline_mixes">מיקסים לא מקוונים</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">בחרו בין 1 ל-{max} הרצועות הבאות.</string>
+    <string name="offline_queue_prefetch_custom_title">מספר רצועות מותאם</string>
+    <string name="offline_queue_preloading">טעינה מראש</string>
+    <string name="offline_queue_recently_downloaded">הורדו לאחרונה</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">החלט איך Levyra ירגיש. תראה את זה מיד.</string>
+    <string name="onboarding_appearance_dark">כהה</string>
+    <string name="onboarding_appearance_dark_body">עמוק וסוחף, לשעות הערב</string>
+    <string name="onboarding_appearance_footnote">אפשר לשנות בכל עת ב-Theme Studio.</string>
+    <string name="onboarding_appearance_light">בהיר</string>
+    <string name="onboarding_appearance_light_body">בהיר וחד, לשעות היום</string>
+    <string name="onboarding_appearance_title">בחר את הסגנון שלך</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">בחר לפחות 3 אמנים אהובים. הם יעצבו את התגליות שלך.</string>
+    <string name="onboarding_artist_empty">לא נמצאו אמנים בהצעות האלה.</string>
+    <string name="onboarding_artist_title">המוזיקה שלך מתחילה כאן</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">גלה אמנים, יצירות חדשות ומוזיקה שמתאימה לך.</string>
+    <string name="onboarding_intro_title">בדיוק לטעם שלך</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">חדש: חיבור YouTube Music</string>
+    <string name="onboarding_youtube_music_body">אפשר לחבר את YouTube Music כדי למצוא כאן את הפלייליסטים, השירים שאהבת והספרייה שלך.</string>
+    <string name="onboarding_youtube_music_checking">בודקים את החשבון…</string>
+    <string name="onboarding_youtube_music_connect">חיבור YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">אפשר לעיין בפלייליסטים ובשירים שאהבת ולייבא אותם מתי שרוצים.</string>
+    <string name="onboarding_youtube_music_connected_title">החשבון חובר</string>
+    <string name="onboarding_youtube_music_generic_error">החיבור נכשל. אפשר לנסות שוב או להמשיך בלי חשבון.</string>
+    <string name="onboarding_youtube_music_login">התחברות ל-YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">אין גישה ל-YouTube Music. כדאי לבדוק את החיבור ולנסות שוב.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra עובדת גם בלי חשבון. אפשר לחבר אותו מאוחר יותר בהגדרות.</string>
+    <string name="onboarding_youtube_music_optional_title">לגמרי אופציונלי</string>
+    <string name="onboarding_youtube_music_retry">ניסיון חוזר</string>
+    <string name="onboarding_youtube_music_secure_body">ההתחברות מתבצעת בדף של Google, לא בטופס של Levyra. הסשן נשמר מוצפן במכשיר הזה.</string>
+    <string name="onboarding_youtube_music_secure_title">התחברות עם Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">ההתחברות לא הושלמה. אפשר לנסות שוב או להמשיך בלי חשבון.</string>
+    <string name="onboarding_youtube_music_skip">המשך בלי חשבון</string>
+    <string name="onboarding_youtube_music_title">המוזיקה שלך, גם כאן</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">בהיר</string>
+    <string name="orbit_eq_center">מרכז</string>
+    <string name="orbit_eq_compare">לחצו לחיצה ארוכה להשוואה</string>
+    <string name="orbit_eq_forward">קרוב</string>
+    <string name="orbit_eq_headroom">מרווח</string>
+    <string name="orbit_eq_open">פתוח</string>
+    <string name="orbit_eq_pad_description">מסלול הגוון</string>
+    <string name="orbit_eq_reset_poles">איפוס הקטבים</string>
+    <string name="orbit_eq_save">שמירה כפרופיל</string>
+    <string name="orbit_eq_subtitle">גררו את הנקודה: ככל שהיא קרובה יותר לקצה, הגוון חזק יותר</string>
+    <string name="orbit_eq_title">מסלול</string>
+    <string name="orbit_eq_warm">חם</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">פרופיל פעיל</string>
+    <string name="parametric_eq_add_band">הוספת מסנן</string>
+    <string name="parametric_eq_bands">מסננים</string>
+    <string name="parametric_eq_frequency">תדר</string>
+    <string name="parametric_eq_gain">הגבר</string>
+    <string name="parametric_eq_graphic_eq">אקולייזר גרפי</string>
+    <string name="parametric_eq_high_shelf">מדף גבוה</string>
+    <string name="parametric_eq_import_hint">הדביקו פרופיל GraphicEQ או ParametricEQ, או פתחו קובץ טקסט</string>
+    <string name="parametric_eq_invalid_detail">בדקו את סוג המסנן, התדר, ההגבר וערכי Q</string>
+    <string name="parametric_eq_low_shelf">מדף נמוך</string>
+    <string name="parametric_eq_parametric_eq">אקולייזר פרמטרי</string>
+    <string name="parametric_eq_parametric_subtitle">מסננים מדויקים ל־AutoEQ ולכוונון מותאם אישית</string>
+    <string name="parametric_eq_peak">שיא</string>
+    <string name="parametric_eq_q_factor">מקדם Q</string>
+    <string name="parametric_eq_remove_band">הסרת מסנן</string>
+    <string name="parametric_eq_reset">איפוס האקולייזר הפרמטרי</string>
+    <string name="parametric_eq_save_profile">שמירת פרופיל</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">פעיל</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">פס %d</string>
+    <string name="parametric_profile_built_in">מובנים</string>
+    <string name="parametric_profile_copy_name">עותק של %s</string>
+    <string name="parametric_profile_copy_name_numbered">עותק של %1$s %2$d</string>
+    <string name="parametric_profile_delete">מחיקה</string>
+    <string name="parametric_profile_delete_message">הפרופיל יוסר מהמכשיר הזה.</string>
+    <string name="parametric_profile_delete_title">למחוק את „%s”?</string>
+    <string name="parametric_profile_discard">ביטול שינויים</string>
+    <string name="parametric_profile_discard_message">השינויים בפרופיל הזה לא נשמרו.</string>
+    <string name="parametric_profile_discard_title">לבטל את השינויים?</string>
+    <string name="parametric_profile_duplicate">שכפול</string>
+    <string name="parametric_profile_edit">עריכה</string>
+    <string name="parametric_profile_empty_custom">אפשר ליצור או לשכפל פרופיל כדי לעצב את הצליל שלך</string>
+    <string name="parametric_profile_flat">שטוח</string>
+    <string name="parametric_profile_invalid_number">יש להזין מספר תקין</string>
+    <string name="parametric_profile_keep_editing">המשך עריכה</string>
+    <string name="parametric_profile_limit_reached">אפשר לשמור עד 24 פרופילים</string>
+    <string name="parametric_profile_name_required">יש להזין שם</string>
+    <string name="parametric_profile_name_taken">כבר יש לך פרופיל בשם הזה</string>
+    <string name="parametric_profile_new_profile">פרופיל חדש</string>
+    <string name="parametric_profile_previewing">השינויים נשמעים בזמן אמת עד השמירה</string>
+    <string name="parametric_profile_profile_name">שם הפרופיל</string>
+    <string name="parametric_profile_profile_options">אפשרויות פרופיל</string>
+    <string name="parametric_profile_profiles">פרופילים</string>
+    <string name="parametric_profile_range">בין %1$s ל־%2$s</string>
+    <string name="parametric_profile_rename">שינוי שם</string>
+    <string name="parametric_profile_response_curve">תגובת תדר</string>
+    <string name="parametric_profile_save">שמירה</string>
+    <string name="parametric_profile_your_profiles">הפרופילים שלך</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">אוספים</string>
+    <string name="personal_collection_values_1">אוספים אישיים</string>
+    <string name="personal_collection_values_10">כתובת URL של הפלייליסט</string>
+    <string name="personal_collection_values_11">שם משתמש (אופציונלי)</string>
+    <string name="personal_collection_values_12">סיסמה (אופציונלי)</string>
+    <string name="personal_collection_values_13">Levyra מתחבר רק לשרת שלך. קישורים וסיסמאות נשארים במכשיר הזה.</string>
+    <string name="personal_collection_values_14">לאפשר HTTP לא מוצפן</string>
+    <string name="personal_collection_values_15">רק לשרתים מהימנים, למשל ברשת הביתית.</string>
+    <string name="personal_collection_values_16">המשך</string>
+    <string name="personal_collection_values_17">קורא את הפלייליסט…</string>
+    <string name="personal_collection_values_18">שם האוסף</string>
+    <string name="personal_collection_values_19">פריטים שדולגו: {n}</string>
+    <string name="personal_collection_values_2">אין עדיין אוספים</string>
+    <string name="personal_collection_values_20">כפילויות שאוחדו: {n}</string>
+    <string name="personal_collection_values_21">רצועות דרך HTTP: {n}</string>
+    <string name="personal_collection_values_22">רענון אוטומטי</string>
+    <string name="personal_collection_values_23">בודק שינויים בערך פעמיים ביום כשיש חיבור</string>
+    <string name="personal_collection_values_24">ייבוא</string>
+    <string name="personal_collection_values_25">הורדת הכול</string>
+    <string name="personal_collection_values_26">רענון</string>
+    <string name="personal_collection_values_27">מרענן…</string>
+    <string name="personal_collection_values_28">הגדרות האוסף</string>
+    <string name="personal_collection_values_29">הסרת האוסף</string>
+    <string name="personal_collection_values_3">אפשר להזרים ולהוריד מוזיקה משלך משרת אינטרנט באמצעות פלייליסטים בפורמט M3U או JSON.</string>
+    <string name="personal_collection_values_30">להסיר את \"{name}\"?</string>
+    <string name="personal_collection_values_31">האוסף יוסר מהספרייה. שירים שהורדת יישארו במכשיר.</string>
+    <string name="personal_collection_values_32">מחיקת הורדות</string>
+    <string name="personal_collection_values_33">למחוק מהמכשיר את השירים שהורדו ({n})?</string>
+    <string name="personal_collection_values_34">עודכן {date}</string>
+    <string name="personal_collection_values_35">אופליין: {n}</string>
+    <string name="personal_collection_values_36">יובא מקובץ</string>
+    <string name="personal_collection_values_37">מוצג העותק השמור</string>
+    <string name="personal_collection_values_38">כבר מעודכן</string>
+    <string name="personal_collection_values_39">נוספו: {added} · הוסרו: {removed}</string>
+    <string name="personal_collection_values_4">הוספת אוסף</string>
+    <string name="personal_collection_values_40">אין רצועות באוסף הזה</string>
+    <string name="personal_collection_values_41">אפשר רק להזרים את הרצועה הזאת</string>
+    <string name="personal_collection_values_42">השרת לא שלח קובץ שמע</string>
+    <string name="personal_collection_values_43">אין גישה לשרת. כדאי לבדוק את החיבור.</string>
+    <string name="personal_collection_values_44">השרת הגיב לאט מדי.</string>
+    <string name="personal_collection_values_45">הגישה נדחתה. כדאי לבדוק את שם המשתמש והסיסמה.</string>
+    <string name="personal_collection_values_46">הפלייליסט לא נמצא בשרת.</string>
+    <string name="personal_collection_values_47">השרת החזיר שגיאה.</string>
+    <string name="personal_collection_values_48">החיבור המאובטח נכשל. האישור אינו מהימן.</string>
+    <string name="personal_collection_values_49">הקישור משתמש ב-HTTP לא מוצפן. יש לאפשר HTTP כדי להמשיך.</string>
+    <string name="personal_collection_values_5">אוסף חדש</string>
+    <string name="personal_collection_values_50">כתובות ברשת המקומית אינן מותרות באוסף הזה.</string>
+    <string name="personal_collection_values_51">אי אפשר להשתמש בכתובת הזאת.</string>
+    <string name="personal_collection_values_52">הפלייליסט גדול מדי.</string>
+    <string name="personal_collection_values_53">הקישור פתח דף אינטרנט, לא פלייליסט.</string>
+    <string name="personal_collection_values_54">הפלייליסט ריק.</string>
+    <string name="personal_collection_values_55">זהו מניפסט הזרמה של HLS, לא פלייליסט מוזיקה.</string>
+    <string name="personal_collection_values_56">זה אינו פלייליסט M3U או JSON תקין.</string>
+    <string name="personal_collection_values_57">לא נמצאו רצועות להשמעה. נתיבים יחסיים דורשים קישור לפלייליסט או baseUrl.</string>
+    <string name="personal_collection_values_58">לא ניתן לשמור את האוסף.</string>
+    <string name="personal_collection_values_59">משהו השתבש. כדאי לנסות שוב.</string>
+    <string name="personal_collection_values_6">קובץ פלייליסט</string>
+    <string name="personal_collection_values_60">לאפשר גישה לרשת המקומית</string>
+    <string name="personal_collection_values_61">Levyra צריך את ההרשאה הזאת כדי להגיע לשרתים ברשת הביתית.</string>
+    <string name="personal_collection_values_62">לאפשר</string>
+    <string name="personal_collection_values_7">M3U, M3U8 או JSON שנשמר במכשיר</string>
+    <string name="personal_collection_values_8">קישור לפלייליסט</string>
+    <string name="personal_collection_values_9">ייבוא מהשרת שלך ושמירה על עדכניות</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">אמנים שבחרת להאזין להם</string>
+    <string name="personalized_search_back_to_album">חזרה לאלבום %s</string>
+    <string name="personalized_search_find_more_like">מציאת שירים נוספים כמו %s</string>
+    <string name="personalized_search_search_artist">חיפוש האמן %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">מאגר לאחר הפרעה</string>
+    <string name="playback_buffer_automatic">אוטומטי</string>
+    <string name="playback_buffer_automatic_detail">משתמש באותו אגירה מסתגלת ש-Levyra בוחרת בדרך כלל עבור המכשיר הזה.</string>
+    <string name="playback_buffer_balanced">מאוזן</string>
+    <string name="playback_buffer_custom">מותאם אישית</string>
+    <string name="playback_buffer_custom_detail">ההגדרה נשמרת כעת ומוחלת בפעם הבאה שהנגן יופעל. ההפעלה הנוכחית לא תיפסק; השחזור עשוי להגדיל זמנית את המאגר.</string>
+    <string name="playback_buffer_description">בחרו כמה מדיה Levyra תכין מראש. מאגר גדול יותר עשוי להתמודד טוב יותר עם הפרעות, אך צורך יותר זיכרון ועלול לעכב את תחילת ההפעלה.</string>
+    <string name="playback_buffer_high">גבוה</string>
+    <string name="playback_buffer_maximum">מאגר מרבי</string>
+    <string name="playback_buffer_minimum">מאגר מינימלי</string>
+    <string name="playback_buffer_presets">הגדרות קבועות מראש</string>
+    <string name="playback_buffer_reduced">נמוך</string>
+    <string name="playback_buffer_restore_automatic">שחזור מצב אוטומטי</string>
+    <string name="playback_buffer_start">מאגר התחלה</string>
+    <string name="playback_buffer_title">מאגר הפעלה</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">התאמת העטיפה</string>
+    <string name="playlist_pro_change_cover">שינוי עטיפה</string>
+    <string name="playlist_pro_confirm_cover">שימוש בעטיפה</string>
+    <string name="playlist_pro_cover_preview">תצוגה מקדימה של עטיפת הפלייליסט</string>
+    <string name="playlist_pro_cover_update_failed">לא ניתן לעדכן את העטיפה</string>
+    <string name="playlist_pro_crop_hint">גרור למיקום וצבוט כדי לשנות את התקריב</string>
+    <string name="playlist_pro_move_cover_down">הזזת העטיפה למטה</string>
+    <string name="playlist_pro_move_cover_left">הזזת העטיפה שמאלה</string>
+    <string name="playlist_pro_move_cover_right">הזזת העטיפה ימינה</string>
+    <string name="playlist_pro_move_cover_up">הזזת העטיפה למעלה</string>
+    <string name="playlist_pro_no_search_results">לא נמצאו רצועות מתאימות</string>
+    <string name="playlist_pro_reset_automatic_cover">שחזור עטיפה אוטומטית</string>
+    <string name="playlist_pro_reset_crop">איפוס החיתוך</string>
+    <string name="playlist_pro_zoom_in">התקרבות</string>
+    <string name="playlist_pro_zoom_out">התרחקות</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">סנכרון אוטומטי</string>
+    <string name="playlist_sync_auto_sync_body">אחרי עריכה וכשפותחים את Levyra</string>
+    <string name="playlist_sync_complete">הסנכרון הושלם</string>
+    <string name="playlist_sync_create_new">יצירת פלייליסט חדש</string>
+    <string name="playlist_sync_create_new_body">פרטי, בחשבון {name}</string>
+    <string name="playlist_sync_error_account">הפלייליסט הזה מסונכרן עם חשבון YouTube Music אחר.</string>
+    <string name="playlist_sync_error_already_linked">הפלייליסט הזה כבר מסונכרן עם פלייליסט אחר ב-Levyra.</string>
+    <string name="playlist_sync_error_missing">הפלייליסט ב-YouTube Music כבר לא קיים. הפסיקו את הסנכרון כדי לקשר פלייליסט אחר.</string>
+    <string name="playlist_sync_error_network">אין חיבור. נסו שוב מאוחר יותר.</string>
+    <string name="playlist_sync_error_service">YouTube Music לא קיבל את הבקשה. נסו שוב מאוחר יותר.</string>
+    <string name="playlist_sync_error_sign_in">החיבור שלכם ל-YouTube Music פג. התחברו שוב.</string>
+    <string name="playlist_sync_intro">שמרו על הפלייליסט הזה זהה ב-Levyra וב-YouTube Music. שירים שנוספים או מוסרים בצד אחד מופיעים גם בצד השני.</string>
+    <string name="playlist_sync_keep_synced">להשאיר מסונכרן</string>
+    <string name="playlist_sync_kept_albums">שירים שהוסרו ב-YouTube Music אבל שייכים כאן לאלבומים ונשארים ב-Levyra: {count}</string>
+    <string name="playlist_sync_last_synced">סנכרון אחרון {time}</string>
+    <string name="playlist_sync_link_existing">או קשרו אחד מהפלייליסטים שלכם</string>
+    <string name="playlist_sync_linked">מסונכרן עם YouTube Music</string>
+    <string name="playlist_sync_loading">הפלייליסטים שלכם נטענים…</string>
+    <string name="playlist_sync_menu_action">סנכרון עם YouTube Music</string>
+    <string name="playlist_sync_no_playlists">עדיין אין לכם פלייליסטים לקישור</string>
+    <string name="playlist_sync_not_synced">עדיין לא סונכרן</string>
+    <string name="playlist_sync_open">פתיחה ב-YouTube Music</string>
+    <string name="playlist_sync_ready">שירים שמוכנים לסנכרון: {count}</string>
+    <string name="playlist_sync_rejected">שירים ש-YouTube Music לא קיבל: {count}</string>
+    <string name="playlist_sync_retry">ניסיון חוזר</string>
+    <string name="playlist_sync_sign_in">התחברות</string>
+    <string name="playlist_sync_signed_out_body">התחברו לחשבון YouTube Music כדי לסנכרן את הפלייליסט הזה.</string>
+    <string name="playlist_sync_signed_out_title">חיבור YouTube Music</string>
+    <string name="playlist_sync_sync_now">סנכרון עכשיו</string>
+    <string name="playlist_sync_syncing">מסנכרן…</string>
+    <string name="playlist_sync_title">סנכרון YouTube Music</string>
+    <string name="playlist_sync_unlink">הפסקת הסנכרון</string>
+    <string name="playlist_sync_unlink_body">שני הפלייליסטים נשארים כמו שהם</string>
+    <string name="playlist_sync_unmatched">שירים שאין להם גרסה ב-YouTube Music ונשארים רק ב-Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">כבר מעודכן</string>
+    <string name="playlist_sync_waiting">חלק מההסרות ממתינות עד ש-YouTube Music יחזיר את הפלייליסט המלא</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">ניקוי היסטוריה</string>
+    <string name="podcast_continue_listening">המשך האזנה</string>
+    <string name="podcast_discover">גילוי</string>
+    <string name="podcast_empty_library">הירשמו לתוכניות כדי לשמור אותן כאן</string>
+    <string name="podcast_episodes">פרקים</string>
+    <string name="podcast_history">היסטוריה</string>
+    <string name="podcast_load_failed">לא ניתן לטעון פודקאסטים. בדקו את החיבור.</string>
+    <string name="podcast_load_more">טעינת פרקים נוספים</string>
+    <string name="podcast_mark_played">סימון כנשמע</string>
+    <string name="podcast_mark_unplayed">סימון כלא נשמע</string>
+    <string name="podcast_minutes_left">נותרו %d דק׳</string>
+    <string name="podcast_no_results">לא נמצאו פודקאסטים</string>
+    <string name="podcast_played">נשמע</string>
+    <string name="podcast_remove_from_history">הסרה מההיסטוריה</string>
+    <string name="podcast_search_hint">חיפוש פודקאסטים</string>
+    <string name="podcast_subscribe">הרשמה</string>
+    <string name="podcast_subscribed">רשום</string>
+    <string name="podcast_subscriptions">מינויים</string>
+    <string name="podcast_title">פודקאסטים</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">אפשרו גישה לקובצי אודיו כדי להשתמש בעותקים מקומיים</string>
+    <string name="prefer_local_audio_subtitle">מנגן את השיר התואם מהמכשיר לפני הזרמה. במקרה של ספק, Levyra מזרים.</string>
+    <string name="prefer_local_audio_title">העדפת אודיו מקומי</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">מערבל bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">הוחל</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">לא מוצע לפלט זה</string>
+    <string name="pure_direct_native_bit_perfect_rejected">נדחה על ידי Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">נדרש Android 14</string>
+    <string name="pure_direct_native_declared">מוצהר</string>
+    <string name="pure_direct_native_declared_caps">יכולות מוצהרות</string>
+    <string name="pure_direct_native_direct_profile">פרופיל ישיר לפורמט זה</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">כבוי: אקולייזר, נרמול, AutoMix ומהירות עוקפים</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">לא זמין במהלך העברה, וידאו או Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">הפלט נותק. ההפעלה הושהתה.</string>
+    <string name="pure_direct_native_fallback_error">שגיאת פלט של Android. הפלט הרגיל שוחזר.</string>
+    <string name="pure_direct_native_fallback_format">Android לא קיבלה את הפורמט. הפלט הרגיל שוחזר.</string>
+    <string name="pure_direct_native_float">float של 32 ביט</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">לא חשוף לאפליקציות</string>
+    <string name="pure_direct_native_native_note">ניסיוני. Android בוחרת את הנתיב הסופי; Levyra מציגה רק את מה שהיא יכולה לאשר.</string>
+    <string name="pure_direct_native_no_output">חברו DAC ב-USB או אוזניות חוטיות כדי להשתמש ב-PureDirect.</string>
+    <string name="pure_direct_native_no_wired">חברו אוזניות חוטיות כדי להשתמש ב-PureDirect.</string>
+    <string name="pure_direct_native_not_declared">לא מוצהר</string>
+    <string name="pure_direct_native_not_reported">לא דווח</string>
+    <string name="pure_direct_native_obtained_bit_perfect">מערבל bit-perfect שאושר על ידי Android</string>
+    <string name="pure_direct_native_obtained_direct">פלט ישיר צפוי, לא ניתן לאמת</string>
+    <string name="pure_direct_native_obtained_mixer">המערבל של Android ‏(Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">נתיב שהתקבל</string>
+    <string name="pure_direct_native_obtained_unknown">לא ניתן לאמת</string>
+    <string name="pure_direct_native_output_device">פלט</string>
+    <string name="pure_direct_native_output_line">יציאת קו</string>
+    <string name="pure_direct_native_output_wired">אוזניות חוטיות</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">נתיב מבוקש</string>
+    <string name="pure_direct_native_resampling">דגימה מחדש</string>
+    <string name="pure_direct_native_resampling_likely">סביר: המערבל של Android ב-%1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">אותו תדר כמו המערבל של Android ‏(%1$d Hz); לא ניתן לשלול ערבול</string>
+    <string name="pure_direct_native_resampling_none">אין במסגרת של Android</string>
+    <string name="pure_direct_native_routed">המכשיר בשימוש</string>
+    <string name="pure_direct_native_routed_other">שונה מהפלט המבוקש</string>
+    <string name="pure_direct_native_system">טלפון ו-ROM</string>
+    <string name="pure_direct_native_unknown">לא ניתן לזהות בגרסת Android זו</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">כיבוי PureDirect</string>
+    <string name="pure_direct_actions_enable">הפעלת PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">מאגר</string>
+    <string name="pure_direct_copy_cancel">ביטול</string>
+    <string name="pure_direct_copy_clock">שעון</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">PCM מפוענח</string>
+    <string name="pure_direct_copy_decrease">הנמכה</string>
+    <string name="pure_direct_copy_denied">הרשאת USB נדחתה</string>
+    <string name="pure_direct_copy_diagnostics">מריץ בדיקות USB</string>
+    <string name="pure_direct_copy_direct">PCM ישיר דרך USB</string>
+    <string name="pure_direct_copy_disconnected">ה-DAC נותק. ההשמעה הושהתה.</string>
+    <string name="pure_direct_copy_driver">מנהל התקן</string>
+    <string name="pure_direct_copy_effective">PCM דרך USB</string>
+    <string name="pure_direct_copy_error">שגיאת USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect נעצר</string>
+    <string name="pure_direct_copy_feedback_locked">משוב USB מסונכרן</string>
+    <string name="pure_direct_copy_feedback_pending">ממתין למשוב USB</string>
+    <string name="pure_direct_copy_feedback_rejected">מנות משוב שנדחו</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d מסגרות</string>
+    <string name="pure_direct_copy_github">העתקת הדוח ופתיחת GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">הדוח הועתק. לא ניתן היה לפתוח את GitHub.</string>
+    <string name="pure_direct_copy_hardware">אימות bit-perfect בחומרה</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">אין פרופיל אודיו USB נתמך</string>
+    <string name="pure_direct_copy_increase">הגברה</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">יש לחבר USB DAC כדי להשתמש ב-PureDirect.</string>
+    <string name="pure_direct_copy_nominal">תזמון נומינלי של מנות USB</string>
+    <string name="pure_direct_copy_not_available">לא זמין</string>
+    <string name="pure_direct_copy_output">נתיב אודיו</string>
+    <string name="pure_direct_copy_packets">מנות USB שהושלמו</string>
+    <string name="pure_direct_copy_pcm">שלמות PCM</string>
+    <string name="pure_direct_copy_pending_format">ממתין ל-PCM מפוענח</string>
+    <string name="pure_direct_copy_permission">ממתין להרשאת USB</string>
+    <string name="pure_direct_copy_probing">קורא את יכולות האודיו של USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · שגיאת USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · הוגדר</string>
+    <string name="pure_direct_copy_rates">טווחי תדרים מוצהרים</string>
+    <string name="pure_direct_copy_read_volume">קריאת עוצמת הקול של ה-DAC</string>
+    <string name="pure_direct_copy_refresh">איתור DAC</string>
+    <string name="pure_direct_copy_report">ייצוא דוח אבחון</string>
+    <string name="pure_direct_copy_report_clipboard">דוח האבחון הועתק.</string>
+    <string name="pure_direct_copy_report_exported">דוח האבחון נשמר.</string>
+    <string name="pure_direct_copy_report_failed">לא ניתן היה לכתוב את דוח האבחון.</string>
+    <string name="pure_direct_copy_requested">התבקש פלט ישיר</string>
+    <string name="pure_direct_copy_source">פורמט מקור</string>
+    <string name="pure_direct_copy_standard">פלט רגיל</string>
+    <string name="pure_direct_copy_test_rates">בדיקת תצורת USB ותדרים</string>
+    <string name="pure_direct_copy_timeouts">זמני המתנה שפגו</string>
+    <string name="pure_direct_copy_title">PureDirect · ניסיוני</string>
+    <string name="pure_direct_copy_tone">השמעת אות ייחוס</string>
+    <string name="pure_direct_copy_tone_confirm">יש להנמיך את עוצמת הקול של ה-DAC או המגבר לפני ההמשך. יושמע אות של 997 Hz למשך שתי שניות ברמה של −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">בדיקת אות הייחוס נכשלה</string>
+    <string name="pure_direct_copy_tone_pass">אות הייחוס הועבר</string>
+    <string name="pure_direct_copy_underruns">התרוקנויות מאגר</string>
+    <string name="pure_direct_copy_unverified">לא אומת</string>
+    <string name="pure_direct_copy_verified">אומת פנימית עד למנות USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">עוצמת קול בחומרה</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">מדינה</string>
+    <string name="radio_favorite_sort_custom">סדר מותאם אישית</string>
+    <string name="radio_favorite_sort_genre">ז\'אנר</string>
+    <string name="radio_favorite_sort_name_ascending">בסדר עולה</string>
+    <string name="radio_favorite_sort_name_descending">בסדר יורד</string>
+    <string name="radio_favorite_sort_newest">החדשים ביותר תחילה</string>
+    <string name="radio_favorite_sort_oldest">הישנים ביותר תחילה</string>
+    <string name="radio_favorite_sort_other_genre">אחר</string>
+    <string name="radio_favorite_sort_sort_by">מיון לפי</string>
+    <string name="radio_favorite_sort_unknown_country">מדינה לא ידועה</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">תחנות רדיו מועדפות</string>
+    <string name="radio_library_values_1">התחנות שלי</string>
+    <string name="radio_library_values_10">לא ניתן לשמור את השינויים. יש לנסות שוב.</string>
+    <string name="radio_library_values_11">הגעת למגבלת התחנות.</string>
+    <string name="radio_library_values_12">אפשר לנסות שם אחר או להוסיף תחנה באמצעות כתובת השידור.</string>
+    <string name="radio_library_values_13">חלק מהתוצאות לא נטענו. יש לטעון עוד כדי לנסות שוב.</string>
+    <string name="radio_library_values_14">למחוק את התחנה ולהסיר אותה גם מהמועדפים?</string>
+    <string name="radio_library_values_15">ייבוא רשימת M3U</string>
+    <string name="radio_library_values_16">נוספו {added} · דולגו {skipped} (כפולות או לא תקינות)</string>
+    <string name="radio_library_values_17">בקובץ אין תחנות תקינות. יש לבחור רשימת M3U או M3U8 עד 1MB.</string>
+    <string name="radio_library_values_2">הוספת תחנה</string>
+    <string name="radio_library_values_3">עריכת תחנה</string>
+    <string name="radio_library_values_4">שם התחנה</string>
+    <string name="radio_library_values_5">כתובת השידור</string>
+    <string name="radio_library_values_6">כתובת תמונה (לא חובה)</string>
+    <string name="radio_library_values_7">יש להזין שם (1–160 תווים).</string>
+    <string name="radio_library_values_8">יש להזין כתובת HTTP או HTTPS ציבורית ללא פרטי התחברות.</string>
+    <string name="radio_library_values_9">השידור הזה כבר שמור.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">רדיו בשבילך</string>
+    <string name="radio_tab_for_you_subtitle">תחנות אינסופיות מהאמנים שאתה מאזין להם</string>
+    <string name="radio_tab_podcasts_subtitle">התוכניות שלך, פרקים חדשים וגילויים</string>
+    <string name="radio_tab_tab">רדיו</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">התפריטים והטקסטים באפליקציה</string>
+    <string name="regional_app_language_title">שפת האפליקציה</string>
+    <string name="regional_audio_language_body">הגרסה שתושמע כשלשיר יש כמה גרסאות</string>
+    <string name="regional_audio_language_title">שפת שמע מועדפת</string>
+    <string name="regional_automatic">אוטומטי</string>
+    <string name="regional_automatic_body">משמיע את השמע הרגיל של כל שיר</string>
+    <string name="regional_content_country_body">מצעדים, חדשים והצעות</string>
+    <string name="regional_content_country_title">מדינת התוכן</string>
+    <string name="regional_fallback_note">אם אין לשיר גרסה בשפה זו, יושמע השמע הרגיל.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">אלבום</string>
+    <string name="replay_gain_clipping_protection">הגנת clipping</string>
+    <string name="replay_gain_peak_aware">משתמש בערכי השיא של ReplayGain</string>
+    <string name="replay_gain_smart">חכם</string>
+    <string name="replay_gain_track">רצועה</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">ימים עם מוזיקה</string>
+    <string name="music_experience_chapters">פרקים</string>
+    <string name="music_experience_coverage">על סמך ההאזנות שנשמרו: %s</string>
+    <string name="music_experience_empty">קובץ ריק</string>
+    <string name="music_experience_health_subtitle">המוזיקה שלך, מוכנה לדרך.</string>
+    <string name="music_experience_health_title">מצב ההורדות</string>
+    <string name="music_experience_incomplete">ייתכן שהשמע אינו שלם</string>
+    <string name="music_experience_issues">דורש טיפול</string>
+    <string name="music_experience_missing">הקובץ חסר</string>
+    <string name="music_experience_permission">שחזור גישה לתיקייה</string>
+    <string name="music_experience_private">במכשיר שלך. רק בשבילך.</string>
+    <string name="music_experience_repair">תיקון</string>
+    <string name="music_experience_repair_body">מוריד עותק חדש לפי ההגדרות שלך. הקובץ הקיים נשאר ללא שינוי. יש לבדוק שוב בסיום.</string>
+    <string name="music_experience_rewind_subtitle">שנה שנשמעת כמוך.</string>
+    <string name="music_experience_scan">בדיקת ההורדות</string>
+    <string name="music_experience_scan_hint">בודק קבצים ורצועות שמע במכשיר. ללא פענוח שמע מלא או אימות סכום ביקורת.</string>
+    <string name="music_experience_unavailable">לא ניתן לבדוק את הקובץ</string>
+    <string name="music_experience_unreadable">לא ניתן לקרוא את השמע</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">הסרה מהספרייה</string>
+    <string name="saved_playlist_save">שמירה בספרייה</string>
+    <string name="saved_playlist_section">פלייליסטים שמורים</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">עיון</string>
+    <string name="search_browse_levyra_picks">הבחירות של Levyra</string>
+    <string name="search_browse_moods_and_genres">מצבי רוח וז\'אנרים</string>
+    <string name="search_browse_new_releases_detail">האלבומים והסינגלים החדשים ביותר</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">אלבום</string>
+    <string name="search_discography_discography">דיסקוגרפיה</string>
+    <string name="search_discography_featured_on">מופיע ב</string>
+    <string name="search_discography_playlist">פלייליסט</string>
+    <string name="search_discography_single">סינגל</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">חזרה על קטע</string>
+    <string name="section_loop_set_end">הקישו לסיום</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">יציאה מהאפליקציה</string>
+    <string name="settings_footer_legal_information">מידע משפטי</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">שיתוף מכאן</string>
+    <string name="share_moment_from_template">החל מ-{time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">הטיימר פעיל</string>
+    <string name="sleep_timer_choose_duration">בחרו מתי המוזיקה תיפסק</string>
+    <string name="sleep_timer_ends_at">מסתיים ב-</string>
+    <string name="sleep_timer_fade_active">דעיכה בסיום פעילה</string>
+    <string name="sleep_timer_minute_unit">דק׳</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">השעון המעורר מוגדר ואמין</string>
+    <string name="smart_listening_built_in_tone_name">הרמוניות שחר</string>
+    <string name="smart_listening_built_in_tone_subtitle">צליל אווירה מובנה הזמין תמיד ללא חיבור</string>
+    <string name="smart_listening_classic_timer_mode">טיימר רגיל</string>
+    <string name="smart_listening_crescendo_label">משך ההתחזקות</string>
+    <string name="smart_listening_emergency_fallback_notice">המקור אינו זמין: מנגן צליל גיבוי מובנה</string>
+    <string name="smart_listening_exact_alarm_permission_hint">אפשר התראות מדויקות בהגדרות אנדרואיד להשכמה אמינה גם במצב Doze</string>
+    <string name="smart_listening_flip_to_pause_subtitle">הנח את הטלפון עם המסך כלפי מטה להשהיה. ההשמעה לא מתחדשת מעצמה בהפיכה חזרה</string>
+    <string name="smart_listening_flip_to_pause_title">הפוך להשהיה</string>
+    <string name="smart_listening_gentle_wake_days_label">ימים בשבוע</string>
+    <string name="smart_listening_gentle_wake_enable">הפעל שעון מעורר “השכמה עדינה”</string>
+    <string name="smart_listening_gentle_wake_source_label">מוזיקה להשכמה</string>
+    <string name="smart_listening_gentle_wake_subtitle">שעון מעורר מוזיקלי עם עוצמת קול שעולה בהדרגה</string>
+    <string name="smart_listening_gentle_wake_time_label">שעת השכמה</string>
+    <string name="smart_listening_gentle_wake_title">השכמה עדינה</string>
+    <string name="smart_listening_grant_permission_action">אפשר עכשיו</string>
+    <string name="smart_listening_hub_subtitle">שליטה בתנועה · “השכמה עדינה” · להירדם עם מוזיקה</string>
+    <string name="smart_listening_hub_title">האזנה חכמה</string>
+    <string name="smart_listening_link_morning_to_wake_title">קשר את תזכורת הבוקר ל-“השכמה עדינה”</string>
+    <string name="smart_listening_max_volume_label">עוצמה מרבית</string>
+    <string name="smart_listening_morning_prompt_action_later">לא עכשיו</string>
+    <string name="smart_listening_morning_prompt_action_resume">המשך</string>
+    <string name="smart_listening_morning_prompt_title">בוקר טוב. רוצה להמשיך את המוזיקה שלך?</string>
+    <string name="smart_listening_morning_resume_subtitle">שומר את השיר, המיקום והתור כדי שתוכל להמשיך בבוקר בלחיצה</string>
+    <string name="smart_listening_morning_resume_title">המשך האזנה בבוקר</string>
+    <string name="smart_listening_motion_master_subtitle">החיישנים פועלים רק בזמן השמעת מוזיקה פעילה</string>
+    <string name="smart_listening_motion_master_title">הפעל שליטה בתנועה</string>
+    <string name="smart_listening_motion_section_subtitle">שלוט בהשמעה באמצעות תנועות פיזיות טבעיות</string>
+    <string name="smart_listening_motion_section_title">שליטה בתנועה</string>
+    <string name="smart_listening_notification_permission_hint">אפשר התראות כדי להציג את השעון המעורר במסך הנעילה</string>
+    <string name="smart_listening_permission_required_banner">חסרה הרשאה חיונית</string>
+    <string name="smart_listening_preview_crescendo">תצוגה מקדימה של ההתחזקות</string>
+    <string name="smart_listening_screen_off_hint">הניעור פועל גם כשהמסך כבוי. היפוך להשהיה פועל תמיד</string>
+    <string name="smart_listening_screen_off_title">פעולה כשהמסך כבוי</string>
+    <string name="smart_listening_sensitivity_high">גבוהה</string>
+    <string name="smart_listening_sensitivity_label">רגישות ניעור</string>
+    <string name="smart_listening_sensitivity_low">נמוכה</string>
+    <string name="smart_listening_sensitivity_normal">רגילה</string>
+    <string name="smart_listening_sensors_unavailable_hint">חיישני תנועה אינם זמינים במכשיר זה</string>
+    <string name="smart_listening_shake_to_skip_subtitle">ניעור מכוון מעביר לשיר הבא תוך סינון צעדים והליכה</string>
+    <string name="smart_listening_shake_to_skip_title">נער לשיר הבא</string>
+    <string name="smart_listening_sleep_with_music_subtitle">עמעום הדרגתי רך, גוון צליל חם יותר והמשך האזנה בבוקר</string>
+    <string name="smart_listening_sleep_with_music_title">להירדם עם מוזיקה</string>
+    <string name="smart_listening_smart_sleep_mode">להירדם עם מוזיקה</string>
+    <string name="smart_listening_snooze_action">עוד 5 דקות</string>
+    <string name="smart_listening_source_album">אלבום</string>
+    <string name="smart_listening_source_built_in_tone">צליל מובנה</string>
+    <string name="smart_listening_source_local_audio">שמע מקומי</string>
+    <string name="smart_listening_source_playlist">פלייליסט</string>
+    <string name="smart_listening_source_radio">רדיו</string>
+    <string name="smart_listening_stop_alarm_for_today">כבה את ההתראה להיום</string>
+    <string name="smart_listening_stop_preview">עצור תצוגה מקדימה</string>
+    <string name="smart_listening_timbre_softening_subtitle">מרכך בעדינות תדרים גבוהים מבלי לשנות את האקולייזר שלך</string>
+    <string name="smart_listening_timbre_softening_title">ריכוך גוון הצליל</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">נעיצה בדף הבית</string>
+    <string name="speed_dial_album">אלבום</string>
+    <string name="speed_dial_artist">אמן</string>
+    <string name="speed_dial_move_earlier">הזזה מוקדם יותר</string>
+    <string name="speed_dial_move_later">הזזה מאוחר יותר</string>
+    <string name="speed_dial_playlist">פלייליסט</string>
+    <string name="speed_dial_remove_from_home">ביטול נעיצה מדף הבית</string>
+    <string name="speed_dial_reorder_hint">לחיצה ארוכה וגרירה לשינוי הסדר</string>
+    <string name="speed_dial_song">שיר</string>
+    <string name="speed_dial_title">נעוצים</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">כל עדכון דורש הרבה זמן ועבודה. אני לא מבקש כסף: אם תרצו להגיד תודה, השאירו לי כוכב ב-GitHub. אם כבר עשיתם את זה, תודה מכל הלב. האזנה נעימה.</string>
+    <string name="star_thanks_done">כבר עשיתי, תודה</string>
+    <string name="star_thanks_later">אחר כך</string>
+    <string name="star_thanks_logo_description">הלוגו של Levyra</string>
+    <string name="star_thanks_star">להשאיר כוכב</string>
+    <string name="star_thanks_title">Levyra חינמית</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">פוסטים</string>
+    <string name="story_post_values_1">ייבוא תיקייה</string>
+    <string name="story_post_values_10">קורא קבצים…</string>
+    <string name="story_post_values_11">שומר…</string>
+    <string name="story_post_values_12">למחוק את הפוסט?</string>
+    <string name="story_post_values_13">Levyra מוחק רק את העותק שלו. הקבצים המקוריים נשארים כמו שהם.</string>
+    <string name="story_post_values_14">תמונה {n} מתוך {total}</string>
+    <string name="story_post_values_15">קובץ וידאו</string>
+    <string name="story_post_values_16">לא ניתן לייבא את הפוסט</string>
+    <string name="story_post_values_17">אי אפשר לפתוח את קובץ ה-ZIP.</string>
+    <string name="story_post_values_18">ב-ZIP יש נתיבים לא בטוחים, ולכן לא חולץ דבר.</string>
+    <string name="story_post_values_19">הפוסט גדול מדי.</string>
+    <string name="story_post_values_2">ייבוא ZIP</string>
+    <string name="story_post_values_20">לא נמצאו תמונות עם מוזיקה או סרטון.</string>
+    <string name="story_post_values_21">יש תמונות, אבל אין קובץ מוזיקה.</string>
+    <string name="story_post_values_22">Levyra לא מצליח לקרוא את הקבצים.</string>
+    <string name="story_post_values_23">אין מספיק מקום פנוי.</string>
+    <string name="story_post_values_3">החזירו פוסטים שמורים: תיקייה או ZIP עם תמונות, כיתוב והמוזיקה שלהם, או סרטון.</string>
+    <string name="story_post_values_4">תצוגה מקדימה</string>
+    <string name="story_post_values_5">{n} תמונות</string>
+    <string name="story_post_values_6">סרטון</string>
+    <string name="story_post_values_7">מוזיקה</string>
+    <string name="story_post_values_8">כיתוב</string>
+    <string name="story_post_values_9">אין כיתוב</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">את Levyra בונה מפתח יחיד, בלי פרסומות ובלי מעקב. אם היא משפרת את המוזיקה שלכם, תרומה קטנה עוזרת לה להמשיך.</string>
+    <string name="support_donation_one_time">תרומה חד־פעמית</string>
+    <string name="support_donation_recurring">חודשי או חד־פעמי</string>
+    <string name="support_donation_subtitle">חינם, בלי פרסומות ובלי מעקב. תרומה שומרת על זה כך.</string>
+    <string name="support_donation_title">תמכו ב-Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">הטיימר פעיל</string>
+    <string name="system_player_sleep_add_fifteen">+15 דק׳</string>
+    <string name="system_player_sleep_choose_duration">בחרו מתי המוזיקה תיפסק</string>
+    <string name="system_player_sleep_ends_at">מסתיים ב-</string>
+    <string name="system_player_sleep_fade_active">דעיכה בסיום פעילה</string>
+    <string name="system_player_sleep_minute_unit">דק׳</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">מאזין יום</string>
+    <string name="taste_card_early_riser">משכים קום</string>
+    <string name="taste_card_evening">מאזין ערב</string>
+    <string name="taste_card_explorer">תמיד בחיפוש אחרי אמנים חדשים.</string>
+    <string name="taste_card_loyal">נאמן לאמנים שאתה אוהב.</string>
+    <string name="taste_card_night_owl">ינשוף לילה</string>
+    <string name="taste_card_your_sound">הסאונד שלך</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">אלבום</string>
+    <string name="track_credits_artists">אמנים</string>
+    <string name="track_credits_composition">לחן ומילים</string>
+    <string name="track_credits_copyright">זכויות יוצרים</string>
+    <string name="track_credits_empty_body">המקורות המחוברים לא מציינים קרדיטים להקלטה הזו.</string>
+    <string name="track_credits_empty_title">אין קרדיטים מאומתים</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">חברת תקליטים</string>
+    <string name="track_credits_loading">מחפש קרדיטים</string>
+    <string name="track_credits_main_artist">אמן ראשי</string>
+    <string name="track_credits_open_artist">פתח אמן</string>
+    <string name="track_credits_other_credits">קרדיטים נוספים</string>
+    <string name="track_credits_participating_artist">אמן משתתף</string>
+    <string name="track_credits_performance">מבצעים ונגנים</string>
+    <string name="track_credits_phonographic_copyright">זכויות בהקלטה</string>
+    <string name="track_credits_production">הפקה והנדסה</string>
+    <string name="track_credits_release">פרטי ההוצאה</string>
+    <string name="track_credits_release_date">יצא לאור</string>
+    <string name="track_credits_retry">נסה שוב</string>
+    <string name="track_credits_source_prefix">מקור</string>
+    <string name="track_credits_title">קרדיטים לשיר</string>
+    <string name="track_credits_unavailable_body">לא ניתן היה למצוא או לאמת קרדיטים להקלטה הזו.</string>
+    <string name="track_credits_unavailable_title">הקרדיטים אינם זמינים</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">נכתב על ידי</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">לא אוהב</string>
+    <string name="track_dislike_remove_dislike">הסרת לא אוהב</string>
+    <string name="track_dislike_skipped">מדולג בהפעלה אוטומטית</string>
+    <string name="track_dislike_undo">ביטול</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">מילים מסונכרנות יכולות כעת להישאר מוצגות ישירות בנגן.</string>
+    <string name="update_release_highlights_2512_1">מצב הווידאו מאפשר לבחור את האיכות הזמינה ומטפל בצורה אמינה יותר בזרמים מסתגלים.</string>
+    <string name="update_release_highlights_2512_2">הרדיו, התור והגילוי נמנעים טוב יותר מהקלטות כפולות ומכבדים שירים שהוסרו.</string>
+    <string name="update_release_highlights_2512_3">קל יותר לבדוק ולנהל פלייליסטים מהחיפוש ושיתוף של כמה קישורים.</string>
+    <string name="update_release_release_from">מ־</string>
+    <string name="update_release_release_highlights">שינויים עיקריים</string>
+    <string name="update_release_release_protection">עדכון מוגן</string>
+    <string name="update_release_release_protection_detail">APK רשמי מ-GitHub · החבילה וזהות החתימה מאומתות לפני ההתקנה</string>
+    <string name="update_release_release_ready">העדכון מוכן</string>
+    <string name="update_release_release_to">אל</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">מילים מסונכרנות יכולות כעת להישאר מוצגות ישירות בנגן.</string>
+    <string name="update_2512_highlight_1">מצב הווידאו מאפשר לבחור את האיכות הזמינה ומטפל בצורה אמינה יותר בזרמים מסתגלים.</string>
+    <string name="update_2512_highlight_2">הרדיו, התור והגילוי נמנעים טוב יותר מהקלטות כפולות ומכבדים שירים שהוסרו.</string>
+    <string name="update_2512_highlight_3">קל יותר לבדוק ולנהל פלייליסטים מהחיפוש ושיתוף של כמה קישורים.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">הגישה אבדה — קשרו שוב</string>
+    <string name="vault_sync_file_access_refused">האפליקציה לא יכולה לשמור גישה לקובץ; בחרו מיקום אחר</string>
+    <string name="vault_sync_file_backup_saved_not_synced">הגיבוי נשמר, קובץ הסנכרון לא עודכן</string>
+    <string name="vault_sync_file_create">יצירת קובץ סנכרון</string>
+    <string name="vault_sync_file_create_subtitle">שומר את הגיבוי ב-Google Drive או באפליקציית ענן אחרת</string>
+    <string name="vault_sync_file_link_failed">לא ניתן לקשר את קובץ הסנכרון</string>
+    <string name="vault_sync_file_never_updated">עדיין לא עודכן</string>
+    <string name="vault_sync_file_paused">העדכונים מושהים עד שתשחזרו או תקישו על עדכון עכשיו</string>
+    <string name="vault_sync_file_restore">שחזור מקובץ הסנכרון</string>
+    <string name="vault_sync_file_restore_subtitle">בודק את הקובץ לפני החלפת הנתונים</string>
+    <string name="vault_sync_file_section">מכשירים אחרים</string>
+    <string name="vault_sync_file_steps">1. צרו קובץ סנכרון ובחרו ב-Google Drive בבורר.\n2. Levyra מעדכנת אותו אחרי כל גיבוי.\n3. במכשיר השני הקישו על „שימוש בקובץ סנכרון קיים” ושחזרו.</string>
+    <string name="vault_sync_file_title">קובץ סנכרון (Google Drive)</string>
+    <string name="vault_sync_file_unlink">ניתוק</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra תפסיק לעדכן אותו; הקובץ יישאר בענן</string>
+    <string name="vault_sync_file_update_done">קובץ הסנכרון עודכן</string>
+    <string name="vault_sync_file_update_failed">לא ניתן לעדכן את קובץ הסנכרון</string>
+    <string name="vault_sync_file_update_now">עדכון עכשיו</string>
+    <string name="vault_sync_file_update_now_subtitle">כותב גיבוי חדש לקובץ הסנכרון</string>
+    <string name="vault_sync_file_updated_format">עודכן {time}</string>
+    <string name="vault_sync_file_use_existing">שימוש בקובץ סנכרון קיים</string>
+    <string name="vault_sync_file_use_existing_subtitle">בחרו את הקובץ שנוצר במכשיר אחר</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">ייבוא כבר מתבצע.</string>
+    <string name="playlist_import_dismiss">הסתרת הצעת הייבוא</string>
+    <string name="playlist_import_failure">הייבוא נכשל. בדקו את הקישור או את הגיבוי ונסו שוב.</string>
+    <string name="playlist_import_failure_auth_required">לא ניתן לקרוא שירות זה ללא חשבון. ייצאו את הפלייליסט לקובץ וייבאו אותו כאן.</string>
+    <string name="playlist_import_failure_file_malformed">לא ניתן לקרוא את הקובץ. ודאו שזה ייצוא פלייליסט תקין.</string>
+    <string name="playlist_import_failure_invalid_input">הקישור או הגיבוי לא זוהו. בדקו אותם ונסו שוב.</string>
+    <string name="playlist_import_failure_network">אירעה שגיאת רשת במהלך הייבוא. בדקו את החיבור ונסו שוב.</string>
+    <string name="playlist_import_failure_no_matches">לא נמצאו שירים תואמים בקטלוג Levyra.</string>
+    <string name="playlist_import_failure_no_usable_tracks">לא נמצאו שירים בפלייליסט הזה.</string>
+    <string name="playlist_import_failure_not_a_playlist">הקישור מוביל לשיר, אלבום או אמן, לא לפלייליסט.</string>
+    <string name="playlist_import_failure_not_available">לא ניתן לקרוא את הפלייליסט הזה. ודאו שהוא ציבורי ונגיש.</string>
+    <string name="playlist_import_failure_provider_changed">שירות המוזיקה החזיר פורמט לא מזוהה. נסו שוב מאוחר יותר או השתמשו בגיבוי תואם.</string>
+    <string name="playlist_import_failure_rate_limited">השירות מגביל בקשות. המתינו רגע ונסו שוב.</string>
+    <string name="playlist_import_failure_storage">לא ניתן לשמור את הפלייליסט. נסו שוב.</string>
+    <string name="playlist_import_failure_too_large">הפלייליסט חורג ממגבלת הייבוא הנתמכת{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">לא ניתן לקרוא שירות זה ללא חשבון. ייצאו את הפלייליסט לקובץ וייבאו אותו כאן.</string>
+    <string name="playlist_import_limit_suffix">: עד %1$d שירים</string>
+    <string name="playlist_import_started">מייבא פלייליסט…</string>
+    <string name="playlist_import_success_partial_tpl">יובאו %1$d מתוך %2$d שירים אל %3$s</string>
+    <string name="playlist_import_success_tpl">יובאו %1$d שירים אל %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">ייבוא פלייליסט</string>
+    <string name="playlist_import_hub_hero_title">ייבאו את הפלייליסט שלכם</string>
+    <string name="playlist_import_hub_hero_subtitle">הדביקו קישור או בחרו קובץ. Levyra מזהה את השירות, מוצא כל הקלטה ומאפשר לבדוק פריטים לא ודאיים לפני השמירה.</string>
+    <string name="playlist_import_hub_input_placeholder">הדביקו קישור לפלייליסט</string>
+    <string name="playlist_import_hub_paste">הדבקה</string>
+    <string name="playlist_import_hub_choose_file">בחירת קובץ</string>
+    <string name="playlist_import_hub_start">קריאת הפלייליסט</string>
+    <string name="playlist_import_hub_detected">זוהה {source}</string>
+    <string name="playlist_import_hub_supported_title">עובד עם</string>
+    <string name="playlist_import_hub_share_hint">טיפ: ב-Spotify, ב-YouTube Music או בדפדפן הקישו על שיתוף ובחרו ב-Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud ו-Amazon Music דורשים חשבון כדי לקרוא פלייליסטים. ייצאו אותם ל-CSV וייבאו את הקובץ.</string>
+    <string name="playlist_import_hub_resume_title">המשך ייבוא</string>
+    <string name="playlist_import_hub_resume">המשך</string>
+    <string name="playlist_import_hub_discard">מחיקה</string>
+    <string name="playlist_import_hub_resume_progress">נבדקו {done} מתוך {total}</string>
+    <string name="playlist_import_hub_preference_title">עדיפות התאמה</string>
+    <string name="playlist_import_hub_pref_smart">חכם</string>
+    <string name="playlist_import_hub_pref_local">העדפת מקומי</string>
+    <string name="playlist_import_hub_pref_online">העדפת אונליין</string>
+    <string name="playlist_import_hub_pref_smart_hint">משתמש בקובץ מקומי רק אם זו אותה הקלטה</string>
+    <string name="playlist_import_hub_reading">קורא פלייליסט מ-{source}</string>
+    <string name="playlist_import_hub_fetched">נקראו {done} מתוך {total} שירים</string>
+    <string name="playlist_import_hub_fetched_unknown">נקראו {done} שירים</string>
+    <string name="playlist_import_hub_matching">מתאים {done} מתוך {total}</string>
+    <string name="playlist_import_hub_checking">בודק התאמות לא ודאיות</string>
+    <string name="playlist_import_hub_preparing">מכין בדיקה</string>
+    <string name="playlist_import_hub_cancel">ביטול</string>
+    <string name="playlist_import_hub_hide">המשך ברקע</string>
+    <string name="playlist_import_hub_incomplete_title">הפלייליסט נקרא רק חלקית</string>
+    <string name="playlist_import_hub_incomplete_body">ניתן היה לקרוא רק {read} מתוך {total} שירים מ-{source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} החזיר רק את {read} השירים הראשונים של הפלייליסט.</string>
+    <string name="playlist_import_hub_incomplete_hint">לפלייליסט המלא ייצאו אותו ל-CSV (למשל עם Exportify או TuneMyMusic) וייבאו את הקובץ.</string>
+    <string name="playlist_import_hub_import_partial">ייבוא {read} השירים האלה</string>
+    <string name="playlist_import_hub_review_title">בדיקת הייבוא</string>
+    <string name="playlist_import_hub_match_percent">{percent}% הותאמו</string>
+    <string name="playlist_import_hub_filter_all">הכול</string>
+    <string name="playlist_import_hub_filter_matched">הותאמו</string>
+    <string name="playlist_import_hub_filter_review">לבדיקה</string>
+    <string name="playlist_import_hub_filter_missing">חסרים</string>
+    <string name="playlist_import_hub_filter_repeats">חוזרים</string>
+    <string name="playlist_import_hub_status_matched">הותאם</string>
+    <string name="playlist_import_hub_status_review">בדיקה</string>
+    <string name="playlist_import_hub_status_missing">לא נמצא</string>
+    <string name="playlist_import_hub_status_skipped">דולג</string>
+    <string name="playlist_import_hub_conf_exact">התאמה מדויקת</string>
+    <string name="playlist_import_hub_conf_excellent">התאמה מצוינת</string>
+    <string name="playlist_import_hub_conf_good">התאמה טובה</string>
+    <string name="playlist_import_hub_conf_review">נדרשת בדיקה</string>
+    <string name="playlist_import_hub_conf_unresolved">לא נפתר</string>
+    <string name="playlist_import_hub_local">מקומי</string>
+    <string name="playlist_import_hub_online">אונליין</string>
+    <string name="playlist_import_hub_repeated_note">חוזר במקור</string>
+    <string name="playlist_import_hub_collision_note">אותה התאמה כמו שיר אחר</string>
+    <string name="playlist_import_hub_ready_attention">{ready} מוכנים · {attention} לבדיקה</string>
+    <string name="playlist_import_hub_import_action">ייבוא {count} שירים</string>
+    <string name="playlist_import_hub_accept_suggestions">אישור {count} הצעות</string>
+    <string name="playlist_import_hub_merged_note">{count} רשומות חוזרות יתווספו פעם אחת</string>
+    <string name="playlist_import_hub_playlist_name">שם הפלייליסט</string>
+    <string name="playlist_import_hub_sheet_source">במקור</string>
+    <string name="playlist_import_hub_sheet_selected">נבחר</string>
+    <string name="playlist_import_hub_sheet_alternatives">מועמדים נוספים</string>
+    <string name="playlist_import_hub_use_match">שימוש בהתאמה זו</string>
+    <string name="playlist_import_hub_search_manually">חיפוש ידני</string>
+    <string name="playlist_import_hub_search_local">ספרייה מקומית</string>
+    <string name="playlist_import_hub_search_online">קטלוג אונליין</string>
+    <string name="playlist_import_hub_search_placeholder">שם, אמן</string>
+    <string name="playlist_import_hub_skip_track">דילוג על השיר</string>
+    <string name="playlist_import_hub_restore_auto">שחזור הבחירה האוטומטית</string>
+    <string name="playlist_import_hub_no_results">אין תוצאות</string>
+    <string name="playlist_import_hub_why_title">למה ההתאמה הזו</string>
+    <string name="playlist_import_hub_r_title_exact">השם תואם</string>
+    <string name="playlist_import_hub_r_title_close">השם דומה מאוד</string>
+    <string name="playlist_import_hub_r_title_weak">השם דומה חלקית</string>
+    <string name="playlist_import_hub_r_artist_exact">האמן תואם</string>
+    <string name="playlist_import_hub_r_artist_partial">האמן דומה חלקית</string>
+    <string name="playlist_import_hub_r_artist_featured">אמן המקור הוא רק אורח</string>
+    <string name="playlist_import_hub_r_artist_mismatch">אמן אחר</string>
+    <string name="playlist_import_hub_r_album_same">אותו אלבום</string>
+    <string name="playlist_import_hub_r_album_different">אלבום או אוסף אחר</string>
+    <string name="playlist_import_hub_r_duration">אורך {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">אורך לא ידוע</string>
+    <string name="playlist_import_hub_r_version_match">אותה גרסה</string>
+    <string name="playlist_import_hub_r_version_conflict">גרסה שונה: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">הגרסה הבוטה והנקייה שונות</string>
+    <string name="playlist_import_hub_r_isrc">אותו קוד ISRC</string>
+    <string name="playlist_import_hub_r_direct">אותו שיר כמו במקור</string>
+    <string name="playlist_import_hub_r_song">הוצאה רשמית</string>
+    <string name="playlist_import_hub_r_video">סרטון שהעלה משתמש</string>
+    <string name="playlist_import_hub_r_unavailable">לא זמין</string>
+    <string name="playlist_import_hub_summary_title">הפלייליסט יובא</string>
+    <string name="playlist_import_hub_summary_updated">הפלייליסט עודכן</string>
+    <string name="playlist_import_hub_summary_imported">יובאו {count} שירים</string>
+    <string name="playlist_import_hub_summary_skipped">דולגו {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} לא נמצאו</string>
+    <string name="playlist_import_hub_summary_review">{count} נותרו לבדיקה</string>
+    <string name="playlist_import_hub_summary_manual">{count} שונו על ידך</string>
+    <string name="playlist_import_hub_view_playlist">הצגת הפלייליסט</string>
+    <string name="playlist_import_hub_fix_missing">תיקון שירים חסרים</string>
+    <string name="playlist_import_hub_retry_unresolved">ניסיון חוזר לפריטים שלא נפתרו</string>
+    <string name="playlist_import_hub_copy_report">העתקת דוח</string>
+    <string name="playlist_import_hub_report_copied">הדוח הועתק</string>
+    <string name="playlist_import_hub_done">סיום</string>
+    <string name="playlist_import_hub_failure_title">לא ניתן להמשיך בייבוא</string>
+    <string name="playlist_import_hub_retry">ניסיון נוסף</string>
+    <string name="playlist_import_hub_back">חזרה</string>
+    <string name="playlist_import_hub_f_unsupported">לא ניתן לקרוא שירות זה ללא חשבון. ייצאו את הפלייליסט לקובץ וייבאו אותו כאן.</string>
+    <string name="playlist_import_hub_f_auth">{source} דורש חשבון כדי לקרוא פלייליסטים. Levyra לעולם לא מבקש אותו: ייצאו ל-CSV וייבאו את הקובץ.</string>
+    <string name="playlist_import_hub_f_not_playlist">הקישור מוביל לשיר, אלבום או אמן, לא לפלייליסט.</string>
+    <string name="playlist_import_hub_f_rate_limited">השירות מגביל בקשות. המתינו רגע ונסו שוב.</string>
+    <string name="playlist_import_hub_f_malformed">לא ניתן לקרוא את הקובץ. ודאו שזה ייצוא פלייליסט תקין.</string>
+    <string name="playlist_import_hub_f_no_tracks">לא נמצאו שירים בפלייליסט הזה.</string>
+    <string name="playlist_import_hub_change_match">שינוי התאמה</string>
+    <string name="playlist_import_hub_change_match_conflict">השיר כבר נמצא בפלייליסט.</string>
+    <string name="playlist_import_hub_status_description">מצב התאמה: {status}</string>
+    <string name="playlist_import_hub_import_another">ייבוא פלייליסט נוסף</string>
+    <string name="playlist_import_hub_status_error">החיפוש אינו זמין</string>
+</resources>

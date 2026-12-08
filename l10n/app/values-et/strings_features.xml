@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Tuvastatud lingid: {n}</string>
+    <string name="bulk_link_capture_duplicates">Duplikaadid: {n}</string>
+    <string name="bulk_link_capture_found">Leitud lood: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Nendest linkidest ei tuvastatud ühtegi lugu</string>
+    <string name="bulk_link_capture_playlist_name">Kogutud lingid</string>
+    <string name="bulk_link_capture_resolving">Kontrollitavad lingid: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Salvesta esitusloend</string>
+    <string name="bulk_link_capture_title">Mitu linki</string>
+    <string name="bulk_link_capture_unrecognized">Tundmatud: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Virtuaalsed kõlarid kõrvaklappidele. Valikuline; väljalülitatult algne heli.</string>
+    <string name="headphone_audio_title">Kõrvaklapiruum</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Laadib järgmised lood ajutiselt vahemällu, et kuulamine jätkuks ka ebastabiilse ühenduse korral. Võib kasutada rohkem andmeid ja salvestusruumi.</string>
+    <string name="advanced_prefetch_mobile_description">Eellaadi järgmised lood ka mobiilse andmeside kaudu. Võib kulutada palju andmemahtu.</string>
+    <string name="advanced_prefetch_mobile_title">Kasuta mobiilset andmesidet</string>
+    <string name="advanced_prefetch_off">Väljas</string>
+    <string name="advanced_prefetch_title">Täpsem eellaadimine</string>
+    <string name="advanced_prefetch_tracks_template">Lugusid: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Veel artistilt %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Tühista allalaadimine</string>
+    <string name="artist_catalog_cancel_download_body">Juba alla laaditud lood jäävad seadmesse. Järjekorras olevaid ei laadita alla.</string>
+    <string name="artist_catalog_cancel_download_title">Kas tühistada allalaadimine?</string>
+    <string name="artist_catalog_download_all_songs">Laadi kõik lood alla</string>
+    <string name="artist_catalog_download_started_hint">Allalaadimine algas. Tühistamiseks puuduta uuesti Laadi alla</string>
+    <string name="artist_catalog_keep_downloading">Jätka</string>
+    <string name="artist_catalog_play_all_songs">Esita kõik lood</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Esitus</string>
+    <string name="audio_tabs_smart">Nutikas</string>
+    <string name="audio_tabs_sound">Heli</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Analüüsitud lood</string>
+    <string name="auto_mix_analysis_cache">Analüüside vahemälu</string>
+    <string name="auto_mix_automatic">Automaatne stiil</string>
+    <string name="auto_mix_automatic_detail">Valib iga loopaari jaoks beat mixi, korduse, bass swapi või filter sweepi</string>
+    <string name="auto_mix_balanced">Tasakaalus</string>
+    <string name="auto_mix_beats">lööki</string>
+    <string name="auto_mix_cancel">Tühista</string>
+    <string name="auto_mix_clear">Tühjenda</string>
+    <string name="auto_mix_club">Klubi</string>
+    <string name="auto_mix_crossfade">Ristsumbumine</string>
+    <string name="auto_mix_delete">Kustuta</string>
+    <string name="auto_mix_description">Rütmiga sobitatud üleminekud, mida analüüsitakse selles seadmes. Kui kaks lugu kokku ei sobi, kasutatakse tavalist ristsumbumist.</string>
+    <string name="auto_mix_download">Laadi alla</string>
+    <string name="auto_mix_downloading">Allalaadimine</string>
+    <string name="auto_mix_failed">Allalaadimine ebaõnnestus</string>
+    <string name="auto_mix_gapless">Pausideta</string>
+    <string name="auto_mix_harmonic">Harmooniline miksimine</string>
+    <string name="auto_mix_harmonic_detail">Eelistab üleminekuid sobivate helistike vahel</string>
+    <string name="auto_mix_installed">Installitud</string>
+    <string name="auto_mix_intensity">Miksi intensiivsus</string>
+    <string name="auto_mix_key">Helistik</string>
+    <string name="auto_mix_length">Kestus</string>
+    <string name="auto_mix_loop">Kordus</string>
+    <string name="auto_mix_model">Närvivõrgu rütmimudel</string>
+    <string name="auto_mix_model_detail">Valikuline allalaadimine. Parandab löökide ja takti algusete tuvastamist; ilma selleta kasutatakse signaalianalüüsi.</string>
+    <string name="auto_mix_neural">Närvivõrgu analüüs</string>
+    <string name="auto_mix_not_installed">Pole installitud</string>
+    <string name="auto_mix_now_playing">Praegu mängib</string>
+    <string name="auto_mix_off">Väljas</string>
+    <string name="auto_mix_phase_analyzing">Lugude analüüsimine</string>
+    <string name="auto_mix_phase_fallback">Kasutatakse tavalist sumbumist</string>
+    <string name="auto_mix_phase_idle">Ootab järgmist üleminekut</string>
+    <string name="auto_mix_phase_mixing">Miksimine</string>
+    <string name="auto_mix_phase_off">AutoMix on väljas</string>
+    <string name="auto_mix_phase_ready">Üleminek on valmis</string>
+    <string name="auto_mix_phase_unavailable">Peatatud: ei sobi praeguste esitusseadetega</string>
+    <string name="auto_mix_signal">Signaalianalüüs</string>
+    <string name="auto_mix_smart_loop_detail">Kordab lõpust 4–32 lööki, kui järgmine lugu vajab pikemat sissejuhatust</string>
+    <string name="auto_mix_studio_detail">Praeguse ülemineku otsevaade</string>
+    <string name="auto_mix_subtle">Tagasihoidlik</string>
+    <string name="auto_mix_tempo_change">Tempo muutus</string>
+    <string name="auto_mix_transition">Üleminek</string>
+    <string name="auto_mix_transition_point">Üleminekupunkt</string>
+    <string name="auto_mix_transitions">Üleminekud</string>
+    <string name="auto_mix_unsupported">Selles versioonis pole saadaval. Kasutatakse signaalianalüüsi.</string>
+    <string name="auto_mix_up_next">Järgmisena</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Laadi lemmikud automaatselt alla</string>
+    <string name="automation_auto_download_favorites_subtitle">Lisab allalaadimise järjekorda, kui lisad loo lemmikuks</string>
+    <string name="automation_automation">Automaatika</string>
+    <string name="automation_bedtime">Uneaeg</string>
+    <string name="automation_bedtime_subtitle">Käivitab unetaimeri automaatselt</string>
+    <string name="automation_bluetooth_resume">Jätka esitust Bluetoothi taasühendamisel</string>
+    <string name="automation_bluetooth_resume_subtitle">Ainult pärast heliseadme kadumisest tingitud pausi</string>
+    <string name="automation_choose_csv">Vali CSV</string>
+    <string name="automation_duration">Kestus</string>
+    <string name="automation_fade_out">Hääbumine</string>
+    <string name="automation_fade_out_subtitle">Vähendab helitugevust sujuvalt enne esituse peatamist</string>
+    <string name="automation_import_failed">Importimine ebaõnnestus</string>
+    <string name="automation_importing">Importimine…</string>
+    <string name="automation_matched">Leitud</string>
+    <string name="automation_pause_on_mute">Peata vaigistamisel</string>
+    <string name="automation_pause_on_mute_subtitle">Peatab esituse, kui meedia helitugevus jõuab nulli</string>
+    <string name="automation_playlist_name_label">Esitusloendi nimi</string>
+    <string name="automation_repeat">Kordus</string>
+    <string name="automation_skip_unrecoverable">Jäta lugu pärast parandamatut viga vahele</string>
+    <string name="automation_skip_unrecoverable_subtitle">Ainult pärast tavapäraste taastamiskatsete ebaõnnestumist</string>
+    <string name="automation_spotify_csv_subtitle">Loo esitusloend Spotifyst eksporditud CSV-failist</string>
+    <string name="automation_spotify_csv_title">Impordi Spotifyst</string>
+    <string name="automation_start_time">Algusaeg</string>
+    <string name="automation_unmatched">Ei leitud</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Mida iga linn praegu kuulab</string>
+    <string name="city_charts_title">Linnade edetabelid</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Meeleolu, žanri, kümnendi järgi</string>
+    <string name="curated_collections_browse_title">Veel esitusloendeid</string>
+    <string name="curated_collections_decades_subtitle">Muusika läbi kümnendite</string>
+    <string name="curated_collections_decades_title">Kümnendid</string>
+    <string name="curated_collections_everyday_subtitle">Esitusloendid päevaks</string>
+    <string name="curated_collections_everyday_title">Igaks hetkeks</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Valitud esitusloendid</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Seda edetabelit ei saanud laadida</string>
+    <string name="daily_top100_global">Maailm</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Proovi uuesti</string>
+    <string name="daily_top100_subtitle">Enim kuulatud lood riikide kaupa</string>
+    <string name="daily_top100_title">Top 100 · Täna</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktiivne</string>
+    <string name="device_integration_atomic_island_detail">Pealkiri, esitaja ja möödunud aeg saarel</string>
+    <string name="device_integration_automatic">Haldab süsteem</string>
+    <string name="device_integration_background_detail">Ava telefoni aku ja automaatkäivituse seaded, et süsteem ei peataks muusikat taustal kunagi.</string>
+    <string name="device_integration_background_title">Taustal esitamine</string>
+    <string name="device_integration_notifications_off">Levyra märguanded on välja lülitatud</string>
+    <string name="device_integration_now_bar_detail">Esitus lukustuskuva Now Baril MediaSessioni kaudu</string>
+    <string name="device_integration_open_notifications">Märguannete seaded</string>
+    <string name="device_integration_oplus_lyrics_detail">Ajastatud laulusõnad süsteemi meediapaneelile</string>
+    <string name="device_integration_standard_detail">Juhtnupud märguandes, lukustuskuval, Bluetoothis ja Android Autos MediaSessioni kaudu</string>
+    <string name="device_integration_subtitle">Levyra tuvastab su telefoni ja kasutab automaatselt meediafunktsioone, mida süsteem päriselt pakub.</string>
+    <string name="device_integration_super_island_detail">Sünkroonitud laulusõnad ja edenemine saarel esitamise ajal</string>
+    <string name="device_integration_title">Seadme integratsioon</string>
+    <string name="device_integration_unavailable">Selles seadmes pole saadaval</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Avastused sulle</string>
+    <string name="discovery_values_1">Uus muusika sinu maitse järgi</string>
+    <string name="discovery_values_10">Lisatud nädala avastustesse</string>
+    <string name="discovery_values_11">Sel nädalal salvestatud</string>
+    <string name="discovery_values_12">Uus väljalase</string>
+    <string name="discovery_values_13">Esitajalt, keda jälgid</string>
+    <string name="discovery_values_14">Sest kuulad lugu {track}</string>
+    <string name="discovery_values_15">Sarnased esitajad</string>
+    <string name="discovery_values_16">Populaarne sinu lähedal</string>
+    <string name="discovery_values_17">Toimetuse valik</string>
+    <string name="discovery_values_18">Otsin sulle uut muusikat…</string>
+    <string name="discovery_values_19">Soovitusi ei saanud laadida.</string>
+    <string name="discovery_values_2">Alusta avastamist</string>
+    <string name="discovery_values_20">Proovi uuesti</string>
+    <string name="discovery_values_21">Praegu oled kõik näinud. Tule hiljem uute soovituste järele tagasi.</string>
+    <string name="discovery_values_22">Selle loo eelkuulamine pole saadaval.</string>
+    <string name="discovery_values_23">Pühi paremale salvestamiseks, vasakule vahelejätmiseks</string>
+    <string name="discovery_values_24">Ava salvestatud avastused</string>
+    <string name="discovery_values_25">{title} – {artist}</string>
+    <string name="discovery_values_26">Lugu ei saanud salvestada.</string>
+    <string name="discovery_values_27">Sulge</string>
+    <string name="discovery_values_28">Uued soovitused</string>
+    <string name="discovery_values_29">Eelkuulamise laadimine…</string>
+    <string name="discovery_values_3">Salvesta</string>
+    <string name="discovery_values_30">Sinu päeva avastus</string>
+    <string name="discovery_values_31">Sarnane looga {track} – {artist}</string>
+    <string name="discovery_values_32">Fännidele: {artist}</string>
+    <string name="discovery_values_4">Jäta vahele</string>
+    <string name="discovery_values_5">Võta tagasi</string>
+    <string name="discovery_values_6">Esita eelkuulamine</string>
+    <string name="discovery_values_7">Peata eelkuulamine</string>
+    <string name="discovery_values_8">Esita kogu lugu</string>
+    <string name="discovery_values_9">Nädala avastused</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Alla laaditud %1$d/%2$d</string>
+    <string name="download_progress_failed_pattern">Ebaõnnestus: %1$d</string>
+    <string name="download_progress_minimize">Minimeeri</string>
+    <string name="download_progress_open_downloads">Ava allalaadimised</string>
+    <string name="download_progress_queued_pattern">Järjekorras: %1$d</string>
+    <string name="download_progress_show_details">Näita allalaadimise üksikasju</string>
+    <string name="download_progress_total_pattern">Kokku %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Parim saadaolev</string>
+    <string name="download_quality_checking">Saadaolevate kvaliteetide kontrollimine</string>
+    <string name="download_quality_checking_more">Kontrollin veel allikaid…</string>
+    <string name="download_quality_compact">Andmesääst</string>
+    <string name="download_quality_compressed">Tihendatud</string>
+    <string name="download_quality_error_body">Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="download_quality_error_title">Kvaliteete ei õnnestunud kontrollida</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Kõrge kvaliteet</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Valitud kvaliteet pole enam saadaval. Proovi uuesti või vali muu.</string>
+    <string name="download_quality_retry">Proovi uuesti</string>
+    <string name="download_quality_standard">Tavakvaliteet</string>
+    <string name="download_quality_title">Allalaadimise kvaliteet</string>
+    <string name="download_quality_unavailable_body">Seda lugu ei saa praegu ühestki saadaolevast allikast salvestada.</string>
+    <string name="download_quality_unavailable_title">Allalaaditavat allikat pole</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Kas eemaldada see lugu allalaadimistest?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Uus muusika</string>
+    <string name="editorial_pick_label_happy">Hea meel</string>
+    <string name="editorial_pick_label_rising">Tõusjad</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Viraalsed hitid</string>
+    <string name="editorial_pick_title_fresh">Nädala uudised</string>
+    <string name="editorial_pick_title_happy">Hea tuju</string>
+    <string name="editorial_pick_title_rising">Tõusvad artistid</string>
+    <string name="editorial_pick_title_urban">Räpp ja R&amp;B</string>
+    <string name="editorial_pick_title_viral">Praegu viraalne</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Taastamine ja parendamine</string>
+    <string name="enhanced_audio_subtitle">Taastab kadudega tihendamisel kadunud detaile ja jätab algse voo puutumata, kui parendamisest pole kasu.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} p tagasi</string>
+    <string name="explore_editorial_hours_ago">{count} h tagasi</string>
+    <string name="explore_editorial_just_now">Just praegu</string>
+    <string name="explore_editorial_minutes_ago">{count} min tagasi</string>
+    <string name="explore_editorial_news_more">Veel uudiseid</string>
+    <string name="explore_editorial_news_title">Muusikauudised</string>
+    <string name="explore_editorial_read_story">Loe artiklit</string>
+    <string name="explore_editorial_releases_title">Nädala väljaanded</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Sinu kuulamisest loodud miksid</string>
+    <string name="explore_for_you_title">Sulle</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Akustiline</string>
+    <string name="audio_preset_classical">Klassikaline</string>
+    <string name="audio_preset_device_tune">Seadme häälestus</string>
+    <string name="audio_preset_electronic">Elektrooniline</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Impordi</string>
+    <string name="playlist_import_copy_body">Kleebi toetatud muusikateenuse esitusloendi link või ühilduva varukoopia sisu. Levyra tuvastab lood ja loob esitusloendi sinu teeki.</string>
+    <string name="playlist_import_copy_cancel">Tühista</string>
+    <string name="playlist_import_copy_note">Imporditud lood vastendatakse Levyra kataloogiga usaldusväärse taasesituse tagamiseks.</string>
+    <string name="playlist_import_copy_placeholder">Kleebi link või varukoopia sisu…</string>
+    <string name="playlist_import_copy_subtitle">Toetatud muusikateenustest ja ühilduvatest varukoopiatest</string>
+    <string name="playlist_import_copy_title">Impordi esitusloend</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Kogu aeg</string>
+    <string name="fresh_discovery_allow_favorites_description">Lemmiklood võivad ilmuda ka siis, kui oled neid juba kuulanud</string>
+    <string name="fresh_discovery_allow_favorites_title">Luba lemmikud</string>
+    <string name="fresh_discovery_days30">30 päeva</string>
+    <string name="fresh_discovery_days7">7 päeva</string>
+    <string name="fresh_discovery_days90">90 päeva</string>
+    <string name="fresh_discovery_description">Ei paku juba kuulatud lugusid uuesti soovitustes ja automaatsetes järjekordades. Ise valitud lood mängivad alati.</string>
+    <string name="fresh_discovery_title">Värsked avastused</string>
+    <string name="fresh_discovery_window_description">Selle perioodi jooksul kuulatud lood jäetakse vahele</string>
+    <string name="fresh_discovery_window_title">Välistamise periood</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Edetabeli andmed: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Džäss</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Koostame edetabelit…</string>
+    <string name="genre_chart_shelf_subtitle">Edetabelid žanrite kaupa</string>
+    <string name="genre_chart_shelf_title">Žanrite hitid</string>
+    <string name="genre_chart_show_all">Näita kõiki</string>
+    <string name="genre_chart_show_less">Näita vähem</string>
+    <string name="genre_chart_subtitle">Žanri enim kuulatud lood</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Tekst: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Žanr lühidalt</string>
+    <string name="genre_discovery_albums_title">Kõige armastatumad albumid</string>
+    <string name="genre_discovery_apple_credit">Toimetuse valikud: Apple Music</string>
+    <string name="genre_discovery_artists_title">Avastamist väärt artistid</string>
+    <string name="genre_discovery_read_less">Näita vähem</string>
+    <string name="genre_discovery_read_more">Loe edasi</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Populaarsed muusikavideod</string>
+    <string name="home_video_shelf_title">Uued muusikavideod</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Kõik keeled</string>
+    <string name="language_picker_clear_search">Tühjenda otsing</string>
+    <string name="language_picker_greeting">Tere</string>
+    <string name="language_picker_no_results">Keelt ei leitud</string>
+    <string name="language_picker_search">Otsi keelt</string>
+    <string name="language_picker_suggested">Soovitatud</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Albumeid veel pole</string>
+    <string name="library_empty_values_1">Salvesta album ja see ilmub siia.</string>
+    <string name="library_empty_values_2">Esitajaid veel pole</string>
+    <string name="library_empty_values_3">Jälgi esitajat, et ta oleks käepärast.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">VIIMASED</string>
+    <string name="queue_section_played">Esitatud</string>
+    <string name="queue_section_up_next">Järgmisena</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Reklaam</string>
+    <string name="live_radio_reconnecting">Ühendan uuesti…</string>
+    <string name="live_radio_song_artwork_subtitle">Näitab Android Autos, teavitustes ja lukustuskuval jaama logo asemel parajasti mängiva loo kaanepilti.</string>
+    <string name="live_radio_song_artwork_title">Loo kaanepilt raadios</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Kuni kataloogi taasühendamiseni kuvatakse salvestatud jaamad</string>
+    <string name="live_radio_categories">Kategooriad</string>
+    <string name="live_radio_category_labels_0">Populaarsed</string>
+    <string name="live_radio_category_labels_1">Muusika</string>
+    <string name="live_radio_category_labels_10">Uudised</string>
+    <string name="live_radio_category_labels_11">Kõne</string>
+    <string name="live_radio_category_labels_12">Sport</string>
+    <string name="live_radio_category_labels_13">Kohalik</string>
+    <string name="live_radio_category_labels_14">Ülemaailmne</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-hop</string>
+    <string name="live_radio_category_labels_5">Elektrooniline</string>
+    <string name="live_radio_category_labels_6">Tantsumuusika</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klassikaline</string>
+    <string name="live_radio_countries">Riigid</string>
+    <string name="live_radio_explore_subtitle">Otsejaamad</string>
+    <string name="live_radio_internet_required">Otseraadio kuulamiseks on vajalik internetiühendus</string>
+    <string name="live_radio_languages">Keeled</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Laadi rohkem</string>
+    <string name="live_radio_no_stations">Vastavaid otsejaamu ei leitud</string>
+    <string name="live_radio_popular_in">Populaarsed riigis %s</string>
+    <string name="live_radio_search_hint">Otsi nime, riigi, sildi või keele järgi</string>
+    <string name="live_radio_stream_unavailable">Otseülekanne pole saadaval</string>
+    <string name="live_radio_subtitle">Otseülekandega jaamad üle maailma</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Ülemaailmne</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Rohkem ajastuse valikuid</string>
+    <string name="lyrics_sync_apply">Rakenda</string>
+    <string name="lyrics_sync_device_scope">Heliväljundi viivitus</string>
+    <string name="lyrics_sync_device_scope_hint">Kehtib kõigile lugudele selles heliväljundis</string>
+    <string name="lyrics_sync_earlier_action">Sõnad varem</string>
+    <string name="lyrics_sync_earlier_state_template">Sõnad {value} varem</string>
+    <string name="lyrics_sync_hint">Positiivsed väärtused viivitavad sõnu, negatiivsed näitavad neid varem.</string>
+    <string name="lyrics_sync_in_sync">Sõnad on sünkroonis</string>
+    <string name="lyrics_sync_invalid_input">Sisesta väärtus vahemikus −30 kuni +30 sekundit</string>
+    <string name="lyrics_sync_later_action">Sõnad hiljem</string>
+    <string name="lyrics_sync_later_state_template">Sõnad {value} hiljem</string>
+    <string name="lyrics_sync_manual_label">Sekundid</string>
+    <string name="lyrics_sync_title">Sõnade ajastus</string>
+    <string name="lyrics_sync_track_scope">See lugu</string>
+    <string name="lyrics_sync_track_scope_hint">Salvestatakse ainult selle loo jaoks</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automaatne (järgib keelt)</string>
+    <string name="music_region_title">Muusikapiirkond</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Autor: {author}</string>
+    <string name="news_reader_close">Sulge</string>
+    <string name="news_reader_read_on">Loe saidil {source}</string>
+    <string name="news_reader_reading_time">{count} min lugemist</string>
+    <string name="news_reader_unavailable">Selle uudise täisteksti pole siin veel saadaval.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Ühtlustab helitugevust lugude vahel ühe kindla tasemega loo kohta, nii jäävad vaiksed ja valjud lõigud salvestatud kujule.</string>
+    <string name="volume_normalization_title">Helitugevuse normaliseerimine</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Enim kuulatud</string>
+    <string name="offline_queue_offline_mixes">Võrguühenduseta miksid</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Vali 1 kuni {max} järgmist lugu.</string>
+    <string name="offline_queue_prefetch_custom_title">Kohandatud loo arv</string>
+    <string name="offline_queue_preloading">Eellaadimine</string>
+    <string name="offline_queue_recently_downloaded">Hiljuti alla laaditud</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Otsusta, milline Levyra on. Näed seda kohe.</string>
+    <string name="onboarding_appearance_dark">Tume</string>
+    <string name="onboarding_appearance_dark_body">Sügav ja kaasahaarav, õhtuks</string>
+    <string name="onboarding_appearance_footnote">Saad seda igal ajal Theme Studios muuta.</string>
+    <string name="onboarding_appearance_light">Hele</string>
+    <string name="onboarding_appearance_light_body">Hele ja selge, päevaks</string>
+    <string name="onboarding_appearance_title">Vali oma stiil</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Vali vähemalt 3 lemmikartisti. Nemad suunavad sinu avastusi.</string>
+    <string name="onboarding_artist_empty">Nendest soovitustest ei leitud artiste.</string>
+    <string name="onboarding_artist_title">Sinu muusika algab siit</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Avasta artiste, uusi lugusid ja sulle sobivat muusikat.</string>
+    <string name="onboarding_intro_title">Just sinu maitse järgi</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Uus: ühenda YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Ühenda YouTube Music ja leia üles oma esitusloendid, meeldinud lood ja kogu.</string>
+    <string name="onboarding_youtube_music_checking">Konto kontrollimine…</string>
+    <string name="onboarding_youtube_music_connect">Ühenda YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Sirvi ja impordi oma esitusloendeid ja meeldinud lugusid, millal soovid.</string>
+    <string name="onboarding_youtube_music_connected_title">Konto on ühendatud</string>
+    <string name="onboarding_youtube_music_generic_error">Ühendamine ebaõnnestus. Proovi uuesti või jätka ilma kontota.</string>
+    <string name="onboarding_youtube_music_login">Logi YouTube Musicusse sisse</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Musicuga ei saanud ühendust. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra töötab ka ilma kontota. Saad selle hiljem seadetes ühendada.</string>
+    <string name="onboarding_youtube_music_optional_title">Täiesti vabatahtlik</string>
+    <string name="onboarding_youtube_music_retry">Proovi uuesti</string>
+    <string name="onboarding_youtube_music_secure_body">Logid sisse Google’i lehel, mitte Levyra vormis. Seanss jääb selles seadmes krüpteerituks.</string>
+    <string name="onboarding_youtube_music_secure_title">Sisselogimine Google’iga</string>
+    <string name="onboarding_youtube_music_sign_in_error">Sisselogimine jäi pooleli. Proovi uuesti või jätka ilma kontota.</string>
+    <string name="onboarding_youtube_music_skip">Jätka ilma kontota</string>
+    <string name="onboarding_youtube_music_title">Sinu muusika, ka siin</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Hele</string>
+    <string name="orbit_eq_center">Kese</string>
+    <string name="orbit_eq_compare">Võrdlemiseks hoia all</string>
+    <string name="orbit_eq_forward">Lähedane</string>
+    <string name="orbit_eq_headroom">Varu</string>
+    <string name="orbit_eq_open">Avar</string>
+    <string name="orbit_eq_pad_description">Kõlaorbiit</string>
+    <string name="orbit_eq_reset_poles">Lähtesta poolused</string>
+    <string name="orbit_eq_save">Salvesta profiilina</string>
+    <string name="orbit_eq_subtitle">Lohista punkti: mida lähemal servale, seda tugevam kõla</string>
+    <string name="orbit_eq_title">Orbiit</string>
+    <string name="orbit_eq_warm">Soe</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktiivne profiil</string>
+    <string name="parametric_eq_add_band">Lisa filter</string>
+    <string name="parametric_eq_bands">Filtrid</string>
+    <string name="parametric_eq_frequency">Sagedus</string>
+    <string name="parametric_eq_gain">Võimendus</string>
+    <string name="parametric_eq_graphic_eq">Graafiline EQ</string>
+    <string name="parametric_eq_high_shelf">Kõrge riiul</string>
+    <string name="parametric_eq_import_hint">Kleebi GraphicEQ või ParametricEQ profiil või ava tekstifail</string>
+    <string name="parametric_eq_invalid_detail">Kontrolli filtri tüüpi, sagedust, võimendust ja Q-väärtusi</string>
+    <string name="parametric_eq_low_shelf">Madal riiul</string>
+    <string name="parametric_eq_parametric_eq">Parameetriline EQ</string>
+    <string name="parametric_eq_parametric_subtitle">Täpsed filtrid AutoEQ ja kohandatud häälestuse jaoks</string>
+    <string name="parametric_eq_peak">Tipp</string>
+    <string name="parametric_eq_q_factor">Q-tegur</string>
+    <string name="parametric_eq_remove_band">Eemalda filter</string>
+    <string name="parametric_eq_reset">Lähtesta parameetriline EQ</string>
+    <string name="parametric_eq_save_profile">Salvesta profiil</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktiivne</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Riba %d</string>
+    <string name="parametric_profile_built_in">Sisseehitatud</string>
+    <string name="parametric_profile_copy_name">%s koopia</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s koopia %2$d</string>
+    <string name="parametric_profile_delete">Kustuta</string>
+    <string name="parametric_profile_delete_message">Profiil eemaldatakse sellest seadmest.</string>
+    <string name="parametric_profile_delete_title">Kas kustutada „%s”?</string>
+    <string name="parametric_profile_discard">Loobu</string>
+    <string name="parametric_profile_discard_message">Selle profiili muudatused on salvestamata.</string>
+    <string name="parametric_profile_discard_title">Kas loobuda muudatustest?</string>
+    <string name="parametric_profile_duplicate">Dubleeri</string>
+    <string name="parametric_profile_edit">Muuda</string>
+    <string name="parametric_profile_empty_custom">Loo või dubleeri profiil, et kujundada oma heli</string>
+    <string name="parametric_profile_flat">Tasane</string>
+    <string name="parametric_profile_invalid_number">Sisesta kehtiv arv</string>
+    <string name="parametric_profile_keep_editing">Jätka muutmist</string>
+    <string name="parametric_profile_limit_reached">Saad hoida kuni 24 profiili</string>
+    <string name="parametric_profile_name_required">Sisesta nimi</string>
+    <string name="parametric_profile_name_taken">Sul on juba sama nimega profiil</string>
+    <string name="parametric_profile_new_profile">Uus profiil</string>
+    <string name="parametric_profile_previewing">Kuuled muudatusi otse, kuni salvestad</string>
+    <string name="parametric_profile_profile_name">Profiili nimi</string>
+    <string name="parametric_profile_profile_options">Profiili valikud</string>
+    <string name="parametric_profile_profiles">Profiilid</string>
+    <string name="parametric_profile_range">Vahemikus %1$s–%2$s</string>
+    <string name="parametric_profile_rename">Nimeta ümber</string>
+    <string name="parametric_profile_response_curve">Sageduskarakteristik</string>
+    <string name="parametric_profile_save">Salvesta</string>
+    <string name="parametric_profile_your_profiles">Sinu profiilid</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Kogud</string>
+    <string name="personal_collection_values_1">Isiklikud kogud</string>
+    <string name="personal_collection_values_10">Esitusloendi URL</string>
+    <string name="personal_collection_values_11">Kasutajanimi (valikuline)</string>
+    <string name="personal_collection_values_12">Parool (valikuline)</string>
+    <string name="personal_collection_values_13">Levyra ühendub ainult sinu serveriga. Lingid ja paroolid jäävad sellesse seadmesse.</string>
+    <string name="personal_collection_values_14">Luba krüpteerimata HTTP</string>
+    <string name="personal_collection_values_15">Ainult usaldusväärsete serverite jaoks, näiteks koduvõrgus.</string>
+    <string name="personal_collection_values_16">Jätka</string>
+    <string name="personal_collection_values_17">Esitusloendi lugemine…</string>
+    <string name="personal_collection_values_18">Kogu nimi</string>
+    <string name="personal_collection_values_19">Vahele jäetud kirjed: {n}</string>
+    <string name="personal_collection_values_2">Kogusid veel pole</string>
+    <string name="personal_collection_values_20">Ühendatud duplikaadid: {n}</string>
+    <string name="personal_collection_values_21">Lood HTTP kaudu: {n}</string>
+    <string name="personal_collection_values_22">Värskenda automaatselt</string>
+    <string name="personal_collection_values_23">Kontrollib muudatusi umbes kaks korda päevas, kui oled võrgus</string>
+    <string name="personal_collection_values_24">Impordi</string>
+    <string name="personal_collection_values_25">Laadi kõik alla</string>
+    <string name="personal_collection_values_26">Värskenda</string>
+    <string name="personal_collection_values_27">Värskendamine…</string>
+    <string name="personal_collection_values_28">Kogu seaded</string>
+    <string name="personal_collection_values_29">Eemalda kogu</string>
+    <string name="personal_collection_values_3">Kuula ja laadi alla oma muusikat veebiserverist M3U- või JSON-esitusloenditega.</string>
+    <string name="personal_collection_values_30">Kas eemaldada „{name}”?</string>
+    <string name="personal_collection_values_31">Kogu kaob teegist. Allalaaditud lood jäävad seadmesse.</string>
+    <string name="personal_collection_values_32">Kustuta allalaadimised</string>
+    <string name="personal_collection_values_33">Kas kustutada seadmest allalaaditud lood ({n})?</string>
+    <string name="personal_collection_values_34">Värskendatud {date}</string>
+    <string name="personal_collection_values_35">Võrguühenduseta: {n}</string>
+    <string name="personal_collection_values_36">Imporditud failist</string>
+    <string name="personal_collection_values_37">Kuvatakse salvestatud koopia</string>
+    <string name="personal_collection_values_38">Juba ajakohane</string>
+    <string name="personal_collection_values_39">Lisatud: {added} · Eemaldatud: {removed}</string>
+    <string name="personal_collection_values_4">Lisa kogu</string>
+    <string name="personal_collection_values_40">Selles kogus pole lugusid</string>
+    <string name="personal_collection_values_41">Seda lugu saab ainult voogesitada</string>
+    <string name="personal_collection_values_42">Server ei saatnud helifaili</string>
+    <string name="personal_collection_values_43">Server pole kättesaadav. Kontrolli ühendust.</string>
+    <string name="personal_collection_values_44">Server vastas liiga aeglaselt.</string>
+    <string name="personal_collection_values_45">Juurdepääs keelatud. Kontrolli kasutajanime ja parooli.</string>
+    <string name="personal_collection_values_46">Esitusloendit serverist ei leitud.</string>
+    <string name="personal_collection_values_47">Server vastas veaga.</string>
+    <string name="personal_collection_values_48">Turvaline ühendus ebaõnnestus. Sertifikaat pole usaldusväärne.</string>
+    <string name="personal_collection_values_49">See link kasutab krüpteerimata HTTP-d. Jätkamiseks luba HTTP.</string>
+    <string name="personal_collection_values_5">Uus kogu</string>
+    <string name="personal_collection_values_50">Kohtvõrgu aadressid pole selle kogu jaoks lubatud.</string>
+    <string name="personal_collection_values_51">Seda aadressi ei saa kasutada.</string>
+    <string name="personal_collection_values_52">Esitusloend on liiga suur.</string>
+    <string name="personal_collection_values_53">Link avas veebilehe, mitte esitusloendi.</string>
+    <string name="personal_collection_values_54">Esitusloend on tühi.</string>
+    <string name="personal_collection_values_55">See on HLS-voogesituse manifest, mitte muusika esitusloend.</string>
+    <string name="personal_collection_values_56">See pole kehtiv M3U- ega JSON-esitusloend.</string>
+    <string name="personal_collection_values_57">Esitatavaid lugusid ei leitud. Suhtelised teed vajavad esitusloendi linki või baseUrl-i.</string>
+    <string name="personal_collection_values_58">Kogu salvestamine ebaõnnestus.</string>
+    <string name="personal_collection_values_59">Midagi läks valesti. Proovi uuesti.</string>
+    <string name="personal_collection_values_6">Esitusloendi fail</string>
+    <string name="personal_collection_values_60">Luba kohtvõrgu juurdepääs</string>
+    <string name="personal_collection_values_61">Levyra vajab seda luba, et jõuda koduvõrgu serveriteni.</string>
+    <string name="personal_collection_values_62">Luba</string>
+    <string name="personal_collection_values_7">M3U, M3U8 või JSON selles seadmes</string>
+    <string name="personal_collection_values_8">Esitusloendi link</string>
+    <string name="personal_collection_values_9">Impordi oma serverist ja hoia ajakohasena</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Esitajad, keda kuulad</string>
+    <string name="personalized_search_back_to_album">Tagasi albumi %s juurde</string>
+    <string name="personalized_search_find_more_like">Leia rohkem nagu %s</string>
+    <string name="personalized_search_search_artist">Otsi esitajat %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Puhver pärast katkestust</string>
+    <string name="playback_buffer_automatic">Automaatne</string>
+    <string name="playback_buffer_automatic_detail">Kasutab sama kohanduvat puhverdamist, mille Levyra tavaliselt selle seadme jaoks valib.</string>
+    <string name="playback_buffer_balanced">Tasakaalustatud</string>
+    <string name="playback_buffer_custom">Kohandatud</string>
+    <string name="playback_buffer_custom_detail">Salvestatakse kohe ja rakendatakse mängija järgmisel käivitamisel. Praegust taasesitust ei katkestata; taastamine võib puhvrit ajutiselt suurendada.</string>
+    <string name="playback_buffer_description">Valige, kui palju meediumit Levyra ette valmistab. Suurem puhver võib katkestustega paremini toime tulla, kuid kasutab rohkem mälu ja võib käivitumist viivitada.</string>
+    <string name="playback_buffer_high">Suur</string>
+    <string name="playback_buffer_maximum">Maksimaalne puhver</string>
+    <string name="playback_buffer_minimum">Minimaalne puhver</string>
+    <string name="playback_buffer_presets">Eelseaded</string>
+    <string name="playback_buffer_reduced">Väike</string>
+    <string name="playback_buffer_restore_automatic">Taasta automaatne</string>
+    <string name="playback_buffer_start">Käivituspuhver</string>
+    <string name="playback_buffer_title">Taasesituse puhver</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Kohanda kaanepilti</string>
+    <string name="playlist_pro_change_cover">Muuda kaanepilti</string>
+    <string name="playlist_pro_confirm_cover">Kasuta kaanepilti</string>
+    <string name="playlist_pro_cover_preview">Esitusloendi kaanepildi eelvaade</string>
+    <string name="playlist_pro_cover_update_failed">Kaanepilti ei saanud värskendada</string>
+    <string name="playlist_pro_crop_hint">Lohista positsioneerimiseks ja näpista suumimiseks</string>
+    <string name="playlist_pro_move_cover_down">Liiguta kaant alla</string>
+    <string name="playlist_pro_move_cover_left">Liiguta kaant vasakule</string>
+    <string name="playlist_pro_move_cover_right">Liiguta kaant paremale</string>
+    <string name="playlist_pro_move_cover_up">Liiguta kaant üles</string>
+    <string name="playlist_pro_no_search_results">Ükski lugu ei vasta otsingule</string>
+    <string name="playlist_pro_reset_automatic_cover">Taasta automaatne kaanepilt</string>
+    <string name="playlist_pro_reset_crop">Lähtesta kärpimine</string>
+    <string name="playlist_pro_zoom_in">Suurenda</string>
+    <string name="playlist_pro_zoom_out">Vähenda</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Sünkrooni automaatselt</string>
+    <string name="playlist_sync_auto_sync_body">Pärast muutmist ja Levyra avamisel</string>
+    <string name="playlist_sync_complete">Sünkroonimine on lõpetatud</string>
+    <string name="playlist_sync_create_new">Loo uus esitusloend</string>
+    <string name="playlist_sync_create_new_body">Privaatne, kontol {name}</string>
+    <string name="playlist_sync_error_account">See esitusloend on sünkroonitud teise YouTube Musicu kontoga.</string>
+    <string name="playlist_sync_error_already_linked">See esitusloend on juba sünkroonitud teise Levyra esitusloendiga.</string>
+    <string name="playlist_sync_error_missing">YouTube Musicu esitusloendit enam pole. Lõpeta sünkroonimine, et siduda mõni teine.</string>
+    <string name="playlist_sync_error_network">Ühendus puudub. Proovi hiljem uuesti.</string>
+    <string name="playlist_sync_error_service">YouTube Music ei võtnud päringut vastu. Proovi hiljem uuesti.</string>
+    <string name="playlist_sync_error_sign_in">Sinu YouTube Musicu seanss aegus. Logi uuesti sisse.</string>
+    <string name="playlist_sync_intro">Hoia see esitusloend Levyras ja YouTube Musicus ühesugusena. Ühel pool lisatud või eemaldatud lood ilmuvad ka teisele poole.</string>
+    <string name="playlist_sync_keep_synced">Hoia sünkroonis</string>
+    <string name="playlist_sync_kept_albums">{count} YouTube Musicus eemaldatud lugu kuulub siin albumitesse ja jääb Levyrasse</string>
+    <string name="playlist_sync_last_synced">Viimati sünkroonitud {time}</string>
+    <string name="playlist_sync_link_existing">Või seo üks oma esitusloenditest</string>
+    <string name="playlist_sync_linked">Sünkroonitud YouTube Musicuga</string>
+    <string name="playlist_sync_loading">Sinu esitusloendite laadimine…</string>
+    <string name="playlist_sync_menu_action">Sünkrooni YouTube Musicuga</string>
+    <string name="playlist_sync_no_playlists">Sul pole veel seotavaid esitusloendeid</string>
+    <string name="playlist_sync_not_synced">Pole veel sünkroonitud</string>
+    <string name="playlist_sync_open">Ava YouTube Musicus</string>
+    <string name="playlist_sync_ready">{count} lugu on sünkroonimiseks valmis</string>
+    <string name="playlist_sync_rejected">YouTube Music ei võtnud vastu {count} lugu</string>
+    <string name="playlist_sync_retry">Proovi uuesti</string>
+    <string name="playlist_sync_sign_in">Logi sisse</string>
+    <string name="playlist_sync_signed_out_body">Logi sisse oma YouTube Musicu kontole, et seda esitusloendit sünkroonida.</string>
+    <string name="playlist_sync_signed_out_title">Ühenda YouTube Music</string>
+    <string name="playlist_sync_sync_now">Sünkrooni kohe</string>
+    <string name="playlist_sync_syncing">Sünkroonimine…</string>
+    <string name="playlist_sync_title">YouTube Musicu sünkroonimine</string>
+    <string name="playlist_sync_unlink">Lõpeta sünkroonimine</string>
+    <string name="playlist_sync_unlink_body">Mõlemad esitusloendid jäävad nii, nagu on</string>
+    <string name="playlist_sync_unmatched">{count} lool pole YouTube Musicus versiooni ja need jäävad ainult Levyrasse</string>
+    <string name="playlist_sync_up_to_date">Juba ajakohane</string>
+    <string name="playlist_sync_waiting">Mõned eemaldamised ootavad, kuni YouTube Music tagastab kogu esitusloendi</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Tühjenda ajalugu</string>
+    <string name="podcast_continue_listening">Jätka kuulamist</string>
+    <string name="podcast_discover">Avasta</string>
+    <string name="podcast_empty_library">Telli saateid, et need siin hoida</string>
+    <string name="podcast_episodes">Osad</string>
+    <string name="podcast_history">Ajalugu</string>
+    <string name="podcast_load_failed">Taskuhäälinguid ei õnnestunud laadida. Kontrolli ühendust.</string>
+    <string name="podcast_load_more">Laadi rohkem osi</string>
+    <string name="podcast_mark_played">Märgi kuulatuks</string>
+    <string name="podcast_mark_unplayed">Märgi kuulamata</string>
+    <string name="podcast_minutes_left">%d min jäänud</string>
+    <string name="podcast_no_results">Taskuhäälinguid ei leitud</string>
+    <string name="podcast_played">Kuulatud</string>
+    <string name="podcast_remove_from_history">Eemalda ajaloost</string>
+    <string name="podcast_search_hint">Otsi taskuhäälinguid</string>
+    <string name="podcast_subscribe">Telli</string>
+    <string name="podcast_subscribed">Tellitud</string>
+    <string name="podcast_subscriptions">Tellimused</string>
+    <string name="podcast_title">Taskuhäälingud</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Luba juurdepääs helifailidele, et kasutada kohalikke koopiaid</string>
+    <string name="prefer_local_audio_subtitle">Esitab vastava loo seadmest enne voogedastust. Kahtluse korral kasutab Levyra voogedastust.</string>
+    <string name="prefer_local_audio_title">Eelista kohalikku heli</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect mikser</string>
+    <string name="pure_direct_native_bit_perfect_applied">Rakendatud</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Selle väljundi jaoks ei pakuta</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android lükkas tagasi</string>
+    <string name="pure_direct_native_bit_perfect_requires">Nõuab Android 14</string>
+    <string name="pure_direct_native_declared">Deklareeritud</string>
+    <string name="pure_direct_native_declared_caps">Deklareeritud võimalused</string>
+    <string name="pure_direct_native_direct_profile">Otseprofiil selle vormingu jaoks</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Väljas: ekvalaiser, normaliseerimine, AutoMix ja kiirus jäetakse vahele</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Pole saadaval ülekande, video või Gentle Wake ajal</string>
+    <string name="pure_direct_native_fallback_disconnected">Väljund lahutati. Taasesitus peatatud.</string>
+    <string name="pure_direct_native_fallback_error">Androidi väljundi viga. Tavaväljund taastati.</string>
+    <string name="pure_direct_native_fallback_format">Android ei aktsepteerinud vormingut. Tavaväljund taastati.</string>
+    <string name="pure_direct_native_float">32-bitine float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Rakendustele pole avatud</string>
+    <string name="pure_direct_native_native_note">Eksperimentaalne. Lõpliku tee valib Android; Levyra näitab ainult seda, mida saab kinnitada.</string>
+    <string name="pure_direct_native_no_output">PureDirecti kasutamiseks ühenda USB DAC või juhtmega kõrvaklapid.</string>
+    <string name="pure_direct_native_no_wired">PureDirecti kasutamiseks ühenda juhtmega kõrvaklapid.</string>
+    <string name="pure_direct_native_not_declared">Deklareerimata</string>
+    <string name="pure_direct_native_not_reported">Pole märgitud</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Androidi kinnitatud bit-perfect mikser</string>
+    <string name="pure_direct_native_obtained_direct">Eeldatav otseväljund, pole kontrollitav</string>
+    <string name="pure_direct_native_obtained_mixer">Androidi mikser (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Saadud tee</string>
+    <string name="pure_direct_native_obtained_unknown">Pole kontrollitav</string>
+    <string name="pure_direct_native_output_device">Väljund</string>
+    <string name="pure_direct_native_output_line">Liiniväljund</string>
+    <string name="pure_direct_native_output_wired">Juhtmega kõrvaklapid</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Taotletud tee</string>
+    <string name="pure_direct_native_resampling">Ümberdiskreetimine</string>
+    <string name="pure_direct_native_resampling_likely">Tõenäoline: Androidi mikser %1$d Hz juures</string>
+    <string name="pure_direct_native_resampling_match">Sama sagedus kui Androidi mikseril (%1$d Hz); miksimine pole välistatud</string>
+    <string name="pure_direct_native_resampling_none">Androidi raamistikus puudub</string>
+    <string name="pure_direct_native_routed">Kasutatav seade</string>
+    <string name="pure_direct_native_routed_other">Erineb taotletud väljundist</string>
+    <string name="pure_direct_native_system">Telefon ja ROM</string>
+    <string name="pure_direct_native_unknown">Selles Androidi versioonis tuvastamatu</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Lülita PureDirect välja</string>
+    <string name="pure_direct_actions_enable">Lülita PureDirect sisse</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Puhver</string>
+    <string name="pure_direct_copy_cancel">Tühista</string>
+    <string name="pure_direct_copy_clock">Kell</string>
+    <string name="pure_direct_copy_connected">USB-DAC</string>
+    <string name="pure_direct_copy_decoded">Dekodeeritud PCM</string>
+    <string name="pure_direct_copy_decrease">Vähenda</string>
+    <string name="pure_direct_copy_denied">USB-luba keelati</string>
+    <string name="pure_direct_copy_diagnostics">USB-testid käivad</string>
+    <string name="pure_direct_copy_direct">Otsene USB-PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC lahti ühendatud. Esitus peatatud.</string>
+    <string name="pure_direct_copy_driver">Draiver</string>
+    <string name="pure_direct_copy_effective">USB-PCM</string>
+    <string name="pure_direct_copy_error">USB-viga %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect peatus</string>
+    <string name="pure_direct_copy_feedback_locked">USB-tagasiside sünkroonitud</string>
+    <string name="pure_direct_copy_feedback_pending">Ootan USB-tagasisidet</string>
+    <string name="pure_direct_copy_feedback_rejected">Tagasilükatud tagasisidepaketid</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d kaadrit</string>
+    <string name="pure_direct_copy_github">Kopeeri aruanne ja ava GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Aruanne kopeeritud. GitHubi ei saanud avada.</string>
+    <string name="pure_direct_copy_hardware">Riistvara bititäpne kontroll</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Toetatud USB-heliprofiili pole</string>
+    <string name="pure_direct_copy_increase">Suurenda</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">PureDirecti kasutamiseks ühenda USB-DAC.</string>
+    <string name="pure_direct_copy_nominal">USB-pakettide nominaalne ajastus</string>
+    <string name="pure_direct_copy_not_available">Pole saadaval</string>
+    <string name="pure_direct_copy_output">Helitee</string>
+    <string name="pure_direct_copy_packets">Lõpetatud USB-paketid</string>
+    <string name="pure_direct_copy_pcm">PCM-i terviklus</string>
+    <string name="pure_direct_copy_pending_format">Ootan dekodeeritud PCM-i</string>
+    <string name="pure_direct_copy_permission">Ootan USB-luba</string>
+    <string name="pure_direct_copy_probing">USB-helivõimaluste lugemine</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB-viga %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · seadistatud</string>
+    <string name="pure_direct_copy_rates">Deklareeritud sagedusvahemikud</string>
+    <string name="pure_direct_copy_read_volume">Loe DAC-i helitugevust</string>
+    <string name="pure_direct_copy_refresh">Tuvasta DAC-id</string>
+    <string name="pure_direct_copy_report">Ekspordi diagnostikaaruanne</string>
+    <string name="pure_direct_copy_report_clipboard">Diagnostikaaruanne kopeeritud.</string>
+    <string name="pure_direct_copy_report_exported">Diagnostikaaruanne salvestatud.</string>
+    <string name="pure_direct_copy_report_failed">Diagnostikaaruannet ei saanud kirjutada.</string>
+    <string name="pure_direct_copy_requested">Otseväljund taotletud</string>
+    <string name="pure_direct_copy_source">Allika vorming</string>
+    <string name="pure_direct_copy_standard">Tavaväljund</string>
+    <string name="pure_direct_copy_test_rates">Testi USB-seadistust ja diskreetimissagedusi</string>
+    <string name="pure_direct_copy_timeouts">Ajalõpud</string>
+    <string name="pure_direct_copy_title">PureDirect · Eksperimentaalne</string>
+    <string name="pure_direct_copy_tone">Esita võrdlussignaal</string>
+    <string name="pure_direct_copy_tone_confirm">Enne jätkamist sea DAC-i või võimendi helitugevus madalaks. Esitatakse kahesekundiline 997 Hz signaal tasemel −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Võrdlussignaali test ebaõnnestus</string>
+    <string name="pure_direct_copy_tone_pass">Võrdlussignaal edastatud</string>
+    <string name="pure_direct_copy_underruns">Puhvri tühjenemised</string>
+    <string name="pure_direct_copy_unverified">Kontrollimata</string>
+    <string name="pure_direct_copy_verified">Sisemiselt kontrollitud kuni USB-pakettideni</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Riistvaraline helitugevus</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Riik</string>
+    <string name="radio_favorite_sort_custom">Kohandatud järjestus</string>
+    <string name="radio_favorite_sort_genre">Žanr</string>
+    <string name="radio_favorite_sort_name_ascending">A–Y</string>
+    <string name="radio_favorite_sort_name_descending">Y–A</string>
+    <string name="radio_favorite_sort_newest">Uusim enne</string>
+    <string name="radio_favorite_sort_oldest">Vanim enne</string>
+    <string name="radio_favorite_sort_other_genre">Muu</string>
+    <string name="radio_favorite_sort_sort_by">Sordi</string>
+    <string name="radio_favorite_sort_unknown_country">Tundmatu riik</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Lemmikraadiod</string>
+    <string name="radio_library_values_1">Minu jaamad</string>
+    <string name="radio_library_values_10">Muudatusi ei saanud salvestada. Proovi uuesti.</string>
+    <string name="radio_library_values_11">Jaamade piir on saavutatud.</string>
+    <string name="radio_library_values_12">Proovi teist nime või lisa jaam selle voo URL-i abil.</string>
+    <string name="radio_library_values_13">Mõnda tulemust ei saanud laadida. Laadi veel, et uuesti proovida.</string>
+    <string name="radio_library_values_14">Kas kustutada see jaam ka lemmikutest?</string>
+    <string name="radio_library_values_15">Impordi M3U esitusloend</string>
+    <string name="radio_library_values_16">Lisatud {added} · vahele jäetud {skipped} (topelt või vigased)</string>
+    <string name="radio_library_values_17">Failis pole kehtivaid jaamu. Vali kuni 1 MB suurune M3U või M3U8 loend.</string>
+    <string name="radio_library_values_2">Lisa jaam</string>
+    <string name="radio_library_values_3">Muuda jaama</string>
+    <string name="radio_library_values_4">Jaama nimi</string>
+    <string name="radio_library_values_5">Voo URL</string>
+    <string name="radio_library_values_6">Pildi URL (valikuline)</string>
+    <string name="radio_library_values_7">Sisesta nimi (1–160 märki).</string>
+    <string name="radio_library_values_8">Sisesta avalik HTTP või HTTPS URL ilma sisselogimisandmeteta.</string>
+    <string name="radio_library_values_9">See voog on juba salvestatud.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Raadio sulle</string>
+    <string name="radio_tab_for_you_subtitle">Lõputud jaamad artistidelt, keda kuulad</string>
+    <string name="radio_tab_podcasts_subtitle">Sinu saated, uued osad ja avastused</string>
+    <string name="radio_tab_tab">Raadio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Rakenduse menüüd ja tekstid</string>
+    <string name="regional_app_language_title">Rakenduse keel</string>
+    <string name="regional_audio_language_body">Versioon, mida esitada, kui lool on neid mitu</string>
+    <string name="regional_audio_language_title">Eelistatud heli keel</string>
+    <string name="regional_automatic">Automaatne</string>
+    <string name="regional_automatic_body">Esitab iga loo tavalist heli</string>
+    <string name="regional_content_country_body">Edetabelid, uudised ja soovitused</string>
+    <string name="regional_content_country_title">Sisu riik</string>
+    <string name="regional_fallback_note">Kui lool pole selles keeles versiooni, esitatakse tavaline heli.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Kärpimise kaitse</string>
+    <string name="replay_gain_peak_aware">Kasutab ReplayGaini tippväärtusi</string>
+    <string name="replay_gain_smart">Nutikas</string>
+    <string name="replay_gain_track">Lugu</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Muusikaga päevad</string>
+    <string name="music_experience_chapters">Peatükid</string>
+    <string name="music_experience_coverage">Salvestatud kuulamiste põhjal: %s</string>
+    <string name="music_experience_empty">Tühi fail</string>
+    <string name="music_experience_health_subtitle">Sinu muusika, teele valmis.</string>
+    <string name="music_experience_health_title">Allalaadimiste seisund</string>
+    <string name="music_experience_incomplete">Heli võib olla poolik</string>
+    <string name="music_experience_issues">Vajab tähelepanu</string>
+    <string name="music_experience_missing">Fail puudub</string>
+    <string name="music_experience_permission">Taasta kausta juurdepääs</string>
+    <string name="music_experience_private">Sinu seadmes. Ainult sulle.</string>
+    <string name="music_experience_repair">Paranda</string>
+    <string name="music_experience_repair_body">Laadib uue koopia sinu sätetega. Olemasolev fail jääb puutumata. Kontrolli pärast lõpetamist uuesti.</string>
+    <string name="music_experience_rewind_subtitle">Aasta, mis kõlab nagu sina.</string>
+    <string name="music_experience_scan">Kontrolli allalaadimisi</string>
+    <string name="music_experience_scan_hint">Kontrollib faile ja heliradu kohapeal. Ilma täieliku dekodeerimise või kontrollsumma kontrollita.</string>
+    <string name="music_experience_unavailable">Faili ei saanud kontrollida</string>
+    <string name="music_experience_unreadable">Heli ei saa lugeda</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Eemalda kogust</string>
+    <string name="saved_playlist_save">Salvesta kogusse</string>
+    <string name="saved_playlist_section">Salvestatud esitusloendid</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Sirvi</string>
+    <string name="search_browse_levyra_picks">Levyra valik</string>
+    <string name="search_browse_moods_and_genres">Meeleolud ja žanrid</string>
+    <string name="search_browse_new_releases_detail">Uusimad albumid ja singlid</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diskograafia</string>
+    <string name="search_discography_featured_on">Leidub</string>
+    <string name="search_discography_playlist">Esitusloend</string>
+    <string name="search_discography_single">Singel</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Korda lõiku</string>
+    <string name="section_loop_set_end">puuduta lõpu jaoks</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Välju rakendusest</string>
+    <string name="settings_footer_legal_information">Õiguslik teave</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Jaga siit alates</string>
+    <string name="share_moment_from_template">alates {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">TAIMER AKTIIVNE</string>
+    <string name="sleep_timer_choose_duration">Vali, millal muusika peaks peatuma</string>
+    <string name="sleep_timer_ends_at">Lõpeb kell</string>
+    <string name="sleep_timer_fade_active">Lõpu hajumine aktiivne</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Äratus on seadistatud ja töökindel</string>
+    <string name="smart_listening_built_in_tone_name">Koidiku harmooniad</string>
+    <string name="smart_listening_built_in_tone_subtitle">Sisseehitatud rahulik heli alati võrguühenduseta saadaval</string>
+    <string name="smart_listening_classic_timer_mode">Klassikaline taimer</string>
+    <string name="smart_listening_crescendo_label">Valjenemise kestus</string>
+    <string name="smart_listening_emergency_fallback_notice">Allikas pole kättesaadav: esitatakse varuheli</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Luba Androidi seadetes täpsed äratused usaldusväärseks äratuseks</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Aseta telefon ekraaniga allapoole pausiks. Ümberpööramisel ei jätku esitus automaatselt</string>
+    <string name="smart_listening_flip_to_pause_title">Pööra peatamiseks</string>
+    <string name="smart_listening_gentle_wake_days_label">Nädalapäevad</string>
+    <string name="smart_listening_gentle_wake_enable">Luba „Õrn äratus“ äratus</string>
+    <string name="smart_listening_gentle_wake_source_label">Äratusmuusika</string>
+    <string name="smart_listening_gentle_wake_subtitle">Sujuvalt valjeneva heliga muusikaäratus</string>
+    <string name="smart_listening_gentle_wake_time_label">Äratusaeg</string>
+    <string name="smart_listening_gentle_wake_title">Õrn äratus</string>
+    <string name="smart_listening_grant_permission_action">Luba kohe</string>
+    <string name="smart_listening_hub_subtitle">Liikumisjuhtimine · „Õrn äratus“ · Uinu muusikaga</string>
+    <string name="smart_listening_hub_title">Nutikas kuulamine</string>
+    <string name="smart_listening_link_morning_to_wake_title">Seo hommikune meeldetuletus „Õrn äratus“’iga</string>
+    <string name="smart_listening_max_volume_label">Maksimaalne helitugevus</string>
+    <string name="smart_listening_morning_prompt_action_later">Mitte praegu</string>
+    <string name="smart_listening_morning_prompt_action_resume">Jätka</string>
+    <string name="smart_listening_morning_prompt_title">Tere hommikust. Kas soovid muusika kuulamist jätkata?</string>
+    <string name="smart_listening_morning_resume_subtitle">Salvestab loo, asukoha ja järjekorra hommikuks</string>
+    <string name="smart_listening_morning_resume_title">Jätka hommikul</string>
+    <string name="smart_listening_motion_master_subtitle">Andurid on aktiivsed ainult muusika mängimise ajal</string>
+    <string name="smart_listening_motion_master_title">Luba liikumisjuhtimine</string>
+    <string name="smart_listening_motion_section_subtitle">Juhi taasesitust loomulike liigutustega</string>
+    <string name="smart_listening_motion_section_title">Liikumisjuhtimine</string>
+    <string name="smart_listening_notification_permission_hint">Luba märguanded lukustuskuval kuvamiseks</string>
+    <string name="smart_listening_permission_required_banner">Vajalik luba puudub</string>
+    <string name="smart_listening_preview_crescendo">Valjenemise eelvaade</string>
+    <string name="smart_listening_screen_off_hint">Raputamine töötab ka välja lülitatud ekraaniga. Ümberpööramine pausiks töötab alati</string>
+    <string name="smart_listening_screen_off_title">Tööta väljalülitatud ekraaniga</string>
+    <string name="smart_listening_sensitivity_high">Kõrge</string>
+    <string name="smart_listening_sensitivity_label">Raputustundlikkus</string>
+    <string name="smart_listening_sensitivity_low">Madal</string>
+    <string name="smart_listening_sensitivity_normal">Tavaline</string>
+    <string name="smart_listening_sensors_unavailable_hint">Liikumisandurid pole sellel seadmel saadaval</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Teadlik raputus vahetab lugu ja filtreerib kõndimise</string>
+    <string name="smart_listening_shake_to_skip_title">Raputa järgmise loo jaoks</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Sujuv vaibumine, pehmem tämber ja hommikune jätkamine</string>
+    <string name="smart_listening_sleep_with_music_title">Uinu muusikaga</string>
+    <string name="smart_listening_smart_sleep_mode">Uinu muusikaga</string>
+    <string name="smart_listening_snooze_action">Veel 5 minutit</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Sisseehitatud heli</string>
+    <string name="smart_listening_source_local_audio">Kohalik heli</string>
+    <string name="smart_listening_source_playlist">Esitusloend</string>
+    <string name="smart_listening_source_radio">Raadio</string>
+    <string name="smart_listening_stop_alarm_for_today">Lülita tänane äratus välja</string>
+    <string name="smart_listening_stop_preview">Peata eelvaade</string>
+    <string name="smart_listening_timbre_softening_subtitle">Summutab õrnalt kõrgeid sagedusi ekvalaiserit muutmata</string>
+    <string name="smart_listening_timbre_softening_title">Pehmenda tämbrit</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Kinnita avalehele</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Artist</string>
+    <string name="speed_dial_move_earlier">Liiguta ettepoole</string>
+    <string name="speed_dial_move_later">Liiguta tahapoole</string>
+    <string name="speed_dial_playlist">Esitusloend</string>
+    <string name="speed_dial_remove_from_home">Eemalda avalehelt</string>
+    <string name="speed_dial_reorder_hint">Hoia all ja lohista järjestuse muutmiseks</string>
+    <string name="speed_dial_song">Lugu</string>
+    <string name="speed_dial_title">Kinnitatud</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Iga uuendus võtab palju aega ja tööd. Ma ei palu raha: kui tahad aitäh öelda, jäta mulle GitHubis täht. Kui oled seda juba teinud, suur-suur aitäh. Head kuulamist.</string>
+    <string name="star_thanks_done">Juba tehtud, aitäh</string>
+    <string name="star_thanks_later">Hiljem</string>
+    <string name="star_thanks_logo_description">Levyra logo</string>
+    <string name="star_thanks_star">Jäta täht</string>
+    <string name="star_thanks_title">Levyra on tasuta</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Postitused</string>
+    <string name="story_post_values_1">Impordi kaust</string>
+    <string name="story_post_values_10">Failide lugemine…</string>
+    <string name="story_post_values_11">Salvestamine…</string>
+    <string name="story_post_values_12">Kas kustutada see postitus?</string>
+    <string name="story_post_values_13">Levyra eemaldab oma koopia. Algsed failid jäävad puutumata.</string>
+    <string name="story_post_values_14">Foto {n}/{total}</string>
+    <string name="story_post_values_15">Videofail</string>
+    <string name="story_post_values_16">Postitust ei õnnestunud importida</string>
+    <string name="story_post_values_17">Seda ZIP-faili ei saa avada.</string>
+    <string name="story_post_values_18">ZIP sisaldab ohtlikke teid, seega midagi ei pakitud lahti.</string>
+    <string name="story_post_values_19">Postitus on liiga suur.</string>
+    <string name="story_post_values_2">Impordi ZIP</string>
+    <string name="story_post_values_20">Muusikaga fotosid ega videot ei leitud.</string>
+    <string name="story_post_values_21">Fotod on olemas, kuid muusikafail puudub.</string>
+    <string name="story_post_values_22">Levyra ei saa neid faile lugeda.</string>
+    <string name="story_post_values_23">Vaba ruumi pole piisavalt.</string>
+    <string name="story_post_values_3">Too salvestatud postitused tagasi: kaust või ZIP fotode, kirjelduse ja muusikaga või video.</string>
+    <string name="story_post_values_4">Eelvaade</string>
+    <string name="story_post_values_5">{n} fotot</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Muusika</string>
+    <string name="story_post_values_8">Kirjeldus</string>
+    <string name="story_post_values_9">Kirjeldus puudub</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyrat teeb üks arendaja, ilma reklaami ja jälgimiseta. Kui see teeb su muusika paremaks, aitab väike annetus sel jätkata.</string>
+    <string name="support_donation_one_time">Ühekordne annetus</string>
+    <string name="support_donation_recurring">Igakuine või ühekordne</string>
+    <string name="support_donation_subtitle">Tasuta, ilma reklaami ja jälgimiseta. Annetus hoiab selle nii.</string>
+    <string name="support_donation_title">Toeta Levyrat</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">SAADAOLEVAD VÄLJUNDID</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Kanalid</string>
+    <string name="system_player_choose_output">Vali väljund</string>
+    <string name="system_player_current_output">ESITATAKSE SEADMES</string>
+    <string name="system_player_dsp_active">DSP aktiivne</string>
+    <string name="system_player_dsp_off">DSP passiivne</string>
+    <string name="system_player_external">Väline</string>
+    <string name="system_player_no_outputs">Väljundeid pole saadaval</string>
+    <string name="system_player_open_system_output">Ava süsteemivalik</string>
+    <string name="system_player_output_change_failed">Väljundit ei saanud vahetada</string>
+    <string name="system_player_output_subtitle">Tegelik helitee, mida Levyra kasutab</string>
+    <string name="system_player_output_title">Heliväljund</string>
+    <string name="system_player_release_from">Alates</string>
+    <string name="system_player_release_highlights">Peamised muudatused</string>
+    <string name="system_player_release_protection">Kaitstud värskendus</string>
+    <string name="system_player_release_protection_detail">Ametlik GitHubi APK · pakett ja allkirjastuse identiteet kinnitatud enne paigaldamist</string>
+    <string name="system_player_release_ready">Värskendus valmis</string>
+    <string name="system_player_release_to">Kuni</string>
+    <string name="system_player_sample_rates">Sagedused</string>
+    <string name="system_player_sleep_active">TAIMER AKTIIVNE</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Vali, millal muusika peaks peatuma</string>
+    <string name="system_player_sleep_ends_at">Lõpeb kell</string>
+    <string name="system_player_sleep_fade_active">Lõpu hajumine aktiivne</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Kõlar</string>
+    <string name="system_player_stream_quality">Voo kvaliteet</string>
+    <string name="system_player_switching_output">Väljundi vahetamine…</string>
+    <string name="system_player_system_managed">Androidi hallatav</string>
+    <string name="system_player_wired">Juhtmega</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Päevane kuulaja</string>
+    <string name="taste_card_early_riser">Varajane ärkaja</string>
+    <string name="taste_card_evening">Õhtune kuulaja</string>
+    <string name="taste_card_explorer">Alati uute artistide jahil.</string>
+    <string name="taste_card_loyal">Truu artistidele, keda armastad.</string>
+    <string name="taste_card_night_owl">Öökull</string>
+    <string name="taste_card_your_sound">Sinu kõla</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Heliseanss</string>
+    <string name="technical_audio_info_bit_depth">Bitisügavus</string>
+    <string name="technical_audio_info_bitrate">Bitikiirus</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Kanalid</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Koodeki ID</string>
+    <string name="technical_audio_info_confidence">Usaldusväärsus</string>
+    <string name="technical_audio_info_container">Konteiner</string>
+    <string name="technical_audio_info_delivery">Edastus</string>
+    <string name="technical_audio_info_engine">Mootor</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Ekvalaiser</string>
+    <string name="technical_audio_info_fallback">Varulahendus</string>
+    <string name="technical_audio_info_limiter">Piiraja</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Helitugevus (LUFS)</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">Puudub</string>
+    <string name="technical_audio_info_normalization">Normaliseerimine</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Väljund</string>
+    <string name="technical_audio_info_output_and_dsp">VÄLJUND JA DSP</string>
+    <string name="technical_audio_info_path">Konveier</string>
+    <string name="technical_audio_info_preamp">Eelvõimendi</string>
+    <string name="technical_audio_info_processing">Töötlus</string>
+    <string name="technical_audio_info_provider">Pakkuja</string>
+    <string name="technical_audio_info_quality">Kvaliteet</string>
+    <string name="technical_audio_info_receiver_managed">Vastuvõtja haldab</string>
+    <string name="technical_audio_info_remote_playback">Kaugesitus</string>
+    <string name="technical_audio_info_requested">Taotletud</string>
+    <string name="technical_audio_info_route">Tee</string>
+    <string name="technical_audio_info_runtime">HETKEL MÄNGIB</string>
+    <string name="technical_audio_info_sample_rate">Diskreetimissagedus</string>
+    <string name="technical_audio_info_source">ALLIKAS</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Voog</string>
+    <string name="technical_audio_info_subtitle">Reaalajas taasesituse vorming, allikas ja signaalitee</string>
+    <string name="technical_audio_info_title">Tehnilised heliandmed</string>
+    <string name="technical_audio_info_unavailable">Pole teatatud</string>
+    <string name="technical_audio_info_verified_source">Kinnitatud allikas</string>
+    <string name="technical_audio_info_virtualizer">Virtualiseerija</string>
+    <string name="technical_audio_info_volume">Helitugevus</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Artistid</string>
+    <string name="track_credits_composition">Muusika ja sõnad</string>
+    <string name="track_credits_copyright">Autoriõigus</string>
+    <string name="track_credits_empty_body">Ühendatud allikad ei märgi selle salvestuse tegijaid.</string>
+    <string name="track_credits_empty_title">Kinnitatud tegijaid pole</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Plaadifirma</string>
+    <string name="track_credits_loading">Tegijate otsimine</string>
+    <string name="track_credits_main_artist">Põhiartist</string>
+    <string name="track_credits_open_artist">Ava artist</string>
+    <string name="track_credits_other_credits">Muud tegijad</string>
+    <string name="track_credits_participating_artist">Osalev artist</string>
+    <string name="track_credits_performance">Esitajad ja muusikud</string>
+    <string name="track_credits_phonographic_copyright">Fonogrammi autoriõigus</string>
+    <string name="track_credits_production">Produktsioon ja tehnika</string>
+    <string name="track_credits_release">Väljaande teave</string>
+    <string name="track_credits_release_date">Avaldatud</string>
+    <string name="track_credits_retry">Proovi uuesti</string>
+    <string name="track_credits_source_prefix">Allikas</string>
+    <string name="track_credits_title">Loo tegijad</string>
+    <string name="track_credits_unavailable_body">Selle salvestuse tegijaid ei leitud või neid ei õnnestunud kontrollida.</string>
+    <string name="track_credits_unavailable_title">Tegijad pole saadaval</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Autor</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Ei meeldi</string>
+    <string name="track_dislike_remove_dislike">Eemalda Ei meeldi</string>
+    <string name="track_dislike_skipped">Automaatesitusel vahele jäetud</string>
+    <string name="track_dislike_undo">Võta tagasi</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Sünkroonitud laulusõnad võivad nüüd jääda otse pleierisse.</string>
+    <string name="update_release_highlights_2512_1">Videorežiimis saab valida saadaoleva kvaliteedi ning kohanduvaid vooge käsitletakse töökindlamalt.</string>
+    <string name="update_release_highlights_2512_2">Raadio, järjekord ja avastamine väldivad paremini topeltsalvestisi ning arvestavad eemaldatud lugudega.</string>
+    <string name="update_release_highlights_2512_3">Otsingu esitusloendeid ja mitme lingi jagamist on lihtsam vaadata ning hallata.</string>
+    <string name="update_release_release_from">Alates</string>
+    <string name="update_release_release_highlights">Peamised muudatused</string>
+    <string name="update_release_release_protection">Kaitstud värskendus</string>
+    <string name="update_release_release_protection_detail">Ametlik GitHubi APK · pakett ja allkirjastamise identiteet kinnitatakse enne paigaldamist</string>
+    <string name="update_release_release_ready">Värskendus valmis</string>
+    <string name="update_release_release_to">Kuni</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Sünkroonitud laulusõnad võivad nüüd jääda otse pleierisse.</string>
+    <string name="update_2512_highlight_1">Videorežiimis saab valida saadaoleva kvaliteedi ning kohanduvaid vooge käsitletakse töökindlamalt.</string>
+    <string name="update_2512_highlight_2">Raadio, järjekord ja avastamine väldivad paremini topeltsalvestisi ning arvestavad eemaldatud lugudega.</string>
+    <string name="update_2512_highlight_3">Otsingu esitusloendeid ja mitme lingi jagamist on lihtsam vaadata ning hallata.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Juurdepääs kadus — lingi uuesti</string>
+    <string name="vault_sync_file_access_refused">Rakendus ei saa failile juurdepääsu säilitada; vali muu asukoht</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Varukoopia salvestatud, sünkroonimisfaili ei uuendatud</string>
+    <string name="vault_sync_file_create">Loo sünkroonimisfail</string>
+    <string name="vault_sync_file_create_subtitle">Salvestab varukoopia Google Drive\'i või muusse pilverakendusse</string>
+    <string name="vault_sync_file_link_failed">Sünkroonimisfaili linkimine ebaõnnestus</string>
+    <string name="vault_sync_file_never_updated">Pole veel uuendatud</string>
+    <string name="vault_sync_file_paused">Uuendused on peatatud, kuni taastad või puudutad Uuenda kohe</string>
+    <string name="vault_sync_file_restore">Taasta sünkroonimisfailist</string>
+    <string name="vault_sync_file_restore_subtitle">Kontrollib faili enne andmete asendamist</string>
+    <string name="vault_sync_file_section">Muud seadmed</string>
+    <string name="vault_sync_file_steps">1. Loo sünkroonimisfail ja vali valijas Google Drive.\n2. Levyra uuendab seda pärast iga varukoopiat.\n3. Puuduta teises seadmes „Kasuta olemasolevat sünkroonimisfaili” ja taasta.</string>
+    <string name="vault_sync_file_title">Sünkroonimisfail (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Eemalda link</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra lõpetab selle uuendamise; fail jääb pilve</string>
+    <string name="vault_sync_file_update_done">Sünkroonimisfail uuendatud</string>
+    <string name="vault_sync_file_update_failed">Sünkroonimisfaili uuendamine ebaõnnestus</string>
+    <string name="vault_sync_file_update_now">Uuenda kohe</string>
+    <string name="vault_sync_file_update_now_subtitle">Kirjutab sünkroonimisfaili uue varukoopia</string>
+    <string name="vault_sync_file_updated_format">Uuendatud {time}</string>
+    <string name="vault_sync_file_use_existing">Kasuta olemasolevat sünkroonimisfaili</string>
+    <string name="vault_sync_file_use_existing_subtitle">Vali teises seadmes loodud fail</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">Importimine juba käib.</string>
+    <string name="playlist_import_dismiss">Peida importimise soovitus</string>
+    <string name="playlist_import_failure">Importimine ebaõnnestus. Kontrolli linki või varukoopiat ja proovi uuesti.</string>
+    <string name="playlist_import_failure_auth_required">Seda teenust ei saa ilma kontota lugeda. Ekspordi esitusloend faili ja impordi see siia.</string>
+    <string name="playlist_import_failure_file_malformed">Faili ei saanud lugeda. Kontrolli, et see on kehtiv esitusloendi eksport.</string>
+    <string name="playlist_import_failure_invalid_input">Linki või varukoopiat ei tuvastatud. Kontrolli seda ja proovi uuesti.</string>
+    <string name="playlist_import_failure_network">Importimisel tekkis võrguviga. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="playlist_import_failure_no_matches">Levyra kataloogist ei leitud ühilduvaid lugusid.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Selles esitusloendis pole lugusid.</string>
+    <string name="playlist_import_failure_not_a_playlist">See link viib loo, albumi või esitajani, mitte esitusloendini.</string>
+    <string name="playlist_import_failure_not_available">Seda esitusloendit ei saa lugeda. Veendu, et see on avalik ja kättesaadav.</string>
+    <string name="playlist_import_failure_provider_changed">Muusikateenus tagastas tundmatu vormingu. Proovi hiljem uuesti või kasuta ühilduvat varukoopiat.</string>
+    <string name="playlist_import_failure_rate_limited">Teenus piirab päringuid. Oota veidi ja proovi uuesti.</string>
+    <string name="playlist_import_failure_storage">Esitusloendit ei saanud salvestada. Proovi uuesti.</string>
+    <string name="playlist_import_failure_too_large">See esitusloend ületab toetatud importimislimiidi{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Seda teenust ei saa ilma kontota lugeda. Ekspordi esitusloend faili ja impordi see siia.</string>
+    <string name="playlist_import_limit_suffix">: maksimaalselt %1$d lugu</string>
+    <string name="playlist_import_started">Esitusloendi importimine…</string>
+    <string name="playlist_import_success_partial_tpl">Imporditi %1$d/%2$d lugu esitusloendisse %3$s</string>
+    <string name="playlist_import_success_tpl">Imporditi %1$d lugu esitusloendisse %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Impordi esitusloend</string>
+    <string name="playlist_import_hub_hero_title">Impordi oma esitusloend</string>
+    <string name="playlist_import_hub_hero_subtitle">Kleebi link või vali fail. Levyra tunneb teenuse ära, leiab iga salvestise ja laseb enne salvestamist ebakindlad üle vaadata.</string>
+    <string name="playlist_import_hub_input_placeholder">Kleebi esitusloendi link</string>
+    <string name="playlist_import_hub_paste">Kleebi</string>
+    <string name="playlist_import_hub_choose_file">Vali fail</string>
+    <string name="playlist_import_hub_start">Loe esitusloendit</string>
+    <string name="playlist_import_hub_detected">Tuvastati {source}</string>
+    <string name="playlist_import_hub_supported_title">Töötab koos</string>
+    <string name="playlist_import_hub_share_hint">Nõuanne: toksa Spotifys, YouTube Musicus või brauseris Jaga ja vali Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud ja Amazon Music vajavad loendite lugemiseks kontot. Ekspordi need CSV-ks ja impordi fail.</string>
+    <string name="playlist_import_hub_resume_title">Jätka importimist</string>
+    <string name="playlist_import_hub_resume">Jätka</string>
+    <string name="playlist_import_hub_discard">Loobu</string>
+    <string name="playlist_import_hub_resume_progress">Kontrollitud {done}/{total}</string>
+    <string name="playlist_import_hub_preference_title">Sobitamise eelistus</string>
+    <string name="playlist_import_hub_pref_smart">Nutikas</string>
+    <string name="playlist_import_hub_pref_local">Eelista kohalikku</string>
+    <string name="playlist_import_hub_pref_online">Eelista veebi</string>
+    <string name="playlist_import_hub_pref_smart_hint">Kasutab kohalikku faili ainult sama salvestise puhul</string>
+    <string name="playlist_import_hub_reading">Loen {source} esitusloendit</string>
+    <string name="playlist_import_hub_fetched">Loetud {done}/{total} lugu</string>
+    <string name="playlist_import_hub_fetched_unknown">Loetud {done} lugu</string>
+    <string name="playlist_import_hub_matching">Sobitan {done}/{total}</string>
+    <string name="playlist_import_hub_checking">Kontrollin ebakindlaid vasteid</string>
+    <string name="playlist_import_hub_preparing">Valmistan ülevaatust ette</string>
+    <string name="playlist_import_hub_cancel">Tühista</string>
+    <string name="playlist_import_hub_hide">Jätka taustal</string>
+    <string name="playlist_import_hub_incomplete_title">Esitusloend loeti vaid osaliselt</string>
+    <string name="playlist_import_hub_incomplete_body">Teenusest {source} õnnestus lugeda ainult {read} lugu {total}-st.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} tagastas ainult esimesed {read} lugu.</string>
+    <string name="playlist_import_hub_incomplete_hint">Täieliku loendi jaoks ekspordi see CSV-ks (nt Exportify või TuneMyMusic abil) ja impordi fail.</string>
+    <string name="playlist_import_hub_import_partial">Impordi need {read} lugu</string>
+    <string name="playlist_import_hub_review_title">Impordi ülevaatus</string>
+    <string name="playlist_import_hub_match_percent">{percent}% leitud</string>
+    <string name="playlist_import_hub_filter_all">Kõik</string>
+    <string name="playlist_import_hub_filter_matched">Leitud</string>
+    <string name="playlist_import_hub_filter_review">Üle vaadata</string>
+    <string name="playlist_import_hub_filter_missing">Puudu</string>
+    <string name="playlist_import_hub_filter_repeats">Korduvad</string>
+    <string name="playlist_import_hub_status_matched">Leitud</string>
+    <string name="playlist_import_hub_status_review">Kontrolli</string>
+    <string name="playlist_import_hub_status_missing">Ei leitud</string>
+    <string name="playlist_import_hub_status_skipped">Vahele jäetud</string>
+    <string name="playlist_import_hub_conf_exact">Täpne vaste</string>
+    <string name="playlist_import_hub_conf_excellent">Suurepärane vaste</string>
+    <string name="playlist_import_hub_conf_good">Hea vaste</string>
+    <string name="playlist_import_hub_conf_review">Vajab ülevaatust</string>
+    <string name="playlist_import_hub_conf_unresolved">Lahendamata</string>
+    <string name="playlist_import_hub_local">Kohalik</string>
+    <string name="playlist_import_hub_online">Veeb</string>
+    <string name="playlist_import_hub_repeated_note">Kordub allikas</string>
+    <string name="playlist_import_hub_collision_note">Sama vaste nagu teisel lool</string>
+    <string name="playlist_import_hub_ready_attention">{ready} valmis · {attention} vajab kontrolli</string>
+    <string name="playlist_import_hub_import_action">Impordi {count} lugu</string>
+    <string name="playlist_import_hub_accept_suggestions">Nõustu {count} soovitusega</string>
+    <string name="playlist_import_hub_merged_note">{count} korduvat kirjet lisatakse üks kord</string>
+    <string name="playlist_import_hub_playlist_name">Esitusloendi nimi</string>
+    <string name="playlist_import_hub_sheet_source">Allikas</string>
+    <string name="playlist_import_hub_sheet_selected">Valitud</string>
+    <string name="playlist_import_hub_sheet_alternatives">Teised kandidaadid</string>
+    <string name="playlist_import_hub_use_match">Kasuta seda vastet</string>
+    <string name="playlist_import_hub_search_manually">Otsi käsitsi</string>
+    <string name="playlist_import_hub_search_local">Kohalik kogu</string>
+    <string name="playlist_import_hub_search_online">Veebikataloog</string>
+    <string name="playlist_import_hub_search_placeholder">Pealkiri, esitaja</string>
+    <string name="playlist_import_hub_skip_track">Jäta lugu vahele</string>
+    <string name="playlist_import_hub_restore_auto">Taasta automaatne valik</string>
+    <string name="playlist_import_hub_no_results">Tulemusi pole</string>
+    <string name="playlist_import_hub_why_title">Miks see vaste</string>
+    <string name="playlist_import_hub_r_title_exact">Pealkiri ühtib</string>
+    <string name="playlist_import_hub_r_title_close">Pealkiri on väga sarnane</string>
+    <string name="playlist_import_hub_r_title_weak">Pealkiri on osaliselt sarnane</string>
+    <string name="playlist_import_hub_r_artist_exact">Esitaja ühtib</string>
+    <string name="playlist_import_hub_r_artist_partial">Esitaja on osaliselt sarnane</string>
+    <string name="playlist_import_hub_r_artist_featured">Allika esitaja on vaid külaline</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Teine esitaja</string>
+    <string name="playlist_import_hub_r_album_same">Sama album</string>
+    <string name="playlist_import_hub_r_album_different">Teine album või kogumik</string>
+    <string name="playlist_import_hub_r_duration">Pikkus {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Pikkus teadmata</string>
+    <string name="playlist_import_hub_r_version_match">Sama versioon</string>
+    <string name="playlist_import_hub_r_version_conflict">Teine versioon: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Otsekohene ja puhas versioon erinevad</string>
+    <string name="playlist_import_hub_r_isrc">Sama ISRC-kood</string>
+    <string name="playlist_import_hub_r_direct">Sama lugu mis allikas</string>
+    <string name="playlist_import_hub_r_song">Ametlik väljalase</string>
+    <string name="playlist_import_hub_r_video">Kasutaja üleslaaditud video</string>
+    <string name="playlist_import_hub_r_unavailable">Pole saadaval</string>
+    <string name="playlist_import_hub_summary_title">Esitusloend imporditud</string>
+    <string name="playlist_import_hub_summary_updated">Esitusloend uuendatud</string>
+    <string name="playlist_import_hub_summary_imported">Imporditud {count} lugu</string>
+    <string name="playlist_import_hub_summary_skipped">{count} vahele jäetud</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} ei leitud</string>
+    <string name="playlist_import_hub_summary_review">{count} vajab ülevaatust</string>
+    <string name="playlist_import_hub_summary_manual">{count} muutsid sina</string>
+    <string name="playlist_import_hub_view_playlist">Vaata esitusloendit</string>
+    <string name="playlist_import_hub_fix_missing">Paranda puuduvad</string>
+    <string name="playlist_import_hub_retry_unresolved">Proovi lahendamata uuesti</string>
+    <string name="playlist_import_hub_copy_report">Kopeeri aruanne</string>
+    <string name="playlist_import_hub_report_copied">Aruanne kopeeritud</string>
+    <string name="playlist_import_hub_done">Valmis</string>
+    <string name="playlist_import_hub_failure_title">Importimist ei saanud jätkata</string>
+    <string name="playlist_import_hub_retry">Proovi uuesti</string>
+    <string name="playlist_import_hub_back">Tagasi</string>
+    <string name="playlist_import_hub_f_unsupported">Seda teenust ei saa ilma kontota lugeda. Ekspordi esitusloend faili ja impordi see siia.</string>
+    <string name="playlist_import_hub_f_auth">{source} vajab loendite lugemiseks kontot. Levyra ei küsi seda kunagi: ekspordi loend CSV-ks ja impordi fail.</string>
+    <string name="playlist_import_hub_f_not_playlist">See link viib loo, albumi või esitajani, mitte esitusloendini.</string>
+    <string name="playlist_import_hub_f_rate_limited">Teenus piirab päringuid. Oota veidi ja proovi uuesti.</string>
+    <string name="playlist_import_hub_f_malformed">Faili ei saanud lugeda. Kontrolli, et see on kehtiv esitusloendi eksport.</string>
+    <string name="playlist_import_hub_f_no_tracks">Selles esitusloendis pole lugusid.</string>
+    <string name="playlist_import_hub_change_match">Muuda vastet</string>
+    <string name="playlist_import_hub_change_match_conflict">See lugu on juba esitusloendis.</string>
+    <string name="playlist_import_hub_status_description">Vaste olek: {status}</string>
+    <string name="playlist_import_hub_import_another">Impordi teine esitusloend</string>
+    <string name="playlist_import_hub_status_error">Otsing pole saadaval</string>
+</resources>

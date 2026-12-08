@@ -149,10 +149,10 @@ I develop Levyra independently alongside contributors who translate the app into
 
 ## Translations
 
-Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser without any Git setup.
+Contributors have translated Levyra into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on Crowdin without any Git setup. The [localization guide](docs/LOCALIZATION.md) covers the details.
 
 <div align="center">
-  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture>
+  <a href="https://crowdin.com/project/levyra"><picture>
     <source media="(max-width: 640px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-mobile-light.svg?v=1">
     <source media="(max-width: 640px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/levyra-translations-chart-mobile.svg?v=1">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-translations-chart-light.svg?v=1">
@@ -162,7 +162,7 @@ Contributors have translated Levyra into **47 languages** across Android, Window
 </div>
 
 <p align="center">
-  <a href="https://hosted.weblate.org/projects/levyra/android/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-weblate-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-weblate-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-weblate.svg?v=m3-sky-1" alt="Help translate Levyra on Weblate"></picture></a>
+  <a href="https://crowdin.com/project/levyra"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/levyra-crowdin-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/levyra-crowdin-light.svg?v=m3-sky-1"><img src="docs/assets/levyra-crowdin.svg?v=m3-sky-1" alt="Help translate Levyra on Weblate"></picture></a>
 </p>
 
 ## Contributing

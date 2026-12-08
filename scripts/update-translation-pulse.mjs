@@ -1,11 +1,11 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const RESOURCE_ROOT = 'app/src/main/res'
-const BASE_STRINGS = join(RESOURCE_ROOT, 'values', 'strings.xml')
-const LOCALE_CONFIG = join(RESOURCE_ROOT, 'xml', 'locales_config.xml')
+const L10N_ROOTS = ['l10n/app', 'l10n/desktop']
+const APP_L10N_ROOT = 'l10n/app'
+const LOCALE_CONFIG = join('app', 'src', 'main', 'res', 'xml', 'locales_config.xml')
 const ASSET_DIR = 'docs/assets'
-const STRING_CATALOG_DIR = 'app/src/main/java/com/luc4n3x/levyra/ui/i18n'
+const NEUTRAL_SHARE = 0.25
 
 const escapeXml = value => String(value)
   .replaceAll('&', '&amp;')
@@ -26,18 +26,33 @@ const qualifierToTag = name => {
     : suffix
 }
 
-const readStringKeys = xml => {
-  const pattern = /<string\s+name="([^"]+)"([^>]*)>/g
-  const keys = new Set()
+const decodeValue = raw => raw.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, escape) => {
+  if (escape.length === 5) return String.fromCharCode(parseInt(escape.slice(1), 16))
+  return escape === 'n' ? '\n' : escape
+})
+
+const readStringValues = xml => {
+  const pattern = /<string\s+name="([^"]+)"([^>]*)>([\s\S]*?)<\/string>/g
+  const values = new Map()
   for (const match of xml.matchAll(pattern)) {
-    if (!match[2].includes('translatable="false"')) keys.add(match[1])
+    if (!match[2].includes('translatable="false"')) values.set(match[1], decodeValue(match[3]))
   }
-  return keys
+  return values
 }
 
-const readLocalizedKeys = xml => {
-  const pattern = /<string\s+name="([^"]+)"/g
-  return new Set(Array.from(xml.matchAll(pattern), match => match[1]))
+const readDirectoryValues = async dir => {
+  const values = new Map()
+  let files = []
+  try {
+    files = (await readdir(dir)).filter(name => name.endsWith('.xml')).sort()
+  } catch {
+    return values
+  }
+  for (const file of files) {
+    const xml = await readFile(join(dir, file), 'utf8')
+    for (const [key, value] of readStringValues(xml)) values.set(key, value)
+  }
+  return values
 }
 
 // Curated native display names & codes
@@ -91,65 +106,59 @@ const LOCALE_META = {
   'he': { name: 'עברית', code: 'HE' }
 }
 
-const countCatalogStrings = async () => {
-  const keys = new Set()
-  for (const file of await readdir(STRING_CATALOG_DIR)) {
-    if (!file.endsWith('.kt')) continue
-    const source = await readFile(join(STRING_CATALOG_DIR, file), 'utf8')
-    for (const match of source.matchAll(/get\(\) = value\("([^"]+)"\)/g)) keys.add(match[1])
-    for (const block of source.matchAll(/KeyOrder\s*=\s*listOf\(([\s\S]*?)\)/g)) {
-      for (const key of block[1].matchAll(/"([^"]+)"/g)) keys.add(key[1])
-    }
-  }
-  return keys.size
-}
-
 const collectRepositoryCoverage = async () => {
-  const [baseXml, localeConfig, entries] = await Promise.all([
-    readFile(BASE_STRINGS, 'utf8'),
-    readFile(LOCALE_CONFIG, 'utf8'),
-    readdir(RESOURCE_ROOT, { withFileTypes: true })
-  ])
-
-  const expectedKeys = readStringKeys(baseXml)
-  if (expectedKeys.size === 0) throw new Error('No translatable Android strings found')
-
+  const localeConfig = await readFile(LOCALE_CONFIG, 'utf8')
   const localePattern = /<locale\s+android:name="([^"]+)"\s*\/>/g
   const localeTags = Array.from(localeConfig.matchAll(localePattern), match => match[1])
   if (localeTags.length === 0) throw new Error('No Android locales found')
 
-  const localizedFiles = new Map()
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !entry.name.startsWith('values-')) continue
-    const tag = canonicalTag(qualifierToTag(entry.name))
-    try {
-      const xml = await readFile(join(RESOURCE_ROOT, entry.name, 'strings.xml'), 'utf8')
-      localizedFiles.set(tag, readLocalizedKeys(xml))
-    } catch {}
+  const sources = []
+  for (const root of L10N_ROOTS) {
+    const source = await readDirectoryValues(join(root, 'values'))
+    if (source.size === 0) throw new Error(`No translatable strings found in ${root}/values`)
+    const locales = new Map()
+    const entries = await readdir(root, { withFileTypes: true })
+    for (const entry of entries) {
+      if (!entry.isDirectory() || !entry.name.startsWith('values-')) continue
+      locales.set(canonicalTag(qualifierToTag(entry.name)), await readDirectoryValues(join(root, entry.name)))
+    }
+    sources.push({ source, locales })
   }
+
+  const stringCount = sources.reduce((sum, item) => sum + item.source.size, 0)
+  const appSource = sources[0]
+  const neutralKeys = new Map(sources.map(({ source, locales }) => {
+    const neutral = new Set()
+    for (const [key, english] of source) {
+      let identical = 0
+      for (const values of locales.values()) if (values.get(key) === english) identical += 1
+      if (locales.size > 0 && identical / locales.size >= NEUTRAL_SHARE) neutral.add(key)
+    }
+    return [source, neutral]
+  }))
 
   const languages = localeTags.map(code => {
     const canon = canonicalTag(code)
     const meta = LOCALE_META[canon] || { name: code, code: code.toUpperCase() }
     if (canon === 'en') {
-      return {
-        name: meta.name,
-        code: meta.code,
-        percent: 100,
-        translated: expectedKeys.size,
-        total: expectedKeys.size
+      return { name: meta.name, code: meta.code, percent: 100, translated: stringCount, total: stringCount }
+    }
+    let translated = 0
+    for (const { source, locales } of sources) {
+      const own = locales.get(canon) || new Map()
+      const base = locales.get(canon.split('-')[0]) || new Map()
+      const neutral = neutralKeys.get(source)
+      for (const [key, english] of source) {
+        const value = own.get(key) ?? base.get(key)
+        if (value !== undefined && (value !== english || neutral.has(key))) translated += 1
       }
     }
-
-    const baseLocalized = localizedFiles.get(canon.split('-')[0]) || new Set()
-    const localized = new Set([...baseLocalized, ...(localizedFiles.get(canon) || [])])
-    const translated = Array.from(expectedKeys).filter(key => localized.has(key)).length
     return {
       name: meta.name,
       code: meta.code,
-      percent: (translated / expectedKeys.size) * 100,
+      percent: (translated / stringCount) * 100,
       translated,
-      total: expectedKeys.size
+      total: stringCount
     }
   })
 
@@ -159,8 +168,8 @@ const collectRepositoryCoverage = async () => {
   return {
     languages,
     globalPercent: total === 0 ? 0 : (translated / total) * 100,
-    stringCount: expectedKeys.size,
-    catalogCount: await countCatalogStrings()
+    stringCount,
+    catalogCount: stringCount
   }
 }
 

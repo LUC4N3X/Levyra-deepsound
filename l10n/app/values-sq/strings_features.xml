@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Lidhje të zbuluara: {n}</string>
+    <string name="bulk_link_capture_duplicates">Dublikata: {n}</string>
+    <string name="bulk_link_capture_found">Këngë të gjetura: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Në këto lidhje nuk u njoh asnjë këngë</string>
+    <string name="bulk_link_capture_playlist_name">Lidhjet e mbledhura</string>
+    <string name="bulk_link_capture_resolving">Lidhje për t’u kontrolluar: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Ruaj listën e luajtjes</string>
+    <string name="bulk_link_capture_title">Më shumë lidhje</string>
+    <string name="bulk_link_capture_unrecognized">Të panjohura: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Altoparlantë virtualë për kufje. Opsionale; tingulli origjinal kur është çaktivizuar.</string>
+    <string name="headphone_audio_title">Hapësira në kufje</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Shkarkon përkohësisht këngët e radhës në memorien e përkohshme, që dëgjimi të vazhdojë edhe me lidhje të paqëndrueshme. Mund të përdorë më shumë të dhëna dhe hapësirë.</string>
+    <string name="advanced_prefetch_mobile_description">Parangarko këngët e radhës edhe me të dhëna celulare. Mund të konsumojë shumë të dhëna.</string>
+    <string name="advanced_prefetch_mobile_title">Përdor të dhënat celulare</string>
+    <string name="advanced_prefetch_off">Joaktiv</string>
+    <string name="advanced_prefetch_title">Parangarkim i avancuar</string>
+    <string name="advanced_prefetch_tracks_template">Këngë: {count}</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Më shumë nga %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Anulo shkarkimin</string>
+    <string name="artist_catalog_cancel_download_body">Këngët e shkarkuara mbeten në pajisje. Ato në radhë nuk do të shkarkohen.</string>
+    <string name="artist_catalog_cancel_download_title">Të anulohet shkarkimi?</string>
+    <string name="artist_catalog_download_all_songs">Shkarko të gjitha këngët</string>
+    <string name="artist_catalog_download_started_hint">Shkarkimi nisi. Prek sërish Shkarko për ta anuluar</string>
+    <string name="artist_catalog_keep_downloading">Vazhdo</string>
+    <string name="artist_catalog_play_all_songs">Luaj të gjitha këngët</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Luajtja</string>
+    <string name="audio_tabs_smart">Smart</string>
+    <string name="audio_tabs_sound">Zëri</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Këngë të analizuara</string>
+    <string name="auto_mix_analysis_cache">Memoria e analizave</string>
+    <string name="auto_mix_automatic">Stil automatik</string>
+    <string name="auto_mix_automatic_detail">Zgjedh beat mix, lak, bass swap ose filter sweep për çdo çift këngësh</string>
+    <string name="auto_mix_balanced">I balancuar</string>
+    <string name="auto_mix_beats">rrahje</string>
+    <string name="auto_mix_cancel">Anulo</string>
+    <string name="auto_mix_clear">Pastro</string>
+    <string name="auto_mix_club">Klub</string>
+    <string name="auto_mix_crossfade">Shkrirje e kryqëzuar</string>
+    <string name="auto_mix_delete">Fshi</string>
+    <string name="auto_mix_description">Kalime të sinkronizuara me ritmin, të analizuara në këtë pajisje. Kur dy këngë nuk përshtaten, përdoret një shkrirje e zakonshme.</string>
+    <string name="auto_mix_download">Shkarko</string>
+    <string name="auto_mix_downloading">Po shkarkohet</string>
+    <string name="auto_mix_failed">Shkarkimi dështoi</string>
+    <string name="auto_mix_gapless">Pa pauza</string>
+    <string name="auto_mix_harmonic">Miksim harmonik</string>
+    <string name="auto_mix_harmonic_detail">Preferon kalimet ndërmjet tonaliteteve të përputhshme</string>
+    <string name="auto_mix_installed">I instaluar</string>
+    <string name="auto_mix_intensity">Intensiteti i miksimit</string>
+    <string name="auto_mix_key">Tonaliteti</string>
+    <string name="auto_mix_length">Kohëzgjatja</string>
+    <string name="auto_mix_loop">Lak</string>
+    <string name="auto_mix_model">Modeli neural i rrahjeve</string>
+    <string name="auto_mix_model_detail">Shkarkim opsional. Përmirëson zbulimin e rrahjeve dhe të kohëve të forta; pa të përdoret analiza e sinjalit.</string>
+    <string name="auto_mix_neural">Analizë neurale</string>
+    <string name="auto_mix_not_installed">I painstaluar</string>
+    <string name="auto_mix_now_playing">Po luhet tani</string>
+    <string name="auto_mix_off">Joaktive</string>
+    <string name="auto_mix_phase_analyzing">Po analizohen këngët</string>
+    <string name="auto_mix_phase_fallback">Po përdoret shkrirja e zakonshme</string>
+    <string name="auto_mix_phase_idle">Në pritje të kalimit të radhës</string>
+    <string name="auto_mix_phase_mixing">Po miksohet</string>
+    <string name="auto_mix_phase_off">AutoMix është joaktiv</string>
+    <string name="auto_mix_phase_ready">Kalimi është gati</string>
+    <string name="auto_mix_phase_unavailable">Në pauzë: nuk përputhet me cilësimet aktuale të luajtjes</string>
+    <string name="auto_mix_signal">Analizë e sinjalit</string>
+    <string name="auto_mix_smart_loop_detail">Përsërit 4 deri në 32 rrahje të fundit kur kënga tjetër ka nevojë për hyrje më të gjatë</string>
+    <string name="auto_mix_studio_detail">Pamje e drejtpërdrejtë e kalimit aktual</string>
+    <string name="auto_mix_subtle">I butë</string>
+    <string name="auto_mix_tempo_change">Ndryshimi i tempos</string>
+    <string name="auto_mix_transition">Kalimi</string>
+    <string name="auto_mix_transition_point">Pika e kalimit</string>
+    <string name="auto_mix_transitions">Kalimet</string>
+    <string name="auto_mix_unsupported">Nuk përfshihet në këtë version. Përdoret analiza e sinjalit.</string>
+    <string name="auto_mix_up_next">Në vijim</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Download liked songs automatically</string>
+    <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
+    <string name="automation_automation">Automation</string>
+    <string name="automation_bedtime">Bedtime schedule</string>
+    <string name="automation_bedtime_subtitle">Start the sleep timer automatically</string>
+    <string name="automation_bluetooth_resume">Resume playback on Bluetooth reconnect</string>
+    <string name="automation_bluetooth_resume_subtitle">Only after a pause caused by losing the audio device</string>
+    <string name="automation_choose_csv">Choose CSV</string>
+    <string name="automation_duration">Duration</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Lower the volume before playback stops</string>
+    <string name="automation_import_failed">Import failed</string>
+    <string name="automation_importing">Importing…</string>
+    <string name="automation_matched">Matched</string>
+    <string name="automation_pause_on_mute">Pause when volume is muted</string>
+    <string name="automation_pause_on_mute_subtitle">Pause playback when the media volume reaches zero</string>
+    <string name="automation_playlist_name_label">Playlist name</string>
+    <string name="automation_repeat">Repeat</string>
+    <string name="automation_skip_unrecoverable">Skip track after unrecoverable playback error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Only after the normal recovery attempts have failed</string>
+    <string name="automation_spotify_csv_subtitle">Create a playlist from an exported Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Import from Spotify</string>
+    <string name="automation_start_time">Start time</string>
+    <string name="automation_unmatched">Not matched</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Çfarë dëgjon çdo qytet tani</string>
+    <string name="city_charts_title">Listat e qyteteve</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Sipas humorit, zhanrit, dekadës</string>
+    <string name="curated_collections_browse_title">Më shumë playlista</string>
+    <string name="curated_collections_decades_subtitle">Muzika ndër dekada</string>
+    <string name="curated_collections_decades_title">Dekadat</string>
+    <string name="curated_collections_everyday_subtitle">Playlist për ditën tënde</string>
+    <string name="curated_collections_everyday_title">Për çdo moment</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Playlist të përzgjedhura</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Kjo listë nuk u ngarkua</string>
+    <string name="daily_top100_global">Bota</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Provo përsëri</string>
+    <string name="daily_top100_subtitle">Këngët më të dëgjuara, vend pas vendi</string>
+    <string name="daily_top100_title">Top 100 · Sot</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktiv</string>
+    <string name="device_integration_atomic_island_detail">Titulli, artisti dhe koha e kaluar në ishull</string>
+    <string name="device_integration_automatic">Menaxhohet nga sistemi</string>
+    <string name="device_integration_background_detail">Hap cilësimet e baterisë dhe të nisjes automatike të telefonit që sistemi të mos e ndalojë kurrë muzikën në sfond.</string>
+    <string name="device_integration_background_title">Luajtja në sfond</string>
+    <string name="device_integration_notifications_off">Njoftimet për Levyra janë të çaktivizuara</string>
+    <string name="device_integration_now_bar_detail">Luajtja në Now Bar të ekranit të kyçjes përmes MediaSession</string>
+    <string name="device_integration_open_notifications">Cilësimet e njoftimeve</string>
+    <string name="device_integration_oplus_lyrics_detail">Tekste me kohë për panelin multimedial të sistemit</string>
+    <string name="device_integration_standard_detail">Kontrolle në njoftim, në ekranin e kyçjes, me Bluetooth dhe në Android Auto përmes MediaSession</string>
+    <string name="device_integration_subtitle">Levyra njeh telefonin tënd dhe përdor automatikisht funksionet multimediale që sistemi ofron vërtet.</string>
+    <string name="device_integration_super_island_detail">Tekste të sinkronizuara dhe përparim në ishull gjatë luajtjes</string>
+    <string name="device_integration_title">Integrimi me pajisjen</string>
+    <string name="device_integration_unavailable">Nuk ofrohet në këtë pajisje</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Zbulo për ty</string>
+    <string name="discovery_values_1">Muzikë e re e zgjedhur sipas shijes sate</string>
+    <string name="discovery_values_10">U shtua te zbulimet e javës</string>
+    <string name="discovery_values_11">Të ruajtura këtë javë</string>
+    <string name="discovery_values_12">Publikim i ri</string>
+    <string name="discovery_values_13">Nga një artist që ndjek</string>
+    <string name="discovery_values_14">Sepse dëgjon {track}</string>
+    <string name="discovery_values_15">Artistë të ngjashëm</string>
+    <string name="discovery_values_16">Në trend pranë teje</string>
+    <string name="discovery_values_17">Zgjedhja e redaksisë</string>
+    <string name="discovery_values_18">Po kërkoj muzikë të re për ty…</string>
+    <string name="discovery_values_19">Rekomandimet nuk u ngarkuan.</string>
+    <string name="discovery_values_2">Fillo të zbulosh</string>
+    <string name="discovery_values_20">Provo përsëri</string>
+    <string name="discovery_values_21">Për tani i ke parë të gjitha. Kthehu më vonë për propozime të reja.</string>
+    <string name="discovery_values_22">Pjesa paraprake nuk është e disponueshme për këtë këngë.</string>
+    <string name="discovery_values_23">Rrëshqit djathtas për ta ruajtur, majtas për ta kapërcyer</string>
+    <string name="discovery_values_24">Hap zbulimet e ruajtura</string>
+    <string name="discovery_values_25">{title} nga {artist}</string>
+    <string name="discovery_values_26">Kënga nuk u ruajt.</string>
+    <string name="discovery_values_27">Mbyll</string>
+    <string name="discovery_values_28">Propozime të reja</string>
+    <string name="discovery_values_29">Po ngarkohet pjesa paraprake…</string>
+    <string name="discovery_values_3">Ruaj</string>
+    <string name="discovery_values_30">Zbulimi yt i përditshëm</string>
+    <string name="discovery_values_31">Ngjan me {track} nga {artist}</string>
+    <string name="discovery_values_32">Për fansat e {artist}</string>
+    <string name="discovery_values_4">Kapërce</string>
+    <string name="discovery_values_5">Zhbëj</string>
+    <string name="discovery_values_6">Luaj pjesën paraprake</string>
+    <string name="discovery_values_7">Ndalo pjesën paraprake</string>
+    <string name="discovery_values_8">Luaj këngën e plotë</string>
+    <string name="discovery_values_9">Zbulimet e javës</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Shkarkuar %1$d nga %2$d</string>
+    <string name="download_progress_failed_pattern">%1$d dështuan</string>
+    <string name="download_progress_minimize">Minimizo</string>
+    <string name="download_progress_open_downloads">Hap shkarkimet</string>
+    <string name="download_progress_queued_pattern">Në radhë: %1$d</string>
+    <string name="download_progress_show_details">Shfaq detajet e shkarkimeve</string>
+    <string name="download_progress_total_pattern">Gjithsej %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Më e mira në dispozicion</string>
+    <string name="download_quality_checking">Po kontrollohen cilësitë e disponueshme</string>
+    <string name="download_quality_checking_more">Po kontrollohen burime të tjera…</string>
+    <string name="download_quality_compact">Kursim të dhënash</string>
+    <string name="download_quality_compressed">I kompresuar</string>
+    <string name="download_quality_error_body">Kontrollo lidhjen dhe provo sërish.</string>
+    <string name="download_quality_error_title">Cilësitë nuk u kontrolluan dot</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Cilësi e lartë</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Cilësia e zgjedhur nuk është më e disponueshme. Provo sërish ose zgjidh një tjetër.</string>
+    <string name="download_quality_retry">Provo sërish</string>
+    <string name="download_quality_standard">Cilësi standarde</string>
+    <string name="download_quality_title">Cilësia e shkarkimit</string>
+    <string name="download_quality_unavailable_body">Kjo këngë nuk mund të ruhet tani nga asnjë burim i disponueshëm.</string>
+    <string name="download_quality_unavailable_title">Asnjë burim i shkarkueshëm</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Ta heqësh këtë këngë nga shkarkimet?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Muzikë e re</string>
+    <string name="editorial_pick_label_happy">Vibe pozitive</string>
+    <string name="editorial_pick_label_rising">Në ngritje</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Hite virale</string>
+    <string name="editorial_pick_title_fresh">Të rejat e javës</string>
+    <string name="editorial_pick_title_happy">Humor i mirë</string>
+    <string name="editorial_pick_title_rising">Artistë në ngritje</string>
+    <string name="editorial_pick_title_urban">Rap dhe R&amp;B</string>
+    <string name="editorial_pick_title_viral">Virale tani</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Rikthim dhe përmirësim</string>
+    <string name="enhanced_audio_subtitle">Rikthen detajet e humbura gjatë kompresimit me humbje dhe e lë transmetimin origjinal të paprekur kur përmirësimi nuk ndihmon.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} ditë më parë</string>
+    <string name="explore_editorial_hours_ago">{count} orë më parë</string>
+    <string name="explore_editorial_just_now">Tani</string>
+    <string name="explore_editorial_minutes_ago">{count} min më parë</string>
+    <string name="explore_editorial_news_more">Më shumë lajme</string>
+    <string name="explore_editorial_news_title">Lajme muzikore</string>
+    <string name="explore_editorial_read_story">Lexo artikullin</string>
+    <string name="explore_editorial_releases_title">Publikimet e javës</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mikse nga ajo që dëgjon</string>
+    <string name="explore_for_you_title">Për ty</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Device tune</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Import</string>
+    <string name="playlist_import_copy_body">Paste a playlist link from a supported music service or the contents of a compatible backup. Levyra will identify the tracks and create a playlist in your library.</string>
+    <string name="playlist_import_copy_cancel">Cancel</string>
+    <string name="playlist_import_copy_note">Imported tracks are matched to Levyra\'s catalog for reliable playback.</string>
+    <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
+    <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
+    <string name="playlist_import_copy_title">Import playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Gjithmonë</string>
+    <string name="fresh_discovery_allow_favorites_description">Këngët e preferuara mund të shfaqen edhe nëse i keni dëgjuar</string>
+    <string name="fresh_discovery_allow_favorites_title">Lejo të preferuarat</string>
+    <string name="fresh_discovery_days30">30 ditë</string>
+    <string name="fresh_discovery_days7">7 ditë</string>
+    <string name="fresh_discovery_days90">90 ditë</string>
+    <string name="fresh_discovery_description">Nuk i ripropozon këngët e dëgjuara më parë në rekomandime dhe në radhët automatike. Këngët që zgjidhni vetë luhen gjithmonë.</string>
+    <string name="fresh_discovery_title">Zbulime të freskëta</string>
+    <string name="fresh_discovery_window_description">Këngët e dëgjuara në këtë periudhë kapërcehen</string>
+    <string name="fresh_discovery_window_title">Periudha e përjashtimit</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Të dhënat e listës: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Xhaz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Po përgatisim listën…</string>
+    <string name="genre_chart_shelf_subtitle">Listat sipas zhanrit</string>
+    <string name="genre_chart_shelf_title">Hitet sipas zhanrit</string>
+    <string name="genre_chart_show_all">Shfaq të gjitha</string>
+    <string name="genre_chart_show_less">Shfaq më pak</string>
+    <string name="genre_chart_subtitle">Këngët më të dëgjuara të zhanrit</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Teksti: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Zhanri shkurt</string>
+    <string name="genre_discovery_albums_title">Albumet më të dashura</string>
+    <string name="genre_discovery_apple_credit">Përzgjedhje editoriale: Apple Music</string>
+    <string name="genre_discovery_artists_title">Artistë për të zbuluar</string>
+    <string name="genre_discovery_read_less">Shfaq më pak</string>
+    <string name="genre_discovery_read_more">Lexo më shumë</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Videoklipe muzikore në trend</string>
+    <string name="home_video_shelf_title">Videoklipe të reja muzikore</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Të gjitha gjuhët</string>
+    <string name="language_picker_clear_search">Pastro kërkimin</string>
+    <string name="language_picker_greeting">Përshëndetje</string>
+    <string name="language_picker_no_results">Nuk u gjet asnjë gjuhë</string>
+    <string name="language_picker_search">Kërko gjuhën</string>
+    <string name="language_picker_suggested">Të sugjeruara</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Ende nuk ka albume</string>
+    <string name="library_empty_values_1">Ruaj një album dhe do të shfaqet këtu.</string>
+    <string name="library_empty_values_2">Ende nuk ka artistë</string>
+    <string name="library_empty_values_3">Ndiq një artist për ta pasur pranë.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">SË FUNDI</string>
+    <string name="queue_section_played">Të luajtura</string>
+    <string name="queue_section_up_next">Në vijim</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Reklamë</string>
+    <string name="live_radio_reconnecting">Po rilidhet…</string>
+    <string name="live_radio_song_artwork_subtitle">Shfaq kopertinën e këngës që po transmetohet në Android Auto, njoftime dhe ekranin e kyçjes në vend të logos së stacionit.</string>
+    <string name="live_radio_song_artwork_title">Kopertina e këngës në radio</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Po shfaqen stacionet e ruajtura ndërsa katalogu rilidhet</string>
+    <string name="live_radio_categories">Kategoritë</string>
+    <string name="live_radio_category_labels_0">Popullore</string>
+    <string name="live_radio_category_labels_1">Muzikë</string>
+    <string name="live_radio_category_labels_10">Lajme</string>
+    <string name="live_radio_category_labels_11">Bisedë</string>
+    <string name="live_radio_category_labels_12">Sport</string>
+    <string name="live_radio_category_labels_13">Lokale</string>
+    <string name="live_radio_category_labels_14">Mbarë botën</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Elektronike</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Xhaz</string>
+    <string name="live_radio_category_labels_9">Klasike</string>
+    <string name="live_radio_countries">Vendet</string>
+    <string name="live_radio_explore_subtitle">Stacione live</string>
+    <string name="live_radio_internet_required">Për të luajtur radio live nevojitet lidhje interneti</string>
+    <string name="live_radio_languages">Gjuhët</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Ngarko më shumë</string>
+    <string name="live_radio_no_stations">Nuk ka stacione live që përputhen</string>
+    <string name="live_radio_popular_in">Popullore në %s</string>
+    <string name="live_radio_search_hint">Kërko sipas emrit, vendit, etiketës ose gjuhës</string>
+    <string name="live_radio_stream_unavailable">Transmetimi live nuk është i disponueshëm</string>
+    <string name="live_radio_subtitle">Stacione live nga e gjithë bota</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Mbarë botën</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Më shumë opsione sinkronizimi</string>
+    <string name="lyrics_sync_apply">Zbato</string>
+    <string name="lyrics_sync_device_scope">Vonesa e daljes audio</string>
+    <string name="lyrics_sync_device_scope_hint">Vlen për të gjitha këngët në këtë dalje audio</string>
+    <string name="lyrics_sync_earlier_action">Teksti më herët</string>
+    <string name="lyrics_sync_earlier_state_template">Teksti {value} më herët</string>
+    <string name="lyrics_sync_hint">Vlerat pozitive e vonojnë tekstin, ato negative e shfaqin më herët.</string>
+    <string name="lyrics_sync_in_sync">Teksti u sinkronizua</string>
+    <string name="lyrics_sync_invalid_input">Fut një vlerë nga −30 deri në +30 sekonda</string>
+    <string name="lyrics_sync_later_action">Teksti më vonë</string>
+    <string name="lyrics_sync_later_state_template">Teksti {value} më vonë</string>
+    <string name="lyrics_sync_manual_label">Sekonda</string>
+    <string name="lyrics_sync_title">Sinkronizimi i tekstit</string>
+    <string name="lyrics_sync_track_scope">Kjo këngë</string>
+    <string name="lyrics_sync_track_scope_hint">Ruajtur vetëm për këtë këngë</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automatik (sipas gjuhës)</string>
+    <string name="music_region_title">Rajoni muzikor</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Nga {author}</string>
+    <string name="news_reader_close">Mbyll</string>
+    <string name="news_reader_read_on">Lexo në {source}</string>
+    <string name="news_reader_reading_time">{count} min lexim</string>
+    <string name="news_reader_unavailable">Teksti i plotë i këtij lajmi nuk është ende i disponueshëm këtu.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Barazon volumin mes këngëve me një nivel të vetëm fiks për këngë, që pjesët e qeta dhe të forta të mbeten siç janë regjistruar.</string>
+    <string name="volume_normalization_title">Normalizimi i volumit</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Më të dëgjuarat</string>
+    <string name="offline_queue_offline_mixes">Mikse jashtë linje</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Zgjidh nga 1 deri në {max} këngët e ardhshme.</string>
+    <string name="offline_queue_prefetch_custom_title">Numër i personalizuar këngësh</string>
+    <string name="offline_queue_preloading">Parangarkimi</string>
+    <string name="offline_queue_recently_downloaded">Shkarkuar së fundi</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Vendos si do të ndihet Levyra. E sheh menjëherë.</string>
+    <string name="onboarding_appearance_dark">I errët</string>
+    <string name="onboarding_appearance_dark_body">I thellë dhe zhytës, për mbrëmjen</string>
+    <string name="onboarding_appearance_footnote">Mund ta ndryshosh kur të duash te Theme Studio.</string>
+    <string name="onboarding_appearance_light">I çelët</string>
+    <string name="onboarding_appearance_light_body">I ndritshëm dhe i qartë, për ditën</string>
+    <string name="onboarding_appearance_title">Zgjidh stilin tënd</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Zgjidh të paktën 3 artistë që të pëlqejnë. Ata do të udhëheqin zbulimet e tua.</string>
+    <string name="onboarding_artist_empty">Nuk u gjetën artistë në këto sugjerime.</string>
+    <string name="onboarding_artist_title">Muzika jote fillon këtu</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Zbulo artistë, publikime të reja dhe muzikë që të përshtatet.</string>
+    <string name="onboarding_intro_title">Sipas shijes tënde</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">E re: lidh YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Lidh YouTube Music dhe gjej listat, këngët që të pëlqejnë dhe bibliotekën tënde.</string>
+    <string name="onboarding_youtube_music_checking">Po kontrollohet llogaria…</string>
+    <string name="onboarding_youtube_music_connect">Lidh YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">Shfleto dhe importo listat dhe këngët e preferuara kur të duash.</string>
+    <string name="onboarding_youtube_music_connected_title">Llogaria u lidh</string>
+    <string name="onboarding_youtube_music_generic_error">Lidhja dështoi. Provo përsëri ose vazhdo pa llogari.</string>
+    <string name="onboarding_youtube_music_login">Hyr në YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Music nuk është i disponueshëm. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="onboarding_youtube_music_optional_body">Levyra funksionon edhe pa llogari. Mund ta lidhësh më vonë te Cilësimet.</string>
+    <string name="onboarding_youtube_music_optional_title">Plotësisht opsionale</string>
+    <string name="onboarding_youtube_music_retry">Provo përsëri</string>
+    <string name="onboarding_youtube_music_secure_body">Hyn në faqen e Google, jo në një formular të Levyra. Sesioni mbetet i enkriptuar në këtë pajisje.</string>
+    <string name="onboarding_youtube_music_secure_title">Hyr me Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Hyrja nuk u përfundua. Provo përsëri ose vazhdo pa llogari.</string>
+    <string name="onboarding_youtube_music_skip">Vazhdo pa llogari</string>
+    <string name="onboarding_youtube_music_title">Muzika jote, edhe këtu</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">I ndritshëm</string>
+    <string name="orbit_eq_center">Qendra</string>
+    <string name="orbit_eq_compare">Mbaj shtypur për krahasim</string>
+    <string name="orbit_eq_forward">I afërt</string>
+    <string name="orbit_eq_headroom">Rezervë</string>
+    <string name="orbit_eq_open">I hapur</string>
+    <string name="orbit_eq_pad_description">Orbita e tingullit</string>
+    <string name="orbit_eq_reset_poles">Rivendos polet</string>
+    <string name="orbit_eq_save">Ruaj si profil</string>
+    <string name="orbit_eq_subtitle">Tërhiq pikën: sa më afër skajit, aq më i fortë toni</string>
+    <string name="orbit_eq_title">Orbita</string>
+    <string name="orbit_eq_warm">I ngrohtë</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Profili aktiv</string>
+    <string name="parametric_eq_add_band">Shto filtër</string>
+    <string name="parametric_eq_bands">Filtrat</string>
+    <string name="parametric_eq_frequency">Frekuenca</string>
+    <string name="parametric_eq_gain">Përforcimi</string>
+    <string name="parametric_eq_graphic_eq">Ekualizues grafik</string>
+    <string name="parametric_eq_high_shelf">Raft i lartë</string>
+    <string name="parametric_eq_import_hint">Ngjit një profil GraphicEQ ose ParametricEQ ose hap një skedar teksti</string>
+    <string name="parametric_eq_invalid_detail">Kontrollo llojin e filtrit, frekuencën, përforcimin dhe vlerat Q</string>
+    <string name="parametric_eq_low_shelf">Raft i ulët</string>
+    <string name="parametric_eq_parametric_eq">Ekualizues parametrik</string>
+    <string name="parametric_eq_parametric_subtitle">Filtra të saktë për AutoEQ dhe akordim të personalizuar</string>
+    <string name="parametric_eq_peak">Kulm</string>
+    <string name="parametric_eq_q_factor">Faktori Q</string>
+    <string name="parametric_eq_remove_band">Hiq filtrin</string>
+    <string name="parametric_eq_reset">Rivendos ekualizuesin parametrik</string>
+    <string name="parametric_eq_save_profile">Ruaj profilin</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktiv</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Brezi %d</string>
+    <string name="parametric_profile_built_in">Të integruar</string>
+    <string name="parametric_profile_copy_name">Kopje e %s</string>
+    <string name="parametric_profile_copy_name_numbered">Kopje %2$d e %1$s</string>
+    <string name="parametric_profile_delete">Fshi</string>
+    <string name="parametric_profile_delete_message">Profili do të hiqet nga kjo pajisje.</string>
+    <string name="parametric_profile_delete_title">Të fshihet “%s”?</string>
+    <string name="parametric_profile_discard">Hidh poshtë</string>
+    <string name="parametric_profile_discard_message">Ndryshimet e këtij profili nuk janë ruajtur.</string>
+    <string name="parametric_profile_discard_title">Të hidhen poshtë ndryshimet?</string>
+    <string name="parametric_profile_duplicate">Dyfisho</string>
+    <string name="parametric_profile_edit">Redakto</string>
+    <string name="parametric_profile_empty_custom">Krijo ose dyfisho një profil dhe formëso tingullin tënd</string>
+    <string name="parametric_profile_flat">I sheshtë</string>
+    <string name="parametric_profile_invalid_number">Fut një numër të vlefshëm</string>
+    <string name="parametric_profile_keep_editing">Vazhdo redaktimin</string>
+    <string name="parametric_profile_limit_reached">Mund të kesh deri në 24 profile</string>
+    <string name="parametric_profile_name_required">Fut një emër</string>
+    <string name="parametric_profile_name_taken">Ke tashmë një profil me këtë emër</string>
+    <string name="parametric_profile_new_profile">Profil i ri</string>
+    <string name="parametric_profile_previewing">Ndryshimet i dëgjon live derisa të ruash</string>
+    <string name="parametric_profile_profile_name">Emri i profilit</string>
+    <string name="parametric_profile_profile_options">Opsionet e profilit</string>
+    <string name="parametric_profile_profiles">Profilet</string>
+    <string name="parametric_profile_range">Mes %1$s dhe %2$s</string>
+    <string name="parametric_profile_rename">Riemërto</string>
+    <string name="parametric_profile_response_curve">Përgjigja e frekuencës</string>
+    <string name="parametric_profile_save">Ruaj</string>
+    <string name="parametric_profile_your_profiles">Profilet e tua</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Koleksionet</string>
+    <string name="personal_collection_values_1">Koleksione personale</string>
+    <string name="personal_collection_values_10">URL e listës</string>
+    <string name="personal_collection_values_11">Emri i përdoruesit (opsional)</string>
+    <string name="personal_collection_values_12">Fjalëkalimi (opsional)</string>
+    <string name="personal_collection_values_13">Levyra lidhet vetëm me serverin tënd. Lidhjet dhe fjalëkalimet mbeten në këtë pajisje.</string>
+    <string name="personal_collection_values_14">Lejo HTTP të pakriptuar</string>
+    <string name="personal_collection_values_15">Vetëm për serverë që u beson, p.sh. në rrjetin e shtëpisë.</string>
+    <string name="personal_collection_values_16">Vazhdo</string>
+    <string name="personal_collection_values_17">Po lexohet lista…</string>
+    <string name="personal_collection_values_18">Emri i koleksionit</string>
+    <string name="personal_collection_values_19">Hyrje të kapërcyera: {n}</string>
+    <string name="personal_collection_values_2">Ende nuk ka koleksione</string>
+    <string name="personal_collection_values_20">Dublikata të bashkuara: {n}</string>
+    <string name="personal_collection_values_21">Këngë përmes HTTP: {n}</string>
+    <string name="personal_collection_values_22">Rifreskim automatik</string>
+    <string name="personal_collection_values_23">Kontrollon për ndryshime rreth dy herë në ditë kur je online</string>
+    <string name="personal_collection_values_24">Importo</string>
+    <string name="personal_collection_values_25">Shkarko të gjitha</string>
+    <string name="personal_collection_values_26">Rifresko</string>
+    <string name="personal_collection_values_27">Po rifreskohet…</string>
+    <string name="personal_collection_values_28">Cilësimet e koleksionit</string>
+    <string name="personal_collection_values_29">Hiq koleksionin</string>
+    <string name="personal_collection_values_3">Dëgjo dhe shkarko muzikën tënde nga një server web me lista M3U ose JSON.</string>
+    <string name="personal_collection_values_30">Të hiqet “{name}”?</string>
+    <string name="personal_collection_values_31">Koleksioni zhduket nga biblioteka. Këngët e shkarkuara mbeten në pajisje.</string>
+    <string name="personal_collection_values_32">Fshi shkarkimet</string>
+    <string name="personal_collection_values_33">Të fshihen këngët e shkarkuara nga pajisja ({n})?</string>
+    <string name="personal_collection_values_34">Përditësuar më {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Importuar nga skedari</string>
+    <string name="personal_collection_values_37">Po shfaqet kopja e ruajtur</string>
+    <string name="personal_collection_values_38">Tashmë i përditësuar</string>
+    <string name="personal_collection_values_39">Shtuar: {added} · Hequr: {removed}</string>
+    <string name="personal_collection_values_4">Shto koleksion</string>
+    <string name="personal_collection_values_40">Ky koleksion nuk ka këngë</string>
+    <string name="personal_collection_values_41">Kjo këngë mund vetëm të transmetohet</string>
+    <string name="personal_collection_values_42">Serveri nuk dërgoi skedar audio</string>
+    <string name="personal_collection_values_43">Serveri nuk është i disponueshëm. Kontrollo lidhjen.</string>
+    <string name="personal_collection_values_44">Serverit iu desh shumë kohë të përgjigjej.</string>
+    <string name="personal_collection_values_45">Qasja u refuzua. Kontrollo emrin e përdoruesit dhe fjalëkalimin.</string>
+    <string name="personal_collection_values_46">Lista nuk u gjet në server.</string>
+    <string name="personal_collection_values_47">Serveri ktheu një gabim.</string>
+    <string name="personal_collection_values_48">Lidhja e sigurt dështoi. Certifikata nuk është e besueshme.</string>
+    <string name="personal_collection_values_49">Kjo lidhje përdor HTTP të pakriptuar. Lejo HTTP për të vazhduar.</string>
+    <string name="personal_collection_values_5">Koleksion i ri</string>
+    <string name="personal_collection_values_50">Adresat e rrjetit lokal nuk lejohen për këtë koleksion.</string>
+    <string name="personal_collection_values_51">Kjo adresë nuk mund të përdoret.</string>
+    <string name="personal_collection_values_52">Lista është shumë e madhe.</string>
+    <string name="personal_collection_values_53">Lidhja hapi një faqe web, jo një listë.</string>
+    <string name="personal_collection_values_54">Lista është bosh.</string>
+    <string name="personal_collection_values_55">Ky është një manifest transmetimi HLS, jo një listë muzikore.</string>
+    <string name="personal_collection_values_56">Nuk është listë e vlefshme M3U ose JSON.</string>
+    <string name="personal_collection_values_57">Nuk ka këngë për të luajtur. Shtigjet relative kërkojnë lidhjen e listës ose baseUrl.</string>
+    <string name="personal_collection_values_58">Koleksioni nuk u ruajt.</string>
+    <string name="personal_collection_values_59">Diçka shkoi keq. Provo përsëri.</string>
+    <string name="personal_collection_values_6">Skedari i listës</string>
+    <string name="personal_collection_values_60">Lejo qasjen në rrjetin lokal</string>
+    <string name="personal_collection_values_61">Levyra ka nevojë për këtë leje për të arritur serverët në rrjetin e shtëpisë.</string>
+    <string name="personal_collection_values_62">Lejo</string>
+    <string name="personal_collection_values_7">M3U, M3U8 ose JSON në këtë pajisje</string>
+    <string name="personal_collection_values_8">Lidhja e listës</string>
+    <string name="personal_collection_values_9">Importo nga serveri yt dhe mbaje të përditësuar</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Artistët që dëgjon</string>
+    <string name="personalized_search_back_to_album">Kthehu te albumi %s</string>
+    <string name="personalized_search_find_more_like">Gjej më shumë si %s</string>
+    <string name="personalized_search_search_artist">Kërko artistin %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Buferi pas ndërprerjes</string>
+    <string name="playback_buffer_automatic">Automatik</string>
+    <string name="playback_buffer_automatic_detail">Përdor të njëjtin buferim përshtatës që Levyra zgjedh zakonisht për këtë pajisje.</string>
+    <string name="playback_buffer_balanced">I balancuar</string>
+    <string name="playback_buffer_custom">I personalizuar</string>
+    <string name="playback_buffer_custom_detail">Cilësimi ruhet tani dhe zbatohet herën tjetër që niset luajtësi. Luajtja aktuale nuk do të ndërpritet; rikuperimi mund ta rrisë përkohësisht buferin.</string>
+    <string name="playback_buffer_description">Zgjidh sa media përgatit Levyra paraprakisht. Një bufer më i madh i përballon më mirë ndërprerjet, por përdor më shumë memorie dhe mund ta vonojë fillimin.</string>
+    <string name="playback_buffer_high">I lartë</string>
+    <string name="playback_buffer_maximum">Buferi maksimal</string>
+    <string name="playback_buffer_minimum">Buferi minimal</string>
+    <string name="playback_buffer_presets">Parazgjedhjet</string>
+    <string name="playback_buffer_reduced">I reduktuar</string>
+    <string name="playback_buffer_restore_automatic">Rikthe automatikun</string>
+    <string name="playback_buffer_start">Buferi fillestar</string>
+    <string name="playback_buffer_title">Buferi i luajtjes</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Sinkronizo automatikisht</string>
+    <string name="playlist_sync_auto_sync_body">Pas ndryshimeve dhe kur hap Levyra</string>
+    <string name="playlist_sync_complete">Sinkronizimi përfundoi</string>
+    <string name="playlist_sync_create_new">Krijo një listë të re</string>
+    <string name="playlist_sync_create_new_body">Private, në {name}</string>
+    <string name="playlist_sync_error_account">Kjo listë është sinkronizuar me një llogari tjetër YouTube Music.</string>
+    <string name="playlist_sync_error_already_linked">Ajo listë është sinkronizuar tashmë me një listë tjetër të Levyra.</string>
+    <string name="playlist_sync_error_missing">Lista në YouTube Music nuk ekziston më. Ndalo sinkronizimin për të lidhur një tjetër.</string>
+    <string name="playlist_sync_error_network">Nuk ka lidhje. Provo më vonë.</string>
+    <string name="playlist_sync_error_service">YouTube Music nuk e pranoi kërkesën. Provo më vonë.</string>
+    <string name="playlist_sync_error_sign_in">Seanca jote në YouTube Music skadoi. Hyr përsëri.</string>
+    <string name="playlist_sync_intro">Mbaje këtë listë njësoj në Levyra dhe në YouTube Music. Këngët e shtuara ose të hequra në njërën anë shfaqen edhe në tjetrën.</string>
+    <string name="playlist_sync_keep_synced">Mbaje të sinkronizuar</string>
+    <string name="playlist_sync_kept_albums">Këngë të hequra në YouTube Music që mbeten këtu si pjesë e albumeve: {count}</string>
+    <string name="playlist_sync_last_synced">Sinkronizimi i fundit {time}</string>
+    <string name="playlist_sync_link_existing">Ose lidh një nga listat e tua</string>
+    <string name="playlist_sync_linked">E sinkronizuar me YouTube Music</string>
+    <string name="playlist_sync_loading">Po ngarkohen listat e tua…</string>
+    <string name="playlist_sync_menu_action">Sinkronizo me YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Ende nuk ke lista për të lidhur</string>
+    <string name="playlist_sync_not_synced">Ende e pasinkronizuar</string>
+    <string name="playlist_sync_open">Hape në YouTube Music</string>
+    <string name="playlist_sync_ready">Këngë gati për sinkronizim: {count}</string>
+    <string name="playlist_sync_rejected">Këngë që YouTube Music nuk i pranoi: {count}</string>
+    <string name="playlist_sync_retry">Provo përsëri</string>
+    <string name="playlist_sync_sign_in">Hyr</string>
+    <string name="playlist_sync_signed_out_body">Hyr në llogarinë tënde YouTube Music për ta sinkronizuar këtë listë.</string>
+    <string name="playlist_sync_signed_out_title">Lidh YouTube Music</string>
+    <string name="playlist_sync_sync_now">Sinkronizo tani</string>
+    <string name="playlist_sync_syncing">Po sinkronizohet…</string>
+    <string name="playlist_sync_title">Sinkronizimi me YouTube Music</string>
+    <string name="playlist_sync_unlink">Ndalo sinkronizimin</string>
+    <string name="playlist_sync_unlink_body">Të dyja listat mbeten siç janë</string>
+    <string name="playlist_sync_unmatched">Këngë pa version në YouTube Music, mbeten vetëm në Levyra: {count}</string>
+    <string name="playlist_sync_up_to_date">Tashmë e përditësuar</string>
+    <string name="playlist_sync_waiting">Disa heqje presin derisa YouTube Music të kthejë listën e plotë</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Pastro historikun</string>
+    <string name="podcast_continue_listening">Vazhdo dëgjimin</string>
+    <string name="podcast_discover">Zbulo</string>
+    <string name="podcast_empty_library">Abonohu te emisionet për t\'i mbajtur këtu</string>
+    <string name="podcast_episodes">Episodet</string>
+    <string name="podcast_history">Historiku</string>
+    <string name="podcast_load_failed">Podkastet nuk u ngarkuan. Kontrollo lidhjen.</string>
+    <string name="podcast_load_more">Ngarko më shumë episode</string>
+    <string name="podcast_mark_played">Shëno si të dëgjuar</string>
+    <string name="podcast_mark_unplayed">Shëno si të padëgjuar</string>
+    <string name="podcast_minutes_left">Kanë mbetur %d min</string>
+    <string name="podcast_no_results">Nuk u gjet asnjë podkast</string>
+    <string name="podcast_played">Dëgjuar</string>
+    <string name="podcast_remove_from_history">Hiq nga historiku</string>
+    <string name="podcast_search_hint">Kërko podkaste</string>
+    <string name="podcast_subscribe">Abonohu</string>
+    <string name="podcast_subscribed">I abonuar</string>
+    <string name="podcast_subscriptions">Abonimet</string>
+    <string name="podcast_title">Podkaste</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Lejo qasjen te skedarët audio për të përdorur kopjet lokale</string>
+    <string name="prefer_local_audio_subtitle">Luan këngën përkatëse nga pajisja përpara transmetimit. Në rast dyshimi, Levyra transmeton.</string>
+    <string name="prefer_local_audio_title">Prefero audion lokale</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Mikser bit-perfect</string>
+    <string name="pure_direct_native_bit_perfect_applied">I zbatuar</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Nuk ofrohet për këtë dalje</string>
+    <string name="pure_direct_native_bit_perfect_rejected">I refuzuar nga Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Kërkon Android 14</string>
+    <string name="pure_direct_native_declared">I deklaruar</string>
+    <string name="pure_direct_native_declared_caps">Aftësitë e deklaruara</string>
+    <string name="pure_direct_native_direct_profile">Profil i drejtpërdrejtë për këtë format</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Joaktive: ekualizuesi, normalizimi, AutoMix dhe shpejtësia anashkalohen</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Jo e disponueshme gjatë transmetimit, videos ose Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Dalja u shkëput. Luajtja u ndal.</string>
+    <string name="pure_direct_native_fallback_error">Gabim në daljen e Android. Dalja standarde u rikthye.</string>
+    <string name="pure_direct_native_fallback_format">Formati nuk u pranua nga Android. Dalja standarde u rikthye.</string>
+    <string name="pure_direct_native_float">float 32-bit</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Nuk u ekspozohet aplikacioneve</string>
+    <string name="pure_direct_native_native_note">Eksperimentale. Android zgjedh shtegun përfundimtar; Levyra tregon vetëm atë që mund të konfirmojë.</string>
+    <string name="pure_direct_native_no_output">Lidh një DAC USB ose kufje me kabllo për të përdorur PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Lidh kufje me kabllo për të përdorur PureDirect.</string>
+    <string name="pure_direct_native_not_declared">I padeklaruar</string>
+    <string name="pure_direct_native_not_reported">Të patreguara</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Mikser bit-perfect i konfirmuar nga Android</string>
+    <string name="pure_direct_native_obtained_direct">Dalje e drejtpërdrejtë e pritur, e paverifikueshme</string>
+    <string name="pure_direct_native_obtained_mixer">Mikseri i Android (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Shtegu i marrë</string>
+    <string name="pure_direct_native_obtained_unknown">E paverifikueshme</string>
+    <string name="pure_direct_native_output_device">Dalja</string>
+    <string name="pure_direct_native_output_line">Dalje linje</string>
+    <string name="pure_direct_native_output_wired">Kufje me kabllo</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Shtegu i kërkuar</string>
+    <string name="pure_direct_native_resampling">Rimostrim</string>
+    <string name="pure_direct_native_resampling_likely">I mundshëm: mikseri i Android në %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">E njëjta frekuencë si mikseri i Android (%1$d Hz); përzierja nuk përjashtohet</string>
+    <string name="pure_direct_native_resampling_none">Asnjë në framework-un e Android</string>
+    <string name="pure_direct_native_routed">Pajisja në përdorim</string>
+    <string name="pure_direct_native_routed_other">E ndryshme nga dalja e kërkuar</string>
+    <string name="pure_direct_native_system">Telefoni dhe ROM</string>
+    <string name="pure_direct_native_unknown">I pazbulueshëm në këtë version Android</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">Çaktivizo PureDirect</string>
+    <string name="pure_direct_actions_enable">Aktivizo PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Buferi</string>
+    <string name="pure_direct_copy_cancel">Anulo</string>
+    <string name="pure_direct_copy_clock">Ora</string>
+    <string name="pure_direct_copy_connected">DAC USB</string>
+    <string name="pure_direct_copy_decoded">PCM i dekoduar</string>
+    <string name="pure_direct_copy_decrease">Ul</string>
+    <string name="pure_direct_copy_denied">Leja USB u refuzua</string>
+    <string name="pure_direct_copy_diagnostics">Po kryhen testet USB</string>
+    <string name="pure_direct_copy_direct">PCM i drejtpërdrejtë përmes USB</string>
+    <string name="pure_direct_copy_disconnected">DAC-u u shkëput. Luajtja u ndal përkohësisht.</string>
+    <string name="pure_direct_copy_driver">Drejtuesi</string>
+    <string name="pure_direct_copy_effective">PCM USB</string>
+    <string name="pure_direct_copy_error">Gabim USB %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect u ndal</string>
+    <string name="pure_direct_copy_feedback_locked">Reagimi USB u sinkronizua</string>
+    <string name="pure_direct_copy_feedback_pending">Në pritje të reagimit USB</string>
+    <string name="pure_direct_copy_feedback_rejected">Paketa reagimi të refuzuara</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d korniza</string>
+    <string name="pure_direct_copy_github">Kopjo raportin dhe hap GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Raporti u kopjua. GitHub nuk mund të hapej.</string>
+    <string name="pure_direct_copy_hardware">Verifikim bit-perfect në harduer</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Asnjë profil audio USB i mbështetur</string>
+    <string name="pure_direct_copy_increase">Rrit</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Lidh një DAC USB për të përdorur PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Koha nominale e paketave USB</string>
+    <string name="pure_direct_copy_not_available">Jo i disponueshëm</string>
+    <string name="pure_direct_copy_output">Shtegu audio</string>
+    <string name="pure_direct_copy_packets">Paketa USB të përfunduara</string>
+    <string name="pure_direct_copy_pcm">Integriteti PCM</string>
+    <string name="pure_direct_copy_pending_format">Në pritje të PCM të dekoduar</string>
+    <string name="pure_direct_copy_permission">Në pritje të lejes USB</string>
+    <string name="pure_direct_copy_probing">Po lexohen aftësitë audio USB</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · gabim USB %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · u konfigurua</string>
+    <string name="pure_direct_copy_rates">Diapazonet e deklaruara të frekuencës</string>
+    <string name="pure_direct_copy_read_volume">Lexo volumin e DAC-ut</string>
+    <string name="pure_direct_copy_refresh">Zbulo DAC-et</string>
+    <string name="pure_direct_copy_report">Eksporto raportin diagnostikues</string>
+    <string name="pure_direct_copy_report_clipboard">Raporti diagnostikues u kopjua.</string>
+    <string name="pure_direct_copy_report_exported">Raporti diagnostikues u ruajt.</string>
+    <string name="pure_direct_copy_report_failed">Raporti diagnostikues nuk mund të shkruhej.</string>
+    <string name="pure_direct_copy_requested">U kërkua dalje e drejtpërdrejtë</string>
+    <string name="pure_direct_copy_source">Formati i burimit</string>
+    <string name="pure_direct_copy_standard">Dalje standarde</string>
+    <string name="pure_direct_copy_test_rates">Testo konfigurimin dhe frekuencat USB</string>
+    <string name="pure_direct_copy_timeouts">Skadime kohe</string>
+    <string name="pure_direct_copy_title">PureDirect · Eksperimental</string>
+    <string name="pure_direct_copy_tone">Luaj sinjalin e referencës</string>
+    <string name="pure_direct_copy_tone_confirm">Ul volumin e DAC-ut ose të amplifikatorit përpara se të vazhdosh. Do të luhet një sinjal 997 Hz për dy sekonda në −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Testi i sinjalit të referencës dështoi</string>
+    <string name="pure_direct_copy_tone_pass">Sinjali i referencës u transferua</string>
+    <string name="pure_direct_copy_underruns">Zbrazje të buferit</string>
+    <string name="pure_direct_copy_unverified">I paverifikuar</string>
+    <string name="pure_direct_copy_verified">Verifikuar brenda deri te paketat USB</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Volumi i harduerit</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Shteti</string>
+    <string name="radio_favorite_sort_custom">Custom order</string>
+    <string name="radio_favorite_sort_genre">Zhanri</string>
+    <string name="radio_favorite_sort_name_ascending">A to Z</string>
+    <string name="radio_favorite_sort_name_descending">Z to A</string>
+    <string name="radio_favorite_sort_newest">Newest first</string>
+    <string name="radio_favorite_sort_oldest">Oldest first</string>
+    <string name="radio_favorite_sort_other_genre">Të tjera</string>
+    <string name="radio_favorite_sort_sort_by">Sort by</string>
+    <string name="radio_favorite_sort_unknown_country">Shtet i panjohur</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Radiot e preferuara</string>
+    <string name="radio_library_values_1">Stacionet e mia</string>
+    <string name="radio_library_values_10">Ndryshimet nuk u ruajtën. Provo përsëri.</string>
+    <string name="radio_library_values_11">U arrit kufiri i stacioneve.</string>
+    <string name="radio_library_values_12">Provo një emër tjetër ose shto një stacion me URL-në e transmetimit.</string>
+    <string name="radio_library_values_13">Disa rezultate nuk u ngarkuan. Ngarko më shumë për të provuar sërish.</string>
+    <string name="radio_library_values_14">Ta fshij këtë stacion edhe nga të preferuarat?</string>
+    <string name="radio_library_values_15">Importo listë M3U</string>
+    <string name="radio_library_values_16">U shtuan {added} · u kapërcyen {skipped} (dyfishe ose të pavlefshme)</string>
+    <string name="radio_library_values_17">Skedari nuk ka stacione të vlefshme. Zgjidh një listë M3U ose M3U8 deri në 1 MB.</string>
+    <string name="radio_library_values_2">Shto stacion</string>
+    <string name="radio_library_values_3">Ndrysho stacionin</string>
+    <string name="radio_library_values_4">Emri i stacionit</string>
+    <string name="radio_library_values_5">URL-ja e transmetimit</string>
+    <string name="radio_library_values_6">URL-ja e figurës (opsionale)</string>
+    <string name="radio_library_values_7">Shkruaj një emër (1–160 karaktere).</string>
+    <string name="radio_library_values_8">Shkruaj një URL publike HTTP ose HTTPS pa kredenciale.</string>
+    <string name="radio_library_values_9">Ky transmetim është ruajtur tashmë.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radio për ty</string>
+    <string name="radio_tab_for_you_subtitle">Stacione pa fund nga artistët që dëgjon</string>
+    <string name="radio_tab_podcasts_subtitle">Emisionet e tua, episode të reja dhe zbulime</string>
+    <string name="radio_tab_tab">Radio</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menytë dhe tekstet e aplikacionit</string>
+    <string name="regional_app_language_title">Gjuha e aplikacionit</string>
+    <string name="regional_audio_language_body">Versioni që luhet kur një këngë ka disa</string>
+    <string name="regional_audio_language_title">Gjuha e preferuar e audios</string>
+    <string name="regional_automatic">Automatik</string>
+    <string name="regional_automatic_body">Luan audion standarde të çdo kënge</string>
+    <string name="regional_content_country_body">Renditje, risi dhe sugjerime</string>
+    <string name="regional_content_country_title">Vendi i përmbajtjes</string>
+    <string name="regional_fallback_note">Nëse një këngë nuk ka version në këtë gjuhë, luhet audioja standarde.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Mbrojtje nga shtrembërimi</string>
+    <string name="replay_gain_peak_aware">Përdor vlerat kulmore ReplayGain</string>
+    <string name="replay_gain_smart">E zgjuar</string>
+    <string name="replay_gain_track">Këngë</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Ditë me muzikë</string>
+    <string name="music_experience_chapters">Kapitujt</string>
+    <string name="music_experience_coverage">Bazuar në dëgjimet e ruajtura: %s</string>
+    <string name="music_experience_empty">Skedar bosh</string>
+    <string name="music_experience_health_subtitle">Muzika jote, gati për udhëtim.</string>
+    <string name="music_experience_health_title">Gjendja e shkarkimeve</string>
+    <string name="music_experience_incomplete">Audioja mund të jetë e paplotë</string>
+    <string name="music_experience_issues">Kërkon vëmendje</string>
+    <string name="music_experience_missing">Skedari mungon</string>
+    <string name="music_experience_permission">Rikthe hyrjen në dosje</string>
+    <string name="music_experience_private">Në pajisjen tënde. Vetëm për ty.</string>
+    <string name="music_experience_repair">Riparo</string>
+    <string name="music_experience_repair_body">Shkarkon një kopje të re me cilësimet e tua. Skedari ekzistues mbetet i paprekur. Kontrollo sërish pas përfundimit.</string>
+    <string name="music_experience_rewind_subtitle">Një vit që tingëllon si ti.</string>
+    <string name="music_experience_scan">Kontrollo shkarkimet</string>
+    <string name="music_experience_scan_hint">Kontrollon skedarët dhe pistat audio në pajisje. Pa dekodim të plotë ose verifikim të shumës së kontrollit.</string>
+    <string name="music_experience_unavailable">Skedari nuk mund të kontrollohej</string>
+    <string name="music_experience_unreadable">Audioja nuk lexohet</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Hiqe nga biblioteka</string>
+    <string name="saved_playlist_save">Ruaje në bibliotekë</string>
+    <string name="saved_playlist_section">Playlist të ruajtura</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Shfleto</string>
+    <string name="search_browse_levyra_picks">Zgjedhjet e Levyra</string>
+    <string name="search_browse_moods_and_genres">Gjendje dhe zhanre</string>
+    <string name="search_browse_new_releases_detail">Albumet dhe këngët më të reja</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diskografia</string>
+    <string name="search_discography_featured_on">Gjendet në</string>
+    <string name="search_discography_playlist">Listë</string>
+    <string name="search_discography_single">Këngë e vetme</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Përsërit pjesën</string>
+    <string name="section_loop_set_end">prek për fundin</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Dil nga aplikacioni</string>
+    <string name="settings_footer_legal_information">Informacione ligjore</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Ndaj nga këtu</string>
+    <string name="share_moment_from_template">nga {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">KOHËMATËSI AKTIV</string>
+    <string name="sleep_timer_choose_duration">Zgjidh kur të ndalojë muzika</string>
+    <string name="sleep_timer_ends_at">Përfundon në</string>
+    <string name="sleep_timer_fade_active">Shuarja graduale aktive</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Alarmi i konfiguruar dhe i besueshëm</string>
+    <string name="smart_listening_built_in_tone_name">Harmonitë e agimit</string>
+    <string name="smart_listening_built_in_tone_subtitle">Tingull ambiental i integruar gjithmonë gati offline</string>
+    <string name="smart_listening_classic_timer_mode">Kohëmatësi klasik</string>
+    <string name="smart_listening_crescendo_label">Kohëzgjatja e rritjes</string>
+    <string name="smart_listening_emergency_fallback_notice">Burimi i paarritshëm: po luhet tingulli rezervë</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Aktivizo alarmet e sakta në cilësimet e Android për zgjim të sigurt</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Vendose telefonin me ekran poshtë për pauzë. Nuk rifillon vetë kur e kthen</string>
+    <string name="smart_listening_flip_to_pause_title">Ktheje përmbys për pauzë</string>
+    <string name="smart_listening_gentle_wake_days_label">Ditët e javës</string>
+    <string name="smart_listening_gentle_wake_enable">Aktivizo alarmin «Zgjim i butë»</string>
+    <string name="smart_listening_gentle_wake_source_label">Muzika e zgjimit</string>
+    <string name="smart_listening_gentle_wake_subtitle">Alarm muzikor me volum progresiv</string>
+    <string name="smart_listening_gentle_wake_time_label">Ora e zgjimit</string>
+    <string name="smart_listening_gentle_wake_title">Zgjim i butë</string>
+    <string name="smart_listening_grant_permission_action">Aktivizo tani</string>
+    <string name="smart_listening_hub_subtitle">Kontrolle me lëvizje · «Zgjim i butë» · Fli me muzikë</string>
+    <string name="smart_listening_hub_title">Dëgjim inteligjent</string>
+    <string name="smart_listening_link_morning_to_wake_title">Lidh ftesën me «Zgjim i butë»</string>
+    <string name="smart_listening_max_volume_label">Volumi maksimal</string>
+    <string name="smart_listening_morning_prompt_action_later">Jo tani</string>
+    <string name="smart_listening_morning_prompt_action_resume">Vazhdo</string>
+    <string name="smart_listening_morning_prompt_title">Mirëmëngjes. Dëshiron të vazhdosh muzikën tënde?</string>
+    <string name="smart_listening_morning_resume_subtitle">Ruan këngën, pozicionin dhe radhën për mëngjes</string>
+    <string name="smart_listening_morning_resume_title">Rifillim në mëngjes</string>
+    <string name="smart_listening_motion_master_subtitle">Sensorët aktivizohen vetëm gjatë luajtjes së muzikës</string>
+    <string name="smart_listening_motion_master_title">Aktivizo kontrollet me lëvizje</string>
+    <string name="smart_listening_motion_section_subtitle">Kontrollo luajtjen me gjeste fizike natyrale</string>
+    <string name="smart_listening_motion_section_title">Kontrolle me lëvizje</string>
+    <string name="smart_listening_notification_permission_hint">Aktivizo njoftimet për shfaqjen në ekranin e kyçur</string>
+    <string name="smart_listening_permission_required_banner">Mungon leja e domosdoshme</string>
+    <string name="smart_listening_preview_crescendo">Provë e progresionit</string>
+    <string name="smart_listening_screen_off_hint">Tundja funksionon edhe me ekranin të fikur. Kthimi për pauzë funksionon gjithmonë</string>
+    <string name="smart_listening_screen_off_title">Funksiono me ekran të fikur</string>
+    <string name="smart_listening_sensitivity_high">E lartë</string>
+    <string name="smart_listening_sensitivity_label">Ndjeshmëria e tundjes</string>
+    <string name="smart_listening_sensitivity_low">E ulët</string>
+    <string name="smart_listening_sensitivity_normal">Normale</string>
+    <string name="smart_listening_sensors_unavailable_hint">Sensorët e lëvizjes nuk janë të disponueshëm</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Një tundje e qëllimshme kalon te kënga tjetër duke filtruar ecjen</string>
+    <string name="smart_listening_shake_to_skip_title">Tunde për këngën tjetër</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Zbehje graduale e butë, timbër më i ngrohtë dhe rifillim në mëngjes</string>
+    <string name="smart_listening_sleep_with_music_title">Fli me muzikë</string>
+    <string name="smart_listening_smart_sleep_mode">Fli me muzikë</string>
+    <string name="smart_listening_snooze_action">Edhe 5 minuta</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Tingull i integruar</string>
+    <string name="smart_listening_source_local_audio">Audio lokale</string>
+    <string name="smart_listening_source_playlist">Playlistë</string>
+    <string name="smart_listening_source_radio">Radio</string>
+    <string name="smart_listening_stop_alarm_for_today">Çaktivizo alarmin e sotëm</string>
+    <string name="smart_listening_stop_preview">Ndalo provën</string>
+    <string name="smart_listening_timbre_softening_subtitle">Zbut lehtë frekuencat e larta pa ndryshuar barazuesin</string>
+    <string name="smart_listening_timbre_softening_title">Zbut timbrin</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Fikso në Kreu</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Artist</string>
+    <string name="speed_dial_move_earlier">Lëviz më përpara</string>
+    <string name="speed_dial_move_later">Lëviz më pas</string>
+    <string name="speed_dial_playlist">Listë luajtjeje</string>
+    <string name="speed_dial_remove_from_home">Hiq nga Kreu</string>
+    <string name="speed_dial_reorder_hint">Mbaj dhe tërhiq për të ndryshuar renditjen</string>
+    <string name="speed_dial_song">Këngë</string>
+    <string name="speed_dial_title">Të fiksuara</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Çdo përditësim merr shumë kohë dhe punë. Nuk të kërkoj para: nëse do të më falënderosh, lërmë një yll në GitHub. Nëse e ke bërë tashmë, të falënderoj nga zemra. Dëgjim të këndshëm.</string>
+    <string name="star_thanks_done">E kam bërë, faleminderit</string>
+    <string name="star_thanks_later">Më vonë</string>
+    <string name="star_thanks_logo_description">Logoja e Levyra</string>
+    <string name="star_thanks_star">Lër një yll</string>
+    <string name="star_thanks_title">Levyra është falas</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Postime</string>
+    <string name="story_post_values_1">Importo dosje</string>
+    <string name="story_post_values_10">Po lexohen skedarët…</string>
+    <string name="story_post_values_11">Po ruhet…</string>
+    <string name="story_post_values_12">Ta fshish këtë postim?</string>
+    <string name="story_post_values_13">Levyra heq kopjen e vet. Skedarët origjinalë mbeten të paprekur.</string>
+    <string name="story_post_values_14">Foto {n} nga {total}</string>
+    <string name="story_post_values_15">Skedar video</string>
+    <string name="story_post_values_16">Postimi nuk u importua</string>
+    <string name="story_post_values_17">Ky ZIP nuk mund të hapet.</string>
+    <string name="story_post_values_18">Ky ZIP ka shtigje të pasigurta, prandaj nuk u nxor asgjë.</string>
+    <string name="story_post_values_19">Postimi është shumë i madh.</string>
+    <string name="story_post_values_2">Importo ZIP</string>
+    <string name="story_post_values_20">Nuk u gjetën foto me muzikë apo video.</string>
+    <string name="story_post_values_21">Ka foto, por asnjë skedar muzike.</string>
+    <string name="story_post_values_22">Levyra nuk i lexon dot këta skedarë.</string>
+    <string name="story_post_values_23">Nuk ka hapësirë të mjaftueshme.</string>
+    <string name="story_post_values_3">Rikthe postimet e ruajtura: një dosje ose ZIP me foto, përshkrim dhe muzikën e tyre, ose një video.</string>
+    <string name="story_post_values_4">Pamje paraprake</string>
+    <string name="story_post_values_5">{n} foto</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Muzikë</string>
+    <string name="story_post_values_8">Përshkrimi</string>
+    <string name="story_post_values_9">Pa përshkrim</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra ndërtohet nga një zhvillues i vetëm, pa reklama dhe pa gjurmim. Nëse e bën muzikën tënde më të mirë, një dhurim i vogël e ndihmon të vazhdojë.</string>
+    <string name="support_donation_one_time">Dhurim një herë</string>
+    <string name="support_donation_recurring">Mujore ose një herë</string>
+    <string name="support_donation_subtitle">Falas, pa reklama dhe pa gjurmim. Një dhurim e mban kështu.</string>
+    <string name="support_donation_title">Mbështet Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">KOHËMATËSI AKTIV</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Zgjidh kur të ndalojë muzika</string>
+    <string name="system_player_sleep_ends_at">Përfundon në</string>
+    <string name="system_player_sleep_fade_active">Shuarja graduale aktive</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Dëgjues ditor</string>
+    <string name="taste_card_early_riser">Mëngjesor</string>
+    <string name="taste_card_evening">Dëgjues i mbrëmjes</string>
+    <string name="taste_card_explorer">Gjithmonë në kërkim të artistëve të rinj.</string>
+    <string name="taste_card_loyal">Besnik ndaj artistëve që do.</string>
+    <string name="taste_card_night_owl">Zog nate</string>
+    <string name="taste_card_your_sound">Tingulli yt</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Albumi</string>
+    <string name="track_credits_artists">Artistët</string>
+    <string name="track_credits_composition">Kompozimi dhe teksti</string>
+    <string name="track_credits_copyright">E drejta e autorit</string>
+    <string name="track_credits_empty_body">Burimet e lidhura nuk tregojnë kredite për këtë regjistrim.</string>
+    <string name="track_credits_empty_title">Nuk ka kredite të verifikuara</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Shtëpia diskografike</string>
+    <string name="track_credits_loading">Po kërkohen kreditet</string>
+    <string name="track_credits_main_artist">Artisti kryesor</string>
+    <string name="track_credits_open_artist">Hap artistin</string>
+    <string name="track_credits_other_credits">Kredite të tjera</string>
+    <string name="track_credits_participating_artist">Artist i ftuar</string>
+    <string name="track_credits_performance">Interpretuesit dhe muzikantët</string>
+    <string name="track_credits_phonographic_copyright">E drejta e fonogramit</string>
+    <string name="track_credits_production">Prodhimi dhe inxhinieria</string>
+    <string name="track_credits_release">Informacioni i publikimit</string>
+    <string name="track_credits_release_date">Publikuar</string>
+    <string name="track_credits_retry">Provo përsëri</string>
+    <string name="track_credits_source_prefix">Burimi</string>
+    <string name="track_credits_title">Kreditet e këngës</string>
+    <string name="track_credits_unavailable_body">Kreditet e këtij regjistrimi nuk u gjetën ose nuk u verifikuan.</string>
+    <string name="track_credits_unavailable_title">Kreditet nuk janë të disponueshme</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Shkruar nga</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Nuk më pëlqen</string>
+    <string name="track_dislike_remove_dislike">Hiq Nuk më pëlqen</string>
+    <string name="track_dislike_skipped">Kapërcehet në luajtjen automatike</string>
+    <string name="track_dislike_undo">Zhbëj</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Tekstet e sinkronizuara tani mund të qëndrojnë drejtpërdrejt në luajtës.</string>
+    <string name="update_release_highlights_2512_1">Modaliteti video të lejon të zgjedhësh cilësinë e disponueshme dhe i trajton më mirë transmetimet përshtatëse.</string>
+    <string name="update_release_highlights_2512_2">Radioja, radha dhe zbulimi shmangin më mirë regjistrimet e dyfishta dhe respektojnë këngët e hequra.</string>
+    <string name="update_release_highlights_2512_3">Listat nga kërkimi dhe ndarja e shumë lidhjeve janë më të lehta për t’u rishikuar dhe menaxhuar.</string>
+    <string name="update_release_release_from">Nga</string>
+    <string name="update_release_release_highlights">Ndryshimet kryesore</string>
+    <string name="update_release_release_protection">Përditësim i mbrojtur</string>
+    <string name="update_release_release_protection_detail">APK zyrtar nga GitHub · paketa dhe identiteti i nënshkrimit verifikohen para instalimit</string>
+    <string name="update_release_release_ready">Përditësimi është gati</string>
+    <string name="update_release_release_to">Në</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Tekstet e sinkronizuara tani mund të qëndrojnë drejtpërdrejt në luajtës.</string>
+    <string name="update_2512_highlight_1">Modaliteti video të lejon të zgjedhësh cilësinë e disponueshme dhe i trajton më mirë transmetimet përshtatëse.</string>
+    <string name="update_2512_highlight_2">Radioja, radha dhe zbulimi shmangin më mirë regjistrimet e dyfishta dhe respektojnë këngët e hequra.</string>
+    <string name="update_2512_highlight_3">Listat nga kërkimi dhe ndarja e shumë lidhjeve janë më të lehta për t’u rishikuar dhe menaxhuar.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Qasja humbi — lidhe përsëri</string>
+    <string name="vault_sync_file_access_refused">Aplikacioni nuk mund ta mbajë qasjen te skedari; zgjidh një vend tjetër</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Kopja u ruajt, skedari i sinkronizimit nuk u përditësua</string>
+    <string name="vault_sync_file_create">Krijo skedarin e sinkronizimit</string>
+    <string name="vault_sync_file_create_subtitle">Ruan kopjen rezervë në Google Drive ose në një aplikacion tjetër cloud</string>
+    <string name="vault_sync_file_link_failed">Skedari i sinkronizimit nuk u lidh</string>
+    <string name="vault_sync_file_never_updated">Ende i papërditësuar</string>
+    <string name="vault_sync_file_paused">Përditësimet janë pezulluar derisa të rikthesh ose të prekësh Përditëso tani</string>
+    <string name="vault_sync_file_restore">Rikthe nga skedari i sinkronizimit</string>
+    <string name="vault_sync_file_restore_subtitle">Kontrollon skedarin para se të zëvendësojë të dhënat</string>
+    <string name="vault_sync_file_section">Pajisje të tjera</string>
+    <string name="vault_sync_file_steps">1. Krijo skedarin e sinkronizimit dhe zgjidh Google Drive në zgjedhës.\n2. Levyra e përditëson pas çdo kopjeje rezervë.\n3. Në pajisjen tjetër prek “Përdor një skedar ekzistues sinkronizimi” dhe rikthe.</string>
+    <string name="vault_sync_file_title">Skedari i sinkronizimit (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Shkëput</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra ndalon ta përditësojë; skedari mbetet në cloud</string>
+    <string name="vault_sync_file_update_done">Skedari i sinkronizimit u përditësua</string>
+    <string name="vault_sync_file_update_failed">Skedari i sinkronizimit nuk u përditësua</string>
+    <string name="vault_sync_file_update_now">Përditëso tani</string>
+    <string name="vault_sync_file_update_now_subtitle">Shkruan një kopje të re në skedarin e sinkronizimit</string>
+    <string name="vault_sync_file_updated_format">Përditësuar {time}</string>
+    <string name="vault_sync_file_use_existing">Përdor një skedar ekzistues sinkronizimi</string>
+    <string name="vault_sync_file_use_existing_subtitle">Zgjidh skedarin e krijuar në një pajisje tjetër</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">An import is already in progress.</string>
+    <string name="playlist_import_dismiss">Hide import suggestion</string>
+    <string name="playlist_import_failure">Import failed. Check the link or backup and try again.</string>
+    <string name="playlist_import_failure_auth_required">Ky shërbim nuk mund të lexohet pa llogari. Eksporto listën në një skedar dhe importoje këtu.</string>
+    <string name="playlist_import_failure_file_malformed">Skedari nuk mund të lexohet. Kontrollo nëse është një eksport i vlefshëm liste.</string>
+    <string name="playlist_import_failure_invalid_input">The link or backup is not recognized. Check it and try again.</string>
+    <string name="playlist_import_failure_network">A network error occurred while importing. Check your connection and try again.</string>
+    <string name="playlist_import_failure_no_matches">No compatible tracks could be matched in the Levyra catalog.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Kjo listë nuk ka këngë.</string>
+    <string name="playlist_import_failure_not_a_playlist">Kjo lidhje të çon te një këngë, album ose artist, jo te një listë.</string>
+    <string name="playlist_import_failure_not_available">This playlist cannot be read. Make sure it is public and accessible.</string>
+    <string name="playlist_import_failure_provider_changed">The music service returned an unrecognized format. Try again later or use a compatible backup.</string>
+    <string name="playlist_import_failure_rate_limited">Shërbimi po kufizon kërkesat. Prit pak dhe provo përsëri.</string>
+    <string name="playlist_import_failure_storage">The playlist could not be saved. Try again.</string>
+    <string name="playlist_import_failure_too_large">This playlist exceeds the supported import limit{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Ky shërbim nuk mund të lexohet pa llogari. Eksporto listën në një skedar dhe importoje këtu.</string>
+    <string name="playlist_import_limit_suffix">: maximum %1$d tracks</string>
+    <string name="playlist_import_started">Importing playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
+    <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Importo listë luajtjeje</string>
+    <string name="playlist_import_hub_hero_title">Importo listën tënde</string>
+    <string name="playlist_import_hub_hero_subtitle">Ngjit një lidhje ose zgjidh një skedar. Levyra njeh shërbimin, gjen çdo regjistrim dhe të lejon të kontrollosh ato të pasigurtat para ruajtjes.</string>
+    <string name="playlist_import_hub_input_placeholder">Ngjit lidhjen e listës</string>
+    <string name="playlist_import_hub_paste">Ngjit</string>
+    <string name="playlist_import_hub_choose_file">Zgjidh skedarin</string>
+    <string name="playlist_import_hub_start">Lexo listën</string>
+    <string name="playlist_import_hub_detected">U njoh: {source}</string>
+    <string name="playlist_import_hub_supported_title">Funksionon me</string>
+    <string name="playlist_import_hub_share_hint">Këshillë: në Spotify, YouTube Music ose shfletues prek Ndaj dhe zgjidh Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud dhe Amazon Music kërkojnë llogari për të lexuar listat. Eksportoji në CSV dhe importo skedarin.</string>
+    <string name="playlist_import_hub_resume_title">Vazhdo importin</string>
+    <string name="playlist_import_hub_resume">Vazhdo</string>
+    <string name="playlist_import_hub_discard">Hidh poshtë</string>
+    <string name="playlist_import_hub_resume_progress">U kontrolluan {done} nga {total}</string>
+    <string name="playlist_import_hub_preference_title">Përparësia e përputhjes</string>
+    <string name="playlist_import_hub_pref_smart">E zgjuar</string>
+    <string name="playlist_import_hub_pref_local">Përparësi lokales</string>
+    <string name="playlist_import_hub_pref_online">Përparësi online</string>
+    <string name="playlist_import_hub_pref_smart_hint">Përdor skedarin lokal vetëm nëse është i njëjti regjistrim</string>
+    <string name="playlist_import_hub_reading">Po lexohet lista {source}</string>
+    <string name="playlist_import_hub_fetched">U lexuan {done} nga {total} këngë</string>
+    <string name="playlist_import_hub_fetched_unknown">U lexuan {done} këngë</string>
+    <string name="playlist_import_hub_matching">Përputhja {done} nga {total}</string>
+    <string name="playlist_import_hub_checking">Po kontrollohen përputhjet e pasigurta</string>
+    <string name="playlist_import_hub_preparing">Po përgatitet rishikimi</string>
+    <string name="playlist_import_hub_cancel">Anulo</string>
+    <string name="playlist_import_hub_hide">Vazhdo në sfond</string>
+    <string name="playlist_import_hub_incomplete_title">Lista mund të lexohej vetëm pjesërisht</string>
+    <string name="playlist_import_hub_incomplete_body">Nga {source} mund të lexoheshin vetëm {read} nga {total} këngë.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source} ktheu vetëm {read} këngët e para të kësaj liste.</string>
+    <string name="playlist_import_hub_incomplete_hint">Për listën e plotë eksportoje në CSV (p.sh. me Exportify ose TuneMyMusic) dhe importo skedarin.</string>
+    <string name="playlist_import_hub_import_partial">Importo këto {read} këngë</string>
+    <string name="playlist_import_hub_review_title">Rishikimi i importit</string>
+    <string name="playlist_import_hub_match_percent">U gjet {percent} %</string>
+    <string name="playlist_import_hub_filter_all">Të gjitha</string>
+    <string name="playlist_import_hub_filter_matched">Të gjetura</string>
+    <string name="playlist_import_hub_filter_review">Për t’u kontrolluar</string>
+    <string name="playlist_import_hub_filter_missing">Mungojnë</string>
+    <string name="playlist_import_hub_filter_repeats">Të përsëritura</string>
+    <string name="playlist_import_hub_status_matched">U gjet</string>
+    <string name="playlist_import_hub_status_review">Kontrollo</string>
+    <string name="playlist_import_hub_status_missing">Nuk u gjet</string>
+    <string name="playlist_import_hub_status_skipped">E kapërcyer</string>
+    <string name="playlist_import_hub_conf_exact">Përputhje e saktë</string>
+    <string name="playlist_import_hub_conf_excellent">Përputhje e shkëlqyer</string>
+    <string name="playlist_import_hub_conf_good">Përputhje e mirë</string>
+    <string name="playlist_import_hub_conf_review">Kërkon kontroll</string>
+    <string name="playlist_import_hub_conf_unresolved">E pazgjidhur</string>
+    <string name="playlist_import_hub_local">Lokale</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Përsëritet në burim</string>
+    <string name="playlist_import_hub_collision_note">E njëjta përputhje si një këngë tjetër</string>
+    <string name="playlist_import_hub_ready_attention">{ready} gati · {attention} për t’u kontrolluar</string>
+    <string name="playlist_import_hub_import_action">Importo {count} këngë</string>
+    <string name="playlist_import_hub_accept_suggestions">Prano {count} sugjerime</string>
+    <string name="playlist_import_hub_merged_note">{count} hyrje të përsëritura do të shtohen një herë</string>
+    <string name="playlist_import_hub_playlist_name">Emri i listës</string>
+    <string name="playlist_import_hub_sheet_source">Në burim</string>
+    <string name="playlist_import_hub_sheet_selected">E zgjedhur</string>
+    <string name="playlist_import_hub_sheet_alternatives">Kandidatë të tjerë</string>
+    <string name="playlist_import_hub_use_match">Përdor këtë përputhje</string>
+    <string name="playlist_import_hub_search_manually">Kërko manualisht</string>
+    <string name="playlist_import_hub_search_local">Koleksioni lokal</string>
+    <string name="playlist_import_hub_search_online">Katalogu online</string>
+    <string name="playlist_import_hub_search_placeholder">Titulli, artisti</string>
+    <string name="playlist_import_hub_skip_track">Kapërce këngën</string>
+    <string name="playlist_import_hub_restore_auto">Rikthe zgjedhjen automatike</string>
+    <string name="playlist_import_hub_no_results">Nuk ka rezultate</string>
+    <string name="playlist_import_hub_why_title">Pse kjo përputhje</string>
+    <string name="playlist_import_hub_r_title_exact">Titulli përputhet</string>
+    <string name="playlist_import_hub_r_title_close">Titulli është shumë i ngjashëm</string>
+    <string name="playlist_import_hub_r_title_weak">Titulli është pjesërisht i ngjashëm</string>
+    <string name="playlist_import_hub_r_artist_exact">Artisti përputhet</string>
+    <string name="playlist_import_hub_r_artist_partial">Artisti është pjesërisht i ngjashëm</string>
+    <string name="playlist_import_hub_r_artist_featured">Artisti i burimit është vetëm i ftuar</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Artist tjetër</string>
+    <string name="playlist_import_hub_r_album_same">I njëjti album</string>
+    <string name="playlist_import_hub_r_album_different">Album tjetër ose përmbledhje</string>
+    <string name="playlist_import_hub_r_duration">Kohëzgjatja {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Kohëzgjatje e panjohur</string>
+    <string name="playlist_import_hub_r_version_match">I njëjti version</string>
+    <string name="playlist_import_hub_r_version_conflict">Version tjetër: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Versionet eksplicite dhe të pastra ndryshojnë</string>
+    <string name="playlist_import_hub_r_isrc">I njëjti kod ISRC</string>
+    <string name="playlist_import_hub_r_direct">E njëjta këngë si në burim</string>
+    <string name="playlist_import_hub_r_song">Publikim zyrtar</string>
+    <string name="playlist_import_hub_r_video">Video e përdoruesit</string>
+    <string name="playlist_import_hub_r_unavailable">Nuk është i disponueshëm</string>
+    <string name="playlist_import_hub_summary_title">Lista u importua</string>
+    <string name="playlist_import_hub_summary_updated">Lista u përditësua</string>
+    <string name="playlist_import_hub_summary_imported">U importuan {count} këngë</string>
+    <string name="playlist_import_hub_summary_skipped">U kapërcyen {count}</string>
+    <string name="playlist_import_hub_summary_unresolved">Nuk u gjetën {count}</string>
+    <string name="playlist_import_hub_summary_review">{count} për t’u kontrolluar</string>
+    <string name="playlist_import_hub_summary_manual">{count} i ndryshove</string>
+    <string name="playlist_import_hub_view_playlist">Shfaq listën</string>
+    <string name="playlist_import_hub_fix_missing">Rregullo mungesat</string>
+    <string name="playlist_import_hub_retry_unresolved">Riprovo të pazgjidhurat</string>
+    <string name="playlist_import_hub_copy_report">Kopjo raportin</string>
+    <string name="playlist_import_hub_report_copied">Raporti u kopjua</string>
+    <string name="playlist_import_hub_done">U krye</string>
+    <string name="playlist_import_hub_failure_title">Importi nuk mund të vazhdonte</string>
+    <string name="playlist_import_hub_retry">Provo përsëri</string>
+    <string name="playlist_import_hub_back">Mbrapa</string>
+    <string name="playlist_import_hub_f_unsupported">Ky shërbim nuk mund të lexohet pa llogari. Eksporto listën në një skedar dhe importoje këtu.</string>
+    <string name="playlist_import_hub_f_auth">{source} kërkon llogari për të lexuar listat. Levyra nuk e kërkon kurrë: eksporto listën në CSV dhe importo skedarin.</string>
+    <string name="playlist_import_hub_f_not_playlist">Kjo lidhje të çon te një këngë, album ose artist, jo te një listë.</string>
+    <string name="playlist_import_hub_f_rate_limited">Shërbimi po kufizon kërkesat. Prit pak dhe provo përsëri.</string>
+    <string name="playlist_import_hub_f_malformed">Skedari nuk mund të lexohet. Kontrollo nëse është një eksport i vlefshëm liste.</string>
+    <string name="playlist_import_hub_f_no_tracks">Kjo listë nuk ka këngë.</string>
+    <string name="playlist_import_hub_change_match">Ndrysho përputhjen</string>
+    <string name="playlist_import_hub_change_match_conflict">Kjo këngë është tashmë në listë.</string>
+    <string name="playlist_import_hub_status_description">Gjendja e përputhjes: {status}</string>
+    <string name="playlist_import_hub_import_another">Importo një listë tjetër</string>
+    <string name="playlist_import_hub_status_error">Search unavailable</string>
+</resources>

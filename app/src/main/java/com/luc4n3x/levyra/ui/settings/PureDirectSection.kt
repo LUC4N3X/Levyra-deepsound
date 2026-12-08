@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -51,7 +50,7 @@ import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.PureDirectActions
 import com.luc4n3x.levyra.ui.i18n.PureDirectCopy
 import com.luc4n3x.levyra.ui.i18n.PureDirectNativeCopy
-import com.luc4n3x.levyra.ui.i18n.pureDirectActionStrings
+import com.luc4n3x.levyra.ui.i18n.pureDirectActions
 import com.luc4n3x.levyra.ui.i18n.pureDirectNativeString
 import com.luc4n3x.levyra.ui.i18n.pureDirectString
 import kotlinx.coroutines.CancellationException
@@ -75,7 +74,7 @@ internal fun PureDirectSection() {
 
 @Composable
 private fun PureDirectControls(state: PureDirectState) {
-    val actions = pureDirectActionStrings[LocalLevyraStrings.current.code] ?: pureDirectActionStrings.getValue("en")
+    val actions = pureDirectActions(LocalLevyraStrings.current.code)
     var chosen by remember { mutableStateOf<String?>(null) }
     var confirmTone by remember { mutableStateOf<PureDirectDac?>(null) }
     var reportStatus by remember { mutableStateOf<PureDirectCopy?>(null) }

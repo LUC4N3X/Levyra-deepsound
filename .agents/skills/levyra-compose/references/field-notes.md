@@ -53,3 +53,12 @@ Hard limits and traps found in Levyra Compose code.
   exploreNewReleases`) must dedupe with the same expression as its `key`: one
   album present in both lists crashed Settings with "Key ... was already used"
   (#1493, #1494).
+- App text lives in Android XML under `l10n/` and ships as build-time packs
+  (`gradle/levyra-l10n.gradle.kts`), with Crowdin as the only translation
+  source. When migrating a Kotlin table, dump every accessor for all 47
+  languages before and after and require zero missing or different values:
+  runtime adaptations (Brazilian Portuguese rewrites, lambda templates, enum
+  keyed copies) are invisible in the source tables. XML trims leading and
+  trailing spaces like aapt, so a suffix such as ` : 5 titres` needs
+  `\u0020`. A locale file that lacks a `<plurals>` block must not receive an
+  English copy: the English categories would shadow the fallback rule.

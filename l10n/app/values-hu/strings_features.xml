@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Észlelt linkek: {n}</string>
+    <string name="bulk_link_capture_duplicates">Ismétlődések: {n}</string>
+    <string name="bulk_link_capture_found">Talált dalok: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Ezekben a linkekben nem ismerhető fel dal</string>
+    <string name="bulk_link_capture_playlist_name">Rögzített linkek</string>
+    <string name="bulk_link_capture_resolving">Ellenőrizendő linkek: {n}</string>
+    <string name="bulk_link_capture_save_playlist">Lejátszási lista mentése</string>
+    <string name="bulk_link_capture_title">Több link</string>
+    <string name="bulk_link_capture_unrecognized">Nem felismert: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Virtuális hangszórók fejhallgatóhoz. Választható; kikapcsolva eredeti hang.</string>
+    <string name="headphone_audio_title">Fejhallgatótér</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Ideiglenesen letölti a következő számokat a gyorsítótárba, hogy instabil kapcsolat mellett is folytatódjon a hallgatás. Több adatot és tárhelyet használhat.</string>
+    <string name="advanced_prefetch_mobile_description">A következő számok előtöltése mobiladat-kapcsolaton is. Sok adatforgalmat használhat.</string>
+    <string name="advanced_prefetch_mobile_title">Mobiladat használata</string>
+    <string name="advanced_prefetch_off">Kikapcsolva</string>
+    <string name="advanced_prefetch_title">Speciális előtöltés</string>
+    <string name="advanced_prefetch_tracks_template">{count} szám</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Továbbiak tőle: %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Letöltés megszakítása</string>
+    <string name="artist_catalog_cancel_download_body">A már letöltött dalok az eszközön maradnak. A sorban állók nem töltődnek le.</string>
+    <string name="artist_catalog_cancel_download_title">Megszakítod a letöltést?</string>
+    <string name="artist_catalog_download_all_songs">Összes dal letöltése</string>
+    <string name="artist_catalog_download_started_hint">A letöltés elindult. A megszakításhoz koppints újra a Letöltésre</string>
+    <string name="artist_catalog_keep_downloading">Folytatás</string>
+    <string name="artist_catalog_play_all_songs">Összes dal lejátszása</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Lejátszás</string>
+    <string name="audio_tabs_smart">Okos</string>
+    <string name="audio_tabs_sound">Hang</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Elemzett számok</string>
+    <string name="auto_mix_analysis_cache">Elemzési gyorsítótár</string>
+    <string name="auto_mix_automatic">Automatikus stílus</string>
+    <string name="auto_mix_automatic_detail">Minden számpárhoz beat mixet, ismétlést, bass swapot vagy filter sweepet választ</string>
+    <string name="auto_mix_balanced">Kiegyensúlyozott</string>
+    <string name="auto_mix_beats">ütés</string>
+    <string name="auto_mix_cancel">Mégse</string>
+    <string name="auto_mix_clear">Ürítés</string>
+    <string name="auto_mix_club">Klub</string>
+    <string name="auto_mix_crossfade">Átúsztatás</string>
+    <string name="auto_mix_delete">Törlés</string>
+    <string name="auto_mix_description">Ütemre illesztett átmenetek, ezen az eszközön elemezve. Ha két szám nem illik össze, normál átúsztatás történik.</string>
+    <string name="auto_mix_download">Letöltés</string>
+    <string name="auto_mix_downloading">Letöltés folyamatban</string>
+    <string name="auto_mix_failed">A letöltés sikertelen</string>
+    <string name="auto_mix_gapless">Szünet nélkül</string>
+    <string name="auto_mix_harmonic">Harmonikus keverés</string>
+    <string name="auto_mix_harmonic_detail">Előnyben részesíti az összeillő hangnemek közötti átmeneteket</string>
+    <string name="auto_mix_installed">Telepítve</string>
+    <string name="auto_mix_intensity">Mix intenzitása</string>
+    <string name="auto_mix_key">Hangnem</string>
+    <string name="auto_mix_length">Hossz</string>
+    <string name="auto_mix_loop">Ismétlés</string>
+    <string name="auto_mix_model">Neurális ütemmodell</string>
+    <string name="auto_mix_model_detail">Opcionális letöltés. Javítja az ütések és ütemkezdetek felismerését; nélküle jelelemzés történik.</string>
+    <string name="auto_mix_neural">Neurális elemzés</string>
+    <string name="auto_mix_not_installed">Nincs telepítve</string>
+    <string name="auto_mix_now_playing">Most szól</string>
+    <string name="auto_mix_off">Ki</string>
+    <string name="auto_mix_phase_analyzing">Számok elemzése</string>
+    <string name="auto_mix_phase_fallback">Normál átúsztatás</string>
+    <string name="auto_mix_phase_idle">Várakozás a következő átmenetre</string>
+    <string name="auto_mix_phase_mixing">Keverés</string>
+    <string name="auto_mix_phase_off">Az AutoMix ki van kapcsolva</string>
+    <string name="auto_mix_phase_ready">Az átmenet kész</string>
+    <string name="auto_mix_phase_unavailable">Szüneteltetve: nem kompatibilis a jelenlegi lejátszási beállításokkal</string>
+    <string name="auto_mix_signal">Jelelemzés</string>
+    <string name="auto_mix_smart_loop_detail">A szám végéből 4–32 ütést ismétel, ha a következő számnak hosszabb bevezető kell</string>
+    <string name="auto_mix_studio_detail">Az aktuális átmenet élő nézete</string>
+    <string name="auto_mix_subtle">Finom</string>
+    <string name="auto_mix_tempo_change">Tempóváltozás</string>
+    <string name="auto_mix_transition">Átmenet</string>
+    <string name="auto_mix_transition_point">Átmeneti pont</string>
+    <string name="auto_mix_transitions">Átmenetek</string>
+    <string name="auto_mix_unsupported">Ebben a verzióban nem érhető el. Jelelemzés történik.</string>
+    <string name="auto_mix_up_next">Következik</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Download liked songs automatically</string>
+    <string name="automation_auto_download_favorites_subtitle">Queue a download when you like a song</string>
+    <string name="automation_automation">Automation</string>
+    <string name="automation_bedtime">Bedtime schedule</string>
+    <string name="automation_bedtime_subtitle">Start the sleep timer automatically</string>
+    <string name="automation_bluetooth_resume">Resume playback on Bluetooth reconnect</string>
+    <string name="automation_bluetooth_resume_subtitle">Only after a pause caused by losing the audio device</string>
+    <string name="automation_choose_csv">Choose CSV</string>
+    <string name="automation_duration">Duration</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Lower the volume before playback stops</string>
+    <string name="automation_import_failed">Import failed</string>
+    <string name="automation_importing">Importing…</string>
+    <string name="automation_matched">Matched</string>
+    <string name="automation_pause_on_mute">Pause when volume is muted</string>
+    <string name="automation_pause_on_mute_subtitle">Pause playback when the media volume reaches zero</string>
+    <string name="automation_playlist_name_label">Playlist name</string>
+    <string name="automation_repeat">Repeat</string>
+    <string name="automation_skip_unrecoverable">Skip track after unrecoverable playback error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Only after the normal recovery attempts have failed</string>
+    <string name="automation_spotify_csv_subtitle">Create a playlist from an exported Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Import from Spotify</string>
+    <string name="automation_start_time">Start time</string>
+    <string name="automation_unmatched">Not matched</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Mit hallgat most minden város</string>
+    <string name="city_charts_title">Városok listái</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Hangulat, műfaj, évtized szerint</string>
+    <string name="curated_collections_browse_title">További lejátszási listák</string>
+    <string name="curated_collections_decades_subtitle">Az évtizedek zenéje</string>
+    <string name="curated_collections_decades_title">Évtizedek</string>
+    <string name="curated_collections_everyday_subtitle">Listák a napodhoz</string>
+    <string name="curated_collections_everyday_title">Minden pillanatra</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Válogatott lejátszási listák</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Ez a lista nem töltődött be</string>
+    <string name="daily_top100_global">Világ</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Újra</string>
+    <string name="daily_top100_subtitle">A legtöbbet hallgatott dalok országonként</string>
+    <string name="daily_top100_title">Top 100 · Ma</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktív</string>
+    <string name="device_integration_atomic_island_detail">Cím, előadó és eltelt idő a szigeten</string>
+    <string name="device_integration_automatic">A rendszer kezeli</string>
+    <string name="device_integration_background_detail">Nyisd meg a telefon akkumulátor- és automatikus indítási beállításait, hogy a rendszer soha ne állítsa le a zenét a háttérben.</string>
+    <string name="device_integration_background_title">Lejátszás a háttérben</string>
+    <string name="device_integration_notifications_off">A Levyra értesítései ki vannak kapcsolva</string>
+    <string name="device_integration_now_bar_detail">Lejátszás a lezárási képernyő Now Bar sávjában a MediaSession révén</string>
+    <string name="device_integration_open_notifications">Értesítési beállítások</string>
+    <string name="device_integration_oplus_lyrics_detail">Időzített dalszöveg a rendszer médiapaneljéhez</string>
+    <string name="device_integration_standard_detail">Vezérlés az értesítésben, a lezárási képernyőn, Bluetooth-on és az Android Autóban a MediaSession révén</string>
+    <string name="device_integration_subtitle">A Levyra felismeri a telefonodat, és automatikusan használja a rendszer által valóban kínált médiafunkciókat.</string>
+    <string name="device_integration_super_island_detail">Szinkronizált dalszöveg és haladás a szigeten lejátszás közben</string>
+    <string name="device_integration_title">Eszközintegráció</string>
+    <string name="device_integration_unavailable">Ezen az eszközön nem érhető el</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Felfedezés neked</string>
+    <string name="discovery_values_1">Új zene a te ízlésed szerint válogatva</string>
+    <string name="discovery_values_10">Hozzáadva a hét felfedezéseihez</string>
+    <string name="discovery_values_11">Ezen a héten mentve</string>
+    <string name="discovery_values_12">Új megjelenés</string>
+    <string name="discovery_values_13">Egy előadótól, akit követsz</string>
+    <string name="discovery_values_14">Mert ezt hallgatod: {track}</string>
+    <string name="discovery_values_15">Hasonló előadók</string>
+    <string name="discovery_values_16">Felkapott a közeledben</string>
+    <string name="discovery_values_17">A szerkesztőség választása</string>
+    <string name="discovery_values_18">Új zenét keresünk neked…</string>
+    <string name="discovery_values_19">Nem sikerült betölteni az ajánlásokat.</string>
+    <string name="discovery_values_2">Felfedezés indítása</string>
+    <string name="discovery_values_20">Újra</string>
+    <string name="discovery_values_21">Egyelőre mindent láttál. Nézz vissza később új ajánlatokért.</string>
+    <string name="discovery_values_22">Ehhez a dalhoz nincs előzetes.</string>
+    <string name="discovery_values_23">Húzd jobbra a mentéshez, balra a kihagyáshoz</string>
+    <string name="discovery_values_24">Mentett felfedezések megnyitása</string>
+    <string name="discovery_values_25">{title} – {artist}</string>
+    <string name="discovery_values_26">Nem sikerült menteni a dalt.</string>
+    <string name="discovery_values_27">Bezárás</string>
+    <string name="discovery_values_28">Új ajánlatok</string>
+    <string name="discovery_values_29">Előzetes betöltése…</string>
+    <string name="discovery_values_3">Mentés</string>
+    <string name="discovery_values_30">A napi felfedezésed</string>
+    <string name="discovery_values_31">Hasonlít erre: {track} – {artist}</string>
+    <string name="discovery_values_32">{artist} rajongóinak</string>
+    <string name="discovery_values_4">Kihagyás</string>
+    <string name="discovery_values_5">Visszavonás</string>
+    <string name="discovery_values_6">Előzetes lejátszása</string>
+    <string name="discovery_values_7">Előzetes szüneteltetése</string>
+    <string name="discovery_values_8">Teljes dal lejátszása</string>
+    <string name="discovery_values_9">A hét felfedezései</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">%1$d / %2$d letöltve</string>
+    <string name="download_progress_failed_pattern">%1$d sikertelen</string>
+    <string name="download_progress_minimize">Kis méret</string>
+    <string name="download_progress_open_downloads">Letöltések megnyitása</string>
+    <string name="download_progress_queued_pattern">Sorban: %1$d</string>
+    <string name="download_progress_show_details">Letöltési részletek megjelenítése</string>
+    <string name="download_progress_total_pattern">Összesen %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Legjobb elérhető</string>
+    <string name="download_quality_checking">Elérhető minőségek ellenőrzése</string>
+    <string name="download_quality_checking_more">További források ellenőrzése…</string>
+    <string name="download_quality_compact">Adattakarékos</string>
+    <string name="download_quality_compressed">Tömörített</string>
+    <string name="download_quality_error_body">Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="download_quality_error_title">Nem sikerült ellenőrizni a minőségeket</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Kiváló minőség</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">A választott minőség már nem érhető el. Próbáld újra, vagy válassz másikat.</string>
+    <string name="download_quality_retry">Újra</string>
+    <string name="download_quality_standard">Normál minőség</string>
+    <string name="download_quality_title">Letöltési minőség</string>
+    <string name="download_quality_unavailable_body">Ez a dal most egyik elérhető forrásból sem menthető.</string>
+    <string name="download_quality_unavailable_title">Nincs letölthető forrás</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Eltávolítod ezt a dalt a letöltések közül?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Új zene</string>
+    <string name="editorial_pick_label_happy">Jókedv</string>
+    <string name="editorial_pick_label_rising">Feltörekvők</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Virális slágerek</string>
+    <string name="editorial_pick_title_fresh">A hét újdonságai</string>
+    <string name="editorial_pick_title_happy">Jó kedvvel</string>
+    <string name="editorial_pick_title_rising">Feltörekvő előadók</string>
+    <string name="editorial_pick_title_urban">Rap és R&amp;B</string>
+    <string name="editorial_pick_title_viral">Most virális</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Helyreállítás és javítás</string>
+    <string name="enhanced_audio_subtitle">Visszaállítja a veszteséges tömörítés során elveszett részleteket, és érintetlenül hagyja az eredeti adatfolyamot, ha a javítás nem segít.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} napja</string>
+    <string name="explore_editorial_hours_ago">{count} órája</string>
+    <string name="explore_editorial_just_now">Épp most</string>
+    <string name="explore_editorial_minutes_ago">{count} perce</string>
+    <string name="explore_editorial_news_more">További hírek</string>
+    <string name="explore_editorial_news_title">Zenei hírek</string>
+    <string name="explore_editorial_read_story">Cikk elolvasása</string>
+    <string name="explore_editorial_releases_title">A hét megjelenései</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mixek a hallgatási szokásaid alapján</string>
+    <string name="explore_for_you_title">Neked</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Device tune</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">Import</string>
+    <string name="playlist_import_copy_body">Paste a playlist link from a supported music service or the contents of a compatible backup. Levyra will identify the tracks and create a playlist in your library.</string>
+    <string name="playlist_import_copy_cancel">Cancel</string>
+    <string name="playlist_import_copy_note">Imported tracks are matched to Levyra\'s catalog for reliable playback.</string>
+    <string name="playlist_import_copy_placeholder">Paste a link or backup content…</string>
+    <string name="playlist_import_copy_subtitle">From supported music services and compatible backups</string>
+    <string name="playlist_import_copy_title">Import playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Mindig</string>
+    <string name="fresh_discovery_allow_favorites_description">A kedvenc dalok akkor is megjelenhetnek, ha már hallottad őket</string>
+    <string name="fresh_discovery_allow_favorites_title">Kedvencek engedélyezése</string>
+    <string name="fresh_discovery_days30">30 nap</string>
+    <string name="fresh_discovery_days7">7 nap</string>
+    <string name="fresh_discovery_days90">90 nap</string>
+    <string name="fresh_discovery_description">A már meghallgatott dalokat nem ajánlja újra az ajánlásokban és az automatikus sorokban. Az általad választott dalok mindig lejátszódnak.</string>
+    <string name="fresh_discovery_title">Friss felfedezések</string>
+    <string name="fresh_discovery_window_description">Az ebben az időszakban hallgatott dalok kimaradnak</string>
+    <string name="fresh_discovery_window_title">Kizárási időszak</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Listaadatok: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Dzsessz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Összeállítjuk a listát…</string>
+    <string name="genre_chart_shelf_subtitle">Listák műfajonként</string>
+    <string name="genre_chart_shelf_title">Műfajok slágerei</string>
+    <string name="genre_chart_show_all">Összes mutatása</string>
+    <string name="genre_chart_show_less">Kevesebb</string>
+    <string name="genre_chart_subtitle">A műfaj legtöbbet hallgatott dalai</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Szöveg: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">A műfaj röviden</string>
+    <string name="genre_discovery_albums_title">A legkedveltebb albumok</string>
+    <string name="genre_discovery_apple_credit">Szerkesztői válogatások: Apple Music</string>
+    <string name="genre_discovery_artists_title">Felfedezendő előadók</string>
+    <string name="genre_discovery_read_less">Kevesebb</string>
+    <string name="genre_discovery_read_more">Tovább olvasom</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Felkapott zenei videók</string>
+    <string name="home_video_shelf_title">Új zenei videók</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Összes nyelv</string>
+    <string name="language_picker_clear_search">Keresés törlése</string>
+    <string name="language_picker_greeting">Szia</string>
+    <string name="language_picker_no_results">Nincs találat</string>
+    <string name="language_picker_search">Nyelv keresése</string>
+    <string name="language_picker_suggested">Javasolt</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Még nincsenek albumok</string>
+    <string name="library_empty_values_1">Ments el egy albumot, és itt lesz.</string>
+    <string name="library_empty_values_2">Még nincsenek előadók</string>
+    <string name="library_empty_values_3">Kövess egy előadót, hogy kéznél legyen.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">LEGUTÓBBI</string>
+    <string name="queue_section_played">Lejátszva</string>
+    <string name="queue_section_up_next">Következik</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Reklám</string>
+    <string name="live_radio_reconnecting">Újracsatlakozás…</string>
+    <string name="live_radio_song_artwork_subtitle">Az állomás logója helyett a most szóló dal borítóját mutatja az Android Autóban, az értesítésekben és a lezárási képernyőn.</string>
+    <string name="live_radio_song_artwork_title">Dalborító az élő rádióban</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">A mentett állomások láthatók, amíg a katalógus újracsatlakozik</string>
+    <string name="live_radio_categories">Kategóriák</string>
+    <string name="live_radio_category_labels_0">Népszerű</string>
+    <string name="live_radio_category_labels_1">Zene</string>
+    <string name="live_radio_category_labels_10">Hírek</string>
+    <string name="live_radio_category_labels_11">Beszélgetés</string>
+    <string name="live_radio_category_labels_12">Sport</string>
+    <string name="live_radio_category_labels_13">Helyi</string>
+    <string name="live_radio_category_labels_14">Világszerte</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-hop</string>
+    <string name="live_radio_category_labels_5">Elektronikus</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klasszikus</string>
+    <string name="live_radio_countries">Országok</string>
+    <string name="live_radio_explore_subtitle">Élő állomások</string>
+    <string name="live_radio_internet_required">Az élő rádió lejátszásához internetkapcsolat szükséges</string>
+    <string name="live_radio_languages">Nyelvek</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Továbbiak betöltése</string>
+    <string name="live_radio_no_stations">Nincs megfelelő élő állomás</string>
+    <string name="live_radio_popular_in">Népszerű itt: %s</string>
+    <string name="live_radio_search_hint">Keresés név, ország, címke vagy nyelv alapján</string>
+    <string name="live_radio_stream_unavailable">Az élő közvetítés nem érhető el</string>
+    <string name="live_radio_subtitle">Élő rádióállomások a világ minden tájáról</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Világszerte</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">További időzítési beállítások</string>
+    <string name="lyrics_sync_apply">Alkalmaz</string>
+    <string name="lyrics_sync_device_scope">Hangkimenet késleltetése</string>
+    <string name="lyrics_sync_device_scope_hint">Minden dalra érvényes ezen a hangkimeneten</string>
+    <string name="lyrics_sync_earlier_action">Dalszöveg korábban</string>
+    <string name="lyrics_sync_earlier_state_template">Dalszöveg {value} korábban</string>
+    <string name="lyrics_sync_hint">A pozitív értékek késleltetik a dalszöveget, a negatívak korábban mutatják.</string>
+    <string name="lyrics_sync_in_sync">A dalszöveg szinkronban van</string>
+    <string name="lyrics_sync_invalid_input">Adj meg egy értéket −30 és +30 másodperc között</string>
+    <string name="lyrics_sync_later_action">Dalszöveg később</string>
+    <string name="lyrics_sync_later_state_template">Dalszöveg {value} később</string>
+    <string name="lyrics_sync_manual_label">Másodperc</string>
+    <string name="lyrics_sync_title">Dalszöveg időzítése</string>
+    <string name="lyrics_sync_track_scope">Ez a dal</string>
+    <string name="lyrics_sync_track_scope_hint">Csak ehhez a számhoz mentve</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Automatikus (a nyelvet követi)</string>
+    <string name="music_region_title">Zenei régió</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">Szerző: {author}</string>
+    <string name="news_reader_close">Bezárás</string>
+    <string name="news_reader_read_on">Olvasd el itt: {source}</string>
+    <string name="news_reader_reading_time">{count} perc olvasás</string>
+    <string name="news_reader_unavailable">A hír teljes szövege itt még nem érhető el.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Kiegyenlíti a hangerőt a számok között dalonként egyetlen rögzített szinttel, így a halk és hangos részek a felvétel szerint szólnak.</string>
+    <string name="volume_normalization_title">Hangerő-normalizálás</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Legtöbbet hallgatott</string>
+    <string name="offline_queue_offline_mixes">Offline mixek</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Válassz 1 és {max} következő szám között.</string>
+    <string name="offline_queue_prefetch_custom_title">Egyéni számmennyiség</string>
+    <string name="offline_queue_preloading">Előtöltés</string>
+    <string name="offline_queue_recently_downloaded">Nemrég letöltött</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Döntsd el, milyen legyen a Levyra. Azonnal látod.</string>
+    <string name="onboarding_appearance_dark">Sötét</string>
+    <string name="onboarding_appearance_dark_body">Mély és magával ragadó, estére</string>
+    <string name="onboarding_appearance_footnote">Bármikor módosíthatod a Theme Studióban.</string>
+    <string name="onboarding_appearance_light">Világos</string>
+    <string name="onboarding_appearance_light_body">Világos és tiszta, nappalra</string>
+    <string name="onboarding_appearance_title">Válaszd ki a stílusod</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Válassz legalább 3 kedvenc előadót. Ők alakítják majd a felfedezéseidet.</string>
+    <string name="onboarding_artist_empty">Nem található előadó a javaslatok között.</string>
+    <string name="onboarding_artist_title">Itt kezdődik a zenéd</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Fedezz fel előadókat, új megjelenéseket és hozzád illő zenéket.</string>
+    <string name="onboarding_intro_title">A te ízlésedre szabva</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Újdonság: kapcsold össze a YouTube Musicot</string>
+    <string name="onboarding_youtube_music_body">Kapcsold össze a YouTube Musicot, és megtalálod a lejátszási listáidat, kedvelt dalaidat és a könyvtáradat.</string>
+    <string name="onboarding_youtube_music_checking">Fiók ellenőrzése…</string>
+    <string name="onboarding_youtube_music_connect">YouTube Music összekapcsolása</string>
+    <string name="onboarding_youtube_music_connected_body">Böngészd és importáld a lejátszási listáidat és kedvelt dalaidat, amikor csak szeretnéd.</string>
+    <string name="onboarding_youtube_music_connected_title">Fiók összekapcsolva</string>
+    <string name="onboarding_youtube_music_generic_error">Az összekapcsolás nem sikerült. Próbáld újra, vagy folytasd fiók nélkül.</string>
+    <string name="onboarding_youtube_music_login">Bejelentkezés a YouTube Musicba</string>
+    <string name="onboarding_youtube_music_network_error">A YouTube Music nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="onboarding_youtube_music_optional_body">A Levyra fiók nélkül is működik. Később a Beállításokban is összekapcsolhatod.</string>
+    <string name="onboarding_youtube_music_optional_title">Teljesen opcionális</string>
+    <string name="onboarding_youtube_music_retry">Újra</string>
+    <string name="onboarding_youtube_music_secure_body">A Google oldalán jelentkezel be, nem a Levyra egyik űrlapján. A munkamenet titkosítva marad ezen az eszközön.</string>
+    <string name="onboarding_youtube_music_secure_title">Bejelentkezés Google-lel</string>
+    <string name="onboarding_youtube_music_sign_in_error">A bejelentkezés nem fejeződött be. Próbáld újra, vagy folytasd fiók nélkül.</string>
+    <string name="onboarding_youtube_music_skip">Folytatás fiók nélkül</string>
+    <string name="onboarding_youtube_music_title">A zenéd, itt is</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Fényes</string>
+    <string name="orbit_eq_center">Közép</string>
+    <string name="orbit_eq_compare">Tartsd lenyomva az összehasonlításhoz</string>
+    <string name="orbit_eq_forward">Közeli</string>
+    <string name="orbit_eq_headroom">Tartalék</string>
+    <string name="orbit_eq_open">Nyitott</string>
+    <string name="orbit_eq_pad_description">Hangszínpálya</string>
+    <string name="orbit_eq_reset_poles">Pólusok visszaállítása</string>
+    <string name="orbit_eq_save">Mentés profilként</string>
+    <string name="orbit_eq_subtitle">Húzd a pontot: minél közelebb a szélhez, annál erősebb a hangszín</string>
+    <string name="orbit_eq_title">Pálya</string>
+    <string name="orbit_eq_warm">Meleg</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktív profil</string>
+    <string name="parametric_eq_add_band">Szűrő hozzáadása</string>
+    <string name="parametric_eq_bands">Szűrők</string>
+    <string name="parametric_eq_frequency">Frekvencia</string>
+    <string name="parametric_eq_gain">Erősítés</string>
+    <string name="parametric_eq_graphic_eq">Grafikus EQ</string>
+    <string name="parametric_eq_high_shelf">Magaspolc</string>
+    <string name="parametric_eq_import_hint">Illesszen be GraphicEQ- vagy ParametricEQ-profilt, vagy nyisson meg egy szövegfájlt</string>
+    <string name="parametric_eq_invalid_detail">Ellenőrizze a szűrőtípust, a frekvenciát, az erősítést és a Q-értékeket</string>
+    <string name="parametric_eq_low_shelf">Mélypolc</string>
+    <string name="parametric_eq_parametric_eq">Parametrikus EQ</string>
+    <string name="parametric_eq_parametric_subtitle">Pontos szűrők AutoEQ-hoz és egyéni hangoláshoz</string>
+    <string name="parametric_eq_peak">Csúcs</string>
+    <string name="parametric_eq_q_factor">Q-tényező</string>
+    <string name="parametric_eq_remove_band">Szűrő eltávolítása</string>
+    <string name="parametric_eq_reset">Parametrikus EQ visszaállítása</string>
+    <string name="parametric_eq_save_profile">Profil mentése</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktív</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">%d. sáv</string>
+    <string name="parametric_profile_built_in">Beépített</string>
+    <string name="parametric_profile_copy_name">%s másolat</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s másolat %2$d</string>
+    <string name="parametric_profile_delete">Törlés</string>
+    <string name="parametric_profile_delete_message">A profil törlődik erről az eszközről.</string>
+    <string name="parametric_profile_delete_title">Törlöd: „%s”?</string>
+    <string name="parametric_profile_discard">Elvetés</string>
+    <string name="parametric_profile_discard_message">A profil módosításai nincsenek mentve.</string>
+    <string name="parametric_profile_discard_title">Elveted a módosításokat?</string>
+    <string name="parametric_profile_duplicate">Duplikálás</string>
+    <string name="parametric_profile_edit">Szerkesztés</string>
+    <string name="parametric_profile_empty_custom">Hozz létre vagy duplikálj egy profilt a saját hangzásodhoz</string>
+    <string name="parametric_profile_flat">Lineáris</string>
+    <string name="parametric_profile_invalid_number">Adj meg egy érvényes számot</string>
+    <string name="parametric_profile_keep_editing">Szerkesztés folytatása</string>
+    <string name="parametric_profile_limit_reached">Legfeljebb 24 profilt tarthatsz meg</string>
+    <string name="parametric_profile_name_required">Adj meg egy nevet</string>
+    <string name="parametric_profile_name_taken">Már van ilyen nevű profilod</string>
+    <string name="parametric_profile_new_profile">Új profil</string>
+    <string name="parametric_profile_previewing">A módosításokat élőben hallod a mentésig</string>
+    <string name="parametric_profile_profile_name">Profilnév</string>
+    <string name="parametric_profile_profile_options">Profilbeállítások</string>
+    <string name="parametric_profile_profiles">Profilok</string>
+    <string name="parametric_profile_range">%1$s és %2$s között</string>
+    <string name="parametric_profile_rename">Átnevezés</string>
+    <string name="parametric_profile_response_curve">Frekvenciaválasz</string>
+    <string name="parametric_profile_save">Mentés</string>
+    <string name="parametric_profile_your_profiles">Saját profilok</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Gyűjtemények</string>
+    <string name="personal_collection_values_1">Saját gyűjtemények</string>
+    <string name="personal_collection_values_10">Lista URL-je</string>
+    <string name="personal_collection_values_11">Felhasználónév (nem kötelező)</string>
+    <string name="personal_collection_values_12">Jelszó (nem kötelező)</string>
+    <string name="personal_collection_values_13">A Levyra csak a te szerveredhez csatlakozik. A hivatkozások és jelszavak ezen az eszközön maradnak.</string>
+    <string name="personal_collection_values_14">Titkosítatlan HTTP engedélyezése</string>
+    <string name="personal_collection_values_15">Csak megbízható szerverekhez, például az otthoni hálózaton.</string>
+    <string name="personal_collection_values_16">Tovább</string>
+    <string name="personal_collection_values_17">Lista beolvasása…</string>
+    <string name="personal_collection_values_18">Gyűjtemény neve</string>
+    <string name="personal_collection_values_19">Kihagyott elemek: {n}</string>
+    <string name="personal_collection_values_2">Még nincs gyűjtemény</string>
+    <string name="personal_collection_values_20">Összevont duplikátumok: {n}</string>
+    <string name="personal_collection_values_21">HTTP-n elérhető számok: {n}</string>
+    <string name="personal_collection_values_22">Automatikus frissítés</string>
+    <string name="personal_collection_values_23">Online állapotban naponta kb. kétszer keres változásokat</string>
+    <string name="personal_collection_values_24">Importálás</string>
+    <string name="personal_collection_values_25">Összes letöltése</string>
+    <string name="personal_collection_values_26">Frissítés</string>
+    <string name="personal_collection_values_27">Frissítés…</string>
+    <string name="personal_collection_values_28">Gyűjtemény beállításai</string>
+    <string name="personal_collection_values_29">Gyűjtemény eltávolítása</string>
+    <string name="personal_collection_values_3">Hallgasd és töltsd le a saját zenéidet webszerverről M3U vagy JSON lejátszási listákkal.</string>
+    <string name="personal_collection_values_30">Eltávolítod: „{name}”?</string>
+    <string name="personal_collection_values_31">A gyűjtemény kikerül a könyvtárból. A letöltött számok az eszközön maradnak.</string>
+    <string name="personal_collection_values_32">Letöltések törlése</string>
+    <string name="personal_collection_values_33">Törlöd az eszközről a letöltött számokat ({n})?</string>
+    <string name="personal_collection_values_34">Frissítve: {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Fájlból importálva</string>
+    <string name="personal_collection_values_37">A mentett példány látható</string>
+    <string name="personal_collection_values_38">Már naprakész</string>
+    <string name="personal_collection_values_39">Hozzáadva: {added} · Eltávolítva: {removed}</string>
+    <string name="personal_collection_values_4">Gyűjtemény hozzáadása</string>
+    <string name="personal_collection_values_40">Ebben a gyűjteményben nincsenek számok</string>
+    <string name="personal_collection_values_41">Ez a szám csak streamelhető</string>
+    <string name="personal_collection_values_42">A szerver nem küldött hangfájlt</string>
+    <string name="personal_collection_values_43">A szerver nem érhető el. Ellenőrizd a kapcsolatot.</string>
+    <string name="personal_collection_values_44">A szerver túl lassan válaszolt.</string>
+    <string name="personal_collection_values_45">Hozzáférés megtagadva. Ellenőrizd a felhasználónevet és a jelszót.</string>
+    <string name="personal_collection_values_46">A lista nem található a szerveren.</string>
+    <string name="personal_collection_values_47">A szerver hibával válaszolt.</string>
+    <string name="personal_collection_values_48">A biztonságos kapcsolat sikertelen. A tanúsítvány nem megbízható.</string>
+    <string name="personal_collection_values_49">Ez a hivatkozás titkosítatlan HTTP-t használ. A folytatáshoz engedélyezd a HTTP-t.</string>
+    <string name="personal_collection_values_5">Új gyűjtemény</string>
+    <string name="personal_collection_values_50">Helyi hálózati címek nem engedélyezettek ennél a gyűjteménynél.</string>
+    <string name="personal_collection_values_51">Ez a cím nem használható.</string>
+    <string name="personal_collection_values_52">A lista túl nagy.</string>
+    <string name="personal_collection_values_53">A hivatkozás weboldalt nyitott meg, nem listát.</string>
+    <string name="personal_collection_values_54">A lista üres.</string>
+    <string name="personal_collection_values_55">Ez egy HLS streamelési manifeszt, nem zenei lista.</string>
+    <string name="personal_collection_values_56">Nem érvényes M3U vagy JSON lista.</string>
+    <string name="personal_collection_values_57">Nincs lejátszható szám. A relatív útvonalakhoz lista hivatkozás vagy baseUrl kell.</string>
+    <string name="personal_collection_values_58">A gyűjteményt nem sikerült menteni.</string>
+    <string name="personal_collection_values_59">Hiba történt. Próbáld újra.</string>
+    <string name="personal_collection_values_6">Lista fájl</string>
+    <string name="personal_collection_values_60">Helyi hálózati hozzáférés engedélyezése</string>
+    <string name="personal_collection_values_61">A Levyrának erre az engedélyre van szüksége az otthoni hálózat szervereinek eléréséhez.</string>
+    <string name="personal_collection_values_62">Engedélyezés</string>
+    <string name="personal_collection_values_7">M3U, M3U8 vagy JSON ezen az eszközön</string>
+    <string name="personal_collection_values_8">Lista hivatkozás</string>
+    <string name="personal_collection_values_9">Importálás a saját szerverről, mindig frissen</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Előadók, akiket hallgatsz</string>
+    <string name="personalized_search_back_to_album">Vissza ehhez az albumhoz: %s</string>
+    <string name="personalized_search_find_more_like">További, ehhez hasonló zenék: %s</string>
+    <string name="personalized_search_search_artist">%s előadó keresése</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Puffer megszakítás után</string>
+    <string name="playback_buffer_automatic">Automatikus</string>
+    <string name="playback_buffer_automatic_detail">Ugyanazt az adaptív pufferelést használja, amelyet a Levyra normál esetben ehhez az eszközhöz választ.</string>
+    <string name="playback_buffer_balanced">Kiegyensúlyozott</string>
+    <string name="playback_buffer_custom">Egyéni</string>
+    <string name="playback_buffer_custom_detail">A beállítás most mentésre kerül, és a lejátszó következő indításakor lép életbe. A jelenlegi lejátszás nem szakad meg; a helyreállítás ideiglenesen növelheti a puffert.</string>
+    <string name="playback_buffer_description">Válaszd ki, mennyi médiát készítsen elő a Levyra. A nagyobb puffer jobban kezelheti a megszakításokat, de több memóriát használ, és késleltetheti az indulást.</string>
+    <string name="playback_buffer_high">Magas</string>
+    <string name="playback_buffer_maximum">Maximális puffer</string>
+    <string name="playback_buffer_minimum">Minimális puffer</string>
+    <string name="playback_buffer_presets">Előbeállítások</string>
+    <string name="playback_buffer_reduced">Csökkentett</string>
+    <string name="playback_buffer_restore_automatic">Automatikus visszaállítása</string>
+    <string name="playback_buffer_start">Indítási puffer</string>
+    <string name="playback_buffer_title">Lejátszási puffer</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Automatikus szinkronizálás</string>
+    <string name="playlist_sync_auto_sync_body">Szerkesztés után és a Levyra megnyitásakor</string>
+    <string name="playlist_sync_complete">A szinkronizálás kész</string>
+    <string name="playlist_sync_create_new">Új lista létrehozása</string>
+    <string name="playlist_sync_create_new_body">Privát, itt: {name}</string>
+    <string name="playlist_sync_error_account">Ez a lista egy másik YouTube Music-fiókkal van szinkronizálva.</string>
+    <string name="playlist_sync_error_already_linked">Az a lista már egy másik Levyra-listával van szinkronizálva.</string>
+    <string name="playlist_sync_error_missing">A YouTube Music-lista már nem létezik. Állítsd le a szinkronizálást, hogy másikat kapcsolhass.</string>
+    <string name="playlist_sync_error_network">Nincs kapcsolat. Próbáld újra később.</string>
+    <string name="playlist_sync_error_service">A YouTube Music nem fogadta el a kérést. Próbáld újra később.</string>
+    <string name="playlist_sync_error_sign_in">A YouTube Music-munkameneted lejárt. Jelentkezz be újra.</string>
+    <string name="playlist_sync_intro">Tartsd ezt a lejátszási listát egyformán a Levyrában és a YouTube Musicon. Az egyik oldalon hozzáadott vagy eltávolított dalok a másikon is megjelennek.</string>
+    <string name="playlist_sync_keep_synced">Szinkronban tartás</string>
+    <string name="playlist_sync_kept_albums">{count} YouTube Musicon eltávolított dal itt albumok része, ezért a Levyrában marad</string>
+    <string name="playlist_sync_last_synced">Utolsó szinkronizálás: {time}</string>
+    <string name="playlist_sync_link_existing">Vagy kapcsold össze az egyik listáddal</string>
+    <string name="playlist_sync_linked">Szinkronizálva a YouTube Musickal</string>
+    <string name="playlist_sync_loading">Listáid betöltése…</string>
+    <string name="playlist_sync_menu_action">Szinkronizálás a YouTube Musickal</string>
+    <string name="playlist_sync_no_playlists">Még nincs összekapcsolható listád</string>
+    <string name="playlist_sync_not_synced">Még nincs szinkronizálva</string>
+    <string name="playlist_sync_open">Megnyitás a YouTube Musicban</string>
+    <string name="playlist_sync_ready">{count} dal szinkronizálható</string>
+    <string name="playlist_sync_rejected">A YouTube Music nem fogadott el {count} dalt</string>
+    <string name="playlist_sync_retry">Újra</string>
+    <string name="playlist_sync_sign_in">Bejelentkezés</string>
+    <string name="playlist_sync_signed_out_body">Jelentkezz be a YouTube Music-fiókodba a lista szinkronizálásához.</string>
+    <string name="playlist_sync_signed_out_title">YouTube Music csatlakoztatása</string>
+    <string name="playlist_sync_sync_now">Szinkronizálás most</string>
+    <string name="playlist_sync_syncing">Szinkronizálás…</string>
+    <string name="playlist_sync_title">YouTube Music-szinkronizálás</string>
+    <string name="playlist_sync_unlink">Szinkronizálás leállítása</string>
+    <string name="playlist_sync_unlink_body">Mindkét lista változatlan marad</string>
+    <string name="playlist_sync_unmatched">{count} dalnak nincs YouTube Music-változata, ezek csak a Levyrában maradnak</string>
+    <string name="playlist_sync_up_to_date">Már naprakész</string>
+    <string name="playlist_sync_waiting">Néhány eltávolítás vár, amíg a YouTube Music a teljes listát visszaadja</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">Előzmények törlése</string>
+    <string name="podcast_continue_listening">Hallgatás folytatása</string>
+    <string name="podcast_discover">Felfedezés</string>
+    <string name="podcast_empty_library">Iratkozz fel műsorokra, hogy itt legyenek</string>
+    <string name="podcast_episodes">Epizódok</string>
+    <string name="podcast_history">Előzmények</string>
+    <string name="podcast_load_failed">A podcastok nem tölthetők be. Ellenőrizd a kapcsolatot.</string>
+    <string name="podcast_load_more">További epizódok betöltése</string>
+    <string name="podcast_mark_played">Megjelölés meghallgatottként</string>
+    <string name="podcast_mark_unplayed">Megjelölés meg nem hallgatottként</string>
+    <string name="podcast_minutes_left">Még %d perc</string>
+    <string name="podcast_no_results">Nincs találat</string>
+    <string name="podcast_played">Meghallgatva</string>
+    <string name="podcast_remove_from_history">Eltávolítás az előzményekből</string>
+    <string name="podcast_search_hint">Podcastok keresése</string>
+    <string name="podcast_subscribe">Feliratkozás</string>
+    <string name="podcast_subscribed">Feliratkozva</string>
+    <string name="podcast_subscriptions">Feliratkozások</string>
+    <string name="podcast_title">Podcastok</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Engedélyezd a hangfájlok elérését a helyi másolatok használatához</string>
+    <string name="prefer_local_audio_subtitle">Streamelés előtt az eszközön lévő egyező dalt játssza le. Kétség esetén a Levyra streamel.</string>
+    <string name="prefer_local_audio_title">Helyi hang előnyben részesítése</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect keverő</string>
+    <string name="pure_direct_native_bit_perfect_applied">Alkalmazva</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Ehhez a kimenethez nem elérhető</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Az Android elutasította</string>
+    <string name="pure_direct_native_bit_perfect_requires">Android 14 szükséges</string>
+    <string name="pure_direct_native_declared">Deklarált</string>
+    <string name="pure_direct_native_declared_caps">Deklarált képességek</string>
+    <string name="pure_direct_native_direct_profile">Közvetlen profil ehhez a formátumhoz</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Ki: az equalizer, a normalizálás, az AutoMix és a sebesség kimarad</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Nem érhető el átküldés, videó vagy Gentle Wake közben</string>
+    <string name="pure_direct_native_fallback_disconnected">A kimenet leválasztva. Lejátszás szüneteltetve.</string>
+    <string name="pure_direct_native_fallback_error">Android kimeneti hiba. Normál kimenet visszaállítva.</string>
+    <string name="pure_direct_native_fallback_format">Az Android nem fogadta el a formátumot. Normál kimenet visszaállítva.</string>
+    <string name="pure_direct_native_float">32 bites float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Alkalmazások számára nem elérhető</string>
+    <string name="pure_direct_native_native_note">Kísérleti. A végső útvonalat az Android választja; a Levyra csak azt mutatja, amit meg tud erősíteni.</string>
+    <string name="pure_direct_native_no_output">A PureDirect használatához csatlakoztass USB DAC-ot vagy vezetékes fejhallgatót.</string>
+    <string name="pure_direct_native_no_wired">A PureDirect használatához csatlakoztass vezetékes fejhallgatót.</string>
+    <string name="pure_direct_native_not_declared">Nem deklarált</string>
+    <string name="pure_direct_native_not_reported">Nincs megadva</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Az Android által megerősített bit-perfect keverő</string>
+    <string name="pure_direct_native_obtained_direct">Várható közvetlen kimenet, nem ellenőrizhető</string>
+    <string name="pure_direct_native_obtained_mixer">Android keverő (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Kapott útvonal</string>
+    <string name="pure_direct_native_obtained_unknown">Nem ellenőrizhető</string>
+    <string name="pure_direct_native_output_device">Kimenet</string>
+    <string name="pure_direct_native_output_line">Vonalkimenet</string>
+    <string name="pure_direct_native_output_wired">Vezetékes fejhallgató</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Kért útvonal</string>
+    <string name="pure_direct_native_resampling">Újramintavételezés</string>
+    <string name="pure_direct_native_resampling_likely">Valószínű: Android keverő %1$d Hz-en</string>
+    <string name="pure_direct_native_resampling_match">Ugyanaz a frekvencia, mint az Android keverőé (%1$d Hz); a keverés nem kizárt</string>
+    <string name="pure_direct_native_resampling_none">Nincs az Android keretrendszerben</string>
+    <string name="pure_direct_native_routed">Használt eszköz</string>
+    <string name="pure_direct_native_routed_other">Eltér a kért kimenettől</string>
+    <string name="pure_direct_native_system">Telefon és ROM</string>
+    <string name="pure_direct_native_unknown">Ezen az Android-verzión nem észlelhető</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">PureDirect kikapcsolása</string>
+    <string name="pure_direct_actions_enable">PureDirect bekapcsolása</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Puffer</string>
+    <string name="pure_direct_copy_cancel">Mégse</string>
+    <string name="pure_direct_copy_clock">Órajel</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">Dekódolt PCM</string>
+    <string name="pure_direct_copy_decrease">Halkabb</string>
+    <string name="pure_direct_copy_denied">USB-engedély megtagadva</string>
+    <string name="pure_direct_copy_diagnostics">USB-tesztek futnak</string>
+    <string name="pure_direct_copy_direct">Közvetlen USB PCM</string>
+    <string name="pure_direct_copy_disconnected">A DAC leválasztva. Lejátszás szüneteltetve.</string>
+    <string name="pure_direct_copy_driver">Illesztőprogram</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB-hiba: %1$d</string>
+    <string name="pure_direct_copy_failed">A PureDirect leállt</string>
+    <string name="pure_direct_copy_feedback_locked">USB-visszacsatolás szinkronizálva</string>
+    <string name="pure_direct_copy_feedback_pending">Várakozás az USB-visszacsatolásra</string>
+    <string name="pure_direct_copy_feedback_rejected">Elutasított visszacsatolási csomagok</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d keret</string>
+    <string name="pure_direct_copy_github">Jelentés másolása és a GitHub megnyitása</string>
+    <string name="pure_direct_copy_github_unavailable">Jelentés másolva. A GitHub nem nyitható meg.</string>
+    <string name="pure_direct_copy_hardware">Hardveres bitpontos ellenőrzés</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Nincs támogatott USB-hangprofil</string>
+    <string name="pure_direct_copy_increase">Hangosabb</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">A PureDirect használatához csatlakoztass egy USB DAC-ot.</string>
+    <string name="pure_direct_copy_nominal">Névleges USB-csomagidőzítés</string>
+    <string name="pure_direct_copy_not_available">Nem érhető el</string>
+    <string name="pure_direct_copy_output">Hangútvonal</string>
+    <string name="pure_direct_copy_packets">Befejezett USB-csomagok</string>
+    <string name="pure_direct_copy_pcm">PCM-integritás</string>
+    <string name="pure_direct_copy_pending_format">Várakozás a dekódolt PCM-re</string>
+    <string name="pure_direct_copy_permission">Várakozás az USB-engedélyre</string>
+    <string name="pure_direct_copy_probing">USB-hangképességek beolvasása</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB-hiba: %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · beállítva</string>
+    <string name="pure_direct_copy_rates">Megadott frekvenciatartományok</string>
+    <string name="pure_direct_copy_read_volume">DAC-hangerő beolvasása</string>
+    <string name="pure_direct_copy_refresh">DAC-ok keresése</string>
+    <string name="pure_direct_copy_report">Diagnosztikai jelentés exportálása</string>
+    <string name="pure_direct_copy_report_clipboard">Diagnosztikai jelentés másolva.</string>
+    <string name="pure_direct_copy_report_exported">Diagnosztikai jelentés mentve.</string>
+    <string name="pure_direct_copy_report_failed">A diagnosztikai jelentést nem sikerült kiírni.</string>
+    <string name="pure_direct_copy_requested">Közvetlen kimenet kérve</string>
+    <string name="pure_direct_copy_source">Forrásformátum</string>
+    <string name="pure_direct_copy_standard">Normál kimenet</string>
+    <string name="pure_direct_copy_test_rates">USB-konfiguráció és mintavételi frekvenciák tesztelése</string>
+    <string name="pure_direct_copy_timeouts">Időtúllépések</string>
+    <string name="pure_direct_copy_title">PureDirect · Kísérleti</string>
+    <string name="pure_direct_copy_tone">Referenciajel lejátszása</string>
+    <string name="pure_direct_copy_tone_confirm">Folytatás előtt állíts be alacsony hangerőt a DAC-on vagy az erősítőn. Két másodpercig egy 997 Hz-es jel szól −36 dBFS szinten.</string>
+    <string name="pure_direct_copy_tone_failed">A referenciajel tesztje sikertelen</string>
+    <string name="pure_direct_copy_tone_pass">Referenciajel átvitele kész</string>
+    <string name="pure_direct_copy_underruns">Pufferkiürülések</string>
+    <string name="pure_direct_copy_unverified">Nincs ellenőrizve</string>
+    <string name="pure_direct_copy_verified">Belsőleg ellenőrizve az USB-csomagokig</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Hardveres hangerő</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Ország</string>
+    <string name="radio_favorite_sort_custom">Custom order</string>
+    <string name="radio_favorite_sort_genre">Műfaj</string>
+    <string name="radio_favorite_sort_name_ascending">A to Z</string>
+    <string name="radio_favorite_sort_name_descending">Z to A</string>
+    <string name="radio_favorite_sort_newest">Newest first</string>
+    <string name="radio_favorite_sort_oldest">Oldest first</string>
+    <string name="radio_favorite_sort_other_genre">Egyéb</string>
+    <string name="radio_favorite_sort_sort_by">Sort by</string>
+    <string name="radio_favorite_sort_unknown_country">Ismeretlen ország</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Kedvenc rádiók</string>
+    <string name="radio_library_values_1">Saját állomások</string>
+    <string name="radio_library_values_10">A módosítások nem menthetők. Próbáld újra.</string>
+    <string name="radio_library_values_11">Elérted az állomások korlátját.</string>
+    <string name="radio_library_values_12">Próbálj más nevet, vagy adj hozzá állomást az adás URL-jével.</string>
+    <string name="radio_library_values_13">Néhány találat nem tölthető be. Tölts be többet az újrapróbáláshoz.</string>
+    <string name="radio_library_values_14">Törlöd ezt az állomást a kedvencekből is?</string>
+    <string name="radio_library_values_15">M3U lista importálása</string>
+    <string name="radio_library_values_16">{added} hozzáadva · {skipped} kihagyva (ismétlődő vagy érvénytelen)</string>
+    <string name="radio_library_values_17">A fájl nem tartalmaz érvényes állomást. Válassz legfeljebb 1 MB-os M3U vagy M3U8 listát.</string>
+    <string name="radio_library_values_2">Állomás hozzáadása</string>
+    <string name="radio_library_values_3">Állomás szerkesztése</string>
+    <string name="radio_library_values_4">Állomás neve</string>
+    <string name="radio_library_values_5">Adás URL-je</string>
+    <string name="radio_library_values_6">Kép URL-je (nem kötelező)</string>
+    <string name="radio_library_values_7">Adj meg egy nevet (1–160 karakter).</string>
+    <string name="radio_library_values_8">Adj meg nyilvános HTTP vagy HTTPS URL-t hitelesítő adatok nélkül.</string>
+    <string name="radio_library_values_9">Ez az adás már mentve van.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Rádió neked</string>
+    <string name="radio_tab_for_you_subtitle">Végtelen állomások a kedvenc előadóidból</string>
+    <string name="radio_tab_podcasts_subtitle">A műsoraid, új epizódok és felfedezések</string>
+    <string name="radio_tab_tab">Rádió</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Menük és szövegek az alkalmazásban</string>
+    <string name="regional_app_language_title">Alkalmazás nyelve</string>
+    <string name="regional_audio_language_body">Ez a változat szól, ha egy dalnak több is van</string>
+    <string name="regional_audio_language_title">Előnyben részesített hangnyelv</string>
+    <string name="regional_automatic">Automatikus</string>
+    <string name="regional_automatic_body">Minden dal normál hangját játssza le</string>
+    <string name="regional_content_country_body">Toplisták, újdonságok és javaslatok</string>
+    <string name="regional_content_country_title">Tartalom országa</string>
+    <string name="regional_fallback_note">Ha egy dalnak nincs ilyen nyelvű változata, a normál hang szól.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Túlvezérlés-védelem</string>
+    <string name="replay_gain_peak_aware">A ReplayGain csúcsértékeit használja</string>
+    <string name="replay_gain_smart">Intelligens</string>
+    <string name="replay_gain_track">Szám</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Zenés napok</string>
+    <string name="music_experience_chapters">Fejezetek</string>
+    <string name="music_experience_coverage">A mentett zenehallgatások alapján: %s</string>
+    <string name="music_experience_empty">Üres fájl</string>
+    <string name="music_experience_health_subtitle">A zenéd, útra készen.</string>
+    <string name="music_experience_health_title">Letöltések állapota</string>
+    <string name="music_experience_incomplete">A hang hiányos lehet</string>
+    <string name="music_experience_issues">Figyelmet igényel</string>
+    <string name="music_experience_missing">Hiányzó fájl</string>
+    <string name="music_experience_permission">Mappahozzáférés visszaállítása</string>
+    <string name="music_experience_private">Az eszközödön. Csak neked.</string>
+    <string name="music_experience_repair">Javítás</string>
+    <string name="music_experience_repair_body">Új példányt tölt le a beállításaiddal. A meglévő fájl érintetlen marad. Ha elkészült, ellenőrizd újra.</string>
+    <string name="music_experience_rewind_subtitle">Egy év, ami úgy szól, mint te.</string>
+    <string name="music_experience_scan">Letöltések ellenőrzése</string>
+    <string name="music_experience_scan_hint">Helyben ellenőrzi a fájlokat és hangsávokat. Teljes dekódolás és ellenőrzőösszeg-vizsgálat nélkül.</string>
+    <string name="music_experience_unavailable">A fájl nem ellenőrizhető</string>
+    <string name="music_experience_unreadable">A hang nem olvasható</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Eltávolítás a könyvtárból</string>
+    <string name="saved_playlist_save">Mentés a könyvtárba</string>
+    <string name="saved_playlist_section">Mentett lejátszási listák</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Böngészés</string>
+    <string name="search_browse_levyra_picks">Levyra válogatás</string>
+    <string name="search_browse_moods_and_genres">Hangulatok és műfajok</string>
+    <string name="search_browse_new_releases_detail">A legújabb albumok és kislemezek</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diszkográfia</string>
+    <string name="search_discography_featured_on">Szerepel itt</string>
+    <string name="search_discography_playlist">Lejátszási lista</string>
+    <string name="search_discography_single">Kislemez</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Szakasz ismétlése</string>
+    <string name="section_loop_set_end">koppints a végéhez</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Kilépés az alkalmazásból</string>
+    <string name="settings_footer_legal_information">Jogi információk</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Megosztás innentől</string>
+    <string name="share_moment_from_template">kezdés: {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">IDŐZÍTŐ AKTÍV</string>
+    <string name="sleep_timer_choose_duration">Válaszd ki, mikor álljon le a zene</string>
+    <string name="sleep_timer_ends_at">Vége ekkor:</string>
+    <string name="sleep_timer_fade_active">Halkítás aktív</string>
+    <string name="sleep_timer_minute_unit">perc</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Ébresztő beállítva és megbízható</string>
+    <string name="smart_listening_built_in_tone_name">Hajnali harmóniák</string>
+    <string name="smart_listening_built_in_tone_subtitle">Beépített nyugodt hangzás, mindig elérhető offline</string>
+    <string name="smart_listening_classic_timer_mode">Klasszikus időzítő</string>
+    <string name="smart_listening_crescendo_label">Erősödés időtartama</string>
+    <string name="smart_listening_emergency_fallback_notice">Forrás nem elérhető: tartalék hang lejátszása</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Engedélyezd a pontos ébresztéseket az Android beállításaiban a megbízható működéshez</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Tedd le a telefont kijelzővel lefelé a szünethez. Visszafordításkor nem indul el magától</string>
+    <string name="smart_listening_flip_to_pause_title">Fordítsd le a szüneteltetéshez</string>
+    <string name="smart_listening_gentle_wake_days_label">Hét napjai</string>
+    <string name="smart_listening_gentle_wake_enable">„Lágy ébresztés” ébresztő bekapcsolása</string>
+    <string name="smart_listening_gentle_wake_source_label">Ébresztő zene</string>
+    <string name="smart_listening_gentle_wake_subtitle">Fokozatosan erősödő zenés ébresztő</string>
+    <string name="smart_listening_gentle_wake_time_label">Ébresztés ideje</string>
+    <string name="smart_listening_gentle_wake_title">Lágy ébresztés</string>
+    <string name="smart_listening_grant_permission_action">Engedélyezés most</string>
+    <string name="smart_listening_hub_subtitle">Mozgásvezérlés · „Lágy ébresztés” · Elalvás zenével</string>
+    <string name="smart_listening_hub_title">Intelligens zenehallgatás</string>
+    <string name="smart_listening_link_morning_to_wake_title">Reggeli emlékeztető összekötése a „Lágy ébresztés”-kel</string>
+    <string name="smart_listening_max_volume_label">Maximális hangerő</string>
+    <string name="smart_listening_morning_prompt_action_later">Most nem</string>
+    <string name="smart_listening_morning_prompt_action_resume">Folytatás</string>
+    <string name="smart_listening_morning_prompt_title">Jó reggelt! Szeretnéd folytatni a zenédet?</string>
+    <string name="smart_listening_morning_resume_subtitle">Elmenti a dalt, a pozíciót és a várólistát reggelre</string>
+    <string name="smart_listening_morning_resume_title">Folytatás reggel</string>
+    <string name="smart_listening_motion_master_subtitle">Az érzékelők csak aktív lejátszás közben működnek</string>
+    <string name="smart_listening_motion_master_title">Mozgásvezérlés bekapcsolása</string>
+    <string name="smart_listening_motion_section_subtitle">Irányítsd a lejátszást természetes mozdulatokkal</string>
+    <string name="smart_listening_motion_section_title">Mozgásvezérlés</string>
+    <string name="smart_listening_notification_permission_hint">Engedélyezd az értesítéseket a zárolt képernyős vezérléshez</string>
+    <string name="smart_listening_permission_required_banner">Hiányzó szükséges engedély</string>
+    <string name="smart_listening_preview_crescendo">Erősödés előnézete</string>
+    <string name="smart_listening_screen_off_hint">A rázás kikapcsolt képernyőnél is működik. A megfordítással szüneteltetés mindig működik</string>
+    <string name="smart_listening_screen_off_title">Működés kikapcsolt kijelzőnél</string>
+    <string name="smart_listening_sensitivity_high">Magas</string>
+    <string name="smart_listening_sensitivity_label">Rázási érzékenység</string>
+    <string name="smart_listening_sensitivity_low">Alacsony</string>
+    <string name="smart_listening_sensitivity_normal">Normál</string>
+    <string name="smart_listening_sensors_unavailable_hint">Mozgásérzékelők nem érhetők el ezen az eszközön</string>
+    <string name="smart_listening_shake_to_skip_subtitle">A határozott rázás a következő dalra lép, kiszűrve a sétát</string>
+    <string name="smart_listening_shake_to_skip_title">Rázd meg a következő számhoz</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Finom halkulás, lágyabb hangszín és reggeli folytatás</string>
+    <string name="smart_listening_sleep_with_music_title">Elalvás zenével</string>
+    <string name="smart_listening_smart_sleep_mode">Elalvás zenével</string>
+    <string name="smart_listening_snooze_action">Még 5 perc</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Beépített dallam</string>
+    <string name="smart_listening_source_local_audio">Helyi hangfájl</string>
+    <string name="smart_listening_source_playlist">Lejátszási lista</string>
+    <string name="smart_listening_source_radio">Rádió</string>
+    <string name="smart_listening_stop_alarm_for_today">Mai ébresztő kikapcsolása</string>
+    <string name="smart_listening_stop_preview">Előnézet leállítása</string>
+    <string name="smart_listening_timbre_softening_subtitle">Finoman tompítja a magas hangokat a hangszínszabályzó módosítása nélkül</string>
+    <string name="smart_listening_timbre_softening_title">Hangszín lágyítása</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">Kitűzés a Kezdőlapra</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Előadó</string>
+    <string name="speed_dial_move_earlier">Előrébb</string>
+    <string name="speed_dial_move_later">Hátrébb</string>
+    <string name="speed_dial_playlist">Lejátszási lista</string>
+    <string name="speed_dial_remove_from_home">Levétel a Kezdőlapról</string>
+    <string name="speed_dial_reorder_hint">Tartsd lenyomva és húzd az átrendezéshez</string>
+    <string name="speed_dial_song">Dal</string>
+    <string name="speed_dial_title">Kitűzve</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Minden frissítés rengeteg időt és munkát kíván. Nem kérek pénzt: ha meg szeretnéd köszönni, adj egy csillagot a GitHubon. Ha már megtetted, szívből köszönöm. Jó zenehallgatást.</string>
+    <string name="star_thanks_done">Már megtettem, köszi</string>
+    <string name="star_thanks_later">Később</string>
+    <string name="star_thanks_logo_description">A Levyra logója</string>
+    <string name="star_thanks_star">Csillagot adok</string>
+    <string name="star_thanks_title">A Levyra ingyenes</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Bejegyzések</string>
+    <string name="story_post_values_1">Mappa importálása</string>
+    <string name="story_post_values_10">Fájlok olvasása…</string>
+    <string name="story_post_values_11">Mentés…</string>
+    <string name="story_post_values_12">Törlöd ezt a bejegyzést?</string>
+    <string name="story_post_values_13">A Levyra törli a saját másolatát. Az eredeti fájlok érintetlenek maradnak.</string>
+    <string name="story_post_values_14">{n}. fotó / {total}</string>
+    <string name="story_post_values_15">Videofájl</string>
+    <string name="story_post_values_16">A bejegyzést nem sikerült importálni</string>
+    <string name="story_post_values_17">Ez a ZIP nem nyitható meg.</string>
+    <string name="story_post_values_18">Ez a ZIP nem biztonságos útvonalakat tartalmaz, ezért semmi sem lett kicsomagolva.</string>
+    <string name="story_post_values_19">A bejegyzés túl nagy.</string>
+    <string name="story_post_values_2">ZIP importálása</string>
+    <string name="story_post_values_20">Nincs fotó zenével, és videó sem.</string>
+    <string name="story_post_values_21">Vannak fotók, de nincs zenefájl.</string>
+    <string name="story_post_values_22">A Levyra nem tudja olvasni ezeket a fájlokat.</string>
+    <string name="story_post_values_23">Nincs elég szabad hely.</string>
+    <string name="story_post_values_3">Hozd vissza a mentett bejegyzéseket: mappa vagy ZIP fotókkal, leírással és zenével, vagy egy videó.</string>
+    <string name="story_post_values_4">Előnézet</string>
+    <string name="story_post_values_5">{n} fotó</string>
+    <string name="story_post_values_6">Videó</string>
+    <string name="story_post_values_7">Zene</string>
+    <string name="story_post_values_8">Leírás</string>
+    <string name="story_post_values_9">Nincs leírás</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">A Levyrát egyetlen fejlesztő készíti, reklámok és követés nélkül. Ha jobbá teszi a zenehallgatásodat, egy kis adomány segíti a folytatást.</string>
+    <string name="support_donation_one_time">Egyszeri adomány</string>
+    <string name="support_donation_recurring">Havonta vagy egyszeri</string>
+    <string name="support_donation_subtitle">Ingyenes, reklámok és követés nélkül. Egy adomány segít, hogy így maradjon.</string>
+    <string name="support_donation_title">Támogasd a Levyrát</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">IDŐZÍTŐ AKTÍV</string>
+    <string name="system_player_sleep_add_fifteen">+15 perc</string>
+    <string name="system_player_sleep_choose_duration">Válaszd ki, mikor álljon le a zene</string>
+    <string name="system_player_sleep_ends_at">Vége ekkor:</string>
+    <string name="system_player_sleep_fade_active">Halkítás aktív</string>
+    <string name="system_player_sleep_minute_unit">perc</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Nappali hallgató</string>
+    <string name="taste_card_early_riser">Korán kelő</string>
+    <string name="taste_card_evening">Esti hallgató</string>
+    <string name="taste_card_explorer">Mindig új előadókat keresel.</string>
+    <string name="taste_card_loyal">Hű maradsz a kedvenc előadóidhoz.</string>
+    <string name="taste_card_night_owl">Éjszakai bagoly</string>
+    <string name="taste_card_your_sound">A te hangzásod</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Előadók</string>
+    <string name="track_credits_composition">Zene és szöveg</string>
+    <string name="track_credits_copyright">Szerzői jog</string>
+    <string name="track_credits_empty_body">A csatlakoztatott források nem tüntetnek fel közreműködőket ehhez a felvételhez.</string>
+    <string name="track_credits_empty_title">Nincsenek ellenőrzött közreműködők</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Kiadó</string>
+    <string name="track_credits_loading">Közreműködők keresése</string>
+    <string name="track_credits_main_artist">Fő előadó</string>
+    <string name="track_credits_open_artist">Előadó megnyitása</string>
+    <string name="track_credits_other_credits">További közreműködők</string>
+    <string name="track_credits_participating_artist">Közreműködő előadó</string>
+    <string name="track_credits_performance">Előadók és zenészek</string>
+    <string name="track_credits_phonographic_copyright">Hangfelvétel szerzői joga</string>
+    <string name="track_credits_production">Produceri és hangmérnöki munka</string>
+    <string name="track_credits_release">Kiadási információk</string>
+    <string name="track_credits_release_date">Megjelenés</string>
+    <string name="track_credits_retry">Újra</string>
+    <string name="track_credits_source_prefix">Forrás</string>
+    <string name="track_credits_title">Dal közreműködői</string>
+    <string name="track_credits_unavailable_body">A felvétel közreműködőit nem sikerült megtalálni vagy ellenőrizni.</string>
+    <string name="track_credits_unavailable_title">A közreműködők nem érhetők el</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Szerzők</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Nem tetszik</string>
+    <string name="track_dislike_remove_dislike">Nem tetszik eltávolítása</string>
+    <string name="track_dislike_skipped">Automatikus lejátszáskor kihagyva</string>
+    <string name="track_dislike_undo">Visszavonás</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">A szinkronizált dalszöveg most már közvetlenül a lejátszóban maradhat.</string>
+    <string name="update_release_highlights_2512_1">Videó módban kiválasztható az elérhető minőség, az adaptív streamek kezelése pedig megbízhatóbb.</string>
+    <string name="update_release_highlights_2512_2">A rádió, a várólista és a felfedezés jobban kerüli a duplikált felvételeket, és figyelembe veszi a törléseket.</string>
+    <string name="update_release_highlights_2512_3">A keresési lejátszási listák és több hivatkozás megosztása könnyebben áttekinthető és kezelhető.</string>
+    <string name="update_release_release_from">Erről</string>
+    <string name="update_release_release_highlights">Főbb változások</string>
+    <string name="update_release_release_protection">Védett frissítés</string>
+    <string name="update_release_release_protection_detail">Hivatalos GitHub APK · a csomag és az aláírás azonossága telepítés előtt ellenőrizve</string>
+    <string name="update_release_release_ready">Frissítés kész</string>
+    <string name="update_release_release_to">Erre</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">A szinkronizált dalszöveg most már közvetlenül a lejátszóban maradhat.</string>
+    <string name="update_2512_highlight_1">Videó módban kiválasztható az elérhető minőség, az adaptív streamek kezelése pedig megbízhatóbb.</string>
+    <string name="update_2512_highlight_2">A rádió, a várólista és a felfedezés jobban kerüli a duplikált felvételeket, és figyelembe veszi a törléseket.</string>
+    <string name="update_2512_highlight_3">A keresési lejátszási listák és több hivatkozás megosztása könnyebben áttekinthető és kezelhető.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Hozzáférés megszűnt — kapcsold újra</string>
+    <string name="vault_sync_file_access_refused">Az alkalmazás nem tudja megtartani a hozzáférést; válassz másik helyet</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Mentés kész, a szinkronfájl nem frissült</string>
+    <string name="vault_sync_file_create">Szinkronfájl létrehozása</string>
+    <string name="vault_sync_file_create_subtitle">A mentést a Google Drive-ra vagy más felhőalkalmazásba menti</string>
+    <string name="vault_sync_file_link_failed">Nem sikerült összekapcsolni a szinkronfájlt</string>
+    <string name="vault_sync_file_never_updated">Még nincs frissítve</string>
+    <string name="vault_sync_file_paused">A frissítés szünetel, amíg vissza nem állítasz, vagy a Frissítés most gombra nem koppintasz</string>
+    <string name="vault_sync_file_restore">Visszaállítás szinkronfájlból</string>
+    <string name="vault_sync_file_restore_subtitle">Ellenőrzi a fájlt, mielőtt lecseréli az adataidat</string>
+    <string name="vault_sync_file_section">Más eszközök</string>
+    <string name="vault_sync_file_steps">1. Hozd létre a szinkronfájlt, és válaszd a Google Drive-ot.\n2. A Levyra minden mentés után frissíti.\n3. A másik eszközön koppints a „Meglévő szinkronfájl használata” lehetőségre, és állítsd vissza.</string>
+    <string name="vault_sync_file_title">Szinkronfájl (Google Drive)</string>
+    <string name="vault_sync_file_unlink">Leválasztás</string>
+    <string name="vault_sync_file_unlink_subtitle">A Levyra nem frissíti tovább; a fájl a felhőben marad</string>
+    <string name="vault_sync_file_update_done">Szinkronfájl frissítve</string>
+    <string name="vault_sync_file_update_failed">Nem sikerült frissíteni a szinkronfájlt</string>
+    <string name="vault_sync_file_update_now">Frissítés most</string>
+    <string name="vault_sync_file_update_now_subtitle">Új mentést ír a szinkronfájlba</string>
+    <string name="vault_sync_file_updated_format">Frissítve: {time}</string>
+    <string name="vault_sync_file_use_existing">Meglévő szinkronfájl használata</string>
+    <string name="vault_sync_file_use_existing_subtitle">Válaszd ki a másik eszközön létrehozott fájlt</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">An import is already in progress.</string>
+    <string name="playlist_import_dismiss">Hide import suggestion</string>
+    <string name="playlist_import_failure">Import failed. Check the link or backup and try again.</string>
+    <string name="playlist_import_failure_auth_required">Ez a szolgáltatás fiók nélkül nem olvasható. Exportáld a listát fájlba, és importáld ide.</string>
+    <string name="playlist_import_failure_file_malformed">A fájl nem olvasható. Ellenőrizd, hogy érvényes listaexport-e.</string>
+    <string name="playlist_import_failure_invalid_input">The link or backup is not recognized. Check it and try again.</string>
+    <string name="playlist_import_failure_network">A network error occurred while importing. Check your connection and try again.</string>
+    <string name="playlist_import_failure_no_matches">No compatible tracks could be matched in the Levyra catalog.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Ebben a listában nincs dal.</string>
+    <string name="playlist_import_failure_not_a_playlist">Ez a link dalra, albumra vagy előadóra mutat, nem lejátszási listára.</string>
+    <string name="playlist_import_failure_not_available">This playlist cannot be read. Make sure it is public and accessible.</string>
+    <string name="playlist_import_failure_provider_changed">The music service returned an unrecognized format. Try again later or use a compatible backup.</string>
+    <string name="playlist_import_failure_rate_limited">A szolgáltatás korlátozza a kéréseket. Várj egy kicsit, és próbáld újra.</string>
+    <string name="playlist_import_failure_storage">The playlist could not be saved. Try again.</string>
+    <string name="playlist_import_failure_too_large">This playlist exceeds the supported import limit{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Ez a szolgáltatás fiók nélkül nem olvasható. Exportáld a listát fájlba, és importáld ide.</string>
+    <string name="playlist_import_limit_suffix">: maximum %1$d tracks</string>
+    <string name="playlist_import_started">Importing playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Imported %1$d of %2$d tracks into %3$s</string>
+    <string name="playlist_import_success_tpl">Imported %1$d tracks into %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Lejátszási lista importálása</string>
+    <string name="playlist_import_hub_hero_title">Importáld a lejátszási listádat</string>
+    <string name="playlist_import_hub_hero_subtitle">Illessz be egy linket vagy válassz fájlt. A Levyra felismeri a szolgáltatást, megkeresi a felvételeket, és mentés előtt ellenőrizheted a bizonytalanokat.</string>
+    <string name="playlist_import_hub_input_placeholder">Lejátszási lista linkjének beillesztése</string>
+    <string name="playlist_import_hub_paste">Beillesztés</string>
+    <string name="playlist_import_hub_choose_file">Fájl választása</string>
+    <string name="playlist_import_hub_start">Lista beolvasása</string>
+    <string name="playlist_import_hub_detected">{source} felismerve</string>
+    <string name="playlist_import_hub_supported_title">Támogatott</string>
+    <string name="playlist_import_hub_share_hint">Tipp: a Spotifyban, a YouTube Musicban vagy a böngészőben koppints a Megosztásra, és válaszd a Levyrát.</string>
+    <string name="playlist_import_hub_unsupported_note">A TIDAL, a SoundCloud és az Amazon Music fiókot kér a listák olvasásához. Exportáld őket CSV-be, és importáld a fájlt.</string>
+    <string name="playlist_import_hub_resume_title">Importálás folytatása</string>
+    <string name="playlist_import_hub_resume">Folytatás</string>
+    <string name="playlist_import_hub_discard">Elvetés</string>
+    <string name="playlist_import_hub_resume_progress">{done}/{total} ellenőrizve</string>
+    <string name="playlist_import_hub_preference_title">Egyeztetési prioritás</string>
+    <string name="playlist_import_hub_pref_smart">Okos</string>
+    <string name="playlist_import_hub_pref_local">Helyi előnyben</string>
+    <string name="playlist_import_hub_pref_online">Online előnyben</string>
+    <string name="playlist_import_hub_pref_smart_hint">Helyi fájlt csak azonos felvételnél használ</string>
+    <string name="playlist_import_hub_reading">{source} lista beolvasása</string>
+    <string name="playlist_import_hub_fetched">{done}/{total} dal beolvasva</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} dal beolvasva</string>
+    <string name="playlist_import_hub_matching">Egyeztetés {done}/{total}</string>
+    <string name="playlist_import_hub_checking">Bizonytalan egyezések ellenőrzése</string>
+    <string name="playlist_import_hub_preparing">Áttekintés előkészítése</string>
+    <string name="playlist_import_hub_cancel">Mégse</string>
+    <string name="playlist_import_hub_hide">Folytatás a háttérben</string>
+    <string name="playlist_import_hub_incomplete_title">A lista csak részben olvasható</string>
+    <string name="playlist_import_hub_incomplete_body">A(z) {source} szolgáltatásból csak {read} dal olvasható be a(z) {total} közül.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">A(z) {source} csak az első {read} dalt adta vissza.</string>
+    <string name="playlist_import_hub_incomplete_hint">A teljes listához exportáld CSV-be (pl. Exportify vagy TuneMyMusic segítségével), és importáld a fájlt.</string>
+    <string name="playlist_import_hub_import_partial">Ez a(z) {read} dal importálása</string>
+    <string name="playlist_import_hub_review_title">Import áttekintése</string>
+    <string name="playlist_import_hub_match_percent">{percent}% egyezik</string>
+    <string name="playlist_import_hub_filter_all">Mind</string>
+    <string name="playlist_import_hub_filter_matched">Egyező</string>
+    <string name="playlist_import_hub_filter_review">Ellenőrzendő</string>
+    <string name="playlist_import_hub_filter_missing">Hiányzó</string>
+    <string name="playlist_import_hub_filter_repeats">Ismétlődő</string>
+    <string name="playlist_import_hub_status_matched">Egyezik</string>
+    <string name="playlist_import_hub_status_review">Ellenőrizd</string>
+    <string name="playlist_import_hub_status_missing">Nem található</string>
+    <string name="playlist_import_hub_status_skipped">Kihagyva</string>
+    <string name="playlist_import_hub_conf_exact">Pontos egyezés</string>
+    <string name="playlist_import_hub_conf_excellent">Kiváló egyezés</string>
+    <string name="playlist_import_hub_conf_good">Jó egyezés</string>
+    <string name="playlist_import_hub_conf_review">Ellenőrzés kell</string>
+    <string name="playlist_import_hub_conf_unresolved">Megoldatlan</string>
+    <string name="playlist_import_hub_local">Helyi</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Ismétlődik a forrásban</string>
+    <string name="playlist_import_hub_collision_note">Ugyanaz az egyezés, mint egy másik dalnál</string>
+    <string name="playlist_import_hub_ready_attention">{ready} kész · {attention} ellenőrzendő</string>
+    <string name="playlist_import_hub_import_action">{count} dal importálása</string>
+    <string name="playlist_import_hub_accept_suggestions">{count} javaslat elfogadása</string>
+    <string name="playlist_import_hub_merged_note">{count} ismétlődő elem egyszer kerül be</string>
+    <string name="playlist_import_hub_playlist_name">Lista neve</string>
+    <string name="playlist_import_hub_sheet_source">A forrásban</string>
+    <string name="playlist_import_hub_sheet_selected">Kiválasztva</string>
+    <string name="playlist_import_hub_sheet_alternatives">Más jelöltek</string>
+    <string name="playlist_import_hub_use_match">Ennek használata</string>
+    <string name="playlist_import_hub_search_manually">Kézi keresés</string>
+    <string name="playlist_import_hub_search_local">Helyi könyvtár</string>
+    <string name="playlist_import_hub_search_online">Online katalógus</string>
+    <string name="playlist_import_hub_search_placeholder">Cím, előadó</string>
+    <string name="playlist_import_hub_skip_track">Dal kihagyása</string>
+    <string name="playlist_import_hub_restore_auto">Automatikus választás visszaállítása</string>
+    <string name="playlist_import_hub_no_results">Nincs találat</string>
+    <string name="playlist_import_hub_why_title">Miért ez az egyezés</string>
+    <string name="playlist_import_hub_r_title_exact">A cím egyezik</string>
+    <string name="playlist_import_hub_r_title_close">A cím nagyon hasonló</string>
+    <string name="playlist_import_hub_r_title_weak">A cím részben hasonló</string>
+    <string name="playlist_import_hub_r_artist_exact">Az előadó egyezik</string>
+    <string name="playlist_import_hub_r_artist_partial">Az előadó részben hasonló</string>
+    <string name="playlist_import_hub_r_artist_featured">A forrás előadója csak vendég</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Más előadó</string>
+    <string name="playlist_import_hub_r_album_same">Ugyanaz az album</string>
+    <string name="playlist_import_hub_r_album_different">Más album vagy válogatás</string>
+    <string name="playlist_import_hub_r_duration">Hossz {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Ismeretlen hossz</string>
+    <string name="playlist_import_hub_r_version_match">Ugyanaz a verzió</string>
+    <string name="playlist_import_hub_r_version_conflict">Más verzió: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Az explicit és a tiszta verzió eltér</string>
+    <string name="playlist_import_hub_r_isrc">Ugyanaz az ISRC-kód</string>
+    <string name="playlist_import_hub_r_direct">Ugyanaz a dal, mint a forrásban</string>
+    <string name="playlist_import_hub_r_song">Hivatalos kiadás</string>
+    <string name="playlist_import_hub_r_video">Felhasználó által feltöltött videó</string>
+    <string name="playlist_import_hub_r_unavailable">Nem érhető el</string>
+    <string name="playlist_import_hub_summary_title">Lista importálva</string>
+    <string name="playlist_import_hub_summary_updated">Lista frissítve</string>
+    <string name="playlist_import_hub_summary_imported">{count} dal importálva</string>
+    <string name="playlist_import_hub_summary_skipped">{count} kihagyva</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} nem található</string>
+    <string name="playlist_import_hub_summary_review">{count} ellenőrzendő</string>
+    <string name="playlist_import_hub_summary_manual">{count} általad módosítva</string>
+    <string name="playlist_import_hub_view_playlist">Lista megnyitása</string>
+    <string name="playlist_import_hub_fix_missing">Hiányzók javítása</string>
+    <string name="playlist_import_hub_retry_unresolved">Megoldatlanok újrapróbálása</string>
+    <string name="playlist_import_hub_copy_report">Jelentés másolása</string>
+    <string name="playlist_import_hub_report_copied">Jelentés másolva</string>
+    <string name="playlist_import_hub_done">Kész</string>
+    <string name="playlist_import_hub_failure_title">Az importálás nem folytatható</string>
+    <string name="playlist_import_hub_retry">Újra</string>
+    <string name="playlist_import_hub_back">Vissza</string>
+    <string name="playlist_import_hub_f_unsupported">Ez a szolgáltatás fiók nélkül nem olvasható. Exportáld a listát fájlba, és importáld ide.</string>
+    <string name="playlist_import_hub_f_auth">A(z) {source} fiókot kér a listák olvasásához. A Levyra sosem kéri: exportáld CSV-be, és importáld a fájlt.</string>
+    <string name="playlist_import_hub_f_not_playlist">Ez a link dalra, albumra vagy előadóra mutat, nem lejátszási listára.</string>
+    <string name="playlist_import_hub_f_rate_limited">A szolgáltatás korlátozza a kéréseket. Várj egy kicsit, és próbáld újra.</string>
+    <string name="playlist_import_hub_f_malformed">A fájl nem olvasható. Ellenőrizd, hogy érvényes listaexport-e.</string>
+    <string name="playlist_import_hub_f_no_tracks">Ebben a listában nincs dal.</string>
+    <string name="playlist_import_hub_change_match">Egyezés módosítása</string>
+    <string name="playlist_import_hub_change_match_conflict">Ez a dal már szerepel a listában.</string>
+    <string name="playlist_import_hub_status_description">Egyezés állapota: {status}</string>
+    <string name="playlist_import_hub_import_another">Másik lejátszási lista importálása</string>
+    <string name="playlist_import_hub_status_error">A keresés nem érhető el</string>
+</resources>

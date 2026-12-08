@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">감지된 링크: {n}</string>
+    <string name="bulk_link_capture_duplicates">중복: {n}</string>
+    <string name="bulk_link_capture_found">찾은 곡: {n}</string>
+    <string name="bulk_link_capture_no_tracks">이 링크에서 곡을 인식하지 못했습니다</string>
+    <string name="bulk_link_capture_playlist_name">가져온 링크</string>
+    <string name="bulk_link_capture_resolving">확인할 링크: {n}</string>
+    <string name="bulk_link_capture_save_playlist">플레이리스트 저장</string>
+    <string name="bulk_link_capture_title">여러 링크</string>
+    <string name="bulk_link_capture_unrecognized">인식 불가: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">헤드폰용 가상 스피커입니다. 선택 기능이며 끄면 원래 소리로 재생합니다.</string>
+    <string name="headphone_audio_title">헤드폰 공간</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">다음 곡을 캐시에 임시로 다운로드하여 연결이 불안정해도 계속 들을 수 있게 합니다. 데이터와 저장 공간을 더 사용할 수 있습니다.</string>
+    <string name="advanced_prefetch_mobile_description">모바일 데이터에서도 다음 곡을 미리 불러옵니다. 데이터가 많이 사용될 수 있습니다.</string>
+    <string name="advanced_prefetch_mobile_title">모바일 데이터 사용</string>
+    <string name="advanced_prefetch_off">끄기</string>
+    <string name="advanced_prefetch_title">고급 미리 불러오기</string>
+    <string name="advanced_prefetch_tracks_template">{count}곡</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">%1$s의 다른 음악</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">다운로드 취소</string>
+    <string name="artist_catalog_cancel_download_body">이미 다운로드한 곡은 기기에 남습니다. 대기 중인 곡은 다운로드되지 않습니다.</string>
+    <string name="artist_catalog_cancel_download_title">다운로드를 취소할까요?</string>
+    <string name="artist_catalog_download_all_songs">모든 곡 다운로드</string>
+    <string name="artist_catalog_download_started_hint">다운로드를 시작했습니다. 취소하려면 다운로드를 다시 탭하세요</string>
+    <string name="artist_catalog_keep_downloading">계속</string>
+    <string name="artist_catalog_play_all_songs">모든 곡 재생</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">재생</string>
+    <string name="audio_tabs_smart">스마트</string>
+    <string name="audio_tabs_sound">사운드</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">분석한 곡</string>
+    <string name="auto_mix_analysis_cache">분석 캐시</string>
+    <string name="auto_mix_automatic">자동 스타일</string>
+    <string name="auto_mix_automatic_detail">곡 쌍마다 비트 믹스, 루프, 베이스 스왑 또는 필터 스윕을 선택합니다</string>
+    <string name="auto_mix_balanced">균형</string>
+    <string name="auto_mix_beats">비트</string>
+    <string name="auto_mix_cancel">취소</string>
+    <string name="auto_mix_clear">지우기</string>
+    <string name="auto_mix_club">클럽</string>
+    <string name="auto_mix_crossfade">크로스페이드</string>
+    <string name="auto_mix_delete">삭제</string>
+    <string name="auto_mix_description">이 기기에서 분석해 비트를 맞춘 전환입니다. 두 곡이 어울리지 않으면 일반 크로스페이드를 사용합니다.</string>
+    <string name="auto_mix_download">다운로드</string>
+    <string name="auto_mix_downloading">다운로드 중</string>
+    <string name="auto_mix_failed">다운로드 실패</string>
+    <string name="auto_mix_gapless">갭리스</string>
+    <string name="auto_mix_harmonic">하모닉 믹싱</string>
+    <string name="auto_mix_harmonic_detail">어울리는 조성 사이의 전환을 우선합니다</string>
+    <string name="auto_mix_installed">설치됨</string>
+    <string name="auto_mix_intensity">믹스 강도</string>
+    <string name="auto_mix_key">조성</string>
+    <string name="auto_mix_length">길이</string>
+    <string name="auto_mix_loop">루프</string>
+    <string name="auto_mix_model">신경망 비트 모델</string>
+    <string name="auto_mix_model_detail">선택 다운로드입니다. 비트와 강박 감지를 개선하며, 없으면 신호 분석을 사용합니다.</string>
+    <string name="auto_mix_neural">신경망 분석</string>
+    <string name="auto_mix_not_installed">설치되지 않음</string>
+    <string name="auto_mix_now_playing">지금 재생 중</string>
+    <string name="auto_mix_off">끄기</string>
+    <string name="auto_mix_phase_analyzing">곡 분석 중</string>
+    <string name="auto_mix_phase_fallback">크로스페이드 사용 중</string>
+    <string name="auto_mix_phase_idle">다음 전환을 기다리는 중</string>
+    <string name="auto_mix_phase_mixing">믹싱 중</string>
+    <string name="auto_mix_phase_off">AutoMix가 꺼져 있음</string>
+    <string name="auto_mix_phase_ready">전환 준비 완료</string>
+    <string name="auto_mix_phase_unavailable">일시 중지됨: 현재 재생 설정과 호환되지 않음</string>
+    <string name="auto_mix_signal">신호 분석</string>
+    <string name="auto_mix_smart_loop_detail">다음 곡에 더 긴 인트로가 필요하면 끝부분의 4~32비트를 반복합니다</string>
+    <string name="auto_mix_studio_detail">현재 전환 실시간 보기</string>
+    <string name="auto_mix_subtle">은은하게</string>
+    <string name="auto_mix_tempo_change">템포 변화</string>
+    <string name="auto_mix_transition">전환</string>
+    <string name="auto_mix_transition_point">전환 지점</string>
+    <string name="auto_mix_transitions">전환</string>
+    <string name="auto_mix_unsupported">이 빌드에는 포함되지 않았습니다. 신호 분석을 사용합니다.</string>
+    <string name="auto_mix_up_next">다음 곡</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">좋아요 표시한 곡 자동 다운로드</string>
+    <string name="automation_auto_download_favorites_subtitle">곡에 좋아요를 누르면 다운로드를 대기열에 추가합니다</string>
+    <string name="automation_automation">자동화</string>
+    <string name="automation_bedtime">취침 예약</string>
+    <string name="automation_bedtime_subtitle">취침 타이머를 자동으로 시작합니다</string>
+    <string name="automation_bluetooth_resume">블루투스 재연결 시 재생 재개</string>
+    <string name="automation_bluetooth_resume_subtitle">오디오 기기 연결이 끊겨 일시정지된 경우에만</string>
+    <string name="automation_choose_csv">CSV 선택</string>
+    <string name="automation_duration">길이</string>
+    <string name="automation_fade_out">페이드 아웃</string>
+    <string name="automation_fade_out_subtitle">재생이 멈추기 전에 볼륨을 낮춥니다</string>
+    <string name="automation_import_failed">가져오기 실패</string>
+    <string name="automation_importing">가져오는 중…</string>
+    <string name="automation_matched">일치</string>
+    <string name="automation_pause_on_mute">음소거 시 일시정지</string>
+    <string name="automation_pause_on_mute_subtitle">미디어 볼륨이 0이 되면 재생을 일시정지합니다</string>
+    <string name="automation_playlist_name_label">재생목록 이름</string>
+    <string name="automation_repeat">반복</string>
+    <string name="automation_skip_unrecoverable">복구 불가능한 재생 오류 후 건너뛰기</string>
+    <string name="automation_skip_unrecoverable_subtitle">일반 복구 시도가 실패한 뒤에만</string>
+    <string name="automation_spotify_csv_subtitle">내보낸 Spotify CSV로 재생목록 만들기</string>
+    <string name="automation_spotify_csv_title">Spotify에서 가져오기</string>
+    <string name="automation_start_time">시작 시간</string>
+    <string name="automation_unmatched">불일치</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">지금 각 도시에서 듣는 음악</string>
+    <string name="city_charts_title">도시별 차트</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">분위기, 장르, 시대별</string>
+    <string name="curated_collections_browse_title">플레이리스트 더 보기</string>
+    <string name="curated_collections_decades_subtitle">시대를 아우르는 음악</string>
+    <string name="curated_collections_decades_title">시대별</string>
+    <string name="curated_collections_everyday_subtitle">하루를 위한 플레이리스트</string>
+    <string name="curated_collections_everyday_title">모든 순간을 위해</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">엄선된 플레이리스트</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">이 차트를 불러오지 못했어요</string>
+    <string name="daily_top100_global">글로벌</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">다시 시도</string>
+    <string name="daily_top100_subtitle">국가별로 가장 많이 재생된 곡</string>
+    <string name="daily_top100_title">오늘의 Top 100</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">활성</string>
+    <string name="device_integration_atomic_island_detail">아일랜드에 제목, 아티스트, 경과 시간 표시</string>
+    <string name="device_integration_automatic">시스템에서 관리</string>
+    <string name="device_integration_background_detail">시스템이 백그라운드에서 음악을 멈추지 않도록 휴대폰의 배터리 및 자동 실행 설정을 엽니다.</string>
+    <string name="device_integration_background_title">백그라운드 재생</string>
+    <string name="device_integration_notifications_off">Levyra 알림이 꺼져 있습니다</string>
+    <string name="device_integration_now_bar_detail">MediaSession을 통한 잠금 화면 Now Bar 재생 표시</string>
+    <string name="device_integration_open_notifications">알림 설정</string>
+    <string name="device_integration_oplus_lyrics_detail">시스템 미디어 패널용 타임싱크 가사</string>
+    <string name="device_integration_standard_detail">MediaSession을 통한 알림, 잠금 화면, 블루투스, Android Auto 제어</string>
+    <string name="device_integration_subtitle">Levyra가 휴대폰을 인식해 시스템이 실제로 제공하는 미디어 기능을 자동으로 사용합니다.</string>
+    <string name="device_integration_super_island_detail">재생 중 아일랜드에 동기화 가사와 진행 상황 표시</string>
+    <string name="device_integration_title">기기 연동</string>
+    <string name="device_integration_unavailable">이 기기에서는 사용할 수 없음</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">나를 위한 발견</string>
+    <string name="discovery_values_1">취향에 맞춰 고른 새로운 음악</string>
+    <string name="discovery_values_10">이번 주의 발견에 추가됨</string>
+    <string name="discovery_values_11">이번 주 저장한 곡</string>
+    <string name="discovery_values_12">신규 발매</string>
+    <string name="discovery_values_13">팔로우하는 아티스트</string>
+    <string name="discovery_values_14">{track}을(를) 듣고 있어서</string>
+    <string name="discovery_values_15">비슷한 아티스트</string>
+    <string name="discovery_values_16">내 주변 인기</string>
+    <string name="discovery_values_17">에디터 추천</string>
+    <string name="discovery_values_18">새로운 음악을 찾는 중…</string>
+    <string name="discovery_values_19">추천을 불러오지 못했습니다.</string>
+    <string name="discovery_values_2">발견 시작</string>
+    <string name="discovery_values_20">다시 시도</string>
+    <string name="discovery_values_21">지금은 모두 확인했어요. 나중에 새 추천을 확인하세요.</string>
+    <string name="discovery_values_22">이 곡은 미리 듣기를 지원하지 않습니다.</string>
+    <string name="discovery_values_23">오른쪽으로 밀어 저장, 왼쪽으로 밀어 건너뛰기</string>
+    <string name="discovery_values_24">저장한 발견 열기</string>
+    <string name="discovery_values_25">{artist}의 {title}</string>
+    <string name="discovery_values_26">이 곡을 저장하지 못했습니다.</string>
+    <string name="discovery_values_27">닫기</string>
+    <string name="discovery_values_28">새 추천</string>
+    <string name="discovery_values_29">미리 듣기 불러오는 중…</string>
+    <string name="discovery_values_3">저장</string>
+    <string name="discovery_values_30">나의 데일리 디스커버</string>
+    <string name="discovery_values_31">{artist}의 \'{track}\'과 비슷한 곡</string>
+    <string name="discovery_values_32">{artist} 팬을 위한 추천</string>
+    <string name="discovery_values_4">건너뛰기</string>
+    <string name="discovery_values_5">실행 취소</string>
+    <string name="discovery_values_6">미리 듣기 재생</string>
+    <string name="discovery_values_7">미리 듣기 일시정지</string>
+    <string name="discovery_values_8">전체 곡 재생</string>
+    <string name="discovery_values_9">이번 주의 발견</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">%2$d곡 중 %1$d곡 다운로드됨</string>
+    <string name="download_progress_failed_pattern">%1$d개 실패</string>
+    <string name="download_progress_minimize">최소화</string>
+    <string name="download_progress_open_downloads">다운로드 열기</string>
+    <string name="download_progress_queued_pattern">대기 중: %1$d</string>
+    <string name="download_progress_show_details">다운로드 세부정보 보기</string>
+    <string name="download_progress_total_pattern">전체 %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">최고 음질</string>
+    <string name="download_quality_checking">사용 가능한 음질 확인 중</string>
+    <string name="download_quality_checking_more">다른 소스 확인 중…</string>
+    <string name="download_quality_compact">데이터 절약</string>
+    <string name="download_quality_compressed">압축</string>
+    <string name="download_quality_error_body">연결을 확인하고 다시 시도하세요.</string>
+    <string name="download_quality_error_title">음질을 확인할 수 없음</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res 무손실</string>
+    <string name="download_quality_high">고음질</string>
+    <string name="download_quality_lossless">무손실</string>
+    <string name="download_quality_quality_lost">선택한 음질을 더 이상 사용할 수 없습니다. 다시 시도하거나 다른 음질을 선택하세요.</string>
+    <string name="download_quality_retry">다시 시도</string>
+    <string name="download_quality_standard">표준 음질</string>
+    <string name="download_quality_title">다운로드 음질</string>
+    <string name="download_quality_unavailable_body">지금은 사용 가능한 어떤 소스에서도 이 곡을 저장할 수 없습니다.</string>
+    <string name="download_quality_unavailable_title">다운로드할 수 있는 소스 없음</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">이 곡을 다운로드에서 삭제할까요?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">신곡</string>
+    <string name="editorial_pick_label_happy">필굿</string>
+    <string name="editorial_pick_label_rising">라이징</string>
+    <string name="editorial_pick_label_urban">어반</string>
+    <string name="editorial_pick_label_viral">바이럴 히트</string>
+    <string name="editorial_pick_title_fresh">이번 주 신곡</string>
+    <string name="editorial_pick_title_happy">기분 좋은 날</string>
+    <string name="editorial_pick_title_rising">떠오르는 아티스트</string>
+    <string name="editorial_pick_title_urban">랩 &amp; R&amp;B</string>
+    <string name="editorial_pick_title_viral">지금 바이럴</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">복원 및 향상</string>
+    <string name="enhanced_audio_subtitle">손실 압축 중 사라진 디테일을 복원하고, 향상이 도움이 되지 않으면 원본 스트림을 그대로 둡니다.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count}일 전</string>
+    <string name="explore_editorial_hours_ago">{count}시간 전</string>
+    <string name="explore_editorial_just_now">방금</string>
+    <string name="explore_editorial_minutes_ago">{count}분 전</string>
+    <string name="explore_editorial_news_more">뉴스 더 보기</string>
+    <string name="explore_editorial_news_title">음악 뉴스</string>
+    <string name="explore_editorial_read_story">기사 읽기</string>
+    <string name="explore_editorial_releases_title">이번 주 발매작</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">청취 기록으로 만든 믹스</string>
+    <string name="explore_for_you_title">당신을 위한</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">어쿠스틱</string>
+    <string name="audio_preset_classical">클래식</string>
+    <string name="audio_preset_device_tune">기기 튜닝</string>
+    <string name="audio_preset_electronic">일렉트로닉</string>
+    <string name="audio_preset_jazz">재즈</string>
+    <string name="audio_preset_pop">팝</string>
+    <string name="audio_preset_rock">록</string>
+    <string name="playlist_import_copy_action">가져오기</string>
+    <string name="playlist_import_copy_body">지원되는 음악 서비스의 플레이리스트 링크 또는 호환 백업 내용을 붙여 넣으세요. Levyra가 곡을 식별해 보관함에 플레이리스트를 만듭니다.</string>
+    <string name="playlist_import_copy_cancel">취소</string>
+    <string name="playlist_import_copy_note">가져온 곡은 안정적인 재생을 위해 Levyra 카탈로그와 매칭됩니다.</string>
+    <string name="playlist_import_copy_placeholder">링크 또는 백업 내용을 붙여 넣으세요…</string>
+    <string name="playlist_import_copy_subtitle">지원되는 음악 서비스와 호환 백업에서 가져오기</string>
+    <string name="playlist_import_copy_title">플레이리스트 가져오기</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">전체 기간</string>
+    <string name="fresh_discovery_allow_favorites_description">이미 들었더라도 좋아요 표시한 곡은 나올 수 있습니다</string>
+    <string name="fresh_discovery_allow_favorites_title">좋아요 표시한 곡 허용</string>
+    <string name="fresh_discovery_days30">30일</string>
+    <string name="fresh_discovery_days7">7일</string>
+    <string name="fresh_discovery_days90">90일</string>
+    <string name="fresh_discovery_description">이미 들은 곡을 추천과 자동 대기열에 다시 넣지 않습니다. 직접 선택한 곡은 항상 재생됩니다.</string>
+    <string name="fresh_discovery_title">새로운 발견</string>
+    <string name="fresh_discovery_window_description">이 기간에 들은 곡은 건너뜁니다</string>
+    <string name="fresh_discovery_window_title">제외 기간</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">차트 데이터: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">인디</string>
+    <string name="genre_chart_genre_names_jazz">재즈</string>
+    <string name="genre_chart_genre_names_kpop">케이팝</string>
+    <string name="genre_chart_genre_names_metal">메탈</string>
+    <string name="genre_chart_loading">차트를 만드는 중…</string>
+    <string name="genre_chart_shelf_subtitle">장르별 차트</string>
+    <string name="genre_chart_shelf_title">장르별 히트곡</string>
+    <string name="genre_chart_show_all">모두 보기</string>
+    <string name="genre_chart_show_less">간단히 보기</string>
+    <string name="genre_chart_subtitle">이 장르에서 가장 많이 재생된 곡</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">글: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">장르 한눈에 보기</string>
+    <string name="genre_discovery_albums_title">가장 사랑받는 앨범</string>
+    <string name="genre_discovery_apple_credit">에디터 추천: Apple Music</string>
+    <string name="genre_discovery_artists_title">새로 만날 아티스트</string>
+    <string name="genre_discovery_read_less">간단히 보기</string>
+    <string name="genre_discovery_read_more">더 읽기</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">인기 뮤직비디오</string>
+    <string name="home_video_shelf_title">새 뮤직비디오</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">모든 언어</string>
+    <string name="language_picker_clear_search">검색 지우기</string>
+    <string name="language_picker_greeting">안녕하세요</string>
+    <string name="language_picker_no_results">언어를 찾을 수 없습니다</string>
+    <string name="language_picker_search">언어 검색</string>
+    <string name="language_picker_suggested">추천</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">아직 앨범이 없습니다</string>
+    <string name="library_empty_values_1">앨범을 저장하면 여기에 표시됩니다.</string>
+    <string name="library_empty_values_2">아직 아티스트가 없습니다</string>
+    <string name="library_empty_values_3">아티스트를 팔로우하면 가까이 둘 수 있어요.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">최근</string>
+    <string name="queue_section_played">재생됨</string>
+    <string name="queue_section_up_next">다음</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">광고</string>
+    <string name="live_radio_reconnecting">다시 연결하는 중…</string>
+    <string name="live_radio_song_artwork_subtitle">Android Auto, 알림, 잠금 화면에 방송국 로고 대신 재생 중인 곡의 커버를 표시합니다.</string>
+    <string name="live_radio_song_artwork_title">라디오 곡 커버</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">재연결 중 저장된 방송을 표시합니다</string>
+    <string name="live_radio_categories">카테고리</string>
+    <string name="live_radio_category_labels_0">인기</string>
+    <string name="live_radio_category_labels_1">음악</string>
+    <string name="live_radio_category_labels_10">뉴스</string>
+    <string name="live_radio_category_labels_11">토크</string>
+    <string name="live_radio_category_labels_12">스포츠</string>
+    <string name="live_radio_category_labels_13">지역</string>
+    <string name="live_radio_category_labels_14">전 세계</string>
+    <string name="live_radio_category_labels_2">팝</string>
+    <string name="live_radio_category_labels_3">록</string>
+    <string name="live_radio_category_labels_4">힙합</string>
+    <string name="live_radio_category_labels_5">일렉트로닉</string>
+    <string name="live_radio_category_labels_6">댄스</string>
+    <string name="live_radio_category_labels_7">칠</string>
+    <string name="live_radio_category_labels_8">재즈</string>
+    <string name="live_radio_category_labels_9">클래식</string>
+    <string name="live_radio_countries">국가</string>
+    <string name="live_radio_explore_subtitle">라이브 라디오</string>
+    <string name="live_radio_internet_required">라이브 라디오에는 인터넷이 필요합니다</string>
+    <string name="live_radio_languages">언어</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">더 불러오기</string>
+    <string name="live_radio_no_stations">일치하는 라이브 방송이 없습니다</string>
+    <string name="live_radio_popular_in">%s 인기 방송</string>
+    <string name="live_radio_search_hint">이름, 국가, 태그 또는 언어로 검색</string>
+    <string name="live_radio_stream_unavailable">라이브 스트림을 사용할 수 없습니다</string>
+    <string name="live_radio_subtitle">전 세계 라이브 라디오</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">전 세계</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">타이밍 옵션 더보기</string>
+    <string name="lyrics_sync_apply">적용</string>
+    <string name="lyrics_sync_device_scope">오디오 출력 지연</string>
+    <string name="lyrics_sync_device_scope_hint">이 오디오 출력의 모든 곡에 적용됩니다</string>
+    <string name="lyrics_sync_earlier_action">가사 앞당기기</string>
+    <string name="lyrics_sync_earlier_state_template">가사 {value} 앞당김</string>
+    <string name="lyrics_sync_hint">양수 값은 가사를 늦추고, 음수 값은 가사를 더 일찍 표시합니다.</string>
+    <string name="lyrics_sync_in_sync">가사 동기화됨</string>
+    <string name="lyrics_sync_invalid_input">−30초에서 +30초 사이의 값을 입력하세요</string>
+    <string name="lyrics_sync_later_action">가사 늦추기</string>
+    <string name="lyrics_sync_later_state_template">가사 {value} 늦춤</string>
+    <string name="lyrics_sync_manual_label">초</string>
+    <string name="lyrics_sync_title">가사 타이밍</string>
+    <string name="lyrics_sync_track_scope">이 곡</string>
+    <string name="lyrics_sync_track_scope_hint">이 곡에만 저장됩니다</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">자동(언어에 따름)</string>
+    <string name="music_region_title">음악 지역</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">글: {author}</string>
+    <string name="news_reader_close">닫기</string>
+    <string name="news_reader_read_on">{source}에서 읽기</string>
+    <string name="news_reader_reading_time">{count}분 분량</string>
+    <string name="news_reader_unavailable">이 소식의 전체 내용은 아직 여기에서 볼 수 없습니다.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">곡마다 하나의 고정된 음량을 적용해 트랙 간 음량을 맞추고, 조용한 부분과 큰 부분은 녹음된 그대로 유지합니다.</string>
+    <string name="volume_normalization_title">음량 정규화</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">가장 많이 들은 곡</string>
+    <string name="offline_queue_offline_mixes">오프라인 믹스</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">다음 곡을 1~{max}곡 사이에서 선택하세요.</string>
+    <string name="offline_queue_prefetch_custom_title">곡 수 직접 설정</string>
+    <string name="offline_queue_preloading">미리 불러오기</string>
+    <string name="offline_queue_recently_downloaded">최근 다운로드</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Levyra의 분위기를 정하세요. 바로 확인할 수 있어요.</string>
+    <string name="onboarding_appearance_dark">다크</string>
+    <string name="onboarding_appearance_dark_body">깊고 몰입감 있는, 밤을 위한 모드</string>
+    <string name="onboarding_appearance_footnote">Theme Studio에서 언제든지 바꿀 수 있어요.</string>
+    <string name="onboarding_appearance_light">라이트</string>
+    <string name="onboarding_appearance_light_body">밝고 선명한, 낮을 위한 모드</string>
+    <string name="onboarding_appearance_title">스타일 선택</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">좋아하는 아티스트를 3명 이상 선택하세요. 취향에 맞는 새로운 음악을 추천해 드릴게요.</string>
+    <string name="onboarding_artist_empty">이 추천 목록에서 아티스트를 찾을 수 없습니다.</string>
+    <string name="onboarding_artist_title">당신의 음악이 시작되는 곳</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">아티스트, 신곡, 나에게 맞는 음악을 발견하세요.</string>
+    <string name="onboarding_intro_title">내 취향에 맞게</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">새 기능: YouTube Music 연결</string>
+    <string name="onboarding_youtube_music_body">YouTube Music을 연결하면 재생목록, 좋아요 표시한 곡, 보관함을 다시 만날 수 있어요.</string>
+    <string name="onboarding_youtube_music_checking">계정 확인 중…</string>
+    <string name="onboarding_youtube_music_connect">YouTube Music 연결</string>
+    <string name="onboarding_youtube_music_connected_body">재생목록과 좋아요 표시한 곡을 언제든 둘러보고 가져올 수 있어요.</string>
+    <string name="onboarding_youtube_music_connected_title">계정이 연결됐어요</string>
+    <string name="onboarding_youtube_music_generic_error">연결하지 못했어요. 다시 시도하거나 계정 없이 계속하세요.</string>
+    <string name="onboarding_youtube_music_login">YouTube Music 로그인</string>
+    <string name="onboarding_youtube_music_network_error">YouTube Music에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="onboarding_youtube_music_optional_body">계정 없이도 Levyra를 사용할 수 있어요. 나중에 설정에서 연결할 수 있어요.</string>
+    <string name="onboarding_youtube_music_optional_title">연결은 선택 사항이에요</string>
+    <string name="onboarding_youtube_music_retry">다시 시도</string>
+    <string name="onboarding_youtube_music_secure_body">로그인은 Levyra 양식이 아닌 Google 페이지에서 진행돼요. 세션은 이 기기에 암호화되어 저장돼요.</string>
+    <string name="onboarding_youtube_music_secure_title">Google로 로그인</string>
+    <string name="onboarding_youtube_music_sign_in_error">로그인이 완료되지 않았어요. 다시 시도하거나 계정 없이 계속하세요.</string>
+    <string name="onboarding_youtube_music_skip">계정 없이 계속하기</string>
+    <string name="onboarding_youtube_music_title">내 음악을 여기서도</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">밝게</string>
+    <string name="orbit_eq_center">가운데</string>
+    <string name="orbit_eq_compare">길게 눌러 비교</string>
+    <string name="orbit_eq_forward">앞으로</string>
+    <string name="orbit_eq_headroom">헤드룸</string>
+    <string name="orbit_eq_open">개방감</string>
+    <string name="orbit_eq_pad_description">음색 오빗</string>
+    <string name="orbit_eq_reset_poles">극 위치 초기화</string>
+    <string name="orbit_eq_save">프로필로 저장</string>
+    <string name="orbit_eq_subtitle">점을 드래그하세요: 가장자리에 가까울수록 음색이 강해집니다</string>
+    <string name="orbit_eq_title">오빗</string>
+    <string name="orbit_eq_warm">따뜻하게</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">활성 프로필</string>
+    <string name="parametric_eq_add_band">필터 추가</string>
+    <string name="parametric_eq_bands">필터</string>
+    <string name="parametric_eq_frequency">주파수</string>
+    <string name="parametric_eq_gain">게인</string>
+    <string name="parametric_eq_graphic_eq">그래픽 EQ</string>
+    <string name="parametric_eq_high_shelf">하이 셸프</string>
+    <string name="parametric_eq_import_hint">GraphicEQ 또는 ParametricEQ 프로필을 붙여넣거나 텍스트 파일을 여세요</string>
+    <string name="parametric_eq_invalid_detail">필터 유형, 주파수, 게인 및 Q 값을 확인하세요</string>
+    <string name="parametric_eq_low_shelf">로우 셸프</string>
+    <string name="parametric_eq_parametric_eq">파라메트릭 EQ</string>
+    <string name="parametric_eq_parametric_subtitle">AutoEQ 및 사용자 조정을 위한 정밀 필터</string>
+    <string name="parametric_eq_peak">피크</string>
+    <string name="parametric_eq_q_factor">Q 값</string>
+    <string name="parametric_eq_remove_band">필터 제거</string>
+    <string name="parametric_eq_reset">파라메트릭 EQ 초기화</string>
+    <string name="parametric_eq_save_profile">프로필 저장</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">사용 중</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">밴드 %d</string>
+    <string name="parametric_profile_built_in">기본 제공</string>
+    <string name="parametric_profile_copy_name">%s 사본</string>
+    <string name="parametric_profile_copy_name_numbered">%1$s 사본 %2$d</string>
+    <string name="parametric_profile_delete">삭제</string>
+    <string name="parametric_profile_delete_message">이 기기에서 프로필이 삭제됩니다.</string>
+    <string name="parametric_profile_delete_title">‘%s’을(를) 삭제할까요?</string>
+    <string name="parametric_profile_discard">삭제</string>
+    <string name="parametric_profile_discard_message">이 프로필의 변경사항이 저장되지 않았어요.</string>
+    <string name="parametric_profile_discard_title">변경사항을 삭제할까요?</string>
+    <string name="parametric_profile_duplicate">복제</string>
+    <string name="parametric_profile_edit">편집</string>
+    <string name="parametric_profile_empty_custom">프로필을 만들거나 복제해 나만의 사운드를 만드세요</string>
+    <string name="parametric_profile_flat">플랫</string>
+    <string name="parametric_profile_invalid_number">올바른 숫자를 입력하세요</string>
+    <string name="parametric_profile_keep_editing">계속 편집</string>
+    <string name="parametric_profile_limit_reached">프로필은 최대 24개까지 보관할 수 있어요</string>
+    <string name="parametric_profile_name_required">이름을 입력하세요</string>
+    <string name="parametric_profile_name_taken">같은 이름의 프로필이 이미 있어요</string>
+    <string name="parametric_profile_new_profile">새 프로필</string>
+    <string name="parametric_profile_previewing">저장할 때까지 변경사항을 실시간으로 들을 수 있어요</string>
+    <string name="parametric_profile_profile_name">프로필 이름</string>
+    <string name="parametric_profile_profile_options">프로필 옵션</string>
+    <string name="parametric_profile_profiles">프로필</string>
+    <string name="parametric_profile_range">%1$s~%2$s</string>
+    <string name="parametric_profile_rename">이름 변경</string>
+    <string name="parametric_profile_response_curve">주파수 응답</string>
+    <string name="parametric_profile_save">저장</string>
+    <string name="parametric_profile_your_profiles">내 프로필</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">컬렉션</string>
+    <string name="personal_collection_values_1">개인 컬렉션</string>
+    <string name="personal_collection_values_10">재생목록 URL</string>
+    <string name="personal_collection_values_11">사용자 이름(선택)</string>
+    <string name="personal_collection_values_12">비밀번호(선택)</string>
+    <string name="personal_collection_values_13">Levyra는 내 서버에만 연결합니다. 링크와 비밀번호는 이 기기에만 저장됩니다.</string>
+    <string name="personal_collection_values_14">암호화되지 않은 HTTP 허용</string>
+    <string name="personal_collection_values_15">홈 네트워크의 서버처럼 신뢰할 수 있는 서버에만 사용하세요.</string>
+    <string name="personal_collection_values_16">계속</string>
+    <string name="personal_collection_values_17">재생목록을 읽는 중…</string>
+    <string name="personal_collection_values_18">컬렉션 이름</string>
+    <string name="personal_collection_values_19">건너뛴 항목: {n}</string>
+    <string name="personal_collection_values_2">아직 컬렉션이 없습니다</string>
+    <string name="personal_collection_values_20">합친 중복 항목: {n}</string>
+    <string name="personal_collection_values_21">HTTP 사용 트랙: {n}</string>
+    <string name="personal_collection_values_22">자동으로 새로고침</string>
+    <string name="personal_collection_values_23">온라인 상태일 때 하루에 약 두 번 변경 사항을 확인합니다</string>
+    <string name="personal_collection_values_24">가져오기</string>
+    <string name="personal_collection_values_25">모두 다운로드</string>
+    <string name="personal_collection_values_26">새로고침</string>
+    <string name="personal_collection_values_27">새로고침 중…</string>
+    <string name="personal_collection_values_28">컬렉션 설정</string>
+    <string name="personal_collection_values_29">컬렉션 삭제</string>
+    <string name="personal_collection_values_3">M3U 또는 JSON 재생목록으로 웹 서버의 내 음악을 스트리밍하고 다운로드하세요.</string>
+    <string name="personal_collection_values_30">\'{name}\'을(를) 삭제할까요?</string>
+    <string name="personal_collection_values_31">컬렉션이 보관함에서 사라집니다. 다운로드한 노래는 기기에 남습니다.</string>
+    <string name="personal_collection_values_32">다운로드 삭제</string>
+    <string name="personal_collection_values_33">다운로드한 노래 {n}곡을 이 기기에서 삭제할까요?</string>
+    <string name="personal_collection_values_34">{date} 업데이트됨</string>
+    <string name="personal_collection_values_35">오프라인: {n}</string>
+    <string name="personal_collection_values_36">파일에서 가져옴</string>
+    <string name="personal_collection_values_37">저장된 사본을 표시하는 중</string>
+    <string name="personal_collection_values_38">이미 최신 상태입니다</string>
+    <string name="personal_collection_values_39">추가 {added} · 삭제 {removed}</string>
+    <string name="personal_collection_values_4">컬렉션 추가</string>
+    <string name="personal_collection_values_40">이 컬렉션에 트랙이 없습니다</string>
+    <string name="personal_collection_values_41">이 트랙은 스트리밍으로만 재생할 수 있습니다</string>
+    <string name="personal_collection_values_42">서버가 오디오 파일을 보내지 않았습니다</string>
+    <string name="personal_collection_values_43">서버에 연결할 수 없습니다. 연결을 확인하세요.</string>
+    <string name="personal_collection_values_44">서버 응답이 너무 오래 걸렸습니다.</string>
+    <string name="personal_collection_values_45">접근이 거부되었습니다. 사용자 이름과 비밀번호를 확인하세요.</string>
+    <string name="personal_collection_values_46">서버에서 재생목록을 찾을 수 없습니다.</string>
+    <string name="personal_collection_values_47">서버에서 오류를 반환했습니다.</string>
+    <string name="personal_collection_values_48">보안 연결에 실패했습니다. 인증서를 신뢰할 수 없습니다.</string>
+    <string name="personal_collection_values_49">이 링크는 암호화되지 않은 HTTP를 사용합니다. 계속하려면 HTTP를 허용하세요.</string>
+    <string name="personal_collection_values_5">새 컬렉션</string>
+    <string name="personal_collection_values_50">이 컬렉션에서는 로컬 네트워크 주소를 사용할 수 없습니다.</string>
+    <string name="personal_collection_values_51">이 주소는 사용할 수 없습니다.</string>
+    <string name="personal_collection_values_52">재생목록이 너무 큽니다.</string>
+    <string name="personal_collection_values_53">링크가 재생목록이 아닌 웹페이지를 열었습니다.</string>
+    <string name="personal_collection_values_54">재생목록이 비어 있습니다.</string>
+    <string name="personal_collection_values_55">음악 재생목록이 아닌 HLS 스트리밍 매니페스트입니다.</string>
+    <string name="personal_collection_values_56">올바른 M3U 또는 JSON 재생목록이 아닙니다.</string>
+    <string name="personal_collection_values_57">재생할 수 있는 트랙이 없습니다. 상대 경로에는 재생목록 링크나 baseUrl이 필요합니다.</string>
+    <string name="personal_collection_values_58">컬렉션을 저장하지 못했습니다.</string>
+    <string name="personal_collection_values_59">문제가 발생했습니다. 다시 시도하세요.</string>
+    <string name="personal_collection_values_6">재생목록 파일</string>
+    <string name="personal_collection_values_60">로컬 네트워크 액세스 허용</string>
+    <string name="personal_collection_values_61">Levyra가 홈 네트워크의 서버에 연결하려면 이 권한이 필요합니다.</string>
+    <string name="personal_collection_values_62">허용</string>
+    <string name="personal_collection_values_7">이 기기에 저장된 M3U, M3U8 또는 JSON</string>
+    <string name="personal_collection_values_8">재생목록 링크</string>
+    <string name="personal_collection_values_9">내 서버에서 가져오고 최신 상태로 유지</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">내가 즐겨 듣는 아티스트</string>
+    <string name="personalized_search_back_to_album">앨범 %s 다시 보기</string>
+    <string name="personalized_search_find_more_like">%s 같은 곡 더 찾기</string>
+    <string name="personalized_search_search_artist">아티스트 %s 검색</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">중단 후 버퍼</string>
+    <string name="playback_buffer_automatic">자동</string>
+    <string name="playback_buffer_automatic_detail">Levyra가 일반적으로 이 기기에 선택하는 것과 동일한 적응형 버퍼링을 사용합니다.</string>
+    <string name="playback_buffer_balanced">균형</string>
+    <string name="playback_buffer_custom">사용자 설정</string>
+    <string name="playback_buffer_custom_detail">지금 저장되며 다음에 플레이어가 시작될 때 적용됩니다. 현재 재생은 중단되지 않으며 복구 중 버퍼가 일시적으로 늘어날 수 있습니다.</string>
+    <string name="playback_buffer_description">Levyra가 미리 준비할 미디어 양을 선택하세요. 버퍼가 크면 끊김에 더 잘 대응할 수 있지만 메모리를 더 사용하고 재생 시작이 늦어질 수 있습니다.</string>
+    <string name="playback_buffer_high">높음</string>
+    <string name="playback_buffer_maximum">최대 버퍼</string>
+    <string name="playback_buffer_minimum">최소 버퍼</string>
+    <string name="playback_buffer_presets">프리셋</string>
+    <string name="playback_buffer_reduced">낮음</string>
+    <string name="playback_buffer_restore_automatic">자동 모드 복원</string>
+    <string name="playback_buffer_start">시작 버퍼</string>
+    <string name="playback_buffer_title">재생 버퍼</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">자동 동기화</string>
+    <string name="playlist_sync_auto_sync_body">편집한 뒤와 Levyra를 열 때</string>
+    <string name="playlist_sync_complete">동기화 완료</string>
+    <string name="playlist_sync_create_new">새 플레이리스트 만들기</string>
+    <string name="playlist_sync_create_new_body">비공개, {name} 계정</string>
+    <string name="playlist_sync_error_account">이 플레이리스트는 다른 YouTube Music 계정과 동기화돼 있어요.</string>
+    <string name="playlist_sync_error_already_linked">그 플레이리스트는 이미 다른 Levyra 플레이리스트와 동기화돼 있어요.</string>
+    <string name="playlist_sync_error_missing">YouTube Music 플레이리스트가 더 이상 없어요. 다른 플레이리스트를 연결하려면 동기화를 중지하세요.</string>
+    <string name="playlist_sync_error_network">연결이 없어요. 나중에 다시 시도하세요.</string>
+    <string name="playlist_sync_error_service">YouTube Music이 요청을 받지 않았어요. 나중에 다시 시도하세요.</string>
+    <string name="playlist_sync_error_sign_in">YouTube Music 세션이 만료됐어요. 다시 로그인하세요.</string>
+    <string name="playlist_sync_intro">이 플레이리스트를 Levyra와 YouTube Music에서 똑같이 유지하세요. 한쪽에서 추가하거나 삭제한 곡이 다른 쪽에도 반영돼요.</string>
+    <string name="playlist_sync_keep_synced">계속 동기화</string>
+    <string name="playlist_sync_kept_albums">YouTube Music에서 삭제된 곡 {count}개는 여기서 앨범에 포함돼 있어 Levyra에 남아요</string>
+    <string name="playlist_sync_last_synced">마지막 동기화 {time}</string>
+    <string name="playlist_sync_link_existing">또는 내 플레이리스트 연결</string>
+    <string name="playlist_sync_linked">YouTube Music과 동기화됨</string>
+    <string name="playlist_sync_loading">플레이리스트를 불러오는 중…</string>
+    <string name="playlist_sync_menu_action">YouTube Music과 동기화</string>
+    <string name="playlist_sync_no_playlists">아직 연결할 플레이리스트가 없어요</string>
+    <string name="playlist_sync_not_synced">아직 동기화 안 됨</string>
+    <string name="playlist_sync_open">YouTube Music에서 열기</string>
+    <string name="playlist_sync_ready">동기화할 수 있는 곡 {count}개</string>
+    <string name="playlist_sync_rejected">YouTube Music이 곡 {count}개를 받지 않았어요</string>
+    <string name="playlist_sync_retry">다시 시도</string>
+    <string name="playlist_sync_sign_in">로그인</string>
+    <string name="playlist_sync_signed_out_body">이 플레이리스트를 동기화하려면 YouTube Music 계정에 로그인하세요.</string>
+    <string name="playlist_sync_signed_out_title">YouTube Music 연결</string>
+    <string name="playlist_sync_sync_now">지금 동기화</string>
+    <string name="playlist_sync_syncing">동기화 중…</string>
+    <string name="playlist_sync_title">YouTube Music 동기화</string>
+    <string name="playlist_sync_unlink">동기화 중지</string>
+    <string name="playlist_sync_unlink_body">두 플레이리스트 모두 그대로 남아요</string>
+    <string name="playlist_sync_unmatched">YouTube Music에 없는 곡 {count}개는 Levyra에만 남아요</string>
+    <string name="playlist_sync_up_to_date">이미 최신 상태예요</string>
+    <string name="playlist_sync_waiting">일부 삭제는 YouTube Music이 전체 플레이리스트를 보낼 때까지 기다려요</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">기록 지우기</string>
+    <string name="podcast_continue_listening">이어서 듣기</string>
+    <string name="podcast_discover">둘러보기</string>
+    <string name="podcast_empty_library">프로그램을 구독하면 여기에 표시됩니다</string>
+    <string name="podcast_episodes">에피소드</string>
+    <string name="podcast_history">기록</string>
+    <string name="podcast_load_failed">팟캐스트를 불러올 수 없습니다. 연결을 확인하세요.</string>
+    <string name="podcast_load_more">에피소드 더 불러오기</string>
+    <string name="podcast_mark_played">들은 것으로 표시</string>
+    <string name="podcast_mark_unplayed">듣지 않은 것으로 표시</string>
+    <string name="podcast_minutes_left">%d분 남음</string>
+    <string name="podcast_no_results">팟캐스트를 찾을 수 없음</string>
+    <string name="podcast_played">들음</string>
+    <string name="podcast_remove_from_history">기록에서 삭제</string>
+    <string name="podcast_search_hint">팟캐스트 검색</string>
+    <string name="podcast_subscribe">구독</string>
+    <string name="podcast_subscribed">구독 중</string>
+    <string name="podcast_subscriptions">구독</string>
+    <string name="podcast_title">팟캐스트</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">로컬 사본을 사용하려면 오디오 파일 접근을 허용하세요</string>
+    <string name="prefer_local_audio_subtitle">스트리밍 전에 기기에 있는 일치하는 곡을 재생합니다. 확실하지 않으면 Levyra가 스트리밍합니다.</string>
+    <string name="prefer_local_audio_title">로컬 오디오 우선</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">비트 퍼펙트 믹서</string>
+    <string name="pure_direct_native_bit_perfect_applied">적용됨</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">이 출력에는 제공되지 않음</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Android에서 거부됨</string>
+    <string name="pure_direct_native_bit_perfect_requires">Android 14 필요</string>
+    <string name="pure_direct_native_declared">선언됨</string>
+    <string name="pure_direct_native_declared_caps">선언된 기능</string>
+    <string name="pure_direct_native_direct_profile">이 형식의 직접 프로필</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">꺼짐: 이퀄라이저, 정규화, AutoMix, 속도가 우회됨</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">전송, 동영상 또는 Gentle Wake 중에는 사용할 수 없음</string>
+    <string name="pure_direct_native_fallback_disconnected">출력 연결이 끊겼습니다. 재생이 일시중지되었습니다.</string>
+    <string name="pure_direct_native_fallback_error">Android 출력 오류. 기본 출력으로 복원했습니다.</string>
+    <string name="pure_direct_native_fallback_format">Android가 형식을 허용하지 않았습니다. 기본 출력으로 복원했습니다.</string>
+    <string name="pure_direct_native_float">32비트 부동소수점</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">앱에 공개되지 않음</string>
+    <string name="pure_direct_native_native_note">실험 기능입니다. 최종 경로는 Android가 선택하며 Levyra는 확인할 수 있는 정보만 표시합니다.</string>
+    <string name="pure_direct_native_no_output">PureDirect를 사용하려면 USB DAC 또는 유선 헤드폰을 연결하세요.</string>
+    <string name="pure_direct_native_no_wired">PureDirect를 사용하려면 유선 헤드폰을 연결하세요.</string>
+    <string name="pure_direct_native_not_declared">선언되지 않음</string>
+    <string name="pure_direct_native_not_reported">보고되지 않음</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Android가 확인한 비트 퍼펙트 믹서</string>
+    <string name="pure_direct_native_obtained_direct">직접 출력 예상, 확인 불가</string>
+    <string name="pure_direct_native_obtained_mixer">Android 믹서(Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">얻은 경로</string>
+    <string name="pure_direct_native_obtained_unknown">확인 불가</string>
+    <string name="pure_direct_native_output_device">출력</string>
+    <string name="pure_direct_native_output_line">라인 출력</string>
+    <string name="pure_direct_native_output_wired">유선 헤드폰</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">요청한 경로</string>
+    <string name="pure_direct_native_resampling">리샘플링</string>
+    <string name="pure_direct_native_resampling_likely">가능성 있음: Android 믹서 %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Android 믹서와 같은 주파수(%1$d Hz), 믹싱 가능성은 배제할 수 없음</string>
+    <string name="pure_direct_native_resampling_none">Android 프레임워크에는 없음</string>
+    <string name="pure_direct_native_routed">사용 중인 기기</string>
+    <string name="pure_direct_native_routed_other">요청한 출력과 다름</string>
+    <string name="pure_direct_native_system">휴대전화 및 ROM</string>
+    <string name="pure_direct_native_unknown">이 Android 버전에서는 감지할 수 없음</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">PureDirect 끄기</string>
+    <string name="pure_direct_actions_enable">PureDirect 켜기</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">버퍼</string>
+    <string name="pure_direct_copy_cancel">취소</string>
+    <string name="pure_direct_copy_clock">클록</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">디코딩된 PCM</string>
+    <string name="pure_direct_copy_decrease">낮추기</string>
+    <string name="pure_direct_copy_denied">USB 권한 거부됨</string>
+    <string name="pure_direct_copy_diagnostics">USB 테스트 실행 중</string>
+    <string name="pure_direct_copy_direct">USB 직접 PCM</string>
+    <string name="pure_direct_copy_disconnected">DAC 연결이 끊어졌습니다. 재생이 일시중지되었습니다.</string>
+    <string name="pure_direct_copy_driver">드라이버</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB 오류 %1$d</string>
+    <string name="pure_direct_copy_failed">PureDirect 중지됨</string>
+    <string name="pure_direct_copy_feedback_locked">USB 피드백 동기화됨</string>
+    <string name="pure_direct_copy_feedback_pending">USB 피드백 대기 중</string>
+    <string name="pure_direct_copy_feedback_rejected">거부된 피드백 패킷</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d 프레임</string>
+    <string name="pure_direct_copy_github">보고서 복사 후 GitHub 열기</string>
+    <string name="pure_direct_copy_github_unavailable">보고서가 복사되었습니다. GitHub를 열 수 없습니다.</string>
+    <string name="pure_direct_copy_hardware">하드웨어 비트퍼펙트 검증</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">지원되는 USB 오디오 프로필 없음</string>
+    <string name="pure_direct_copy_increase">높이기</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">PureDirect를 사용하려면 USB DAC를 연결하세요.</string>
+    <string name="pure_direct_copy_nominal">USB 패킷 공칭 타이밍</string>
+    <string name="pure_direct_copy_not_available">사용할 수 없음</string>
+    <string name="pure_direct_copy_output">오디오 경로</string>
+    <string name="pure_direct_copy_packets">완료된 USB 패킷</string>
+    <string name="pure_direct_copy_pcm">PCM 무결성</string>
+    <string name="pure_direct_copy_pending_format">디코딩된 PCM 대기 중</string>
+    <string name="pure_direct_copy_permission">USB 권한 대기 중</string>
+    <string name="pure_direct_copy_probing">USB 오디오 기능 읽는 중</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB 오류 %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · 구성됨</string>
+    <string name="pure_direct_copy_rates">선언된 주파수 범위</string>
+    <string name="pure_direct_copy_read_volume">DAC 볼륨 읽기</string>
+    <string name="pure_direct_copy_refresh">DAC 감지</string>
+    <string name="pure_direct_copy_report">진단 보고서 내보내기</string>
+    <string name="pure_direct_copy_report_clipboard">진단 보고서가 복사되었습니다.</string>
+    <string name="pure_direct_copy_report_exported">진단 보고서가 저장되었습니다.</string>
+    <string name="pure_direct_copy_report_failed">진단 보고서를 쓸 수 없습니다.</string>
+    <string name="pure_direct_copy_requested">직접 출력 요청됨</string>
+    <string name="pure_direct_copy_source">소스 형식</string>
+    <string name="pure_direct_copy_standard">표준 출력</string>
+    <string name="pure_direct_copy_test_rates">USB 구성 및 샘플링 레이트 테스트</string>
+    <string name="pure_direct_copy_timeouts">시간 초과</string>
+    <string name="pure_direct_copy_title">PureDirect · 실험 기능</string>
+    <string name="pure_direct_copy_tone">기준 신호 재생</string>
+    <string name="pure_direct_copy_tone_confirm">계속하기 전에 DAC 또는 앰프의 볼륨을 낮추세요. 997 Hz 신호가 −36 dBFS로 2초 동안 재생됩니다.</string>
+    <string name="pure_direct_copy_tone_failed">기준 신호 테스트 실패</string>
+    <string name="pure_direct_copy_tone_pass">기준 신호 전송됨</string>
+    <string name="pure_direct_copy_underruns">버퍼 언더런</string>
+    <string name="pure_direct_copy_unverified">검증되지 않음</string>
+    <string name="pure_direct_copy_verified">USB 패킷까지 내부 검증됨</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">하드웨어 볼륨</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">국가</string>
+    <string name="radio_favorite_sort_custom">사용자 지정 순서</string>
+    <string name="radio_favorite_sort_genre">장르</string>
+    <string name="radio_favorite_sort_name_ascending">오름차순</string>
+    <string name="radio_favorite_sort_name_descending">내림차순</string>
+    <string name="radio_favorite_sort_newest">최신순</string>
+    <string name="radio_favorite_sort_oldest">오래된순</string>
+    <string name="radio_favorite_sort_other_genre">기타</string>
+    <string name="radio_favorite_sort_sort_by">정렬 기준</string>
+    <string name="radio_favorite_sort_unknown_country">알 수 없는 국가</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">즐겨찾는 라디오</string>
+    <string name="radio_library_values_1">내 방송국</string>
+    <string name="radio_library_values_10">변경 사항을 저장하지 못했습니다. 다시 시도하세요.</string>
+    <string name="radio_library_values_11">방송국 수 한도에 도달했습니다.</string>
+    <string name="radio_library_values_12">다른 이름을 검색하거나 스트림 URL로 방송국을 추가하세요.</string>
+    <string name="radio_library_values_13">일부 결과를 불러오지 못했습니다. 더 불러와 다시 시도하세요.</string>
+    <string name="radio_library_values_14">이 방송국을 삭제하고 즐겨찾기에서도 제거할까요?</string>
+    <string name="radio_library_values_15">M3U 목록 가져오기</string>
+    <string name="radio_library_values_16">{added}개 추가 · {skipped}개 건너뜀 (중복 또는 잘못됨)</string>
+    <string name="radio_library_values_17">유효한 방송국이 없습니다. 1MB 이하의 M3U 또는 M3U8 목록을 선택하세요.</string>
+    <string name="radio_library_values_2">방송국 추가</string>
+    <string name="radio_library_values_3">방송국 편집</string>
+    <string name="radio_library_values_4">방송국 이름</string>
+    <string name="radio_library_values_5">스트림 URL</string>
+    <string name="radio_library_values_6">이미지 URL (선택)</string>
+    <string name="radio_library_values_7">이름을 입력하세요 (1~160자).</string>
+    <string name="radio_library_values_8">로그인 정보가 없는 공개 HTTP 또는 HTTPS URL을 입력하세요.</string>
+    <string name="radio_library_values_9">이미 저장된 스트림입니다.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">당신을 위한 라디오</string>
+    <string name="radio_tab_for_you_subtitle">즐겨 듣는 아티스트로 끝없이 이어지는 스테이션</string>
+    <string name="radio_tab_podcasts_subtitle">내 프로그램, 새 에피소드와 발견</string>
+    <string name="radio_tab_tab">라디오</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">앱의 메뉴와 텍스트</string>
+    <string name="regional_app_language_title">앱 언어</string>
+    <string name="regional_audio_language_body">곡에 여러 버전이 있을 때 재생할 버전</string>
+    <string name="regional_audio_language_title">선호 오디오 언어</string>
+    <string name="regional_automatic">자동</string>
+    <string name="regional_automatic_body">각 곡의 기본 오디오를 재생합니다</string>
+    <string name="regional_content_country_body">차트, 최신 음악, 추천</string>
+    <string name="regional_content_country_title">콘텐츠 국가</string>
+    <string name="regional_fallback_note">이 언어 버전이 없는 곡은 기본 오디오를 재생합니다.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">앨범</string>
+    <string name="replay_gain_clipping_protection">클리핑 보호</string>
+    <string name="replay_gain_peak_aware">ReplayGain 피크 값을 사용</string>
+    <string name="replay_gain_smart">스마트</string>
+    <string name="replay_gain_track">트랙</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">음악과 함께한 날</string>
+    <string name="music_experience_chapters">챕터</string>
+    <string name="music_experience_coverage">저장된 감상 기록 기준: %s</string>
+    <string name="music_experience_empty">빈 파일</string>
+    <string name="music_experience_health_subtitle">음악과 함께 떠날 준비.</string>
+    <string name="music_experience_health_title">다운로드 상태</string>
+    <string name="music_experience_incomplete">오디오가 불완전할 수 있음</string>
+    <string name="music_experience_issues">확인 필요</string>
+    <string name="music_experience_missing">파일 없음</string>
+    <string name="music_experience_permission">폴더 접근 권한 복원</string>
+    <string name="music_experience_private">내 기기에서, 나만을 위해.</string>
+    <string name="music_experience_repair">복구</string>
+    <string name="music_experience_repair_body">내 설정으로 새 사본을 다운로드합니다. 기존 파일은 그대로 유지됩니다. 완료 후 다시 확인하세요.</string>
+    <string name="music_experience_rewind_subtitle">나만의 소리로 채운 한 해.</string>
+    <string name="music_experience_scan">다운로드 확인</string>
+    <string name="music_experience_scan_hint">기기에서 파일과 오디오 트랙을 확인합니다. 전체 오디오 디코딩이나 체크섬 검증은 수행하지 않습니다.</string>
+    <string name="music_experience_unavailable">파일을 확인할 수 없음</string>
+    <string name="music_experience_unreadable">오디오를 읽을 수 없음</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">보관함에서 삭제</string>
+    <string name="saved_playlist_save">보관함에 저장</string>
+    <string name="saved_playlist_section">저장한 플레이리스트</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">둘러보기</string>
+    <string name="search_browse_levyra_picks">Levyra 추천</string>
+    <string name="search_browse_moods_and_genres">무드 및 장르</string>
+    <string name="search_browse_new_releases_detail">최신 앨범과 싱글</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">앨범</string>
+    <string name="search_discography_discography">디스코그래피</string>
+    <string name="search_discography_featured_on">수록된 플레이리스트</string>
+    <string name="search_discography_playlist">플레이리스트</string>
+    <string name="search_discography_single">싱글</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">구간 반복</string>
+    <string name="section_loop_set_end">탭하여 끝 지점 설정</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">앱 종료</string>
+    <string name="settings_footer_legal_information">법률 정보</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">여기서부터 공유</string>
+    <string name="share_moment_from_template">{time}부터</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">타이머 작동 중</string>
+    <string name="sleep_timer_choose_duration">음악을 멈출 시점을 선택하세요</string>
+    <string name="sleep_timer_ends_at">종료 시각</string>
+    <string name="sleep_timer_fade_active">페이드아웃 사용 중</string>
+    <string name="sleep_timer_minute_unit">분</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">알람이 안정적으로 설정됨</string>
+    <string name="smart_listening_built_in_tone_name">새벽의 하모니</string>
+    <string name="smart_listening_built_in_tone_subtitle">오프라인에서도 항상 재생 가능한 내장 앰비언트 사운드</string>
+    <string name="smart_listening_classic_timer_mode">기본 타이머</string>
+    <string name="smart_listening_crescendo_label">볼륨 증가 시간</string>
+    <string name="smart_listening_emergency_fallback_notice">음원에 연결할 수 없어 내장 예비 사운드를 재생합니다</string>
+    <string name="smart_listening_exact_alarm_permission_hint">절전(Doze) 모드에서도 정시에 울리도록 정확한 알람 권한을 허용해 주세요</string>
+    <string name="smart_listening_flip_to_pause_subtitle">화면이 아래로 향하게 두면 일시정지됩니다. 다시 뒤집어도 자동 재생되지 않습니다</string>
+    <string name="smart_listening_flip_to_pause_title">뒤집어서 일시정지</string>
+    <string name="smart_listening_gentle_wake_days_label">요일 선택</string>
+    <string name="smart_listening_gentle_wake_enable">‘부드러운 기상’ 알람 사용</string>
+    <string name="smart_listening_gentle_wake_source_label">기상 음악</string>
+    <string name="smart_listening_gentle_wake_subtitle">부드럽게 볼륨이 커지는 단계별 음악 알람</string>
+    <string name="smart_listening_gentle_wake_time_label">기상 시간</string>
+    <string name="smart_listening_gentle_wake_title">부드러운 기상</string>
+    <string name="smart_listening_grant_permission_action">지금 허용</string>
+    <string name="smart_listening_hub_subtitle">모션 컨트롤 · ‘부드러운 기상’ · 음악과 함께 잠들기</string>
+    <string name="smart_listening_hub_title">스마트 리스닝</string>
+    <string name="smart_listening_link_morning_to_wake_title">‘부드러운 기상’ 시간과 연동</string>
+    <string name="smart_listening_max_volume_label">최대 볼륨 한도</string>
+    <string name="smart_listening_morning_prompt_action_later">나중에</string>
+    <string name="smart_listening_morning_prompt_action_resume">이어 듣기</string>
+    <string name="smart_listening_morning_prompt_title">좋은 아침입니다. 듣던 음악을 이어서 재생할까요?</string>
+    <string name="smart_listening_morning_resume_subtitle">곡, 재생 위치, 대기열을 저장해 아침에 바로 이어 들을 수 있습니다</string>
+    <string name="smart_listening_morning_resume_title">아침에 이어 듣기</string>
+    <string name="smart_listening_motion_master_subtitle">센서는 음악이 재생 중일 때만 작동하여 배터리를 아낍니다</string>
+    <string name="smart_listening_motion_master_title">모션 컨트롤 사용</string>
+    <string name="smart_listening_motion_section_subtitle">자연스러운 기기 움직임으로 재생을 제어합니다</string>
+    <string name="smart_listening_motion_section_title">모션 컨트롤</string>
+    <string name="smart_listening_notification_permission_hint">잠금 화면에 알람을 표시하려면 알림 권한을 허용해 주세요</string>
+    <string name="smart_listening_permission_required_banner">필수 권한이 필요합니다</string>
+    <string name="smart_listening_preview_crescendo">볼륨 변화 미리 듣기</string>
+    <string name="smart_listening_screen_off_hint">화면이 꺼져 있어도 흔들어 다음 곡으로 넘길 수 있습니다. 뒤집어 일시정지는 항상 작동합니다</string>
+    <string name="smart_listening_screen_off_title">화면 꺼짐 시 작동</string>
+    <string name="smart_listening_sensitivity_high">높음</string>
+    <string name="smart_listening_sensitivity_label">흔들기 민감도</string>
+    <string name="smart_listening_sensitivity_low">낮음</string>
+    <string name="smart_listening_sensitivity_normal">보통</string>
+    <string name="smart_listening_sensors_unavailable_hint">이 기기에서 모션 센서를 사용할 수 없습니다</string>
+    <string name="smart_listening_shake_to_skip_subtitle">걷거나 이동할 때의 흔들림을 걸러내고 의도적인 흔들림만 인식합니다</string>
+    <string name="smart_listening_shake_to_skip_title">흔들어서 다음 곡으로</string>
+    <string name="smart_listening_sleep_with_music_subtitle">자연스러운 페이드아웃, 부드러운 음색 보정 및 아침 이어 듣기</string>
+    <string name="smart_listening_sleep_with_music_title">음악과 함께 잠들기</string>
+    <string name="smart_listening_smart_sleep_mode">음악과 함께 잠들기</string>
+    <string name="smart_listening_snooze_action">5분 더</string>
+    <string name="smart_listening_source_album">앨범</string>
+    <string name="smart_listening_source_built_in_tone">내장 사운드</string>
+    <string name="smart_listening_source_local_audio">로컬 오디오</string>
+    <string name="smart_listening_source_playlist">재생목록</string>
+    <string name="smart_listening_source_radio">라디오</string>
+    <string name="smart_listening_stop_alarm_for_today">오늘 알람 끄기</string>
+    <string name="smart_listening_stop_preview">미리 듣기 중지</string>
+    <string name="smart_listening_timbre_softening_subtitle">이퀄라이저 설정을 바꾸지 않고 고음을 은은하게 다듬습니다</string>
+    <string name="smart_listening_timbre_softening_title">음색 부드럽게 하기</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">홈에 고정</string>
+    <string name="speed_dial_album">앨범</string>
+    <string name="speed_dial_artist">아티스트</string>
+    <string name="speed_dial_move_earlier">앞으로 이동</string>
+    <string name="speed_dial_move_later">뒤로 이동</string>
+    <string name="speed_dial_playlist">플레이리스트</string>
+    <string name="speed_dial_remove_from_home">홈에서 고정 해제</string>
+    <string name="speed_dial_reorder_hint">길게 누른 채 끌어서 순서 변경</string>
+    <string name="speed_dial_song">노래</string>
+    <string name="speed_dial_title">고정됨</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">업데이트 하나하나에 많은 시간과 노력이 들어가요. 돈은 받지 않아요. 고마운 마음을 전하고 싶다면 GitHub에 별 하나 남겨 주세요. 이미 남겨 주셨다면 정말 감사해요. 즐겁게 들으세요.</string>
+    <string name="star_thanks_done">이미 남겼어요, 고마워요</string>
+    <string name="star_thanks_later">나중에</string>
+    <string name="star_thanks_logo_description">Levyra 로고</string>
+    <string name="star_thanks_star">별 남기기</string>
+    <string name="star_thanks_title">Levyra는 무료예요</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">게시물</string>
+    <string name="story_post_values_1">폴더 가져오기</string>
+    <string name="story_post_values_10">파일 읽는 중…</string>
+    <string name="story_post_values_11">저장 중…</string>
+    <string name="story_post_values_12">이 게시물을 삭제할까요?</string>
+    <string name="story_post_values_13">Levyra는 자체 사본만 삭제합니다. 원본 파일은 그대로 남습니다.</string>
+    <string name="story_post_values_14">사진 {n}/{total}</string>
+    <string name="story_post_values_15">동영상 파일</string>
+    <string name="story_post_values_16">게시물을 가져오지 못했습니다</string>
+    <string name="story_post_values_17">이 ZIP을 열 수 없습니다.</string>
+    <string name="story_post_values_18">이 ZIP에 안전하지 않은 경로가 있어 아무것도 풀지 않았습니다.</string>
+    <string name="story_post_values_19">게시물이 너무 큽니다.</string>
+    <string name="story_post_values_2">ZIP 가져오기</string>
+    <string name="story_post_values_20">음악이 있는 사진이나 동영상을 찾지 못했습니다.</string>
+    <string name="story_post_values_21">사진은 있지만 음악 파일이 없습니다.</string>
+    <string name="story_post_values_22">Levyra가 이 파일을 읽을 수 없습니다.</string>
+    <string name="story_post_values_23">여유 공간이 부족합니다.</string>
+    <string name="story_post_values_3">저장한 게시물을 다시 즐기세요: 사진, 캡션, 음악이 담긴 폴더나 ZIP 또는 동영상.</string>
+    <string name="story_post_values_4">게시물 미리보기</string>
+    <string name="story_post_values_5">사진 {n}장</string>
+    <string name="story_post_values_6">동영상</string>
+    <string name="story_post_values_7">음악</string>
+    <string name="story_post_values_8">캡션</string>
+    <string name="story_post_values_9">캡션 없음</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Levyra는 한 명의 개발자가 광고와 추적 없이 만들고 있습니다. 음악 생활이 더 좋아졌다면, 작은 후원이 계속 개발하는 데 힘이 됩니다.</string>
+    <string name="support_donation_one_time">일회성 후원</string>
+    <string name="support_donation_recurring">매월 또는 일회성</string>
+    <string name="support_donation_subtitle">무료, 광고 없음, 추적 없음. 후원이 이를 지켜 줍니다.</string>
+    <string name="support_donation_title">Levyra 후원하기</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">타이머 작동 중</string>
+    <string name="system_player_sleep_add_fifteen">+15 분</string>
+    <string name="system_player_sleep_choose_duration">음악을 멈출 시점을 선택하세요</string>
+    <string name="system_player_sleep_ends_at">종료 시각</string>
+    <string name="system_player_sleep_fade_active">페이드아웃 사용 중</string>
+    <string name="system_player_sleep_minute_unit">분</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">낮 리스너</string>
+    <string name="taste_card_early_riser">아침형</string>
+    <string name="taste_card_evening">저녁 리스너</string>
+    <string name="taste_card_explorer">늘 새로운 아티스트를 찾고 있어요.</string>
+    <string name="taste_card_loyal">좋아하는 아티스트에게 한결같아요.</string>
+    <string name="taste_card_night_owl">올빼미형</string>
+    <string name="taste_card_your_sound">나의 사운드</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">앨범</string>
+    <string name="track_credits_artists">아티스트</string>
+    <string name="track_credits_composition">작곡 및 작사</string>
+    <string name="track_credits_copyright">저작권</string>
+    <string name="track_credits_empty_body">연결된 출처에 이 녹음의 크레딧이 없습니다.</string>
+    <string name="track_credits_empty_title">확인된 크레딧 없음</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">레이블</string>
+    <string name="track_credits_loading">크레딧 찾는 중</string>
+    <string name="track_credits_main_artist">메인 아티스트</string>
+    <string name="track_credits_open_artist">아티스트 열기</string>
+    <string name="track_credits_other_credits">기타 크레딧</string>
+    <string name="track_credits_participating_artist">참여 아티스트</string>
+    <string name="track_credits_performance">연주자 및 뮤지션</string>
+    <string name="track_credits_phonographic_copyright">음반 저작권</string>
+    <string name="track_credits_production">프로듀싱 및 엔지니어링</string>
+    <string name="track_credits_release">발매 정보</string>
+    <string name="track_credits_release_date">발매일</string>
+    <string name="track_credits_retry">다시 시도</string>
+    <string name="track_credits_source_prefix">출처</string>
+    <string name="track_credits_title">곡 크레딧</string>
+    <string name="track_credits_unavailable_body">이 녹음의 크레딧을 찾거나 확인할 수 없습니다.</string>
+    <string name="track_credits_unavailable_title">크레딧을 사용할 수 없음</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">작사·작곡</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">싫어요</string>
+    <string name="track_dislike_remove_dislike">싫어요 취소</string>
+    <string name="track_dislike_skipped">자동 재생에서 건너뜀</string>
+    <string name="track_dislike_undo">실행 취소</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">동기화 가사를 이제 플레이어에서 바로 볼 수 있습니다.</string>
+    <string name="update_release_highlights_2512_1">비디오 모드에서 사용 가능한 화질을 선택할 수 있고 적응형 스트림도 더 안정적으로 처리합니다.</string>
+    <string name="update_release_highlights_2512_2">라디오, 재생 대기열, 탐색에서 중복 음원을 더 잘 피하고 삭제한 곡을 반영합니다.</string>
+    <string name="update_release_highlights_2512_3">검색 플레이리스트와 여러 링크 공유를 더 쉽게 확인하고 관리할 수 있습니다.</string>
+    <string name="update_release_release_from">현재</string>
+    <string name="update_release_release_highlights">주요 변경 사항</string>
+    <string name="update_release_release_protection">보호된 업데이트</string>
+    <string name="update_release_release_protection_detail">GitHub 공식 APK · 설치 전에 패키지와 서명 ID를 확인합니다</string>
+    <string name="update_release_release_ready">업데이트 준비 완료</string>
+    <string name="update_release_release_to">업데이트 후</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">동기화 가사를 이제 플레이어에서 바로 볼 수 있습니다.</string>
+    <string name="update_2512_highlight_1">비디오 모드에서 사용 가능한 화질을 선택할 수 있고 적응형 스트림도 더 안정적으로 처리합니다.</string>
+    <string name="update_2512_highlight_2">라디오, 재생 대기열, 탐색에서 중복 음원을 더 잘 피하고 삭제한 곡을 반영합니다.</string>
+    <string name="update_2512_highlight_3">검색 플레이리스트와 여러 링크 공유를 더 쉽게 확인하고 관리할 수 있습니다.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">액세스 권한 없음 — 다시 연결하세요</string>
+    <string name="vault_sync_file_access_refused">이 앱은 파일 액세스 권한을 유지할 수 없습니다. 다른 위치를 선택하세요</string>
+    <string name="vault_sync_file_backup_saved_not_synced">백업은 저장했지만 동기화 파일은 업데이트하지 못했습니다</string>
+    <string name="vault_sync_file_create">동기화 파일 만들기</string>
+    <string name="vault_sync_file_create_subtitle">백업을 Google Drive 또는 다른 클라우드 앱에 저장합니다</string>
+    <string name="vault_sync_file_link_failed">동기화 파일을 연결할 수 없습니다</string>
+    <string name="vault_sync_file_never_updated">아직 업데이트되지 않음</string>
+    <string name="vault_sync_file_paused">복원하거나 지금 업데이트를 탭할 때까지 업데이트가 일시중지됩니다</string>
+    <string name="vault_sync_file_restore">동기화 파일에서 복원</string>
+    <string name="vault_sync_file_restore_subtitle">데이터를 바꾸기 전에 파일을 확인합니다</string>
+    <string name="vault_sync_file_section">다른 기기</string>
+    <string name="vault_sync_file_steps">1. 동기화 파일을 만들고 선택기에서 Google Drive를 고르세요.\n2. Levyra가 백업할 때마다 파일을 업데이트합니다.\n3. 다른 기기에서 \'기존 동기화 파일 사용\'을 탭하고 복원하세요.</string>
+    <string name="vault_sync_file_title">동기화 파일(Google Drive)</string>
+    <string name="vault_sync_file_unlink">연결 해제</string>
+    <string name="vault_sync_file_unlink_subtitle">Levyra가 더 이상 업데이트하지 않으며 파일은 클라우드에 남습니다</string>
+    <string name="vault_sync_file_update_done">동기화 파일을 업데이트했습니다</string>
+    <string name="vault_sync_file_update_failed">동기화 파일을 업데이트할 수 없습니다</string>
+    <string name="vault_sync_file_update_now">지금 업데이트</string>
+    <string name="vault_sync_file_update_now_subtitle">동기화 파일에 최신 백업을 기록합니다</string>
+    <string name="vault_sync_file_updated_format">{time}에 업데이트됨</string>
+    <string name="vault_sync_file_use_existing">기존 동기화 파일 사용</string>
+    <string name="vault_sync_file_use_existing_subtitle">다른 기기에서 만든 파일을 선택하세요</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">이미 가져오기가 진행 중입니다.</string>
+    <string name="playlist_import_dismiss">가져오기 안내 숨기기</string>
+    <string name="playlist_import_failure">가져오기에 실패했습니다. 링크 또는 백업을 확인한 후 다시 시도하세요.</string>
+    <string name="playlist_import_failure_auth_required">이 서비스는 계정 없이 읽을 수 없습니다. 플레이리스트를 파일로 내보내 여기서 가져오세요.</string>
+    <string name="playlist_import_failure_file_malformed">파일을 읽을 수 없습니다. 올바른 플레이리스트 내보내기 파일인지 확인하세요.</string>
+    <string name="playlist_import_failure_invalid_input">링크 또는 백업을 인식할 수 없습니다. 확인한 후 다시 시도하세요.</string>
+    <string name="playlist_import_failure_network">가져오는 중 네트워크 오류가 발생했습니다. 연결을 확인한 후 다시 시도하세요.</string>
+    <string name="playlist_import_failure_no_matches">Levyra 카탈로그에서 일치하는 호환 곡을 찾지 못했습니다.</string>
+    <string name="playlist_import_failure_no_usable_tracks">이 플레이리스트에서 곡을 찾을 수 없습니다.</string>
+    <string name="playlist_import_failure_not_a_playlist">이 링크는 플레이리스트가 아니라 곡, 앨범 또는 아티스트를 가리킵니다.</string>
+    <string name="playlist_import_failure_not_available">이 플레이리스트를 읽을 수 없습니다. 공개 상태이며 접근 가능한지 확인하세요.</string>
+    <string name="playlist_import_failure_provider_changed">음악 서비스가 인식할 수 없는 형식을 반환했습니다. 나중에 다시 시도하거나 호환 백업을 사용하세요.</string>
+    <string name="playlist_import_failure_rate_limited">서비스가 요청을 제한하고 있습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="playlist_import_failure_storage">플레이리스트를 저장할 수 없습니다. 다시 시도하세요.</string>
+    <string name="playlist_import_failure_too_large">이 플레이리스트는 지원되는 가져오기 한도를 초과합니다{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">이 서비스는 계정 없이 읽을 수 없습니다. 플레이리스트를 파일로 내보내 여기서 가져오세요.</string>
+    <string name="playlist_import_limit_suffix">: 최대 %1$d곡</string>
+    <string name="playlist_import_started">플레이리스트를 가져오는 중…</string>
+    <string name="playlist_import_success_partial_tpl">%2$d곡 중 %1$d곡을 %3$s에 가져왔습니다</string>
+    <string name="playlist_import_success_tpl">%2$s에 %1$d곡을 가져왔습니다</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">플레이리스트 가져오기</string>
+    <string name="playlist_import_hub_hero_title">플레이리스트를 가져오세요</string>
+    <string name="playlist_import_hub_hero_subtitle">링크를 붙여넣거나 파일을 선택하세요. Levyra가 서비스를 인식하고 각 녹음을 찾으며, 저장 전에 불확실한 곡을 확인할 수 있습니다.</string>
+    <string name="playlist_import_hub_input_placeholder">플레이리스트 링크 붙여넣기</string>
+    <string name="playlist_import_hub_paste">붙여넣기</string>
+    <string name="playlist_import_hub_choose_file">파일 선택</string>
+    <string name="playlist_import_hub_start">플레이리스트 읽기</string>
+    <string name="playlist_import_hub_detected">{source} 감지됨</string>
+    <string name="playlist_import_hub_supported_title">지원 서비스</string>
+    <string name="playlist_import_hub_share_hint">팁: Spotify, YouTube Music 또는 브라우저에서 공유를 누르고 Levyra를 선택하세요.</string>
+    <string name="playlist_import_hub_unsupported_note">TIDAL, SoundCloud, Amazon Music은 플레이리스트를 읽으려면 계정이 필요합니다. CSV로 내보낸 뒤 파일을 가져오세요.</string>
+    <string name="playlist_import_hub_resume_title">가져오기 재개</string>
+    <string name="playlist_import_hub_resume">재개</string>
+    <string name="playlist_import_hub_discard">삭제</string>
+    <string name="playlist_import_hub_resume_progress">{total}개 중 {done}개 확인</string>
+    <string name="playlist_import_hub_preference_title">일치 우선순위</string>
+    <string name="playlist_import_hub_pref_smart">스마트</string>
+    <string name="playlist_import_hub_pref_local">로컬 우선</string>
+    <string name="playlist_import_hub_pref_online">온라인 우선</string>
+    <string name="playlist_import_hub_pref_smart_hint">같은 녹음일 때만 로컬 파일 사용</string>
+    <string name="playlist_import_hub_reading">{source} 플레이리스트 읽는 중</string>
+    <string name="playlist_import_hub_fetched">{total}곡 중 {done}곡 읽음</string>
+    <string name="playlist_import_hub_fetched_unknown">{done}곡 읽음</string>
+    <string name="playlist_import_hub_matching">일치 확인 {done}/{total}</string>
+    <string name="playlist_import_hub_checking">불확실한 일치 확인 중</string>
+    <string name="playlist_import_hub_preparing">검토 준비 중</string>
+    <string name="playlist_import_hub_cancel">취소</string>
+    <string name="playlist_import_hub_hide">백그라운드에서 계속</string>
+    <string name="playlist_import_hub_incomplete_title">플레이리스트를 일부만 읽을 수 있음</string>
+    <string name="playlist_import_hub_incomplete_body">{source}에서 {total}곡 중 {read}곡만 읽을 수 있었습니다.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">{source}가 이 플레이리스트의 처음 {read}곡만 반환했습니다.</string>
+    <string name="playlist_import_hub_incomplete_hint">전체 플레이리스트를 가져오려면 CSV로 내보내고(예: Exportify 또는 TuneMyMusic) 파일을 가져오세요.</string>
+    <string name="playlist_import_hub_import_partial">이 {read}곡 가져오기</string>
+    <string name="playlist_import_hub_review_title">가져오기 검토</string>
+    <string name="playlist_import_hub_match_percent">{percent}% 일치</string>
+    <string name="playlist_import_hub_filter_all">전체</string>
+    <string name="playlist_import_hub_filter_matched">일치</string>
+    <string name="playlist_import_hub_filter_review">검토</string>
+    <string name="playlist_import_hub_filter_missing">누락</string>
+    <string name="playlist_import_hub_filter_repeats">반복</string>
+    <string name="playlist_import_hub_status_matched">일치</string>
+    <string name="playlist_import_hub_status_review">확인</string>
+    <string name="playlist_import_hub_status_missing">찾을 수 없음</string>
+    <string name="playlist_import_hub_status_skipped">건너뜀</string>
+    <string name="playlist_import_hub_conf_exact">정확히 일치</string>
+    <string name="playlist_import_hub_conf_excellent">매우 좋은 일치</string>
+    <string name="playlist_import_hub_conf_good">좋은 일치</string>
+    <string name="playlist_import_hub_conf_review">검토 필요</string>
+    <string name="playlist_import_hub_conf_unresolved">미해결</string>
+    <string name="playlist_import_hub_local">로컬</string>
+    <string name="playlist_import_hub_online">온라인</string>
+    <string name="playlist_import_hub_repeated_note">원본에서 반복됨</string>
+    <string name="playlist_import_hub_collision_note">다른 곡과 같은 일치</string>
+    <string name="playlist_import_hub_ready_attention">{ready}곡 준비 · {attention}곡 확인 필요</string>
+    <string name="playlist_import_hub_import_action">{count}곡 가져오기</string>
+    <string name="playlist_import_hub_accept_suggestions">제안 {count}개 수락</string>
+    <string name="playlist_import_hub_merged_note">반복 항목 {count}개는 한 번만 추가됩니다</string>
+    <string name="playlist_import_hub_playlist_name">플레이리스트 이름</string>
+    <string name="playlist_import_hub_sheet_source">원본</string>
+    <string name="playlist_import_hub_sheet_selected">선택됨</string>
+    <string name="playlist_import_hub_sheet_alternatives">다른 후보</string>
+    <string name="playlist_import_hub_use_match">이 일치 사용</string>
+    <string name="playlist_import_hub_search_manually">직접 검색</string>
+    <string name="playlist_import_hub_search_local">로컬 보관함</string>
+    <string name="playlist_import_hub_search_online">온라인 카탈로그</string>
+    <string name="playlist_import_hub_search_placeholder">제목, 아티스트</string>
+    <string name="playlist_import_hub_skip_track">이 곡 건너뛰기</string>
+    <string name="playlist_import_hub_restore_auto">자동 선택 복원</string>
+    <string name="playlist_import_hub_no_results">결과 없음</string>
+    <string name="playlist_import_hub_why_title">이 일치의 이유</string>
+    <string name="playlist_import_hub_r_title_exact">제목 일치</string>
+    <string name="playlist_import_hub_r_title_close">제목이 매우 비슷함</string>
+    <string name="playlist_import_hub_r_title_weak">제목이 일부 비슷함</string>
+    <string name="playlist_import_hub_r_artist_exact">아티스트 일치</string>
+    <string name="playlist_import_hub_r_artist_partial">아티스트 일부 일치</string>
+    <string name="playlist_import_hub_r_artist_featured">원본 아티스트는 피처링만 참여</string>
+    <string name="playlist_import_hub_r_artist_mismatch">다른 아티스트</string>
+    <string name="playlist_import_hub_r_album_same">같은 앨범</string>
+    <string name="playlist_import_hub_r_album_different">다른 앨범 또는 컴필레이션</string>
+    <string name="playlist_import_hub_r_duration">길이 {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">길이 알 수 없음</string>
+    <string name="playlist_import_hub_r_version_match">같은 버전</string>
+    <string name="playlist_import_hub_r_version_conflict">다른 버전: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Explicit 버전과 클린 버전이 다름</string>
+    <string name="playlist_import_hub_r_isrc">같은 ISRC 코드</string>
+    <string name="playlist_import_hub_r_direct">원본과 같은 곡</string>
+    <string name="playlist_import_hub_r_song">공식 발매곡</string>
+    <string name="playlist_import_hub_r_video">사용자 업로드 영상</string>
+    <string name="playlist_import_hub_r_unavailable">이용 불가</string>
+    <string name="playlist_import_hub_summary_title">플레이리스트를 가져왔습니다</string>
+    <string name="playlist_import_hub_summary_updated">플레이리스트를 업데이트했습니다</string>
+    <string name="playlist_import_hub_summary_imported">{count}곡 가져옴</string>
+    <string name="playlist_import_hub_summary_skipped">{count}곡 건너뜀</string>
+    <string name="playlist_import_hub_summary_unresolved">{count}곡 찾을 수 없음</string>
+    <string name="playlist_import_hub_summary_review">{count}곡 검토 남음</string>
+    <string name="playlist_import_hub_summary_manual">직접 변경 {count}곡</string>
+    <string name="playlist_import_hub_view_playlist">플레이리스트 보기</string>
+    <string name="playlist_import_hub_fix_missing">누락된 곡 수정</string>
+    <string name="playlist_import_hub_retry_unresolved">미해결 다시 시도</string>
+    <string name="playlist_import_hub_copy_report">보고서 복사</string>
+    <string name="playlist_import_hub_report_copied">보고서 복사됨</string>
+    <string name="playlist_import_hub_done">완료</string>
+    <string name="playlist_import_hub_failure_title">가져오기를 계속할 수 없음</string>
+    <string name="playlist_import_hub_retry">다시 시도</string>
+    <string name="playlist_import_hub_back">뒤로</string>
+    <string name="playlist_import_hub_f_unsupported">이 서비스는 계정 없이 읽을 수 없습니다. 플레이리스트를 파일로 내보내 여기서 가져오세요.</string>
+    <string name="playlist_import_hub_f_auth">{source}는 플레이리스트를 읽으려면 계정이 필요합니다. Levyra는 계정을 요구하지 않습니다. CSV로 내보내 파일을 가져오세요.</string>
+    <string name="playlist_import_hub_f_not_playlist">이 링크는 플레이리스트가 아니라 곡, 앨범 또는 아티스트를 가리킵니다.</string>
+    <string name="playlist_import_hub_f_rate_limited">서비스가 요청을 제한하고 있습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="playlist_import_hub_f_malformed">파일을 읽을 수 없습니다. 올바른 플레이리스트 내보내기 파일인지 확인하세요.</string>
+    <string name="playlist_import_hub_f_no_tracks">이 플레이리스트에서 곡을 찾을 수 없습니다.</string>
+    <string name="playlist_import_hub_change_match">일치 변경</string>
+    <string name="playlist_import_hub_change_match_conflict">이 곡은 이미 플레이리스트에 있습니다.</string>
+    <string name="playlist_import_hub_status_description">일치 상태: {status}</string>
+    <string name="playlist_import_hub_import_another">다른 플레이리스트 가져오기</string>
+    <string name="playlist_import_hub_status_error">검색을 사용할 수 없음</string>
+</resources>

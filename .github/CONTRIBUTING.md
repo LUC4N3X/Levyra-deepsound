@@ -4,7 +4,7 @@ I maintain Levyra's Android and Windows apps and review contributions here. You 
 
 ## Before writing code
 
-For a small fix, documentation, translation or UI polish, you can open a PR directly. If a feature touches several parts of the app, discuss it in an issue first. For architecture changes, database changes or new modules, open an RFC issue before starting.
+For a small fix, documentation or UI polish, you can open a PR directly. Translations go through [Crowdin](https://crowdin.com/project/levyra); see [docs/LOCALIZATION.md](../docs/LOCALIZATION.md). If a feature touches several parts of the app, discuss it in an issue first. For architecture changes, database changes or new modules, open an RFC issue before starting.
 
 Keep each PR about one problem. Leave unrelated refactors, formatting, dependency updates, file moves and generated files out of it.
 

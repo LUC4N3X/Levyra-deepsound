@@ -155,6 +155,24 @@ val levyraVersionCode = ((findProperty("levyraVersionCode") as? String)
     ?.takeIf { it > 0 }
     ?: generatedVersionCode(levyraVersionName)
 
+apply(from = rootProject.file("gradle/levyra-l10n.gradle.kts"))
+
+@Suppress("UNCHECKED_CAST")
+val registerLevyraL10nCompile = extra["registerLevyraL10nCompile"] as (
+    String,
+    String,
+    java.io.File,
+    org.gradle.api.provider.Provider<org.gradle.api.file.Directory>
+) -> org.gradle.api.tasks.TaskProvider<out org.gradle.api.Task>
+
+val generatedAppL10nResources = layout.buildDirectory.dir("generated/resources/levyraL10nApp")
+val compileAppL10n = registerLevyraL10nCompile(
+    "compileAppL10n",
+    "app",
+    rootProject.file("l10n/app"),
+    generatedAppL10nResources
+)
+
 android {
     namespace = "com.luc4n3x.levyra"
     compileSdk = 37
@@ -178,6 +196,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    sourceSets.getByName("main").resources.directories.add(
+        generatedAppL10nResources.get().asFile.absolutePath
+    )
     sourceSets.getByName("androidTest").assets.directories.add("$projectDir/schemas")
 
     sourceSets.getByName("main").kotlin.directories.add(
@@ -304,6 +325,13 @@ android {
     }
 }
 
+
+tasks.matching {
+    it.name.contains("JavaRes", ignoreCase = true) ||
+        it.name.contains("JavaResource", ignoreCase = true)
+}.configureEach {
+    dependsOn(compileAppL10n)
+}
 
 kotlin {
     jvmToolchain(if (isFdroidBuild) 21 else 17)

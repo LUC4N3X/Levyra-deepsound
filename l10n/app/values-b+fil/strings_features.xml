@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BulkLinkCapture -->
+    <string name="bulk_link_capture_detected">Mga link na nakita: {n}</string>
+    <string name="bulk_link_capture_duplicates">Mga duplicate: {n}</string>
+    <string name="bulk_link_capture_found">Mga kantang nahanap: {n}</string>
+    <string name="bulk_link_capture_no_tracks">Walang nakilalang kanta sa mga link na ito</string>
+    <string name="bulk_link_capture_playlist_name">Mga nakuhang link</string>
+    <string name="bulk_link_capture_resolving">Mga link na susuriin: {n}</string>
+    <string name="bulk_link_capture_save_playlist">I-save ang playlist</string>
+    <string name="bulk_link_capture_title">Maraming link</string>
+    <string name="bulk_link_capture_unrecognized">Hindi nakilala: {n}</string>
+
+    <!-- HeadphoneAudio -->
+    <string name="headphone_audio_subtitle">Mga virtual speaker para sa headphone. Opsyonal; orihinal na tunog kapag naka-off.</string>
+    <string name="headphone_audio_title">Espasyo sa headphone</string>
+
+    <!-- AdvancedPrefetch -->
+    <string name="advanced_prefetch_description">Pansamantalang dina-download sa cache ang mga susunod na track para tuloy ang pakikinig kahit hindi stable ang koneksyon. Maaaring gumamit ng mas maraming data at storage.</string>
+    <string name="advanced_prefetch_mobile_description">Mag-preload din ng mga susunod na kanta gamit ang mobile data. Maaaring gumamit ng maraming data.</string>
+    <string name="advanced_prefetch_mobile_title">Gamitin ang mobile data</string>
+    <string name="advanced_prefetch_off">Naka-off</string>
+    <string name="advanced_prefetch_title">Advanced na pag-preload</string>
+    <string name="advanced_prefetch_tracks_template">{count} track</string>
+
+    <!-- AlbumSuggestion -->
+    <string name="album_suggestion_more_by_artist">Higit pa mula kay %1$s</string>
+
+    <!-- ArtistCatalog -->
+    <string name="artist_catalog_cancel_download">Kanselahin ang download</string>
+    <string name="artist_catalog_cancel_download_body">Mananatili sa device ang mga na-download na kanta. Hindi na ida-download ang mga nasa pila.</string>
+    <string name="artist_catalog_cancel_download_title">Kanselahin ang download?</string>
+    <string name="artist_catalog_download_all_songs">I-download ang lahat ng kanta</string>
+    <string name="artist_catalog_download_started_hint">Nagsimula ang download. I-tap muli ang I-download para kanselahin</string>
+    <string name="artist_catalog_keep_downloading">Ituloy</string>
+    <string name="artist_catalog_play_all_songs">I-play ang lahat ng kanta</string>
+
+    <!-- AudioTabs -->
+    <string name="audio_tabs_playback">Pag-play</string>
+    <string name="audio_tabs_smart">Smart</string>
+    <string name="audio_tabs_sound">Tunog</string>
+
+    <!-- AutoMix -->
+    <string name="auto_mix_analysed_tracks">Mga nasuring kanta</string>
+    <string name="auto_mix_analysis_cache">Cache ng pagsusuri</string>
+    <string name="auto_mix_automatic">Awtomatikong istilo</string>
+    <string name="auto_mix_automatic_detail">Pumipili ng beat mix, loop, bass swap o filter sweep para sa bawat pares ng kanta</string>
+    <string name="auto_mix_balanced">Balanse</string>
+    <string name="auto_mix_beats">beat</string>
+    <string name="auto_mix_cancel">Kanselahin</string>
+    <string name="auto_mix_clear">I-clear</string>
+    <string name="auto_mix_club">Club</string>
+    <string name="auto_mix_crossfade">Crossfade</string>
+    <string name="auto_mix_delete">Burahin</string>
+    <string name="auto_mix_description">Mga transition na tugma sa beat at sinusuri sa device na ito. Kapag hindi bagay ang dalawang kanta, karaniwang crossfade ang gagamitin.</string>
+    <string name="auto_mix_download">I-download</string>
+    <string name="auto_mix_downloading">Nagda-download</string>
+    <string name="auto_mix_failed">Hindi na-download</string>
+    <string name="auto_mix_gapless">Walang puwang</string>
+    <string name="auto_mix_harmonic">Harmonic na pag-mix</string>
+    <string name="auto_mix_harmonic_detail">Mas pinipili ang mga transition sa pagitan ng magkatugmang key</string>
+    <string name="auto_mix_installed">Naka-install</string>
+    <string name="auto_mix_intensity">Tindi ng mix</string>
+    <string name="auto_mix_key">Key</string>
+    <string name="auto_mix_length">Haba</string>
+    <string name="auto_mix_loop">Loop</string>
+    <string name="auto_mix_model">Neural na beat model</string>
+    <string name="auto_mix_model_detail">Opsyonal na pag-download. Pinapahusay ang pagtukoy ng beat at downbeat; kung wala ito, signal analysis ang gagamitin.</string>
+    <string name="auto_mix_neural">Neural na pagsusuri</string>
+    <string name="auto_mix_not_installed">Hindi naka-install</string>
+    <string name="auto_mix_now_playing">Nagpe-play ngayon</string>
+    <string name="auto_mix_off">Naka-off</string>
+    <string name="auto_mix_phase_analyzing">Sinusuri ang mga kanta</string>
+    <string name="auto_mix_phase_fallback">Gumagamit ng crossfade</string>
+    <string name="auto_mix_phase_idle">Naghihintay sa susunod na transition</string>
+    <string name="auto_mix_phase_mixing">Nagmi-mix</string>
+    <string name="auto_mix_phase_off">Naka-off ang AutoMix</string>
+    <string name="auto_mix_phase_ready">Handa na ang transition</string>
+    <string name="auto_mix_phase_unavailable">Naka-pause: hindi tugma sa kasalukuyang mga setting ng playback</string>
+    <string name="auto_mix_signal">Pagsusuri ng signal</string>
+    <string name="auto_mix_smart_loop_detail">Inuulit ang 4 hanggang 32 beat ng dulo kapag kailangan ng susunod na kanta ng mas mahabang intro</string>
+    <string name="auto_mix_studio_detail">Live na view ng kasalukuyang transition</string>
+    <string name="auto_mix_subtle">Banayad</string>
+    <string name="auto_mix_tempo_change">Pagbabago ng tempo</string>
+    <string name="auto_mix_transition">Transition</string>
+    <string name="auto_mix_transition_point">Punto ng transition</string>
+    <string name="auto_mix_transitions">Mga transition</string>
+    <string name="auto_mix_unsupported">Wala sa build na ito. Signal analysis ang ginagamit.</string>
+    <string name="auto_mix_up_next">Susunod</string>
+
+    <!-- Automation -->
+    <string name="automation_auto_download_favorites">Awtomatikong i-download ang mga gustong kanta</string>
+    <string name="automation_auto_download_favorites_subtitle">Nagda-download kapag nag-like ka ng kanta</string>
+    <string name="automation_automation">Mga automation</string>
+    <string name="automation_bedtime">Iskedyul ng tulog</string>
+    <string name="automation_bedtime_subtitle">Awtomatikong sinisimulan ang sleep timer</string>
+    <string name="automation_bluetooth_resume">Ipagpatuloy ang pagpapatugtog kapag nakabalik ang Bluetooth</string>
+    <string name="automation_bluetooth_resume_subtitle">Pagkatapos lang ng pause dahil nawala ang audio device</string>
+    <string name="automation_choose_csv">Pumili ng CSV</string>
+    <string name="automation_duration">Tagal</string>
+    <string name="automation_fade_out">Fade out</string>
+    <string name="automation_fade_out_subtitle">Hinihina ang volume bago huminto ang pagpapatugtog</string>
+    <string name="automation_import_failed">Nabigo ang pag-import</string>
+    <string name="automation_importing">Nag-i-import…</string>
+    <string name="automation_matched">Natugma</string>
+    <string name="automation_pause_on_mute">I-pause kapag naka-mute</string>
+    <string name="automation_pause_on_mute_subtitle">Ipinapause ang pagpapatugtog kapag zero na ang media volume</string>
+    <string name="automation_playlist_name_label">Pangalan ng playlist</string>
+    <string name="automation_repeat">Ulitin</string>
+    <string name="automation_skip_unrecoverable">Laktawan ang track pagkatapos ng hindi na maaayos na error</string>
+    <string name="automation_skip_unrecoverable_subtitle">Pagkatapos lang mabigo ang normal na pagbawi</string>
+    <string name="automation_spotify_csv_subtitle">Gumawa ng playlist mula sa na-export na Spotify CSV</string>
+    <string name="automation_spotify_csv_title">Mag-import mula sa Spotify</string>
+    <string name="automation_start_time">Oras ng simula</string>
+    <string name="automation_unmatched">Hindi natugma</string>
+
+    <!-- CityCharts -->
+    <string name="city_charts_subtitle">Ang pinakikinggan ng bawat lungsod ngayon</string>
+    <string name="city_charts_title">Mga chart ng lungsod</string>
+
+    <!-- CrossfadeLab -->
+    <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
+    <string name="crossfade_lab_equal_power">Equal power</string>
+    <string name="crossfade_lab_fixed_duration">Fixed duration</string>
+    <string name="crossfade_lab_gapless_required">Enable gapless playback to use crossfade</string>
+    <string name="crossfade_lab_incoming">Incoming</string>
+    <string name="crossfade_lab_off">Crossfade off</string>
+    <string name="crossfade_lab_outgoing">Outgoing</string>
+    <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
+    <string name="crossfade_lab_title">Curve lab</string>
+
+    <!-- CuratedCollections -->
+    <string name="curated_collections_browse_subtitle">Ayon sa mood, genre at dekada</string>
+    <string name="curated_collections_browse_title">Iba pang playlist</string>
+    <string name="curated_collections_decades_subtitle">Musika ng bawat dekada</string>
+    <string name="curated_collections_decades_title">Mga dekada</string>
+    <string name="curated_collections_everyday_subtitle">Mga playlist sa araw mo</string>
+    <string name="curated_collections_everyday_title">Sa bawat sandali</string>
+
+    <!-- CuratedPlaylists -->
+    <string name="curated_playlists_title">Mga piling playlist</string>
+
+    <!-- DailyTop100 -->
+    <string name="daily_top100_failed">Hindi na-load ang chart na ito</string>
+    <string name="daily_top100_global">Mundo</string>
+    <string name="daily_top100_mark">Top</string>
+    <string name="daily_top100_retry">Subukan ulit</string>
+    <string name="daily_top100_subtitle">Ang pinakapinakikinggang kanta sa bawat bansa</string>
+    <string name="daily_top100_title">Top 100 · Ngayon</string>
+
+    <!-- DeviceIntegration -->
+    <string name="device_integration_active">Aktibo</string>
+    <string name="device_integration_atomic_island_detail">Pamagat, artist at lumipas na oras sa island</string>
+    <string name="device_integration_automatic">Pinamamahalaan ng system</string>
+    <string name="device_integration_background_detail">Buksan ang mga setting ng baterya at auto-start ng phone para hindi kailanman ihinto ng system ang musika sa background.</string>
+    <string name="device_integration_background_title">Pag-play sa background</string>
+    <string name="device_integration_notifications_off">Naka-off ang mga notification ng Levyra</string>
+    <string name="device_integration_now_bar_detail">Pag-play sa Now Bar ng lock screen sa pamamagitan ng MediaSession</string>
+    <string name="device_integration_open_notifications">Mga setting ng notification</string>
+    <string name="device_integration_oplus_lyrics_detail">Lyrics na may tiyempo para sa media panel ng system</string>
+    <string name="device_integration_standard_detail">Mga kontrol sa notification, lock screen, Bluetooth at Android Auto sa pamamagitan ng MediaSession</string>
+    <string name="device_integration_subtitle">Kinikilala ng Levyra ang iyong phone at awtomatikong ginagamit ang mga media feature na talagang inaalok ng system.</string>
+    <string name="device_integration_super_island_detail">Naka-sync na lyrics at progreso sa island habang tumutugtog</string>
+    <string name="device_integration_title">Integrasyon sa device</string>
+    <string name="device_integration_unavailable">Hindi available sa device na ito</string>
+
+    <!-- Discovery -->
+    <string name="discovery_values_0">Tuklas para sa iyo</string>
+    <string name="discovery_values_1">Bagong musika na pinili ayon sa iyong panlasa</string>
+    <string name="discovery_values_10">Idinagdag sa mga tuklas ngayong linggo</string>
+    <string name="discovery_values_11">Na-save ngayong linggo</string>
+    <string name="discovery_values_12">Bagong labas</string>
+    <string name="discovery_values_13">Mula sa artist na sinusundan mo</string>
+    <string name="discovery_values_14">Dahil pinapakinggan mo ang {track}</string>
+    <string name="discovery_values_15">Mga katulad na artist</string>
+    <string name="discovery_values_16">Trending malapit sa iyo</string>
+    <string name="discovery_values_17">Pili ng editor</string>
+    <string name="discovery_values_18">Naghahanap ng bagong musika para sa iyo…</string>
+    <string name="discovery_values_19">Hindi ma-load ang mga rekomendasyon.</string>
+    <string name="discovery_values_2">Simulang tumuklas</string>
+    <string name="discovery_values_20">Subukan muli</string>
+    <string name="discovery_values_21">Nakita mo na ang lahat sa ngayon. Bumalik mamaya para sa mga bagong mungkahi.</string>
+    <string name="discovery_values_22">Walang preview para sa kantang ito.</string>
+    <string name="discovery_values_23">Mag-swipe pakanan para i-save, pakaliwa para laktawan</string>
+    <string name="discovery_values_24">Buksan ang mga na-save na tuklas</string>
+    <string name="discovery_values_25">{title} ni {artist}</string>
+    <string name="discovery_values_26">Hindi ma-save ang kantang ito.</string>
+    <string name="discovery_values_27">Isara</string>
+    <string name="discovery_values_28">Mga bagong mungkahi</string>
+    <string name="discovery_values_29">Nilo-load ang preview…</string>
+    <string name="discovery_values_3">I-save</string>
+    <string name="discovery_values_30">Ang iyong pang-araw-araw na tuklas</string>
+    <string name="discovery_values_31">Kahawig ng {track} ni {artist}</string>
+    <string name="discovery_values_32">Para sa mga fan ni {artist}</string>
+    <string name="discovery_values_4">Laktawan</string>
+    <string name="discovery_values_5">I-undo</string>
+    <string name="discovery_values_6">I-play ang preview</string>
+    <string name="discovery_values_7">I-pause ang preview</string>
+    <string name="discovery_values_8">I-play ang buong kanta</string>
+    <string name="discovery_values_9">Mga tuklas ngayong linggo</string>
+
+    <!-- DownloadProgress -->
+    <string name="download_progress_downloaded_of_pattern">Na-download ang %1$d sa %2$d</string>
+    <string name="download_progress_failed_pattern">%1$d ang pumalya</string>
+    <string name="download_progress_minimize">I-minimize</string>
+    <string name="download_progress_open_downloads">Buksan ang mga download</string>
+    <string name="download_progress_queued_pattern">Nasa pila: %1$d</string>
+    <string name="download_progress_show_details">Ipakita ang detalye ng mga download</string>
+    <string name="download_progress_total_pattern">Kabuuan %1$d%%</string>
+
+    <!-- DownloadQuality -->
+    <string name="download_quality_best">Pinakamahusay na available</string>
+    <string name="download_quality_checking">Sinusuri ang mga available na kalidad</string>
+    <string name="download_quality_checking_more">Sinusuri ang iba pang source…</string>
+    <string name="download_quality_compact">Pagtitipid ng data</string>
+    <string name="download_quality_compressed">Naka-compress</string>
+    <string name="download_quality_error_body">Tingnan ang koneksyon at subukang muli.</string>
+    <string name="download_quality_error_title">Hindi masuri ang mga kalidad</string>
+    <string name="download_quality_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="download_quality_high">Mataas na kalidad</string>
+    <string name="download_quality_lossless">Lossless</string>
+    <string name="download_quality_quality_lost">Hindi na available ang napiling kalidad. Subukang muli o pumili ng iba.</string>
+    <string name="download_quality_retry">Subukang muli</string>
+    <string name="download_quality_standard">Karaniwang kalidad</string>
+    <string name="download_quality_title">Kalidad ng download</string>
+    <string name="download_quality_unavailable_body">Hindi pa ito mase-save mula sa anumang available na source sa ngayon.</string>
+    <string name="download_quality_unavailable_title">Walang source na mada-download</string>
+
+    <!-- DownloadRemoval -->
+    <string name="download_removal_prompt">Alisin ang kantang ito sa mga download?</string>
+
+    <!-- EditorialPicks -->
+    <string name="editorial_pick_label_fresh">Bagong musika</string>
+    <string name="editorial_pick_label_happy">Good vibes</string>
+    <string name="editorial_pick_label_rising">Sumisikat</string>
+    <string name="editorial_pick_label_urban">Urban</string>
+    <string name="editorial_pick_label_viral">Viral na hit</string>
+    <string name="editorial_pick_title_fresh">Bago ngayong linggo</string>
+    <string name="editorial_pick_title_happy">Masayang mood</string>
+    <string name="editorial_pick_title_rising">Mga sumisikat na artist</string>
+    <string name="editorial_pick_title_urban">Rap at R&amp;B</string>
+    <string name="editorial_pick_title_viral">Viral ngayon</string>
+
+    <!-- EnhancedAudio -->
+    <string name="enhanced_audio_section_title">Pagbabalik at pagpapahusay</string>
+    <string name="enhanced_audio_subtitle">Ibinabalik ang detalyeng nawala sa lossy compression at hindi ginagalaw ang orihinal na stream kapag walang pakinabang ang pagpapahusay.</string>
+
+    <!-- ExploreEditorial -->
+    <string name="explore_editorial_days_ago">{count} araw ang nakalipas</string>
+    <string name="explore_editorial_hours_ago">{count} oras ang nakalipas</string>
+    <string name="explore_editorial_just_now">Ngayon lang</string>
+    <string name="explore_editorial_minutes_ago">{count} min ang nakalipas</string>
+    <string name="explore_editorial_news_more">Iba pang balita</string>
+    <string name="explore_editorial_news_title">Balitang musika</string>
+    <string name="explore_editorial_read_story">Basahin ang artikulo</string>
+    <string name="explore_editorial_releases_title">Mga labas ngayong linggo</string>
+
+    <!-- ExploreForYou -->
+    <string name="explore_for_you_subtitle">Mga mix mula sa pinakikinggan mo</string>
+    <string name="explore_for_you_title">Para sa iyo</string>
+
+    <!-- Feature -->
+    <string name="audio_preset_acoustic">Acoustic</string>
+    <string name="audio_preset_classical">Classical</string>
+    <string name="audio_preset_device_tune">Tuning ng device</string>
+    <string name="audio_preset_electronic">Electronic</string>
+    <string name="audio_preset_jazz">Jazz</string>
+    <string name="audio_preset_pop">Pop</string>
+    <string name="audio_preset_rock">Rock</string>
+    <string name="playlist_import_copy_action">I-import</string>
+    <string name="playlist_import_copy_body">I-paste ang link ng playlist mula sa suportadong music service o ang nilalaman ng compatible na backup. Kikilalanin ng Levyra ang mga kanta at gagawa ng playlist sa library mo.</string>
+    <string name="playlist_import_copy_cancel">Kanselahin</string>
+    <string name="playlist_import_copy_note">Itinutugma ang mga na-import na kanta sa catalog ng Levyra para sa maaasahang playback.</string>
+    <string name="playlist_import_copy_placeholder">I-paste ang link o laman ng backup…</string>
+    <string name="playlist_import_copy_subtitle">Mula sa mga suportadong music service at compatible na backup</string>
+    <string name="playlist_import_copy_title">Mag-import ng playlist</string>
+
+    <!-- FreshDiscovery -->
+    <string name="fresh_discovery_all_time">Kahit kailan</string>
+    <string name="fresh_discovery_allow_favorites_description">Puwede pa ring lumabas ang mga paboritong kanta kahit napakinggan mo na</string>
+    <string name="fresh_discovery_allow_favorites_title">Payagan ang mga paborito</string>
+    <string name="fresh_discovery_days30">30 araw</string>
+    <string name="fresh_discovery_days7">7 araw</string>
+    <string name="fresh_discovery_days90">90 araw</string>
+    <string name="fresh_discovery_description">Hindi na muling inirerekomenda ang mga kantang napakinggan mo na sa mga rekomendasyon at awtomatikong queue. Laging pinapatugtog ang mga kantang ikaw mismo ang pumili.</string>
+    <string name="fresh_discovery_title">Sariwang Pagtuklas</string>
+    <string name="fresh_discovery_window_description">Nilalaktawan ang mga kantang napakinggan sa panahong ito</string>
+    <string name="fresh_discovery_window_title">Panahon ng pagbubukod</string>
+
+    <!-- GenreChart -->
+    <string name="genre_chart_credit">Data ng chart: Last.fm</string>
+    <string name="genre_chart_genre_names_indie">Indie</string>
+    <string name="genre_chart_genre_names_jazz">Jazz</string>
+    <string name="genre_chart_genre_names_kpop">K-pop</string>
+    <string name="genre_chart_genre_names_metal">Metal</string>
+    <string name="genre_chart_loading">Binubuo ang chart…</string>
+    <string name="genre_chart_shelf_subtitle">Mga chart ayon sa genre</string>
+    <string name="genre_chart_shelf_title">Mga hit bawat genre</string>
+    <string name="genre_chart_show_all">Ipakita lahat</string>
+    <string name="genre_chart_show_less">Ipakita nang mas kaunti</string>
+    <string name="genre_chart_subtitle">Ang pinakapinakikinggang kanta sa genre na ito</string>
+    <string name="genre_chart_title">Top 50</string>
+
+    <!-- GenreDiscovery -->
+    <string name="genre_discovery_about_credit">Teksto: Last.fm, CC BY-SA</string>
+    <string name="genre_discovery_about_title">Ang genre sa madaling salita</string>
+    <string name="genre_discovery_albums_title">Mga pinakamamahal na album</string>
+    <string name="genre_discovery_apple_credit">Mga piling editoryal: Apple Music</string>
+    <string name="genre_discovery_artists_title">Mga artist na dapat tuklasin</string>
+    <string name="genre_discovery_read_less">Ipakita nang mas kaunti</string>
+    <string name="genre_discovery_read_more">Magbasa pa</string>
+
+    <!-- HomeVideo -->
+    <string name="home_trending_video_shelf_title">Mga trending na music video</string>
+    <string name="home_video_shelf_title">Mga bagong music video</string>
+
+    <!-- LanguagePicker -->
+    <string name="language_picker_all_languages">Lahat ng wika</string>
+    <string name="language_picker_clear_search">I-clear ang paghahanap</string>
+    <string name="language_picker_greeting">Kumusta</string>
+    <string name="language_picker_no_results">Walang nahanap na wika</string>
+    <string name="language_picker_search">Maghanap ng wika</string>
+    <string name="language_picker_suggested">Iminumungkahi</string>
+
+    <!-- LastFm -->
+    <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
+    <string name="last_fm_import">Import into Levyra</string>
+    <string name="last_fm_kind_loved">Your loved tracks on Last.fm</string>
+    <string name="last_fm_kind_site">Your Last.fm playlist</string>
+    <string name="last_fm_kind_top">From your Last.fm scrobbles</string>
+    <string name="last_fm_loved">Loved tracks</string>
+    <string name="last_fm_nothing_to_import">This Last.fm playlist has no tracks to import</string>
+    <string name="last_fm_refresh">Refresh</string>
+    <string name="last_fm_subtitle">From your Last.fm profile. Tap one to import it into Levyra.</string>
+    <string name="last_fm_title">Your Last.fm playlists</string>
+    <string name="last_fm_top_all_time">Most played of all time</string>
+    <string name="last_fm_top_month">Most played this month</string>
+    <string name="last_fm_top_week">Most played this week</string>
+
+    <!-- LibraryEmpty -->
+    <string name="library_empty_values_0">Wala pang album</string>
+    <string name="library_empty_values_1">Mag-save ng album at lalabas ito rito.</string>
+    <string name="library_empty_values_2">Wala pang artist</string>
+    <string name="library_empty_values_3">Sundan ang isang artist para laging malapit.</string>
+
+    <!-- LibraryQueueVisual -->
+    <string name="local_library_recent_filter_label">BAGO</string>
+    <string name="queue_section_played">Napatugtog</string>
+    <string name="queue_section_up_next">Susunod</string>
+
+    <!-- LikeAll -->
+    <string name="like_all_action">Like all</string>
+    <string name="like_all_already_liked">All tracks are already liked</string>
+    <string name="like_all_failed">Couldn’t like the tracks</string>
+    <string name="like_all_liked_format">Liked {count} tracks</string>
+    <string name="like_all_liked_one">Liked 1 track</string>
+
+    <!-- ListenBrainz -->
+    <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
+    <string name="listen_brainz_import">Import into Levyra</string>
+    <string name="listen_brainz_kind_created_for">Made for you by ListenBrainz</string>
+    <string name="listen_brainz_kind_own">Your ListenBrainz playlist</string>
+    <string name="listen_brainz_kind_top">From your ListenBrainz listening</string>
+    <string name="listen_brainz_nothing_to_import">This ListenBrainz playlist has no tracks to import</string>
+    <string name="listen_brainz_refresh">Refresh</string>
+    <string name="listen_brainz_subtitle">Generated from your listening. Tap one to import it into Levyra.</string>
+    <string name="listen_brainz_title">Your ListenBrainz playlists</string>
+    <string name="listen_brainz_top_month">Most played this month</string>
+    <string name="listen_brainz_top_week">Most played this week</string>
+
+    <!-- LiveRadioSongArtwork -->
+    <string name="live_radio_advertisement">Patalastas</string>
+    <string name="live_radio_reconnecting">Muling kumokonekta…</string>
+    <string name="live_radio_song_artwork_subtitle">Ipinapakita ang cover ng kantang tumutugtog sa Android Auto, mga notification at lock screen sa halip na logo ng istasyon.</string>
+    <string name="live_radio_song_artwork_title">Cover ng kanta sa radyo</string>
+
+    <!-- LiveRadio -->
+    <string name="live_radio_cached_notice">Ipinapakita ang mga naka-save na station habang kumokonekta</string>
+    <string name="live_radio_categories">Mga kategorya</string>
+    <string name="live_radio_category_labels_0">Sikat</string>
+    <string name="live_radio_category_labels_1">Musika</string>
+    <string name="live_radio_category_labels_10">Balita</string>
+    <string name="live_radio_category_labels_11">Usapan</string>
+    <string name="live_radio_category_labels_12">Isports</string>
+    <string name="live_radio_category_labels_13">Lokal</string>
+    <string name="live_radio_category_labels_14">Buong mundo</string>
+    <string name="live_radio_category_labels_2">Pop</string>
+    <string name="live_radio_category_labels_3">Rock</string>
+    <string name="live_radio_category_labels_4">Hip-Hop</string>
+    <string name="live_radio_category_labels_5">Elektronika</string>
+    <string name="live_radio_category_labels_6">Dance</string>
+    <string name="live_radio_category_labels_7">Chill</string>
+    <string name="live_radio_category_labels_8">Jazz</string>
+    <string name="live_radio_category_labels_9">Klasikal</string>
+    <string name="live_radio_countries">Mga bansa</string>
+    <string name="live_radio_explore_subtitle">Mga live station</string>
+    <string name="live_radio_internet_required">Kailangan ng Internet para sa live radio</string>
+    <string name="live_radio_languages">Mga wika</string>
+    <string name="live_radio_live">LIVE</string>
+    <string name="live_radio_load_more">Mag-load pa</string>
+    <string name="live_radio_no_stations">Walang katugmang live station</string>
+    <string name="live_radio_popular_in">Sikat sa %s</string>
+    <string name="live_radio_search_hint">Maghanap ayon sa pangalan, bansa, tag, o wika</string>
+    <string name="live_radio_stream_unavailable">Hindi available ang live stream</string>
+    <string name="live_radio_subtitle">Mga live station mula sa buong mundo</string>
+    <string name="live_radio_title">Live Radio</string>
+    <string name="live_radio_worldwide">Buong mundo</string>
+
+    <!-- LyricsSync -->
+    <string name="lyrics_sync_advanced">Iba pang opsyon sa timing</string>
+    <string name="lyrics_sync_apply">Ilapat</string>
+    <string name="lyrics_sync_device_scope">Delay ng audio output</string>
+    <string name="lyrics_sync_device_scope_hint">Para sa lahat ng kanta sa audio output na ito</string>
+    <string name="lyrics_sync_earlier_action">Liriko mas maaga</string>
+    <string name="lyrics_sync_earlier_state_template">Liriko mas maaga nang {value}</string>
+    <string name="lyrics_sync_hint">Inaantala ng positibong value ang liriko, at pinapaaga ito ng negatibong value.</string>
+    <string name="lyrics_sync_in_sync">Naka-sync ang liriko</string>
+    <string name="lyrics_sync_invalid_input">Maglagay ng value mula −30 hanggang +30 segundo</string>
+    <string name="lyrics_sync_later_action">Liriko mas huli</string>
+    <string name="lyrics_sync_later_state_template">Liriko mas huli nang {value}</string>
+    <string name="lyrics_sync_manual_label">Segundo</string>
+    <string name="lyrics_sync_title">Timing ng liriko</string>
+    <string name="lyrics_sync_track_scope">Kantang ito</string>
+    <string name="lyrics_sync_track_scope_hint">Naka-save para sa track na ito lang</string>
+
+    <!-- MusicRegion -->
+    <string name="music_region_automatic">Awtomatiko (sumusunod sa wika)</string>
+    <string name="music_region_title">Rehiyon ng musika</string>
+
+    <!-- NewsReader -->
+    <string name="news_reader_byline">By {author}</string>
+    <string name="news_reader_close">Close</string>
+    <string name="news_reader_read_on">Read on {source}</string>
+    <string name="news_reader_reading_time">{count} min read</string>
+    <string name="news_reader_unavailable">The full text of this story isn\'t available here yet.</string>
+
+    <!-- Normalization -->
+    <string name="volume_normalization_subtitle">Pinapantay ang lakas ng tunog sa pagitan ng mga track gamit ang iisang nakapirming antas bawat kanta, kaya nananatili ang mahihina at malalakas na bahagi gaya ng pagkaka-record.</string>
+    <string name="volume_normalization_title">Pag-normalize ng volume</string>
+
+    <!-- OfflineQueue -->
+    <string name="offline_queue_most_played">Pinakamadalas pakinggan</string>
+    <string name="offline_queue_offline_mixes">Mga offline mix</string>
+    <string name="offline_queue_prefetch_custom_subtitle_template">Pumili mula 1 hanggang {max} susunod na track.</string>
+    <string name="offline_queue_prefetch_custom_title">Custom na bilang ng track</string>
+    <string name="offline_queue_preloading">Nagpi-preload</string>
+    <string name="offline_queue_recently_downloaded">Kamakailang na-download</string>
+
+    <!-- OnboardingAppearance -->
+    <string name="onboarding_appearance_body">Pagpasyahan ang itsura ng Levyra. Makikita mo agad.</string>
+    <string name="onboarding_appearance_dark">Madilim</string>
+    <string name="onboarding_appearance_dark_body">Malalim at nakakalubog, para sa gabi</string>
+    <string name="onboarding_appearance_footnote">Mapapalitan mo ito anumang oras sa Theme Studio.</string>
+    <string name="onboarding_appearance_light">Maliwanag</string>
+    <string name="onboarding_appearance_light_body">Maliwanag at malinaw, para sa araw</string>
+    <string name="onboarding_appearance_title">Piliin ang istilo mo</string>
+
+    <!-- OnboardingArtist -->
+    <string name="onboarding_artist_body">Pumili ng kahit 3 paboritong artist. Iaangkop namin ang mga bagong tuklas mo sa kanila.</string>
+    <string name="onboarding_artist_empty">Walang artist sa mga mungkahing ito.</string>
+    <string name="onboarding_artist_title">Dito nagsisimula ang musika mo</string>
+
+    <!-- OnboardingIntro -->
+    <string name="onboarding_intro_body">Tumuklas ng mga artist, bagong release at musikang bagay sa iyo.</string>
+    <string name="onboarding_intro_title">Para sa panlasa mo</string>
+
+    <!-- OnboardingYoutubeMusic -->
+    <string name="onboarding_youtube_music_announce_title">Bago: ikonekta ang YouTube Music</string>
+    <string name="onboarding_youtube_music_body">Ikonekta ang YouTube Music para makita ang iyong mga playlist, gustong kanta, at library.</string>
+    <string name="onboarding_youtube_music_checking">Sinusuri ang account…</string>
+    <string name="onboarding_youtube_music_connect">Ikonekta ang YouTube Music</string>
+    <string name="onboarding_youtube_music_connected_body">I-browse at i-import ang iyong mga playlist at gustong kanta kahit kailan.</string>
+    <string name="onboarding_youtube_music_connected_title">Nakakonekta na ang account</string>
+    <string name="onboarding_youtube_music_generic_error">Hindi nakakonekta. Subukang muli o magpatuloy nang walang account.</string>
+    <string name="onboarding_youtube_music_login">Mag-sign in sa YouTube Music</string>
+    <string name="onboarding_youtube_music_network_error">Hindi maabot ang YouTube Music. Suriin ang koneksyon at subukang muli.</string>
+    <string name="onboarding_youtube_music_optional_body">Gumagana ang Levyra kahit walang account. Puwede mo itong ikonekta mamaya sa Settings.</string>
+    <string name="onboarding_youtube_music_optional_title">Opsyonal lang</string>
+    <string name="onboarding_youtube_music_retry">Subukang muli</string>
+    <string name="onboarding_youtube_music_secure_body">Sa page ng Google ka magsa-sign in, hindi sa form ng Levyra. Naka-encrypt ang session sa device na ito.</string>
+    <string name="onboarding_youtube_music_secure_title">Mag-sign in gamit ang Google</string>
+    <string name="onboarding_youtube_music_sign_in_error">Hindi natapos ang pag-sign in. Subukang muli o magpatuloy nang walang account.</string>
+    <string name="onboarding_youtube_music_skip">Magpatuloy nang walang account</string>
+    <string name="onboarding_youtube_music_title">Ang musika mo, nandito rin</string>
+
+    <!-- OrbitEq -->
+    <string name="orbit_eq_bright">Maliwanag</string>
+    <string name="orbit_eq_center">Gitna</string>
+    <string name="orbit_eq_compare">Pindutin nang matagal para ikumpara</string>
+    <string name="orbit_eq_forward">Harapan</string>
+    <string name="orbit_eq_headroom">Headroom</string>
+    <string name="orbit_eq_open">Maluwag</string>
+    <string name="orbit_eq_pad_description">Orbit ng tono</string>
+    <string name="orbit_eq_reset_poles">I-reset ang mga pole</string>
+    <string name="orbit_eq_save">I-save bilang profile</string>
+    <string name="orbit_eq_subtitle">I-drag ang punto: habang palapit sa gilid, lumalakas ang tono</string>
+    <string name="orbit_eq_title">Orbit</string>
+    <string name="orbit_eq_warm">Mainit</string>
+
+    <!-- ParametricEq -->
+    <string name="parametric_eq_active_profile">Aktibong profile</string>
+    <string name="parametric_eq_add_band">Magdagdag ng filter</string>
+    <string name="parametric_eq_bands">Mga filter</string>
+    <string name="parametric_eq_frequency">Frequency</string>
+    <string name="parametric_eq_gain">Gain</string>
+    <string name="parametric_eq_graphic_eq">Graphic EQ</string>
+    <string name="parametric_eq_high_shelf">High shelf</string>
+    <string name="parametric_eq_import_hint">I-paste ang GraphicEQ o ParametricEQ profile, o magbukas ng text file</string>
+    <string name="parametric_eq_invalid_detail">Suriin ang uri ng filter, frequency, gain, at mga Q value</string>
+    <string name="parametric_eq_low_shelf">Low shelf</string>
+    <string name="parametric_eq_parametric_eq">Parametric EQ</string>
+    <string name="parametric_eq_parametric_subtitle">Tumpak na mga filter para sa AutoEQ at sariling pagtimpla</string>
+    <string name="parametric_eq_peak">Peak</string>
+    <string name="parametric_eq_q_factor">Q factor</string>
+    <string name="parametric_eq_remove_band">Alisin ang filter</string>
+    <string name="parametric_eq_reset">I-reset ang Parametric EQ</string>
+    <string name="parametric_eq_save_profile">I-save ang profile</string>
+
+    <!-- ParametricProfile -->
+    <string name="parametric_profile_active">Aktibo</string>
+    <string name="parametric_profile_auto_eq">AutoEQ</string>
+    <string name="parametric_profile_band">Band %d</string>
+    <string name="parametric_profile_built_in">Built-in</string>
+    <string name="parametric_profile_copy_name">Kopya ng %s</string>
+    <string name="parametric_profile_copy_name_numbered">Kopya ng %1$s %2$d</string>
+    <string name="parametric_profile_delete">Burahin</string>
+    <string name="parametric_profile_delete_message">Aalisin ang profile na ito sa device na ito.</string>
+    <string name="parametric_profile_delete_title">Burahin ang “%s”?</string>
+    <string name="parametric_profile_discard">Itapon</string>
+    <string name="parametric_profile_discard_message">Hindi pa naise-save ang mga pagbabago sa profile na ito.</string>
+    <string name="parametric_profile_discard_title">Itapon ang mga pagbabago?</string>
+    <string name="parametric_profile_duplicate">I-duplicate</string>
+    <string name="parametric_profile_edit">I-edit</string>
+    <string name="parametric_profile_empty_custom">Gumawa o mag-duplicate ng profile para hubugin ang sarili mong tunog</string>
+    <string name="parametric_profile_flat">Flat</string>
+    <string name="parametric_profile_invalid_number">Maglagay ng wastong numero</string>
+    <string name="parametric_profile_keep_editing">Ituloy ang pag-edit</string>
+    <string name="parametric_profile_limit_reached">Hanggang 24 na profile ang maitatabi mo</string>
+    <string name="parametric_profile_name_required">Maglagay ng pangalan</string>
+    <string name="parametric_profile_name_taken">May profile ka nang ganitong pangalan</string>
+    <string name="parametric_profile_new_profile">Bagong profile</string>
+    <string name="parametric_profile_previewing">Maririnig mo nang live ang mga pagbabago hanggang mag-save ka</string>
+    <string name="parametric_profile_profile_name">Pangalan ng profile</string>
+    <string name="parametric_profile_profile_options">Mga opsyon ng profile</string>
+    <string name="parametric_profile_profiles">Mga profile</string>
+    <string name="parametric_profile_range">Mula %1$s hanggang %2$s</string>
+    <string name="parametric_profile_rename">Palitan ang pangalan</string>
+    <string name="parametric_profile_response_curve">Frequency response</string>
+    <string name="parametric_profile_save">I-save</string>
+    <string name="parametric_profile_your_profiles">Iyong mga profile</string>
+
+    <!-- PersonalCollection -->
+    <string name="personal_collection_values_0">Mga koleksyon</string>
+    <string name="personal_collection_values_1">Mga personal na koleksyon</string>
+    <string name="personal_collection_values_10">URL ng playlist</string>
+    <string name="personal_collection_values_11">Username (opsyonal)</string>
+    <string name="personal_collection_values_12">Password (opsyonal)</string>
+    <string name="personal_collection_values_13">Sa iyong server lang kumokonekta ang Levyra. Mananatili sa device na ito ang mga link at password.</string>
+    <string name="personal_collection_values_14">Payagan ang hindi naka-encrypt na HTTP</string>
+    <string name="personal_collection_values_15">Para lang sa mga server na pinagkakatiwalaan mo, gaya ng nasa home network.</string>
+    <string name="personal_collection_values_16">Magpatuloy</string>
+    <string name="personal_collection_values_17">Binabasa ang playlist…</string>
+    <string name="personal_collection_values_18">Pangalan ng koleksyon</string>
+    <string name="personal_collection_values_19">Nilaktawang entry: {n}</string>
+    <string name="personal_collection_values_2">Wala pang koleksyon</string>
+    <string name="personal_collection_values_20">Pinagsamang duplicate: {n}</string>
+    <string name="personal_collection_values_21">Mga track sa HTTP: {n}</string>
+    <string name="personal_collection_values_22">Awtomatikong i-refresh</string>
+    <string name="personal_collection_values_23">Tumitingin ng pagbabago mga dalawang beses kada araw kapag online</string>
+    <string name="personal_collection_values_24">I-import</string>
+    <string name="personal_collection_values_25">I-download lahat</string>
+    <string name="personal_collection_values_26">I-refresh</string>
+    <string name="personal_collection_values_27">Nire-refresh…</string>
+    <string name="personal_collection_values_28">Mga setting ng koleksyon</string>
+    <string name="personal_collection_values_29">Alisin ang koleksyon</string>
+    <string name="personal_collection_values_3">I-stream at i-download ang sarili mong musika mula sa web server gamit ang M3U o JSON playlist.</string>
+    <string name="personal_collection_values_30">Alisin ang “{name}”?</string>
+    <string name="personal_collection_values_31">Aalis ang koleksyon sa library. Mananatili sa device ang mga na-download na kanta.</string>
+    <string name="personal_collection_values_32">Burahin ang mga download</string>
+    <string name="personal_collection_values_33">Burahin ang {n} na-download na kanta sa device na ito?</string>
+    <string name="personal_collection_values_34">Na-update {date}</string>
+    <string name="personal_collection_values_35">Offline: {n}</string>
+    <string name="personal_collection_values_36">Na-import mula sa file</string>
+    <string name="personal_collection_values_37">Ipinapakita ang naka-save na kopya</string>
+    <string name="personal_collection_values_38">Updated na</string>
+    <string name="personal_collection_values_39">{added} naidagdag · {removed} naalis</string>
+    <string name="personal_collection_values_4">Magdagdag ng koleksyon</string>
+    <string name="personal_collection_values_40">Walang track ang koleksyong ito</string>
+    <string name="personal_collection_values_41">Maaari lang i-stream ang track na ito</string>
+    <string name="personal_collection_values_42">Hindi nagpadala ng audio file ang server</string>
+    <string name="personal_collection_values_43">Hindi maabot ang server. Tingnan ang iyong koneksyon.</string>
+    <string name="personal_collection_values_44">Masyadong natagalan ang tugon ng server.</string>
+    <string name="personal_collection_values_45">Tinanggihan ang access. Tingnan ang username at password.</string>
+    <string name="personal_collection_values_46">Hindi nakita ang playlist sa server.</string>
+    <string name="personal_collection_values_47">Nagbalik ng error ang server.</string>
+    <string name="personal_collection_values_48">Nabigo ang secure na koneksyon. Hindi pinagkakatiwalaan ang certificate.</string>
+    <string name="personal_collection_values_49">Gumagamit ng hindi naka-encrypt na HTTP ang link na ito. Payagan ang HTTP para magpatuloy.</string>
+    <string name="personal_collection_values_5">Bagong koleksyon</string>
+    <string name="personal_collection_values_50">Hindi pinapayagan ang mga local network address sa koleksyong ito.</string>
+    <string name="personal_collection_values_51">Hindi magagamit ang address na ito.</string>
+    <string name="personal_collection_values_52">Masyadong malaki ang playlist.</string>
+    <string name="personal_collection_values_53">Web page ang nabuksan ng link, hindi playlist.</string>
+    <string name="personal_collection_values_54">Walang laman ang playlist.</string>
+    <string name="personal_collection_values_55">Isa itong HLS streaming manifest, hindi music playlist.</string>
+    <string name="personal_collection_values_56">Hindi ito valid na M3U o JSON playlist.</string>
+    <string name="personal_collection_values_57">Walang mape-play na track. Kailangan ng relative path ang link ng playlist o baseUrl.</string>
+    <string name="personal_collection_values_58">Hindi ma-save ang koleksyon.</string>
+    <string name="personal_collection_values_59">May nangyaring mali. Subukan ulit.</string>
+    <string name="personal_collection_values_6">Playlist file</string>
+    <string name="personal_collection_values_60">Payagan ang access sa local network</string>
+    <string name="personal_collection_values_61">Kailangan ng Levyra ang pahintulot na ito para maabot ang mga server sa iyong home network.</string>
+    <string name="personal_collection_values_62">Payagan</string>
+    <string name="personal_collection_values_7">M3U, M3U8 o JSON sa device na ito</string>
+    <string name="personal_collection_values_8">Link ng playlist</string>
+    <string name="personal_collection_values_9">Mag-import mula sa iyong server at panatilihin itong updated</string>
+
+    <!-- PersonalizedSearch -->
+    <string name="personalized_search_artists_for_you">Mga artist na pinapakinggan mo</string>
+    <string name="personalized_search_back_to_album">Bumalik sa album na %s</string>
+    <string name="personalized_search_find_more_like">Maghanap pa ng tulad ng %s</string>
+    <string name="personalized_search_search_artist">Hanapin ang artist na %s</string>
+
+    <!-- PlaybackBuffer -->
+    <string name="playback_buffer_after_interruption">Buffer pagkatapos ng pagkaantala</string>
+    <string name="playback_buffer_automatic">Awtomatiko</string>
+    <string name="playback_buffer_automatic_detail">Ginagamit ang parehong adaptive buffering na karaniwang pinipili ng Levyra para sa device na ito.</string>
+    <string name="playback_buffer_balanced">Balansyado</string>
+    <string name="playback_buffer_custom">Custom</string>
+    <string name="playback_buffer_custom_detail">Sine-save ngayon at ilalapat sa susunod na pagsisimula ng player. Hindi maaantala ang kasalukuyang playback; maaaring pansamantalang palakihin ng recovery ang buffer.</string>
+    <string name="playback_buffer_description">Piliin kung gaano karaming media ang ihahanda nang maaga ng Levyra. Maaaring mas mahusay sa mga pagkaantala ang mas malaking buffer, ngunit gagamit ito ng mas maraming memory at maaaring magpatagal sa pagsisimula.</string>
+    <string name="playback_buffer_high">Mataas</string>
+    <string name="playback_buffer_maximum">Pinakamataas na buffer</string>
+    <string name="playback_buffer_minimum">Pinakamababang buffer</string>
+    <string name="playback_buffer_presets">Mga preset</string>
+    <string name="playback_buffer_reduced">Mababa</string>
+    <string name="playback_buffer_restore_automatic">Ibalik ang awtomatiko</string>
+    <string name="playback_buffer_start">Panimulang buffer</string>
+    <string name="playback_buffer_title">Buffer ng playback</string>
+
+    <!-- PlaylistAlbum -->
+    <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
+    <string name="playlist_album_add_failed">Couldn\'t add the album</string>
+    <string name="playlist_album_added_to_template">Album added to %s</string>
+    <string name="playlist_album_album_label">Album</string>
+    <string name="playlist_album_album_unavailable">An album is currently unavailable</string>
+    <string name="playlist_album_already_in_playlist">This album is already in the playlist</string>
+    <string name="playlist_album_in_playlist">Already added</string>
+    <string name="playlist_album_many_albums">%d albums</string>
+    <string name="playlist_album_one_album">1 album</string>
+    <string name="playlist_album_open_album">Open album</string>
+    <string name="playlist_album_play_album">Play album</string>
+    <string name="playlist_album_remove_album">Remove album from playlist</string>
+
+    <!-- PlaylistExport -->
+    <string name="playlist_export_action">Export playlist</string>
+    <string name="playlist_export_back">Back</string>
+    <string name="playlist_export_cancel">Cancel</string>
+    <string name="playlist_export_cancelled">Export cancelled after %1$d confirmed tracks</string>
+    <string name="playlist_export_csv_description">Spreadsheets and transfer tools</string>
+    <string name="playlist_export_csv_label">CSV file</string>
+    <string name="playlist_export_done">Done</string>
+    <string name="playlist_export_duplicates">%1$d duplicates will be added once</string>
+    <string name="playlist_export_empty_playlist">This playlist is empty: add tracks to export it</string>
+    <string name="playlist_export_file_failed">Couldn’t save the file</string>
+    <string name="playlist_export_file_saved">File saved</string>
+    <string name="playlist_export_files">Files</string>
+    <string name="playlist_export_listen_brainz_connected">Match every track by MusicBrainz ID and save a private playlist to your account</string>
+    <string name="playlist_export_listen_brainz_error">ListenBrainz found no matches or didn’t confirm the save. Try again.</string>
+    <string name="playlist_export_listen_brainz_matching">Matching tracks on MusicBrainz…</string>
+    <string name="playlist_export_listen_brainz_open">Open in ListenBrainz</string>
+    <string name="playlist_export_listen_brainz_partial">Export stopped: the ListenBrainz playlist was created with %1$d of %2$d tracks</string>
+    <string name="playlist_export_listen_brainz_sent">Saved to ListenBrainz: %1$d of %2$d tracks matched by MusicBrainz ID</string>
+    <string name="playlist_export_listen_brainz_signed_out">Add your ListenBrainz token in Settings › Integrations</string>
+    <string name="playlist_export_m3u_description">Players, backups and other services. Keeps title, artist and order.</string>
+    <string name="playlist_export_m3u_label">M3U8 file</string>
+    <string name="playlist_export_network_error">Couldn’t connect. Try again shortly.</string>
+    <string name="playlist_export_open">Open in YouTube Music</string>
+    <string name="playlist_export_partial">Export stopped: YouTube Music confirmed %1$d of %2$d tracks</string>
+    <string name="playlist_export_retry">Try again</string>
+    <string name="playlist_export_sending">Added %1$d of %2$d…</string>
+    <string name="playlist_export_sent">Playlist created on YouTube Music with %1$d tracks</string>
+    <string name="playlist_export_service_error">YouTube Music didn’t confirm the request. Try again.</string>
+    <string name="playlist_export_services">Music services</string>
+    <string name="playlist_export_sign_in_error">Your YouTube Music session expired. Sign in again from Settings.</string>
+    <string name="playlist_export_summary">%1$d tracks · %2$d ready for YouTube Music</string>
+    <string name="playlist_export_title">Export playlist</string>
+    <string name="playlist_export_unmatched">%1$d without a YouTube Music match: they stay in exported files</string>
+    <string name="playlist_export_youtube_connected">Create a private playlist on %1$s</string>
+    <string name="playlist_export_youtube_music">YouTube Music</string>
+    <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
+    <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
+
+    <!-- PlaylistPro -->
+    <string name="playlist_pro_adjust_cover">Adjust cover</string>
+    <string name="playlist_pro_change_cover">Change cover</string>
+    <string name="playlist_pro_confirm_cover">Use cover</string>
+    <string name="playlist_pro_cover_preview">Playlist cover preview</string>
+    <string name="playlist_pro_cover_update_failed">Couldn’t update the cover</string>
+    <string name="playlist_pro_crop_hint">Drag to position and pinch to zoom</string>
+    <string name="playlist_pro_move_cover_down">Move cover down</string>
+    <string name="playlist_pro_move_cover_left">Move cover left</string>
+    <string name="playlist_pro_move_cover_right">Move cover right</string>
+    <string name="playlist_pro_move_cover_up">Move cover up</string>
+    <string name="playlist_pro_no_search_results">No tracks match your search</string>
+    <string name="playlist_pro_reset_automatic_cover">Reset to automatic cover</string>
+    <string name="playlist_pro_reset_crop">Reset crop</string>
+    <string name="playlist_pro_zoom_in">Zoom in</string>
+    <string name="playlist_pro_zoom_out">Zoom out</string>
+
+    <!-- PlaylistSync -->
+    <string name="playlist_sync_auto_sync">Awtomatikong i-sync</string>
+    <string name="playlist_sync_auto_sync_body">Pagkatapos mag-edit at kapag binuksan mo ang Levyra</string>
+    <string name="playlist_sync_complete">Tapos na ang pag-sync</string>
+    <string name="playlist_sync_create_new">Gumawa ng bagong playlist</string>
+    <string name="playlist_sync_create_new_body">Pribado, sa {name}</string>
+    <string name="playlist_sync_error_account">Naka-sync ang playlist na ito sa ibang YouTube Music account.</string>
+    <string name="playlist_sync_error_already_linked">Naka-sync na ang playlist na iyon sa ibang playlist sa Levyra.</string>
+    <string name="playlist_sync_error_missing">Wala na ang playlist sa YouTube Music. Ihinto ang pag-sync para mag-link ng iba.</string>
+    <string name="playlist_sync_error_network">Walang koneksyon. Subukan ulit mamaya.</string>
+    <string name="playlist_sync_error_service">Hindi tinanggap ng YouTube Music ang request. Subukan ulit mamaya.</string>
+    <string name="playlist_sync_error_sign_in">Nag-expire ang session mo sa YouTube Music. Mag-sign in ulit.</string>
+    <string name="playlist_sync_intro">Panatilihing pareho ang playlist na ito sa Levyra at sa YouTube Music. Ang mga kantang idinagdag o inalis sa isang panig ay lalabas din sa kabila.</string>
+    <string name="playlist_sync_keep_synced">Panatilihing naka-sync</string>
+    <string name="playlist_sync_kept_albums">{count} kantang inalis sa YouTube Music ay bahagi ng mga album dito at mananatili sa Levyra</string>
+    <string name="playlist_sync_last_synced">Huling sync {time}</string>
+    <string name="playlist_sync_link_existing">O i-link ang isa sa mga playlist mo</string>
+    <string name="playlist_sync_linked">Naka-sync sa YouTube Music</string>
+    <string name="playlist_sync_loading">Nilo-load ang mga playlist mo…</string>
+    <string name="playlist_sync_menu_action">I-sync sa YouTube Music</string>
+    <string name="playlist_sync_no_playlists">Wala ka pang playlist na mai-link</string>
+    <string name="playlist_sync_not_synced">Hindi pa naka-sync</string>
+    <string name="playlist_sync_open">Buksan sa YouTube Music</string>
+    <string name="playlist_sync_ready">{count} kanta ang handang i-sync</string>
+    <string name="playlist_sync_rejected">Hindi tinanggap ng YouTube Music ang {count} kanta</string>
+    <string name="playlist_sync_retry">Subukan ulit</string>
+    <string name="playlist_sync_sign_in">Mag-sign in</string>
+    <string name="playlist_sync_signed_out_body">Mag-sign in sa YouTube Music account mo para i-sync ang playlist na ito.</string>
+    <string name="playlist_sync_signed_out_title">Ikonekta ang YouTube Music</string>
+    <string name="playlist_sync_sync_now">I-sync ngayon</string>
+    <string name="playlist_sync_syncing">Nagsi-sync…</string>
+    <string name="playlist_sync_title">Pag-sync sa YouTube Music</string>
+    <string name="playlist_sync_unlink">Ihinto ang pag-sync</string>
+    <string name="playlist_sync_unlink_body">Mananatili ang dalawang playlist kung ano sila</string>
+    <string name="playlist_sync_unmatched">{count} kanta ang walang bersyon sa YouTube Music at mananatili lang sa Levyra</string>
+    <string name="playlist_sync_up_to_date">Updated na</string>
+    <string name="playlist_sync_waiting">May mga pag-alis na naghihintay hanggang ibalik ng YouTube Music ang buong playlist</string>
+
+    <!-- Podcast -->
+    <string name="podcast_clear_history">I-clear ang history</string>
+    <string name="podcast_continue_listening">Ituloy ang pakikinig</string>
+    <string name="podcast_discover">Tumuklas</string>
+    <string name="podcast_empty_library">Mag-subscribe sa mga palabas para manatili sila rito</string>
+    <string name="podcast_episodes">Mga episode</string>
+    <string name="podcast_history">History</string>
+    <string name="podcast_load_failed">Hindi ma-load ang mga podcast. Tingnan ang koneksyon.</string>
+    <string name="podcast_load_more">Mag-load ng higit pang episode</string>
+    <string name="podcast_mark_played">Markahan bilang napakinggan</string>
+    <string name="podcast_mark_unplayed">Markahan bilang hindi pa napakinggan</string>
+    <string name="podcast_minutes_left">%d min na lang</string>
+    <string name="podcast_no_results">Walang nahanap na podcast</string>
+    <string name="podcast_played">Napakinggan</string>
+    <string name="podcast_remove_from_history">Alisin sa history</string>
+    <string name="podcast_search_hint">Maghanap ng podcast</string>
+    <string name="podcast_subscribe">Mag-subscribe</string>
+    <string name="podcast_subscribed">Naka-subscribe</string>
+    <string name="podcast_subscriptions">Mga subscription</string>
+    <string name="podcast_title">Mga podcast</string>
+
+    <!-- PreferLocalAudio -->
+    <string name="prefer_local_audio_permission_needed">Payagan ang access sa mga audio file para magamit ang mga lokal na kopya</string>
+    <string name="prefer_local_audio_subtitle">Pinapatugtog muna ang katugmang kanta mula sa device bago mag-stream. Kapag hindi sigurado, nag-i-stream ang Levyra.</string>
+    <string name="prefer_local_audio_title">Unahin ang lokal na audio</string>
+
+    <!-- PureDirectNative -->
+    <string name="pure_direct_native_bit_perfect">Bit-perfect mixer</string>
+    <string name="pure_direct_native_bit_perfect_applied">Nailapat</string>
+    <string name="pure_direct_native_bit_perfect_not_offered">Hindi inaalok para sa output na ito</string>
+    <string name="pure_direct_native_bit_perfect_rejected">Tinanggihan ng Android</string>
+    <string name="pure_direct_native_bit_perfect_requires">Kailangan ang Android 14</string>
+    <string name="pure_direct_native_declared">Idineklara</string>
+    <string name="pure_direct_native_declared_caps">Mga idineklarang kakayahan</string>
+    <string name="pure_direct_native_direct_profile">Direktang profile para sa format na ito</string>
+    <string name="pure_direct_native_dsp">Levyra DSP</string>
+    <string name="pure_direct_native_dsp_bypassed">Naka-off: nilalampasan ang equalizer, normalization, AutoMix at bilis</string>
+    <string name="pure_direct_native_fallback">Fallback</string>
+    <string name="pure_direct_native_fallback_blocked">Hindi available habang nagka-cast, nanonood ng video o Gentle Wake</string>
+    <string name="pure_direct_native_fallback_disconnected">Nadiskonekta ang output. Naka-pause ang playback.</string>
+    <string name="pure_direct_native_fallback_error">Error sa output ng Android. Naibalik ang karaniwang output.</string>
+    <string name="pure_direct_native_fallback_format">Hindi tinanggap ng Android ang format. Naibalik ang karaniwang output.</string>
+    <string name="pure_direct_native_float">32-bit float</string>
+    <string name="pure_direct_native_hal">Audio HAL</string>
+    <string name="pure_direct_native_hal_hidden">Hindi inilalantad sa mga app</string>
+    <string name="pure_direct_native_native_note">Eksperimental. Android ang pumipili ng huling path; ipinapakita lang ng Levyra ang makukumpirma nito.</string>
+    <string name="pure_direct_native_no_output">Magkonekta ng USB DAC o wired na headphones para magamit ang PureDirect.</string>
+    <string name="pure_direct_native_no_wired">Magkonekta ng wired na headphones para magamit ang PureDirect.</string>
+    <string name="pure_direct_native_not_declared">Hindi idineklara</string>
+    <string name="pure_direct_native_not_reported">Hindi iniulat</string>
+    <string name="pure_direct_native_obtained_bit_perfect">Bit-perfect mixer na kinumpirma ng Android</string>
+    <string name="pure_direct_native_obtained_direct">Inaasahang direktang output, hindi ma-verify</string>
+    <string name="pure_direct_native_obtained_mixer">Android mixer (Android Relay)</string>
+    <string name="pure_direct_native_obtained_path">Nakuhang path</string>
+    <string name="pure_direct_native_obtained_unknown">Hindi ma-verify</string>
+    <string name="pure_direct_native_output_device">Output</string>
+    <string name="pure_direct_native_output_line">Line output</string>
+    <string name="pure_direct_native_output_wired">Wired na headphones</string>
+    <string name="pure_direct_native_path_native">Native Direct (Beta)</string>
+    <string name="pure_direct_native_path_relay">Android Relay</string>
+    <string name="pure_direct_native_path_usb">USB Direct</string>
+    <string name="pure_direct_native_requested_path">Hiniling na path</string>
+    <string name="pure_direct_native_resampling">Resampling</string>
+    <string name="pure_direct_native_resampling_likely">Malamang: Android mixer sa %1$d Hz</string>
+    <string name="pure_direct_native_resampling_match">Parehong frequency ng Android mixer (%1$d Hz); hindi maaalis ang posibilidad ng mixing</string>
+    <string name="pure_direct_native_resampling_none">Wala sa framework ng Android</string>
+    <string name="pure_direct_native_routed">Device na ginagamit</string>
+    <string name="pure_direct_native_routed_other">Iba sa hiniling na output</string>
+    <string name="pure_direct_native_system">Telepono at ROM</string>
+    <string name="pure_direct_native_unknown">Hindi matukoy sa bersyong ito ng Android</string>
+
+    <!-- PureDirect -->
+    <string name="pure_direct_actions_disable">I-off ang PureDirect</string>
+    <string name="pure_direct_actions_enable">I-on ang PureDirect</string>
+    <string name="pure_direct_copy_bits">%1$d bit</string>
+    <string name="pure_direct_copy_buffer">Buffer</string>
+    <string name="pure_direct_copy_cancel">Kanselahin</string>
+    <string name="pure_direct_copy_clock">Clock</string>
+    <string name="pure_direct_copy_connected">USB DAC</string>
+    <string name="pure_direct_copy_decoded">Na-decode na PCM</string>
+    <string name="pure_direct_copy_decrease">Hinaan</string>
+    <string name="pure_direct_copy_denied">Tinanggihan ang pahintulot sa USB</string>
+    <string name="pure_direct_copy_diagnostics">Pinapatakbo ang mga USB test</string>
+    <string name="pure_direct_copy_direct">Direktang USB PCM</string>
+    <string name="pure_direct_copy_disconnected">Nadiskonekta ang DAC. Naka-pause ang playback.</string>
+    <string name="pure_direct_copy_driver">Driver</string>
+    <string name="pure_direct_copy_effective">USB PCM</string>
+    <string name="pure_direct_copy_error">USB error %1$d</string>
+    <string name="pure_direct_copy_failed">Huminto ang PureDirect</string>
+    <string name="pure_direct_copy_feedback_locked">Naka-sync ang USB feedback</string>
+    <string name="pure_direct_copy_feedback_pending">Hinihintay ang USB feedback</string>
+    <string name="pure_direct_copy_feedback_rejected">Mga tinanggihang feedback packet</string>
+    <string name="pure_direct_copy_frames">%1$d / %2$d frame</string>
+    <string name="pure_direct_copy_github">Kopyahin ang report at buksan ang GitHub</string>
+    <string name="pure_direct_copy_github_unavailable">Nakopya ang report. Hindi mabuksan ang GitHub.</string>
+    <string name="pure_direct_copy_hardware">Hardware na bit-perfect na pag-verify</string>
+    <string name="pure_direct_copy_hz">%1$d Hz</string>
+    <string name="pure_direct_copy_incompatible">Walang sinusuportahang USB audio profile</string>
+    <string name="pure_direct_copy_increase">Lakasan</string>
+    <string name="pure_direct_copy_join">%1$s · %2$s</string>
+    <string name="pure_direct_copy_no_dac">Magkonekta ng USB DAC para magamit ang PureDirect.</string>
+    <string name="pure_direct_copy_nominal">Nominal na timing ng mga USB packet</string>
+    <string name="pure_direct_copy_not_available">Hindi available</string>
+    <string name="pure_direct_copy_output">Audio path</string>
+    <string name="pure_direct_copy_packets">Mga nakumpletong USB packet</string>
+    <string name="pure_direct_copy_pcm">Integridad ng PCM</string>
+    <string name="pure_direct_copy_pending_format">Hinihintay ang na-decode na PCM</string>
+    <string name="pure_direct_copy_permission">Hinihintay ang pahintulot sa USB</string>
+    <string name="pure_direct_copy_probing">Binabasa ang mga kakayahan ng USB audio</string>
+    <string name="pure_direct_copy_range">%1$d–%2$d Hz</string>
+    <string name="pure_direct_copy_rate_failed">%1$d Hz · USB error %2$d</string>
+    <string name="pure_direct_copy_rate_pass">%1$d Hz · na-configure</string>
+    <string name="pure_direct_copy_rates">Mga idineklarang frequency range</string>
+    <string name="pure_direct_copy_read_volume">Basahin ang volume ng DAC</string>
+    <string name="pure_direct_copy_refresh">Hanapin ang mga DAC</string>
+    <string name="pure_direct_copy_report">I-export ang diagnostic report</string>
+    <string name="pure_direct_copy_report_clipboard">Nakopya ang diagnostic report.</string>
+    <string name="pure_direct_copy_report_exported">Na-save ang diagnostic report.</string>
+    <string name="pure_direct_copy_report_failed">Hindi maisulat ang diagnostic report.</string>
+    <string name="pure_direct_copy_requested">Hiniling ang direktang output</string>
+    <string name="pure_direct_copy_source">Format ng source</string>
+    <string name="pure_direct_copy_standard">Karaniwang output</string>
+    <string name="pure_direct_copy_test_rates">Subukan ang USB configuration at mga frequency</string>
+    <string name="pure_direct_copy_timeouts">Mga timeout</string>
+    <string name="pure_direct_copy_title">PureDirect · Eksperimental</string>
+    <string name="pure_direct_copy_tone">I-play ang reference signal</string>
+    <string name="pure_direct_copy_tone_confirm">Hinaan ang volume ng DAC o amplifier bago magpatuloy. Magpe-play ng 997 Hz na signal nang dalawang segundo sa −36 dBFS.</string>
+    <string name="pure_direct_copy_tone_failed">Nabigo ang test ng reference signal</string>
+    <string name="pure_direct_copy_tone_pass">Nailipat ang reference signal</string>
+    <string name="pure_direct_copy_underruns">Mga buffer underrun</string>
+    <string name="pure_direct_copy_unverified">Hindi na-verify</string>
+    <string name="pure_direct_copy_verified">Na-verify sa loob hanggang sa mga USB packet</string>
+    <string name="pure_direct_copy_version">USB Audio Class</string>
+    <string name="pure_direct_copy_volume">Hardware volume</string>
+    <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
+
+    <!-- RadioFavoriteSort -->
+    <string name="radio_favorite_sort_country">Bansa</string>
+    <string name="radio_favorite_sort_custom">Sariling pagkakasunod</string>
+    <string name="radio_favorite_sort_genre">Genre</string>
+    <string name="radio_favorite_sort_name_ascending">A hanggang Z</string>
+    <string name="radio_favorite_sort_name_descending">Z hanggang A</string>
+    <string name="radio_favorite_sort_newest">Pinakabago muna</string>
+    <string name="radio_favorite_sort_oldest">Pinakaluma muna</string>
+    <string name="radio_favorite_sort_other_genre">Iba pa</string>
+    <string name="radio_favorite_sort_sort_by">Pagsunud-sunurin ayon sa</string>
+    <string name="radio_favorite_sort_unknown_country">Hindi kilalang bansa</string>
+
+    <!-- RadioLibrary -->
+    <string name="radio_library_values_0">Mga paboritong radyo</string>
+    <string name="radio_library_values_1">Mga istasyon ko</string>
+    <string name="radio_library_values_10">Hindi ma-save ang mga pagbabago. Subukan muli.</string>
+    <string name="radio_library_values_11">Naabot ang limitasyon ng mga istasyon.</string>
+    <string name="radio_library_values_12">Subukan ang ibang pangalan o magdagdag ng istasyon gamit ang URL ng stream.</string>
+    <string name="radio_library_values_13">Hindi ma-load ang ilang resulta. Mag-load pa upang subukan muli.</string>
+    <string name="radio_library_values_14">Tanggalin ang istasyong ito pati sa mga paborito?</string>
+    <string name="radio_library_values_15">Mag-import ng M3U list</string>
+    <string name="radio_library_values_16">{added} naidagdag · {skipped} nilaktawan (doble o hindi wasto)</string>
+    <string name="radio_library_values_17">Walang wastong istasyon sa file. Pumili ng M3U o M3U8 list na hanggang 1 MB.</string>
+    <string name="radio_library_values_2">Magdagdag ng istasyon</string>
+    <string name="radio_library_values_3">I-edit ang istasyon</string>
+    <string name="radio_library_values_4">Pangalan ng istasyon</string>
+    <string name="radio_library_values_5">URL ng stream</string>
+    <string name="radio_library_values_6">URL ng larawan (opsyonal)</string>
+    <string name="radio_library_values_7">Maglagay ng pangalan (1–160 character).</string>
+    <string name="radio_library_values_8">Maglagay ng pampublikong HTTP o HTTPS URL na walang kredensyal.</string>
+    <string name="radio_library_values_9">Naka-save na ang stream na ito.</string>
+
+    <!-- RadioTab -->
+    <string name="radio_tab_for_you">Radyo para sa iyo</string>
+    <string name="radio_tab_for_you_subtitle">Walang katapusang istasyon mula sa mga artistang pinakikinggan mo</string>
+    <string name="radio_tab_podcasts_subtitle">Ang mga palabas mo, bagong episode at tuklas</string>
+    <string name="radio_tab_tab">Radyo</string>
+
+    <!-- Regional -->
+    <string name="regional_app_language_body">Mga menu at teksto sa app</string>
+    <string name="regional_app_language_title">Wika ng app</string>
+    <string name="regional_audio_language_body">Bersyong ipe-play kung marami ang kanta</string>
+    <string name="regional_audio_language_title">Gustong wika ng audio</string>
+    <string name="regional_automatic">Awtomatiko</string>
+    <string name="regional_automatic_body">Pine-play ang karaniwang audio ng bawat kanta</string>
+    <string name="regional_content_country_body">Mga chart, bagong labas at mungkahi</string>
+    <string name="regional_content_country_title">Bansa ng content</string>
+    <string name="regional_fallback_note">Kung walang bersyon ang kanta sa wikang ito, ang karaniwang audio ang ipe-play.</string>
+
+    <!-- ReplayGain -->
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_clipping_protection">Proteksyon sa clipping</string>
+    <string name="replay_gain_peak_aware">Gumagamit ng ReplayGain peak values</string>
+    <string name="replay_gain_smart">Smart</string>
+    <string name="replay_gain_track">Track</string>
+
+    <!-- RewindHealth -->
+    <string name="music_experience_active_days">Mga araw na may musika</string>
+    <string name="music_experience_chapters">Mga kabanata</string>
+    <string name="music_experience_coverage">Batay sa naka-save na pakikinig: %s</string>
+    <string name="music_experience_empty">Walang laman ang file</string>
+    <string name="music_experience_health_subtitle">Ang musika mo, handang sumama.</string>
+    <string name="music_experience_health_title">Kalagayan ng mga download</string>
+    <string name="music_experience_incomplete">Maaaring kulang ang audio</string>
+    <string name="music_experience_issues">Kailangan ng pansin</string>
+    <string name="music_experience_missing">Nawawalang file</string>
+    <string name="music_experience_permission">Ibalik ang access sa folder</string>
+    <string name="music_experience_private">Sa device mo. Para sa iyo lang.</string>
+    <string name="music_experience_repair">Ayusin</string>
+    <string name="music_experience_repair_body">Magda-download ng bagong kopya gamit ang mga setting mo. Hindi gagalawin ang kasalukuyang file. Suriin muli kapag tapos na.</string>
+    <string name="music_experience_rewind_subtitle">Isang taong tunog ikaw.</string>
+    <string name="music_experience_scan">Suriin ang mga download</string>
+    <string name="music_experience_scan_hint">Sinusuri ang mga file at audio track sa device. Walang buong audio decoding o checksum verification.</string>
+    <string name="music_experience_unavailable">Hindi masuri ang file</string>
+    <string name="music_experience_unreadable">Hindi mabasa ang audio</string>
+
+    <!-- SavedPlaylist -->
+    <string name="saved_playlist_remove">Alisin sa library</string>
+    <string name="saved_playlist_save">I-save sa library</string>
+    <string name="saved_playlist_section">Mga naka-save na playlist</string>
+
+    <!-- SearchBrowse -->
+    <string name="search_browse_browse_title">Mag-browse</string>
+    <string name="search_browse_levyra_picks">Mga pili ng Levyra</string>
+    <string name="search_browse_moods_and_genres">Mga mood at genre</string>
+    <string name="search_browse_new_releases_detail">Mga pinakabagong album at single</string>
+
+    <!-- SearchDiscography -->
+    <string name="search_discography_album">Album</string>
+    <string name="search_discography_discography">Diskograpiya</string>
+    <string name="search_discography_featured_on">Kasama sa</string>
+    <string name="search_discography_playlist">Playlist</string>
+    <string name="search_discography_single">Single</string>
+
+    <!-- SectionLoop -->
+    <string name="section_loop_action">Ulitin ang bahagi</string>
+    <string name="section_loop_set_end">i-tap para sa dulo</string>
+
+    <!-- SettingsFooter -->
+    <string name="settings_footer_exit_application">Lumabas sa app</string>
+    <string name="settings_footer_legal_information">Legal na impormasyon</string>
+
+    <!-- ShareMoment -->
+    <string name="share_moment_action">Ibahagi mula rito</string>
+    <string name="share_moment_from_template">mula {time}</string>
+
+    <!-- SleepTimer -->
+    <string name="sleep_timer_active">AKTIBO ANG TIMER</string>
+    <string name="sleep_timer_choose_duration">Piliin kung kailan hihinto ang musika</string>
+    <string name="sleep_timer_ends_at">Matatapos nang</string>
+    <string name="sleep_timer_fade_active">Aktibo ang fade sa dulo</string>
+    <string name="sleep_timer_minute_unit">min</string>
+
+    <!-- SmartListening -->
+    <string name="smart_listening_alarm_reliable_badge">Naka-set at maaasahan ang alarm</string>
+    <string name="smart_listening_built_in_tone_name">Himig ng Bukang-liwayway</string>
+    <string name="smart_listening_built_in_tone_subtitle">Built-in na mahinahong tunog na laging handa offline</string>
+    <string name="smart_listening_classic_timer_mode">Standard na timer</string>
+    <string name="smart_listening_crescendo_label">Tagal ng paglakas</string>
+    <string name="smart_listening_emergency_fallback_notice">Hindi ma-access ang source: tinutugtog ang built-in na backup na tunog</string>
+    <string name="smart_listening_exact_alarm_permission_hint">Payagan ang eksaktong alarm sa settings ng Android para gumana kahit nasa Doze mode</string>
+    <string name="smart_listening_flip_to_pause_subtitle">Ilapag ang telepono nang nakaharap sa ibaba ang screen para i-pause. Hindi kusang tutugtog kapag binaliktad ulit</string>
+    <string name="smart_listening_flip_to_pause_title">Itaoc para i-pause</string>
+    <string name="smart_listening_gentle_wake_days_label">Mga araw ng linggo</string>
+    <string name="smart_listening_gentle_wake_enable">I-enable ang “Banayad na paggising” alarm</string>
+    <string name="smart_listening_gentle_wake_source_label">Musikang panggising</string>
+    <string name="smart_listening_gentle_wake_subtitle">Musikang alarm na dahan-dahang lumalakas ang volume</string>
+    <string name="smart_listening_gentle_wake_time_label">Oras ng paggising</string>
+    <string name="smart_listening_gentle_wake_title">Banayad na paggising</string>
+    <string name="smart_listening_grant_permission_action">I-enable ngayon</string>
+    <string name="smart_listening_hub_subtitle">Kontrol sa galaw · “Banayad na paggising” · Matulog nang may musika</string>
+    <string name="smart_listening_hub_title">Matalinong pakikinig</string>
+    <string name="smart_listening_link_morning_to_wake_title">I-link sa oras ng “Banayad na paggising”</string>
+    <string name="smart_listening_max_volume_label">Pinakamalakas na volume</string>
+    <string name="smart_listening_morning_prompt_action_later">Hindi muna</string>
+    <string name="smart_listening_morning_prompt_action_resume">Ipagpatuloy</string>
+    <string name="smart_listening_morning_prompt_title">Magandang umaga. Gusto mo bang ipagpatuloy ang iyong musika?</string>
+    <string name="smart_listening_morning_resume_subtitle">Sine-save ang kanta, posisyon at queue para maipagpatuloy paggising</string>
+    <string name="smart_listening_morning_resume_title">Ipagpatuloy sa umaga</string>
+    <string name="smart_listening_motion_master_subtitle">Aktibo lang ang mga sensor habang may tumutugtog na musika</string>
+    <string name="smart_listening_motion_master_title">I-enable ang kontrol sa galaw</string>
+    <string name="smart_listening_motion_section_subtitle">Kontrolin ang pagpapatugtog gamit ang natural na galaw ng telepono</string>
+    <string name="smart_listening_motion_section_title">Kontrol sa galaw</string>
+    <string name="smart_listening_notification_permission_hint">Payagan ang mga notification para lumabas sa lock screen</string>
+    <string name="smart_listening_permission_required_banner">Kulang ang mahalagang pahintulot</string>
+    <string name="smart_listening_preview_crescendo">I-preview ang paglakas</string>
+    <string name="smart_listening_screen_off_hint">Gumagana rin ang pag-alog kahit patay ang screen. Laging gumagana ang pagtaob para i-pause</string>
+    <string name="smart_listening_screen_off_title">Gumana kahit patay ang screen</string>
+    <string name="smart_listening_sensitivity_high">Mataas</string>
+    <string name="smart_listening_sensitivity_label">Sensitibidad ng pag-iling</string>
+    <string name="smart_listening_sensitivity_low">Mababa</string>
+    <string name="smart_listening_sensitivity_normal">Normal</string>
+    <string name="smart_listening_sensors_unavailable_hint">Walang motion sensor sa device na ito</string>
+    <string name="smart_listening_shake_to_skip_subtitle">Ang sadyang pag-iling ay lilipat sa susunod na track habang sinasala ang paglalakad</string>
+    <string name="smart_listening_shake_to_skip_title">Iling para sa susunod na kanta</string>
+    <string name="smart_listening_sleep_with_music_subtitle">Banayad na paghina, mas malambot na tunog at pagpapatuloy sa umaga</string>
+    <string name="smart_listening_sleep_with_music_title">Matulog nang may musika</string>
+    <string name="smart_listening_smart_sleep_mode">Matulog nang may musika</string>
+    <string name="smart_listening_snooze_action">5 minuto pa</string>
+    <string name="smart_listening_source_album">Album</string>
+    <string name="smart_listening_source_built_in_tone">Built-in na tunog</string>
+    <string name="smart_listening_source_local_audio">Lokal na audio</string>
+    <string name="smart_listening_source_playlist">Playlist</string>
+    <string name="smart_listening_source_radio">Radyo</string>
+    <string name="smart_listening_stop_alarm_for_today">Patayin ang alarm ngayong araw</string>
+    <string name="smart_listening_stop_preview">Ihinto ang preview</string>
+    <string name="smart_listening_timbre_softening_subtitle">Marahang binabawasan ang matataas na frequency nang hindi binabago ang equalizer</string>
+    <string name="smart_listening_timbre_softening_title">Palambutin ang timbre</string>
+
+    <!-- SpeedDial -->
+    <string name="speed_dial_add_to_home">I-pin sa Home</string>
+    <string name="speed_dial_album">Album</string>
+    <string name="speed_dial_artist">Artist</string>
+    <string name="speed_dial_move_earlier">Ilipat pauna</string>
+    <string name="speed_dial_move_later">Ilipat pahuli</string>
+    <string name="speed_dial_playlist">Playlist</string>
+    <string name="speed_dial_remove_from_home">Alisin sa Home</string>
+    <string name="speed_dial_reorder_hint">Pindutin nang matagal at i-drag para ayusin</string>
+    <string name="speed_dial_song">Kanta</string>
+    <string name="speed_dial_title">Naka-pin</string>
+
+    <!-- StarThanks -->
+    <string name="star_thanks_body">Maraming oras at trabaho ang napupunta sa bawat update. Hindi ako humihingi ng pera: kung gusto mong magpasalamat, mag-iwan ka ng star sa GitHub. Kung nagawa mo na, maraming-maraming salamat. Enjoy sa pakikinig.</string>
+    <string name="star_thanks_done">Nagawa ko na, salamat</string>
+    <string name="star_thanks_later">Mamaya na</string>
+    <string name="star_thanks_logo_description">Logo ng Levyra</string>
+    <string name="star_thanks_star">Mag-iwan ng star</string>
+    <string name="star_thanks_title">Libre ang Levyra</string>
+
+    <!-- StoryPost -->
+    <string name="story_post_values_0">Mga post</string>
+    <string name="story_post_values_1">Mag-import ng folder</string>
+    <string name="story_post_values_10">Binabasa ang mga file…</string>
+    <string name="story_post_values_11">Sine-save…</string>
+    <string name="story_post_values_12">Burahin ang post na ito?</string>
+    <string name="story_post_values_13">Kopya lang ng Levyra ang mabubura. Buo pa rin ang mga orihinal mong file.</string>
+    <string name="story_post_values_14">Larawan {n} sa {total}</string>
+    <string name="story_post_values_15">Video file</string>
+    <string name="story_post_values_16">Hindi ma-import ang post</string>
+    <string name="story_post_values_17">Hindi mabuksan ang ZIP na ito.</string>
+    <string name="story_post_values_18">May mga hindi ligtas na path ang ZIP na ito kaya walang na-extract.</string>
+    <string name="story_post_values_19">Masyadong malaki ang post.</string>
+    <string name="story_post_values_2">Mag-import ng ZIP</string>
+    <string name="story_post_values_20">Walang nakitang larawang may musika o video.</string>
+    <string name="story_post_values_21">May mga larawan pero walang music file.</string>
+    <string name="story_post_values_22">Hindi mabasa ng Levyra ang mga file na ito.</string>
+    <string name="story_post_values_23">Kulang ang libreng espasyo.</string>
+    <string name="story_post_values_3">Ibalik ang mga naka-save na post: folder o ZIP na may mga larawan, caption at musika, o isang video.</string>
+    <string name="story_post_values_4">Preview ng post</string>
+    <string name="story_post_values_5">{n} larawan</string>
+    <string name="story_post_values_6">Video</string>
+    <string name="story_post_values_7">Musika</string>
+    <string name="story_post_values_8">Caption</string>
+    <string name="story_post_values_9">Walang caption</string>
+
+    <!-- Support -->
+    <string name="support_close">Close</string>
+    <string name="support_copied">Report copied</string>
+    <string name="support_copy">Copy report</string>
+    <string name="support_delete">Delete report</string>
+    <string name="support_empty">No saved crash reports</string>
+    <string name="support_exit_focus">Exit Player Focus</string>
+    <string name="support_failed">The report could not be opened or shared. Please try again.</string>
+    <string name="support_focus">Player Focus</string>
+    <string name="support_focus_subtitle">Just your music and the essential controls</string>
+    <string name="support_github">Report on GitHub</string>
+    <string name="support_github_ready">Crash logs are included in the GitHub report. DO NOT DELETE THEM. Review the report before submitting.</string>
+    <string name="support_keep_logs">DO NOT DELETE THESE LOGS. They are needed to diagnose the crash. Remove any remaining personal information before publishing.</string>
+    <string name="support_paste_on_github">This preview is shortened to fit the GitHub link. Replace the issue description with the complete copied report before submitting. DO NOT DELETE THE LOGS.</string>
+    <string name="support_privacy">Nothing is sent automatically. Review the report before sharing. Up to five reports are saved on this device.</string>
+    <string name="support_reports">Crash reports</string>
+    <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
+    <string name="support_share">Share logs</string>
+    <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
+
+    <!-- SupportDonation -->
+    <string name="support_donation_body">Ang Levyra ay gawa ng iisang developer, walang ads at walang tracking. Kung pinapaganda nito ang musika mo, nakakatulong ang maliit na donasyon para magpatuloy ito.</string>
+    <string name="support_donation_one_time">Isang beses na donasyon</string>
+    <string name="support_donation_recurring">Buwanan o isang beses</string>
+    <string name="support_donation_subtitle">Libre, walang ads at walang tracking. Pinananatili itong ganito ng donasyon.</string>
+    <string name="support_donation_title">Suportahan ang Levyra</string>
+
+    <!-- SystemPlayer -->
+    <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
+    <string name="system_player_bluetooth">Bluetooth</string>
+    <string name="system_player_channels">Channels</string>
+    <string name="system_player_choose_output">Choose output</string>
+    <string name="system_player_current_output">PLAYING ON</string>
+    <string name="system_player_dsp_active">DSP active</string>
+    <string name="system_player_dsp_off">DSP inactive</string>
+    <string name="system_player_external">External</string>
+    <string name="system_player_no_outputs">No outputs available</string>
+    <string name="system_player_open_system_output">Open system output picker</string>
+    <string name="system_player_output_change_failed">Could not change output</string>
+    <string name="system_player_output_subtitle">The real audio path Levyra is using</string>
+    <string name="system_player_output_title">Audio output</string>
+    <string name="system_player_release_from">From</string>
+    <string name="system_player_release_highlights">Key changes</string>
+    <string name="system_player_release_protection">Protected update</string>
+    <string name="system_player_release_protection_detail">Official GitHub APK · package and signing identity verified before install</string>
+    <string name="system_player_release_ready">Update ready</string>
+    <string name="system_player_release_to">To</string>
+    <string name="system_player_sample_rates">Sample rates</string>
+    <string name="system_player_sleep_active">AKTIBO ANG TIMER</string>
+    <string name="system_player_sleep_add_fifteen">+15 min</string>
+    <string name="system_player_sleep_choose_duration">Piliin kung kailan hihinto ang musika</string>
+    <string name="system_player_sleep_ends_at">Matatapos nang</string>
+    <string name="system_player_sleep_fade_active">Aktibo ang fade sa dulo</string>
+    <string name="system_player_sleep_minute_unit">min</string>
+    <string name="system_player_speaker">Speaker</string>
+    <string name="system_player_stream_quality">Stream quality</string>
+    <string name="system_player_switching_output">Switching output…</string>
+    <string name="system_player_system_managed">Managed by Android</string>
+    <string name="system_player_wired">Wired</string>
+
+    <!-- TasteCard -->
+    <string name="taste_card_daytime">Tagapakinig sa araw</string>
+    <string name="taste_card_early_riser">Maagang gumising</string>
+    <string name="taste_card_evening">Tagapakinig sa hapon</string>
+    <string name="taste_card_explorer">Laging naghahanap ng bagong artist.</string>
+    <string name="taste_card_loyal">Tapat sa mga artist na mahal mo.</string>
+    <string name="taste_card_night_owl">Kuwago ng gabi</string>
+    <string name="taste_card_your_sound">Ang tunog mo</string>
+
+    <!-- TechnicalAudioInfo -->
+    <string name="technical_audio_info_active">Active</string>
+    <string name="technical_audio_info_audio_session">Audio session</string>
+    <string name="technical_audio_info_bit_depth">Bit depth</string>
+    <string name="technical_audio_info_bitrate">Bitrate</string>
+    <string name="technical_audio_info_bypass_reason">Bypass reason</string>
+    <string name="technical_audio_info_bypassed">Bypassed</string>
+    <string name="technical_audio_info_channels">Channels</string>
+    <string name="technical_audio_info_codec">Codec</string>
+    <string name="technical_audio_info_codec_id">Codec ID</string>
+    <string name="technical_audio_info_confidence">Confidence</string>
+    <string name="technical_audio_info_container">Container</string>
+    <string name="technical_audio_info_delivery">Delivery</string>
+    <string name="technical_audio_info_engine">Engine</string>
+    <string name="technical_audio_info_enhanced_audio">LEVYRA ENHANCED AUDIO</string>
+    <string name="technical_audio_info_equalizer">Equalizer</string>
+    <string name="technical_audio_info_fallback">Fallback</string>
+    <string name="technical_audio_info_limiter">Limiter</string>
+    <string name="technical_audio_info_lossless">Lossless</string>
+    <string name="technical_audio_info_loudness">Loudness</string>
+    <string name="technical_audio_info_mime">MIME</string>
+    <string name="technical_audio_info_no">No</string>
+    <string name="technical_audio_info_none">None</string>
+    <string name="technical_audio_info_normalization">Normalization</string>
+    <string name="technical_audio_info_off">Off</string>
+    <string name="technical_audio_info_output">Output</string>
+    <string name="technical_audio_info_output_and_dsp">OUTPUT &amp; DSP</string>
+    <string name="technical_audio_info_path">Pipeline</string>
+    <string name="technical_audio_info_preamp">Preamp</string>
+    <string name="technical_audio_info_processing">Processing</string>
+    <string name="technical_audio_info_provider">Provider</string>
+    <string name="technical_audio_info_quality">Quality</string>
+    <string name="technical_audio_info_receiver_managed">Managed by receiver</string>
+    <string name="technical_audio_info_remote_playback">Remote playback</string>
+    <string name="technical_audio_info_requested">Requested</string>
+    <string name="technical_audio_info_route">Route</string>
+    <string name="technical_audio_info_runtime">NOW PLAYING</string>
+    <string name="technical_audio_info_sample_rate">Sample rate</string>
+    <string name="technical_audio_info_source">SOURCE</string>
+    <string name="technical_audio_info_status">Status</string>
+    <string name="technical_audio_info_stream_id">Stream</string>
+    <string name="technical_audio_info_subtitle">Live playback format, source and signal path</string>
+    <string name="technical_audio_info_title">Technical audio info</string>
+    <string name="technical_audio_info_unavailable">Not reported</string>
+    <string name="technical_audio_info_verified_source">Verified source</string>
+    <string name="technical_audio_info_virtualizer">Virtualizer</string>
+    <string name="technical_audio_info_volume">Volume</string>
+    <string name="technical_audio_info_yes">Yes</string>
+
+    <!-- TrackCredits -->
+    <string name="track_credits_album">Album</string>
+    <string name="track_credits_artists">Mga artist</string>
+    <string name="track_credits_composition">Komposisyon at liriko</string>
+    <string name="track_credits_copyright">Copyright</string>
+    <string name="track_credits_empty_body">Walang nakalistang credit ang mga konektadong source para sa recording na ito.</string>
+    <string name="track_credits_empty_title">Walang na-verify na credit</string>
+    <string name="track_credits_isrc">ISRC</string>
+    <string name="track_credits_label">Label</string>
+    <string name="track_credits_loading">Hinahanap ang mga credit</string>
+    <string name="track_credits_main_artist">Pangunahing artist</string>
+    <string name="track_credits_open_artist">Buksan ang artist</string>
+    <string name="track_credits_other_credits">Iba pang credit</string>
+    <string name="track_credits_participating_artist">Kasamang artist</string>
+    <string name="track_credits_performance">Mga performer at musikero</string>
+    <string name="track_credits_phonographic_copyright">Copyright ng phonogram</string>
+    <string name="track_credits_production">Produksyon at engineering</string>
+    <string name="track_credits_release">Impormasyon ng release</string>
+    <string name="track_credits_release_date">Inilabas</string>
+    <string name="track_credits_retry">Subukang muli</string>
+    <string name="track_credits_source_prefix">Pinagmulan</string>
+    <string name="track_credits_title">Mga credit ng kanta</string>
+    <string name="track_credits_unavailable_body">Hindi mahanap o ma-verify ang mga credit ng recording na ito.</string>
+    <string name="track_credits_unavailable_title">Hindi available ang mga credit</string>
+    <string name="track_credits_upc">UPC</string>
+    <string name="track_credits_written_by">Isinulat ni</string>
+
+    <!-- TrackDislike -->
+    <string name="track_dislike_dislike">Hindi gusto</string>
+    <string name="track_dislike_remove_dislike">Alisin ang Hindi gusto</string>
+    <string name="track_dislike_skipped">Nilalaktawan sa autoplay</string>
+    <string name="track_dislike_undo">I-undo</string>
+
+    <!-- UpdateRelease -->
+    <string name="update_release_highlights_2512_0">Maaari nang manatili mismo sa player ang naka-sync na lyrics.</string>
+    <string name="update_release_highlights_2512_1">Pinapapili na ng video mode ang available na kalidad at mas maayos nitong hinahawakan ang adaptive streams.</string>
+    <string name="update_release_highlights_2512_2">Mas mahusay nang umiiwas ang radio, queue, at discovery sa duplicate na recording at nirerespeto ang mga inalis na track.</string>
+    <string name="update_release_highlights_2512_3">Mas madaling tingnan at pamahalaan ang mga playlist mula sa Search at ang pagbabahagi ng maraming link.</string>
+    <string name="update_release_release_from">Mula</string>
+    <string name="update_release_release_highlights">Pangunahing pagbabago</string>
+    <string name="update_release_release_protection">Protektadong update</string>
+    <string name="update_release_release_protection_detail">Opisyal na GitHub APK · bineberipika ang package at signing identity bago i-install</string>
+    <string name="update_release_release_ready">Handa na ang update</string>
+    <string name="update_release_release_to">Patungo sa</string>
+
+    <!-- UpdateReleaseHighlights.kt -->
+    <string name="update_2512_highlight_0">Maaari nang manatili mismo sa player ang naka-sync na lyrics.</string>
+    <string name="update_2512_highlight_1">Pinapapili na ng video mode ang available na kalidad at mas maayos nitong hinahawakan ang adaptive streams.</string>
+    <string name="update_2512_highlight_2">Mas mahusay nang umiiwas ang radio, queue, at discovery sa duplicate na recording at nirerespeto ang mga inalis na track.</string>
+    <string name="update_2512_highlight_3">Mas madaling tingnan at pamahalaan ang mga playlist mula sa Search at ang pagbabahagi ng maraming link.</string>
+
+    <!-- VaultSyncFile -->
+    <string name="vault_sync_file_access_lost">Nawala ang access — i-link ulit</string>
+    <string name="vault_sync_file_access_refused">Hindi mapanatili ng app ang access sa file; pumili ng ibang lokasyon</string>
+    <string name="vault_sync_file_backup_saved_not_synced">Na-save ang backup, hindi na-update ang sync file</string>
+    <string name="vault_sync_file_create">Gumawa ng sync file</string>
+    <string name="vault_sync_file_create_subtitle">Sine-save ang backup sa Google Drive o ibang cloud app</string>
+    <string name="vault_sync_file_link_failed">Hindi ma-link ang sync file</string>
+    <string name="vault_sync_file_never_updated">Hindi pa na-update</string>
+    <string name="vault_sync_file_paused">Naka-pause ang mga update hanggang mag-restore ka o i-tap ang I-update ngayon</string>
+    <string name="vault_sync_file_restore">Mag-restore mula sa sync file</string>
+    <string name="vault_sync_file_restore_subtitle">Sinusuri ang file bago palitan ang data mo</string>
+    <string name="vault_sync_file_section">Ibang device</string>
+    <string name="vault_sync_file_steps">1. Gumawa ng sync file at piliin ang Google Drive sa picker.\n2. Ina-update ito ng Levyra pagkatapos ng bawat backup.\n3. Sa iba mong device, i-tap ang “Gumamit ng kasalukuyang sync file” at mag-restore.</string>
+    <string name="vault_sync_file_title">Sync file (Google Drive)</string>
+    <string name="vault_sync_file_unlink">I-unlink</string>
+    <string name="vault_sync_file_unlink_subtitle">Hihinto ang Levyra sa pag-update nito; mananatili ang file sa cloud</string>
+    <string name="vault_sync_file_update_done">Na-update ang sync file</string>
+    <string name="vault_sync_file_update_failed">Hindi ma-update ang sync file</string>
+    <string name="vault_sync_file_update_now">I-update ngayon</string>
+    <string name="vault_sync_file_update_now_subtitle">Nagsusulat ng bagong backup sa sync file</string>
+    <string name="vault_sync_file_updated_format">Na-update {time}</string>
+    <string name="vault_sync_file_use_existing">Gumamit ng kasalukuyang sync file</string>
+    <string name="vault_sync_file_use_existing_subtitle">Piliin ang file na ginawa sa ibang device</string>
+
+    <!-- PlaylistImportStatus -->
+    <string name="playlist_import_already_running">May kasalukuyan nang pag-import.</string>
+    <string name="playlist_import_dismiss">Itago ang mungkahi sa pag-import</string>
+    <string name="playlist_import_failure">Hindi na-import. Suriin ang link o backup at subukan ulit.</string>
+    <string name="playlist_import_failure_auth_required">Hindi mabasa ang serbisyong ito nang walang account. I-export ang playlist sa file at i-import dito.</string>
+    <string name="playlist_import_failure_file_malformed">Hindi mabasa ang file. Tiyaking valid na export ito ng playlist.</string>
+    <string name="playlist_import_failure_invalid_input">Hindi nakilala ang link o backup. Suriin ito at subukan ulit.</string>
+    <string name="playlist_import_failure_network">Nagkaroon ng network error habang nag-i-import. Suriin ang koneksyon at subukan ulit.</string>
+    <string name="playlist_import_failure_no_matches">Walang tumugmang compatible na kanta sa catalog ng Levyra.</string>
+    <string name="playlist_import_failure_no_usable_tracks">Walang nahanap na kanta sa playlist na ito.</string>
+    <string name="playlist_import_failure_not_a_playlist">Tumuturo ang link na ito sa kanta, album o artist, hindi sa playlist.</string>
+    <string name="playlist_import_failure_not_available">Hindi mabasa ang playlist na ito. Tiyaking pampubliko at naa-access ito.</string>
+    <string name="playlist_import_failure_provider_changed">Nagbalik ang music service ng hindi makilalang format. Subukan mamaya o gumamit ng compatible na backup.</string>
+    <string name="playlist_import_failure_rate_limited">Nililimitahan ng serbisyo ang mga request. Maghintay sandali at subukan muli.</string>
+    <string name="playlist_import_failure_storage">Hindi ma-save ang playlist. Subukan ulit.</string>
+    <string name="playlist_import_failure_too_large">Lampas ang playlist na ito sa suportadong limitasyon ng pag-import{limit}.</string>
+    <string name="playlist_import_failure_unsupported_source">Hindi mabasa ang serbisyong ito nang walang account. I-export ang playlist sa file at i-import dito.</string>
+    <string name="playlist_import_limit_suffix">: hanggang %1$d kanta</string>
+    <string name="playlist_import_started">Ini-import ang playlist…</string>
+    <string name="playlist_import_success_partial_tpl">Na-import ang %1$d sa %2$d kanta sa %3$s</string>
+    <string name="playlist_import_success_tpl">Na-import ang %1$d kanta sa %2$s</string>
+
+    <!-- PlaylistImportHub -->
+    <string name="playlist_import_hub_title">Mag-import ng playlist</string>
+    <string name="playlist_import_hub_hero_title">I-import ang iyong playlist</string>
+    <string name="playlist_import_hub_hero_subtitle">Mag-paste ng link o pumili ng file. Kinikilala ng Levyra ang serbisyo, hinahanap ang bawat recording at hinahayaan kang suriin ang hindi tiyak bago i-save.</string>
+    <string name="playlist_import_hub_input_placeholder">Mag-paste ng link ng playlist</string>
+    <string name="playlist_import_hub_paste">I-paste</string>
+    <string name="playlist_import_hub_choose_file">Pumili ng file</string>
+    <string name="playlist_import_hub_start">Basahin ang playlist</string>
+    <string name="playlist_import_hub_detected">Natukoy ang {source}</string>
+    <string name="playlist_import_hub_supported_title">Gumagana sa</string>
+    <string name="playlist_import_hub_share_hint">Tip: sa Spotify, YouTube Music o browser, i-tap ang Share at piliin ang Levyra.</string>
+    <string name="playlist_import_hub_unsupported_note">Kailangan ng account ang TIDAL, SoundCloud at Amazon Music para mabasa ang playlist. I-export sa CSV at i-import ang file.</string>
+    <string name="playlist_import_hub_resume_title">Ituloy ang pag-import</string>
+    <string name="playlist_import_hub_resume">Ituloy</string>
+    <string name="playlist_import_hub_discard">Itapon</string>
+    <string name="playlist_import_hub_resume_progress">{done} sa {total} ang nasuri</string>
+    <string name="playlist_import_hub_preference_title">Priyoridad ng pagtutugma</string>
+    <string name="playlist_import_hub_pref_smart">Smart</string>
+    <string name="playlist_import_hub_pref_local">Unahin ang lokal</string>
+    <string name="playlist_import_hub_pref_online">Unahin ang online</string>
+    <string name="playlist_import_hub_pref_smart_hint">Gagamit lang ng lokal na file kung parehong recording</string>
+    <string name="playlist_import_hub_reading">Binabasa ang playlist ng {source}</string>
+    <string name="playlist_import_hub_fetched">{done} sa {total} kanta ang nabasa</string>
+    <string name="playlist_import_hub_fetched_unknown">{done} kanta ang nabasa</string>
+    <string name="playlist_import_hub_matching">Itinutugma {done} sa {total}</string>
+    <string name="playlist_import_hub_checking">Sinusuri ang hindi tiyak na tugma</string>
+    <string name="playlist_import_hub_preparing">Inihahanda ang pagsusuri</string>
+    <string name="playlist_import_hub_cancel">Kanselahin</string>
+    <string name="playlist_import_hub_hide">Ituloy sa background</string>
+    <string name="playlist_import_hub_incomplete_title">Bahagya lang nabasa ang playlist</string>
+    <string name="playlist_import_hub_incomplete_body">{read} lang sa {total} kanta ang nabasa mula sa {source}.</string>
+    <string name="playlist_import_hub_incomplete_body_unknown">Ang unang {read} kanta lang ang ibinalik ng {source}.</string>
+    <string name="playlist_import_hub_incomplete_hint">Para sa buong playlist, i-export sa CSV (hal. gamit ang Exportify o TuneMyMusic) at i-import ang file.</string>
+    <string name="playlist_import_hub_import_partial">I-import ang {read} kantang ito</string>
+    <string name="playlist_import_hub_review_title">Suriin ang import</string>
+    <string name="playlist_import_hub_match_percent">{percent}% ang tugma</string>
+    <string name="playlist_import_hub_filter_all">Lahat</string>
+    <string name="playlist_import_hub_filter_matched">Tugma</string>
+    <string name="playlist_import_hub_filter_review">Suriin</string>
+    <string name="playlist_import_hub_filter_missing">Kulang</string>
+    <string name="playlist_import_hub_filter_repeats">Umuulit</string>
+    <string name="playlist_import_hub_status_matched">Tugma</string>
+    <string name="playlist_import_hub_status_review">Suriin</string>
+    <string name="playlist_import_hub_status_missing">Hindi nahanap</string>
+    <string name="playlist_import_hub_status_skipped">Nilaktawan</string>
+    <string name="playlist_import_hub_conf_exact">Eksaktong tugma</string>
+    <string name="playlist_import_hub_conf_excellent">Napakahusay na tugma</string>
+    <string name="playlist_import_hub_conf_good">Magandang tugma</string>
+    <string name="playlist_import_hub_conf_review">Kailangang suriin</string>
+    <string name="playlist_import_hub_conf_unresolved">Hindi pa naaayos</string>
+    <string name="playlist_import_hub_local">Lokal</string>
+    <string name="playlist_import_hub_online">Online</string>
+    <string name="playlist_import_hub_repeated_note">Umuulit sa source</string>
+    <string name="playlist_import_hub_collision_note">Kapareho ng tugma ng ibang kanta</string>
+    <string name="playlist_import_hub_ready_attention">{ready} handa · {attention} kailangang suriin</string>
+    <string name="playlist_import_hub_import_action">I-import ang {count} kanta</string>
+    <string name="playlist_import_hub_accept_suggestions">Tanggapin ang {count} mungkahi</string>
+    <string name="playlist_import_hub_merged_note">Isang beses lang idadagdag ang {count} umuulit na entry</string>
+    <string name="playlist_import_hub_playlist_name">Pangalan ng playlist</string>
+    <string name="playlist_import_hub_sheet_source">Sa source</string>
+    <string name="playlist_import_hub_sheet_selected">Napili</string>
+    <string name="playlist_import_hub_sheet_alternatives">Ibang kandidato</string>
+    <string name="playlist_import_hub_use_match">Gamitin ang tugmang ito</string>
+    <string name="playlist_import_hub_search_manually">Maghanap nang manu-mano</string>
+    <string name="playlist_import_hub_search_local">Lokal na library</string>
+    <string name="playlist_import_hub_search_online">Online na katalogo</string>
+    <string name="playlist_import_hub_search_placeholder">Pamagat, artist</string>
+    <string name="playlist_import_hub_skip_track">Laktawan ang kantang ito</string>
+    <string name="playlist_import_hub_restore_auto">Ibalik ang awtomatikong pili</string>
+    <string name="playlist_import_hub_no_results">Walang resulta</string>
+    <string name="playlist_import_hub_why_title">Bakit ito ang tugma</string>
+    <string name="playlist_import_hub_r_title_exact">Tugma ang pamagat</string>
+    <string name="playlist_import_hub_r_title_close">Halos pareho ang pamagat</string>
+    <string name="playlist_import_hub_r_title_weak">Bahagyang tugma ang pamagat</string>
+    <string name="playlist_import_hub_r_artist_exact">Tugma ang artist</string>
+    <string name="playlist_import_hub_r_artist_partial">Bahagyang tugma ang artist</string>
+    <string name="playlist_import_hub_r_artist_featured">Featured lang ang artist ng source</string>
+    <string name="playlist_import_hub_r_artist_mismatch">Ibang artist</string>
+    <string name="playlist_import_hub_r_album_same">Parehong album</string>
+    <string name="playlist_import_hub_r_album_different">Ibang album o compilation</string>
+    <string name="playlist_import_hub_r_duration">Haba {delta}</string>
+    <string name="playlist_import_hub_r_duration_unknown">Hindi alam ang haba</string>
+    <string name="playlist_import_hub_r_version_match">Parehong bersyon</string>
+    <string name="playlist_import_hub_r_version_conflict">Ibang bersyon: {detail}</string>
+    <string name="playlist_import_hub_r_explicit">Magkaiba ang explicit at clean na bersyon</string>
+    <string name="playlist_import_hub_r_isrc">Parehong ISRC code</string>
+    <string name="playlist_import_hub_r_direct">Parehong kanta sa source</string>
+    <string name="playlist_import_hub_r_song">Opisyal na release</string>
+    <string name="playlist_import_hub_r_video">Video na in-upload ng user</string>
+    <string name="playlist_import_hub_r_unavailable">Hindi available</string>
+    <string name="playlist_import_hub_summary_title">Na-import ang playlist</string>
+    <string name="playlist_import_hub_summary_updated">Na-update ang playlist</string>
+    <string name="playlist_import_hub_summary_imported">{count} kanta ang na-import</string>
+    <string name="playlist_import_hub_summary_skipped">{count} ang nilaktawan</string>
+    <string name="playlist_import_hub_summary_unresolved">{count} ang hindi nahanap</string>
+    <string name="playlist_import_hub_summary_review">{count} ang susuriin pa</string>
+    <string name="playlist_import_hub_summary_manual">{count} ang binago mo</string>
+    <string name="playlist_import_hub_view_playlist">Tingnan ang playlist</string>
+    <string name="playlist_import_hub_fix_missing">Ayusin ang kulang</string>
+    <string name="playlist_import_hub_retry_unresolved">Subukang muli ang hindi naayos</string>
+    <string name="playlist_import_hub_copy_report">Kopyahin ang ulat</string>
+    <string name="playlist_import_hub_report_copied">Nakopya ang ulat</string>
+    <string name="playlist_import_hub_done">Tapos</string>
+    <string name="playlist_import_hub_failure_title">Hindi naituloy ang pag-import</string>
+    <string name="playlist_import_hub_retry">Subukan muli</string>
+    <string name="playlist_import_hub_back">Bumalik</string>
+    <string name="playlist_import_hub_f_unsupported">Hindi mabasa ang serbisyong ito nang walang account. I-export ang playlist sa file at i-import dito.</string>
+    <string name="playlist_import_hub_f_auth">Kailangan ng {source} ng account para mabasa ang playlist. Hindi ito hinihingi ng Levyra: i-export sa CSV at i-import ang file.</string>
+    <string name="playlist_import_hub_f_not_playlist">Tumuturo ang link na ito sa kanta, album o artist, hindi sa playlist.</string>
+    <string name="playlist_import_hub_f_rate_limited">Nililimitahan ng serbisyo ang mga request. Maghintay sandali at subukan muli.</string>
+    <string name="playlist_import_hub_f_malformed">Hindi mabasa ang file. Tiyaking valid na export ito ng playlist.</string>
+    <string name="playlist_import_hub_f_no_tracks">Walang nahanap na kanta sa playlist na ito.</string>
+    <string name="playlist_import_hub_change_match">Palitan ang tugma</string>
+    <string name="playlist_import_hub_change_match_conflict">Nasa playlist na ang kantang iyon.</string>
+    <string name="playlist_import_hub_status_description">Status ng tugma: {status}</string>
+    <string name="playlist_import_hub_import_another">Mag-import ng ibang playlist</string>
+    <string name="playlist_import_hub_status_error">Hindi magagamit ang paghahanap</string>
+</resources>
