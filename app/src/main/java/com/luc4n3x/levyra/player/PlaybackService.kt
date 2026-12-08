@@ -188,6 +188,7 @@ import com.luc4n3x.levyra.player.enhanced.EnhancedAudioProcessor
 import com.luc4n3x.levyra.player.enhanced.EnhancedAudioSourceFormatListener
 import com.luc4n3x.levyra.player.visualizer.SpectrumClockPublisher
 import com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog
+import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.widget.LevyraWidgetBridge
 import com.luc4n3x.levyra.widget.LevyraWidgetCenter
 import com.luc4n3x.levyra.widget.studio.WidgetStudioPlaybackSync
@@ -1132,6 +1133,8 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    private fun termsPending(): Boolean = legalTermsRequired(LevyraPreferences(this).termsAcceptedVersion())
+
     override fun onCreate() {
         super.onCreate()
         CrashReporting.record("playback service created")
@@ -1540,6 +1543,10 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (playWhenReady && termsPending()) {
+                    player.pause()
+                    return
+                }
                 if (playWhenReady && direct.blocksPlayback) {
                     direct.recordPlayIntent(true)
                     player.pause()
@@ -1908,6 +1915,11 @@ class PlaybackService : MediaLibraryService() {
         val forwardingPlayer = object : androidx.media3.common.ForwardingPlayer(sessionPlayer) {
             private val commandListeners = java.util.IdentityHashMap<Player.Listener, Player.Listener>()
 
+            override fun play() {
+                if (termsPending()) return
+                super.play()
+            }
+
             override fun pause() {
                 direct.recordPlayIntent(false)
                 cancelPendingPlaybackRecovery()
@@ -1916,6 +1928,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             override fun setPlayWhenReady(playWhenReady: Boolean) {
+                if (playWhenReady && termsPending()) return
                 direct.recordPlayIntent(playWhenReady)
                 if (!playWhenReady) {
                     cancelPendingPlaybackRecovery()
