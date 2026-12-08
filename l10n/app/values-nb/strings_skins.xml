@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Sjanger</string>
     <string name="apple_artist_hometown">Hjemby</string>
     <string name="apple_artist_top_videos">Toppvideoer</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Automatisk rulling</string>
     <string name="apple_lyrics_lyrics_style">Sangtekststil</string>
     <string name="apple_lyrics_original_lyrics">Original sangtekst</string>
     <string name="apple_lyrics_skin_default">Temaets standard</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Artist</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Spilleliste</string>
     <string name="apple_music_search_song">Sang</string>
     <string name="apple_music_search_top_results">Toppresultater</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Listen kunne ikke lastes inn.</string>
     <string name="apple_music_editorial_offline">Viser de sist lagrede redaksjonelle seksjonene.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d sanger</string>
     <string name="apple_music_songs_one">1 sang</string>
     <string name="apple_music_updated">Oppdatert</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Et mørkt lytterom. Omslagene står i ekte dybde på en hylle, og hver plate lander på en platespiller.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Bruk</string>
     <string name="color_picker_brightness_label">Lysstyrke</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Ny</string>
     <string name="color_picker_subtitle">Trykk på paletten eller dra for å justere fargetone, metning og lysstyrke</string>
     <string name="color_picker_title">Fargevelger</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Slår sammen minispilleren og navigasjonsfeltet til en kompakt dokk mens du blar. Bla opp for å utvide den igjen.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Hvordan minispilleren og navigasjonsfeltet reagerer når du blar.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Rulleeffekt</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Lukk navigasjon</string>
     <string name="floating_nav_expand">Åpne navigasjon</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Et flyttbart panel i skjermkanten som gir rask tilgang til alle deler. Dra det opp eller ned, eller på tvers av skjermen for å bytte side.</string>
     <string name="floating_nav_switch_side">Flytt til den andre siden</string>
     <string name="floating_nav_title">Flytende sidefelt</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Uskarphet</string>
     <string name="glass_studio_disabled_note">Slå på Liquid Glass i grensesnittinnstillingene for å bruke disse kontrollene.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Fargetone</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Gjennomsiktighet</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Legg til</string>
     <string name="home_composition_albums_for_you">Album valgt ut fra det du hører på.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Farger, spiller, navigasjon og hele biblioteket ditt.</string>
     <string name="home_composition_to_add">Kan legges til</string>
     <string name="home_composition_trending_artists">Artister folk hører på nå.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Avansert</string>
     <string name="home_studio_apply">Bruk</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Stil</string>
     <string name="home_studio_subtitle">Stiler, seksjoner og oppsett</string>
     <string name="home_studio_title">Tilpass Hjem</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Basert på lyttingen din</string>
     <string name="home_subtitle_chart_market">Mest spilt akkurat nå</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Nye navn å oppdage</string>
     <string name="home_subtitle_trending_artists">Populære nær deg</string>
     <string name="home_subtitle_trending_videos">Trender akkurat nå</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Utseende</string>
     <string name="mini_player_studio_artwork_shape">Coverform</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Redaksjonell</string>
     <string name="mini_player_studio_typo_standard">Standard</string>
     <string name="mini_player_studio_typography">Typografi</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Historikk</string>
     <string name="mono_home_all">Alt</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">For deg</string>
     <string name="mono_home_tracks_count">%d spor</string>
     <string name="mono_home_trending_overline">Populært</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Mørk minimalisme med musikken i sentrum. Monokrom typografi, én isaksent og en dokk som følger deg.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Stil</string>
     <string name="mood_style_values_1">Blandet</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Glad</string>
     <string name="mood_style_values_8">Kurvens høyde er energien. Tonen er hvor melankolske eller glade låtene føles på dette punktet. Begge velger bare låter og endrer aldri tempo eller tonehøyde.</string>
     <string name="mood_style_values_9">Punkt {n}: energi {e} %, tone {b} %</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Avanserte alternativer</string>
     <string name="navigation_studio_artwork_hint">Fargene følger coveret til sangen som spilles.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Nøytral</string>
     <string name="navigation_studio_tone_tonal">Tonal</string>
     <string name="navigation_studio_tone_vivid">Livlig</string>
-
     <!-- Prism -->
     <string name="prism_accent">Aksent</string>
     <string name="prism_appearance">Utseende</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Grafittplater, skarpe diagonaler og et kraftig bånd som tar fargen fra coveret.</string>
     <string name="prism_translucency">Gjennomsiktige effekter</string>
     <string name="prism_you_tube_music_body">Uoffisielt tema. Svarte flater, fargeoverganger farget av coveret, stemningsbrikker, kolonner med hurtigvalg, en flat minispiller på fanelinjen og en spiller farget av coveret. Ikke tilknyttet eller godkjent av Google eller YouTube.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Ukens album</string>
     <string name="qobuz_skin_artist">Artist</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Låt</string>
     <string name="qobuz_skin_welcome_body">En miks Levyra lager bare til deg ut fra det du spiller.</string>
     <string name="qobuz_skin_welcome_title">Mitt lydspor</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Kontoer og tjenester</string>
     <string name="settings_hub_advanced">Avansert</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">System</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Når det lastes ned</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Levyras opprinnelige grensesnitt med dine innstillinger.</string>
     <string name="skin_managed">Nocturne 78 styrer utseendet. Bytt til Levyra Default for å endre det. Dine tidligere valg beholdes.</string>
     <string name="skin_nocturne_body">AMOLED-svart, grafitt og rav.</string>
     <string name="skin_title">Utseende</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Bluetooth-hodetelefoner</string>
     <string name="smart_audio_category_bluetooth_speaker">Bluetooth-høyttaler</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Lagre</string>
     <string name="smart_audio_smart_subtitle">Lyden følger enheten du lytter på</string>
     <string name="smart_audio_smart_title">Smarte lydprofiler</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Balansert</string>
     <string name="smart_music_adaptive_boost_now">Heving nå</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Øm</string>
     <string name="smart_music_tone_tense">Anspent</string>
     <string name="smart_music_tone_warm">Varm</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Lydvisualisering</string>
     <string name="spectrum_analyzer">Analysator (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Frekvenser over tid: lysere betyr sterkere</string>
     <string name="spectrum_subtitle">Beveger seg med musikken nederst i spilleren</string>
     <string name="spectrum_title">Visualisering</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: din daglige oppdatering av de mest spilte låtene akkurat nå.</string>
     <string name="spotify_chart_done">Ferdig</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Med %1$s og flere</string>
     <string name="spotify_chart_search">Søk</string>
     <string name="spotify_chart_sort">Sorter</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Smart musikkprofil</string>
     <string name="spotify_home_choose_artists">Artister</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Album og singler</string>
     <string name="spotify_home_popular_artists">Populære artister</string>
     <string name="spotify_home_popular_radio">Kontinuerlig radio</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Alfabetisk</string>
     <string name="spotify_library_creator">Skaper</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Nylig lagt til</string>
     <string name="spotify_library_recents">Nylige</string>
     <string name="spotify_library_sort_by">Sorter etter</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Nye utgivelser for deg</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Om</string>
     <string name="spotify_skin_about_artist">Om artisten</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Ligner på %s</string>
     <string name="spotify_skin_songs_by">Sanger av %s</string>
     <string name="spotify_skin_swipe_hint">Sveip opp for å se mer</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Topp %d</string>
     <string name="spotify_year_top_tracks">Toppspor</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Aksent</string>
     <string name="theme_library_background">Bakgrunn</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Sekundær</string>
     <string name="theme_library_selected">Valgt</string>
     <string name="theme_library_surface">Flater</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Beskjæring av omslag</string>
     <string name="visual_craft_artwork_crop_subtitle">Hvordan omslag som ikke er kvadratiske fyller kvadratiske rammer</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Omslagsfarger</string>
     <string name="visual_craft_tone_midnight">Midnatt</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Bakgrunnsfarger er ikke tilgjengelige på denne enheten. Levyra-temaets farger brukes i stedet.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Legg til</string>
     <string name="widget_studio_add_unsupported">Startprogrammet støtter ikke at apper legger til widgeter. Hold inne startskjermen og åpne Widgeter.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">På startskjermen</string>
     <string name="widget_studio_your_widgets_hint">Trykk på en widget for å tilpasse den. Hver beholder sitt utseende.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Om</string>
     <string name="you_tube_music_skin_daily_discovery">Din daglige oppdagelse</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Abonner</string>
     <string name="you_tube_music_skin_up_next">Neste</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Laget av deg</string>
     <string name="youtube_music_home_load_failed">Kunne ikke laste inn musikken din.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">YouTube Music-økten din er utløpt.</string>
     <string name="youtube_music_home_source">Fra YouTube Music-kontoen din</string>
     <string name="youtube_music_home_title">Din musikk</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">I bruk</string>
     <string name="youtube_music_link_add_account">Legg til konto</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Fikk ikke kontakt med datamaskinen. Sjekk at begge er på samme nettverk og at koden fortsatt vises.</string>
     <string name="youtube_music_link_use_account">Bruk denne kontoen</string>
     <string name="youtube_music_link_waiting">Venter på telefonen</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Kontoer</string>
     <string name="youtube_music_add_account">Legg til konto</string>
