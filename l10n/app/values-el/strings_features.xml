@@ -10,11 +10,9 @@
     <string name="bulk_link_capture_save_playlist">Αποθήκευση λίστας</string>
     <string name="bulk_link_capture_title">Πολλαπλοί σύνδεσμοι</string>
     <string name="bulk_link_capture_unrecognized">Μη αναγνωρισμένα: {n}</string>
-
     <!-- HeadphoneAudio -->
     <string name="headphone_audio_subtitle">Εικονικά ηχεία για ακουστικά. Προαιρετικό· αρχικός ήχος όταν είναι ανενεργό.</string>
     <string name="headphone_audio_title">Χώρος ακουστικών</string>
-
     <!-- AdvancedPrefetch -->
     <string name="advanced_prefetch_description">Κατεβάζει προσωρινά τα επόμενα κομμάτια στην προσωρινή μνήμη, ώστε η ακρόαση να συνεχίζεται ακόμη και με ασταθή σύνδεση. Μπορεί να χρησιμοποιεί περισσότερα δεδομένα και αποθηκευτικό χώρο.</string>
     <string name="advanced_prefetch_mobile_description">Προφόρτωση των επόμενων κομματιών και με δεδομένα κινητής. Μπορεί να καταναλώσει πολλά δεδομένα.</string>
@@ -22,10 +20,8 @@
     <string name="advanced_prefetch_off">Απενεργοποιημένη</string>
     <string name="advanced_prefetch_title">Προηγμένη προφόρτωση</string>
     <string name="advanced_prefetch_tracks_template">{count} κομμάτια</string>
-
     <!-- AlbumSuggestion -->
     <string name="album_suggestion_more_by_artist">Περισσότερα από %1$s</string>
-
     <!-- ArtistCatalog -->
     <string name="artist_catalog_cancel_download">Ακύρωση λήψης</string>
     <string name="artist_catalog_cancel_download_body">Όσα τραγούδια έχουν ήδη ληφθεί μένουν στη συσκευή. Όσα είναι σε αναμονή δεν θα ληφθούν.</string>
@@ -34,12 +30,10 @@
     <string name="artist_catalog_download_started_hint">Η λήψη ξεκίνησε. Πάτησε ξανά Λήψη για ακύρωση</string>
     <string name="artist_catalog_keep_downloading">Συνέχεια</string>
     <string name="artist_catalog_play_all_songs">Αναπαραγωγή όλων των τραγουδιών</string>
-
     <!-- AudioTabs -->
     <string name="audio_tabs_playback">Αναπαραγωγή</string>
     <string name="audio_tabs_smart">Έξυπνο</string>
     <string name="audio_tabs_sound">Ήχος</string>
-
     <!-- AutoMix -->
     <string name="auto_mix_analysed_tracks">Κομμάτια που αναλύθηκαν</string>
     <string name="auto_mix_analysis_cache">Κρυφή μνήμη αναλύσεων</string>
@@ -87,7 +81,6 @@
     <string name="auto_mix_transitions">Μεταβάσεις</string>
     <string name="auto_mix_unsupported">Δεν περιλαμβάνεται σε αυτή την έκδοση. Χρησιμοποιείται ανάλυση σήματος.</string>
     <string name="auto_mix_up_next">Επόμενο</string>
-
     <!-- Automation -->
     <string name="automation_auto_download_favorites">Αυτόματη λήψη αγαπημένων</string>
     <string name="automation_auto_download_favorites_subtitle">Προσθέτει λήψη στην ουρά όταν αγαπάς ένα τραγούδι</string>
@@ -113,11 +106,9 @@
     <string name="automation_spotify_csv_title">Εισαγωγή από Spotify</string>
     <string name="automation_start_time">Ώρα έναρξης</string>
     <string name="automation_unmatched">Δεν βρέθηκαν</string>
-
     <!-- CityCharts -->
     <string name="city_charts_subtitle">Τι ακούει κάθε πόλη αυτή τη στιγμή</string>
     <string name="city_charts_title">Chart πόλεων</string>
-
     <!-- CrossfadeLab -->
     <string name="crossfade_lab_adaptive_duration">AutoMix adapts the duration</string>
     <string name="crossfade_lab_equal_power">Equal power</string>
@@ -128,7 +119,6 @@
     <string name="crossfade_lab_outgoing">Outgoing</string>
     <string name="crossfade_lab_same_release_policy">Consecutive tracks from the same album remain gapless</string>
     <string name="crossfade_lab_title">Curve lab</string>
-
     <!-- CuratedCollections -->
     <string name="curated_collections_browse_subtitle">Ανά διάθεση, είδος, δεκαετία</string>
     <string name="curated_collections_browse_title">Περισσότερες λίστες</string>
@@ -136,10 +126,8 @@
     <string name="curated_collections_decades_title">Δεκαετίες</string>
     <string name="curated_collections_everyday_subtitle">Playlist για τη μέρα σου</string>
     <string name="curated_collections_everyday_title">Για κάθε στιγμή</string>
-
     <!-- CuratedPlaylists -->
     <string name="curated_playlists_title">Επιλεγμένες playlist</string>
-
     <!-- DailyTop100 -->
     <string name="daily_top100_failed">Αυτό το chart δεν φορτώθηκε</string>
     <string name="daily_top100_global">Παγκόσμιο</string>
@@ -147,7 +135,6 @@
     <string name="daily_top100_retry">Δοκίμασε ξανά</string>
     <string name="daily_top100_subtitle">Τα πιο δημοφιλή τραγούδια, χώρα με χώρα</string>
     <string name="daily_top100_title">Top 100 · Σήμερα</string>
-
     <!-- DeviceIntegration -->
     <string name="device_integration_active">Ενεργή</string>
     <string name="device_integration_atomic_island_detail">Τίτλος, καλλιτέχνης και χρόνος που πέρασε στο νησί</string>
@@ -163,7 +150,6 @@
     <string name="device_integration_super_island_detail">Συγχρονισμένοι στίχοι και πρόοδος στο νησί κατά την αναπαραγωγή</string>
     <string name="device_integration_title">Ενσωμάτωση συσκευής</string>
     <string name="device_integration_unavailable">Μη διαθέσιμη σε αυτή τη συσκευή</string>
-
     <!-- Discovery -->
     <string name="discovery_values_0">Ανακαλύψεις για σένα</string>
     <string name="discovery_values_1">Νέα μουσική επιλεγμένη με βάση το γούστο σου</string>
@@ -198,7 +184,6 @@
     <string name="discovery_values_7">Παύση δείγματος</string>
     <string name="discovery_values_8">Αναπαραγωγή ολόκληρου τραγουδιού</string>
     <string name="discovery_values_9">Ανακαλύψεις της εβδομάδας</string>
-
     <!-- DownloadProgress -->
     <string name="download_progress_downloaded_of_pattern">Λήφθηκαν %1$d από %2$d</string>
     <string name="download_progress_failed_pattern">%1$d απέτυχαν</string>
@@ -207,7 +192,6 @@
     <string name="download_progress_queued_pattern">Σε αναμονή: %1$d</string>
     <string name="download_progress_show_details">Εμφάνιση λεπτομερειών λήψεων</string>
     <string name="download_progress_total_pattern">Σύνολο %1$d%%</string>
-
     <!-- DownloadQuality -->
     <string name="download_quality_best">Καλύτερη διαθέσιμη</string>
     <string name="download_quality_checking">Έλεγχος διαθέσιμων ποιοτήτων</string>
@@ -225,10 +209,8 @@
     <string name="download_quality_title">Ποιότητα λήψης</string>
     <string name="download_quality_unavailable_body">Αυτό το τραγούδι δεν μπορεί να αποθηκευτεί τώρα από καμία διαθέσιμη πηγή.</string>
     <string name="download_quality_unavailable_title">Καμία πηγή για λήψη</string>
-
     <!-- DownloadRemoval -->
     <string name="download_removal_prompt">Να αφαιρεθεί αυτό το τραγούδι από τις λήψεις;</string>
-
     <!-- EditorialPicks -->
     <string name="editorial_pick_label_fresh">Νέα μουσική</string>
     <string name="editorial_pick_label_happy">Feel good</string>
@@ -240,11 +222,9 @@
     <string name="editorial_pick_title_rising">Ανερχόμενοι καλλιτέχνες</string>
     <string name="editorial_pick_title_urban">Ραπ και R&amp;B</string>
     <string name="editorial_pick_title_viral">Viral τώρα</string>
-
     <!-- EnhancedAudio -->
     <string name="enhanced_audio_section_title">Αποκατάσταση και βελτίωση</string>
     <string name="enhanced_audio_subtitle">Αποκαθιστά λεπτομέρειες που χάθηκαν στη συμπίεση με απώλειες και αφήνει την αρχική ροή ανέπαφη όταν η βελτίωση δεν ωφελεί.</string>
-
     <!-- ExploreEditorial -->
     <string name="explore_editorial_days_ago">πριν από {count} ημ.</string>
     <string name="explore_editorial_hours_ago">πριν από {count} ώ.</string>
@@ -254,11 +234,9 @@
     <string name="explore_editorial_news_title">Μουσικά νέα</string>
     <string name="explore_editorial_read_story">Διάβασε το άρθρο</string>
     <string name="explore_editorial_releases_title">Οι κυκλοφορίες της εβδομάδας</string>
-
     <!-- ExploreForYou -->
     <string name="explore_for_you_subtitle">Μίξεις από όσα ακούς</string>
     <string name="explore_for_you_title">Για σένα</string>
-
     <!-- Feature -->
     <string name="audio_preset_acoustic">Ακουστική</string>
     <string name="audio_preset_classical">Κλασική</string>
@@ -274,7 +252,6 @@
     <string name="playlist_import_copy_placeholder">Επικόλλησε σύνδεσμο ή περιεχόμενο αντιγράφου…</string>
     <string name="playlist_import_copy_subtitle">Από υποστηριζόμενες υπηρεσίες μουσικής και συμβατά αντίγραφα ασφαλείας</string>
     <string name="playlist_import_copy_title">Εισαγωγή playlist</string>
-
     <!-- FreshDiscovery -->
     <string name="fresh_discovery_all_time">Από πάντα</string>
     <string name="fresh_discovery_allow_favorites_description">Τα αγαπημένα τραγούδια μπορούν να εμφανίζονται ακόμη κι αν τα έχεις ακούσει</string>
@@ -286,7 +263,6 @@
     <string name="fresh_discovery_title">Φρέσκες ανακαλύψεις</string>
     <string name="fresh_discovery_window_description">Τα τραγούδια που ακούστηκαν σε αυτή την περίοδο παραλείπονται</string>
     <string name="fresh_discovery_window_title">Περίοδος εξαίρεσης</string>
-
     <!-- GenreChart -->
     <string name="genre_chart_credit">Δεδομένα chart: Last.fm</string>
     <string name="genre_chart_genre_names_indie">Indie</string>
@@ -300,7 +276,6 @@
     <string name="genre_chart_show_less">Λιγότερα</string>
     <string name="genre_chart_subtitle">Τα πιο δημοφιλή τραγούδια του είδους</string>
     <string name="genre_chart_title">Top 50</string>
-
     <!-- GenreDiscovery -->
     <string name="genre_discovery_about_credit">Κείμενο: Last.fm, CC BY-SA</string>
     <string name="genre_discovery_about_title">Το είδος με λίγα λόγια</string>
@@ -309,11 +284,9 @@
     <string name="genre_discovery_artists_title">Καλλιτέχνες για να ανακαλύψετε</string>
     <string name="genre_discovery_read_less">Λιγότερα</string>
     <string name="genre_discovery_read_more">Διαβάστε περισσότερα</string>
-
     <!-- HomeVideo -->
     <string name="home_trending_video_shelf_title">Δημοφιλή μουσικά βίντεο</string>
     <string name="home_video_shelf_title">Νέα μουσικά βίντεο</string>
-
     <!-- LanguagePicker -->
     <string name="language_picker_all_languages">Όλες οι γλώσσες</string>
     <string name="language_picker_clear_search">Εκκαθάριση αναζήτησης</string>
@@ -321,7 +294,6 @@
     <string name="language_picker_no_results">Δεν βρέθηκε γλώσσα</string>
     <string name="language_picker_search">Αναζήτηση γλώσσας</string>
     <string name="language_picker_suggested">Προτεινόμενες</string>
-
     <!-- LastFm -->
     <string name="last_fm_empty">Nothing here yet: listen or love tracks on Last.fm.</string>
     <string name="last_fm_import">Import into Levyra</string>
@@ -336,25 +308,21 @@
     <string name="last_fm_top_all_time">Most played of all time</string>
     <string name="last_fm_top_month">Most played this month</string>
     <string name="last_fm_top_week">Most played this week</string>
-
     <!-- LibraryEmpty -->
     <string name="library_empty_values_0">Δεν υπάρχουν ακόμη άλμπουμ</string>
     <string name="library_empty_values_1">Αποθήκευσε ένα άλμπουμ και θα εμφανιστεί εδώ.</string>
     <string name="library_empty_values_2">Δεν υπάρχουν ακόμη καλλιτέχνες</string>
     <string name="library_empty_values_3">Ακολούθησε έναν καλλιτέχνη για να τον έχεις κοντά.</string>
-
     <!-- LibraryQueueVisual -->
     <string name="local_library_recent_filter_label">ΠΡΟΣΦΑΤΑ</string>
     <string name="queue_section_played">Αναπαράχθηκαν</string>
     <string name="queue_section_up_next">Επόμενα</string>
-
     <!-- LikeAll -->
     <string name="like_all_action">Like all</string>
     <string name="like_all_already_liked">All tracks are already liked</string>
     <string name="like_all_failed">Couldn’t like the tracks</string>
     <string name="like_all_liked_format">Liked {count} tracks</string>
     <string name="like_all_liked_one">Liked 1 track</string>
-
     <!-- ListenBrainz -->
     <string name="listen_brainz_empty">No playlists yet: keep listening and ListenBrainz will generate them.</string>
     <string name="listen_brainz_import">Import into Levyra</string>
@@ -367,13 +335,11 @@
     <string name="listen_brainz_title">Your ListenBrainz playlists</string>
     <string name="listen_brainz_top_month">Most played this month</string>
     <string name="listen_brainz_top_week">Most played this week</string>
-
     <!-- LiveRadioSongArtwork -->
     <string name="live_radio_advertisement">Διαφήμιση</string>
     <string name="live_radio_reconnecting">Επανασύνδεση…</string>
     <string name="live_radio_song_artwork_subtitle">Εμφανίζει το εξώφυλλο του τραγουδιού που παίζει στο Android Auto, στις ειδοποιήσεις και στην οθόνη κλειδώματος αντί για το λογότυπο του σταθμού.</string>
     <string name="live_radio_song_artwork_title">Εξώφυλλο τραγουδιού στο ραδιόφωνο</string>
-
     <!-- LiveRadio -->
     <string name="live_radio_cached_notice">Προβολή αποθηκευμένων σταθμών</string>
     <string name="live_radio_categories">Κατηγορίες</string>
@@ -405,7 +371,6 @@
     <string name="live_radio_subtitle">Ζωντανοί σταθμοί από όλο τον κόσμο</string>
     <string name="live_radio_title">Live Radio</string>
     <string name="live_radio_worldwide">Παγκοσμίως</string>
-
     <!-- LyricsSync -->
     <string name="lyrics_sync_advanced">Περισσότερες επιλογές συγχρονισμού</string>
     <string name="lyrics_sync_apply">Εφαρμογή</string>
@@ -422,22 +387,18 @@
     <string name="lyrics_sync_title">Συγχρονισμός στίχων</string>
     <string name="lyrics_sync_track_scope">Αυτό το τραγούδι</string>
     <string name="lyrics_sync_track_scope_hint">Αποθηκεύεται μόνο για αυτό το κομμάτι</string>
-
     <!-- MusicRegion -->
     <string name="music_region_automatic">Αυτόματα (ακολουθεί τη γλώσσα)</string>
     <string name="music_region_title">Μουσική περιοχή</string>
-
     <!-- NewsReader -->
     <string name="news_reader_byline">Από {author}</string>
     <string name="news_reader_close">Κλείσιμο</string>
     <string name="news_reader_read_on">Διάβασε στο {source}</string>
     <string name="news_reader_reading_time">{count} λεπτά ανάγνωσης</string>
     <string name="news_reader_unavailable">Το πλήρες κείμενο αυτής της είδησης δεν είναι ακόμη διαθέσιμο εδώ.</string>
-
     <!-- Normalization -->
     <string name="volume_normalization_subtitle">Εξισώνει την ένταση ανάμεσα στα κομμάτια με ένα σταθερό επίπεδο ανά τραγούδι, ώστε τα σιγανά και τα δυνατά σημεία να μένουν όπως ηχογραφήθηκαν.</string>
     <string name="volume_normalization_title">Κανονικοποίηση έντασης</string>
-
     <!-- OfflineQueue -->
     <string name="offline_queue_most_played">Τα πιο ακουσμένα</string>
     <string name="offline_queue_offline_mixes">Μίξεις εκτός σύνδεσης</string>
@@ -445,7 +406,6 @@
     <string name="offline_queue_prefetch_custom_title">Προσαρμοσμένος αριθμός κομματιών</string>
     <string name="offline_queue_preloading">Προφόρτωση</string>
     <string name="offline_queue_recently_downloaded">Πρόσφατες λήψεις</string>
-
     <!-- OnboardingAppearance -->
     <string name="onboarding_appearance_body">Αποφάσισε πώς θα νιώθεις το Levyra. Το βλέπεις αμέσως.</string>
     <string name="onboarding_appearance_dark">Σκούρο</string>
@@ -454,16 +414,13 @@
     <string name="onboarding_appearance_light">Ανοιχτό</string>
     <string name="onboarding_appearance_light_body">Φωτεινό και καθαρό, για τη μέρα</string>
     <string name="onboarding_appearance_title">Διάλεξε το στυλ σου</string>
-
     <!-- OnboardingArtist -->
     <string name="onboarding_artist_body">Διάλεξε τουλάχιστον 3 αγαπημένους καλλιτέχνες. Θα καθοδηγήσουν τις ανακαλύψεις σου.</string>
     <string name="onboarding_artist_empty">Δεν βρέθηκαν καλλιτέχνες σε αυτές τις προτάσεις.</string>
     <string name="onboarding_artist_title">Η μουσική σου ξεκινά εδώ</string>
-
     <!-- OnboardingIntro -->
     <string name="onboarding_intro_body">Ανακάλυψε καλλιτέχνες, νέες κυκλοφορίες και μουσική που σου ταιριάζει.</string>
     <string name="onboarding_intro_title">Στα μέτρα σου</string>
-
     <!-- OnboardingYoutubeMusic -->
     <string name="onboarding_youtube_music_announce_title">Νέο: σύνδεσε το YouTube Music</string>
     <string name="onboarding_youtube_music_body">Σύνδεσε το YouTube Music για να βρεις τις λίστες, τα αγαπημένα τραγούδια και τη βιβλιοθήκη σου.</string>
@@ -482,7 +439,6 @@
     <string name="onboarding_youtube_music_sign_in_error">Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά ή συνέχισε χωρίς λογαριασμό.</string>
     <string name="onboarding_youtube_music_skip">Συνέχεια χωρίς λογαριασμό</string>
     <string name="onboarding_youtube_music_title">Η μουσική σου, και εδώ</string>
-
     <!-- OrbitEq -->
     <string name="orbit_eq_bright">Φωτεινό</string>
     <string name="orbit_eq_center">Κέντρο</string>
@@ -496,7 +452,6 @@
     <string name="orbit_eq_subtitle">Σύρετε το σημείο: όσο πιο κοντά στην άκρη, τόσο πιο έντονος ο ήχος</string>
     <string name="orbit_eq_title">Τροχιά</string>
     <string name="orbit_eq_warm">Ζεστό</string>
-
     <!-- ParametricEq -->
     <string name="parametric_eq_active_profile">Ενεργό προφίλ</string>
     <string name="parametric_eq_add_band">Προσθήκη φίλτρου</string>
@@ -515,7 +470,6 @@
     <string name="parametric_eq_remove_band">Αφαίρεση φίλτρου</string>
     <string name="parametric_eq_reset">Επαναφορά παραμετρικού ισοσταθμιστή</string>
     <string name="parametric_eq_save_profile">Αποθήκευση προφίλ</string>
-
     <!-- ParametricProfile -->
     <string name="parametric_profile_active">Ενεργό</string>
     <string name="parametric_profile_auto_eq">AutoEQ</string>
@@ -548,7 +502,6 @@
     <string name="parametric_profile_response_curve">Απόκριση συχνότητας</string>
     <string name="parametric_profile_save">Αποθήκευση</string>
     <string name="parametric_profile_your_profiles">Τα προφίλ σας</string>
-
     <!-- PersonalCollection -->
     <string name="personal_collection_values_0">Συλλογές</string>
     <string name="personal_collection_values_1">Προσωπικές συλλογές</string>
@@ -613,13 +566,11 @@
     <string name="personal_collection_values_7">M3U, M3U8 ή JSON σε αυτή τη συσκευή</string>
     <string name="personal_collection_values_8">Σύνδεσμος λίστας</string>
     <string name="personal_collection_values_9">Εισαγωγή από τον διακομιστή σας με συνεχή ενημέρωση</string>
-
     <!-- PersonalizedSearch -->
     <string name="personalized_search_artists_for_you">Καλλιτέχνες που ακούς</string>
     <string name="personalized_search_back_to_album">Πίσω στο άλμπουμ %s</string>
     <string name="personalized_search_find_more_like">Βρες περισσότερα σαν το %s</string>
     <string name="personalized_search_search_artist">Αναζήτησε τον καλλιτέχνη %s</string>
-
     <!-- PlaybackBuffer -->
     <string name="playback_buffer_after_interruption">Μνήμη μετά από διακοπή</string>
     <string name="playback_buffer_automatic">Αυτόματα</string>
@@ -636,7 +587,6 @@
     <string name="playback_buffer_restore_automatic">Επαναφορά αυτόματης λειτουργίας</string>
     <string name="playback_buffer_start">Μνήμη εκκίνησης</string>
     <string name="playback_buffer_title">Προσωρινή μνήμη αναπαραγωγής</string>
-
     <!-- PlaylistAlbum -->
     <string name="playlist_album_add_album_to_playlist">Add album to playlist</string>
     <string name="playlist_album_add_failed">Couldn\'t add the album</string>
@@ -650,7 +600,6 @@
     <string name="playlist_album_open_album">Open album</string>
     <string name="playlist_album_play_album">Play album</string>
     <string name="playlist_album_remove_album">Remove album from playlist</string>
-
     <!-- PlaylistExport -->
     <string name="playlist_export_action">Export playlist</string>
     <string name="playlist_export_back">Back</string>
@@ -689,7 +638,6 @@
     <string name="playlist_export_youtube_music">YouTube Music</string>
     <string name="playlist_export_youtube_nothing">No track in this playlist has a YouTube Music reference</string>
     <string name="playlist_export_youtube_signed_out">Connect YouTube Music in Settings to export here</string>
-
     <!-- PlaylistPro -->
     <string name="playlist_pro_adjust_cover">Adjust cover</string>
     <string name="playlist_pro_change_cover">Change cover</string>
@@ -706,7 +654,6 @@
     <string name="playlist_pro_reset_crop">Reset crop</string>
     <string name="playlist_pro_zoom_in">Zoom in</string>
     <string name="playlist_pro_zoom_out">Zoom out</string>
-
     <!-- PlaylistSync -->
     <string name="playlist_sync_auto_sync">Αυτόματος συγχρονισμός</string>
     <string name="playlist_sync_auto_sync_body">Μετά από αλλαγές και όταν ανοίγεις το Levyra</string>
@@ -744,7 +691,6 @@
     <string name="playlist_sync_unmatched">Τραγούδια χωρίς εκδοχή στο YouTube Music, μένουν μόνο στο Levyra: {count}</string>
     <string name="playlist_sync_up_to_date">Ήδη ενημερωμένη</string>
     <string name="playlist_sync_waiting">Ορισμένες αφαιρέσεις περιμένουν μέχρι το YouTube Music να επιστρέψει ολόκληρη τη λίστα</string>
-
     <!-- Podcast -->
     <string name="podcast_clear_history">Διαγραφή ιστορικού</string>
     <string name="podcast_continue_listening">Συνέχεια ακρόασης</string>
@@ -765,12 +711,10 @@
     <string name="podcast_subscribed">Εγγεγραμμένος</string>
     <string name="podcast_subscriptions">Συνδρομές</string>
     <string name="podcast_title">Podcast</string>
-
     <!-- PreferLocalAudio -->
     <string name="prefer_local_audio_permission_needed">Επιτρέψτε την πρόσβαση στα αρχεία ήχου για χρήση τοπικών αντιγράφων</string>
     <string name="prefer_local_audio_subtitle">Παίζει το αντίστοιχο τραγούδι από τη συσκευή πριν από τη ροή. Αν υπάρχει αμφιβολία, το Levyra κάνει ροή.</string>
     <string name="prefer_local_audio_title">Προτίμηση τοπικού ήχου</string>
-
     <!-- PureDirectNative -->
     <string name="pure_direct_native_bit_perfect">Μίκτης bit-perfect</string>
     <string name="pure_direct_native_bit_perfect_applied">Εφαρμόστηκε</string>
@@ -815,7 +759,6 @@
     <string name="pure_direct_native_routed_other">Διαφορετική από τη ζητούμενη έξοδο</string>
     <string name="pure_direct_native_system">Τηλέφωνο και ROM</string>
     <string name="pure_direct_native_unknown">Μη ανιχνεύσιμο σε αυτή την έκδοση Android</string>
-
     <!-- PureDirect -->
     <string name="pure_direct_actions_disable">Απενεργοποίηση PureDirect</string>
     <string name="pure_direct_actions_enable">Ενεργοποίηση PureDirect</string>
@@ -880,7 +823,6 @@
     <string name="pure_direct_copy_version">USB Audio Class</string>
     <string name="pure_direct_copy_volume">Ένταση υλικού</string>
     <string name="pure_direct_copy_volume_value">%1$.1f dB</string>
-
     <!-- RadioFavoriteSort -->
     <string name="radio_favorite_sort_country">Χώρα</string>
     <string name="radio_favorite_sort_custom">Προσαρμοσμένη σειρά</string>
@@ -892,7 +834,6 @@
     <string name="radio_favorite_sort_other_genre">Άλλα</string>
     <string name="radio_favorite_sort_sort_by">Ταξινόμηση κατά</string>
     <string name="radio_favorite_sort_unknown_country">Άγνωστη χώρα</string>
-
     <!-- RadioLibrary -->
     <string name="radio_library_values_0">Αγαπημένοι σταθμοί</string>
     <string name="radio_library_values_1">Οι σταθμοί μου</string>
@@ -912,13 +853,11 @@
     <string name="radio_library_values_7">Εισαγάγετε όνομα (1–160 χαρακτήρες).</string>
     <string name="radio_library_values_8">Εισαγάγετε δημόσιο URL HTTP ή HTTPS χωρίς διαπιστευτήρια.</string>
     <string name="radio_library_values_9">Αυτή η ροή έχει ήδη αποθηκευτεί.</string>
-
     <!-- RadioTab -->
     <string name="radio_tab_for_you">Ραδιόφωνο για σένα</string>
     <string name="radio_tab_for_you_subtitle">Ατελείωτοι σταθμοί από τους καλλιτέχνες που ακούς</string>
     <string name="radio_tab_podcasts_subtitle">Οι εκπομπές σου, νέα επεισόδια και ανακαλύψεις</string>
     <string name="radio_tab_tab">Ραδιόφωνο</string>
-
     <!-- Regional -->
     <string name="regional_app_language_body">Μενού και κείμενα της εφαρμογής</string>
     <string name="regional_app_language_title">Γλώσσα εφαρμογής</string>
@@ -929,14 +868,12 @@
     <string name="regional_content_country_body">Τσαρτ, νέες κυκλοφορίες και προτάσεις</string>
     <string name="regional_content_country_title">Χώρα περιεχομένου</string>
     <string name="regional_fallback_note">Αν ένα τραγούδι δεν έχει έκδοση σε αυτή τη γλώσσα, παίζει ο τυπικός ήχος.</string>
-
     <!-- ReplayGain -->
     <string name="replay_gain_album">Άλμπουμ</string>
     <string name="replay_gain_clipping_protection">Προστασία από clipping</string>
     <string name="replay_gain_peak_aware">Χρησιμοποιεί τις κορυφές ReplayGain</string>
     <string name="replay_gain_smart">Έξυπνο</string>
     <string name="replay_gain_track">Κομμάτι</string>
-
     <!-- RewindHealth -->
     <string name="music_experience_active_days">Μέρες με μουσική</string>
     <string name="music_experience_chapters">Κεφάλαια</string>
@@ -956,44 +893,36 @@
     <string name="music_experience_scan_hint">Ελέγχει αρχεία και κομμάτια ήχου τοπικά. Χωρίς πλήρη αποκωδικοποίηση ή έλεγχο αθροίσματος ελέγχου.</string>
     <string name="music_experience_unavailable">Δεν ήταν δυνατός ο έλεγχος</string>
     <string name="music_experience_unreadable">Ο ήχος δεν διαβάζεται</string>
-
     <!-- SavedPlaylist -->
     <string name="saved_playlist_remove">Αφαίρεση από τη βιβλιοθήκη</string>
     <string name="saved_playlist_save">Αποθήκευση στη βιβλιοθήκη</string>
     <string name="saved_playlist_section">Αποθηκευμένα playlist</string>
-
     <!-- SearchBrowse -->
     <string name="search_browse_browse_title">Περιήγηση</string>
     <string name="search_browse_levyra_picks">Επιλογές Levyra</string>
     <string name="search_browse_moods_and_genres">Διαθέσεις και είδη</string>
     <string name="search_browse_new_releases_detail">Τα πιο πρόσφατα άλμπουμ και σινγκλ</string>
-
     <!-- SearchDiscography -->
     <string name="search_discography_album">Άλμπουμ</string>
     <string name="search_discography_discography">Δισκογραφία</string>
     <string name="search_discography_featured_on">Εμφανίζεται σε</string>
     <string name="search_discography_playlist">Λίστα</string>
     <string name="search_discography_single">Σινγκλ</string>
-
     <!-- SectionLoop -->
     <string name="section_loop_action">Επανάληψη τμήματος</string>
     <string name="section_loop_set_end">πατήστε για το τέλος</string>
-
     <!-- SettingsFooter -->
     <string name="settings_footer_exit_application">Έξοδος από την εφαρμογή</string>
     <string name="settings_footer_legal_information">Νομικές πληροφορίες</string>
-
     <!-- ShareMoment -->
     <string name="share_moment_action">Κοινοποίηση από εδώ</string>
     <string name="share_moment_from_template">από {time}</string>
-
     <!-- SleepTimer -->
     <string name="sleep_timer_active">ΧΡΟΝΟΔΙΑΚΟΠΤΗΣ ΕΝΕΡΓΟΣ</string>
     <string name="sleep_timer_choose_duration">Επιλέξτε πότε θα σταματήσει η μουσική</string>
     <string name="sleep_timer_ends_at">Λήγει στις</string>
     <string name="sleep_timer_fade_active">Σταδιακό σβήσιμο ενεργό</string>
     <string name="sleep_timer_minute_unit">λεπ.</string>
-
     <!-- SmartListening -->
     <string name="smart_listening_alarm_reliable_badge">Ξυπνητήρι έτοιμο και αξιόπιστο</string>
     <string name="smart_listening_built_in_tone_name">Αρμονίες της αυγής</string>
@@ -1049,7 +978,6 @@
     <string name="smart_listening_stop_preview">Διακοπή προεπισκόπησης</string>
     <string name="smart_listening_timbre_softening_subtitle">Μειώνει διακριτικά τις υψηλές συχνότητες χωρίς αλλαγή του ισοσταθμιστή</string>
     <string name="smart_listening_timbre_softening_title">Απαλότερη χροιά</string>
-
     <!-- SpeedDial -->
     <string name="speed_dial_add_to_home">Καρφίτσωμα στην Αρχική</string>
     <string name="speed_dial_album">Άλμπουμ</string>
@@ -1061,7 +989,6 @@
     <string name="speed_dial_reorder_hint">Πατήστε παρατεταμένα και σύρετε για αναδιάταξη</string>
     <string name="speed_dial_song">Τραγούδι</string>
     <string name="speed_dial_title">Καρφιτσωμένα</string>
-
     <!-- StarThanks -->
     <string name="star_thanks_body">Κάθε ενημέρωση θέλει πολύ χρόνο και δουλειά. Δεν σου ζητάω χρήματα: αν θέλεις να μου πεις ευχαριστώ, άφησέ μου ένα αστέρι στο GitHub. Αν το έχεις ήδη κάνει, σε ευχαριστώ από καρδιάς. Καλή ακρόαση.</string>
     <string name="star_thanks_done">Το έκανα ήδη, ευχαριστώ</string>
@@ -1069,7 +996,6 @@
     <string name="star_thanks_logo_description">Λογότυπο Levyra</string>
     <string name="star_thanks_star">Άφησε ένα αστέρι</string>
     <string name="star_thanks_title">Το Levyra είναι δωρεάν</string>
-
     <!-- StoryPost -->
     <string name="story_post_values_0">Αναρτήσεις</string>
     <string name="story_post_values_1">Εισαγωγή φακέλου</string>
@@ -1095,7 +1021,6 @@
     <string name="story_post_values_7">Μουσική</string>
     <string name="story_post_values_8">Λεζάντα</string>
     <string name="story_post_values_9">Χωρίς λεζάντα</string>
-
     <!-- Support -->
     <string name="support_close">Close</string>
     <string name="support_copied">Report copied</string>
@@ -1115,14 +1040,12 @@
     <string name="support_reports_subtitle">Review, share or delete reports saved on this device</string>
     <string name="support_share">Share logs</string>
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
-
     <!-- SupportDonation -->
     <string name="support_donation_body">Το Levyra το φτιάχνει ένας μόνο προγραμματιστής, χωρίς διαφημίσεις και παρακολούθηση. Αν κάνει τη μουσική σας καλύτερη, μια μικρή δωρεά βοηθά να συνεχίσει.</string>
     <string name="support_donation_one_time">Εφάπαξ δωρεά</string>
     <string name="support_donation_recurring">Μηνιαία ή εφάπαξ</string>
     <string name="support_donation_subtitle">Δωρεάν, χωρίς διαφημίσεις και παρακολούθηση. Μια δωρεά το κρατά έτσι.</string>
     <string name="support_donation_title">Υποστηρίξτε το Levyra</string>
-
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>
@@ -1155,7 +1078,6 @@
     <string name="system_player_switching_output">Switching output…</string>
     <string name="system_player_system_managed">Managed by Android</string>
     <string name="system_player_wired">Wired</string>
-
     <!-- TasteCard -->
     <string name="taste_card_daytime">Ακροατής της ημέρας</string>
     <string name="taste_card_early_riser">Πρωινός τύπος</string>
@@ -1164,7 +1086,6 @@
     <string name="taste_card_loyal">Πιστός στους καλλιτέχνες που αγαπάς.</string>
     <string name="taste_card_night_owl">Νυχτοπούλι</string>
     <string name="taste_card_your_sound">Ο ήχος σου</string>
-
     <!-- TechnicalAudioInfo -->
     <string name="technical_audio_info_active">Active</string>
     <string name="technical_audio_info_audio_session">Audio session</string>
@@ -1213,7 +1134,6 @@
     <string name="technical_audio_info_virtualizer">Virtualizer</string>
     <string name="technical_audio_info_volume">Volume</string>
     <string name="technical_audio_info_yes">Yes</string>
-
     <!-- TrackCredits -->
     <string name="track_credits_album">Άλμπουμ</string>
     <string name="track_credits_artists">Καλλιτέχνες</string>
@@ -1240,13 +1160,11 @@
     <string name="track_credits_unavailable_title">Οι συντελεστές δεν είναι διαθέσιμοι</string>
     <string name="track_credits_upc">UPC</string>
     <string name="track_credits_written_by">Γράφτηκε από</string>
-
     <!-- TrackDislike -->
     <string name="track_dislike_dislike">Δεν μου αρέσει</string>
     <string name="track_dislike_remove_dislike">Αφαίρεση Δεν μου αρέσει</string>
     <string name="track_dislike_skipped">Παραλείπεται στην αυτόματη αναπαραγωγή</string>
     <string name="track_dislike_undo">Αναίρεση</string>
-
     <!-- UpdateRelease -->
     <string name="update_release_highlights_2512_0">Οι συγχρονισμένοι στίχοι μπορούν πλέον να παραμένουν απευθείας στο πρόγραμμα αναπαραγωγής.</string>
     <string name="update_release_highlights_2512_1">Η λειτουργία βίντεο επιτρέπει επιλογή της διαθέσιμης ποιότητας και χειρίζεται πιο αξιόπιστα τις προσαρμοζόμενες ροές.</string>
@@ -1258,13 +1176,11 @@
     <string name="update_release_release_protection_detail">Επίσημο APK από το GitHub · το πακέτο και η ταυτότητα υπογραφής επαληθεύονται πριν από την εγκατάσταση</string>
     <string name="update_release_release_ready">Η ενημέρωση είναι έτοιμη</string>
     <string name="update_release_release_to">Σε</string>
-
     <!-- UpdateReleaseHighlights.kt -->
     <string name="update_2512_highlight_0">Οι συγχρονισμένοι στίχοι μπορούν πλέον να παραμένουν απευθείας στο πρόγραμμα αναπαραγωγής.</string>
     <string name="update_2512_highlight_1">Η λειτουργία βίντεο επιτρέπει επιλογή της διαθέσιμης ποιότητας και χειρίζεται πιο αξιόπιστα τις προσαρμοζόμενες ροές.</string>
     <string name="update_2512_highlight_2">Το ραδιόφωνο, η ουρά και η ανακάλυψη αποφεύγουν καλύτερα τις διπλές ηχογραφήσεις και σέβονται τις αφαιρέσεις.</string>
     <string name="update_2512_highlight_3">Οι playlists από την αναζήτηση και η κοινή χρήση πολλών συνδέσμων ελέγχονται και διαχειρίζονται πιο εύκολα.</string>
-
     <!-- VaultSyncFile -->
     <string name="vault_sync_file_access_lost">Χάθηκε η πρόσβαση — σύνδεσέ το ξανά</string>
     <string name="vault_sync_file_access_refused">Η εφαρμογή δεν μπορεί να κρατήσει πρόσβαση στο αρχείο· διάλεξε άλλη τοποθεσία</string>
@@ -1288,7 +1204,6 @@
     <string name="vault_sync_file_updated_format">Ενημερώθηκε {time}</string>
     <string name="vault_sync_file_use_existing">Χρήση υπάρχοντος αρχείου συγχρονισμού</string>
     <string name="vault_sync_file_use_existing_subtitle">Επίλεξε το αρχείο που δημιουργήθηκε σε άλλη συσκευή</string>
-
     <!-- PlaylistImportStatus -->
     <string name="playlist_import_already_running">Μια εισαγωγή βρίσκεται ήδη σε εξέλιξη.</string>
     <string name="playlist_import_dismiss">Απόκρυψη πρότασης εισαγωγής</string>
@@ -1310,7 +1225,6 @@
     <string name="playlist_import_started">Γίνεται εισαγωγή της playlist…</string>
     <string name="playlist_import_success_partial_tpl">Εισήχθησαν %1$d από %2$d κομμάτια στο %3$s</string>
     <string name="playlist_import_success_tpl">Εισήχθησαν %1$d κομμάτια στο %2$s</string>
-
     <!-- PlaylistImportHub -->
     <string name="playlist_import_hub_title">Εισαγωγή playlist</string>
     <string name="playlist_import_hub_hero_title">Εισαγάγετε την playlist σας</string>
