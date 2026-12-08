@@ -97,19 +97,9 @@ class FirstStepsAssetsAndWorkflowsTest(unittest.TestCase):
         self.assertIn("hasPreviousPr || !reachedEnd", workflow)
         self.assertRegex(workflow, r"actions/github-script@[0-9a-f]{40}")
 
-    def test_first_issue_welcome_workflow_enforces_security_boundaries(self) -> None:
-        workflow = (ROOT / ".github" / "workflows" / "first-issue-welcome.yml").read_text(encoding="utf-8")
-        self.assertIn("issues:", workflow)
-        self.assertNotIn("actions/checkout", workflow)
-        self.assertIn("permissions: {}", workflow)
-        self.assertIn("issues: write", workflow)
-        self.assertNotIn("contents: write", workflow)
-        self.assertNotIn("pull-requests: write", workflow)
-        self.assertIn("<!-- levyra-first-issue-welcome -->", workflow)
-        self.assertIn("github.repository_owner", workflow)
-        self.assertIn("COLLABORATOR", workflow)
-        self.assertIn("hasPreviousIssue || !reachedEnd", workflow)
-        self.assertRegex(workflow, r"actions/github-script@[0-9a-f]{40}")
+    def test_first_issue_welcome_workflow_is_superseded_by_issue_assistant(self) -> None:
+        self.assertFalse((ROOT / ".github" / "workflows" / "first-issue-welcome.yml").exists())
+        self.assertTrue((ROOT / ".github" / "workflows" / "issue-assistant.yml").is_file())
 
     def test_update_contributors_workflow_uses_pinned_actions_and_readme_only(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "update-contributors.yml").read_text(encoding="utf-8")
