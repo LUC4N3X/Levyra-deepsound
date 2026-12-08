@@ -7,13 +7,11 @@
     <string name="apple_artist_genre">Thể loại</string>
     <string name="apple_artist_hometown">Quê quán</string>
     <string name="apple_artist_top_videos">Video hàng đầu</string>
-
     <!-- AppleLyrics -->
     <string name="apple_lyrics_auto_scroll">Tự động cuộn</string>
     <string name="apple_lyrics_lyrics_style">Kiểu lời bài hát</string>
     <string name="apple_lyrics_original_lyrics">Lời gốc</string>
     <string name="apple_lyrics_skin_default">Mặc định của giao diện</string>
-
     <!-- AppleMusicSearch -->
     <string name="apple_music_search_album">Album</string>
     <string name="apple_music_search_artist">Nghệ sĩ</string>
@@ -23,7 +21,6 @@
     <string name="apple_music_search_playlist">Danh sách phát</string>
     <string name="apple_music_search_song">Bài hát</string>
     <string name="apple_music_search_top_results">Kết quả hàng đầu</string>
-
     <!-- AppleMusic -->
     <string name="apple_music_collection_unavailable">Không thể tải danh sách này.</string>
     <string name="apple_music_editorial_offline">Đang hiển thị các mục biên tập đã lưu gần nhất.</string>
@@ -34,7 +31,6 @@
     <string name="apple_music_songs">%1$d bài hát</string>
     <string name="apple_music_songs_one">%1$d bài hát</string>
     <string name="apple_music_updated">Đã cập nhật</string>
-
     <!-- Atelier -->
     <string name="atelier_all_tools">All tools</string>
     <string name="atelier_artist_label">Artist</string>
@@ -62,7 +58,6 @@
     <string name="atelier_side_a">SIDE A · 33⅓</string>
     <string name="atelier_skin_body">Một phòng nghe nhạc tối. Bìa đĩa đứng trên kệ với chiều sâu thật và mỗi đĩa than đều đáp xuống mâm quay.</string>
     <string name="atelier_tracks_count">%d tracks</string>
-
     <!-- ColorPickerExtra -->
     <string name="color_picker_extra_blue">Blue</string>
     <string name="color_picker_extra_contrast">Contrast</string>
@@ -73,7 +68,6 @@
     <string name="color_picker_extra_recent">Recent</string>
     <string name="color_picker_extra_red">Red</string>
     <string name="color_picker_extra_restore_original">Restore original</string>
-
     <!-- ColorPicker -->
     <string name="color_picker_apply">Áp dụng</string>
     <string name="color_picker_brightness_label">Độ sáng</string>
@@ -90,7 +84,6 @@
     <string name="color_picker_selected_color">Mới</string>
     <string name="color_picker_subtitle">Chạm vào bảng màu hoặc kéo để chỉnh tông màu, độ bão hòa và độ sáng</string>
     <string name="color_picker_title">Bộ chọn màu</string>
-
     <!-- DockMorph -->
     <string name="dock_morph_merge">Eclipse</string>
     <string name="dock_morph_merge_subtitle">Gộp trình phát mini và thanh điều hướng thành một dock gọn khi cuộn. Cuộn lên để mở rộng lại.</string>
@@ -98,7 +91,6 @@
     <string name="dock_morph_subtitle">Cách trình phát mini và thanh điều hướng phản hồi khi bạn cuộn.</string>
     <string name="dock_morph_tide">Tide</string>
     <string name="dock_morph_title">Hiệu ứng cuộn</string>
-
     <!-- FloatingNav -->
     <string name="floating_nav_collapse">Đóng điều hướng</string>
     <string name="floating_nav_expand">Mở điều hướng</string>
@@ -114,7 +106,6 @@
     <string name="floating_nav_subtitle">Bảng điều khiển có thể di chuyển ở cạnh màn hình để vào nhanh mọi mục. Kéo lên hoặc xuống, hoặc kéo ngang màn hình để đổi bên.</string>
     <string name="floating_nav_switch_side">Chuyển sang bên kia</string>
     <string name="floating_nav_title">Thanh bên nổi</string>
-
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Làm mờ</string>
     <string name="glass_studio_disabled_note">Bật Liquid Glass trong cài đặt giao diện để dùng các tùy chọn này.</string>
@@ -126,7 +117,6 @@
     <string name="glass_studio_tint">Sắc độ</string>
     <string name="glass_studio_title">Expressive Glass</string>
     <string name="glass_studio_transparency">Độ trong suốt</string>
-
     <!-- HomeComposition -->
     <string name="home_composition_add">Thêm</string>
     <string name="home_composition_albums_for_you">Album chọn theo những gì bạn nghe.</string>
@@ -174,7 +164,6 @@
     <string name="home_composition_stays_text">Màu sắc, trình phát, điều hướng và toàn bộ thư viện của bạn.</string>
     <string name="home_composition_to_add">Để thêm</string>
     <string name="home_composition_trending_artists">Nghệ sĩ đang được nghe lúc này.</string>
-
     <!-- HomeStudio -->
     <string name="home_studio_advanced">Nâng cao</string>
     <string name="home_studio_apply">Áp dụng</string>
@@ -221,7 +210,6 @@
     <string name="home_studio_style_section">Phong cách</string>
     <string name="home_studio_subtitle">Phong cách, mục và bố cục</string>
     <string name="home_studio_title">Tùy chỉnh Trang chủ</string>
-
     <!-- HomeSubtitle -->
     <string name="home_subtitle_albums_for_you">Dựa trên thói quen nghe</string>
     <string name="home_subtitle_chart_market">Nghe nhiều nhất hiện nay</string>
@@ -244,7 +232,6 @@
     <string name="home_subtitle_similar_artists">Những cái tên mới để khám phá</string>
     <string name="home_subtitle_trending_artists">Phổ biến gần bạn</string>
     <string name="home_subtitle_trending_videos">Đang thịnh hành</string>
-
     <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Giao diện</string>
     <string name="mini_player_studio_artwork_shape">Hình dạng ảnh bìa</string>
@@ -314,7 +301,6 @@
     <string name="mini_player_studio_typo_editorial">Biên tập</string>
     <string name="mini_player_studio_typo_standard">Chuẩn</string>
     <string name="mini_player_studio_typography">Kiểu chữ</string>
-
     <!-- MonoHome -->
     <string name="mono_home_again_overline">Lịch sử</string>
     <string name="mono_home_all">Tất cả</string>
@@ -338,11 +324,9 @@
     <string name="mono_home_start_here">Dành cho bạn</string>
     <string name="mono_home_tracks_count">%d bài hát</string>
     <string name="mono_home_trending_overline">Thịnh hành</string>
-
     <!-- MonoMedia -->
     <string name="mono_media_about_show">About the show</string>
     <string name="mono_media_explicit">Explicit</string>
-
     <!-- MonoPlayer -->
     <string name="mono_player_about_artist">About the artist</string>
     <string name="mono_player_credits">Credits</string>
@@ -356,7 +340,6 @@
     <string name="mono_player_similar">Similar</string>
     <string name="mono_player_synced_lyrics">Synced</string>
     <string name="mono_player_up_next">Up next</string>
-
     <!-- MonoSearch -->
     <string name="mono_search_about">About</string>
     <string name="mono_search_about_overline">Profile</string>
@@ -378,17 +361,14 @@
     <string name="mono_search_top_result_overline">Top result</string>
     <string name="mono_search_videos_overline">On screen</string>
     <string name="mono_search_voice_search">Voice search</string>
-
     <!-- MonoSettings -->
     <string name="mono_settings_jam_headline">Listen together</string>
     <string name="mono_settings_jam_invite">Invite</string>
     <string name="mono_settings_jam_invite_hint">Share this code with anyone on the same network.</string>
     <string name="mono_settings_jam_live_session">Live session</string>
     <string name="mono_settings_jam_radar">%1$d people in the session</string>
-
     <!-- Mono -->
     <string name="mono_skin_body">Tối giản tông tối, đặt âm nhạc lên hàng đầu. Chữ đơn sắc, một điểm nhấn màu băng và thanh dock di chuyển cùng bạn.</string>
-
     <!-- MoodStyle -->
     <string name="mood_style_values_0">Phong cách</string>
     <string name="mood_style_values_1">Kết hợp</string>
@@ -423,7 +403,6 @@
     <string name="mood_style_values_7">Vui</string>
     <string name="mood_style_values_8">Độ cao của đường cong là năng lượng. Sắc thái cho biết bài hát ở điểm này buồn hay vui đến mức nào. Cả hai chỉ dùng để chọn bài và không bao giờ đổi tốc độ hay cao độ.</string>
     <string name="mood_style_values_9">Điểm {n}: năng lượng {e}%, sắc thái {b}%</string>
-
     <!-- NavigationStudio -->
     <string name="navigation_studio_advanced">Tùy chọn nâng cao</string>
     <string name="navigation_studio_artwork_hint">Màu sắc theo ảnh bìa của bài hát đang phát.</string>
@@ -504,7 +483,6 @@
     <string name="navigation_studio_tone_neutral">Trung tính</string>
     <string name="navigation_studio_tone_tonal">Tông</string>
     <string name="navigation_studio_tone_vivid">Rực rỡ</string>
-
     <!-- Prism -->
     <string name="prism_accent">Màu nhấn</string>
     <string name="prism_appearance">Giao diện</string>
@@ -523,7 +501,6 @@
     <string name="prism_torque_body">Những khối than chì, đường chéo sắc nét và một dải màu đậm lấy từ ảnh bìa.</string>
     <string name="prism_translucency">Hiệu ứng trong mờ</string>
     <string name="prism_you_tube_music_body">Giao diện không chính thức. Bề mặt đen, dải chuyển màu theo ảnh bìa, thẻ tâm trạng, các cột chọn nhanh, trình phát mini phẳng nằm trên thanh thẻ và trình phát nhuộm màu ảnh bìa. Không liên kết hay được Google hoặc YouTube chứng thực.</string>
-
     <!-- QobuzSkin -->
     <string name="qobuz_skin_album_of_the_week">Album của tuần</string>
     <string name="qobuz_skin_artist">Nghệ sĩ</string>
@@ -601,7 +578,6 @@
     <string name="qobuz_skin_track_type">Bài hát</string>
     <string name="qobuz_skin_welcome_body">Bản mix Levyra tạo riêng cho bạn từ những gì bạn nghe.</string>
     <string name="qobuz_skin_welcome_title">Nhạc nền của tôi</string>
-
     <!-- SettingsHub -->
     <string name="settings_hub_accounts">Tài khoản và dịch vụ</string>
     <string name="settings_hub_advanced">Nâng cao</string>
@@ -619,13 +595,11 @@
     <string name="settings_hub_system">Hệ thống</string>
     <string name="settings_hub_video">Video</string>
     <string name="settings_hub_when_to_download">Khi nào tải xuống</string>
-
     <!-- Skin -->
     <string name="skin_default_body">Giao diện gốc của Levyra với cài đặt cá nhân của bạn.</string>
     <string name="skin_managed">Nocturne 78 quản lý giao diện. Chuyển sang Levyra Default để thay đổi. Các lựa chọn trước đó được giữ lại.</string>
     <string name="skin_nocturne_body">Đen AMOLED, xám than và hổ phách.</string>
     <string name="skin_title">Giao diện</string>
-
     <!-- SmartAudio -->
     <string name="smart_audio_category_bluetooth_headphones">Tai nghe Bluetooth</string>
     <string name="smart_audio_category_bluetooth_speaker">Loa Bluetooth</string>
@@ -702,7 +676,6 @@
     <string name="smart_audio_smart_save">Lưu</string>
     <string name="smart_audio_smart_subtitle">Âm thanh theo thiết bị bạn đang nghe</string>
     <string name="smart_audio_smart_title">Hồ sơ âm thanh thông minh</string>
-
     <!-- SmartMusic -->
     <string name="smart_music_adaptive_balanced">Cân bằng</string>
     <string name="smart_music_adaptive_boost_now">Mức tăng hiện tại</string>
@@ -813,7 +786,6 @@
     <string name="smart_music_tone_tender">Dịu dàng</string>
     <string name="smart_music_tone_tense">Căng thẳng</string>
     <string name="smart_music_tone_warm">Ấm áp</string>
-
     <!-- Spectrum -->
     <string name="spectrum_accessibility">Hiệu ứng âm thanh</string>
     <string name="spectrum_analyzer">Bộ phân tích (RTA)</string>
@@ -847,7 +819,6 @@
     <string name="spectrum_spectrogram_desc">Tần số theo thời gian: càng sáng càng to</string>
     <string name="spectrum_subtitle">Chuyển động theo nhạc ở cuối trình phát</string>
     <string name="spectrum_title">Hiệu ứng hình ảnh</string>
-
     <!-- SpotifyChart -->
     <string name="spotify_chart_chart_description">%s: cập nhật hằng ngày những bài hát được nghe nhiều nhất hiện nay.</string>
     <string name="spotify_chart_done">Xong</string>
@@ -863,7 +834,6 @@
     <string name="spotify_chart_radio_with_many">Với %1$s và nhiều nghệ sĩ khác</string>
     <string name="spotify_chart_search">Tìm kiếm</string>
     <string name="spotify_chart_sort">Sắp xếp</string>
-
     <!-- SpotifyHome -->
     <string name="spotify_home_better_recommendations">Hồ sơ âm nhạc thông minh</string>
     <string name="spotify_home_choose_artists">Nghệ sĩ</string>
@@ -872,7 +842,6 @@
     <string name="spotify_home_popular_albums">Album và đĩa đơn</string>
     <string name="spotify_home_popular_artists">Nghệ sĩ thịnh hành</string>
     <string name="spotify_home_popular_radio">Radio liên tục</string>
-
     <!-- SpotifyLibrary -->
     <string name="spotify_library_alphabetical">Theo bảng chữ cái</string>
     <string name="spotify_library_creator">Người tạo</string>
@@ -882,10 +851,8 @@
     <string name="spotify_library_recently_added">Mới thêm gần đây</string>
     <string name="spotify_library_recents">Gần đây</string>
     <string name="spotify_library_sort_by">Sắp xếp theo</string>
-
     <!-- SpotifyMusic -->
     <string name="spotify_new_releases_for_you">Bản phát hành mới cho bạn</string>
-
     <!-- SpotifySkin -->
     <string name="spotify_skin_about">Giới thiệu</string>
     <string name="spotify_skin_about_artist">Giới thiệu nghệ sĩ</string>
@@ -908,11 +875,9 @@
     <string name="spotify_skin_similar_to">Tương tự %s</string>
     <string name="spotify_skin_songs_by">Bài hát của %s</string>
     <string name="spotify_skin_swipe_hint">Vuốt lên để xem thêm</string>
-
     <!-- SpotifyYear -->
     <string name="spotify_year_top_of_year">Top %d</string>
     <string name="spotify_year_top_tracks">Bài hát hàng đầu</string>
-
     <!-- ThemeLibrary -->
     <string name="theme_library_accent">Nhấn</string>
     <string name="theme_library_background">Nền</string>
@@ -942,7 +907,6 @@
     <string name="theme_library_secondary">Phụ</string>
     <string name="theme_library_selected">Đã chọn</string>
     <string name="theme_library_surface">Bề mặt</string>
-
     <!-- VisualCraft -->
     <string name="visual_craft_artwork_crop">Cắt ảnh bìa</string>
     <string name="visual_craft_artwork_crop_subtitle">Cách ảnh bìa không vuông lấp đầy khung vuông</string>
@@ -969,7 +933,6 @@
     <string name="visual_craft_tone_artwork">Màu ảnh bìa</string>
     <string name="visual_craft_tone_midnight">Nửa đêm</string>
     <string name="visual_craft_wallpaper_colors_unavailable">Màu hình nền không khả dụng trên thiết bị này. Màu chủ đề Levyra được dùng thay thế.</string>
-
     <!-- WidgetStudio -->
     <string name="widget_studio_add_to_home">Thêm</string>
     <string name="widget_studio_add_unsupported">Trình chạy không hỗ trợ thêm tiện ích từ ứng dụng. Nhấn giữ màn hình chính và mở Tiện ích.</string>
@@ -1036,7 +999,6 @@
     <string name="widget_studio_title">Widget Studio</string>
     <string name="widget_studio_your_widgets">Trên màn hình chính</string>
     <string name="widget_studio_your_widgets_hint">Nhấn vào tiện ích để tùy chỉnh. Mỗi tiện ích giữ diện mạo riêng.</string>
-
     <!-- YouTubeMusicSkin -->
     <string name="you_tube_music_skin_about">Giới thiệu</string>
     <string name="you_tube_music_skin_daily_discovery">Khám phá mỗi ngày của bạn</string>
@@ -1066,7 +1028,6 @@
     <string name="you_tube_music_skin_subscribe">Đăng ký</string>
     <string name="you_tube_music_skin_up_next">Tiếp theo</string>
     <string name="you_tube_music_skin_video">Video</string>
-
     <!-- YoutubeMusicHome -->
     <string name="youtube_music_home_created_by_you">Do bạn tạo</string>
     <string name="youtube_music_home_load_failed">Không thể tải nhạc của bạn.</string>
@@ -1076,7 +1037,6 @@
     <string name="youtube_music_home_session_expired">Phiên YouTube Music của bạn đã hết hạn.</string>
     <string name="youtube_music_home_source">Từ tài khoản YouTube Music của bạn</string>
     <string name="youtube_music_home_title">Nhạc của bạn</string>
-
     <!-- YoutubeMusicLink -->
     <string name="youtube_music_link_active">Đang dùng</string>
     <string name="youtube_music_link_add_account">Thêm tài khoản</string>
@@ -1129,7 +1089,6 @@
     <string name="youtube_music_link_unreachable">Không thể kết nối với máy tính. Hãy kiểm tra cả hai cùng một mạng và mã vẫn còn trên màn hình.</string>
     <string name="youtube_music_link_use_account">Dùng tài khoản này</string>
     <string name="youtube_music_link_waiting">Đang chờ điện thoại</string>
-
     <!-- YoutubeMusic -->
     <string name="youtube_music_accounts">Tài khoản</string>
     <string name="youtube_music_add_account">Thêm tài khoản</string>
