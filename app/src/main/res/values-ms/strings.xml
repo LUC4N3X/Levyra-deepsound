@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Menyambung ke pemain</string>
     <string name="car_now_playing">Sedang dimainkan</string>
     <string name="car_queue">Baris gilir</string>
-    <string name="notification_favorite_add">Tambah ke kegemaran</string>
-    <string name="notification_favorite_remove">Alih keluar daripada kegemaran</string>
-    <string name="notification_shuffle_enable">Hidupkan main rawak</string>
-    <string name="notification_shuffle_disable">Matikan main rawak</string>
-    <string name="notification_repeat_off">Ulang dimatikan</string>
-    <string name="notification_repeat_all">Ulang semua</string>
-    <string name="notification_repeat_one">Ulang satu</string>
-    <string name="tile_recognize_music">Kenal pasti muzik</string>
-    <string name="tile_playback">Pemutaran</string>
-    <string name="shortcut_search">Cari</string>
-    <string name="shortcut_library">Pustaka</string>
-    <string name="shortcut_recognition">Kenal pasti muzik</string>
-    <string name="shortcut_resume">Sambung main semula</string>
-    <string name="widget_original_label">Asal (lalai)</string>
-    <string name="widget_studio_mini_desc">Pemain padat dengan kulit album</string>
-    <string name="widget_studio_slim_desc">Kawalan nipis dalam satu baris</string>
-    <string name="widget_studio_expressive_desc">Pemain penuh dengan kemajuan</string>
-    <string name="widget_studio_hero_desc">Kulit album besar, pemain premium</string>
-    <string name="widget_studio_immersive_desc">Kulit album, baris gilir, lirik dan banyak lagi</string>
-    <string name="widget_studio_vinyl_desc">Pemain dengan kulit album gaya piring hitam</string>
-    <string name="widget_studio_quick_desc">Flow, kegemaran, muat turun dan banyak lagi</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Muzik dioptimumkan untuk Android Auto</string>
     <string name="car_home_subtitle">Campuran pantas, luar talian dan carta</string>
@@ -75,8 +54,30 @@
     <string name="car_album_unavailable">Album tidak tersedia</string>
     <string name="car_artist_unavailable">Artis tidak tersedia</string>
     <string name="car_item_unavailable">Item tidak tersedia</string>
-    <string name="car_artist_folder_subtitle">Lagu, kegemaran dan cadangan</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="other">%1$d lagu</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Lagu, kegemaran dan cadangan</string>
+    <string name="notification_favorite_add">Tambah ke kegemaran</string>
+    <string name="notification_favorite_remove">Alih keluar daripada kegemaran</string>
+    <string name="notification_shuffle_enable">Hidupkan main rawak</string>
+    <string name="notification_shuffle_disable">Matikan main rawak</string>
+    <string name="notification_repeat_off">Ulang dimatikan</string>
+    <string name="notification_repeat_all">Ulang semua</string>
+    <string name="notification_repeat_one">Ulang satu</string>
+    <string name="tile_recognize_music">Kenal pasti muzik</string>
+    <string name="tile_playback">Pemutaran</string>
+    <string name="shortcut_search">Cari</string>
+    <string name="shortcut_library">Pustaka</string>
+    <string name="shortcut_recognition">Kenal pasti muzik</string>
+    <string name="shortcut_resume">Sambung main semula</string>
+    <string name="widget_original_label">Asal (lalai)</string>
+    <string name="widget_studio_mini_desc">Pemain padat dengan kulit album</string>
+    <string name="widget_studio_slim_desc">Kawalan nipis dalam satu baris</string>
+    <string name="widget_studio_expressive_desc">Pemain penuh dengan kemajuan</string>
+    <string name="widget_studio_hero_desc">Kulit album besar, pemain premium</string>
+    <string name="widget_studio_immersive_desc">Kulit album, baris gilir, lirik dan banyak lagi</string>
+    <string name="widget_studio_vinyl_desc">Pemain dengan kulit album gaya piring hitam</string>
+    <string name="widget_studio_quick_desc">Flow, kegemaran, muat turun dan banyak lagi</string>
 </resources>
