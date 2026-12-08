@@ -24,27 +24,6 @@
     <string name="car_connecting_player">กำลังเชื่อมต่อกับเครื่องเล่น</string>
     <string name="car_now_playing">กำลังเล่น</string>
     <string name="car_queue">คิว</string>
-    <string name="notification_favorite_add">เพิ่มในรายการโปรด</string>
-    <string name="notification_favorite_remove">นำออกจากรายการโปรด</string>
-    <string name="notification_shuffle_enable">เปิดการสุ่มเพลง</string>
-    <string name="notification_shuffle_disable">ปิดการสุ่มเพลง</string>
-    <string name="notification_repeat_off">ปิดการเล่นซ้ำ</string>
-    <string name="notification_repeat_all">เล่นซ้ำทั้งหมด</string>
-    <string name="notification_repeat_one">เล่นซ้ำเพลงเดียว</string>
-    <string name="tile_recognize_music">ระบุเพลง</string>
-    <string name="tile_playback">การเล่น</string>
-    <string name="shortcut_search">ค้นหา</string>
-    <string name="shortcut_library">คลัง</string>
-    <string name="shortcut_recognition">ระบุเพลง</string>
-    <string name="shortcut_resume">เล่นต่อ</string>
-    <string name="widget_original_label">ต้นฉบับ (ค่าเริ่มต้น)</string>
-    <string name="widget_studio_mini_desc">เพลเยอร์ขนาดกะทัดรัดพร้อมปก</string>
-    <string name="widget_studio_slim_desc">ปุ่มควบคุมแบบบางในแถวเดียว</string>
-    <string name="widget_studio_expressive_desc">เพลเยอร์เต็มรูปแบบพร้อมความคืบหน้า</string>
-    <string name="widget_studio_hero_desc">ปกขนาดใหญ่ เพลเยอร์พรีเมียม</string>
-    <string name="widget_studio_immersive_desc">ปก คิว เนื้อเพลง และอื่นๆ</string>
-    <string name="widget_studio_vinyl_desc">เพลเยอร์พร้อมปกสไตล์แผ่นเสียง</string>
-    <string name="widget_studio_quick_desc">Flow รายการโปรด ดาวน์โหลด และอื่นๆ</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">เพลงที่ปรับให้เหมาะกับ Android Auto</string>
     <string name="car_home_subtitle">มิกซ์ด่วน ออฟไลน์ และชาร์ต</string>
@@ -75,8 +54,30 @@
     <string name="car_album_unavailable">อัลบั้มไม่พร้อมใช้งาน</string>
     <string name="car_artist_unavailable">ศิลปินไม่พร้อมใช้งาน</string>
     <string name="car_item_unavailable">รายการไม่พร้อมใช้งาน</string>
-    <string name="car_artist_folder_subtitle">เพลง รายการโปรด และคำแนะนำ</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="other">%1$d เพลง</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">เพลง รายการโปรด และคำแนะนำ</string>
+    <string name="notification_favorite_add">เพิ่มในรายการโปรด</string>
+    <string name="notification_favorite_remove">นำออกจากรายการโปรด</string>
+    <string name="notification_shuffle_enable">เปิดการสุ่มเพลง</string>
+    <string name="notification_shuffle_disable">ปิดการสุ่มเพลง</string>
+    <string name="notification_repeat_off">ปิดการเล่นซ้ำ</string>
+    <string name="notification_repeat_all">เล่นซ้ำทั้งหมด</string>
+    <string name="notification_repeat_one">เล่นซ้ำเพลงเดียว</string>
+    <string name="tile_recognize_music">ระบุเพลง</string>
+    <string name="tile_playback">การเล่น</string>
+    <string name="shortcut_search">ค้นหา</string>
+    <string name="shortcut_library">คลัง</string>
+    <string name="shortcut_recognition">ระบุเพลง</string>
+    <string name="shortcut_resume">เล่นต่อ</string>
+    <string name="widget_original_label">ต้นฉบับ (ค่าเริ่มต้น)</string>
+    <string name="widget_studio_mini_desc">เพลเยอร์ขนาดกะทัดรัดพร้อมปก</string>
+    <string name="widget_studio_slim_desc">ปุ่มควบคุมแบบบางในแถวเดียว</string>
+    <string name="widget_studio_expressive_desc">เพลเยอร์เต็มรูปแบบพร้อมความคืบหน้า</string>
+    <string name="widget_studio_hero_desc">ปกขนาดใหญ่ เพลเยอร์พรีเมียม</string>
+    <string name="widget_studio_immersive_desc">ปก คิว เนื้อเพลง และอื่นๆ</string>
+    <string name="widget_studio_vinyl_desc">เพลเยอร์พร้อมปกสไตล์แผ่นเสียง</string>
+    <string name="widget_studio_quick_desc">Flow รายการโปรด ดาวน์โหลด และอื่นๆ</string>
 </resources>
