@@ -3361,7 +3361,7 @@ fun LevyraApp(
                     LaunchedEffect(Unit) { viewModel.dismissYoutubeMusicIntro() }
                 } else {
                     com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicIntroSheet(
-                        copy = com.luc4n3x.levyra.ui.i18n.LevyraOnboardingYoutubeMusicStrings.forCode(state.languageCode),
+                        copy = com.luc4n3x.levyra.ui.i18n.LevyraOnboardingYoutubeMusicStrings.forCode(currentStrings.code),
                         onConnect = {
                             viewModel.dismissYoutubeMusicIntro()
                             showYoutubeMusic = true

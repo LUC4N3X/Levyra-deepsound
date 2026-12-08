@@ -284,7 +284,8 @@ fun preloadDesktopStrings(language: AppLanguage) {
 @Composable
 fun rememberDesktopStrings(
     language: AppLanguage,
-    displayName: String = ""
+    displayName: String = "",
+    hour: Int = LocalTime.now().hour
 ): LevyraStrings? {
     var loadedLanguage by remember {
         mutableStateOf(
@@ -304,7 +305,7 @@ fun rememberDesktopStrings(
         }
     }
     val active = loadedLanguage ?: return null
-    return remember(active, displayName) { stringsFor(active, displayName) }
+    return remember(active, displayName, hour) { stringsFor(active, displayName, hour) }
 }
 
 fun stringsFor(

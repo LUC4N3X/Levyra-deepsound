@@ -110,6 +110,13 @@ class DesktopStringsTest {
     }
 
     @Test
+    fun homeGreetingReflectsDayPartHour() {
+        val morning = stringsFor(AppLanguage.ENGLISH, "Luca", 9)
+        val evening = stringsFor(AppLanguage.ENGLISH, "Luca", 21)
+        assertNotEquals(morning.homeGreeting, evening.homeGreeting)
+    }
+
+    @Test
     fun rtlLanguagesRemainMarkedForBidirectionalLayout() {
         assertTrue(AppLanguage.ARABIC.isRtl)
         assertTrue(AppLanguage.HEBREW.isRtl)
