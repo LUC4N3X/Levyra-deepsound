@@ -24,27 +24,6 @@
     <string name="car_connecting_player">Csatlakozás a lejátszóhoz</string>
     <string name="car_now_playing">Most szól</string>
     <string name="car_queue">Lejátszási sor</string>
-    <string name="notification_favorite_add">Hozzáadás a kedvencekhez</string>
-    <string name="notification_favorite_remove">Eltávolítás a kedvencek közül</string>
-    <string name="notification_shuffle_enable">Véletlenszerű lejátszás bekapcsolása</string>
-    <string name="notification_shuffle_disable">Véletlenszerű lejátszás kikapcsolása</string>
-    <string name="notification_repeat_off">Ismétlés ki</string>
-    <string name="notification_repeat_all">Összes ismétlése</string>
-    <string name="notification_repeat_one">Egy szám ismétlése</string>
-    <string name="tile_recognize_music">Zene felismerése</string>
-    <string name="tile_playback">Lejátszás</string>
-    <string name="shortcut_search">Keresés</string>
-    <string name="shortcut_library">Könyvtár</string>
-    <string name="shortcut_recognition">Zene felismerése</string>
-    <string name="shortcut_resume">Lejátszás folytatása</string>
-    <string name="widget_original_label">Eredeti (alapértelmezett)</string>
-    <string name="widget_studio_mini_desc">Kompakt lejátszó borítóval</string>
-    <string name="widget_studio_slim_desc">Vékony vezérlők egy sorban</string>
-    <string name="widget_studio_expressive_desc">Teljes lejátszó előrehaladással</string>
-    <string name="widget_studio_hero_desc">Nagy borító, prémium lejátszó</string>
-    <string name="widget_studio_immersive_desc">Borító, sor, dalszöveg és más</string>
-    <string name="widget_studio_vinyl_desc">Bakelit stílusú lejátszó borítóval</string>
-    <string name="widget_studio_quick_desc">Flow, kedvencek, letöltések és más</string>
     <!-- Android Auto browse tree -->
     <string name="car_root_subtitle">Android Autóra optimalizált zene</string>
     <string name="car_home_subtitle">Gyors mixek, offline és toplisták</string>
@@ -75,9 +54,31 @@
     <string name="car_album_unavailable">Az album nem érhető el</string>
     <string name="car_artist_unavailable">Az előadó nem érhető el</string>
     <string name="car_item_unavailable">Az elem nem érhető el</string>
-    <string name="car_artist_folder_subtitle">Számok, kedvencek és javaslatok</string>
+    <!-- Android Auto dynamic strings -->
     <plurals name="car_tracks_count">
         <item quantity="one">%1$d szám</item>
         <item quantity="other">%1$d szám</item>
     </plurals>
+    <string name="car_artist_folder_subtitle">Számok, kedvencek és javaslatok</string>
+    <string name="notification_favorite_add">Hozzáadás a kedvencekhez</string>
+    <string name="notification_favorite_remove">Eltávolítás a kedvencek közül</string>
+    <string name="notification_shuffle_enable">Véletlenszerű lejátszás bekapcsolása</string>
+    <string name="notification_shuffle_disable">Véletlenszerű lejátszás kikapcsolása</string>
+    <string name="notification_repeat_off">Ismétlés ki</string>
+    <string name="notification_repeat_all">Összes ismétlése</string>
+    <string name="notification_repeat_one">Egy szám ismétlése</string>
+    <string name="tile_recognize_music">Zene felismerése</string>
+    <string name="tile_playback">Lejátszás</string>
+    <string name="shortcut_search">Keresés</string>
+    <string name="shortcut_library">Könyvtár</string>
+    <string name="shortcut_recognition">Zene felismerése</string>
+    <string name="shortcut_resume">Lejátszás folytatása</string>
+    <string name="widget_original_label">Eredeti (alapértelmezett)</string>
+    <string name="widget_studio_mini_desc">Kompakt lejátszó borítóval</string>
+    <string name="widget_studio_slim_desc">Vékony vezérlők egy sorban</string>
+    <string name="widget_studio_expressive_desc">Teljes lejátszó előrehaladással</string>
+    <string name="widget_studio_hero_desc">Nagy borító, prémium lejátszó</string>
+    <string name="widget_studio_immersive_desc">Borító, sor, dalszöveg és más</string>
+    <string name="widget_studio_vinyl_desc">Bakelit stílusú lejátszó borítóval</string>
+    <string name="widget_studio_quick_desc">Flow, kedvencek, letöltések és más</string>
 </resources>
