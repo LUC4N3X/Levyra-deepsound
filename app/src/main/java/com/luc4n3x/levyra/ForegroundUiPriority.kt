@@ -3,7 +3,7 @@ package com.luc4n3x.levyra
 import android.os.Process
 
 internal object ForegroundUiPriority {
-    private const val FOREGROUND_UI_THREAD_PRIORITY = -20
+    internal const val FOREGROUND_UI_THREAD_PRIORITY = -20
 
     private var restorePriority: Int? = null
 

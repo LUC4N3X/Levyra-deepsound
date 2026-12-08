@@ -68,6 +68,13 @@ changes.
   collector; test "cover stuck" reports from those paths first.
 - Crossfade handoff uses the media clock and audible-start detection; emulator
   positions are bursty, so never judge alignment from one sample.
+- The visible activity runs its main thread at nice -20 (`ForegroundUiPriority`).
+  Media3 starts `ExoPlayer:Playback` at -16, where the whole DSP chain runs, so
+  UI bursts on app switch or split-screen resize starved it and caused short
+  stutters on slower SoCs (#1521). The primary, crossfade and Discovery preview
+  players call `raisePlaybackThreadPriority()` to match -20, the highest nice an
+  app can set; any new audible player must call it too.
+  Check with `adb shell ps -T -o tid,ni,comm -p <pid>`.
 - For stale-playback reports collect mediaId, state, playWhenReady, isPlaying,
   suppression reason, focus and route before claiming a fix.
 - Force a crash for crash-report tests with `adb shell am crash <main pid>`, not
