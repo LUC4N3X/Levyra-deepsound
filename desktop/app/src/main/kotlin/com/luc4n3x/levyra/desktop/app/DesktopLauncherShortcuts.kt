@@ -6,6 +6,7 @@ import com.sun.jna.Native
 import com.sun.jna.Pointer
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.charset.Charset
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
@@ -105,10 +106,12 @@ internal object DesktopLauncherShortcuts {
             builder.environment()["LEVYRA_ICON"] = location
             val process = builder.start()
             check(process.waitFor(30, TimeUnit.SECONDS)) {
-                process.destroyForcibly()
+                process.destroyForcibly().waitFor(5, TimeUnit.SECONDS)
                 "Shortcut update timed out"
             }
-            check(process.exitValue() == 0) { "Shortcut update failed (${process.exitValue()}): ${Files.readString(output).trim()}" }
+            check(process.exitValue() == 0) {
+                "Shortcut update failed (${process.exitValue()}): ${String(Files.readAllBytes(output), Charset.defaultCharset()).trim()}"
+            }
         } finally {
             Files.deleteIfExists(output)
         }
