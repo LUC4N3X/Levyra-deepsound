@@ -5,12 +5,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -54,6 +56,7 @@ import androidx.compose.material3.Icon
 private val StageShape = RoundedCornerShape(28.dp)
 private val WallpaperShape = RoundedCornerShape(20.dp)
 private val TileShape = RoundedCornerShape(20.dp)
+private val StageSideBySideMinWidth = 560.dp
 private val DarkWallpaper = listOf(Color(0xFF262633), Color(0xFF0C0C12))
 private val LightWallpaper = listOf(Color(0xFFF6F4FA), Color(0xFFDAD6E6))
 
@@ -109,10 +112,7 @@ private fun IconStage(
     onApply: () -> Unit
 ) {
     val scheme = MaterialTheme.colorScheme
-    val inUse = preview == selected
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .clip(StageShape)
@@ -120,40 +120,65 @@ private fun IconStage(
             .border(1.dp, scheme.outlineVariant.copy(alpha = 0.35f), StageShape)
             .padding(20.dp)
     ) {
-        WallpaperMock(preview, appName, DarkWallpaper, Color.White)
-        WallpaperMock(preview, appName, LightWallpaper, Color(0xFF1B1B22))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f)) {
-            Text(
-                copy.name(preview),
-                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = scheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                "${copy.family(preview.family)} · ${copy[if (inUse) IconStudioText.InUse else IconStudioText.Preview]}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSurfaceVariant
-            )
-            Button(onClick = onApply, enabled = !inUse, modifier = Modifier.heightIn(min = 40.dp)) {
-                if (inUse) {
-                    Icon(OfflineIcons.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(8.dp))
-                }
-                Text(copy[if (inUse) IconStudioText.InUse else IconStudioText.Apply])
+        if (maxWidth >= StageSideBySideMinWidth) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                WallpaperMock(preview, appName, DarkWallpaper, Color.White, Modifier.size(width = 150.dp, height = 136.dp))
+                WallpaperMock(preview, appName, LightWallpaper, Color(0xFF1B1B22), Modifier.size(width = 150.dp, height = 136.dp))
+                StageControls(copy, note, preview, selected, onApply, Modifier.weight(1f))
             }
-            Text(note, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    WallpaperMock(preview, appName, DarkWallpaper, Color.White, Modifier.weight(1f).height(136.dp))
+                    WallpaperMock(preview, appName, LightWallpaper, Color(0xFF1B1B22), Modifier.weight(1f).height(136.dp))
+                }
+                StageControls(copy, note, preview, selected, onApply, Modifier.fillMaxWidth())
+            }
         }
     }
 }
 
 @Composable
-private fun WallpaperMock(icon: LevyraAppIcon, appName: String, colors: List<Color>, labelColor: Color) {
+private fun StageControls(
+    copy: IconStudioCopy,
+    note: String,
+    preview: LevyraAppIcon,
+    selected: LevyraAppIcon,
+    onApply: () -> Unit,
+    modifier: Modifier
+) {
+    val scheme = MaterialTheme.colorScheme
+    val inUse = preview == selected
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = modifier) {
+        Text(
+            copy.name(preview),
+            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            color = scheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            "${copy.family(preview.family)} · ${copy[if (inUse) IconStudioText.InUse else IconStudioText.Preview]}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = scheme.onSurfaceVariant
+        )
+        Button(onClick = onApply, enabled = !inUse, modifier = Modifier.heightIn(min = 40.dp)) {
+            if (inUse) {
+                Icon(OfflineIcons.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(copy[if (inUse) IconStudioText.InUse else IconStudioText.Apply])
+        }
+        Text(note, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun WallpaperMock(icon: LevyraAppIcon, appName: String, colors: List<Color>, labelColor: Color, modifier: Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier
-            .size(width = 150.dp, height = 136.dp)
+        modifier = modifier
             .clip(WallpaperShape)
             .background(Brush.verticalGradient(colors))
     ) {

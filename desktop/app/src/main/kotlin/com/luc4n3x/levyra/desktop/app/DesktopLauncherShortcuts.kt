@@ -23,6 +23,7 @@ internal object DesktopLauncherShortcuts {
 
     private val windowsScript = listOf(
         "\$shell = New-Object -ComObject WScript.Shell",
+        "\$failed = @()",
         "\$roots = @([Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop'), " +
             "(Join-Path \$env:APPDATA 'Microsoft\\Internet Explorer\\Quick Launch\\User Pinned\\TaskBar'), " +
             "(Join-Path \$env:APPDATA 'Microsoft\\Internet Explorer\\Quick Launch\\User Pinned\\StartMenu'))",
@@ -30,7 +31,9 @@ internal object DesktopLauncherShortcuts {
             "foreach (\$file in Get-ChildItem -LiteralPath \$root -Filter '*.lnk' -Recurse -ErrorAction SilentlyContinue) { " +
             "try { \$link = \$shell.CreateShortcut(\$file.FullName); " +
             "if (\$link.TargetPath -ieq \$env:LEVYRA_EXE -and \$link.IconLocation -ne \$env:LEVYRA_ICON) { " +
-            "\$link.IconLocation = \$env:LEVYRA_ICON; \$link.Save() } } catch { } } }"
+            "\$link.IconLocation = \$env:LEVYRA_ICON; \$link.Save() } } " +
+            "catch { \$failed += \$file.FullName + ': ' + \$_.Exception.Message } } }",
+        "if (\$failed.Count -gt 0) { [Console]::Out.WriteLine(\$failed -join [Environment]::NewLine); exit 1 }"
     ).joinToString("; ")
 
     @Synchronized
@@ -45,7 +48,7 @@ internal object DesktopLauncherShortcuts {
             }
             if (!applied) return
             if (icon.isDefault) Files.deleteIfExists(marker) else writeAtomically(marker, icon.id.toByteArray())
-        }.onFailure { logger.log(System.Logger.Level.DEBUG, "Launcher shortcut icon unavailable", it) }
+        }.onFailure { logger.log(System.Logger.Level.WARNING, "Launcher shortcut icon not applied", it) }
     }
 
     fun icoFromPng(png: ByteArray): ByteArray {
@@ -93,18 +96,24 @@ internal object DesktopLauncherShortcuts {
             writeAtomically(file, icoFromPng(png))
             "${file.toAbsolutePath()},0"
         }
-        val builder = ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", windowsScript)
-            .redirectErrorStream(true)
-            .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-        builder.environment()["LEVYRA_EXE"] = executable
-        builder.environment()["LEVYRA_ICON"] = location
-        val process = builder.start()
-        if (!process.waitFor(30, TimeUnit.SECONDS)) {
-            process.destroyForcibly()
-            return false
+        val output = Files.createTempFile(Files.createDirectories(root.resolve("icons")), ".shortcuts-", ".log")
+        try {
+            val builder = ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", windowsScript)
+                .redirectErrorStream(true)
+                .redirectOutput(output.toFile())
+            builder.environment()["LEVYRA_EXE"] = executable
+            builder.environment()["LEVYRA_ICON"] = location
+            val process = builder.start()
+            check(process.waitFor(30, TimeUnit.SECONDS)) {
+                process.destroyForcibly()
+                "Shortcut update timed out"
+            }
+            check(process.exitValue() == 0) { "Shortcut update failed (${process.exitValue()}): ${Files.readString(output).trim()}" }
+        } finally {
+            Files.deleteIfExists(output)
         }
-        if (process.exitValue() != 0) return false
         runCatching { Native.load("shell32", ShellNotify::class.java).SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, null, null) }
+            .onFailure { logger.log(System.Logger.Level.DEBUG, "Shell icon refresh unavailable", it) }
         return true
     }
 
