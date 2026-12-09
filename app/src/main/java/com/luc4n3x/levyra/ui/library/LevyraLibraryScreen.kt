@@ -96,6 +96,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.playableTrackCount
@@ -150,9 +151,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.statusBars
 import com.luc4n3x.levyra.ui.glassBackdropSource
+import com.luc4n3x.levyra.ui.listEntrance
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -909,6 +912,7 @@ private fun LevyraLibraryBrowseScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            with(listEntrance(this, listState, placement = true)) {
             if (spotifyOverview) item(key = "library-title") {
                 SpotifyLibraryHeader(spotifyLabels, spotifyActions)
             } else item(key = "library-title") {
@@ -1709,6 +1713,7 @@ private fun LevyraLibraryBrowseScreen(
                     }
                 }
             }
+            }
         }
 
         if (libraryFrost) com.luc4n3x.levyra.ui.components.LevyraScrolledTopBar(libraryGlass, listState)
@@ -1807,8 +1812,8 @@ private fun LevyraLibraryBrowseScreen(
         val shownCollection = rememberLastNonNull(openCollection)
         AnimatedVisibility(
             visible = openCollection != null,
-            enter = LevyraMotion.pageEnter(state.animationsEnabled),
-            exit = LevyraMotion.pageExit(state.animationsEnabled)
+            enter = LevyraMotion.pageEnter(state.animationsEnabled, LocalLayoutDirection.current == LayoutDirection.Rtl),
+            exit = LevyraMotion.pageExit(state.animationsEnabled, LocalLayoutDirection.current == LayoutDirection.Rtl)
         ) {
             shownCollection?.let { collection ->
                 PersonalCollectionScreen(
@@ -1826,8 +1831,8 @@ private fun LevyraLibraryBrowseScreen(
         val shownSmartCollection = rememberLastNonNull(openSmartCollectionName)
         AnimatedVisibility(
             visible = openSmartCollectionName != null,
-            enter = LevyraMotion.pageEnter(state.animationsEnabled),
-            exit = LevyraMotion.pageExit(state.animationsEnabled)
+            enter = LevyraMotion.pageEnter(state.animationsEnabled, LocalLayoutDirection.current == LayoutDirection.Rtl),
+            exit = LevyraMotion.pageExit(state.animationsEnabled, LocalLayoutDirection.current == LayoutDirection.Rtl)
         ) {
             shownSmartCollection?.let { collectionId ->
                 SmartCollectionDetail(
@@ -2151,6 +2156,7 @@ internal fun LevyraPlaylistDetailScreen(
                     bottom = if (selectionActive) 220.dp else levyraTabContentBottomPadding(state.currentTrack != null)
                 )
             ) {
+                with(listEntrance(this, playlistListState, placement = true)) {
                 if (reorderMode) {
                     item(key = "playlist-detail-reorder-hint") {
                         Text(
@@ -2375,6 +2381,7 @@ internal fun LevyraPlaylistDetailScreen(
                             }
                         }
                     }
+                }
                 }
             }
         }

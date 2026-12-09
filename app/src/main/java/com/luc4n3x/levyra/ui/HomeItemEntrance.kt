@@ -1,12 +1,16 @@
 package com.luc4n3x.levyra.ui
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
@@ -14,11 +18,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.luc4n3x.levyra.domain.FluidMotion
+import com.luc4n3x.levyra.domain.ListEntranceStyle
 import com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import kotlinx.coroutines.delay
@@ -46,8 +54,96 @@ private object HomeEntranceSequence {
     }
 }
 
+@Immutable
+data class ListEntrance(
+    val style: ListEntranceStyle = ListEntranceStyle.Default,
+    val onlyFirst: Boolean = false
+)
+
+internal val LocalListEntrance = staticCompositionLocalOf { ListEntrance() }
+
+private object ListEntranceSequence {
+    private var lastNanos = 0L
+    private var order = 0
+
+    fun next(nowNanos: Long): Int {
+        if (nowNanos - lastNanos > FluidMotion.CascadeBurstGapMillis * 1_000_000L) order = 0
+        lastNanos = nowNanos
+        return order++
+    }
+}
+
+@Composable
+internal fun rememberListEntranceModifier(listState: LazyListState?, shown: Boolean = false): Modifier {
+    val entrance = LocalListEntrance.current
+    val style = entrance.style
+    if (!style.custom || !LocalAnimationsEnabled.current || !LocalLevyraVisualCapabilities.current.decorativeMotion) return Modifier
+    val scrolling = remember { Snapshot.withoutReadObservation { listState?.isScrollInProgress == true } }
+    val forward = remember { Snapshot.withoutReadObservation { listState?.lastScrolledForward ?: true } }
+    val skip = shown || scrolling && (entrance.onlyFirst || !forward)
+    val order = remember { if (scrolling) 0 else ListEntranceSequence.next(System.nanoTime()) }
+    val progress = remember { Animatable(if (skip) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (progress.value < 1f) {
+            delay(FluidMotion.cascadeDelayMillis(order, style))
+            progress.animateTo(1f, tween(style.durationMillis, easing = LinearEasing))
+        }
+    }
+    return Modifier.graphicsLayer {
+        val frame = style.frame(progress.value)
+        alpha = frame.alpha
+        scaleX = frame.scale
+        scaleY = frame.scale
+        translationX = frame.offsetXFraction * size.width
+        translationY = frame.offsetYFraction * size.height
+        transformOrigin = TransformOrigin(0f, 0f)
+        compositingStrategy = CompositingStrategy.ModulateAlpha
+    }
+}
+
+@Composable
+internal fun ListEntranceItem(
+    listState: LazyListState?,
+    placement: Modifier = Modifier,
+    shown: Boolean = false,
+    content: @Composable () -> Unit
+) {
+    val entrance = rememberListEntranceModifier(listState, shown)
+    if (entrance === Modifier) content() else Column(placement.then(entrance)) { content() }
+}
+
+internal fun listEntrance(scope: LazyListScope, listState: LazyListState, placement: Boolean = false): LazyListScope =
+    ListEntranceLazyListScope(scope, listState, placement)
+
+private class ListEntranceLazyListScope(
+    private val delegate: LazyListScope,
+    private val listState: LazyListState,
+    private val placement: Boolean
+) : LazyListScope by delegate {
+    override fun item(key: Any?, contentType: Any?, content: @Composable LazyItemScope.() -> Unit) {
+        val state = listState
+        val animatePlacement = placement
+        delegate.item(key, contentType) {
+            ListEntranceItem(state, if (animatePlacement) Modifier.animateItem() else Modifier) { content() }
+        }
+    }
+
+    override fun items(
+        count: Int,
+        key: ((index: Int) -> Any)?,
+        contentType: (index: Int) -> Any?,
+        itemContent: @Composable LazyItemScope.(index: Int) -> Unit
+    ) {
+        val state = listState
+        val animatePlacement = placement
+        delegate.items(count, key, contentType) { index ->
+            ListEntranceItem(state, if (animatePlacement) Modifier.animateItem() else Modifier) { itemContent(index) }
+        }
+    }
+}
+
 internal fun homeEntrance(scope: LazyListScope, listState: LazyListState): LazyListScope =
-    if (LevyraIsDefaultSkin) HomeEntranceLazyListScope(scope, listState) else scope
+    if (LevyraIsDefaultSkin) HomeEntranceLazyListScope(scope, listState) else ListEntranceLazyListScope(scope, listState, placement = true)
 
 private class HomeEntranceLazyListScope(
     private val delegate: LazyListScope,
@@ -92,8 +188,20 @@ internal fun LazyRevealItem(
     revealKey: Any? = null,
     content: @Composable () -> Unit
 ) {
+    val listStyle = LocalListEntrance.current.style
+    if (listStyle.custom) {
+        val memoryKey = revealKey?.takeIf { revealed != null }
+        val shown = remember { memoryKey != null && revealed?.seen(memoryKey) == true }
+        if (memoryKey != null) LaunchedEffect(memoryKey) { revealed?.markSeen(memoryKey) }
+        ListEntranceItem(listState, itemMotion, shown, content)
+        return
+    }
     if (!LocalAnimationsEnabled.current || !LevyraIsDefaultSkin || !LocalLevyraVisualCapabilities.current.decorativeMotion) {
         content()
+        return
+    }
+    if (listStyle == ListEntranceStyle.None) {
+        if (itemMotion === Modifier) content() else Box(itemMotion) { content() }
         return
     }
     val revealedByScroll = remember { Snapshot.withoutReadObservation { listState.isScrollInProgress } }

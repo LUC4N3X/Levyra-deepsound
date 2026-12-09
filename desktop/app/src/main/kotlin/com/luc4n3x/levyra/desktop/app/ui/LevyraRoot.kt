@@ -43,6 +43,8 @@ import com.luc4n3x.levyra.desktop.app.AppInfo
 import com.luc4n3x.levyra.desktop.app.state.Destination
 import com.luc4n3x.levyra.desktop.app.state.LevyraAppModel
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.app.ui.components.DesktopListEntrance
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalDesktopListEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.DownloadActions
 import com.luc4n3x.levyra.desktop.app.ui.components.DownloadProgressCapsule
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalDownloadActions
@@ -232,7 +234,11 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
             LocalStrings provides strings,
             LocalAccentColor provides MaterialTheme.colorScheme.primary,
             LocalLayoutDirection provides layoutDirection,
-            LocalDownloadActions provides downloadActions
+            LocalDownloadActions provides downloadActions,
+            LocalDesktopListEntrance provides DesktopListEntrance(
+                com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(settings.listEntrance),
+                settings.listEntranceOnlyFirst
+            )
         ) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -309,7 +315,15 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                         AnimatedContent(
                                             targetState = destination,
                                             modifier = Modifier.fillMaxSize(),
-                                            transitionSpec = { LevyraMotion.destinationSwap() },
+                                            transitionSpec = {
+                                                when {
+                                                    targetState == Destination.NOW_PLAYING -> LevyraMotion.sheetRise()
+                                                    initialState == Destination.NOW_PLAYING -> LevyraMotion.sheetFall()
+                                                    targetState in PushDestinations -> LevyraMotion.push(forward = true, rtl = layoutDirection == LayoutDirection.Rtl)
+                                                    initialState in PushDestinations -> LevyraMotion.push(forward = false, rtl = layoutDirection == LayoutDirection.Rtl)
+                                                    else -> LevyraMotion.destinationSwap()
+                                                }
+                                            },
                                             label = "desktop-destination"
                                         ) { shown ->
                                             when (shown) {
@@ -1114,3 +1128,5 @@ private suspend fun openDirectory(path: String) = withContext(Dispatchers.IO) {
 private val ContentLayerShape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)
 private const val LOCAL_SEARCH_PREVIEW_LIMIT = 6
 private const val LOCAL_SEARCH_DEBOUNCE_MS = 140L
+
+private val PushDestinations = setOf(Destination.COLLECTION, Destination.PLAYLIST, Destination.CURATED)

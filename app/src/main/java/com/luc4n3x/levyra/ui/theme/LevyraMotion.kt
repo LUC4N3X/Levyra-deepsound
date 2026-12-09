@@ -36,6 +36,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import com.luc4n3x.levyra.domain.FluidMotion
+import com.luc4n3x.levyra.domain.accelerateDecelerate
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 
 @Immutable
@@ -50,8 +52,7 @@ data class LevyraSpring(
 }
 
 private const val PanelRestScale = 0.98f
-private const val PageEnterScale = 0.965f
-private const val PageExitScale = 0.985f
+private val QueueSettleMillis = FluidMotion.settleMillis(1f, 0f)
 private const val TabEnterOffsetDivisor = 14
 private const val TabExitOffsetDivisor = 28
 private const val MiniArtworkEnterScale = 0.96f
@@ -73,6 +74,8 @@ object LevyraMotion {
         val Standard: Easing = CubicBezierEasing(0.3f, 0f, 0.1f, 1f)
         val Decelerate: Easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
         val Accelerate: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+        val QuinticOut: Easing = Easing { FluidMotion.quinticOut(it) }
+        val AccelerateDecelerate: Easing = Easing { accelerateDecelerate(it) }
     }
 
     object Scale {
@@ -177,6 +180,20 @@ object LevyraMotion {
             ExitTransition.None
         }
 
+    fun queueEnter(enabled: Boolean): EnterTransition =
+        if (enabled) {
+            slideInVertically(tween(QueueSettleMillis, easing = Easings.QuinticOut)) { it }
+        } else {
+            EnterTransition.None
+        }
+
+    fun queueExit(enabled: Boolean): ExitTransition =
+        if (enabled) {
+            slideOutVertically(tween(QueueSettleMillis, easing = Easings.QuinticOut)) { it }
+        } else {
+            ExitTransition.None
+        }
+
     fun dockRevealEnter(enabled: Boolean): EnterTransition =
         if (enabled) {
             expandVertically(spatial.spec(visibilityThreshold = IntSize.VisibilityThreshold), expandFrom = Alignment.Top)
@@ -209,22 +226,20 @@ object LevyraMotion {
             ExitTransition.None
         }
 
-    fun pageEnter(enabled: Boolean): EnterTransition =
+    fun pageEnter(enabled: Boolean, rtl: Boolean = false): EnterTransition =
         if (enabled && LevyraIsYouTubeMusic) {
             fadeIn(tween(YouTubeMusicDesign.fadeInMillis, easing = YouTubeMusicDesign.decelerateQuad))
         } else if (enabled) {
-            scaleIn(tween(Durations.Medium + 60, easing = Easings.Emphasized), initialScale = PageEnterScale) +
-                fadeIn(tween(Durations.Short + 20, easing = Easings.Decelerate))
+            slideInHorizontally(tween(FluidMotion.PushMillis, easing = Easings.AccelerateDecelerate)) { if (rtl) -it else it }
         } else {
             EnterTransition.None
         }
 
-    fun pageExit(enabled: Boolean): ExitTransition =
+    fun pageExit(enabled: Boolean, rtl: Boolean = false): ExitTransition =
         if (enabled && LevyraIsYouTubeMusic) {
             fadeOut(tween(YouTubeMusicDesign.fadeOutMillis, easing = YouTubeMusicDesign.accelerateQuad))
         } else if (enabled) {
-            scaleOut(tween(Durations.Short, easing = Easings.Accelerate), targetScale = PageExitScale) +
-                fadeOut(tween(Durations.Short - 20, easing = Easings.Standard))
+            slideOutHorizontally(tween(FluidMotion.PushMillis, easing = Easings.AccelerateDecelerate)) { if (rtl) -it else it }
         } else {
             ExitTransition.None
         }

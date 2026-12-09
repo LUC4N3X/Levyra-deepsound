@@ -181,6 +181,7 @@ internal fun LiveRadioScreen(
                 bottom = 190.dp
             )
         ) {
+            with(listEntrance(this, radioListState)) {
             leadingItems?.invoke(this)
             item(key = "live-radio-intro") {
                 RadioHero(
@@ -428,6 +429,7 @@ internal fun LiveRadioScreen(
                         else Text(radioStrings.loadMore, color = LevyraMuted, fontSize = 13.sp)
                     }
                 }
+            }
             }
         }
 

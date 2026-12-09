@@ -184,7 +184,9 @@ data class DesktopSettings(
     val relayVisible: Boolean = true,
     val relayDeviceName: String = "",
     val playlistTrackSorts: Map<String, String> = emptyMap(),
-    val appIcon: String = ""
+    val appIcon: String = "",
+    val listEntrance: String = com.luc4n3x.levyra.domain.ListEntranceStyle.Default.storageValue,
+    val listEntranceOnlyFirst: Boolean = false
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 
@@ -210,7 +212,8 @@ data class DesktopSettings(
         equalizer = equalizer.sanitized(),
         outputLatencyOffsetMs = outputLatencyOffsetMs.coerceIn(-MAX_OUTPUT_LATENCY_OFFSET_MS, MAX_OUTPUT_LATENCY_OFFSET_MS),
         playlistTrackSorts = playlistTrackSorts.boundedPlaylistTrackSorts(),
-        appIcon = appIcon.trim().take(MAX_APP_ICON_ID_LENGTH)
+        appIcon = appIcon.trim().take(MAX_APP_ICON_ID_LENGTH),
+        listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(listEntrance).storageValue
     )
 
     companion object {

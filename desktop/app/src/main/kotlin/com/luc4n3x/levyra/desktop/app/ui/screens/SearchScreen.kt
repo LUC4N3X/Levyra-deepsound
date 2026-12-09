@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import com.luc4n3x.levyra.desktop.app.ui.components.listEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.ShelfRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -91,6 +92,7 @@ internal fun SearchScreen(
     onOpenMoodTile: (BrowseTile) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val resultsListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val strings = LocalStrings.current
     val accent = LocalAccentColor.current
 
@@ -200,10 +202,12 @@ internal fun SearchScreen(
             )
 
             state.page.tracks.isNotEmpty() -> LazyColumn(
+                state = resultsListState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                with(listEntrance(this, resultsListState)) {
                 itemsIndexed(state.page.tracks, key = { _, track -> track.id }) { index, track ->
                     TrackRow(
                         track = track,
@@ -225,6 +229,7 @@ internal fun SearchScreen(
                 }
                 if (state.loadingMore) {
                     item { LoadingRow(label = strings.loading) }
+                }
                 }
             }
 

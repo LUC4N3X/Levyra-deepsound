@@ -841,7 +841,6 @@ import com.luc4n3x.levyra.ui.player.PlayerMorphSlot
 import com.luc4n3x.levyra.ui.player.PlayerSwipeResult
 import com.luc4n3x.levyra.ui.player.PlayerVerticalResult
 import com.luc4n3x.levyra.ui.player.morphCornerRadius
-import com.luc4n3x.levyra.ui.player.playerBackgroundScale
 import com.luc4n3x.levyra.ui.player.playerChromeAlpha
 import com.luc4n3x.levyra.ui.player.playerExpansionFromDrag
 import com.luc4n3x.levyra.ui.player.playerAxisDragGestures

@@ -958,7 +958,6 @@ import com.luc4n3x.levyra.ui.player.PlayerMorphSlot
 import com.luc4n3x.levyra.ui.player.PlayerSwipeResult
 import com.luc4n3x.levyra.ui.player.PlayerVerticalResult
 import com.luc4n3x.levyra.ui.player.morphCornerRadius
-import com.luc4n3x.levyra.ui.player.playerBackgroundScale
 import com.luc4n3x.levyra.ui.player.playerChromeAlpha
 import com.luc4n3x.levyra.ui.player.playerExpansionFromDrag
 import com.luc4n3x.levyra.ui.player.playerAxisDragGestures
@@ -2188,8 +2187,8 @@ fun LevyraApp(
     val overlayExit = LevyraMotion.overlayExit(state.animationsEnabled)
     val panelEnter = LevyraMotion.panelEnter(state.animationsEnabled)
     val panelExit = LevyraMotion.panelExit(state.animationsEnabled)
-    val pageEnter = LevyraMotion.pageEnter(state.animationsEnabled)
-    val pageExit = LevyraMotion.pageExit(state.animationsEnabled)
+    val pageEnter = LevyraMotion.pageEnter(state.animationsEnabled, layoutDirection == LayoutDirection.Rtl)
+    val pageExit = LevyraMotion.pageExit(state.animationsEnabled, layoutDirection == LayoutDirection.Rtl)
     val detailUnderPlayer = state.selectedTab == LevyraTab.Player
     val detailEnter = if (detailUnderPlayer) EnterTransition.None else pageEnter
     val miniEnter = if (state.animationsEnabled) {
@@ -2402,6 +2401,7 @@ fun LevyraApp(
             rewind = { musicExperience = "rewind" }, health = { musicExperience = "health" }
         ),
         LocalAnimationsEnabled provides state.animationsEnabled,
+        LocalListEntrance provides ListEntrance(state.interfaceSettings.listEntrance, state.interfaceSettings.listEntranceOnlyFirst),
         com.luc4n3x.levyra.ui.lyrics.LocalLyricsCustomFontFamily provides
             com.luc4n3x.levyra.ui.lyrics.rememberLyricsFontFamily(state.lyricsStudioSettings.customFontId),
         LocalLivePlaybackPosition provides livePlaybackPosition,
@@ -2529,18 +2529,14 @@ fun LevyraApp(
                 playerCollapseCommitted = false
                 val target = resolvePlayerExpansionTarget(playerExpansion.value, velocity, wasExpanded)
                 val travelPx = morphAnchors.miniCardBounds?.top?.takeIf { it > 1f } ?: expansionTravelPx
-                val releaseVelocity = if (com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin && travelPx > 0f && velocity.isFinite()) {
-                    (-velocity / travelPx).coerceIn(-FlowReleaseVelocityLimit, FlowReleaseVelocityLimit)
-                } else {
-                    0f
-                }
+                val releaseVelocity = if (travelPx > 0f && velocity.isFinite()) -velocity / travelPx else 0f
                 expansionScope.launch {
                     if (target >= 1f) {
                         if (state.selectedTab != LevyraTab.Player) viewModel.selectTab(LevyraTab.Player)
-                        playerExpansion.animateTo(1f, playerStageSpec(playerExpansion.value, opening = true), initialVelocity = releaseVelocity.coerceAtLeast(0f))
+                        playerExpansion.animateTo(1f, playerStageSpec(playerExpansion.value, opening = true, velocity = releaseVelocity))
                     } else {
                         viewModel.revealPlayerReturnDetail()
-                        playerExpansion.animateTo(0f, playerStageSpec(playerExpansion.value, opening = false), initialVelocity = releaseVelocity.coerceAtMost(0f))
+                        playerExpansion.animateTo(0f, playerStageSpec(playerExpansion.value, opening = false, velocity = releaseVelocity))
                         if (state.selectedTab == LevyraTab.Player) viewModel.selectTab(backgroundTab)
                     }
                 }
@@ -2628,25 +2624,15 @@ fun LevyraApp(
                 { dockMiniMergeable && dockState.compact }
             }
             CompositionLocalProvider(LocalDockMiniMerged provides dockMiniMerged) {
+            val pushDepth = rememberPushDepth(
+                open = state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null,
+                animated = state.animationsEnabled
+            )
             if (!state.showOnboarding) AnimatedContent(
                 targetState = backgroundTab,
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        val expansion = expansionProvider()
-                        val depth = playerBackgroundScale(expansion)
-                        val recede = com.luc4n3x.levyra.ui.player.playerMotionProgress(expansion)
-                        alpha = if (expansion >= PlayerExpansionExpanded) 0f else 1f
-                        scaleX = depth
-                        scaleY = depth
-                        clip = recede > 0f
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(com.luc4n3x.levyra.ui.player.PlayerBackgroundCorner.toPx() * recede)
-                    }
-                    .drawWithContent {
-                        drawContent()
-                        val dim = com.luc4n3x.levyra.ui.player.playerBackgroundDim(expansionProvider())
-                        if (dim > 0f) drawRect(Color.Black.copy(alpha = dim))
-                    },
+                    .playerRecedeLayer(expansionProvider, pushDepth),
                 transitionSpec = {
                     val forward = targetState.ordinal >= initialState.ordinal
                     val rtl = layoutDirection == LayoutDirection.Rtl
@@ -3601,7 +3587,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showQueue, enter = panelEnter, exit = panelExit) {
+            AnimatedVisibility(visible = state.showQueue, enter = LevyraMotion.queueEnter(state.animationsEnabled), exit = LevyraMotion.queueExit(state.animationsEnabled)) {
                 val offlineLabel = LocalLevyraStrings.current.offline
                 QueueOverlay(
                     state = state,
@@ -5908,6 +5894,7 @@ private fun ArtistOverlay(
             contentPadding = PaddingValues(bottom = selection.listBottomPadding(if (appleClosingOwnsBottom) 0.dp else artistBottomPadding)),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+            with(listEntrance(this, artistListState)) {
             when {
                 state.artistLoading && profile == null -> {
                     item {
@@ -6119,6 +6106,7 @@ private fun ArtistOverlay(
                     }
                     artistClosingItems(artist, heroArtwork, strings, onOpenArtist, appleArtist, onOpenArtistByName, artistBottomPadding)
                 }
+            }
             }
         }
 
@@ -14318,6 +14306,7 @@ private fun SearchScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(if (appleLanding) AppleSearchGridGap else if (appleCatalog != null && !data.isEmpty) 0.dp else 3.dp)
         ) {
+            with(listEntrance(this, searchListState)) {
             if (queryClean.isEmpty() && LevyraIsSpotify && !spotifySearchFocus.value) {
                 spotifySearchBrowseItem(state, viewModel)
             } else if (appleLanding) {
@@ -14862,6 +14851,7 @@ private fun SearchScreen(
                         )
                     }
                 }
+            }
             }
         }
 
@@ -15434,6 +15424,7 @@ private fun LibraryScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = levyraTabContentBottomPadding(state.currentTrack != null)),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+            with(listEntrance(this, listState)) {
             item(key = "lib-header", contentType = "lib-header") {
                 LibraryHeader(
                     title = strings.libraryTitle,
@@ -15637,6 +15628,7 @@ private fun LibraryScreen(
                         )
                     }
                 }
+            }
             }
         }
 
@@ -16379,18 +16371,21 @@ private fun AddToPlaylistDialog(
 @Composable
 private fun PlaylistDetailOverlay(viewModel: LevyraViewModel, state: LevyraUiState) {
     val playlist = state.openPlaylist ?: return
+    val playlistDetailListState = rememberLazyListState()
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(LevyraInk)
     ) {
         LazyColumn(
+            state = playlistDetailListState,
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = levyraTabContentBottomPadding(state.currentTrack != null)),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            with(listEntrance(this, playlistDetailListState)) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LevyraBackButton(onClick = { viewModel.closePlaylist() }, contentDescription = LocalLevyraStrings.current.back)
@@ -16457,6 +16452,7 @@ private fun PlaylistDetailOverlay(viewModel: LevyraViewModel, state: LevyraUiSta
                         )
                     }
                 }
+            }
             }
         }
         state.currentTrack?.let { current ->
@@ -18952,6 +18948,7 @@ private fun SettingsOverlay(
                                 )
                             }
                             startupAnimationSettingItem(strings, interfaceSettings, onInterfaceSettings)
+                            listEntranceSettingItems(strings, interfaceSettings, onInterfaceSettings)
                             item {
                                 SettingsChoiceRow(
                                     icon = Icons.Rounded.Speed,
@@ -24519,6 +24516,7 @@ private fun ExploreScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(if (LevyraIsDefaultSkin) LevyraHomeDesign.SectionGap else 14.dp)
             ) {
+                with(listEntrance(this, listState)) {
                 if (editorialContent != null) item(key = "explore-editorial-title", contentType = "explore-editorial-title") {
                     LevyraTopLevelSearchRow(viewModel::openSearch, Modifier.padding(horizontal = HomeHorizontalInset)) { ExplorePageHeader(strings.exploreTitle, rememberExploreEditionDate(), Modifier.weight(1f)) }
                 }
@@ -24553,6 +24551,7 @@ private fun ExploreScreen(
                         onPlayTrack = onPlayFreshTrack,
                         trackActions = freshTrackActions
                     )
+                }
                 }
             }
             }
@@ -26042,7 +26041,6 @@ private fun LazyListScope.studioHomeFilteredSections(c: StudioHomeContext, flowS
 
 private const val MiniLandingArmExpansion = 0.5f
 private const val MiniLandingRestExpansion = 0.001f
-private const val FlowReleaseVelocityLimit = 12f
 private const val MiniReceiveExpansion = 0.3f
 private const val MiniReceiveOpenX = 0.035f
 private const val MiniReceiveOpenY = 0.12f

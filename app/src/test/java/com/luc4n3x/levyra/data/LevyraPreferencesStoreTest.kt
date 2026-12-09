@@ -111,7 +111,8 @@ class LevyraPreferencesStoreTest {
         )
         val saved = LevyraInterfaceSettings(
             skin = com.luc4n3x.levyra.domain.LevyraSkin.Prism,
-            prism = prism, playerVisualMode = PlayerVisualMode.Flow, pureBlack = true, startupAnimation = false
+            prism = prism, playerVisualMode = PlayerVisualMode.Flow, pureBlack = true, startupAnimation = false,
+            listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.ReverseScale, listEntranceOnlyFirst = true
         )
         preferences.setInterfaceSettings(saved)
         flush(store)

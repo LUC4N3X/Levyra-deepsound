@@ -311,6 +311,8 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_UI_KEEP_SCREEN_ON_WHILE_PLAYING] = normalizedInterface.keepScreenOnWhilePlaying
             mutable[KEY_UI_PURE_BLACK] = normalizedInterface.pureBlack
             mutable[KEY_UI_STARTUP_ANIMATION] = normalizedInterface.startupAnimation
+            mutable[KEY_UI_LIST_ENTRANCE] = normalizedInterface.listEntrance.storageValue
+            mutable[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] = normalizedInterface.listEntranceOnlyFirst
             mutable[KEY_UI_SKIN] = normalizedInterface.skin.name
             mutable[KEY_PRISM_APPEARANCE] = normalizedInterface.prism.appearance.name
             mutable[KEY_PRISM_PLAYER_LAYOUT] = normalizedInterface.prism.playerLayout.name
@@ -549,6 +551,8 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_UI_KEEP_SCREEN_ON_WHILE_PLAYING] = normalized.keepScreenOnWhilePlaying
             it[KEY_UI_PURE_BLACK] = normalized.pureBlack
             it[KEY_UI_STARTUP_ANIMATION] = normalized.startupAnimation
+            it[KEY_UI_LIST_ENTRANCE] = normalized.listEntrance.storageValue
+            it[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] = normalized.listEntranceOnlyFirst
             it[KEY_UI_SKIN] = normalized.skin.name
             it[KEY_PRISM_APPEARANCE] = normalized.prism.appearance.name
             it[KEY_PRISM_PLAYER_LAYOUT] = normalized.prism.playerLayout.name
@@ -1111,6 +1115,8 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             keepScreenOnWhilePlaying = preferences[KEY_UI_KEEP_SCREEN_ON_WHILE_PLAYING] ?: false,
             pureBlack = preferences[KEY_UI_PURE_BLACK] ?: false,
             startupAnimation = preferences[KEY_UI_STARTUP_ANIMATION] ?: true,
+            listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(preferences[KEY_UI_LIST_ENTRANCE]),
+            listEntranceOnlyFirst = preferences[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] ?: false,
             skin = com.luc4n3x.levyra.domain.LevyraSkin.from(preferences[KEY_UI_SKIN].orEmpty()),
             prism = com.luc4n3x.levyra.domain.PrismSettings.from(
                 preferences[KEY_PRISM_APPEARANCE].orEmpty(),
@@ -1897,6 +1903,8 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_UI_DOUBLE_TAP_ACTION = stringPreferencesKey("ui_double_tap_action")
         val KEY_UI_PURE_BLACK = booleanPreferencesKey("ui_pure_black")
         val KEY_UI_STARTUP_ANIMATION = booleanPreferencesKey("ui_startup_animation")
+        val KEY_UI_LIST_ENTRANCE = stringPreferencesKey("ui_list_entrance")
+        val KEY_UI_LIST_ENTRANCE_ONLY_FIRST = booleanPreferencesKey("ui_list_entrance_only_first")
         val KEY_UI_SKIN = stringPreferencesKey("ui_skin")
         val KEY_PRISM_APPEARANCE = stringPreferencesKey("prism_appearance")
         val KEY_PRISM_PLAYER_LAYOUT = stringPreferencesKey("prism_player_layout")

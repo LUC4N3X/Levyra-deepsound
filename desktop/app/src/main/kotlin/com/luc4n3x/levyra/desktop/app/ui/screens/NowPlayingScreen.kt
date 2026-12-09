@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.data.ArtworkTier
 import com.luc4n3x.levyra.desktop.app.state.LyricsUiState
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.app.ui.components.listEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.EmptyState
 import com.luc4n3x.levyra.desktop.app.ui.components.LoadingRow
@@ -63,6 +64,7 @@ fun NowPlayingScreen(
     modifier: Modifier = Modifier,
     outputLatencyOffsetMs: Int = 0
 ) {
+    val upcomingListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val strings = LocalStrings.current
     val accent = LocalAccentColor.current
     val track = state.current
@@ -168,10 +170,12 @@ fun NowPlayingScreen(
                         if (state.queue.upcoming.isNotEmpty()) {
                             SectionHeader(title = strings.queueTitle)
                             LazyColumn(
+                                state = upcomingListState,
                                 modifier = Modifier.fillMaxWidth().weight(1f),
                                 contentPadding = PaddingValues(bottom = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
+                                with(listEntrance(this, upcomingListState)) {
                                 itemsIndexed(state.queue.upcoming, key = { index, upcoming -> "$index-${upcoming.id}" }) { offset, upcoming ->
                                     val queuePosition = state.queue.index + 1 + offset
                                     TrackRow(
@@ -184,6 +188,7 @@ fun NowPlayingScreen(
                                         onToggleFavorite = { actions.onToggleFavorite(upcoming) },
                                         onAddToPlaylist = { actions.onAddToPlaylist(upcoming) }
                                     )
+                                }
                                 }
                             }
                         }

@@ -2,10 +2,16 @@ package com.luc4n3x.levyra.desktop.app.ui.theme
 
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -16,6 +22,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import com.luc4n3x.levyra.domain.FluidMotion
+import com.luc4n3x.levyra.domain.accelerateDecelerate
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.FontHinting
 import androidx.compose.ui.text.FontRasterizationSettings
@@ -175,6 +184,49 @@ object LevyraMotion {
         initialContentExit = fadeOut(tween(90, easing = accelerate)),
         sizeTransform = null
     )
+
+    private val quinticOut = Easing { FluidMotion.quinticOut(it) }
+    private val pushEasing = Easing { accelerateDecelerate(it) }
+    private val sheetMillis = FluidMotion.settleMillis(1f, 0f)
+    private val recededScale = FluidMotion.recede(1f).scaleY
+    private val recedeOrigin = TransformOrigin(0.5f, 0f)
+
+    fun sheetRise(): ContentTransform = ContentTransform(
+        targetContentEnter = slideInVertically(tween(sheetMillis, easing = quinticOut)) { it },
+        initialContentExit = scaleOut(tween(sheetMillis, easing = quinticOut), recededScale, recedeOrigin) +
+            fadeOut(tween(sheetMillis / 2)),
+        targetContentZIndex = 1f,
+        sizeTransform = null
+    )
+
+    fun sheetFall(): ContentTransform = ContentTransform(
+        targetContentEnter = scaleIn(tween(sheetMillis, easing = quinticOut), recededScale, recedeOrigin) +
+            fadeIn(tween(sheetMillis / 2, delayMillis = sheetMillis / 2)),
+        initialContentExit = slideOutVertically(tween(sheetMillis, easing = quinticOut)) { it },
+        targetContentZIndex = -1f,
+        sizeTransform = null
+    )
+
+    fun push(forward: Boolean, rtl: Boolean): ContentTransform {
+        val spec = tween<androidx.compose.ui.unit.IntOffset>(FluidMotion.PushMillis, easing = pushEasing)
+        val depth = tween<Float>(FluidMotion.PushMillis, easing = pushEasing)
+        val edge: (Int) -> Int = { if (rtl) -it else it }
+        return if (forward) {
+            ContentTransform(
+                targetContentEnter = slideInHorizontally(spec, edge),
+                initialContentExit = scaleOut(depth, FluidMotion.PushDepthScale) + fadeOut(depth, FluidMotion.PushDepthAlpha),
+                targetContentZIndex = 1f,
+                sizeTransform = null
+            )
+        } else {
+            ContentTransform(
+                targetContentEnter = scaleIn(depth, FluidMotion.PushDepthScale) + fadeIn(depth, FluidMotion.PushDepthAlpha),
+                initialContentExit = slideOutHorizontally(spec, edge),
+                targetContentZIndex = -1f,
+                sizeTransform = null
+            )
+        }
+    }
 }
 
 val LocalAccentColor = compositionLocalOf { LevyraCyan }

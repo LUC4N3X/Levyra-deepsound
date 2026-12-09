@@ -151,12 +151,18 @@ class PlayerExpansionTest {
     }
 
     @Test
-    fun `the background depth stays subtle and readable`() {
-        assertEquals(1f, playerBackgroundScale(0f), 0.0001f)
-        assertEquals(0.94f, playerBackgroundScale(1f), 0.0001f)
-        assertTrue(playerBackgroundScale(0.5f) > 0.96f)
-        assertEquals(0f, playerBackgroundDim(0f), 0.0001f)
-        assertEquals(0.42f, playerBackgroundDim(1f), 0.0001f)
+    fun `the background recedes from untouched to hidden as the player opens`() {
+        val rest = playerBackgroundRecede(0f)
+        assertEquals(1f, rest.alpha, 0.0001f)
+        assertEquals(1f, rest.scaleX, 0.0001f)
+        assertEquals(1f, rest.scaleY, 0.0001f)
+        assertEquals(0f, rest.offsetYFraction, 0.0001f)
+        assertEquals(0f, playerBackgroundRecede(1f).alpha, 0.0001f)
+        val half = playerBackgroundRecede(0.5f)
+        assertEquals(1f, half.alpha, 0.0001f)
+        assertTrue(half.scaleX < 1f && half.scaleY < 1f)
+        assertTrue(half.offsetYFraction < 0f)
+        assertEquals(rest, playerBackgroundRecede(Float.NaN))
     }
 
     @Test

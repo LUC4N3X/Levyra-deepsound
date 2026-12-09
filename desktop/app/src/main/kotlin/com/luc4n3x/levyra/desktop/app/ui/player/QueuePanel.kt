@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.luc4n3x.levyra.desktop.app.ui.components.listEntrance
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.EmptyState
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
@@ -42,6 +43,7 @@ fun QueuePanel(
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val queueListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val strings = LocalStrings.current
 
     Column(
@@ -76,10 +78,12 @@ fun QueuePanel(
             EmptyState(icon = LevyraIcons.Queue, title = strings.queueEmpty)
         } else {
             LazyColumn(
+                state = queueListState,
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                with(listEntrance(this, queueListState)) {
                 itemsIndexed(queue.items, key = { index, track -> "$index-${track.id}" }) { index, track ->
                     val isCurrent = index == queue.index
                     Row(
@@ -133,6 +137,7 @@ fun QueuePanel(
                             )
                         }
                     }
+                }
                 }
             }
         }

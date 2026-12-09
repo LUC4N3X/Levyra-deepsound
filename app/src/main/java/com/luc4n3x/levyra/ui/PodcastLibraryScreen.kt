@@ -37,6 +37,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -172,7 +173,9 @@ private fun PodcastLibraryPane(
     var genre by rememberSaveable { mutableStateOf<String?>(null) }
     val activeGenre = genre?.takeIf { selected -> state.discover.any { it.title == selected } }
     val shelves = if (activeGenre == null) state.discover else state.discover.filter { it.title == activeGenre }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+    val discoverListState = rememberLazyListState()
+    LazyColumn(Modifier.fillMaxSize(), state = discoverListState, contentPadding = contentPadding) {
+        with(listEntrance(this, discoverListState)) {
         item(key = "podcast-search") { PodcastSearchField(state.query, copy.searchHint, viewModel::setQuery) }
         if (state.query.trim().length >= 2) {
             podcastSearchResults(state, copy, retry, viewModel)
@@ -237,6 +240,7 @@ private fun PodcastLibraryPane(
             }
         }
         podcastDiscoverShelves(shelves, featuredShelf, state, copy, playback, play)
+        }
     }
 }
 
@@ -293,7 +297,9 @@ private fun PodcastShowPane(
 ) {
     val retry = LocalLevyraStrings.current.exploreSamplesRetry
     val episodes = open.page?.episodes?.episodes.orEmpty()
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = contentPadding) {
+    val showListState = rememberLazyListState()
+    LazyColumn(Modifier.fillMaxSize(), state = showListState, contentPadding = contentPadding) {
+        with(listEntrance(this, showListState)) {
         item(key = "show-header") {
             PodcastShowHeader(open.show, open.page?.description.orEmpty(), open.show.browseId in state.subscribedIds, copy) {
                 viewModel.toggleSubscription(open.show)
@@ -316,6 +322,7 @@ private fun PodcastShowPane(
                 LaunchedEffect(continuation) { viewModel.loadMoreEpisodes() }
                 PodcastLoading()
             }
+        }
         }
     }
 }
