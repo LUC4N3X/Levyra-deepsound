@@ -102,7 +102,6 @@ internal fun LevyraUtilityBackdrop(
     strength: Float = 0.5f,
     listState: LazyListState? = null
 ) {
-    if (com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) return
     val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
     val surface = MaterialTheme.colorScheme.surface
     val tint = remember(accent, isLight, surface) { lerp(levyraSoftAccent(accent, isLight), surface, LevyraBackdropMute) }

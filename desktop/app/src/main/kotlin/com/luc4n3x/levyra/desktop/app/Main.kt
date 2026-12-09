@@ -44,7 +44,9 @@ import com.luc4n3x.levyra.desktop.app.ui.DesktopUpdateHost
 import com.luc4n3x.levyra.desktop.app.ui.LevyraRoot
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraTitleBar
 import com.luc4n3x.levyra.desktop.app.ui.components.TextInputFocus
-import com.luc4n3x.levyra.desktop.app.ui.components.levyraIconPainter
+import com.luc4n3x.levyra.desktop.app.ui.components.levyraAppIconPainter
+import com.luc4n3x.levyra.domain.LevyraAppIcon
+import androidx.compose.ui.graphics.painter.Painter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
 import com.luc4n3x.levyra.desktop.app.ui.player.MiniPlayerWindow
@@ -203,8 +205,10 @@ fun main(args: Array<String>) {
         }
 
         val activeStrings = strings ?: return@application
+        val appIcon = levyraAppIconPainter(LevyraAppIcon.fromId(settings.appIcon))
 
         LevyraTray(
+            icon = appIcon,
             strings = activeStrings,
             playbackController = container.playbackController,
             trackTooltip = playback.current?.let { track ->
@@ -226,7 +230,7 @@ fun main(args: Array<String>) {
             state = windowState,
             visible = windowVisible,
             title = activeStrings.appName,
-            icon = levyraIconPainter(),
+            icon = appIcon,
             onKeyEvent = { event ->
                 val action = DesktopShortcuts.resolve(event, TextInputFocus.active)
                 if (action == null || termsPending) {
@@ -322,6 +326,7 @@ fun main(args: Array<String>) {
 
         if (miniPlayerVisible && playback.current != null && !termsPending) {
             MiniPlayerHost(
+                icon = appIcon,
                 container = container,
                 library = library,
                 strings = activeStrings,
@@ -335,6 +340,7 @@ fun main(args: Array<String>) {
 
 @Composable
 private fun MiniPlayerHost(
+    icon: Painter,
     container: AppContainer,
     library: LibraryData,
     strings: LevyraStrings,
@@ -345,6 +351,7 @@ private fun MiniPlayerHost(
     val playback by container.appModel.relayController.playerState.collectAsState()
     val current = playback.current ?: return
     MiniPlayerWindow(
+        icon = icon,
         state = playback,
         strings = strings,
         themeMode = themeMode,
@@ -360,6 +367,7 @@ private fun MiniPlayerHost(
 
 @Composable
 private fun ApplicationScope.LevyraTray(
+    icon: Painter,
     strings: LevyraStrings,
     playbackController: PlaybackController,
     trackTooltip: String?,
@@ -372,7 +380,7 @@ private fun ApplicationScope.LevyraTray(
 ) {
     if (!java.awt.SystemTray.isSupported()) return
     Tray(
-        icon = levyraIconPainter(),
+        icon = icon,
         tooltip = trackTooltip?.let { "${strings.appName} · $it" } ?: strings.appName,
         onAction = onShow,
         menu = {

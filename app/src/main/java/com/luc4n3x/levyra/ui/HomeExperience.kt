@@ -111,7 +111,7 @@ internal fun LevyraHomeAtmosphere(
         DefaultPageGlow(isLight = isLight, modifier = modifier)
         return
     }
-    if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne || com.luc4n3x.levyra.ui.theme.LevyraFlatCanvas) {
+    if (com.luc4n3x.levyra.ui.theme.LevyraIsNocturne) {
         Box(modifier.fillMaxSize().background(LevyraBlack))
         return
     }

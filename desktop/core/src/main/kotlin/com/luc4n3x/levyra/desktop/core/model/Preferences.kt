@@ -183,7 +183,8 @@ data class DesktopSettings(
     val relayActivated: Boolean = false,
     val relayVisible: Boolean = true,
     val relayDeviceName: String = "",
-    val playlistTrackSorts: Map<String, String> = emptyMap()
+    val playlistTrackSorts: Map<String, String> = emptyMap(),
+    val appIcon: String = ""
 ) {
     val effectiveChartCountry: String get() = chartCountry.ifBlank { contentCountry }
 
@@ -208,11 +209,13 @@ data class DesktopSettings(
         audioOutputDeviceId = audioOutputDeviceId.trim().take(MAX_OUTPUT_DEVICE_ID_LENGTH),
         equalizer = equalizer.sanitized(),
         outputLatencyOffsetMs = outputLatencyOffsetMs.coerceIn(-MAX_OUTPUT_LATENCY_OFFSET_MS, MAX_OUTPUT_LATENCY_OFFSET_MS),
-        playlistTrackSorts = playlistTrackSorts.boundedPlaylistTrackSorts()
+        playlistTrackSorts = playlistTrackSorts.boundedPlaylistTrackSorts(),
+        appIcon = appIcon.trim().take(MAX_APP_ICON_ID_LENGTH)
     )
 
     companion object {
         const val MAX_DISPLAY_NAME_LENGTH = 40
+        const val MAX_APP_ICON_ID_LENGTH = 32
         const val MAX_OUTPUT_LATENCY_OFFSET_MS = 5_000
         const val MAX_OUTPUT_DEVICE_ID_LENGTH = 512
         const val MIN_SPEED = 0.5f

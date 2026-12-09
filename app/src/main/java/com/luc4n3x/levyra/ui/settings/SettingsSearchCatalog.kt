@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui.settings
 import com.luc4n3x.levyra.feature.settings.SettingsSearchEntry
 import com.luc4n3x.levyra.ui.i18n.volumeNormalizationSubtitle
 import com.luc4n3x.levyra.ui.i18n.volumeNormalizationTitle
+import com.luc4n3x.levyra.ui.i18n.IconStudioText
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.SettingsHubText
 import com.luc4n3x.levyra.ui.i18n.VisualCraftText
@@ -11,6 +12,7 @@ import com.luc4n3x.levyra.ui.i18n.advancedPrefetchCopy
 import com.luc4n3x.levyra.ui.i18n.advancedPrefetchMobileDataCopy
 import com.luc4n3x.levyra.ui.i18n.automationCopy
 import com.luc4n3x.levyra.ui.i18n.deviceIntegrationCopy
+import com.luc4n3x.levyra.ui.i18n.iconStudioCopy
 import com.luc4n3x.levyra.ui.i18n.dockMorph
 import com.luc4n3x.levyra.ui.i18n.floatingNav
 import com.luc4n3x.levyra.ui.i18n.musicRegionCopy
@@ -88,6 +90,7 @@ private fun MutableList<SettingsSearchEntry>.entry(
 
 private fun MutableList<SettingsSearchEntry>.appearanceEntries(strings: LevyraStrings, categories: SettingsSearchCategories) {
     entry("design.theme_studio", strings.themeStudio, strings.themeStudioSubtitle, "${strings.theme} ${strings.themeAccent} theme color palette accent", categories.design)
+    entry("design.icon_studio", strings.iconStudioCopy[IconStudioText.Title], strings.iconStudioCopy[IconStudioText.Intro], "icon app icon launcher home screen minimal", categories.design)
     entry("design.app_font", strings.appFont, strings.appFontSubtitle, "font typography text", categories.design)
     entry("design.animations", strings.animations, strings.animationsSubtitle, "animation motion", categories.design)
     entry("design.startup_animation", strings.visualCraftCopy[VisualCraftText.StartupAnimation], strings.visualCraftCopy[VisualCraftText.StartupAnimationSubtitle], "startup splash launch logo intro", categories.design)

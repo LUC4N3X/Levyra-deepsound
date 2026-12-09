@@ -62,3 +62,14 @@ Hard limits and traps found in Levyra Compose code.
   trailing spaces like aapt, so a suffix such as ` : 5 titres` needs
   `\u0020`. A locale file that lacks a `<plurals>` block must not receive an
   English copy: the English categories would shadow the fallback rule.
+- Launcher icons switch through `activity-alias` entries (#1550). Never rename
+  or remove the default `.diagnostics.LevyraLauncherActivity` alias: launchers
+  and pinned shortcuts resolve it. Alternate aliases stay
+  `android:enabled="false"` in the manifest and are toggled at runtime with
+  `DONT_KILL_APP`, target first, so the app never has zero launcher entries.
+  `LauncherIconReceiver` re-applies the selected alias on
+  `MY_PACKAGE_REPLACED` to repair a half-applied switch. `adb shell pm
+  enable/default-state` cannot change another app's component state
+  (SecurityException), so restore a test device through the Icon Studio
+  screen. Regenerate the adaptive and desktop icon assets with
+  `scripts/generate_launcher_icons.py`, never by hand.

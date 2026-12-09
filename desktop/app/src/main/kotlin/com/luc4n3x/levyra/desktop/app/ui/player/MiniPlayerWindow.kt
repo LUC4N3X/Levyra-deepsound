@@ -28,6 +28,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,7 +48,6 @@ import androidx.compose.ui.window.WindowState
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraMarquee
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
-import com.luc4n3x.levyra.desktop.app.ui.components.levyraIconPainter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
@@ -64,6 +64,7 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MiniPlayerWindow(
+    icon: Painter,
     state: PlaybackUiState,
     strings: LevyraStrings,
     themeMode: ThemeMode,
@@ -106,7 +107,7 @@ fun MiniPlayerWindow(
         onCloseRequest = onClose,
         state = windowState,
         title = "Levyra · Mini ${strings.navNowPlaying}",
-        icon = levyraIconPainter(),
+        icon = icon,
         alwaysOnTop = true,
         undecorated = true,
         transparent = true,

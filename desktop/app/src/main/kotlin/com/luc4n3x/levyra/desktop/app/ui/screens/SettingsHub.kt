@@ -39,6 +39,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.levyraIconPainter
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.icons.OfflineIcons
+import com.luc4n3x.levyra.ui.i18n.IconStudioText
 import com.luc4n3x.levyra.ui.i18n.SettingsHubText
 import com.luc4n3x.levyra.ui.i18n.settingsHubCopy
 import com.luc4n3x.levyra.ui.i18n.YoutubeMusicLinkText
@@ -47,6 +48,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 
 internal enum class SettingsPage(val group: SettingsHubText, val icon: ImageVector, val tint: Color) {
     INTERFACE(SettingsHubText.Appearance, LevyraIcons.Settings, SectionTints.Lavender),
+    APP_ICON(SettingsHubText.Appearance, LevyraIcons.Sparkle, SectionTints.Sky),
     PLAYBACK(SettingsHubText.Listening, LevyraIcons.Play, SectionTints.Rose),
     AUDIO(SettingsHubText.Listening, LevyraIcons.Tune, SectionTints.Periwinkle),
     YOUTUBE_MUSIC(SettingsHubText.Library, LevyraIcons.Play, SectionTints.Rose),
@@ -58,6 +60,7 @@ internal enum class SettingsPage(val group: SettingsHubText, val icon: ImageVect
 
     fun title(strings: LevyraStrings): String = when (this) {
         INTERFACE -> strings.settingsInterface
+        APP_ICON -> iconStudioCopy(strings.languageCode)[IconStudioText.Title]
         PLAYBACK -> strings.settingsPlayback
         AUDIO -> strings.settingsAudio
         YOUTUBE_MUSIC -> "YouTube Music"
@@ -70,6 +73,7 @@ internal enum class SettingsPage(val group: SettingsHubText, val icon: ImageVect
 
     fun subtitle(strings: LevyraStrings): String = when (this) {
         INTERFACE -> strings.settingsTheme
+        APP_ICON -> iconStudioCopy(strings.languageCode)[IconStudioText.Intro]
         PLAYBACK -> listOf(strings.settingsSpeed, strings.crossfade).joinToString(" · ")
         AUDIO -> listOf(strings.settingsEqualizer, strings.settingsAudioQuality).joinToString(" · ")
         YOUTUBE_MUSIC -> SharedStrings.forCode(strings.languageCode).youtubeMusicLinkCopy[YoutubeMusicLinkText.SignIn]

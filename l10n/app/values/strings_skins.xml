@@ -246,6 +246,36 @@
     <string name="home_subtitle_trending_videos">Trending right now</string>
 
     <!-- MiniPlayerStudio -->
+    <string name="icon_studio_applied">Icon changed. Your launcher may take a few seconds to show it.</string>
+    <string name="icon_studio_apply">Use this icon</string>
+    <string name="icon_studio_applying">Applying…</string>
+    <string name="icon_studio_back">Back</string>
+    <string name="icon_studio_failed">Couldn't change the icon. Try again.</string>
+    <string name="icon_studio_in_use">In use</string>
+    <string name="icon_studio_intro">Choose how Levyra looks on your home screen.</string>
+    <string name="icon_studio_launcher_note">While the icon changes, your launcher may close Levyra and remove its home screen shortcut. Add it again from the app drawer.</string>
+    <string name="icon_studio_minimal">Minimal</string>
+    <string name="icon_studio_minimal_hint">A single-color mark for quiet home screens.</string>
+    <string name="icon_studio_name_aurora">Aurora</string>
+    <string name="icon_studio_name_daylight">Daylight</string>
+    <string name="icon_studio_name_ember">Ember</string>
+    <string name="icon_studio_name_forest">Forest</string>
+    <string name="icon_studio_name_gold">Gold</string>
+    <string name="icon_studio_name_graphite">Graphite</string>
+    <string name="icon_studio_name_midnight">Midnight</string>
+    <string name="icon_studio_name_ocean">Ocean</string>
+    <string name="icon_studio_name_onyx">Onyx</string>
+    <string name="icon_studio_name_porcelain">Porcelain</string>
+    <string name="icon_studio_name_rose">Rose</string>
+    <string name="icon_studio_name_violet">Violet</string>
+    <string name="icon_studio_preview">Preview</string>
+    <string name="icon_studio_selected">Selected</string>
+    <string name="icon_studio_signature">Signature</string>
+    <string name="icon_studio_signature_hint">The original Levyra mark on new backgrounds.</string>
+    <string name="icon_studio_themed_note">If themed icons are on, your launcher shows the themed version instead.</string>
+    <string name="icon_studio_title">Icon Studio</string>
+    <string name="icon_studio_tones">Tones</string>
+    <string name="icon_studio_tones_hint">Tone-on-tone colors to match your wallpaper.</string>
     <string name="mini_player_studio_appearance">Appearance</string>
     <string name="mini_player_studio_artwork_shape">Cover shape</string>
     <string name="mini_player_studio_artwork_size">Cover size</string>

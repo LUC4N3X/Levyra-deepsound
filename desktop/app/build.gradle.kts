@@ -79,6 +79,7 @@ kotlin {
             include("com/luc4n3x/levyra/update/AppUpdateProgress.kt")
             include("com/luc4n3x/levyra/update/ReleaseHighlights.kt")
             include("com/luc4n3x/levyra/domain/LevyraAudio.kt")
+            include("com/luc4n3x/levyra/domain/LevyraAppIcon.kt")
             include("com/luc4n3x/levyra/domain/SouthAsianMusic.kt")
             include("com/luc4n3x/levyra/ui/HomeSoundtrackPortraits.kt")
             include("com/luc4n3x/levyra/ui/CityLandmarks.kt")
@@ -147,6 +148,7 @@ val generatedComposeResources = layout.buildDirectory.dir("generated/composeReso
 val prepareComposeResources = tasks.register<Sync>("prepareComposeResources") {
     from(layout.projectDirectory.file("src/main/resources/icons/levyra.png"))
     from(layout.projectDirectory.file("src/main/resources/icons/levyra_mark.png"))
+    from(layout.projectDirectory.dir("src/main/launcher-icons"))
     from(layout.projectDirectory.file("../../app/src/main/res/drawable/levyra_logo.png"))
     from(layout.projectDirectory.file("../../app/src/main/res/drawable-nodpi/onboarding_levyra_brand.webp"))
     into(generatedComposeResources.map { it.dir("drawable") })

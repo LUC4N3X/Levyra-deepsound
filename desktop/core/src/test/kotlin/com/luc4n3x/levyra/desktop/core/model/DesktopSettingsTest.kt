@@ -7,6 +7,15 @@ import org.junit.Test
 
 class DesktopSettingsTest {
     @Test
+    fun appIconDefaultsToOriginalAndStaysBounded() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        assertEquals("", json.decodeFromString(DesktopSettings.serializer(), "{}").appIcon)
+        assertEquals("onyx", json.decodeFromString(DesktopSettings.serializer(),
+            json.encodeToString(DesktopSettings.serializer(), DesktopSettings(appIcon = "onyx"))).appIcon)
+        assertEquals(DesktopSettings.MAX_APP_ICON_ID_LENGTH, DesktopSettings(appIcon = " " + "x".repeat(80)).sanitized().appIcon.length)
+    }
+
+    @Test
     fun headphoneModeDefaultsOffAndRoundTripsInExistingSettingsJson() {
         val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
         assertFalse(json.decodeFromString(DesktopSettings.serializer(), "{}").headphoneSpatializationEnabled)
