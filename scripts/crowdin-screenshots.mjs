@@ -358,36 +358,40 @@ const resync = async parentSignature => {
   return false
 }
 
-const crawl = async (outDir, path, depth, visited) => {
-  const pages = await capturePages(outDir, path.length ? slug(path) : 'settings-hub')
-  if (!pages.length || depth >= options.depth) return true
-  const parentSignature = signature(pages[0].nodes)
+const collectRows = pages => {
   const found = []
   for (const { page, nodes } of pages) {
     for (const row of rowsOf(nodes)) if (!found.some(entry => entry.label === row.label)) found.push({ page, label: row.label })
   }
-  for (const { page, label: rowLabel } of found) {
-    if (BLOCKED_ROWS.test(rowLabel)) continue
+  return found
+}
+
+const openRow = async (page, rowLabel, parentSignature) => {
+  if (!(await resync(parentSignature))) return 'lost'
+  for (let i = 0; i < page; i++) await scrollDown()
+  const nodes = dump()
+  const target = rowsOf(nodes).find(row => row.label === rowLabel)
+  if (!target) return 'skip'
+  const before = signature(nodes)
+  await tap(target.node.x + target.node.w / 2, target.node.y + target.node.h / 2)
+  if (keyboardShown() || !inApp()) {
+    await back()
+    return 'skip'
+  }
+  return signature(dump()) === before ? 'skip' : 'opened'
+}
+
+const crawl = async (outDir, path, depth, visited) => {
+  const pages = await capturePages(outDir, path.length ? slug(path) : 'settings-hub')
+  if (!pages.length || depth >= options.depth) return true
+  const parentSignature = signature(pages[0].nodes)
+  for (const { page, label: rowLabel } of collectRows(pages)) {
     const key = `${path.join('>')}>${rowLabel}`
-    if (visited.has(key)) continue
+    if (BLOCKED_ROWS.test(rowLabel) || visited.has(key)) continue
     visited.add(key)
-    if (!(await resync(parentSignature))) return false
-    for (let i = 0; i < page; i++) await scrollDown()
-    const nodes = dump()
-    const target = rowsOf(nodes).find(row => row.label === rowLabel)
-    if (!target) continue
-    const before = signature(nodes)
-    await tap(target.node.x + target.node.w / 2, target.node.y + target.node.h / 2)
-    if (keyboardShown()) {
-      await back()
-      continue
-    }
-    if (!inApp()) {
-      await back()
-      continue
-    }
-    if (signature(dump()) === before) continue
-    if (!(await crawl(outDir, [...path, rowLabel], depth + 1, visited))) return false
+    const outcome = await openRow(page, rowLabel, parentSignature)
+    if (outcome === 'lost') return false
+    if (outcome === 'opened' && !(await crawl(outDir, [...path, rowLabel], depth + 1, visited))) return false
   }
   await resync(parentSignature)
   return true
