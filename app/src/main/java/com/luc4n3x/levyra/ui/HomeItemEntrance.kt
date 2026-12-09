@@ -5,6 +5,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -73,13 +74,13 @@ private object ListEntranceSequence {
 }
 
 @Composable
-internal fun rememberListEntranceModifier(listState: LazyListState?): Modifier {
+internal fun rememberListEntranceModifier(listState: LazyListState?, shown: Boolean = false): Modifier {
     val entrance = LocalListEntrance.current
     val style = entrance.style
     if (!style.custom || !LocalAnimationsEnabled.current || !LocalLevyraVisualCapabilities.current.decorativeMotion) return Modifier
     val scrolling = remember { Snapshot.withoutReadObservation { listState?.isScrollInProgress == true } }
     val forward = remember { Snapshot.withoutReadObservation { listState?.lastScrolledForward ?: true } }
-    val skip = scrolling && (entrance.onlyFirst || !forward)
+    val skip = shown || scrolling && (entrance.onlyFirst || !forward)
     val order = remember { if (scrolling) 0 else ListEntranceSequence.next(System.nanoTime()) }
     val progress = remember { Animatable(if (skip) 1f else 0f) }
     LaunchedEffect(Unit) {
@@ -104,10 +105,11 @@ internal fun rememberListEntranceModifier(listState: LazyListState?): Modifier {
 internal fun ListEntranceItem(
     listState: LazyListState?,
     placement: Modifier = Modifier,
+    shown: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val entrance = rememberListEntranceModifier(listState)
-    if (entrance === Modifier) content() else Box(placement.then(entrance)) { content() }
+    val entrance = rememberListEntranceModifier(listState, shown)
+    if (entrance === Modifier) content() else Column(placement.then(entrance)) { content() }
 }
 
 internal fun listEntrance(scope: LazyListScope, listState: LazyListState, placement: Boolean = false): LazyListScope =
@@ -188,7 +190,10 @@ internal fun LazyRevealItem(
 ) {
     val listStyle = LocalListEntrance.current.style
     if (listStyle.custom) {
-        ListEntranceItem(listState, itemMotion, content)
+        val memoryKey = revealKey?.takeIf { revealed != null }
+        val shown = remember { memoryKey != null && revealed?.seen(memoryKey) == true }
+        if (memoryKey != null) LaunchedEffect(memoryKey) { revealed?.markSeen(memoryKey) }
+        ListEntranceItem(listState, itemMotion, shown, content)
         return
     }
     if (!LocalAnimationsEnabled.current || !LevyraIsDefaultSkin || !LocalLevyraVisualCapabilities.current.decorativeMotion) {

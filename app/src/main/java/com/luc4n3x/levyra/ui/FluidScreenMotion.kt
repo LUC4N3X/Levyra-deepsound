@@ -6,6 +6,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import com.luc4n3x.levyra.domain.FluidMotion
 import com.luc4n3x.levyra.ui.player.PlayerBackgroundCorner
@@ -29,6 +30,7 @@ internal fun Modifier.playerRecedeLayer(expansion: () -> Float, pushDepth: State
         val push = pushDepth.value
         val depthScale = FluidMotion.pushDepthScale(push)
         alpha = recede.alpha * FluidMotion.pushDepthAlpha(push)
+        compositingStrategy = CompositingStrategy.ModulateAlpha
         scaleX = recede.scaleX * depthScale
         scaleY = recede.scaleY * depthScale
         translationY = recede.offsetYFraction * size.height

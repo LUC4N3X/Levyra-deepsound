@@ -3,7 +3,7 @@ package com.luc4n3x.levyra.desktop.app.ui.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -71,7 +71,7 @@ internal fun rememberListEntranceModifier(listState: LazyListState): Modifier {
 @Composable
 private fun EntranceItem(listState: LazyListState, content: @Composable () -> Unit) {
     val entrance = rememberListEntranceModifier(listState)
-    if (entrance === Modifier) content() else Box(entrance) { content() }
+    if (entrance === Modifier) content() else Column(entrance) { content() }
 }
 
 internal fun listEntrance(scope: LazyListScope, listState: LazyListState): LazyListScope =
