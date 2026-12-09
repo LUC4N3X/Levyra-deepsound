@@ -428,7 +428,7 @@ private fun IconTile(
         Text(
             text = name,
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold),
-            color = if (selected) Color.White else LevyraText,
+            color = LevyraText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

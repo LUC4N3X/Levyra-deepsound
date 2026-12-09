@@ -42,13 +42,13 @@ internal object DesktopLauncherShortcuts {
         val marker = root.resolve(MARKER)
         if (icon.isDefault && !Files.exists(marker)) return
         runCatching {
+            if (!icon.isDefault) writeAtomically(marker, icon.id.toByteArray())
             val applied = when {
                 DesktopPlatform.isLinux -> applyLinux(icon, png, root)
                 DesktopPlatform.isWindows -> applyWindows(icon, png, root)
                 else -> false
             }
-            if (!applied) return
-            if (icon.isDefault) Files.deleteIfExists(marker) else writeAtomically(marker, icon.id.toByteArray())
+            if (applied && icon.isDefault) Files.deleteIfExists(marker)
         }.onFailure { logger.log(System.Logger.Level.WARNING, "Launcher shortcut icon not applied", it) }
     }
 
