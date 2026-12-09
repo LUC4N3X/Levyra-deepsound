@@ -88,7 +88,7 @@ The export fills untranslated strings with English, and the integration writes t
 - Before enabling or resuming the GitHub integration, and before merging a pull request that touches `l10n/**`, run the guard:
 
 ```bash
-CROWDIN_PROJECT_ID=<id> CROWDIN_PERSONAL_TOKEN=<token> node scripts/check-crowdin-export.mjs
+CROWDIN_PROJECT_ID='<id>' CROWDIN_PERSONAL_TOKEN='<token>' node scripts/check-crowdin-export.mjs
 ```
 
 It builds an export through the API and compares it with the files in the checkout. It fails when a translation in the repository would become English or disappear, and it prints the affected language, file and key. It needs only Node, writes nothing, and reads the credentials from the environment.

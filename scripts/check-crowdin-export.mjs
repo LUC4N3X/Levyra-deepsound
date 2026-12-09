@@ -95,7 +95,8 @@ const readZip = buffer => {
 const exists = async path => {
   try {
     return await readFile(path, 'utf8')
-  } catch {
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
     return null
   }
 }
@@ -161,11 +162,11 @@ for (const entry of config) {
       const exportValues = readEntries(exportBytes.toString('utf8'))
       for (const [key, repoValue] of readEntries(repoXml)) {
         const sourceValue = english.get(key)
-        if (sourceValue === undefined || repoValue === sourceValue) continue
+        if (sourceValue !== undefined && repoValue === sourceValue) continue
         compared++
         const exportValue = exportValues.get(key)
         if (exportValue === undefined) regressions.push(`${language.id} ${repoPath}: ${key} dropped by the export`)
-        else if (exportValue === sourceValue) regressions.push(`${language.id} ${repoPath}: ${key} would become English`)
+        else if (sourceValue !== undefined && exportValue === sourceValue) regressions.push(`${language.id} ${repoPath}: ${key} would become English`)
       }
     }
   }
