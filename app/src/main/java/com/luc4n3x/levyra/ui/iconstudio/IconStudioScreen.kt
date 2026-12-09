@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -61,7 +61,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -78,13 +77,44 @@ import com.luc4n3x.levyra.ui.i18n.IconStudioText
 import com.luc4n3x.levyra.ui.theme.LevyraInk
 import com.luc4n3x.levyra.ui.theme.LevyraMuted
 import com.luc4n3x.levyra.ui.theme.LevyraText
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.unit.sp
+import com.luc4n3x.levyra.ui.components.LevyraStudioSectionHeader
+import com.luc4n3x.levyra.ui.components.LevyraUtilityBackdrop
+import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
+import com.luc4n3x.levyra.ui.theme.LevyraIsPureBlack
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-private val StageShape = RoundedCornerShape(32.dp)
-private val WallpaperShape = RoundedCornerShape(24.dp)
-private val TileShape = RoundedCornerShape(24.dp)
+private val StageShape = RoundedCornerShape(36.dp)
+private val HeroShape = RoundedCornerShape(28.dp)
+private val WallpaperShape = RoundedCornerShape(20.dp)
+private val TileCorner = 20.dp
+private val TileSelectedCorner = 32.dp
+private val HeroHeight = 236.dp
+private val HeroIconSize = 120.dp
+private val HeroBackdropSize = 188.dp
+private const val HeroTurnDegrees = 45f
+private const val StageColorMillis = 420
+private const val BackdropStrength = 1.4f
 private val NoteShape = RoundedCornerShape(24.dp)
 private val TileMinWidth = 88.dp
 private val TileGap = 10.dp
@@ -107,64 +137,74 @@ private fun IconStudioContent(
     onExit: () -> Unit
 ) {
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(LevyraInk)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-    ) {
-        LevyraStudioTopBar(
-            title = copy[IconStudioText.Title],
-            onBack = onExit,
-            backDescription = copy[IconStudioText.Back],
-            modifier = Modifier.padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
-        )
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val columns = ((maxWidth - ScreenGutter * 2 + TileGap) / (TileMinWidth + TileGap)).toInt().coerceIn(3, 6)
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = ScreenGutter, end = ScreenGutter, top = 4.dp, bottom = bottomInset + 32.dp),
-                verticalArrangement = Arrangement.spacedBy(TileGap)
-            ) {
-                item(key = "intro", contentType = "intro") {
-                    Text(
-                        text = copy[IconStudioText.Intro],
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = LevyraMuted,
-                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-                    )
-                }
-                item(key = "stage", contentType = "stage") {
-                    IconStage(copy = copy, state = state, onApply = onApply)
-                }
-                LevyraAppIconFamily.entries.forEach { family ->
-                    item(key = "header-${family.name}", contentType = "header") {
-                        FamilyHeader(title = copy.family(family), hint = copy.familyHint(family))
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize().background(LevyraInk)) {
+        if (!LevyraIsPureBlack) {
+            LevyraUtilityBackdrop(accent = LevyraUtilitySeed, strength = BackdropStrength, listState = listState)
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+        ) {
+            LevyraStudioTopBar(
+                title = copy[IconStudioText.Title],
+                onBack = onExit,
+                backDescription = copy[IconStudioText.Back],
+                modifier = Modifier.padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
+            )
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val columns = ((maxWidth - ScreenGutter * 2 + TileGap) / (TileMinWidth + TileGap)).toInt().coerceIn(3, 6)
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = ScreenGutter, end = ScreenGutter, top = 4.dp, bottom = bottomInset + 32.dp),
+                    verticalArrangement = Arrangement.spacedBy(TileGap)
+                ) {
+                    item(key = "intro", contentType = "intro") {
+                        Text(
+                            text = copy[IconStudioText.Intro],
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = LevyraMuted,
+                            modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+                        )
                     }
-                    val rows = LevyraAppIcon.entries.filter { it.family == family }.chunked(columns)
-                    items(rows, key = { row -> "row-${row.first().id}" }, contentType = { "tiles" }) { row ->
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(TileGap),
-                            modifier = Modifier.selectableGroup()
-                        ) {
-                            row.forEach { icon ->
-                                IconTile(
-                                    icon = icon,
-                                    name = copy.name(icon),
-                                    selected = icon == state.preview,
-                                    inUse = icon == state.current,
-                                    selectedLabel = copy[IconStudioText.Selected],
-                                    inUseLabel = copy[IconStudioText.InUse],
-                                    onClick = { onPreview(icon) },
-                                    modifier = Modifier.weight(1f)
-                                )
+                    item(key = "stage", contentType = "stage") {
+                        IconStage(copy = copy, state = state, onApply = onApply)
+                    }
+                    LevyraAppIconFamily.entries.forEach { family ->
+                        item(key = "header-${family.name}", contentType = "header") {
+                            LevyraStudioSectionHeader(
+                                title = copy.family(family),
+                                subtitle = copy.familyHint(family),
+                                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 14.dp, bottom = 2.dp)
+                            )
+                        }
+                        val rows = LevyraAppIcon.entries.filter { it.family == family }.chunked(columns)
+                        items(rows, key = { row -> "row-${row.first().id}" }, contentType = { "tiles" }) { row ->
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(TileGap),
+                                modifier = Modifier.selectableGroup()
+                            ) {
+                                row.forEach { icon ->
+                                    IconTile(
+                                        icon = icon,
+                                        name = copy.name(icon),
+                                        selected = icon == state.preview,
+                                        inUse = icon == state.current,
+                                        selectedLabel = copy[IconStudioText.Selected],
+                                        inUseLabel = copy[IconStudioText.InUse],
+                                        onClick = { onPreview(icon) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
                             }
-                            repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
                         }
                     }
-                }
-                item(key = "note", contentType = "note") {
-                    LauncherNote(copy)
+                    item(key = "note", contentType = "note") {
+                        LauncherNote(copy)
+                    }
                 }
             }
         }
@@ -175,99 +215,155 @@ private fun IconStudioContent(
 private fun IconStage(copy: IconStudioCopy, state: IconStudioUiState, onApply: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val preview = state.preview
+    val accent by animateColorAsState(preview?.studioAccent() ?: scheme.primary, tween(StageColorMillis), label = "icon-studio-accent")
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(StageShape)
             .background(scheme.surfaceContainerHigh)
-            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.35f), StageShape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            HomeScreenMock(icon = preview, colors = DarkWallpaper, labelColor = Color.White, modifier = Modifier.weight(1f))
-            HomeScreenMock(icon = preview, colors = LightWallpaper, labelColor = Color(0xFF1B1B22), modifier = Modifier.weight(1f))
+        IconHero(icon = preview, accent = accent)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            WallpaperPreview(icon = preview, colors = DarkWallpaper, labelColor = Color.White, modifier = Modifier.weight(1f))
+            WallpaperPreview(icon = preview, colors = LightWallpaper, labelColor = Color(0xFF1B1B22), modifier = Modifier.weight(1f))
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = preview?.let(copy::name).orEmpty(),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = LevyraText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = listOfNotNull(
-                        preview?.family?.let(copy::family),
-                        when {
-                            preview == null -> null
-                            preview == state.current -> copy[IconStudioText.InUse]
-                            else -> copy[IconStudioText.Preview]
-                        }
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = LevyraMuted
-                )
-            }
-            ApplyButton(copy = copy, state = state, onApply = onApply)
+        Column(
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp)
+        ) {
+            Text(
+                text = preview?.family?.let(copy::family).orEmpty().uppercase(),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.4.sp),
+                color = lerp(accent, Color.White, 0.35f),
+                maxLines = 1
+            )
+            Text(
+                text = preview?.let(copy::name).orEmpty(),
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = LevyraText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() }
+            )
+            StageStatus(copy = copy, state = state)
         }
+        ApplyButton(copy = copy, state = state, onApply = onApply)
         state.outcome?.let { outcome ->
             Text(
                 text = copy[if (outcome == IconStudioOutcome.Applied) IconStudioText.Applied else IconStudioText.Failed],
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (outcome == IconStudioOutcome.Applied) scheme.primary else scheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
             )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ApplyButton(copy: IconStudioCopy, state: IconStudioUiState, onApply: () -> Unit) {
-    val inUse = state.preview != null && state.preview == state.current
-    Button(
-        onClick = onApply,
-        enabled = state.canApply,
-        modifier = Modifier.heightIn(min = 48.dp)
+private fun IconHero(icon: LevyraAppIcon?, accent: Color) {
+    val turn = remember { Animatable(0f) }
+    val pop = remember { Animatable(1f) }
+    var shown by remember { mutableStateOf(icon) }
+    LaunchedEffect(icon) {
+        val previous = shown
+        shown = icon
+        if (previous == null || icon == null || previous == icon) return@LaunchedEffect
+        launch { turn.animateTo(turn.value + HeroTurnDegrees, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessLow)) }
+        pop.snapTo(0.86f)
+        pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMediumLow))
+    }
+    val backdrop = MaterialShapes.Cookie12Sided.toShape()
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(HeroHeight)
+            .clip(HeroShape)
+            .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.32f), accent.copy(alpha = 0.06f))))
     ) {
-        when {
-            state.applying -> {
-                CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(copy[IconStudioText.Applying])
+        Box(
+            modifier = Modifier
+                .size(HeroBackdropSize)
+                .graphicsLayer { rotationZ = turn.value }
+                .clip(backdrop)
+                .background(accent.copy(alpha = 0.18f))
+        )
+        Box(modifier = Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }) {
+            Crossfade(targetState = icon, label = "icon-studio-hero") { current ->
+                if (current != null) LauncherIconArt(icon = current, size = HeroIconSize) else Spacer(modifier = Modifier.size(HeroIconSize))
             }
-            inUse -> {
-                Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(copy[IconStudioText.InUse])
-            }
-            else -> Text(copy[IconStudioText.Apply])
         }
     }
 }
 
 @Composable
-private fun HomeScreenMock(icon: LevyraAppIcon?, colors: List<Color>, labelColor: Color, modifier: Modifier) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-        modifier = modifier
-            .aspectRatio(1.1f)
-            .clip(WallpaperShape)
-            .background(Brush.verticalGradient(colors))
-            .padding(12.dp)
+private fun StageStatus(copy: IconStudioCopy, state: IconStudioUiState) {
+    val preview = state.preview ?: return
+    val inUse = preview == state.current
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (inUse) {
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+        }
+        Text(
+            text = copy[if (inUse) IconStudioText.InUse else IconStudioText.Preview],
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (inUse) MaterialTheme.colorScheme.primary else LevyraMuted
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ApplyButton(copy: IconStudioCopy, state: IconStudioUiState, onApply: () -> Unit) {
+    val inUse = state.preview != null && state.preview == state.current
+    Button(
+        onClick = onApply,
+        shapes = ButtonDefaults.shapes(),
+        enabled = state.canApply,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
     ) {
-        Crossfade(targetState = icon, label = "icon-studio-stage") { shown ->
-            if (shown != null) LauncherIconArt(icon = shown, size = 64.dp) else Spacer(modifier = Modifier.size(64.dp))
+        when {
+            state.applying -> {
+                CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.size(10.dp))
+                Text(copy[IconStudioText.Applying], style = MaterialTheme.typography.titleMedium)
+            }
+            inUse -> {
+                Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(20.dp))
+                Spacer(modifier = Modifier.size(10.dp))
+                Text(copy[IconStudioText.InUse], style = MaterialTheme.typography.titleMedium)
+            }
+            else -> Text(copy[IconStudioText.Apply], style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+@Composable
+private fun WallpaperPreview(icon: LevyraAppIcon?, colors: List<Color>, labelColor: Color, modifier: Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier
+            .clip(WallpaperShape)
+            .background(Brush.linearGradient(colors))
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+    ) {
+        Crossfade(targetState = icon, label = "icon-studio-wallpaper") { shown ->
+            if (shown != null) LauncherIconArt(icon = shown, size = 40.dp) else Spacer(modifier = Modifier.size(40.dp))
         }
         Text(
             text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelLarge,
             color = labelColor,
             maxLines = 1,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp)
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -284,20 +380,24 @@ private fun IconTile(
     modifier: Modifier
 ) {
     val scheme = MaterialTheme.colorScheme
+    val accent = icon.studioAccent()
     val background by animateColorAsState(
-        if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
+        if (selected) lerp(scheme.surfaceContainerHigh, accent, 0.2f) else scheme.surfaceContainerHigh,
         label = "icon-studio-tile"
     )
+    val corner by animateDpAsState(if (selected) TileSelectedCorner else TileCorner, spring(stiffness = Spring.StiffnessMediumLow), label = "icon-studio-corner")
+    val iconScale by animateFloatAsState(if (selected) 1.08f else 1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow), label = "icon-studio-scale")
+    val shape = RoundedCornerShape(corner)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier
-            .clip(TileShape)
+            .clip(shape)
             .background(background)
             .border(
-                width = if (selected) 2.5.dp else 1.dp,
-                color = if (selected) scheme.primary else scheme.outlineVariant.copy(alpha = 0.5f),
-                shape = TileShape
+                width = if (selected) 2.dp else 1.dp,
+                color = if (selected) lerp(accent, Color.White, 0.3f) else scheme.outlineVariant.copy(alpha = 0.4f),
+                shape = shape
             )
             .levyraPressable(onClick = onClick, role = Role.RadioButton, onClickLabel = name)
             .semantics {
@@ -306,9 +406,9 @@ private fun IconTile(
                     .takeIf { it.isNotEmpty() }
                     ?.let { stateDescription = it.joinToString(", ") }
             }
-            .padding(horizontal = 6.dp, vertical = 12.dp)
+            .padding(horizontal = 6.dp, vertical = 14.dp)
     ) {
-        Box {
+        Box(modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }) {
             LauncherIconArt(icon = icon, size = 56.dp)
             if (inUse) {
                 Box(
@@ -319,20 +419,28 @@ private fun IconTile(
                         .size(22.dp)
                         .clip(CircleShape)
                         .background(scheme.primary)
+                        .border(2.dp, background, CircleShape)
                 ) {
-                    Icon(Icons.Rounded.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(15.dp))
+                    Icon(Icons.Rounded.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(14.dp))
                 }
             }
         }
         Text(
             text = name,
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold),
-            color = if (selected) scheme.onSecondaryContainer else LevyraText,
+            color = if (selected) Color.White else LevyraText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
     }
 }
+
+private fun LevyraAppIcon.studioAccent(): Color =
+    tint?.logoColors(darkSurface = true)?.let { (start, _) -> Color(start) } ?: when (this) {
+        LevyraAppIcon.Midnight -> Color(0xFF0A8CF6)
+        LevyraAppIcon.Daylight -> Color(0xFFB9A8FF)
+        else -> Color(0xFF7A2BEF)
+    }
 
 @Composable
 private fun LauncherIconArt(icon: LevyraAppIcon, size: Dp) {
@@ -344,19 +452,6 @@ private fun LauncherIconArt(icon: LevyraAppIcon, size: Dp) {
         val art = drawable ?: return@Canvas
         art.setBounds(0, 0, this.size.width.roundToInt(), this.size.height.roundToInt())
         drawIntoCanvas { canvas -> art.draw(canvas.nativeCanvas) }
-    }
-}
-
-@Composable
-private fun FamilyHeader(title: String, hint: String) {
-    Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 12.dp, bottom = 2.dp)) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.semantics { heading() }
-        )
-        Text(text = hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
