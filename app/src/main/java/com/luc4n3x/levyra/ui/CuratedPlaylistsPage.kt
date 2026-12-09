@@ -37,8 +37,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -126,7 +128,7 @@ internal fun CuratedPlaylistsHost(
             CompositionLocalProvider(LocalCuratedPlaylistsOpener provides opener, content = content)
         }
         val animated = LocalAnimationsEnabled.current
-        AnimatedVisibility(visible = open, enter = curatedPageEnter(animated), exit = curatedPageExit(animated)) {
+        AnimatedVisibility(visible = open, enter = curatedPageEnter(animated, LocalLayoutDirection.current == LayoutDirection.Rtl), exit = curatedPageExit(animated, LocalLayoutDirection.current == LayoutDirection.Rtl)) {
             BackHandler(enabled = backEnabled && open) { open = false }
             val home: HomeViewModel = viewModel(key = CuratedPageHomeViewModelKey, factory = factory)
             CuratedPlaylistsPage(rememberCuratedPageData(), home::openPlaylistHit, { open = false }, bottomInset)
@@ -163,24 +165,24 @@ private fun CuratedPlaylistsPage(page: CuratedPageData, onOpen: (PlaylistHit) ->
     }
 }
 
-private fun curatedPageEnter(animated: Boolean): EnterTransition = when {
+private fun curatedPageEnter(animated: Boolean, rtl: Boolean): EnterTransition = when {
     !animated -> EnterTransition.None
     LevyraIsTorque -> slideInHorizontally(tween(LevyraMotion.Durations.Medium, easing = LevyraMotion.Easings.Emphasized)) { it / 5 } +
         fadeIn(tween(LevyraMotion.Durations.Short))
     LevyraIsIvory -> LevyraMotion.sheetEnter(true)
     LevyraIsPrismOnly -> LevyraMotion.panelEnter(true)
     LevyraIsAtelier || LevyraIsNocturne -> LevyraMotion.overlayEnter(true)
-    else -> LevyraMotion.pageEnter(true)
+    else -> LevyraMotion.pageEnter(true, rtl)
 }
 
-private fun curatedPageExit(animated: Boolean): ExitTransition = when {
+private fun curatedPageExit(animated: Boolean, rtl: Boolean): ExitTransition = when {
     !animated -> ExitTransition.None
     LevyraIsTorque -> slideOutHorizontally(tween(LevyraMotion.Durations.Short, easing = LevyraMotion.Easings.Accelerate)) { it / 8 } +
         fadeOut(tween(LevyraMotion.Durations.Short))
     LevyraIsIvory -> LevyraMotion.sheetExit(true)
     LevyraIsPrismOnly -> LevyraMotion.panelExit(true)
     LevyraIsAtelier || LevyraIsNocturne -> LevyraMotion.overlayExit(true)
-    else -> LevyraMotion.pageExit(true)
+    else -> LevyraMotion.pageExit(true, rtl)
 }
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
@@ -204,12 +206,14 @@ internal fun CuratedGroupedList(
     picker: @Composable (CuratedBrowse) -> Unit = {}
 ) {
     LazyColumn(state = listState, modifier = modifier.fillMaxSize(), contentPadding = contentPadding) {
+        with(listEntrance(this, listState)) {
         item(key = "curated-page-intro", contentType = "curated-page-intro") { intro() }
         if (sticky != null) stickyHeader(key = "curated-page-sticky", contentType = "curated-page-sticky") { sticky() }
         curatedRowItems(rows, columns, gutter, itemGap, rowGap, header, cell, picker, placeholder, empty)
         when {
             page.loading -> item(key = "curated-page-loading", contentType = "curated-page-loading") { placeholder() }
             page.empty -> item(key = "curated-page-empty", contentType = "curated-page-empty") { empty() }
+        }
         }
     }
 }

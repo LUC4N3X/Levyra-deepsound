@@ -2179,6 +2179,8 @@ internal fun backupInterfaceSettingsToJson(value: LevyraInterfaceSettings): JSON
     .put("keepScreenOnWhilePlaying", value.keepScreenOnWhilePlaying)
     .put("pureBlack", value.pureBlack)
     .put("startupAnimation", value.startupAnimation)
+    .put("listEntrance", value.listEntrance.storageValue)
+    .put("listEntranceOnlyFirst", value.listEntranceOnlyFirst)
     .put("skin", value.skin.name)
     .put("prismAppearance", value.prism.appearance.name)
     .put("prismPlayerLayout", value.prism.playerLayout.name)
@@ -2254,6 +2256,8 @@ internal fun backupInterfaceSettingsFromJson(
         keepScreenOnWhilePlaying = json.optBoolean("keepScreenOnWhilePlaying", false),
         pureBlack = json.optBoolean("pureBlack", false),
         startupAnimation = json.optBoolean("startupAnimation", true),
+        listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(json.optString("listEntrance")),
+        listEntranceOnlyFirst = json.optBoolean("listEntranceOnlyFirst", false),
         skin = com.luc4n3x.levyra.domain.LevyraSkin.from(json.optString("skin")),
         prism = com.luc4n3x.levyra.domain.PrismSettings.from(
             json.optString("prismAppearance"),

@@ -58,9 +58,10 @@ fun ScrollableColumn(
             },
             contentPadding = contentPadding,
             verticalArrangement = verticalArrangement,
-            horizontalAlignment = horizontalAlignment,
-            content = content
-        )
+            horizontalAlignment = horizontalAlignment
+        ) {
+            listEntrance(this, state).content()
+        }
         VerticalScrollbar(
             adapter = rememberScrollbarAdapter(state),
             modifier = Modifier

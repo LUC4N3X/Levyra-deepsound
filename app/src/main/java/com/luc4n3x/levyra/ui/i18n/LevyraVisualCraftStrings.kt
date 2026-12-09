@@ -7,7 +7,10 @@ enum class VisualCraftText {
     ToneArtwork, ToneMidnight, ShowProgress, ShowBrand,
     ShareImage, SaveImage, Saved, Preparing, Failed,
     WallpaperColorsUnavailable,
-    StartupAnimation, StartupAnimationSubtitle
+    StartupAnimation, StartupAnimationSubtitle,
+    ListAnimation, ListAnimationSubtitle, ListAnimationDefault, ListAnimationNone, ListAnimationScale,
+    ListAnimationFade, ListAnimationRise, ListAnimationFromLeft, ListAnimationFromRight, ListAnimationReverseScale,
+    ListAnimationOnlyFirst, ListAnimationOnlyFirstSubtitle
 }
 
 class VisualCraftCopy internal constructor(private val texts: Map<VisualCraftText, String>) {

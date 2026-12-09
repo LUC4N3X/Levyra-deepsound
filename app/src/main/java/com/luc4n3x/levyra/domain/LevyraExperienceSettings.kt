@@ -262,6 +262,8 @@ data class LevyraInterfaceSettings(
     val keepScreenOnWhilePlaying: Boolean = false,
     val pureBlack: Boolean = false,
     val startupAnimation: Boolean = true,
+    val listEntrance: ListEntranceStyle = ListEntranceStyle.Default,
+    val listEntranceOnlyFirst: Boolean = false,
     val hapticFeedback: Boolean = true,
     val immersive: LevyraImmersiveSettings = LevyraImmersiveSettings(),
     val floatingNav: LevyraFloatingNavSettings = LevyraFloatingNavSettings(),

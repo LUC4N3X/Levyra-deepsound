@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.luc4n3x.levyra.ui.listEntrance
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Delete
@@ -145,9 +147,11 @@ internal fun PersonalCollectionScreen(
 
     fun play(list: List<Track>, start: Track) = viewModel.playLocalTracks(list, start)
 
+    val collectionListState = rememberLazyListState()
     Surface(color = LevyraInk, modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
+                state = collectionListState,
                 modifier = Modifier.fillMaxSize().statusBarsPadding(),
                 contentPadding = PaddingValues(
                     start = 16.dp,
@@ -157,6 +161,7 @@ internal fun PersonalCollectionScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                with(listEntrance(this, collectionListState, placement = true)) {
                 item(key = "pc-top-bar") {
                     PersonalCollectionTopBar(
                         collection = collection,
@@ -212,6 +217,7 @@ internal fun PersonalCollectionScreen(
                     onAddToPlaylist = { playlistTargets = listOf(it) },
                     onDeleteDownload = viewModel::deleteDownload
                 )
+                }
             }
 
             PersonalCollectionSelectionBar(

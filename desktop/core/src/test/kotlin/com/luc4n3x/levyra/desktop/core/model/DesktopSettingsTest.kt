@@ -214,4 +214,17 @@ class DesktopSettingsTest {
         assertEquals(1, json.decodeFromString(DesktopSettings.serializer(), "{\"termsAcceptedVersion\":1}").termsAcceptedVersion)
         assertEquals(1, DesktopSettings(termsAcceptedVersion = 1).sanitized().termsAcceptedVersion)
     }
+
+    @Test
+    fun listEntranceDefaultsToTodayAndUnknownStylesFallBack() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        val legacy = json.decodeFromString(DesktopSettings.serializer(), "{}")
+        assertEquals("default", legacy.listEntrance)
+        assertFalse(legacy.listEntranceOnlyFirst)
+        val chosen = DesktopSettings(listEntrance = "from_right", listEntranceOnlyFirst = true)
+        val restored = json.decodeFromString(DesktopSettings.serializer(), json.encodeToString(DesktopSettings.serializer(), chosen))
+        assertEquals("from_right", restored.sanitized().listEntrance)
+        assertTrue(restored.listEntranceOnlyFirst)
+        assertEquals("default", DesktopSettings(listEntrance = "sparkle").sanitized().listEntrance)
+    }
 }

@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import com.luc4n3x.levyra.domain.ListEntranceStyle
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
 import androidx.compose.ui.graphics.Color
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -238,6 +241,7 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> ChoiceRow(
     title: String,
@@ -247,7 +251,7 @@ private fun <T> ChoiceRow(
     body: String = ""
 ) {
     SettingsRow(title = title, body = body) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { (value, label) ->
                 LevyraChip(
                     label = label,
@@ -256,6 +260,30 @@ private fun <T> ChoiceRow(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ListEntranceChoice(
+    settings: DesktopSettings,
+    onUpdate: ((DesktopSettings) -> DesktopSettings) -> Unit
+) {
+    val craft = com.luc4n3x.levyra.ui.i18n.LevyraL10n.app(settings.language.tag)
+    val style = ListEntranceStyle.fromStorage(settings.listEntrance)
+    ChoiceRow(
+        title = craft["visual_craft_list_animation"],
+        body = craft["visual_craft_list_animation_subtitle"],
+        selected = style,
+        options = ListEntranceStyle.entries.map { it to craft["visual_craft_list_animation_${it.storageValue}"] },
+        onSelect = { value -> onUpdate { it.copy(listEntrance = value.storageValue) } }
+    )
+    if (style.custom) {
+        SettingsToggle(
+            title = craft["visual_craft_list_animation_only_first"],
+            body = craft["visual_craft_list_animation_only_first_subtitle"],
+            checked = settings.listEntranceOnlyFirst,
+            onCheckedChange = { value -> onUpdate { it.copy(listEntranceOnlyFirst = value) } }
+        )
     }
 }
 
@@ -451,6 +479,7 @@ private fun SettingsPrimaryPages(
                 ),
                 onSelect = { value -> onUpdate { it.copy(themeMode = value) } }
             )
+            ListEntranceChoice(settings, onUpdate)
             SettingsRow(
                 title = strings.settingsLanguage,
                 body = strings.onboardingLanguageQuestion

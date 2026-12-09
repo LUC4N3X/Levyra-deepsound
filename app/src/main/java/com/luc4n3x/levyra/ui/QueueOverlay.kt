@@ -862,7 +862,6 @@ import com.luc4n3x.levyra.ui.player.PlayerMorphSlot
 import com.luc4n3x.levyra.ui.player.PlayerSwipeResult
 import com.luc4n3x.levyra.ui.player.PlayerVerticalResult
 import com.luc4n3x.levyra.ui.player.morphCornerRadius
-import com.luc4n3x.levyra.ui.player.playerBackgroundScale
 import com.luc4n3x.levyra.ui.player.playerChromeAlpha
 import com.luc4n3x.levyra.ui.player.playerExpansionFromDrag
 import com.luc4n3x.levyra.ui.player.playerAxisDragGestures
@@ -1288,6 +1287,7 @@ internal fun QueueOverlay(
 
     BackHandler(enabled = selectionActive) { selectedQueueKeys = emptySet() }
 
+    val queueListState = rememberLazyListState()
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1295,6 +1295,7 @@ internal fun QueueOverlay(
             .windowInsetsPadding(LevyraHorizontalSafeInsets)
     ) {
         LazyColumn(
+            state = queueListState,
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding(),
@@ -1456,7 +1457,7 @@ internal fun QueueOverlay(
                         key = { _, entry -> "q-${entry.key}" },
                         contentType = { _, _ -> "queue-track" }
                     ) { index, entry ->
-                        queueTrackRow(index, entry, Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade))
+                        queueTrackRow(index, entry, Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade).then(rememberListEntranceModifier(queueListState)))
                     }
                 }
                 if (currentIndex != null) {
@@ -1470,7 +1471,7 @@ internal fun QueueOverlay(
                         queueTrackRow(
                             currentIndex,
                             currentEntries[currentIndex],
-                            Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade)
+                            Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade).then(rememberListEntranceModifier(queueListState))
                         )
                     }
                 }
@@ -1487,7 +1488,7 @@ internal fun QueueOverlay(
                         queueTrackRow(
                             upNextStart + relativeIndex,
                             entry,
-                            Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade)
+                            Modifier.animateItem(queueItemFade, queueItemPlacement, queueItemFade).then(rememberListEntranceModifier(queueListState))
                         )
                     }
                 }
