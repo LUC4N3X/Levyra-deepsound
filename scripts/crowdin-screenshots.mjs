@@ -245,18 +245,27 @@ const tap = async (x, y, wait = 800) => {
   await sleep(wait)
 }
 const swipe = async (x1, y1, x2, y2, ms) => {
-  adb('shell', 'input', 'swipe', String(x1), String(y1), String(x2), String(y2), String(ms))
+  adb('shell', 'input', 'swipe', String(Math.round(x1)), String(Math.round(y1)), String(Math.round(x2)), String(Math.round(y2)), String(ms))
   await sleep(700)
 }
 const back = async () => {
   adb('shell', 'input', 'keyevent', '4')
   await sleep(800)
 }
-const scrollTop = async () => {
-  await swipe(540, 700, 540, 2300, 120)
-  await swipe(540, 700, 540, 2300, 120)
+const displaySize = () => {
+  const sizes = [...text('shell', 'wm', 'size').matchAll(/(\d+)x(\d+)/g)]
+  if (!sizes.length) throw new Error('Could not read the display size')
+  const [, width, height] = sizes[sizes.length - 1]
+  return { width: Number(width), height: Number(height) }
 }
-const scrollDown = () => swipe(540, 1900, 540, 900, 500)
+const scrollTop = async () => {
+  const { width, height } = displaySize()
+  for (let i = 0; i < 2; i++) await swipe(width / 2, height * 0.29, width / 2, height * 0.96, 120)
+}
+const scrollDown = () => {
+  const { width, height } = displaySize()
+  return swipe(width / 2, height * 0.79, width / 2, height * 0.375, 500)
+}
 const inApp = () => /mCurrentFocus=Window\{\S+ \S+ com\.luc4n3x\.levyra\//.test(text('shell', 'dumpsys', 'window'))
 const keyboardShown = () => text('shell', 'dumpsys', 'input_method').includes('mInputShown=true')
 

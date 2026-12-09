@@ -11,8 +11,17 @@
     {
       "keys": ["core_home", "core_explore", "core_library", "core_search", "radio_tab_tab"],
       "text": "Space: label of a bottom navigation tab, one line, at most 14 characters."
+    },
+    {
+      "keys": ["core_theme_studio_preview", "core_mix_lab_preview_title", "home_studio_preview", "navigation_studio_preview"],
+      "text": "Meaning: area or label that shows how the current settings will look."
+    },
+    {
+      "keys": ["core_share_lyrics_continue"],
+      "text": "Meaning: button that opens the lyric card preview before sharing."
     }
   ],
+  "retired": ["Meaning: area or label that shows how the current settings will look."],
   "prefixes": [
     {
       "prefix": "car_",
@@ -32,7 +41,6 @@
     "Explicit": "Meaning: badge for tracks with explicit lyrics (parental advisory).",
     "Chill": "Meaning: relaxed, calm music mood or category. Not a temperature.",
     "Local": "Meaning: music or stations from the user's own country or language. Not files stored on the device.",
-    "Preview": "Meaning: area or label that shows how the current settings will look.",
     "Refresh": "Meaning: reload the data from the service now.",
     "Compact": "Meaning: smaller, denser size or layout. The opposite of spacious or large.",
     "Minimal": "Meaning: the simplest, most reduced variant, with the least decoration.",

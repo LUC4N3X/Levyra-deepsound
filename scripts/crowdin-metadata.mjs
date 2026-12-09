@@ -140,19 +140,23 @@ const syncContext = async strings => {
   const hints = await readJson('context-hints.json')
   const plan = []
   let withoutBlock = 0
+  const retired = hints.retired ?? []
   for (const entry of strings) {
     const wanted = hintsFor(entry, hints)
-    if (!wanted.length) continue
     const parsed = CONTEXT_BLOCK.exec(entry.context ?? '')
     if (!parsed) {
-      withoutBlock++
+      if (wanted.length) withoutBlock++
       continue
     }
-    const missing = wanted.filter(text => !parsed[2].includes(text))
-    if (missing.length) {
+    let body = parsed[2]
+    const stale = retired.filter(text => body.includes(text) && !wanted.includes(text))
+    for (const text of stale) body = body.replace(text, '')
+    if (stale.length) body = body.replace(/ {2,}/g, ' ').trim()
+    const missing = wanted.filter(text => !body.includes(text))
+    if (missing.length || stale.length) {
       plan.push({
         entry,
-        context: `${parsed[1]}\n\n✨ AI Context\n${[parsed[2], ...missing].join(' ')}\n✨ 🔚`,
+        context: `${parsed[1]}\n\n✨ AI Context\n${[body, ...missing].filter(Boolean).join(' ')}\n✨ 🔚`,
       })
     }
   }
@@ -184,11 +188,13 @@ const syncGlossary = async () => {
     (await listAll(`/glossaries/${glossary.id}/terms?languageId=en`)).map(term => [term.text.toLowerCase(), term]),
   )
   const plan = []
+  const updates = []
   for (const row of rows) {
     const text = row[column('term')]
     const term = existing.get(text.toLowerCase())
-    if (!term) plan.push({ text, description: row[column('description')], partOfSpeech: row[column('part_of_speech')] })
-    else if (term.description !== row[column('description')]) console.log(`DIFFERS ${text}: description changed in Crowdin`)
+    const description = row[column('description')]
+    if (!term) plan.push({ text, description, partOfSpeech: row[column('part_of_speech')] })
+    else if ((term.description ?? '') !== description) updates.push({ term, text, description })
   }
   const known = new Set(rows.map(row => row[column('term')].toLowerCase()))
   for (const text of existing.keys()) if (!known.has(text)) console.log(`UNTRACKED glossary term ${text}`)
@@ -202,8 +208,17 @@ const syncGlossary = async () => {
       done++
     }
   }
-  finish('glossary', plan.length, done)
-  return plan.length
+  for (const item of updates) {
+    console.log(`  ${item.text}: description differs from glossary.csv`)
+    if (apply) {
+      await api('PATCH', `/glossaries/${glossary.id}/terms/${item.term.id}`, [
+        { op: 'replace', path: '/description', value: item.description },
+      ])
+      done++
+    }
+  }
+  finish('glossary', plan.length + updates.length, done)
+  return plan.length + updates.length
 }
 
 const report = async strings => {
