@@ -45,73 +45,93 @@ internal class OboeAudioOutput private constructor(
     private var positionAdvancingReported = false
     private var lastUnderrunCount = 0
     private var heapCopyBuffer: ByteBuffer? = null
+    private val stateLock = Any()
 
     override fun play() {
-        if (released || stopped) return
-        playing = true
-        positionAdvancingReported = false
-        lastProgressElapsedMs = SystemClock.elapsedRealtime()
-        if (OboeNative.nativePlay(handle) < 0) {
-            markOutputLost()
+        synchronized(stateLock) {
+            if (released || stopped) return
+            playing = true
+            positionAdvancingReported = false
+            lastProgressElapsedMs = SystemClock.elapsedRealtime()
+            if (OboeNative.nativePlay(handle) < 0) {
+                markOutputLost()
+            }
         }
     }
 
     override fun pause() {
-        if (released || stopped) return
-        playing = false
-        if (OboeNative.nativePause(handle) < 0) {
-            markOutputLost()
+        synchronized(stateLock) {
+            if (released || stopped) return
+            playing = false
+            if (OboeNative.nativePause(handle) < 0) {
+                markOutputLost()
+            }
         }
     }
 
     override fun write(buffer: ByteBuffer, encodedAccessUnitCount: Int, presentationTimeUs: Long): Boolean {
-        if (released) return false
-        maybeReportUnderrun()
-        val errorCode = OboeNative.nativeGetErrorCode(handle)
-        if (errorCode != 0 || routeChangeRequested) {
-            return failWrite(if (errorCode != 0) errorCode else ERROR_ROUTE_CHANGED)
+        var underrun = false
+        synchronized(stateLock) {
+            if (released) return false
+            val underrunCount = OboeNative.nativeGetUnderrunCount(handle)
+            underrun = underrunCount > lastUnderrunCount
+            lastUnderrunCount = underrunCount
+            val errorCode = OboeNative.nativeGetErrorCode(handle)
+            if (errorCode != 0 || routeChangeRequested) {
+                return failWrite(if (errorCode != 0) errorCode else ERROR_ROUTE_CHANGED)
+            }
+            val remaining = buffer.remaining()
+            if (remaining == 0) return true
+            val result = if (buffer.isDirect) {
+                OboeNative.nativeWrite(handle, buffer, buffer.position(), remaining)
+            } else {
+                writeHeapBuffer(buffer, remaining)
+            }
+            if (result < 0) {
+                return failWrite(result)
+            }
+            buffer.position(buffer.position() + result)
+            writtenBytes += result
+            return result == remaining
         }
-        val remaining = buffer.remaining()
-        if (remaining == 0) return true
-        val result = if (buffer.isDirect) {
-            OboeNative.nativeWrite(handle, buffer, buffer.position(), remaining)
-        } else {
-            writeHeapBuffer(buffer, remaining)
+        if (underrun) {
+            listeners.forEach(AudioOutput.Listener::onUnderrun)
         }
-        if (result < 0) {
-            return failWrite(result)
-        }
-        buffer.position(buffer.position() + result)
-        writtenBytes += result
-        return result == remaining
     }
 
     override fun flush() {
-        if (released) return
-        playing = false
-        if (OboeNative.nativeFlush(handle) < 0) {
-            markOutputLost()
+        synchronized(stateLock) {
+            if (released) return
+            playing = false
+            if (OboeNative.nativeFlush(handle) < 0) {
+                markOutputLost()
+            }
+            writtenBytes = 0L
+            stopped = false
+            lastPlayedFrames = 0L
+            positionAdvancingReported = false
+            lastProgressElapsedMs = SystemClock.elapsedRealtime()
         }
-        writtenBytes = 0L
-        stopped = false
-        lastPlayedFrames = 0L
-        positionAdvancingReported = false
-        lastProgressElapsedMs = SystemClock.elapsedRealtime()
     }
 
     override fun stop() {
-        if (released || stopped) return
-        stopped = true
-        OboeNative.nativeStop(handle)
+        synchronized(stateLock) {
+            if (released || stopped) return
+            stopped = true
+            OboeNative.nativeStop(handle)
+        }
     }
 
     override fun release() {
-        if (released) return
-        released = true
-        playing = false
-        val releasedHandle = handle
-        handle = 0L
-        heapCopyBuffer = null
+        val releasedHandle: Long
+        synchronized(stateLock) {
+            if (released) return
+            released = true
+            playing = false
+            releasedHandle = handle
+            handle = 0L
+            heapCopyBuffer = null
+        }
         releaseExecutor.execute {
             try {
                 OboeNative.nativeRelease(releasedHandle)
@@ -124,8 +144,10 @@ internal class OboeAudioOutput private constructor(
     }
 
     override fun setVolume(volume: Float) {
-        if (released) return
-        OboeNative.nativeSetVolume(handle, volume.coerceIn(0f, 1f))
+        synchronized(stateLock) {
+            if (released) return
+            OboeNative.nativeSetVolume(handle, volume.coerceIn(0f, 1f))
+        }
     }
 
     override fun isOffloadedPlayback(): Boolean = false
@@ -177,29 +199,28 @@ internal class OboeAudioOutput private constructor(
     private fun writtenFrames(): Long = writtenBytes / frameSizeBytes
 
     private fun updatePlayedFrames(): Long {
-        if (released) return lastPlayedFrames
-        val played = OboeNative.nativeGetPlayedFrames(handle).coerceIn(lastPlayedFrames, maxOf(lastPlayedFrames, writtenFrames()))
-        if (played != lastPlayedFrames) {
-            lastPlayedFrames = played
-            lastProgressElapsedMs = SystemClock.elapsedRealtime()
-            if (playing && !positionAdvancingReported) {
-                positionAdvancingReported = true
-                val playedMs = Util.usToMs(Util.sampleCountToDurationUs(played, sampleRate))
-                val playoutStartMs = System.currentTimeMillis() - playedMs
-                listeners.forEach { it.onPositionAdvancing(playoutStartMs) }
+        var playoutStartMs = -1L
+        val played: Long
+        synchronized(stateLock) {
+            if (released) return lastPlayedFrames
+            played = OboeNative.nativeGetPlayedFrames(handle)
+                .coerceIn(lastPlayedFrames, maxOf(lastPlayedFrames, writtenFrames()))
+            if (played != lastPlayedFrames) {
+                lastPlayedFrames = played
+                lastProgressElapsedMs = SystemClock.elapsedRealtime()
+                if (playing && !positionAdvancingReported) {
+                    positionAdvancingReported = true
+                    val playedMs = Util.usToMs(Util.sampleCountToDurationUs(played, sampleRate))
+                    playoutStartMs = System.currentTimeMillis() - playedMs
+                }
+            } else if (!playing || stopped) {
+                lastProgressElapsedMs = SystemClock.elapsedRealtime()
             }
-        } else if (!playing || stopped) {
-            lastProgressElapsedMs = SystemClock.elapsedRealtime()
+        }
+        if (playoutStartMs >= 0) {
+            listeners.forEach { it.onPositionAdvancing(playoutStartMs) }
         }
         return played
-    }
-
-    private fun maybeReportUnderrun() {
-        val underrunCount = OboeNative.nativeGetUnderrunCount(handle)
-        if (underrunCount > lastUnderrunCount) {
-            listeners.forEach(AudioOutput.Listener::onUnderrun)
-        }
-        lastUnderrunCount = underrunCount
     }
 
     private fun failWrite(errorCode: Int): Boolean {
