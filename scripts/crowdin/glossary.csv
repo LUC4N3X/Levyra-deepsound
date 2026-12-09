@@ -1,0 +1,170 @@
+term,description,part_of_speech
+Levyra,"Do not translate; keep exactly as written. Product name of the music player for Android, Windows and Linux.",noun
+Levyra Vault,"Do not translate; keep exactly as written. Feature name. Local backup and restore of playlists, favorites, history and settings into one file on the device.",noun
+Studio,"Customization area of the app, as in Theme Studio, Lyrics Studio or Mini Player Studio. Translate the common word consistently; the feature is a place to design the look of something, not an audio studio.",noun
+Player Deck,"Feature name for the selectable visual style of the full-screen player (for example the Turntable). Keep as a name; translate only if your language has an established, short equivalent used for both words.",noun
+Mix Lab,Do not translate; keep exactly as written. Feature name. The section where the user builds personalized mixes.,noun
+Release Radar,Do not translate; keep exactly as written. Feature name and notification channel. New releases from artists the user follows.,noun
+Listening Pulse,"Feature name. A live summary of what the user has been listening to recently. ""Pulse"" alone also names an animation preset for the audio-reactive aura; there it means a rhythmic throb.",noun
+Mood Journey,"Feature name. The user draws a mood curve (more energy up, calmer down) and the app builds a listening path that follows it.",noun
+Unison,"Do not translate; keep exactly as written. Feature name. A shared listening session where several devices on the same local Wi-Fi play together; one device is the host. Appears in strings as ""Create Unison"" or ""join the Unison"".",noun
+Gentle Wake,Do not translate; keep exactly as written. Feature name. A gradual musical alarm with progressive volume and soft snooze.,noun
+Smart Offline,Feature name. Automatically keeps music the user is likely to play stored on the device within a size limit the user sets.,noun
+Ambient,"Feature name of the standby screen shown while the device is idle (for example ""Open Ambient"", ""Exit Ambient""). Not the music genre.",noun
+Canvas,"Short looping artist video or animation shown behind the player instead of static cover art, also called motion artwork. Not a drawing surface.",noun
+Skin,"A complete alternative visual style of the app interface, chosen in settings. Not a body part and not a game character.",noun
+AutoMix,"Do not translate; keep exactly as written. Feature name. Beat-matched transitions between tracks, planned from tempo and key detected on the device. Beta.",noun
+PureDirect,"Do not translate; keep exactly as written. Feature name. Experimental output that sends decoded audio straight to a USB DAC at the source sample rate, bypassing the Android mixer.",noun
+AutoEQ,Do not translate; keep exactly as written. Name of the headphone correction profile catalog used by the equalizer.,noun
+Crossfade,Overlapping fade-out of one track with fade-in of the next. Also a verb-like setting label. Not a transition effect for video.,noun
+Gapless playback,Playing consecutive tracks with no silence between them.,noun
+ReplayGain,Do not translate; keep exactly as written. Standard name for loudness normalization that uses gain values stored in the audio tags.,noun
+Equalizer,"Audio tool that boosts or cuts frequency bands. The abbreviation ""EQ"" refers to the same thing and should be translated the same way.",noun
+EQ,Short form of Equalizer.,noun
+Queue,The ordered list of tracks that will play next. Not a waiting line of people.,noun
+Scrobble,"To record a played track in the user's Last.fm or ListenBrainz history. Service-specific jargon; if no local term exists, keep ""scrobble"" or describe it briefly.",verb
+Sleep timer,Setting that stops playback automatically after a chosen time.,noun
+Motion artwork,Animated or looping video cover shown in the player. Same feature as Canvas.,noun
+Lyrics,"The words of a song, shown in sync with playback when timing data is available.",noun
+Mini player,"The small playback bar kept at the bottom of the screen, or the small always-on-top window on desktop.",noun
+Now Playing,The full-screen view of the track that is currently playing.,noun
+Widget,An Android home screen widget showing the player. Not a UI control inside the app.,noun
+Sample rate,"Number of audio samples per second, for example 44.1 kHz or 96 kHz.",noun
+USB DAC,External digital-to-analog audio converter connected over USB. Keep the abbreviation if your language uses it for this hardware.,noun
+FLAC,Do not translate; keep exactly as written. Lossless audio format name.,noun
+Lossless,"Audio quality level that keeps all original information, as opposed to compressed lossy audio.",adjective
+Android Auto,Do not translate; keep exactly as written. Google product name for car dashboard integration.,noun
+Google Cast,"Do not translate; keep exactly as written. Google product name for sending playback to nearby speakers and TVs. ""Cast"" alone is the same action.",noun
+YouTube Music,Do not translate; keep exactly as written. Third-party streaming service name. Also used in the name of one app skin and in sign-in screens.,noun
+Spotify,"Do not translate; keep exactly as written. Third-party service name, used for playlist import and in the name of one app skin.",noun
+Apple Music,"Do not translate; keep exactly as written. Third-party service name, used for playlist import and in the name of one app skin.",noun
+Deezer,"Do not translate; keep exactly as written. Third-party service name, used for playlist import.",noun
+JioSaavn,Do not translate; keep exactly as written. Third-party streaming service name.,noun
+Qobuz,"Do not translate; keep exactly as written. Third-party streaming service name, also used in the name of one app skin.",noun
+Tidal,Do not translate; keep exactly as written. Third-party streaming service name.,noun
+SoundCloud,Do not translate; keep exactly as written. Third-party service name.,noun
+Last.fm,Do not translate; keep exactly as written. Third-party scrobbling service name.,noun
+ListenBrainz,Do not translate; keep exactly as written. Third-party scrobbling service name.,noun
+LRCLIB,Do not translate; keep exactly as written. Third-party synced lyrics provider name.,noun
+SponsorBlock,Do not translate; keep exactly as written. Third-party service name that marks sponsor segments in videos.,noun
+Theme Studio,"Feature name. Settings area where the user designs the app colors and theme. Translate ""Studio"" like the glossary entry Studio, or keep the English name if your language does.",noun
+Lyrics Studio,"Feature name. Settings area where the user styles how lyrics look: font, size, background, active line and karaoke effect. Translate ""Studio"" like the glossary entry Studio, or keep the English name if your language does.",noun
+Playlist Studio,"Feature name. Screen where the user designs a playlist cover and layout. Translate ""Studio"" like the glossary entry Studio, or keep the English name if your language does.",noun
+Liquid Glass,"Do not translate; keep exactly as written. Visual style name: translucent, blurred glass-like surfaces. Keep in English; it is a design name, not a material.",noun
+Levyra Flow,"Do not translate; keep exactly as written. Feature name. Personal endless radio built from the user's taste. ""Flow"" alone also appears as a short label for the same feature. Not a data flow.",noun
+Quick Picks,Section of Home with a short list of tracks chosen for the user to start playing quickly.,noun
+Smart Music Profile,Feature name. The profile Levyra builds on the device from listening habits to personalize recommendations. It never leaves the device.,noun
+Listening Receipt,Feature name. A shareable image styled like a shop receipt that lists the user's top tracks and minutes listened in a period.,noun
+Listening Recap,"Feature name. A summary of the user's listening for a period, with top artists, tracks and milestones.",noun
+Listening Insights,Feature name. Statistics screen with charts about when and what the user listens to.,noun
+Levyra Mix,"Do not translate; keep exactly as written. Feature name. A generated mix of tracks shown in the app. Keep ""Levyra"" in English.",noun
+Levyra Selection,"Feature name. A curated selection of tracks shown in Explore. Keep ""Levyra"" in English.",noun
+Local Wave,Feature name. Mix of new songs popular in the user's country. Not a physical wave.,noun
+Fresh Discovery,Section name. New music the user has not heard yet.,noun
+Reactive Aura,Do not translate; keep exactly as written. Player background effect name. Glow around the artwork that reacts to the audio.,noun
+Native Direct,Do not translate; keep exactly as written. PureDirect output path name. Sends audio straight to the Android audio device without Levyra DSP. Keep as a name.,noun
+USB Direct,Do not translate; keep exactly as written. PureDirect output path name. Sends audio straight to a USB DAC. Keep as a name.,noun
+Android Relay,"Do not translate; keep exactly as written. Feature name. Moves playback from one Levyra device to another on the same network. ""Relay"" alone is the short form.",noun
+Relay,"Short form of Android Relay. Transfer of playback to another device, not an electrical relay.",noun
+Orbit,"Feature name. The songs that keep coming back to the user. ""Your orbit"" is the personal version. Not an astronomical orbit in this app.",noun
+Eclipse,Do not translate; keep exactly as written. Name of a navigation dock style that merges the mini player and the navigation bar.,noun
+Dock,Bottom bar that holds the navigation tabs and the mini player. Not a ship dock.,noun
+Navigation bar,"The bar with the main tabs (Home, Search, Explore, Library, Radio). Android's system navigation bar is a different thing.",noun
+Now Bar,Do not translate; keep exactly as written. Samsung One UI lock screen element that shows playback.,noun
+Material You,Do not translate; keep exactly as written. Google design system name for wallpaper-based dynamic colors.,noun
+Hi-Res Lossless,"Download quality tier name. Keep ""Hi-Res"" if that is common in your market; translate ""Lossless"" like the glossary entry Lossless.",noun
+Karaoke,Lyrics effect that highlights each word as it is sung.,noun
+Synced lyrics,"Lyrics with timestamps, shown line by line or word by word in time with the song.",noun
+Home,Main tab of the app with personalized shelves. Not a house.,noun
+Explore,"Tab for discovering music by mood, genre, chart and region. A verb in the imperative used as a tab name.",noun
+Library,"Tab with everything the user owns: favorites, playlists, downloads and local files.",noun
+Radio,Tab with live radio stations. Not a physical radio.,noun
+Charts,"Ranked lists of the most played tracks, by country or city.",noun
+Favorites,Tracks the user marked with a heart. Android shortcut and widget label as well.,noun
+Downloads,Tracks saved on the device for offline listening.,noun
+Local files,"Music files stored on the device or computer, as opposed to streamed tracks.",noun
+Offline,Available without an internet connection.,adjective
+Vault,Short form of Levyra Vault: the local backup and restore area.,noun
+Backup,"Archive of the user's data (settings, playlists, favorites) without audio files. Restore applies it back.",noun
+Restore,Apply a backup archive to the app. Not to repair.,verb
+Track,"One song or recording as an item in a list. Use the same word for ""song"" where the UI says Tracks.",noun
+Song,"A piece of music, usually the title the user hears. Same entity as Track.",noun
+Album,A collection of tracks released together.,noun
+Single,"A release with one or two tracks, as opposed to a full album.",noun
+EP,Extended play: a release shorter than an album and longer than a single. Keep the abbreviation if your language uses it.,noun
+Artist,The performer or band of a track.,noun
+Playlist,A named list of tracks created by the user or imported.,noun
+Genre,Musical category such as rock or jazz.,noun
+Mood,"How a track feels, for example calm or energetic. Used for mood mixes and the mood journey.",noun
+Discography,All albums and singles of one artist.,noun
+Release,"A new album, single or EP published by an artist. Not a software release.",noun
+Podcast,A series of spoken audio episodes.,noun
+Episode,One installment of a podcast.,noun
+Artwork,"The image associated with a track, album, artist or playlist.",noun
+Shuffle,Play the tracks in a random order.,verb
+Repeat,Play the same track or the whole queue again.,verb
+Skip,Jump to the next track without finishing the current one.,verb
+Seek,Move the playback position inside the current track. Not to look for something.,verb
+Playback speed,"How fast the track plays, from slower than normal to faster than normal.",noun
+Pitch,How high or low the sound is. Changed independently of speed in some settings.,noun
+Volume,Loudness of the playback.,noun
+Preset,A saved set of equalizer or mix settings with a name.,noun
+Bass boost,Setting that raises low frequencies.,noun
+Balance,Distribution of sound between the left and right speaker.,noun
+Normalization,Adjusting tracks to a similar loudness so the volume does not jump between songs.,noun
+Loudness,How loud a track sounds overall.,noun
+Limiter,Audio processor that stops the signal from going over a maximum level and distorting.,noun
+Headroom,"Reserved level margin below the maximum, used to avoid clipping when the equalizer boosts a band.",noun
+Bit-perfect,"Audio sent to the output exactly as stored, without changes to the samples. Technical term; keep the English form if your language uses it.",adjective
+Bit depth,"Number of bits used for each audio sample, for example 16 or 24.",noun
+Bitrate,"Amount of data per second of audio, for example 320 kbps.",noun
+Codec,"Format used to compress audio, for example Opus or AAC.",noun
+Resampling,Converting audio from one sample rate to another.,noun
+DSP,"Do not translate; keep exactly as written. Digital signal processing: the Levyra audio effects (equalizer, normalization).",noun
+DAC,Do not translate; keep exactly as written. Digital-to-analog converter.; USB DAC is the full glossary entry.,noun
+PCM,Do not translate; keep exactly as written. Uncompressed digital audio.,noun
+Opus,Do not translate; keep exactly as written. Audio codec name used by YouTube streams.,noun
+Bluetooth,Do not translate; keep exactly as written. Wireless standard name.,noun
+Wi-Fi,Do not translate; keep exactly as written. Wireless network standard name.,noun
+AMOLED,Do not translate; keep exactly as written. Display type with true black pixels.,noun
+OLED,Do not translate; keep exactly as written. Display type.,noun
+MediaSession,Do not translate; keep exactly as written. Android API name for lock screen and notification media controls.,noun
+Oboe,Do not translate; keep exactly as written. Android low-latency audio library name.,noun
+AAudio,Do not translate; keep exactly as written. Android native audio API name.,noun
+Audio HAL,Do not translate; keep exactly as written. Android hardware abstraction layer for audio.,noun
+GraphicEQ,Do not translate; keep exactly as written. Equalizer type with fixed frequency sliders.,noun
+ParametricEQ,"Do not translate; keep exactly as written. Equalizer type with adjustable frequency, gain and Q per band.",noun
+Parametric EQ,"Equalizer type with adjustable frequency, gain and Q per band. Keep ""EQ""; translate Parametric only if your language has an established term.",noun
+Graphic EQ,"Equalizer type with fixed frequency sliders. Keep ""EQ""; translate Graphic only if your language has an established term.",noun
+APK,Do not translate; keep exactly as written. Android app package file.,noun
+GitHub,Do not translate; keep exactly as written. Source code hosting service.,noun
+Google Drive,Do not translate; keep exactly as written. Cloud storage service of Google.,noun
+MusicBrainz,Do not translate; keep exactly as written. Open music metadata database.,noun
+MusicBrainz ID,Do not translate; keep exactly as written. Identifier of an item in MusicBrainz.,noun
+ByeDPI,Do not translate; keep exactly as written. Name of the built-in network tool that bypasses deep packet inspection.,noun
+DoH,Do not translate; keep exactly as written. DNS over HTTPS.,noun
+SOCKS5,Do not translate; keep exactly as written. Proxy protocol name.,noun
+HTTP,Do not translate; keep exactly as written. Web protocol name.,noun
+HTTPS,Do not translate; keep exactly as written. Secure web protocol name.,noun
+URL,Do not translate; keep exactly as written. Web address.,noun
+CSV,Do not translate; keep exactly as written. Comma-separated values file format.,noun
+JSON,Do not translate; keep exactly as written. Data file format.,noun
+M3U,Do not translate; keep exactly as written. Playlist file format.,noun
+M3U8,Do not translate; keep exactly as written. Playlist file format.,noun
+LRC,Do not translate; keep exactly as written. Synced lyrics file format.,noun
+ZIP,Do not translate; keep exactly as written. Compressed archive format.,noun
+TTF,Do not translate; keep exactly as written. TrueType font file format.,noun
+OTF,Do not translate; keep exactly as written. OpenType font file format.,noun
+SHA-256,Do not translate; keep exactly as written. Hash algorithm name.,noun
+QR code,"Square barcode scanned with the camera, used to join an Unison session.",noun
+Sync,Keep data identical between the device and a service.,verb
+Stream,Play from the internet without saving the file.,verb
+Cache,Temporary data stored on the device to load things faster.,noun
+Diagnostics,Technical logs and checks used to find problems.,noun
+Session,"The period during which an account is signed in, or a shared Unison listening session depending on context.",noun
+Sign in,Authenticate with an account. Not to sign a document.,verb
+Account,The user's login at a third-party service. Levyra itself has no account.,noun
+Follow,Subscribe to an artist to get new release notifications.,verb
+Import,Bring playlists or data into Levyra from a file or service.,verb
+Export,Save playlists or data out of Levyra to a file or service.,verb
+Spotlight,Ambient layout that highlights the artwork in the center.,noun

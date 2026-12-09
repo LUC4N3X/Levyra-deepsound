@@ -97,10 +97,45 @@ It builds an export through the API and compares it with the files in the checko
 
 The project carries its own translator material, so new strings need no extra work beyond a clear key name:
 
-- An AI context description on every string, derived from where the string is used in the Android, Windows and Linux code.
+- An AI context description on every string, derived from where the string is used in the Android, Windows and Linux code. Ambiguous one-word strings (`Off`, `Light`, `Source`, `Seek`) carry an extra "Meaning:" line that says which sense the app uses.
 - A file description for each source file, and a project description.
 - A style guide with the Levyra voice, placeholder and escaping rules, and a glossary of music and product terms (terms the glossary marks as untranslatable, such as the app name, stay in English).
-- Screenshots of the settings screens, tagged to their strings.
-- A character limit only on the four shortcut labels, which Android truncates.
+- Screenshots of the app screens, tagged to the strings they show.
+- Character limits only on surfaces with a fixed width.
 
-When a new screen or a string whose meaning is not obvious from its key lands in `l10n/`, add a screenshot or a context line in Crowdin for it.
+#### Character limits
+
+A limit is enforced as a QA "Length issues" check and blocks translators whose language is longer than English, so it is applied only where text really cannot grow. `scripts/crowdin/limits.json` holds the rules and the reason for each:
+
+- `launcher-shortcut-labels`: 25 characters. `app/src/main/res/xml-v25/shortcuts.xml` uses the same string as short and long label, and launchers cut it.
+- `navigation-dock-labels`: 14 characters. The bottom navigation shrinks the label to 9 sp and then ellipsizes, about 67 dp per tab on a 360 dp phone.
+
+Free-flowing text (settings rows, descriptions, dialogs) wraps, so it has no limit. The Crowdin Context Advisor keeps reporting "missing character limits" for those strings. That is intended.
+
+#### Glossary
+
+`scripts/crowdin/glossary.csv` mirrors the Crowdin glossary: one row per English term with description and part of speech. Terms the app must never translate start with "Do not translate; keep exactly as written." To add a term, add a row and run the sync below. Translations of a term are added in Crowdin, not in the CSV.
+
+#### Keeping it in sync
+
+```bash
+CROWDIN_PROJECT_ID='<id>' CROWDIN_PERSONAL_TOKEN='<token>' node scripts/crowdin-metadata.mjs report
+CROWDIN_PROJECT_ID='<id>' CROWDIN_PERSONAL_TOKEN='<token>' node scripts/crowdin-metadata.mjs sync --apply
+```
+
+`report` prints limits, context, glossary and screenshot coverage. `sync` shows what would change and applies it only with `--apply`; `limits`, `context` and `glossary` run one part. `--check` exits with 1 when Crowdin differs from `scripts/crowdin`. Context hints live in `scripts/crowdin/context-hints.json` (by key, key prefix or exact English text) and are appended to the existing AI context once, so running the sync again changes nothing. Existing translations are never touched.
+
+The workflow `.github/workflows/crowdin-metadata.yml` runs `sync --apply` every Monday and when the English files or `scripts/crowdin/**` change on `main`. It needs the repository secrets `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` and skips itself when they are missing. It writes only Crowdin metadata, never the repository or translations, so it does not compete with the GitHub integration.
+
+#### Screenshots
+
+`scripts/crowdin-screenshots.mjs` needs Node, `adb` and a running emulator or phone with the app installed.
+
+```bash
+node scripts/crowdin-screenshots.mjs capture --dir .crowdin/screenshots
+CROWDIN_PROJECT_ID='<id>' CROWDIN_PERSONAL_TOKEN='<token>' node scripts/crowdin-screenshots.mjs upload --dir .crowdin/screenshots --dry-run
+```
+
+`capture` opens Settings and walks through its screens, skipping the ones that change data, sign in, or open another app, and writes a PNG plus the UI tree for each screen. `upload` matches the visible text of each tree with the English strings (placeholders and plurals included) and creates or updates one Crowdin screenshot per file with the strings tagged at their exact bounds. It keeps an existing screenshot when the new capture would tag fewer strings, unless `--force` is passed. Run it again after a UI change. Captures stay in `.crowdin/`, which Git ignores. Screens that show third-party artwork are not uploaded.
+
+Coverage stays below 100% by design: strings that only appear in plural or runtime-formatted text, system surfaces such as notifications and Android Auto, and desktop-only labels need their own captures.

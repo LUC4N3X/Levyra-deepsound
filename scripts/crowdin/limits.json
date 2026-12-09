@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "id": "launcher-shortcut-labels",
+      "maxLength": 25,
+      "keys": ["shortcut_search", "shortcut_library", "shortcut_recognition", "shortcut_resume"],
+      "rationale": "app/src/main/res/xml-v25/shortcuts.xml uses each string as both shortcutShortLabel and shortcutLongLabel. Android recommends at most 25 characters for the long label and the launcher cuts anything longer."
+    },
+    {
+      "id": "navigation-dock-labels",
+      "maxLength": 14,
+      "keys": ["core_home", "core_explore", "core_library", "core_search", "radio_tab_tab"],
+      "rationale": "Bottom navigation labels are one line, equal width and never wrap. DefaultBottomTabs shrinks them to 9 sp and then ellipsizes. On a 360 dp wide phone one tab is about 67 dp, which fits 14 characters at 9 sp. Every current translation is at most 14 characters."
+    }
+  ]
+}
