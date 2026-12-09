@@ -19,7 +19,7 @@
   <text x="50" y="170" class="hero">47</text>
   <text x="54" y="206" class="hero-label">languages</text>
   <text x="54" y="242" class="meta">Five writing systems</text>
-  <text x="54" y="264" class="meta">3,885+ app strings</text>
+  <text x="54" y="264" class="meta">3,916+ app strings</text>
   <path d="M 253.13 231.43 A 11.22 11.22 0 0 1 274.87 231.43 A 11.22 11.22 0 0 1 293.70 242.30 A 11.22 11.22 0 0 1 304.57 261.13 A 11.22 11.22 0 0 1 304.57 282.87 A 11.22 11.22 0 0 1 293.70 301.70 A 11.22 11.22 0 0 1 274.87 312.57 A 11.22 11.22 0 0 1 253.13 312.57 A 11.22 11.22 0 0 1 234.30 301.70 A 11.22 11.22 0 0 1 223.43 282.87 A 11.22 11.22 0 0 1 223.43 261.13 A 11.22 11.22 0 0 1 234.30 242.30 A 11.22 11.22 0 0 1 253.13 231.43 Z" fill="#C8DCFD"/>
   <text x="264" y="269" text-anchor="middle" class="status">99%</text>
   <text x="264" y="285" text-anchor="middle" class="status-sub">COMPLETE</text>
