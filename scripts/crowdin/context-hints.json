@@ -1,0 +1,61 @@
+{
+  "keys": [
+    {
+      "keys": ["widget_flow", "widget_favorites", "widget_lyrics", "car_downloads"],
+      "text": "Space: one line under an icon in the Quick Actions home screen widget, cut with an ellipsis when it does not fit. Keep the wording short."
+    },
+    {
+      "keys": ["shortcut_search", "shortcut_library", "shortcut_recognition", "shortcut_resume"],
+      "text": "Space: Android launcher shortcut label, at most 25 characters."
+    },
+    {
+      "keys": ["core_home", "core_explore", "core_library", "core_search", "radio_tab_tab"],
+      "text": "Space: label of a bottom navigation tab, one line, at most 14 characters."
+    },
+    {
+      "keys": ["core_theme_studio_preview", "core_mix_lab_preview_title", "home_studio_preview", "navigation_studio_preview"],
+      "text": "Meaning: area or label that shows how the current settings will look."
+    },
+    {
+      "keys": ["core_share_lyrics_continue"],
+      "text": "Meaning: button that opens the lyric card preview before sharing."
+    }
+  ],
+  "retired": ["Meaning: area or label that shows how the current settings will look."],
+  "prefixes": [
+    {
+      "prefix": "car_",
+      "text": "Space: Android Auto shows this on one line and cuts it with an ellipsis. Keep the wording short."
+    },
+    {
+      "prefix": "tile_",
+      "text": "Space: label of a Quick Settings tile on one line. Keep the wording short."
+    }
+  ],
+  "exactText": {
+    "Off": "Meaning: a setting that is switched off. Not away or distant.",
+    "Light": "Meaning: the light colour option of a theme or background. Not a font weight and not low weight.",
+    "Dark": "Meaning: the dark colour option of a theme or background.",
+    "Balanced": "Meaning: the middle choice between a minimum or compact option and a maximum or high one. Not equalized.",
+    "Selected": "Meaning: status shown on the option the user has picked. Not an action.",
+    "Explicit": "Meaning: badge for tracks with explicit lyrics (parental advisory).",
+    "Chill": "Meaning: relaxed, calm music mood or category. Not a temperature.",
+    "Local": "Meaning: music or stations from the user's own country or language. Not files stored on the device.",
+    "Refresh": "Meaning: reload the data from the service now.",
+    "Compact": "Meaning: smaller, denser size or layout. The opposite of spacious or large.",
+    "Minimal": "Meaning: the simplest, most reduced variant, with the least decoration.",
+    "Custom": "Meaning: lets the user define their own values instead of using a preset.",
+    "Up next": "Meaning: heading for the tracks that will play after the current one.",
+    "min": "Meaning: abbreviation of minutes after a number, for example 5 min. Keep it very short.",
+    "songs": "Meaning: plural noun placed after a number, for example 12 songs.",
+    "Seek": "Meaning: move the playback position inside the current track, for example by swiping or double tapping. Not look for something.",
+    "Clear": "Meaning: empty a list, field or history. Not transparent or obvious.",
+    "Source": "Meaning: where the information comes from, for example the lyrics provider. Not source code.",
+    "Open": "Meaning: imperative verb that opens an item or screen. Not the adjective.",
+    "Standard": "Meaning: the default medium option, between compact and large.",
+    "Active": "Meaning: status label, the feature is on or in use right now.",
+    "Large": "Meaning: a size bigger than the default.",
+    "Original": "Meaning: the unmodified or default version, as opposed to a customized one.",
+    "Pulse": "Meaning: reactive aura preset, a rhythmic throb that follows the beat. Not a heartbeat."
+  }
+}

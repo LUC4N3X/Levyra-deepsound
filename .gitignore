@@ -31,3 +31,6 @@ skills-lock.json
 
 # Local Superpowers planning artifacts
 /docs/superpowers/
+
+# Crowdin screenshot captures
+/.crowdin/
