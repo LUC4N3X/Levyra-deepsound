@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">بوب</string>
     <string name="desktop_equalizer_preset_rock">روك</string>
     <string name="desktop_equalizer_preset_vocal">الغناء</string>
+    <string name="desktop_icon_studio_note">يغيّر أيضًا أيقونة النافذة وشريط المهام وعلبة النظام، واختصارات التطبيق، وشعار Levyra داخل التطبيق.</string>
     <string name="desktop_local_music">ملفات محلية</string>
     <string name="desktop_local_music_add_folder">إضافة مجلد</string>
     <string name="desktop_local_music_deep_scan">فحص عميق</string>

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Laulu</string>
+    <string name="desktop_icon_studio_note">Vaihtaa myös ikkunan, tehtäväpalkin ja ilmoitusalueen kuvakkeen, sovelluksen pikakuvakkeet ja sovelluksen sisäisen Levyra-logon.</string>
     <string name="desktop_local_music">Paikalliset tiedostot</string>
     <string name="desktop_local_music_add_folder">Lisää kansio</string>
     <string name="desktop_local_music_deep_scan">Syväskannaus</string>

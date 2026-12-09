@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Vokály</string>
+    <string name="desktop_icon_studio_note">Mení aj ikonu okna, panela úloh a oznamovacej oblasti, odkazy aplikácie a logo Levyra v aplikácii.</string>
     <string name="desktop_local_music">Lokálne súbory</string>
     <string name="desktop_local_music_add_folder">Pridať priečinok</string>
     <string name="desktop_local_music_deep_scan">Hĺbkové prehľadanie</string>

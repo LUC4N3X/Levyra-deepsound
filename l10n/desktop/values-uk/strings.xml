@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Поп</string>
     <string name="desktop_equalizer_preset_rock">Рок</string>
     <string name="desktop_equalizer_preset_vocal">Вокал</string>
+    <string name="desktop_icon_studio_note">Також змінює значок вікна, панелі завдань і області сповіщень, ярлики застосунку та логотип Levyra в застосунку.</string>
     <string name="desktop_local_music">Локальні файли</string>
     <string name="desktop_local_music_add_folder">Додати папку</string>
     <string name="desktop_local_music_deep_scan">Повне сканування</string>

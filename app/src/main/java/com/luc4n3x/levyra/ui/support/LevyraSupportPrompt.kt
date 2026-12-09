@@ -52,7 +52,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +65,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.luc4n3x.levyra.BuildConfig
-import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.SupportPromptSchedule
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
@@ -241,7 +240,7 @@ private fun LevyraSupportPromptDialog(
                             )
                     )
                     Image(
-                        painter = painterResource(R.drawable.levyra_logo),
+                        painter = com.luc4n3x.levyra.ui.components.rememberLevyraLogoPainter(colors.primaryContainer.luminance() < 0.5f),
                         contentDescription = copy.logoDescription,
                         modifier = Modifier
                             .size(132.dp)

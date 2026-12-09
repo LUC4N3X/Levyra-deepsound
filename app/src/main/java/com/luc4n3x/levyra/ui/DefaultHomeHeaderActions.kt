@@ -71,7 +71,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -236,7 +236,7 @@ private fun DefaultHomeLogo(open: Boolean, loading: Boolean, actionLabel: String
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = R.drawable.levyra_logo),
+            painter = com.luc4n3x.levyra.ui.components.rememberLevyraLogoPainter(MaterialTheme.colorScheme.surfaceContainerLowest.luminance() < 0.5f),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

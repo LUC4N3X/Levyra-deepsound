@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Vocal</string>
+    <string name="desktop_icon_studio_note">Pinapalitan din ang icon ng window, taskbar at system tray, ang mga shortcut ng app, at ang logo ng Levyra sa loob ng app.</string>
     <string name="desktop_local_music">Lokal na file</string>
     <string name="desktop_local_music_add_folder">Magdagdag ng folder</string>
     <string name="desktop_local_music_deep_scan">Malalim na rescan</string>

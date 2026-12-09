@@ -21378,7 +21378,7 @@ internal fun LevyraLogoMark(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.levyra_logo),
+                painter = com.luc4n3x.levyra.ui.components.rememberLevyraLogoPainter(darkSurface = true),
                 contentDescription = contentDescription,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -21418,7 +21418,7 @@ internal fun HomeLogoBadge(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = R.drawable.levyra_logo),
+            painter = com.luc4n3x.levyra.ui.components.rememberLevyraLogoPainter(darkSurface = true),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

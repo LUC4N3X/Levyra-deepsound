@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.levyraLogoTint
 import com.luc4n3x.levyra.ui.components.LevyraBackButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -793,7 +794,7 @@ private fun SetupIntroStage(strings: LevyraStrings) {
                     AsyncImage(
                         model = com.luc4n3x.levyra.R.drawable.onboarding_levyra_brand, contentDescription = "Levyra Deepsound",
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp).levyraLogoTint()
                     )
                 }
             }

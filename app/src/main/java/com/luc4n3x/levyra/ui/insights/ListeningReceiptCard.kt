@@ -35,6 +35,7 @@ import coil3.request.allowHardware
 import coil3.size.Size
 import coil3.toBitmap
 import com.luc4n3x.levyra.R
+import com.luc4n3x.levyra.ui.components.drawLevyraLogo
 import com.luc4n3x.levyra.data.ArtworkPaletteCache
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.ui.artwork.ArtworkMediaStore
@@ -493,7 +494,7 @@ internal object ListeningReceiptCard {
             val width = logo.width * scale
             val height = logo.height * scale
             val target = RectF(MARGIN, 110f - height, MARGIN + width, 110f)
-            canvas.drawBitmap(logo, null, target, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            canvas.drawLevyraLogo(logo, target, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG), darkSurface = Color.luminance(theme.ink) > 0.5f)
             MARGIN + width + 14f
         } else {
             MARGIN

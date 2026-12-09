@@ -47,14 +47,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.google.zxing.common.BitMatrix
-import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.feature.jam.JamInvitationQr
 import com.luc4n3x.levyra.ui.components.LevyraBackButton
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
@@ -105,7 +104,7 @@ internal fun JamQrShare(invitation: String, sessionName: String, hostName: Strin
                     )
                 )
             }
-            Image(painterResource(R.drawable.levyra_logo), contentDescription = null, modifier = Modifier.align(Alignment.CenterEnd).size(56.dp))
+            Image(com.luc4n3x.levyra.ui.components.rememberLevyraLogoPainter(background.luminance() < 0.5f), contentDescription = null, modifier = Modifier.align(Alignment.CenterEnd).size(56.dp))
         }
         Column(Modifier.widthIn(max = 400.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(sessionName, color = foreground, style = MaterialTheme.typography.headlineLarge, fontWeight = look.displayWeight,

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Vokal</string>
+    <string name="desktop_icon_studio_note">Pencere, görev çubuğu ve bildirim alanı simgesini, uygulama kısayollarını ve uygulama içindeki Levyra logosunu da değiştirir.</string>
     <string name="desktop_local_music">Yerel dosyalar</string>
     <string name="desktop_local_music_add_folder">Klasör ekle</string>
     <string name="desktop_local_music_deep_scan">Derin tarama</string>

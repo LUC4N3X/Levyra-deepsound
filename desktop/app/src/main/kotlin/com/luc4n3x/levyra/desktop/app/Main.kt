@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -44,6 +45,10 @@ import com.luc4n3x.levyra.desktop.app.ui.DesktopUpdateHost
 import com.luc4n3x.levyra.desktop.app.ui.LevyraRoot
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraTitleBar
 import com.luc4n3x.levyra.desktop.app.ui.components.TextInputFocus
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalLevyraAppIcon
+import com.luc4n3x.levyra.desktop.app.ui.components.appIconResource
+import org.jetbrains.compose.resources.getDrawableResourceBytes
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import com.luc4n3x.levyra.desktop.app.ui.components.levyraAppIconPainter
 import com.luc4n3x.levyra.domain.LevyraAppIcon
 import androidx.compose.ui.graphics.painter.Painter
@@ -205,7 +210,14 @@ fun main(args: Array<String>) {
         }
 
         val activeStrings = strings ?: return@application
-        val appIcon = levyraAppIconPainter(LevyraAppIcon.fromId(settings.appIcon))
+        val selectedAppIcon = LevyraAppIcon.fromId(settings.appIcon)
+        val appIcon = levyraAppIconPainter(selectedAppIcon)
+        LaunchedEffect(container, selectedAppIcon) {
+            withContext(Dispatchers.IO) {
+                val png = getDrawableResourceBytes(getSystemResourceEnvironment(), appIconResource(selectedAppIcon))
+                DesktopLauncherShortcuts.apply(selectedAppIcon, png, container.paths.root)
+            }
+        }
 
         LevyraTray(
             icon = appIcon,
@@ -283,42 +295,44 @@ fun main(args: Array<String>) {
                 onDispose { caption?.release() }
             }
 
-            Column(modifier = Modifier.fillMaxSize()) {
-                caption?.let { activeCaption ->
-                    LevyraTheme(themeMode = settings.themeMode) {
-                        LevyraTitleBar(
-                            caption = activeCaption,
-                            searchLabel = activeStrings.searchPlaceholder,
-                            miniPlayerLabel = activeStrings.miniPlayer.takeIf { playback.current != null },
-                            miniPlayerActive = miniPlayerVisible,
-                            maximized = windowState.placement == WindowPlacement.Maximized,
-                            minimizeLabel = activeStrings.windowMinimize,
-                            maximizeLabel = activeStrings.windowMaximize,
-                            restoreLabel = activeStrings.windowRestore,
-                            closeLabel = activeStrings.close,
-                            onSearch = { container.appModel.navigate(Destination.SEARCH) },
-                            onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
-                            onMinimize = { windowState.isMinimized = true },
-                            onToggleMaximize = {
-                                windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
-                                    WindowPlacement.Floating
-                                } else {
-                                    WindowPlacement.Maximized
-                                }
-                            },
-                            onClose = ::closeWindow
-                        )
+            CompositionLocalProvider(LocalLevyraAppIcon provides selectedAppIcon) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    caption?.let { activeCaption ->
+                        LevyraTheme(themeMode = settings.themeMode) {
+                            LevyraTitleBar(
+                                caption = activeCaption,
+                                searchLabel = activeStrings.searchPlaceholder,
+                                miniPlayerLabel = activeStrings.miniPlayer.takeIf { playback.current != null },
+                                miniPlayerActive = miniPlayerVisible,
+                                maximized = windowState.placement == WindowPlacement.Maximized,
+                                minimizeLabel = activeStrings.windowMinimize,
+                                maximizeLabel = activeStrings.windowMaximize,
+                                restoreLabel = activeStrings.windowRestore,
+                                closeLabel = activeStrings.close,
+                                onSearch = { container.appModel.navigate(Destination.SEARCH) },
+                                onToggleMiniPlayer = { miniPlayerVisible = !miniPlayerVisible },
+                                onMinimize = { windowState.isMinimized = true },
+                                onToggleMaximize = {
+                                    windowState.placement = if (windowState.placement == WindowPlacement.Maximized) {
+                                        WindowPlacement.Floating
+                                    } else {
+                                        WindowPlacement.Maximized
+                                    }
+                                },
+                                onClose = ::closeWindow
+                            )
+                        }
                     }
-                }
-                Box(modifier = Modifier.weight(1f)) {
-                    DesktopUpdateHost(
-                        controller = container.updateController,
-                        language = settings.language,
-                        themeMode = settings.themeMode,
-                        enabled = settings.onboardingCompleted && !termsPending,
-                        onInstallReady = ::quit
-                    ) {
-                        LevyraRoot(model = container.appModel, onExit = ::quit)
+                    Box(modifier = Modifier.weight(1f)) {
+                        DesktopUpdateHost(
+                            controller = container.updateController,
+                            language = settings.language,
+                            themeMode = settings.themeMode,
+                            enabled = settings.onboardingCompleted && !termsPending,
+                            onInstallReady = ::quit
+                        ) {
+                            LevyraRoot(model = container.appModel, onExit = ::quit)
+                        }
                     }
                 }
             }

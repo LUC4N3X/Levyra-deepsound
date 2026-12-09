@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Поп</string>
     <string name="desktop_equalizer_preset_rock">Рок</string>
     <string name="desktop_equalizer_preset_vocal">Вокал</string>
+    <string name="desktop_icon_studio_note">Сондай-ақ терезе, тапсырмалар тақтасы мен хабарландыру аймағының белгішесін, қолданба таңбашаларын және қолданбадағы Levyra логотипін өзгертеді.</string>
     <string name="desktop_local_music">Жергілікті файлдар</string>
     <string name="desktop_local_music_add_folder">Қалтаны қосу</string>
     <string name="desktop_local_music_deep_scan">Терең сканерлеу</string>

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Ének</string>
+    <string name="desktop_icon_studio_note">Az ablak, a tálca és az értesítési terület ikonját, az alkalmazás parancsikonjait és az alkalmazáson belüli Levyra-logót is megváltoztatja.</string>
     <string name="desktop_local_music">Helyi fájlok</string>
     <string name="desktop_local_music_add_folder">Mappa hozzáadása</string>
     <string name="desktop_local_music_deep_scan">Alapos újraolvasás</string>

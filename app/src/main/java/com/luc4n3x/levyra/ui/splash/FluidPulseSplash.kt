@@ -43,6 +43,10 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.R
+import com.luc4n3x.levyra.domain.LevyraAppIcon
+import com.luc4n3x.levyra.ui.components.drawTintedLogo
+import com.luc4n3x.levyra.ui.components.levyraLogoBrush
+import com.luc4n3x.levyra.ui.components.logoColors
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.hypot
@@ -66,11 +70,39 @@ internal object FluidPulseLaunch {
             intent.hasCategory(Intent.CATEGORY_LAUNCHER)
     }
 
-    fun syncSystemSplash(activity: Activity, enabled: Boolean) {
+    @Volatile
+    private var animatedSplash: Boolean? = null
+
+    fun syncSystemSplash(activity: Activity, enabled: Boolean, icon: LevyraAppIcon) {
+        animatedSplash = enabled
+        applySystemSplash(activity, enabled, icon)
+    }
+
+    fun syncSystemSplashIcon(activity: Activity, icon: LevyraAppIcon) {
+        val enabled = animatedSplash ?: return
+        applySystemSplash(activity, enabled, icon)
+    }
+
+    private fun applySystemSplash(activity: Activity, enabled: Boolean, icon: LevyraAppIcon) {
         if (Build.VERSION.SDK_INT < 33) return
         runCatching {
-            activity.splashScreen.setSplashScreenTheme(if (enabled) R.style.Theme_Levyra else R.style.Theme_Levyra_SplashIcon)
+            activity.splashScreen.setSplashScreenTheme(if (enabled) R.style.Theme_Levyra else splashIconTheme(icon))
         }
+    }
+
+    internal fun splashIconTheme(icon: LevyraAppIcon): Int = when (icon) {
+        LevyraAppIcon.Aurora -> R.style.Theme_Levyra_SplashIcon
+        LevyraAppIcon.Midnight -> R.style.Theme_Levyra_SplashIcon_Midnight
+        LevyraAppIcon.Daylight -> R.style.Theme_Levyra_SplashIcon_Daylight
+        LevyraAppIcon.Onyx -> R.style.Theme_Levyra_SplashIcon_Onyx
+        LevyraAppIcon.Porcelain -> R.style.Theme_Levyra_SplashIcon_Porcelain
+        LevyraAppIcon.Graphite -> R.style.Theme_Levyra_SplashIcon_Graphite
+        LevyraAppIcon.Ocean -> R.style.Theme_Levyra_SplashIcon_Ocean
+        LevyraAppIcon.Forest -> R.style.Theme_Levyra_SplashIcon_Forest
+        LevyraAppIcon.Ember -> R.style.Theme_Levyra_SplashIcon_Ember
+        LevyraAppIcon.Rose -> R.style.Theme_Levyra_SplashIcon_Rose
+        LevyraAppIcon.Violet -> R.style.Theme_Levyra_SplashIcon_Violet
+        LevyraAppIcon.Gold -> R.style.Theme_Levyra_SplashIcon_Gold
     }
 }
 
@@ -129,7 +161,7 @@ internal fun Modifier.fluidPulseContentEntrance(state: FluidPulseSplashState): M
     }
 
 @Composable
-internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, accent: Color) {
+internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, accent: Color, icon: LevyraAppIcon) {
     if (!state.visible) return
     val context = LocalContext.current
     val resources = context.resources
@@ -145,7 +177,8 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
         state.play(Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f))
     }
     val dark = background.luminance() < 0.5f
-    val halo = lerp(BrandViolet, accent, 0.35f)
+    val logoTint = icon.logoColors(dark)
+    val halo = lerp(logoTint?.first ?: BrandViolet, accent, 0.35f)
     Spacer(
         modifier = Modifier
             .fillMaxSize()
@@ -155,7 +188,7 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
                 val left = (size.width - side) / 2f
                 val top = (size.height - side) / 2f
                 val center = Offset(size.width / 2f, size.height / 2f)
-                val fill = Brush.linearGradient(
+                val fill = logoTint?.let { levyraLogoBrush(it, left, top, side, side) } ?: Brush.linearGradient(
                     LogoGradient,
                     start = Offset(left + 0.27f * side, top + 0.80f * side),
                     end = Offset(left + 0.73f * side, top + 0.20f * side)
@@ -170,7 +203,8 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
                         center = center,
                         radius = side * 0.9f
                     ),
-                    ring = Brush.sweepGradient(RingGradient, center),
+                    ring = Brush.sweepGradient(logoTint?.let { listOf(it.first, it.second, it.first) } ?: RingGradient, center),
+                    logoTint = logoTint,
                     ringAlpha = if (dark) 0.7f else 0.5f,
                     sheen = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round),
                     seedWidth = 3.dp.toPx(),
@@ -191,6 +225,7 @@ private class FluidPulseStyle(
     val fill: Brush,
     val halo: Brush,
     val ring: Brush,
+    val logoTint: Pair<Color, Color>?,
     val ringAlpha: Float,
     val sheen: Stroke,
     val seedWidth: Float,
@@ -270,15 +305,19 @@ private fun DrawScope.drawMark(t: Float, logoFade: Float, style: FluidPulseStyle
         drawRibbons(t, logoFade, style, geometry)
         val imageAlpha = Standard.transform(window(t, MorphStart + 230f, MorphEnd))
         if (logo != null && imageAlpha > 0f) {
-            drawImage(
-                logo,
-                srcOffset = IntOffset.Zero,
-                srcSize = IntSize(logo.width, logo.height),
-                dstOffset = IntOffset(geometry.left.roundToInt(), geometry.top.roundToInt()),
-                dstSize = IntSize(geometry.side.roundToInt(), geometry.side.roundToInt()),
-                alpha = imageAlpha * logoFade,
-                filterQuality = FilterQuality.High
-            )
+            val drawLogo: DrawScope.() -> Unit = {
+                drawImage(
+                    logo,
+                    srcOffset = IntOffset.Zero,
+                    srcSize = IntSize(logo.width, logo.height),
+                    dstOffset = IntOffset(geometry.left.roundToInt(), geometry.top.roundToInt()),
+                    dstSize = IntSize(geometry.side.roundToInt(), geometry.side.roundToInt()),
+                    alpha = imageAlpha * logoFade,
+                    filterQuality = FilterQuality.High
+                )
+            }
+            val tint = style.logoTint
+            if (tint == null) drawLogo() else drawTintedLogo(tint, geometry.left, geometry.top, geometry.side, geometry.side, drawLogo)
         } else if (logo == null && t >= MorphEnd) {
             geometry.update(MorphEnd)
             drawPath(geometry.shape, style.fill, alpha = logoFade)

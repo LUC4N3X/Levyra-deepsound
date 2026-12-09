@@ -1,8 +1,19 @@
 package com.luc4n3x.levyra.desktop.app.ui.components
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import com.luc4n3x.levyra.domain.LevyraAppIcon
@@ -25,13 +36,15 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.painterResource
 
+val LocalLevyraAppIcon = compositionLocalOf { LevyraAppIcon.Default }
+
 @Composable
-fun levyraIconPainter(): Painter = painterResource(Res.drawable.levyra)
+fun levyraIconPainter(): Painter = levyraAppIconPainter(LocalLevyraAppIcon.current)
 
 @Composable
 fun levyraAppIconPainter(icon: LevyraAppIcon): Painter = painterResource(appIconResource(icon))
 
-private fun appIconResource(icon: LevyraAppIcon): DrawableResource = when (icon) {
+internal fun appIconResource(icon: LevyraAppIcon): DrawableResource = when (icon) {
     LevyraAppIcon.Aurora -> Res.drawable.levyra
     LevyraAppIcon.Midnight -> Res.drawable.levyra_icon_midnight
     LevyraAppIcon.Daylight -> Res.drawable.levyra_icon_daylight
@@ -47,10 +60,32 @@ private fun appIconResource(icon: LevyraAppIcon): DrawableResource = when (icon)
 }
 
 @Composable
-fun levyraLogoPainter(): Painter = painterResource(Res.drawable.levyra_logo)
+fun levyraLogoPainter(darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f): Painter =
+    tintedLogo(painterResource(Res.drawable.levyra_logo), darkSurface)
 
 @Composable
-fun levyraMarkPainter(): Painter {
+fun levyraMarkPainter(darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f): Painter {
     val image = imageResource(Res.drawable.levyra_mark)
-    return remember(image) { BitmapPainter(image, filterQuality = FilterQuality.High) }
+    return tintedLogo(remember(image) { BitmapPainter(image, filterQuality = FilterQuality.High) }, darkSurface)
+}
+
+@Composable
+private fun tintedLogo(base: Painter, darkSurface: Boolean): Painter {
+    val (start, end) = LocalLevyraAppIcon.current.tint?.logoColors(darkSurface) ?: return base
+    return remember(base, start, end) { TintedLogoPainter(base, Color(start), Color(end)) }
+}
+
+private class TintedLogoPainter(private val base: Painter, private val start: Color, private val end: Color) : Painter() {
+    override val intrinsicSize: Size get() = base.intrinsicSize
+
+    override fun DrawScope.onDraw() {
+        val bounds = Rect(Offset.Zero, size)
+        drawContext.canvas.saveLayer(bounds, Paint())
+        with(base) { draw(size) }
+        drawRect(
+            Brush.linearGradient(listOf(start, end), start = Offset(size.width * 0.2f, size.height * 0.2f), end = Offset(size.width * 0.8f, size.height * 0.8f)),
+            blendMode = BlendMode.SrcIn
+        )
+        drawContext.canvas.restore()
+    }
 }

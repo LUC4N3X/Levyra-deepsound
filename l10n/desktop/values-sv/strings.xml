@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Sång</string>
+    <string name="desktop_icon_studio_note">Ändrar också ikonen för fönstret, aktivitetsfältet och meddelandefältet, appens genvägar och Levyra-logotypen i appen.</string>
     <string name="desktop_local_music">Lokala filer</string>
     <string name="desktop_local_music_add_folder">Lägg till mapp</string>
     <string name="desktop_local_music_deep_scan">Fullständig skanning</string>

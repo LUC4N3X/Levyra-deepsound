@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">ป็อป</string>
     <string name="desktop_equalizer_preset_rock">ร็อก</string>
     <string name="desktop_equalizer_preset_vocal">เสียงร้อง</string>
+    <string name="desktop_icon_studio_note">เปลี่ยนไอคอนของหน้าต่าง แถบงาน และถาดระบบ ทางลัดของแอป และโลโก้ Levyra ภายในแอปด้วย</string>
     <string name="desktop_local_music">ไฟล์ในเครื่อง</string>
     <string name="desktop_local_music_add_folder">เพิ่มโฟลเดอร์</string>
     <string name="desktop_local_music_deep_scan">สแกนแบบละเอียด</string>

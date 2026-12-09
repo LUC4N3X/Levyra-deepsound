@@ -12,6 +12,7 @@ DESKTOP_ICONS = ROOT / "desktop" / "app" / "src" / "main" / "launcher-icons"
 DENSITIES = {"mdpi": 108, "hdpi": 162, "xhdpi": 216, "xxhdpi": 324, "xxxhdpi": 432}
 CANVAS_DP = 108
 SAFE_INSET_DP = 10
+SPLASH_INSET_DP = 12
 DESKTOP_SIZE = 256
 DESKTOP_MARGIN = 14 / 512
 DESKTOP_CORNER = 0.093
@@ -211,8 +212,39 @@ def adaptive_xml(icon: Icon, themed: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
+def splash_foreground_xml(icon: Icon) -> str:
+    inner = CANVAS_DP - 2 * SAFE_INSET_DP
+    target = (CANVAS_DP - 2 * SPLASH_INSET_DP) / CANVAS_DP
+    inset = round((CANVAS_DP - CANVAS_DP * target * CANVAS_DP / inner) / 2, 2)
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<inset xmlns:android="http://schemas.android.com/apk/res/android"',
+        f'    android:drawable="@mipmap/ic_launcher_{icon.id}_foreground"',
+        f'    android:insetLeft="{inset:g}dp"',
+        f'    android:insetTop="{inset:g}dp"',
+        f'    android:insetRight="{inset:g}dp"',
+        f'    android:insetBottom="{inset:g}dp" />',
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def splash_xml(icon: Icon) -> str:
+    front = "@drawable/ic_launcher_splash_foreground" if icon.glyph.brand else f"@drawable/ic_launcher_{icon.id}_splash_foreground"
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">',
+        f'    <background android:drawable="@drawable/ic_launcher_{icon.id}_background" />',
+        f'    <foreground android:drawable="{front}" />',
+        "</adaptive-icon>",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def write_android() -> None:
     for icon in ICONS:
+        (RES / "mipmap-anydpi-v26" / f"ic_launcher_{icon.id}_splash.xml").write_text(splash_xml(icon), encoding="utf-8", newline="\n")
+        if not icon.glyph.brand:
+            (RES / "drawable" / f"ic_launcher_{icon.id}_splash_foreground.xml").write_text(splash_foreground_xml(icon), encoding="utf-8", newline="\n")
         (RES / "drawable" / f"ic_launcher_{icon.id}_background.xml").write_text(vector_background(icon.background), encoding="utf-8", newline="\n")
         (RES / "mipmap-anydpi-v26" / f"ic_launcher_{icon.id}.xml").write_text(adaptive_xml(icon, themed=False), encoding="utf-8", newline="\n")
         (RES / "mipmap-anydpi-v33" / f"ic_launcher_{icon.id}.xml").write_text(adaptive_xml(icon, themed=True), encoding="utf-8", newline="\n")

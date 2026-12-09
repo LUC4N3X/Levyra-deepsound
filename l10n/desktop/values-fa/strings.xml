@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">پاپ</string>
     <string name="desktop_equalizer_preset_rock">راک</string>
     <string name="desktop_equalizer_preset_vocal">آواز</string>
+    <string name="desktop_icon_studio_note">نماد پنجره، نوار وظیفه و سینی سیستم، میان‌برهای برنامه و نشان Levyra درون برنامه را هم تغییر می‌دهد.</string>
     <string name="desktop_local_music">فایل‌های محلی</string>
     <string name="desktop_local_music_add_folder">افزودن پوشه</string>
     <string name="desktop_local_music_deep_scan">اسکن عمیق</string>

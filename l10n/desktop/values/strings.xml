@@ -23,7 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Vocal</string>
-    <string name="desktop_icon_studio_note">Changes the window, taskbar and tray icon. Desktop shortcuts and the installer keep the original icon.</string>
+    <string name="desktop_icon_studio_note">Also changes the window, taskbar and tray icon, the app shortcuts and the Levyra logo inside the app.</string>
     <string name="desktop_local_music">Local files</string>
     <string name="desktop_local_music_add_folder">Add folder</string>
     <string name="desktop_local_music_deep_scan">Deep rescan</string>

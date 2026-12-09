@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Voz</string>
+    <string name="desktop_icon_studio_note">También cambia el icono de la ventana, la barra de tareas y la bandeja del sistema, los accesos directos de la app y el logo de Levyra dentro de la app.</string>
     <string name="desktop_local_music">Archivos locales</string>
     <string name="desktop_local_music_add_folder">Añadir carpeta</string>
     <string name="desktop_local_music_deep_scan">Análisis profundo</string>

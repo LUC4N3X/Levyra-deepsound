@@ -17,3 +17,13 @@
   failed `:app:kspDebugKotlin` with `FileNotFoundException` on
   `levyra-audio-dsp.jar!/META-INF/...kotlin_module`. Run them one after the
   other.
+- The app icon choice (`DesktopSettings.appIcon`, #1550) reaches every brand
+  surface through `LocalLevyraAppIcon`, and `DesktopLauncherShortcuts` keeps
+  the OS entries in sync on each start. On Windows it rewrites `IconLocation`
+  of the `.lnk` files whose `TargetPath` is the running `Levyra.exe` (Start
+  menu, desktop, pinned taskbar), because an MSI update recreates them with the
+  default icon. jpackage shortcuts are not advertised, so `TargetPath` is the
+  real exe. On Linux it writes a user override of the packaged `.desktop` file
+  in `$XDG_DATA_HOME/applications`, marked `X-Levyra-AppIcon`, and only ever
+  deletes overrides that carry that key. The installer file keeps the default
+  icon: it exists before the user chooses one.
