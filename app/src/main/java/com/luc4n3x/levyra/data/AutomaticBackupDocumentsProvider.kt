@@ -8,6 +8,8 @@ import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import com.luc4n3x.levyra.R
+import com.luc4n3x.levyra.domain.LevyraAppIcon
+import com.luc4n3x.levyra.launcher.LauncherIconSwitcher
 import java.io.File
 import java.io.FileNotFoundException
 
@@ -23,7 +25,7 @@ class AutomaticBackupDocumentsProvider : DocumentsProvider() {
             .add(Root.COLUMN_SUMMARY, automaticBackupsLabel())
             .add(Root.COLUMN_FLAGS, Root.FLAG_LOCAL_ONLY)
             .add(Root.COLUMN_MIME_TYPES, BACKUP_MIME_TYPE)
-            .add(Root.COLUMN_ICON, R.mipmap.ic_launcher)
+            .add(Root.COLUMN_ICON, LauncherIconSwitcher.iconRes(LauncherIconSwitcher.selection.value ?: LevyraAppIcon.Default))
         return cursor
     }
 

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">流行</string>
     <string name="desktop_equalizer_preset_rock">搖滾</string>
     <string name="desktop_equalizer_preset_vocal">人聲</string>
+    <string name="desktop_icon_studio_note">同時變更視窗、工作列和系統匣圖示、應用程式捷徑以及應用程式內的 Levyra 標誌。</string>
     <string name="desktop_local_music">本機檔案</string>
     <string name="desktop_local_music_add_folder">新增資料夾</string>
     <string name="desktop_local_music_deep_scan">深度重新掃描</string>

@@ -37,6 +37,8 @@ class SettingsSearchCatalogTest {
         assertEquals("design.liquid_glass", topId("glass"))
         assertEquals("design.dock_morph", topId("dock"))
         assertEquals("audio.preload", topId("cache"))
+        assertEquals("design.icon_studio", topId("icon"))
+        assertEquals("design.icon_studio", topId("launcher"))
     }
 
     @Test

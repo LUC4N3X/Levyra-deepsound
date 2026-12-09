@@ -7,4 +7,37 @@
     <style name="Theme.Levyra.SplashIcon" parent="Theme.Levyra">
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_splash</item>
     </style>
+    <style name="Theme.Levyra.SplashIcon.Midnight" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_midnight_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Daylight" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_daylight_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Onyx" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_onyx_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Porcelain" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_porcelain_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Graphite" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_graphite_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Ocean" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_ocean_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Forest" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_forest_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Ember" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_ember_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Rose" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_rose_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Violet" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_violet_splash</item>
+    </style>
+    <style name="Theme.Levyra.SplashIcon.Gold" parent="Theme.Levyra.SplashIcon">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_gold_splash</item>
+    </style>
 </resources>

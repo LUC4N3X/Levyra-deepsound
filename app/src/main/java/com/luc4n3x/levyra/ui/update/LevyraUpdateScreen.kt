@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.update
 
+import com.luc4n3x.levyra.ui.components.levyraLogoTint
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
@@ -57,7 +58,7 @@ fun LevyraUpdateScreen(
                 model = R.drawable.onboarding_levyra_brand,
                 contentDescription = "Levyra Deepsound",
                 contentScale = ContentScale.Fit,
-                modifier = artModifier
+                modifier = artModifier.levyraLogoTint(darkSurface = true)
             )
         },
         backButton = { LevyraBackButton(onClick = onLater, contentDescription = strings.later, modifier = it) },

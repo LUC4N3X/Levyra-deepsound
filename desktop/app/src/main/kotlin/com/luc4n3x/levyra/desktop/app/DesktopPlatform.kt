@@ -6,6 +6,7 @@ import java.util.Locale
 
 internal object DesktopPlatform {
     val isLinux: Boolean = System.getProperty("os.name").orEmpty().startsWith("Linux", true)
+    val isWindows: Boolean = System.getProperty("os.name").orEmpty().startsWith("Windows", true)
     val displayName: String = if (isLinux) "Linux" else "Windows"
 
     fun updateTarget(): DesktopUpdateTarget? {

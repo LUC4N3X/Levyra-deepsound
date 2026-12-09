@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Veu</string>
+    <string name="desktop_icon_studio_note">També canvia la icona de la finestra, de la barra de tasques i de la safata del sistema, les dreceres de l'aplicació i el logotip de Levyra dins l'aplicació.</string>
     <string name="desktop_local_music">Fitxers locals</string>
     <string name="desktop_local_music_add_folder">Afegeix una carpeta</string>
     <string name="desktop_local_music_deep_scan">Escaneig profund</string>

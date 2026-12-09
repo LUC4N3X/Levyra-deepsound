@@ -6,17 +6,22 @@ import java.nio.file.StandardCopyOption
 import java.util.concurrent.TimeUnit
 
 internal object LinuxDesktopIntegration {
-    fun register() {
+    fun executable(): Path? {
         val launcher = System.getProperty("jpackage.app-path").orEmpty().ifBlank {
             ProcessHandle.current().info().command().orElse("")
         }
-        val executable = runCatching { Path.of(launcher) }.getOrNull() ?: return
-        if (executable.fileName.toString() != "Levyra" || !Files.isExecutable(executable)) return
-        val home = Path.of(System.getProperty("user.home"))
-        val dataHome = System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() }?.let(Path::of)
-            ?.takeIf { it.isAbsolute } ?: home.resolve(".local/share")
+        val executable = runCatching { Path.of(launcher) }.getOrNull() ?: return null
+        return executable.takeIf { it.fileName.toString() == "Levyra" && Files.isExecutable(it) }
+    }
+
+    fun dataHome(): Path =
+        System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() }?.let(Path::of)?.takeIf { it.isAbsolute }
+            ?: Path.of(System.getProperty("user.home")).resolve(".local/share")
+
+    fun register() {
+        val executable = executable() ?: return
         runCatching {
-            val applications = Files.createDirectories(dataHome.resolve("applications"))
+            val applications = Files.createDirectories(dataHome().resolve("applications"))
             val target = applications.resolve("levyra-url.desktop")
             val content = desktopEntry(executable)
             if (!Files.exists(target) || Files.readString(target) != content) {

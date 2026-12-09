@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">పాప్</string>
     <string name="desktop_equalizer_preset_rock">రాక్</string>
     <string name="desktop_equalizer_preset_vocal">స్వరము</string>
+    <string name="desktop_icon_studio_note">విండో, టాస్క్‌బార్, సిస్టమ్ ట్రే ఐకాన్, యాప్ షార్ట్‌కట్‌లు మరియు యాప్‌లోని Levyra లోగోను కూడా మారుస్తుంది.</string>
     <string name="desktop_local_music">స్థానిక ఫైళ్లు</string>
     <string name="desktop_local_music_add_folder">ఫోల్డర్‌ని జోడించండి</string>
     <string name="desktop_local_music_deep_scan">లోతైన పునఃస్కాన్</string>

@@ -59,6 +59,13 @@ class LevyraApplication : Application() {
         }
         startupSection("Levyra.artworkCache") { LevyraArtworkCache.configure(this) }
         startupScope.launch(Dispatchers.IO) {
+            try {
+                com.luc4n3x.levyra.launcher.LauncherIconSwitcher.current(this@LevyraApplication)
+            } catch (error: RuntimeException) {
+                Timber.w(error, "Launcher icon state unavailable")
+            }
+        }
+        startupScope.launch(Dispatchers.IO) {
             SpotifyYouTubeMatchCache.init(this@LevyraApplication)
         }
         startupSection("Levyra.decoder") { YoutubeLocalDecoder.install(this) }

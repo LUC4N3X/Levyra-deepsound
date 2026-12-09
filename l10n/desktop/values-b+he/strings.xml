@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">פופ</string>
     <string name="desktop_equalizer_preset_rock">רוק</string>
     <string name="desktop_equalizer_preset_vocal">שירה</string>
+    <string name="desktop_icon_studio_note">משנה גם את סמל החלון, שורת המשימות ומגש המערכת, את קיצורי הדרך של האפליקציה ואת הלוגו של Levyra בתוך האפליקציה.</string>
     <string name="desktop_local_music">קבצים מקומיים</string>
     <string name="desktop_local_music_add_folder">הוספת תיקייה</string>
     <string name="desktop_local_music_deep_scan">סריקה מעמיקה</string>

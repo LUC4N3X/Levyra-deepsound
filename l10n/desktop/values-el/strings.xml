@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Ποπ</string>
     <string name="desktop_equalizer_preset_rock">Ροκ</string>
     <string name="desktop_equalizer_preset_vocal">Φωνή</string>
+    <string name="desktop_icon_studio_note">Αλλάζει επίσης το εικονίδιο του παραθύρου, της γραμμής εργασιών και της περιοχής ειδοποιήσεων, τις συντομεύσεις της εφαρμογής και το λογότυπο του Levyra μέσα στην εφαρμογή.</string>
     <string name="desktop_local_music">Τοπικά αρχεία</string>
     <string name="desktop_local_music_add_folder">Προσθήκη φακέλου</string>
     <string name="desktop_local_music_deep_scan">Πλήρης σάρωση</string>

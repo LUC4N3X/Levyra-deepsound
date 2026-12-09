@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rok</string>
     <string name="desktop_equalizer_preset_vocal">Vokal</string>
+    <string name="desktop_icon_studio_note">Ndryshon edhe ikonën e dritares, të shiritit të detyrave dhe të zonës së njoftimeve, shkurtoret e aplikacionit dhe logon e Levyra-s brenda aplikacionit.</string>
     <string name="desktop_local_music">Skedarët lokalë</string>
     <string name="desktop_local_music_add_folder">Shto dosje</string>
     <string name="desktop_local_music_deep_scan">Skanim i thellë</string>

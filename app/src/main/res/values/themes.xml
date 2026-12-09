@@ -12,6 +12,17 @@
     <style name="Theme.Levyra" parent="Theme.Levyra.Base" />
 
     <style name="Theme.Levyra.SplashIcon" parent="Theme.Levyra" />
+    <style name="Theme.Levyra.SplashIcon.Midnight" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Daylight" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Onyx" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Porcelain" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Graphite" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Ocean" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Forest" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Ember" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Rose" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Violet" parent="Theme.Levyra.SplashIcon" />
+    <style name="Theme.Levyra.SplashIcon.Gold" parent="Theme.Levyra.SplashIcon" />
 
     <style name="Theme.Levyra.Transparent" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/transparent</item>

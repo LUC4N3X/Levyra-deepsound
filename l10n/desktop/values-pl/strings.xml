@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Wokal</string>
+    <string name="desktop_icon_studio_note">Zmienia też ikonę okna, paska zadań i zasobnika systemowego, skróty aplikacji oraz logo Levyra w aplikacji.</string>
     <string name="desktop_local_music">Pliki lokalne</string>
     <string name="desktop_local_music_add_folder">Dodaj folder</string>
     <string name="desktop_local_music_deep_scan">Pełne skanowanie</string>

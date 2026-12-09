@@ -71,6 +71,7 @@ import com.luc4n3x.levyra.desktop.core.model.PreferredCodec
 import com.luc4n3x.levyra.desktop.core.model.ThemeMode
 import com.luc4n3x.levyra.desktop.player.AudioOutputDevice
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import com.luc4n3x.levyra.domain.LevyraAppIcon
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 
 @Composable
@@ -129,6 +130,16 @@ fun SettingsScreen(
         if (page == SettingsPage.YOUTUBE_MUSIC && youtubeMusicAccounts != null && browserCookieImport != null) {
             item(key = "settings-youtube-music") {
                 YoutubeMusicAccountPage(youtubeMusicAccounts, browserCookieImport, strings.languageCode, playlistSync)
+            }
+        }
+        if (page == SettingsPage.APP_ICON) {
+            item(key = "settings-app-icon") {
+                IconStudioPage(
+                    languageTag = strings.languageCode,
+                    appName = strings.appName,
+                    selected = LevyraAppIcon.fromId(settings.appIcon),
+                    onApply = { icon -> onUpdate { it.copy(appIcon = icon.id) } }
+                )
             }
         }
         item(key = "settings-primary-$page") {

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">ポップ</string>
     <string name="desktop_equalizer_preset_rock">ロック</string>
     <string name="desktop_equalizer_preset_vocal">ボーカル</string>
+    <string name="desktop_icon_studio_note">ウィンドウ、タスクバー、システムトレイのアイコン、アプリのショートカット、アプリ内の Levyra ロゴも変更します。</string>
     <string name="desktop_local_music">ローカルファイル</string>
     <string name="desktop_local_music_add_folder">フォルダーを追加</string>
     <string name="desktop_local_music_deep_scan">完全再スキャン</string>

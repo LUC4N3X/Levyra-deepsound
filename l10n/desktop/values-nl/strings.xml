@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Stem</string>
+    <string name="desktop_icon_studio_note">Wijzigt ook het pictogram van het venster, de taakbalk en het systeemvak, de snelkoppelingen van de app en het Levyra-logo in de app.</string>
     <string name="desktop_local_music">Lokale bestanden</string>
     <string name="desktop_local_music_add_folder">Map toevoegen</string>
     <string name="desktop_local_music_deep_scan">Volledige scan</string>

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">팝</string>
     <string name="desktop_equalizer_preset_rock">록</string>
     <string name="desktop_equalizer_preset_vocal">보컬</string>
+    <string name="desktop_icon_studio_note">창, 작업 표시줄, 시스템 트레이 아이콘과 앱 바로가기, 앱 안의 Levyra 로고도 바꿉니다.</string>
     <string name="desktop_local_music">로컬 파일</string>
     <string name="desktop_local_music_add_folder">폴더 추가</string>
     <string name="desktop_local_music_deep_scan">전체 다시 검색</string>

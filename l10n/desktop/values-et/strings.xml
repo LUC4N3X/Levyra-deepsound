@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">Pop</string>
     <string name="desktop_equalizer_preset_rock">Rock</string>
     <string name="desktop_equalizer_preset_vocal">Vokaal</string>
+    <string name="desktop_icon_studio_note">Muudab ka akna, tegumiriba ja teavitusala ikooni, rakenduse otseteid ja Levyra logo rakenduses.</string>
     <string name="desktop_local_music">Kohalikud failid</string>
     <string name="desktop_local_music_add_folder">Lisa kaust</string>
     <string name="desktop_local_music_deep_scan">Põhjalik skannimine</string>

@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">पॉप</string>
     <string name="desktop_equalizer_preset_rock">खडक</string>
     <string name="desktop_equalizer_preset_vocal">स्वर</string>
+    <string name="desktop_icon_studio_note">विंडो, टास्कबार आणि सिस्टम ट्रेचा आयकन, ॲपचे शॉर्टकट आणि ॲपमधील Levyra लोगोही बदलतो.</string>
     <string name="desktop_local_music">स्थानिक फाइल्स</string>
     <string name="desktop_local_music_add_folder">फोल्डर जोडा</string>
     <string name="desktop_local_music_deep_scan">खोल रीस्कॅन</string>

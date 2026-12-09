@@ -23,6 +23,7 @@
     <string name="desktop_equalizer_preset_pop">পপ</string>
     <string name="desktop_equalizer_preset_rock">রক</string>
     <string name="desktop_equalizer_preset_vocal">কণ্ঠ</string>
+    <string name="desktop_icon_studio_note">উইন্ডো, টাস্কবার ও সিস্টেম ট্রের আইকন, অ্যাপের শর্টকাট এবং অ্যাপের ভেতরের Levyra লোগোও বদলায়।</string>
     <string name="desktop_local_music">স্থানীয় ফাইল</string>
     <string name="desktop_local_music_add_folder">ফোল্ডার যোগ করুন</string>
     <string name="desktop_local_music_deep_scan">বিস্তারিত স্ক্যান করুন</string>

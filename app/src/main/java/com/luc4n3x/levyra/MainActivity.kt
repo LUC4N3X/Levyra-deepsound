@@ -69,6 +69,8 @@ import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.support.RemoteAnnouncementGate
 import com.luc4n3x.levyra.ui.support.LevyraSupportPromptGate
 import com.luc4n3x.levyra.ui.splash.FluidPulseLaunch
+import com.luc4n3x.levyra.launcher.LauncherIconSwitcher
+import com.luc4n3x.levyra.domain.LevyraAppIcon
 import com.luc4n3x.levyra.ui.splash.FluidPulseSplash
 import com.luc4n3x.levyra.ui.splash.fluidPulseContentEntrance
 import com.luc4n3x.levyra.ui.splash.rememberFluidPulseSplashState
@@ -217,10 +219,14 @@ class MainActivity : ComponentActivity() {
             startupAnimation = activityUiState.startupAnimation,
             animationsEnabled = activityUiState.animationsEnabled
         )
-        LaunchedEffect(activityUiState.startupAnimation, activityUiState.animationsEnabled) {
+        val loadedAppIcon by LauncherIconSwitcher.selection.collectAsStateWithLifecycle()
+        LaunchedEffect(activityUiState.startupAnimation, activityUiState.animationsEnabled, loadedAppIcon) {
+            val appIcon = loadedAppIcon ?: return@LaunchedEffect
+            LauncherIconSwitcher.applyTaskIcon(this@MainActivity, appIcon)
             FluidPulseLaunch.syncSystemSplash(
                 this@MainActivity,
-                activityUiState.startupAnimation && activityUiState.animationsEnabled
+                activityUiState.startupAnimation && activityUiState.animationsEnabled,
+                appIcon
             )
         }
         LaunchedEffect(Unit) {
@@ -289,7 +295,8 @@ class MainActivity : ComponentActivity() {
         FluidPulseSplash(
             state = fluidPulse,
             background = MaterialTheme.colorScheme.background,
-            accent = MaterialTheme.colorScheme.primary
+            accent = MaterialTheme.colorScheme.primary,
+            icon = loadedAppIcon ?: LevyraAppIcon.Default
         )
     }
 
