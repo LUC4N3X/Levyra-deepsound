@@ -5,6 +5,7 @@ import android.app.ApplicationExitInfo
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.os.DeadSystemException
 import android.os.Process
 import android.os.SystemClock
 import androidx.media3.common.util.UnstableApi
@@ -63,7 +64,9 @@ internal object CrashReporting {
         val handler = FatalCrashHandler(
             previous = Thread.getDefaultUncaughtExceptionHandler(),
             capture = { thread, error ->
-                if (!(reportScreens.get() > 0 && thread === android.os.Looper.getMainLooper().thread)) {
+                if (!error.isSystemServerDeath() &&
+                    !(reportScreens.get() > 0 && thread === android.os.Looper.getMainLooper().thread)
+                ) {
                     val now = System.currentTimeMillis()
                     storage.save(createCrashReport(
                         id = "$now-${sequence.incrementAndGet()}",
@@ -240,6 +243,13 @@ internal object CrashReporting {
     fun reportScreenOpened() { reportScreens.incrementAndGet() }
     fun reportScreenClosed() { reportScreens.decrementAndGet() }
 }
+
+internal fun Throwable.isSystemServerDeath(): Boolean =
+    generateSequence(this) { it.cause }
+        .take(MAX_CAUSE_DEPTH)
+        .any { it is DeadSystemException }
+
+private const val MAX_CAUSE_DEPTH = 16
 
 private fun java.io.InputStream.readLimited(limit: Int): ByteArray {
     val out = java.io.ByteArrayOutputStream()

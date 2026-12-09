@@ -187,6 +187,14 @@ class CrashReportingTest {
         assertEquals(listOf("save", "previous", "terminate"), calls)
     }
 
+    @Test fun systemServerDeathIsRecognisedThroughTheCauseChain() {
+        val deadSystem = org.mockito.Mockito.mock(android.os.DeadSystemException::class.java)
+        val serviceStart = RuntimeException("Unable to start service", RuntimeException("DeadSystemRuntimeException", deadSystem))
+        assertTrue(serviceStart.isSystemServerDeath())
+        assertFalse(RuntimeException("Unable to start service", IllegalStateException("fatal")).isSystemServerDeath())
+        assertFalse(IllegalStateException("fatal").isSystemServerDeath())
+    }
+
     @Test fun r8MapIdIsPrintedOnceAndFramesKeepRetraceableSourceFiles() {
         val mapId = "874b289e0104d571b1715c3a38366ba1a7ca9e64762cc653717d4d16b3d14fb5"
         val error = ClassCastException("pua cannot be cast to java.lang.String").apply {
