@@ -71,6 +71,7 @@ internal class OboeAudioOutput private constructor(
 
     override fun write(buffer: ByteBuffer, encodedAccessUnitCount: Int, presentationTimeUs: Long): Boolean {
         var underrun = false
+        val result: Boolean
         synchronized(stateLock) {
             if (released) return false
             val underrunCount = OboeNative.nativeGetUnderrunCount(handle)
@@ -78,25 +79,31 @@ internal class OboeAudioOutput private constructor(
             lastUnderrunCount = underrunCount
             val errorCode = OboeNative.nativeGetErrorCode(handle)
             if (errorCode != 0 || routeChangeRequested) {
-                return failWrite(if (errorCode != 0) errorCode else ERROR_ROUTE_CHANGED)
-            }
-            val remaining = buffer.remaining()
-            if (remaining == 0) return true
-            val result = if (buffer.isDirect) {
-                OboeNative.nativeWrite(handle, buffer, buffer.position(), remaining)
+                result = failWrite(if (errorCode != 0) errorCode else ERROR_ROUTE_CHANGED)
             } else {
-                writeHeapBuffer(buffer, remaining)
+                val remaining = buffer.remaining()
+                if (remaining == 0) {
+                    result = true
+                } else {
+                    val written = if (buffer.isDirect) {
+                        OboeNative.nativeWrite(handle, buffer, buffer.position(), remaining)
+                    } else {
+                        writeHeapBuffer(buffer, remaining)
+                    }
+                    if (written < 0) {
+                        result = failWrite(written)
+                    } else {
+                        buffer.position(buffer.position() + written)
+                        writtenBytes += written
+                        result = written == remaining
+                    }
+                }
             }
-            if (result < 0) {
-                return failWrite(result)
-            }
-            buffer.position(buffer.position() + result)
-            writtenBytes += result
-            return result == remaining
         }
         if (underrun) {
             listeners.forEach(AudioOutput.Listener::onUnderrun)
         }
+        return result
     }
 
     override fun flush() {
