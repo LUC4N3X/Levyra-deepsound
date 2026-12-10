@@ -139,7 +139,7 @@ internal object StoryShareCard {
     suspend fun export(context: Context, bitmap: Bitmap): Uri? = withContext(Dispatchers.IO) {
         val directory = File(context.cacheDir, SHARE_DIRECTORY)
         if (!directory.isDirectory && !directory.mkdirs()) return@withContext null
-        directory.listFiles()?.sortedByDescending { it.lastModified() }?.drop(MAX_CACHE_FILES - 1)?.forEach { it.delete() }
+        directory.listFiles()?.map { it to it.lastModified() }?.sortedByDescending { it.second }?.map { it.first }?.drop(MAX_CACHE_FILES - 1)?.forEach { it.delete() }
         val file = File(directory, "levyra-story-${System.currentTimeMillis()}.png")
         val written = try {
             FileOutputStream(file).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

@@ -588,15 +588,18 @@ internal class OfflineDownloadsController(
                     OfflineExportWorker.enqueue(appContext, downloadKey, payload)
                 }
                 val workManager = WorkManager.getInstance(appContext)
-                var finished: WorkInfo? = null
-                while (isActive && finished == null) {
-                    val info = withContext(Dispatchers.IO) { workManager.getWorkInfoById(workId).get() }
-                    if (info != null && info.state.isFinished) {
-                        finished = info
-                    } else {
-                        info?.let { updateDownloadProgress(downloadKey, it.progress.getInt(OfflineExportWorker.KEY_PROGRESS, 0)) }
-                        delay(500L)
+                val finished = withContext(Dispatchers.IO) {
+                    var finishedInfo: WorkInfo? = null
+                    while (isActive && finishedInfo == null) {
+                        val info = workManager.getWorkInfoById(workId).get()
+                        if (info != null && info.state.isFinished) {
+                            finishedInfo = info
+                        } else {
+                            info?.let { updateDownloadProgress(downloadKey, it.progress.getInt(OfflineExportWorker.KEY_PROGRESS, 0)) }
+                            delay(500L)
+                        }
                     }
+                    finishedInfo
                 }
                 finished ?: throw CancellationException("Offline export observation cancelled")
             }
@@ -733,16 +736,7 @@ internal class OfflineDownloadsController(
     }
 
     private fun updateDownloadProgress(trackId: String, progress: Int) {
-        uiState.update {
-            if (trackId !in it.downloadingTrackIds) {
-                it
-            } else {
-                val safeProgress = monotonicDownloadProgress(it.downloadProgressByTrackId[trackId], progress)
-                it.copy(
-                    downloadProgressByTrackId = it.downloadProgressByTrackId + (trackId to safeProgress)
-                )
-            }
-        }
+        uiState.update { it.withDownloadProgress(trackId, progress) }
     }
 
     private fun downloadKeyFor(track: Track): String {
@@ -798,4 +792,12 @@ internal class OfflineDownloadsController(
             accentStart = 0,
             accentEnd = 0
         )
+}
+
+internal fun LevyraUiState.withDownloadProgress(trackId: String, progress: Int): LevyraUiState {
+    if (trackId !in downloadingTrackIds) return this
+    val currentProgress = downloadProgressByTrackId[trackId]
+    val safeProgress = monotonicDownloadProgress(currentProgress, progress)
+    if (safeProgress == currentProgress) return this
+    return copy(downloadProgressByTrackId = downloadProgressByTrackId + (trackId to safeProgress))
 }

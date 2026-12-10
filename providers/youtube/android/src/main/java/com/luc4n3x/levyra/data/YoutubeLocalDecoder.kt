@@ -1834,7 +1834,9 @@ private class YoutubePlayerJsSource(
     private fun prunePlayerFiles(currentHash: String) {
         val files = cacheDir.listFiles()
             ?.filter { YoutubePlayerJsSupport.isPlayerJsCacheFile(it.name) }
-            ?.sortedByDescending { it.lastModified() }
+            ?.map { it to it.lastModified() }
+            ?.sortedByDescending { it.second }
+            ?.map { it.first }
             .orEmpty()
         val keep = files.filter { it.name == "player_$currentHash.js" }.toMutableList()
         files.filterNot { it.name == "player_$currentHash.js" }

@@ -481,7 +481,7 @@ class AppleMusicEditorialRepository(
                 temporary.renameTo(target)
             }
             cacheDirectory.listFiles { file -> file.name.endsWith(".json") }
-                ?.sortedByDescending { it.lastModified() }?.drop(MAX_STORED_PAGES)?.forEach { it.delete() }
+                ?.map { it to it.lastModified() }?.sortedByDescending { it.second }?.map { it.first }?.drop(MAX_STORED_PAGES)?.forEach { it.delete() }
         }.onFailure { Timber.w(it, "Apple catalog cache write failed") }
     }
 

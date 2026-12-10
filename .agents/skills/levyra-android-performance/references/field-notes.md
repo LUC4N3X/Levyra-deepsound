@@ -140,3 +140,13 @@ caused real regressions.
   aggregation of listen history would shrink that set. Sample `kill -3` every ~1.2 s
   during a freeze and retrace with the release `mapping.txt` artifact of the
   release run: one sample can blame unrelated startup work.
+- Download ANR (#1559): every track of a batch download ran its own 500 ms
+  WorkManager poll that resumed on the main thread and rebuilt `LevyraUiState`
+  even when the progress had not moved. A large album saturated the main
+  thread on a slow device. Poll on `Dispatchers.IO` and return the same state
+  instance when the value is unchanged, so `MutableStateFlow` emits nothing.
+- Native-only ANR dumps (#1556): when tombstoned times out, Android writes no
+  Java stacks, only `"<process name>" sysTid=N` native backtraces plus a
+  `Waiting Channels` list. The main thread is the one whose `sysTid` equals the
+  dumped pid, not a thread named `"main"`. `anrTraceWithSummary` now lifts it
+  and its waiting channel above the full trace so the GitHub link keeps it.

@@ -199,7 +199,7 @@ class AnalysisCache(private val directory: File, private val maxEntries: Int = 1
     private fun trim() {
         val files = directory.listFiles { file -> file.name.endsWith(EXTENSION) } ?: return
         if (files.size <= maxEntries) return
-        files.sortedBy { it.lastModified() }.take(files.size - maxEntries).forEach { it.delete() }
+        files.map { it to it.lastModified() }.sortedBy { it.second }.map { it.first }.take(files.size - maxEntries).forEach { it.delete() }
     }
 
     private fun fileFor(trackKey: String): File {

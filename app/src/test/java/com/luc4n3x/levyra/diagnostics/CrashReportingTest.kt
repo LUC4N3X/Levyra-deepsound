@@ -401,6 +401,66 @@ class CrashReportingTest {
         assertTrue(prefilled.contains("PSS 412 MB, RSS 583 MB at exit"))
     }
 
+    private val nativeAnrTrace = buildString {
+        appendLine("Subject: Input dispatching timed out (7885065 com.luc4n3x.levyra/com.luc4n3x.levyra.MainActivity is not responding. Waited 5001ms for MotionEvent).")
+        appendLine("RssKb: 334252")
+        appendLine()
+        appendLine("----- dumping pid: 5105 at 120720351")
+        appendLine("libdebuggerd_client: failed to read status response from tombstoned: timeout reached?")
+        appendLine()
+        appendLine("----- Waiting Channels: pid 5105 at 2026-12-09 19:28:09.196686042-0600 -----")
+        appendLine("Cmd line: com.luc4n3x.levyra")
+        appendLine()
+        appendLine("sysTid=5105      binder_wait_for_work")
+        repeat(120) { index -> appendLine("sysTid=${5200 + index}      futex_wait_queue_me") }
+        appendLine()
+        appendLine("----- end 5105 -----")
+        appendLine()
+        appendLine("----- pid 5105 at 2026-12-09 19:28:10 -----")
+        appendLine("Cmd line: com.luc4n3x.levyra")
+        appendLine()
+        repeat(60) { index ->
+            appendLine("\"DefaultDispatch\" sysTid=${6000 + index}")
+            appendLine("    #00 pc 0000000000096b60  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32) (BuildId: 73ac144fe3a6742b82ed009972d0154b)")
+            appendLine()
+        }
+        appendLine("\"uc4n3x.levyra\" sysTid=5105")
+        appendLine("    #00 pc 00000000000a6c94  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+4) (BuildId: 73ac144fe3a6742b82ed009972d0154b)")
+        appendLine("    #01 pc 0000000000060b38  /system/lib64/libbinder.so (android::IPCThreadState::transact+1192) (BuildId: 5c1a2b3d)")
+        appendLine("    #02 pc 0000000000211c60  /system/framework/arm64/boot-framework.oat (android.os.BinderProxy.transactNative+176) (BuildId: 9e8f7a6b)")
+        appendLine()
+        repeat(60) { index ->
+            appendLine("\"GrallocUploadTh\" sysTid=${29198 + index}")
+            appendLine("    #00 pc 0000000000096b60  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32) (BuildId: 73ac144fe3a6742b82ed009972d0154b)")
+            appendLine()
+        }
+        appendLine("----- end 5105 -----")
+    }
+
+    @Test fun nativeOnlyAnrDumpStillLeadsWithTheMainThread() {
+        val body = createSystemExitReport("1700000000000-12", 1_700_000_000_000, "ANR", null, nativeAnrTrace, environment,
+            CrashContext(), ::redactDiagnosticText).body
+        assertTrue(body.contains("Main thread: \"uc4n3x.levyra\" sysTid=5105\n  waiting channel: binder_wait_for_work\n"))
+        assertTrue(body.contains("  native /system/lib64/libbinder.so (android::IPCThreadState::transact+1192)\n"))
+        assertTrue(body.indexOf("Main thread:") < body.indexOf("Full Android trace:"))
+        val draft = crashIssueDraft(CrashReport("1700000000000-12", "[Crash] ANR", body))
+        val prefilled = URLDecoder.decode(URI(draft.url).rawQuery.substringAfter("&body="), "UTF-8")
+        assertTrue(draft.needsPaste)
+        assertTrue(prefilled.contains("waiting channel: binder_wait_for_work"))
+        assertTrue(prefilled.contains("android.os.BinderProxy.transactNative+176"))
+    }
+
+    @Test fun nativeOnlyAnrDumpWithoutBacktracesKeepsTheMainWaitingChannel() {
+        val summary = anrTraceWithSummary(
+            "Subject: x\n----- Waiting Channels: pid 77 at now -----\nsysTid=77      binder_wait_for_work\nsysTid=78      futex_wait_queue_me\n"
+        )
+        assertTrue(summary!!.startsWith("Subject: x\nMain thread: sysTid=77\n  waiting channel: binder_wait_for_work\n"))
+        val namedMain = anrTraceWithSummary(
+            "----- pid 77 at now -----\n\"main\" sysTid=77\n    #00 pc 00000000000a6c94  /system/lib64/libbinder.so (android::IPCThreadState::transact+1192)\n"
+        )
+        assertTrue(namedMain!!.startsWith("Main thread: \"main\" sysTid=77\n  native /system/lib64/libbinder.so (android::IPCThreadState::transact+1192)\n"))
+    }
+
     @Test fun anrTraceWithoutAMainThreadIsKeptVerbatim() {
         assertNull(anrTraceWithSummary("Subject: Input dispatching timed out\nno threads"))
         val body = createSystemExitReport("1700000000000-10", 1_700_000_000_000, "ANR", null, "Subject: x\nno threads", environment,
