@@ -39,11 +39,10 @@
 ## Issue assistant
 - GitHub Models was retired on 2026-07-30. `models.github.ai` now answers
   `200 text/plain` `OK` to every path, so the model call never produced a
-  reply. The owner chose rule-based replies only, and `issue_assistant.mjs`
-  no longer calls a model. `buildReply` must read the title too: app crash
-  reports put the version in the title and carry logs and device in the body.
-  An attached video or screenshot counts as reproduction evidence, so the
-  reply asks only for the version and device it still lacks.
+  reply. The issue assistant now sends a fixed acknowledgment only. It must
+  not ask for details, classify reports, infer diagnoses, or promise fixes.
+  The maintainer handles follow-up. Keep the existing author filters, dry-run,
+  trusted comment markers, and duplicate protection.
 - `blank_issues_enabled: false` only hides the blank option in the issue
   chooser. A direct `issues/new?template=&title=...&body=...` link still opens
   a prefilled blank issue for non-members (checked 2026-12-10 on a repository
