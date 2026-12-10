@@ -124,17 +124,33 @@ internal class HandoffAligner(
             interrupt()
             return HandoffAlignStep.Wait
         }
-        if (settleFromMs == Long.MIN_VALUE) settleFromMs = primaryPositionMs
-        if (primaryPositionMs - settleFromMs < settleMs) return HandoffAlignStep.Wait
-        offsetSamples[sampleCount++] = primaryPositionMs - secondaryPositionMs
-        if (sampleCount < offsetSamples.size) return HandoffAlignStep.Wait
-        val offset = offsetSamples.sorted()[offsetSamples.size / 2]
-        sampleCount = 0
-        windows++
-        if (!settled(offset) && windows < maxWindows) return HandoffAlignStep.Wait
-        clearWindows()
+        val offset = measuredOffset(primaryPositionMs, secondaryPositionMs) ?: return HandoffAlignStep.Wait
         if (abs(offset) <= toleranceMs) return HandoffAlignStep.Aligned(offset)
         if (seeks >= maxSeeks) return HandoffAlignStep.Unaligned(offset)
+        return seek(nowMs, primaryPositionMs, secondaryPositionMs, primaryDurationMs, offset)
+    }
+
+    private fun measuredOffset(primaryPositionMs: Long, secondaryPositionMs: Long): Long? {
+        if (settleFromMs == Long.MIN_VALUE) settleFromMs = primaryPositionMs
+        if (primaryPositionMs - settleFromMs < settleMs) return null
+        offsetSamples[sampleCount++] = primaryPositionMs - secondaryPositionMs
+        if (sampleCount < offsetSamples.size) return null
+        offsetSamples.sort()
+        val offset = offsetSamples[offsetSamples.size / 2]
+        sampleCount = 0
+        windows++
+        if (!settled(offset) && windows < maxWindows) return null
+        clearWindows()
+        return offset
+    }
+
+    private fun seek(
+        nowMs: Long,
+        primaryPositionMs: Long,
+        secondaryPositionMs: Long,
+        primaryDurationMs: Long,
+        offset: Long
+    ): HandoffAlignStep.Seek {
         val playedMs = (primaryPositionMs - phaseStartPositionMs).coerceAtLeast(0L)
         val restartLatency = (nowMs - phaseStartedAtMs - playedMs).coerceIn(0L, MAX_HANDOFF_LEAD_MS)
         leadMs = if (leadMs == Long.MIN_VALUE) restartLatency else leadMs - offset
