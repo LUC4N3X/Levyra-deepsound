@@ -166,6 +166,12 @@ class TransitionPlan(
 
     val durationSeconds: Double get() = handoverMixSeconds
 
+    fun incomingAtUnitRate(mixSeconds: Double): Double =
+        inMapping.trackTime(outEndMixSeconds) + (mixSeconds - outEndMixSeconds)
+
+    fun unitRateTrackingStart(leadSeconds: Double): Double =
+        maxOf(0.0, outEndMixSeconds - leadSeconds, outEndMixSeconds - inMapping.trackTime(outEndMixSeconds))
+
     fun incomingRegion(marginSeconds: Double): ClosedFloatingPointRange<Double> {
         val start = (incomingEntrySeconds - 0.25).coerceAtLeast(0.0)
         return start..(incomingHandoverSeconds + marginSeconds)

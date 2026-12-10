@@ -169,3 +169,24 @@ changes.
   drops an unconfirmed trailing " on X", keep the original display title so real
   titles containing " on " (such as "Life on Mars") are never shortened if
   earlier lookups miss.
+- AutoMix handoff echo (#1560): after `play()`, a seek or a rebuffer, Media3
+  1.11.1 reports the AudioTrack playback head until the track returns an
+  advancing timestamp, which can take up to 2 s (`AudioTimestampPoller`), and
+  then converges on the timestamp position at most 10% faster or slower than
+  real time. The playback head runs ahead of what is heard by the output
+  latency (about 250 ms on Bluetooth), so a fresh player reads ahead of a warm
+  one for up to 2 s plus ten times that latency. Aligning on early samples left
+  the fresh copy behind by the whole latency, and the handover fade sounded like
+  an echo with a half-beat jump. `HandoffAligner` now waits for 2.2 s of played
+  position, decides only when three window medians agree, and starts over after
+  a pause or stall. The muted AutoMix deck starts up to 4 s before the mix
+  reaches unit rate, against a reference extended back from that point, so it
+  is aligned before the handover. Copies of the same track then switch with an
+  80 ms equal-gain fade. Speaker routes hide the bug.
+  The mix side had its own drift: at unit rate the WSOLA deck re-ran the
+  correlation search on every grain, and the stride-4 coarse pass often missed
+  the natural continuation, so after the tempo ramp the incoming deck jumped by
+  multiples of a tone period (up to about 12 ms) on every grain. At unit rate it
+  now keeps the natural continuation while it stays within the search window,
+  holding one fixed offset that `MixRenderer.incomingReferenceSeconds` adds to
+  the alignment reference.

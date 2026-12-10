@@ -51,6 +51,9 @@ internal class WsolaDeck(
     private val reference = FloatArray(hop)
     private val candidates = FloatArray(hop + 2 * search)
 
+    var driftFrames: Double = 0.0
+        private set
+
     fun read(output: FloatArray, offset: Int, frames: Int): Int {
         var written = 0
         while (written < frames) {
@@ -75,13 +78,14 @@ internal class WsolaDeck(
             return false
         }
         val natural = previousStart + hop
-        val start = if (abs(rateAt(outputFrame + hop) - 1.0) < RATE_EPSILON && abs(target - natural) < 0.5) {
+        val start = if (abs(rateAt(outputFrame + hop) - 1.0) < RATE_EPSILON && abs(target - natural) <= search) {
             natural
         } else {
             align(target.roundToLong(), natural)
         }
         addGrain(start)
         previousStart = start
+        driftFrames = start - target
         System.arraycopy(ola, 0, pending, 0, hop * 2)
         shift()
         pendingRead = 0
@@ -261,10 +265,14 @@ class MixRenderer(val plan: TransitionPlan, val sampleRate: Int, private val inc
     var regionExhausted: Boolean = false
         private set
 
+    @Volatile
+    var incomingDriftSeconds: Double = 0.0
+        private set
+
     val mixSeconds: Double get() = mixFrame.toDouble() / sampleRate
     val pastHandover: Boolean get() = mixSeconds >= plan.handoverMixSeconds
 
-    fun incomingTrackSecondsAt(mixSeconds: Double): Double = plan.inMapping.trackTime(mixSeconds)
+    fun incomingReferenceSeconds(mixSeconds: Double): Double = plan.incomingAtUnitRate(mixSeconds) + incomingDriftSeconds
 
     fun outgoingTrackSecondsAt(mixSeconds: Double): Double {
         val unwrapped = plan.outMapping.trackTime(mixSeconds)
@@ -325,6 +333,7 @@ class MixRenderer(val plan: TransitionPlan, val sampleRate: Int, private val inc
         if (mixFrame + count <= incomingStartMixFrame) return
         val skip = (incomingStartMixFrame - mixFrame).coerceIn(0L, count.toLong()).toInt()
         incomingDeck.read(inBuffer, skip, count - skip)
+        incomingDriftSeconds = incomingDeck.driftFrames / sampleRate
         inChannel.process(inBuffer, count, startSeconds, endSeconds)
     }
 

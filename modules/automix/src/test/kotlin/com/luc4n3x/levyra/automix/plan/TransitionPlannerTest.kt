@@ -49,6 +49,22 @@ class TransitionPlannerTest {
     }
 
     @Test
+    fun unitRateReferenceMatchesTheIncomingMappingFromOutEndToHandover() {
+        for (incomingBpm in doubleArrayOf(128.0, 90.0)) {
+            val plan = plan(outgoing(124.0), incoming(incomingBpm))
+            var mix = plan.outEndMixSeconds
+            while (mix <= plan.handoverMixSeconds + 2.0) {
+                assertEquals(plan.inMapping.trackTime(mix), plan.incomingAtUnitRate(mix), 1e-6, "style ${plan.style} at $mix")
+                mix += 0.25
+            }
+            val start = plan.unitRateTrackingStart(8.0)
+            assertTrue(start in 0.0..plan.outEndMixSeconds, "start $start")
+            assertTrue(plan.incomingAtUnitRate(start) >= -1e-9, "seek ${plan.incomingAtUnitRate(start)}")
+            assertTrue(start <= maxOf(0.0, plan.outEndMixSeconds - 8.0) || plan.incomingAtUnitRate(start) < 1e-6)
+        }
+    }
+
+    @Test
     fun sameReleaseStaysGapless() {
         val plan = plan(outgoing(124.0), incoming(124.0), sameRelease = true)
         assertEquals(TransitionStyle.GAPLESS, plan.style)

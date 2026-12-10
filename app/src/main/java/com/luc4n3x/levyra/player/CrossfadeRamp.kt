@@ -64,7 +64,7 @@ internal class CrossfadeRamp(
                     crossfadeGains(curve, 0f)
                 }
             }
-            spanMs = (fixedSpanMs ?: outgoingRemainingMs).coerceAtLeast(MIN_RAMP_SPAN_MS)
+            spanMs = fixedSpanMs?.coerceAtLeast(1L) ?: outgoingRemainingMs.coerceAtLeast(MIN_RAMP_SPAN_MS)
         }
         val elapsed = (incomingPositionMs - detector.audibleFromMs).coerceAtLeast(0L)
         progress = max(progress, (elapsed.toFloat() / spanMs.toFloat()).coerceIn(0f, 1f))
@@ -85,15 +85,22 @@ internal sealed interface HandoffAlignStep {
 internal class HandoffAligner(
     private val toleranceMs: Long = HANDOFF_ALIGN_TOLERANCE_MS,
     private val maxSeeks: Int = HANDOFF_MAX_SEEKS,
-    private val audibleTimeoutMs: Long = HANDOFF_AUDIBLE_TIMEOUT_MS
+    private val audibleTimeoutMs: Long = HANDOFF_AUDIBLE_TIMEOUT_MS,
+    private val settleMs: Long = HANDOFF_SETTLE_MS,
+    private val stableMs: Long = HANDOFF_STABLE_MS,
+    private val maxWindows: Int = HANDOFF_MAX_WINDOWS
 ) {
     private val detector = AudibleStartDetector()
     private var phaseStartedAtMs = Long.MIN_VALUE
     private var phaseStartPositionMs = 0L
+    private var settleFromMs = Long.MIN_VALUE
     private var seeks = 0
     private var leadMs = Long.MIN_VALUE
     private val offsetSamples = LongArray(HANDOFF_OFFSET_SAMPLES)
     private var sampleCount = 0
+    private var windows = 0
+    private val recentOffsets = LongArray(HANDOFF_STABLE_WINDOWS)
+    private var recentCount = 0
 
     fun step(
         nowMs: Long,
@@ -113,10 +120,19 @@ internal class HandoffAligner(
                 HandoffAlignStep.Wait
             }
         }
+        if (!primaryPlaying) {
+            interrupt()
+            return HandoffAlignStep.Wait
+        }
+        if (settleFromMs == Long.MIN_VALUE) settleFromMs = primaryPositionMs
+        if (primaryPositionMs - settleFromMs < settleMs) return HandoffAlignStep.Wait
         offsetSamples[sampleCount++] = primaryPositionMs - secondaryPositionMs
         if (sampleCount < offsetSamples.size) return HandoffAlignStep.Wait
         val offset = offsetSamples.sorted()[offsetSamples.size / 2]
         sampleCount = 0
+        windows++
+        if (!settled(offset) && windows < maxWindows) return HandoffAlignStep.Wait
+        clearWindows()
         if (abs(offset) <= toleranceMs) return HandoffAlignStep.Aligned(offset)
         if (seeks >= maxSeeks) return HandoffAlignStep.Unaligned(offset)
         val playedMs = (primaryPositionMs - phaseStartPositionMs).coerceAtLeast(0L)
@@ -125,11 +141,31 @@ internal class HandoffAligner(
         leadMs = leadMs.coerceIn(0L, MAX_HANDOFF_LEAD_MS)
         seeks++
         detector.reset()
+        settleFromMs = Long.MIN_VALUE
         val target = secondaryPositionMs.coerceAtLeast(0L) + leadMs
         val clamped = if (primaryDurationMs > 0L) target.coerceAtMost(primaryDurationMs - 1L) else target
         phaseStartedAtMs = nowMs
         phaseStartPositionMs = clamped.coerceAtLeast(0L)
         return HandoffAlignStep.Seek(phaseStartPositionMs)
+    }
+
+    fun interrupt() {
+        phaseStartedAtMs = Long.MIN_VALUE
+        settleFromMs = Long.MIN_VALUE
+        sampleCount = 0
+        clearWindows()
+    }
+
+    private fun settled(offset: Long): Boolean {
+        recentOffsets[recentCount % recentOffsets.size] = offset
+        recentCount++
+        if (recentCount < recentOffsets.size) return false
+        return recentOffsets.all { abs(it - offset) <= stableMs }
+    }
+
+    private fun clearWindows() {
+        windows = 0
+        recentCount = 0
     }
 }
 
@@ -148,3 +184,7 @@ internal const val HANDOFF_MAX_SEEKS = 3
 internal const val HANDOFF_AUDIBLE_TIMEOUT_MS = 2_500L
 internal const val MAX_HANDOFF_LEAD_MS = 1_500L
 internal const val HANDOFF_OFFSET_SAMPLES = 5
+internal const val HANDOFF_SETTLE_MS = 2_200L
+internal const val HANDOFF_STABLE_MS = 8L
+internal const val HANDOFF_STABLE_WINDOWS = 3
+internal const val HANDOFF_MAX_WINDOWS = 20
