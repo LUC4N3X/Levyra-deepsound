@@ -45,6 +45,12 @@ class IssueAssistantTest(unittest.TestCase):
         self.assertNotIn("github.event.issue.title", workflow)
         self.assertNotIn("github.event.issue.body", workflow)
 
+    def test_issue_chooser_requires_a_template(self) -> None:
+        config = (ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
+        self.assertIn("blank_issues_enabled: false", config)
+        crash_report = (ROOT / "app" / "src" / "main" / "java" / "com" / "luc4n3x" / "levyra" / "diagnostics" / "CrashReport.kt").read_text(encoding="utf-8")
+        self.assertIn("issues/new?template=&title=", crash_report)
+
     def test_node_filtering_and_reply_behavior(self) -> None:
         script = r"""
         import assert from 'node:assert/strict';
