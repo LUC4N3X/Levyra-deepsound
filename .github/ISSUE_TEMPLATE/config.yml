@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/LUC4N3X/Levyra-deepsound/discussions
+    about: Ask questions, get help and share ideas with other users before opening an issue.
+  - name: FAQ and troubleshooting
+    url: https://levyra.dpdns.org/docs/troubleshooting/
+    about: Check the fixes for common install, playback, download and desktop problems first.

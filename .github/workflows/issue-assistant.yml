@@ -43,7 +43,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-      models: read
 
     steps:
       - name: Checkout repository
