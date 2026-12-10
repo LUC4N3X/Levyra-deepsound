@@ -78,7 +78,7 @@ class IssueAssistantTest(unittest.TestCase):
           {},
           { title: 'Crash', body: 'App crashes', labels: [{ name: 'bug' }] },
           { title: 'Operation failed', body: 'Levyra v3.2.8 / v3.2.9 on Android 17' },
-          { title: 'Crash on start', body: 'Levyra 3.2.9 on Android 15\\n1. Open queue\\n2. Tap shuffle' },
+          { title: 'Crash on start', body: 'Levyra 3.2.9 on Android 15\n1. Open queue\n2. Tap shuffle' },
           { title: 'Feature request', body: 'New option', labels: [{ name: 'enhancement' }] },
           { title: 'Playback issue', body: '![screen](https://example.com/shot.png)' },
           { title: 'Crash report', body: 'Crash time (UTC): yesterday on my Pixel' },
@@ -90,7 +90,7 @@ class IssueAssistantTest(unittest.TestCase):
         assert.equal(buildReply(), expected);
 
         const comment = formatComment(buildReply());
-        assert.equal(comment, `${MARKER}\\n${expected}\\n\\n${FOOTER}`);
+        assert.equal(comment, `${MARKER}\n${expected}\n\n${FOOTER}`);
         assert.ok(comment.startsWith(MARKER));
         assert.ok(comment.endsWith(FOOTER));
 
@@ -152,7 +152,7 @@ class IssueAssistantTest(unittest.TestCase):
           process.env.INPUT_DRY_RUN = 'false';
           await main();
           assert.equal(posted.length, 1);
-          assert.equal(posted[0].body, `${MARKER}\\nThanks for taking the time to open an issue and for supporting Levyra!\\n\\n${FOOTER}`);
+          assert.equal(posted[0].body, `${MARKER}\nThanks for taking the time to open an issue and for supporting Levyra!\n\n${FOOTER}`);
           assert.ok(posted[0].body.startsWith(MARKER));
           assert.ok(posted[0].body.endsWith(FOOTER));
         } finally {
