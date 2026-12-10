@@ -145,3 +145,8 @@ caused real regressions.
   even when the progress had not moved. A large album saturated the main
   thread on a slow device. Poll on `Dispatchers.IO` and return the same state
   instance when the value is unchanged, so `MutableStateFlow` emits nothing.
+- Native-only ANR dumps (#1556): when tombstoned times out, Android writes no
+  Java stacks, only `"<process name>" sysTid=N` native backtraces plus a
+  `Waiting Channels` list. The main thread is the one whose `sysTid` equals the
+  dumped pid, not a thread named `"main"`. `anrTraceWithSummary` now lifts it
+  and its waiting channel above the full trace so the GitHub link keeps it.
