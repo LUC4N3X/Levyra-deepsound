@@ -173,6 +173,47 @@ class MixRendererTest {
     }
 
     @Test
+    fun incomingDeckHoldsOneOffsetAfterATempoRampAndPublishesIt() {
+        val source = Fixtures.beatTrack(118.0, 40.0)
+        val region = PcmRegion(Fixtures.toPcm16(source), source.size / 2, rate, 0.0)
+        for (stretch in doubleArrayOf(0.966, 1.034, 1.05)) {
+            for (start in doubleArrayOf(10.0, 10.013, 11.37)) {
+                val inMapping = TrackMapping(doubleArrayOf(0.0, 4.0), doubleArrayOf(start, start + 4.0 * stretch), 4.0)
+                val plan = plan(1.0, TrackMapping(doubleArrayOf(0.0, 1.0), doubleArrayOf(1.0, 2.0), Double.MAX_VALUE), inMapping, 0f, 1f, 4.0)
+                val renderer = MixRenderer(plan, rate, region)
+                renderer.endOutgoing()
+                val output = FloatArray(rate * 8 * 2)
+                assertEquals(rate * 8, renderer.render(output, rate * 8))
+                val referenceShiftMs = (renderer.incomingReferenceSeconds(6.0) - inMapping.trackTime(6.0)) * 1000.0
+                for (second in doubleArrayOf(4.5, 5.5, 7.0)) {
+                    val heardShiftMs = closestShiftMs(output, source, (second * rate).toInt(), (inMapping.trackTime(second) * rate).toInt())
+                    assertTrue(
+                        abs(heardShiftMs - referenceShiftMs) < 0.1,
+                        "stretch $stretch start $start at $second heard $heardShiftMs reference $referenceShiftMs"
+                    )
+                }
+            }
+        }
+    }
+
+    private fun closestShiftMs(output: FloatArray, source: FloatArray, mixFrame: Int, nominalFrame: Int): Double {
+        var bestLag = 0
+        var bestError = Double.MAX_VALUE
+        for (lag in -rate * 20 / 1000..rate * 20 / 1000) {
+            var error = 0.0
+            for (index in 0 until rate / 4) {
+                val difference = output[(mixFrame + index) * 2] - source[(nominalFrame + index + lag) * 2]
+                error += difference * difference
+            }
+            if (error < bestError) {
+                bestError = error
+                bestLag = lag
+            }
+        }
+        return bestLag * 1000.0 / rate
+    }
+
+    @Test
     fun regionGainIsAppliedBeforeSoftClip() {
         val quiet = Fixtures.sine(220.0, 4.0, 0.2)
         val unity = incomingOnly(quiet, 1f).maxOf { abs(it) }

@@ -392,7 +392,8 @@ class PlaybackService : MediaLibraryService() {
         private const val AUTOMIX_REGION_SECONDS = 45.0
         private const val AUTOMIX_LOW_RAM_REGION_SECONDS = 30.0
         private const val AUTOMIX_REGION_MARGIN_SECONDS = 10.0
-        private const val AUTOMIX_ALIGN_GRACE_SECONDS = 4.0
+        private const val AUTOMIX_ALIGN_GRACE_SECONDS = 6.5
+        private const val AUTOMIX_SECONDARY_LEAD_SECONDS = 4.0
         private const val AUTOMIX_POLL_MS = 100L
         private const val AUTOMIX_MIN_TRACK_MS = 60_000L
         private const val AUTOMIX_FALLBACK_CROSSFADE_SECONDS = 6
@@ -404,7 +405,7 @@ class PlaybackService : MediaLibraryService() {
         private const val PRIMARY_HANDOFF_WARN_MS = 5_000L
         private const val RECOVERY_CONNECTIVITY_WAIT_MS = 15_000L
         private const val RECOVERY_CONNECTIVITY_POLL_MS = 5_000L
-        private const val PRIMARY_HANDOFF_FADE_MS = 240L
+        private const val PRIMARY_HANDOFF_FADE_MS = 80L
         private const val CROSSFADE_TICK_MS = 25L
         private const val INCOMING_AUDIBLE_TIMEOUT_MS = 1_500L
         private const val SEEK_TOLERANCE_MS = 1_500L
@@ -3310,11 +3311,19 @@ class PlaybackService : MediaLibraryService() {
             val heard = (primary.currentPosition / 1000.0 - plan.outCueSeconds).coerceAtLeast(0.0)
             AutoMixMonitor.update { it.copy(heardMixSeconds = heard, peakLevel = session.peakLevel) }
             if (!primary.playWhenReady) {
-                if (secondaryStarted) secondary.pause()
+                if (secondaryStarted) {
+                    secondary.pause()
+                    aligner.interrupt()
+                    aligned = false
+                }
                 delay(AUTOMIX_POLL_MS)
                 continue
             }
-            secondaryStarted = driveAutoMixSecondary(secondary, renderer, heard, plan.outEndMixSeconds, secondaryStarted)
+            secondaryStarted = driveAutoMixSecondary(secondary, renderer, heard, secondaryStarted)
+            if (aligned && !secondary.isPlaying) {
+                aligner.interrupt()
+                aligned = false
+            }
             if (secondaryStarted && !aligned) {
                 aligned = stepAutoMixAlignment(aligner, renderer, secondary, heard) ?: return false
             }
@@ -3344,12 +3353,11 @@ class PlaybackService : MediaLibraryService() {
         secondary: ExoPlayer,
         renderer: MixRenderer,
         heard: Double,
-        outEndMixSeconds: Double,
         started: Boolean
     ): Boolean {
-        if (heard >= outEndMixSeconds && !started) {
+        if (heard >= renderer.plan.unitRateTrackingStart(AUTOMIX_SECONDARY_LEAD_SECONDS) && !started) {
             secondary.volume = 0f
-            secondary.seekTo((renderer.incomingTrackSecondsAt(heard) * 1000).toLong())
+            secondary.seekTo((renderer.incomingReferenceSeconds(heard) * 1000).toLong().coerceAtLeast(0L))
             secondary.play()
             return true
         }
@@ -3358,7 +3366,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun stepAutoMixAlignment(aligner: HandoffAligner, renderer: MixRenderer, secondary: ExoPlayer, heard: Double): Boolean? {
-        val reference = (renderer.incomingTrackSecondsAt(heard) * 1000).toLong()
+        val reference = (renderer.incomingReferenceSeconds(heard) * 1000).toLong()
         return when (
             val step = aligner.step(
                 nowMs = SystemClock.elapsedRealtime(),

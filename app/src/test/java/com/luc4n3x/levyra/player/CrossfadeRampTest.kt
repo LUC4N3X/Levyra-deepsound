@@ -60,6 +60,80 @@ class CrossfadeRampTest {
     }
 
     @Test
+    fun handoffWaitsForTheFreshPlayerPositionToSettleBeforeMeasuring() {
+        val cases = listOf(40L to 200L, 250L to 300L, 250L to 1_900L, 0L to 0L)
+        for ((biasMs, timestampAfterMs) in cases) {
+            val label = "bias $biasMs timestamp after $timestampAfterMs"
+            val run = simulateHandoff(
+                prepareMs = 400L,
+                restartLatencyMs = biasMs + 120L,
+                curve = CrossfadeCurve.EqualGain,
+                reportBiasMs = biasMs,
+                timestampAfterMs = timestampAfterMs
+            )
+            assertTrue("$label completed", run.completed)
+            assertTrue("$label heard offset ${run.heardOffsetMs}", abs(run.heardOffsetMs) <= HANDOFF_ALIGN_TOLERANCE_MS)
+            assertNoArtifacts(run.levelsDb, label)
+        }
+    }
+
+    @Test
+    fun alignerSettlesAgainAfterThePlayerStopsPlaying() {
+        val aligner = HandoffAligner()
+        var now = 0L
+        var position = 10_000L
+        repeat(60) {
+            now += 25L
+            position += 25L
+            assertEquals(HandoffAlignStep.Wait, aligner.step(now, position, true, position, 200_000L))
+        }
+        now += 25L
+        assertEquals(HandoffAlignStep.Wait, aligner.step(now, position, false, position, 200_000L))
+        var resumedMs = 0L
+        var result: HandoffAlignStep = HandoffAlignStep.Wait
+        while (result == HandoffAlignStep.Wait) {
+            now += 25L
+            position += 25L
+            resumedMs += 25L
+            result = aligner.step(now, position, true, position, 200_000L)
+        }
+        assertTrue("$result", result is HandoffAlignStep.Aligned)
+        assertTrue("decided after $resumedMs ms", resumedMs >= HANDOFF_SETTLE_MS)
+    }
+
+    @Test
+    fun alignerGivesUpWhenThePlayerStallsAfterBecomingAudible() {
+        val aligner = HandoffAligner()
+        var now = 0L
+        var position = 10_000L
+        repeat(20) {
+            now += 25L
+            position += 25L
+            assertEquals(HandoffAlignStep.Wait, aligner.step(now, position, true, position, 200_000L))
+        }
+        val stalledAtMs = now
+        var result: HandoffAlignStep = HandoffAlignStep.Wait
+        while (result == HandoffAlignStep.Wait && now - stalledAtMs < 10_000L) {
+            now += 25L
+            result = aligner.step(now, position, false, position, 200_000L)
+        }
+        assertEquals(HandoffAlignStep.PrimarySilent, result)
+        assertTrue("gave up after ${now - stalledAtMs} ms", now - stalledAtMs <= HANDOFF_AUDIBLE_TIMEOUT_MS + 100L)
+    }
+
+    @Test
+    fun fixedHandoffSpanShorterThanTheTrackMinimumIsHonoured() {
+        val ramp = CrossfadeRamp(CrossfadeCurve.EqualGain, fixedSpanMs = 80L, startTimeoutMs = 1_500L)
+        var now = 0L
+        var position = 1_000L
+        while (ramp.step(now, position, true, Long.MAX_VALUE / 4) != CrossfadeRampStep.Complete) {
+            now += 25L
+            position += 25L
+        }
+        assertEquals(150L, position - 1_000L)
+    }
+
+    @Test
     fun equalPowerOnCorrelatedCopiesWouldSwellSoHandoffUsesEqualGain() {
         val run = simulateHandoff(prepareMs = 400L, restartLatencyMs = 120L, curve = CrossfadeCurve.EqualPower)
         assertTrue("swell ${run.levelsDb.max()}", run.levelsDb.max() > 2.5)
@@ -127,6 +201,15 @@ class CrossfadeRampTest {
         var playing = false
         var audibleAtMs = Long.MAX_VALUE
         var stall: LongRange = LongRange.EMPTY
+        var reportBiasMs = 0L
+        var timestampAfterMs = 0L
+
+        fun reportedPositionMs(nowMs: Long): Long {
+            if (audibleAtMs == Long.MAX_VALUE) return positionMs
+            val headStart = (nowMs - audibleAtMs + reportBiasMs).coerceIn(0L, reportBiasMs)
+            val converged = (nowMs - audibleAtMs - timestampAfterMs).coerceAtLeast(0L) / 10
+            return positionMs + (headStart - converged).coerceAtLeast(0L)
+        }
 
         val positionMs: Long get() = samples / SAMPLES_PER_MS
         val remainingMs: Long get() = (durationMs - positionMs).coerceAtLeast(0L)
@@ -155,7 +238,8 @@ class CrossfadeRampTest {
         val levelsDb: List<Double>,
         val completed: Boolean,
         val silentAbort: Boolean = false,
-        val residualOffsetMs: Long = 0L
+        val residualOffsetMs: Long = 0L,
+        val heardOffsetMs: Long = 0L
     )
 
     private fun simulateTrackCrossfade(incomingLatencyMs: Long, incomingStall: LongRange = LongRange.EMPTY): Run {
@@ -198,28 +282,34 @@ class CrossfadeRampTest {
         prepareMs: Long,
         restartLatencyMs: Long,
         curve: CrossfadeCurve,
-        trustReadyState: Boolean = false
+        trustReadyState: Boolean = false,
+        reportBiasMs: Long = 0L,
+        timestampAfterMs: Long = 0L
     ): Run {
         val secondary = Deck(1_040.0, startPositionMs = 30_000L).apply {
             gain = 1f
             play(0L, 0L)
         }
-        val primary = Deck(1_040.0, startPositionMs = 30_000L)
+        val primary = Deck(1_040.0, startPositionMs = 30_000L).apply {
+            this.reportBiasMs = reportBiasMs
+            this.timestampAfterMs = timestampAfterMs
+        }
         val aligner = HandoffAligner()
         var ramp: CrossfadeRamp? = null
         var naiveStartMs = -1L
         var completed = false
         var residual = 0L
-        val levels = render(totalMs = 3_000L, primary, secondary) { now ->
+        var heard = 0L
+        val levels = render(totalMs = 14_000L, primary, secondary) { now ->
             if (completed) return@render
             if (now < prepareMs) return@render
             if (!primary.playing) primary.play(now, restartLatencyMs)
             if (trustReadyState) {
                 if (naiveStartMs < 0L) naiveStartMs = now
-                val gains = crossfadeGains(curve, (now - naiveStartMs) / 240f)
+                val gains = crossfadeGains(curve, (now - naiveStartMs) / HANDOFF_FADE_MS.toFloat())
                 secondary.gain = gains.outgoing
                 primary.gain = gains.incoming
-                completed = now - naiveStartMs >= 240L
+                completed = now - naiveStartMs >= HANDOFF_FADE_MS
                 return@render
             }
             val activeRamp = ramp
@@ -227,7 +317,7 @@ class CrossfadeRampTest {
                 when (
                     val step = aligner.step(
                         now,
-                        primary.positionMs,
+                        primary.reportedPositionMs(now),
                         primary.reportsPlaying(now),
                         secondary.positionMs,
                         200_000L
@@ -236,7 +326,8 @@ class CrossfadeRampTest {
                     is HandoffAlignStep.Seek -> primary.seek(step.positionMs, now, restartLatencyMs)
                     is HandoffAlignStep.Aligned -> {
                         residual = step.offsetMs
-                        ramp = CrossfadeRamp(curve, fixedSpanMs = 240L, startTimeoutMs = 1_500L)
+                        heard = primary.positionMs - secondary.positionMs
+                        ramp = CrossfadeRamp(curve, fixedSpanMs = HANDOFF_FADE_MS, startTimeoutMs = 1_500L)
                     }
                     is HandoffAlignStep.Unaligned, HandoffAlignStep.PrimarySilent -> error("handoff failed: $step")
                     HandoffAlignStep.Wait -> Unit
@@ -256,7 +347,7 @@ class CrossfadeRampTest {
                 CrossfadeRampStep.IncomingSilent -> error("primary silent")
             }
         }
-        return Run(levels, completed, residualOffsetMs = residual)
+        return Run(levels, completed, residualOffsetMs = residual, heardOffsetMs = heard)
     }
 
     private fun render(totalMs: Long, first: Deck, second: Deck, tick: (Long) -> Unit): List<Double> {
@@ -295,6 +386,7 @@ class CrossfadeRampTest {
         const val SAMPLE_RATE = 8_000.0
         const val SAMPLES_PER_MS = 8L
         const val TICK_MS = 25L
+        const val HANDOFF_FADE_MS = 80L
         const val WINDOW_MS = 25
         val NOMINAL_RMS = 1.0 / sqrt(2.0)
         const val SILENCE_DB = -30.0
