@@ -169,7 +169,9 @@ internal class AutoEqCatalogRepository(context: Context) : AutoEqCatalogSource {
             writeAtomically(file, text.toByteArray(Charsets.UTF_8))
             profileDirectory.listFiles()
                 ?.filter { it.isFile }
-                ?.sortedByDescending { it.lastModified() }
+                ?.map { it to it.lastModified() }
+                ?.sortedByDescending { it.second }
+                ?.map { it.first }
                 ?.drop(MAX_CACHED_PROFILES)
                 ?.forEach { it.delete() }
         } catch (error: IOException) {

@@ -397,7 +397,9 @@ object LevyraArtworkCache {
         val files = persistentDirectory(context).listFiles()?.filter { it.isFile }.orEmpty()
         if (files.size <= MAX_PERSISTENT_FILES) return
         files
-            .sortedBy { it.lastModified() }
+            .map { it to it.lastModified() }
+            .sortedBy { it.second }
+            .map { it.first }
             .take(files.size - MAX_PERSISTENT_FILES)
             .forEach { file ->
                 if (runCatching { file.delete() }.getOrDefault(false)) {

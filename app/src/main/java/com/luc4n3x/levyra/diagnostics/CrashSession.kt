@@ -68,7 +68,9 @@ internal data class CrashSession(
                 temporary.renameTo(target)
             }
             directory.listFiles { candidate -> candidate.name.startsWith("session-") && candidate.name.endsWith(".txt") }
-                ?.sortedByDescending { it.lastModified() }
+                ?.map { it to it.lastModified() }
+                ?.sortedByDescending { it.second }
+                ?.map { it.first }
                 ?.drop(keep)
                 ?.forEach { it.delete() }
         }

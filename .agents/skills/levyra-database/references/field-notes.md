@@ -8,3 +8,7 @@
   a test built with the old data.
 - When pulling a database from a device, pull the `-wal` file too, or recent
   writes look missing.
+- Never sort files with `sortedBy { it.lastModified() }` (#1558): the selector
+  runs on every comparison and reads the disk again, so a concurrent write
+  changes the keys mid-sort and TimSort throws `Comparison method violates its
+  general contract!`. Read each `lastModified()` once into pairs, then sort.

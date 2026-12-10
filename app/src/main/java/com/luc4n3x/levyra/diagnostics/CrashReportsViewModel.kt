@@ -92,7 +92,7 @@ internal class CrashReportsViewModel(application: Application) : AndroidViewMode
             File(directory, "${report.id}.txt").apply {
                 writeDiagnosticBytes(this, redactDiagnosticText(current.body).toByteArray(Charsets.UTF_8))
                 directory.listFiles().orEmpty().filter { it.extension == "txt" }
-                    .sortedByDescending { it.lastModified() }.drop(CrashReportStore.MAX_REPORTS).forEach { it.delete() }
+                    .map { it to it.lastModified() }.sortedByDescending { it.second }.map { it.first }.drop(CrashReportStore.MAX_REPORTS).forEach { it.delete() }
             }
         }
     }

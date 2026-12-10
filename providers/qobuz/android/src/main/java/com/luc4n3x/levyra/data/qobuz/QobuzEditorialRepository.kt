@@ -205,7 +205,7 @@ class QobuzEditorialRepository private constructor(context: Context) {
                 temporary.renameTo(target)
             }
             cacheDirectory.listFiles { file -> file.name.endsWith(".json") }
-                ?.sortedByDescending { it.lastModified() }?.drop(MAX_STORED_SHELVES)?.forEach { it.delete() }
+                ?.map { it to it.lastModified() }?.sortedByDescending { it.second }?.map { it.first }?.drop(MAX_STORED_SHELVES)?.forEach { it.delete() }
         }.onFailure { Timber.w(it, "Qobuz shelf cache write failed") }
     }
 
