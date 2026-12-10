@@ -166,6 +166,7 @@ internal class HandoffAligner(
     }
 
     fun interrupt() {
+        detector.reset()
         phaseStartedAtMs = Long.MIN_VALUE
         settleFromMs = Long.MIN_VALUE
         sampleCount = 0

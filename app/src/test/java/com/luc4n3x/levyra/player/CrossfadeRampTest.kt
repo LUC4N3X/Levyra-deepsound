@@ -102,6 +102,26 @@ class CrossfadeRampTest {
     }
 
     @Test
+    fun alignerGivesUpWhenThePlayerStallsAfterBecomingAudible() {
+        val aligner = HandoffAligner()
+        var now = 0L
+        var position = 10_000L
+        repeat(20) {
+            now += 25L
+            position += 25L
+            assertEquals(HandoffAlignStep.Wait, aligner.step(now, position, true, position, 200_000L))
+        }
+        val stalledAtMs = now
+        var result: HandoffAlignStep = HandoffAlignStep.Wait
+        while (result == HandoffAlignStep.Wait && now - stalledAtMs < 10_000L) {
+            now += 25L
+            result = aligner.step(now, position, false, position, 200_000L)
+        }
+        assertEquals(HandoffAlignStep.PrimarySilent, result)
+        assertTrue("gave up after ${now - stalledAtMs} ms", now - stalledAtMs <= HANDOFF_AUDIBLE_TIMEOUT_MS + 100L)
+    }
+
+    @Test
     fun fixedHandoffSpanShorterThanTheTrackMinimumIsHonoured() {
         val ramp = CrossfadeRamp(CrossfadeCurve.EqualGain, fixedSpanMs = 80L, startTimeoutMs = 1_500L)
         var now = 0L
