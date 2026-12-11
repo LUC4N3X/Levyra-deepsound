@@ -79,3 +79,13 @@ Verified lessons from resolver, catalog and provider work.
 - The PO token runtime still loads WebView. Moving the cipher to QuickJS saves
   about 200 ms of prewarm but is memory-neutral: app PSS rises by roughly what
   the renderer loses.
+
+## WebView startup (issue #1569)
+- The first WebView in the process starts Chromium on the main thread,
+  including a sync `createWindowContext` binder call to WindowManager. Under
+  memory pressure that call took over 5 s and caused an input ANR.
+- Call `YoutubeWebViewStartup.await` before every `WebView(...)` constructor.
+  It runs `WebViewCompat.startUpWebView` (androidx.webkit 1.16+), which moves
+  the startup parts that can leave the UI thread. The rest still runs there.
+- Prewarming Chromium at app launch was rejected without measurements: it adds
+  memory for every user and hurts the low-RAM devices that hit this ANR.

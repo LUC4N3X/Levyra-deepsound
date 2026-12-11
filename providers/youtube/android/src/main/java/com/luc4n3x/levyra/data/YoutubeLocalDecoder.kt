@@ -2415,6 +2415,7 @@ private class YoutubeCipherWebRuntime private constructor(
                 YoutubePlayerConfigStore.writeAtomic(File(dir, "player.js"), modified)
                 dir
             }
+            YoutubeWebViewStartup.await(context)
             val runtime = withContext(Dispatchers.Main.immediate) {
                 val webView = WebView(context)
                 val ready = CompletableDeferred<Unit>()
