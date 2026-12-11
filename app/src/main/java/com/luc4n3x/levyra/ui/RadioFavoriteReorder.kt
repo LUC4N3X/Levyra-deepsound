@@ -4,7 +4,8 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,7 +22,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -181,15 +184,38 @@ private fun Modifier.radioFavoriteDrag(reorder: RadioFavoriteReorder, key: Strin
         scaleX = lift()
         scaleY = lift()
     }.pointerInput(key, gestures, vertical) {
-        detectDragGesturesAfterLongPress(
-            onDragStart = { gestures.lift(key) },
-            onDragEnd = { gestures.drop(key, true) },
-            onDragCancel = { gestures.drop(key, false) },
-            onDrag = { change, amount ->
-                change.consume()
-                gestures.move(if (vertical) amount.y else amount.x)
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            val slop = viewConfiguration.touchSlop
+            var steady = true
+            val held = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                while (steady) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    val change = event.changes.firstOrNull { it.id == down.id }
+                    steady = change != null && change.pressed && event.changes.size == 1 &&
+                        (change.position - down.position).getDistance() <= slop
+                }
+            } == null
+            if (!held) return@awaitEachGesture
+            var finished = false
+            try {
+                gestures.lift(key)
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                    val delta = change.positionChange()
+                    change.consume()
+                    if (!change.pressed) {
+                        finished = true
+                        gestures.drop(key, true)
+                        break
+                    }
+                    gestures.move(if (vertical) delta.y else delta.x)
+                }
+            } finally {
+                if (!finished) gestures.drop(key, false)
             }
-        )
+        }
     }
 }
 
