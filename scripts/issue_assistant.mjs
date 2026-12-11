@@ -54,61 +54,8 @@ export function hasExistingAssistantComment(comments) {
   });
 }
 
-export function isFeatureRequest(issue) {
-  const labels = Array.isArray(issue?.labels)
-    ? issue.labels.map(label => String(typeof label === 'string' ? label : label?.name ?? '').toLowerCase())
-    : [];
-  return labels.some(name => name.includes('feature') || name.includes('enhancement'));
-}
-
-export function buildReply(issue) {
-  const body = String(issue?.body ?? '').trim();
-  const feature = isFeatureRequest(issue);
-  if (feature) {
-    if (body.length < 40) {
-      return 'Thanks for the suggestion. Could you add a short description of the use case and which platform you use (Android, Windows, or Linux)?';
-    }
-    return 'Thanks for sharing this suggestion. The maintainer will review it as soon as possible.';
-  }
-
-  const report = `${String(issue?.title ?? '')}\n${body}`;
-  const hasVersion = /\b\d+\.\d+\.\d+\b/.test(report);
-  if (hasVersion && isLevyraCrashReport(body)) {
-    return 'Thanks for sending this crash report. It already includes the logs, the Levyra version and the device details the maintainer needs to investigate.';
-  }
-
-  const recording = hasAttachedMedia(body);
-  const missing = [];
-  if (!hasVersion) missing.push('your Levyra version');
-  if (!/(android|windows|linux|ubuntu|fedora|debian|pixel|samsung|xiaomi|oneplus)/i.test(report)) {
-    missing.push('your device or OS');
-  }
-  const hasSteps = /(?:^\s*(?:\d+[.)]|[-*])\s+\S|\b(?:steps to reproduce|how to reproduce|reproduction|repro|when i|after i|if i)\b)/im.test(body);
-  if (!hasSteps && !recording) missing.push('short steps to reproduce the problem');
-
-  const thanks = recording ? 'Thanks for reporting this and for the attachment.' : 'Thanks for reporting this.';
-  if (missing.length > 0) {
-    return `${thanks} Could you reply with ${joinWithAnd(missing)} so the maintainer can investigate faster?`;
-  }
-  if (recording) return thanks;
-  return 'Thanks for reporting this issue and sharing the details. If you have crash logs or a short screen recording to add, reply here.';
-}
-
-export function hasAttachedMedia(body) {
-  const text = String(body ?? '');
-  return /https:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+/i.test(text)
-    || /!\[[^\]]*\]\([^)]+\)/.test(text)
-    || /<(?:img|video)\b/i.test(text)
-    || /https?:\/\/\S+\.(?:mp4|mov|webm|mkv|gif|png|jpe?g)\b/i.test(text);
-}
-
-function joinWithAnd(items) {
-  if (items.length <= 1) return items.join('');
-  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
-}
-
-export function isLevyraCrashReport(body) {
-  return /^Crash time \(UTC\):/m.test(String(body ?? ''));
+export function buildReply() {
+  return 'Thanks for taking the time to open an issue and for supporting Levyra!';
 }
 
 export function formatComment(replyText) {
@@ -189,7 +136,7 @@ export async function main() {
     return;
   }
 
-  const commentBody = formatComment(buildReply(issue));
+  const commentBody = formatComment(buildReply());
 
   if (dryRun) {
     console.log(`Dry-run reply for issue #${issue.number}:\n${commentBody}`);

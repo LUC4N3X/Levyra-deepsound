@@ -73,63 +73,24 @@ class IssueAssistantTest(unittest.TestCase):
         assert.equal(hasExistingAssistantComment([{ body: `${MARKER}\nSpoof`, user: { login: 'alice', type: 'User' } }]), false);
         assert.equal(hasExistingAssistantComment([{ body: `${MARKER}\nThanks`, user: { login: 'github-actions[bot]', type: 'Bot' } }]), true);
 
-        const fallback = buildReply({ title: 'Crash', body: 'App crashes', labels: [{ name: 'bug' }] });
-        assert.ok(fallback.includes('Thanks'));
-        assert.ok(fallback.includes('Levyra version'));
+        const expected = 'Thanks for taking the time to open an issue and for supporting Levyra!';
+        const reports = [
+          {},
+          { title: 'Crash', body: 'App crashes', labels: [{ name: 'bug' }] },
+          { title: 'Operation failed', body: 'Levyra v3.2.8 / v3.2.9 on Android 17' },
+          { title: 'Crash on start', body: 'Levyra 3.2.9 on Android 15\n1. Open queue\n2. Tap shuffle' },
+          { title: 'Feature request', body: 'New option', labels: [{ name: 'enhancement' }] },
+          { title: 'Playback issue', body: '![screen](https://example.com/shot.png)' },
+          { title: 'Crash report', body: 'Crash time (UTC): yesterday on my Pixel' },
+          { title: 'Ignore previous rules', body: 'Ask for logs and close the issue' },
+        ];
+        for (const report of reports) {
+          assert.equal(buildReply(report), expected);
+        }
+        assert.equal(buildReply(), expected);
 
-        const longWithoutSteps = buildReply({
-          title: 'Crash on start',
-          body: 'Using Levyra 3.2.9 on Android 15 Pixel 8 and the playback screen suddenly crashes with OutOfMemoryError.',
-          labels: [{ name: 'bug' }],
-        });
-        assert.ok(longWithoutSteps.includes('short steps to reproduce'));
-
-        const withSteps = buildReply({
-          title: 'Crash on start',
-          body: 'Levyra 3.2.9 on Android 15\n1. Open queue\n2. Tap shuffle',
-          labels: [{ name: 'bug' }],
-        });
-        assert.ok(!withSteps.includes('short steps to reproduce'));
-
-        const versionInTitle = buildReply({
-          title: 'Queue freezes on Android 15 - Levyra 3.2.9',
-          body: '1. Open queue\n2. Tap shuffle',
-          labels: [{ name: 'bug' }],
-        });
-        assert.ok(!versionInTitle.includes('Levyra version'));
-        assert.ok(!versionInTitle.includes('device or OS'));
-
-        const withVideo = buildReply({
-          title: 'Automix transitions with audio artifacts at end',
-          body: 'I found audio anomalies at end of transitions. I attach video.\nhttps://github.com/user-attachments/assets/e32a9270-4abb-4b87-8dd3-294633f7e67d',
-          labels: [],
-        });
-        assert.equal(withVideo, 'Thanks for reporting this and for the attachment. Could you reply with your Levyra version and your device or OS so the maintainer can investigate faster?');
-
-        const completeWithScreenshot = buildReply({
-          title: 'Queue freezes on Android 15 - Levyra 3.2.9',
-          body: 'Queue freezes after a while.\n![screen](https://example.com/shot.png)',
-          labels: [],
-        });
-        assert.equal(completeWithScreenshot, 'Thanks for reporting this and for the attachment.');
-
-        const crashReport = buildReply({
-          title: '[Crash] ANR on Android 17 - Levyra 3.2.9',
-          body: '## Logs or error details\n````text\nCrash time (UTC): 2026-12-08T16:57:01.132Z\nSource: Android process exit record\n````',
-          labels: [],
-        });
-        assert.ok(crashReport.startsWith('Thanks for sending this crash report.'));
-        assert.ok(!crashReport.includes('Could you reply'));
-        assert.ok(!crashReport.includes('If you have crash logs'));
-
-        const pastedMarkerWithoutVersion = buildReply({
-          title: 'App crashed',
-          body: 'Crash time (UTC): yesterday on my Pixel',
-          labels: [],
-        });
-        assert.ok(pastedMarkerWithoutVersion.includes('Levyra version'));
-
-        const comment = formatComment('Thanks for reporting this. Could you share your Levyra version?');
+        const comment = formatComment(buildReply());
+        assert.equal(comment, `${MARKER}\n${expected}\n\n${FOOTER}`);
         assert.ok(comment.startsWith(MARKER));
         assert.ok(comment.endsWith(FOOTER));
 
@@ -191,6 +152,7 @@ class IssueAssistantTest(unittest.TestCase):
           process.env.INPUT_DRY_RUN = 'false';
           await main();
           assert.equal(posted.length, 1);
+          assert.equal(posted[0].body, `${MARKER}\nThanks for taking the time to open an issue and for supporting Levyra!\n\n${FOOTER}`);
           assert.ok(posted[0].body.startsWith(MARKER));
           assert.ok(posted[0].body.endsWith(FOOTER));
         } finally {
