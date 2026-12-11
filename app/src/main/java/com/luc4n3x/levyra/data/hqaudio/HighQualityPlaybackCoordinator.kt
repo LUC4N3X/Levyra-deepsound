@@ -38,7 +38,32 @@ class HighQualityPlaybackCoordinator(
         }
 
     fun queryFor(track: Track, isVideoMode: Boolean, audioQuality: String): AlternativeTrackQuery? {
-        if (!resolver.mode.enabled || isVideoMode) return null
+        if (!resolver.mode.enabled) return null
+        return eligibleQueryFor(track, isVideoMode, audioQuality)
+    }
+
+    fun canRescueUnavailableNormal(track: Track, isVideoMode: Boolean, audioQuality: String): Boolean =
+        !resolver.mode.enabled && (eligibleQueryFor(track, isVideoMode, audioQuality)?.durationMs ?: 0L) > 0L
+
+    suspend fun rescueUnavailableNormal(
+        track: Track,
+        isVideoMode: Boolean,
+        audioQuality: String,
+        provenance: () -> PlaybackStreamProvenance
+    ): Track? {
+        if (resolver.mode.enabled) return null
+        val query = eligibleQueryFor(track, isVideoMode, audioQuality)?.takeIf { it.durationMs > 0L } ?: return null
+        val result = resolver.resolveRescue(identityKey(track), query)
+        if (result !is HighQualityResolution.Selected) {
+            if (result is HighQualityResolution.Fallback) HighQualityAudioDiagnostics.fallback(result.reason, result.detail, track.title)
+            return null
+        }
+        HighQualityAudioDiagnostics.selected(result.stream, result.evaluation, 0L)
+        return applyStream(track, null, result, provenance())
+    }
+
+    private fun eligibleQueryFor(track: Track, isVideoMode: Boolean, audioQuality: String): AlternativeTrackQuery? {
+        if (isVideoMode) return null
         if (hasPreferredAlternative(track)) return null
         if (audioQuality.equals(DATA_SAVER_AUDIO_QUALITY, ignoreCase = true)) return null
         if (isLocalTrack(track)) return null

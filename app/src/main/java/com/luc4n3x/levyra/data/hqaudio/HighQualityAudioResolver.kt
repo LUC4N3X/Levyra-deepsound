@@ -299,6 +299,19 @@ class HighQualityAudioResolver(
             ?: HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT, "lossy lookup budget")
     }
 
+    suspend fun resolveRescue(identityKey: String, query: AlternativeTrackQuery): HighQualityResolution {
+        if (isQuarantined(quarantinedIdentities, identityKey)) return HighQualityResolution.Fallback(HighQualityFallbackReason.QUARANTINED)
+        if (isQuarantined(unmatchedIdentities, identityKey)) return HighQualityResolution.Fallback(HighQualityFallbackReason.NO_MATCH)
+        val active = lanes.filter { qobuzEnabled || it.provider.id != RetiredAudioProviders.QOBUZ_ID }
+        if (active.isEmpty()) return HighQualityResolution.Fallback(HighQualityFallbackReason.DISABLED)
+        val resolution = withTimeoutOrNull(lookupBudgetMs) { resolveByPriority(identityKey, query, active) }
+            ?: HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT, "rescue lookup budget")
+        if (resolution is HighQualityResolution.Fallback && resolution.reason in DEFINITIVE_MISSES) {
+            quarantine(unmatchedIdentities, identityKey, clock() + UNMATCHED_MEMORY_MS)
+        }
+        return resolution
+    }
+
     fun reportPlaybackFailure(
         identityKey: String,
         providerTrackId: String,

@@ -94,6 +94,23 @@ class HighQualityPlaybackCoordinatorTest {
     }
 
     @Test
+    fun youtubeOnlyModeRescuesAFailedNormalStreamFromAlternativeProviders() = runBlocking {
+        val youtubeOnly = coordinator(exactProvider(), HighQualityAudioMode.OFF)
+        assertNull(youtubeOnly.queryFor(playbackTrack(), false, "Auto"))
+        assertTrue(youtubeOnly.canRescueUnavailableNormal(playbackTrack(), false, "Auto"))
+        assertFalse(youtubeOnly.canRescueUnavailableNormal(playbackTrack(), true, "Auto"))
+        assertFalse(youtubeOnly.canRescueUnavailableNormal(playbackTrack(), false, "Low"))
+
+        val rescued = youtubeOnly.rescueUnavailableNormal(playbackTrack(), false, "Auto", provenance)!!
+        assertTrue(rescued.streamUrl.isNotBlank())
+        assertNotNull(rescued.playbackManifest!!.alternativeSource)
+
+        val alternativeFirst = coordinator(exactProvider(), HighQualityAudioMode.PREFER_320)
+        assertFalse(alternativeFirst.canRescueUnavailableNormal(playbackTrack(), false, "Auto"))
+        assertNull(alternativeFirst.rescueUnavailableNormal(playbackTrack(), false, "Auto", provenance))
+    }
+
+    @Test
     fun streamOnlyRightsPlayButNeverBecomeAHighBitrateDownload() = runBlocking {
         val streamOnly = exactProvider().apply {
             searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate().copy(offlineAllowed = false))) }

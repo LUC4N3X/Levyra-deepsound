@@ -487,6 +487,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         private const val VIDEO_LADDER_UPGRADE_BUDGET_MS = 6_000L
         private const val ALTERNATIVE_STREAM_QUARANTINE_MS = 30L * 60L * 1000L
         private const val CATALOG_IDENTITY_BUDGET_MS = 3_500L
+        private const val RESCUE_NORMAL_BUDGET_MS = 19_000L
         private const val CATALOG_MATCH_SEARCH_BUDGET_MS = 3_000L
         private val youtubeVideoIdRegex = Regex(YOUTUBE_VIDEO_ID_PATTERN)
         private val youtubeVideoUrlRegex = Regex("(?:v=|/shorts/|/embed/|/live/|youtu\\.be/)($YOUTUBE_VIDEO_ID_PATTERN)")
@@ -1366,7 +1367,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             if (alternativeQuery == null) {
                 val identityTrack = resolveCatalogIdentityWithinBudget(requestTrack)
                 PlaybackStartTimeline.shared.mark("resolver.identity")
-                resolveForPlayback(identityTrack, isVideoMode)
+                resolveNormalWithRescue(identityTrack, isVideoMode)
             } else {
                 highQualityPlayback.resolve(requestTrack, alternativeQuery, ::basePlaybackProvenance) {
                     resolveForPlayback(resolveCatalogIdentityWithinBudget(requestTrack), isVideoMode)
@@ -1374,6 +1375,29 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
         }
         return preserveEditorialArtwork(track, resolved)
+    }
+
+    private suspend fun resolveNormalWithRescue(track: Track, isVideoMode: Boolean): Track {
+        if (!highQualityPlayback.canRescueUnavailableNormal(track, isVideoMode, selectedAudioQuality)) {
+            return resolveForPlayback(track, isVideoMode)
+        }
+        return try {
+            withinPlaybackResolveBudget(RESCUE_NORMAL_BUDGET_MS) { resolveForPlayback(track, isVideoMode) }
+        } catch (error: Throwable) {
+            if (error is CancellationException && error !is TimeoutCancellationException) throw error
+            rescueUnavailableNormal(track, isVideoMode, error) ?: throw error
+        }
+    }
+
+    private suspend fun rescueUnavailableNormal(track: Track, isVideoMode: Boolean, failure: Throwable): Track? {
+        if (!hasInternetCapableNetwork()) return null
+        val rescued = runCatchingPreservingCancellation {
+            highQualityPlayback.rescueUnavailableNormal(track, isVideoMode, selectedAudioQuality, ::basePlaybackProvenance)
+        }.onFailure { error ->
+            Timber.d(error, "Alternative rescue source unavailable")
+        }.getOrNull() ?: return null
+        Timber.w(failure, "YouTube playback unavailable; using %s", rescued.source)
+        return rescued
     }
 
     private suspend fun resolveForPlayback(track: Track, isVideoMode: Boolean): Track = resolveInternal(
