@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Album
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ElectricBolt
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MusicNote
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.material.icons.rounded.Whatshot
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -97,7 +99,7 @@ internal fun DefaultRadioPreset(
     station: RadioStation,
     playing: Boolean,
     removeFavoriteLabel: String,
-    onRemoveFavorite: (() -> Unit)?,
+    onRemoveFavorite: () -> Unit,
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -106,8 +108,6 @@ internal fun DefaultRadioPreset(
             .width(88.dp)
             .levyraPressable(
                 onClick = onClick,
-                onLongClick = onRemoveFavorite,
-                onLongClickLabel = removeFavoriteLabel.takeIf { onRemoveFavorite != null },
                 role = Role.Button,
                 pressedScale = LevyraPressScale.Control,
                 onClickLabel = station.name
@@ -133,6 +133,28 @@ internal fun DefaultRadioPreset(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Black
                 )
+            }
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .size(44.dp)
+                    .levyraPressable(onClick = onRemoveFavorite, role = Role.Button, pressedScale = LevyraPressScale.Control),
+                contentAlignment = Alignment.TopEnd
+            ) {
+                Box(
+                    Modifier
+                        .size(26.dp)
+                        .background(colors.surfaceContainerHighest, CircleShape)
+                        .border(2.dp, colors.surface, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.Close,
+                        contentDescription = removeFavoriteLabel,
+                        tint = colors.onSurfaceVariant,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
             }
         }
         Text(

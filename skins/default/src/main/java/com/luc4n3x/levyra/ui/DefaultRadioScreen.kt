@@ -513,8 +513,7 @@ private fun LazyListScope.defaultRadioPresets(
                     itemKey = { station -> "preset-${station.uuid}" },
                     contentType = "default-radio-preset"
                 ) { index, station ->
-                    val removeFavorite: (() -> Unit)? = { tuning.onFavorite(station) }.takeIf { onReorder == null }
-                    DefaultRadioPreset(index + 1, station, tuning.isLive(station), removeLabel, removeFavorite) { tuning.onPlay(station) }
+                    DefaultRadioPreset(index + 1, station, tuning.isLive(station), removeLabel, { tuning.onFavorite(station) }) { tuning.onPlay(station) }
                 }
             }
         }
