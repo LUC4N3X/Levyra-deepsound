@@ -69,7 +69,7 @@ def main():
                 'artist': 'Fixture', 'videoUrl': '', 'offlinePath': str(audio), 'durationMs': seconds * 1000})
         data = root / 'data/Levyra'
         data.mkdir(parents=True)
-        (data / 'settings.json').write_text(json.dumps({'globalMediaKeys': True, 'resumeOnStartup': True,
+        (data / 'settings.json').write_text(json.dumps({'termsAcceptedVersion': 1, 'globalMediaKeys': True, 'resumeOnStartup': True,
             'sponsorBlock': False, 'preloadNextTrack': False, 'autoplayRadio': False}))
         (data / 'session.json').write_text(json.dumps({'queue': tracks, 'index': 0, 'positionMs': 0}))
         process = subprocess.Popen([str(executable)], env=environment, stdout=log, stderr=subprocess.STDOUT)

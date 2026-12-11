@@ -75,6 +75,20 @@ class DesktopHighQualityResolverTest {
         assertEquals(renewed, shared.cachedSelection("one"))
     }
 
+    @Test fun youtubeOnlyModeFallsBackToAlternativeProvidersWhenYoutubeFails() = runTest {
+        val shared = HighQualityAudioResolver(exactProvider(), HighQualityMappingStore(InMemoryMappingStorage()), backgroundScope)
+        val original = OriginalResolver()
+        val adapter = DesktopHighQualityResolver(original, shared, { HighQualityAudioMode.OFF }, false, System::currentTimeMillis)
+        val track = Track("original-id", "Blinding Lights", "The Weeknd", "After Hours", "", durationMs = 200_000)
+        val rescued = adapter.resolve(track, AudioQuality.HIGH, PreferredCodec.AUTO)
+        assertTrue(rescued.url.isNotBlank())
+        assertEquals(1, original.resolutions)
+
+        val download = DesktopHighQualityResolver(OriginalResolver(), shared, { HighQualityAudioMode.OFF }, true, System::currentTimeMillis)
+        assertTrue(runCatching { download.resolve(track, AudioQuality.HIGH, PreferredCodec.AUTO) }.exceptionOrNull() is StreamResolutionException)
+        assertTrue(runCatching { adapter.resolve(track, AudioQuality.LOW, PreferredCodec.AUTO) }.exceptionOrNull() is StreamResolutionException)
+    }
+
     private fun exactProvider() = FakeHighQualityProvider(
         searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate())) },
         lookupOutcome = { ProviderLookupOutcome.Found(candidate()) }

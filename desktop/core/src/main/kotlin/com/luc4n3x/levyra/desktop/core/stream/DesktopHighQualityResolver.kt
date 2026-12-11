@@ -29,12 +29,13 @@ class DesktopHighQualityResolver internal constructor(
     override suspend fun resolve(track: Track, quality: AudioQuality, codec: PreferredCodec): ResolvedAudio {
         if (track.offlinePath.isNotBlank()) return original.resolve(track, quality, codec)
         resolver.mode = mode()
-        if (!resolver.mode.enabled || quality == AudioQuality.LOW || track.title.isBlank() || track.artist.isBlank()) {
+        if (quality == AudioQuality.LOW || track.title.isBlank() || track.artist.isBlank()) {
             return original.resolve(track, quality, codec)
         }
-        val started = clock()
         val query = AlternativeTrackQuery(track.title, track.artist, track.album, track.durationMs,
             track.explicit, track.isrc, musicVideo = track.musicVideo)
+        if (!resolver.mode.enabled) return resolveWithRescue(track, quality, codec, query)
+        val started = clock()
         val pending = resolver.begin(track.id, query)
         val early = resolver.await(pending, 1_200L)
         choose(track, early)?.let { return it }
@@ -55,10 +56,27 @@ class DesktopHighQualityResolver internal constructor(
         return normal.getOrThrow()
     }
 
-    private fun choose(track: Track, result: HighQualityResolution): ResolvedAudio? {
+    private suspend fun resolveWithRescue(
+        track: Track,
+        quality: AudioQuality,
+        codec: PreferredCodec,
+        query: AlternativeTrackQuery
+    ): ResolvedAudio {
+        try {
+            return original.resolve(track, quality, codec)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (forDownload || track.durationMs <= 0L) throw error
+            val rescued = choose(track, resolver.resolveRescue(track.id, query), rescue = true) ?: throw error
+            return rescued
+        }
+    }
+
+    private fun choose(track: Track, result: HighQualityResolution, rescue: Boolean = false): ResolvedAudio? {
         val stream = (result as? HighQualityResolution.Selected)?.stream ?: return null
-        if (!mode().enabled || stream.tier.lossless && !mode().lossless) return null
-        if (!stream.tier.lossless && stream.tier != AudioQualityTier.KBPS_320) return null
+        if (!rescue && (!mode().enabled || stream.tier.lossless && !mode().lossless)) return null
+        if (!rescue && !stream.tier.lossless && stream.tier != AudioQualityTier.KBPS_320) return null
         if (forDownload && (!stream.offlineAllowed || stream.deliveryMethod !in setOf(PlaybackDeliveryMethod.PROGRESSIVE, PlaybackDeliveryMethod.DASH))) return null
         val url = if (!forDownload && DesktopJumoStream.isJumoUrl(stream.url)) {
             runCatching { jumoPlaybackUrl(stream.url) }.getOrNull() ?: return null

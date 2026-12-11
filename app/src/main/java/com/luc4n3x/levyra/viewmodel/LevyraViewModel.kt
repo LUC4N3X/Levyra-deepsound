@@ -260,6 +260,7 @@ import com.luc4n3x.levyra.player.AdaptivePlaybackPolicy
 import com.luc4n3x.levyra.player.ADVANCED_PREFETCH_START_DELAY_MS
 import com.luc4n3x.levyra.player.ADVANCED_PREFETCH_TRACK_GAP_MS
 import com.luc4n3x.levyra.player.AdvancedPrefetchConditions
+import com.luc4n3x.levyra.player.ConsecutivePlaybackFailureGuard
 import com.luc4n3x.levyra.player.LevyraMediaCache
 import com.luc4n3x.levyra.player.LevyraPlayer
 import com.luc4n3x.levyra.player.advancedPrefetchAllowed
@@ -1050,6 +1051,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private var queuePlaylistExportJob: Job? = null
     private var queuePlaylistExportGeneration: Long = 0L
     private var consecutiveUnavailableLocalSkips: Int = 0
+    private val playbackFailureGuard = ConsecutivePlaybackFailureGuard()
     private val collectionSkipTimestamps = ArrayDeque<Long>()
     private val localLibrarySortFlow = MutableStateFlow(
         startupSettings.interfaceSettings.librarySort to startupSettings.interfaceSettings.librarySortDirection
@@ -2938,6 +2940,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 val message = cleanPlaybackError(error)
                 player.failRecovery(message)
                 _state.update { it.copy(isResolving = false, isPlaying = false, playerError = message) }
+                skipAfterUnrecoverableError(failedTrack)
             }
         }
     }
@@ -6907,7 +6910,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (isCurrentPlaybackRequest(request.id)) {
-                    publishResolveFailure(track, error, request.id, autoRetryWhenOffline = false)
+                    publishResolveFailure(track, error, request, autoRetryWhenOffline = false)
                 }
             }
             return
@@ -6934,7 +6937,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         } catch (error: Throwable) {
             if (error is CancellationException) throw error
             if (isCurrentPlaybackRequest(request.id)) {
-                publishResolveFailure(track, error, request.id, autoRetryWhenOffline = false)
+                publishResolveFailure(track, error, request, autoRetryWhenOffline = false)
             }
             return
         }
@@ -6987,7 +6990,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         } catch (error: Throwable) {
             if (error is CancellationException) throw error
             if (!isCurrentPlaybackRequest(requestId)) return
-            publishResolveFailure(track, error, requestId, autoRetryWhenOffline)
+            publishResolveFailure(track, error, request, autoRetryWhenOffline)
         }
     }
 
@@ -7011,7 +7014,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun publishResolveFailure(
         track: Track,
         error: Throwable,
-        requestId: Long,
+        request: PlaybackResolveRequest,
         autoRetryWhenOffline: Boolean
     ) {
         PlaybackStartTimeline.shared.finish("resolve-failed")
@@ -7028,7 +7031,24 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 playerError = if (retryWhenOnline) null else cleanPlaybackError(error)
             )
         }
-        if (retryWhenOnline) scheduleOfflineAutoAdvanceRetry(track, requestId)
+        if (retryWhenOnline) {
+            scheduleOfflineAutoAdvanceRetry(track, request.id)
+        } else if (!request.startPaused) {
+            skipAfterUnrecoverableError(track)
+        }
+    }
+
+    private fun skipAfterUnrecoverableError(track: Track) {
+        if (track.isLiveRadio() || _state.value.currentTrack?.id != track.id) return
+        if (!playbackFailureGuard.shouldSkipAfterUnrecoverableError(
+                enabled = _state.value.automationSettings.skipUnrecoverableErrors,
+                hasQueueItem = queueEngine.state.value.tracks.size > 1
+            )
+        ) {
+            return
+        }
+        Timber.w("Skipping track after unrecoverable playback error")
+        nextLocal()
     }
 
     private fun hasInternetCapableNetwork(): Boolean {
@@ -8604,6 +8624,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 listeningSession.listenTickElapsedMs = nowElapsed
 
+                if (player.isRendering) playbackFailureGuard.onHealthyPlayback()
                 val position = livePlaybackPositionMs()
                 val buffered = (player.bufferedPositionMs / 1_000L) * 1_000L
                 val active = lyricsEngine.currentLine(position, snapshot.lyrics)
