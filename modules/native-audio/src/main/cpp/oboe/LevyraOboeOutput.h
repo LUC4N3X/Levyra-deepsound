@@ -78,7 +78,6 @@ private:
 
     int64_t lastPlayedFrames_ = 0;
     std::atomic<int64_t> flushBaseFrames_{0};
-    std::atomic<uint64_t> flushGeneration_{0};
 };
 
 }  // namespace levyra
