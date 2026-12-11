@@ -271,10 +271,11 @@ oboe::DataCallbackResult LevyraOboeOutput::onAudioReady(oboe::AudioStream *, voi
     if (available > 0) {
         copyFromRing(out, consumed, available);
         applyGain(out, available);
+        contentEndStreamFrame_.store(streamStart + available, std::memory_order_release);
         int64_t expected = consumed;
-        if (consumedFrames_.compare_exchange_strong(expected, consumed + available,
-                                                    std::memory_order_acq_rel, std::memory_order_acquire)) {
-            contentEndStreamFrame_.store(streamStart + available, std::memory_order_release);
+        if (!consumedFrames_.compare_exchange_strong(expected, consumed + available,
+                                                     std::memory_order_acq_rel, std::memory_order_acquire)) {
+            contentEndStreamFrame_.store(streamStart, std::memory_order_release);
         }
     }
     if (available < numFrames) {
