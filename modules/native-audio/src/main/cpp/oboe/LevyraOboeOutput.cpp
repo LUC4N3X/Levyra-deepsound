@@ -167,6 +167,9 @@ int32_t LevyraOboeOutput::flush() {
     flushBaseFrames_.store(written, std::memory_order_relaxed);
     endOfStream_.store(false, std::memory_order_relaxed);
     stopRequested_.store(false, std::memory_order_relaxed);
+    // Publish the new baseline last: the callback validates its stale-consumed
+    // read against this generation and drops its update if a flush intervened.
+    flushGeneration_.fetch_add(1, std::memory_order_release);
     return static_cast<int32_t>(result);
 }
 
@@ -265,6 +268,7 @@ void LevyraOboeOutput::applyGain(int16_t *samples, int32_t frames) {
 oboe::DataCallbackResult LevyraOboeOutput::onAudioReady(oboe::AudioStream *, void *audioData, int32_t numFrames) {
     auto *out = static_cast<int16_t *>(audioData);
     const int64_t streamStart = deliveredFrames_.load(std::memory_order_relaxed);
+    const uint64_t flushGeneration = flushGeneration_.load(std::memory_order_acquire);
     const int64_t consumed = consumedFrames_.load(std::memory_order_relaxed);
     const int64_t written = writtenFrames_.load(std::memory_order_acquire);
     const int32_t available = static_cast<int32_t>(std::clamp<int64_t>(written - consumed, 0, numFrames));
@@ -272,7 +276,11 @@ oboe::DataCallbackResult LevyraOboeOutput::onAudioReady(oboe::AudioStream *, voi
         copyFromRing(out, consumed, available);
         applyGain(out, available);
         contentEndStreamFrame_.store(streamStart + available, std::memory_order_release);
-        consumedFrames_.store(consumed + available, std::memory_order_release);
+        if (flushGeneration_.load(std::memory_order_relaxed) == flushGeneration) {
+            // A flush between the read above and this store would resurrect
+            // already-flushed audio; drop the stale advance instead.
+            consumedFrames_.store(consumed + available, std::memory_order_release);
+        }
     }
     if (available < numFrames) {
         std::memset(out + static_cast<size_t>(available) * channelCount_, 0,
