@@ -353,7 +353,7 @@ class LevyraStringsTest {
             .map { it.groupValues[1] }
             .toSet()
 
-        assertEquals(75, expectedKeys.size)
+        assertEquals(76, expectedKeys.size)
 
         val localizedDirs = Files.list(resourceRoot).use { stream ->
             stream.filter { Files.isDirectory(it) }

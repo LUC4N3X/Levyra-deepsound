@@ -162,7 +162,7 @@ class SystemMediaActionsTest {
         val state = stateFor(snapshot, sessionItem = stalePrevious, favorites = FavoriteMembership.of(listOf(first)))
         assertEquals(SystemFavoriteState.Unavailable, state.favorite)
         assertEquals(
-            listOf(SystemMediaCommand.EnableShuffle, SystemMediaCommand.SetRepeatAll, SystemMediaCommand.StartRadio),
+            listOf(SystemMediaCommand.EnableShuffle, SystemMediaCommand.SetRepeatAll),
             systemMediaButtonSpecs(state).map { it.command }
         )
     }
@@ -233,6 +233,16 @@ class SystemMediaActionsTest {
             systemMediaButtonSpecs(state).map { it.command }
         )
         assertTrue(stateFor(queue(first, second, currentIndex = 1), canSeedRadio = { it.id != first.id }).radioAvailable)
+    }
+
+    @Test
+    fun startRadioIsHiddenWhileSessionStillShowsThePreviousTrack() {
+        val snapshot = queue(first, second, currentIndex = 1)
+
+        val state = stateFor(snapshot, sessionItem = sessionItemFor(first))
+
+        assertFalse(state.radioAvailable)
+        assertTrue(stateFor(snapshot, sessionItem = sessionItemFor(second)).radioAvailable)
     }
 
     @Test

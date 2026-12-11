@@ -98,7 +98,7 @@ internal fun systemMediaActionState(
         favorites.contains(target) -> SystemFavoriteState.Favorite
         else -> SystemFavoriteState.NotFavorite
     }
-    val radioAvailable = queue.currentTrack?.let(canSeedRadio) == true
+    val radioAvailable = target?.let(canSeedRadio) == true
     return SystemMediaActionState(favorite, queue.shuffleEnabled, queue.repeatMode, radioAvailable)
 }
 

@@ -79,6 +79,7 @@ import com.luc4n3x.levyra.automix.plan.TransitionStyle
 import com.luc4n3x.levyra.automix.analysis.TrackAnalysis
 import com.luc4n3x.levyra.automix.render.MixRenderer
 import com.luc4n3x.levyra.data.FavoritesStore
+import com.luc4n3x.levyra.data.ExcludedArtistsStore
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.RecommendationFeedbackStore
@@ -101,6 +102,7 @@ import com.luc4n3x.levyra.data.isTerminalPlaybackFailure
 import com.luc4n3x.levyra.data.playbackRecoveryPlanFor
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.diagnostics.CrashReporting
+import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.LevyraAutomationSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
@@ -2304,25 +2306,28 @@ class PlaybackService : MediaLibraryService() {
                 clearPreparedQueueNextIfStaleInternal()
             }
             SystemMediaCommand.StartRadio -> {
-                if (!systemQueueControlsAvailable(queue, sessionItem)) return invalidState
-                val seed = queue.currentTrack?.takeUnless(::isLocalPlaybackTrack) ?: return invalidState
+                val seed = systemFavoriteTarget(queue, sessionItem)?.takeUnless(::isLocalPlaybackTrack)
+                    ?: return invalidState
                 return startRadioFromCurrent(seed)
             }
         }
         return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
     }
 
+    private val excludedArtistsStore by lazy { ExcludedArtistsStore(applicationContext) }
+
     private fun startRadioFromCurrent(seed: com.luc4n3x.levyra.domain.Track): ListenableFuture<SessionResult> {
         val result = SettableFuture.create<SessionResult>()
         val initial = queueEngine.setRadioEnabled(true)
         serviceScope.launch {
             try {
-                val additions = musicRepository.radio(
+                val fetched = musicRepository.radio(
                     seed = seed,
                     languageCode = LevyraPreferences(this@PlaybackService).languageCode(),
                     limit = SYSTEM_RADIO_START_FETCH,
                     diversify = true
                 )
+                val additions = ArtistExclusions.from(excludedArtistsStore.load()).filterTracks(fetched)
                 val current = queueEngine.state.value
                 val stillSeeded = current.radioEnabled && current.spaceId == initial.spaceId &&
                     current.currentTrack?.let(::playbackQueueIdentity) == playbackQueueIdentity(seed)
