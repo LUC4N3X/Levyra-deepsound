@@ -71,6 +71,7 @@
     <string name="notification_repeat_off">التكرار متوقف</string>
     <string name="notification_repeat_all">تكرار الكل</string>
     <string name="notification_repeat_one">تكرار المقطع</string>
+    <string name="notification_start_radio">تشغيل الراديو</string>
     <string name="tile_recognize_music">التعرّف على الموسيقى</string>
     <string name="tile_playback">التشغيل</string>
     <string name="shortcut_search">بحث</string>

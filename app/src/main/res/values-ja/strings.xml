@@ -66,6 +66,7 @@
     <string name="notification_repeat_off">リピートオフ</string>
     <string name="notification_repeat_all">全曲リピート</string>
     <string name="notification_repeat_one">1曲リピート</string>
+    <string name="notification_start_radio">ラジオを開始</string>
     <string name="tile_recognize_music">音楽を認識</string>
     <string name="tile_playback">再生</string>
     <string name="shortcut_search">検索</string>

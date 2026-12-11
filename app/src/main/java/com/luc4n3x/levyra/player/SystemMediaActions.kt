@@ -18,7 +18,8 @@ internal enum class SystemMediaCommand(val customAction: String) {
     DisableShuffle("levyra.system.shuffle.disable"),
     SetRepeatOff("levyra.system.repeat.off"),
     SetRepeatAll("levyra.system.repeat.all"),
-    SetRepeatOne("levyra.system.repeat.one");
+    SetRepeatOne("levyra.system.repeat.one"),
+    StartRadio("levyra.system.radio.start");
 
     companion object {
         fun fromCustomAction(customAction: String): SystemMediaCommand? =
@@ -54,7 +55,8 @@ internal enum class SystemFavoriteState {
 internal data class SystemMediaActionState(
     val favorite: SystemFavoriteState,
     val shuffleEnabled: Boolean?,
-    val repeatMode: RepeatMode?
+    val repeatMode: RepeatMode?,
+    val radioAvailable: Boolean = false
 )
 
 internal data class SystemMediaButtonSpec(
@@ -84,7 +86,8 @@ internal fun systemFavoriteTarget(
 internal fun systemMediaActionState(
     queue: PlaybackQueueSnapshot,
     sessionItem: SystemMediaSessionItem?,
-    favorites: FavoriteMembership?
+    favorites: FavoriteMembership?,
+    canSeedRadio: (Track) -> Boolean
 ): SystemMediaActionState {
     if (!systemQueueControlsAvailable(queue, sessionItem)) {
         return SystemMediaActionState(SystemFavoriteState.Unavailable, shuffleEnabled = null, repeatMode = null)
@@ -95,13 +98,24 @@ internal fun systemMediaActionState(
         favorites.contains(target) -> SystemFavoriteState.Favorite
         else -> SystemFavoriteState.NotFavorite
     }
-    return SystemMediaActionState(favorite, queue.shuffleEnabled, queue.repeatMode)
+    val radioAvailable = target?.let(canSeedRadio) == true
+    return SystemMediaActionState(favorite, queue.shuffleEnabled, queue.repeatMode, radioAvailable)
 }
 
 internal fun systemMediaButtonSpecs(state: SystemMediaActionState): List<SystemMediaButtonSpec> = buildList {
     state.shuffleEnabled?.let { enabled -> add(shuffleButtonSpec(enabled)) }
     favoriteButtonSpec(state.favorite)?.let(::add)
     state.repeatMode?.let { mode -> add(repeatButtonSpec(mode)) }
+    if (state.radioAvailable) {
+        add(
+            SystemMediaButtonSpec(
+                SystemMediaCommand.StartRadio,
+                CommandButton.ICON_RADIO,
+                R.drawable.ic_notification_radio,
+                R.string.notification_start_radio
+            )
+        )
+    }
 }
 
 private fun shuffleButtonSpec(enabled: Boolean): SystemMediaButtonSpec = if (enabled) {

@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Gjentakelse av</string>
     <string name="notification_repeat_all">Gjenta alle</string>
     <string name="notification_repeat_one">Gjenta én</string>
+    <string name="notification_start_radio">Start radio</string>
     <string name="tile_recognize_music">Gjenkjenn musikk</string>
     <string name="tile_playback">Avspilling</string>
     <string name="shortcut_search">Søk</string>

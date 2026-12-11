@@ -69,6 +69,7 @@
     <string name="notification_repeat_off">Opakovanie vypnuté</string>
     <string name="notification_repeat_all">Opakovať všetko</string>
     <string name="notification_repeat_one">Opakovať skladbu</string>
+    <string name="notification_start_radio">Spustiť rádio</string>
     <string name="tile_recognize_music">Rozpoznať hudbu</string>
     <string name="tile_playback">Prehrávanie</string>
     <string name="shortcut_search">Hľadať</string>

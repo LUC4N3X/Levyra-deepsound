@@ -69,6 +69,7 @@
     <string name="notification_repeat_off">Повтор вимкнено</string>
     <string name="notification_repeat_all">Повторювати все</string>
     <string name="notification_repeat_one">Повторювати трек</string>
+    <string name="notification_start_radio">Запустити радіо</string>
     <string name="tile_recognize_music">Розпізнати музику</string>
     <string name="tile_playback">Відтворення</string>
     <string name="shortcut_search">Пошук</string>

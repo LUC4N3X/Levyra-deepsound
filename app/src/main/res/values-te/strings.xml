@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">పునరావృతం ఆఫ్‌లో ఉంది</string>
     <string name="notification_repeat_all">అన్నీ పునరావృతం చేయండి</string>
     <string name="notification_repeat_one">ఒకటి పునరావృతం చేయండి</string>
+    <string name="notification_start_radio">రేడియోను ప్రారంభించు</string>
     <string name="tile_recognize_music">సంగీతాన్ని గుర్తించండి</string>
     <string name="tile_playback">ప్లేబ్యాక్</string>
     <string name="shortcut_search">వెతకండి</string>

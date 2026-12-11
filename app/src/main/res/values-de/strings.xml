@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Wiederholen aus</string>
     <string name="notification_repeat_all">Alle wiederholen</string>
     <string name="notification_repeat_one">Titel wiederholen</string>
+    <string name="notification_start_radio">Radio starten</string>
     <string name="tile_recognize_music">Musik erkennen</string>
     <string name="tile_playback">Wiedergabe</string>
     <string name="shortcut_search">Suche</string>

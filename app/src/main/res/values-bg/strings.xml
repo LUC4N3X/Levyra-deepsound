@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Повторение изключено</string>
     <string name="notification_repeat_all">Повтаряне на всички</string>
     <string name="notification_repeat_one">Повтаряне на една</string>
+    <string name="notification_start_radio">Пусни радио</string>
     <string name="tile_recognize_music">Разпознаване на музика</string>
     <string name="tile_playback">Възпроизвеждане</string>
     <string name="shortcut_search">Търсене</string>

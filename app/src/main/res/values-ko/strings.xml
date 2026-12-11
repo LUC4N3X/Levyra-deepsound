@@ -66,6 +66,7 @@
     <string name="notification_repeat_off">반복 끔</string>
     <string name="notification_repeat_all">전체 반복</string>
     <string name="notification_repeat_one">한 곡 반복</string>
+    <string name="notification_start_radio">라디오 시작</string>
     <string name="tile_recognize_music">음악 인식</string>
     <string name="tile_playback">재생</string>
     <string name="shortcut_search">검색</string>

@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">تکرار خاموش</string>
     <string name="notification_repeat_all">تکرار همه</string>
     <string name="notification_repeat_one">تکرار یک آهنگ</string>
+    <string name="notification_start_radio">شروع رادیو</string>
     <string name="tile_recognize_music">تشخیص موسیقی</string>
     <string name="tile_playback">پخش</string>
     <string name="shortcut_search">جستجو</string>

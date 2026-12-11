@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Herhalen uit</string>
     <string name="notification_repeat_all">Alles herhalen</string>
     <string name="notification_repeat_one">Nummer herhalen</string>
+    <string name="notification_start_radio">Radio starten</string>
     <string name="tile_recognize_music">Muziek herkennen</string>
     <string name="tile_playback">Afspelen</string>
     <string name="shortcut_search">Zoeken</string>

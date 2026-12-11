@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">دہرانا بند ہے</string>
     <string name="notification_repeat_all">سب کو دہرائیں۔</string>
     <string name="notification_repeat_one">ایک دہرائیں۔</string>
+    <string name="notification_start_radio">ریڈیو شروع کریں</string>
     <string name="tile_recognize_music">موسیقی کو پہچانیں۔</string>
     <string name="tile_playback">پلے بیک</string>
     <string name="shortcut_search">تلاش کریں</string>

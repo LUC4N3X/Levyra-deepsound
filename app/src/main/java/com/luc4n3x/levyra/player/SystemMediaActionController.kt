@@ -9,6 +9,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionCommand
 import com.google.common.collect.ImmutableList
 import com.luc4n3x.levyra.data.FavoriteMembership
+import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -27,6 +28,7 @@ internal class SystemMediaActionController(
     private val scope: CoroutineScope,
     private val queueState: StateFlow<PlaybackQueueSnapshot>,
     private val favoriteMembership: Flow<FavoriteMembership>,
+    private val canSeedRadio: (Track) -> Boolean,
     private val onStateChanged: (SystemMediaActionState) -> Unit = {}
 ) {
     private val sessionItem = MutableStateFlow<SystemMediaSessionItem?>(null)
@@ -47,7 +49,7 @@ internal class SystemMediaActionController(
     }
 
     fun initialButtons(): ImmutableList<CommandButton> =
-        commandButtons(systemMediaActionState(queueState.value, sessionItem = null, favorites = null))
+        commandButtons(systemMediaActionState(queueState.value, sessionItem = null, favorites = null, canSeedRadio))
 
     fun attach(session: MediaSession) {
         detach()
@@ -65,7 +67,7 @@ internal class SystemMediaActionController(
                         emit(null)
                     }
             ) { queue, item, favorites ->
-                systemMediaActionState(queue, item, favorites)
+                systemMediaActionState(queue, item, favorites, canSeedRadio)
             }
                 .distinctUntilChanged()
                 .collect { state ->

@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Επανάληψη ανενεργή</string>
     <string name="notification_repeat_all">Επανάληψη όλων</string>
     <string name="notification_repeat_one">Επανάληψη ενός</string>
+    <string name="notification_start_radio">Έναρξη ραδιοφώνου</string>
     <string name="tile_recognize_music">Αναγνώριση μουσικής</string>
     <string name="tile_playback">Αναπαραγωγή</string>
     <string name="shortcut_search">Αναζήτηση</string>

@@ -79,6 +79,7 @@ import com.luc4n3x.levyra.automix.plan.TransitionStyle
 import com.luc4n3x.levyra.automix.analysis.TrackAnalysis
 import com.luc4n3x.levyra.automix.render.MixRenderer
 import com.luc4n3x.levyra.data.FavoritesStore
+import com.luc4n3x.levyra.data.ExcludedArtistsStore
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.RecommendationFeedbackStore
@@ -101,6 +102,7 @@ import com.luc4n3x.levyra.data.isTerminalPlaybackFailure
 import com.luc4n3x.levyra.data.playbackRecoveryPlanFor
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.diagnostics.CrashReporting
+import com.luc4n3x.levyra.domain.ArtistExclusions
 import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.LevyraAutomationSettings
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
@@ -401,6 +403,8 @@ class PlaybackService : MediaLibraryService() {
         private const val PREPARED_QUEUE_WAIT_MS = 2_000L
         private const val MANUAL_SKIP_RESOLVE_ATTEMPTS = 3
         private const val PREPARED_QUEUE_MAX_AGE_MS = 15L * 60L * 1_000L
+        private const val SYSTEM_RADIO_START_FETCH = 30
+        private const val SYSTEM_RADIO_START_TRACKS = 20
         private const val PREPARED_QUEUE_PRIME_BYTES = 384L * 1024L
         private const val PRIMARY_HANDOFF_WARN_MS = 5_000L
         private const val RECOVERY_CONNECTIVITY_WAIT_MS = 15_000L
@@ -1666,6 +1670,7 @@ class PlaybackService : MediaLibraryService() {
             scope = serviceScope,
             queueState = queueEngine.state,
             favoriteMembership = favoritesStore.observeMembership(),
+            canSeedRadio = { track -> !isLocalPlaybackTrack(track) },
             onStateChanged = studioWidgetSync::onActionsChanged
         )
         systemMediaActions = systemActions
@@ -2300,8 +2305,48 @@ class PlaybackService : MediaLibraryService() {
                 }
                 clearPreparedQueueNextIfStaleInternal()
             }
+            SystemMediaCommand.StartRadio -> {
+                val seed = systemFavoriteTarget(queue, sessionItem)?.takeUnless(::isLocalPlaybackTrack)
+                    ?: return invalidState
+                return startRadioFromCurrent(seed)
+            }
         }
         return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+    }
+
+    private val excludedArtistsStore by lazy { ExcludedArtistsStore(applicationContext) }
+
+    private fun startRadioFromCurrent(seed: com.luc4n3x.levyra.domain.Track): ListenableFuture<SessionResult> {
+        val result = SettableFuture.create<SessionResult>()
+        val initial = queueEngine.setRadioEnabled(true)
+        serviceScope.launch {
+            try {
+                val fetched = musicRepository.radio(
+                    seed = seed,
+                    languageCode = LevyraPreferences(this@PlaybackService).languageCode(),
+                    limit = SYSTEM_RADIO_START_FETCH,
+                    diversify = true
+                )
+                val additions = ArtistExclusions.from(excludedArtistsStore.load()).filterTracks(fetched)
+                val current = queueEngine.state.value
+                val stillSeeded = current.radioEnabled && current.spaceId == initial.spaceId &&
+                    current.currentTrack?.let(::playbackQueueIdentity) == playbackQueueIdentity(seed)
+                if (additions.isEmpty() || !stillSeeded) {
+                    result.set(SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE))
+                    return@launch
+                }
+                queueEngine.insertRadioTracksAfterCurrent(additions, SYSTEM_RADIO_START_TRACKS)
+                clearPreparedQueueNextIfStaleInternal()
+                result.set(SessionResult(SessionResult.RESULT_SUCCESS))
+            } catch (cancelled: CancellationException) {
+                result.cancel(false)
+                throw cancelled
+            } catch (error: Exception) {
+                Timber.w(error, "System start radio action failed")
+                result.set(SessionResult(androidx.media3.session.SessionError.ERROR_UNKNOWN))
+            }
+        }
+        return result
     }
 
     private fun canSkipToPreviousTrack(): Boolean {

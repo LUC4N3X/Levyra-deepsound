@@ -68,6 +68,7 @@
     <string name="notification_repeat_off">Ponavljanje isključeno</string>
     <string name="notification_repeat_all">Ponovi sve</string>
     <string name="notification_repeat_one">Ponovi jednu</string>
+    <string name="notification_start_radio">Pokreni radio</string>
     <string name="tile_recognize_music">Prepoznaj glazbu</string>
     <string name="tile_playback">Reprodukcija</string>
     <string name="shortcut_search">Pretraži</string>

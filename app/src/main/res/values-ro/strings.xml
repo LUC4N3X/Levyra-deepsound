@@ -68,6 +68,7 @@
     <string name="notification_repeat_off">Repetare dezactivată</string>
     <string name="notification_repeat_all">Repetă tot</string>
     <string name="notification_repeat_one">Repetă piesa</string>
+    <string name="notification_start_radio">Pornește radioul</string>
     <string name="tile_recognize_music">Recunoaște muzica</string>
     <string name="tile_playback">Redare</string>
     <string name="shortcut_search">Căutare</string>

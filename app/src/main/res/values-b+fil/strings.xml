@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Naka-off ang pag-ulit</string>
     <string name="notification_repeat_all">Ulitin lahat</string>
     <string name="notification_repeat_one">Ulitin ang isa</string>
+    <string name="notification_start_radio">Simulan ang radyo</string>
     <string name="tile_recognize_music">Kilalanin ang musika</string>
     <string name="tile_playback">Playback</string>
     <string name="shortcut_search">Maghanap</string>

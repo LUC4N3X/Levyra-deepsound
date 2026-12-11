@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Përsëritja joaktive</string>
     <string name="notification_repeat_all">Përsërit të gjitha</string>
     <string name="notification_repeat_one">Përsërit njërën</string>
+    <string name="notification_start_radio">Nis radion</string>
     <string name="tile_recognize_music">Njih muzikën</string>
     <string name="tile_playback">Luajtja</string>
     <string name="shortcut_search">Kërko</string>

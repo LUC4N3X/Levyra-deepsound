@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Kordus väljas</string>
     <string name="notification_repeat_all">Korda kõiki</string>
     <string name="notification_repeat_one">Korda ühte</string>
+    <string name="notification_start_radio">Käivita raadio</string>
     <string name="tile_recognize_music">Tuvasta muusika</string>
     <string name="tile_playback">Taasesitus</string>
     <string name="shortcut_search">Otsi</string>
