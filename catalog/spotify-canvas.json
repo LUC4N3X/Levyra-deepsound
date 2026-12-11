@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T06:38:12Z",
+  "generatedAt": "2026-12-11T12:32:38Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -682,13 +682,6 @@
       "scope": "track"
     },
     {
-      "song": "Sexo Nama",
-      "artist": "Anuel AA, De La Rose",
-      "album": "Real Hasta La Muerte II",
-      "url": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/899e7effb46f45a2b701f6c791100cc4.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Jukiar",
       "artist": "Clarent, Quevedo",
       "album": "NO PASA NADA HOMBRE",
@@ -1195,7 +1188,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
+      "album": "A Pentatonix Christmas",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -4392,20 +4385,6 @@
       "scope": "track"
     },
     {
-      "song": "Underneath the Tree",
-      "artist": "Kelly Clarkson",
-      "album": "Wrapped In Red",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/388078b4290943ceba0374498af64082.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Die With A Smile",
       "artist": "Lady Gaga, Bruno Mars",
       "album": "MAYHEM",
@@ -4422,7 +4401,7 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Stay with You",
+      "album": "Dizzy up the Girl",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
@@ -4431,13 +4410,6 @@
       "artist": "Djo",
       "album": "DECIDE",
       "url": "https://canvaz.scdn.co/upload/artist/5p9HO3XC5P3BLxJs5Mtrhm/video/16c466305c364c5ea0859796e1f2a48b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4602,13 +4574,6 @@
       "scope": "track"
     },
     {
-      "song": "Iris",
-      "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "12 to 12",
       "artist": "sombr",
       "album": "I Barely Know Her",
@@ -4653,7 +4618,7 @@
     {
       "song": "Nice To Each Other",
       "artist": "Olivia Dean",
-      "album": "The Art of Loving",
+      "album": "Nice To Each Other",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/aca2daddec534de8a3bcc1de7200d256.cnvs.mp4",
       "scope": "track"
     },
@@ -5806,6 +5771,13 @@
       "scope": "track"
     },
     {
+      "song": "What A Life",
+      "artist": "Aaron Rowe",
+      "album": "What A Life",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/901ddc9dd70e45c3896e8938e31147c6.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "You Know (Southside)",
       "artist": "Krept & Konan, Dirtbike Lb, D-Block Europe, Ling Hussle",
       "album": "You Know (Southside)",
@@ -5911,6 +5883,13 @@
       "scope": "track"
     },
     {
+      "song": "Supersubmarina",
+      "artist": "Vetusta Morla",
+      "album": "Supersubmarina",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/b0f1485252ee4ac79d7f246967b979d3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Bellacona",
       "artist": "El Jhota, Chimbala, Omega",
       "album": "Bellacona",
@@ -5946,6 +5925,13 @@
       "scope": "track"
     },
     {
+      "song": "Amour Rodéo",
+      "artist": "Eloïz",
+      "album": "Amour Rodéo",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/e98f9ac4ad8841d9a6349ee3b3eeae56.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Zahide Allein zu Haus",
       "artist": "ZAH1DE",
       "album": "Zahide Allein zu Haus",
@@ -5963,7 +5949,14 @@
       "song": "Fall in Love with Your Friends",
       "artist": "Neptunica",
       "album": "Fall in Love with Your Friends",
-      "url": "https://canvaz.scdn.co/upload/artist/5dGsIOepO9ufQlXjW8KrPL/video/018c8d0969694062869805063562ad4c.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/5dGsIOepO9ufQlXjW8KrPL/video/47f31a7729964ec98687bf66d543a59a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Baggersee",
+      "artist": "102 Boyz, Stacks102, Chapo102, Duke102",
+      "album": "Baggersee",
+      "url": "https://canvaz.scdn.co/upload/artist/78TTCmh2koperK5NBn7DgR/video/7fcfde7e79154c208a07a691dcd255ef.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5971,6 +5964,13 @@
       "artist": "Roosevelt",
       "album": "Out of Time",
       "url": "https://canvaz.scdn.co/upload/licensor/0aoG0YOalg2ScKXBhSVmIQ/video/3e06129714dd412e840c35c89b29f8dd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "TUT MIR LEID",
+      "artist": "PA Sports",
+      "album": "TUT MIR LEID",
+      "url": "https://canvaz.scdn.co/upload/artist/2qMezKrAKRh2Z2uR3fCqHt/video/49a263f58d9f4fdf9a3fdba3e29ed7c7.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5985,6 +5985,20 @@
       "artist": "Ilse DeLange",
       "album": "For The Love Of It",
       "url": "https://canvaz.scdn.co/upload/artist/3FTKP1k9VbOng3m1rgnsqx/video/a76d1901eb85440fb3aa523aaa31eaef.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Bella",
+      "artist": "Dior, Dylisa",
+      "album": "Bella",
+      "url": "https://canvaz.scdn.co/upload/artist/5aR7M98Z0H5SzbGOIfkIQt/video/a887421c55694d48a7de392feefdcb53.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Droomdate",
+      "artist": "Daymian Van Os",
+      "album": "Droomdate",
+      "url": "https://canvaz.scdn.co/upload/artist/0wJ3lSX1D60OTNub53er9p/video/8d8357d59fef4b3096b08aa85c881939.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6030,6 +6044,13 @@
       "scope": "track"
     },
     {
+      "song": "Matki módlcie się za nas",
+      "artist": "Wojciech Baranowski",
+      "album": "Matki módlcie się za nas",
+      "url": "https://canvaz.scdn.co/upload/artist/0VpXPTuw4wRvor9ZZq1hbB/video/1ea33e1abb3d437dbc6468df144c1409.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "w klubie złamanych serc",
       "artist": "Dominika Płonka",
       "album": "w klubie złamanych serc",
@@ -6058,13 +6079,6 @@
       "scope": "track"
     },
     {
-      "song": "EUROBANK",
-      "artist": "Ivan Greko",
-      "album": "GANGSTA DISEASE",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/a6f2e800aa6442399231ef27bc7ff5dc.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Ektos Apo Esena",
       "artist": "Mariz, Evan Spikes",
       "album": "Ektos Apo Esena",
@@ -6076,6 +6090,13 @@
       "artist": "BORAC",
       "album": "SPLIT 2",
       "url": "https://canvaz.scdn.co/upload/artist/0GWmVguOlm1wG9ewMP4iBO/video/f3f25381920a48c5a924b66e52f12230.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Millennial Rhapsody",
+      "artist": "Solmeister, _sunset",
+      "album": "CKND III: Millennium",
+      "url": "https://canvaz.scdn.co/upload/artist/24Dj1piBfpK6bL3WwIFq48/video/18408873e1a1403d84588f47df6e8c08.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6163,10 +6184,10 @@
       "scope": "track"
     },
     {
-      "song": "Desert Chant - from \"Dune: Part Three\"",
-      "artist": "Timothée Chalamet, Hans Zimmer",
-      "album": "Dune: Part Three (Original Motion Picture Soundtrack)",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/2de6c56d7e8d4138826796629805610e.cnvs.mp4",
+      "song": "Sevmeyi Mi Bıraktın",
+      "artist": "İntizar",
+      "album": "Bu Güneş Batmaz",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/7c12a7478b0d4c24925caaf6bb139c2d.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6177,10 +6198,10 @@
       "scope": "track"
     },
     {
-      "song": "Blue Light",
-      "artist": "Dead Man's Bones",
-      "album": "Blue Light",
-      "url": "https://canvaz.scdn.co/upload/artist/66uU7VPJQ8eC06LAZyqYYk/video/a49c49b4a1a44c0286cc5b83a3f8969f.cnvs.mp4",
+      "song": "Desert Chant - from \"Dune: Part Three\"",
+      "artist": "Timothée Chalamet, Hans Zimmer",
+      "album": "Dune: Part Three (Original Motion Picture Soundtrack)",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/2de6c56d7e8d4138826796629805610e.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6195,6 +6216,13 @@
       "artist": "Deniz Seki",
       "album": "Suya Hapsettim (Akustik)",
       "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/5a533caa556c48d29c61510d9409b2ac.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Blue Light",
+      "artist": "Dead Man's Bones",
+      "album": "Blue Light",
+      "url": "https://canvaz.scdn.co/upload/artist/66uU7VPJQ8eC06LAZyqYYk/video/a49c49b4a1a44c0286cc5b83a3f8969f.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6226,10 +6254,10 @@
       "scope": "track"
     },
     {
-      "song": "Call Your Mommy",
-      "artist": "Noga Erez",
-      "album": "Call Your Mommy",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/8a2033ab718e4f67837d65188df98913.cnvs.mp4",
+      "song": "Angel Of My Dreams",
+      "artist": "JADE",
+      "album": "Angel Of My Dreams 222 (feat. Lara Raj of KATSEYE)",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/425b38ff57094a98b8475b16d8a9ecf9.cnvs.mp4",
       "scope": "track"
     },
     {

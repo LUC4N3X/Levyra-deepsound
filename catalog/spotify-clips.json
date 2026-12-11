@@ -338,16 +338,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2711ad299a90c6d7101da1f55c37da0be13a71c4"
   },
   {
-   "id": "levyra-0ee5e632b9891a6bb317",
-   "genre": "latino",
-   "title": "Sexo Nama",
-   "artist": "Anuel AA, De La Rose",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b7a7358892930f2e6f92aca2",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/899e7effb46f45a2b701f6c791100cc4.cnvs.mp4",
-   "spotifyTrackId": "0quNm8c3QIzX86qnIXp5in",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8c2c9780d6a4dc9e08bd7bbce20db4eead446c15"
-  },
-  {
    "id": "levyra-9f25315236d2336a4ed3",
    "genre": "latino",
    "title": "KOKO",
@@ -446,6 +436,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NlNru2YcUz6RbnpYGQz26/video/aea84cdafc3345f9ace465bacdd83528.cnvs.mp4",
    "spotifyTrackId": "1Cu21QoqwsiM1l8Z8cvFVA",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/51b51bee964c447d475833271ea5ab7ebf94f795"
+  },
+  {
+   "id": "levyra-0ee5e632b9891a6bb317",
+   "genre": "reggaeton",
+   "title": "Sexo Nama",
+   "artist": "Anuel AA, De La Rose",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d13fc3e45c67d9e015081b07",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/899e7effb46f45a2b701f6c791100cc4.cnvs.mp4",
+   "spotifyTrackId": "17YbJi6ITSHtVhglbm5AF9",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/75db34c6be8a338f69121035b15180bb9068c81f"
   },
   {
    "id": "levyra-02e8bec5d2203e4d84eb",
@@ -1974,8 +1974,7 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1356b443072b4f8615af24d",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f4e6c404880b4fc5a49a4c297f9913c9.cnvs.mp4",
-   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e783ca11a260e924d9077092e74089cf9e4f0c19"
+   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u"
   },
   {
    "id": "levyra-9a5c20485bad1a6ec327",
@@ -1984,8 +1983,7 @@
    "artist": "Mavo, SSSoundGawd",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273631830a657b778edceecf4b3",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1VBjib1ykqXxss9Tw5YuR9/video/e3913e6201b94845b4bd7fb847ab2f8e.cnvs.mp4",
-   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c5768a91fca295cd14fc39bc9c8788d8f39987cc"
+   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
@@ -2357,11 +2355,20 @@
    "spotifyTrackId": "3x2bi0JFnZnuPYrAGIw76J"
   },
   {
+   "id": "levyra-788b00f801d00c76e05a",
+   "genre": "de-rap",
+   "title": "TUT MIR LEID",
+   "artist": "PA Sports",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735ceddca2de2ddf0c4de388ad",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qMezKrAKRh2Z2uR3fCqHt/video/49a263f58d9f4fdf9a3fdba3e29ed7c7.cnvs.mp4",
+   "spotifyTrackId": "5s5JelHuz0i1FQmBWZ4WPm"
+  },
+  {
    "id": "levyra-e12a2353c92a4e5c7ce2",
    "genre": "de-rap",
    "title": "Zahide Allein zu Haus",
    "artist": "ZAH1DE",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f2031e23318974f74eb9a3a9",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d0a1624f6f90aafd41c1d935",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3efIR8hdrilpdBfWxVrxRd/video/cb1393dcb1e3490d8e9d7f1253621b93.cnvs.mp4",
    "spotifyTrackId": "6pBp0n0YrQfrvvQdJ9S6S0"
   },
@@ -2373,6 +2380,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fa6dbf4dd25dfc844c2565ef",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ZyqnbV7Brg5LgyS4EZCUD/video/357a12bde9164f0b9daff2445c12f9ec.cnvs.mp4",
    "spotifyTrackId": "78HvZNCXduK3WG6YDPUDoK"
+  },
+  {
+   "id": "levyra-ef366190bda20cf43004",
+   "genre": "de-rap",
+   "title": "Baggersee",
+   "artist": "102 Boyz, Stacks102, Chapo102, Duke102",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734a21d0092ff023fffa75c085",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/78TTCmh2koperK5NBn7DgR/video/7fcfde7e79154c208a07a691dcd255ef.cnvs.mp4",
+   "spotifyTrackId": "2THbzdCW2e3ZUTEhOUNnII"
   },
   {
    "id": "levyra-c3ac52059eefbf0b4091",
@@ -2398,7 +2414,7 @@
    "title": "Angst vor dir",
    "artist": "Dorian",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734b1385687be3bf48cfa560bf",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3Wxidvy1joh0HaRNyvpIdb/video/93c003678902406f937697c9de9ebeca.cnvs.mp4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/3Wxidvy1joh0HaRNyvpIdb/video/1066d0acee17432b85761d5830e9d4af.cnvs.mp4",
    "spotifyTrackId": "3JC3QSbOxrzKPrMtco891Z"
   },
   {
