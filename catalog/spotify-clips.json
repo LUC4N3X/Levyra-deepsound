@@ -1974,7 +1974,8 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1356b443072b4f8615af24d",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f4e6c404880b4fc5a49a4c297f9913c9.cnvs.mp4",
-   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u"
+   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e783ca11a260e924d9077092e74089cf9e4f0c19"
   },
   {
    "id": "levyra-9a5c20485bad1a6ec327",
@@ -1983,7 +1984,8 @@
    "artist": "Mavo, SSSoundGawd",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273631830a657b778edceecf4b3",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1VBjib1ykqXxss9Tw5YuR9/video/e3913e6201b94845b4bd7fb847ab2f8e.cnvs.mp4",
-   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM"
+   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c5768a91fca295cd14fc39bc9c8788d8f39987cc"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
@@ -1992,7 +1994,8 @@
    "artist": "Asake",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d9cd09fb89c473c2e6ce70b1",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/a7a5f75e3a2d4aa28190d6f96c87c56f.cnvs.mp4",
-   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv"
+   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/311b288866adfc55dc5c910dfcaaa330908aa497"
   },
   {
    "id": "levyra-94e79bd14bf03a3cdd90",
@@ -2335,6 +2338,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273743bc523a221f4ad26e636f4",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3UHc2YZGHYS6TEYMJeDf1D/video/fed81358ecfd455bab0655d1a5b54f4d.cnvs.mp4",
    "spotifyTrackId": "0zYObn6pI5PrICpIkHicbv"
+  },
+  {
+   "id": "levyra-03521c7567dfac72b2f0",
+   "genre": "fr-rap",
+   "title": "KILL",
+   "artist": "Moji x Sboy",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a4b1405291cbfa0a9c66fb3e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2KCNcxgSFf7fmOcXRun2W4/video/755236d816374310a2b87336abb34a71.cnvs.mp4",
+   "spotifyTrackId": "1UFt4weX47oxBIhUN8eUfl"
   },
   {
    "id": "levyra-3f190e563376a7430592",
