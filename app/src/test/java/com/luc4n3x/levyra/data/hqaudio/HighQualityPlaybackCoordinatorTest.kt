@@ -111,6 +111,22 @@ class HighQualityPlaybackCoordinatorTest {
     }
 
     @Test
+    fun rescueIgnoresAMissRememberedByTheLossyOnlyLookup() = runBlocking {
+        var catalogued = false
+        val provider = exactProvider().apply {
+            searchOutcome = { ProviderSearchOutcome.Found(if (catalogued) listOf(candidate()) else emptyList()) }
+            lookupOutcome = { if (catalogued) ProviderLookupOutcome.Found(candidate()) else ProviderLookupOutcome.Missing }
+        }
+        val coordinator = coordinator(provider, HighQualityAudioMode.PREFER_320)
+        val normal = normalTrack()
+        assertNull(coordinator.play(normal = { normal }).playbackManifest?.alternativeSource)
+
+        catalogued = true
+        coordinator.mode = HighQualityAudioMode.OFF
+        assertNotNull(coordinator.rescueUnavailableNormal(playbackTrack(), false, "Auto", provenance))
+    }
+
+    @Test
     fun streamOnlyRightsPlayButNeverBecomeAHighBitrateDownload() = runBlocking {
         val streamOnly = exactProvider().apply {
             searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate().copy(offlineAllowed = false))) }

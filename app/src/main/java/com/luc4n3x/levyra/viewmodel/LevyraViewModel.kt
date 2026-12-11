@@ -6910,7 +6910,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 if (isCurrentPlaybackRequest(request.id)) {
-                    publishResolveFailure(track, error, request.id, autoRetryWhenOffline = false)
+                    publishResolveFailure(track, error, request, autoRetryWhenOffline = false)
                 }
             }
             return
@@ -6937,7 +6937,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         } catch (error: Throwable) {
             if (error is CancellationException) throw error
             if (isCurrentPlaybackRequest(request.id)) {
-                publishResolveFailure(track, error, request.id, autoRetryWhenOffline = false)
+                publishResolveFailure(track, error, request, autoRetryWhenOffline = false)
             }
             return
         }
@@ -6990,7 +6990,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         } catch (error: Throwable) {
             if (error is CancellationException) throw error
             if (!isCurrentPlaybackRequest(requestId)) return
-            publishResolveFailure(track, error, requestId, autoRetryWhenOffline)
+            publishResolveFailure(track, error, request, autoRetryWhenOffline)
         }
     }
 
@@ -7014,7 +7014,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun publishResolveFailure(
         track: Track,
         error: Throwable,
-        requestId: Long,
+        request: PlaybackResolveRequest,
         autoRetryWhenOffline: Boolean
     ) {
         PlaybackStartTimeline.shared.finish("resolve-failed")
@@ -7032,8 +7032,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             )
         }
         if (retryWhenOnline) {
-            scheduleOfflineAutoAdvanceRetry(track, requestId)
-        } else {
+            scheduleOfflineAutoAdvanceRetry(track, request.id)
+        } else if (!request.startPaused) {
             skipAfterUnrecoverableError(track)
         }
     }

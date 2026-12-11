@@ -98,6 +98,7 @@ class HighQualityAudioResolver(
     private val quarantinedIdentities = ConcurrentHashMap<String, Long>()
     private val quarantinedProviderTracks = ConcurrentHashMap<String, Long>()
     private val unmatchedIdentities = ConcurrentHashMap<String, Long>()
+    private val unmatchedRescueIdentities = ConcurrentHashMap<String, Long>()
     private val inFlight = ConcurrentHashMap<String, Deferred<HighQualityResolution>>()
     private val inFlightLock = Any()
     private val backgroundLookups = ConcurrentHashMap.newKeySet<String>()
@@ -118,7 +119,10 @@ class HighQualityAudioResolver(
                 queuedBackground.clear()
                 playbackDeadlines.clear()
                 streams.entries.removeIf { it.value.stream.providerId == RetiredAudioProviders.QOBUZ_ID }
-                if (value) unmatchedIdentities.clear()
+                if (value) {
+                    unmatchedIdentities.clear()
+                    unmatchedRescueIdentities.clear()
+                }
             }
         }
 
@@ -301,13 +305,13 @@ class HighQualityAudioResolver(
 
     suspend fun resolveRescue(identityKey: String, query: AlternativeTrackQuery): HighQualityResolution {
         if (isQuarantined(quarantinedIdentities, identityKey)) return HighQualityResolution.Fallback(HighQualityFallbackReason.QUARANTINED)
-        if (isQuarantined(unmatchedIdentities, identityKey)) return HighQualityResolution.Fallback(HighQualityFallbackReason.NO_MATCH)
+        if (isQuarantined(unmatchedRescueIdentities, identityKey)) return HighQualityResolution.Fallback(HighQualityFallbackReason.NO_MATCH)
         val active = lanes.filter { qobuzEnabled || it.provider.id != RetiredAudioProviders.QOBUZ_ID }
         if (active.isEmpty()) return HighQualityResolution.Fallback(HighQualityFallbackReason.DISABLED)
         val resolution = withTimeoutOrNull(lookupBudgetMs) { resolveByPriority(identityKey, query, active) }
             ?: HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT, "rescue lookup budget")
         if (resolution is HighQualityResolution.Fallback && resolution.reason in DEFINITIVE_MISSES) {
-            quarantine(unmatchedIdentities, identityKey, clock() + UNMATCHED_MEMORY_MS)
+            quarantine(unmatchedRescueIdentities, identityKey, clock() + UNMATCHED_MEMORY_MS)
         }
         return resolution
     }
