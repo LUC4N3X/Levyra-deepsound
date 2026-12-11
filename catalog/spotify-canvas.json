@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T00:47:02Z",
+  "generatedAt": "2026-12-11T06:38:12Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -348,7 +348,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -516,7 +516,7 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "The Art of Loving",
+      "album": "Man I Need",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
@@ -570,13 +570,6 @@
       "scope": "track"
     },
     {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "Man I Need",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Driving Home for Christmas - 2019 Remaster",
       "artist": "Chris Rea",
       "album": "Dancing with Strangers (Deluxe Edition, 2019 Remaster)",
@@ -586,7 +579,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -686,6 +679,13 @@
       "artist": "Myke Towers",
       "album": "Te Imagino",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/f49a5df1f9fb4e919e6ce138ee757e1c.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Sexo Nama",
+      "artist": "Anuel AA, De La Rose",
+      "album": "Real Hasta La Muerte II",
+      "url": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/899e7effb46f45a2b701f6c791100cc4.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3177,7 +3177,7 @@
       "song": "Dance on Christmas",
       "artist": "BE:FIRST",
       "album": "Dance on Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/0984d10dfbc04318a4ef8e084fa9df50.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/a6b9bb629b5545f88234636c78c6fd4b.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4392,6 +4392,20 @@
       "scope": "track"
     },
     {
+      "song": "Underneath the Tree",
+      "artist": "Kelly Clarkson",
+      "album": "Wrapped In Red",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/388078b4290943ceba0374498af64082.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Die With A Smile",
       "artist": "Lady Gaga, Bruno Mars",
       "album": "MAYHEM",
@@ -4408,7 +4422,7 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
+      "album": "Stay with You",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
@@ -4417,6 +4431,13 @@
       "artist": "Djo",
       "album": "DECIDE",
       "url": "https://canvaz.scdn.co/upload/artist/5p9HO3XC5P3BLxJs5Mtrhm/video/16c466305c364c5ea0859796e1f2a48b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4576,8 +4597,15 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Iris",
+      "artist": "The Goo Goo Dolls",
+      "album": "Dizzy up the Girl",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4625,7 +4653,7 @@
     {
       "song": "Nice To Each Other",
       "artist": "Olivia Dean",
-      "album": "Nice To Each Other",
+      "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/aca2daddec534de8a3bcc1de7200d256.cnvs.mp4",
       "scope": "track"
     },
@@ -5012,6 +5040,13 @@
       "artist": "Adolescent's Orquesta",
       "album": "Ahora Más Que Nunca",
       "url": "https://canvaz.scdn.co/upload/artist/70nxnxEqDQIEWneRjg2Q4O/video/c50d1b33c62e4957ac85548d2a69365a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5680,66 +5715,10 @@
       "scope": "track"
     },
     {
-      "song": "VOGUE (feat. Tame Impala & FKA Twigs)",
-      "artist": "Don Toliver, Tame Impala, FKA twigs",
-      "album": "NITROUS",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/0631d63c6e62412f8c29cb81ab0a23c4.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "nekromantik!",
-      "artist": "Slayyyter",
-      "album": "WOR$T GIRL IN AMERICA / wor$t man in america",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/ec3dfbaa8ec24f5aabdf4ed4e30ad6ff.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "crushed",
-      "artist": "Freya Skye",
-      "album": "crushed",
-      "url": "https://canvaz.scdn.co/upload/artist/2puBSdvuiPd5L4ENw6mxsn/video/b21cea2eff4f4c939faf7349cc324d92.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Not Giving Up On Us",
-      "artist": "Martin Garrix, Aitana",
-      "album": "Not Giving Up On Us",
-      "url": "https://canvaz.scdn.co/upload/artist/60d24wfXkVzDSfLS6hyCjZ/video/ed62ac4599cf4e2c9fa133e58b4b0868.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "The End Of The World - From “Avengers: Doomsday”",
-      "artist": "SIENNA SPIRO",
-      "album": "The End Of The World (From “Avengers: Doomsday”)",
-      "url": "https://canvaz.scdn.co/upload/artist/02gSuSAWEdWa5UOvqzjX6v/video/0e9e5d2b20eb4bd1b8a9dad345436818.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mirror",
-      "artist": "2 Chainz, Leon Thomas",
-      "album": "Playaz Only Live Once",
-      "url": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/d888f4078e294c76a64aa75b53cf1a60.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "WHAT I DO",
-      "artist": "F3miii",
-      "album": "WHAT I DO",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/3805c6c0d5e54092a1c3795155d721aa.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "But I Do",
-      "artist": "Balu Brigada",
-      "album": "Portal (The Otherside)",
-      "url": "https://canvaz.scdn.co/upload/artist/6O9vGMmTwzihULICPCsNf2/video/c2050483f89444f98aaa34a2dbdf28b7.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "BEST DAY EVER",
-      "artist": "Forrest Frank",
-      "album": "THE JESUS GENERATION",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/55d6043facc5474189be4ba4a05cd74c.cnvs.mp4",
+      "song": "Free - 10 Year Anniversary",
+      "artist": "Post Malone, Leon Thomas",
+      "album": "Stoney (10 Year Anniversary)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/3413f15715854561aa4b38b5f694c31f.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5750,10 +5729,66 @@
       "scope": "track"
     },
     {
+      "song": "Gracias Pero No",
+      "artist": "Carín León",
+      "album": "Aquellos Vatos",
+      "url": "https://canvaz.scdn.co/upload/artist/66ihevNkSYNzRAl44dx6jJ/video/473dbd7a1fa54ef19407de5451371824.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Lowkey (with Skillibeng & Shenseea)",
+      "artist": "Silent Addy, Skillibeng, Shenseea, Disco Neil, Bashment",
+      "album": "Lowkey (with Skillibeng & Shenseea)",
+      "url": "https://canvaz.scdn.co/upload/artist/2myuqB0gKAo75dE2eSWgzt/video/eb80a8a007fd4d9da36a5d94fb2d7ec2.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "This One Is For All The Ravers",
+      "artist": "KI/KI",
+      "album": "This One Is For All The Ravers",
+      "url": "https://canvaz.scdn.co/upload/artist/0UMs6dTf23FC2fHc40fXNS/video/d8676c76962e404895deac67c27342c5.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "PROTOTYPE",
       "artist": "Bring Me The Horizon, Sega Bodega, Sonic 4 Soundtrack",
       "album": "PROTOTYPE",
       "url": "https://canvaz.scdn.co/upload/artist/1Ffb6ejR6Fe5IamqA5oRUF/video/4da33cdacb844c7bbbbd8f761b65c905.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Made You Cry (feat. Bebe Stockwell)",
+      "artist": "Charles Wesley Godwin, Bebe Stockwell",
+      "album": "Made You Cry",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/c088d35fb081426f82ceefd63a832be7.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Another Girl",
+      "artist": "Prince",
+      "album": "3121 (Expanded Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/55258afcf84a413aa632fa036e6bd0d0.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "FLOREXER",
+      "artist": "Feid, Silvestre Dangond",
+      "album": "FLOREXER",
+      "url": "https://canvaz.scdn.co/upload/artist/2LRoIwlKmHjgvigdNGBHNo/video/7011d12c22974306a2565568f906fc70.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Got Me Singing",
+      "artist": "Larry June, Jake One, Monroe Flow",
+      "album": "A Morning Walk",
+      "url": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/6df3d23cd462482d971b08f2ec730497.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Never Said Goodbye",
+      "artist": "Kameron Marlowe",
+      "album": "Never Said Goodbye",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/08455cda74c04c71bc10e9777defd229.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5768,13 +5803,6 @@
       "artist": "Mr Eazi",
       "album": "Sugar Daddy",
       "url": "https://canvaz.scdn.co/upload/licensor/4KFyoGtEAQX4JJ5ZnYBnBH/video/e727f05ec9854938b4377eda9cb3c622.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "This One Is For All The Ravers",
-      "artist": "KI/KI",
-      "album": "This One Is For All The Ravers",
-      "url": "https://canvaz.scdn.co/upload/artist/0UMs6dTf23FC2fHc40fXNS/video/d8676c76962e404895deac67c27342c5.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5869,13 +5897,6 @@
       "scope": "track"
     },
     {
-      "song": "FLOREXER",
-      "artist": "Feid, Silvestre Dangond",
-      "album": "FLOREXER",
-      "url": "https://canvaz.scdn.co/upload/artist/2LRoIwlKmHjgvigdNGBHNo/video/7011d12c22974306a2565568f906fc70.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Me Hiciste Mierda",
       "artist": "KHEA, La T y La M",
       "album": "Me Hiciste Mierda",
@@ -5953,13 +5974,6 @@
       "scope": "track"
     },
     {
-      "song": "Alles bindet mich an dich",
-      "artist": "Bekkaa",
-      "album": "Alles bindet mich an dich",
-      "url": "https://canvaz.scdn.co/upload/artist/7k37c7AypimVqHqmAUR1aZ/video/3867edb923064687910ffb0f4fac259c.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "MY TYPE?",
       "artist": "Spanker, Frenna, Carel",
       "album": "MY TYPE?",
@@ -5999,6 +6013,13 @@
       "artist": "Kizo, rów babicze, BeMelo",
       "album": "OMG",
       "url": "https://canvaz.scdn.co/upload/artist/2IHoZ3RrDJIikMRsYgHjhy/video/2bd462f5609e4b65b690a0f96617c5ce.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "JB",
+      "artist": "Young Multi",
+      "album": "Lost Media",
+      "url": "https://canvaz.scdn.co/upload/licensor/1CtAbSR0RBWfFbhk73PWQR/video/5526df31b04d42a3a4ffa841ae9beacf.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6128,13 +6149,6 @@
       "scope": "track"
     },
     {
-      "song": "Lift Off",
-      "artist": "Mat Eclair",
-      "album": "Lift Off",
-      "url": "https://canvaz.scdn.co/upload/artist/42lEg1ppWhuHrBKLKdVdSa/video/b8174164c5074bb0a28393bb94e2aaf9.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Bazen - Elektra",
       "artist": "Sıla, Tolga Şanlı",
       "album": "Elektra",
@@ -6151,7 +6165,7 @@
     {
       "song": "Desert Chant - from \"Dune: Part Three\"",
       "artist": "Timothée Chalamet, Hans Zimmer",
-      "album": "Desert Chant (from \"Dune: Part Three\")",
+      "album": "Dune: Part Three (Original Motion Picture Soundtrack)",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/2de6c56d7e8d4138826796629805610e.cnvs.mp4",
       "scope": "track"
     },
@@ -6212,10 +6226,24 @@
       "scope": "track"
     },
     {
+      "song": "Call Your Mommy",
+      "artist": "Noga Erez",
+      "album": "Call Your Mommy",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/8a2033ab718e4f67837d65188df98913.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "on my way",
       "artist": "JIHYO",
       "album": "on my way",
       "url": "https://canvaz.scdn.co/upload/artist/7F1iAHRYxR3MY7yAEuFqgL/video/5a65f35e509f41fbb9df676aec7b5c9b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "OK OK OK (Feat. ZICO)",
+      "artist": "Sik-K, Lil Moshpit, ZICO",
+      "album": "ANTIHERO",
+      "url": "https://canvaz.scdn.co/upload/artist/0tVSrjQ0NpDlecsJwGmrMy/video/a4c2aed25cc54454997f2fec6d418b86.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6230,76 +6258,6 @@
       "artist": "IV OF SPADES",
       "album": "Tropical Dream",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/3c4653bcf6d34e8e8a5ad620ba3ddd37.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Dead Fresh",
-      "artist": "Lil Baby",
-      "album": "FRESH (Deluxe)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/4091027435674650a5d7d2d80df30b56.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mirror",
-      "artist": "2 Chainz, Leon Thomas",
-      "album": "Playaz Only Live Once",
-      "url": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/d888f4078e294c76a64aa75b53cf1a60.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Favor - A COLORS SHOW",
-      "artist": "BOY SODA, COLORS",
-      "album": "Favor - A COLORS SHOW",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/663b08a60c4a4aefbe5fa0d37f829273.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "G6",
-      "artist": "Finessekid, TR Gobrazy",
-      "album": "CRASHIN' OUT",
-      "url": "https://canvaz.scdn.co/upload/artist/3V0BdWlUGoiNckM4Ivt8HL/video/2d49f418da29499dbf8e4d4b3a522486.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "FTO Forever",
-      "artist": "Kwengface",
-      "album": "FTO Forever",
-      "url": "https://canvaz.scdn.co/upload/artist/5O1YiYFy3CEWD2lkOmoerV/video/6e74a953e9064888be6ea952bc6962dd.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Scissors",
-      "artist": "Mckayla Twiggs",
-      "album": "Scissors",
-      "url": "https://canvaz.scdn.co/upload/artist/6cAwTZhJ1jlCrTlNGKzvAt/video/2b3c871f8554482c9feb93af503d138c.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Calico Christmas",
-      "artist": "Lana Del Rey",
-      "album": "Calico Christmas",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/a56579dd15dc406ba3ce21f5c8145360.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "White Jeep",
-      "artist": "Omar+",
-      "album": "White Jeep",
-      "url": "https://canvaz.scdn.co/upload/artist/06HO1b1nd4kQzRakdZBTSc/video/cbd3f6475f0f4c66bed8078e6195b72f.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Acid Rain",
-      "artist": "Ladyhawke",
-      "album": "Acid Rain",
-      "url": "https://canvaz.scdn.co/upload/licensor/3NnFCwOQTNvcqyyU0Ljxoi/video/d6100fb4ff72471795bf0780beca0f75.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Streets",
-      "artist": "Gabzy",
-      "album": "Streets",
-      "url": "https://canvaz.scdn.co/upload/artist/2sEUjEtnqBphiYquoNfV62/video/dea5b885628945f4913cb37e27a27b30.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6384,6 +6342,13 @@
       "artist": "AYLA's",
       "album": "แค่อีกวัน [Amnesia]",
       "url": "https://canvaz.scdn.co/upload/artist/2XiaPu2j4nBMhF8pIlt6Bk/video/84e47bbe6bd24bfc9849bce5fe95ccd9.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "ยอม",
+      "artist": "Patrickananda",
+      "album": "ยอม",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/30024aaefe77483193fa06dd854c7eef.cnvs.mp4",
       "scope": "track"
     },
     {
