@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Répétition désactivée</string>
     <string name="notification_repeat_all">Répéter tout</string>
     <string name="notification_repeat_one">Répéter le morceau</string>
+    <string name="notification_start_radio">Lancer la radio</string>
     <string name="tile_recognize_music">Identifier la musique</string>
     <string name="tile_playback">Lecture</string>
     <string name="shortcut_search">Rechercher</string>

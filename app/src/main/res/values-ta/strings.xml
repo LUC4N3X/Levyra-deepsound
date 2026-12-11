@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">மீண்டும் இயக்குதல் முடக்கப்பட்டுள்ளது</string>
     <string name="notification_repeat_all">அனைத்தையும் மீண்டும் செய்யவும்</string>
     <string name="notification_repeat_one">ஒன்றை மீண்டும் செய்யவும்</string>
+    <string name="notification_start_radio">வானொலியைத் தொடங்கு</string>
     <string name="tile_recognize_music">இசையை அங்கீகரிக்கவும்</string>
     <string name="tile_playback">பாடல் இயக்கம்</string>
     <string name="shortcut_search">தேடுங்கள்</string>

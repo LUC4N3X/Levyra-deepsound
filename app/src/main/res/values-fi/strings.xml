@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Toisto pois</string>
     <string name="notification_repeat_all">Toista kaikki</string>
     <string name="notification_repeat_one">Toista yksi</string>
+    <string name="notification_start_radio">Aloita radio</string>
     <string name="tile_recognize_music">Tunnista musiikki</string>
     <string name="tile_playback">Toisto</string>
     <string name="shortcut_search">Haku</string>

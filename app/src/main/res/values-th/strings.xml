@@ -66,6 +66,7 @@
     <string name="notification_repeat_off">ปิดการเล่นซ้ำ</string>
     <string name="notification_repeat_all">เล่นซ้ำทั้งหมด</string>
     <string name="notification_repeat_one">เล่นซ้ำเพลงเดียว</string>
+    <string name="notification_start_radio">เริ่มวิทยุ</string>
     <string name="tile_recognize_music">ระบุเพลง</string>
     <string name="tile_playback">การเล่น</string>
     <string name="shortcut_search">ค้นหา</string>

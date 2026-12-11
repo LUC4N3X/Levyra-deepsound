@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Tekrar kapalı</string>
     <string name="notification_repeat_all">Tümünü tekrarla</string>
     <string name="notification_repeat_one">Şarkıyı tekrarla</string>
+    <string name="notification_start_radio">Radyoyu başlat</string>
     <string name="tile_recognize_music">Müziği tanı</string>
     <string name="tile_playback">Oynatma</string>
     <string name="shortcut_search">Ara</string>

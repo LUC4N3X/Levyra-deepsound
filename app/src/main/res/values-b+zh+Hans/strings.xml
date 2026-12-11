@@ -66,6 +66,7 @@
     <string name="notification_repeat_off">关闭循环</string>
     <string name="notification_repeat_all">列表循环</string>
     <string name="notification_repeat_one">单曲循环</string>
+    <string name="notification_start_radio">开始电台</string>
     <string name="tile_recognize_music">识别音乐</string>
     <string name="tile_playback">播放</string>
     <string name="shortcut_search">搜索</string>

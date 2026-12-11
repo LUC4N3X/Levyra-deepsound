@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Ismétlés ki</string>
     <string name="notification_repeat_all">Összes ismétlése</string>
     <string name="notification_repeat_one">Egy szám ismétlése</string>
+    <string name="notification_start_radio">Rádió indítása</string>
     <string name="tile_recognize_music">Zene felismerése</string>
     <string name="tile_playback">Lejátszás</string>
     <string name="shortcut_search">Keresés</string>

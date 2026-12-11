@@ -66,6 +66,7 @@
     <string name="notification_repeat_off">Tắt lặp lại</string>
     <string name="notification_repeat_all">Lặp lại tất cả</string>
     <string name="notification_repeat_one">Lặp lại một bài</string>
+    <string name="notification_start_radio">Bắt đầu radio</string>
     <string name="tile_recognize_music">Nhận diện nhạc</string>
     <string name="tile_playback">Phát</string>
     <string name="shortcut_search">Tìm kiếm</string>

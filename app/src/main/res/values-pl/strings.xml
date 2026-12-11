@@ -69,6 +69,7 @@
     <string name="notification_repeat_off">Powtarzanie wyłączone</string>
     <string name="notification_repeat_all">Powtarzaj wszystko</string>
     <string name="notification_repeat_one">Powtarzaj utwór</string>
+    <string name="notification_start_radio">Uruchom radio</string>
     <string name="tile_recognize_music">Rozpoznaj muzykę</string>
     <string name="tile_playback">Odtwarzanie</string>
     <string name="shortcut_search">Szukaj</string>

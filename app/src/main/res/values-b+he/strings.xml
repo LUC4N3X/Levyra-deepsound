@@ -68,6 +68,7 @@
     <string name="notification_repeat_off">חזרה כבויה</string>
     <string name="notification_repeat_all">חזרה על הכול</string>
     <string name="notification_repeat_one">חזרה על שיר אחד</string>
+    <string name="notification_start_radio">הפעלת רדיו</string>
     <string name="tile_recognize_music">זיהוי מוזיקה</string>
     <string name="tile_playback">השמעה</string>
     <string name="shortcut_search">חיפוש</string>

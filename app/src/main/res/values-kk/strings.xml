@@ -67,6 +67,7 @@
     <string name="notification_repeat_off">Қайталау өшірулі</string>
     <string name="notification_repeat_all">Барлығын қайталау</string>
     <string name="notification_repeat_one">Біреуін қайталау</string>
+    <string name="notification_start_radio">Радионы бастау</string>
     <string name="tile_recognize_music">Музыканы тану</string>
     <string name="tile_playback">Ойнату</string>
     <string name="shortcut_search">Іздеу</string>
