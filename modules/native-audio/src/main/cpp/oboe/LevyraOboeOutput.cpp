@@ -265,14 +265,18 @@ void LevyraOboeOutput::applyGain(int16_t *samples, int32_t frames) {
 oboe::DataCallbackResult LevyraOboeOutput::onAudioReady(oboe::AudioStream *, void *audioData, int32_t numFrames) {
     auto *out = static_cast<int16_t *>(audioData);
     const int64_t streamStart = deliveredFrames_.load(std::memory_order_relaxed);
-    const int64_t consumed = consumedFrames_.load(std::memory_order_relaxed);
+    const int64_t consumed = consumedFrames_.load(std::memory_order_acquire);
     const int64_t written = writtenFrames_.load(std::memory_order_acquire);
     const int32_t available = static_cast<int32_t>(std::clamp<int64_t>(written - consumed, 0, numFrames));
     if (available > 0) {
         copyFromRing(out, consumed, available);
         applyGain(out, available);
         contentEndStreamFrame_.store(streamStart + available, std::memory_order_release);
-        consumedFrames_.store(consumed + available, std::memory_order_release);
+        int64_t expected = consumed;
+        if (!consumedFrames_.compare_exchange_strong(expected, consumed + available,
+                                                     std::memory_order_acq_rel, std::memory_order_acquire)) {
+            contentEndStreamFrame_.store(streamStart, std::memory_order_release);
+        }
     }
     if (available < numFrames) {
         std::memset(out + static_cast<size_t>(available) * channelCount_, 0,
