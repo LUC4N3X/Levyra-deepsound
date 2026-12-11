@@ -36,6 +36,7 @@ FDROID_RUNTIME_DEPENDENCIES = {
     "androidx.car.app": "androidx.car.app:app",
     "androidx.car.app.projected": "androidx.car.app:app-projected",
     "androidx.media.compat": "androidx.media:media",
+    "androidx.webkit": "androidx.webkit:webkit",
     "androidx.media3.datasource.okhttp": "androidx.media3:media3-datasource-okhttp",
     "androidx.media3.datasource": "androidx.media3:media3-datasource",
     "androidx.media3.database": "androidx.media3:media3-database",

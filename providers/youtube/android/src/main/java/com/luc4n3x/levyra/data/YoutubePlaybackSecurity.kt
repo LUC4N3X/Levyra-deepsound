@@ -1216,14 +1216,17 @@ internal class YoutubePoTokenRuntime private constructor(
             </script></head><body></body></html>
         """.trimIndent()
 
-        suspend fun create(context: Context, httpClient: OkHttpClient): YoutubePoTokenRuntime = withContext(Dispatchers.Main.immediate) {
-            val runtime = YoutubePoTokenRuntime(context.applicationContext, httpClient)
-            try {
-                withTimeout(INIT_TIMEOUT_MS) { runtime.ready.await() }
-                runtime
-            } catch (error: Throwable) {
-                runtime.close()
-                throw error
+        suspend fun create(context: Context, httpClient: OkHttpClient): YoutubePoTokenRuntime {
+            YoutubeWebViewStartup.await(context)
+            return withContext(Dispatchers.Main.immediate) {
+                val runtime = YoutubePoTokenRuntime(context.applicationContext, httpClient)
+                try {
+                    withTimeout(INIT_TIMEOUT_MS) { runtime.ready.await() }
+                    runtime
+                } catch (error: Throwable) {
+                    runtime.close()
+                    throw error
+                }
             }
         }
 
