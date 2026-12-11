@@ -538,6 +538,8 @@
     "856e133e": { "sig": "Ae(17,8744,INPUT)", "nClass": "op", "sts": 20795, "aliases": ["9ffc6c7c"] },
     "0c75dea1": { "sig": "pw(17,8744,INPUT)", "nClass": "ym", "sts": 20795, "aliases": ["8853fe7e"] },
     "041337ee": { "sig": "fm(8,3275,INPUT)", "nClass": "Xo", "sts": 20796, "aliases": ["1ab0ca96"] },
-    "335ce048": { "sig": "da(8,3275,INPUT)", "nClass": "eG", "sts": 20796, "aliases": ["58116b04"] }
+    "335ce048": { "sig": "da(8,3275,INPUT)", "nClass": "eG", "sts": 20796, "aliases": ["58116b04"] },
+    "46119ebb": { "sig": "IJ(2,4215,INPUT)", "nClass": "Jm", "sts": 20797, "aliases": ["b9baa2c5"] },
+    "1be9bf70": { "sig": "Mp(2,4215,INPUT)", "nClass": "AG", "sts": 20797, "aliases": ["1b744c91"] }
   }
 }
