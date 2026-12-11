@@ -97,7 +97,7 @@ internal fun DefaultRadioPreset(
     station: RadioStation,
     playing: Boolean,
     removeFavoriteLabel: String,
-    onRemoveFavorite: () -> Unit,
+    onRemoveFavorite: (() -> Unit)?,
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -107,7 +107,7 @@ internal fun DefaultRadioPreset(
             .levyraPressable(
                 onClick = onClick,
                 onLongClick = onRemoveFavorite,
-                onLongClickLabel = removeFavoriteLabel,
+                onLongClickLabel = removeFavoriteLabel.takeIf { onRemoveFavorite != null },
                 role = Role.Button,
                 pressedScale = LevyraPressScale.Control,
                 onClickLabel = station.name
