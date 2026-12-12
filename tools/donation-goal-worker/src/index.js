@@ -77,7 +77,11 @@ async function bmc(request, env) {
   if (data.id === undefined || data.id === null) return reply(200, "ignored");
   const id = `bmc:${data.id}`;
   if (event.type === "donation.refunded") {
-    await env.DB.prepare("UPDATE donations SET refunded = 1 WHERE id = ?1").bind(id).run();
+    await env.DB.prepare(
+      "INSERT INTO donations (id, source, day, amount_usd, refunded) VALUES (?1, 'bmc', ?2, 0, 1) ON CONFLICT(id) DO UPDATE SET refunded = 1",
+    )
+      .bind(id, utcDay(Date.now()))
+      .run();
     return reply(200, "refunded");
   }
   if (event.type !== "donation.created" || data.status !== "succeeded") return reply(200, "ignored");

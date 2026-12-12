@@ -9,6 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -88,9 +89,22 @@ class DonationGoalRepository(
 
     fun requestRefresh() {
         if (!enabled) return
+        val now = clock()
+        val today = donationGoalUtcDate(now)
         synchronized(lock) {
-            if (inFlight?.isActive == true || clock() < nextRefreshAtMs) return
+            val stale = state.value?.takeIf { it.date != today }
+            if (stale != null) state.value = stale.copy(date = today, raisedUsd = 0.0, supporters = 0)
+            val newDay = stale != null
+            if (inFlight?.isActive == true || (!newDay && now < nextRefreshAtMs)) return
             inFlight = scope.launch { load() }
+        }
+    }
+
+    suspend fun keepFresh() {
+        if (!enabled) return
+        while (true) {
+            requestRefresh()
+            delay(CHECK_INTERVAL_MS)
         }
     }
 
@@ -130,6 +144,7 @@ class DonationGoalRepository(
     private companion object {
         const val REFRESH_INTERVAL_MS = 10L * 60L * 1_000L
         const val RETRY_INTERVAL_MS = 2L * 60L * 1_000L
+        const val CHECK_INTERVAL_MS = 30L * 1_000L
         const val MAX_PAYLOAD_BYTES = 4_096L
     }
 }

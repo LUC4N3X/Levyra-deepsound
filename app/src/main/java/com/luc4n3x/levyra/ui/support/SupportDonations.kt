@@ -102,7 +102,7 @@ internal object DonationGoalSource {
 private fun rememberDonationGoal(): DonationGoal? {
     val context = LocalContext.current
     val repository = remember(context) { DonationGoalSource.get(context) }
-    LaunchedEffect(repository) { repository.requestRefresh() }
+    LaunchedEffect(repository) { repository.keepFresh() }
     val goal by repository.goal.collectAsState()
     return goal
 }

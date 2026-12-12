@@ -112,6 +112,32 @@ class DonationGoalTest {
         }
     }
 
+    @Test
+    fun newUtcDayResetsTotalAndRefetchesWithinRefreshInterval() = runBlocking {
+        val calls = AtomicInteger()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        var now = noonToday
+        val tomorrow = "2026-12-13"
+        try {
+            val repository = DonationGoalRepository(
+                client = client(calls) { if (calls.get() == 1) payload() else payload(date = tomorrow, raised = "4") },
+                url = "https://donations.test/v1/goal",
+                userAgent = "test",
+                scope = scope,
+                clock = { now }
+            )
+            repository.requestRefresh()
+            withTimeout(5_000) { repository.goal.first { it != null } }
+            now = noonToday + 24L * 60L * 60L * 1_000L
+            repository.requestRefresh()
+            val refreshed = withTimeout(5_000) { repository.goal.first { it?.date == tomorrow && it.raisedUsd > 0.0 } }!!
+            assertEquals(4.0, refreshed.raisedUsd, 0.0)
+            assertEquals(2, calls.get())
+        } finally {
+            scope.cancel()
+        }
+    }
+
     private fun client(calls: AtomicInteger, body: () -> String): OkHttpClient =
         OkHttpClient.Builder()
             .addInterceptor { chain ->

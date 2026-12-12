@@ -160,6 +160,15 @@ test("buy me a coffee donation is counted and a refund removes it", async () => 
   assert.equal(goal.supporters, 0);
 });
 
+test("buy me a coffee refund that arrives before the donation keeps it out of the total", async () => {
+  const env = environment();
+  assert.equal((await worker.fetch(await bmcRequest(bmcEvent("donation.refunded", { status: "refunded" })), env)).status, 200);
+  assert.equal((await worker.fetch(await bmcRequest(bmcEvent("donation.created", {})), env)).status, 200);
+  const goal = await readGoal(env);
+  assert.equal(goal.raised, 0);
+  assert.equal(goal.supporters, 0);
+});
+
 test("buy me a coffee rejects a bad signature", async () => {
   const env = environment();
   const response = await worker.fetch(await bmcRequest(bmcEvent("donation.created", {}), "other-secret"), env);

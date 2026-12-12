@@ -33,8 +33,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +47,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.DonationGoalRepository
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
+import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationCopy
 import com.luc4n3x.levyra.ui.support.DonationGoalBar
@@ -66,7 +69,7 @@ internal fun DesktopSupportDonationCard(
 ) {
     val copy = remember(languageTag) { supportDonationCopy(languageTag) }
     var dialogOpen by remember { mutableStateOf(false) }
-    LaunchedEffect(repository) { repository.requestRefresh() }
+    LaunchedEffect(repository) { repository.keepFresh() }
     val goal by repository.goal.collectAsState()
     val current = goal
     val scheme = MaterialTheme.colorScheme
@@ -127,6 +130,8 @@ private fun DesktopSupportDonationDialog(
 ) {
     val uriHandler = LocalUriHandler.current
     val scheme = MaterialTheme.colorScheme
+    val linkFailure = remember(languageTag) { LevyraStrings.forCode(languageTag).cannotOpenExternalLink }
+    var linkFailed by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             shape = DesktopDonationDialogShape,
@@ -162,9 +167,19 @@ private fun DesktopSupportDonationDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     desktopDonationChannels.forEach { channel ->
                         DesktopDonationChannelRow(channel, copy.oneTime) {
-                            runCatching { uriHandler.openUri(channel.url) }
+                            linkFailed = runCatching { uriHandler.openUri(channel.url) }.isFailure
                         }
                     }
+                }
+                if (linkFailed) {
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = linkFailure,
+                        color = scheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                    )
                 }
             }
         }
