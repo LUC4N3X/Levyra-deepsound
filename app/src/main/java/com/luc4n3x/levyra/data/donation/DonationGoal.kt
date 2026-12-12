@@ -9,7 +9,6 @@ import kotlin.math.floor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -93,7 +92,7 @@ class DonationGoalRepository(
 ) {
     private val lock = Any()
     private val state = MutableStateFlow<DonationGoal?>(null)
-    private var inFlight: Job? = null
+    private var loading = false
     private var nextRefreshAtMs = Long.MIN_VALUE
 
     val enabled: Boolean = url.isNotBlank()
@@ -107,8 +106,9 @@ class DonationGoalRepository(
             val stale = state.value?.takeIf { it.date != today }
             if (stale != null) state.value = stale.copy(date = today, raisedUsd = 0.0, supporters = 0)
             val newDay = stale != null
-            if (inFlight?.isActive == true || (!newDay && now < nextRefreshAtMs)) return
-            inFlight = scope.launch { load() }
+            if (loading || (!newDay && now < nextRefreshAtMs)) return
+            loading = true
+            scope.launch { load() }
         }
     }
 
@@ -124,6 +124,7 @@ class DonationGoalRepository(
         val raw = try {
             withContext(Dispatchers.IO) { fetch() }
         } catch (cancelled: CancellationException) {
+            synchronized(lock) { loading = false }
             throw cancelled
         } catch (_: Exception) {
             null
@@ -133,6 +134,7 @@ class DonationGoalRepository(
         val parsed = raw?.let { DonationGoalParser.parse(it, today) }
         synchronized(lock) {
             nextRefreshAtMs = now + if (parsed != null) REFRESH_INTERVAL_MS else RETRY_INTERVAL_MS
+            loading = false
         }
         when {
             parsed != null -> state.value = parsed
