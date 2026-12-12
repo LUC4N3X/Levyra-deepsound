@@ -55,6 +55,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.data.donation.DONATION_GOAL_URL
 import com.luc4n3x.levyra.data.donation.DonationGoal
@@ -102,7 +105,10 @@ internal object DonationGoalSource {
 private fun rememberDonationGoal(): DonationGoal? {
     val context = LocalContext.current
     val repository = remember(context) { DonationGoalSource.get(context) }
-    LaunchedEffect(repository) { repository.keepFresh() }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(repository, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { repository.keepFresh() }
+    }
     val goal by repository.goal.collectAsState()
     return goal
 }
