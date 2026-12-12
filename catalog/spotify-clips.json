@@ -818,16 +818,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a6485186a841093463402b7f68ebd47cbd79ce59"
   },
   {
-   "id": "levyra-2b7d9b04768085670964",
-   "genre": "dance-party",
-   "title": "TOO COOL TO BE CARELESS",
-   "artist": "PAWSA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732ae2ed5bc30ffd941d29d4ac",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/73b6b7242b40403bb592165ed134fcc0.cnvs.mp4",
-   "spotifyTrackId": "6KqM3xmPIDonsTjCSGrrr5",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c235ae094c8f54c91f24e1f68c13ed83e0992bab"
-  },
-  {
    "id": "levyra-932f3bbf987a271def9f",
    "genre": "dance-party",
    "title": "Loco Loco",
@@ -836,6 +826,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Ge9GwmWnOQsohwPTrXyHc/video/a2ac6b3aa5654ed68fce51419dd230fa.cnvs.mp4",
    "spotifyTrackId": "1mZnxNzp17JrPyzDzkoiiC",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9c5fc4fab1e2518e2c8048abc9c094bbcff0971b"
+  },
+  {
+   "id": "levyra-2b7d9b04768085670964",
+   "genre": "dance-party",
+   "title": "TOO COOL TO BE CARELESS",
+   "artist": "PAWSA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732ae2ed5bc30ffd941d29d4ac",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/73b6b7242b40403bb592165ed134fcc0.cnvs.mp4",
+   "spotifyTrackId": "6KqM3xmPIDonsTjCSGrrr5",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c235ae094c8f54c91f24e1f68c13ed83e0992bab"
   },
   {
    "id": "levyra-9828b5bdff66418cf9a6",
@@ -868,16 +868,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/791d1ff94d9b84e471e144f53fca4a23244fede9"
   },
   {
-   "id": "levyra-83d9c7b3b7fd0dade82a",
-   "genre": "dance-party",
-   "title": "Dirty Cash (Money Talks)",
-   "artist": "PAWSA, The Adventures Of Stevie V",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273388a49c048fd9f67e338c3c6",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/ad26cdc830dc48988034f8ac3e72417a.cnvs.mp4",
-   "spotifyTrackId": "2VyvDGdcVY04cNYou9MFVX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d8b05fad932d5512a4c88cd4b84e47eb1218fbe"
-  },
-  {
    "id": "levyra-483d685fc62b1d271bd8",
    "genre": "dance-party",
    "title": "Free Your Mind",
@@ -886,6 +876,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/e07f69c4bd75473ca14eed883a200495.cnvs.mp4",
    "spotifyTrackId": "6TWbY1dq8eYtFiMiGdBlOa",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d5304a8589bc85716b2ebe0a3ba177d2434d3bb"
+  },
+  {
+   "id": "levyra-83d9c7b3b7fd0dade82a",
+   "genre": "dance-party",
+   "title": "Dirty Cash (Money Talks)",
+   "artist": "PAWSA, The Adventures Of Stevie V",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273388a49c048fd9f67e338c3c6",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4E0HD2PMY8kQJIjlShrLUS/video/ad26cdc830dc48988034f8ac3e72417a.cnvs.mp4",
+   "spotifyTrackId": "2VyvDGdcVY04cNYou9MFVX",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d8b05fad932d5512a4c88cd4b84e47eb1218fbe"
   },
   {
    "id": "levyra-dc57d4ccf5149d1a9167",
@@ -928,14 +928,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f842f4032e4b7aa6d88e8b877d4216f8ddb8381f"
   },
   {
-   "id": "levyra-ec81c9a2aa0e07366fc4",
+   "id": "levyra-d0c6a3df6261d6950c9d",
    "genre": "dance-party",
-   "title": "Good Girl",
-   "artist": "Cloonee, Prospa, Tristan Henry",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a3c886ee9b32417992f8839a",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/04f523b582da47fa9f399b1f1f3462e1.cnvs.mp4",
-   "spotifyTrackId": "263Ecah3YA4hVZHxR2Ex9p",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
+   "title": "Pump It Up",
+   "artist": "Endor",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27378d4155e29b25c36a3d5a470",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0sACyypRn7jYbvuybT4flG/video/3283102a172b4c00a1f33209c3e87506.cnvs.mp4",
+   "spotifyTrackId": "6e2OwnkapOwUDfhz6AP9iC",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fbba6422f5d54ca1c3fab33ae59bbd4e842acddb"
   },
   {
    "id": "levyra-abcefdcdd14811510835",
@@ -948,14 +948,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
-   "id": "levyra-d0c6a3df6261d6950c9d",
+   "id": "levyra-ec81c9a2aa0e07366fc4",
    "genre": "dance-party",
-   "title": "Pump It Up",
-   "artist": "Endor",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27378d4155e29b25c36a3d5a470",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0sACyypRn7jYbvuybT4flG/video/3283102a172b4c00a1f33209c3e87506.cnvs.mp4",
-   "spotifyTrackId": "6e2OwnkapOwUDfhz6AP9iC",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fbba6422f5d54ca1c3fab33ae59bbd4e842acddb"
+   "title": "Good Girl",
+   "artist": "Cloonee, Prospa, Tristan Henry",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a3c886ee9b32417992f8839a",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/04f523b582da47fa9f399b1f1f3462e1.cnvs.mp4",
+   "spotifyTrackId": "263Ecah3YA4hVZHxR2Ex9p",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
   },
   {
    "id": "levyra-032fa13818ecee393548",
@@ -988,16 +988,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
-   "id": "levyra-26c5b7268c0b366bd4b0",
-   "genre": "dance-party",
-   "title": "Positive",
-   "artist": "Jamback",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c162c6865468b621a78109a7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/327472d482ae422d9ddfcebb426cfd2a.cnvs.mp4",
-   "spotifyTrackId": "0cZN3g7rtfNE6vsmX0k8OF",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
-  },
-  {
    "id": "levyra-8739c72808e270fed5b2",
    "genre": "dance-party",
    "title": "Vois sur ton chemin - Techno Mix",
@@ -1008,14 +998,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
   },
   {
-   "id": "levyra-7e8226d7a02f6f0a7d93",
+   "id": "levyra-26c5b7268c0b366bd4b0",
    "genre": "dance-party",
-   "title": "Set Me Free",
-   "artist": "Nic Fanciulli, Robert Courtois",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
-   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
+   "title": "Positive",
+   "artist": "Jamback",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c162c6865468b621a78109a7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/327472d482ae422d9ddfcebb426cfd2a.cnvs.mp4",
+   "spotifyTrackId": "0cZN3g7rtfNE6vsmX0k8OF",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1026,6 +1016,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/c70e8f241f3d441d98d13de41ee0ccdd.cnvs.mp4",
    "spotifyTrackId": "0vYSTV1Lye2Z2zktF6P39C",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e10dac73398cf6dcf6d3f90925bb35fe7330190b"
+  },
+  {
+   "id": "levyra-7e8226d7a02f6f0a7d93",
+   "genre": "dance-party",
+   "title": "Set Me Free",
+   "artist": "Nic Fanciulli, Robert Courtois",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
+   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
   },
   {
    "id": "levyra-9a72aa8d0bf7874d8d34",
@@ -1046,6 +1046,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/bcb5bcd55e5549759ae03392df3a8b12.cnvs.mp4",
    "spotifyTrackId": "59NraMJsLaMCVtwXTSia8i",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/07ca5d41f53802807fd40d2778e66f633a2f3b8b"
+  },
+  {
+   "id": "levyra-160b04826b9bbb641a14",
+   "genre": "dance-party",
+   "title": "Baby Don't Hurt Me",
+   "artist": "David Guetta, Anne-Marie, Coi Leray",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a8a4505a1019753229042303",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1Cs0zKBU1kc0i8ypK3B9ai/video/c5218566ce9b44568782b5098005ce67.cnvs.mp4",
+   "spotifyTrackId": "3BKD1PwArikchz2Zrlp1qi",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/61ca04212592c397c7a20cfadb886fa0c94d7584"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1974,8 +1984,7 @@
    "artist": "Asake",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d9cd09fb89c473c2e6ce70b1",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/a7a5f75e3a2d4aa28190d6f96c87c56f.cnvs.mp4",
-   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/311b288866adfc55dc5c910dfcaaa330908aa497"
+   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv"
   },
   {
    "id": "levyra-94e79bd14bf03a3cdd90",
@@ -1984,8 +1993,7 @@
    "artist": "BNXN, Sarz",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734a088f73affacb2ff9e2ca18",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/54cf2b39b4fa4aa3b2af7ec6ed145669.cnvs.mp4",
-   "spotifyTrackId": "5WTj1jVzufTuSzFMyjy60M",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7df8763ef00a399644e1b78d0d0e97edf81d65ec"
+   "spotifyTrackId": "5WTj1jVzufTuSzFMyjy60M"
   },
   {
    "id": "levyra-156dd3c1062f6de46d31",
@@ -2382,6 +2390,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d0a1624f6f90aafd41c1d935",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3efIR8hdrilpdBfWxVrxRd/video/cb1393dcb1e3490d8e9d7f1253621b93.cnvs.mp4",
    "spotifyTrackId": "6pBp0n0YrQfrvvQdJ9S6S0"
+  },
+  {
+   "id": "levyra-1964d5b93aa6e964df87",
+   "genre": "de-rap",
+   "title": "don't lie",
+   "artist": "Faroon, Lolito",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732d8304d648bee6ad9ef398c7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/697ZbUKLJSEWWhtayAGxBY/video/ea94b577861a4636a2927e9291d7f54c.cnvs.mp4",
+   "spotifyTrackId": "5OdcuFOAmYE34QZZxlV5WD"
   },
   {
    "id": "levyra-546e2dc0eafb1c022102",
