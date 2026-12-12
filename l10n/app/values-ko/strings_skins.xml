@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">블러</string>
     <string name="glass_studio_disabled_note">이 설정을 사용하려면 인터페이스 설정에서 Liquid Glass를 켜세요.</string>
+    <string name="glass_studio_look">유리 스타일</string>
+    <string name="glass_studio_look_clear">투명</string>
+    <string name="glass_studio_look_tinted">틴트</string>
     <string name="glass_studio_performance_note">시각 성능 설정을 따릅니다. 제한된 기기와 절전 모드에서는 고급 효과가 꺼집니다.</string>
     <string name="glass_studio_refraction">은은한 굴절</string>
     <string name="glass_studio_refraction_subtitle">떠 있는 바의 가장자리가 배경을 살짝 굴절시킵니다 (Android 13 이상)</string>

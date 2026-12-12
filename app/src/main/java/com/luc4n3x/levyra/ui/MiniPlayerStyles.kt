@@ -898,6 +898,7 @@ private fun Modifier.miniBackground(
                 state = glass,
                 blurRadius = if (capsule) 30.dp else 24.dp,
                 refractionShape = shape,
+                followsLook = true,
                 onDrawFrosted = {
                     drawRect(tint.copy(alpha = alpha))
                     drawRect(sheen)

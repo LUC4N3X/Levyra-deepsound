@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">Turn on Liquid Glass in interface settings to use these controls.</string>
+    <string name="glass_studio_look">Lasin ulkoasu</string>
+    <string name="glass_studio_look_clear">Kirkas</string>
+    <string name="glass_studio_look_tinted">Sävytetty</string>
     <string name="glass_studio_performance_note">Follows Visual performance: advanced effects turn off on constrained devices and in battery saver.</string>
     <string name="glass_studio_refraction">Light refraction</string>
     <string name="glass_studio_refraction_subtitle">Floating bar edges gently bend the backdrop (Android 13+)</string>

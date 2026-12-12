@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Unschärfe</string>
     <string name="glass_studio_disabled_note">Aktiviere Liquid Glass in den Oberflächeneinstellungen, um diese Regler zu nutzen.</string>
+    <string name="glass_studio_look">Glas-Look</string>
+    <string name="glass_studio_look_clear">Klar</string>
+    <string name="glass_studio_look_tinted">Getönt</string>
     <string name="glass_studio_performance_note">Folgt der visuellen Leistung: Auf schwächeren Geräten und im Energiesparmodus werden erweiterte Effekte deaktiviert.</string>
     <string name="glass_studio_refraction">Leichte Lichtbrechung</string>
     <string name="glass_studio_refraction_subtitle">Die Ränder schwebender Leisten krümmen den Hintergrund (Android 13+)</string>

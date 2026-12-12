@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Θόλωση</string>
     <string name="glass_studio_disabled_note">Ενεργοποιήστε το Liquid Glass στις ρυθμίσεις διεπαφής για να χρησιμοποιήσετε αυτές τις επιλογές.</string>
+    <string name="glass_studio_look">Εμφάνιση γυαλιού</string>
+    <string name="glass_studio_look_clear">Διάφανο</string>
+    <string name="glass_studio_look_tinted">Φιμέ</string>
     <string name="glass_studio_performance_note">Ακολουθεί την Οπτική απόδοση: τα προηγμένα εφέ απενεργοποιούνται σε περιορισμένες συσκευές και στην εξοικονόμηση μπαταρίας.</string>
     <string name="glass_studio_refraction">Ελαφριά διάθλαση</string>
     <string name="glass_studio_refraction_subtitle">Οι άκρες των αιωρούμενων γραμμών λυγίζουν απαλά το φόντο (Android 13+)</string>

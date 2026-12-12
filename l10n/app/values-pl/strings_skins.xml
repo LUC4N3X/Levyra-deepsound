@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Rozmycie</string>
     <string name="glass_studio_disabled_note">Włącz Liquid Glass w ustawieniach interfejsu, aby używać tych opcji.</string>
+    <string name="glass_studio_look">Wygląd szkła</string>
+    <string name="glass_studio_look_clear">Przezroczyste</string>
+    <string name="glass_studio_look_tinted">Przyciemniane</string>
     <string name="glass_studio_performance_note">Zgodnie z Wydajnością wizualną: zaawansowane efekty wyłączają się na słabszych urządzeniach i w trybie oszczędzania baterii.</string>
     <string name="glass_studio_refraction">Lekkie załamanie światła</string>
     <string name="glass_studio_refraction_subtitle">Krawędzie pływających pasków lekko zaginają tło (Android 13+)</string>

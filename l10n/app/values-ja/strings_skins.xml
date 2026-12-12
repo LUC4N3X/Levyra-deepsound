@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">ぼかし</string>
     <string name="glass_studio_disabled_note">これらの設定を使うには、インターフェース設定で Liquid Glass をオンにしてください。</string>
+    <string name="glass_studio_look">ガラスの見た目</string>
+    <string name="glass_studio_look_clear">クリア</string>
+    <string name="glass_studio_look_tinted">ティント</string>
     <string name="glass_studio_performance_note">表示パフォーマンスの設定に従います。低スペック端末や省電力モードでは高度な効果をオフにします。</string>
     <string name="glass_studio_refraction">軽い屈折</string>
     <string name="glass_studio_refraction_subtitle">フローティングバーの縁で背景がわずかに曲がります（Android 13 以降）</string>

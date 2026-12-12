@@ -269,6 +269,7 @@ fun LevyraAdaptiveDockSurface(
                 state = glass,
                 blurRadius = DockBlurRadius,
                 groundColor = material.ground,
+                followsLook = true,
                 onDrawFrosted = { drawRect(frostBrush) },
                 onDrawFallback = { drawRect(solidBrush) }
             )

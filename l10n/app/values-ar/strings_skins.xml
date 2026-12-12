@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">التمويه</string>
     <string name="glass_studio_disabled_note">فعّل Liquid Glass في إعدادات الواجهة لاستخدام هذه الخيارات.</string>
+    <string name="glass_studio_look">مظهر الزجاج</string>
+    <string name="glass_studio_look_clear">شفاف</string>
+    <string name="glass_studio_look_tinted">ملوّن</string>
     <string name="glass_studio_performance_note">يتبع إعداد الأداء المرئي: تتوقف التأثيرات المتقدمة على الأجهزة المحدودة وفي وضع توفير البطارية.</string>
     <string name="glass_studio_refraction">انكسار خفيف</string>
     <string name="glass_studio_refraction_subtitle">تنحني الخلفية برفق عند حواف الأشرطة العائمة (Android 13 والأحدث)</string>

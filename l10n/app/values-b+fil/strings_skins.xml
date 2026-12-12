@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Blur</string>
     <string name="glass_studio_disabled_note">I-on ang Liquid Glass sa interface settings para magamit ang mga kontrol na ito.</string>
+    <string name="glass_studio_look">Hitsura ng salamin</string>
+    <string name="glass_studio_look_clear">Malinaw</string>
+    <string name="glass_studio_look_tinted">May kulay</string>
     <string name="glass_studio_performance_note">Sumusunod sa Visual performance: namamatay ang advanced effects sa limitadong device at sa battery saver.</string>
     <string name="glass_studio_refraction">Bahagyang refraction</string>
     <string name="glass_studio_refraction_subtitle">Bahagyang binabaluktot ng gilid ng mga floating bar ang background (Android 13+)</string>

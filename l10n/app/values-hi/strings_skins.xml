@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">धुंधलापन</string>
     <string name="glass_studio_disabled_note">इन विकल्पों के लिए इंटरफ़ेस सेटिंग में Liquid Glass चालू करें।</string>
+    <string name="glass_studio_look">काँच का रूप</string>
+    <string name="glass_studio_look_clear">पारदर्शी</string>
+    <string name="glass_studio_look_tinted">रंगीन</string>
     <string name="glass_studio_performance_note">विज़ुअल परफ़ॉर्मेंस के अनुसार: सीमित डिवाइस और बैटरी सेवर में उन्नत प्रभाव बंद हो जाते हैं।</string>
     <string name="glass_studio_refraction">हल्का अपवर्तन</string>
     <string name="glass_studio_refraction_subtitle">तैरती पट्टियों के किनारे पृष्ठभूमि को हल्का मोड़ते हैं (Android 13+)</string>

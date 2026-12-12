@@ -3924,6 +3924,22 @@ fun LevyraApp(
                                 glassRefraction = glass.refraction
                             )
                         )
+                    },
+                    glassLook = state.interfaceSettings.glassLook,
+                    onGlassLookChange = { look ->
+                        viewModel.setInterfaceSettings(state.interfaceSettings.copy(glassLook = look))
+                    },
+                    onGlassReset = {
+                        val defaults = LevyraGlassStyle()
+                        viewModel.setInterfaceSettings(
+                            state.interfaceSettings.copy(
+                                glassBlur = defaults.blur,
+                                glassTransparency = defaults.transparency,
+                                glassTint = defaults.tint,
+                                glassRefraction = defaults.refraction,
+                                glassLook = LevyraGlassLook.DEFAULT
+                            )
+                        )
                     }
                 )
                 }

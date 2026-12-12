@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Desenfocament</string>
     <string name="glass_studio_disabled_note">Activa Liquid Glass a la configuració de la interfície per fer servir aquests controls.</string>
+    <string name="glass_studio_look">Aspecte del vidre</string>
+    <string name="glass_studio_look_clear">Clar</string>
+    <string name="glass_studio_look_tinted">Tintat</string>
     <string name="glass_studio_performance_note">Segueix el Rendiment visual: els efectes avançats es desactiven en dispositius limitats i amb l\'estalvi de bateria.</string>
     <string name="glass_studio_refraction">Refracció lleugera</string>
     <string name="glass_studio_refraction_subtitle">Les vores de les barres flotants corben el fons (Android 13+)</string>

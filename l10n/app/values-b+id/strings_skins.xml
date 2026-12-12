@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Buram</string>
     <string name="glass_studio_disabled_note">Aktifkan Liquid Glass di setelan antarmuka untuk memakai kontrol ini.</string>
+    <string name="glass_studio_look">Tampilan kaca</string>
+    <string name="glass_studio_look_clear">Jernih</string>
+    <string name="glass_studio_look_tinted">Berwarna</string>
     <string name="glass_studio_performance_note">Mengikuti Performa visual: efek lanjutan nonaktif di perangkat terbatas dan saat penghemat baterai.</string>
     <string name="glass_studio_refraction">Refraksi ringan</string>
     <string name="glass_studio_refraction_subtitle">Tepi bilah mengambang sedikit membelokkan latar (Android 13+)</string>

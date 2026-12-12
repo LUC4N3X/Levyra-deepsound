@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">અસ્પષ્ટતા</string>
     <string name="glass_studio_disabled_note">આ નિયંત્રણોનો ઉપયોગ કરવા માટે ઇન્ટરફેસ સેટિંગ્સમાં લિક્વિડ ગ્લાસ ચાલુ કરો.</string>
+    <string name="glass_studio_look">કાચનો દેખાવ</string>
+    <string name="glass_studio_look_clear">પારદર્શક</string>
+    <string name="glass_studio_look_tinted">રંગીન</string>
     <string name="glass_studio_performance_note">વિઝ્યુઅલ પ્રદર્શનને અનુસરે છે: અદ્યતન અસરો પ્રતિબંધિત ઉપકરણો પર અને બેટરી સેવરમાં બંધ થાય છે.</string>
     <string name="glass_studio_refraction">પ્રકાશ રીફ્રેક્શન</string>
     <string name="glass_studio_refraction_subtitle">ફ્લોટિંગ બારની કિનારીઓ બેકડ્રોપને હળવેથી વાળે છે (Android 13+)</string>

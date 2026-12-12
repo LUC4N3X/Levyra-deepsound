@@ -2173,6 +2173,7 @@ internal fun backupInterfaceSettingsToJson(value: LevyraInterfaceSettings): JSON
     .put("glassBlur", value.glassBlur)
     .put("glassTransparency", value.glassTransparency)
     .put("glassTint", value.glassTint)
+    .put("glassLook", value.glassLook)
     .put("glassRefraction", value.glassRefraction)
     .put("motionArtworkWifiOnly", value.motionArtworkWifiOnly)
     .put("enhanceVideoMetadata", value.enhanceVideoMetadata)
@@ -2250,6 +2251,7 @@ internal fun backupInterfaceSettingsFromJson(
         glassBlur = json.optInt("glassBlur", LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL),
         glassTransparency = json.optInt("glassTransparency", LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL),
         glassTint = json.optInt("glassTint", LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL),
+        glassLook = json.optInt("glassLook", LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL),
         glassRefraction = json.optBoolean("glassRefraction", true),
         motionArtworkWifiOnly = json.optBoolean("motionArtworkWifiOnly", false),
         enhanceVideoMetadata = json.optBoolean("enhanceVideoMetadata", false),

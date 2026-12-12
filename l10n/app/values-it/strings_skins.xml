@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Sfocatura</string>
     <string name="glass_studio_disabled_note">Attiva Liquid Glass nelle impostazioni dell\'interfaccia per usare questi controlli.</string>
+    <string name="glass_studio_look">Aspetto del vetro</string>
+    <string name="glass_studio_look_clear">Trasparente</string>
+    <string name="glass_studio_look_tinted">Colorato</string>
     <string name="glass_studio_performance_note">Segue Prestazioni visive: sui dispositivi limitati e con il risparmio energetico gli effetti avanzati si disattivano.</string>
     <string name="glass_studio_refraction">Rifrazione leggera</string>
     <string name="glass_studio_refraction_subtitle">I bordi delle barre flottanti curvano lo sfondo (Android 13+)</string>

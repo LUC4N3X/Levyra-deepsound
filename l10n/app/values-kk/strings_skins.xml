@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Бұлыңғырлық</string>
     <string name="glass_studio_disabled_note">Бұл параметрлерді пайдалану үшін интерфейс параметрлерінде Liquid Glass-ты қосыңыз.</string>
+    <string name="glass_studio_look">Шыны көрінісі</string>
+    <string name="glass_studio_look_clear">Мөлдір</string>
+    <string name="glass_studio_look_tinted">Боялған</string>
     <string name="glass_studio_performance_note">Визуалды өнімділікке бағынады: әлсіз құрылғыларда және батареяны үнемдеу режимінде кеңейтілген әсерлер өшеді.</string>
     <string name="glass_studio_refraction">Жеңіл сыну</string>
     <string name="glass_studio_refraction_subtitle">Қалқымалы жолақтардың жиектері фонды жұмсақ иеді (Android 13+)</string>

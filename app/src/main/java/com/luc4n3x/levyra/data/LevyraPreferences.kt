@@ -305,6 +305,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_UI_GLASS_BLUR] = normalizedInterface.glassBlur
             mutable[KEY_UI_GLASS_TRANSPARENCY] = normalizedInterface.glassTransparency
             mutable[KEY_UI_GLASS_TINT] = normalizedInterface.glassTint
+            mutable[KEY_UI_GLASS_LOOK] = normalizedInterface.glassLook
             mutable[KEY_UI_GLASS_REFRACTION] = normalizedInterface.glassRefraction
             mutable[KEY_UI_MOTION_ARTWORK_WIFI_ONLY] = normalizedInterface.motionArtworkWifiOnly
             mutable[KEY_UI_ENHANCE_VIDEO_METADATA] = normalizedInterface.enhanceVideoMetadata
@@ -551,6 +552,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_UI_GLASS_BLUR] = normalized.glassBlur
             it[KEY_UI_GLASS_TRANSPARENCY] = normalized.glassTransparency
             it[KEY_UI_GLASS_TINT] = normalized.glassTint
+            it[KEY_UI_GLASS_LOOK] = normalized.glassLook
             it[KEY_UI_GLASS_REFRACTION] = normalized.glassRefraction
             it[KEY_UI_MOTION_ARTWORK_WIFI_ONLY] = normalized.motionArtworkWifiOnly
             it[KEY_UI_ENHANCE_VIDEO_METADATA] = normalized.enhanceVideoMetadata
@@ -1115,6 +1117,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             glassBlur = preferences[KEY_UI_GLASS_BLUR] ?: LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL,
             glassTransparency = preferences[KEY_UI_GLASS_TRANSPARENCY] ?: LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL,
             glassTint = preferences[KEY_UI_GLASS_TINT] ?: LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL,
+            glassLook = preferences[KEY_UI_GLASS_LOOK] ?: LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL,
             glassRefraction = preferences[KEY_UI_GLASS_REFRACTION] ?: true,
             motionArtworkWifiOnly = preferences[KEY_UI_MOTION_ARTWORK_WIFI_ONLY] ?: false,
             enhanceVideoMetadata = preferences[KEY_UI_ENHANCE_VIDEO_METADATA] ?: false,
@@ -1942,6 +1945,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_UI_GLASS_BLUR = intPreferencesKey("ui_glass_blur")
         val KEY_UI_GLASS_TRANSPARENCY = intPreferencesKey("ui_glass_transparency")
         val KEY_UI_GLASS_TINT = intPreferencesKey("ui_glass_tint")
+        val KEY_UI_GLASS_LOOK = intPreferencesKey("ui_glass_look")
         val KEY_UI_GLASS_REFRACTION = booleanPreferencesKey("ui_glass_refraction")
         val KEY_UI_MOTION_ARTWORK_WIFI_ONLY = booleanPreferencesKey("ui_motion_artwork_wifi_only")
         val KEY_UI_ENHANCE_VIDEO_METADATA = booleanPreferencesKey("ui_enhance_video_metadata")

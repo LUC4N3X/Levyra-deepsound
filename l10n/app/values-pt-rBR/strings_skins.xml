@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Desfoque</string>
     <string name="glass_studio_disabled_note">Ative o Liquid Glass nas configurações da interface para usar esses controles.</string>
+    <string name="glass_studio_look">Aparência do vidro</string>
+    <string name="glass_studio_look_clear">Transparente</string>
+    <string name="glass_studio_look_tinted">Colorido</string>
     <string name="glass_studio_performance_note">Segue o desempenho visual: os efeitos avançados são desativados em dispositivos restritos e na economia de bateria.</string>
     <string name="glass_studio_refraction">Refração da luz</string>
     <string name="glass_studio_refraction_subtitle">As bordas da barra flutuante dobram suavemente o cenário (Android 13+)</string>

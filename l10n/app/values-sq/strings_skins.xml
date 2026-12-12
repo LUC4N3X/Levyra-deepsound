@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Turbullimi</string>
     <string name="glass_studio_disabled_note">Aktivizo Liquid Glass te cilësimet e ndërfaqes për t\'i përdorur këto kontrolle.</string>
+    <string name="glass_studio_look">Pamja e xhamit</string>
+    <string name="glass_studio_look_clear">E tejdukshme</string>
+    <string name="glass_studio_look_tinted">E ngjyrosur</string>
     <string name="glass_studio_performance_note">Ndjek Performancën vizuale: efektet e avancuara fiken në pajisjet e kufizuara dhe në kursimin e baterisë.</string>
     <string name="glass_studio_refraction">Përthyerje e lehtë</string>
     <string name="glass_studio_refraction_subtitle">Skajet e shiritave lundrues e përkulin lehtë sfondin (Android 13+)</string>

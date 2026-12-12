@@ -60,6 +60,7 @@ import com.luc4n3x.levyra.feature.recognition.MusicRecognitionService
 import com.luc4n3x.levyra.player.LevyraPipBridge
 import com.luc4n3x.levyra.ui.LevyraApp
 import com.luc4n3x.levyra.ui.LevyraGlassStyle
+import com.luc4n3x.levyra.ui.LevyraGlassLook
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.LocalLevyraGlassStyle
 import com.luc4n3x.levyra.ui.MusicNewsReaderOverlay
@@ -106,6 +107,7 @@ private data class MainActivityUiSlice(
     val startupAnimation: Boolean,
     val liquidGlassEnabled: Boolean,
     val glassStyle: LevyraGlassStyle,
+    val glassLook: Int,
     val showSettings: Boolean,
     val showOnboarding: Boolean,
     val languageCode: String,
@@ -124,6 +126,7 @@ private fun LevyraUiState.toMainActivityUiSlice(): MainActivityUiSlice = MainAct
         tint = interfaceSettings.glassTint,
         refraction = interfaceSettings.glassRefraction
     ),
+    glassLook = interfaceSettings.glassLook,
     showSettings = showSettings,
     showOnboarding = showOnboarding,
     languageCode = languageCode,
@@ -250,6 +253,9 @@ class MainActivity : ComponentActivity() {
         }
 
         val loadedStrings = rememberLevyraStrings(activityUiState.languageCode)
+
+        val storedGlassLook = activityUiState.glassLook
+        LaunchedEffect(storedGlassLook) { LevyraGlassLook.sync(storedGlassLook) }
 
         CompositionLocalProvider(
             LocalLevyraLiquidGlassEnabled provides activityUiState.liquidGlassEnabled,
