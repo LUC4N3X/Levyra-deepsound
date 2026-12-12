@@ -45,6 +45,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.DonationGoalRepository
 import com.luc4n3x.levyra.data.donation.DonationUpdatePrompt
@@ -261,7 +263,7 @@ internal fun DesktopDonationUpdatePrompt(
         )
     }
     LaunchedEffect(current) {
-        if (seenVersion != current) onSeen(current)
+        if (seenVersion != current) withContext(Dispatchers.IO) { onSeen(current) }
     }
     if (!visible) return
     LaunchedEffect(repository) { repository.keepFresh() }

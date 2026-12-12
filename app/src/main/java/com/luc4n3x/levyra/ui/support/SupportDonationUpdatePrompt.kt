@@ -30,7 +30,8 @@ private const val DONATION_UPDATE_PROMPT_DELAY_MS = 1_200L
 internal fun SupportDonationUpdateGate(
     enabled: Boolean,
     languageCode: String,
-    onDecided: (Boolean) -> Unit
+    onDecided: (Boolean) -> Unit,
+    onClosed: () -> Unit
 ) {
     val context = LocalContext.current.applicationContext
     val preferences = remember(context) { LevyraPreferences(context) }
@@ -67,6 +68,7 @@ internal fun SupportDonationUpdateGate(
         onDismiss = {
             due = false
             visible = false
+            onClosed()
         }
     )
 }
