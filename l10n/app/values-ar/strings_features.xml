@@ -1042,8 +1042,12 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">يطوّر Levyra مطوّر واحد، بلا إعلانات ولا تتبع. إذا جعل موسيقاك أفضل، فإن تبرعًا صغيرًا يساعده على الاستمرار.</string>
+    <string name="support_donation_goal_progress">%1$s من %2$s</string>
+    <string name="support_donation_goal_reached">تحقق هدف اليوم. شكرًا لك!</string>
+    <string name="support_donation_goal_resets">يُعاد ضبطه كل يوم عند منتصف الليل بتوقيت UTC</string>
+    <string name="support_donation_goal_supporters">داعمو اليوم: %1$d</string>
+    <string name="support_donation_goal_title">هدف اليوم</string>
     <string name="support_donation_one_time">تبرع لمرة واحدة</string>
-    <string name="support_donation_recurring">شهري أو لمرة واحدة</string>
     <string name="support_donation_subtitle">مجاني، بلا إعلانات ولا تتبع. التبرع يبقيه كذلك.</string>
     <string name="support_donation_title">ادعم Levyra</string>
     <!-- SystemPlayer -->

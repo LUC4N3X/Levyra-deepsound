@@ -1118,8 +1118,12 @@
 
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra is built by one developer, without ads or tracking. If it makes your music better, a small donation helps keep it going.</string>
+    <string name="support_donation_goal_progress">%1$s of %2$s</string>
+    <string name="support_donation_goal_reached">Today’s goal reached. Thank you!</string>
+    <string name="support_donation_goal_resets">Resets every day at midnight UTC</string>
+    <string name="support_donation_goal_supporters">Supporters today: %1$d</string>
+    <string name="support_donation_goal_title">Today’s goal</string>
     <string name="support_donation_one_time">One-time donation</string>
-    <string name="support_donation_recurring">Monthly or one-time</string>
     <string name="support_donation_subtitle">Free, no ads, no tracking. A donation keeps it that way.</string>
     <string name="support_donation_title">Support Levyra</string>
 

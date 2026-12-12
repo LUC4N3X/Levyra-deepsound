@@ -624,6 +624,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
 
                                                 Destination.SETTINGS -> SettingsScreen(
                                                     relayController = model.relayController,
+                                                    donationGoal = model.donationGoal,
                                                     settings = settings,
                                                     dataDirectory = model.paths.root.toString(),
                                                     vlcStatus = vlcStatus,

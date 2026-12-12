@@ -1042,8 +1042,12 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra は一人の開発者が、広告もトラッキングもなしで作っています。音楽体験が良くなったと感じたら、少額の寄付が開発の継続を支えます。</string>
+    <string name="support_donation_goal_progress">%1$s / %2$s</string>
+    <string name="support_donation_goal_reached">今日の目標を達成しました。ありがとうございます！</string>
+    <string name="support_donation_goal_resets">毎日 UTC の午前 0 時にリセットされます</string>
+    <string name="support_donation_goal_supporters">今日のサポーター：%1$d 人</string>
+    <string name="support_donation_goal_title">今日の目標</string>
     <string name="support_donation_one_time">1回限りの寄付</string>
-    <string name="support_donation_recurring">毎月または1回</string>
     <string name="support_donation_subtitle">無料・広告なし・トラッキングなし。寄付がこの形を支えます。</string>
     <string name="support_donation_title">Levyra を支援</string>
     <!-- SystemPlayer -->

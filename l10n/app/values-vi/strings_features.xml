@@ -1042,8 +1042,12 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra do một nhà phát triển duy nhất làm ra, không quảng cáo và không theo dõi. Nếu ứng dụng giúp bạn nghe nhạc tốt hơn, một khoản ủng hộ nhỏ sẽ giúp nó tiếp tục.</string>
+    <string name="support_donation_goal_progress">%1$s / %2$s</string>
+    <string name="support_donation_goal_reached">Đã đạt mục tiêu hôm nay. Cảm ơn bạn!</string>
+    <string name="support_donation_goal_resets">Đặt lại mỗi ngày lúc nửa đêm UTC</string>
+    <string name="support_donation_goal_supporters">Người ủng hộ hôm nay: %1$d</string>
+    <string name="support_donation_goal_title">Mục tiêu hôm nay</string>
     <string name="support_donation_one_time">Ủng hộ một lần</string>
-    <string name="support_donation_recurring">Hằng tháng hoặc một lần</string>
     <string name="support_donation_subtitle">Miễn phí, không quảng cáo, không theo dõi. Một khoản ủng hộ giúp giữ nguyên như vậy.</string>
     <string name="support_donation_title">Ủng hộ Levyra</string>
     <!-- SystemPlayer -->

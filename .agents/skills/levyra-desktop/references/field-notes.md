@@ -27,3 +27,9 @@
   in `$XDG_DATA_HOME/applications`, marked `X-Levyra-AppIcon`, and only ever
   deletes overrides that carry that key. The installer file keeps the default
   icon: it exists before the user chooses one.
+- Shared Compose UI can also come from `app/src/main/java`: list each file
+  with `include(...)` in the `sharedAndroidSources` block of
+  `desktop/app/build.gradle.kts`. The daily donation goal does this with
+  `data/donation/DonationGoal.kt` and `ui/support/DonationGoalVisuals.kt`.
+  Such files may use only OkHttp, `org.json`, coroutines and Compose
+  Multiplatform APIs, never `android.*` or `BuildConfig`.

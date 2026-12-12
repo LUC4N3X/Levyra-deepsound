@@ -35,6 +35,11 @@
   clean base.
 - Bash heredocs containing apostrophes break the command hook here; write files
   with an editor tool or a script file instead.
+- `release-apk.yml` runs on every push to `main` that touches
+  `gradle.properties` or `docs/RELEASE_NOTES.md`. Keep feature flags and
+  endpoint URLs out of `gradle.properties`: use a `buildConfigField` in
+  `app/build.gradle.kts` or a Kotlin constant, so a config change does not
+  start a release build.
 
 ## Issue assistant
 - GitHub Models was retired on 2026-07-30. `models.github.ai` now answers

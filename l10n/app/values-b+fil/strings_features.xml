@@ -1042,8 +1042,12 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Ang Levyra ay gawa ng iisang developer, walang ads at walang tracking. Kung pinapaganda nito ang musika mo, nakakatulong ang maliit na donasyon para magpatuloy ito.</string>
+    <string name="support_donation_goal_progress">%1$s sa %2$s</string>
+    <string name="support_donation_goal_reached">Naabot ang layunin ngayong araw. Salamat!</string>
+    <string name="support_donation_goal_resets">Nagre-reset araw-araw sa hatinggabi UTC</string>
+    <string name="support_donation_goal_supporters">Mga tagasuporta ngayon: %1$d</string>
+    <string name="support_donation_goal_title">Layunin ngayong araw</string>
     <string name="support_donation_one_time">Isang beses na donasyon</string>
-    <string name="support_donation_recurring">Buwanan o isang beses</string>
     <string name="support_donation_subtitle">Libre, walang ads at walang tracking. Pinananatili itong ganito ng donasyon.</string>
     <string name="support_donation_title">Suportahan ang Levyra</string>
     <!-- SystemPlayer -->
