@@ -163,6 +163,7 @@ class HomeViewModel internal constructor(
     fun openExploreGenreChart(zone: ExploreZone) = root.openExploreGenreChart(zone)
     fun openExplorePodcasts() = root.openExplorePodcasts()
     fun openExploreSamples(index: Int) = root.openExploreSamples(index)
+    fun openMoodJourney() = root.openMoodJourney()
     val browseState: StateFlow<LevyraUiState> get() = root.state
     fun selectTab(tab: com.luc4n3x.levyra.domain.LevyraTab) = root.selectTab(tab)
     val appleNewThisWeek: StateFlow<AppleNewThisWeek> get() = root.appleNewThisWeek
