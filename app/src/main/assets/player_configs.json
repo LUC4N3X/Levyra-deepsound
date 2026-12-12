@@ -541,6 +541,8 @@
     "335ce048": { "sig": "da(8,3275,INPUT)", "nClass": "eG", "sts": 20796, "aliases": ["58116b04"] },
     "46119ebb": { "sig": "IJ(2,4215,INPUT)", "nClass": "Jm", "sts": 20797, "aliases": ["b9baa2c5"] },
     "1be9bf70": { "sig": "Mp(2,4215,INPUT)", "nClass": "AG", "sts": 20797, "aliases": ["1b744c91"] },
-    "7b29c0e6": { "sig": "Ro(2,4215,INPUT)", "nClass": "tG", "sts": 20797, "aliases": ["516b1817"] }
+    "7b29c0e6": { "sig": "Ro(2,4215,INPUT)", "nClass": "tG", "sts": 20797, "aliases": ["516b1817"] },
+    "6ec13a02": { "sig": "$h(19,6687,INPUT)", "nClass": "Zh", "sts": 20798, "aliases": ["64f585ca"] },
+    "75013312": { "sig": "Zj(19,6687,INPUT)", "nClass": "Yj", "sts": 20798, "aliases": ["6f46a3e1"] }
   }
 }
