@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T18:28:44Z",
+  "generatedAt": "2026-12-12T00:47:42Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -334,7 +334,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -577,6 +577,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "I Wish It Could Be Christmas Everyday",
       "artist": "Wizzard",
       "album": "I Wish It Could Be Christmas Everyday",
@@ -679,6 +686,13 @@
       "artist": "Kristina, Quevedo, Came Beats",
       "album": "SOY MEJOR 2.0",
       "url": "https://canvaz.scdn.co/upload/licensor/2ihNpZNPbbQ6eQ6usuTcMm/video/7b97c4399cf246bc9fb63c4b15029329.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Sexo Nama",
+      "artist": "Anuel AA, De La Rose",
+      "album": "Real Hasta La Muerte II",
+      "url": "https://canvaz.scdn.co/upload/artist/2R21vXR83lH98kGeO99Y66/video/899e7effb46f45a2b701f6c791100cc4.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1348,7 +1362,7 @@
     },
     {
       "song": "Nada Pra Fazer (Casa das P*)",
-      "artist": "MC GP, Mc Negão Original, MC Ryan SP, Mc IG, MC Meno K, Brenninho VJ, Mc Dena, MC Jvila, Vulgo FK, Aaron Modesto",
+      "artist": "MC GP, Mc Negão Original, MC Ryan SP, Mc Dena, MC Meno K, Brenninho VJ, MC Jvila, Vulgo FK, Aaron Modesto, DJ Glenner",
       "album": "Nada Pra Fazer (Casa das P*)",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4c1f7a08f307498f996aa4d64c513716.cnvs.mp4",
       "scope": "track"
@@ -4357,13 +4371,6 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
@@ -4382,6 +4389,13 @@
       "artist": "Djo",
       "album": "DECIDE",
       "url": "https://canvaz.scdn.co/upload/artist/5p9HO3XC5P3BLxJs5Mtrhm/video/16c466305c364c5ea0859796e1f2a48b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5411,6 +5425,146 @@
       "artist": "Asake",
       "album": "M$NEY",
       "url": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/b75433a590f647d2a2d3a6d2fbd80dda.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Never Left",
+      "artist": "Shubh",
+      "album": "Never Left",
+      "url": "https://canvaz.scdn.co/upload/artist/5r3wPya2PpeTTsXsGhQU8O/video/5a57a4f006dd424dafa4d0b17f5a3f8a.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Chalo Door Kahin",
+      "artist": "Samar Jafri",
+      "album": "Chalo Door Kahin",
+      "url": "https://canvaz.scdn.co/upload/artist/4UjFSd24FZluVytp1sk7qq/video/983c515a220a4b4c8637a012db7f6afd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Brownie",
+      "artist": "Cheema Y, Gur Sidhu",
+      "album": "Area 51",
+      "url": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/bf70ce40d21f4f02aea0171d766992a5.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Deewane",
+      "artist": "Navaan Sandhu, Bir, Daaku",
+      "album": "House Navior",
+      "url": "https://canvaz.scdn.co/upload/artist/6PdJJhJWHFRtoERTQ8JGq1/video/39189ea46d8544d19247e7fd5bf8a85d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Nafrat",
+      "artist": "Darshan Raval",
+      "album": "I Loved You",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/befc7dc566ed465b93088ba85ffecd70.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Jackpot",
+      "artist": "Cheema Y, Gur Sidhu",
+      "album": "Bermuda Triangle",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/187bc1a6e05c494b883ccb341b257995.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Afsos",
+      "artist": "Anuv Jain, AP Dhillon",
+      "album": "Afsos",
+      "url": "https://canvaz.scdn.co/upload/artist/4gdMJYnopf2nEUcanAwstx/video/510518063ac54b8bb55b8028975b8578.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "California Love",
+      "artist": "Cheema Y, Gur Sidhu",
+      "album": "ANYWAY",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/7c8897ff743244a7a78ab75e04adecc9.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "IYKYK",
+      "artist": "Jxggi, Dishant, Sickboi",
+      "album": "Inferno",
+      "url": "https://canvaz.scdn.co/upload/artist/3fD8S8sslhiMSVOdXv8yuG/video/933d53b272e9417987a5e5de229d7714.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Aarzu (with Asim Azhar)",
+      "artist": "Asim Azhar, Noor, Khan, Madhurxo",
+      "album": "Aarzu (with Asim Azhar)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/c6445a2515d64fe1b0ef8a93de1675d3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "XYZ",
+      "artist": "Real Boss, Arvin Beatz",
+      "album": "Xyz",
+      "url": "https://canvaz.scdn.co/upload/artist/7mAbpafXc2MIAZn4ldxEuP/video/d04904cb62684bc9939bf79161c86930.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "High On You",
+      "artist": "Jind Universe",
+      "album": "High On You",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/f03317b5c56c4f4ea52527d571aef57e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hypnotic",
+      "artist": "Deep Dhaliwal, Anker Deol",
+      "album": "Hypnotic",
+      "url": "https://canvaz.scdn.co/upload/artist/0westTqzCnTkVzfHwEsoUy/video/146abc223659475e898ddf897e18412d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Tum Se Tum Tak",
+      "artist": "Niyam",
+      "album": "Tum Se Tum Tak",
+      "url": "https://canvaz.scdn.co/upload/artist/5gSTgaslwP1tp7SO8cHBYL/video/4443f9c481a34de988919e5542386ccd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Tutor",
+      "artist": "Cheema Y, Gur Sidhu",
+      "album": "The Simpsons",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/03ef837f2fc54234a77b0532a274ad29.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hoor",
+      "artist": "Samar Jafri",
+      "album": "Hoor",
+      "url": "https://canvaz.scdn.co/upload/artist/4UjFSd24FZluVytp1sk7qq/video/b17e0ac402c143888c8c10d61b682c5c.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Maand",
+      "artist": "Bayaan, Hasan Raheem, Rovalio",
+      "album": "Safar",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/edac971a48e4476ab25ad4752a69e6cd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Ishqa Ve",
+      "artist": "Zeeshan Ali, Yuvraj Tung, Sandeep Aulakh, Honey Dhillon",
+      "album": "Ishqa Ve",
+      "url": "https://canvaz.scdn.co/upload/artist/7yqoq4MWdw2ZNyAKDqH0fE/video/56d138376a8e4e93867334d5287e276e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Boyfriend",
+      "artist": "Karan Aujla, Ikky",
+      "album": "P-POP CULTURE",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/12b061440782441cb42606bd1bf8e5a3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Banda Bamb",
+      "artist": "Jordan Sandhu, Gur Sidhu, Kaptaan",
+      "album": "FYI (For Your Information)",
+      "url": "https://canvaz.scdn.co/upload/artist/3TozxPbDes76aGFdfv7PMv/video/35463a27ac014ad099b05aaac39d3c5d.cnvs.mp4",
       "scope": "track"
     },
     {
