@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T06:35:20Z",
+  "generatedAt": "2026-12-12T12:30:07Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -290,9 +290,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -334,7 +334,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -416,9 +416,9 @@
       "scope": "track"
     },
     {
-      "song": "Deck The Hall",
+      "song": "Deck The Hall - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
@@ -523,7 +523,7 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "Man I Need",
+      "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
@@ -577,16 +577,16 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "Man I Need",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -3575,7 +3575,7 @@
     {
       "song": "Teri Deewani",
       "artist": "Kailash Kher, Paresh Kamath, Naresh Kamath",
-      "album": "Teri Deewani",
+      "album": "Kailasa",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/81fe6ef042094467a00fd5b1c528ab54.cnvs.mp4",
       "scope": "track"
     },
@@ -4378,6 +4378,13 @@
       "scope": "track"
     },
     {
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
@@ -4403,13 +4410,6 @@
       "artist": "Djo",
       "album": "DECIDE",
       "url": "https://canvaz.scdn.co/upload/artist/5p9HO3XC5P3BLxJs5Mtrhm/video/16c466305c364c5ea0859796e1f2a48b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4665,6 +4665,13 @@
       "scope": "track"
     },
     {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Rudolph The Red-Nosed Reindeer",
       "artist": "Dean Martin",
       "album": "A Winter Romance",
@@ -4872,13 +4879,6 @@
       "artist": "Drake",
       "album": "ICEMAN",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/5437f00285c0451396ecd3c36344bcb7.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5932,9 +5932,9 @@
       "scope": "track"
     },
     {
-      "song": "LOS ANORMALES (feat. Yomo) - Remix",
+      "song": "LOS ANORMALES - Remix",
       "artist": "Farruko, Wisin, Hanzel La H, Yomo",
-      "album": "LOS ANORMALES (feat. Yomo) [Remix]",
+      "album": "LOS ANORMALES (Remix)",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/60e3564b03ab45c2bd2c11ea5de58105.cnvs.mp4",
       "scope": "track"
     },
