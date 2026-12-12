@@ -33,20 +33,20 @@ async function goal(env) {
   });
 }
 
-async function kofi(request, env) {
-  let payload;
+async function readKofiPayload(request) {
   try {
     const contentType = request.headers.get("content-type") ?? "";
-    if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
-      const form = await request.formData();
-      payload = JSON.parse(String(form.get("data") ?? ""));
-    } else {
-      payload = await request.json();
-    }
+    const isForm = contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data");
+    const payload = isForm ? JSON.parse(String((await request.formData()).get("data") ?? "")) : await request.json();
+    return payload && typeof payload === "object" ? payload : null;
   } catch {
-    return reply(400, "malformed");
+    return null;
   }
-  if (!payload || typeof payload !== "object") return reply(400, "malformed");
+}
+
+async function kofi(request, env) {
+  const payload = await readKofiPayload(request);
+  if (!payload) return reply(400, "malformed");
   if (!env.KOFI_VERIFICATION_TOKEN || !safeEqual(String(payload.verification_token ?? ""), env.KOFI_VERIFICATION_TOKEN)) {
     return reply(401, "unauthorized");
   }
