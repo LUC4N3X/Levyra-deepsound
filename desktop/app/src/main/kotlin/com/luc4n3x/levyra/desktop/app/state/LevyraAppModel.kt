@@ -63,7 +63,8 @@ class LevyraAppModel internal constructor(
     val youtubeMusicAccounts: DesktopYoutubeMusicAccounts,
     val browserCookieImport: BrowserCookieImport,
     val playlistSync: DesktopPlaylistSync,
-    val relayController: RelayController
+    val relayController: RelayController,
+    val donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository
 ) {
     private val destinationState = MutableStateFlow(Destination.HOME)
     private val previousDestination = MutableStateFlow(Destination.HOME)

@@ -267,7 +267,13 @@ class AppContainer {
         youtubeMusicAccounts = youtubeMusicAccounts,
         browserCookieImport = browserCookieImport,
         playlistSync = playlistSync,
-        relayController = relayController
+        relayController = relayController,
+        donationGoal = com.luc4n3x.levyra.data.donation.DonationGoalRepository(
+            client = ExtractorHttp.client,
+            url = com.luc4n3x.levyra.data.donation.DONATION_GOAL_URL,
+            userAgent = desktopUserAgent,
+            scope = scope
+        )
     )
 
     init {

@@ -68,6 +68,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.rememberLevyraStrings
 import com.luc4n3x.levyra.ui.support.RemoteAnnouncementGate
 import com.luc4n3x.levyra.ui.support.LevyraSupportPromptGate
+import com.luc4n3x.levyra.ui.support.SupportDonationUpdateGate
 import com.luc4n3x.levyra.ui.splash.FluidPulseLaunch
 import com.luc4n3x.levyra.launcher.LauncherIconSwitcher
 import com.luc4n3x.levyra.domain.LevyraAppIcon
@@ -213,6 +214,8 @@ class MainActivity : ComponentActivity() {
         fluidPulseRequested: Boolean
     ) {
         var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        var donationPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        var donationPromptClosed by rememberSaveable { mutableStateOf(false) }
         val termsRequired by viewModel.termsRequired.collectAsStateWithLifecycle()
         val fluidPulse = rememberFluidPulseSplashState(
             requested = fluidPulseRequested,
@@ -270,12 +273,19 @@ class MainActivity : ComponentActivity() {
         }
         RemoteAnnouncementGate(
             enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
-                !activityUiState.showSettings && supportPromptThisLaunch == false,
+                !activityUiState.showSettings && (supportPromptThisLaunch == false || donationPromptClosed),
             languageCode = activityUiState.languageCode
+        )
+        SupportDonationUpdateGate(
+            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+                !activityUiState.showSettings,
+            languageCode = activityUiState.languageCode,
+            onDecided = { show -> donationPromptThisLaunch = show },
+            onClosed = { donationPromptClosed = true }
         )
         LevyraSupportPromptGate(
             enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
-                !activityUiState.showSettings,
+                !activityUiState.showSettings && donationPromptThisLaunch == false,
             languageCode = activityUiState.languageCode,
             onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
             onClosed = { supportPromptThisLaunch = false }

@@ -1042,10 +1042,15 @@
     <string name="support_unexpected_close">Levyra si è chiusa inaspettatamente. Abbiamo preparato un report che può aiutare a risolvere il problema.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra è sviluppata da una sola persona, senza pubblicità né tracciamento. Se rende migliore la tua musica, una piccola donazione aiuta a farla crescere.</string>
+    <string name="support_donation_goal_progress">%1$s su %2$s</string>
+    <string name="support_donation_goal_reached">Obiettivo di oggi raggiunto. Grazie!</string>
+    <string name="support_donation_goal_resets">Si azzera ogni giorno a mezzanotte UTC</string>
+    <string name="support_donation_goal_supporters">Sostenitori di oggi: %1$d</string>
+    <string name="support_donation_goal_title">Obiettivo di oggi</string>
     <string name="support_donation_one_time">Donazione singola</string>
-    <string name="support_donation_recurring">Mensile o una tantum</string>
     <string name="support_donation_subtitle">Gratis, senza pubblicità né tracciamento. Una donazione la mantiene così.</string>
     <string name="support_donation_title">Sostieni Levyra</string>
+    <string name="support_donation_update_badge">Aggiornato alla %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">USCITE DISPONIBILI</string>
     <string name="system_player_bluetooth">Bluetooth</string>

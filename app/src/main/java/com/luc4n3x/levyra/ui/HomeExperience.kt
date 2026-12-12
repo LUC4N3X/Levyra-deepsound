@@ -239,11 +239,20 @@ internal fun homeChipZones(strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings): L
 }
 
 internal const val DEFAULT_MOODS_CHIP = "default:moods"
+private const val DEFAULT_MOOD_JOURNEY_CHIP = "default:mood-journey"
 private const val DEFAULT_SAMPLES_CHIP = com.luc4n3x.levyra.domain.EXPLORE_SAMPLES_REQUEST + "0"
 
 internal fun defaultHomeChipZones(strings: com.luc4n3x.levyra.ui.i18n.LevyraStrings): List<ExploreZone> = listOf(
     ExploreZone(com.luc4n3x.levyra.domain.EXPLORE_PODCASTS_REQUEST, com.luc4n3x.levyra.ui.i18n.podcastCopy(strings.code).title, "", "", 0, 0),
     ExploreZone(DEFAULT_MOODS_CHIP, strings.exploreMoods, "", "", 0, 0),
+    ExploreZone(
+        DEFAULT_MOOD_JOURNEY_CHIP,
+        com.luc4n3x.levyra.ui.i18n.smartMusicCopy(strings.code)[com.luc4n3x.levyra.ui.i18n.SmartMusicText.MoodTitle],
+        "",
+        "",
+        0,
+        0
+    ),
     ExploreZone(DEFAULT_SAMPLES_CHIP, strings.exploreSamples, "", "", 0, 0)
 )
 
@@ -251,6 +260,7 @@ internal fun com.luc4n3x.levyra.viewmodel.HomeViewModel.openHomeChip(zone: Explo
     when (zone.id) {
         com.luc4n3x.levyra.domain.EXPLORE_PODCASTS_REQUEST -> openExplorePodcasts()
         DEFAULT_SAMPLES_CHIP -> openExploreSamples(0)
+        DEFAULT_MOOD_JOURNEY_CHIP -> openMoodJourney()
         else -> openExploreZone(zone)
     }
 }

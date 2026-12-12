@@ -95,7 +95,8 @@ fun SettingsScreen(
     youtubeMusicAccounts: DesktopYoutubeMusicAccounts? = null,
     browserCookieImport: BrowserCookieImport? = null,
     playlistSync: com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync? = null,
-    relayController: RelayController? = null
+    relayController: RelayController? = null,
+    donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository? = null
 ) {
     val strings = LocalStrings.current
 
@@ -155,6 +156,11 @@ fun SettingsScreen(
         }
         item(key = "settings-system-$page") {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { SettingsSystemPages(page, strings, settings, dataDirectory, vlcStatus, appVersion, audioOutputDevices, audioOutputDeviceMissing, onUpdate, onBrowseVlc, onVerifyVlc, onOpenDataFolder, onRefreshAudioOutputDevices, onImportPhoneBackup) }
+        }
+        if (page == SettingsPage.ABOUT && donationGoal != null) {
+            item(key = "settings-donations") {
+                DesktopSupportDonationCard(strings.languageCode, donationGoal)
+            }
         }
     }
     }

@@ -1042,10 +1042,15 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra ప్రకటనలు లేదా ట్రాకింగ్ లేకుండా ఒక డెవలపర్ ద్వారా నిర్మించబడింది. ఇది మీ సంగీతాన్ని మెరుగుపరచినట్లయితే, చిన్న విరాళం దానిని కొనసాగించడంలో సహాయపడుతుంది.</string>
+    <string name="support_donation_goal_progress">%2$sలో %1$s</string>
+    <string name="support_donation_goal_reached">నేటి లక్ష్యం చేరుకున్నాం. ధన్యవాదాలు!</string>
+    <string name="support_donation_goal_resets">ప్రతిరోజూ UTC అర్ధరాత్రి రీసెట్ అవుతుంది</string>
+    <string name="support_donation_goal_supporters">నేటి మద్దతుదారులు: %1$d</string>
+    <string name="support_donation_goal_title">నేటి లక్ష్యం</string>
     <string name="support_donation_one_time">ఒక్కసారి విరాళం</string>
-    <string name="support_donation_recurring">నెలవారీ లేదా ఒక సారి</string>
     <string name="support_donation_subtitle">ఉచితం, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. విరాళం దానిని అలాగే ఉంచుతుంది.</string>
     <string name="support_donation_title">మద్దతు Levyra</string>
+    <string name="support_donation_update_badge">%1$sకి అప్‌డేట్ అయింది</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">అందుబాటులో ఉన్న అవుట్‌పుట్‌లు</string>
     <string name="system_player_bluetooth">Bluetooth</string>

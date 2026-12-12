@@ -1042,10 +1042,15 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyra는 한 명의 개발자가 광고와 추적 없이 만들고 있습니다. 음악 생활이 더 좋아졌다면, 작은 후원이 계속 개발하는 데 힘이 됩니다.</string>
+    <string name="support_donation_goal_progress">%2$s 중 %1$s</string>
+    <string name="support_donation_goal_reached">오늘의 목표를 달성했어요. 감사합니다!</string>
+    <string name="support_donation_goal_resets">매일 UTC 자정에 초기화됩니다</string>
+    <string name="support_donation_goal_supporters">오늘의 후원자: %1$d명</string>
+    <string name="support_donation_goal_title">오늘의 목표</string>
     <string name="support_donation_one_time">일회성 후원</string>
-    <string name="support_donation_recurring">매월 또는 일회성</string>
     <string name="support_donation_subtitle">무료, 광고 없음, 추적 없음. 후원이 이를 지켜 줍니다.</string>
     <string name="support_donation_title">Levyra 후원하기</string>
+    <string name="support_donation_update_badge">%1$s(으)로 업데이트됨</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

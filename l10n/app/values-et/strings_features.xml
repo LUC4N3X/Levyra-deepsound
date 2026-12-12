@@ -1042,10 +1042,15 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">Levyrat teeb üks arendaja, ilma reklaami ja jälgimiseta. Kui see teeb su muusika paremaks, aitab väike annetus sel jätkata.</string>
+    <string name="support_donation_goal_progress">%1$s / %2$s</string>
+    <string name="support_donation_goal_reached">Tänane eesmärk on täis. Aitäh!</string>
+    <string name="support_donation_goal_resets">Lähtestub iga päev keskööl UTC järgi</string>
+    <string name="support_donation_goal_supporters">Toetajaid täna: %1$d</string>
+    <string name="support_donation_goal_title">Tänane eesmärk</string>
     <string name="support_donation_one_time">Ühekordne annetus</string>
-    <string name="support_donation_recurring">Igakuine või ühekordne</string>
     <string name="support_donation_subtitle">Tasuta, ilma reklaami ja jälgimiseta. Annetus hoiab selle nii.</string>
     <string name="support_donation_title">Toeta Levyrat</string>
+    <string name="support_donation_update_badge">Uuendatud versioonile %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SAADAOLEVAD VÄLJUNDID</string>
     <string name="system_player_bluetooth">Bluetooth</string>

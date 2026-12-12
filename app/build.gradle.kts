@@ -192,6 +192,7 @@ android {
         buildConfigField("String", "YOUTUBE_INNERTUBE_API_KEY", buildConfigString(youtubeInnertubeApiKey))
         buildConfigField("String", "CANVAS_RESOLVER_URL", buildConfigString(canvasResolverUrl))
         buildConfigField("String", "CANVAS_CLIENT_KEY", buildConfigString(canvasClientKey))
+        buildConfigField("boolean", "DONATION_GOAL_ENABLED", (!isFdroidBuild).toString())
         buildConfigField("String", "LASTFM_API_KEY", buildConfigString(lastFmApiKey))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

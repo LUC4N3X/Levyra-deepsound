@@ -13,6 +13,7 @@ class SettingsStore(private val store: JsonFileStore<DesktopSettings>) {
 
     val current: DesktopSettings get() = state.value
 
+    @Synchronized
     fun update(transform: (DesktopSettings) -> DesktopSettings) {
         val updated = transform(state.value).sanitized()
         if (updated == state.value) return

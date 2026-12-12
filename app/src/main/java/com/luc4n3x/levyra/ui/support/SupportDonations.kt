@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Coffee
-import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,9 +31,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,25 +56,63 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.luc4n3x.levyra.BuildConfig
+import com.luc4n3x.levyra.data.donation.DONATION_GOAL_URL
+import com.luc4n3x.levyra.data.donation.DonationGoal
+import com.luc4n3x.levyra.data.donation.DonationGoalRepository
+import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationCopy
-
-private val donationHeart = Color(0xFFEA4AAA)
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 private data class DonationChannel(
     val name: String,
     val url: String,
     val icon: ImageVector,
-    val accent: Color,
-    val recurring: Boolean
+    val accent: Color
 )
 
 private val donationChannels = listOf(
-    DonationChannel("GitHub Sponsors", "https://github.com/sponsors/LUC4N3X", Icons.Rounded.Favorite, donationHeart, recurring = true),
-    DonationChannel("Ko-fi", "https://ko-fi.com/luc4n3x", Icons.Rounded.LocalCafe, Color(0xFF29ABE0), recurring = false),
-    DonationChannel("Buy Me a Coffee", "https://buymeacoffee.com/luc4n3x", Icons.Rounded.Coffee, Color(0xFFFFDD00), recurring = false)
+    DonationChannel("Ko-fi", "https://ko-fi.com/luc4n3x", Icons.Rounded.LocalCafe, Color(0xFF29ABE0)),
+    DonationChannel("Buy Me a Coffee", "https://buymeacoffee.com/luc4n3x", Icons.Rounded.Coffee, Color(0xFFFFDD00))
 )
+
+internal object DonationGoalSource {
+    @Volatile
+    private var instance: DonationGoalRepository? = null
+
+    fun get(context: Context): DonationGoalRepository = instance ?: synchronized(this) {
+        instance ?: DonationGoalRepository(
+            client = LevyraHttpClientFactory.feeds(context.applicationContext).newBuilder()
+                .connectTimeout(3, TimeUnit.SECONDS)
+                .readTimeout(4, TimeUnit.SECONDS)
+                .callTimeout(5, TimeUnit.SECONDS)
+                .build(),
+            url = if (BuildConfig.DONATION_GOAL_ENABLED) DONATION_GOAL_URL else "",
+            userAgent = "LEVYRA/${BuildConfig.VERSION_NAME}",
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        ).also { instance = it }
+    }
+}
+
+@Composable
+internal fun rememberDonationGoal(): DonationGoal? {
+    val context = LocalContext.current
+    val repository = remember(context) { DonationGoalSource.get(context) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(repository, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { repository.keepFresh() }
+    }
+    val goal by repository.goal.collectAsState()
+    return goal
+}
 
 @Composable
 fun SupportDonationSettingsCard(
@@ -81,13 +121,14 @@ fun SupportDonationSettingsCard(
 ) {
     val copy = remember(languageCode) { supportDonationCopy(languageCode) }
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
+    val goal = rememberDonationGoal()
     val scheme = MaterialTheme.colorScheme
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
             .clip(DonationCardShape)
-            .background(donationHeart.copy(alpha = 0.10f))
+            .background(DonationHeart.copy(alpha = 0.10f))
             .clickable(role = Role.Button, onClickLabel = copy.title) { sheetOpen = true }
             .heightIn(min = 72.dp)
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -97,10 +138,10 @@ fun SupportDonationSettingsCard(
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .background(donationHeart.copy(alpha = 0.18f), CircleShape),
+                .background(DonationHeart.copy(alpha = 0.18f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Rounded.VolunteerActivism, contentDescription = null, tint = donationHeart, modifier = Modifier.size(24.dp))
+            Icon(Icons.Rounded.VolunteerActivism, contentDescription = null, tint = DonationHeart, modifier = Modifier.size(24.dp))
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
@@ -119,16 +160,26 @@ fun SupportDonationSettingsCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
+            if (goal != null) {
+                DonationGoalBar(goal, languageCode, copy, Modifier.padding(top = 8.dp))
+            }
         }
     }
     if (sheetOpen) {
-        SupportDonationSheet(copy, languageCode) { sheetOpen = false }
+        SupportDonationSheet(copy, languageCode, goal) { sheetOpen = false }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SupportDonationSheet(copy: SupportDonationCopy, languageCode: String, onDismiss: () -> Unit) {
+internal fun SupportDonationSheet(
+    copy: SupportDonationCopy,
+    languageCode: String,
+    goal: DonationGoal?,
+    badge: String? = null,
+    laterLabel: String? = null,
+    onDismiss: () -> Unit
+) {
     val context = LocalContext.current
     val failure = remember(languageCode) { LevyraStrings.forCode(languageCode).cannotOpenExternalLink }
     val scheme = MaterialTheme.colorScheme
@@ -147,15 +198,34 @@ private fun SupportDonationSheet(copy: SupportDonationCopy, languageCode: String
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(72.dp)
-                    .background(donationHeart.copy(alpha = 0.14f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Rounded.VolunteerActivism, contentDescription = null, tint = donationHeart, modifier = Modifier.size(36.dp))
+            if (badge != null) {
+                Text(
+                    text = badge,
+                    color = DonationHeart,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(DonationHeart.copy(alpha = 0.14f))
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
+                )
+                Spacer(Modifier.height(18.dp))
             }
-            Spacer(Modifier.height(16.dp))
+            if (goal != null) {
+                DonationGoalRing(goal, languageCode, copy)
+                Spacer(Modifier.height(20.dp))
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .background(DonationHeart.copy(alpha = 0.14f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.VolunteerActivism, contentDescription = null, tint = DonationHeart, modifier = Modifier.size(36.dp))
+                }
+                Spacer(Modifier.height(16.dp))
+            }
             Text(
                 text = copy.title,
                 color = scheme.onSurface,
@@ -175,12 +245,15 @@ private fun SupportDonationSheet(copy: SupportDonationCopy, languageCode: String
             Spacer(Modifier.height(22.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 donationChannels.forEach { channel ->
-                    DonationChannelRow(
-                        channel = channel,
-                        detail = if (channel.recurring) copy.recurring else copy.oneTime
-                    ) {
+                    DonationChannelRow(channel = channel, detail = copy.oneTime) {
                         openDonationLink(context, channel.url, failure)
                     }
+                }
+            }
+            if (laterLabel != null) {
+                Spacer(Modifier.height(8.dp))
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(laterLabel, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
             }
         }

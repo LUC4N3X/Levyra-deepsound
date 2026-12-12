@@ -1042,10 +1042,15 @@
     <string name="support_unexpected_close">Levyra closed unexpectedly. We prepared a report that can help resolve the problem.</string>
     <!-- SupportDonation -->
     <string name="support_donation_body">O Levyra é feito por um único programador, sem anúncios nem rastreio. Se torna a sua música melhor, um pequeno donativo ajuda a mantê-lo vivo.</string>
+    <string name="support_donation_goal_progress">%1$s de %2$s</string>
+    <string name="support_donation_goal_reached">Objetivo de hoje alcançado. Obrigado!</string>
+    <string name="support_donation_goal_resets">Reinicia todos os dias à meia-noite UTC</string>
+    <string name="support_donation_goal_supporters">Apoiantes hoje: %1$d</string>
+    <string name="support_donation_goal_title">Objetivo de hoje</string>
     <string name="support_donation_one_time">Donativo único</string>
-    <string name="support_donation_recurring">Mensal ou pontual</string>
     <string name="support_donation_subtitle">Gratuito, sem anúncios nem rastreio. Um donativo mantém-no assim.</string>
     <string name="support_donation_title">Apoiar o Levyra</string>
+    <string name="support_donation_update_badge">Atualizado para a %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SAÍDAS DISPONÍVEIS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

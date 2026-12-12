@@ -417,6 +417,12 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         store.commit { it[KEY_SUPPORT_PROMPT_FINISHED] = true }
     }
 
+    fun donationPromptVersion(): String = read { it[KEY_DONATION_PROMPT_VERSION].orEmpty() }
+
+    fun setDonationPromptVersion(version: String) {
+        write { it[KEY_DONATION_PROMPT_VERSION] = version }
+    }
+
     fun tastes(): Set<String> = read { it[KEY_TASTES].orEmpty() }
 
     fun userName(): String = read { it[KEY_USER_NAME].orEmpty() }
@@ -1785,6 +1791,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_SUPPORT_PROMPT_OPENS = intPreferencesKey("support_prompt_opens")
         val KEY_SUPPORT_PROMPT_LAST_OPEN_AT = longPreferencesKey("support_prompt_last_open_at")
         val KEY_SUPPORT_PROMPT_FINISHED = booleanPreferencesKey("support_prompt_finished")
+        val KEY_DONATION_PROMPT_VERSION = stringPreferencesKey("donation_prompt_version")
         val KEY_TASTES = stringSetPreferencesKey("tastes")
         val KEY_SEARCH_HIDDEN_LISTENS = stringSetPreferencesKey("search_hidden_listens")
         val KEY_LAST_TRACK = stringPreferencesKey("last_track")

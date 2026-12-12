@@ -73,6 +73,7 @@ import com.luc4n3x.levyra.desktop.app.ui.screens.ArtistScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.CollectionScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.CuratedPlaylistsScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.DiscoveryDeckScreen
+import com.luc4n3x.levyra.desktop.app.ui.screens.DesktopDonationUpdatePrompt
 import com.luc4n3x.levyra.desktop.app.ui.screens.ExploreScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.HomeScreen
 import com.luc4n3x.levyra.desktop.app.ui.screens.LibraryScreen
@@ -264,13 +265,20 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                     language = language,
                                     selectedTasteIds = tastes,
                                     contentCountry = country,
-                                    onboardingCompleted = true
+                                    onboardingCompleted = true,
+                                    donationPromptVersion = AppInfo.version()
                                 )
                             }
                             model.navigate(Destination.HOME)
                         }
                     )
                 } else {
+                    DesktopDonationUpdatePrompt(
+                        languageTag = strings.languageCode,
+                        repository = model.donationGoal,
+                        seenVersion = settings.donationPromptVersion,
+                        onSeen = { version -> model.updateSettings { it.copy(donationPromptVersion = version) } }
+                    )
                     BoxWithConstraints(
                         modifier = Modifier
                             .fillMaxSize()
@@ -624,6 +632,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
 
                                                 Destination.SETTINGS -> SettingsScreen(
                                                     relayController = model.relayController,
+                                                    donationGoal = model.donationGoal,
                                                     settings = settings,
                                                     dataDirectory = model.paths.root.toString(),
                                                     vlcStatus = vlcStatus,

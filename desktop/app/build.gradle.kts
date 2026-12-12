@@ -74,6 +74,8 @@ kotlin {
                 srcDir(rootProject.file("../providers/$it/android/src/main/java"))
             }
             include("com/luc4n3x/levyra/ui/i18n/**/*.kt")
+            include("com/luc4n3x/levyra/data/donation/DonationGoal.kt")
+            include("com/luc4n3x/levyra/ui/support/DonationGoalVisuals.kt")
             include("com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt")
             include("com/luc4n3x/levyra/ui/theme/LevyraTypeRhythm.kt")
             include("com/luc4n3x/levyra/update/AppUpdateProgress.kt")
