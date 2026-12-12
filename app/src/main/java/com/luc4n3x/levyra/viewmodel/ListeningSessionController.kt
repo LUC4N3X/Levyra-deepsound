@@ -101,6 +101,7 @@ internal class ListeningSessionController(
     fun flushListenSessionBlocking() {
         val session = takeListenSession() ?: return
         listeningPulseStore.recordSync(session.track, session.listenedMs, session.completed, session.startedAt)
+        scrobbling.scrobbleBlocking(session.track, session.startedAt, session.listenedMs)
     }
 
     fun maybePersistListenSession() {

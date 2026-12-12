@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.feature.scrobbling
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.data.security.AndroidKeystoreCredentialStore
 import com.luc4n3x.levyra.domain.Track
+import java.io.IOException
 import java.math.BigInteger
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
@@ -11,7 +12,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
@@ -32,8 +35,12 @@ interface ScrobbleProvider {
     fun clear()
 }
 
-class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialStore) : ScrobbleProvider {
+class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialStore) : QueuedScrobbleProvider {
     override val id = "lastfm"
+    override val maxBatchSize = LAST_FM_MAX_BATCH
+    override val maxListenAgeMs = LAST_FM_MAX_LISTEN_AGE_MS
+
+    override fun accountKey(): String? = if (isConfigured()) credentials.read(KEY_SESSION)?.let { scrobbleAccountKey(id, it) } else null
 
     override fun isConfigured(): Boolean = credentials.read(LAST_FM_API_SLOT) != null &&
         credentials.read(LAST_FM_SECRET_SLOT) != null && credentials.read(KEY_SESSION) != null
@@ -96,8 +103,23 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
         submit("track.updateNowPlaying", listen, emptyMap())
     }
 
-    override suspend fun scrobble(listen: ScrobbleListen) {
-        submit("track.scrobble", listen, mapOf("timestamp" to (listen.startedAtMs / 1000L).toString()))
+    override suspend fun submitBatch(accountKey: String, listens: List<ScrobbleListen>): ScrobbleBatchResult = withContext(Dispatchers.IO) {
+        val session = credentials.read(KEY_SESSION)
+        if (session == null || scrobbleAccountKey(id, session) != accountKey) return@withContext ScrobbleBatchResult.Unauthorized
+        val request = signedRequest("track.scrobble", lastFmBatchParameters(listens), session) ?: return@withContext ScrobbleBatchResult.Unauthorized
+        try {
+            val reply = execute(request, MAX_LIBRARY_RESPONSE_BYTES)
+            val result = lastFmBatchResult(reply.httpCode, reply.errorCode, reply.root?.has("scrobbles") == true)
+            if (reply.errorCode == 9 && credentials.read(KEY_SESSION) == session) credentials.clear(KEY_SESSION)
+            result
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: IOException) {
+            ScrobbleBatchResult.RetryLater()
+        } catch (error: Throwable) {
+            Timber.w("Last.fm batch scrobble failed: %s", error.javaClass.simpleName)
+            ScrobbleBatchResult.RetryLater()
+        }
     }
 
     override fun clear() = credentials.clear(LAST_FM_API_SLOT, LAST_FM_SECRET_SLOT, KEY_SESSION, KEY_ACCOUNT, KEY_PENDING_TOKEN)
@@ -114,9 +136,40 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
     ): JSONObject? = withContext(Dispatchers.IO) { callOnIo(method, parameters, maxResponseBytes) }
 
     private suspend fun callOnIo(method: String, parameters: Map<String, String>, maxResponseBytes: Long): JSONObject? {
+        val request = signedRequest(method, parameters) ?: return null
+        try {
+            repeat(2) { attempt ->
+                val reply = execute(request, maxResponseBytes)
+                val root = reply.root ?: return null
+                val errorCode = reply.errorCode ?: 0
+                if (errorCode == 9) {
+                    credentials.clear(KEY_SESSION)
+                    return null
+                }
+                if (reply.httpCode in 200..299 && errorCode == 0) return root
+                if (attempt == 1 || errorCode !in TRANSIENT_CODES) return null
+                delay(400L)
+            }
+            return null
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Throwable) {
+            return null
+        }
+    }
+
+    private class LastFmReply(val httpCode: Int, val root: JSONObject?) {
+        val errorCode: Int? get() = root?.optInt("error", 0)
+    }
+
+    private fun execute(request: Request, maxResponseBytes: Long): LastFmReply =
+        LevyraHttpClientFactory.externalIntegrations().newCall(request).execute().use { response ->
+            LastFmReply(response.code, response.body.jsonPayload(maxResponseBytes)?.let(::JSONObject))
+        }
+
+    private fun signedRequest(method: String, parameters: Map<String, String>, session: String? = credentials.read(KEY_SESSION)): Request? {
         val apiCredential = credentials.read(LAST_FM_API_SLOT) ?: return null
         val signingCredential = credentials.read(LAST_FM_SECRET_SLOT) ?: return null
-        val session = credentials.read(KEY_SESSION)
         val sessionParameters = if (method == "auth.getToken" || method == "auth.getSession" || session == null) {
             emptyMap()
         } else {
@@ -129,27 +182,7 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
             add("api_sig", signature)
             add("format", "json")
         }.build()
-        val request = Request.Builder().url(LAST_FM_URL).post(body).build()
-        try {
-            repeat(2) { attempt ->
-                LevyraHttpClientFactory.externalIntegrations().newCall(request).execute().use { response ->
-                    val root = JSONObject(response.body.jsonPayload(maxResponseBytes) ?: return null)
-                    val errorCode = root.optInt("error", 0)
-                    if (errorCode == 9) {
-                        credentials.clear(KEY_SESSION)
-                        return null
-                    }
-                    if (response.isSuccessful && errorCode == 0) return root
-                    if (attempt == 1 || errorCode !in TRANSIENT_CODES) return null
-                }
-                delay(400L)
-            }
-            return null
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: Throwable) {
-            return null
-        }
+        return Request.Builder().url(LAST_FM_URL).post(body).build()
     }
 
     private fun trackParameters(listen: ScrobbleListen): Map<String, String> = buildMap {
@@ -172,8 +205,12 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
     }
 }
 
-class ListenBrainzScrobbleProvider(private val credentials: AndroidKeystoreCredentialStore) : ScrobbleProvider {
+class ListenBrainzScrobbleProvider(private val credentials: AndroidKeystoreCredentialStore) : QueuedScrobbleProvider {
     override val id = "listenbrainz"
+    override val maxBatchSize = LISTEN_BRAINZ_MAX_BATCH
+    override val maxListenAgeMs: Long? = null
+
+    override fun accountKey(): String? = credentials.read(LISTEN_BRAINZ_CREDENTIAL_SLOT)?.let { scrobbleAccountKey(id, it) }
 
     override fun isConfigured(): Boolean = credentials.read(LISTEN_BRAINZ_CREDENTIAL_SLOT) != null
 
@@ -200,14 +237,33 @@ class ListenBrainzScrobbleProvider(private val credentials: AndroidKeystoreCrede
 
     override suspend fun nowPlaying(listen: ScrobbleListen) = submit("playing_now", listen)
 
-    override suspend fun scrobble(listen: ScrobbleListen) = submit("single", listen)
+    override suspend fun submitBatch(accountKey: String, listens: List<ScrobbleListen>): ScrobbleBatchResult = withContext(Dispatchers.IO) {
+        val credentialValue = credentials.read(LISTEN_BRAINZ_CREDENTIAL_SLOT)
+        if (credentialValue == null || scrobbleAccountKey(id, credentialValue) != accountKey) return@withContext ScrobbleBatchResult.Unauthorized
+        val payload = listenBrainzPayload(if (listens.size == 1) "single" else "import", listens)
+        val request = Request.Builder().url(LISTEN_BRAINZ_SUBMIT_URL)
+            .header("Authorization", "Token $credentialValue")
+            .post(payload.toString().toRequestBody(JSON)).build()
+        try {
+            LevyraHttpClientFactory.externalIntegrations().newCall(request).execute().use { response ->
+                listenBrainzBatchResult(response.code, response.header("X-RateLimit-Reset-In")?.toLongOrNull())
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: IOException) {
+            ScrobbleBatchResult.RetryLater()
+        } catch (error: Throwable) {
+            Timber.w("ListenBrainz batch submit failed: %s", error.javaClass.simpleName)
+            ScrobbleBatchResult.RetryLater()
+        }
+    }
 
     override fun clear() = credentials.clear(LISTEN_BRAINZ_CREDENTIAL_SLOT)
 
     private suspend fun submit(type: String, listen: ScrobbleListen): Unit = withContext(Dispatchers.IO) {
         val credentialValue = credentials.read(LISTEN_BRAINZ_CREDENTIAL_SLOT) ?: return@withContext
-        val payload = listenBrainzPayload(type, listen)
-        val request = Request.Builder().url("https://api.listenbrainz.org/1/submit-listens")
+        val payload = listenBrainzPayload(type, listOf(listen))
+        val request = Request.Builder().url(LISTEN_BRAINZ_SUBMIT_URL)
             .header("Authorization", "Token $credentialValue")
             .post(payload.toString().toRequestBody(JSON)).build()
         try {
@@ -221,10 +277,15 @@ class ListenBrainzScrobbleProvider(private val credentials: AndroidKeystoreCrede
     private companion object {
         val JSON = "application/json; charset=utf-8".toMediaType()
         const val LISTEN_BRAINZ_CREDENTIAL_SLOT = "listenbrainz_token"
+        const val LISTEN_BRAINZ_SUBMIT_URL = "https://api.listenbrainz.org/1/submit-listens"
     }
 }
 
-class ScrobblingCoordinator(private val providers: List<ScrobbleProvider>) {
+class ScrobblingCoordinator(
+    private val providers: List<ScrobbleProvider>,
+    private val queue: OfflineScrobbleQueue? = null,
+    private val scheduleRetry: () -> Unit = {}
+) {
     private val submitted = LinkedHashSet<String>()
 
     suspend fun nowPlaying(track: Track, startedAtMs: Long) {
@@ -235,16 +296,84 @@ class ScrobblingCoordinator(private val providers: List<ScrobbleProvider>) {
     }
 
     suspend fun scrobble(track: Track, startedAtMs: Long, listenedMs: Long) {
-        val threshold = scrobbleThresholdMs(track.durationMs) ?: return
-        if (listenedMs < threshold) return
+        if (!reachedThreshold(track, listenedMs)) return
+        if (submit(track, startedAtMs, listenedMs, includeDirect = true)) drainQueue()
+    }
+
+    fun scrobbleBlocking(track: Track, startedAtMs: Long, listenedMs: Long) {
+        if (queue == null || !reachedThreshold(track, listenedMs)) return
+        val queued = try {
+            runBlocking { withTimeout(BLOCKING_ENQUEUE_TIMEOUT_MS) { submit(track, startedAtMs, listenedMs, includeDirect = false) } }
+        } catch (error: Throwable) {
+            Timber.w("Scrobble enqueue on close failed: %s", error.javaClass.simpleName)
+            true
+        }
+        if (queued) scheduleRetry()
+    }
+
+    private fun reachedThreshold(track: Track, listenedMs: Long): Boolean {
+        val threshold = scrobbleThresholdMs(track.durationMs) ?: return false
+        return listenedMs >= threshold
+    }
+
+    private suspend fun submit(track: Track, startedAtMs: Long, listenedMs: Long, includeDirect: Boolean): Boolean {
+        var queued = false
         configuredProviders().forEach { provider ->
+            val queuedProvider = provider.takeIf { queue != null } as? QueuedScrobbleProvider
+            if (queuedProvider == null && !includeDirect) return@forEach
             val key = "${provider.id}:${track.id}:${startedAtMs}"
             if (!markSubmitted(key)) return@forEach
-            val delivered = isolate(provider) {
-                provider.scrobble(ScrobbleListen(track, startedAtMs, listenedMs))
+            var delivered = false
+            try {
+                delivered = isolate(provider) {
+                    if (queuedProvider != null && queue != null) {
+                        if (queue.enqueue(queuedProvider, track, startedAtMs, listenedMs)) queued = true
+                    } else {
+                        provider.scrobble(ScrobbleListen(track, startedAtMs, listenedMs))
+                    }
+                }
+            } finally {
+                if (!delivered) releaseSubmitted(key)
             }
-            if (!delivered) releaseSubmitted(key)
         }
+        return queued
+    }
+
+    suspend fun resumePending() {
+        val pending = queue ?: return
+        val hasPending = try {
+            pending.hasPending()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            Timber.w(error, "Scrobble queue check failed")
+            false
+        }
+        if (hasPending) drainQueue()
+    }
+
+    suspend fun forget(providerId: String) {
+        synchronized(submitted) { submitted.removeAll { it.startsWith("$providerId:") } }
+        try {
+            queue?.forget(providerId)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            Timber.w(error, "Scrobble queue cleanup failed for %s", providerId)
+        }
+    }
+
+    private suspend fun drainQueue() {
+        val pending = queue ?: return
+        val outcome = try {
+            pending.drain(respectBackoff = true)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            Timber.w(error, "Scrobble queue drain failed")
+            ScrobbleDrainOutcome.RetryLater
+        }
+        if (outcome == ScrobbleDrainOutcome.RetryLater) scheduleRetry()
     }
 
     private fun configuredProviders(): List<ScrobbleProvider> = providers.filter { provider ->
@@ -288,6 +417,7 @@ class ScrobblingCoordinator(private val providers: List<ScrobbleProvider>) {
 
     private companion object {
         const val MAX_SUBMITTED_LISTENS = 512
+        const val BLOCKING_ENQUEUE_TIMEOUT_MS = 1_500L
     }
 }
 
@@ -305,9 +435,55 @@ internal fun ResponseBody.jsonPayload(maxBytes: Long = MAX_SCROBBLE_RESPONSE_BYT
 
 internal fun scrobbleThresholdMs(durationMs: Long): Long? = durationMs.takeIf { it >= 30_000L }?.let { minOf(it / 2L, 240_000L) }
 
-internal fun listenBrainzPayload(type: String, listen: ScrobbleListen): JSONObject = JSONObject().put("listen_type", type).put("payload", JSONArray().put(JSONObject().apply {
-    if (type != "playing_now") put("listened_at", listen.startedAtMs / 1000L)
-    put("track_metadata", JSONObject().put("track_name", listen.track.title).put("artist_name", listen.track.artist).apply {
-        listen.track.album.takeIf(String::isNotBlank)?.let { put("release_name", it) }
-    })
-}))
+internal fun listenBrainzPayload(type: String, listens: List<ScrobbleListen>): JSONObject = JSONObject().put("listen_type", type).put("payload", JSONArray().apply {
+    listens.forEach { listen ->
+        put(JSONObject().apply {
+            if (type != "playing_now") put("listened_at", listen.startedAtMs / 1000L)
+            put("track_metadata", JSONObject().put("track_name", listen.track.title).put("artist_name", listen.track.artist).apply {
+                listen.track.album.takeIf(String::isNotBlank)?.let { put("release_name", it) }
+            })
+        })
+    }
+})
+
+internal const val LAST_FM_MAX_BATCH = 50
+internal const val LAST_FM_MAX_LISTEN_AGE_MS = 14L * 24L * 60L * 60L * 1000L
+internal const val LISTEN_BRAINZ_MAX_BATCH = 100
+private const val LAST_FM_RATE_LIMIT_DELAY_MS = 5L * 60L * 1000L
+private val LAST_FM_AUTH_ERRORS = setOf(4, 9, 10, 13, 14, 17, 26)
+private val LAST_FM_TRANSIENT_ERRORS = setOf(8, 11, 16)
+
+internal fun lastFmBatchParameters(listens: List<ScrobbleListen>): Map<String, String> = buildMap {
+    listens.forEachIndexed { index, listen ->
+        put("artist[$index]", listen.track.artist)
+        put("track[$index]", listen.track.title)
+        put("timestamp[$index]", (listen.startedAtMs / 1000L).toString())
+        listen.track.album.takeIf(String::isNotBlank)?.let { put("album[$index]", it) }
+        listen.track.durationMs.takeIf { it > 0 }?.let { put("duration[$index]", (it / 1000L).toString()) }
+    }
+}
+
+internal fun lastFmBatchResult(httpCode: Int, errorCode: Int?, acknowledged: Boolean): ScrobbleBatchResult = when {
+    errorCode == null || errorCode == 0 -> when {
+        httpCode in 200..299 -> if (acknowledged) ScrobbleBatchResult.Accepted else ScrobbleBatchResult.RetryLater()
+        httpCode == 429 -> ScrobbleBatchResult.RetryLater(LAST_FM_RATE_LIMIT_DELAY_MS)
+        httpCode >= 500 -> ScrobbleBatchResult.RetryLater()
+        else -> ScrobbleBatchResult.Rejected("HTTP $httpCode")
+    }
+    errorCode in LAST_FM_AUTH_ERRORS -> ScrobbleBatchResult.Unauthorized
+    errorCode == 29 -> ScrobbleBatchResult.RetryLater(LAST_FM_RATE_LIMIT_DELAY_MS)
+    errorCode in LAST_FM_TRANSIENT_ERRORS -> ScrobbleBatchResult.RetryLater()
+    else -> ScrobbleBatchResult.Rejected("Last.fm error $errorCode")
+}
+
+internal fun listenBrainzBatchResult(httpCode: Int, rateLimitResetInSeconds: Long?): ScrobbleBatchResult = when {
+    httpCode in 200..299 -> ScrobbleBatchResult.Accepted
+    httpCode == 401 || httpCode == 403 -> ScrobbleBatchResult.Unauthorized
+    httpCode == 429 -> ScrobbleBatchResult.RetryLater(rateLimitResetInSeconds?.coerceIn(1L, 3_600L)?.times(1_000L))
+    httpCode == 408 || httpCode >= 500 -> ScrobbleBatchResult.RetryLater()
+    else -> ScrobbleBatchResult.Rejected("HTTP $httpCode")
+}
+
+internal fun scrobbleAccountKey(providerId: String, credential: String): String =
+    MessageDigest.getInstance("SHA-256").digest("$providerId:$credential".toByteArray())
+        .joinToString("") { "%02x".format(it) }

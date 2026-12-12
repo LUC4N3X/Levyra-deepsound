@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-const val LEVYRA_DATABASE_VERSION = 34
+const val LEVYRA_DATABASE_VERSION = 35
 
 @Database(
     entities = [
@@ -40,7 +40,8 @@ const val LEVYRA_DATABASE_VERSION = 34
         PodcastSubscriptionEntity::class,
         PodcastEpisodeProgressEntity::class,
         SavedPlaylistEntity::class,
-        PlaylistSyncEntity::class
+        PlaylistSyncEntity::class,
+        PendingScrobbleEntity::class
     ],
     version = LEVYRA_DATABASE_VERSION,
     exportSchema = true
@@ -68,6 +69,7 @@ abstract class LevyraDatabase : RoomDatabase() {
     abstract fun podcastLibraryDao(): PodcastLibraryDao
     abstract fun savedPlaylistsDao(): SavedPlaylistsDao
     abstract fun playlistSyncDao(): PlaylistSyncDao
+    abstract fun pendingScrobblesDao(): PendingScrobblesDao
 
     companion object {
         @Volatile private var instance: LevyraDatabase? = null
@@ -968,6 +970,21 @@ abstract class LevyraDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_34_35 = object : Migration(34, 35) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `pending_scrobbles` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`provider` TEXT NOT NULL, `accountKey` TEXT NOT NULL, `trackId` TEXT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`artist` TEXT NOT NULL, `album` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `startedAt` INTEGER NOT NULL, " +
+                        "`listenedMs` INTEGER NOT NULL, `queuedAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_pending_scrobbles_provider_accountKey_trackId_startedAt` " +
+                        "ON `pending_scrobbles` (`provider`, `accountKey`, `trackId`, `startedAt`)"
+                )
+            }
+        }
+
         internal val MIGRATIONS: Array<Migration> = arrayOf(
             MIGRATION_1_2,
             MIGRATION_2_3,
@@ -1001,7 +1018,8 @@ abstract class LevyraDatabase : RoomDatabase() {
             MIGRATION_30_31,
             MIGRATION_31_32,
             MIGRATION_32_33,
-            MIGRATION_33_34
+            MIGRATION_33_34,
+            MIGRATION_34_35
         )
 
         fun get(context: Context): LevyraDatabase {

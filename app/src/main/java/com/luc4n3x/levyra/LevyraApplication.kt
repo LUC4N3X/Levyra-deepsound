@@ -119,6 +119,15 @@ class LevyraApplication : Application() {
                 )
             }.onFailure { Timber.w(it, "Smart listening scheduling failed") }
             try {
+                if (com.luc4n3x.levyra.data.local.LevyraDatabase.get(this@LevyraApplication).pendingScrobblesDao().count() > 0) {
+                    com.luc4n3x.levyra.feature.scrobbling.ScrobbleQueueScheduler.schedule(this@LevyraApplication)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Timber.w(error, "Scrobble queue scheduling failed")
+            }
+            try {
                 OfflineAudioMaintenance.run(this@LevyraApplication)
             } catch (cancelled: CancellationException) {
                 throw cancelled
