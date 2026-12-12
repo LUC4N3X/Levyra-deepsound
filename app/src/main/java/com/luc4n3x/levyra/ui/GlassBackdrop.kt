@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
@@ -155,7 +157,14 @@ private fun LegacyGlassCapture(state: GlassBackdropState) {
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
     val style = LocalLevyraGlassStyle.current
-    val blurPx = with(density) { (LegacyGlassBlurRadius * style.blurScale).toPx() } * glassLookBlurFactor(LevyraGlassLook.committed)
+    var settledLook by remember { mutableIntStateOf(LevyraGlassLook.level) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { LevyraGlassLook.level }.collectLatest {
+            delay(LegacyGlassLookSettleMs)
+            settledLook = it
+        }
+    }
+    val blurPx = with(density) { (LegacyGlassBlurRadius * style.blurScale).toPx() } * glassLookBlurFactor(settledLook)
     val saturation = style.saturation
     LaunchedEffect(state, blurPx, saturation) {
         val buffers = LegacyGlassBuffers()
@@ -302,6 +311,7 @@ private const val LegacyGlassMaxScale = 0.34f
 private const val LegacyGlassMaxRadius = 24
 private const val LegacyGlassPasses = 3
 private const val LegacyGlassSettleMs = 110L
+private const val LegacyGlassLookSettleMs = 150L
 private const val LegacyGlassStartupDelayMs = 2_500L
 private const val LegacyGlassIntervalMs = 240L
 

@@ -8914,7 +8914,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch(Dispatchers.IO) {
             val url = lastFmAuthorizationLock.withLock {
                 lastFmScrobbling.saveApiCredentials(apiKey, sharedSecret)
-                scrobbling.forget(lastFmScrobbling.id)
                 val url = lastFmScrobbling.requestToken()?.let(lastFmScrobbling::authorizationUrl)
                 _state.update { it.copy(lastFmAuthorizationPending = url != null, lastFmAccount = null) }
                 url

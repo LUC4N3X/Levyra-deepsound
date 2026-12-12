@@ -40,7 +40,10 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
     override val maxBatchSize = LAST_FM_MAX_BATCH
     override val maxListenAgeMs = LAST_FM_MAX_LISTEN_AGE_MS
 
-    override fun accountKey(): String? = if (isConfigured()) credentials.read(KEY_SESSION)?.let { scrobbleAccountKey(id, it) } else null
+    override fun accountKey(): String? = if (isConfigured()) credentials.read(KEY_SESSION)?.let(::sessionAccountKey) else null
+
+    private fun sessionAccountKey(session: String): String =
+        scrobbleAccountKey(id, credentials.read(KEY_ACCOUNT)?.takeIf(String::isNotBlank) ?: session)
 
     override fun isConfigured(): Boolean = credentials.read(LAST_FM_API_SLOT) != null &&
         credentials.read(LAST_FM_SECRET_SLOT) != null && credentials.read(KEY_SESSION) != null
@@ -105,7 +108,7 @@ class LastFmScrobbleProvider(private val credentials: AndroidKeystoreCredentialS
 
     override suspend fun submitBatch(accountKey: String, listens: List<ScrobbleListen>): ScrobbleBatchResult = withContext(Dispatchers.IO) {
         val session = credentials.read(KEY_SESSION)
-        if (session == null || scrobbleAccountKey(id, session) != accountKey) return@withContext ScrobbleBatchResult.Unauthorized
+        if (session == null || sessionAccountKey(session) != accountKey) return@withContext ScrobbleBatchResult.Unauthorized
         val request = signedRequest("track.scrobble", lastFmBatchParameters(listens), session) ?: return@withContext ScrobbleBatchResult.Unauthorized
         try {
             val reply = execute(request, MAX_LIBRARY_RESPONSE_BYTES)
@@ -297,7 +300,10 @@ class ScrobblingCoordinator(
 
     suspend fun scrobble(track: Track, startedAtMs: Long, listenedMs: Long) {
         if (!reachedThreshold(track, listenedMs)) return
-        if (submit(track, startedAtMs, listenedMs, includeDirect = true)) drainQueue()
+        if (submit(track, startedAtMs, listenedMs, includeDirect = true)) {
+            scheduleRetry()
+            drainQueue()
+        }
     }
 
     fun scrobbleBlocking(track: Track, startedAtMs: Long, listenedMs: Long) {

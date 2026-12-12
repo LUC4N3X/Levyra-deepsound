@@ -67,16 +67,16 @@ class ScrobbleBatchPolicyTest {
         coordinator.scrobble(track, 1_000L, 150_000L)
         coordinator.scrobbleBlocking(track, 1_000L, 180_000L)
         assertEquals(1, provider.sent.size)
-        assertEquals(0, scheduled)
+        assertEquals(1, scheduled)
     }
 
-    @Test fun `coordinator schedules background retry when offline`() = runBlocking {
+    @Test fun `coordinator schedules background work as soon as a listen is queued`() = runBlocking {
         val provider = RecordingProvider().apply { result = ScrobbleBatchResult.RetryLater() }
         val dao = InMemoryDao()
         var scheduled = 0
         val coordinator = ScrobblingCoordinator(listOf(provider), OfflineScrobbleQueue(dao, listOf(provider)), { scheduled++ })
         coordinator.scrobble(listen("a", 1_000L).track, 1_000L, 120_000L)
-        assertEquals(1, scheduled)
+        assertTrue(scheduled >= 1)
         assertEquals(1, dao.count())
         OfflineScrobbleQueue.resetForTest()
     }
