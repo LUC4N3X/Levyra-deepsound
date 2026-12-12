@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">একবারের অনুদান</string>
     <string name="support_donation_subtitle">ফ্রি, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া। একটি অনুদান এটিকে এভাবেই রাখে।</string>
     <string name="support_donation_title">Levyra-কে সমর্থন করুন</string>
+    <string name="support_donation_update_badge">%1$s-এ আপডেট হয়েছে</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

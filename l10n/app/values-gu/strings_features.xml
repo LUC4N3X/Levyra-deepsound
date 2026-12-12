@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">એક વખતનું દાન</string>
     <string name="support_donation_subtitle">મફત, કોઈ જાહેરાતો, કોઈ ટ્રેકિંગ નહીં. દાન તે રીતે રાખે છે.</string>
     <string name="support_donation_title">આધાર Levyra</string>
+    <string name="support_donation_update_badge">%1$s પર અપડેટ થયું</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">ઉપલબ્ધ આઉટપુટ</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">ఒక్కసారి విరాళం</string>
     <string name="support_donation_subtitle">ఉచితం, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. విరాళం దానిని అలాగే ఉంచుతుంది.</string>
     <string name="support_donation_title">మద్దతు Levyra</string>
+    <string name="support_donation_update_badge">%1$sకి అప్‌డేట్ అయింది</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">అందుబాటులో ఉన్న అవుట్‌పుట్‌లు</string>
     <string name="system_player_bluetooth">Bluetooth</string>

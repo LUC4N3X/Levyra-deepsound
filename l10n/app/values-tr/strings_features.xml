@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Tek seferlik bağış</string>
     <string name="support_donation_subtitle">Ücretsiz, reklamsız ve takipsiz. Bir bağış bunu böyle tutar.</string>
     <string name="support_donation_title">Levyra’yı destekle</string>
+    <string name="support_donation_update_badge">%1$s sürümüne güncellendi</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

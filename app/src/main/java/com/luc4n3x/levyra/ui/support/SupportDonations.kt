@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -102,7 +103,7 @@ internal object DonationGoalSource {
 }
 
 @Composable
-private fun rememberDonationGoal(): DonationGoal? {
+internal fun rememberDonationGoal(): DonationGoal? {
     val context = LocalContext.current
     val repository = remember(context) { DonationGoalSource.get(context) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -171,10 +172,12 @@ fun SupportDonationSettingsCard(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SupportDonationSheet(
+internal fun SupportDonationSheet(
     copy: SupportDonationCopy,
     languageCode: String,
     goal: DonationGoal?,
+    badge: String? = null,
+    laterLabel: String? = null,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -195,6 +198,20 @@ private fun SupportDonationSheet(
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            if (badge != null) {
+                Text(
+                    text = badge,
+                    color = DonationHeart,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(DonationHeart.copy(alpha = 0.14f))
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
+                )
+                Spacer(Modifier.height(18.dp))
+            }
             if (goal != null) {
                 DonationGoalRing(goal, languageCode, copy)
                 Spacer(Modifier.height(20.dp))
@@ -231,6 +248,12 @@ private fun SupportDonationSheet(
                     DonationChannelRow(channel = channel, detail = copy.oneTime) {
                         openDonationLink(context, channel.url, failure)
                     }
+                }
+            }
+            if (laterLabel != null) {
+                Spacer(Modifier.height(8.dp))
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(laterLabel, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
             }
         }

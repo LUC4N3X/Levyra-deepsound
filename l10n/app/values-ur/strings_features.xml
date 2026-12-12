@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">ایک بار کا عطیہ</string>
     <string name="support_donation_subtitle">مفت، کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں۔ ایک عطیہ اسے اسی طرح رکھتا ہے۔</string>
     <string name="support_donation_title">Levyra کی حمایت کریں۔</string>
+    <string name="support_donation_update_badge">%1$s پر اپ ڈیٹ ہو گیا</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">دستیاب آؤٹ پٹ</string>
     <string name="system_player_bluetooth">Bluetooth</string>

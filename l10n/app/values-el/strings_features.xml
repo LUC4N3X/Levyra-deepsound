@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Εφάπαξ δωρεά</string>
     <string name="support_donation_subtitle">Δωρεάν, χωρίς διαφημίσεις και παρακολούθηση. Μια δωρεά το κρατά έτσι.</string>
     <string name="support_donation_title">Υποστηρίξτε το Levyra</string>
+    <string name="support_donation_update_badge">Ενημερώθηκε στην %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Dhurim një herë</string>
     <string name="support_donation_subtitle">Falas, pa reklama dhe pa gjurmim. Një dhurim e mban kështu.</string>
     <string name="support_donation_title">Mbështet Levyra</string>
+    <string name="support_donation_update_badge">U përditësua në %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

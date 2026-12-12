@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Ühekordne annetus</string>
     <string name="support_donation_subtitle">Tasuta, ilma reklaami ja jälgimiseta. Annetus hoiab selle nii.</string>
     <string name="support_donation_title">Toeta Levyrat</string>
+    <string name="support_donation_update_badge">Uuendatud versioonile %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SAADAOLEVAD VÄLJUNDID</string>
     <string name="system_player_bluetooth">Bluetooth</string>

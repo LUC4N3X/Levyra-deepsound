@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Don ponctuel</string>
     <string name="support_donation_subtitle">Gratuit, sans publicité ni pistage. Un don permet de le garder ainsi.</string>
     <string name="support_donation_title">Soutenir Levyra</string>
+    <string name="support_donation_update_badge">Mis à jour vers la %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SORTIES DISPONIBLES</string>
     <string name="system_player_bluetooth">Bluetooth</string>

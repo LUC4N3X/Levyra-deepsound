@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Isang beses na donasyon</string>
     <string name="support_donation_subtitle">Libre, walang ads at walang tracking. Pinananatili itong ganito ng donasyon.</string>
     <string name="support_donation_title">Suportahan ang Levyra</string>
+    <string name="support_donation_update_badge">Na-update sa %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

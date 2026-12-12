@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">ஒருமுறை நன்கொடை</string>
     <string name="support_donation_subtitle">இலவசம், விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை. ஒரு நன்கொடை அதை அப்படியே வைத்திருக்கும்.</string>
     <string name="support_donation_title">ஆதரவு Levyra</string>
+    <string name="support_donation_update_badge">%1$s-க்கு புதுப்பிக்கப்பட்டது</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">கிடைக்கும் வெளியீடுகள்</string>
     <string name="system_player_bluetooth">Bluetooth</string>

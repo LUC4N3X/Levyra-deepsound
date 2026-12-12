@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Doação avulsa</string>
     <string name="support_donation_subtitle">Grátis, sem anúncios e sem rastreamento. Uma doação ajuda a manter assim.</string>
     <string name="support_donation_title">Apoie o Levyra</string>
+    <string name="support_donation_update_badge">Atualizado para a %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">SAÍDAS DISPONÍVEIS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

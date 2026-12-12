@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">일회성 후원</string>
     <string name="support_donation_subtitle">무료, 광고 없음, 추적 없음. 후원이 이를 지켜 줍니다.</string>
     <string name="support_donation_title">Levyra 후원하기</string>
+    <string name="support_donation_update_badge">%1$s(으)로 업데이트됨</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

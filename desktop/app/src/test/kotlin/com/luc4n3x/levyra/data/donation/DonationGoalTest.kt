@@ -81,6 +81,23 @@ class DonationGoalTest {
     }
 
     @Test
+    fun formatsDailyPercentWithoutRoundingUpToTheGoal() {
+        assertEquals("25%", formatDonationPercent(DonationGoal(today, 50.0, 12.5, 3), "en-US"))
+        assertEquals("99%", formatDonationPercent(DonationGoal(today, 50.0, 49.99, 3), "en-US"))
+        assertEquals("120%", formatDonationPercent(DonationGoal(today, 50.0, 60.0, 3), "en-US"))
+        assertEquals("0%", formatDonationPercent(DonationGoal(today, 50.0, 0.0, 0), "en-US"))
+    }
+
+    @Test
+    fun updatePromptShowsOnlyAfterAnUpdate() {
+        assertTrue(DonationUpdatePrompt.shouldShow(seenVersion = "", currentVersion = "4.0.0", existingUser = true))
+        assertTrue(DonationUpdatePrompt.shouldShow(seenVersion = "3.9.0", currentVersion = "4.0.0", existingUser = false))
+        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "", currentVersion = "4.0.0", existingUser = false))
+        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "4.0.0", currentVersion = "4.0.0", existingUser = true))
+        assertFalse(DonationUpdatePrompt.shouldShow(seenVersion = "3.9.0", currentVersion = "", existingUser = true))
+    }
+
+    @Test
     fun blankUrlDisablesRepository() {
         val calls = AtomicInteger()
         val repository = DonationGoalRepository(client(calls) { payload() }, "", "test", CoroutineScope(Dispatchers.Unconfined))

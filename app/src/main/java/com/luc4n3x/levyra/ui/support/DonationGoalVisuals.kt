@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.data.donation.DonationGoal
+import com.luc4n3x.levyra.data.donation.formatDonationPercent
 import com.luc4n3x.levyra.data.donation.formatDonationUsd
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationGoalProgress
@@ -98,7 +99,7 @@ internal fun DonationGoalRing(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = raised,
+                    text = formatDonationPercent(goal, languageTag),
                     color = scheme.onSurface,
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Black,
@@ -167,7 +168,7 @@ internal fun DonationGoalBar(
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = summary,
+                text = "$summary · ${formatDonationPercent(goal, languageTag)}",
                 color = scheme.onSurface,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,

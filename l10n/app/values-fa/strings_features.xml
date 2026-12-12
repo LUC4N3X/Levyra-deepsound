@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">کمک یک‌باره</string>
     <string name="support_donation_subtitle">رایگان، بدون تبلیغ و ردیابی. یک کمک مالی آن را همین‌طور نگه می‌دارد.</string>
     <string name="support_donation_title">حمایت از Levyra</string>
+    <string name="support_donation_update_badge">به‌روزرسانی به %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

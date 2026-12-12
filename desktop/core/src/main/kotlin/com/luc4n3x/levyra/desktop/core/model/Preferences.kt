@@ -161,6 +161,7 @@ data class DesktopSettings(
     val selectedTasteIds: Set<String> = emptySet(),
     val onboardingCompleted: Boolean = false,
     val termsAcceptedVersion: Int = 0,
+    val donationPromptVersion: String = "",
     val volume: Int = 80,
     val autoplayRadio: Boolean = true,
     val resumeOnStartup: Boolean = true,

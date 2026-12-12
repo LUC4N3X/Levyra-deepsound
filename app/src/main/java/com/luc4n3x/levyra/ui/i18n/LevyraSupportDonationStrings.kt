@@ -28,3 +28,6 @@ internal fun supportDonationGoalProgress(code: String, raised: String, goal: Str
 
 internal fun supportDonationGoalSupporters(code: String, supporters: Int): String =
     LevyraL10n.app(code).fill("support_donation_goal_supporters", supporters)
+
+internal fun supportDonationUpdateBadge(code: String, version: String): String =
+    LevyraL10n.app(code).fill("support_donation_update_badge", version)

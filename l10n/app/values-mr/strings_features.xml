@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">एकवेळ दान</string>
     <string name="support_donation_subtitle">विनामूल्य, जाहिराती नाहीत, ट्रॅकिंग नाही. देणगी तशीच ठेवते.</string>
     <string name="support_donation_title">Levyra चे समर्थन करा</string>
+    <string name="support_donation_update_badge">%1$s वर अपडेट झाले</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">उपलब्ध आउटपुट</string>
     <string name="system_player_bluetooth">Bluetooth</string>

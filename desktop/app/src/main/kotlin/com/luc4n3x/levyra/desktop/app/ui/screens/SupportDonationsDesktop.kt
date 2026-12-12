@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -46,10 +47,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.luc4n3x.levyra.data.donation.DonationGoal
 import com.luc4n3x.levyra.data.donation.DonationGoalRepository
+import com.luc4n3x.levyra.data.donation.DonationUpdatePrompt
+import com.luc4n3x.levyra.desktop.app.AppInfo
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.SupportDonationCopy
 import com.luc4n3x.levyra.ui.i18n.supportDonationCopy
+import com.luc4n3x.levyra.ui.i18n.supportDonationUpdateBadge
 import com.luc4n3x.levyra.ui.support.DonationGoalBar
 import com.luc4n3x.levyra.ui.support.DonationGoalRing
 import com.luc4n3x.levyra.ui.support.DonationHeart
@@ -126,6 +130,8 @@ private fun DesktopSupportDonationDialog(
     copy: SupportDonationCopy,
     languageTag: String,
     goal: DonationGoal?,
+    badge: String? = null,
+    laterLabel: String? = null,
     onDismiss: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
@@ -144,6 +150,20 @@ private fun DesktopSupportDonationDialog(
                     .padding(28.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                if (badge != null) {
+                    Text(
+                        text = badge,
+                        color = DonationHeart,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(DonationHeart.copy(alpha = 0.14f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    )
+                    Spacer(Modifier.height(18.dp))
+                }
                 if (goal != null) {
                     DonationGoalRing(goal, languageTag, copy)
                     Spacer(Modifier.height(20.dp))
@@ -180,6 +200,12 @@ private fun DesktopSupportDonationDialog(
                         textAlign = TextAlign.Center,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                     )
+                }
+                if (laterLabel != null) {
+                    Spacer(Modifier.height(8.dp))
+                    TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(laterLabel, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    }
                 }
             }
         }
@@ -219,3 +245,38 @@ private fun DesktopDonationChannelRow(channel: DesktopDonationChannel, detail: S
 private val DesktopDonationCardShape = RoundedCornerShape(20.dp)
 private val DesktopDonationDialogShape = RoundedCornerShape(28.dp)
 private val DesktopDonationRowShape = RoundedCornerShape(18.dp)
+
+@Composable
+internal fun DesktopDonationUpdatePrompt(
+    languageTag: String,
+    repository: DonationGoalRepository,
+    seenVersion: String,
+    onSeen: (String) -> Unit
+) {
+    val current = remember { AppInfo.version() }
+    var visible by remember {
+        mutableStateOf(
+            !current.endsWith(DEVELOPMENT_VERSION_SUFFIX) &&
+                DonationUpdatePrompt.shouldShow(seenVersion, current, existingUser = true)
+        )
+    }
+    LaunchedEffect(current) {
+        if (seenVersion != current) onSeen(current)
+    }
+    if (!visible) return
+    LaunchedEffect(repository) { repository.keepFresh() }
+    val goal by repository.goal.collectAsState()
+    val copy = remember(languageTag) { supportDonationCopy(languageTag) }
+    val badge = remember(languageTag, current) { supportDonationUpdateBadge(languageTag, current) }
+    val later = remember(languageTag) { LevyraStrings.forCode(languageTag).later }
+    DesktopSupportDonationDialog(
+        copy = copy,
+        languageTag = languageTag,
+        goal = goal,
+        badge = badge,
+        laterLabel = later,
+        onDismiss = { visible = false }
+    )
+}
+
+private const val DEVELOPMENT_VERSION_SUFFIX = "-dev"

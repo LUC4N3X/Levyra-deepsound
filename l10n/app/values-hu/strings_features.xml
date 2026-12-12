@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Egyszeri adomány</string>
     <string name="support_donation_subtitle">Ingyenes, reklámok és követés nélkül. Egy adomány segít, hogy így maradjon.</string>
     <string name="support_donation_title">Támogasd a Levyrát</string>
+    <string name="support_donation_update_badge">Frissítve: %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

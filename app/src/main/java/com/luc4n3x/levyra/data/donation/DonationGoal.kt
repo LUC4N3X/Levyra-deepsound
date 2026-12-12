@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.util.Currency
 import java.util.Locale
+import kotlin.math.floor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -62,6 +63,17 @@ object DonationGoalParser {
 
 fun donationGoalUtcDate(epochMs: Long): String =
     Instant.ofEpochMilli(epochMs).atZone(ZoneOffset.UTC).toLocalDate().toString()
+
+fun formatDonationPercent(goal: DonationGoal, languageTag: String): String {
+    val format = NumberFormat.getPercentInstance(Locale.forLanguageTag(languageTag))
+    format.maximumFractionDigits = 0
+    return format.format(floor(goal.raisedUsd / goal.goalUsd * 100.0) / 100.0)
+}
+
+object DonationUpdatePrompt {
+    fun shouldShow(seenVersion: String, currentVersion: String, existingUser: Boolean): Boolean =
+        currentVersion.isNotBlank() && seenVersion != currentVersion && (seenVersion.isNotBlank() || existingUser)
+}
 
 fun formatDonationUsd(amount: Double, languageTag: String): String {
     val format = NumberFormat.getCurrencyInstance(Locale.forLanguageTag(languageTag))

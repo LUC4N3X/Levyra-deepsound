@@ -1126,6 +1126,7 @@
     <string name="support_donation_one_time">One-time donation</string>
     <string name="support_donation_subtitle">Free, no ads, no tracking. A donation keeps it that way.</string>
     <string name="support_donation_title">Support Levyra</string>
+    <string name="support_donation_update_badge">Updated to %1$s</string>
 
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>

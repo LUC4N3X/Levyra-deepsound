@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">تبرع لمرة واحدة</string>
     <string name="support_donation_subtitle">مجاني، بلا إعلانات ولا تتبع. التبرع يبقيه كذلك.</string>
     <string name="support_donation_title">ادعم Levyra</string>
+    <string name="support_donation_update_badge">تم التحديث إلى %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">AVAILABLE OUTPUTS</string>
     <string name="system_player_bluetooth">Bluetooth</string>

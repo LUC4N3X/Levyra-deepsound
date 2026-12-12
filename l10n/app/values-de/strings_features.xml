@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">Einmalige Spende</string>
     <string name="support_donation_subtitle">Kostenlos, ohne Werbung und Tracking. Eine Spende hält es so.</string>
     <string name="support_donation_title">Levyra unterstützen</string>
+    <string name="support_donation_update_badge">Aktualisiert auf %1$s</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">VERFÜGBARE AUSGÄNGE</string>
     <string name="system_player_bluetooth">Bluetooth</string>

@@ -1050,6 +1050,7 @@
     <string name="support_donation_one_time">1回限りの寄付</string>
     <string name="support_donation_subtitle">無料・広告なし・トラッキングなし。寄付がこの形を支えます。</string>
     <string name="support_donation_title">Levyra を支援</string>
+    <string name="support_donation_update_badge">%1$s にアップデートしました</string>
     <!-- SystemPlayer -->
     <string name="system_player_available_outputs">利用可能な出力先</string>
     <string name="system_player_bluetooth">Bluetooth</string>
