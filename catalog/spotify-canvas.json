@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T00:47:42Z",
+  "generatedAt": "2026-12-12T06:35:20Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -290,9 +290,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
+      "song": "The Christmas Song (Merry Christmas To You)",
       "artist": "Nat King Cole",
-      "album": "Christmas Hits",
+      "album": "The Christmas Song",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -416,9 +416,9 @@
       "scope": "track"
     },
     {
-      "song": "Deck The Hall - Remastered 1999",
+      "song": "Deck The Hall",
       "artist": "Nat King Cole",
-      "album": "Christmas Hits",
+      "album": "The Christmas Song",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
@@ -574,6 +574,13 @@
       "artist": "Chris Rea",
       "album": "Dancing with Strangers (Deluxe Edition, 2019 Remaster)",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/a83b62a897c441edad221dc0b249197b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
+      "artist": "Nat King Cole",
+      "album": "Christmas Hits",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3149,7 +3156,7 @@
       "song": "Dance on Christmas",
       "artist": "BE:FIRST",
       "album": "Dance on Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/a6b9bb629b5545f88234636c78c6fd4b.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/4wCW8kZ8LL7QIdcE8EOKPP/video/f9e31abcf97341e488407cf6533edfa7.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -3568,7 +3575,7 @@
     {
       "song": "Teri Deewani",
       "artist": "Kailash Kher, Paresh Kamath, Naresh Kamath",
-      "album": "Kailasa",
+      "album": "Teri Deewani",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/81fe6ef042094467a00fd5b1c528ab54.cnvs.mp4",
       "scope": "track"
     },
@@ -4385,6 +4392,13 @@
       "scope": "track"
     },
     {
+      "song": "Iris",
+      "artist": "The Goo Goo Dolls",
+      "album": "Stay with You",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "End of Beginning",
       "artist": "Djo",
       "album": "DECIDE",
@@ -4651,13 +4665,6 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Rudolph The Red-Nosed Reindeer",
       "artist": "Dean Martin",
       "album": "A Winter Romance",
@@ -4865,6 +4872,13 @@
       "artist": "Drake",
       "album": "ICEMAN",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/5437f00285c0451396ecd3c36344bcb7.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Deck The Hall - Remastered 1999",
+      "artist": "Nat King Cole",
+      "album": "Christmas Hits",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6181,6 +6195,13 @@
       "artist": "finnjävel",
       "album": "marras",
       "url": "https://canvaz.scdn.co/upload/artist/5YQtvxTvGSShjMTOMyCuPT/video/0cdee76a445a4b07b95266e58e18bcd3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Dennis jag saknar dig",
+      "artist": "Korslagda",
+      "album": "Dennis jag saknar dig",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/6bbbbd813bbd401f81ad5470adc994b6.cnvs.mp4",
       "scope": "track"
     },
     {
