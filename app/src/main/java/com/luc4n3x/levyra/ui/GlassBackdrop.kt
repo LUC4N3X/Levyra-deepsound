@@ -370,9 +370,7 @@ fun Modifier.glassFrost(
     val resolutionScale = quality.resolutionScale
     val blurNativePx = with(density) { scaledRadius.toPx() }
     val saturation = style.saturation
-    val lensShape = refractionShape?.takeIf {
-        style.refraction && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    }
+    val lensShape = refractionShape?.takeIf { style.refraction && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU }
     val frost = rememberGraphicsLayer()
     val frame = remember { GlassFrostFrame() }
     var panelOrigin by remember { mutableStateOf(Offset.Zero) }
@@ -381,37 +379,53 @@ fun Modifier.glassFrost(
         .onGloballyPositioned { panelOrigin = it.positionInRoot() }
         .drawWithContent {
             val source = state.layer
-            if (source != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val look = if (lookVeil != null) LevyraGlassLook.level else LevyraGlassLook.DEFAULT
+            if (source != null) {
+                val look = glassLookLevel(lookVeil)
                 val blurFactor = glassLookBlurFactor(look)
-                val frameScale = if (blurFactor == 1f) resolutionScale else resolveGlassBackdropQuality(scaledRadius.value * blurFactor).resolutionScale
+                val frameScale = glassLookFrameScale(blurFactor, scaledRadius.value, resolutionScale)
                 frame.update(this, lensShape, blurNativePx * blurFactor, saturation, frameScale)
-                val marginPx = frame.marginPx
-                val dx = state.sourceOrigin.x - panelOrigin.x + marginPx
-                val dy = state.sourceOrigin.y - panelOrigin.y + marginPx
                 if (groundColor.alpha > 0f) drawRect(groundColor)
-                frost.renderEffect = frame.effect
-                frost.colorFilter = frame.saturationFilter
-                frost.record(size = frame.layerSize) {
-                    scale(frameScale, pivot = Offset.Zero) {
-                        translate(dx, dy) {
-                            drawLayer(source)
-                        }
-                    }
-                }
-                clipRect {
-                    translate(-marginPx, -marginPx) {
-                        scale(1f / frameScale, pivot = Offset.Zero) {
-                            drawLayer(frost)
-                        }
-                    }
-                }
+                drawFrostBackdrop(source, frost, frame, frameScale, state.sourceOrigin - panelOrigin)
                 drawFrostedWithLook(look, lookVeil, onDrawFrosted)
             } else {
                 onDrawFallback()
             }
             drawContent()
         }
+}
+
+private fun glassLookLevel(lookVeil: GlassLookVeil?): Int =
+    if (lookVeil != null) LevyraGlassLook.level else LevyraGlassLook.DEFAULT
+
+private fun glassLookFrameScale(blurFactor: Float, radiusDp: Float, resolutionScale: Float): Float =
+    if (blurFactor == 1f) resolutionScale else resolveGlassBackdropQuality(radiusDp * blurFactor).resolutionScale
+
+private fun DrawScope.drawFrostBackdrop(
+    source: GraphicsLayer,
+    frost: GraphicsLayer,
+    frame: GlassFrostFrame,
+    frameScale: Float,
+    sourceOffset: Offset
+) {
+    val marginPx = frame.marginPx
+    val dx = sourceOffset.x + marginPx
+    val dy = sourceOffset.y + marginPx
+    frost.renderEffect = frame.effect
+    frost.colorFilter = frame.saturationFilter
+    frost.record(size = frame.layerSize) {
+        scale(frameScale, pivot = Offset.Zero) {
+            translate(dx, dy) {
+                drawLayer(source)
+            }
+        }
+    }
+    clipRect {
+        translate(-marginPx, -marginPx) {
+            scale(1f / frameScale, pivot = Offset.Zero) {
+                drawLayer(frost)
+            }
+        }
+    }
 }
 
 @Composable
