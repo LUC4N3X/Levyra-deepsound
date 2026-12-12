@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">دھندلا</string>
     <string name="glass_studio_disabled_note">ان کنٹرولز کو استعمال کرنے کے لیے انٹرفیس سیٹنگز میں مائع گلاس کو آن کریں۔</string>
+    <string name="glass_studio_look">شیشے کا انداز</string>
+    <string name="glass_studio_look_clear">شفاف</string>
+    <string name="glass_studio_look_tinted">رنگین</string>
     <string name="glass_studio_performance_note">بصری کارکردگی کی پیروی کرتا ہے: محدود آلات اور بیٹری سیور میں جدید اثرات بند ہوجاتے ہیں۔</string>
     <string name="glass_studio_refraction">روشنی اپورتن</string>
     <string name="glass_studio_refraction_subtitle">فلوٹنگ بار کے کنارے پس منظر کو آہستہ سے موڑتے ہیں (Android 13+)</string>

@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Размиване</string>
     <string name="glass_studio_disabled_note">Включете Liquid Glass в настройките на интерфейса, за да използвате тези контроли.</string>
+    <string name="glass_studio_look">Вид на стъклото</string>
+    <string name="glass_studio_look_clear">Прозрачно</string>
+    <string name="glass_studio_look_tinted">Оцветено</string>
     <string name="glass_studio_performance_note">Следва Визуалната производителност: разширените ефекти се изключват на по-слаби устройства и при пестене на батерията.</string>
     <string name="glass_studio_refraction">Леко пречупване</string>
     <string name="glass_studio_refraction_subtitle">Ръбовете на плаващите ленти леко огъват фона (Android 13+)</string>

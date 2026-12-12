@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Elmosás</string>
     <string name="glass_studio_disabled_note">A vezérlők használatához kapcsold be a Liquid Glass-t a felület beállításaiban.</string>
+    <string name="glass_studio_look">Üveg megjelenése</string>
+    <string name="glass_studio_look_clear">Átlátszó</string>
+    <string name="glass_studio_look_tinted">Színezett</string>
     <string name="glass_studio_performance_note">A Vizuális teljesítményt követi: korlátozott eszközökön és energiatakarékos módban a speciális effektusok kikapcsolnak.</string>
     <string name="glass_studio_refraction">Enyhe fénytörés</string>
     <string name="glass_studio_refraction_subtitle">A lebegő sávok szélei finoman meghajlítják a hátteret (Android 13+)</string>

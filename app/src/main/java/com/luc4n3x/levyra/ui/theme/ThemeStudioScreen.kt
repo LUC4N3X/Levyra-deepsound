@@ -115,6 +115,7 @@ import com.luc4n3x.levyra.ui.components.LevyraUtilityHeader
 import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 import com.luc4n3x.levyra.ui.components.LevyraUtilityStyleActive
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
+import com.luc4n3x.levyra.ui.LevyraGlassLook
 import com.luc4n3x.levyra.ui.glassBackdropSource
 import com.luc4n3x.levyra.ui.rememberGlassBackdropState
 import com.luc4n3x.levyra.ui.rememberGlassBlurAllowed
@@ -148,6 +149,9 @@ internal fun LevyraThemeStudioOverlay(
     glassEnabled: Boolean = false,
     glassStyle: LevyraGlassStyle = LevyraGlassStyle(),
     onGlassStyleChange: (LevyraGlassStyle) -> Unit = {},
+    glassLook: Int = LevyraGlassLook.DEFAULT,
+    onGlassLookChange: (Int) -> Unit = {},
+    onGlassReset: () -> Unit = {},
     previewArtwork: (@Composable () -> Unit)? = null
 ) {
     val strings = LocalLevyraStrings.current
@@ -260,6 +264,9 @@ internal fun LevyraThemeStudioOverlay(
                     enabled = glassEnabled,
                     style = glassStyle,
                     onStyleChange = onGlassStyleChange,
+                    look = glassLook,
+                    onLookChange = onGlassLookChange,
+                    onReset = onGlassReset,
                     modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceSm)
                 )
             }

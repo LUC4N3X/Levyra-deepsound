@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">బ్లర్</string>
     <string name="glass_studio_disabled_note">ఈ నియంత్రణలను ఉపయోగించడానికి ఇంటర్‌ఫేస్ సెట్టింగ్‌లలో లిక్విడ్ గ్లాస్‌ని ఆన్ చేయండి.</string>
+    <string name="glass_studio_look">గాజు రూపం</string>
+    <string name="glass_studio_look_clear">స్పష్టం</string>
+    <string name="glass_studio_look_tinted">రంగు</string>
     <string name="glass_studio_performance_note">విజువల్ పనితీరును అనుసరిస్తుంది: నిర్బంధిత పరికరాలు మరియు బ్యాటరీ సేవర్‌లో అధునాతన ప్రభావాలు ఆఫ్ అవుతాయి.</string>
     <string name="glass_studio_refraction">కాంతి వక్రీభవనం</string>
     <string name="glass_studio_refraction_subtitle">ఫ్లోటింగ్ బార్ అంచులు బ్యాక్‌డ్రాప్‌ను సున్నితంగా వంగి ఉంటాయి (Android 13+)</string>

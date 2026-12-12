@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">अस्पष्ट</string>
     <string name="glass_studio_disabled_note">ही नियंत्रणे वापरण्यासाठी इंटरफेस सेटिंग्जमध्ये लिक्विड ग्लास चालू करा.</string>
+    <string name="glass_studio_look">काचेचे स्वरूप</string>
+    <string name="glass_studio_look_clear">पारदर्शक</string>
+    <string name="glass_studio_look_tinted">रंगीत</string>
     <string name="glass_studio_performance_note">व्हिज्युअल कामगिरीचे अनुसरण करते: प्रगत प्रभाव प्रतिबंधित उपकरणांवर आणि बॅटरी सेव्हरमध्ये बंद होतात.</string>
     <string name="glass_studio_refraction">प्रकाश अपवर्तन</string>
     <string name="glass_studio_refraction_subtitle">फ्लोटिंग बारच्या कडा पार्श्वभूमीला हळूवारपणे वाकतात (Android 13+)</string>

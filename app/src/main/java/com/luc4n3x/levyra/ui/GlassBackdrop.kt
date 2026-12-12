@@ -19,12 +19,17 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -36,6 +41,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
@@ -151,7 +157,14 @@ private fun LegacyGlassCapture(state: GlassBackdropState) {
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
     val style = LocalLevyraGlassStyle.current
-    val blurPx = with(density) { (LegacyGlassBlurRadius * style.blurScale).toPx() }
+    var settledLook by remember { mutableIntStateOf(LevyraGlassLook.level) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { LevyraGlassLook.level }.collectLatest {
+            delay(LegacyGlassLookSettleMs)
+            settledLook = it
+        }
+    }
+    val blurPx = with(density) { (LegacyGlassBlurRadius * style.blurScale).toPx() } * glassLookBlurFactor(settledLook)
     val saturation = style.saturation
     LaunchedEffect(state, blurPx, saturation) {
         val buffers = LegacyGlassBuffers()
@@ -298,6 +311,7 @@ private const val LegacyGlassMaxScale = 0.34f
 private const val LegacyGlassMaxRadius = 24
 private const val LegacyGlassPasses = 3
 private const val LegacyGlassSettleMs = 110L
+private const val LegacyGlassLookSettleMs = 150L
 private const val LegacyGlassStartupDelayMs = 2_500L
 private const val LegacyGlassIntervalMs = 240L
 
@@ -344,6 +358,7 @@ fun Modifier.glassFrost(
     blurRadius: Dp = 26.dp,
     groundColor: Color = Color.Transparent,
     refractionShape: Shape? = null,
+    followsLook: Boolean = false,
     onDrawFrosted: DrawScope.() -> Unit,
     onDrawFallback: DrawScope.() -> Unit
 ): Modifier = composed {
@@ -353,8 +368,9 @@ fun Modifier.glassFrost(
             drawContent()
         }
     }
+    val lookVeil = if (followsLook) glassLookVeil(MaterialTheme.colorScheme.background) else null
     if (state.legacy || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-        return@composed legacyGlassFrost(state, groundColor, onDrawFrosted, onDrawFallback)
+        return@composed legacyGlassFrost(state, groundColor, lookVeil, onDrawFrosted, onDrawFallback)
     }
 
     val style = LocalLevyraGlassStyle.current
@@ -364,9 +380,7 @@ fun Modifier.glassFrost(
     val resolutionScale = quality.resolutionScale
     val blurNativePx = with(density) { scaledRadius.toPx() }
     val saturation = style.saturation
-    val lensShape = refractionShape?.takeIf {
-        style.refraction && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    }
+    val lensShape = refractionShape?.takeIf { style.refraction && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU }
     val frost = rememberGraphicsLayer()
     val frame = remember { GlassFrostFrame() }
     var panelOrigin by remember { mutableStateOf(Offset.Zero) }
@@ -375,29 +389,14 @@ fun Modifier.glassFrost(
         .onGloballyPositioned { panelOrigin = it.positionInRoot() }
         .drawWithContent {
             val source = state.layer
-            if (source != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                frame.update(this, lensShape, blurNativePx, saturation, resolutionScale)
-                val marginPx = frame.marginPx
-                val dx = state.sourceOrigin.x - panelOrigin.x + marginPx
-                val dy = state.sourceOrigin.y - panelOrigin.y + marginPx
+            if (source != null) {
+                val look = glassLookLevel(lookVeil)
+                val blurFactor = glassLookBlurFactor(look)
+                val frameScale = glassLookFrameScale(blurFactor, scaledRadius.value, resolutionScale)
+                frame.update(this, lensShape, blurNativePx * blurFactor, saturation, frameScale)
                 if (groundColor.alpha > 0f) drawRect(groundColor)
-                frost.renderEffect = frame.effect
-                frost.colorFilter = frame.saturationFilter
-                frost.record(size = frame.layerSize) {
-                    scale(resolutionScale, pivot = Offset.Zero) {
-                        translate(dx, dy) {
-                            drawLayer(source)
-                        }
-                    }
-                }
-                clipRect {
-                    translate(-marginPx, -marginPx) {
-                        scale(1f / resolutionScale, pivot = Offset.Zero) {
-                            drawLayer(frost)
-                        }
-                    }
-                }
-                onDrawFrosted()
+                drawFrostBackdrop(source, frost, frame, frameScale, state.sourceOrigin - panelOrigin)
+                drawFrostedWithLook(look, lookVeil, onDrawFrosted)
             } else {
                 onDrawFallback()
             }
@@ -405,10 +404,45 @@ fun Modifier.glassFrost(
         }
 }
 
+private fun glassLookLevel(lookVeil: GlassLookVeil?): Int =
+    if (lookVeil != null) LevyraGlassLook.level else LevyraGlassLook.DEFAULT
+
+private fun glassLookFrameScale(blurFactor: Float, radiusDp: Float, resolutionScale: Float): Float =
+    if (blurFactor == 1f) resolutionScale else resolveGlassBackdropQuality(radiusDp * blurFactor).resolutionScale
+
+private fun DrawScope.drawFrostBackdrop(
+    source: GraphicsLayer,
+    frost: GraphicsLayer,
+    frame: GlassFrostFrame,
+    frameScale: Float,
+    sourceOffset: Offset
+) {
+    val marginPx = frame.marginPx
+    val dx = sourceOffset.x + marginPx
+    val dy = sourceOffset.y + marginPx
+    frost.renderEffect = frame.effect
+    frost.colorFilter = frame.saturationFilter
+    frost.record(size = frame.layerSize) {
+        scale(frameScale, pivot = Offset.Zero) {
+            translate(dx, dy) {
+                drawLayer(source)
+            }
+        }
+    }
+    clipRect {
+        translate(-marginPx, -marginPx) {
+            scale(1f / frameScale, pivot = Offset.Zero) {
+                drawLayer(frost)
+            }
+        }
+    }
+}
+
 @Composable
 private fun Modifier.legacyGlassFrost(
     state: GlassBackdropState,
     groundColor: Color,
+    lookVeil: GlassLookVeil?,
     onDrawFrosted: DrawScope.() -> Unit,
     onDrawFallback: DrawScope.() -> Unit
 ): Modifier {
@@ -428,7 +462,7 @@ private fun Modifier.legacyGlassFrost(
                 if (groundColor.alpha > 0f) drawRect(groundColor)
                 drawLegacyFrost(frost, state.legacyScale, panelOrigin - state.sourceOrigin)
                 drawRect(LegacyGlassDepth)
-                onDrawFrosted()
+                drawFrostedWithLook(if (lookVeil != null) LevyraGlassLook.level else LevyraGlassLook.DEFAULT, lookVeil, onDrawFrosted)
             }
             drawContent()
         }
@@ -627,7 +661,8 @@ fun Modifier.glassSurface(
     blurRadius: Dp = 26.dp,
     borderWidth: Dp = 1.dp,
     highlightAlpha: Float = 0f,
-    refraction: Boolean = false
+    refraction: Boolean = false,
+    followsLook: Boolean = false
 ): Modifier {
     val sheen = if (highlightAlpha > 0f) {
         Brush.verticalGradient(0f to Color.White.copy(alpha = highlightAlpha), 0.45f to Color.Transparent)
@@ -644,6 +679,7 @@ fun Modifier.glassSurface(
             state = state,
             blurRadius = blurRadius,
             refractionShape = shape.takeIf { refraction },
+            followsLook = followsLook,
             onDrawFrosted = {
                 drawRect(tint)
                 if (sheen != null) drawRect(sheen)
@@ -673,3 +709,76 @@ data class LevyraGlassStyle(
 }
 
 val LocalLevyraGlassStyle = staticCompositionLocalOf { LevyraGlassStyle() }
+
+@Stable
+object LevyraGlassLook {
+    const val DEFAULT = 50
+
+    var level: Int by mutableIntStateOf(DEFAULT)
+
+    var committed: Int by mutableIntStateOf(DEFAULT)
+        private set
+
+    fun sync(stored: Int) {
+        val value = stored.coerceIn(0, 100)
+        committed = value
+        level = value
+    }
+
+    fun preview(value: Int) {
+        level = value.coerceIn(0, 100)
+    }
+}
+
+@Immutable
+internal data class GlassLookVeil(val color: Color, val alpha: Float)
+
+internal fun glassLookVeil(background: Color): GlassLookVeil {
+    val luminance = background.luminance()
+    return when {
+        luminance > 0.5f -> GlassLookVeil(Color.White, TintedLightVeilAlpha)
+        luminance < PureBlackLuminance -> GlassLookVeil(TintedPureBlackVeil, TintedPureBlackVeilAlpha)
+        else -> GlassLookVeil(TintedDarkVeil, TintedDarkVeilAlpha)
+    }
+}
+
+internal fun glassLookClearing(look: Int): Float = ((LevyraGlassLook.DEFAULT - look) / LevyraGlassLook.DEFAULT.toFloat()).coerceIn(0f, 1f)
+
+internal fun glassLookFrosting(look: Int): Float =
+    ((look - LevyraGlassLook.DEFAULT) / (100f - LevyraGlassLook.DEFAULT)).coerceIn(0f, 1f)
+
+internal fun glassLookBlurFactor(look: Int): Float {
+    val clearing = glassLookClearing(look)
+    val frosting = glassLookFrosting(look)
+    return (1f + (ClearBlurFactor - 1f) * clearing) * (1f + (TintedBlurFactor - 1f) * frosting)
+}
+
+internal fun glassLookVeilScale(look: Int): Float = 1f + (ClearVeilScale - 1f) * glassLookClearing(look)
+
+private fun DrawScope.drawFrostedWithLook(look: Int, veil: GlassLookVeil?, onDrawFrosted: DrawScope.() -> Unit) {
+    if (veil == null || look == LevyraGlassLook.DEFAULT) {
+        onDrawFrosted()
+        return
+    }
+    val veilScale = glassLookVeilScale(look)
+    if (veilScale < 1f) {
+        val canvas = drawContext.canvas.nativeCanvas
+        val checkpoint = canvas.saveLayerAlpha(0f, 0f, size.width, size.height, (veilScale * 255f).toInt())
+        onDrawFrosted()
+        canvas.restoreToCount(checkpoint)
+    } else {
+        onDrawFrosted()
+    }
+    val frosting = glassLookFrosting(look)
+    if (frosting > 0f) drawRect(veil.color.copy(alpha = veil.alpha * frosting))
+}
+
+private const val ClearBlurFactor = 0.35f
+private const val TintedBlurFactor = 2.5f
+private const val ClearVeilScale = 0.45f
+private const val TintedLightVeilAlpha = 0.5f
+private const val TintedDarkVeilAlpha = 0.3f
+private const val TintedPureBlackVeilAlpha = 0.55f
+private const val PureBlackLuminance = 0.0005f
+private val TintedDarkVeil = Color(0xFF6B6B6B)
+private val TintedPureBlackVeil = Color(0xFF151515)

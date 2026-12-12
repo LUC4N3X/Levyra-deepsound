@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">模糊</string>
     <string name="glass_studio_disabled_note">请在界面设置中开启 Liquid Glass 以使用这些选项。</string>
+    <string name="glass_studio_look">玻璃外观</string>
+    <string name="glass_studio_look_clear">清透</string>
+    <string name="glass_studio_look_tinted">着色</string>
     <string name="glass_studio_performance_note">遵循视觉性能设置：在受限设备和省电模式下会关闭高级效果。</string>
     <string name="glass_studio_refraction">轻度折射</string>
     <string name="glass_studio_refraction_subtitle">悬浮栏边缘会轻微弯折背景（Android 13 及以上）</string>

@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">تاری</string>
     <string name="glass_studio_disabled_note">برای استفاده از این گزینه‌ها، Liquid Glass را در تنظیمات رابط روشن کنید.</string>
+    <string name="glass_studio_look">ظاهر شیشه</string>
+    <string name="glass_studio_look_clear">شفاف</string>
+    <string name="glass_studio_look_tinted">رنگی</string>
     <string name="glass_studio_performance_note">از تنظیم عملکرد بصری پیروی می‌کند: جلوه‌های پیشرفته در دستگاه‌های محدود و حالت صرفه‌جویی باتری خاموش می‌شوند.</string>
     <string name="glass_studio_refraction">شکست نور ملایم</string>
     <string name="glass_studio_refraction_subtitle">لبه‌ی نوارهای شناور پس‌زمینه را کمی خم می‌کند (Android 13 و بالاتر)</string>

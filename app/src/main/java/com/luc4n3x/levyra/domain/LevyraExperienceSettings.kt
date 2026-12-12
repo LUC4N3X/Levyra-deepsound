@@ -256,6 +256,7 @@ data class LevyraInterfaceSettings(
     val glassBlur: Int = DEFAULT_GLASS_LEVEL,
     val glassTransparency: Int = DEFAULT_GLASS_LEVEL,
     val glassTint: Int = DEFAULT_GLASS_LEVEL,
+    val glassLook: Int = DEFAULT_GLASS_LEVEL,
     val glassRefraction: Boolean = true,
     val motionArtworkWifiOnly: Boolean = false,
     val enhanceVideoMetadata: Boolean = false,
@@ -290,6 +291,7 @@ data class LevyraInterfaceSettings(
         glassBlur = glassBlur.coerceIn(0, 100),
         glassTransparency = glassTransparency.coerceIn(0, 100),
         glassTint = glassTint.coerceIn(0, 100),
+        glassLook = glassLook.coerceIn(0, 100),
         reactiveAuraIntensity = reactiveAuraIntensity.coerceIn(0, 100),
         playerColorAccent = playerColorAccent or 0xFF000000.toInt(),
         floatingNav = floatingNav.normalized()

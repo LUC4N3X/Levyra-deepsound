@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">ความเบลอ</string>
     <string name="glass_studio_disabled_note">เปิด Liquid Glass ในการตั้งค่าอินเทอร์เฟซเพื่อใช้ตัวเลือกเหล่านี้</string>
+    <string name="glass_studio_look">ลักษณะกระจก</string>
+    <string name="glass_studio_look_clear">ใส</string>
+    <string name="glass_studio_look_tinted">ย้อมสี</string>
     <string name="glass_studio_performance_note">เป็นไปตามประสิทธิภาพภาพ: เอฟเฟกต์ขั้นสูงจะปิดในอุปกรณ์สเปกจำกัดและโหมดประหยัดแบตเตอรี่</string>
     <string name="glass_studio_refraction">การหักเหแสงเล็กน้อย</string>
     <string name="glass_studio_refraction_subtitle">ขอบแถบลอยจะดัดพื้นหลังเล็กน้อย (Android 13 ขึ้นไป)</string>

@@ -521,6 +521,7 @@ private fun Modifier.navLiquidGlass(
             state = glass,
             blurRadius = 32.dp,
             refractionShape = shape,
+            followsLook = true,
             onDrawFrosted = {
                 drawRect(frosted)
                 drawRect(sheen)

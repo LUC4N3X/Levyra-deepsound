@@ -692,7 +692,12 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         videoId = { track -> youtubePlayableTrack(track)?.videoUrl?.let(::youtubeVideoId) }
     )
     private val scrobbling = com.luc4n3x.levyra.feature.scrobbling.ScrobblingCoordinator(
-        listOf(lastFmScrobbling, listenBrainzScrobbling, youtubeMusicHistory)
+        providers = listOf(lastFmScrobbling, listenBrainzScrobbling, youtubeMusicHistory),
+        queue = com.luc4n3x.levyra.feature.scrobbling.OfflineScrobbleQueue(
+            database.pendingScrobblesDao(),
+            listOf(lastFmScrobbling, listenBrainzScrobbling)
+        ),
+        scheduleRetry = { com.luc4n3x.levyra.feature.scrobbling.ScrobbleQueueScheduler.schedule(application) }
     )
     private val listeningPulseEngine = ListeningPulseEngine()
     private val listeningRecapRepository = ListeningRecapRepository(listeningPulseStore)
@@ -8931,6 +8936,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch(Dispatchers.IO) {
             lastFmAuthorizationLock.withLock {
                 lastFmScrobbling.clear()
+                scrobbling.forget(lastFmScrobbling.id)
                 lastFmRefreshJob?.cancel()
                 lastFmImportJob?.cancel()
                 _lastFmPlaylists.value = LastFmPlaylistsState()
@@ -9010,13 +9016,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch(Dispatchers.IO) {
             listenBrainzRefreshJob?.cancel()
             _listenBrainzPlaylists.value = ListenBrainzPlaylistsState()
-            _state.update { it.copy(listenBrainzConfigured = listenBrainzScrobbling.saveToken(token)) }
+            val saved = listenBrainzScrobbling.saveToken(token)
+            _state.update { it.copy(listenBrainzConfigured = saved) }
+            if (saved) scrobbling.resumePending()
         }
     }
 
     fun clearListenBrainzToken() {
         viewModelScope.launch(Dispatchers.IO) {
             listenBrainzScrobbling.clear()
+            scrobbling.forget(listenBrainzScrobbling.id)
             listenBrainzRefreshJob?.cancel()
             _listenBrainzPlaylists.value = ListenBrainzPlaylistsState()
             _state.update { it.copy(listenBrainzConfigured = false) }

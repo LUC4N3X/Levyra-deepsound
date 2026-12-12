@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Estompare</string>
     <string name="glass_studio_disabled_note">Activează Liquid Glass în setările interfeței pentru a folosi aceste opțiuni.</string>
+    <string name="glass_studio_look">Aspectul sticlei</string>
+    <string name="glass_studio_look_clear">Transparent</string>
+    <string name="glass_studio_look_tinted">Colorat</string>
     <string name="glass_studio_performance_note">Urmează Performanța vizuală: efectele avansate se opresc pe dispozitivele limitate și în economisirea bateriei.</string>
     <string name="glass_studio_refraction">Refracție ușoară</string>
     <string name="glass_studio_refraction_subtitle">Marginile barelor flotante curbează fundalul (Android 13+)</string>

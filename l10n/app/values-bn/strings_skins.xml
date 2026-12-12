@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">ব্লার</string>
     <string name="glass_studio_disabled_note">এই নিয়ন্ত্রণগুলো ব্যবহার করতে ইন্টারফেস সেটিংসে Liquid Glass চালু করুন।</string>
+    <string name="glass_studio_look">কাচের রূপ</string>
+    <string name="glass_studio_look_clear">স্বচ্ছ</string>
+    <string name="glass_studio_look_tinted">রঙিন</string>
     <string name="glass_studio_performance_note">ভিজ্যুয়াল পারফরম্যান্স অনুসরণ করে: সীমিত ডিভাইসে ও ব্যাটারি সেভারে উন্নত ইফেক্ট বন্ধ থাকে।</string>
     <string name="glass_studio_refraction">হালকা প্রতিসরণ</string>
     <string name="glass_studio_refraction_subtitle">ভাসমান বারের প্রান্ত পটভূমিকে হালকা বাঁকায় (Android 13+)</string>

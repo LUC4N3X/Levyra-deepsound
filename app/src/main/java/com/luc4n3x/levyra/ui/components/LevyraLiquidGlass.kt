@@ -130,7 +130,8 @@ internal fun Modifier.resolvedLevyraGlass(
             blurRadius = tokens.blurRadius,
             borderWidth = borderWidth,
             highlightAlpha = tokens.highlightAlpha * GlassSheenShare,
-            refraction = true
+            refraction = true,
+            followsLook = true
         )
     } else {
         this

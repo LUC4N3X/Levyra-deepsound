@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Flou</string>
     <string name="glass_studio_disabled_note">Activez Liquid Glass dans les réglages de l\'interface pour utiliser ces commandes.</string>
+    <string name="glass_studio_look">Aspect du verre</string>
+    <string name="glass_studio_look_clear">Clair</string>
+    <string name="glass_studio_look_tinted">Teinté</string>
     <string name="glass_studio_performance_note">Suit Performances visuelles : sur les appareils limités et en économie d\'énergie, les effets avancés sont désactivés.</string>
     <string name="glass_studio_refraction">Réfraction légère</string>
     <string name="glass_studio_refraction_subtitle">Les bords des barres flottantes courbent l\'arrière-plan (Android 13+)</string>

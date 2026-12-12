@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Vervaging</string>
     <string name="glass_studio_disabled_note">Zet Liquid Glass aan in de interface-instellingen om deze opties te gebruiken.</string>
+    <string name="glass_studio_look">Glasuiterlijk</string>
+    <string name="glass_studio_look_clear">Helder</string>
+    <string name="glass_studio_look_tinted">Getint</string>
     <string name="glass_studio_performance_note">Volgt Visuele prestaties: geavanceerde effecten gaan uit op beperkte apparaten en bij batterijbesparing.</string>
     <string name="glass_studio_refraction">Lichte breking</string>
     <string name="glass_studio_refraction_subtitle">Randen van zwevende balken buigen de achtergrond (Android 13+)</string>

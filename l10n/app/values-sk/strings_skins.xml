@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Rozmazanie</string>
     <string name="glass_studio_disabled_note">Na použitie týchto ovládacích prvkov zapnite Liquid Glass v nastaveniach rozhrania.</string>
+    <string name="glass_studio_look">Vzhľad skla</string>
+    <string name="glass_studio_look_clear">Číre</string>
+    <string name="glass_studio_look_tinted">Tónované</string>
     <string name="glass_studio_performance_note">Riadi sa Vizuálnym výkonom: pokročilé efekty sa vypínajú na slabších zariadeniach a pri šetriči batérie.</string>
     <string name="glass_studio_refraction">Jemný lom svetla</string>
     <string name="glass_studio_refraction_subtitle">Okraje plávajúcich panelov jemne ohýbajú pozadie (Android 13+)</string>

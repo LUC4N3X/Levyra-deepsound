@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">தெளிவின்மை</string>
     <string name="glass_studio_disabled_note">இந்தக் கட்டுப்பாடுகளைப் பயன்படுத்த இடைமுக அமைப்புகளில் லிக்விட் கிளாஸை இயக்கவும்.</string>
+    <string name="glass_studio_look">கண்ணாடித் தோற்றம்</string>
+    <string name="glass_studio_look_clear">தெளிவு</string>
+    <string name="glass_studio_look_tinted">நிறமூட்டிய</string>
     <string name="glass_studio_performance_note">காட்சி செயல்திறனைப் பின்தொடர்கிறது: கட்டுப்படுத்தப்பட்ட சாதனங்களிலும் பேட்டரி சேமிப்பிலும் மேம்பட்ட விளைவுகள் முடக்கப்படும்.</string>
     <string name="glass_studio_refraction">ஒளி ஒளிவிலகல்</string>
     <string name="glass_studio_refraction_subtitle">மிதக்கும் பட்டை விளிம்புகள் பின்னணியை மெதுவாக வளைக்கும் (Android 13+)</string>

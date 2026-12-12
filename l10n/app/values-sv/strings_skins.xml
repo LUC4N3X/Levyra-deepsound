@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Oskärpa</string>
     <string name="glass_studio_disabled_note">Slå på Liquid Glass i gränssnittsinställningarna för att använda dessa reglage.</string>
+    <string name="glass_studio_look">Glasets utseende</string>
+    <string name="glass_studio_look_clear">Klart</string>
+    <string name="glass_studio_look_tinted">Tonat</string>
     <string name="glass_studio_performance_note">Följer Visuell prestanda: avancerade effekter stängs av på begränsade enheter och i batterisparläge.</string>
     <string name="glass_studio_refraction">Lätt ljusbrytning</string>
     <string name="glass_studio_refraction_subtitle">Kanterna på flytande fält böjer bakgrunden (Android 13+)</string>

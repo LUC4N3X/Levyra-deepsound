@@ -109,6 +109,9 @@
     <!-- GlassStudio -->
     <string name="glass_studio_blur">Zamućenje</string>
     <string name="glass_studio_disabled_note">Uključite Liquid Glass u postavkama sučelja za korištenje ovih kontrola.</string>
+    <string name="glass_studio_look">Izgled stakla</string>
+    <string name="glass_studio_look_clear">Prozirno</string>
+    <string name="glass_studio_look_tinted">Zatamnjeno</string>
     <string name="glass_studio_performance_note">Prati Vizualne performanse: napredni efekti isključuju se na slabijim uređajima i uz štednju baterije.</string>
     <string name="glass_studio_refraction">Blago lomljenje svjetla</string>
     <string name="glass_studio_refraction_subtitle">Rubovi plutajućih traka blago savijaju pozadinu (Android 13+)</string>

@@ -88,20 +88,25 @@ class LevyraPreferencesDefaultsTest {
         assertEquals(LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL, defaults.glassBlur)
         assertEquals(LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL, defaults.glassTransparency)
         assertEquals(LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL, defaults.glassTint)
+        assertEquals(LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL, defaults.glassLook)
         assertTrue(defaults.glassRefraction)
 
         val custom = LevyraInterfaceSettings(
             glassBlur = 80,
             glassTransparency = 20,
             glassTint = 65,
+            glassLook = 15,
             glassRefraction = false
         )
         val restored = backupInterfaceSettingsFromJson(backupInterfaceSettingsToJson(custom))
         assertEquals(80, restored.glassBlur)
         assertEquals(20, restored.glassTransparency)
         assertEquals(65, restored.glassTint)
+        assertEquals(15, restored.glassLook)
         assertFalse(restored.glassRefraction)
         assertEquals(100, LevyraInterfaceSettings(glassBlur = 140).normalized().glassBlur)
+        assertEquals(0, LevyraInterfaceSettings(glassLook = -5).normalized().glassLook)
+        assertEquals(LevyraInterfaceSettings.DEFAULT_GLASS_LEVEL, LevyraInterfaceSettings().glassLook)
     }
 
     @Test
