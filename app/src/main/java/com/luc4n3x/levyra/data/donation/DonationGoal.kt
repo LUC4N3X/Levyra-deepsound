@@ -19,7 +19,7 @@ import okhttp3.Request
 import org.json.JSONException
 import org.json.JSONObject
 
-const val DONATION_GOAL_URL = ""
+const val DONATION_GOAL_URL = "https://levyra-donation-goal.quelladiprova96.workers.dev/v1/goal"
 
 data class DonationGoal(
     val date: String,

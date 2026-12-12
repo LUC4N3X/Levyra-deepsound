@@ -1,0 +1,13 @@
+name = "levyra-donation-goal"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GOAL_USD = "50"
+USD_RATES = '{"USD":1,"EUR":1.08,"GBP":1.27,"CAD":0.73,"AUD":0.66,"CHF":1.13,"JPY":0.0067,"SEK":0.095,"NOK":0.092,"DKK":0.145,"PLN":0.25,"BRL":0.18,"MXN":0.055,"INR":0.012}'
+
+[[d1_databases]]
+binding = "DB"
+database_name = "levyra-donations"
+database_id = "e91118c8-d4ce-4c80-8c1c-4936d68c75bc"
