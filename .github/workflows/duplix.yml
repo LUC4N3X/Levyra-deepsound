@@ -6,6 +6,8 @@ on:
       - opened
       - edited
       - reopened
+      - labeled
+      - unlabeled
   workflow_dispatch:
     inputs:
       mode:
@@ -49,6 +51,10 @@ jobs:
           github.event.action != 'edited' ||
           github.event.changes.title != null ||
           github.event.changes.body != null
+        ) &&
+        (
+          (github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+          contains(fromJSON('["bug", "feature request", "enhancement"]'), github.event.label.name)
         )
       )
     runs-on: ubuntu-latest

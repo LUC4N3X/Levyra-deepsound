@@ -189,6 +189,30 @@ def normalize_title(raw_title: str) -> str:
     return WHITESPACE_RE.sub(" ", stripped).strip()
 
 
+FEATURE_LABELS = frozenset({"feature request", "enhancement"})
+BUG_LABELS = frozenset({"bug"})
+ISSUE_KIND_LABELS = FEATURE_LABELS | BUG_LABELS
+
+
+def _detect_issue_kind(issue: IssueRecord, sections: list[tuple[str | None, str]]) -> str:
+    labels = {label.casefold().strip() for label in issue.labels}
+    headings = {heading for heading, _ in sections if heading is not None}
+    feature = bool(labels & FEATURE_LABELS) or {
+        "problem or use case", "proposed solution"
+    }.issubset(headings)
+    bug = bool(labels & BUG_LABELS) or (
+        "problem description" in headings
+        and ("steps to reproduce" in headings or {"actual behavior", "expected behavior"}.issubset(headings))
+    )
+    if feature and bug:
+        return "ambiguous"
+    if feature:
+        return "feature"
+    if bug:
+        return "bug"
+    return "unknown"
+
+
 def prepare_issue(issue: IssueRecord, config: DuplixConfig) -> PreparedIssue:
     safe_title = redact_sensitive_text(clamp_untrusted_text(issue.title, config.security.max_title_chars))
     safe_body = redact_sensitive_text(clamp_untrusted_text(issue.body, config.security.max_body_chars))
@@ -271,4 +295,5 @@ def prepare_issue(issue: IssueRecord, config: DuplixConfig) -> PreparedIssue:
         char_grams=char_grams,
         diagnostics=diagnostics,
         meaningful_term_count=meaningful_count,
+        issue_kind=_detect_issue_kind(issue, sections),
     )

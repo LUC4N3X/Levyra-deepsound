@@ -158,6 +158,66 @@ class DuplixTestSuite(unittest.TestCase):
         self.now = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
         self.config = DuplixConfig(templates=TemplateConfig(app_package_prefixes=("com.luc4n3x.levyra.",)))
 
+    def test_feature_requests_do_not_match_bug_reports(self) -> None:
+        feature_body = (
+            "### Problem or use case\n"
+            "I want to import my Spotify playlists and liked songs into the app.\n"
+            "### Proposed solution\n"
+            "Import all saved tracks from the Spotify account.\n"
+            "### Platform\nAndroid\n"
+        )
+        target = _make_issue(
+            1582, "Spotify integration", feature_body, labels=frozenset({"feature request"})
+        )
+        missing = _make_issue(
+            823, "Trying to find missing songs",
+            "### Problem description\nImported playlist is missing five songs.\n"
+            "### Steps to reproduce\nImport a playlist and search for missing songs.\n"
+            "### Actual behavior\nMissing songs are not found.\n",
+            state="closed",
+        )
+        overlap = _make_issue(
+            1085, "selection options overlap with ui on android",
+            "### Problem description\nSelection options overlap when adding songs to a playlist.\n"
+            "### Steps to reproduce\nSearch, select songs and scroll.\n",
+            state="closed",
+        )
+        identical_bug = _make_issue(
+            1400, target.title,
+            "### Problem description\n"
+            "I want to import my Spotify playlists and liked songs into the app.\n"
+            "### Steps to reproduce\n"
+            "Import all saved tracks from the Spotify account.\n"
+            "### Platform\nAndroid\n",
+        )
+        duplicate_feature = _make_issue(1401, target.title, feature_body)
+        unknown = _make_issue(1402, target.title, "Import Spotify playlists and liked songs.")
+        engine = DuplixEngine(self.config, now_utc=self.now)
+        for report in (target, replace(target, labels=frozenset())):
+            with self.subTest(labels=report.labels):
+                self.assertEqual(engine.evaluate_issue(report, [missing, overlap, identical_bug, unknown]), ())
+                matches = engine.evaluate_issue(report, [identical_bug, duplicate_feature, unknown])
+                self.assertEqual([match.issue.number for match in matches], [1401])
+                self.assertEqual(matches[0].primary_reason, "similar feature request")
+
+        later_bug = replace(identical_bug, number=1583)
+        self.assertEqual(engine.evaluate_issue(later_bug, [target]), ())
+
+    def test_issue_kind_labels_refresh_and_legacy_bugs_still_match(self) -> None:
+        text = "Spotify playlist import fails when adding saved tracks from the account."
+        original = _make_issue(10, "Spotify playlist import fails", text)
+        target = _make_issue(20, original.title, text)
+        engine = DuplixEngine(self.config, now_utc=self.now)
+        self.assertTrue(engine.evaluate_issue(target, [original]))
+        feature = replace(target, labels=frozenset({"feature request"}))
+        bug = replace(original, labels=frozenset({"bug"}))
+        self.assertEqual(engine.evaluate_issue(feature, [bug]), ())
+        self.assertTrue(engine.evaluate_issue(target, [bug]))
+        other_feature = replace(original, labels=frozenset({"enhancement"}))
+        self.assertTrue(engine.evaluate_issue(feature, [other_feature]))
+        conflicting = replace(target, labels=frozenset({"feature request", "bug"}))
+        self.assertEqual(engine.evaluate_issue(conflicting, [bug, other_feature]), ())
+
     def test_strips_issue_template_noise_and_nested_fences(self) -> None:
         templated_body = """
 ### Before submitting
@@ -893,6 +953,47 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
             num2, reason2 = _event_issue_number_and_should_run(str(ev_file))
             self.assertEqual(num2, 42)
             self.assertEqual(reason2, "")
+
+    def test_classification_label_events_trigger_triage_only_for_relevant_labels(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            event_file = Path(tmp) / "event.json"
+            for action in ("labeled", "unlabeled"):
+                for name in ("bug", "feature request", "enhancement", "Feature Request"):
+                    with self.subTest(action=action, label=name):
+                        event_file.write_text(json.dumps({
+                            "action": action, "issue": {"number": 42}, "label": {"name": name},
+                        }), encoding="utf-8")
+                        self.assertEqual(_event_issue_number_and_should_run(str(event_file)), (42, ""))
+                for label in ({"name": "possible duplicate"}, {"name": "documentation"}, {}, None, {"name": 1}):
+                    with self.subTest(action=action, label=label):
+                        event_file.write_text(json.dumps({
+                            "action": action, "issue": {"number": 42}, "label": label,
+                        }), encoding="utf-8")
+                        self.assertEqual(
+                            _event_issue_number_and_should_run(str(event_file)), (42, "unrelated_label_change")
+                        )
+
+    def test_reclassification_retracts_existing_duplicate_flag(self) -> None:
+        title = "Playlist import skips saved tracks"
+        body = "Importing a playlist from a music account skips saved tracks with matching metadata."
+        canonical = _make_issue(41, title, body, labels=frozenset({"bug"}))
+        target = _make_issue(42, title, body)
+        gateway = FakeIssueGateway([canonical, target])
+        engine = DuplixEngine(self.config, gateway, now_utc=self.now)
+
+        first = engine.triage_single_issue(42)
+        self.assertTrue(first.label_applied)
+        self.assertTrue(first.comment_created)
+        gateway.issues[42] = replace(
+            gateway.issues[42], labels=gateway.issues[42].labels | {"feature request"}
+        )
+        second = engine.triage_single_issue(42)
+        self.assertEqual(second.action, "retracted")
+        self.assertTrue(second.label_removed)
+        self.assertTrue(second.comment_updated)
+        self.assertNotIn("possible duplicate", gateway.issues[42].labels)
+        self.assertIn("feature request", gateway.issues[42].labels)
+        self.assertEqual(gateway.issues[42].state, "open")
 
     def test_spanish_and_russian_cross_lingual_matching_and_platform_separation(self) -> None:
         en_bt = _make_issue(
