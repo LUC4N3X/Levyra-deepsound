@@ -532,6 +532,21 @@ internal class PlaylistLibraryController(
         }
     }
 
+    suspend fun playlistHitTracks(playlist: PlaylistHit, limit: Int): List<Track> {
+        val playlistId = playlist.playlistId.ifBlank { return emptyList() }
+        val languageCode = uiState.value.languageCode
+        if (com.luc4n3x.levyra.data.apple.AppleCatalogIds.playlist(playlistId) != null) {
+            val storefront = ChartsCatalog.region(uiState.value.selectedChartId).country
+            return com.luc4n3x.levyra.data.apple.AppleMusicEditorialRepository.get(context)
+                .playlist(storefront, playlistId, languageCode)?.tracks.orEmpty()
+        }
+        com.luc4n3x.levyra.data.editorial.EditorialPickSource.parse(playlistId)?.let { source ->
+            return com.luc4n3x.levyra.data.editorial.EditorialPicksRepository.get(context)
+                .playlist(source)?.tracks.orEmpty().map { it.toTrack() }
+        }
+        return providerRouter.playlist(playlistId, languageCode, limit)?.tracks.orEmpty()
+    }
+
     private fun openEditorialPick(playlist: PlaylistHit, source: com.luc4n3x.levyra.data.editorial.EditorialPickSource) {
         playlistHitJob?.cancel()
         uiState.update { it.copy(playlistHitPreview = PlaylistHitPreview(hit = playlist)) }

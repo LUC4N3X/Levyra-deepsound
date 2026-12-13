@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.LevyraTab
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
 import com.luc4n3x.levyra.ui.theme.YouTubeMusicDesign
 
 private val YouTubeMusicTabOrder = listOf(LevyraTab.Home, LevyraTab.Explore, LevyraTab.Library, LevyraTab.Search)
@@ -93,7 +94,10 @@ internal fun YouTubeMusicDetailDock(
     progress: Float,
     onToggle: () -> Unit,
     onOpenPlayer: () -> Unit,
-    modifier: Modifier
+    modifier: Modifier,
+    onNext: (() -> Unit)? = null,
+    nextEnabled: Boolean = true,
+    nextLabel: String = ""
 ): Boolean {
     if (!com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic) return false
     val navInset = WindowInsets.navigationBars.getBottom(androidx.compose.ui.platform.LocalDensity.current)
@@ -124,6 +128,16 @@ internal fun YouTubeMusicDetailDock(
                     if (isPlaying) androidx.compose.material.icons.Icons.Rounded.Pause else androidx.compose.material.icons.Icons.Rounded.PlayArrow,
                     null, tint = Color.White, modifier = Modifier.size(YouTubeMusicDesign.miniIcon)
                 )
+            }
+            if (onNext != null) {
+                androidx.compose.material3.IconButton(onClick = onNext, enabled = nextEnabled) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.Rounded.SkipNext,
+                        contentDescription = nextLabel.ifBlank { com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings.current.next },
+                        tint = if (nextEnabled) Color.White else YouTubeMusicDesign.textSecondary,
+                        modifier = Modifier.size(YouTubeMusicDesign.miniIcon)
+                    )
+                }
             }
         }
         Box(Modifier.fillMaxWidth().height(2.dp).background(YouTubeMusicDesign.divider)) {

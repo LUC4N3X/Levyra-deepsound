@@ -224,6 +224,7 @@ enum class DockScrollEffect(val storageId: String) {
 fun LevyraInterfaceSettings.effectiveDockScrollEffect(navigation: NavStyle = NavStyle.Original): DockScrollEffect = when {
     !skin.supportsDockMorph -> DockScrollEffect.Tide
     navigation == NavStyle.LiquidCapsule -> DockScrollEffect.Merge
+    dockScrollEffect == DockScrollEffect.Merge && !navigation.supportsDockMorph -> DockScrollEffect.Tide
     else -> dockScrollEffect
 }
 

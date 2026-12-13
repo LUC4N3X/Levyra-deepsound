@@ -91,4 +91,16 @@ class DockMorphSettingsTest {
         assertEquals(DockScrollEffect.Tide, tide.copy(skin = LevyraSkin.SpotifyStyle).effectiveDockScrollEffect(com.luc4n3x.levyra.domain.NavStyle.LiquidCapsule))
         assertTrue(tide.copy(skin = LevyraSkin.Mono).dockMorphActive(com.luc4n3x.levyra.domain.NavStyle.LiquidCapsule))
     }
+
+    @Test
+    fun eclipseRunsOnSplitDockAndFallsBackToTideWhereTheDockCannotMerge() {
+        val merge = LevyraInterfaceSettings(dockScrollEffect = DockScrollEffect.Merge)
+
+        assertEquals(DockScrollEffect.Merge, merge.effectiveDockScrollEffect(com.luc4n3x.levyra.domain.NavStyle.SplitDock))
+        assertTrue(merge.dockMorphActive(com.luc4n3x.levyra.domain.NavStyle.SplitDock))
+        assertEquals(DockScrollEffect.Merge, merge.effectiveDockScrollEffect(com.luc4n3x.levyra.domain.NavStyle.Original))
+        assertEquals(DockScrollEffect.Tide, merge.effectiveDockScrollEffect(com.luc4n3x.levyra.domain.NavStyle.FloatingDock))
+        assertEquals(DockScrollEffect.Merge, merge.dockScrollEffect)
+        assertEquals(DockScrollEffect.Off, merge.copy(dockScrollEffect = DockScrollEffect.Off).effectiveDockScrollEffect(com.luc4n3x.levyra.domain.NavStyle.FloatingDock))
+    }
 }

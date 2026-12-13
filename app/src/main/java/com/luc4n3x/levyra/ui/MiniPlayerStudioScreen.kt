@@ -171,6 +171,7 @@ internal fun MiniPlayerStudioOverlay(
     onClose: () -> Unit,
     scrollEffect: DockScrollEffect = DockScrollEffect.Tide,
     scrollEffectLocked: Boolean = false,
+    scrollMergeAvailable: Boolean = true,
     onScrollEffect: (DockScrollEffect) -> Unit = {}
 ) {
     val strings = LocalLevyraStrings.current
@@ -235,7 +236,7 @@ internal fun MiniPlayerStudioOverlay(
                         onUpdate(latestSettings.resetStyle(latestSettings.style))
                     }
                 )
-                item(key = "dock-scroll-effect") { DockScrollEffectGroup(selected = scrollEffect, locked = scrollEffectLocked, onSelect = onScrollEffect) }
+                item(key = "dock-scroll-effect") { DockScrollEffectGroup(selected = scrollEffect, locked = scrollEffectLocked, mergeAvailable = scrollMergeAvailable, onSelect = onScrollEffect) }
             }
             Column(modifier = Modifier.fillMaxSize()) {
                 MiniStudioHeader(

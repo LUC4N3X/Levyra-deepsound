@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.components
 
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -12,6 +11,10 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -90,15 +93,24 @@ internal fun LevyraMediaTitle(
                 modifier = Modifier.size(badgeSize)
             )
         }
+        val marqueeAllowed = animationsEnabled && marqueeEnabled && maxLines == 1
+        var overflowing by remember(text) { mutableStateOf(false) }
         Text(
             text = text,
             modifier = Modifier.weight(1f, fill = false)
                 .then(if (explicit) Modifier.padding(start = badgeSize * 0.36f) else Modifier)
                 .then(
-                    if (animationsEnabled && marqueeEnabled && maxLines == 1) {
-                        Modifier.decorativeFrameRate().basicMarquee(iterations = iterations, repeatDelayMillis = repeatDelayMillis, initialDelayMillis = initialDelayMillis, velocity = velocity)
+                    if (marqueeAllowed && overflowing) {
+                        Modifier.levyraMarquee(
+                            enabled = true,
+                            repeatDelayMillis = repeatDelayMillis,
+                            initialDelayMillis = initialDelayMillis,
+                            iterations = iterations,
+                            velocity = velocity
+                        )
                     } else Modifier
                 ),
+            onTextLayout = { layout -> if (marqueeAllowed && layout.hasVisualOverflow) overflowing = true },
             color = color,
             fontSize = fontSize,
             fontWeight = fontWeight,

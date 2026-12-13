@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.library
 
+import com.luc4n3x.levyra.ui.components.seekbarProgressFraction
 import com.luc4n3x.levyra.ui.components.rememberLastNonNull
 import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -2494,12 +2495,15 @@ internal fun LevyraPlaylistDetailScreen(
             LibraryNowPlayingDock(
                 track = state.currentTrack,
                 isPlaying = state.isPlaying,
+                isResolving = state.isResolving,
+                progress = seekbarProgressFraction(state.positionMs, state.durationMs),
+                animated = state.animationsEnabled,
                 onToggle = viewModel::togglePlay,
                 onOpen = viewModel::openPlayerScreen,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(14.dp)
+                    .padding(start = 18.dp, end = 18.dp, bottom = 14.dp)
             )
         }
     }

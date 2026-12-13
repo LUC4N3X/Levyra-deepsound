@@ -53,11 +53,12 @@ fun Modifier.levyraMarquee(
         .preferredFrameRate(FrameRateCategory.Normal)
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithCache {
-            val edgeFraction = if (size.width > 0f) (edgeFade.toPx() / size.width).coerceIn(0f, 0.5f) else 0f
+            val edgeFraction = if (size.width > 0f) (edgeFade.toPx() / size.width).coerceIn(0f, 0.25f) else 0f
             val mask = Brush.horizontalGradient(
                 0f to Color.Transparent,
                 edgeFraction to Color.Black,
-                1f - edgeFraction to Color.Black,
+                1f - edgeFraction * 2f to Color.Black,
+                1f - edgeFraction to Color.Transparent,
                 1f to Color.Transparent
             )
             onDrawWithContent {

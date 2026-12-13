@@ -1,6 +1,15 @@
 package com.luc4n3x.levyra.ui
 
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import com.luc4n3x.levyra.ui.components.LevyraPlayPauseGlyph
+import com.luc4n3x.levyra.ui.components.rememberLevyraPlayMorphShape
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.graphics.Shape
@@ -89,8 +98,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 
 private val MiniPlayerCardBase = PlayerDarkSurface
 internal val MiniPlayerToggleRing = 54.dp
-internal val MiniPlayerToggleCore = 36.dp
 internal val MiniPlayerRingStroke = 3.dp
+private val MiniPlayerRingClearance = 4.dp
+private const val MiniPlayerToggleCoreFraction = 36f / 54f
 internal const val MiniPlayerSpinMillis = 14_000
 internal const val MiniPlayerSpinStepMillis = 33L
 
@@ -324,6 +334,76 @@ internal fun MiniPlayer(
                     }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun MiniPlayerToggleButton(
+    isPlaying: Boolean,
+    isResolving: Boolean,
+    liveRadio: Boolean,
+    progress: () -> Float,
+    accent: Color,
+    animated: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val strings = LocalLevyraStrings.current
+    val morphShape = rememberLevyraPlayMorphShape(playing = isPlaying, animated = animated)
+    val ringWaves = isPlaying && animated && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
+    val ringTrack = Color.White.copy(alpha = 0.14f)
+    val ringStroke = with(LocalDensity.current) { Stroke(width = MiniPlayerRingStroke.toPx(), cap = StrokeCap.Round) }
+    Box(
+        modifier = modifier
+            .heightIn(max = MiniPlayerToggleRing + MiniPlayerRingClearance * 2)
+            .fillMaxHeight()
+            .padding(vertical = MiniPlayerRingClearance)
+            .aspectRatio(1f, matchHeightConstraintsFirst = true)
+            .semantics(mergeDescendants = true) {}
+            .pressable(onClick = onToggle),
+        contentAlignment = Alignment.Center
+    ) {
+        when {
+            isResolving -> CircularWavyProgressIndicator(
+                modifier = Modifier.fillMaxSize(),
+                color = accent,
+                trackColor = ringTrack,
+                stroke = ringStroke,
+                trackStroke = ringStroke
+            )
+            liveRadio -> CircularWavyProgressIndicator(
+                progress = { 1f },
+                modifier = Modifier.fillMaxSize(),
+                color = accent,
+                trackColor = ringTrack,
+                stroke = ringStroke,
+                trackStroke = ringStroke
+            )
+            else -> CircularWavyProgressIndicator(
+                progress = progress,
+                modifier = Modifier.fillMaxSize(),
+                color = accent,
+                trackColor = ringTrack,
+                stroke = ringStroke,
+                trackStroke = ringStroke,
+                amplitude = { if (ringWaves) 1f else 0f }
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize(MiniPlayerToggleCoreFraction)
+                .clip(morphShape)
+                .background(accent),
+            contentAlignment = Alignment.Center
+        ) {
+            LevyraPlayPauseGlyph(
+                playing = isPlaying,
+                color = PlayerDarkSurface,
+                contentDescription = if (isPlaying) strings.pause else strings.play,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

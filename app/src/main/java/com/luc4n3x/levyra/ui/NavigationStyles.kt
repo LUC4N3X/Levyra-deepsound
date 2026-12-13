@@ -474,6 +474,9 @@ internal fun StyledDockSurface(
     )
 }
 
+private val NavTranslucentBlur = 24.dp
+private val NavTranslucentBlurPerClarity = 32.dp
+
 private fun Modifier.navBackground(
     background: NavBackground,
     colors: NavColors,
@@ -488,7 +491,7 @@ private fun Modifier.navBackground(
         if (glass != null) {
             glassFrost(
                 state = glass,
-                blurRadius = 24.dp,
+                blurRadius = NavTranslucentBlur + NavTranslucentBlurPerClarity * (1f - opacity / 100f).coerceIn(0f, 1f),
                 onDrawFrosted = { drawRect(frosted) },
                 onDrawFallback = { drawRect(fallback) }
             )
@@ -1663,6 +1666,8 @@ private fun ExpandingTabButton(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
+    val morph = LocalDockMorph.current
+    val labelReveal = { fraction().coerceIn(0f, 1f) * (1f - (morph?.fraction ?: 0f)) }
     val textColor by animateColorAsState(
         targetValue = navExpandingTextTint(tuning, colors, isSelected),
         animationSpec = motion.tint,
@@ -1711,7 +1716,7 @@ private fun ExpandingTabButton(
                 colors = colors,
                 motion = motion
             )
-            Spacer(modifier = Modifier.dockGapWidth { expansion.gap * fraction().coerceIn(0f, 1f) })
+            Spacer(modifier = Modifier.dockGapWidth { expansion.gap * labelReveal() })
             Text(
                 text = entry.label,
                 color = textColor,
@@ -1725,12 +1730,12 @@ private fun ExpandingTabButton(
                 modifier = Modifier
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints.copy(minWidth = 0))
-                        val revealed = (placeable.width * fraction().coerceIn(0f, 1f)).roundToInt()
+                        val revealed = (placeable.width * labelReveal()).roundToInt()
                         layout(revealed, placeable.height) { placeable.placeRelative(0, 0) }
                     }
                     .clipToBounds()
                     .graphicsLayer {
-                        val reveal = fraction().coerceIn(0f, 1f)
+                        val reveal = labelReveal()
                         alpha = reveal * reveal
                     }
             )
