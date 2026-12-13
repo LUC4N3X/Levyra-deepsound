@@ -97,8 +97,8 @@ I maintain the project independently alongside contributors who translate the ap
 
 <p>
   <a href="docs/assets/showcase/readme/desktop-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-3">
-    <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-3" width="900" alt="Levyra Desktop app for Windows and Linux.">
+    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-4">
+    <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-4" width="900" alt="Levyra Desktop app for Windows and Linux.">
   </picture></a>
 </p>
 
