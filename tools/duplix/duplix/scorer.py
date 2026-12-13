@@ -180,6 +180,10 @@ def _primary_reason(text: _TextSimilarity, diagnosis: float, reason: str) -> str
 def _score_candidate(
     query: PreparedIssue, candidate: PreparedIssue, channels: tuple[float, float, float, float]
 ) -> DuplicateCandidate | None:
+    kinds = {query.issue_kind, candidate.issue_kind}
+    if "ambiguous" in kinds or ("feature" in kinds and len(kinds) > 1):
+        return None
+
     text = _text_similarity(query, candidate, channels)
     diagnosis, divergence, reason = compare_diagnostics(query.diagnostics, candidate.diagnostics)
     platform_penalty = 0.0 if diagnosis >= 0.82 else _platform_penalty(query, candidate)
@@ -195,7 +199,11 @@ def _score_candidate(
         issue=candidate.record,
         confidence=round(confidence, 4),
         evidence=_match_evidence(text, diagnosis, reason),
-        primary_reason=_primary_reason(text, diagnosis, reason),
+        primary_reason=(
+            "similar feature request"
+            if query.issue_kind == "feature"
+            else _primary_reason(text, diagnosis, reason)
+        ),
         lexical_score=round(text.lexical, 4),
         concept_score=round(text.concept, 4),
         diagnostic_score=round(diagnosis, 4),
