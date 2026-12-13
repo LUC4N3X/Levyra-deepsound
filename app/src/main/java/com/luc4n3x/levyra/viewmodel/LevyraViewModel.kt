@@ -2661,11 +2661,14 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 val snapshot = _state.value
                 val localIds = localTrackIdSet(snapshot)
                 val localTracks = arrange(
-                    com.luc4n3x.levyra.data.locallibrary.filterLocalModeTracks(
-                        pl.tracks,
-                        snapshot.downloadedTrackIds,
-                        localIds
-                    )
+                    com.luc4n3x.levyra.data.locallibrary.localModePlaylistItems(pl.items()) { track ->
+                        isTrackAllowedInLocalMode(track, snapshot, localIds)
+                    }.flatMap { item ->
+                        when (item) {
+                            is com.luc4n3x.levyra.domain.PlaylistItem.Song -> listOf(item.track)
+                            is com.luc4n3x.levyra.domain.PlaylistItem.Album -> item.entry.tracks
+                        }
+                    }
                 )
                 if (localTracks.isEmpty()) return@launch
                 val start = startTrackId?.let { id -> localTracks.firstOrNull { it.id == id } } ?: localTracks.first()
@@ -2698,9 +2701,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             val items = if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
                 val snapshot = _state.value
                 val localIds = localTrackIdSet(snapshot)
-                pl.items().filter { item ->
-                    item is com.luc4n3x.levyra.domain.PlaylistItem.Song &&
-                        isTrackAllowedInLocalMode(item.track, snapshot, localIds)
+                com.luc4n3x.levyra.data.locallibrary.localModePlaylistItems(pl.items()) { track ->
+                    isTrackAllowedInLocalMode(track, snapshot, localIds)
                 }
             } else {
                 withPlayableAlbums(pl).items()
@@ -4132,6 +4134,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     private suspend fun refreshAfterRestore() {
         val snapshot = withContext(Dispatchers.IO) { preferences.snapshot() }
+        val localModeChanged = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() != snapshot.localModeEnabled
+        com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.publish(snapshot.localModeEnabled)
         val favorites = withContext(Dispatchers.IO) { favoritesStore.load() }
         val favoriteTimestamps = withContext(Dispatchers.IO) { favoritesStore.loadTimestampsSuspending() }
         val playlists = playlistStore.loadAll()
@@ -4224,6 +4228,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         favoritesController.refreshForgottenFavorites()
+        if (localModeChanged) {
+            if (snapshot.localModeEnabled) enterLocalMode() else exitLocalMode()
+        }
     }
 
     private var languageSwitchJob: Job? = null

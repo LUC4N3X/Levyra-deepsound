@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.data.locallibrary
 
+import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.LevyraTab
 import com.luc4n3x.levyra.domain.Playlist
+import com.luc4n3x.levyra.domain.PlaylistAlbumEntry
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.levyraBarTabs
 import org.junit.After
@@ -133,6 +135,36 @@ class LocalModePolicyTest {
 
         val visible = filterLocalModePlaylists(listOf(mixed, remoteOnly, newlyCreatedEmpty))
         assertEquals(listOf("pl-mixed", "pl-empty"), visible.map { it.id })
+    }
+
+    @Test
+    fun playlistFilteringKeepsDownloadedAlbumSongsAndReanchorsAlbums() {
+        val remoteTrack = sampleTrack(id = "yt-only", streamUrl = "", source = "YouTube")
+        val downloadedSong = sampleTrack(id = "album-1", streamUrl = "", source = "YouTube")
+        val missingSong = sampleTrack(id = "album-2", streamUrl = "", source = "YouTube")
+        val album = PlaylistAlbumEntry(
+            entryId = "entry",
+            album = AlbumHit(title = "Album", artist = "Artist", year = "", thumbnailUrl = "", query = ""),
+            tracks = listOf(downloadedSong, missingSong),
+            trackOffset = 1,
+            addedAt = 1L
+        )
+        val playlist = Playlist(
+            id = "pl-album",
+            name = "Albums",
+            coverUrl = "",
+            tracks = listOf(remoteTrack),
+            createdAt = 1L,
+            updatedAt = 1L,
+            albums = listOf(album)
+        )
+
+        val filtered = filterLocalModePlaylist(playlist, downloadedTrackIds = setOf("album-1"))
+
+        assertNotNull(filtered)
+        assertTrue(filtered!!.tracks.isEmpty())
+        assertEquals(listOf(album.copy(tracks = listOf(downloadedSong), trackOffset = 0)), filtered.albums)
+        assertNull(filterLocalModePlaylist(playlist))
     }
 
     @Test

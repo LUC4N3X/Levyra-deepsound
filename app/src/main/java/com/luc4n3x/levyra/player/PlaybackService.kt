@@ -2452,6 +2452,7 @@ class PlaybackService : MediaLibraryService() {
                 return
             }
             attempts++
+            if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
@@ -2592,7 +2593,7 @@ class PlaybackService : MediaLibraryService() {
             consumePreparedQueueNextInternal(target.id.ifBlank { resolved.id })
             return resolved
         }
-        return if (autoAdvance) {
+        return if (autoAdvance && !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             resolveQueueTrackPersistently(target)
         } else {
             runCatching { resolveQueueTrack(target) }

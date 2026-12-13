@@ -5,6 +5,9 @@ import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
 import com.luc4n3x.levyra.domain.LevyraTab
 import com.luc4n3x.levyra.domain.Playlist
+import com.luc4n3x.levyra.domain.PlaylistAlbumEntry
+import com.luc4n3x.levyra.domain.PlaylistItem
+import com.luc4n3x.levyra.domain.items
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import java.util.concurrent.atomic.AtomicBoolean
@@ -91,10 +94,28 @@ internal fun filterLocalModePlaylist(
 ): Playlist? {
     val isPureEmpty = playlist.tracks.isEmpty() && playlist.albums.isEmpty()
     if (isPureEmpty) return playlist
-    val localTracks = filterLocalModeTracks(playlist.tracks, downloadedTrackIds, localTrackIds)
-    if (localTracks.isEmpty()) return null
-    return playlist.copy(tracks = localTracks, albums = emptyList())
+    val items = localModePlaylistItems(playlist.items()) { isLocalModePlayableTrack(it, downloadedTrackIds, localTrackIds) }
+    if (items.isEmpty()) return null
+    val tracks = ArrayList<Track>()
+    val albums = ArrayList<PlaylistAlbumEntry>()
+    items.forEach { item ->
+        when (item) {
+            is PlaylistItem.Song -> tracks += item.track
+            is PlaylistItem.Album -> albums += item.entry.copy(trackOffset = tracks.size)
+        }
+    }
+    return playlist.copy(tracks = tracks, albums = albums)
 }
+
+internal fun localModePlaylistItems(items: List<PlaylistItem>, allowed: (Track) -> Boolean): List<PlaylistItem> =
+    items.mapNotNull { item ->
+        when (item) {
+            is PlaylistItem.Song -> item.takeIf { allowed(it.track) }
+            is PlaylistItem.Album -> item.entry.tracks.filter(allowed)
+                .takeIf { it.isNotEmpty() }
+                ?.let { PlaylistItem.Album(item.entry.copy(tracks = it)) }
+        }
+    }
 
 internal fun filterLocalModePlaylists(
     playlists: List<Playlist>,

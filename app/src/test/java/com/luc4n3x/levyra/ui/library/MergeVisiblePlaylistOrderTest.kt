@@ -37,6 +37,25 @@ class MergeVisiblePlaylistOrderTest {
         assertEquals(original, mergeVisiblePlaylistOrder(original, emptyList()))
     }
 
+    @Test
+    fun filteredAlbumEntriesAreSavedWithTheirOriginalTracks() {
+        val a = song("a")
+        val fullAlbum = PlaylistItem.Album(
+            PlaylistAlbumEntry(
+                entryId = "x",
+                album = AlbumHit(title = "Album x", artist = "Artist", year = "", thumbnailUrl = "", query = "", browseId = "x"),
+                tracks = listOf(track("x1"), track("x2")),
+                trackOffset = 1,
+                addedAt = 0L
+            )
+        )
+        val visibleAlbum = PlaylistItem.Album(fullAlbum.entry.copy(tracks = listOf(track("x1"))))
+
+        val merged = mergeVisiblePlaylistOrder(listOf(a, fullAlbum), listOf(visibleAlbum, a))
+
+        assertEquals(listOf(fullAlbum, a), merged)
+    }
+
     private fun song(id: String) = PlaylistItem.Song(track(id))
 
     private fun album(id: String) = PlaylistItem.Album(

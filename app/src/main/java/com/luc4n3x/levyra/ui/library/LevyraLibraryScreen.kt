@@ -2006,9 +2006,9 @@ internal fun LevyraPlaylistDetailScreen(
         if (!localMode) {
             source.items()
         } else {
-            source.items().filter { item ->
-                item is PlaylistItem.Song && com.luc4n3x.levyra.data.locallibrary.isLocalModePlayableTrack(
-                    track = item.track,
+            com.luc4n3x.levyra.data.locallibrary.localModePlaylistItems(source.items()) { track ->
+                com.luc4n3x.levyra.data.locallibrary.isLocalModePlayableTrack(
+                    track = track,
                     downloadedTrackIds = state.downloadedTrackIds,
                     localTrackIds = localTrackIds
                 )
@@ -2673,6 +2673,9 @@ private const val LibraryHaloStrength = 0.5f
 
 internal fun mergeVisiblePlaylistOrder(original: List<PlaylistItem>, reorderedVisible: List<PlaylistItem>): List<PlaylistItem> {
     val visibleKeys = reorderedVisible.mapTo(HashSet()) { it.key }
+    val originalByKey = original.associateBy { it.key }
     val reordered = reorderedVisible.iterator()
-    return original.map { item -> if (item.key in visibleKeys && reordered.hasNext()) reordered.next() else item }
+    return original.map { item ->
+        if (item.key in visibleKeys && reordered.hasNext()) reordered.next().let { originalByKey[it.key] ?: it } else item
+    }
 }

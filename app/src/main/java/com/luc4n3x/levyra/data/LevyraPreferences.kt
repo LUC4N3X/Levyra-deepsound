@@ -372,7 +372,6 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
                 mutable[KEY_LAST_POSITION] = snapshot.lastPositionMs.coerceAtLeast(0L)
             }
         }
-        com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.publish(snapshot.localModeEnabled)
     }
 
     fun isOnboarded(): Boolean = read { it[KEY_ONBOARDED] ?: false }
