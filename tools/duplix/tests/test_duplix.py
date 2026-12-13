@@ -954,6 +954,47 @@ Al reproducir una cancion con conexion wifi, la letra no carga en el reproductor
             self.assertEqual(num2, 42)
             self.assertEqual(reason2, "")
 
+    def test_classification_label_events_trigger_triage_only_for_relevant_labels(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            event_file = Path(tmp) / "event.json"
+            for action in ("labeled", "unlabeled"):
+                for name in ("bug", "feature request", "enhancement", "Feature Request"):
+                    with self.subTest(action=action, label=name):
+                        event_file.write_text(json.dumps({
+                            "action": action, "issue": {"number": 42}, "label": {"name": name},
+                        }), encoding="utf-8")
+                        self.assertEqual(_event_issue_number_and_should_run(str(event_file)), (42, ""))
+                for label in ({"name": "possible duplicate"}, {"name": "documentation"}, {}, None, {"name": 1}):
+                    with self.subTest(action=action, label=label):
+                        event_file.write_text(json.dumps({
+                            "action": action, "issue": {"number": 42}, "label": label,
+                        }), encoding="utf-8")
+                        self.assertEqual(
+                            _event_issue_number_and_should_run(str(event_file)), (42, "unrelated_label_change")
+                        )
+
+    def test_reclassification_retracts_existing_duplicate_flag(self) -> None:
+        title = "Playlist import skips saved tracks"
+        body = "Importing a playlist from a music account skips saved tracks with matching metadata."
+        canonical = _make_issue(41, title, body, labels=frozenset({"bug"}))
+        target = _make_issue(42, title, body)
+        gateway = FakeIssueGateway([canonical, target])
+        engine = DuplixEngine(self.config, gateway, now_utc=self.now)
+
+        first = engine.triage_single_issue(42)
+        self.assertTrue(first.label_applied)
+        self.assertTrue(first.comment_created)
+        gateway.issues[42] = replace(
+            gateway.issues[42], labels=gateway.issues[42].labels | {"feature request"}
+        )
+        second = engine.triage_single_issue(42)
+        self.assertEqual(second.action, "retracted")
+        self.assertTrue(second.label_removed)
+        self.assertTrue(second.comment_updated)
+        self.assertNotIn("possible duplicate", gateway.issues[42].labels)
+        self.assertIn("feature request", gateway.issues[42].labels)
+        self.assertEqual(gateway.issues[42].state, "open")
+
     def test_spanish_and_russian_cross_lingual_matching_and_platform_separation(self) -> None:
         en_bt = _make_issue(
             950,
