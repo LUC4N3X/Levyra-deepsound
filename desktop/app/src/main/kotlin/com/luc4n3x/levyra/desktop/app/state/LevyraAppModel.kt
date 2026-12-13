@@ -47,6 +47,7 @@ class LevyraAppModel internal constructor(
     val paths: AppPaths,
     private val settingsStore: SettingsStore,
     val libraryStore: LibraryStore,
+    val spotifyLibrary: com.luc4n3x.levyra.data.playlistimport.PlaylistImportBatch,
     val catalogController: CatalogController,
     val discoverController: DiscoverController,
     val soundtrackController: SoundtrackController,

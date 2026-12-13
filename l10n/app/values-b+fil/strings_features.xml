@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Status ng tugma: {status}</string>
     <string name="playlist_import_hub_import_another">Mag-import ng ibang playlist</string>
     <string name="playlist_import_hub_status_error">Hindi magagamit ang paghahanap</string>
+    <string name="spotify_library_export_hint">Piliin ang data na na-export mo mula sa Spotify (ZIP, YourLibrary.json o Playlist*.json).</string>
 </resources>

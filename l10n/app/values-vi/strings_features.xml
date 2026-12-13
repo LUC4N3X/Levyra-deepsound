@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Trạng thái khớp: {status}</string>
     <string name="playlist_import_hub_import_another">Nhập playlist khác</string>
     <string name="playlist_import_hub_status_error">Tìm kiếm không khả dụng</string>
+    <string name="spotify_library_export_hint">Chọn dữ liệu đã xuất từ Spotify (ZIP, YourLibrary.json hoặc Playlist*.json).</string>
 </resources>

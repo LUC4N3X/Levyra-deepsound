@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Състояние на съвпадение: {status}</string>
     <string name="playlist_import_hub_import_another">Импорт на друг плейлист</string>
     <string name="playlist_import_hub_status_error">Търсенето е недостъпно</string>
+    <string name="spotify_library_export_hint">Изберете данните, експортирани от Spotify (ZIP, YourLibrary.json или Playlist*.json).</string>
 </resources>

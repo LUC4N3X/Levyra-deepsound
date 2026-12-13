@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Vaste olek: {status}</string>
     <string name="playlist_import_hub_import_another">Impordi teine esitusloend</string>
     <string name="playlist_import_hub_status_error">Otsing pole saadaval</string>
+    <string name="spotify_library_export_hint">Vali Spotifyst eksporditud andmed (ZIP, YourLibrary.json või Playlist*.json).</string>
 </resources>

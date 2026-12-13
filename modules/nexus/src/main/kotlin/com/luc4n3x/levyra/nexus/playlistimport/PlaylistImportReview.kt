@@ -167,6 +167,15 @@ object PlaylistImportReview {
         )
     }
 
+    fun <T> mergeRecovered(existing: List<T>, incoming: List<T>, id: (T) -> String): List<T> {
+        val known = existing.associateBy(id)
+        val additions = incoming.distinctBy(id).filterNot { id(it) in known }
+        if (additions.isEmpty()) return existing
+        val ordered = incoming.distinctBy(id)
+        if (ordered.filter { id(it) in known }.map(id) != existing.map(id)) return existing + additions
+        return ordered.map { known[id(it)] ?: it }
+    }
+
     fun commitSelection(entries: List<ImportEntry>): List<MatchCandidate> = entries
         .asSequence()
         .filter { it.status == ImportEntryStatus.MATCHED }

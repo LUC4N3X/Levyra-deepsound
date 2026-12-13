@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">मिलान स्थिति: {status}</string>
     <string name="playlist_import_hub_import_another">दूसरी प्लेलिस्ट आयात करें</string>
     <string name="playlist_import_hub_status_error">खोज उपलब्ध नहीं है</string>
+    <string name="spotify_library_export_hint">Spotify से एक्सपोर्ट किया गया अपना डेटा चुनें (ZIP, YourLibrary.json या Playlist*.json)।</string>
 </resources>

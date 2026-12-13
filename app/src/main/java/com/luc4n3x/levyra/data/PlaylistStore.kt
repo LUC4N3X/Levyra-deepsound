@@ -345,6 +345,27 @@ class PlaylistStore(context: Context) {
         }
     }
 
+    internal suspend fun importMissingTracks(id: String, name: String, tracks: List<Track>): Int = withContext(Dispatchers.IO) {
+        val clean = validPlaylistTracks(tracks).distinctBy { it.id }
+        if (clean.isEmpty()) return@withContext 0
+        database.withTransaction {
+            if (dao.playlist(id) == null) {
+                val now = System.currentTimeMillis()
+                val cover = clean.firstNotNullOfOrNull { it.largeThumbnailUrl.ifBlank { it.thumbnailUrl }.takeIf(String::isNotBlank) }.orEmpty()
+                dao.createPlaylistWithTracks(PlaylistEntity(id, name, cover, now, now), buildPlaylistRows(id, clean, emptyList(), now))
+                return@withTransaction clean.size
+            }
+            val existing = dao.tracksOf(id).map { it.toTrack() }
+            val known = existing.mapTo(hashSetOf()) { it.id }
+            val additions = clean.filterNot { it.id in known }
+            if (additions.isEmpty()) return@withTransaction 0
+            val order = com.luc4n3x.levyra.nexus.playlistimport.PlaylistImportReview.mergeRecovered(existing, clean, Track::id)
+            addTracks(id, additions)
+            if (order != existing + additions) dao.reorderTracks(id, order.map { it.id })
+            additions.size
+        }
+    }
+
     suspend fun addTracks(playlistId: String, tracks: List<Track>) = withContext(Dispatchers.IO) {
         val cleanTracks = validPlaylistTracks(tracks).distinctBy { it.id }
         if (cleanTracks.isEmpty()) return@withContext

@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">وضعیت تطبیق: {status}</string>
     <string name="playlist_import_hub_import_another">وارد کردن فهرست پخش دیگر</string>
     <string name="playlist_import_hub_status_error">جستجو در دسترس نیست</string>
+    <string name="spotify_library_export_hint">داده‌های صادرشده از Spotify را انتخاب کنید (ZIP، ‏YourLibrary.json یا Playlist*.json).</string>
 </resources>

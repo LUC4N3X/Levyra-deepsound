@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Treffstatus: {status}</string>
     <string name="playlist_import_hub_import_another">Importer en annen spilleliste</string>
     <string name="playlist_import_hub_status_error">Search unavailable</string>
+    <string name="spotify_library_export_hint">Velg dataene du eksporterte fra Spotify (ZIP, YourLibrary.json eller Playlist*.json).</string>
 </resources>

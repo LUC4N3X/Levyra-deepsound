@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">匹配状态：{status}</string>
     <string name="playlist_import_hub_import_another">导入另一个播放列表</string>
     <string name="playlist_import_hub_status_error">搜索暂不可用</string>
+    <string name="spotify_library_export_hint">选择从 Spotify 导出的数据（ZIP、YourLibrary.json 或 Playlist*.json）。</string>
 </resources>

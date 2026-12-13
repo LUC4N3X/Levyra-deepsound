@@ -74,6 +74,10 @@ kotlin {
                 srcDir(rootProject.file("../providers/$it/android/src/main/java"))
             }
             include("com/luc4n3x/levyra/ui/i18n/**/*.kt")
+            include("com/luc4n3x/levyra/data/playlistimport/PlaylistImportResolver.kt")
+            include("com/luc4n3x/levyra/data/playlistimport/PlaylistImportSessionStore.kt")
+            include("com/luc4n3x/levyra/data/playlistimport/PlaylistImportBatch.kt")
+            include("com/luc4n3x/levyra/ui/playlistimport/SpotifyLibraryDialog.kt")
             include("com/luc4n3x/levyra/data/donation/DonationGoal.kt")
             include("com/luc4n3x/levyra/ui/support/DonationGoalVisuals.kt")
             include("com/luc4n3x/levyra/ui/update/LevyraReleaseContent.kt")

@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">حالة المطابقة: {status}</string>
     <string name="playlist_import_hub_import_another">استيراد قائمة تشغيل أخرى</string>
     <string name="playlist_import_hub_status_error">البحث غير متاح</string>
+    <string name="spotify_library_export_hint">اختر بياناتك المصدّرة من Spotify ‏(ZIP أو YourLibrary.json أو Playlist*.json).</string>
 </resources>

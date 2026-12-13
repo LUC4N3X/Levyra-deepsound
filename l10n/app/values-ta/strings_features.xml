@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">போட்டி நிலை: {status}</string>
     <string name="playlist_import_hub_import_another">மற்றொரு பிளேலிஸ்ட்டை இறக்குமதி செய்யவும்</string>
     <string name="playlist_import_hub_status_error">தேடல் கிடைக்கவில்லை</string>
+    <string name="spotify_library_export_hint">Spotify இலிருந்து ஏற்றுமதி செய்த தரவைத் தேர்ந்தெடுக்கவும் (ZIP, YourLibrary.json அல்லது Playlist*.json).</string>
 </resources>

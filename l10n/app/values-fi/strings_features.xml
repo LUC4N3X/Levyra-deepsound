@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Osuman tila: {status}</string>
     <string name="playlist_import_hub_import_another">Tuo toinen soittolista</string>
     <string name="playlist_import_hub_status_error">Haku ei ole käytettävissä</string>
+    <string name="spotify_library_export_hint">Valitse Spotifysta viedyt tiedot (ZIP, YourLibrary.json tai Playlist*.json).</string>
 </resources>

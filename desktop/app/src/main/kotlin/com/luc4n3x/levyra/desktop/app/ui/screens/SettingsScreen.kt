@@ -80,6 +80,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings as SharedStrings
 @Composable
 fun SettingsScreen(
     settings: DesktopSettings,
+    spotifyLibrary: @Composable () -> Unit,
     dataDirectory: String,
     vlcStatus: String,
     appVersion: String,
@@ -131,6 +132,13 @@ fun SettingsScreen(
         contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
+        if (page == SettingsPage.PROFILE) {
+            item(key = "settings-spotify-library") {
+                SettingsSection(com.luc4n3x.levyra.ui.i18n.LevyraL10n.app(strings.languageCode)["core_integrations"]) {
+                    spotifyLibrary()
+                }
+            }
+        }
         if (page == SettingsPage.YOUTUBE_MUSIC && youtubeMusicAccounts != null && browserCookieImport != null) {
             item(key = "settings-youtube-music") {
                 YoutubeMusicAccountPage(youtubeMusicAccounts, browserCookieImport, strings.languageCode, playlistSync)

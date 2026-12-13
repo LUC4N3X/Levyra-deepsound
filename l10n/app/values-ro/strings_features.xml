@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Stare potrivire: {status}</string>
     <string name="playlist_import_hub_import_another">Importă alt playlist</string>
     <string name="playlist_import_hub_status_error">Căutare indisponibilă</string>
+    <string name="spotify_library_export_hint">Alege datele exportate din Spotify (ZIP, YourLibrary.json sau Playlist*.json).</string>
 </resources>

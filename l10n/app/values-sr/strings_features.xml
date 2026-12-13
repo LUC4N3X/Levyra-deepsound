@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Стање подударања: {status}</string>
     <string name="playlist_import_hub_import_another">Увези другу плејлисту</string>
     <string name="playlist_import_hub_status_error">Претрага није доступна</string>
+    <string name="spotify_library_export_hint">Изаберите податке извезене са Spotify-а (ZIP, YourLibrary.json или Playlist*.json).</string>
 </resources>

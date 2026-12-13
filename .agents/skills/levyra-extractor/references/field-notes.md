@@ -89,3 +89,19 @@ Verified lessons from resolver, catalog and provider work.
   the startup parts that can leave the UI thread. The rest still runs there.
 - Prewarming Chromium at app launch was rejected without measurements: it adds
   memory for every user and hurts the low-RAM devices that hit this ANR.
+
+## Spotify library access (2026-12)
+
+- Official OAuth PKCE needs no client secret, but a Personal-tier app serves only
+  its owner (Premium) plus five allowlisted users, and the Business tier needs a
+  registered business with KYB. A public build cannot ship one shared Client ID
+  for every user, so Levyra reads the account data export instead
+  (`YourLibrary.json`, `Playlist*.json`, or the ZIP).
+- Spotify's terms forbid storing Spotify content indefinitely and require
+  deleting a user's data after disconnect. The export import keeps only the
+  matched Levyra tracks plus resumable sessions, pruned by age and size.
+- Session-cookie token minting and persisted-query hashes get around the access
+  model. Do not add them, even though other players ship them.
+- Official endpoints if a Client ID path is added later: `/me/tracks` (limit 50),
+  `/me/playlists` (limit 50, `items.total` replaces `tracks.total`),
+  `/playlists/{id}/items` (limit 100, wrapper has `item`, older `track`).

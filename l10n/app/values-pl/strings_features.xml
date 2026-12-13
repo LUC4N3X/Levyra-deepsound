@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Stan dopasowania: {status}</string>
     <string name="playlist_import_hub_import_another">Importuj kolejną playlistę</string>
     <string name="playlist_import_hub_status_error">Wyszukiwanie niedostępne</string>
+    <string name="spotify_library_export_hint">Wybierz dane wyeksportowane ze Spotify (ZIP, YourLibrary.json lub Playlist*.json).</string>
 </resources>

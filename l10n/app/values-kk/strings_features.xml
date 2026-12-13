@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Сәйкестік күйі: {status}</string>
     <string name="playlist_import_hub_import_another">Басқа ойнату тізімін импорттау</string>
     <string name="playlist_import_hub_status_error">Search unavailable</string>
+    <string name="spotify_library_export_hint">Spotify қызметінен экспортталған деректерді таңдаңыз (ZIP, YourLibrary.json немесе Playlist*.json).</string>
 </resources>

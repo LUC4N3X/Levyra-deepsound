@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Κατάσταση αντιστοίχισης: {status}</string>
     <string name="playlist_import_hub_import_another">Εισαγωγή άλλης playlist</string>
     <string name="playlist_import_hub_status_error">Η αναζήτηση δεν είναι διαθέσιμη</string>
+    <string name="spotify_library_export_hint">Επιλέξτε τα δεδομένα που εξαγάγατε από το Spotify (ZIP, YourLibrary.json ή Playlist*.json).</string>
 </resources>

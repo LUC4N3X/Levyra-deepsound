@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Stav shody: {status}</string>
     <string name="playlist_import_hub_import_another">Importovat další playlist</string>
     <string name="playlist_import_hub_status_error">Vyhledávání není dostupné</string>
+    <string name="spotify_library_export_hint">Vyberte data exportovaná ze Spotify (ZIP, YourLibrary.json nebo Playlist*.json).</string>
 </resources>

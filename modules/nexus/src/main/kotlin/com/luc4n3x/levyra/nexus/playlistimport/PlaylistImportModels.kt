@@ -24,7 +24,8 @@ enum class PlaylistImportSource {
     KREATE,
     JSON,
     TEXT,
-    LEVYRA
+    LEVYRA,
+    SPOTIFY_LIBRARY
 }
 
 data class ImportedTrackIdentity(

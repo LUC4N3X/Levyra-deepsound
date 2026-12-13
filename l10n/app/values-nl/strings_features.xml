@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Matchstatus: {status}</string>
     <string name="playlist_import_hub_import_another">Nog een playlist importeren</string>
     <string name="playlist_import_hub_status_error">Zoeken niet beschikbaar</string>
+    <string name="spotify_library_export_hint">Kies je geëxporteerde Spotify-gegevens (ZIP, YourLibrary.json of Playlist*.json).</string>
 </resources>

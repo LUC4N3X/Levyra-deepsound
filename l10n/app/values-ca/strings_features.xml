@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Estat de la coincidència: {status}</string>
     <string name="playlist_import_hub_import_another">Importa una altra llista</string>
     <string name="playlist_import_hub_status_error">Cerca no disponible</string>
+    <string name="spotify_library_export_hint">Tria les dades exportades de Spotify (ZIP, YourLibrary.json o Playlist*.json).</string>
 </resources>

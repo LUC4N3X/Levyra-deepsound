@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">比對狀態：{status}</string>
     <string name="playlist_import_hub_import_another">匯入另一個播放清單</string>
     <string name="playlist_import_hub_status_error">Search unavailable</string>
+    <string name="spotify_library_export_hint">選擇從 Spotify 匯出的資料（ZIP、YourLibrary.json 或 Playlist*.json）。</string>
 </resources>

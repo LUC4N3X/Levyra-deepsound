@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Status kecocokan: {status}</string>
     <string name="playlist_import_hub_import_another">Impor playlist lain</string>
     <string name="playlist_import_hub_status_error">Pencarian tidak tersedia</string>
+    <string name="spotify_library_export_hint">Pilih data yang diekspor dari Spotify (ZIP, YourLibrary.json atau Playlist*.json).</string>
 </resources>

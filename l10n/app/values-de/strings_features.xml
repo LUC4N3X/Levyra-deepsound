@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Zuordnungsstatus: {status}</string>
     <string name="playlist_import_hub_import_another">Weitere Playlist importieren</string>
     <string name="playlist_import_hub_status_error">Suche nicht verfügbar</string>
+    <string name="spotify_library_export_hint">Wähle deinen Spotify-Datenexport (ZIP, YourLibrary.json oder Playlist*.json).</string>
 </resources>

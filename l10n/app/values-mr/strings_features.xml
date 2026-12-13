@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">जुळणी स्थिती: {status}</string>
     <string name="playlist_import_hub_import_another">दुसरी प्लेलिस्ट इंपोर्ट करा</string>
     <string name="playlist_import_hub_status_error">शोध अनुपलब्ध</string>
+    <string name="spotify_library_export_hint">Spotify मधून निर्यात केलेला तुमचा डेटा निवडा (ZIP, YourLibrary.json किंवा Playlist*.json).</string>
 </resources>
