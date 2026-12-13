@@ -22,7 +22,7 @@ name: DupliX Issue Triage
 
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, labeled, unlabeled]
   workflow_dispatch:
     inputs:
       mode:
@@ -41,6 +41,16 @@ permissions:
 
 jobs:
   triage:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.issue.state == 'open' &&
+        github.event.issue.user.type != 'Bot' &&
+        (
+          (github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+          contains(fromJSON('["bug", "feature request", "enhancement"]'), github.event.label.name)
+        )
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -94,7 +104,7 @@ All thresholds, exclusions, lookback windows, comment phrasing, and repository t
 | `exclusions` | `ignore_bots` | `true` | Skip issues opened by bot accounts |
 | `comments` | `duplicate_label` | `"possible duplicate"` | Label added on match and removed on retraction |
 | `comments` | `update_existing` | `true` | Patch existing DupliX comment in place instead of posting new ones |
-| `comments` | `remove_label_when_unmatched` | `true` | Remove `possible duplicate` if an edited issue no longer matches |
+| `comments` | `remove_label_when_unmatched` | `true` | Remove `possible duplicate` if a re-evaluated issue no longer matches |
 | `comments` | `include_candidate_titles` | `false` | Reference `#number` only by default to eliminate title injection |
 | `comments` | `max_comments_per_run` | `15` | Per-run write ceiling during bulk scans |
 | `comments` | `dry_run` | `false` | Global dry-run switch. `DUPLIX_DRY_RUN` can set it, and action inputs can request an additional dry-run. |
