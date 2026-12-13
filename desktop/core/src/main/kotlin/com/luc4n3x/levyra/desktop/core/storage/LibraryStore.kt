@@ -60,6 +60,30 @@ class LibraryStore(
         return id
     }
 
+    fun importTracks(id: String, name: String, favorites: Boolean, tracks: List<Track>): Int {
+        var count = 0
+        mutate { data ->
+            val playlist = data.playlists.firstOrNull { it.id == id }
+            val previous = if (favorites) data.favorites else playlist?.tracks.orEmpty()
+            val ids = previous.mapTo(hashSetOf()) { it.id }
+            val additions = tracks.filter { ids.add(it.id) }.map { it.asLibraryEntry() }
+            count = additions.size
+            when {
+                additions.isEmpty() -> data
+                favorites -> data.copy(favorites = additions + previous)
+                playlist == null -> data.copy(playlists = data.playlists + LocalPlaylist(
+                    id = id, name = name, createdAt = nowMillis(), tracks = additions
+                ))
+                else -> data.copy(playlists = data.playlists.map {
+                    if (it.id == id) it.copy(tracks = com.luc4n3x.levyra.nexus.playlistimport.PlaylistImportReview.mergeRecovered(
+                        previous, tracks.map { candidate -> candidate.asLibraryEntry() }, Track::id
+                    )) else it
+                })
+            }
+        }
+        return count
+    }
+
     fun ensurePlaylist(playlistId: String, name: String) = mutate { data ->
         if (data.playlists.any { it.id == playlistId }) data
         else data.copy(playlists = data.playlists + LocalPlaylist(id = playlistId, name = name.trim(), createdAt = nowMillis()))

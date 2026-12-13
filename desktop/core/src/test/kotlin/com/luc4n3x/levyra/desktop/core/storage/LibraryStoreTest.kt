@@ -41,6 +41,25 @@ class LibraryStoreTest {
     )
 
     @Test
+    fun `library import is additive and idempotent after reload`() {
+        val store = newStore()
+        store.toggleFavorite(track)
+        val old = store.createPlaylist("Previous")
+        store.addToPlaylist(old, listOf(track))
+        val next = track.copy(id = "next")
+        assertEquals(1, store.importTracks("liked", "Likes", true, listOf(next, track, next)))
+        assertEquals(2, store.importTracks("spotify-1", "New", false, listOf(next, track, next)))
+        val reopened = newStore()
+        assertEquals(0, reopened.importTracks("spotify-1", "New", false, listOf(next, track)))
+        assertEquals(listOf(next, track), reopened.current.favorites)
+        assertEquals(listOf(track), reopened.current.playlists.single { it.id == old }.tracks)
+        assertEquals(listOf(next, track), reopened.current.playlists.single { it.id == "spotify-1" }.tracks)
+        val recovered = track.copy(id = "recovered")
+        assertEquals(1, reopened.importTracks("spotify-1", "New", false, listOf(next, recovered, track)))
+        assertEquals(listOf(next, recovered, track), newStore().current.playlists.single { it.id == "spotify-1" }.tracks)
+    }
+
+    @Test
     fun `favorites toggle and persist`() {
         val store = newStore()
         store.toggleFavorite(track)

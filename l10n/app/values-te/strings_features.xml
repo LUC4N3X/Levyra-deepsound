@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">మ్యాచ్ స్థితి: {status}</string>
     <string name="playlist_import_hub_import_another">మరొక ప్లేజాబితాను దిగుమతి చేయండి</string>
     <string name="playlist_import_hub_status_error">శోధన అందుబాటులో లేదు</string>
+    <string name="spotify_library_export_hint">Spotify నుండి ఎగుమతి చేసిన మీ డేటాను ఎంచుకోండి (ZIP, YourLibrary.json లేదా Playlist*.json).</string>
 </resources>

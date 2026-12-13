@@ -36,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.combine
 import java.io.File
 
 interface PlaylistImportHost {
@@ -92,6 +93,27 @@ class PlaylistImportEngine private constructor(context: Context) {
         )
     }
 
+    @Volatile
+    private var playlistsDirty = false
+    private val batch by lazy {
+        val favoritesStore = com.luc4n3x.levyra.data.FavoritesStore(appContext)
+        com.luc4n3x.levyra.data.playlistimport.PlaylistImportBatch(
+            scope, catalog, PlaylistImportSessionStore(File(appContext.noBackupFilesDir, "spotify-import"))
+        ) { id, name, favorites, tracks ->
+            if (favorites) {
+                favoritesStore.addMissingFavorites(tracks).added.size
+            } else {
+                playlistStore.importMissingTracks(id, name, tracks).also { if (it > 0) playlistsDirty = true }
+            }
+        }
+    }
+
+    val spotifyLibrary: com.luc4n3x.levyra.data.playlistimport.PlaylistImportBatch
+        get() {
+            controller
+            return batch
+        }
+
     val controller: PlaylistImportController by lazy {
         val fetcher = PlaylistImportFetcher(LevyraHttpClientFactory.media(appContext))
         PlaylistImportController(
@@ -138,8 +160,21 @@ class PlaylistImportEngine private constructor(context: Context) {
 
     private fun keepAliveWhileBusy(target: PlaylistImportController) {
         scope.launch {
-            target.state.collect { state ->
-                val notice = state.takeIf { it.busy }?.let {
+            combine(target.state, batch.state) { state, progress -> state to progress }.collect { (state, progress) ->
+                if (!progress.busy && playlistsDirty) {
+                    playlistsDirty = false
+                    host?.playlistsChanged()
+                }
+                val notice = if (progress.busy) {
+                    val copy = playlistImportHubCopy(languageCode())
+                    PlaylistImportNotice(
+                        title = "Spotify",
+                        text = if (progress.total == 0) copy.format("reading", "source" to "Spotify")
+                            else copy.format("matching", "done" to progress.done, "total" to progress.total),
+                        done = progress.done,
+                        total = progress.total.takeIf { it > 0 }
+                    )
+                } else state.takeIf { it.busy }?.let {
                     val copy = playlistImportHubCopy(languageCode())
                     PlaylistImportNotice(
                         title = copy["title"],

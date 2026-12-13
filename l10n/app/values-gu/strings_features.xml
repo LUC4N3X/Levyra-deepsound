@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">મેચ સ્થિતિ: {status}</string>
     <string name="playlist_import_hub_import_another">બીજી પ્લેલિસ્ટ આયાત કરો</string>
     <string name="playlist_import_hub_status_error">શોધ અનુપલબ્ધ</string>
+    <string name="spotify_library_export_hint">Spotify પરથી નિકાસ કરેલો તમારો ડેટા પસંદ કરો (ZIP, YourLibrary.json અથવા Playlist*.json).</string>
 </resources>

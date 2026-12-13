@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">照合状態：{status}</string>
     <string name="playlist_import_hub_import_another">別のプレイリストをインポート</string>
     <string name="playlist_import_hub_status_error">検索できません</string>
+    <string name="spotify_library_export_hint">Spotify からエクスポートしたデータ（ZIP、YourLibrary.json または Playlist*.json）を選択してください。</string>
 </resources>

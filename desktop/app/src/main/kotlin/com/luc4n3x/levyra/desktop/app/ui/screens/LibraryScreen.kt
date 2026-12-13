@@ -76,6 +76,7 @@ fun LibraryScreen(
     onOpenPlaylist: (String) -> Unit,
     onOpenArtist: (CollectionRef) -> Unit,
     onCreatePlaylist: (String) -> Unit,
+    spotifyLibrary: @Composable () -> Unit,
     onImportUrl: (String) -> Unit,
     onImportPlaylist: () -> Unit,
     onClearHistory: () -> Unit,
@@ -136,7 +137,10 @@ fun LibraryScreen(
                 onBack = { selectedTab = null }.takeIf { selectedTab != null }
             ) {
                 when (selectedTab) {
-                    LibraryTab.PLAYLISTS -> OutlinedButton(onClick = onImportPlaylist) { Text(strings.playlistImport) }
+                    LibraryTab.PLAYLISTS -> {
+                        spotifyLibrary()
+                        OutlinedButton(onClick = onImportPlaylist) { Text(strings.playlistImport) }
+                    }
                     LibraryTab.DOWNLOADS -> OutlinedButton(onClick = onOpenDownloadsFolder) {
                         Icon(OfflineIcons.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))

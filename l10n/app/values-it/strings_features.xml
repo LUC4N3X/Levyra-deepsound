@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Stato corrispondenza: {status}</string>
     <string name="playlist_import_hub_import_another">Importa un\'altra playlist</string>
     <string name="playlist_import_hub_status_error">Ricerca non disponibile</string>
+    <string name="spotify_library_export_hint">Scegli i dati esportati da Spotify (ZIP, YourLibrary.json o Playlist*.json).</string>
 </resources>

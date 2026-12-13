@@ -129,6 +129,7 @@ internal fun PlaylistImportSource.displayName(): String = when (this) {
     PlaylistImportSource.JSON -> "JSON"
     PlaylistImportSource.TEXT -> "TXT"
     PlaylistImportSource.LEVYRA -> "Levyra"
+    PlaylistImportSource.SPOTIFY_LIBRARY -> "Spotify"
 }
 
 private const val SUPPORTED_SERVICES = "YouTube Music · YouTube · Spotify · Apple Music · Deezer · JioSaavn · Bandcamp"
@@ -312,6 +313,7 @@ private fun ImportInputScreen(
                 )
             )
             DetectionLine(state, copy)
+            AndroidSpotifyLibraryButton()
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
                     onClick = { readClipboard(context)?.let(controller::updateInput) },

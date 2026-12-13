@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Gjendja e përputhjes: {status}</string>
     <string name="playlist_import_hub_import_another">Importo një listë tjetër</string>
     <string name="playlist_import_hub_status_error">Search unavailable</string>
+    <string name="spotify_library_export_hint">Zgjidh të dhënat e eksportuara nga Spotify (ZIP, YourLibrary.json ose Playlist*.json).</string>
 </resources>

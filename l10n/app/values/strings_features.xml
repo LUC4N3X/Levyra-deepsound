@@ -1433,4 +1433,5 @@
     <string name="playlist_import_hub_status_description">Match status: {status}</string>
     <string name="playlist_import_hub_import_another">Import another playlist</string>
     <string name="playlist_import_hub_status_error">Search unavailable</string>
+    <string name="spotify_library_export_hint">Choose your Spotify data export (ZIP, YourLibrary.json or Playlist*.json).</string>
 </resources>

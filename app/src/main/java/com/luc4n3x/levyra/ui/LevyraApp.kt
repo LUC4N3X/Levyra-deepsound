@@ -18630,7 +18630,7 @@ private fun SettingsOverlay(
             SettingsCategoryMeta("downloads", categoryTitle(strings.downloads), "${strings.wifiOnly} · ${strings.simultaneousDownloads}", Icons.Rounded.Download, LevyraBlue, SettingsHubGroup.Library),
             SettingsCategoryMeta("backup", strings.vaultTitle, "${strings.backupNow} · ${strings.restoreBackup}", Icons.Rounded.History, LevyraBlue, SettingsHubGroup.Library),
             SettingsCategoryMeta("youtube_music", "YouTube Music", com.luc4n3x.levyra.ui.i18n.youtubeMusicCopy(strings.code).introduction, Icons.Rounded.AccountCircle, LevyraCyan, SettingsHubGroup.Accounts),
-            SettingsCategoryMeta("integrations", categoryTitle(strings.integrations), "Last.fm · ListenBrainz · AudD", Icons.Rounded.Link, LevyraCyan, SettingsHubGroup.Accounts),
+            SettingsCategoryMeta("integrations", categoryTitle(strings.integrations), "Spotify · Last.fm · ListenBrainz · AudD", Icons.Rounded.Link, LevyraCyan, SettingsHubGroup.Accounts),
             SettingsCategoryMeta("system", categoryTitle(strings.preferences), "${strings.language} · ${categoryTitle(strings.networkTitle)}", Icons.Rounded.Settings, LevyraOrange, SettingsHubGroup.System),
             SettingsCategoryMeta("app", categoryTitle(strings.app), "${strings.updates} · ${BuildConfig.VERSION_NAME}", Icons.Rounded.Info, LevyraOrange, SettingsHubGroup.System),
             SettingsCategoryMeta("ambient", categoryTitle(strings.ambientSettingsTitle), strings.ambientModeSubtitle, Icons.Rounded.Nightlight, LevyraPink, SettingsHubGroup.Listening),
@@ -20204,6 +20204,7 @@ private fun IntegrationSettingsPanel(
     var listenBrainzToken by remember { mutableStateOf("") }
     var audDToken by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        com.luc4n3x.levyra.ui.playlistimport.AndroidSpotifyLibraryButton()
         LastFmIntegrationSection(lastFmAccount, lastFmAuthorizationPending, onBeginLastFm, onCompleteLastFm, onClearLastFm, lastFmPlaylists)
         Text("ListenBrainz", color = LevyraText, fontWeight = FontWeight.Black, fontSize = 17.sp)
         OutlinedTextField(

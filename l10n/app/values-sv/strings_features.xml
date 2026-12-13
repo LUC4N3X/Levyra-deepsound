@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Matchningsstatus: {status}</string>
     <string name="playlist_import_hub_import_another">Importera en annan spellista</string>
     <string name="playlist_import_hub_status_error">Sökning ej tillgänglig</string>
+    <string name="spotify_library_export_hint">Välj din dataexport från Spotify (ZIP, YourLibrary.json eller Playlist*.json).</string>
 </resources>

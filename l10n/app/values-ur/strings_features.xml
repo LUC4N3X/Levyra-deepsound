@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">میچ کی حیثیت: {status}</string>
     <string name="playlist_import_hub_import_another">ایک اور پلے لسٹ درآمد کریں۔</string>
     <string name="playlist_import_hub_status_error">تلاش دستیاب نہیں ہے۔</string>
+    <string name="spotify_library_export_hint">Spotify سے برآمد کردہ اپنا ڈیٹا منتخب کریں (ZIP، YourLibrary.json یا Playlist*.json)۔</string>
 </resources>

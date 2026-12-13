@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Status padanan: {status}</string>
     <string name="playlist_import_hub_import_another">Import senarai main lain</string>
     <string name="playlist_import_hub_status_error">Carian tidak tersedia</string>
+    <string name="spotify_library_export_hint">Pilih data yang dieksport daripada Spotify (ZIP, YourLibrary.json atau Playlist*.json).</string>
 </resources>

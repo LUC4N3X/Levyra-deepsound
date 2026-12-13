@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Стан збігу: {status}</string>
     <string name="playlist_import_hub_import_another">Імпортувати інший плейлист</string>
     <string name="playlist_import_hub_status_error">Пошук недоступний</string>
+    <string name="spotify_library_export_hint">Виберіть дані, експортовані зі Spotify (ZIP, YourLibrary.json або Playlist*.json).</string>
 </resources>

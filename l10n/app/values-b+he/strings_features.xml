@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">מצב התאמה: {status}</string>
     <string name="playlist_import_hub_import_another">ייבוא פלייליסט נוסף</string>
     <string name="playlist_import_hub_status_error">החיפוש אינו זמין</string>
+    <string name="spotify_library_export_hint">בחרו את הנתונים שייצאתם מ־Spotify ‏(ZIP,‏ YourLibrary.json או Playlist*.json).</string>
 </resources>

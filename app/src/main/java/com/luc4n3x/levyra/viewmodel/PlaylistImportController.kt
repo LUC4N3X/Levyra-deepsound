@@ -13,9 +13,8 @@ import com.luc4n3x.levyra.data.playlistimport.PlaylistImportSourceAdapter
 import com.luc4n3x.levyra.data.playlistimport.PlaylistInputClassification
 import com.luc4n3x.levyra.data.playlistimport.PlaylistReadProgress
 import com.luc4n3x.levyra.data.playlistimport.classifyPlaylistInput
-import com.luc4n3x.levyra.data.playlistimport.directTrack
+import com.luc4n3x.levyra.data.playlistimport.PlaylistImportResolver
 import com.luc4n3x.levyra.data.playlistimport.playlistImportInputHash
-import com.luc4n3x.levyra.data.playlistimport.toMatchCandidate
 import com.luc4n3x.levyra.domain.Playlist
 import com.luc4n3x.levyra.domain.PlaylistImportFailureKind
 import com.luc4n3x.levyra.domain.Track
@@ -40,14 +39,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -579,63 +575,20 @@ class PlaylistImportController(
         val preference = _state.value.preference
         var processed = 0
         var lastPublish = 0L
-        coroutineScope {
-            val queue = Channel<Pair<Int, ImportEntry>>(Channel.UNLIMITED)
-            positions.forEach { queue.trySend(it to working[it]) }
-            queue.close()
-            val results = Channel<Pair<Int, ImportEntry>>(RESULT_BUFFER)
-            val workers = List(workerCount) {
-                launch(ioDispatcher) {
-                    for ((position, entry) in queue) {
-                        results.send(position to resolveEntry(entry, broad, preference))
-                    }
-                }
+        PlaylistImportResolver(catalog, trackCache, ioDispatcher, workerCount) { error, position ->
+            Timber.d(error, "Candidate lookup failed for import entry %d", position)
+        }.resolve(working, positions, broad, preference) { position, entry ->
+            if (runGeneration != generation) return@resolve
+            working[position] = entry
+            processed++
+            val now = clock()
+            if (now - lastPublish >= PROGRESS_INTERVAL_MS || processed == positions.size) {
+                lastPublish = now
+                val done = working.count { it.resolved }
+                val counts = PlaylistImportReview.counts(working)
+                _state.update { it.copy(progressDone = done, progressTotal = working.size, counts = counts) }
             }
-            launch {
-                workers.joinAll()
-                results.close()
-            }
-            for ((position, entry) in results) {
-                if (runGeneration != generation) continue
-                working[position] = entry
-                processed++
-                val now = clock()
-                if (now - lastPublish >= PROGRESS_INTERVAL_MS || processed == positions.size) {
-                    lastPublish = now
-                    val done = working.count { it.resolved }
-                    val counts = PlaylistImportReview.counts(working)
-                    _state.update { it.copy(progressDone = done, progressTotal = working.size, counts = counts) }
-                }
-                if (processed % PERSIST_EVERY == 0) persistNow(PlaylistImportPhase.MATCHING)
-            }
-        }
-    }
-
-    private suspend fun resolveEntry(entry: ImportEntry, broad: Boolean, preference: ResolutionPreference): ImportEntry {
-        val identity = entry.identity
-        val resolution = try {
-            val direct = identity.directTrack(synchronized(trackCache) { trackCache[identity.directCatalogId] })
-            if (direct == null || broad) {
-                catalog.resolve(identity, broad, preference)
-            } else {
-                val candidates = listOf(direct.toMatchCandidate())
-                com.luc4n3x.levyra.data.playlistimport.CatalogResolution(
-                    candidates, PlaylistMatchEngine.select(identity, candidates.map { it.candidate }, preference)
-                )
-            }
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            Timber.d(error, "Candidate lookup failed for import entry %d", identity.position)
-            return entry.copy(resolved = true, lookupFailed = true)
-        }
-        val candidates = resolution.candidates
-        val outcome = resolution.outcome
-        outcome.selected?.candidate?.id?.let { id -> remember(candidates.filter { it.candidate.id == id }) }
-        return if (broad && outcome.selected == null && entry.alternatives.isNotEmpty()) {
-            entry.copy(resolved = true, lookupFailed = false)
-        } else {
-            PlaylistImportReview.applyOutcome(entry, outcome)
+            if (processed % PERSIST_EVERY == 0) persistNow(PlaylistImportPhase.MATCHING)
         }
     }
 
@@ -807,7 +760,6 @@ class PlaylistImportController(
     companion object {
         const val RESOLUTION_WORKERS = 4
         const val IMPORTED_SOURCE = "Imported playlist"
-        private const val RESULT_BUFFER = 32
         private const val PROGRESS_INTERVAL_MS = 150L
         private const val PERSIST_EVERY = 100
         private const val PERSIST_DEBOUNCE_MS = 1_200L

@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Egyezés állapota: {status}</string>
     <string name="playlist_import_hub_import_another">Másik lejátszási lista importálása</string>
     <string name="playlist_import_hub_status_error">A keresés nem érhető el</string>
+    <string name="spotify_library_export_hint">Válaszd ki a Spotifyból exportált adatokat (ZIP, YourLibrary.json vagy Playlist*.json).</string>
 </resources>

@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">สถานะการจับคู่: {status}</string>
     <string name="playlist_import_hub_import_another">นำเข้าเพลย์ลิสต์อื่น</string>
     <string name="playlist_import_hub_status_error">ไม่สามารถค้นหาได้</string>
+    <string name="spotify_library_export_hint">เลือกข้อมูลที่ส่งออกจาก Spotify (ZIP, YourLibrary.json หรือ Playlist*.json)</string>
 </resources>

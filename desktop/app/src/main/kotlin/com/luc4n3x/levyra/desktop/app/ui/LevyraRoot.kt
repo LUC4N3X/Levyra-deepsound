@@ -631,6 +631,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                 )
 
                                                 Destination.SETTINGS -> SettingsScreen(
+                                                    spotifyLibrary = { DesktopSpotifyLibraryButton(model) },
                                                     relayController = model.relayController,
                                                     donationGoal = model.donationGoal,
                                                     settings = settings,
@@ -909,6 +910,7 @@ private fun LibraryHost(
         onOpenPlaylist = model::openPlaylist,
         onOpenArtist = model::openCollection,
         onCreatePlaylist = { name -> model.libraryStore.createPlaylist(name) },
+        spotifyLibrary = { DesktopSpotifyLibraryButton(model) },
         onImportUrl = model::openCollectionFromUrl,
         onImportPlaylist = {
             scope.launch {
@@ -1065,6 +1067,21 @@ internal class OverwriteConfirmingFileChooser(
             }
         }
         super.approveSelection()
+    }
+}
+
+@Composable
+private fun DesktopSpotifyLibraryButton(model: LevyraAppModel) {
+    val scope = rememberCoroutineScope()
+    com.luc4n3x.levyra.ui.playlistimport.SpotifyLibraryButton(LocalStrings.current.languageCode, { model.spotifyLibrary }) {
+        scope.launch {
+            val file = withContext(Dispatchers.Swing) {
+                val picker = JFileChooser()
+                picker.fileFilter = FileNameExtensionFilter("Spotify (ZIP, JSON)", "zip", "json")
+                if (picker.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) picker.selectedFile else null
+            }
+            if (file != null) model.spotifyLibrary.load { file.inputStream() }
+        }
     }
 }
 

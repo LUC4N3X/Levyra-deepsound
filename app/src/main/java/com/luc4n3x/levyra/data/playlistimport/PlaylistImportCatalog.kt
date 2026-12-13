@@ -24,33 +24,12 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
-data class CatalogCandidate(
-    val candidate: MatchCandidate,
-    val track: Track
-)
-
-data class CatalogResolution(val candidates: List<CatalogCandidate>, val outcome: MatchOutcome)
-
-interface PlaylistCandidateProvider {
-    suspend fun candidates(identity: ImportedTrackIdentity, broad: Boolean): List<CatalogCandidate>
-
-    suspend fun search(query: String, origin: CandidateOrigin): List<CatalogCandidate>
-
-    suspend fun refreshLocal() = Unit
-
-    suspend fun resolve(identity: ImportedTrackIdentity, broad: Boolean, preference: ResolutionPreference): CatalogResolution {
-        val found = candidates(identity, broad)
-        return CatalogResolution(found, PlaylistMatchEngine.select(identity, found.map { it.candidate }, preference))
-    }
-}
-
 interface ImportAlbumSource {
     suspend fun albums(query: String, languageCode: String): List<AlbumHit>
 
     suspend fun tracks(album: AlbumHit, languageCode: String): List<Track>
 }
 
-internal const val LOCAL_TRACK_PREFIX = "local:"
 private const val ALBUM_CACHE_ENTRIES = 128
 private const val MAX_ALBUM_BROWSES = 2
 private const val MAX_ISRC_RESULTS = 5
@@ -94,10 +73,6 @@ private val compilationArtists = setOf("various artists", "various", "verschiede
 private fun <T> boundedCache(entries: Int) = object : LinkedHashMap<String, List<T>>(entries, 0.75f, true) {
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<T>>): Boolean = size > entries
 }
-private val youtubeVideoId = Regex("^[A-Za-z0-9_-]{11}$")
-private val artistTitleSeparator = Regex("\\s+(?:--|-|–|—)\\s+")
-private val channelSuffix = Regex("\\s*(?:-\\s*topic|vevo)$", RegexOption.IGNORE_CASE)
-private val topicChannel = Regex("\\s-\\s*topic$", RegexOption.IGNORE_CASE)
 
 internal fun trackKindRank(track: Track): Int {
     val type = track.videoType.uppercase()
@@ -168,65 +143,6 @@ internal fun Track.withEquivalentPlaybackSource(replacement: Track): Track? {
         videoStreamUrl = "",
         playbackManifest = null,
         playlistEntryId = replacement.playlistEntryId.ifBlank { playlistEntryId }
-    )
-}
-
-internal fun Track.toMatchCandidate(): CatalogCandidate {
-    val local = id.startsWith(LOCAL_TRACK_PREFIX) || streamUrl.startsWith("content://") || streamUrl.startsWith("file://")
-    val type = videoType.uppercase()
-    val kind = when {
-        local -> CandidateKind.UNKNOWN
-        "ATV" in type || topicChannel.containsMatchIn(artist) -> CandidateKind.SONG
-        "OMV" in type -> CandidateKind.OFFICIAL_VIDEO
-        "UGC" in type -> CandidateKind.USER_VIDEO
-        else -> CandidateKind.UNKNOWN
-    }
-    val separator = artistTitleSeparator.find(title).takeIf { source == "LevyraExtractor Search" }
-    val titleArtist = separator?.let { title.substring(0, it.range.first).trim() }.orEmpty()
-    val channelArtist = MusicIdentityText.normalizeArtist(artist.replace(channelSuffix, ""))
-    val artistPrefixMatchesChannel = channelArtist.isNotBlank() &&
-        (MusicIdentityText.normalizeArtist(titleArtist) == channelArtist ||
-            MusicIdentityText.artistNames(titleArtist).firstOrNull() == channelArtist)
-    val recordingTitle = if (artistPrefixMatchesChannel) title.substring(requireNotNull(separator).range.last + 1).trim() else title
-    val recordingArtist = if (artistPrefixMatchesChannel) titleArtist else artist
-    return CatalogCandidate(
-        MatchCandidate(
-            id = id,
-            title = recordingTitle,
-            artists = listOf(recordingArtist).filter(String::isNotBlank),
-            album = album,
-            durationMs = durationMs,
-            isrc = isrc,
-            explicit = if (explicit) true else null,
-            origin = if (local) CandidateOrigin.LOCAL else CandidateOrigin.ONLINE,
-            kind = kind,
-            artworkUrl = thumbnailUrl.ifBlank { largeThumbnailUrl }
-        ),
-        if (artistPrefixMatchesChannel) copy(title = recordingTitle, artist = recordingArtist) else this
-    )
-}
-
-internal fun ImportedTrackIdentity.directTrack(known: Track?): Track? {
-    if (!youtubeVideoId.matches(directCatalogId)) return null
-    if (known != null) return known
-    return Track(
-        id = directCatalogId,
-        title = title,
-        artist = artistLine,
-        album = album,
-        durationMs = durationMs,
-        streamUrl = "",
-        videoUrl = "https://www.youtube.com/watch?v=$directCatalogId",
-        thumbnailUrl = artworkUrl.ifBlank { "https://i.ytimg.com/vi/$directCatalogId/hqdefault.jpg" },
-        largeThumbnailUrl = artworkUrl.ifBlank { "https://i.ytimg.com/vi/$directCatalogId/hqdefault.jpg" },
-        source = "Imported playlist",
-        moodTags = setOf("music", "imported"),
-        energy = 50,
-        vocal = 50,
-        replayScore = 50,
-        cacheScore = 50,
-        accentStart = 0,
-        accentEnd = 0
     )
 }
 

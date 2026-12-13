@@ -214,6 +214,7 @@ class AppContainer {
         paths = paths,
         settingsStore = settingsStore,
         libraryStore = libraryStore,
+        spotifyLibrary = com.luc4n3x.levyra.desktop.app.state.spotifyLibraryBatch(scope, paths.root, catalogRepository, libraryStore),
         catalogController = catalogController,
         discoverController = discoverController,
         soundtrackController = soundtrackController,

@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">Eşleşme durumu: {status}</string>
     <string name="playlist_import_hub_import_another">Başka bir çalma listesi içe aktar</string>
     <string name="playlist_import_hub_status_error">Arama kullanılamıyor</string>
+    <string name="spotify_library_export_hint">Spotify üzerinden dışa aktardığınız verileri seçin (ZIP, YourLibrary.json veya Playlist*.json).</string>
 </resources>

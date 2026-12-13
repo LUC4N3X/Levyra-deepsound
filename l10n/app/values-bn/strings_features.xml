@@ -1347,4 +1347,5 @@
     <string name="playlist_import_hub_status_description">মিলের অবস্থা: {status}</string>
     <string name="playlist_import_hub_import_another">আরেকটি প্লেলিস্ট ইমপোর্ট করুন</string>
     <string name="playlist_import_hub_status_error">অনুসন্ধান উপলব্ধ নয়</string>
+    <string name="spotify_library_export_hint">Spotify থেকে এক্সপোর্ট করা ডেটা বেছে নিন (ZIP, YourLibrary.json বা Playlist*.json)।</string>
 </resources>
