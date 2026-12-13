@@ -1,7 +1,11 @@
 package com.luc4n3x.levyra.data.locallibrary
 
 import android.content.Context
+import android.database.ContentObserver
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
 import androidx.room.withTransaction
 import com.luc4n3x.levyra.data.local.DownloadEntity
 import com.luc4n3x.levyra.data.local.LevyraDatabase
@@ -15,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -65,6 +70,8 @@ class LocalLibraryRepository private constructor(context: Context) {
     private var activeJob: Job? = null
     private var pendingMode: LocalScanMode? = null
     private var loopRunning: Boolean = false
+    private var mediaStoreObserver: ContentObserver? = null
+    private var mediaChangeDebounceJob: Job? = null
     private val _status = MutableStateFlow(
         LocalLibraryStatus(
             permissionGranted = scanner.hasPermission(),
@@ -81,6 +88,55 @@ class LocalLibraryRepository private constructor(context: Context) {
         val granted = scanner.hasPermission()
         _status.update { it.copy(permissionGranted = granted) }
         return granted
+    }
+
+    fun startMediaStoreObserver() {
+        synchronized(requestLock) {
+            if (mediaStoreObserver != null) return
+            val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    onChange(selfChange, null)
+                }
+
+                override fun onChange(selfChange: Boolean, uri: Uri?) {
+                    scheduleMediaChangeScan()
+                }
+            }
+            val registered = runCatching {
+                appContext.contentResolver.registerContentObserver(
+                    MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+                    true,
+                    observer
+                )
+                true
+            }.onFailure { Timber.w(it, "Failed to register local audio MediaStore observer") }.getOrDefault(false)
+            if (registered) {
+                mediaStoreObserver = observer
+            }
+        }
+    }
+
+    fun stopMediaStoreObserver() {
+        synchronized(requestLock) {
+            mediaChangeDebounceJob?.cancel()
+            mediaChangeDebounceJob = null
+            val observer = mediaStoreObserver ?: return
+            mediaStoreObserver = null
+            runCatching { appContext.contentResolver.unregisterContentObserver(observer) }
+                .onFailure { Timber.w(it, "Failed to unregister local audio MediaStore observer") }
+        }
+    }
+
+    private fun scheduleMediaChangeScan() {
+        synchronized(requestLock) {
+            mediaChangeDebounceJob?.cancel()
+            mediaChangeDebounceJob = scope.launch {
+                delay(MEDIA_STORE_CHANGE_DEBOUNCE_MS)
+                if (refreshPermission()) {
+                    requestScan(LocalScanMode.Quick, force = true)
+                }
+            }
+        }
     }
 
     fun requestScan(mode: LocalScanMode, force: Boolean = false): Job = synchronized(requestLock) {
@@ -367,6 +423,7 @@ class LocalLibraryRepository private constructor(context: Context) {
         private const val SQL_CHUNK = 400
         private const val TAG_READ_BUFFER = 64 * 1024
         private const val DEEP_TAG_CANCELLATION_INTERVAL = 32
+        private const val MEDIA_STORE_CHANGE_DEBOUNCE_MS = 1_500L
         private const val KEY_DEEP_TAG_INDEX_VERSION = "deep_tag_index_version"
         private const val DEEP_TAG_INDEX_VERSION = 1
 

@@ -2073,13 +2073,14 @@ fun LevyraApp(
     val miniPlayerStudio by viewModel.miniPlayerStudio.collectAsStateWithLifecycle()
     val customThemes by viewModel.customThemes.collectAsStateWithLifecycle()
     val navigationStudio by viewModel.navigationStudio.collectAsStateWithLifecycle()
+    val localModeEnabled by viewModel.localModeEnabled.collectAsStateWithLifecycle()
     LevyraKeepScreenOnEffect(viewModel.state)
     com.luc4n3x.levyra.ui.smartmusic.AdaptiveListeningAutostart(state.audioSettings)
-    LaunchedEffect(youtubeMusicState.active?.id, state.languageCode) {
-        youtubeMusicViewModel.loadHome(state.languageCode)
+    LaunchedEffect(youtubeMusicState.active?.id, state.languageCode, localModeEnabled) {
+        if (!localModeEnabled) youtubeMusicViewModel.loadHome(state.languageCode)
     }
-    LaunchedEffect(state.isDeviceOffline) {
-        if (!state.isDeviceOffline) youtubeMusicViewModel.onNetworkRestored(state.languageCode)
+    LaunchedEffect(state.isDeviceOffline, localModeEnabled) {
+        if (!localModeEnabled && !state.isDeviceOffline) youtubeMusicViewModel.onNetworkRestored(state.languageCode)
     }
     val currentStrings = rememberLevyraStrings(state.languageCode) ?: return
     val jamQrScanner = com.luc4n3x.levyra.ui.jam.rememberJamQrScanAction(state.jam, currentStrings, viewModel::openJam, viewModel::joinJam)
@@ -2104,12 +2105,16 @@ fun LevyraApp(
             openExternalUrl(toastContext, url, currentStrings)
         }
     }
-    LaunchedEffect(state.lastFmAuthorizationPending) {
-        if (state.lastFmAuthorizationPending) viewModel.completeLastFmAuthorization()
+    LaunchedEffect(state.lastFmAuthorizationPending, localModeEnabled) {
+        if (!localModeEnabled && state.lastFmAuthorizationPending) viewModel.completeLastFmAuthorization()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        if (state.lastFmAuthorizationPending) viewModel.completeLastFmAuthorization()
-        viewModel.playlistSync.onForeground()
+        if (localModeEnabled) {
+            viewModel.refreshLocalLibraryAccess()
+        } else {
+            if (state.lastFmAuthorizationPending) viewModel.completeLastFmAuthorization()
+            viewModel.playlistSync.onForeground()
+        }
     }
     val activity = toastContext as? Activity
     var showLanguageRestartDialog by remember { mutableStateOf(false) }
@@ -2414,7 +2419,9 @@ fun LevyraApp(
         LocalLayoutDirection provides layoutDirection,
         LocalNocturneNavigationHeight provides remember { mutableStateOf(64.dp) },
         LocalNavDockExtraClearance provides if (LevyraSkinManagesLayout) 0.dp else rememberNavDockExtraClearance(navigationStudio.settings.style, navigationStudio.settings.activeTuning()),
-        LocalNavArtworkSeed provides navArtworkSeed
+        LocalNavArtworkSeed provides navArtworkSeed,
+        com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode provides localModeEnabled,
+        com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalModeToggle provides viewModel::setLocalModeEnabled
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             DownloadQualityPickerHost(viewModel)
@@ -2652,8 +2659,23 @@ fun LevyraApp(
                         .then(with(LevyraMotion) { tabFade(state.animationsEnabled) })
                         .windowInsetsPadding(LevyraHorizontalSafeInsets)
                 ) {
-                    when (tab) {
+                    val effectiveTab = com.luc4n3x.levyra.data.locallibrary.coerceTabForLocalMode(tab, localModeEnabled)
+                    when (effectiveTab) {
                         LevyraTab.Home -> {
+                            if (localModeEnabled) {
+                                com.luc4n3x.levyra.ui.localmode.LocalModeHomeScreen(
+                                    viewModel = libraryViewModel,
+                                    bottomPadding = tabBarBottomContentInset(
+                                        miniPlayerVisible = state.currentTrack != null,
+                                        animationsEnabled = state.animationsEnabled
+                                    ),
+                                    backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Home,
+                                    onTrackActions = { track ->
+                                        queueRemovalTarget = null
+                                        trackActionTarget = track
+                                    }
+                                )
+                            } else {
                             val homeViewModel: HomeViewModel = composeViewModel(key = "levyra-home", factory = screenViewModelFactory)
                             val renderSnapshot by homeViewModel.renderState.collectAsStateWithLifecycle()
                             homeSaveableState.SaveableStateProvider("levyra-home") {
@@ -2737,8 +2759,23 @@ fun LevyraApp(
                                     }
                                 }
                             }
+                            }
                         }
                         LevyraTab.Search -> {
+                            if (localModeEnabled) {
+                                com.luc4n3x.levyra.ui.localmode.LocalModeSearchScreen(
+                                    viewModel = libraryViewModel,
+                                    bottomPadding = tabBarBottomContentInset(
+                                        miniPlayerVisible = state.currentTrack != null,
+                                        animationsEnabled = state.animationsEnabled
+                                    ),
+                                    backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Search,
+                                    onTrackActions = { track ->
+                                        queueRemovalTarget = null
+                                        trackActionTarget = track
+                                    }
+                                )
+                            } else {
                             val searchViewModel: SearchViewModel = composeViewModel(key = "levyra-search", factory = screenViewModelFactory)
                             val screenState by searchViewModel.state.collectAsStateWithLifecycle()
                             val appleExploreViewModel: ExploreViewModel? = if (LevyraIsAppleMusic) {
@@ -2748,6 +2785,7 @@ fun LevyraApp(
                                 searchViewModel, screenState, appleExploreViewModel,
                                 backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Search
                             ) { track -> trackActionTarget = track }
+                            }
                         }
                         LevyraTab.Explore -> {
                             val exploreViewModel: ExploreViewModel = composeViewModel(key = "levyra-explore", factory = screenViewModelFactory)
@@ -2762,6 +2800,20 @@ fun LevyraApp(
                             )
                         }
                         LevyraTab.Library -> {
+                            if (localModeEnabled) {
+                                com.luc4n3x.levyra.ui.localmode.LocalModeLibraryScreen(
+                                    viewModel = libraryViewModel,
+                                    bottomPadding = tabBarBottomContentInset(
+                                        miniPlayerVisible = state.currentTrack != null,
+                                        animationsEnabled = state.animationsEnabled
+                                    ),
+                                    backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Library,
+                                    onTrackActions = { track ->
+                                        queueRemovalTarget = null
+                                        trackActionTarget = track
+                                    }
+                                )
+                            } else {
                             val screenState by libraryViewModel.state.collectAsStateWithLifecycle()
                             LevyraLibraryScreen(
                                 libraryViewModel, screenState, onOpenDownloads = { showDownloadsFolder = true },
@@ -2770,6 +2822,7 @@ fun LevyraApp(
                                 backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Library,
                                 atelierShelf = { onOpenCollection -> com.luc4n3x.levyra.ui.atelier.AtelierShelfEntry(viewModel, state, onOpenCollection) }
                             )
+                            }
                         }
                         LevyraTab.Radio -> if (LevyraIsAppleMusic) AppleMusicRadioScreen(viewModel, state, exploreDestinationBottomInset(state)) else RadioTabScreen(viewModel, state, backEnabled = !rootOverlayOpen && state.selectedTab == LevyraTab.Radio)
                         LevyraTab.Player -> Unit
@@ -18649,8 +18702,10 @@ private fun SettingsOverlay(
             locale = categoryLocale
         )
     }
-    val settingsSearchResults = remember(settingsQuery, settingsSearchIndex) {
-        settingsSearchIndex.search(settingsQuery)
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
+    val settingsSearchResults = remember(settingsQuery, settingsSearchIndex, localMode) {
+        val raw = settingsSearchIndex.search(settingsQuery)
+        if (localMode) raw.filter { com.luc4n3x.levyra.data.locallibrary.isLocalModeSettingsCategoryAllowed(it.categoryId) } else raw
     }
     val settingsFrost = LevyraIsDefaultSkin && !SkinChrome.active
     val settingsGlass = rememberGlassBackdropState(settingsFrost && rememberGlassBlurAllowed())
@@ -18738,6 +18793,11 @@ private fun SettingsOverlay(
                         )
                         if (!LevyraIsDefaultSkin) Spacer(modifier = Modifier.height(10.dp))
                     }
+                    if (localMode) {
+                        item(key = "local_mode_active_banner") {
+                            com.luc4n3x.levyra.ui.settings.LocalModeActiveSettingsBanner()
+                        }
+                    }
                     if (settingsQuery.isNotBlank()) {
                         if (settingsSearchResults.isEmpty()) {
                             item(key = "settings_search_empty") {
@@ -18786,7 +18846,7 @@ private fun SettingsOverlay(
                                             studioContext.startActivity(WidgetStudioActivity.intent(studioContext))
                                         },
                                         com.luc4n3x.levyra.ui.iconstudio.iconStudioEntry(studioContext, strings)
-                                    ).filterNot { skinManagesStudio(it.id) || (LevyraIsDefaultSkin && it.id == "skins") }
+                                    ).filterNot { skinManagesStudio(it.id) || (LevyraIsDefaultSkin && it.id == "skins") || (localMode && it.id == "home") }
                                 )
                             }
                         }
@@ -18794,7 +18854,11 @@ private fun SettingsOverlay(
                     var entranceOrder = 0
                     if (!LevyraIsDefaultSkin) studios(entranceOrder++)
                     SettingsHubGroup.entries.forEach { group ->
-                        val groupCategories = categories.filter { it.group == group && it.id !in SettingsSubpageParents }
+                        val groupCategories = categories.filter {
+                            it.group == group &&
+                                it.id !in SettingsSubpageParents &&
+                                (!localMode || com.luc4n3x.levyra.data.locallibrary.isLocalModeSettingsCategoryAllowed(it.id))
+                        }
                         if (groupCategories.isEmpty()) return@forEach
                         val labelOrder = entranceOrder++
                         val firstCardOrder = entranceOrder
@@ -20117,6 +20181,7 @@ private fun SettingsOverlay(
                                     }
                                 )
                             }
+                            item { com.luc4n3x.levyra.ui.settings.LocalModeSettingsPanel() }
                             item { PreferLocalAudioSettingsPanel() }
                             item { com.luc4n3x.levyra.ui.settings.LiveRadioSongArtworkSettingsPanel() }
                             item { DeviceIntegrationSettingsPanel() }

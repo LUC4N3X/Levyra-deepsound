@@ -47,8 +47,13 @@ internal fun AppleMusicBottomTabs(
     onSelect: (LevyraTabEntry, Boolean) -> Unit
 ) {
     val allEntries = rememberLevyraTabEntries()
-    val ordered = remember(entries, allEntries) {
-        val available = entries + allEntries.filter { it.tab == LevyraTab.Radio && entries.none { e -> e.tab == LevyraTab.Radio } }
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
+    val ordered = remember(entries, allEntries, localMode) {
+        val available = if (localMode) {
+            entries
+        } else {
+            entries + allEntries.filter { it.tab == LevyraTab.Radio && entries.none { e -> e.tab == LevyraTab.Radio } }
+        }
         AppleMusicTabOrder.mapNotNull { tab -> available.firstOrNull { it.tab == tab } } + available.filter { it.tab !in AppleMusicTabOrder }
     }
     val pill = CircleShape

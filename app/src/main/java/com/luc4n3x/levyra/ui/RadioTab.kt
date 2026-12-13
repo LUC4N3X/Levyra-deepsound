@@ -74,8 +74,15 @@ import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 internal val LevyraRadioReplacesSearch: Boolean
     get() = LevyraIsAtelier || levyraSearchOwnsBrowse(LevyraIsSpotify, LevyraIsAppleMusic, LevyraIsQobuz || LevyraIsYouTubeMusic)
 
-internal fun levyraBarTabs(order: List<LevyraTab>, radioReplacesSearch: Boolean): List<LevyraTab> =
-    if (radioReplacesSearch) order.filterNot { it == LevyraTab.Search || it == LevyraTab.Radio } + LevyraTab.Radio else order
+internal fun levyraBarTabs(
+    order: List<LevyraTab>,
+    radioReplacesSearch: Boolean,
+    localMode: Boolean = false
+): List<LevyraTab> = when {
+    localMode -> com.luc4n3x.levyra.data.locallibrary.localModeBarTabs(order)
+    radioReplacesSearch -> order.filterNot { it == LevyraTab.Search || it == LevyraTab.Radio } + LevyraTab.Radio
+    else -> order
+}
 
 internal fun navStudioRows(order: List<LevyraTab>, radioReplacesSearch: Boolean): List<LevyraTab> =
     if (radioReplacesSearch) order - LevyraTab.Search else order
@@ -90,8 +97,9 @@ internal fun navStudioOrder(full: List<LevyraTab>, rows: List<LevyraTab>, radioR
 internal fun rememberLevyraBarEntries(order: List<LevyraTab>): List<LevyraTabEntry> {
     val all = rememberLevyraTabEntries()
     val radio = LevyraRadioReplacesSearch
-    return remember(all, order, radio) {
-        levyraBarTabs(order, radio).mapNotNull { tab -> all.firstOrNull { it.tab == tab } }
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
+    return remember(all, order, radio, localMode) {
+        levyraBarTabs(order, radio, localMode).mapNotNull { tab -> all.firstOrNull { it.tab == tab } }
     }
 }
 

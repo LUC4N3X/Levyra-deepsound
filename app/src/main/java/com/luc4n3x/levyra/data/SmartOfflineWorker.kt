@@ -268,10 +268,16 @@ object SmartOfflineScheduler {
     private const val PERIODIC_WORK_NAME = "levyra_smart_offline_periodic"
     private const val REFRESH_WORK_NAME = "levyra_smart_offline_refresh"
 
+    fun cancel(context: Context) {
+        val manager = WorkManager.getInstance(context.applicationContext)
+        manager.cancelUniqueWork(PERIODIC_WORK_NAME)
+        manager.cancelUniqueWork(REFRESH_WORK_NAME)
+    }
+
     fun schedule(context: Context, settings: LevyraSmartOfflineSettings) {
         val manager = WorkManager.getInstance(context.applicationContext)
         val normalized = settings.normalized()
-        if (!normalized.enabled) {
+        if (!normalized.enabled || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             manager.cancelUniqueWork(PERIODIC_WORK_NAME)
             manager.cancelUniqueWork(REFRESH_WORK_NAME)
             return

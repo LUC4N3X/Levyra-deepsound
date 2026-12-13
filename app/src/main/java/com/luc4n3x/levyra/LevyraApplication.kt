@@ -43,6 +43,7 @@ class LevyraApplication : Application() {
         startupSection("Levyra.preferences") {
             preloadLevyraPreferences(this)
             val preferences = LevyraPreferences(this)
+            com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.initialize(this)
             LevyraMusicRegion.apply(preferences.musicRegionId())
             val startupLanguage = preferences.languageCode()
             startupScope.launch(Dispatchers.IO) {
@@ -75,11 +76,16 @@ class LevyraApplication : Application() {
             runCatching { NewPipeRuntime.ensure(this) }
                 .onFailure { Timber.w(it, "Extractor initialization failed") }
         }
-        startupSection("Levyra.warmPlayback") { warmPlaybackPipeline() }
+        startupSection("Levyra.warmPlayback") {
+            if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+                warmPlaybackPipeline()
+            }
+        }
         startupScope.launch {
             delay(1800L)
+            val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
             try {
-                val releaseNotificationsEnabled = LevyraPreferences(this@LevyraApplication)
+                val releaseNotificationsEnabled = !localMode && LevyraPreferences(this@LevyraApplication)
                     .interfaceSettings()
                     .releaseNotificationsEnabled
                 if (!releaseNotificationsEnabled) {
@@ -104,10 +110,14 @@ class LevyraApplication : Application() {
                 )
             }.onFailure { Timber.w(it, "Automatic backup scheduling failed") }
             runCatching {
-                SmartOfflineScheduler.schedule(
-                    this@LevyraApplication,
-                    LevyraPreferences(this@LevyraApplication).smartOfflineSettings()
-                )
+                if (localMode) {
+                    SmartOfflineScheduler.cancel(this@LevyraApplication)
+                } else {
+                    SmartOfflineScheduler.schedule(
+                        this@LevyraApplication,
+                        LevyraPreferences(this@LevyraApplication).smartOfflineSettings()
+                    )
+                }
             }.onFailure { Timber.w(it, "Smart Offline scheduling failed") }
             runCatching {
                 val prefs = LevyraPreferences(this@LevyraApplication)
@@ -119,7 +129,7 @@ class LevyraApplication : Application() {
                 )
             }.onFailure { Timber.w(it, "Smart listening scheduling failed") }
             try {
-                if (com.luc4n3x.levyra.data.local.LevyraDatabase.get(this@LevyraApplication).pendingScrobblesDao().count() > 0) {
+                if (!localMode && com.luc4n3x.levyra.data.local.LevyraDatabase.get(this@LevyraApplication).pendingScrobblesDao().count() > 0) {
                     com.luc4n3x.levyra.feature.scrobbling.ScrobbleQueueScheduler.schedule(this@LevyraApplication)
                 }
             } catch (cancelled: CancellationException) {

@@ -721,6 +721,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun normalizeAudioQuality(value: String): String = LevyraAudioQuality.normalize(value)
 
     fun warmNetwork() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         if (!hasInternetCapableNetwork()) return
         val now = System.currentTimeMillis()
         if (now - lastNetworkWarmAt < 15_000L) return
@@ -748,11 +749,13 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
 
     fun warmPlaybackSecurity() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         if (!hasInternetCapableNetwork()) return
         playbackSecurity.warmUp()
     }
 
     suspend fun enrichYoutubeEngagement(track: Track): Track {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return track
         if (track.source.equals("Offline", ignoreCase = true)) return track
         if (track.youtubeLikeCount >= 0L && track.youtubeViewCount >= 0L) return track
         val videoId = PlaybackSourceIdentity.sourceVideoId(track)
@@ -1352,6 +1355,16 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     suspend fun resolve(requestedTrack: Track, isVideoMode: Boolean = false, allowLocalAudio: Boolean = true): Track {
         val track = requestedTrack.withoutPreferredLocalStream()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            if (isLocalPlaybackTrack(track) && !track.isPersonalCollectionTrack()) {
+                val localTrack = withLocalLibraryStream(track)
+                if (isLocalPlaybackUri(localTrack.streamUrl)) return localTrack.copy(videoStreamUrl = "")
+            }
+            if (allowLocalAudio && !isVideoMode) {
+                preferredLocalAudio.playableMatch(track, isVideoMode = false)?.let { return it }
+            }
+            throw PlaybackBlockedException("Local Mode: track is not available on this device")
+        }
         if (track.isPersonalCollectionTrack()) return personalCollections.resolveForPlayback(track)
         if (allowLocalAudio) preferredLocalAudio.playableMatch(track, isVideoMode)?.let { return it }
         if (!hasInternetCapableNetwork()) {
@@ -1449,6 +1462,9 @@ class PlaybackResolver private constructor(private val context: Context) {
         audioQualityOverride: String? = null,
         qualitySource: DownloadQualitySource? = null
     ): Track {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            throw PlaybackBlockedException("Local Mode: remote downloads are disabled")
+        }
         if (track.isPersonalCollectionTrack()) return personalCollections.resolveForDownload(track)
         val targetTrack = resolveCatalogIdentityWithinBudget(track)
         val quality = normalizeAudioQuality(audioQualityOverride ?: selectedAudioQuality)
@@ -1596,6 +1612,13 @@ class PlaybackResolver private constructor(private val context: Context) {
     suspend fun prefetch(requestedTrack: Track, isVideoMode: Boolean = false): Track? {
         RuntimeHooks.cache(RuntimeSignal.CACHE_PREFETCH)
         val track = requestedTrack.withoutPreferredLocalStream()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            return if (isLocalPlaybackTrack(track) && !track.isPersonalCollectionTrack()) {
+                withLocalLibraryStream(track).takeIf { isLocalPlaybackUri(it.streamUrl) }
+            } else {
+                null
+            }
+        }
         if (track.isPersonalCollectionTrack()) {
             return runCatchingPreservingCancellation { personalCollections.resolveForPlayback(track) }.getOrNull()
         }

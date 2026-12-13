@@ -1998,7 +1998,23 @@ internal fun LevyraPlaylistDetailScreen(
     var reorderMode by rememberSaveable(playlist.id) { mutableStateOf(false) }
     val trackSorts by viewModel.playlistTrackSorts.collectAsStateWithLifecycle()
     val trackSort = PlaylistTrackSort.fromStorage(trackSorts[playlist.id])
-    var orderedItems by remember(playlist.id) { mutableStateOf(playlist.items()) }
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
+    val localTrackIds = remember(state.localLibrary.catalog.songs) {
+        state.localLibrary.catalog.songs.mapTo(HashSet()) { it.id }
+    }
+    fun playlistVisibleItems(source: Playlist): List<PlaylistItem> =
+        if (!localMode) {
+            source.items()
+        } else {
+            source.items().filter { item ->
+                item is PlaylistItem.Song && com.luc4n3x.levyra.data.locallibrary.isLocalModePlayableTrack(
+                    track = item.track,
+                    downloadedTrackIds = state.downloadedTrackIds,
+                    localTrackIds = localTrackIds
+                )
+            }
+        }
+    var orderedItems by remember(playlist.id, localMode) { mutableStateOf(playlistVisibleItems(playlist)) }
     val orderedTracks = remember(orderedItems) { orderedItems.mapNotNull { (it as? PlaylistItem.Song)?.track } }
     val albumCopy = strings.playlistAlbumCopy()
     var renameDialog by remember { mutableStateOf(false) }
@@ -2035,9 +2051,9 @@ internal fun LevyraPlaylistDetailScreen(
         )
     )
 
-    LaunchedEffect(playlist, reorderMode) {
+    LaunchedEffect(playlist, reorderMode, localMode, state.downloadedTrackIds, localTrackIds) {
         if (!reorderMode) {
-            orderedItems = playlist.items()
+            orderedItems = playlistVisibleItems(playlist)
             draggedEntryKey = null
             dragOffsetY = 0f
         }
@@ -2409,7 +2425,7 @@ internal fun LevyraPlaylistDetailScreen(
                         if (!searchActive) query = ""
                     },
                     onSaveOrder = {
-                        viewModel.reorderPlaylistItems(playlist.id, orderedItems)
+                        viewModel.reorderPlaylistItems(playlist.id, mergeVisiblePlaylistOrder(playlist.items(), orderedItems))
                         reorderMode = false
                     },
                     onRename = { renameDialog = true },
@@ -2654,3 +2670,9 @@ private fun playlistItemReorderPresentation(item: PlaylistItem, albumLabel: Stri
 private val STORY_POST_ZIP_TYPES = arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")
 
 private const val LibraryHaloStrength = 0.5f
+
+internal fun mergeVisiblePlaylistOrder(original: List<PlaylistItem>, reorderedVisible: List<PlaylistItem>): List<PlaylistItem> {
+    val visibleKeys = reorderedVisible.mapTo(HashSet()) { it.key }
+    val reordered = reorderedVisible.iterator()
+    return original.map { item -> if (item.key in visibleKeys && reordered.hasNext()) reordered.next() else item }
+}

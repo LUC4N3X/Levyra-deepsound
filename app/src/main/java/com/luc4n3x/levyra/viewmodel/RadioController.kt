@@ -95,6 +95,7 @@ internal class RadioController(
     }
 
     fun toggleContinuousRadio() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         if (uiState.value.currentTrack?.isLiveRadio() == true) return
         val enabled = !queueEngine.state.value.radioEnabled
         queueEngine.setRadioEnabled(enabled)
@@ -109,6 +110,7 @@ internal class RadioController(
     }
 
     fun startSongRadio() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         if (uiState.value.currentTrack?.isLiveRadio() == true) return
         if (host.rejectGuestLocalMutation()) return
         if (!queueEngine.state.value.radioEnabled) queueEngine.setRadioEnabled(true)
@@ -142,6 +144,7 @@ internal class RadioController(
     }
 
     private fun radioTailRequest(force: Boolean): RadioTailRequest? {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return null
         val snapshot = queueEngine.state.value
         val anchor = snapshot.currentTrack ?: return null
         if (anchor.isLiveRadio()) return null

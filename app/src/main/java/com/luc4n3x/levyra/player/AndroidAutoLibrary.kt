@@ -362,7 +362,33 @@ class AndroidAutoLibrary(
         buildPlaybackItem(ready)
     }
 
-    private fun rootChildren(): List<MediaItem> = listOf(
+    private fun rootChildren(): List<MediaItem> {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            return listOf(
+                localFolder(),
+                folder(
+                    ID_QUEUE,
+                    appContext.getString(R.string.car_queue_title),
+                    appContext.getString(R.string.car_queue_subtitle)
+                ),
+                folder(
+                    ID_PLAYLISTS,
+                    appContext.getString(R.string.car_playlists),
+                    appContext.getString(R.string.car_playlists_subtitle)
+                ),
+                folder(
+                    ID_FAVORITES,
+                    appContext.getString(R.string.car_favorites),
+                    appContext.getString(R.string.car_favorites_subtitle)
+                ),
+                folder(
+                    ID_DOWNLOADS,
+                    appContext.getString(R.string.car_downloads),
+                    appContext.getString(R.string.car_downloads_subtitle)
+                )
+            )
+        }
+        return listOf(
         folder(
             ID_HOME,
             appContext.getString(R.string.car_home),
@@ -416,6 +442,7 @@ class AndroidAutoLibrary(
             appContext.getString(R.string.car_recents_subtitle)
         )
     )
+    }
 
     private fun homeChildren(): List<MediaItem> = listOf(
         folder(
@@ -741,6 +768,7 @@ class AndroidAutoLibrary(
 
     private suspend fun resolveAutoTrack(track: Track): Track = when {
         track.streamUrl.isLocalUri() -> track
+        com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() -> resolver.resolve(track)
         track.isPersonalCollectionTrack() -> resolver.resolve(track)
         else -> resolver.resolve(track.ensureYoutubeIdentity())
     }
@@ -859,6 +887,12 @@ class AndroidAutoLibrary(
 
     private suspend fun searchItems(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
         val languageCode = contentLanguage()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            return@withContext searchLocal(query)
+                .filter { com.luc4n3x.levyra.data.locallibrary.isLocalModePlayableTrack(it) }
+                .take(MAX_FOLDER_TRACKS)
+                .map { trackItem(it) }
+        }
         val cacheKey = "$languageCode\u001f${query.lowercase(Locale.ROOT)}"
         cachedSearch(cacheKey)?.let { return@withContext it }
         val local = searchLocal(query).map { trackItem(it) }
