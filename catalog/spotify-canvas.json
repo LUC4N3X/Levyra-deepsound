@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T18:27:14Z",
+  "generatedAt": "2026-12-13T00:52:19Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -346,9 +346,9 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
+      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
@@ -486,9 +486,9 @@
       "scope": "track"
     },
     {
-      "song": "Deck The Hall",
+      "song": "Deck The Hall - Remastered 1999",
       "artist": "Nat King Cole",
-      "album": "The Christmas Song",
+      "album": "Christmas Hits",
       "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
@@ -572,7 +572,7 @@
     {
       "song": "This Christmas",
       "artist": "Donny Hathaway",
-      "album": "This Christmas",
+      "album": "Donny Hathaway",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/7d8f08c7e62141d4afe785c1af888a08.cnvs.mp4",
       "scope": "track"
     },
@@ -647,17 +647,17 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Man I Need",
       "artist": "Olivia Dean",
       "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -714,13 +714,6 @@
       "artist": "Olivia Rodrigo",
       "album": "take me home (4 christmas)",
       "url": "https://canvaz.scdn.co/upload/artist/1McMsnEElThX1knmY4oliG/video/f62157384f73495dbe4ac254ff6a4bbd.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall - Remastered 1999",
-      "artist": "Nat King Cole",
-      "album": "Christmas Hits",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1785,13 +1778,6 @@
       "artist": "Yves Berendse",
       "album": "Zou Niet Willen Dat Ik Kerst Mis",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/e2ddf9912e7945afb7bd0e75852bb8fc.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4609,6 +4595,13 @@
       "scope": "track"
     },
     {
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
@@ -4800,7 +4793,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -5318,7 +5311,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
