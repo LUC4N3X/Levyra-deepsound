@@ -97,6 +97,10 @@ internal fun shareAlbumHit(context: Context, album: AlbumHit, strings: LevyraStr
 
 internal fun sharePlaylistHit(context: Context, playlist: PlaylistHit, strings: LevyraStrings) {
     val id = playlist.playlistId.ifBlank { playlist.browseId.removePrefix("VL") }
+        .takeUnless {
+            com.luc4n3x.levyra.data.apple.AppleCatalogIds.playlist(it) != null ||
+                com.luc4n3x.levyra.data.editorial.EditorialPickSource.parse(it) != null
+        }.orEmpty()
     val text = buildString {
         append(playlist.title)
         if (id.isNotBlank()) append("\nhttps://music.youtube.com/playlist?list=").append(id)
