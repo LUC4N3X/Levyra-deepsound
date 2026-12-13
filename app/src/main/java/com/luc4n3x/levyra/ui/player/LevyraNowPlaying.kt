@@ -1560,6 +1560,11 @@ private fun LevyraNowPlayingContent(
                 isFavorite = track.id in state.favoriteIds,
                 isPlaying = state.isPlaying,
                 isResolving = state.isResolving,
+                engagementAvailability = turntableEngagementAvailability(
+                    hasTeaser = commentsTeaser != null,
+                    comments = state.youtubeEngagement.comments,
+                    isResolving = state.isResolving
+                ),
                 shuffleOn = state.shuffleEnabled,
                 repeatMode = state.repeatMode,
                 positionMs = state.positionMs,
