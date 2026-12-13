@@ -77,6 +77,7 @@ class PreparedIssue:
     char_grams: tuple[str, ...]
     diagnostics: DiagnosticProfile
     meaningful_term_count: int
+    issue_kind: str = "unknown"
 
 
 @dataclass(frozen=True)
