@@ -1612,40 +1612,41 @@ class PlaybackResolver private constructor(private val context: Context) {
     suspend fun prefetch(requestedTrack: Track, isVideoMode: Boolean = false): Track? {
         RuntimeHooks.cache(RuntimeSignal.CACHE_PREFETCH)
         val track = requestedTrack.withoutPreferredLocalStream()
-        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
-            return if (isLocalPlaybackTrack(track) && !track.isPersonalCollectionTrack()) {
-                withLocalLibraryStream(track).takeIf { isLocalPlaybackUri(it.streamUrl) }
-            } else {
-                null
-            }
-        }
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return localModeLibraryStream(track)
         if (track.isPersonalCollectionTrack()) {
             return runCatchingPreservingCancellation { personalCollections.resolveForPlayback(track) }.getOrNull()
         }
         preferredLocalAudio.playableMatch(track, isVideoMode)?.let { return it }
         if (isLocalPlaybackTrack(track)) return withLocalLibraryStream(track).takeIf { isLocalPlaybackUri(it.streamUrl) }
-        if (track.streamUrl.isNotBlank()) {
-            if (!isVideoMode && !isPlayableAudioUrl(track.streamUrl)) return null
-            if (isVideoMode && !track.hasReusableVideoPlaybackPayload()) return null
-            if (track.playbackManifest?.alternativeSource != null) {
-                val expiresAt = track.playbackManifest.expiresAtMs
-                if (expiresAt > 0L && System.currentTimeMillis() + 90_000L >= expiresAt) return null
-                return track
-            }
-            if (!canReuseProvidedPlayback(track)) {
-                if (!hasInternetCapableNetwork()) return null
-                val unresolved = track.copy(streamUrl = "", videoStreamUrl = "", playbackManifest = null)
-                return runCatchingPreservingCancellation { resolveInBackground(unresolved, isVideoMode) }.getOrNull()
-            }
-            if (streamStillFresh(track.streamUrl)) {
-                store(track, track, isVideoMode, expectedGeneration = resolverGeneration.get())
-                return track
-            }
-            return null
-        }
+        if (track.streamUrl.isNotBlank()) return prefetchProvidedStream(track, isVideoMode)
         cached(track, isVideoMode)?.let { return it }
         if (!hasInternetCapableNetwork()) return null
         return runCatchingPreservingCancellation { resolveInBackground(track, isVideoMode) }.getOrNull()
+    }
+
+    private suspend fun localModeLibraryStream(track: Track): Track? {
+        if (!isLocalPlaybackTrack(track) || track.isPersonalCollectionTrack()) return null
+        return withLocalLibraryStream(track).takeIf { isLocalPlaybackUri(it.streamUrl) }
+    }
+
+    private suspend fun prefetchProvidedStream(track: Track, isVideoMode: Boolean): Track? {
+        if (!isVideoMode && !isPlayableAudioUrl(track.streamUrl)) return null
+        if (isVideoMode && !track.hasReusableVideoPlaybackPayload()) return null
+        if (track.playbackManifest?.alternativeSource != null) {
+            val expiresAt = track.playbackManifest.expiresAtMs
+            if (expiresAt > 0L && System.currentTimeMillis() + 90_000L >= expiresAt) return null
+            return track
+        }
+        if (!canReuseProvidedPlayback(track)) {
+            if (!hasInternetCapableNetwork()) return null
+            val unresolved = track.copy(streamUrl = "", videoStreamUrl = "", playbackManifest = null)
+            return runCatchingPreservingCancellation { resolveInBackground(unresolved, isVideoMode) }.getOrNull()
+        }
+        if (streamStillFresh(track.streamUrl)) {
+            store(track, track, isVideoMode, expectedGeneration = resolverGeneration.get())
+            return track
+        }
+        return null
     }
 
     private suspend fun resolveInBackground(track: Track, isVideoMode: Boolean): Track =

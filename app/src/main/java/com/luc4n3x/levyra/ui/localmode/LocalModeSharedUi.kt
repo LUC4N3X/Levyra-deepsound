@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -100,7 +101,9 @@ import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.components.LevyraPlayAllIconButton
+import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
+import com.luc4n3x.levyra.ui.i18n.LocalModeCopy
 import com.luc4n3x.levyra.ui.i18n.formatLibraryDuration
 import com.luc4n3x.levyra.ui.i18n.localLibraryRecentFilterLabel
 import com.luc4n3x.levyra.ui.i18n.localModeCopy
@@ -123,9 +126,30 @@ import com.luc4n3x.levyra.ui.theme.SpotifyDesign
 import com.luc4n3x.levyra.viewmodel.LibraryViewModel
 
 internal sealed interface LocalModeDetailTarget {
-    data class Album(val key: String) : LocalModeDetailTarget
-    data class Artist(val key: String) : LocalModeDetailTarget
-    data class Folder(val key: String) : LocalModeDetailTarget
+    val key: String
+    val typeName: String
+
+    data class Album(override val key: String) : LocalModeDetailTarget {
+        override val typeName: String get() = "album"
+    }
+
+    data class Artist(override val key: String) : LocalModeDetailTarget {
+        override val typeName: String get() = "artist"
+    }
+
+    data class Folder(override val key: String) : LocalModeDetailTarget {
+        override val typeName: String get() = "folder"
+    }
+
+    companion object {
+        fun of(typeName: String?, key: String?): LocalModeDetailTarget? = when {
+            key == null -> null
+            typeName == "album" -> Album(key)
+            typeName == "artist" -> Artist(key)
+            typeName == "folder" -> Folder(key)
+            else -> null
+        }
+    }
 }
 
 internal fun localModeHorizontalGutter(): Dp = when {
@@ -810,8 +834,6 @@ internal fun LocalModeSortSheet(
     onSelectSort: (LibrarySort, LibrarySortDirection) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val strings = LocalLevyraStrings.current
-    val copy = remember(strings.code) { localModeCopy(strings.code) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -825,86 +847,196 @@ internal fun LocalModeSortSheet(
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = copy.sortTitle,
-                    color = LevyraText,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                val nextDir = if (direction == LibrarySortDirection.Ascending) {
-                    LibrarySortDirection.Descending
-                } else {
-                    LibrarySortDirection.Ascending
-                }
-                FilledTonalButton(
-                    onClick = { onSelectSort(sort, nextDir) },
-                    shape = RoundedCornerShape(PrismDesign.controlCorner),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Icon(
-                        imageVector = if (direction == LibrarySortDirection.Ascending) {
-                            Icons.Rounded.ArrowUpward
-                        } else {
-                            Icons.Rounded.ArrowDownward
-                        },
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(sort.directionLabel(direction, strings), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
+            LocalModeSortSheetHeader(sort, direction, onSelectSort)
             LibrarySort.entries.forEach { option ->
                 val selected = option == sort
-                Surface(
-                    color = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f) else Color.Transparent,
-                    shape = RoundedCornerShape(PrismDesign.controlCorner),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(PrismDesign.controlCorner))
-                        .clickable {
-                            val nextDirection = if (selected) {
-                                if (direction == LibrarySortDirection.Ascending) LibrarySortDirection.Descending else LibrarySortDirection.Ascending
-                            } else {
-                                if (option == LibrarySort.Recent) LibrarySortDirection.Descending else LibrarySortDirection.Ascending
-                            }
-                            onSelectSort(option, nextDirection)
-                            onDismiss()
-                        }
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = option.libraryLabel(strings),
-                            color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else LevyraText,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                        )
-                        if (selected) {
-                            Icon(
-                                imageVector = Icons.Rounded.Check,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
+                LocalModeSortOption(option = option, selected = selected) {
+                    onSelectSort(option, localModeNextSortDirection(option, selected, direction))
+                    onDismiss()
                 }
             }
         }
     }
+}
+
+private fun LibrarySortDirection.flipped(): LibrarySortDirection =
+    if (this == LibrarySortDirection.Ascending) LibrarySortDirection.Descending else LibrarySortDirection.Ascending
+
+private fun localModeNextSortDirection(
+    option: LibrarySort,
+    selected: Boolean,
+    direction: LibrarySortDirection
+): LibrarySortDirection = when {
+    selected -> direction.flipped()
+    option == LibrarySort.Recent -> LibrarySortDirection.Descending
+    else -> LibrarySortDirection.Ascending
+}
+
+@Composable
+private fun LocalModeSortSheetHeader(
+    sort: LibrarySort,
+    direction: LibrarySortDirection,
+    onSelectSort: (LibrarySort, LibrarySortDirection) -> Unit
+) {
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { localModeCopy(strings.code) }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = copy.sortTitle,
+            color = LevyraText,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+        FilledTonalButton(
+            onClick = { onSelectSort(sort, direction.flipped()) },
+            shape = RoundedCornerShape(PrismDesign.controlCorner),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+        ) {
+            Icon(
+                imageVector = if (direction == LibrarySortDirection.Ascending) {
+                    Icons.Rounded.ArrowUpward
+                } else {
+                    Icons.Rounded.ArrowDownward
+                },
+                contentDescription = null,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(sort.directionLabel(direction, strings), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+@Composable
+private fun LocalModeSortOption(option: LibrarySort, selected: Boolean, onClick: () -> Unit) {
+    val strings = LocalLevyraStrings.current
+    Surface(
+        color = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f) else Color.Transparent,
+        shape = RoundedCornerShape(PrismDesign.controlCorner),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(PrismDesign.controlCorner))
+            .clickable(onClick = onClick)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = option.libraryLabel(strings),
+                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else LevyraText,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            )
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+private class LocalModeDetailContent(
+    val title: String,
+    val subtitle: String,
+    val artwork: String,
+    val fallbackIcon: ImageVector,
+    val circularArtwork: Boolean,
+    val tracks: List<Track>,
+    val artistAlbums: List<LocalAlbumGroup>,
+    val artistJumpKey: String?,
+    val folderKey: String?
+)
+
+private fun localModeAlbumDetail(
+    album: LocalAlbumGroup,
+    artists: List<LocalArtistGroup>,
+    strings: LevyraStrings,
+    copy: LocalModeCopy
+) = LocalModeDetailContent(
+    title = album.title.ifBlank { strings.localUnknownAlbum },
+    subtitle = listOf(
+        album.artist.ifBlank { strings.localUnknownArtist },
+        album.year,
+        copy.formatTrackCount(album.tracks.size),
+        strings.formatLibraryDuration(album.durationMs)
+    ).filter(String::isNotBlank).joinToString(" · "),
+    artwork = album.artworkModel,
+    fallbackIcon = Icons.Rounded.Album,
+    circularArtwork = false,
+    tracks = album.tracks,
+    artistAlbums = emptyList(),
+    artistJumpKey = artists.firstOrNull { it.name.equals(album.artist, ignoreCase = true) }?.key,
+    folderKey = null
+)
+
+private fun localModeArtistDetail(
+    artist: LocalArtistGroup,
+    albums: List<LocalAlbumGroup>,
+    strings: LevyraStrings,
+    copy: LocalModeCopy
+): LocalModeDetailContent {
+    val artistTrackUris = artist.tracks.mapTo(HashSet()) { it.streamUrl }
+    return LocalModeDetailContent(
+        title = artist.name.ifBlank { strings.localUnknownArtist },
+        subtitle = "${copy.formatAlbumCount(artist.albumCount)} · ${copy.formatTrackCount(artist.tracks.size)}",
+        artwork = artist.artworkModel,
+        fallbackIcon = Icons.Rounded.Person,
+        circularArtwork = true,
+        tracks = artist.tracks,
+        artistAlbums = albums.filter { candidate -> candidate.tracks.any { it.streamUrl in artistTrackUris } },
+        artistJumpKey = null,
+        folderKey = null
+    )
+}
+
+private fun localModeFolderDetail(
+    folder: LocalFolderGroup,
+    strings: LevyraStrings,
+    copy: LocalModeCopy
+) = LocalModeDetailContent(
+    title = folder.name.ifBlank { folder.volumeName },
+    subtitle = listOf(
+        folder.path,
+        copy.formatTrackCount(folder.tracks.size),
+        strings.formatLibraryDuration(folder.durationMs)
+    ).filter(String::isNotBlank).joinToString(" · "),
+    artwork = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty(),
+    fallbackIcon = Icons.Rounded.Folder,
+    circularArtwork = false,
+    tracks = folder.tracks,
+    artistAlbums = emptyList(),
+    artistJumpKey = null,
+    folderKey = folder.key
+)
+
+private fun localModeDetailContent(
+    target: LocalModeDetailTarget,
+    albums: List<LocalAlbumGroup>,
+    artists: List<LocalArtistGroup>,
+    folders: List<LocalFolderGroup>,
+    strings: LevyraStrings,
+    copy: LocalModeCopy
+): LocalModeDetailContent? = when (target) {
+    is LocalModeDetailTarget.Album ->
+        albums.firstOrNull { it.key == target.key }?.let { localModeAlbumDetail(it, artists, strings, copy) }
+    is LocalModeDetailTarget.Artist ->
+        artists.firstOrNull { it.key == target.key }?.let { localModeArtistDetail(it, albums, strings, copy) }
+    is LocalModeDetailTarget.Folder ->
+        folders.firstOrNull { it.key == target.key }?.let { localModeFolderDetail(it, strings, copy) }
 }
 
 @Composable
@@ -935,68 +1067,14 @@ internal fun LocalModeDetailScreen(
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { localModeCopy(strings.code) }
     val gutter = localModeHorizontalGutter()
-
-    val album = (target as? LocalModeDetailTarget.Album)?.let { t -> albums.firstOrNull { it.key == t.key } }
-    val artist = (target as? LocalModeDetailTarget.Artist)?.let { t -> artists.firstOrNull { it.key == t.key } }
-    val folder = (target as? LocalModeDetailTarget.Folder)?.let { t -> folders.firstOrNull { it.key == t.key } }
-
-    val title: String
-    val subtitle: String
-    val artwork: String
-    val fallbackIcon: ImageVector
-    val circularArtwork: Boolean
-    val tracks: List<Track>
-    val artistAlbums: List<LocalAlbumGroup>
-    val artistJumpKey: String?
-
-    when {
-        album != null -> {
-            title = album.title.ifBlank { strings.localUnknownAlbum }
-            subtitle = listOf(
-                album.artist.ifBlank { strings.localUnknownArtist },
-                album.year,
-                copy.formatTrackCount(album.tracks.size),
-                strings.formatLibraryDuration(album.durationMs)
-            ).filter(String::isNotBlank).joinToString(" · ")
-            artwork = album.artworkModel
-            fallbackIcon = Icons.Rounded.Album
-            circularArtwork = false
-            tracks = album.tracks
-            artistAlbums = emptyList()
-            artistJumpKey = artists.firstOrNull { it.name.equals(album.artist, ignoreCase = true) }?.key
-        }
-        artist != null -> {
-            title = artist.name.ifBlank { strings.localUnknownArtist }
-            subtitle = "${copy.formatAlbumCount(artist.albumCount)} · ${copy.formatTrackCount(artist.tracks.size)}"
-            artwork = artist.artworkModel
-            fallbackIcon = Icons.Rounded.Person
-            circularArtwork = true
-            tracks = artist.tracks
-            val artistTrackUris = remember(artist.tracks) { artist.tracks.mapTo(HashSet()) { it.streamUrl } }
-            artistAlbums = remember(albums, artistTrackUris) {
-                albums.filter { candidate -> candidate.tracks.any { it.streamUrl in artistTrackUris } }
-            }
-            artistJumpKey = null
-        }
-        folder != null -> {
-            title = folder.name.ifBlank { folder.volumeName }
-            subtitle = listOf(
-                folder.path,
-                copy.formatTrackCount(folder.tracks.size),
-                strings.formatLibraryDuration(folder.durationMs)
-            ).filter(String::isNotBlank).joinToString(" · ")
-            artwork = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty()
-            fallbackIcon = Icons.Rounded.Folder
-            circularArtwork = false
-            tracks = folder.tracks
-            artistAlbums = emptyList()
-            artistJumpKey = null
-        }
-        else -> {
-            onBack()
-            return
-        }
+    val content = remember(target, albums, artists, folders, strings, copy) {
+        localModeDetailContent(target, albums, artists, folders, strings, copy)
     }
+    if (content == null) {
+        onBack()
+        return
+    }
+    val tracks = content.tracks
 
     LazyColumn(
         modifier = Modifier
@@ -1006,141 +1084,13 @@ internal fun LocalModeDetailScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "detail-nav", contentType = "detail-nav") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = strings.back,
-                        tint = LevyraText
-                    )
-                }
-                if (folder != null) {
-                    IconButton(
-                        onClick = {
-                            onHideFolder(folder.key)
-                            onBack()
-                        },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.VisibilityOff,
-                            contentDescription = strings.localHideFolder,
-                            tint = LevyraMuted
-                        )
-                    }
-                }
-            }
+            LocalModeDetailNav(content.folderKey, onBack, onHideFolder)
         }
         item(key = "detail-hero", contentType = "detail-hero") {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                val artSize = if (circularArtwork) 136.dp else 192.dp
-                val artShape = if (circularArtwork) CircleShape else RoundedCornerShape(PrismDesign.artworkCorner)
-                if (artwork.isNotBlank()) {
-                    LibraryArtwork(
-                        url = artwork,
-                        title = title,
-                        modifier = Modifier.size(artSize),
-                        shape = artShape,
-                        selected = false
-                    )
-                } else {
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        shape = artShape,
-                        modifier = Modifier.size(artSize)
-                    ) {
-                        Icon(
-                            imageVector = fallbackIcon,
-                            contentDescription = null,
-                            tint = LevyraMuted,
-                            modifier = Modifier.padding(if (circularArtwork) 36.dp else 52.dp)
-                        )
-                    }
-                }
-                Text(
-                    text = title,
-                    color = LevyraText,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Black,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Text(
-                    text = subtitle,
-                    color = if (artistJumpKey != null) LevyraCyan else LevyraMuted,
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = if (artistJumpKey != null) {
-                        Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { onOpenArtist(artistJumpKey) }
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    } else {
-                        Modifier
-                    }
-                )
-                LocalModePlayShuffleBar(
-                    enabled = tracks.isNotEmpty(),
-                    onPlayAll = { tracks.firstOrNull()?.let { onPlayTracks(tracks, it) } },
-                    onShuffle = { onShuffleTracks(tracks) }
-                )
-            }
+            LocalModeDetailHero(content, onOpenArtist, onPlayTracks, onShuffleTracks)
         }
-        if (artistAlbums.isNotEmpty()) {
-            item(key = "artist-albums-label", contentType = "section-label") {
-                Text(
-                    text = strings.albumsPlain,
-                    color = LevyraText,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .padding(top = 8.dp, bottom = 2.dp)
-                        .semantics { heading() }
-                )
-            }
-            item(key = "artist-albums-row", contentType = "artist-albums-row") {
-                LazyRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .localModeBleedHorizontal(gutter),
-                    contentPadding = PaddingValues(horizontal = gutter),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(artistAlbums, key = { "artist-album-${it.key}" }, contentType = { "album-card" }) { itemAlbum ->
-                        LocalModeAlbumTile(
-                            album = itemAlbum,
-                            onClick = { onOpenAlbum(itemAlbum.key) },
-                            onPlay = { itemAlbum.tracks.firstOrNull()?.let { onPlayTracks(itemAlbum.tracks, it) } },
-                            modifier = Modifier.width(148.dp)
-                        )
-                    }
-                }
-            }
-            item(key = "artist-songs-label", contentType = "section-label") {
-                Text(
-                    text = strings.songsPlain,
-                    color = LevyraText,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .padding(top = 12.dp, bottom = 2.dp)
-                        .semantics { heading() }
-                )
-            }
+        if (content.artistAlbums.isNotEmpty()) {
+            localModeDetailArtistAlbums(content.artistAlbums, gutter, strings, onOpenAlbum, onPlayTracks)
         }
         items(tracks, key = { "detail-track-${it.streamUrl}" }, contentType = { "local-track" }) { track ->
             val media = mediaByUri[track.streamUrl]
@@ -1167,6 +1117,165 @@ internal fun LocalModeDetailScreen(
                 onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { onEditTags(track) } }
             )
         }
+    }
+}
+
+@Composable
+private fun LocalModeDetailNav(folderKey: String?, onBack: () -> Unit, onHideFolder: (String) -> Unit) {
+    val strings = LocalLevyraStrings.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = strings.back,
+                tint = LevyraText
+            )
+        }
+        if (folderKey != null) {
+            IconButton(
+                onClick = {
+                    onHideFolder(folderKey)
+                    onBack()
+                },
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.VisibilityOff,
+                    contentDescription = strings.localHideFolder,
+                    tint = LevyraMuted
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LocalModeDetailHero(
+    content: LocalModeDetailContent,
+    onOpenArtist: (String) -> Unit,
+    onPlayTracks: (List<Track>, Track) -> Unit,
+    onShuffleTracks: (List<Track>) -> Unit
+) {
+    val tracks = content.tracks
+    val artistJumpKey = content.artistJumpKey
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        LocalModeDetailArtwork(content)
+        Text(
+            text = content.title,
+            color = LevyraText,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Black,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.semantics { heading() }
+        )
+        Text(
+            text = content.subtitle,
+            color = if (artistJumpKey != null) LevyraCyan else LevyraMuted,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = if (artistJumpKey != null) {
+                Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onOpenArtist(artistJumpKey) }
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            } else {
+                Modifier
+            }
+        )
+        LocalModePlayShuffleBar(
+            enabled = tracks.isNotEmpty(),
+            onPlayAll = { tracks.firstOrNull()?.let { onPlayTracks(tracks, it) } },
+            onShuffle = { onShuffleTracks(tracks) }
+        )
+    }
+}
+
+@Composable
+private fun LocalModeDetailArtwork(content: LocalModeDetailContent) {
+    val circular = content.circularArtwork
+    val artSize = if (circular) 136.dp else 192.dp
+    val artShape = if (circular) CircleShape else RoundedCornerShape(PrismDesign.artworkCorner)
+    if (content.artwork.isNotBlank()) {
+        LibraryArtwork(
+            url = content.artwork,
+            title = content.title,
+            modifier = Modifier.size(artSize),
+            shape = artShape,
+            selected = false
+        )
+    } else {
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = artShape,
+            modifier = Modifier.size(artSize)
+        ) {
+            Icon(
+                imageVector = content.fallbackIcon,
+                contentDescription = null,
+                tint = LevyraMuted,
+                modifier = Modifier.padding(if (circular) 36.dp else 52.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LocalModeDetailSectionLabel(text: String, top: Dp) {
+    Text(
+        text = text,
+        color = LevyraText,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .padding(top = top, bottom = 2.dp)
+            .semantics { heading() }
+    )
+}
+
+private fun LazyListScope.localModeDetailArtistAlbums(
+    artistAlbums: List<LocalAlbumGroup>,
+    gutter: Dp,
+    strings: LevyraStrings,
+    onOpenAlbum: (String) -> Unit,
+    onPlayTracks: (List<Track>, Track) -> Unit
+) {
+    item(key = "artist-albums-label", contentType = "section-label") {
+        LocalModeDetailSectionLabel(strings.albumsPlain, top = 8.dp)
+    }
+    item(key = "artist-albums-row", contentType = "artist-albums-row") {
+        LazyRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .localModeBleedHorizontal(gutter),
+            contentPadding = PaddingValues(horizontal = gutter),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(artistAlbums, key = { "artist-album-${it.key}" }, contentType = { "album-card" }) { itemAlbum ->
+                LocalModeAlbumTile(
+                    album = itemAlbum,
+                    onClick = { onOpenAlbum(itemAlbum.key) },
+                    onPlay = { itemAlbum.tracks.firstOrNull()?.let { onPlayTracks(itemAlbum.tracks, it) } },
+                    modifier = Modifier.width(148.dp)
+                )
+            }
+        }
+    }
+    item(key = "artist-songs-label", contentType = "section-label") {
+        LocalModeDetailSectionLabel(strings.songsPlain, top = 12.dp)
     }
 }
 

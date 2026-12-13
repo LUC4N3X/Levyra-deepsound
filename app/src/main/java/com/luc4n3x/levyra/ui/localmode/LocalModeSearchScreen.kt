@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import com.luc4n3x.levyra.viewmodel.LevyraUiState
+import com.luc4n3x.levyra.ui.i18n.LocalModeCopy
+import com.luc4n3x.levyra.data.locallibrary.LocalLibraryCatalog
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -93,10 +97,6 @@ internal fun LocalModeSearchScreen(
     onTrackActions: (Track) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val strings = LocalLevyraStrings.current
-    val copy = remember(strings.code) { localModeCopy(strings.code) }
-    val gutter = localModeHorizontalGutter()
-    val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
     var query by rememberSaveable { mutableStateOf("") }
@@ -107,35 +107,10 @@ internal fun LocalModeSearchScreen(
     var addToPlaylistTarget by remember { mutableStateOf<Track?>(null) }
     var tagEditorTarget by remember { mutableStateOf<LocalMediaEntity?>(null) }
 
-    val detailTarget = remember(detailType, detailKey) {
-        val key = detailKey ?: return@remember null
-        when (detailType) {
-            "album" -> LocalModeDetailTarget.Album(key)
-            "artist" -> LocalModeDetailTarget.Artist(key)
-            "folder" -> LocalModeDetailTarget.Folder(key)
-            else -> null
-        }
-    }
-
-    fun openDetail(target: LocalModeDetailTarget?) {
-        when (target) {
-            is LocalModeDetailTarget.Album -> {
-                detailType = "album"
-                detailKey = target.key
-            }
-            is LocalModeDetailTarget.Artist -> {
-                detailType = "artist"
-                detailKey = target.key
-            }
-            is LocalModeDetailTarget.Folder -> {
-                detailType = "folder"
-                detailKey = target.key
-            }
-            null -> {
-                detailType = null
-                detailKey = null
-            }
-        }
+    val detailTarget = remember(detailType, detailKey) { LocalModeDetailTarget.of(detailType, detailKey) }
+    val openDetail: (LocalModeDetailTarget?) -> Unit = { target ->
+        detailType = target?.typeName
+        detailKey = target?.key
     }
 
     BackHandler(enabled = backEnabled && detailTarget == null && query.isNotBlank()) {
@@ -150,42 +125,7 @@ internal fun LocalModeSearchScreen(
         val clean = query.trim()
         if (clean.isNotEmpty()) delay(90L)
         value = withContext(Dispatchers.Default) {
-            val localIds = catalog.songs.mapTo(HashSet()) { it.id }
-            val localPlaylists = filterLocalModePlaylists(
-                playlists = state.playlists.filterNot { it.hidden },
-                downloadedTrackIds = state.downloadedTrackIds,
-                localTrackIds = localIds
-            )
-            if (clean.isEmpty()) {
-                val recent = catalog.songs
-                    .sortedByDescending { catalog.mediaByUri[it.streamUrl]?.dateAddedMs ?: 0L }
-                    .take(10)
-                LocalSearchSnapshot(
-                    query = "",
-                    recentlyAdded = recent,
-                    allLocalPlaylists = localPlaylists
-                )
-            } else {
-                val matchedSongs = catalog.songs.filterLocalTracks(clean, catalog.mediaByUri)
-                val matchedAlbums = catalog.albums.filterLocalAlbums(clean, catalog.mediaByUri)
-                val matchedArtists = catalog.artists.filterLocalArtists(clean, catalog.mediaByUri)
-                val matchedPlaylists = localPlaylists.filter { playlist ->
-                    playlist.name.contains(clean, ignoreCase = true) ||
-                        playlist.tracks.any { track ->
-                            track.title.contains(clean, ignoreCase = true) ||
-                                track.artist.contains(clean, ignoreCase = true) ||
-                                track.album.contains(clean, ignoreCase = true)
-                        }
-                }
-                LocalSearchSnapshot(
-                    query = clean,
-                    songs = matchedSongs,
-                    albums = matchedAlbums,
-                    artists = matchedArtists,
-                    playlists = matchedPlaylists,
-                    allLocalPlaylists = localPlaylists
-                )
-            }
+            buildLocalSearchSnapshot(clean, catalog, state.playlists, state.downloadedTrackIds)
         }
     }
 
@@ -214,290 +154,29 @@ internal fun LocalModeSearchScreen(
             onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
         )
     } else {
-        val scheme = MaterialTheme.colorScheme
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(horizontal = gutter)
-        ) {
-            LocalModeTopHeader(
-                title = strings.search,
-                subtitle = copy.formatTrackCount(catalog.totalCount),
-                scanning = state.localLibrary.scanning,
-                onOpenSettings = viewModel::openSettings
+        LocalSearchContent(
+            query = query,
+            onQueryChange = { query = it },
+            filter = filter,
+            onFilterChange = { filterName = it.name },
+            results = results,
+            bottomPadding = bottomPadding,
+            scope = LocalSearchScope(
+                viewModel = viewModel,
+                state = state,
+                onOpenDetail = { target ->
+                    keyboardController?.hide()
+                    openDetail(target)
+                },
+                onOpenPlaylist = { id ->
+                    keyboardController?.hide()
+                    viewModel.openPlaylist(id)
+                },
+                onAddToPlaylist = { addToPlaylistTarget = it },
+                onEditTags = { tagEditorTarget = it },
+                onTrackActions = onTrackActions
             )
-
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        text = copy.searchPlaceholder,
-                        color = LevyraMuted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                leadingIcon = {
-                    Icon(Icons.Rounded.Search, contentDescription = null, tint = LevyraMuted)
-                },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }, modifier = Modifier.size(48.dp)) {
-                            Icon(Icons.Rounded.Close, contentDescription = strings.clear, tint = LevyraMuted)
-                        }
-                    }
-                },
-                shape = RoundedCornerShape(PrismDesign.controlCorner),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = scheme.surfaceContainerHigh.copy(alpha = 0.85f),
-                    unfocusedContainerColor = scheme.surfaceContainerHigh.copy(alpha = 0.65f),
-                    focusedBorderColor = LevyraCyan.copy(alpha = 0.7f),
-                    unfocusedBorderColor = scheme.outlineVariant.copy(alpha = 0.25f),
-                    focusedTextColor = LevyraText,
-                    unfocusedTextColor = LevyraText
-                ),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(
-                    onSearch = {
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                    }
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-            )
-
-            if (query.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
-                LocalModeFilterStrip(
-                    items = LocalSearchFilter.entries,
-                    selected = filter,
-                    labelOf = { item ->
-                        when (item) {
-                            LocalSearchFilter.All -> copy.allResults
-                            LocalSearchFilter.Songs -> strings.songsPlain
-                            LocalSearchFilter.Albums -> strings.albumsPlain
-                            LocalSearchFilter.Artists -> strings.artists
-                            LocalSearchFilter.Playlists -> strings.playlistsPlain
-                        }
-                    },
-                    keyOf = { "search-filter-${it.name}" },
-                    gutter = gutter,
-                    onSelect = { filterName = it.name }
-                )
-            }
-
-            Spacer(Modifier.height(8.dp))
-
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = bottomPadding),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                if (results.query.isBlank()) {
-                    if (results.recentlyAdded.isNotEmpty()) {
-                        item(key = "local-search-recent-label", contentType = "section-label") {
-                            Text(
-                                text = copy.recentlyAdded,
-                                color = LevyraText,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier
-                                    .padding(top = 6.dp, bottom = 2.dp)
-                                    .semantics { heading() }
-                            )
-                        }
-                        items(
-                            items = results.recentlyAdded,
-                            key = { "lm-recent-${it.streamUrl}" },
-                            contentType = { "local-track" }
-                        ) { track ->
-                            val media = catalog.mediaByUri[track.streamUrl]
-                            LibraryTrackRow(
-                                track = track,
-                                selected = false,
-                                selectionActive = false,
-                                isCurrent = state.currentTrack?.streamUrl == track.streamUrl,
-                                isPlaying = state.isPlaying && state.currentTrack?.streamUrl == track.streamUrl,
-                                isFavorite = track.id in state.favoriteIds,
-                                isDownloaded = true,
-                                downloadProgress = null,
-                                metadata = media?.localAudioSummary(),
-                                onClick = { viewModel.playLocalTracks(results.recentlyAdded, track) },
-                                onLongClick = { onTrackActions(track) },
-                                onFavorite = { viewModel.toggleFavorite(track) },
-                                onDownload = {},
-                                onQueue = { viewModel.addToQueue(track) },
-                                onAddToPlaylist = { addToPlaylistTarget = track },
-                                onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { tagEditorTarget = it } }
-                            )
-                        }
-                    } else {
-                        item(key = "local-search-prompt", contentType = "empty") {
-                            LibraryEmpty(Icons.Rounded.Search, copy.searchEmptyBody)
-                        }
-                    }
-                } else {
-                    val showSongs = (filter == LocalSearchFilter.All || filter == LocalSearchFilter.Songs) && results.songs.isNotEmpty()
-                    val showAlbums = (filter == LocalSearchFilter.All || filter == LocalSearchFilter.Albums) && results.albums.isNotEmpty()
-                    val showArtists = (filter == LocalSearchFilter.All || filter == LocalSearchFilter.Artists) && results.artists.isNotEmpty()
-                    val showPlaylists = (filter == LocalSearchFilter.All || filter == LocalSearchFilter.Playlists) && results.playlists.isNotEmpty()
-                    val hasAny = showSongs || showAlbums || showArtists || showPlaylists
-
-                    if (!hasAny) {
-                        item(key = "local-search-no-results", contentType = "empty") {
-                            LibraryEmpty(Icons.Rounded.Search, copy.formatNoResults(results.query))
-                        }
-                    } else {
-                        if (showSongs) {
-                            item(key = "local-search-songs-heading", contentType = "section-label") {
-                                Text(
-                                    text = "${strings.songsPlain} · ${results.songs.size}",
-                                    color = LevyraText,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier
-                                        .padding(top = 4.dp)
-                                        .semantics { heading() }
-                                )
-                            }
-                            val visibleSongs = if (filter == LocalSearchFilter.All) results.songs.take(15) else results.songs
-                            items(
-                                items = visibleSongs,
-                                key = { "lm-search-song-${it.streamUrl}" },
-                                contentType = { "local-track" }
-                            ) { track ->
-                                val media = catalog.mediaByUri[track.streamUrl]
-                                LibraryTrackRow(
-                                    track = track,
-                                    selected = false,
-                                    selectionActive = false,
-                                    isCurrent = state.currentTrack?.streamUrl == track.streamUrl,
-                                    isPlaying = state.isPlaying && state.currentTrack?.streamUrl == track.streamUrl,
-                                    isFavorite = track.id in state.favoriteIds,
-                                    isDownloaded = true,
-                                    downloadProgress = null,
-                                    metadata = media?.localAudioSummary(),
-                                    onClick = { viewModel.playLocalTracks(results.songs, track) },
-                                    onLongClick = { onTrackActions(track) },
-                                    onFavorite = { viewModel.toggleFavorite(track) },
-                                    onDownload = {},
-                                    onQueue = { viewModel.addToQueue(track) },
-                                    onAddToPlaylist = { addToPlaylistTarget = track },
-                                    onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { tagEditorTarget = it } }
-                                )
-                            }
-                        }
-
-                        if (showAlbums) {
-                            item(key = "local-search-albums-heading", contentType = "section-label") {
-                                Text(
-                                    text = "${strings.albumsPlain} · ${results.albums.size}",
-                                    color = LevyraText,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier
-                                        .padding(top = 10.dp)
-                                        .semantics { heading() }
-                                )
-                            }
-                            val albumRows = (if (filter == LocalSearchFilter.All) results.albums.take(6) else results.albums).chunked(2)
-                            items(
-                                items = albumRows,
-                                key = { row -> "lm-search-album-row-${row.first().key}" },
-                                contentType = { "album-grid-row" }
-                            ) { pair ->
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    pair.forEach { album ->
-                                        LocalModeAlbumTile(
-                                            album = album,
-                                            onClick = {
-                                                keyboardController?.hide()
-                                                openDetail(LocalModeDetailTarget.Album(album.key))
-                                            },
-                                            onPlay = {
-                                                album.tracks.firstOrNull()?.let { viewModel.playLocalTracks(album.tracks, it) }
-                                            },
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                    }
-                                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                                }
-                            }
-                        }
-
-                        if (showArtists) {
-                            item(key = "local-search-artists-heading", contentType = "section-label") {
-                                Text(
-                                    text = "${strings.artists} · ${results.artists.size}",
-                                    color = LevyraText,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier
-                                        .padding(top = 10.dp)
-                                        .semantics { heading() }
-                                )
-                            }
-                            val visibleArtists = if (filter == LocalSearchFilter.All) results.artists.take(8) else results.artists
-                            items(
-                                items = visibleArtists,
-                                key = { "lm-search-artist-${it.key}" },
-                                contentType = { "local-artist" }
-                            ) { artist ->
-                                LocalModeArtistItemRow(
-                                    artist = artist,
-                                    onClick = {
-                                        keyboardController?.hide()
-                                        openDetail(LocalModeDetailTarget.Artist(artist.key))
-                                    },
-                                    onPlay = {
-                                        artist.tracks.firstOrNull()?.let { viewModel.playLocalTracks(artist.tracks, it) }
-                                    }
-                                )
-                            }
-                        }
-
-                        if (showPlaylists) {
-                            item(key = "local-search-playlists-heading", contentType = "section-label") {
-                                Text(
-                                    text = "${strings.playlistsPlain} · ${results.playlists.size}",
-                                    color = LevyraText,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier
-                                        .padding(top = 10.dp)
-                                        .semantics { heading() }
-                                )
-                            }
-                            items(
-                                items = results.playlists,
-                                key = { "lm-search-playlist-${it.id}" },
-                                contentType = { "local-playlist" }
-                            ) { playlist ->
-                                LibraryPlaylistRow(
-                                    playlist = playlist,
-                                    selected = false,
-                                    selectionActive = false,
-                                    onClick = {
-                                        keyboardController?.hide()
-                                        viewModel.openPlaylist(playlist.id)
-                                    },
-                                    onLongClick = { viewModel.openPlaylist(playlist.id) },
-                                    onPlay = { viewModel.playPlaylist(playlist.id) }
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        )
     }
 
     addToPlaylistTarget?.let { target ->
@@ -521,4 +200,332 @@ internal fun LocalModeSearchScreen(
         target = tagEditorTarget,
         onDismiss = { tagEditorTarget = null }
     )
+}
+
+private class LocalSearchScope(
+    val viewModel: LibraryViewModel,
+    val state: LevyraUiState,
+    val onOpenDetail: (LocalModeDetailTarget) -> Unit,
+    val onOpenPlaylist: (String) -> Unit,
+    val onAddToPlaylist: (Track) -> Unit,
+    val onEditTags: (LocalMediaEntity) -> Unit,
+    val onTrackActions: (Track) -> Unit
+)
+
+private fun buildLocalSearchSnapshot(
+    clean: String,
+    catalog: LocalLibraryCatalog,
+    playlists: List<Playlist>,
+    downloadedTrackIds: Set<String>
+): LocalSearchSnapshot {
+    val localIds = catalog.songs.mapTo(HashSet()) { it.id }
+    val localPlaylists = filterLocalModePlaylists(
+        playlists = playlists.filterNot { it.hidden },
+        downloadedTrackIds = downloadedTrackIds,
+        localTrackIds = localIds
+    )
+    if (clean.isEmpty()) {
+        val recent = catalog.songs
+            .sortedByDescending { catalog.mediaByUri[it.streamUrl]?.dateAddedMs ?: 0L }
+            .take(10)
+        return LocalSearchSnapshot(query = "", recentlyAdded = recent, allLocalPlaylists = localPlaylists)
+    }
+    return LocalSearchSnapshot(
+        query = clean,
+        songs = catalog.songs.filterLocalTracks(clean, catalog.mediaByUri),
+        albums = catalog.albums.filterLocalAlbums(clean, catalog.mediaByUri),
+        artists = catalog.artists.filterLocalArtists(clean, catalog.mediaByUri),
+        playlists = localPlaylists.filter { localSearchPlaylistMatches(it, clean) },
+        allLocalPlaylists = localPlaylists
+    )
+}
+
+private fun localSearchPlaylistMatches(playlist: Playlist, clean: String): Boolean =
+    playlist.name.contains(clean, ignoreCase = true) ||
+        playlist.tracks.any { track ->
+            track.title.contains(clean, ignoreCase = true) ||
+                track.artist.contains(clean, ignoreCase = true) ||
+                track.album.contains(clean, ignoreCase = true)
+        }
+
+@Composable
+private fun LocalSearchContent(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    filter: LocalSearchFilter,
+    onFilterChange: (LocalSearchFilter) -> Unit,
+    results: LocalSearchSnapshot,
+    bottomPadding: Dp,
+    scope: LocalSearchScope
+) {
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { localModeCopy(strings.code) }
+    val gutter = localModeHorizontalGutter()
+    val library = scope.state.localLibrary
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .padding(horizontal = gutter)
+    ) {
+        LocalModeTopHeader(
+            title = strings.search,
+            subtitle = copy.formatTrackCount(library.catalog.totalCount),
+            scanning = library.scanning,
+            onOpenSettings = scope.viewModel::openSettings
+        )
+        LocalSearchField(query = query, onQueryChange = onQueryChange, placeholder = copy.searchPlaceholder)
+        if (query.isNotBlank()) {
+            Spacer(Modifier.height(6.dp))
+            LocalSearchFilterStrip(filter = filter, gutter = gutter, onSelect = onFilterChange)
+        }
+        Spacer(Modifier.height(8.dp))
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = bottomPadding),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (results.query.isBlank()) {
+                localSearchIdle(results, scope, copy)
+            } else {
+                localSearchResults(results, filter, scope, copy)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LocalSearchField(query: String, onQueryChange: (String) -> Unit, placeholder: String) {
+    val strings = LocalLevyraStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        singleLine = true,
+        placeholder = {
+            Text(
+                text = placeholder,
+                color = LevyraMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
+        leadingIcon = {
+            Icon(Icons.Rounded.Search, contentDescription = null, tint = LevyraMuted)
+        },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Rounded.Close, contentDescription = strings.clear, tint = LevyraMuted)
+                }
+            }
+        },
+        shape = RoundedCornerShape(PrismDesign.controlCorner),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = scheme.surfaceContainerHigh.copy(alpha = 0.85f),
+            unfocusedContainerColor = scheme.surfaceContainerHigh.copy(alpha = 0.65f),
+            focusedBorderColor = LevyraCyan.copy(alpha = 0.7f),
+            unfocusedBorderColor = scheme.outlineVariant.copy(alpha = 0.25f),
+            focusedTextColor = LevyraText,
+            unfocusedTextColor = LevyraText
+        ),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                keyboardController?.hide()
+                focusManager.clearFocus()
+            }
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+    )
+}
+
+@Composable
+private fun LocalSearchFilterStrip(filter: LocalSearchFilter, gutter: Dp, onSelect: (LocalSearchFilter) -> Unit) {
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { localModeCopy(strings.code) }
+    LocalModeFilterStrip(
+        items = LocalSearchFilter.entries,
+        selected = filter,
+        labelOf = { item ->
+            when (item) {
+                LocalSearchFilter.All -> copy.allResults
+                LocalSearchFilter.Songs -> strings.songsPlain
+                LocalSearchFilter.Albums -> strings.albumsPlain
+                LocalSearchFilter.Artists -> strings.artists
+                LocalSearchFilter.Playlists -> strings.playlistsPlain
+            }
+        },
+        keyOf = { "search-filter-${it.name}" },
+        gutter = gutter,
+        onSelect = onSelect
+    )
+}
+
+@Composable
+private fun LocalSearchHeading(text: String, top: Dp, bottom: Dp = 0.dp) {
+    Text(
+        text = text,
+        color = LevyraText,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .padding(top = top, bottom = bottom)
+            .semantics { heading() }
+    )
+}
+
+@Composable
+private fun LocalSearchTrackRow(track: Track, queue: List<Track>, scope: LocalSearchScope) {
+    val state = scope.state
+    val media = state.localLibrary.catalog.mediaByUri[track.streamUrl]
+    val isCurrent = state.currentTrack?.streamUrl == track.streamUrl
+    val editable = media?.takeIf { it.isSafeTagEditorFormat() }
+    LibraryTrackRow(
+        track = track,
+        selected = false,
+        selectionActive = false,
+        isCurrent = isCurrent,
+        isPlaying = state.isPlaying && isCurrent,
+        isFavorite = track.id in state.favoriteIds,
+        isDownloaded = true,
+        downloadProgress = null,
+        metadata = media?.localAudioSummary(),
+        onClick = { scope.viewModel.playLocalTracks(queue, track) },
+        onLongClick = { scope.onTrackActions(track) },
+        onFavorite = { scope.viewModel.toggleFavorite(track) },
+        onDownload = {},
+        onQueue = { scope.viewModel.addToQueue(track) },
+        onAddToPlaylist = { scope.onAddToPlaylist(track) },
+        onEditTags = editable?.let { { scope.onEditTags(it) } }
+    )
+}
+
+private fun LazyListScope.localSearchIdle(results: LocalSearchSnapshot, scope: LocalSearchScope, copy: LocalModeCopy) {
+    if (results.recentlyAdded.isEmpty()) {
+        item(key = "local-search-prompt", contentType = "empty") {
+            LibraryEmpty(Icons.Rounded.Search, copy.searchEmptyBody)
+        }
+        return
+    }
+    item(key = "local-search-recent-label", contentType = "section-label") {
+        LocalSearchHeading(copy.recentlyAdded, top = 6.dp, bottom = 2.dp)
+    }
+    items(
+        items = results.recentlyAdded,
+        key = { "lm-recent-${it.streamUrl}" },
+        contentType = { "local-track" }
+    ) { track ->
+        LocalSearchTrackRow(track, results.recentlyAdded, scope)
+    }
+}
+
+private fun LocalSearchFilter.includes(section: LocalSearchFilter): Boolean =
+    this == LocalSearchFilter.All || this == section
+
+private fun LazyListScope.localSearchResults(
+    results: LocalSearchSnapshot,
+    filter: LocalSearchFilter,
+    scope: LocalSearchScope,
+    copy: LocalModeCopy
+) {
+    val showSongs = filter.includes(LocalSearchFilter.Songs) && results.songs.isNotEmpty()
+    val showAlbums = filter.includes(LocalSearchFilter.Albums) && results.albums.isNotEmpty()
+    val showArtists = filter.includes(LocalSearchFilter.Artists) && results.artists.isNotEmpty()
+    val showPlaylists = filter.includes(LocalSearchFilter.Playlists) && results.playlists.isNotEmpty()
+    if (!(showSongs || showAlbums || showArtists || showPlaylists)) {
+        item(key = "local-search-no-results", contentType = "empty") {
+            LibraryEmpty(Icons.Rounded.Search, copy.formatNoResults(results.query))
+        }
+        return
+    }
+    val all = filter == LocalSearchFilter.All
+    if (showSongs) localSearchSongs(results, all, scope)
+    if (showAlbums) localSearchAlbums(results, all, scope)
+    if (showArtists) localSearchArtists(results, all, scope)
+    if (showPlaylists) localSearchPlaylists(results, scope)
+}
+
+private fun LazyListScope.localSearchSongs(results: LocalSearchSnapshot, all: Boolean, scope: LocalSearchScope) {
+    item(key = "local-search-songs-heading", contentType = "section-label") {
+        LocalSearchHeading("${LocalLevyraStrings.current.songsPlain} · ${results.songs.size}", top = 4.dp)
+    }
+    items(
+        items = if (all) results.songs.take(15) else results.songs,
+        key = { "lm-search-song-${it.streamUrl}" },
+        contentType = { "local-track" }
+    ) { track ->
+        LocalSearchTrackRow(track, results.songs, scope)
+    }
+}
+
+private fun LazyListScope.localSearchAlbums(results: LocalSearchSnapshot, all: Boolean, scope: LocalSearchScope) {
+    item(key = "local-search-albums-heading", contentType = "section-label") {
+        LocalSearchHeading("${LocalLevyraStrings.current.albumsPlain} · ${results.albums.size}", top = 10.dp)
+    }
+    items(
+        items = (if (all) results.albums.take(6) else results.albums).chunked(2),
+        key = { row -> "lm-search-album-row-${row.first().key}" },
+        contentType = { "album-grid-row" }
+    ) { pair ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            pair.forEach { album ->
+                LocalModeAlbumTile(
+                    album = album,
+                    onClick = { scope.onOpenDetail(LocalModeDetailTarget.Album(album.key)) },
+                    onPlay = { scope.viewModel.playLocalSearchGroup(album.tracks) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
+}
+
+private fun LazyListScope.localSearchArtists(results: LocalSearchSnapshot, all: Boolean, scope: LocalSearchScope) {
+    item(key = "local-search-artists-heading", contentType = "section-label") {
+        LocalSearchHeading("${LocalLevyraStrings.current.artists} · ${results.artists.size}", top = 10.dp)
+    }
+    items(
+        items = if (all) results.artists.take(8) else results.artists,
+        key = { "lm-search-artist-${it.key}" },
+        contentType = { "local-artist" }
+    ) { artist ->
+        LocalModeArtistItemRow(
+            artist = artist,
+            onClick = { scope.onOpenDetail(LocalModeDetailTarget.Artist(artist.key)) },
+            onPlay = { scope.viewModel.playLocalSearchGroup(artist.tracks) }
+        )
+    }
+}
+
+private fun LazyListScope.localSearchPlaylists(results: LocalSearchSnapshot, scope: LocalSearchScope) {
+    item(key = "local-search-playlists-heading", contentType = "section-label") {
+        LocalSearchHeading("${LocalLevyraStrings.current.playlistsPlain} · ${results.playlists.size}", top = 10.dp)
+    }
+    items(
+        items = results.playlists,
+        key = { "lm-search-playlist-${it.id}" },
+        contentType = { "local-playlist" }
+    ) { playlist ->
+        LibraryPlaylistRow(
+            playlist = playlist,
+            selected = false,
+            selectionActive = false,
+            onClick = { scope.onOpenPlaylist(playlist.id) },
+            onLongClick = { scope.viewModel.openPlaylist(playlist.id) },
+            onPlay = { scope.viewModel.playPlaylist(playlist.id) }
+        )
+    }
+}
+
+private fun LibraryViewModel.playLocalSearchGroup(tracks: List<Track>) {
+    tracks.firstOrNull()?.let { playLocalTracks(tracks, it) }
 }

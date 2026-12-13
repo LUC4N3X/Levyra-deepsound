@@ -2566,6 +2566,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         playlistLibrary.reorderPlaylistItems(playlistId, orderedItems)
 
     fun openPlaylistAlbum(entry: com.luc4n3x.levyra.domain.PlaylistAlbumEntry) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         val playlistId = _state.value.openPlaylist?.id
         if (playlistId != null) pushDetailPage(DetailPage.PlaylistPage(playlistId))
         openAlbumInternal(entry.album, DetailReturnTarget.None)
@@ -4616,6 +4617,30 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun enterLocalMode() {
+        cancelOnlineWorkForLocalMode()
+        val snapshot = _state.value
+        val currentTrack = snapshot.currentTrack
+        val keepPlaying = currentTrack != null &&
+            !snapshot.isVideoMode &&
+            isLocalPlaybackTrack(currentTrack) &&
+            isTrackAllowedInLocalMode(currentTrack, snapshot)
+        if (!keepPlaying && currentTrack != null) {
+            playJob?.cancel()
+            pendingResumeJob?.cancel()
+            pendingResumeJob = null
+            streamTransitionId++
+            playbackGeneration.begin("")
+            player.stop()
+        }
+        val nextTab = com.luc4n3x.levyra.data.locallibrary.coerceTabForLocalMode(snapshot.selectedTab, localMode = true)
+        _state.update { current -> localModeEnteredState(current, nextTab, keepPlaying) }
+        localLibrary.startMediaStoreObserver()
+        refreshLocalLibraryAccess()
+        updateWidget()
+        if (keepPlaying && _state.value.lyrics.isEmpty()) currentTrack?.let(lyricsController::fetch)
+    }
+
+    private fun cancelOnlineWorkForLocalMode() {
         coldStartRefreshJob?.cancel()
         coldStartRefreshJob = null
         homeFeed.homeFeedJob?.cancel()
@@ -4645,61 +4670,46 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             runCatching { ReleaseRadarWorker.cancel(levyraContext) }
             runCatching { SmartOfflineScheduler.cancel(levyraContext) }
         }
-        val snapshot = _state.value
-        val currentTrack = snapshot.currentTrack
-        val keepPlaying = currentTrack != null &&
-            !snapshot.isVideoMode &&
-            isLocalPlaybackTrack(currentTrack) &&
-            isTrackAllowedInLocalMode(currentTrack, snapshot)
-        if (!keepPlaying && currentTrack != null) {
-            playJob?.cancel()
-            pendingResumeJob?.cancel()
-            pendingResumeJob = null
-            streamTransitionId++
-            playbackGeneration.begin("")
-            player.stop()
-        }
-        val nextTab = com.luc4n3x.levyra.data.locallibrary.coerceTabForLocalMode(snapshot.selectedTab, localMode = true)
-        _state.update { current ->
-            current.copy(
-                selectedTab = nextTab,
-                query = "",
-                isSearching = false,
-                isLoadingHome = false,
-                isLoadingCharts = false,
-                homeAlbumsLoading = false,
-                homeArtistsLoading = false,
-                showAlbum = false,
-                showArtist = false,
-                playlistHitPreview = null,
-                showJam = false,
-                showRecognition = false,
-                showYourSound = false,
-                showListeningInsights = false,
-                showListeningRecap = false,
-                showUpdatePrompt = false,
-                motionArtwork = null,
-                motionArtworkLoading = false,
-                artistMotionArtwork = null,
-                albumMotionArtwork = null,
-                similarSongs = emptyList(),
-                similarSongsLoading = false,
-                youtubeEngagement = YoutubeEngagementState(),
-                isVideoMode = if (keepPlaying) current.isVideoMode else false,
-                liveRadioStation = if (keepPlaying) current.liveRadioStation else null,
-                isPlaying = if (keepPlaying) current.isPlaying else false,
-                isResolving = if (keepPlaying) current.isResolving else false,
-                currentTrack = if (keepPlaying) current.currentTrack else null,
-                positionMs = if (keepPlaying) current.positionMs else 0L,
-                bufferedPositionMs = if (keepPlaying) current.bufferedPositionMs else 0L,
-                durationMs = if (keepPlaying) current.durationMs else 0L,
-                playerError = null
-            )
-        }
-        localLibrary.startMediaStoreObserver()
-        refreshLocalLibraryAccess()
-        updateWidget()
-        if (keepPlaying && _state.value.lyrics.isEmpty()) currentTrack?.let(lyricsController::fetch)
+    }
+
+    private fun localModeEnteredState(current: LevyraUiState, nextTab: com.luc4n3x.levyra.domain.LevyraTab, keepPlaying: Boolean): LevyraUiState {
+        val entered = current.copy(
+            selectedTab = nextTab,
+            query = "",
+            isSearching = false,
+            isLoadingHome = false,
+            isLoadingCharts = false,
+            homeAlbumsLoading = false,
+            homeArtistsLoading = false,
+            showAlbum = false,
+            showArtist = false,
+            playlistHitPreview = null,
+            showJam = false,
+            showRecognition = false,
+            showYourSound = false,
+            showListeningInsights = false,
+            showListeningRecap = false,
+            showUpdatePrompt = false,
+            motionArtwork = null,
+            motionArtworkLoading = false,
+            artistMotionArtwork = null,
+            albumMotionArtwork = null,
+            similarSongs = emptyList(),
+            similarSongsLoading = false,
+            youtubeEngagement = YoutubeEngagementState(),
+            playerError = null
+        )
+        if (keepPlaying) return entered
+        return entered.copy(
+            isVideoMode = false,
+            liveRadioStation = null,
+            isPlaying = false,
+            isResolving = false,
+            currentTrack = null,
+            positionMs = 0L,
+            bufferedPositionMs = 0L,
+            durationMs = 0L
+        )
     }
 
     private fun exitLocalMode() {

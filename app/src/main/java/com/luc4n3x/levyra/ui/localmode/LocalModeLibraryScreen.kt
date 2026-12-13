@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import com.luc4n3x.levyra.viewmodel.LevyraUiState
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -82,8 +84,6 @@ internal fun LocalModeLibraryScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = LocalLevyraStrings.current
-    val copy = remember(strings.code) { localModeCopy(strings.code) }
-    val gutter = localModeHorizontalGutter()
 
     var sectionName by rememberSaveable { mutableStateOf(LocalLibrarySection.Playlists.name) }
     val section = LocalLibrarySection.entries.firstOrNull { it.name == sectionName } ?: LocalLibrarySection.Playlists
@@ -93,35 +93,10 @@ internal fun LocalModeLibraryScreen(
     var addToPlaylistTarget by remember { mutableStateOf<Track?>(null) }
     var tagEditorTarget by remember { mutableStateOf<LocalMediaEntity?>(null) }
 
-    val detailTarget = remember(detailType, detailKey) {
-        val key = detailKey ?: return@remember null
-        when (detailType) {
-            "album" -> LocalModeDetailTarget.Album(key)
-            "artist" -> LocalModeDetailTarget.Artist(key)
-            "folder" -> LocalModeDetailTarget.Folder(key)
-            else -> null
-        }
-    }
-
-    fun openDetail(target: LocalModeDetailTarget?) {
-        when (target) {
-            is LocalModeDetailTarget.Album -> {
-                detailType = "album"
-                detailKey = target.key
-            }
-            is LocalModeDetailTarget.Artist -> {
-                detailType = "artist"
-                detailKey = target.key
-            }
-            is LocalModeDetailTarget.Folder -> {
-                detailType = "folder"
-                detailKey = target.key
-            }
-            null -> {
-                detailType = null
-                detailKey = null
-            }
-        }
+    val detailTarget = remember(detailType, detailKey) { LocalModeDetailTarget.of(detailType, detailKey) }
+    val openDetail: (LocalModeDetailTarget?) -> Unit = { target ->
+        detailType = target?.typeName
+        detailKey = target?.key
     }
 
     BackHandler(enabled = backEnabled && detailTarget == null && section != LocalLibrarySection.Playlists) {
@@ -134,22 +109,7 @@ internal fun LocalModeLibraryScreen(
         keys = arrayOf(state.playlists, state.favorites, state.downloadedTrackIds, catalog.songs)
     ) {
         value = withContext(Dispatchers.Default) {
-            val localIds = catalog.songs.mapTo(HashSet()) { it.id }
-            val localTrackById = catalog.songs.associateBy { it.id }
-            val localPlaylists = filterLocalModePlaylists(
-                playlists = state.playlists.filterNot { it.hidden },
-                downloadedTrackIds = state.downloadedTrackIds,
-                localTrackIds = localIds
-            )
-            val localFavorites = filterLocalModeTracks(
-                tracks = state.favorites,
-                downloadedTrackIds = state.downloadedTrackIds,
-                localTrackIds = localIds
-            ).map { fav -> localTrackById[fav.id] ?: fav }
-            LocalLibraryProjection(
-                playlists = localPlaylists,
-                favorites = localFavorites
-            )
+            buildLocalLibraryProjection(catalog.songs, state.playlists, state.favorites, state.downloadedTrackIds)
         }
     }
 
@@ -178,187 +138,19 @@ internal fun LocalModeLibraryScreen(
             onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
         )
     } else {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding(),
-            contentPadding = PaddingValues(start = gutter, end = gutter, top = 6.dp, bottom = bottomPadding),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            item(key = "local-lib-header", contentType = "header") {
-                LocalModeTopHeader(
-                    title = strings.libraryTitle,
-                    subtitle = "${projection.playlists.size} ${strings.playlistsPlain} · ${copy.formatTrackCount(projection.favorites.size)}",
-                    scanning = state.localLibrary.scanning,
-                    onQuickScan = if (state.localLibrary.permissionGranted) {
-                        { viewModel.requestLocalLibraryScan(LocalScanMode.Quick) }
-                    } else null,
-                    onFullScan = if (state.localLibrary.permissionGranted) {
-                        { viewModel.requestLocalLibraryScan(LocalScanMode.Full) }
-                    } else null,
-                    onOpenSettings = viewModel::openSettings
-                )
-            }
-
-            item(key = "local-lib-tabs", contentType = "tabs") {
-                LocalModeFilterStrip(
-                    items = LocalLibrarySection.entries,
-                    selected = section,
-                    labelOf = { tab ->
-                        when (tab) {
-                            LocalLibrarySection.Playlists -> strings.playlistsPlain
-                            LocalLibrarySection.Favorites -> strings.favorites
-                            LocalLibrarySection.Folders -> strings.localFolders
-                        }
-                    },
-                    keyOf = { "lib-tab-${it.name}" },
-                    gutter = gutter,
-                    onSelect = { sectionName = it.name }
-                )
-            }
-
-            when (section) {
-                LocalLibrarySection.Playlists -> {
-                    item(key = "local-lib-new-playlist", contentType = "cta") {
-                        FilledTonalButton(
-                            onClick = { showCreatePlaylistDialog = true },
-                            shape = RoundedCornerShape(PrismDesign.controlCorner),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null, modifier = Modifier.size(20.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(strings.createNewPlaylist, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                    if (projection.playlists.isEmpty()) {
-                        item(key = "local-lib-playlists-empty", contentType = "empty") {
-                            LibraryEmpty(Icons.Rounded.LibraryMusic, copy.noPlaylists)
-                        }
-                    } else {
-                        items(
-                            items = projection.playlists,
-                            key = { "lm-lib-playlist-${it.id}" },
-                            contentType = { "local-playlist" }
-                        ) { playlist ->
-                            LibraryPlaylistRow(
-                                playlist = playlist,
-                                selected = false,
-                                selectionActive = false,
-                                onClick = { viewModel.openPlaylist(playlist.id) },
-                                onLongClick = { viewModel.openPlaylist(playlist.id) },
-                                onPlay = { viewModel.playPlaylist(playlist.id) }
-                            )
-                        }
-                    }
-                }
-
-                LocalLibrarySection.Favorites -> {
-                    if (projection.favorites.isEmpty()) {
-                        item(key = "local-lib-favorites-empty", contentType = "empty") {
-                            LibraryEmpty(Icons.Rounded.FavoriteBorder, copy.noFavorites)
-                        }
-                    } else {
-                        item(key = "local-lib-favorites-cta", contentType = "cta") {
-                            LocalModePlayShuffleBar(
-                                enabled = projection.favorites.isNotEmpty(),
-                                onPlayAll = {
-                                    projection.favorites.firstOrNull()?.let { viewModel.playLocalTracks(projection.favorites, it) }
-                                },
-                                onShuffle = { viewModel.playLocalTracksShuffled(projection.favorites) }
-                            )
-                        }
-                        items(
-                            items = projection.favorites,
-                            key = { "lm-lib-fav-${it.id}-${it.streamUrl}" },
-                            contentType = { "local-track" }
-                        ) { track ->
-                            val media = catalog.mediaByUri[track.streamUrl]
-                            LibraryTrackRow(
-                                track = track,
-                                selected = false,
-                                selectionActive = false,
-                                isCurrent = state.currentTrack?.streamUrl == track.streamUrl,
-                                isPlaying = state.isPlaying && state.currentTrack?.streamUrl == track.streamUrl,
-                                isFavorite = true,
-                                isDownloaded = true,
-                                downloadProgress = null,
-                                metadata = media?.localAudioSummary(),
-                                onClick = { viewModel.playLocalTracks(projection.favorites, track) },
-                                onLongClick = { onTrackActions(track) },
-                                onFavorite = { viewModel.toggleFavorite(track) },
-                                onDownload = {},
-                                onQueue = { viewModel.addToQueue(track) },
-                                onAddToPlaylist = { addToPlaylistTarget = track },
-                                onEditTags = media?.takeIf { it.isSafeTagEditorFormat() }?.let { { tagEditorTarget = it } }
-                            )
-                        }
-                    }
-                }
-
-                LocalLibrarySection.Folders -> {
-                    if (state.localLibrary.excludedFolders.isNotEmpty()) {
-                        item(key = "local-lib-hidden-folders", contentType = "hidden-folders") {
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
-                                shape = RoundedCornerShape(PrismDesign.tileCorner),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = copy.formatHiddenFolders(state.localLibrary.excludedFolders.size),
-                                            color = LevyraText,
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontSize = 13.sp
-                                        )
-                                    }
-                                    TextButton(
-                                        onClick = {
-                                            state.localLibrary.excludedFolders.forEach { folderKey ->
-                                                viewModel.setLocalFolderHidden(folderKey, false)
-                                            }
-                                        }
-                                    ) {
-                                        Icon(Icons.Rounded.Visibility, contentDescription = null, tint = LevyraCyan, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(copy.restoreFolders, color = LevyraCyan, fontWeight = FontWeight.Bold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (catalog.folders.isEmpty()) {
-                        item(key = "local-lib-folders-empty", contentType = "empty") {
-                            LibraryEmpty(Icons.Rounded.Folder, strings.localEmpty)
-                        }
-                    } else {
-                        items(
-                            items = catalog.folders,
-                            key = { "lm-lib-folder-${it.key}" },
-                            contentType = { "local-folder" }
-                        ) { folder ->
-                            LocalModeFolderItemRow(
-                                folder = folder,
-                                onClick = { openDetail(LocalModeDetailTarget.Folder(folder.key)) },
-                                onPlay = {
-                                    folder.tracks.firstOrNull()?.let { viewModel.playLocalTracks(folder.tracks, it) }
-                                },
-                                onHide = { viewModel.setLocalFolderHidden(folder.key, true) }
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        LocalLibraryList(
+            viewModel = viewModel,
+            state = state,
+            projection = projection,
+            section = section,
+            bottomPadding = bottomPadding,
+            onSelectSection = { sectionName = it.name },
+            onCreatePlaylist = { showCreatePlaylistDialog = true },
+            onOpenDetail = openDetail,
+            onAddToPlaylist = { addToPlaylistTarget = it },
+            onEditTags = { tagEditorTarget = it },
+            onTrackActions = onTrackActions
+        )
     }
 
     if (showCreatePlaylistDialog) {
@@ -395,4 +187,280 @@ internal fun LocalModeLibraryScreen(
         target = tagEditorTarget,
         onDismiss = { tagEditorTarget = null }
     )
+}
+
+private fun buildLocalLibraryProjection(
+    songs: List<Track>,
+    playlists: List<Playlist>,
+    favorites: List<Track>,
+    downloadedTrackIds: Set<String>
+): LocalLibraryProjection {
+    val localIds = songs.mapTo(HashSet()) { it.id }
+    val localTrackById = songs.associateBy { it.id }
+    return LocalLibraryProjection(
+        playlists = filterLocalModePlaylists(
+            playlists = playlists.filterNot { it.hidden },
+            downloadedTrackIds = downloadedTrackIds,
+            localTrackIds = localIds
+        ),
+        favorites = filterLocalModeTracks(
+            tracks = favorites,
+            downloadedTrackIds = downloadedTrackIds,
+            localTrackIds = localIds
+        ).map { fav -> localTrackById[fav.id] ?: fav }
+    )
+}
+
+private class LocalLibraryListScope(
+    val viewModel: LibraryViewModel,
+    val state: LevyraUiState,
+    val projection: LocalLibraryProjection,
+    val onCreatePlaylist: () -> Unit,
+    val onOpenDetail: (LocalModeDetailTarget?) -> Unit,
+    val onAddToPlaylist: (Track) -> Unit,
+    val onEditTags: (LocalMediaEntity) -> Unit,
+    val onTrackActions: (Track) -> Unit
+)
+
+@Composable
+private fun LocalLibraryList(
+    viewModel: LibraryViewModel,
+    state: LevyraUiState,
+    projection: LocalLibraryProjection,
+    section: LocalLibrarySection,
+    bottomPadding: Dp,
+    onSelectSection: (LocalLibrarySection) -> Unit,
+    onCreatePlaylist: () -> Unit,
+    onOpenDetail: (LocalModeDetailTarget?) -> Unit,
+    onAddToPlaylist: (Track) -> Unit,
+    onEditTags: (LocalMediaEntity) -> Unit,
+    onTrackActions: (Track) -> Unit
+) {
+    val gutter = localModeHorizontalGutter()
+    val scope = LocalLibraryListScope(
+        viewModel = viewModel,
+        state = state,
+        projection = projection,
+        onCreatePlaylist = onCreatePlaylist,
+        onOpenDetail = onOpenDetail,
+        onAddToPlaylist = onAddToPlaylist,
+        onEditTags = onEditTags,
+        onTrackActions = onTrackActions
+    )
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding(),
+        contentPadding = PaddingValues(start = gutter, end = gutter, top = 6.dp, bottom = bottomPadding),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item(key = "local-lib-header", contentType = "header") {
+            LocalLibraryHeader(viewModel, state, projection)
+        }
+        item(key = "local-lib-tabs", contentType = "tabs") {
+            LocalLibrarySectionStrip(section, gutter, onSelectSection)
+        }
+        when (section) {
+            LocalLibrarySection.Playlists -> localLibraryPlaylists(scope)
+            LocalLibrarySection.Favorites -> localLibraryFavorites(scope)
+            LocalLibrarySection.Folders -> localLibraryFolders(scope)
+        }
+    }
+}
+
+@Composable
+private fun LocalLibraryHeader(viewModel: LibraryViewModel, state: LevyraUiState, projection: LocalLibraryProjection) {
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { localModeCopy(strings.code) }
+    val granted = state.localLibrary.permissionGranted
+    val scan: (LocalScanMode) -> (() -> Unit)? = { mode ->
+        if (granted) {
+            { viewModel.requestLocalLibraryScan(mode) }
+        } else {
+            null
+        }
+    }
+    LocalModeTopHeader(
+        title = strings.libraryTitle,
+        subtitle = "${projection.playlists.size} ${strings.playlistsPlain} · ${copy.formatTrackCount(projection.favorites.size)}",
+        scanning = state.localLibrary.scanning,
+        onQuickScan = scan(LocalScanMode.Quick),
+        onFullScan = scan(LocalScanMode.Full),
+        onOpenSettings = viewModel::openSettings
+    )
+}
+
+@Composable
+private fun LocalLibrarySectionStrip(
+    section: LocalLibrarySection,
+    gutter: Dp,
+    onSelect: (LocalLibrarySection) -> Unit
+) {
+    val strings = LocalLevyraStrings.current
+    LocalModeFilterStrip(
+        items = LocalLibrarySection.entries,
+        selected = section,
+        labelOf = { tab ->
+            when (tab) {
+                LocalLibrarySection.Playlists -> strings.playlistsPlain
+                LocalLibrarySection.Favorites -> strings.favorites
+                LocalLibrarySection.Folders -> strings.localFolders
+            }
+        },
+        keyOf = { "lib-tab-${it.name}" },
+        gutter = gutter,
+        onSelect = onSelect
+    )
+}
+
+private fun LazyListScope.localLibraryPlaylists(scope: LocalLibraryListScope) {
+    item(key = "local-lib-new-playlist", contentType = "cta") {
+        FilledTonalButton(
+            onClick = scope.onCreatePlaylist,
+            shape = RoundedCornerShape(PrismDesign.controlCorner),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+        ) {
+            Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(LocalLevyraStrings.current.createNewPlaylist, fontWeight = FontWeight.Bold)
+        }
+    }
+    val playlists = scope.projection.playlists
+    if (playlists.isEmpty()) {
+        item(key = "local-lib-playlists-empty", contentType = "empty") {
+            val strings = LocalLevyraStrings.current
+            LibraryEmpty(Icons.Rounded.LibraryMusic, remember(strings.code) { localModeCopy(strings.code) }.noPlaylists)
+        }
+        return
+    }
+    items(
+        items = playlists,
+        key = { "lm-lib-playlist-${it.id}" },
+        contentType = { "local-playlist" }
+    ) { playlist ->
+        LibraryPlaylistRow(
+            playlist = playlist,
+            selected = false,
+            selectionActive = false,
+            onClick = { scope.viewModel.openPlaylist(playlist.id) },
+            onLongClick = { scope.viewModel.openPlaylist(playlist.id) },
+            onPlay = { scope.viewModel.playPlaylist(playlist.id) }
+        )
+    }
+}
+
+private fun LazyListScope.localLibraryFavorites(scope: LocalLibraryListScope) {
+    val favorites = scope.projection.favorites
+    if (favorites.isEmpty()) {
+        item(key = "local-lib-favorites-empty", contentType = "empty") {
+            val strings = LocalLevyraStrings.current
+            LibraryEmpty(Icons.Rounded.FavoriteBorder, remember(strings.code) { localModeCopy(strings.code) }.noFavorites)
+        }
+        return
+    }
+    item(key = "local-lib-favorites-cta", contentType = "cta") {
+        LocalModePlayShuffleBar(
+            enabled = favorites.isNotEmpty(),
+            onPlayAll = { favorites.firstOrNull()?.let { scope.viewModel.playLocalTracks(favorites, it) } },
+            onShuffle = { scope.viewModel.playLocalTracksShuffled(favorites) }
+        )
+    }
+    items(
+        items = favorites,
+        key = { "lm-lib-fav-${it.id}-${it.streamUrl}" },
+        contentType = { "local-track" }
+    ) { track ->
+        LocalLibraryFavoriteRow(track, scope)
+    }
+}
+
+@Composable
+private fun LocalLibraryFavoriteRow(track: Track, scope: LocalLibraryListScope) {
+    val state = scope.state
+    val media = state.localLibrary.catalog.mediaByUri[track.streamUrl]
+    val isCurrent = state.currentTrack?.streamUrl == track.streamUrl
+    val editable = media?.takeIf { it.isSafeTagEditorFormat() }
+    LibraryTrackRow(
+        track = track,
+        selected = false,
+        selectionActive = false,
+        isCurrent = isCurrent,
+        isPlaying = state.isPlaying && isCurrent,
+        isFavorite = true,
+        isDownloaded = true,
+        downloadProgress = null,
+        metadata = media?.localAudioSummary(),
+        onClick = { scope.viewModel.playLocalTracks(scope.projection.favorites, track) },
+        onLongClick = { scope.onTrackActions(track) },
+        onFavorite = { scope.viewModel.toggleFavorite(track) },
+        onDownload = {},
+        onQueue = { scope.viewModel.addToQueue(track) },
+        onAddToPlaylist = { scope.onAddToPlaylist(track) },
+        onEditTags = editable?.let { { scope.onEditTags(it) } }
+    )
+}
+
+private fun LazyListScope.localLibraryFolders(scope: LocalLibraryListScope) {
+    val library = scope.state.localLibrary
+    if (library.excludedFolders.isNotEmpty()) {
+        item(key = "local-lib-hidden-folders", contentType = "hidden-folders") {
+            LocalLibraryHiddenFoldersCard(library.excludedFolders) { folderKey ->
+                scope.viewModel.setLocalFolderHidden(folderKey, false)
+            }
+        }
+    }
+    if (library.catalog.folders.isEmpty()) {
+        item(key = "local-lib-folders-empty", contentType = "empty") {
+            LibraryEmpty(Icons.Rounded.Folder, LocalLevyraStrings.current.localEmpty)
+        }
+        return
+    }
+    items(
+        items = library.catalog.folders,
+        key = { "lm-lib-folder-${it.key}" },
+        contentType = { "local-folder" }
+    ) { folder ->
+        LocalModeFolderItemRow(
+            folder = folder,
+            onClick = { scope.onOpenDetail(LocalModeDetailTarget.Folder(folder.key)) },
+            onPlay = { folder.tracks.firstOrNull()?.let { scope.viewModel.playLocalTracks(folder.tracks, it) } },
+            onHide = { scope.viewModel.setLocalFolderHidden(folder.key, true) }
+        )
+    }
+}
+
+@Composable
+private fun LocalLibraryHiddenFoldersCard(excludedFolders: Collection<String>, onRestore: (String) -> Unit) {
+    val strings = LocalLevyraStrings.current
+    val copy = remember(strings.code) { localModeCopy(strings.code) }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
+        shape = RoundedCornerShape(PrismDesign.tileCorner),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = copy.formatHiddenFolders(excludedFolders.size),
+                    color = LevyraText,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp
+                )
+            }
+            TextButton(onClick = { excludedFolders.forEach(onRestore) }) {
+                Icon(Icons.Rounded.Visibility, contentDescription = null, tint = LevyraCyan, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(copy.restoreFolders, color = LevyraCyan, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
 }
