@@ -158,6 +158,66 @@ class DuplixTestSuite(unittest.TestCase):
         self.now = datetime(2026, 12, 6, 18, 0, tzinfo=UTC)
         self.config = DuplixConfig(templates=TemplateConfig(app_package_prefixes=("com.luc4n3x.levyra.",)))
 
+    def test_feature_requests_do_not_match_bug_reports(self) -> None:
+        feature_body = (
+            "### Problem or use case\n"
+            "I want to import my Spotify playlists and liked songs into the app.\n"
+            "### Proposed solution\n"
+            "Import all saved tracks from the Spotify account.\n"
+            "### Platform\nAndroid\n"
+        )
+        target = _make_issue(
+            1582, "Spotify integration", feature_body, labels=frozenset({"feature request"})
+        )
+        missing = _make_issue(
+            823, "Trying to find missing songs",
+            "### Problem description\nImported playlist is missing five songs.\n"
+            "### Steps to reproduce\nImport a playlist and search for missing songs.\n"
+            "### Actual behavior\nMissing songs are not found.\n",
+            state="closed",
+        )
+        overlap = _make_issue(
+            1085, "selection options overlap with ui on android",
+            "### Problem description\nSelection options overlap when adding songs to a playlist.\n"
+            "### Steps to reproduce\nSearch, select songs and scroll.\n",
+            state="closed",
+        )
+        identical_bug = _make_issue(
+            1400, target.title,
+            "### Problem description\n"
+            "I want to import my Spotify playlists and liked songs into the app.\n"
+            "### Steps to reproduce\n"
+            "Import all saved tracks from the Spotify account.\n"
+            "### Platform\nAndroid\n",
+        )
+        duplicate_feature = _make_issue(1401, target.title, feature_body)
+        unknown = _make_issue(1402, target.title, "Import Spotify playlists and liked songs.")
+        engine = DuplixEngine(self.config, now_utc=self.now)
+        for report in (target, replace(target, labels=frozenset())):
+            with self.subTest(labels=report.labels):
+                self.assertEqual(engine.evaluate_issue(report, [missing, overlap, identical_bug, unknown]), ())
+                matches = engine.evaluate_issue(report, [identical_bug, duplicate_feature, unknown])
+                self.assertEqual([match.issue.number for match in matches], [1401])
+                self.assertEqual(matches[0].primary_reason, "similar feature request")
+
+        later_bug = replace(identical_bug, number=1583)
+        self.assertEqual(engine.evaluate_issue(later_bug, [target]), ())
+
+    def test_issue_kind_labels_refresh_and_legacy_bugs_still_match(self) -> None:
+        text = "Spotify playlist import fails when adding saved tracks from the account."
+        original = _make_issue(10, "Spotify playlist import fails", text)
+        target = _make_issue(20, original.title, text)
+        engine = DuplixEngine(self.config, now_utc=self.now)
+        self.assertTrue(engine.evaluate_issue(target, [original]))
+        feature = replace(target, labels=frozenset({"feature request"}))
+        bug = replace(original, labels=frozenset({"bug"}))
+        self.assertEqual(engine.evaluate_issue(feature, [bug]), ())
+        self.assertTrue(engine.evaluate_issue(target, [bug]))
+        other_feature = replace(original, labels=frozenset({"enhancement"}))
+        self.assertTrue(engine.evaluate_issue(feature, [other_feature]))
+        conflicting = replace(target, labels=frozenset({"feature request", "bug"}))
+        self.assertEqual(engine.evaluate_issue(conflicting, [bug, other_feature]), ())
+
     def test_strips_issue_template_noise_and_nested_fences(self) -> None:
         templated_body = """
 ### Before submitting
