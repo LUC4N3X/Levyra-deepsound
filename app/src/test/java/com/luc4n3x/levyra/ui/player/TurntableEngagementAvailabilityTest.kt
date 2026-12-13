@@ -2,6 +2,8 @@ package com.luc4n3x.levyra.ui.player
 
 import com.luc4n3x.levyra.domain.YoutubeCommentsState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TurntableEngagementAvailabilityTest {
@@ -60,5 +62,21 @@ class TurntableEngagementAvailabilityTest {
             TurntableEngagementAvailability.Available,
             turntableEngagementAvailability(hasTeaser = true, comments = YoutubeCommentsState(), isResolving = false)
         )
+    }
+
+    @Test
+    fun `pending keeps a row that was shown`() {
+        assertTrue(turntableEngagementShown(TurntableEngagementAvailability.Pending, settledShown = true))
+    }
+
+    @Test
+    fun `pending keeps a row that was hidden`() {
+        assertFalse(turntableEngagementShown(TurntableEngagementAvailability.Pending, settledShown = false))
+    }
+
+    @Test
+    fun `settling resolves a pending row either way`() {
+        assertTrue(turntableEngagementShown(TurntableEngagementAvailability.Available, settledShown = false))
+        assertFalse(turntableEngagementShown(TurntableEngagementAvailability.Absent, settledShown = true))
     }
 }

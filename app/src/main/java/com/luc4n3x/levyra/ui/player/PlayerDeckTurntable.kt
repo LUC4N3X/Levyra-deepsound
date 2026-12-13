@@ -234,6 +234,15 @@ internal fun turntableEngagementAvailability(
     else -> TurntableEngagementAvailability.Available
 }
 
+internal fun turntableEngagementShown(
+    availability: TurntableEngagementAvailability,
+    settledShown: Boolean
+): Boolean = when (availability) {
+    TurntableEngagementAvailability.Absent -> false
+    TurntableEngagementAvailability.Pending -> settledShown
+    TurntableEngagementAvailability.Available -> true
+}
+
 @Composable
 internal fun PlayerTurntableDeck(
     track: Track,
@@ -274,11 +283,7 @@ internal fun PlayerTurntableDeck(
     val playedFraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val gap = if (compact) LevyraPlayerDesign.SpaceSm else LevyraPlayerDesign.SpaceMd
     var settledEngagementShown by remember { mutableStateOf(false) }
-    val engagementShown = when (engagementAvailability) {
-        TurntableEngagementAvailability.Absent -> false
-        TurntableEngagementAvailability.Pending -> settledEngagementShown
-        TurntableEngagementAvailability.Available -> true
-    }
+    val engagementShown = turntableEngagementShown(engagementAvailability, settledEngagementShown)
     SideEffect {
         if (engagementAvailability != TurntableEngagementAvailability.Pending) settledEngagementShown = engagementShown
     }
