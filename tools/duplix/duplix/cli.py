@@ -14,6 +14,7 @@ from duplix.config import DuplixConfig, DuplixConfigError, load_config
 from duplix.engine import DuplixEngine, format_outcomes_markdown, write_evaluation_reports
 from duplix.github_api import DuplixApiError, DuplixRateLimitError, GitHubRestClient
 from duplix.models import TriageOutcome
+from duplix.normalizer import ISSUE_KIND_LABELS
 from duplix.security import DuplixSecurityError, redact_sensitive_text, validate_repository
 
 
@@ -90,6 +91,11 @@ def _event_issue_number_and_should_run(event_path: str) -> tuple[int | None, str
         changes = payload.get("changes")
         if not isinstance(changes, dict) or ("title" not in changes and "body" not in changes):
             return number, "metadata_only_edit"
+    elif action in {"labeled", "unlabeled"}:
+        label = payload.get("label")
+        name = label.get("name") if isinstance(label, dict) else None
+        if not isinstance(name, str) or name.strip().casefold() not in ISSUE_KIND_LABELS:
+            return number, "unrelated_label_change"
 
     return number, ""
 
