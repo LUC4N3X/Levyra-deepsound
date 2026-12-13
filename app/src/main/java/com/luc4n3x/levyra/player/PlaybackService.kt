@@ -2452,6 +2452,7 @@ class PlaybackService : MediaLibraryService() {
                 return
             }
             attempts++
+            if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
@@ -2592,7 +2593,7 @@ class PlaybackService : MediaLibraryService() {
             consumePreparedQueueNextInternal(target.id.ifBlank { resolved.id })
             return resolved
         }
-        return if (autoAdvance) {
+        return if (autoAdvance && !com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
             resolveQueueTrackPersistently(target)
         } else {
             runCatching { resolveQueueTrack(target) }
@@ -2735,9 +2736,11 @@ class PlaybackService : MediaLibraryService() {
         return prepared.resolved
     }
 
-    private fun preparedLocalStreamStillAllowed(track: Track): Boolean =
-        !track.isPreferredLocalSubstitute() ||
+    private fun preparedLocalStreamStillAllowed(track: Track): Boolean {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackUri(track.streamUrl)) return false
+        return !track.isPreferredLocalSubstitute() ||
             (PreferredLocalAudio.get(this).enabled() && !isRejectedPreferredLocalStream(track.streamUrl))
+    }
 
     private fun preparedQueueTrackForTransition(sourceIdentity: String, targetIdentity: String): Track? {
         val prepared = preparedQueueNext ?: return null
@@ -2828,7 +2831,7 @@ class PlaybackService : MediaLibraryService() {
         PreferredLocalAudio.get(this).playableMatch(track.withoutPreferredLocalStream())?.let { return it }
         var attempts = 0
         while (isPlaybackRecoveryExpected() && !isStickyRestoreExpired()) {
-            if (!isLocalPlaybackTrack(track) && !hasInternetCapableNetwork()) {
+            if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && !isLocalPlaybackTrack(track) && !hasInternetCapableNetwork()) {
                 releasePlaybackWakeLock()
                 Timber.d("Background queue auto-advance waiting for network")
                 delay(5_000L)
@@ -2849,6 +2852,19 @@ class PlaybackService : MediaLibraryService() {
 
     private suspend fun resolveQueueTrack(queueTrack: com.luc4n3x.levyra.domain.Track): com.luc4n3x.levyra.domain.Track {
         val track = queueTrack.withoutPreferredLocalStream()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            if (isLocalPlaybackTrack(track)) {
+                if (isLocalPlaybackUri(track.streamUrl)) return track.copy(videoStreamUrl = "")
+                return downloadedQueueTrack(track)
+                    ?: resolver.withLocalLibraryStream(track)
+                        .takeIf { isLocalPlaybackUri(it.streamUrl) }
+                        ?.copy(videoStreamUrl = "")
+                    ?: throw IOException("Local Mode: offline file unavailable")
+            }
+            downloadedQueueTrack(track)?.let { return it }
+            PreferredLocalAudio.get(this).playableMatch(track)?.let { return it }
+            throw IOException("Local Mode: track is not available on this device")
+        }
         if (track.id.startsWith(SPOTIFY_CLIP_ID_PREFIX) && track.source == "Spotify Samples") {
             if (isSpotifySampleAudioUrl(track.streamUrl)) return track
             return withContext(Dispatchers.IO) {

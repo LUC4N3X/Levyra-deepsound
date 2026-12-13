@@ -1294,6 +1294,7 @@ internal fun QueueOverlay(
             .background(Brush.verticalGradient(listOf(LevyraInk, LevyraBlack)))
             .windowInsetsPadding(LevyraHorizontalSafeInsets)
     ) {
+        val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
         LazyColumn(
             state = queueListState,
             modifier = Modifier
@@ -1348,6 +1349,7 @@ internal fun QueueOverlay(
                     )
                 }
             }
+            if (!localMode) {
             item(contentType = "queue-radio") {
                 Row(
                     modifier = Modifier
@@ -1398,6 +1400,7 @@ internal fun QueueOverlay(
                         )
                     )
                 }
+            }
             }
             item(contentType = "queue-save") {
                 val loading = state.queuePlaylistLoadingSpaceId == state.activeQueueSpaceId

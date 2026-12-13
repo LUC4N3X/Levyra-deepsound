@@ -43,6 +43,7 @@ class LevyraApplication : Application() {
         startupSection("Levyra.preferences") {
             preloadLevyraPreferences(this)
             val preferences = LevyraPreferences(this)
+            com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.initialize(this)
             LevyraMusicRegion.apply(preferences.musicRegionId())
             val startupLanguage = preferences.languageCode()
             startupScope.launch(Dispatchers.IO) {
@@ -75,65 +76,82 @@ class LevyraApplication : Application() {
             runCatching { NewPipeRuntime.ensure(this) }
                 .onFailure { Timber.w(it, "Extractor initialization failed") }
         }
-        startupSection("Levyra.warmPlayback") { warmPlaybackPipeline() }
+        startupSection("Levyra.warmPlayback") {
+            if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+                warmPlaybackPipeline()
+            }
+        }
         startupScope.launch {
             delay(1800L)
-            try {
-                val releaseNotificationsEnabled = LevyraPreferences(this@LevyraApplication)
-                    .interfaceSettings()
-                    .releaseNotificationsEnabled
-                if (!releaseNotificationsEnabled) {
-                    ReleaseRadarWorker.cancel(this@LevyraApplication)
-                } else {
-                    when (val followedArtists = FollowedArtistsStore(this@LevyraApplication).loadOrNull()) {
-                        null -> Timber.w("Release radar state unavailable; preserving existing schedule")
-                        emptyList<com.luc4n3x.levyra.domain.FollowedArtist>() ->
-                            ReleaseRadarWorker.cancel(this@LevyraApplication)
-                        else -> ReleaseRadarWorker.schedule(this@LevyraApplication)
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Timber.w(error, "Release radar scheduling failed")
-            }
-            runCatching {
-                AutomaticBackupScheduler.schedule(
-                    this@LevyraApplication,
-                    LevyraPreferences(this@LevyraApplication).backupSettings()
-                )
-            }.onFailure { Timber.w(it, "Automatic backup scheduling failed") }
-            runCatching {
+            runDeferredStartupWork()
+        }
+    }
+
+    private suspend fun runDeferredStartupWork() {
+        val localMode = com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()
+        scheduleReleaseRadar(localMode)
+        runCatching {
+            AutomaticBackupScheduler.schedule(
+                this@LevyraApplication,
+                LevyraPreferences(this@LevyraApplication).backupSettings()
+            )
+        }.onFailure { Timber.w(it, "Automatic backup scheduling failed") }
+        runCatching {
+            if (localMode) {
+                SmartOfflineScheduler.cancel(this@LevyraApplication)
+            } else {
                 SmartOfflineScheduler.schedule(
                     this@LevyraApplication,
                     LevyraPreferences(this@LevyraApplication).smartOfflineSettings()
                 )
-            }.onFailure { Timber.w(it, "Smart Offline scheduling failed") }
-            runCatching {
-                val prefs = LevyraPreferences(this@LevyraApplication)
-                com.luc4n3x.levyra.player.MotionGestureController.inspectCapability(this@LevyraApplication)
-                com.luc4n3x.levyra.player.GentleWakeScheduler.apply(this@LevyraApplication, prefs.gentleWakeSettings())
-                com.luc4n3x.levyra.player.GentleWakeScheduler.scheduleMorningResumePrompt(
-                    this@LevyraApplication,
-                    prefs.morningResumeSnapshot()
-                )
-            }.onFailure { Timber.w(it, "Smart listening scheduling failed") }
-            try {
-                if (com.luc4n3x.levyra.data.local.LevyraDatabase.get(this@LevyraApplication).pendingScrobblesDao().count() > 0) {
-                    com.luc4n3x.levyra.feature.scrobbling.ScrobbleQueueScheduler.schedule(this@LevyraApplication)
+            }
+        }.onFailure { Timber.w(it, "Smart Offline scheduling failed") }
+        runCatching {
+            val prefs = LevyraPreferences(this@LevyraApplication)
+            com.luc4n3x.levyra.player.MotionGestureController.inspectCapability(this@LevyraApplication)
+            com.luc4n3x.levyra.player.GentleWakeScheduler.apply(this@LevyraApplication, prefs.gentleWakeSettings())
+            com.luc4n3x.levyra.player.GentleWakeScheduler.scheduleMorningResumePrompt(
+                this@LevyraApplication,
+                prefs.morningResumeSnapshot()
+            )
+        }.onFailure { Timber.w(it, "Smart listening scheduling failed") }
+        try {
+            if (!localMode && com.luc4n3x.levyra.data.local.LevyraDatabase.get(this@LevyraApplication).pendingScrobblesDao().count() > 0) {
+                com.luc4n3x.levyra.feature.scrobbling.ScrobbleQueueScheduler.schedule(this@LevyraApplication)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Scrobble queue scheduling failed")
+        }
+        try {
+            OfflineAudioMaintenance.run(this@LevyraApplication)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Offline audio maintenance failed")
+        }
+    }
+
+    private suspend fun scheduleReleaseRadar(localMode: Boolean) {
+        try {
+            val releaseNotificationsEnabled = !localMode && LevyraPreferences(this@LevyraApplication)
+                .interfaceSettings()
+                .releaseNotificationsEnabled
+            if (!releaseNotificationsEnabled) {
+                ReleaseRadarWorker.cancel(this@LevyraApplication)
+            } else {
+                when (val followedArtists = FollowedArtistsStore(this@LevyraApplication).loadOrNull()) {
+                    null -> Timber.w("Release radar state unavailable; preserving existing schedule")
+                    emptyList<com.luc4n3x.levyra.domain.FollowedArtist>() ->
+                        ReleaseRadarWorker.cancel(this@LevyraApplication)
+                    else -> ReleaseRadarWorker.schedule(this@LevyraApplication)
                 }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Timber.w(error, "Scrobble queue scheduling failed")
             }
-            try {
-                OfflineAudioMaintenance.run(this@LevyraApplication)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Timber.w(error, "Offline audio maintenance failed")
-            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Release radar scheduling failed")
         }
     }
 

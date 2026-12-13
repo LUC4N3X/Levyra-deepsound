@@ -165,6 +165,7 @@ internal fun LevyraTrackActionSheet(
     onTogglePinToHome: (() -> Unit)? = null
 ) {
     val strings = LocalLevyraStrings.current
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
     val speedDialCopy = remember(strings) { strings.speedDialCopy() }
     val context = LocalContext.current
     var queueSpacePickerVisible by remember { mutableStateOf(false) }
@@ -217,8 +218,10 @@ internal fun LevyraTrackActionSheet(
                         val shareText = buildString {
                             append(track.title)
                             if (track.artist.isNotBlank()) append(" - ").append(track.artist)
-                            val link = track.videoUrl.ifBlank { track.streamUrl }
-                            if (link.isNotBlank()) append("\n").append(link)
+                            if (!localMode) {
+                                val link = track.videoUrl.ifBlank { track.streamUrl }
+                                if (link.isNotBlank()) append("\n").append(link)
+                            }
                         }
                         val intent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
@@ -264,7 +267,7 @@ internal fun LevyraTrackActionSheet(
                     onClick = { perform(onRemoveFromQueue) }
                 )
             }
-            if (onTogglePinToHome != null) {
+            if (!localMode && onTogglePinToHome != null) {
                 TrackActionRow(
                     icon = Icons.Rounded.PushPin,
                     label = if (isPinnedToHome) speedDialCopy.removeFromHome else speedDialCopy.addToHome,
@@ -272,6 +275,7 @@ internal fun LevyraTrackActionSheet(
                     onClick = { perform(onTogglePinToHome) }
                 )
             }
+            if (!localMode) {
             if (isDownloaded && !isDownloading && onKeepOffline != null) {
                 TrackActionRow(
                     icon = Icons.Rounded.DownloadDone,
@@ -335,8 +339,10 @@ internal fun LevyraTrackActionSheet(
                     onClick = { perform(onRemoveFromHistory) }
                 )
             }
+            }
         }
 
+        if (!localMode) {
         TrackActionDivider()
 
         Column(modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)) {
@@ -374,6 +380,7 @@ internal fun LevyraTrackActionSheet(
                     onClick = { perform(onToggleExcludeArtist) }
                 )
             }
+        }
         }
     }
 }
@@ -671,6 +678,7 @@ internal fun LevyraCollectionActionSheet(
     onTogglePinToHome: (() -> Unit)? = null
 ) {
     val strings = LocalLevyraStrings.current
+    val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
     val speedDialCopy = remember(strings) { strings.speedDialCopy() }
     LevyraActionSheetFrame(animationsEnabled = animationsEnabled, onDismiss = onDismiss) { perform ->
         ActionSheetHeader(

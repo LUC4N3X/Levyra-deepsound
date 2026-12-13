@@ -105,6 +105,7 @@ internal class MotionArtworkController(
     }
 
     fun refreshCurrent() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         val snapshot = uiState.value
         val current = snapshot.currentTrack ?: return
         if (!canRefreshCurrentMotionArtwork(snapshot, current)) return
@@ -159,6 +160,7 @@ internal class MotionArtworkController(
 
     fun refreshAround(current: Track) {
         if (
+            com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() ||
             !uiState.value.animationsEnabled ||
             !uiState.value.motionArtworkEnabled ||
             uiState.value.isVideoMode ||
@@ -306,6 +308,11 @@ internal class MotionArtworkController(
     }
 
     fun refreshArtist(profile: ArtistProfile, keepCurrent: Boolean = false) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            artistMotionJob?.cancel()
+            uiState.update { it.copy(artistMotionArtwork = null) }
+            return
+        }
         val seeds = selectArtistMotionSeeds(
             profileName = profile.name,
             tracks = profile.topSongs,
@@ -379,7 +386,7 @@ internal class MotionArtworkController(
 
     fun refreshAlbum(detail: AlbumDetail) {
         albumMotionJob?.cancel()
-        if (!uiState.value.animationsEnabled || !uiState.value.motionArtworkEnabled) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || !uiState.value.animationsEnabled || !uiState.value.motionArtworkEnabled) {
             uiState.update { it.copy(albumMotionArtwork = null) }
             return
         }

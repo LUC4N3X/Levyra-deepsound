@@ -54,7 +54,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraText
 
 internal data class PlaylistAlbumRowActions(
     val onPlay: () -> Unit,
-    val onOpenAlbum: () -> Unit,
+    val onOpenAlbum: (() -> Unit)?,
     val onLongClick: () -> Unit,
     val onPlayNext: () -> Unit,
     val onAddToQueue: () -> Unit,
@@ -89,8 +89,8 @@ internal fun PlaylistAlbumRow(
             .background(if (selected) LevyraCyan.copy(alpha = 0.14f) else Color.Transparent)
             .semantics {
                 this.selected = selected
-                customActions = listOf(
-                    CustomAccessibilityAction(copy.openAlbum) { actions.onOpenAlbum(); true },
+                customActions = listOfNotNull(
+                    actions.onOpenAlbum?.let { open -> CustomAccessibilityAction(copy.openAlbum) { open(); true } },
                     CustomAccessibilityAction(copy.removeAlbum) { actions.onRemove(); true }
                 )
             }
@@ -118,13 +118,15 @@ internal fun PlaylistAlbumRow(
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
         } else {
-            IconButton(onClick = actions.onOpenAlbum) {
-                Icon(
-                    Icons.Rounded.Album,
-                    contentDescription = copy.openAlbum,
-                    tint = LevyraMuted,
-                    modifier = Modifier.size(20.dp)
-                )
+            actions.onOpenAlbum?.let { open ->
+                IconButton(onClick = open) {
+                    Icon(
+                        Icons.Rounded.Album,
+                        contentDescription = copy.openAlbum,
+                        tint = LevyraMuted,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
             Box {
                 IconButton(onClick = { menuExpanded = true }) {
@@ -151,11 +153,13 @@ internal fun PlaylistAlbumRow(
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.QueueMusic, contentDescription = null) },
                         onClick = { menuExpanded = false; actions.onAddToQueue() }
                     )
-                    DropdownMenuItem(
-                        text = { Text(copy.openAlbum) },
-                        leadingIcon = { Icon(Icons.Rounded.Album, contentDescription = null) },
-                        onClick = { menuExpanded = false; actions.onOpenAlbum() }
-                    )
+                    actions.onOpenAlbum?.let { open ->
+                        DropdownMenuItem(
+                            text = { Text(copy.openAlbum) },
+                            leadingIcon = { Icon(Icons.Rounded.Album, contentDescription = null) },
+                            onClick = { menuExpanded = false; open() }
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text(copy.removeAlbum, color = LevyraPink) },
                         leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = LevyraPink) },

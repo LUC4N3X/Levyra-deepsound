@@ -337,6 +337,10 @@ internal class HomeFeedController(
 
     @Synchronized
     fun refreshHomeResonanceComments(tracks: List<Track> = uiState.value.homeResonanceTracks) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            homeResonanceCommentsJob?.cancel()
+            return
+        }
         val snapshot = uiState.value
         if (!snapshot.interfaceSettings.showResonance) {
             homeResonanceCommentsJob?.cancel()
@@ -454,6 +458,10 @@ internal class HomeFeedController(
     }
 
     fun refreshHomeResonanceIfStale() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            homeResonanceJob?.cancel()
+            return
+        }
         val initial = uiState.value
         if (isHomeResonanceFresh(initial, System.currentTimeMillis())) {
             refreshHomeResonanceComments(initial.homeResonanceTracks)
@@ -495,7 +503,7 @@ internal class HomeFeedController(
     }
 
     fun refreshHomeArtists() {
-        if (!HomeOfflinePolicy.shouldAttemptRemoteRefresh(uiState.value.isDeviceOffline)) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || !HomeOfflinePolicy.shouldAttemptRemoteRefresh(uiState.value.isDeviceOffline)) {
             homeArtistsJob?.cancel()
             uiState.update { current ->
                 if (current.homeArtistsLoading) current.copy(homeArtistsLoading = false) else current
@@ -910,6 +918,7 @@ internal class HomeFeedController(
     }
 
     fun refreshRemoteHomeContent() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         loadHomeFeed()
         host.loadCharts(uiState.value.selectedChartId)
         refreshHomeArtists()
@@ -917,6 +926,7 @@ internal class HomeFeedController(
     }
 
     fun retryHomeContent() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return
         LevyraNetworkIntelligence.refreshInternetAvailability()
         val offline = !LevyraNetworkIntelligence.internetAvailable.value
         val recovered = HomeOfflinePolicy.shouldRecoverOnReconnect(uiState.value.isDeviceOffline, offline)
@@ -926,7 +936,7 @@ internal class HomeFeedController(
     }
 
     fun loadHomeFeed(deferUntilHomeIdle: Boolean = false) {
-        if (!HomeOfflinePolicy.shouldAttemptRemoteRefresh(uiState.value.isDeviceOffline)) {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || !HomeOfflinePolicy.shouldAttemptRemoteRefresh(uiState.value.isDeviceOffline)) {
             homeFeedJob?.cancel()
             clearRemoteHomeLoadingFlags()
             return
@@ -1306,6 +1316,10 @@ internal class HomeFeedController(
     }
 
     fun refreshAppleTrendingQuickPicks() {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            appleTrendingJob?.cancel()
+            return
+        }
         val snapshot = uiState.value
         if (snapshot.isDeviceOffline) return
         val languageCode = snapshot.languageCode

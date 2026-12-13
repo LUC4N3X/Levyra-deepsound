@@ -1134,6 +1134,7 @@ private fun LevyraNowPlayingContent(
         val dockActionsFor: @Composable (Track) -> List<PlayerDockAction> = { activeTrack ->
             val isDownloaded = activeTrack.id in state.downloadedTrackIds
             val playerIcons = PlayerIcons
+            val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
             remember(
                 playerIcons,
                 activeTrack.id,
@@ -1148,9 +1149,10 @@ private fun LevyraNowPlayingContent(
                 LevyraSkinLabel,
                 strings,
                 viewModel,
-                hapticFeedback
+                hapticFeedback,
+                localMode
             ) {
-                playerDockActions(
+                val baseActions = playerDockActions(
                     icons = playerIcons,
                     strings = strings,
                     visualMode = selectedVisualMode,
@@ -1167,7 +1169,8 @@ private fun LevyraNowPlayingContent(
                     } else {
                         viewModel::exportCurrentTrack
                     }
-                ) + if (com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic) {
+                ).let { actions -> if (localMode) actions.filterNot { it.key == "download" } else actions }
+                baseActions + if (!localMode && com.luc4n3x.levyra.ui.theme.LevyraIsYouTubeMusic) {
                     youTubeMusicPlayerExtraActions(
                         icons = playerIcons,
                         strings = strings,
@@ -1194,7 +1197,8 @@ private fun LevyraNowPlayingContent(
             )
         }
 
-        val commentsTeaser = track?.takeIf { commentsEnabled && !it.isLiveRadio() }?.let { current ->
+        val playerLocalMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
+        val commentsTeaser = track?.takeIf { !playerLocalMode && commentsEnabled && !it.isLiveRadio() }?.let { current ->
             val engagement = state.youtubeEngagement
             val comments = engagement.comments
             PlayerCommentsTeaser(

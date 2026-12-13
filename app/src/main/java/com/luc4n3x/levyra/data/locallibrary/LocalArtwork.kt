@@ -122,6 +122,7 @@ class LocalArtworkFetcher private constructor(
     }
 
     private suspend fun fetchFallback(): FetchResult? {
+        if (LocalModePolicy.isEnabled()) return null
         if (reference.fallbackUrl.isBlank()) return null
         val data = imageLoader.components.map(reference.fallbackUrl, options)
         val fetcher = imageLoader.components.newFetcher(data, options, imageLoader)?.first ?: return null

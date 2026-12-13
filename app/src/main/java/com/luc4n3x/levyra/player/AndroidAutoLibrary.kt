@@ -31,6 +31,7 @@ import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Playlist
+import com.luc4n3x.levyra.domain.items
 import com.luc4n3x.levyra.domain.SmartMusicProfile
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.feature.radio.RadioStation
@@ -362,7 +363,33 @@ class AndroidAutoLibrary(
         buildPlaybackItem(ready)
     }
 
-    private fun rootChildren(): List<MediaItem> = listOf(
+    private fun rootChildren(): List<MediaItem> {
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            return listOf(
+                localFolder(),
+                folder(
+                    ID_QUEUE,
+                    appContext.getString(R.string.car_queue_title),
+                    appContext.getString(R.string.car_queue_subtitle)
+                ),
+                folder(
+                    ID_PLAYLISTS,
+                    appContext.getString(R.string.car_playlists),
+                    appContext.getString(R.string.car_playlists_subtitle)
+                ),
+                folder(
+                    ID_FAVORITES,
+                    appContext.getString(R.string.car_favorites),
+                    appContext.getString(R.string.car_favorites_subtitle)
+                ),
+                folder(
+                    ID_DOWNLOADS,
+                    appContext.getString(R.string.car_downloads),
+                    appContext.getString(R.string.car_downloads_subtitle)
+                )
+            )
+        }
+        return listOf(
         folder(
             ID_HOME,
             appContext.getString(R.string.car_home),
@@ -416,6 +443,7 @@ class AndroidAutoLibrary(
             appContext.getString(R.string.car_recents_subtitle)
         )
     )
+    }
 
     private fun homeChildren(): List<MediaItem> = listOf(
         folder(
@@ -741,6 +769,11 @@ class AndroidAutoLibrary(
 
     private suspend fun resolveAutoTrack(track: Track): Track = when {
         track.streamUrl.isLocalUri() -> track
+        com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() ->
+            track.id.takeIf(String::isNotBlank)
+                ?.let { database.downloadedTracksDao().byTrackId(it) }
+                ?.let { track.copy(streamUrl = it.uri.trim(), videoStreamUrl = "") }
+                ?: resolver.resolve(track)
         track.isPersonalCollectionTrack() -> resolver.resolve(track)
         else -> resolver.resolve(track.ensureYoutubeIdentity())
     }
@@ -798,11 +831,13 @@ class AndroidAutoLibrary(
                 fallbackRadioEnabled = true
             )
         }
-        queueEngine.state.value.tracks.androidAutoWindow(window)
+        val tracks = queueEngine.state.value.tracks
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) localModeTracks(tracks).androidAutoWindow(window) else tracks.androidAutoWindow(window)
     }
 
     private suspend fun favorites(window: AndroidAutoPageWindow = DERIVED_WINDOW): List<Track> = withContext(Dispatchers.IO) {
-        favoritesStore.load().distinctTracks().androidAutoWindow(window)
+        val tracks = favoritesStore.load().distinctTracks()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) localModeTracks(tracks).androidAutoWindow(window) else tracks.androidAutoWindow(window)
     }
 
     private suspend fun recents(window: AndroidAutoPageWindow = DERIVED_WINDOW): List<Track> = withContext(Dispatchers.IO) {
@@ -816,14 +851,41 @@ class AndroidAutoLibrary(
     }
 
     private suspend fun playlists(window: AndroidAutoPageWindow = PLAYLIST_WINDOW): List<Playlist> = withContext(Dispatchers.IO) {
-        playlistStore.loadAll().androidAutoWindow(window)
+        val all = playlistStore.loadAll()
+        if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return@withContext all.androidAutoWindow(window)
+        val downloads = downloadedTracksById()
+        all.filter { localModeTracks(it.tracks + it.albums.flatMap { album -> album.tracks }, downloads).isNotEmpty() }
+            .androidAutoWindow(window)
     }
 
     private suspend fun playlistTracks(
         playlistId: String,
         window: AndroidAutoPageWindow = DERIVED_WINDOW
     ): List<Track> = withContext(Dispatchers.IO) {
-        playlistStore.load(playlistId)?.tracks.orEmpty().distinctTracks().androidAutoWindow(window)
+        val playlist = playlistStore.load(playlistId) ?: return@withContext emptyList()
+        if (!com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) return@withContext playlist.tracks.distinctTracks().androidAutoWindow(window)
+        localModeTracks(playlist.items().flatMap { item ->
+            when (item) {
+                is com.luc4n3x.levyra.domain.PlaylistItem.Song -> listOf(item.track)
+                is com.luc4n3x.levyra.domain.PlaylistItem.Album -> item.entry.tracks
+            }
+        }.distinctTracks()).androidAutoWindow(window)
+    }
+
+    private suspend fun downloadedTracksById(): Map<String, DownloadEntity> =
+        database.downloadedTracksDao().all().filter { it.trackId.isNotBlank() }.associateBy { it.trackId }
+
+    private suspend fun localModeTracks(
+        tracks: List<Track>,
+        downloads: Map<String, DownloadEntity>? = null
+    ): List<Track> {
+        val byId = downloads ?: downloadedTracksById()
+        return tracks.mapNotNull { track ->
+            when {
+                com.luc4n3x.levyra.data.locallibrary.isLocalModePlayableTrack(track) -> track
+                else -> byId[track.id]?.let { track.copy(streamUrl = it.uri.trim(), videoStreamUrl = "") }
+            }
+        }
     }
 
     private fun contentLanguage(): String = preferences.languageCode()
@@ -859,6 +921,16 @@ class AndroidAutoLibrary(
 
     private suspend fun searchItems(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
         val languageCode = contentLanguage()
+        if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {
+            val deviceSongs = try {
+                localCatalog().catalog.songs
+            } catch (_: AndroidAutoBrowseException) {
+                emptyList()
+            }
+            return@withContext localModeTracks(searchLocal(query, deviceSongs))
+                .take(MAX_FOLDER_TRACKS)
+                .map { trackItem(it) }
+        }
         val cacheKey = "$languageCode\u001f${query.lowercase(Locale.ROOT)}"
         cachedSearch(cacheKey)?.let { return@withContext it }
         val local = searchLocal(query).map { trackItem(it) }
@@ -907,10 +979,11 @@ class AndroidAutoLibrary(
         }
     }
 
-    private suspend fun searchLocal(query: String): List<Track> = withContext(Dispatchers.IO) {
+    private suspend fun searchLocal(query: String, deviceSongs: List<Track> = emptyList()): List<Track> = withContext(Dispatchers.IO) {
         val needle = query.lowercase(Locale.ROOT)
         val tokens = query.searchTokens()
         buildList {
+            addAll(deviceSongs)
             addAll(favorites())
             addAll(recents())
             addAll(downloads())
