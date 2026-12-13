@@ -11,7 +11,7 @@ DupliX is Levyra's autonomous, zero-API duplicate issue detection system. It run
 | `tools/duplix/tests/test_duplix.py` | Unit, regression, multilingual, portability, and security test suite |
 | `scripts/tests/test_duplix.py` | Bridge wiring DupliX tests into `scripts/ai_quality_gate.py` |
 | `.github/duplix.toml` | Centralized Levyra thresholds, exclusions, history depth, comment rules, and template stripping |
-| `.github/workflows/duplix.yml` | Event-driven (`issues: [opened, edited, reopened]`) and manual (`workflow_dispatch`) triage workflow |
+| `.github/workflows/duplix.yml` | Event-driven (`opened`, `edited`, `reopened`, and classification label changes) and manual (`workflow_dispatch`) triage workflow |
 | `.github/workflows/issue-labels.yml` | Provisions the `possible duplicate` label alongside standard repository labels |
 
 ## Detection pipeline
