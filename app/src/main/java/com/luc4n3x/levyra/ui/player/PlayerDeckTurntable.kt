@@ -50,11 +50,13 @@ import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,6 +102,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.YoutubeCommentsState
 import com.luc4n3x.levyra.ui.PlayerDarkSurface
 import com.luc4n3x.levyra.ui.StableRemoteArtwork
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
@@ -218,6 +221,28 @@ private val MetalLight = Color(0xFFE6E6EC)
 private val MetalShade = Color(0xFF8B8B95)
 private val HeadshellInk = Color(0xFF2A2A30)
 
+internal enum class TurntableEngagementAvailability { Absent, Pending, Available }
+
+internal fun turntableEngagementAvailability(
+    hasTeaser: Boolean,
+    comments: YoutubeCommentsState,
+    isResolving: Boolean
+): TurntableEngagementAvailability = when {
+    !hasTeaser -> TurntableEngagementAvailability.Absent
+    comments.loaded || comments.error != null -> TurntableEngagementAvailability.Available
+    comments.loading || isResolving -> TurntableEngagementAvailability.Pending
+    else -> TurntableEngagementAvailability.Available
+}
+
+internal fun turntableEngagementShown(
+    availability: TurntableEngagementAvailability,
+    settledShown: Boolean
+): Boolean = when (availability) {
+    TurntableEngagementAvailability.Absent -> false
+    TurntableEngagementAvailability.Pending -> settledShown
+    TurntableEngagementAvailability.Available -> true
+}
+
 @Composable
 internal fun PlayerTurntableDeck(
     track: Track,
@@ -227,6 +252,7 @@ internal fun PlayerTurntableDeck(
     isFavorite: Boolean,
     isPlaying: Boolean,
     isResolving: Boolean,
+    engagementAvailability: TurntableEngagementAvailability,
     shuffleOn: Boolean,
     repeatMode: RepeatMode,
     positionMs: Long,
@@ -256,6 +282,11 @@ internal fun PlayerTurntableDeck(
     val scrub = remember(track.id) { mutableFloatStateOf(-1f) }
     val playedFraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val gap = if (compact) LevyraPlayerDesign.SpaceSm else LevyraPlayerDesign.SpaceMd
+    var settledEngagementShown by remember { mutableStateOf(false) }
+    val engagementShown = turntableEngagementShown(engagementAvailability, settledEngagementShown)
+    SideEffect {
+        if (engagementAvailability != TurntableEngagementAvailability.Pending) settledEngagementShown = engagementShown
+    }
     Column(
         modifier = modifier
             .turntableBackdrop(tone, surfaces.amoled)
@@ -300,7 +331,7 @@ internal fun PlayerTurntableDeck(
             onToggleFavorite = onToggleFavorite,
             modifier = headlineModifier.fillMaxWidth()
         )
-        slots.engagement(track)
+        if (engagementShown) slots.engagement(track)
         Spacer(Modifier.height(gap))
         TurntableTransport(
             isPlaying = isPlaying,
