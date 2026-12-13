@@ -2120,6 +2120,7 @@ fun LevyraApp(
     var liveRadioOpen by rememberSaveable { mutableStateOf(false) }
     var discoveryOpen by rememberSaveable { mutableStateOf(false) }
     var trackActionTarget by remember { mutableStateOf<Track?>(null) }
+    var collectionQuickTarget by remember { mutableStateOf<CollectionQuickTarget?>(null) }
     var queueRemovalTarget by remember { mutableStateOf<QueueRemovalTarget?>(null) }
     var trackActionPlaylistTarget by remember { mutableStateOf<Track?>(null) }
     val profilePhotoLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -2408,6 +2409,7 @@ fun LevyraApp(
         LocalTrackSelectionChromeHeight provides selectionChromeHeight,
         LocalLevyraVisualCapabilities provides visualCapabilities,
         LocalLevyraStrings provides currentStrings,
+        LocalCollectionQuickActions provides remember { CollectionQuickActions { collectionQuickTarget = it } },
         LocalLevyraHaptics provides rememberLevyraHaptics(state.interfaceSettings.hapticFeedback),
         LocalLayoutDirection provides layoutDirection,
         LocalNocturneNavigationHeight provides remember { mutableStateOf(64.dp) },
@@ -3740,6 +3742,8 @@ fun LevyraApp(
                         preview = preview,
                         currentTrack = state.currentTrack,
                         isPlaying = state.isPlaying,
+                        isResolving = state.isResolving,
+                        playbackProgress = { progressOf(state.positionMs, state.durationMs) },
                         favoriteIds = state.favoriteIds,
                         downloadedTrackIds = state.downloadedTrackIds,
                         downloadProgressByTrackId = state.downloadProgressByTrackId,
@@ -3987,6 +3991,7 @@ fun LevyraApp(
                     onClose = viewModel::closeMiniPlayerStudio,
                     scrollEffect = state.interfaceSettings.effectiveDockScrollEffect(skinNavigationSettings(navigationStudio.settings).style),
                     scrollEffectLocked = skinNavigationSettings(navigationStudio.settings).style == NavStyle.LiquidCapsule,
+                    scrollMergeAvailable = skinNavigationSettings(navigationStudio.settings).style.supportsDockMorph,
                     onScrollEffect = { viewModel.setInterfaceSettings(state.interfaceSettings.copy(dockScrollEffect = it)) }
                 )
                 }
@@ -4090,6 +4095,23 @@ fun LevyraApp(
                     activeSpaceId = state.activeQueueSpaceId,
                     onDismiss = viewModel::dismissQueueDestinationPicker,
                     onSelect = viewModel::addPendingTrackToQueueSpace
+                )
+            }
+
+            collectionQuickTarget?.let { target ->
+                CollectionQuickActionSheet(
+                    target = target,
+                    handlers = CollectionQuickHandlers(
+                        openAlbum = viewModel::openAlbum,
+                        downloadAlbum = viewModel::exportAlbumHit,
+                        togglePinAlbum = viewModel::toggleSpeedDialAlbum,
+                        openPlaylist = viewModel::openPlaylistHit,
+                        playPlaylist = viewModel::playPlaylistHit,
+                        downloadPlaylist = viewModel::exportPlaylistHit
+                    ),
+                    speedDialPins = state.speedDialPins,
+                    animationsEnabled = state.animationsEnabled,
+                    onDismiss = { collectionQuickTarget = null }
                 )
             }
 
@@ -4911,22 +4933,7 @@ private fun AlbumOverlay(
     }
     val albumPinned = album?.let { SpeedDial.albumKey(it) }
         ?.let { key -> state.speedDialPins.any { it.key == key } } == true
-    val shareAlbum: () -> Unit = {
-        album?.let { currentAlbum ->
-            val shareText = buildString {
-                append(currentAlbum.title)
-                if (currentAlbum.artist.isNotBlank()) append(" - ").append(currentAlbum.artist)
-                if (currentAlbum.browseId.isNotBlank()) {
-                    append("\nhttps://music.youtube.com/browse/").append(currentAlbum.browseId)
-                }
-            }
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, shareText)
-            }
-            context.startActivity(Intent.createChooser(intent, strings.share))
-        }
-    }
+    val shareAlbum: () -> Unit = { album?.let { shareAlbumHit(context, it, strings) } }
     val appleTail = state.albumDetail?.takeIf { LevyraIsAppleMusic && tracks.isNotEmpty() && (it.footer.isNotBlank() || it.relatedShelves.isNotEmpty()) }
     val suggestionShelves = albumSuggestionShelvesFor(detail, tracks)
     val albumTrackItems: LazyListScope.(Dp) -> Unit = { gutter ->
@@ -23572,6 +23579,7 @@ private fun PlaylistHitRow(
     }
     val context = LocalContext.current
     val strings = LocalLevyraStrings.current
+    val quickActions = LocalCollectionQuickActions.current
     LazyRow(
         modifier = Modifier.recentSearchesBleed(RecentSearchGutter),
         contentPadding = PaddingValues(horizontal = RecentSearchGutter),
@@ -23599,7 +23607,8 @@ private fun PlaylistHitRow(
                                 onClick = { onOpen(playlist) },
                                 pressedScale = LevyraPressScale.Tile,
                                 role = Role.Button,
-                                onClickLabel = strings.open
+                                onClickLabel = strings.open,
+                                onLongClick = quickActions?.playlist(playlist)
                             ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -23816,6 +23825,7 @@ private fun AlbumHitRow(
     onClick: (AlbumHit) -> Unit,
     onDownload: ((AlbumHit) -> Unit)? = null
 ) {
+    val quickActions = LocalCollectionQuickActions.current
     LazyRow(
         modifier = Modifier.recentSearchesBleed(RecentSearchGutter),
         contentPadding = PaddingValues(horizontal = RecentSearchGutter),
@@ -23833,7 +23843,8 @@ private fun AlbumHitRow(
                         onClick = { onClick(album) },
                         pressedScale = LevyraPressScale.Tile,
                         role = Role.Button,
-                        onClickLabel = album.title
+                        onClickLabel = album.title,
+                        onLongClick = quickActions?.album(album)
                     ),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
@@ -24159,73 +24170,6 @@ private fun settleMiniPlayerVerticalDrag(
 }
 
 internal const val MiniPlayerCarryFraction = 0.5f
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-internal fun MiniPlayerToggleButton(
-    isPlaying: Boolean,
-    isResolving: Boolean,
-    liveRadio: Boolean,
-    progress: () -> Float,
-    accent: Color,
-    animated: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val strings = LocalLevyraStrings.current
-    val morphShape = rememberLevyraPlayMorphShape(playing = isPlaying, animated = animated)
-    val ringWaves = isPlaying && animated && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
-    val ringTrack = Color.White.copy(alpha = 0.14f)
-    val ringStroke = with(LocalDensity.current) { Stroke(width = MiniPlayerRingStroke.toPx(), cap = StrokeCap.Round) }
-    Box(
-        modifier = modifier
-            .size(MiniPlayerToggleRing)
-            .semantics(mergeDescendants = true) {}
-            .pressable(onClick = onToggle),
-        contentAlignment = Alignment.Center
-    ) {
-        when {
-            isResolving -> CircularWavyProgressIndicator(
-                modifier = Modifier.fillMaxSize(),
-                color = accent,
-                trackColor = ringTrack,
-                stroke = ringStroke,
-                trackStroke = ringStroke
-            )
-            liveRadio -> CircularWavyProgressIndicator(
-                progress = { 1f },
-                modifier = Modifier.fillMaxSize(),
-                color = accent,
-                trackColor = ringTrack,
-                stroke = ringStroke,
-                trackStroke = ringStroke
-            )
-            else -> CircularWavyProgressIndicator(
-                progress = progress,
-                modifier = Modifier.fillMaxSize(),
-                color = accent,
-                trackColor = ringTrack,
-                stroke = ringStroke,
-                trackStroke = ringStroke,
-                amplitude = { if (ringWaves) 1f else 0f }
-            )
-        }
-        Box(
-            modifier = Modifier
-                .size(MiniPlayerToggleCore)
-                .clip(morphShape)
-                .background(accent),
-            contentAlignment = Alignment.Center
-        ) {
-            LevyraPlayPauseGlyph(
-                playing = isPlaying,
-                color = PlayerDarkSurface,
-                contentDescription = if (isPlaying) strings.pause else strings.play,
-                modifier = Modifier.size(20.dp)
-            )
-        }
-    }
-}
 
 @Composable
 internal fun PlayerRoundIconButton(

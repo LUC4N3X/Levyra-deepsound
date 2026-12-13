@@ -315,7 +315,12 @@ private fun dockEffectLabel(effect: DockScrollEffect, copy: LevyraDockMorphCopy)
 }
 
 @Composable
-internal fun DockScrollEffectGroup(selected: DockScrollEffect, onSelect: (DockScrollEffect) -> Unit, locked: Boolean = false) {
+internal fun DockScrollEffectGroup(
+    selected: DockScrollEffect,
+    onSelect: (DockScrollEffect) -> Unit,
+    locked: Boolean = false,
+    mergeAvailable: Boolean = true
+) {
     val copy = LocalLevyraStrings.current.dockMorph()
     MiniStudioGroup(title = copy.title) {
         MiniStudioCaption(copy.subtitle)
@@ -334,7 +339,7 @@ internal fun DockScrollEffectGroup(selected: DockScrollEffect, onSelect: (DockSc
                     selected = effect == selected,
                     first = index == 0,
                     last = index == options.lastIndex,
-                    enabled = !locked,
+                    enabled = !locked && (effect != DockScrollEffect.Merge || mergeAvailable),
                     onClick = { onSelect(effect) }
                 )
             }

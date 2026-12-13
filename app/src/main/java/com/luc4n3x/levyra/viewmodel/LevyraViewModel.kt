@@ -5935,10 +5935,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun exportPlaylistHit(playlist: PlaylistHit) {
         val playlistId = playlist.playlistId.ifBlank { return }
         viewModelScope.launch {
-            val detail = runCatchingPreservingCancellation {
-                providerRouter.playlist(playlistId, _state.value.languageCode, REMOTE_PLAYLIST_TRACK_LIMIT)
+            val content = runCatchingPreservingCancellation {
+                playlistLibrary.playlistHitContent(playlist, REMOTE_PLAYLIST_TRACK_LIMIT)
             }.onFailure { Timber.w(it, "playlist batch download lookup failed") }.getOrNull()
-            val tracks = detail?.tracks.orEmpty()
+            val tracks = content?.tracks.orEmpty()
             if (tracks.isEmpty()) {
                 _state.update { it.copy(offlineExportMessage = playlistBatchUnavailableMessage()) }
                 return@launch
@@ -5946,20 +5946,19 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             startBatchDownload(
                 kind = BatchDownloadKind.Playlist,
                 canonicalId = playlistId,
-                title = playlist.title.ifBlank { detail?.title.orEmpty() },
-                artworkUrl = playlist.thumbnailUrl.ifBlank { detail?.thumbnailUrl.orEmpty() },
+                title = content?.hit?.title ?: playlist.title,
+                artworkUrl = content?.hit?.thumbnailUrl ?: playlist.thumbnailUrl,
                 tracks = tracks
             )
         }
     }
 
     fun playPlaylistHit(playlist: PlaylistHit) {
-        val playlistId = playlist.playlistId.ifBlank { return }
+        if (playlist.playlistId.isBlank()) return
         viewModelScope.launch {
-            val detail = runCatchingPreservingCancellation {
-                providerRouter.playlist(playlistId, _state.value.languageCode, REMOTE_PLAYLIST_TRACK_LIMIT)
-            }.onFailure { Timber.w(it, "playlist playback lookup failed") }.getOrNull()
-            val tracks = detail?.tracks.orEmpty()
+            val tracks = runCatchingPreservingCancellation {
+                playlistLibrary.playlistHitContent(playlist, REMOTE_PLAYLIST_TRACK_LIMIT).tracks
+            }.onFailure { Timber.w(it, "playlist playback lookup failed") }.getOrNull().orEmpty()
             if (tracks.isEmpty()) {
                 _state.update { it.copy(searchError = playlistBatchUnavailableMessage()) }
                 return@launch

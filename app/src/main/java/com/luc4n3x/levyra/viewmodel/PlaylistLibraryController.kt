@@ -532,6 +532,28 @@ internal class PlaylistLibraryController(
         }
     }
 
+    suspend fun playlistHitContent(playlist: PlaylistHit, limit: Int): PlaylistHitContent {
+        val playlistId = playlist.playlistId.ifBlank { return PlaylistHitContent(playlist, emptyList()) }
+        val languageCode = uiState.value.languageCode
+        if (com.luc4n3x.levyra.data.apple.AppleCatalogIds.playlist(playlistId) != null) {
+            val storefront = ChartsCatalog.region(uiState.value.selectedChartId).country
+            val detail = com.luc4n3x.levyra.data.apple.AppleMusicEditorialRepository.get(context)
+                .playlist(storefront, playlistId, languageCode)
+            return PlaylistHitContent(playlist.filledWith(detail?.title, detail?.artworkUrl), detail?.tracks.orEmpty())
+        }
+        com.luc4n3x.levyra.data.editorial.EditorialPickSource.parse(playlistId)?.let { source ->
+            val picked = com.luc4n3x.levyra.data.editorial.EditorialPicksRepository.get(context).playlist(source)
+            return PlaylistHitContent(playlist.filledWith(null, picked?.coverUrl), picked?.tracks.orEmpty().map { it.toTrack() })
+        }
+        val detail = providerRouter.playlist(playlistId, languageCode, limit)
+        return PlaylistHitContent(playlist.filledWith(detail?.title, detail?.thumbnailUrl), detail?.tracks.orEmpty())
+    }
+
+    private fun PlaylistHit.filledWith(title: String?, artworkUrl: String?): PlaylistHit = copy(
+        title = this.title.ifBlank { title.orEmpty() },
+        thumbnailUrl = thumbnailUrl.ifBlank { artworkUrl.orEmpty() }
+    )
+
     private fun openEditorialPick(playlist: PlaylistHit, source: com.luc4n3x.levyra.data.editorial.EditorialPickSource) {
         playlistHitJob?.cancel()
         uiState.update { it.copy(playlistHitPreview = PlaylistHitPreview(hit = playlist)) }
@@ -602,3 +624,5 @@ internal class PlaylistLibraryController(
         uiState.update { it.copy(playlistHitPreview = null) }
     }
 }
+
+internal data class PlaylistHitContent(val hit: PlaylistHit, val tracks: List<Track>)

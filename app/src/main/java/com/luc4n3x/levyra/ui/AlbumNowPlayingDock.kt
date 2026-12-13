@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +28,9 @@ import com.luc4n3x.levyra.ui.components.levyraDockSurface
 import com.luc4n3x.levyra.ui.theme.LevyraCardDesign
 import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraIsSpotify
+import com.luc4n3x.levyra.ui.theme.LevyraMuted
+import com.luc4n3x.levyra.ui.theme.LevyraText
+import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 
 @Composable
 internal fun AlbumNowPlayingDock(
@@ -34,13 +41,16 @@ internal fun AlbumNowPlayingDock(
     animated: Boolean,
     onToggle: () -> Unit,
     onOpenPlayer: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNext: (() -> Unit)? = null,
+    nextEnabled: Boolean = true,
+    nextLabel: String = ""
 ) {
     if (LevyraIsSpotify) {
-        SpotifyNowPlayingBar(track, isPlaying, isResolving, progress, onToggle, onOpenPlayer, modifier)
+        SpotifyNowPlayingBar(track, isPlaying, isResolving, progress, onToggle, onOpenPlayer, modifier, onNext, nextEnabled, nextLabel)
         return
     }
-    if (YouTubeMusicDetailDock(track, isPlaying, isResolving, progress, onToggle, onOpenPlayer, modifier)) return
+    if (YouTubeMusicDetailDock(track, isPlaying, isResolving, progress, onToggle, onOpenPlayer, modifier, onNext, nextEnabled, nextLabel)) return
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -75,6 +85,15 @@ internal fun AlbumNowPlayingDock(
                 animated = animated,
                 onToggle = onToggle
             )
+            if (onNext != null) {
+                IconButton(onClick = onNext, enabled = nextEnabled) {
+                    Icon(
+                        Icons.Rounded.SkipNext,
+                        contentDescription = nextLabel.ifBlank { LocalLevyraStrings.current.next },
+                        tint = if (nextEnabled) LevyraText else LevyraMuted.copy(alpha = 0.4f)
+                    )
+                }
+            }
         }
         LevyraDockProgress(progress = progress)
     }

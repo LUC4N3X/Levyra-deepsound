@@ -241,7 +241,8 @@ internal fun rememberTrackShelfItems(
 @Composable
 internal fun rememberAlbumShelfItems(albums: List<AlbumHit>, onOpen: (AlbumHit) -> Unit): List<StudioShelfItem> {
     val open by rememberUpdatedState(onOpen)
-    return remember(albums) {
+    val quickActions = LocalCollectionQuickActions.current
+    return remember(albums, quickActions) {
         albums.mapIndexed { index, album ->
             StudioShelfItem(
                 key = "$index-${album.browseId.ifBlank { album.title + "|" + album.artist }}",
@@ -252,7 +253,7 @@ internal fun rememberAlbumShelfItems(albums: List<AlbumHit>, onOpen: (AlbumHit) 
                 round = false,
                 artwork = { modifier, highRes -> StudioRemoteArtwork(album.thumbnailUrl, album.title, modifier, highRes) },
                 onClick = { open(album) },
-                onLongClick = null
+                onLongClick = quickActions?.album(album)
             )
         }
     }

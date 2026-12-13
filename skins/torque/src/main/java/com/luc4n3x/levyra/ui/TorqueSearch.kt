@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -96,6 +97,7 @@ internal fun TorquePlaylistHitRow(
     onDownload: (com.luc4n3x.levyra.domain.PlaylistHit) -> Unit
 ) {
     val strings = LocalLevyraStrings.current
+    val quickActions = LocalCollectionQuickActions.current
     androidx.compose.foundation.lazy.LazyRow(
         modifier = Modifier.recentSearchesBleed(RecentSearchGutter),
         contentPadding = PaddingValues(horizontal = RecentSearchGutter),
@@ -108,7 +110,12 @@ internal fun TorquePlaylistHitRow(
         ) { index, playlist ->
             Column(
                 Modifier.width(164.dp).background(LevyraPanel)
-                    .clickable(onClickLabel = strings.open, role = Role.Button) { onOpen(playlist) }
+                    .combinedClickable(
+                        onClickLabel = strings.open,
+                        role = Role.Button,
+                        onLongClick = quickActions?.playlist(playlist),
+                        onClick = { onOpen(playlist) }
+                    )
             ) {
                 Box(Modifier.size(164.dp).background(LevyraPanelSoft)) {
                     if (playlist.thumbnailUrl.isNotBlank()) AsyncImage(playlist.thumbnailUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().clearAndSetSemantics { })

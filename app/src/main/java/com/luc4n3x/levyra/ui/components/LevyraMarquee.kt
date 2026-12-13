@@ -18,6 +18,10 @@ import androidx.compose.ui.unit.dp
 
 private val MarqueeEdgeFade = 12.dp
 
+private class MarqueeOverflow {
+    var value: Boolean = false
+}
+
 internal object LevyraMarqueeSpec {
     const val ListIterations = 3
     const val ListDelayMillis = 2_000
@@ -36,9 +40,12 @@ fun Modifier.levyraMarquee(
     velocity: Dp = LevyraMarqueeSpec.Velocity
 ): Modifier {
     if (!enabled) return this
+    val overflow = MarqueeOverflow()
     return this
         .layout { measurable, constraints ->
             val edgePx = edgeFade.roundToPx()
+            overflow.value = constraints.hasBoundedWidth &&
+                measurable.maxIntrinsicWidth(constraints.maxHeight) > constraints.maxWidth + edgePx * 2
             val placeable = measurable.measure(
                 constraints.copy(
                     minWidth = if (constraints.minWidth > 0) constraints.minWidth + edgePx * 2 else 0,
@@ -53,8 +60,15 @@ fun Modifier.levyraMarquee(
         .preferredFrameRate(FrameRateCategory.Normal)
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithCache {
-            val edgeFraction = if (size.width > 0f) (edgeFade.toPx() / size.width).coerceIn(0f, 0.5f) else 0f
-            val mask = Brush.horizontalGradient(
+            val edgeFraction = if (size.width > 0f) (edgeFade.toPx() / size.width).coerceIn(0f, 0.25f) else 0f
+            val scrollingMask = Brush.horizontalGradient(
+                0f to Color.Transparent,
+                edgeFraction to Color.Black,
+                1f - edgeFraction * 2f to Color.Black,
+                1f - edgeFraction to Color.Transparent,
+                1f to Color.Transparent
+            )
+            val fittingMask = Brush.horizontalGradient(
                 0f to Color.Transparent,
                 edgeFraction to Color.Black,
                 1f - edgeFraction to Color.Black,
@@ -62,7 +76,7 @@ fun Modifier.levyraMarquee(
             )
             onDrawWithContent {
                 drawContent()
-                drawRect(brush = mask, blendMode = BlendMode.DstIn)
+                drawRect(brush = if (overflow.value) scrollingMask else fittingMask, blendMode = BlendMode.DstIn)
             }
         }
         .basicMarquee(iterations = iterations, repeatDelayMillis = repeatDelayMillis, initialDelayMillis = initialDelayMillis, velocity = velocity)

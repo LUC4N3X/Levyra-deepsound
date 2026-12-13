@@ -1,7 +1,6 @@
 package com.luc4n3x.levyra.ui
 
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
-import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -127,6 +126,8 @@ internal fun PlaylistHitOverlay(
     preview: PlaylistHitPreview,
     currentTrack: Track?,
     isPlaying: Boolean,
+    isResolving: Boolean = false,
+    playbackProgress: () -> Float = { 0f },
     favoriteIds: Set<String>,
     downloadedTrackIds: Set<String>,
     downloadProgressByTrackId: Map<String, Int>,
@@ -172,6 +173,7 @@ internal fun PlaylistHitOverlay(
             PlaylistHitNowPlayingDock(
                 preview = preview, track = track, isPlaying = isPlaying,
                 onTogglePlayback = onTogglePlayback, onOpenPlayer = onOpenPlayer, onPlayTrack = onPlayTrack,
+                isResolving = isResolving, progress = playbackProgress, animated = animationsEnabled,
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
@@ -316,6 +318,9 @@ internal fun PlaylistHitOverlay(
                 onTogglePlayback = onTogglePlayback,
                 onOpenPlayer = onOpenPlayer,
                 onPlayTrack = onPlayTrack,
+                isResolving = isResolving,
+                progress = playbackProgress,
+                animated = animationsEnabled,
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
@@ -580,16 +585,7 @@ private fun PlaylistHitTopBar(
                         leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
-                            val id = preview.hit.playlistId.ifBlank { preview.hit.browseId.removePrefix("VL") }
-                            val text = buildString {
-                                append(preview.hit.title)
-                                if (id.isNotBlank()) append("\nhttps://music.youtube.com/playlist?list=").append(id)
-                            }
-                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, text)
-                            }
-                            context.startActivity(Intent.createChooser(intent, strings.share))
+                            sharePlaylistHit(context, preview.hit, strings)
                         }
                     )
                 }
@@ -606,6 +602,9 @@ private fun PlaylistHitNowPlayingDock(
     onTogglePlayback: () -> Unit,
     onOpenPlayer: () -> Unit,
     onPlayTrack: (Track) -> Unit,
+    isResolving: Boolean,
+    progress: () -> Float,
+    animated: Boolean,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalLevyraStrings.current
@@ -615,6 +614,9 @@ private fun PlaylistHitNowPlayingDock(
     LibraryNowPlayingDock(
         track = track,
         isPlaying = isPlaying,
+        isResolving = isResolving,
+        progress = progress(),
+        animated = animated,
         onToggle = onTogglePlayback,
         onOpen = onOpenPlayer,
         onNext = onNext,
@@ -622,7 +624,7 @@ private fun PlaylistHitNowPlayingDock(
         nextLabel = nextTrack?.let { "${strings.next}: ${it.title}" }.orEmpty(),
         modifier = modifier
             .navigationBarsPadding()
-            .padding(14.dp)
+            .padding(start = 18.dp, end = 18.dp, bottom = 14.dp)
     )
 }
 

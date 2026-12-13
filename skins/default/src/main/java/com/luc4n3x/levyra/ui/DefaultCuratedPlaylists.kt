@@ -148,10 +148,16 @@ internal fun DefaultCuratedPlaylistCard(item: YoutubeMusicHomeItem, artworkMotio
     val subtitle = remember(item.subtitle) { monoWithoutYoutube(item.subtitle) }
     var failed by remember(item.thumbnailUrl) { mutableStateOf(false) }
     val transformSource = rememberCardTransformSource(item.thumbnailUrl, CuratedArtCorner)
+    val quickActions = LocalCollectionQuickActions.current
     Column(
         modifier
             .cardTransformTrigger(transformSource)
-            .levyraPressable(onClick = onClick, pressedScale = LevyraPressScale.Tile, role = Role.Button)
+            .levyraPressable(
+                onClick = onClick,
+                pressedScale = LevyraPressScale.Tile,
+                role = Role.Button,
+                onLongClick = item.playlist?.let { playlist -> quickActions?.playlist(playlist) }
+            )
             .semantics(mergeDescendants = true) { contentDescription = listOf(item.title, subtitle).filter(String::isNotBlank).joinToString(", ") }
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).cardTransformArtwork(transformSource).clip(CuratedArtShape).background(scheme.surfaceContainerHighest)) {

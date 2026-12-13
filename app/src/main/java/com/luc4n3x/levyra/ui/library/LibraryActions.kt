@@ -1233,11 +1233,13 @@ internal fun PlaylistReorderRow(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun LibraryNowPlayingDock(
     track: Track,
     isPlaying: Boolean,
+    isResolving: Boolean,
+    progress: Float,
+    animated: Boolean,
     onToggle: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1245,50 +1247,19 @@ internal fun LibraryNowPlayingDock(
     nextEnabled: Boolean = true,
     nextLabel: String = ""
 ) {
-    val strings = LocalLevyraStrings.current
-    if (com.luc4n3x.levyra.ui.theme.LevyraIsSpotify) {
-        com.luc4n3x.levyra.ui.SpotifyNowPlayingBar(track, isPlaying, false, -1f, onToggle, onOpen, modifier, onNext, nextEnabled, nextLabel)
-        return
-    }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .levyraDockSurface()
-            .combinedClickable(onClick = onOpen)
-            .height(64.dp)
-            .padding(start = 10.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LibraryArtwork(
-            track.largeThumbnailUrl.ifBlank { track.thumbnailUrl },
-            track.title,
-            Modifier.size(44.dp),
-            LevyraCardDesign.ThumbShape,
-            false
-        )
-        Spacer(Modifier.width(12.dp))
-        LevyraRowText(
-            title = track.title,
-            subtitle = track.artist,
-            modifier = Modifier.weight(1f), explicit = track.explicit)
-        IconButton(onClick = onToggle) {
-            Icon(
-                if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                contentDescription = if (isPlaying) strings.pause else strings.play,
-                tint = LevyraText,
-                modifier = Modifier.size(28.dp)
-            )
-        }
-        if (onNext != null) {
-            IconButton(onClick = onNext, enabled = nextEnabled) {
-                Icon(
-                    Icons.Rounded.SkipNext,
-                    contentDescription = nextLabel.ifBlank { strings.next },
-                    tint = if (nextEnabled) LevyraText else LevyraMuted.copy(alpha = 0.4f)
-                )
-            }
-        }
-    }
+    com.luc4n3x.levyra.ui.AlbumNowPlayingDock(
+        track = track,
+        isPlaying = isPlaying,
+        isResolving = isResolving,
+        progress = progress,
+        animated = animated,
+        onToggle = onToggle,
+        onOpenPlayer = onOpen,
+        modifier = modifier,
+        onNext = onNext,
+        nextEnabled = nextEnabled,
+        nextLabel = nextLabel
+    )
 }
 
 internal fun LibraryCategory.libraryLabel(strings: LevyraStrings): String = when (this) {

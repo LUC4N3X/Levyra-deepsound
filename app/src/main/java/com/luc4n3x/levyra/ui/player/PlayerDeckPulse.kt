@@ -1,6 +1,9 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.ui.player
 
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.getValue
@@ -122,6 +125,8 @@ private const val NightDomeResting = 0.58f
 private const val NightFootCorner = 0.07f
 private const val NightScrimStart = 0.42f
 private const val NightScrimAlpha = 0.86f
+private const val NightScrimHeadlineAlpha = 0.7f
+private val NightScrimFade = 72.dp
 private const val NightFloorDepth = 0.9f
 private const val NightSkyAlphaPlaying = 0.34f
 private const val NightSkyAlphaResting = 0.16f
@@ -392,6 +397,7 @@ private fun NightStage(
     val reactive = playing && animated && decorative
     val signal = VisualizerAudioProcessor.waveformState.collectAsStateWithLifecycle()
     val level = remember { NightSignalLevel() }
+    val headlineTop = remember { mutableFloatStateOf(-1f) }
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.Center) {
         val side = minOf(maxWidth, maxHeight, artworkCap)
         Box(modifier = Modifier.size(side), contentAlignment = Alignment.BottomCenter) {
@@ -436,9 +442,15 @@ private fun NightStage(
                         clip = true
                     }
                     .drawBehind {
+                        val top = headlineTop.floatValue
+                        val anchor = if (top >= 0f) top / size.height else 1f
+                        val fade = NightScrimFade.toPx() / size.height
+                        val start = minOf(NightScrimStart, (anchor - fade).coerceAtLeast(0f))
+                        val settle = maxOf(start + 0.001f, minOf(anchor, 0.999f))
                         drawRect(
                             Brush.verticalGradient(
-                                NightScrimStart to Color.Transparent,
+                                start to Color.Transparent,
+                                settle to Color.Black.copy(alpha = NightScrimHeadlineAlpha),
                                 1f to Color.Black.copy(alpha = NightScrimAlpha),
                                 startY = 0f,
                                 endY = size.height
@@ -457,6 +469,7 @@ private fun NightStage(
                 onToggleFavorite = onToggleFavorite,
                 modifier = headlineModifier
                     .fillMaxWidth()
+                    .onPlaced { headlineTop.floatValue = it.positionInParent().y }
                     .padding(
                         horizontal = LevyraPlayerDesign.SpaceLg,
                         vertical = if (compact) LevyraPlayerDesign.SpaceMd else LevyraPlayerDesign.SpaceXl
