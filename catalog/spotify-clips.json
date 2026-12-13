@@ -928,6 +928,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f842f4032e4b7aa6d88e8b877d4216f8ddb8381f"
   },
   {
+   "id": "levyra-ec81c9a2aa0e07366fc4",
+   "genre": "dance-party",
+   "title": "Good Girl",
+   "artist": "Cloonee, Prospa, Tristan Henry",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a3c886ee9b32417992f8839a",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/04f523b582da47fa9f399b1f1f3462e1.cnvs.mp4",
+   "spotifyTrackId": "263Ecah3YA4hVZHxR2Ex9p",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
+  },
+  {
    "id": "levyra-d0c6a3df6261d6950c9d",
    "genre": "dance-party",
    "title": "Pump It Up",
@@ -948,14 +958,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
-   "id": "levyra-ec81c9a2aa0e07366fc4",
+   "id": "levyra-7e8226d7a02f6f0a7d93",
    "genre": "dance-party",
-   "title": "Good Girl",
-   "artist": "Cloonee, Prospa, Tristan Henry",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a3c886ee9b32417992f8839a",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7MdlXmq2HViAJWo9cf30sR/video/04f523b582da47fa9f399b1f1f3462e1.cnvs.mp4",
-   "spotifyTrackId": "263Ecah3YA4hVZHxR2Ex9p",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
+   "title": "Set Me Free",
+   "artist": "Nic Fanciulli, Robert Courtois",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
+   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
   },
   {
    "id": "levyra-eb856260d385e91e9a37",
@@ -968,16 +978,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
   },
   {
-   "id": "levyra-046114c2c1e1bb7281bc",
-   "genre": "dance-party",
-   "title": "Give It To Me - Full Vocal Mix",
-   "artist": "Matt Sassari",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
-   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
-  },
-  {
    "id": "levyra-032fa13818ecee393548",
    "genre": "dance-party",
    "title": "World Hold On - FISHER Rework",
@@ -988,24 +988,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
   },
   {
-   "id": "levyra-7e8226d7a02f6f0a7d93",
+   "id": "levyra-046114c2c1e1bb7281bc",
    "genre": "dance-party",
-   "title": "Set Me Free",
-   "artist": "Nic Fanciulli, Robert Courtois",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
-   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
-  },
-  {
-   "id": "levyra-8739c72808e270fed5b2",
-   "genre": "dance-party",
-   "title": "Vois sur ton chemin - Techno Mix",
-   "artist": "BENNETT",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
-   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
+   "title": "Give It To Me - Full Vocal Mix",
+   "artist": "Matt Sassari",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
+   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1028,14 +1018,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
-   "id": "levyra-9a72aa8d0bf7874d8d34",
+   "id": "levyra-8739c72808e270fed5b2",
    "genre": "dance-party",
-   "title": "HIGHJACK (right back)",
-   "artist": "Alok, Łaszewo, A$AP Rocky",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
-   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
+   "title": "Vois sur ton chemin - Techno Mix",
+   "artist": "BENNETT",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
+   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
   },
   {
    "id": "levyra-e32935668cb20681852b",
@@ -1048,14 +1038,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/07ca5d41f53802807fd40d2778e66f633a2f3b8b"
   },
   {
-   "id": "levyra-160b04826b9bbb641a14",
+   "id": "levyra-9a72aa8d0bf7874d8d34",
    "genre": "dance-party",
-   "title": "Baby Don't Hurt Me",
-   "artist": "David Guetta, Anne-Marie, Coi Leray",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a8a4505a1019753229042303",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1Cs0zKBU1kc0i8ypK3B9ai/video/c5218566ce9b44568782b5098005ce67.cnvs.mp4",
-   "spotifyTrackId": "3BKD1PwArikchz2Zrlp1qi",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/61ca04212592c397c7a20cfadb886fa0c94d7584"
+   "title": "HIGHJACK (right back)",
+   "artist": "Alok, Łaszewo, A$AP Rocky",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
+   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1543,7 +1533,7 @@
    "title": "NOT DONE YET",
    "artist": "Tkandz",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cf844d810773b50571fe0289",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Uwx6qzRn0kA9sz6cCDpBO/video/928ff40d1e344845bf73f3b119c20a74.cnvs.mp4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Uwx6qzRn0kA9sz6cCDpBO/video/144e387b2d5c485981b3a46cfab4f6df.cnvs.mp4",
    "spotifyTrackId": "4KennPL81X3O5OM0HyL9Eh",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/867df49be6b54fbfa9e56cc0c67d6787e8698b5f"
   },
