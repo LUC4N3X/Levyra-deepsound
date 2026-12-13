@@ -2386,7 +2386,7 @@ internal fun LevyraPlaylistDetailScreen(
                                     isPlaying = containsCurrent && state.isPlaying,
                                     actions = PlaylistAlbumRowActions(
                                         onPlay = { viewModel.playPlaylistItems(playlist.id, key, arrangeItems = playInDisplayOrder) },
-                                        onOpenAlbum = if (localMode) null else ({ viewModel.openPlaylistAlbum(entry) }),
+                                        onOpenAlbum = if (localMode) null else { { viewModel.openPlaylistAlbum(entry) } },
                                         onLongClick = startSelection,
                                         onPlayNext = { viewModel.playTracksNext(entry.tracks) },
                                         onAddToQueue = { viewModel.addTracksToQueue(entry.tracks) },

@@ -23,6 +23,7 @@ import com.luc4n3x.levyra.ui.i18n.LocalModeCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -120,6 +121,7 @@ internal fun LocalModeHomeScreen(
     var showCreatePlaylistDialog by remember { mutableStateOf(false) }
     var addToPlaylistTarget by remember { mutableStateOf<Track?>(null) }
     var tagEditorTarget by remember { mutableStateOf<LocalMediaEntity?>(null) }
+    val listState = rememberLazyListState()
 
     val detailTarget = remember(detailType, detailKey) { LocalModeDetailTarget.of(detailType, detailKey) }
     val openDetail: (LocalModeDetailTarget?) -> Unit = { target ->
@@ -195,6 +197,7 @@ internal fun LocalModeHomeScreen(
             state = state,
             projection = projection,
             activeTab = activeTab,
+            listState = listState,
             bottomPadding = bottomPadding,
             actions = LocalModeHomeActions(
                 onSelectTab = { activeTabName = it.name },
@@ -348,12 +351,12 @@ private fun LocalModeHomeList(
     state: LevyraUiState,
     projection: LocalModeHomeProjection,
     activeTab: LocalModeHomeTab,
+    listState: LazyListState,
     bottomPadding: Dp,
     actions: LocalModeHomeActions
 ) {
     val library = state.localLibrary
     val scope = rememberCoroutineScope()
-    val listState = rememberLazyListState()
     val gutter = localModeHorizontalGutter()
     val leadingItemCount = remember(
         library.permissionGranted,
