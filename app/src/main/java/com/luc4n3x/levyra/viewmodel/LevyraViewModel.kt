@@ -5935,9 +5935,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     fun exportPlaylistHit(playlist: PlaylistHit) {
         val playlistId = playlist.playlistId.ifBlank { return }
         viewModelScope.launch {
-            val tracks = runCatchingPreservingCancellation {
-                playlistLibrary.playlistHitTracks(playlist, REMOTE_PLAYLIST_TRACK_LIMIT)
-            }.onFailure { Timber.w(it, "playlist batch download lookup failed") }.getOrNull().orEmpty()
+            val content = runCatchingPreservingCancellation {
+                playlistLibrary.playlistHitContent(playlist, REMOTE_PLAYLIST_TRACK_LIMIT)
+            }.onFailure { Timber.w(it, "playlist batch download lookup failed") }.getOrNull()
+            val tracks = content?.tracks.orEmpty()
             if (tracks.isEmpty()) {
                 _state.update { it.copy(offlineExportMessage = playlistBatchUnavailableMessage()) }
                 return@launch
@@ -5945,8 +5946,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             startBatchDownload(
                 kind = BatchDownloadKind.Playlist,
                 canonicalId = playlistId,
-                title = playlist.title,
-                artworkUrl = playlist.thumbnailUrl,
+                title = content?.hit?.title ?: playlist.title,
+                artworkUrl = content?.hit?.thumbnailUrl ?: playlist.thumbnailUrl,
                 tracks = tracks
             )
         }
@@ -5956,7 +5957,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         if (playlist.playlistId.isBlank()) return
         viewModelScope.launch {
             val tracks = runCatchingPreservingCancellation {
-                playlistLibrary.playlistHitTracks(playlist, REMOTE_PLAYLIST_TRACK_LIMIT)
+                playlistLibrary.playlistHitContent(playlist, REMOTE_PLAYLIST_TRACK_LIMIT).tracks
             }.onFailure { Timber.w(it, "playlist playback lookup failed") }.getOrNull().orEmpty()
             if (tracks.isEmpty()) {
                 _state.update { it.copy(searchError = playlistBatchUnavailableMessage()) }
