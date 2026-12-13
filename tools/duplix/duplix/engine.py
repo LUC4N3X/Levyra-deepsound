@@ -62,7 +62,7 @@ class DuplixEngine:
         self._config = config
         self._gateway = gateway
         self._now = now_utc or datetime.now(UTC)
-        self._prepared_cache: dict[tuple[int, str, str], PreparedIssue] = {}
+        self._prepared_cache: dict[tuple[int, str, int, str], PreparedIssue] = {}
         self._label_ensured = False
 
     @property
@@ -72,7 +72,7 @@ class DuplixEngine:
     def _prepare(self, issue: IssueRecord) -> PreparedIssue:
         key = (issue.number, issue.title, len(issue.body), issue.body[:128])
         cached = self._prepared_cache.get(key)
-        if cached is not None and cached.record.body == issue.body:
+        if cached is not None and cached.record == issue:
             return cached
         prepared = prepare_issue(issue, self._config)
         self._prepared_cache[key] = prepared
