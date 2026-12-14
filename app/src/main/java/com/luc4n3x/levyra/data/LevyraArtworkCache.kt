@@ -124,6 +124,7 @@ object LevyraArtworkCache {
                 }
                 val fetchStrategy = ArtworkFetchStrategy(diskCache = { diskCache })
                 ImageLoader.Builder(appContext)
+                    .interceptorCoroutineContext(Dispatchers.Default)
                     .components {
                         add(OkHttpNetworkFetcherFactory(concurrentRequestStrategy = { fetchStrategy }))
                         add(com.luc4n3x.levyra.data.editorial.EditorialCoverInterceptor())
