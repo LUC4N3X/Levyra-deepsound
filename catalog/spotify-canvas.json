@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T06:49:28Z",
+  "generatedAt": "2026-12-14T12:34:25Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -334,7 +334,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -581,6 +581,13 @@
       "artist": "Wizzard",
       "album": "I Wish It Could Be Christmas Everyday",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/8739b72299894c1289c7168bd0e6f731.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1167,7 +1174,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
+      "album": "A Pentatonix Christmas Deluxe",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -1209,7 +1216,7 @@
     {
       "song": "Es schneit",
       "artist": "Rolf Zuckowski",
-      "album": "Winterkinder ...auf der Suche nach Weihnachten",
+      "album": "In der Weihnachtsbäckerei",
       "url": "https://canvaz.scdn.co/upload/artist/2qn4hIXsvRUyFoboMi31XB/video/e026ebf978704e85acbc6301fd2888e7.cnvs.mp4",
       "scope": "track"
     },
@@ -1740,7 +1747,7 @@
     },
     {
       "song": "Gourmet",
-      "artist": "Young Multi",
+      "artist": "Young Multi, Bedoes 2115",
       "album": "Lost Media",
       "url": "https://canvaz.scdn.co/upload/licensor/1CtAbSR0RBWfFbhk73PWQR/video/0b5d5226ba0f4517a0587049ff78dcc7.cnvs.mp4",
       "scope": "track"
@@ -1754,7 +1761,7 @@
     },
     {
       "song": "shadow!",
-      "artist": "Young Multi",
+      "artist": "Young Multi, OKI",
       "album": "Lost Media",
       "url": "https://canvaz.scdn.co/upload/licensor/1CtAbSR0RBWfFbhk73PWQR/video/1bbf808a6f1b46bdba8e76d1b67a8139.cnvs.mp4",
       "scope": "track"
@@ -1817,7 +1824,7 @@
     },
     {
       "song": "JB",
-      "artist": "Young Multi",
+      "artist": "Young Multi, bambi",
       "album": "Lost Media",
       "url": "https://canvaz.scdn.co/upload/licensor/1CtAbSR0RBWfFbhk73PWQR/video/5526df31b04d42a3a4ffa841ae9beacf.cnvs.mp4",
       "scope": "track"
@@ -2233,13 +2240,6 @@
       "artist": "Just D",
       "album": "Juligen",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/1b23a0596a36408284a25b7540b690c7.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4364,10 +4364,24 @@
       "scope": "track"
     },
     {
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/cefb3b9220194031b4f550c995b539fd.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4387,7 +4401,7 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
+      "album": "Stay with You",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
@@ -4506,7 +4520,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4564,6 +4578,13 @@
       "artist": "Olivia Dean",
       "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/2c92898d3bcd432abbecf16a85706f90.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Iris",
+      "artist": "The Goo Goo Dolls",
+      "album": "Dizzy up the Girl",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4648,13 +4669,6 @@
       "artist": "Disco Lines, Tinashe",
       "album": "No Broke Boys",
       "url": "https://canvaz.scdn.co/upload/artist/5Kmr0b3ip8g9P2i0dLTC3Z/video/30c98b7be77748d9b69f8cafb5a8dc99.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Run Rudolph Run",
-      "artist": "Chuck Berry",
-      "album": "Chuck Berry - Rock n Roll",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4819,6 +4833,13 @@
       "scope": "track"
     },
     {
+      "song": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "album": "Chuck Berry - Rock n Roll",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Janice STFU",
       "artist": "Drake",
       "album": "ICEMAN",
@@ -4940,7 +4961,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -5052,7 +5073,7 @@
     {
       "song": "Que Locura Enamorarme De Ti",
       "artist": "Eddie Santiago",
-      "album": "De Verdad (15 Super Exitos)",
+      "album": "Lluvia (Baile Total)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/cd85b539958d4cb3ac81484fcdaad0e6.cnvs.mp4",
       "scope": "track"
     },
@@ -5827,10 +5848,24 @@
       "scope": "track"
     },
     {
+      "song": "STORTA",
+      "artist": "IRBIS37",
+      "album": "STORTA",
+      "url": "https://canvaz.scdn.co/upload/artist/2u9Wpl7T6gCu1t3ymd6aXL/video/e33bfeb5d54944da91396983968ae815.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "LA CURA (con Salmo)",
       "artist": "Pitta, Salmo",
       "album": "LA CURA (con Salmo)",
       "url": "https://canvaz.scdn.co/upload/artist/33KV7opyVMdhw1rHHckMDT/video/dbf30fa0f5c942bf9152ed04f1501c8c.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "LUPO SOLITARIO",
+      "artist": "LILCR, Ay Mazza",
+      "album": "LUPO SOLITARIO",
+      "url": "https://canvaz.scdn.co/upload/artist/44pyDZDAHZP2Tt0kcPHK1S/video/36b06da869f04dd88ef21319c71238c1.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5894,6 +5929,13 @@
       "artist": "Los Yakis",
       "album": "LOLA",
       "url": "https://canvaz.scdn.co/upload/artist/0IeW4k5OZdeYhrqtILPrb1/video/c542b35fca23425980f95b0600b8457f.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Si Camelo",
+      "artist": "Angeliyo El Blanco",
+      "album": "Si Camelo",
+      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/31178af14da84c6fb295337837f61afe.cnvs.mp4",
       "scope": "track"
     },
     {
