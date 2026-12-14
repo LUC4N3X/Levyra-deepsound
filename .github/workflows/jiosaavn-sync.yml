@@ -255,6 +255,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0"; then
               break
             fi

@@ -94,6 +94,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then
@@ -173,6 +174,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then
@@ -252,6 +254,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then
@@ -332,6 +335,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then
@@ -445,6 +449,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then
@@ -537,6 +542,7 @@ jobs:
           for attempt in 1 2 3; do
             if "${SDKMANAGER}" --channel=3 \
               "platforms;android-37.0" \
+              "platforms;android-37.1" \
               "build-tools;36.0.0" \
               "ndk;28.2.13676358" \
               "cmake;3.22.1"; then

@@ -86,7 +86,6 @@ def validate_rendered_metadata(text: str, version: str, version_code: int, commi
         f"    commit: {commit}\n",
         f"CurrentVersion: {version}\n",
         f"CurrentVersionCode: {version_code}\n",
-        '    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"\n',
         "      - levyraFdroidBuild=true\n",
         "AllowedAPKSigningKeys: \n",
         "UpdateCheckData: \n",
@@ -94,6 +93,14 @@ def validate_rendered_metadata(text: str, version: str, version_code: int, commi
     missing = [line.rstrip("\n") for line in required_lines if line not in text]
     if missing:
         raise MetadataError("Missing required F-Droid metadata: " + ", ".join(missing))
+    supported_prebuilds = {
+        '    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"\n',
+        '    prebuild: sdkmanager "platforms;android-37.0" "platforms;android-37.1" \n'
+        '      "build-tools;36.0.0"\n',
+    }
+    prebuilds = re.findall(r"^    prebuild:[^\n]*\n(?: {6}[^\n]*\n)*", text, re.MULTILINE)
+    if len(prebuilds) != 1 or prebuilds[0] not in supported_prebuilds:
+        raise MetadataError("F-Droid metadata must use one canonical SDK prebuild command")
     if text.count("Builds:\n") != 1 or text.count("  - versionName:") != 1:
         raise MetadataError("The submission must contain exactly one Levyra build")
     if "\r" in text:
