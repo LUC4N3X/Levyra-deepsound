@@ -30,6 +30,9 @@
   retrigger before changing code.
 
 ## Git hygiene
+- The Gradle 9.9.4 Dependabot update in #1602 rewrote both Windows wrappers
+  with CRLF without changing their commands. Keep the scripts normalized to
+  LF in Git so the branch passes `git diff --check` on Linux.
 - Parallel sessions share the main checkout: use one worktree per task.
 - Never `git stash` in a worktree; use a throwaway detached worktree to test a
   clean base.
