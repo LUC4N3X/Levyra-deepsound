@@ -25,7 +25,7 @@ Builds:
     subdir: app
     gradle:
       - yes
-    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+    prebuild: sdkmanager "platforms;android-37.0" "platforms;android-37.1" "build-tools;36.0.0"
     scanignore:
       - app/build.gradle.kts
     scandelete:

@@ -33,8 +33,24 @@ class FdroidMetadataTest(unittest.TestCase):
         self.assertIn(f"    commit: {self.COMMIT}\n", rendered)
         self.assertIn(f"CurrentVersion: {version}\n", rendered)
         self.assertIn(f"CurrentVersionCode: {version_code}\n", rendered)
+        self.assertIn(
+            '    prebuild: sdkmanager "platforms;android-37.0" "platforms;android-37.1" "build-tools;36.0.0"\n',
+            rendered,
+        )
         self.assertEqual(1, rendered.count("  - versionName:"))
         self.assertNotIn("@", rendered)
+
+    def test_release_retry_preserves_the_legacy_sdk_prebuild(self) -> None:
+        source = metadata.DEFAULT_TEMPLATE.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            template = Path(directory) / "legacy.yml.in"
+            template.write_text(source.replace(' "platforms;android-37.1"', ""), encoding="utf-8")
+            rendered = metadata.render_metadata(metadata.DEFAULT_PROPERTIES, template, self.COMMIT)
+            self.assertIn('    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"\n', rendered)
+
+            template.write_text(source.replace("android-37.1", "android-37.2"), encoding="utf-8")
+            with self.assertRaisesRegex(metadata.MetadataError, "canonical SDK prebuild command"):
+                metadata.render_metadata(metadata.DEFAULT_PROPERTIES, template, self.COMMIT)
 
     def test_check_detects_the_rewritemeta_spacing_regression(self) -> None:
         rendered = metadata.render_metadata(
