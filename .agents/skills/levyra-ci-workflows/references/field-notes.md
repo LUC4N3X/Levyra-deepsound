@@ -5,7 +5,9 @@
   for compilation. Install both 37.0 and 37.1 in Android jobs because the
   library modules still compile with 37.0. The APK keeps minSdk 26 and
   targetSdk 37. The F-Droid renderer also accepts the 37.0-only command in
-  templates selected for retries of earlier releases.
+  templates selected for retries of earlier releases. Use the existing
+  whitespace marker for the line break that `fdroid rewritemeta` emits in
+  the two-platform prebuild command.
 - Never pass `--no-daemon`; keep the daemon warm and reuse the same checkout.
 - If Gradle reports "The supplied javaHome seems to be invalid" after a JDK
   update, an idle daemon still points at the removed JDK: stop the stale Gradle

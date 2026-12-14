@@ -94,10 +94,11 @@ def validate_rendered_metadata(text: str, version: str, version_code: int, commi
     if missing:
         raise MetadataError("Missing required F-Droid metadata: " + ", ".join(missing))
     supported_prebuilds = {
-        '    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"',
-        '    prebuild: sdkmanager "platforms;android-37.0" "platforms;android-37.1" "build-tools;36.0.0"',
+        '    prebuild: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"\n',
+        '    prebuild: sdkmanager "platforms;android-37.0" "platforms;android-37.1" \n'
+        '      "build-tools;36.0.0"\n',
     }
-    prebuilds = [line for line in text.splitlines() if line.startswith("    prebuild:")]
+    prebuilds = re.findall(r"^    prebuild:[^\n]*\n(?: {6}[^\n]*\n)*", text, re.MULTILINE)
     if len(prebuilds) != 1 or prebuilds[0] not in supported_prebuilds:
         raise MetadataError("F-Droid metadata must use one canonical SDK prebuild command")
     if text.count("Builds:\n") != 1 or text.count("  - versionName:") != 1:
