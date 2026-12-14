@@ -175,7 +175,9 @@ val compileAppL10n = registerLevyraL10nCompile(
 
 android {
     namespace = "com.luc4n3x.levyra"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.luc4n3x.levyra"

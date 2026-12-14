@@ -34,6 +34,14 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
+      - name: Setup Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "${SDKMANAGER}" --licenses >/dev/null || true
+          "${SDKMANAGER}" "platforms;android-37.0" "platforms;android-37.1"
+
       - name: Build debug package outputs
         run: ./gradlew --no-daemon --no-configuration-cache :app:bundleDebug :app:assembleDebug --console=plain --warning-mode summary
 

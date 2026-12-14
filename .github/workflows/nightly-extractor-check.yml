@@ -188,6 +188,8 @@ jobs:
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-36" \
+            "platforms;android-37.0" \
+            "platforms;android-37.1" \
             "build-tools;36.0.0"
 
       - name: Setup Gradle before sandbox hardening
@@ -437,6 +439,8 @@ jobs:
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-36" \
+            "platforms;android-37.0" \
+            "platforms;android-37.1" \
             "build-tools;36.0.0"
 
       - name: Setup Gradle
