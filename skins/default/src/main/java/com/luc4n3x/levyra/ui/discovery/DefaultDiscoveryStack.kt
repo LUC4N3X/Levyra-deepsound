@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.ui.discovery
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.runtime.State
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -31,10 +31,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,7 +60,6 @@ import com.luc4n3x.levyra.ui.components.LevyraUtilitySeed
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.LevyraSectionHeader
 import com.luc4n3x.levyra.ui.components.levyraPressable
-import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 private val HandCorner = 28.dp
@@ -105,10 +106,9 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
         label = "discovery-hand-spread"
     )
     val sway = rememberHandSway(animationsEnabled)
-    val drag = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
+    val dragOffset = remember { mutableFloatStateOf(0f) }
     val openPx = with(LocalDensity.current) { HandOpenDistance.toPx() }
-    val dragState = rememberDraggableState { delta -> scope.launch { drag.snapTo(drag.value + delta) } }
+    val dragState = rememberDraggableState { delta -> dragOffset.floatValue += delta }
     Column(Modifier.fillMaxWidth().padding(horizontal = inset)) {
         val medallion = homeSectionMedallion(HOME_MEDALLION_DISCOVERY)
         LevyraSectionHeader(
@@ -122,15 +122,24 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
                 .padding(top = 12.dp)
                 .fillMaxWidth()
                 .heightIn(min = HandMinHeight)
-                .graphicsLayer { translationX = drag.value * HAND_DRAG_FOLLOW }
+                .graphicsLayer { translationX = dragOffset.floatValue * HAND_DRAG_FOLLOW }
                 .clip(RoundedCornerShape(HandCorner))
                 .background(Brush.horizontalGradient(listOf(colors.wash, colors.container)))
                 .draggable(
                     state = dragState,
                     orientation = Orientation.Horizontal,
                     onDragStopped = {
-                        if (abs(drag.value) > openPx) model.onOpen()
-                        if (animationsEnabled) drag.animateTo(0f, spring(dampingRatio = 0.72f, stiffness = 420f)) else drag.snapTo(0f)
+                        dragState.drag {
+                            val offset = dragOffset.floatValue
+                            if (abs(offset) > openPx) model.onOpen()
+                            if (animationsEnabled) {
+                                animate(offset, 0f, animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f)) { value, _ ->
+                                    dragOffset.floatValue = value
+                                }
+                            } else {
+                                dragOffset.floatValue = 0f
+                            }
+                        }
                     }
                 )
                 .levyraPressable(
@@ -144,7 +153,7 @@ internal fun DefaultDiscoveryStack(model: DiscoveryTeaserModel, inset: Dp, anima
                 .padding(start = 10.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DiscoveryHand(model, spread, sway, drag)
+            DiscoveryHand(model, spread, sway, dragOffset)
             DiscoveryHandCopy(model, colors, Modifier.weight(1f).padding(start = 8.dp))
         }
     }
@@ -168,7 +177,7 @@ private fun rememberHandSway(animationsEnabled: Boolean): State<Float> {
 }
 
 @Composable
-private fun DiscoveryHand(model: DiscoveryTeaserModel, spread: State<Float>, sway: State<Float>, drag: Animatable<Float, *>) {
+private fun DiscoveryHand(model: DiscoveryTeaserModel, spread: State<Float>, sway: State<Float>, dragOffset: FloatState) {
     Box(Modifier.width(HandWidth).height(HandCoverSize + 20.dp), contentAlignment = Alignment.Center) {
         HandSlots.forEach { slot ->
             val card = model.card(slot.index)
@@ -180,7 +189,7 @@ private fun DiscoveryHand(model: DiscoveryTeaserModel, spread: State<Float>, swa
                         .zIndex(if (front) 1f else 0f)
                         .size(HandCoverSize)
                         .graphicsLayer {
-                            val open = spread.value + abs(drag.value) / HandOpenDistance.toPx() * 0.4f
+                            val open = spread.value + abs(dragOffset.floatValue) / HandOpenDistance.toPx() * 0.4f
                             translationX = slot.side * 22.dp.toPx() * open
                             translationY = if (front) -4.dp.toPx() * (open - 1f) else 4.dp.toPx()
                             rotationZ = slot.side * HAND_TILT_DEGREES * open + if (front) sway.value * HAND_SWAY_DEGREES * 0.6f else sway.value * HAND_SWAY_DEGREES

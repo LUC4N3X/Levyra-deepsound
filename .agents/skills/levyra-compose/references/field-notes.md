@@ -17,6 +17,10 @@ Hard limits and traps found in Levyra Compose code.
 - Lazy keys must be unique: deduplicate by the same id the list uses as key.
 - The Default skin Home renders through the classic `HomeScreen` builder in
   `LevyraApp.kt` and through `studioHomeSections`; add sections to both.
+- In #1597, the release mapping showed a `RememberedCoroutineScope` in the
+  Discovery hand's drag `Animatable` slot. The hand now records deltas in a
+  `FloatState`. The draggable state coordinates the return animation with
+  the next gesture.
 - Shadow elevation on concave expressive shapes caused a RenderThread ANR
   (`computeConcaveShadow`); avoid shadows on those shapes.
 - Use `absoluteOffset` where the offset must ignore RTL mirroring.
