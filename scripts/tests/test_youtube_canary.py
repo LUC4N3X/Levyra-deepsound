@@ -834,7 +834,7 @@ class YoutubeCanaryTest(unittest.TestCase):
     def test_repository_canary_workflow_keeps_repair_draft_and_scoped(self):
         root = Path(__file__).resolve().parents[2]
         workflow = (root / ".github/workflows/nightly-extractor-check.yml").read_text(encoding="utf-8")
-        self.assertIn("anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df", workflow)
+        self.assertIn("anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f", workflow)
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN", workflow)
         self.assertIn("--disallowedTools Bash,WebFetch,WebSearch", workflow)
         self.assertNotIn("openrouter", workflow.lower())
