@@ -34,7 +34,6 @@ import com.luc4n3x.levyra.ui.playlistimport.playlistImportProgressLine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.combine
 import java.io.File
@@ -77,7 +76,7 @@ class PlaylistImportEngine private constructor(context: Context) {
         )
         PlaylistImportCatalog(
             repository = repository,
-            localTracks = { localLibrary.availableMedia.first().map { it.toLocalTrack() } },
+            localTracks = { localLibrary.readAvailableMedia().map { it.toLocalTrack() } },
             languageCode = ::languageCode,
             metadataSearch = metadata::search,
             youtubeSearch = { query -> repository.searchYoutubeForImport(query, 12) },

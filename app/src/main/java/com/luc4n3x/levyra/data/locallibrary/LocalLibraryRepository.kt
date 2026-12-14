@@ -22,8 +22,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -57,14 +61,16 @@ data class LocalLibraryStatus(
     val enriching: Boolean = false
 )
 
-class LocalLibraryRepository private constructor(context: Context) {
+class LocalLibraryRepository internal constructor(
+    context: Context,
+    private val database: LevyraDatabase = LevyraDatabase.get(context.applicationContext),
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+) {
     private val appContext = context.applicationContext
-    private val database = LevyraDatabase.get(appContext)
     private val dao = database.localMediaDao()
     private val scanner = LocalMediaStoreScanner(appContext)
     private val tagEditor = LocalAudioTagEditor(appContext)
     private val preferences = appContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val scanMutex = Mutex()
     private val requestLock = Any()
     private var activeJob: Job? = null
@@ -83,6 +89,10 @@ class LocalLibraryRepository private constructor(context: Context) {
     val status: StateFlow<LocalLibraryStatus> = _status.asStateFlow()
 
     val availableMedia: Flow<List<LocalMediaEntity>> = dao.observeAvailable()
+        .conflate()
+        .shareIn(scope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), replay = 1)
+
+    suspend fun readAvailableMedia(): List<LocalMediaEntity> = dao.observeAvailable().first()
 
     fun refreshPermission(): Boolean {
         val granted = scanner.hasPermission()
