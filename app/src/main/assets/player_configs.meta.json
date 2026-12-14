@@ -63,6 +63,7 @@
     "55de7e60",
     "6eded988",
     "c37d5647",
+    "1bc42161",
     "6a2b8527",
     "62fa573b",
     "32befa38"
@@ -71,31 +72,31 @@
   "counts": {
     "CANDIDATE": 11,
     "CONFIRMED": 511,
-    "CONFLICTING": 49,
+    "CONFLICTING": 50,
     "LAST_KNOWN_GOOD": 20,
     "SINGLE_SOURCE_PRIMARY": 12
   },
   "decision": "UPDATED",
-  "generatedAt": "2026-12-12T12:01:19Z",
+  "generatedAt": "2026-12-14T12:01:23Z",
   "playerCount": 543,
   "schema": 1,
   "source": "MIXED",
   "sources": {
     "faraday": {
-      "contentHash": "65196ac3cfd83fdbd42f67ba73bd619a50f34cd688a44727b22c2919858d4240",
+      "contentHash": "2599c517629f7145f91477ab9f36893ea53ab4f2882a40956220f24f9c8bc767",
       "detail": "",
-      "fetchedAt": "2026-12-12T12:01:19Z",
-      "playerCount": 588,
-      "registryUpdatedAt": "2026-12-12T05:47:41.824Z",
+      "fetchedAt": "2026-12-14T12:01:23Z",
+      "playerCount": 589,
+      "registryUpdatedAt": "2026-12-14T10:27:45.306Z",
       "role": "secondary",
       "source": "faraday",
       "status": "ok"
     },
     "zemer": {
-      "contentHash": "a5fb100c7227ec545459aaca553133919dd5852c70edc5db9f5b68dd0874f09f",
+      "contentHash": "1f888cd031bc5e70ba6f5f95556e28cddc0df64da567b947cad8d1df9274f5b1",
       "detail": "",
-      "fetchedAt": "2026-12-12T12:01:19Z",
-      "playerCount": 724,
+      "fetchedAt": "2026-12-14T12:01:23Z",
+      "playerCount": 726,
       "registryUpdatedAt": null,
       "role": "primary",
       "source": "zemer",
