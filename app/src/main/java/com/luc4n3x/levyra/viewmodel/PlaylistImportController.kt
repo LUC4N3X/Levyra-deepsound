@@ -53,6 +53,12 @@ enum class PlaylistImportStep { INPUT, READING, INCOMPLETE, MATCHING, REVIEW, SA
 enum class PlaylistImportActivity { READING, MATCHING, CHECKING, PREPARING }
 
 @Immutable
+data class PlaylistTargetOption(
+    val id: String,
+    val name: String
+)
+
+@Immutable
 data class PlaylistImportSummary(
     val playlistId: String,
     val playlistName: String,
@@ -63,7 +69,8 @@ data class PlaylistImportSummary(
     val manual: Int,
     val mergedRepeats: Int,
     val appended: Boolean,
-    val errors: Int = 0
+    val errors: Int = 0,
+    val existingDuplicates: Int = 0
 )
 
 @Immutable
@@ -101,6 +108,10 @@ data class PlaylistImportUiState(
     val focusedPosition: Int? = null,
     val manualSearch: PlaylistManualSearchState? = null,
     val committedPlaylistId: String? = null,
+    val targetPlaylistId: String? = null,
+    val targetPlaylistName: String? = null,
+    val importDuplicates: Boolean = false,
+    val targetOptions: List<PlaylistTargetOption> = emptyList(),
     val sessionId: String? = null
 ) {
     val busy: Boolean
@@ -112,7 +123,9 @@ interface PlaylistImportGateway {
 
     suspend fun commit(name: String, tracks: List<Track>, playlistId: String): Playlist
 
-    suspend fun append(playlistId: String, tracks: List<Track>)
+    suspend fun append(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean = true): Int
+
+    suspend fun existingPlaylists(): List<PlaylistTargetOption> = emptyList()
 
     fun playlistsChanged()
 
@@ -206,6 +219,38 @@ class PlaylistImportController(
 
     fun setPlaylistName(name: String) {
         _state.update { it.copy(playlistName = name.take(MAX_NAME_LENGTH)) }
+        schedulePersist()
+    }
+
+    fun loadTargetOptions() {
+        job = scope.launch {
+            val options = gateway.existingPlaylists()
+            if (options.isNotEmpty()) _state.update { it.copy(targetOptions = options) }
+        }
+    }
+
+    fun clearTargetOptions() {
+        _state.update { it.copy(targetOptions = emptyList()) }
+    }
+
+    fun selectTarget(option: PlaylistTargetOption) {
+        session = session?.copy(
+            targetPlaylistId = option.id,
+            targetPlaylistName = option.name
+        )
+        _state.update { it.copy(targetPlaylistId = option.id, targetPlaylistName = option.name, targetOptions = emptyList()) }
+        schedulePersist()
+    }
+
+    fun clearTarget() {
+        session = session?.copy(targetPlaylistId = null, targetPlaylistName = "")
+        _state.update { it.copy(targetPlaylistId = null, targetPlaylistName = null) }
+        schedulePersist()
+    }
+
+    fun setImportDuplicates(value: Boolean) {
+        session = session?.copy(importDuplicates = value)
+        _state.update { it.copy(importDuplicates = value) }
         schedulePersist()
     }
 
@@ -362,16 +407,18 @@ class PlaylistImportController(
         _state.update { it.copy(step = PlaylistImportStep.SAVING, failure = null) }
         job = scope.launch {
             val base = session ?: return@launch
-            val existingId = base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED }
-            val playlistId = base.committedPlaylistId ?: UUID.randomUUID().toString()
+            val resumeId = base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED }
+            val targetId = resumeId ?: base.targetPlaylistId
+            val playlistId = targetId ?: UUID.randomUUID().toString()
             session = base.copy(committedPlaylistId = playlistId)
             try {
                 persistNow()
                 val tracks = selection.map(::trackFor)
                 val name = current.playlistName.ifBlank { base.descriptor.title }.ifBlank { DEFAULT_NAME }
-                val committed = if (existingId != null) {
-                    gateway.append(existingId, tracks)
-                    existingId
+                var added = selection.size
+                val committed = if (targetId != null) {
+                    added = gateway.append(targetId, tracks, skipDuplicates = !base.importDuplicates)
+                    targetId
                 } else {
                     gateway.commit(name, tracks, playlistId).id
                 }
@@ -387,14 +434,15 @@ class PlaylistImportController(
                         summary = PlaylistImportSummary(
                             playlistId = committed,
                             playlistName = name,
-                            imported = selection.size,
+                            imported = added,
                             skipped = counts.skipped,
                             unresolved = counts.missing,
                             errors = counts.errors,
                             needsReview = counts.review,
                             manual = counts.manual,
                             mergedRepeats = counts.mergedRepeats,
-                            appended = existingId != null
+                            appended = targetId != null,
+                            existingDuplicates = if (targetId != null && !base.importDuplicates) selection.size - added else 0
                         )
                     )
                 }
@@ -633,6 +681,9 @@ class PlaylistImportController(
                 preference = loaded.preference,
                 playlistName = loaded.playlistName,
                 committedPlaylistId = loaded.committedPlaylistId,
+                targetPlaylistId = loaded.targetPlaylistId,
+                targetPlaylistName = loaded.targetPlaylistName.takeIf { it.isNotBlank() },
+                importDuplicates = loaded.importDuplicates,
                 failure = null
             )
         }

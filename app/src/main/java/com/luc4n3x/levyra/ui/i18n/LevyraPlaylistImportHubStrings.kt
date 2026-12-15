@@ -9,7 +9,7 @@ internal val playlistImportHubKeys = listOf(
     "filterMatched", "filterReview", "filterMissing", "filterRepeats", "statusMatched", "statusReview",
     "statusMissing", "statusSkipped", "confExact", "confExcellent", "confGood", "confReview", "confUnresolved",
     "local", "online", "repeatedNote", "collisionNote", "readyAttention", "importAction", "acceptSuggestions",
-    "mergedNote", "playlistName", "sheetSource", "sheetSelected", "sheetAlternatives", "useMatch",
+    "mergedNote", "playlistName", "importIntoExisting", "existingTarget", "changeTarget", "importDuplicatesAdd", "existingPickerTitle", "summaryDuplicates", "sheetSource", "sheetSelected", "sheetAlternatives", "useMatch",
     "searchManually", "searchLocal", "searchOnline", "searchPlaceholder", "skipTrack", "restoreAuto",
     "noResults", "whyTitle", "rTitleExact", "rTitleClose", "rTitleWeak", "rArtistExact", "rArtistPartial",
     "rArtistFeatured", "rArtistMismatch", "rAlbumSame", "rAlbumDifferent", "rDuration", "rDurationUnknown",

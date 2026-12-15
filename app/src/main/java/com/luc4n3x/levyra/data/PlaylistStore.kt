@@ -366,22 +366,24 @@ class PlaylistStore(context: Context) {
         }
     }
 
-    suspend fun addTracks(playlistId: String, tracks: List<Track>) = withContext(Dispatchers.IO) {
-        val cleanTracks = validPlaylistTracks(tracks).distinctBy { it.id }
-        if (cleanTracks.isEmpty()) return@withContext
-        val existingIds = dao.tracksOf(playlistId).mapTo(hashSetOf()) { it.trackId }
-        val pending = cleanTracks.filterNot { it.id in existingIds }
-        if (pending.isEmpty()) return@withContext
-        val now = System.currentTimeMillis()
-        val startPosition = dao.nextPosition(playlistId)
-        dao.insertTracks(pending.mapIndexed { index, track ->
-            track.toPlaylistTrackEntity(playlistId, startPosition + index, now)
-        })
-        val cover = pending.firstNotNullOfOrNull { track ->
-            track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }.takeIf(String::isNotBlank)
-        }.orEmpty()
-        if (cover.isNotBlank()) dao.updateAutomaticCover(playlistId, cover, now) else dao.touch(playlistId, now)
-    }
+    suspend fun addTracks(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean = true): Int =
+        withContext(Dispatchers.IO) {
+            val cleanTracks = validPlaylistTracks(tracks).distinctBy { it.id }
+            if (cleanTracks.isEmpty()) return@withContext 0
+            val existingIds = dao.tracksOf(playlistId).mapTo(hashSetOf()) { it.trackId }
+            val pending = if (skipDuplicates) cleanTracks.filterNot { it.id in existingIds } else cleanTracks
+            if (pending.isEmpty()) return@withContext 0
+            val now = System.currentTimeMillis()
+            val startPosition = dao.nextPosition(playlistId)
+            dao.insertTracks(pending.mapIndexed { index, track ->
+                track.toPlaylistTrackEntity(playlistId, startPosition + index, now)
+            })
+            val cover = pending.firstNotNullOfOrNull { track ->
+                track.largeThumbnailUrl.ifBlank { track.thumbnailUrl }.takeIf(String::isNotBlank)
+            }.orEmpty()
+            if (cover.isNotBlank()) dao.updateAutomaticCover(playlistId, cover, now) else dao.touch(playlistId, now)
+            pending.size
+        }
 
     suspend fun setCustomCover(playlistId: String, source: android.net.Uri, crop: PlaylistCoverCrop) =
         replaceCustomCover(playlistId) { coverStore.save(playlistId, source, crop) }
