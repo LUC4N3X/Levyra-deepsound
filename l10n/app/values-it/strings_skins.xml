@@ -235,14 +235,15 @@
     <string name="home_subtitle_similar_artists">Nuovi nomi da scoprire</string>
     <string name="home_subtitle_trending_artists">Popolari vicino a te</string>
     <string name="home_subtitle_trending_videos">Di tendenza ora</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Icona cambiata. Il launcher potrebbe impiegare qualche secondo per mostrarla.</string>
     <string name="icon_studio_apply">Usa questa icona</string>
     <string name="icon_studio_applying">Applicazione…</string>
     <string name="icon_studio_back">Indietro</string>
-    <string name="icon_studio_failed">Impossibile cambiare l'icona. Riprova.</string>
+    <string name="icon_studio_failed">Impossibile cambiare l\'icona. Riprova.</string>
     <string name="icon_studio_in_use">In uso</string>
     <string name="icon_studio_intro">Scegli come appare Levyra nella schermata Home.</string>
-    <string name="icon_studio_launcher_note">Durante il cambio dell'icona il launcher potrebbe chiudere Levyra e rimuovere il collegamento dalla schermata Home. Aggiungilo di nuovo dal cassetto delle app.</string>
+    <string name="icon_studio_launcher_note">Durante il cambio dell\'icona il launcher potrebbe chiudere Levyra e rimuovere il collegamento dalla schermata Home. Aggiungilo di nuovo dal cassetto delle app.</string>
     <string name="icon_studio_minimal">Essenziali</string>
     <string name="icon_studio_minimal_hint">Un simbolo monocromatico per schermate Home sobrie.</string>
     <string name="icon_studio_name_aurora">Aurora</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Toni</string>
     <string name="icon_studio_tones_hint">Colori tono su tono da abbinare allo sfondo.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Aspetto</string>
     <string name="mini_player_studio_artwork_shape">Forma copertina</string>
     <string name="mini_player_studio_artwork_size">Dimensione copertina</string>
