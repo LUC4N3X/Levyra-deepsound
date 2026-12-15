@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">發現新面孔</string>
     <string name="home_subtitle_trending_artists">你附近的熱門藝人</string>
     <string name="home_subtitle_trending_videos">正在流行</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">圖示已變更。啟動器可能需要幾秒鐘才會顯示。</string>
     <string name="icon_studio_apply">使用這個圖示</string>
     <string name="icon_studio_applying">正在套用…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">色調</string>
     <string name="icon_studio_tones_hint">與桌布相襯的同色系配色。</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">外觀</string>
     <string name="mini_player_studio_artwork_shape">封面形狀</string>
     <string name="mini_player_studio_artwork_size">封面尺寸</string>
