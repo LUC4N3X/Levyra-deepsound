@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">ชื่อใหม่ให้ค้นพบ</string>
     <string name="home_subtitle_trending_artists">ยอดนิยมใกล้คุณ</string>
     <string name="home_subtitle_trending_videos">มาแรงตอนนี้</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">เปลี่ยนไอคอนแล้ว ตัวเรียกใช้อาจใช้เวลาสักครู่ในการแสดง</string>
     <string name="icon_studio_apply">ใช้ไอคอนนี้</string>
     <string name="icon_studio_applying">กำลังใช้…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">โทนสี</string>
     <string name="icon_studio_tones_hint">สีโทนเดียวกันที่เข้ากับวอลเปเปอร์ของคุณ</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">รูปลักษณ์</string>
     <string name="mini_player_studio_artwork_shape">รูปทรงปก</string>
     <string name="mini_player_studio_artwork_size">ขนาดปก</string>
