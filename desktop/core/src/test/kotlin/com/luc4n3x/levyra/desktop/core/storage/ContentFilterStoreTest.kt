@@ -95,16 +95,13 @@ class ContentFilterStoreTest {
     }
 
     @Test
-    fun `two confirmed songs by an artist make the artist suspected`() {
+    fun `confirmed songs never mark other songs by the same artist name`() {
         val store = newStore()
         store.setSettings(AiMusicFilterSettings(skipAiMusic = true, includeSuspected = true))
         store.setUserLabel(track("aaaaaaaaaa1"), AiTrackLabel.USER_AI_MUSIC)
-        val other = track("aaaaaaaaaa3")
-
-        assertNull(store.rules.value.reasonFor(other))
         store.setUserLabel(track("aaaaaaaaaa2"), AiTrackLabel.USER_AI_MUSIC)
-        assertEquals(ContentFilterReason.AI_SUSPECTED, store.rules.value.reasonFor(other))
-        assertNull(store.rules.value.reasonFor(other.copy(artist = "Someone Else")))
+
+        assertNull(store.rules.value.reasonFor(track("aaaaaaaaaa3")))
     }
 
     @Test

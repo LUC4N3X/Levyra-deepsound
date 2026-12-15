@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
-import java.util.Locale
 
 @Serializable
 data class StoredBlockedTrack(
@@ -52,7 +51,7 @@ data class ContentFilterData(
     val records: List<AiTrackRecord>
         get() = aiLabels.mapNotNull { stored ->
             AiTrackLabel.fromStorage(stored.label)?.let { label ->
-                AiTrackRecord(stored.trackKey, label, stored.primaryArtistId.ifBlank { desktopArtistKey(stored.artist) }, stored.title, stored.artist, stored.updatedAt)
+                AiTrackRecord(stored.trackKey, label, stored.primaryArtistId, stored.title, stored.artist, stored.updatedAt)
             }
         }
 
@@ -74,11 +73,8 @@ fun desktopDisclosureOnAudioTrack(track: Track, uploaderName: String): Boolean =
 
 private const val TOPIC_CHANNEL_SUFFIX = " - Topic"
 
-fun desktopArtistKey(artist: String): String =
-    artist.trim().lowercase(Locale.ROOT).takeIf(String::isNotEmpty)?.let { "name:$it" }.orEmpty()
-
 fun ContentFilterRules.reasonFor(track: Track): ContentFilterReason? =
-    if (isInactive) null else reasonFor(desktopContentTrackKeys(track), desktopArtistKey(track.artist))
+    if (isInactive) null else reasonFor(desktopContentTrackKeys(track))
 
 class ContentFilterStore(
     private val store: JsonFileStore<ContentFilterData>,
