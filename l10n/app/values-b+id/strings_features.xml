@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Tampilkan folder tersembunyi</string>
     <string name="local_mode_all_results">Semua</string>
     <string name="local_mode_shuffle">Acak</string>
+    <string name="ai_filter_title">Filter Musik AI</string>
+    <string name="ai_filter_skip">Lewati musik buatan AI</string>
+    <string name="ai_filter_skip_subtitle">Menggunakan label AI dari YouTube dan tandamu sendiri. Lagu tanpa label tidak pernah dianggap AI.</string>
+    <string name="ai_filter_include_suspected">Sertakan musik yang diduga AI</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimental. Juga melewati video berlabel AI dan artis dengan beberapa lagu AI terkonfirmasi</string>
+    <string name="ai_filter_allow_manual">Izinkan pemutaran manual</string>
+    <string name="ai_filter_allow_manual_subtitle">Lagu yang kamu pilih sendiri tetap diputar</string>
+    <string name="ai_filter_blocked_songs">Lagu yang diblokir</string>
+    <string name="ai_filter_blocked_songs_empty">Tidak ada lagu yang diblokir</string>
+    <string name="ai_filter_unblock">Buka blokir</string>
+    <string name="ai_filter_classifications">Klasifikasi musik AI</string>
+    <string name="ai_filter_classifications_empty">Belum ada klasifikasi AI</string>
+    <string name="ai_filter_block_song">Blokir lagu</string>
+    <string name="ai_filter_unblock_song">Buka blokir lagu</string>
+    <string name="ai_filter_label">Label AI</string>
+    <string name="ai_filter_mark_ai_music">Musik buatan AI</string>
+    <string name="ai_filter_mark_ai_voice">Suara buatan AI</string>
+    <string name="ai_filter_mark_not_ai">Bukan AI</string>
+    <string name="ai_filter_clear_label">Hapus label saya</string>
+    <string name="ai_filter_source_youtube">Dilabeli oleh YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video dilabeli oleh YouTube</string>
+    <string name="ai_filter_source_user">Ditandai olehmu</string>
+    <string name="ai_filter_skipped">Dilewati oleh Filter Musik AI</string>
 </resources>

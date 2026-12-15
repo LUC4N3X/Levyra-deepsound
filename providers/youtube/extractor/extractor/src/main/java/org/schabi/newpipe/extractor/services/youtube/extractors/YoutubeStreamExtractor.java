@@ -3186,4 +3186,9 @@ public class YoutubeStreamExtractor extends StreamExtractor {
                 .getObject("results")
                 .getArray("contents"));
     }
+
+    @Override
+    public boolean isSyntheticContentDisclosed() {
+        return YoutubeSyntheticContentDisclosure.isDisclosed(nextResponse);
+    }
 }

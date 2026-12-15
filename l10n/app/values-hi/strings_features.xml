@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">छिपे फ़ोल्डर दिखाएं</string>
     <string name="local_mode_all_results">सभी</string>
     <string name="local_mode_shuffle">शफ़ल</string>
+    <string name="ai_filter_title">AI म्यूज़िक फ़िल्टर</string>
+    <string name="ai_filter_skip">AI से बना म्यूज़िक छोड़ें</string>
+    <string name="ai_filter_skip_subtitle">YouTube के AI लेबल और आपके अपने निशानों का उपयोग करता है। बिना लेबल वाले गानों को कभी AI नहीं माना जाता।</string>
+    <string name="ai_filter_include_suspected">संदिग्ध AI म्यूज़िक शामिल करें</string>
+    <string name="ai_filter_include_suspected_subtitle">प्रायोगिक। AI लेबल वाले वीडियो और कई पुष्ट AI गानों वाले कलाकारों को भी छोड़ता है</string>
+    <string name="ai_filter_allow_manual">मैन्युअल प्लेबैक की अनुमति दें</string>
+    <string name="ai_filter_allow_manual_subtitle">आपके खुद चुने गाने फिर भी चलेंगे</string>
+    <string name="ai_filter_blocked_songs">ब्लॉक किए गए गाने</string>
+    <string name="ai_filter_blocked_songs_empty">कोई ब्लॉक किया गया गाना नहीं</string>
+    <string name="ai_filter_unblock">अनब्लॉक करें</string>
+    <string name="ai_filter_classifications">AI म्यूज़िक वर्गीकरण</string>
+    <string name="ai_filter_classifications_empty">अभी कोई AI वर्गीकरण नहीं</string>
+    <string name="ai_filter_block_song">गाना ब्लॉक करें</string>
+    <string name="ai_filter_unblock_song">गाना अनब्लॉक करें</string>
+    <string name="ai_filter_label">AI लेबल</string>
+    <string name="ai_filter_mark_ai_music">AI से बना म्यूज़िक</string>
+    <string name="ai_filter_mark_ai_voice">AI से बनी आवाज़</string>
+    <string name="ai_filter_mark_not_ai">AI नहीं</string>
+    <string name="ai_filter_clear_label">मेरा लेबल हटाएँ</string>
+    <string name="ai_filter_source_youtube">YouTube द्वारा लेबल किया गया</string>
+    <string name="ai_filter_source_youtube_video">YouTube द्वारा लेबल किया गया वीडियो</string>
+    <string name="ai_filter_source_user">आपने चिह्नित किया</string>
+    <string name="ai_filter_skipped">AI म्यूज़िक फ़िल्टर ने छोड़ा</string>
 </resources>

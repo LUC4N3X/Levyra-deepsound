@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">نمایش پوشه‌های پنهان</string>
     <string name="local_mode_all_results">همه</string>
     <string name="local_mode_shuffle">تصادفی</string>
+    <string name="ai_filter_title">فیلتر موسیقی هوش مصنوعی</string>
+    <string name="ai_filter_skip">رد کردن موسیقی ساخته‌شده با هوش مصنوعی</string>
+    <string name="ai_filter_skip_subtitle">از برچسب هوش مصنوعی YouTube و علامت‌های خودت استفاده می‌کند. آهنگ‌های بدون برچسب هرگز هوش مصنوعی حساب نمی‌شوند.</string>
+    <string name="ai_filter_include_suspected">شامل موسیقی مشکوک به هوش مصنوعی</string>
+    <string name="ai_filter_include_suspected_subtitle">آزمایشی. ویدیوهای دارای برچسب و هنرمندانی با چند آهنگ تأییدشده را هم رد می‌کند</string>
+    <string name="ai_filter_allow_manual">اجازهٔ پخش دستی</string>
+    <string name="ai_filter_allow_manual_subtitle">آهنگ‌هایی که خودت انتخاب می‌کنی همچنان پخش می‌شوند</string>
+    <string name="ai_filter_blocked_songs">آهنگ‌های مسدود</string>
+    <string name="ai_filter_blocked_songs_empty">آهنگ مسدودی وجود ندارد</string>
+    <string name="ai_filter_unblock">رفع مسدودیت</string>
+    <string name="ai_filter_classifications">طبقه‌بندی‌های موسیقی هوش مصنوعی</string>
+    <string name="ai_filter_classifications_empty">هنوز طبقه‌بندی‌ای نیست</string>
+    <string name="ai_filter_block_song">مسدود کردن آهنگ</string>
+    <string name="ai_filter_unblock_song">رفع مسدودیت آهنگ</string>
+    <string name="ai_filter_label">برچسب هوش مصنوعی</string>
+    <string name="ai_filter_mark_ai_music">موسیقی ساخته‌شده با هوش مصنوعی</string>
+    <string name="ai_filter_mark_ai_voice">صدای ساخته‌شده با هوش مصنوعی</string>
+    <string name="ai_filter_mark_not_ai">هوش مصنوعی نیست</string>
+    <string name="ai_filter_clear_label">حذف برچسب من</string>
+    <string name="ai_filter_source_youtube">برچسب‌خورده توسط YouTube</string>
+    <string name="ai_filter_source_youtube_video">ویدیوی برچسب‌خورده توسط YouTube</string>
+    <string name="ai_filter_source_user">علامت‌گذاری‌شده توسط تو</string>
+    <string name="ai_filter_skipped">توسط فیلتر موسیقی هوش مصنوعی رد شد</string>
 </resources>

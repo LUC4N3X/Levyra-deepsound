@@ -9,6 +9,7 @@ import com.luc4n3x.levyra.ui.i18n.SettingsHubText
 import com.luc4n3x.levyra.ui.i18n.VisualCraftText
 import com.luc4n3x.levyra.ui.i18n.settingsHubCopy
 import com.luc4n3x.levyra.ui.i18n.advancedPrefetchCopy
+import com.luc4n3x.levyra.ui.i18n.aiMusicFilterCopy
 import com.luc4n3x.levyra.ui.i18n.advancedPrefetchMobileDataCopy
 import com.luc4n3x.levyra.ui.i18n.automationCopy
 import com.luc4n3x.levyra.ui.i18n.deviceIntegrationCopy
@@ -248,6 +249,10 @@ private fun MutableList<SettingsSearchEntry>.systemEntries(
     val regional = com.luc4n3x.levyra.ui.i18n.LevyraRegionalStrings.forCode(strings.code)
     entry("content.music_region", regional.contentCountryTitle, musicRegion.automatic, "${musicRegion.title} music region country market charts", categories.content)
     entry("content.audio_language", regional.audioLanguageTitle, regional.audioLanguageBody, "audio language dub track voice", categories.content)
+    val aiFilter = aiMusicFilterCopy(strings.code)
+    entry("content.ai_music_filter", aiFilter.skip, aiFilter.title, "${aiFilter.skipSubtitle} ai artificial intelligence generated synthetic", categories.content)
+    entry("content.blocked_songs", aiFilter.skip, aiFilter.blockedSongs, "${aiFilter.blockSong} ${aiFilter.unblockSong} blocked songs tracks", categories.content)
+    entry("content.ai_classifications", aiFilter.skip, aiFilter.classifications, "${aiFilter.label} ${aiFilter.markAiMusic} ${aiFilter.markAiVoice} ${aiFilter.markNotAi}", categories.content)
     if (updatesAvailable) {
         entry("app.updates", strings.updates, strings.checkNewVersions, "version update", categories.app)
     }

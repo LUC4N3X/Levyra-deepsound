@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Жасырын қалталарды көрсету</string>
     <string name="local_mode_all_results">Барлығы</string>
     <string name="local_mode_shuffle">Араластыру</string>
+    <string name="ai_filter_title">ЖИ музыка сүзгісі</string>
+    <string name="ai_filter_skip">ЖИ жасаған музыканы өткізіп жіберу</string>
+    <string name="ai_filter_skip_subtitle">YouTube-тың ЖИ белгісін және өз белгілеріңізді пайдаланады. Белгісі жоқ әндер ешқашан ЖИ саналмайды.</string>
+    <string name="ai_filter_include_suspected">Күдікті ЖИ музыкасын қосу</string>
+    <string name="ai_filter_include_suspected_subtitle">Тәжірибелік. ЖИ белгісі бар бейнелерді және бірнеше расталған ЖИ әні бар орындаушыларды да өткізеді</string>
+    <string name="ai_filter_allow_manual">Қолмен ойнатуға рұқсат беру</string>
+    <string name="ai_filter_allow_manual_subtitle">Өзіңіз таңдаған әндер бәрібір ойнатылады</string>
+    <string name="ai_filter_blocked_songs">Бұғатталған әндер</string>
+    <string name="ai_filter_blocked_songs_empty">Бұғатталған әндер жоқ</string>
+    <string name="ai_filter_unblock">Бұғаттан шығару</string>
+    <string name="ai_filter_classifications">ЖИ музыкасының жіктелуі</string>
+    <string name="ai_filter_classifications_empty">Әзірге ЖИ жіктелуі жоқ</string>
+    <string name="ai_filter_block_song">Әнді бұғаттау</string>
+    <string name="ai_filter_unblock_song">Әнді бұғаттан шығару</string>
+    <string name="ai_filter_label">ЖИ белгісі</string>
+    <string name="ai_filter_mark_ai_music">ЖИ жасаған музыка</string>
+    <string name="ai_filter_mark_ai_voice">ЖИ жасаған дауыс</string>
+    <string name="ai_filter_mark_not_ai">ЖИ емес</string>
+    <string name="ai_filter_clear_label">Менің белгімді өшіру</string>
+    <string name="ai_filter_source_youtube">YouTube белгілеген</string>
+    <string name="ai_filter_source_youtube_video">YouTube белгілеген бейне</string>
+    <string name="ai_filter_source_user">Сіз белгілегенсіз</string>
+    <string name="ai_filter_skipped">ЖИ музыка сүзгісі өткізіп жіберді</string>
 </resources>

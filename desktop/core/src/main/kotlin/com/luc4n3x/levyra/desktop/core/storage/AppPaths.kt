@@ -8,6 +8,7 @@ class AppPaths(val root: Path) {
 
     val settingsFile: Path get() = root.resolve("settings.json")
     val libraryFile: Path get() = root.resolve("library.json")
+    val contentFilterFile: Path get() = root.resolve("content-filter.json")
     val sessionFile: Path get() = root.resolve("session.json")
     val windowFile: Path get() = root.resolve("window.json")
     val downloadsFile: Path get() = root.resolve("downloads.json")

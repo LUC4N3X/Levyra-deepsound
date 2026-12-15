@@ -41,7 +41,8 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItem
 class CatalogRepository(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val personalBrowse: (suspend (browseId: String, language: String, continuation: String) -> JSONObject?)? = null,
-    private val personalAccount: () -> String? = { null }
+    private val personalAccount: () -> String? = { null },
+    private val onSyntheticDisclosure: (track: Track, videoId: String, uploaderName: String) -> Unit = { _, _, _ -> }
 ) {
     private val music = YoutubeMusicBrowse()
     private val artistAudience = SpotifyArtistAudience(clientFactory = { ExtractorHttp.client })
@@ -163,6 +164,7 @@ class CatalogRepository(
 
     suspend fun radio(track: Track, limit: Int = 25): List<Track> = withContext(dispatcher) {
         val info = StreamInfo.getInfo(service, track.videoUrl)
+        if (info.isSyntheticContentDisclosed) onSyntheticDisclosure(track, info.id, info.uploaderName.orEmpty())
         info.relatedItems
             .orEmpty()
             .filterIsInstance<StreamInfoItem>()

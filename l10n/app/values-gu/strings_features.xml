@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">છુપાયેલા ફોલ્ડર્સ બતાવો</string>
     <string name="local_mode_all_results">બધા</string>
     <string name="local_mode_shuffle">શફલ</string>
+    <string name="ai_filter_title">AI સંગીત ફિલ્ટર</string>
+    <string name="ai_filter_skip">AI થી બનેલું સંગીત છોડો</string>
+    <string name="ai_filter_skip_subtitle">YouTube ના AI લેબલ અને તમારા પોતાના ચિહ્નોનો ઉપયોગ કરે છે. લેબલ વગરના ગીતોને ક્યારેય AI ગણવામાં આવતા નથી.</string>
+    <string name="ai_filter_include_suspected">શંકાસ્પદ AI સંગીત શામેલ કરો</string>
+    <string name="ai_filter_include_suspected_subtitle">પ્રાયોગિક. AI લેબલવાળા વિડિયો અને ઘણા પુષ્ટિ થયેલા AI ગીતોવાળા કલાકારોને પણ છોડે છે</string>
+    <string name="ai_filter_allow_manual">મેન્યુઅલ પ્લેબેકની મંજૂરી આપો</string>
+    <string name="ai_filter_allow_manual_subtitle">તમે જાતે પસંદ કરેલાં ગીતો વાગશે જ</string>
+    <string name="ai_filter_blocked_songs">બ્લૉક કરેલાં ગીતો</string>
+    <string name="ai_filter_blocked_songs_empty">કોઈ બ્લૉક કરેલું ગીત નથી</string>
+    <string name="ai_filter_unblock">અનબ્લૉક કરો</string>
+    <string name="ai_filter_classifications">AI સંગીત વર્ગીકરણ</string>
+    <string name="ai_filter_classifications_empty">હજી કોઈ AI વર્ગીકરણ નથી</string>
+    <string name="ai_filter_block_song">ગીત બ્લૉક કરો</string>
+    <string name="ai_filter_unblock_song">ગીત અનબ્લૉક કરો</string>
+    <string name="ai_filter_label">AI લેબલ</string>
+    <string name="ai_filter_mark_ai_music">AI થી બનેલું સંગીત</string>
+    <string name="ai_filter_mark_ai_voice">AI થી બનેલો અવાજ</string>
+    <string name="ai_filter_mark_not_ai">AI નથી</string>
+    <string name="ai_filter_clear_label">મારું લેબલ દૂર કરો</string>
+    <string name="ai_filter_source_youtube">YouTube દ્વારા લેબલ કરેલું</string>
+    <string name="ai_filter_source_youtube_video">YouTube દ્વારા લેબલ કરેલો વિડિયો</string>
+    <string name="ai_filter_source_user">તમે ચિહ્નિત કર્યું</string>
+    <string name="ai_filter_skipped">AI સંગીત ફિલ્ટરે છોડ્યું</string>
 </resources>

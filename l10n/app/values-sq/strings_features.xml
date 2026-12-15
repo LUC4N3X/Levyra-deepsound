@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Shfaq dosjet e fshehura</string>
     <string name="local_mode_all_results">Të gjitha</string>
     <string name="local_mode_shuffle">Përzierje</string>
+    <string name="ai_filter_title">Filtri i muzikës IA</string>
+    <string name="ai_filter_skip">Kapërce muzikën e krijuar me IA</string>
+    <string name="ai_filter_skip_subtitle">Përdor etiketën IA të YouTube dhe shënimet e tua. Këngët pa etiketë nuk konsiderohen kurrë IA.</string>
+    <string name="ai_filter_include_suspected">Përfshi muzikën e dyshuar IA</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimentale. Kapërcen edhe videot me etiketë IA dhe artistët me disa këngë IA të konfirmuara</string>
+    <string name="ai_filter_allow_manual">Lejo luajtjen manuale</string>
+    <string name="ai_filter_allow_manual_subtitle">Këngët që zgjedh vetë luhen gjithsesi</string>
+    <string name="ai_filter_blocked_songs">Këngë të bllokuara</string>
+    <string name="ai_filter_blocked_songs_empty">Nuk ka këngë të bllokuara</string>
+    <string name="ai_filter_unblock">Zhbllokoje</string>
+    <string name="ai_filter_classifications">Klasifikimet e muzikës IA</string>
+    <string name="ai_filter_classifications_empty">Ende nuk ka klasifikime IA</string>
+    <string name="ai_filter_block_song">Blloko këngën</string>
+    <string name="ai_filter_unblock_song">Zhblloko këngën</string>
+    <string name="ai_filter_label">Etiketa IA</string>
+    <string name="ai_filter_mark_ai_music">Muzikë e krijuar me IA</string>
+    <string name="ai_filter_mark_ai_voice">Zë i krijuar me IA</string>
+    <string name="ai_filter_mark_not_ai">Jo IA</string>
+    <string name="ai_filter_clear_label">Hiq etiketën time</string>
+    <string name="ai_filter_source_youtube">Etiketuar nga YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video e etiketuar nga YouTube</string>
+    <string name="ai_filter_source_user">Shënuar nga ti</string>
+    <string name="ai_filter_skipped">Kapërcyer nga filtri i muzikës IA</string>
 </resources>

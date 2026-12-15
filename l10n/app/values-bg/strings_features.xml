@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Покажи скритите папки</string>
     <string name="local_mode_all_results">Всички</string>
     <string name="local_mode_shuffle">Разбъркване</string>
+    <string name="ai_filter_title">Филтър за ИИ музика</string>
+    <string name="ai_filter_skip">Пропускане на музика, създадена с ИИ</string>
+    <string name="ai_filter_skip_subtitle">Използва етикета за ИИ от YouTube и твоите собствени отметки. Песни без етикет никога не се смятат за ИИ.</string>
+    <string name="ai_filter_include_suspected">Включи подозирана ИИ музика</string>
+    <string name="ai_filter_include_suspected_subtitle">Експериментално. Пропуска и видеоклипове с етикет за ИИ и изпълнители с няколко потвърдени ИИ песни</string>
+    <string name="ai_filter_allow_manual">Разреши ръчно пускане</string>
+    <string name="ai_filter_allow_manual_subtitle">Песните, които избираш сам, пак се пускат</string>
+    <string name="ai_filter_blocked_songs">Блокирани песни</string>
+    <string name="ai_filter_blocked_songs_empty">Няма блокирани песни</string>
+    <string name="ai_filter_unblock">Отблокирай</string>
+    <string name="ai_filter_classifications">Класификации на ИИ музика</string>
+    <string name="ai_filter_classifications_empty">Все още няма ИИ класификации</string>
+    <string name="ai_filter_block_song">Блокирай песента</string>
+    <string name="ai_filter_unblock_song">Отблокирай песента</string>
+    <string name="ai_filter_label">ИИ етикет</string>
+    <string name="ai_filter_mark_ai_music">Музика, създадена с ИИ</string>
+    <string name="ai_filter_mark_ai_voice">Глас, създаден с ИИ</string>
+    <string name="ai_filter_mark_not_ai">Не е ИИ</string>
+    <string name="ai_filter_clear_label">Премахни моя етикет</string>
+    <string name="ai_filter_source_youtube">Етикет от YouTube</string>
+    <string name="ai_filter_source_youtube_video">Видео с етикет от YouTube</string>
+    <string name="ai_filter_source_user">Отбелязано от теб</string>
+    <string name="ai_filter_skipped">Пропуснато от филтъра за ИИ музика</string>
 </resources>

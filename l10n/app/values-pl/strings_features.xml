@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Pokaż ukryte foldery</string>
     <string name="local_mode_all_results">Wszystko</string>
     <string name="local_mode_shuffle">Losowo</string>
+    <string name="ai_filter_title">Filtr muzyki AI</string>
+    <string name="ai_filter_skip">Pomijaj muzykę wygenerowaną przez AI</string>
+    <string name="ai_filter_skip_subtitle">Korzysta z oznaczenia AI od YouTube i Twoich własnych oznaczeń. Utwory bez oznaczenia nigdy nie są uznawane za AI.</string>
+    <string name="ai_filter_include_suspected">Uwzględnij podejrzaną muzykę AI</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperymentalne. Pomija też filmy oznaczone jako AI i wykonawców z kilkoma potwierdzonymi utworami AI</string>
+    <string name="ai_filter_allow_manual">Zezwalaj na ręczne odtwarzanie</string>
+    <string name="ai_filter_allow_manual_subtitle">Utwory wybrane przez Ciebie i tak zostaną odtworzone</string>
+    <string name="ai_filter_blocked_songs">Zablokowane utwory</string>
+    <string name="ai_filter_blocked_songs_empty">Brak zablokowanych utworów</string>
+    <string name="ai_filter_unblock">Odblokuj</string>
+    <string name="ai_filter_classifications">Klasyfikacje muzyki AI</string>
+    <string name="ai_filter_classifications_empty">Brak klasyfikacji AI</string>
+    <string name="ai_filter_block_song">Zablokuj utwór</string>
+    <string name="ai_filter_unblock_song">Odblokuj utwór</string>
+    <string name="ai_filter_label">Oznaczenie AI</string>
+    <string name="ai_filter_mark_ai_music">Muzyka wygenerowana przez AI</string>
+    <string name="ai_filter_mark_ai_voice">Głos wygenerowany przez AI</string>
+    <string name="ai_filter_mark_not_ai">To nie AI</string>
+    <string name="ai_filter_clear_label">Usuń moje oznaczenie</string>
+    <string name="ai_filter_source_youtube">Oznaczone przez YouTube</string>
+    <string name="ai_filter_source_youtube_video">Film oznaczony przez YouTube</string>
+    <string name="ai_filter_source_user">Oznaczone przez Ciebie</string>
+    <string name="ai_filter_skipped">Pominięte przez filtr muzyki AI</string>
 </resources>

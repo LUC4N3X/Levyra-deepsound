@@ -1,9 +1,15 @@
 package com.luc4n3x.levyra.player.queue
 
+import com.luc4n3x.levyra.domain.AiMusicClassifier
+import com.luc4n3x.levyra.domain.AiMusicFilterSettings
+import com.luc4n3x.levyra.domain.AiTrackLabel
+import com.luc4n3x.levyra.domain.AiTrackRecord
+import com.luc4n3x.levyra.domain.ContentFilterRules
 import com.luc4n3x.levyra.domain.RecommendationFeedback
 import com.luc4n3x.levyra.domain.RecommendationFeedbackKind
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.contentTrackKeys
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.coroutines.CoroutineContext
@@ -798,6 +804,188 @@ class QueueSpaceEngineTest {
 
         assertEquals("3", engine.next()?.id)
     }
+
+    @Test
+    fun inactiveContentFilterKeepsQueueBehaviorUnchanged() {
+        val engine = filterEngine(4, ContentFilterRules.Inactive)
+
+        assertEquals(listOf("2", "3", "4"), engine.upcoming(10).map { it.id })
+        assertEquals("2", engine.next()?.id)
+        assertEquals(0L, engine.contentFilterSkips.value)
+    }
+
+    @Test
+    fun blockedSongIsSkippedByNextUpcomingAndPrevious() {
+        val engine = filterEngine(4, blockRules("2"))
+
+        assertEquals(listOf("3", "4"), engine.upcoming(10).map { it.id })
+        assertEquals("3", engine.next()?.id)
+        assertEquals(1L, engine.contentFilterSkips.value)
+        assertEquals("1", engine.previous()?.id)
+    }
+
+    @Test
+    fun confirmedAiTrackIsSkippedOnlyWhenTheSettingIsOn() {
+        val off = filterEngine(3, aiRules("2", AiTrackLabel.PLATFORM_AUDIO_DISCLOSURE, AiMusicFilterSettings()))
+        val on = filterEngine(3, aiRules("2", AiTrackLabel.PLATFORM_AUDIO_DISCLOSURE, AiMusicFilterSettings(skipAiMusic = true)))
+
+        assertEquals("2", off.next()?.id)
+        assertEquals("3", on.next()?.id)
+    }
+
+    @Test
+    fun suspectedAiTrackIsSkippedOnlyWithTheExperimentalSetting() {
+        val confirmedOnly = filterEngine(
+            3,
+            aiRules("2", AiTrackLabel.PLATFORM_VIDEO_DISCLOSURE, AiMusicFilterSettings(skipAiMusic = true))
+        )
+        val withSuspected = filterEngine(
+            3,
+            aiRules("2", AiTrackLabel.PLATFORM_VIDEO_DISCLOSURE, AiMusicFilterSettings(skipAiMusic = true, includeSuspected = true))
+        )
+
+        assertEquals("2", confirmedOnly.next()?.id)
+        assertEquals("3", withSuspected.next()?.id)
+    }
+
+    @Test
+    fun manualPickPlaysOnlyWhenManualPlaybackIsAllowed() {
+        val allowed = filterEngine(3, blockRules("2"))
+        allowed.markManualPicks(listOf(track("2")))
+        val strict = filterEngine(3, blockRules("2", settings = AiMusicFilterSettings(allowManualPlayback = false)))
+        strict.markManualPicks(listOf(track("2")))
+
+        assertEquals("2", allowed.next()?.id)
+        assertEquals("3", strict.next()?.id)
+    }
+
+    @Test
+    fun replacingTheQueueDropsEarlierManualPicks() {
+        val engine = filterEngine(3, blockRules("2"))
+        engine.markManualPicks(listOf(track("2")))
+        engine.replace((1..3).map { track(it.toString()) }, 0)
+
+        assertEquals("3", engine.next()?.id)
+    }
+
+    @Test
+    fun forgettingAManualPickFiltersItAgain() {
+        val engine = filterEngine(3, blockRules("2"))
+        engine.markManualPicks(listOf(track("2")))
+        engine.forgetManualPick(track("2"))
+
+        assertEquals("3", engine.next()?.id)
+    }
+
+    @Test
+    fun fullyFilteredQueueStopsWithoutLooping() {
+        val engine = filterEngine(3, blockRules("1", "2", "3"))
+        engine.setRepeatMode(RepeatMode.All)
+
+        assertNull(engine.next())
+        assertEquals(0, engine.state.value.currentIndex)
+        assertTrue(engine.upcoming(10).isEmpty())
+        assertNull(engine.nextPlayableIndex(engine.state.value))
+    }
+
+    @Test
+    fun repeatAllWrapsPastFilteredTracks() {
+        val engine = filterEngine(3, blockRules("3"), startIndex = 1)
+        engine.setRepeatMode(RepeatMode.All)
+
+        assertEquals("1", engine.next()?.id)
+    }
+
+    @Test
+    fun repeatAllWrapBackToTheCurrentTrackCountsSkippedTracks() {
+        val engine = filterEngine(2, blockRules("2"))
+        engine.setRepeatMode(RepeatMode.All)
+
+        assertEquals("1", engine.next()?.id)
+        assertEquals(1L, engine.contentFilterSkips.value)
+        engine.select(0)
+        assertEquals(1L, engine.contentFilterSkips.value)
+    }
+
+    @Test
+    fun repeatOneDoesNotReplayAFilteredCurrentTrack() {
+        val engine = filterEngine(3, blockRules("1"))
+        engine.setRepeatMode(RepeatMode.One)
+
+        assertEquals("2", engine.next()?.id)
+        assertEquals("2", engine.next()?.id)
+    }
+
+    @Test
+    fun shuffleNeverLandsOnAFilteredTrack() {
+        val engine = filterEngine(8, blockRules("3", "5", "7"))
+        engine.setShuffle(true)
+
+        val played = mutableListOf<String>()
+        repeat(16) { engine.next()?.let { played += it.id } }
+
+        assertTrue(played.isNotEmpty())
+        assertFalse(played.any { it in setOf("3", "5", "7") })
+    }
+
+    @Test
+    fun radioCandidatesAreFilteredBeforeEnteringTheQueue() {
+        val engine = filterEngine(2, blockRules("r1"))
+
+        engine.appendRadioTracks(listOf(track("r1"), track("r2")))
+
+        val ids = engine.state.value.tracks.map { it.id }
+        assertFalse("r1" in ids)
+        assertTrue("r2" in ids)
+    }
+
+    @Test
+    fun feedbackSkipsStayIndependentFromTheContentFilter() {
+        val engine = dislikeEngine(4, disliked = setOf("2"))
+        engine.setContentFilter(blockRules("3"))
+
+        assertEquals("4", engine.next()?.id)
+        assertEquals(1L, engine.contentFilterSkips.value)
+    }
+
+    @Test
+    fun manualSelectionOfTheNextPlayableTrackCountsSkippedTracks() {
+        val engine = filterEngine(4, blockRules("2"))
+
+        engine.select(2)
+        assertEquals(1L, engine.contentFilterSkips.value)
+        engine.select(0)
+        assertEquals(1L, engine.contentFilterSkips.value)
+    }
+
+    @Test
+    fun manualPicksAreBoundedAndKeepTheNewest() {
+        val tracks = (1..(MAX_MANUAL_PICKS + 10)).map { track("m$it") }
+
+        val picks = boundedManualPicks(emptySet(), tracks)
+
+        assertEquals(MAX_MANUAL_PICKS, picks.size)
+        assertTrue(playbackQueueIdentity(tracks.last()) in picks)
+        assertFalse(playbackQueueIdentity(tracks.first()) in picks)
+        assertTrue(boundedManualPicks(picks, emptyList()) === picks)
+    }
+
+    private fun filterEngine(count: Int, rules: ContentFilterRules, startIndex: Int = 0): PersistentQueueEngine {
+        val engine = PersistentQueueEngine(FakeQueueSpaceStorage(), ManualDispatcher())
+        engine.replace((1..count).map { track(it.toString()) }, startIndex)
+        engine.setContentFilter(rules)
+        return engine
+    }
+
+    private fun blockRules(vararg ids: String, settings: AiMusicFilterSettings = AiMusicFilterSettings()) =
+        ContentFilterRules(settings, ids.flatMap { contentTrackKeys(track(it)) })
+
+    private fun aiRules(id: String, label: AiTrackLabel, settings: AiMusicFilterSettings) =
+        ContentFilterRules(
+            settings,
+            emptyList(),
+            AiMusicClassifier(contentTrackKeys(track(id)).map { AiTrackRecord(it, label) })
+        )
 
     private fun dislikeEngine(count: Int, disliked: Set<String>, startIndex: Int = 0): PersistentQueueEngine {
         val tracks = (1..count).map { track(it.toString()) }

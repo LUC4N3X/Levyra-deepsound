@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">پوشیدہ فولڈرز دکھائیں</string>
     <string name="local_mode_all_results">سب</string>
     <string name="local_mode_shuffle">شفل</string>
+    <string name="ai_filter_title">اے آئی میوزک فلٹر</string>
+    <string name="ai_filter_skip">اے آئی سے بنی موسیقی چھوڑ دیں</string>
+    <string name="ai_filter_skip_subtitle">YouTube کا اے آئی لیبل اور آپ کے اپنے نشانات استعمال کرتا ہے۔ بغیر لیبل والے گانے کبھی اے آئی نہیں سمجھے جاتے۔</string>
+    <string name="ai_filter_include_suspected">مشتبہ اے آئی موسیقی شامل کریں</string>
+    <string name="ai_filter_include_suspected_subtitle">تجرباتی۔ اے آئی لیبل والی ویڈیوز اور کئی تصدیق شدہ اے آئی گانوں والے فنکاروں کو بھی چھوڑ دیتا ہے</string>
+    <string name="ai_filter_allow_manual">دستی پلے بیک کی اجازت دیں</string>
+    <string name="ai_filter_allow_manual_subtitle">آپ کے خود منتخب کردہ گانے پھر بھی چلیں گے</string>
+    <string name="ai_filter_blocked_songs">بلاک شدہ گانے</string>
+    <string name="ai_filter_blocked_songs_empty">کوئی بلاک شدہ گانا نہیں</string>
+    <string name="ai_filter_unblock">ان بلاک کریں</string>
+    <string name="ai_filter_classifications">اے آئی موسیقی کی درجہ بندیاں</string>
+    <string name="ai_filter_classifications_empty">ابھی کوئی اے آئی درجہ بندی نہیں</string>
+    <string name="ai_filter_block_song">گانا بلاک کریں</string>
+    <string name="ai_filter_unblock_song">گانا ان بلاک کریں</string>
+    <string name="ai_filter_label">اے آئی لیبل</string>
+    <string name="ai_filter_mark_ai_music">اے آئی سے بنی موسیقی</string>
+    <string name="ai_filter_mark_ai_voice">اے آئی سے بنی آواز</string>
+    <string name="ai_filter_mark_not_ai">اے آئی نہیں</string>
+    <string name="ai_filter_clear_label">میرا لیبل ہٹائیں</string>
+    <string name="ai_filter_source_youtube">YouTube نے لیبل کیا</string>
+    <string name="ai_filter_source_youtube_video">YouTube کی لیبل کردہ ویڈیو</string>
+    <string name="ai_filter_source_user">آپ نے نشان لگایا</string>
+    <string name="ai_filter_skipped">اے آئی میوزک فلٹر نے چھوڑ دیا</string>
 </resources>

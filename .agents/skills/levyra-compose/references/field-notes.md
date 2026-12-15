@@ -83,3 +83,8 @@ Hard limits and traps found in Levyra Compose code.
   and the system splash uses `setSplashScreenTheme`, which Android stores per
   package for the next cold start. Tinted logos pick the glyph or background
   colors by surface brightness, so Porcelain stays visible on dark surfaces.
+
+- Settings section labels: `SettingsSectionLabel` lowercases its text in the
+  current locale, so acronyms such as "AI", "KI" or "IA" turn into "Ai". Pass
+  `preserveCase = true` for a label whose translations keep an acronym, and
+  check the rendered label on the emulator, not only the string resource.

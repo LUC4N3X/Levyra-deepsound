@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">显示隐藏文件夹</string>
     <string name="local_mode_all_results">全部</string>
     <string name="local_mode_shuffle">随机</string>
+    <string name="ai_filter_title">AI 音乐过滤</string>
+    <string name="ai_filter_skip">跳过 AI 生成的音乐</string>
+    <string name="ai_filter_skip_subtitle">使用 YouTube 的 AI 标注和你自己的标记。没有标注的歌曲绝不会被视为 AI。</string>
+    <string name="ai_filter_include_suspected">包括疑似 AI 音乐</string>
+    <string name="ai_filter_include_suspected_subtitle">实验性。也会跳过带 AI 标注的视频，以及有多首已确认 AI 歌曲的艺人</string>
+    <string name="ai_filter_allow_manual">允许手动播放</string>
+    <string name="ai_filter_allow_manual_subtitle">你亲自选择的歌曲仍会播放</string>
+    <string name="ai_filter_blocked_songs">已屏蔽的歌曲</string>
+    <string name="ai_filter_blocked_songs_empty">没有已屏蔽的歌曲</string>
+    <string name="ai_filter_unblock">取消屏蔽</string>
+    <string name="ai_filter_classifications">AI 音乐分类</string>
+    <string name="ai_filter_classifications_empty">暂无 AI 分类</string>
+    <string name="ai_filter_block_song">屏蔽歌曲</string>
+    <string name="ai_filter_unblock_song">取消屏蔽歌曲</string>
+    <string name="ai_filter_label">AI 标签</string>
+    <string name="ai_filter_mark_ai_music">AI 生成的音乐</string>
+    <string name="ai_filter_mark_ai_voice">AI 生成的人声</string>
+    <string name="ai_filter_mark_not_ai">不是 AI</string>
+    <string name="ai_filter_clear_label">移除我的标签</string>
+    <string name="ai_filter_source_youtube">由 YouTube 标注</string>
+    <string name="ai_filter_source_youtube_video">视频由 YouTube 标注</string>
+    <string name="ai_filter_source_user">由你标记</string>
+    <string name="ai_filter_skipped">已被 AI 音乐过滤跳过</string>
 </resources>

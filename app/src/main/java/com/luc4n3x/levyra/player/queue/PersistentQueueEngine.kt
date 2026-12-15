@@ -4,9 +4,12 @@ import android.content.Context
 import com.luc4n3x.levyra.data.local.DEFAULT_QUEUE_SPACE_ID
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
+import com.luc4n3x.levyra.domain.ContentFilterReason
+import com.luc4n3x.levyra.domain.ContentFilterRules
 import com.luc4n3x.levyra.domain.RecommendationFeedback
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
+import com.luc4n3x.levyra.domain.reasonFor
 import java.util.Locale
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
@@ -29,6 +32,17 @@ import timber.log.Timber
 
 private val YOUTUBE_VIDEO_ID_PATTERN =
     Regex("(?:v=|youtu\\.be/|shorts/|embed/)([A-Za-z0-9_-]{6,})")
+
+internal const val MAX_MANUAL_PICKS = 64
+
+internal fun boundedManualPicks(current: Set<String>, additions: List<Track>): Set<String> {
+    if (additions.isEmpty()) return current
+    val identities = additions.map(::playbackQueueIdentity)
+    val merged = LinkedHashSet<String>(current.size + identities.size)
+    current.forEach { if (it !in identities) merged += it }
+    merged += identities
+    return if (merged.size <= MAX_MANUAL_PICKS) merged else merged.drop(merged.size - MAX_MANUAL_PICKS).toSet()
+}
 
 internal fun queueTracksAfterAddLast(current: List<Track>, additions: List<Track>): List<Track> {
     val identities = current.mapTo(hashSetOf(), ::playbackQueueIdentity)
@@ -259,8 +273,12 @@ class PersistentQueueEngine internal constructor(
     }
     @Volatile private var feedback: RecommendationFeedback = RecommendationFeedback.Empty
     private var feedbackPublished = false
+    @Volatile private var contentFilter: ContentFilterRules = ContentFilterRules.Inactive
+    @Volatile private var manualPicks: Set<String> = emptySet()
+    private val _contentFilterSkips = MutableStateFlow(0L)
 
     val state: StateFlow<PlaybackQueueSnapshot> = _state.asStateFlow()
+    val contentFilterSkips: StateFlow<Long> = _contentFilterSkips.asStateFlow()
 
     fun setRecommendationFeedback(feedback: RecommendationFeedback) {
         synchronized(lock) {
@@ -277,7 +295,30 @@ class PersistentQueueEngine internal constructor(
         }
     }
 
-    fun isSkippedInAutoplay(track: Track): Boolean = feedback.isExplicitlyAvoided(track)
+    fun setContentFilter(rules: ContentFilterRules) {
+        contentFilter = rules
+    }
+
+    fun contentFilterRules(): ContentFilterRules = contentFilter
+
+    fun markManualPicks(tracks: List<Track>) {
+        synchronized(lock) { manualPicks = boundedManualPicks(manualPicks, tracks) }
+    }
+
+    fun forgetManualPick(track: Track) {
+        val identity = playbackQueueIdentity(track)
+        synchronized(lock) { manualPicks = manualPicks - identity }
+    }
+
+    fun contentFilterReason(track: Track, rules: ContentFilterRules = contentFilter): ContentFilterReason? {
+        if (rules.isInactive) return null
+        val reason = rules.reasonFor(track) ?: return null
+        if (rules.exemptsManualPick() && playbackQueueIdentity(track) in manualPicks) return null
+        return reason
+    }
+
+    fun isSkippedInAutoplay(track: Track): Boolean =
+        feedback.isExplicitlyAvoided(track) || contentFilterReason(track) != null
 
     fun firstPlayableIndex(): Int? =
         _state.value.tracks.indexOfFirst { !isSkippedInAutoplay(it) }.takeIf { it >= 0 }
@@ -474,6 +515,7 @@ class PersistentQueueEngine internal constructor(
     ): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
         tombstones.resetAutomatic(current.spaceId)
         playNextIntent = null
+        manualPicks = emptySet()
         val normalized = tracks.filter { it.title.isNotBlank() }.distinctBy(::playbackQueueIdentity)
         val safeIndex = if (normalized.isEmpty()) -1 else currentIndex.coerceIn(0, normalized.lastIndex)
         val previousIdentity = current.currentTrack?.let(::playbackQueueIdentity)
@@ -586,6 +628,7 @@ class PersistentQueueEngine internal constructor(
             if (index !in current.tracks.indices) return@mutate current
             playNextIntent = null
             selected = current.tracks[index]
+            if (index != current.currentIndex) noteContentFilterSkips(current, index)
             selectSnapshot(current, index, positionMs, rememberCurrent)
         }
         return selected
@@ -839,6 +882,7 @@ class PersistentQueueEngine internal constructor(
             if (expectedIdentity != null && playbackQueueIdentity(selected) != expectedIdentity) return@mutate current
             advancePlayNextIntent(current, target)
             result = selected
+            noteContentFilterSkips(current, target)
             selectSnapshot(current, target, 0L, rememberCurrent = true)
         }
         return result
@@ -855,6 +899,21 @@ class PersistentQueueEngine internal constructor(
             current.currentIndex
         }
         return forwardQueueIndices(current, cursor).firstOrNull { !isSkippedInAutoplay(current.tracks[it]) }
+    }
+
+    private fun noteContentFilterSkips(current: PlaybackQueueSnapshot, target: Int) {
+        if (contentFilter.isInactive) return
+        if (nextTargetIndex(current) != target) return
+        val cursor = if (current.shuffleEnabled) {
+            normalizedShuffleOrder(current).indexOf(current.currentIndex).takeIf { it >= 0 }
+                ?: current.shuffleCursor.coerceAtLeast(0)
+        } else {
+            current.currentIndex
+        }
+        val skipped = forwardQueueIndices(current, cursor)
+            .takeWhile { it != target }
+            .count { contentFilterReason(current.tracks[it]) != null }
+        if (skipped > 0) _contentFilterSkips.value += skipped
     }
 
     private fun forwardQueueIndices(current: PlaybackQueueSnapshot, cursor: Int): Sequence<Int> {
@@ -945,7 +1004,7 @@ class PersistentQueueEngine internal constructor(
     ): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
         val candidates = radioCandidateTracks(
             existingTracks = current.tracks,
-            candidates = tracks.filterNot { tombstones.isRejected(current.spaceId, it) },
+            candidates = tracks.filterNot { tombstones.isRejected(current.spaceId, it) || contentFilter.reasonFor(it) != null },
             limit = batchSize
         )
         if (candidates.isEmpty()) return@mutate current

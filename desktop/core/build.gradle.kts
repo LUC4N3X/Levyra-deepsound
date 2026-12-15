@@ -113,6 +113,7 @@ kotlin {
             include("com/luc4n3x/levyra/domain/ReleaseType.kt")
             include("com/luc4n3x/levyra/domain/YoutubeMusicViewCount.kt")
             include("com/luc4n3x/levyra/domain/ArtistIdentity.kt")
+            include("com/luc4n3x/levyra/domain/AiMusicFilter.kt")
             include("com/luc4n3x/levyra/domain/PlaylistTrackSort.kt")
             include("com/luc4n3x/levyra/domain/FluidMotion.kt")
             include("com/luc4n3x/levyra/data/spotify/SpotifyArtistAudience.kt")

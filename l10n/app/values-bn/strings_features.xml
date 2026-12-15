@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">লুকানো ফোল্ডার দেখান</string>
     <string name="local_mode_all_results">সব</string>
     <string name="local_mode_shuffle">শাফল</string>
+    <string name="ai_filter_title">এআই মিউজিক ফিল্টার</string>
+    <string name="ai_filter_skip">এআই দিয়ে তৈরি মিউজিক বাদ দিন</string>
+    <string name="ai_filter_skip_subtitle">YouTube-এর এআই লেবেল এবং আপনার নিজের চিহ্ন ব্যবহার করে। লেবেল ছাড়া গানকে কখনো এআই ধরা হয় না।</string>
+    <string name="ai_filter_include_suspected">সন্দেহভাজন এআই মিউজিক অন্তর্ভুক্ত করুন</string>
+    <string name="ai_filter_include_suspected_subtitle">পরীক্ষামূলক। এআই লেবেলযুক্ত ভিডিও এবং একাধিক নিশ্চিত এআই গানের শিল্পীদেরও বাদ দেয়</string>
+    <string name="ai_filter_allow_manual">ম্যানুয়াল প্লেব্যাক অনুমতি দিন</string>
+    <string name="ai_filter_allow_manual_subtitle">আপনি নিজে বাছাই করা গান তবুও বাজবে</string>
+    <string name="ai_filter_blocked_songs">ব্লক করা গান</string>
+    <string name="ai_filter_blocked_songs_empty">কোনো ব্লক করা গান নেই</string>
+    <string name="ai_filter_unblock">আনব্লক করুন</string>
+    <string name="ai_filter_classifications">এআই মিউজিক শ্রেণীবিভাগ</string>
+    <string name="ai_filter_classifications_empty">এখনো কোনো এআই শ্রেণীবিভাগ নেই</string>
+    <string name="ai_filter_block_song">গান ব্লক করুন</string>
+    <string name="ai_filter_unblock_song">গান আনব্লক করুন</string>
+    <string name="ai_filter_label">এআই লেবেল</string>
+    <string name="ai_filter_mark_ai_music">এআই দিয়ে তৈরি মিউজিক</string>
+    <string name="ai_filter_mark_ai_voice">এআই দিয়ে তৈরি কণ্ঠ</string>
+    <string name="ai_filter_mark_not_ai">এআই নয়</string>
+    <string name="ai_filter_clear_label">আমার লেবেল সরান</string>
+    <string name="ai_filter_source_youtube">YouTube দ্বারা লেবেলকৃত</string>
+    <string name="ai_filter_source_youtube_video">YouTube দ্বারা লেবেলকৃত ভিডিও</string>
+    <string name="ai_filter_source_user">আপনি চিহ্নিত করেছেন</string>
+    <string name="ai_filter_skipped">এআই মিউজিক ফিল্টার বাদ দিয়েছে</string>
 </resources>

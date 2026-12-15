@@ -63,7 +63,8 @@ internal fun selectVerifiedCandidate(
 
 class YoutubeStreamResolver(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val nowMillis: () -> Long = System::currentTimeMillis
+    private val nowMillis: () -> Long = System::currentTimeMillis,
+    private val onSyntheticDisclosure: (track: Track, videoId: String, uploaderName: String) -> Unit = { _, _, _ -> }
 ) : StreamResolver {
 
     private val cache = ConcurrentHashMap<String, ResolvedAudio>()
@@ -142,6 +143,7 @@ class YoutubeStreamResolver(
         } catch (error: Exception) {
             throw StreamResolutionException("RESOLVE_FAILED: Impossibile leggere il brano da YouTube", error)
         }
+        if (info.isSyntheticContentDisclosed) onSyntheticDisclosure(track, info.id, info.uploaderName.orEmpty())
         val rankedCandidates = info.audioStreams.orEmpty()
             .mapNotNull(::toCandidate)
             .filter(AudioStreamSelector::isPlayable)

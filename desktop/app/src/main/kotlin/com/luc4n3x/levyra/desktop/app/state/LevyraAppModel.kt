@@ -2,6 +2,8 @@
 
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
+import com.luc4n3x.levyra.domain.AiTrackLabel
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
@@ -14,6 +16,7 @@ import com.luc4n3x.levyra.desktop.core.storage.LibraryData
 import com.luc4n3x.levyra.desktop.core.storage.LibraryStore
 import com.luc4n3x.levyra.desktop.core.storage.SettingsStore
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -65,7 +68,8 @@ class LevyraAppModel internal constructor(
     val browserCookieImport: BrowserCookieImport,
     val playlistSync: DesktopPlaylistSync,
     val relayController: RelayController,
-    val donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository
+    val donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository,
+    val contentFilterStore: ContentFilterStore
 ) {
     private val destinationState = MutableStateFlow(Destination.HOME)
     private val previousDestination = MutableStateFlow(Destination.HOME)
@@ -193,6 +197,16 @@ class LevyraAppModel internal constructor(
 
     fun togglePinnedArtist(artist: CollectionRef) {
         scope.launch { libraryStore.togglePinnedArtist(artist) }
+    }
+
+    fun toggleBlockTrack(track: Track) {
+        if (!contentFilterStore.isBlocked(track)) playbackController.forgetManualPick(track)
+        scope.launch(Dispatchers.IO) { contentFilterStore.toggleBlock(track) }
+    }
+
+    fun setTrackAiLabel(track: Track, label: AiTrackLabel?) {
+        if (label?.confirmsAi == true) playbackController.forgetManualPick(track)
+        scope.launch(Dispatchers.IO) { contentFilterStore.setUserLabel(track, label) }
     }
 
     fun toggleExcludedArtist(artist: CollectionRef) {

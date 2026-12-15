@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Vis skjulte mapper</string>
     <string name="local_mode_all_results">Alle</string>
     <string name="local_mode_shuffle">Bland</string>
+    <string name="ai_filter_title">AI-musikfilter</string>
+    <string name="ai_filter_skip">Spring AI-genereret musik over</string>
+    <string name="ai_filter_skip_subtitle">Bruger YouTubes AI-mærkning og dine egne markeringer. Sange uden mærkning behandles aldrig som AI.</string>
+    <string name="ai_filter_include_suspected">Medtag mistænkt AI-musik</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimentel. Springer også AI-mærkede videoer og kunstnere med flere bekræftede AI-sange over</string>
+    <string name="ai_filter_allow_manual">Tillad manuel afspilning</string>
+    <string name="ai_filter_allow_manual_subtitle">Sange, du selv vælger, afspilles stadig</string>
+    <string name="ai_filter_blocked_songs">Blokerede sange</string>
+    <string name="ai_filter_blocked_songs_empty">Ingen blokerede sange</string>
+    <string name="ai_filter_unblock">Fjern blokering</string>
+    <string name="ai_filter_classifications">AI-musikklassificeringer</string>
+    <string name="ai_filter_classifications_empty">Ingen AI-klassificeringer endnu</string>
+    <string name="ai_filter_block_song">Bloker sang</string>
+    <string name="ai_filter_unblock_song">Fjern blokering af sang</string>
+    <string name="ai_filter_label">AI-mærkning</string>
+    <string name="ai_filter_mark_ai_music">AI-genereret musik</string>
+    <string name="ai_filter_mark_ai_voice">AI-genereret stemme</string>
+    <string name="ai_filter_mark_not_ai">Ikke AI</string>
+    <string name="ai_filter_clear_label">Fjern min mærkning</string>
+    <string name="ai_filter_source_youtube">Mærket af YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video mærket af YouTube</string>
+    <string name="ai_filter_source_user">Markeret af dig</string>
+    <string name="ai_filter_skipped">Sprunget over af AI-musikfilteret</string>
 </resources>

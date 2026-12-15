@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Zobraziť skryté priečinky</string>
     <string name="local_mode_all_results">Všetko</string>
     <string name="local_mode_shuffle">Náhodne</string>
+    <string name="ai_filter_title">Filter AI hudby</string>
+    <string name="ai_filter_skip">Preskakovať hudbu vytvorenú AI</string>
+    <string name="ai_filter_skip_subtitle">Používa označenie AI od YouTube a tvoje vlastné označenia. Skladby bez označenia sa nikdy nepovažujú za AI.</string>
+    <string name="ai_filter_include_suspected">Zahrnúť podozrivú AI hudbu</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimentálne. Preskakuje aj videá označené ako AI a interpretov s niekoľkými potvrdenými AI skladbami</string>
+    <string name="ai_filter_allow_manual">Povoliť ručné prehrávanie</string>
+    <string name="ai_filter_allow_manual_subtitle">Skladby, ktoré si vyberieš sám, sa prehrajú</string>
+    <string name="ai_filter_blocked_songs">Blokované skladby</string>
+    <string name="ai_filter_blocked_songs_empty">Žiadne blokované skladby</string>
+    <string name="ai_filter_unblock">Odblokovať</string>
+    <string name="ai_filter_classifications">Klasifikácie AI hudby</string>
+    <string name="ai_filter_classifications_empty">Zatiaľ žiadne klasifikácie AI</string>
+    <string name="ai_filter_block_song">Blokovať skladbu</string>
+    <string name="ai_filter_unblock_song">Odblokovať skladbu</string>
+    <string name="ai_filter_label">Označenie AI</string>
+    <string name="ai_filter_mark_ai_music">Hudba vytvorená AI</string>
+    <string name="ai_filter_mark_ai_voice">Hlas vytvorený AI</string>
+    <string name="ai_filter_mark_not_ai">Nie je AI</string>
+    <string name="ai_filter_clear_label">Odstrániť moje označenie</string>
+    <string name="ai_filter_source_youtube">Označené YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video označené YouTube</string>
+    <string name="ai_filter_source_user">Označené tebou</string>
+    <string name="ai_filter_skipped">Preskočené filtrom AI hudby</string>
 </resources>

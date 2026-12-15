@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">非表示フォルダを表示</string>
     <string name="local_mode_all_results">すべて</string>
     <string name="local_mode_shuffle">シャッフル</string>
+    <string name="ai_filter_title">AI 音楽フィルター</string>
+    <string name="ai_filter_skip">AI 生成の音楽をスキップ</string>
+    <string name="ai_filter_skip_subtitle">YouTube の AI 表示とあなた自身のマークを使用します。表示のない曲が AI と見なされることはありません。</string>
+    <string name="ai_filter_include_suspected">AI の疑いがある音楽も含める</string>
+    <string name="ai_filter_include_suspected_subtitle">試験運用。AI 表示のある動画や、AI と確認された曲が複数あるアーティストもスキップします</string>
+    <string name="ai_filter_allow_manual">手動再生を許可</string>
+    <string name="ai_filter_allow_manual_subtitle">自分で選んだ曲は再生されます</string>
+    <string name="ai_filter_blocked_songs">ブロックした曲</string>
+    <string name="ai_filter_blocked_songs_empty">ブロックした曲はありません</string>
+    <string name="ai_filter_unblock">ブロック解除</string>
+    <string name="ai_filter_classifications">AI 音楽の分類</string>
+    <string name="ai_filter_classifications_empty">AI の分類はまだありません</string>
+    <string name="ai_filter_block_song">曲をブロック</string>
+    <string name="ai_filter_unblock_song">曲のブロックを解除</string>
+    <string name="ai_filter_label">AI ラベル</string>
+    <string name="ai_filter_mark_ai_music">AI 生成の音楽</string>
+    <string name="ai_filter_mark_ai_voice">AI 生成の歌声</string>
+    <string name="ai_filter_mark_not_ai">AI ではない</string>
+    <string name="ai_filter_clear_label">自分のラベルを削除</string>
+    <string name="ai_filter_source_youtube">YouTube による表示</string>
+    <string name="ai_filter_source_youtube_video">YouTube が表示した動画</string>
+    <string name="ai_filter_source_user">あなたがマーク</string>
+    <string name="ai_filter_skipped">AI 音楽フィルターでスキップしました</string>
 </resources>

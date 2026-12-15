@@ -1464,4 +1464,27 @@
     <string name="local_mode_restore_folders">Show hidden folders</string>
     <string name="local_mode_all_results">All</string>
     <string name="local_mode_shuffle">Shuffle</string>
+    <string name="ai_filter_title">AI Music Filter</string>
+    <string name="ai_filter_skip">Skip AI-generated music</string>
+    <string name="ai_filter_skip_subtitle">Uses the AI disclosure label from YouTube and your own marks. Songs without a label are never treated as AI.</string>
+    <string name="ai_filter_include_suspected">Include suspected AI music</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimental. Also skips AI-labeled videos and artists with several confirmed AI songs</string>
+    <string name="ai_filter_allow_manual">Allow manual playback</string>
+    <string name="ai_filter_allow_manual_subtitle">Songs you pick yourself still play</string>
+    <string name="ai_filter_blocked_songs">Blocked songs</string>
+    <string name="ai_filter_blocked_songs_empty">No blocked songs</string>
+    <string name="ai_filter_unblock">Unblock</string>
+    <string name="ai_filter_classifications">AI music classifications</string>
+    <string name="ai_filter_classifications_empty">No AI classifications yet</string>
+    <string name="ai_filter_block_song">Block song</string>
+    <string name="ai_filter_unblock_song">Unblock song</string>
+    <string name="ai_filter_label">AI label</string>
+    <string name="ai_filter_mark_ai_music">AI-generated music</string>
+    <string name="ai_filter_mark_ai_voice">AI-generated voice</string>
+    <string name="ai_filter_mark_not_ai">Not AI</string>
+    <string name="ai_filter_clear_label">Remove my label</string>
+    <string name="ai_filter_source_youtube">Labeled by YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video labeled by YouTube</string>
+    <string name="ai_filter_source_user">Marked by you</string>
+    <string name="ai_filter_skipped">Skipped by AI Music Filter</string>
 </resources>

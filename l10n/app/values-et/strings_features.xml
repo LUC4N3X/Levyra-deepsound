@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Kuva peidetud kaustad</string>
     <string name="local_mode_all_results">Kõik</string>
     <string name="local_mode_shuffle">Juhuesitus</string>
+    <string name="ai_filter_title">Tehisintellekti muusika filter</string>
+    <string name="ai_filter_skip">Jäta tehisintellektiga loodud muusika vahele</string>
+    <string name="ai_filter_skip_subtitle">Kasutab YouTube\'i tehisintellekti märgist ja sinu enda märkeid. Märgiseta lugusid ei loeta kunagi tehisintellektiks.</string>
+    <string name="ai_filter_include_suspected">Kaasa kahtlustatav tehisintellekti muusika</string>
+    <string name="ai_filter_include_suspected_subtitle">Katseline. Jätab vahele ka tehisintellekti märgisega videod ja esitajad, kellel on mitu kinnitatud tehisintellektiga loodud lugu</string>
+    <string name="ai_filter_allow_manual">Luba käsitsi esitamine</string>
+    <string name="ai_filter_allow_manual_subtitle">Sinu enda valitud lood mängivad ikkagi</string>
+    <string name="ai_filter_blocked_songs">Blokeeritud lood</string>
+    <string name="ai_filter_blocked_songs_empty">Blokeeritud lugusid pole</string>
+    <string name="ai_filter_unblock">Tühista blokeering</string>
+    <string name="ai_filter_classifications">Tehisintellekti muusika liigitused</string>
+    <string name="ai_filter_classifications_empty">Liigitusi veel pole</string>
+    <string name="ai_filter_block_song">Blokeeri lugu</string>
+    <string name="ai_filter_unblock_song">Tühista loo blokeering</string>
+    <string name="ai_filter_label">Tehisintellekti märgis</string>
+    <string name="ai_filter_mark_ai_music">Tehisintellektiga loodud muusika</string>
+    <string name="ai_filter_mark_ai_voice">Tehisintellektiga loodud hääl</string>
+    <string name="ai_filter_mark_not_ai">Pole tehisintellekt</string>
+    <string name="ai_filter_clear_label">Eemalda minu märgis</string>
+    <string name="ai_filter_source_youtube">YouTube\'i märgisega</string>
+    <string name="ai_filter_source_youtube_video">YouTube\'i märgisega video</string>
+    <string name="ai_filter_source_user">Sinu märgitud</string>
+    <string name="ai_filter_skipped">Tehisintellekti muusika filter jättis vahele</string>
 </resources>

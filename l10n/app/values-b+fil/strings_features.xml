@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Ipakita ang mga nakatagong folder</string>
     <string name="local_mode_all_results">Lahat</string>
     <string name="local_mode_shuffle">Shuffle</string>
+    <string name="ai_filter_title">AI Music Filter</string>
+    <string name="ai_filter_skip">Laktawan ang musikang gawa ng AI</string>
+    <string name="ai_filter_skip_subtitle">Ginagamit ang AI label ng YouTube at ang sarili mong marka. Hindi kailanman itinuturing na AI ang mga kantang walang label.</string>
+    <string name="ai_filter_include_suspected">Isama ang pinaghihinalaang AI music</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimental. Nilalaktawan din ang mga video na may AI label at artist na may ilang kumpirmadong AI na kanta</string>
+    <string name="ai_filter_allow_manual">Payagan ang manual na pag-play</string>
+    <string name="ai_filter_allow_manual_subtitle">Patutugtugin pa rin ang mga kantang ikaw mismo ang pumili</string>
+    <string name="ai_filter_blocked_songs">Mga naka-block na kanta</string>
+    <string name="ai_filter_blocked_songs_empty">Walang naka-block na kanta</string>
+    <string name="ai_filter_unblock">I-unblock</string>
+    <string name="ai_filter_classifications">Mga klasipikasyon ng AI music</string>
+    <string name="ai_filter_classifications_empty">Wala pang AI na klasipikasyon</string>
+    <string name="ai_filter_block_song">I-block ang kanta</string>
+    <string name="ai_filter_unblock_song">I-unblock ang kanta</string>
+    <string name="ai_filter_label">AI label</string>
+    <string name="ai_filter_mark_ai_music">Musikang gawa ng AI</string>
+    <string name="ai_filter_mark_ai_voice">Boses na gawa ng AI</string>
+    <string name="ai_filter_mark_not_ai">Hindi AI</string>
+    <string name="ai_filter_clear_label">Alisin ang aking label</string>
+    <string name="ai_filter_source_youtube">May label mula sa YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video na may label mula sa YouTube</string>
+    <string name="ai_filter_source_user">Minarkahan mo</string>
+    <string name="ai_filter_skipped">Nilaktawan ng AI Music Filter</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.luc4n3x.levyra.desktop.app.state
 
+import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
+import com.luc4n3x.levyra.desktop.core.storage.reasonFor
+import com.luc4n3x.levyra.domain.ContentFilterRules
+import com.luc4n3x.levyra.ui.i18n.aiMusicFilterCopy
 import com.luc4n3x.levyra.desktop.app.DesktopDiagnostics
 import com.luc4n3x.levyra.desktop.core.catalog.CatalogRepository
 import com.luc4n3x.levyra.desktop.core.extractor.ExtractorRateLimitException
@@ -85,7 +89,8 @@ class PlaybackController(
     private val sessionStore: SessionStore,
     private val sponsorBlock: SponsorBlockRepository,
     private val playerFactory: () -> AudioPlayer,
-    private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null }
+    private val findLibraryFile: suspend (Track) -> LocalMediaSource? = { null },
+    private val contentFilter: ContentFilterStore? = null
 ) {
     private val internalState = MutableStateFlow(
         PlaybackUiState(
@@ -139,6 +144,9 @@ class PlaybackController(
     private var lastAudibleVolume: Int = settingsStore.current.volume.takeIf { it > 0 } ?: DEFAULT_VOLUME
 
     @Volatile var relayRouter: RelayRouter? = null
+    private val manualPicks = LinkedHashSet<String>()
+    @Volatile private var lastFilterNoticeAtMs = Long.MIN_VALUE
+    private val skipFiltered: (Track) -> Boolean = { track -> isContentFiltered(track) }
     private val routingBypassed = ThreadLocal<Boolean>()
 
     val state: StateFlow<PlaybackUiState> = internalState.asStateFlow()
@@ -147,6 +155,19 @@ class PlaybackController(
     val audioOutputDeviceMissing: StateFlow<Boolean> = outputDeviceMissingState.asStateFlow()
 
     init {
+        contentFilter?.let { store ->
+            playerScope.launch {
+                var previous: ContentFilterRules? = null
+                store.rules.collect { rules ->
+                    val before = previous
+                    previous = rules
+                    if (before != null) {
+                        skipCurrentIfNewlyFiltered(before, rules)
+                        dropFilteredHandoff()
+                    }
+                }
+            }
+        }
         playerScope.launch {
             settingsStore.settings
                 .map { it.equalizer }
@@ -279,6 +300,7 @@ class PlaybackController(
             repeat = repeat
         )
         val start = positionMs.coerceAtLeast(0L)
+        resetManualPicks()
         internalState.update { state -> state.copy(queue = queue) }
         if (play) {
             startCurrent(start)
@@ -298,9 +320,11 @@ class PlaybackController(
     fun playTracks(tracks: List<Track>, startIndex: Int = 0) {
         if (tracks.isEmpty()) return
         if (routeRemotePlay(tracks, startIndex)) return
+        resetManualPicks()
+        markManualPick(tracks.getOrNull(startIndex.coerceIn(0, tracks.lastIndex)))
         val queue = internalState.value.queue.replace(tracks, startIndex)
         internalState.update { state -> state.copy(queue = queue) }
-        startCurrent(0L)
+        startSelected()
     }
 
     fun playTrack(track: Track) = playTracks(listOf(track))
@@ -308,35 +332,39 @@ class PlaybackController(
     fun playShuffled(tracks: List<Track>) {
         if (tracks.isEmpty()) return
         if (routeRemotePlay(tracks.shuffled(), 0)) return
+        resetManualPicks()
         val shuffled = internalState.value.queue.copy(shuffle = true).replace(tracks, 0)
         internalState.update { state -> state.copy(queue = shuffled) }
-        startCurrent(0L)
+        startSelected()
     }
 
     fun enqueueNext(tracks: List<Track>) {
         if (routeRemoteEnqueue(tracks, next = true)) return
+        if (tracks.size == 1) markManualPick(tracks.first())
         cancelTransition()
         val queue = internalState.value.queue
         val wasEmpty = queue.isEmpty
         internalState.update { state -> state.copy(queue = queue.enqueueNext(tracks)) }
-        if (wasEmpty) startCurrent(0L) else persistSession()
+        if (wasEmpty) startSelected() else persistSession()
     }
 
     fun enqueueLast(tracks: List<Track>) {
         if (routeRemoteEnqueue(tracks, next = false)) return
+        if (tracks.size == 1) markManualPick(tracks.first())
         cancelTransition()
         val queue = internalState.value.queue
         val wasEmpty = queue.isEmpty
         internalState.update { state -> state.copy(queue = queue.enqueueLast(tracks)) }
-        if (wasEmpty) startCurrent(0L) else persistSession()
+        if (wasEmpty) startSelected() else persistSession()
     }
 
     fun jumpTo(position: Int) {
         if (routeRemote { RelayCommand.Jump(position) }) return
         val queue = internalState.value.queue.jumpTo(position)
         if (queue == internalState.value.queue && internalState.value.status != PlaybackStatus.IDLE) return
+        markManualPick(queue.current)
         internalState.update { state -> state.copy(queue = queue) }
-        startCurrent(0L)
+        startSelected()
     }
 
     fun removeFromQueue(position: Int) {
@@ -368,7 +396,9 @@ class PlaybackController(
             PlaybackStatus.PLAYING, PlaybackStatus.BUFFERING, PlaybackStatus.OPENING -> pauseLocalPlayback()
 
             PlaybackStatus.PAUSED -> {
-                if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
+                if (current.queue.current?.let(skipFiltered) == true) {
+                    startSelected()
+                } else if (recoveryPending || current.preparingTrackId.isNotEmpty()) {
                     startCurrent(current.positionMs, recovering = rejectedLibraryTrackId == current.current?.id)
                 } else {
                     player?.resume()
@@ -376,7 +406,9 @@ class PlaybackController(
                 }
             }
 
-            PlaybackStatus.IDLE, PlaybackStatus.ENDED, PlaybackStatus.FAILED -> startCurrent(pendingResumeMs)
+            PlaybackStatus.IDLE, PlaybackStatus.ENDED, PlaybackStatus.FAILED -> {
+                if (current.queue.current?.let(skipFiltered) == true) startSelected() else startCurrent(pendingResumeMs)
+            }
         }
     }
 
@@ -394,7 +426,8 @@ class PlaybackController(
         if (!automatic && routeRemote { RelayCommand.Next }) return
         val current = internalState.value
         if (current.queue.isEmpty) return
-        val advanced = current.queue.advance(automatic)
+        val advanced = current.queue.advance(automatic, skipFiltered)
+        if (advanced != null && advanced.index != current.queue.advance(automatic)?.index) noteFilterSkip()
         if (advanced == null) {
             if (automatic && settingsStore.current.autoplayRadio) {
                 extendWithRadio()
@@ -415,7 +448,7 @@ class PlaybackController(
             seekTo(0L)
             return
         }
-        val rewound = current.queue.rewind() ?: run {
+        val rewound = current.queue.rewind(skipFiltered) ?: run {
             seekTo(0L)
             return
         }
@@ -773,6 +806,89 @@ class PlaybackController(
         stop()
     }
 
+    private fun isContentFiltered(track: Track, rules: ContentFilterRules? = contentFilter?.rules?.value): Boolean {
+        if (rules == null || rules.isInactive || rules.reasonFor(track) == null) return false
+        if (!rules.exemptsManualPick()) return true
+        return synchronized(manualPicks) { track.playbackQueueKey !in manualPicks }
+    }
+
+    private fun resetManualPicks() {
+        synchronized(manualPicks) { manualPicks.clear() }
+    }
+
+    private fun markManualPick(track: Track?) {
+        val key = track?.playbackQueueKey ?: return
+        synchronized(manualPicks) {
+            manualPicks.remove(key)
+            manualPicks.add(key)
+            while (manualPicks.size > MAX_MANUAL_PICKS) manualPicks.remove(manualPicks.first())
+        }
+    }
+
+    fun forgetManualPick(track: Track) {
+        synchronized(manualPicks) { manualPicks.remove(track.playbackQueueKey) }
+        val state = internalState.value
+        if (state.playbackRequested && state.queue.current?.playbackQueueKey == track.playbackQueueKey && isContentFiltered(track)) {
+            skipFilteredCurrent(state)
+        }
+    }
+
+    private fun dropFilteredHandoff() {
+        val handoff = PrefetchPlanner.handoffTrack(internalState.value.queue) ?: return
+        if (!isContentFiltered(handoff)) return
+        if (cancelTransition()) next(automatic = true)
+    }
+
+    private fun noteFilterSkip() {
+        val now = System.currentTimeMillis()
+        val last = lastFilterNoticeAtMs
+        if (last != Long.MIN_VALUE && now - last < FILTER_NOTICE_INTERVAL_MS) return
+        lastFilterNoticeAtMs = now
+        messageFlow.tryEmit(aiMusicFilterCopy(settingsStore.current.language.tag).skipped)
+    }
+
+    private fun startSelected() {
+        val queue = internalState.value.queue
+        val track = queue.current
+        if (track == null || !isContentFiltered(track)) {
+            startCurrent(0L)
+            return
+        }
+        noteFilterSkip()
+        val advanced = queue.advance(automatic = false, skip = skipFiltered)
+        if (advanced == null || advanced.index == queue.index) {
+            stop()
+            return
+        }
+        internalState.update { state -> state.copy(queue = advanced) }
+        startCurrent(0L)
+    }
+
+    private fun skipCurrentIfNewlyFiltered(before: ContentFilterRules, after: ContentFilterRules) {
+        val state = internalState.value
+        val track = state.queue.current ?: return
+        if (!state.playbackRequested) return
+        if (isContentFiltered(track, before) || !isContentFiltered(track, after)) return
+        skipFilteredCurrent(state)
+    }
+
+    private fun skipFilteredCurrent(state: PlaybackUiState) {
+        noteFilterSkip()
+        val advanced = state.queue.advance(automatic = false, skip = skipFiltered)
+        if (advanced == null || advanced.index == state.queue.index) {
+            pauseLocalPlayback()
+            return
+        }
+        var applied = false
+        internalState.update { current ->
+            applied = current.queue === state.queue && current.playbackRequested
+            if (applied) current.copy(queue = advanced) else current
+        }
+        if (!applied) return
+        cancelTransition()
+        startCurrent(0L)
+    }
+
     private fun skipAfterFailure(track: Track) {
         if (!track.isLocalFile) {
             resolver.invalidate(track)
@@ -784,7 +900,7 @@ class PlaybackController(
             stop()
             return
         }
-        val advanced = queue.advance(automatic = false)
+        val advanced = queue.advance(automatic = false, skip = skipFiltered)
         if (advanced == null) {
             consecutiveFailures = 0
             stop()
@@ -843,7 +959,7 @@ class PlaybackController(
         if (current.status != PlaybackStatus.PLAYING) return
         if (current.sleepTimer.mode == SleepTimerMode.END_OF_TRACK) return
         val playing = current.queue.current ?: return
-        val next = PrefetchPlanner.handoffTrack(current.queue) ?: return
+        val next = PrefetchPlanner.handoffTrack(current.queue)?.takeUnless(skipFiltered) ?: return
         val nextKey = next.playbackQueueKey
         if (nextKey == preparedTrackId) {
             maybeStartCrossfade(current.positionMs, current.durationMs)
@@ -1109,7 +1225,7 @@ class PlaybackController(
                 return
             }
             val expected = preparedTrackId
-            val candidate = internalState.value.queue.advance(automatic = true)
+            val candidate = internalState.value.queue.advance(automatic = true, skip = skipFiltered)
             if (candidate == null || candidate.current?.playbackQueueKey != expected) {
                 transitionActive = false
                 preparedTrackId = ""
@@ -1119,6 +1235,9 @@ class PlaybackController(
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
+                if (outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }) {
+                    playerScope.launch { next(automatic = true) }
+                }
                 return
             }
             incoming = candidateCompanion
@@ -1164,15 +1283,18 @@ class PlaybackController(
         persistSession()
     }
 
-    private fun cancelTransition(onlyIfIdle: Boolean = false) {
+    private fun cancelTransition(onlyIfIdle: Boolean = false): Boolean {
         val companion: AudioPlayer?
         val pendingPrepare: Job?
         val activeTransition: Job?
         val eventCollector: Job?
         val wasActive: Boolean
+        val outgoingFinished: Boolean
         synchronized(transitionLock) {
-            if (onlyIfIdle && transitionActive) return
+            if (onlyIfIdle && transitionActive) return false
             wasActive = transitionActive
+            outgoingFinished = transitionActive && outgoingFinishedDuringTransition
+            outgoingFinishedDuringTransition = false
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
@@ -1194,6 +1316,7 @@ class PlaybackController(
         if (wasActive) {
             player?.setVolume(internalState.value.volume)
         }
+        return outgoingFinished
     }
 
     private fun clearTransitionOwnership(ownerJob: Job) {
@@ -1210,7 +1333,7 @@ class PlaybackController(
         val current = internalState.value
         if (current.status != PlaybackStatus.PLAYING) return
         if (!PrefetchPlanner.withinLeadWindow(current.positionMs, current.durationMs)) return
-        val next = PrefetchPlanner.nextTrack(current.queue) ?: return
+        val next = PrefetchPlanner.nextTrack(current.queue)?.takeUnless(skipFiltered) ?: return
         if (next.id == prefetchedTrackId) return
         if (prefetchJob?.isActive == true) return
         prefetchedTrackId = next.id
@@ -1290,14 +1413,16 @@ class PlaybackController(
             } catch (error: Exception) {
                 emptyList()
             }
-            if (tracks.isEmpty()) {
+            val rules = contentFilter?.rules?.value
+            val allowed = if (rules == null || rules.isInactive) tracks else tracks.filter { rules.reasonFor(it) == null }
+            if (allowed.isEmpty()) {
                 stop()
                 return@launch
             }
             val queue = internalState.value.queue
                 .trimPlayed(MAX_QUEUE_SIZE)
-                .enqueueLast(tracks)
-            val advanced = queue.advance(automatic = false)
+                .enqueueLast(allowed)
+            val advanced = queue.advance(automatic = false, skip = skipFiltered)
             if (advanced == null) {
                 stop()
                 return@launch
@@ -1502,6 +1627,8 @@ class PlaybackController(
         const val SLEEP_TICK_MS = 1_000L
         val SETTLED_STATUSES = setOf(PlaybackStatus.PLAYING, PlaybackStatus.PAUSED)
         const val MAX_QUEUE_SIZE = 200
+        const val MAX_MANUAL_PICKS = 64
+        const val FILTER_NOTICE_INTERVAL_MS = 20_000L
         const val MAX_CAUSE_DEPTH = 8
         const val DEFAULT_VOLUME = 60
         const val REMOTE_UNMUTE_VOLUME = 50

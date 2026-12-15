@@ -70,6 +70,14 @@ class SettingsSearchCatalogTest {
     }
 
     @Test
+    fun `ai music filter settings are searchable in content`() {
+        assertEquals("content.ai_music_filter", topId("AI music filter"))
+        assertEquals("content.blocked_songs", topId("blocked songs"))
+        assertEquals("content.ai_classifications", topId("AI music classifications"))
+        assertEquals("content", index.search("artificial intelligence").first().categoryId)
+    }
+
+    @Test
     fun `collapsed download options are real catalog entries`() {
         val ids = entries(english).map { it.id }.toSet()
         assertTrue(DOWNLOADS_ADVANCED_SEARCH_IDS.all { it in ids })

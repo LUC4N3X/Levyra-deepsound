@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Visa dolda mappar</string>
     <string name="local_mode_all_results">Alla</string>
     <string name="local_mode_shuffle">Blanda</string>
+    <string name="ai_filter_title">AI-musikfilter</string>
+    <string name="ai_filter_skip">Hoppa över AI-genererad musik</string>
+    <string name="ai_filter_skip_subtitle">Använder YouTubes AI-märkning och dina egna markeringar. Låtar utan märkning räknas aldrig som AI.</string>
+    <string name="ai_filter_include_suspected">Inkludera misstänkt AI-musik</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimentellt. Hoppar även över AI-märkta videor och artister med flera bekräftade AI-låtar</string>
+    <string name="ai_filter_allow_manual">Tillåt manuell uppspelning</string>
+    <string name="ai_filter_allow_manual_subtitle">Låtar du själv väljer spelas ändå</string>
+    <string name="ai_filter_blocked_songs">Blockerade låtar</string>
+    <string name="ai_filter_blocked_songs_empty">Inga blockerade låtar</string>
+    <string name="ai_filter_unblock">Avblockera</string>
+    <string name="ai_filter_classifications">AI-musikklassificeringar</string>
+    <string name="ai_filter_classifications_empty">Inga AI-klassificeringar än</string>
+    <string name="ai_filter_block_song">Blockera låt</string>
+    <string name="ai_filter_unblock_song">Avblockera låt</string>
+    <string name="ai_filter_label">AI-märkning</string>
+    <string name="ai_filter_mark_ai_music">AI-genererad musik</string>
+    <string name="ai_filter_mark_ai_voice">AI-genererad röst</string>
+    <string name="ai_filter_mark_not_ai">Inte AI</string>
+    <string name="ai_filter_clear_label">Ta bort min märkning</string>
+    <string name="ai_filter_source_youtube">Märkt av YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video märkt av YouTube</string>
+    <string name="ai_filter_source_user">Markerad av dig</string>
+    <string name="ai_filter_skipped">Överhoppad av AI-musikfiltret</string>
 </resources>

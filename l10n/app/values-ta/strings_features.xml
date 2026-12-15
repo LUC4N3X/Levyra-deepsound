@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">மறைக்கப்பட்ட கோப்புறைகளைக் காட்டு</string>
     <string name="local_mode_all_results">அனைத்தும்</string>
     <string name="local_mode_shuffle">கலக்கு</string>
+    <string name="ai_filter_title">AI இசை வடிகட்டி</string>
+    <string name="ai_filter_skip">AI உருவாக்கிய இசையைத் தவிர்</string>
+    <string name="ai_filter_skip_subtitle">YouTube இன் AI லேபிளையும் உங்கள் சொந்தக் குறிகளையும் பயன்படுத்துகிறது. லேபிள் இல்லாத பாடல்கள் ஒருபோதும் AI எனக் கருதப்படாது.</string>
+    <string name="ai_filter_include_suspected">சந்தேகத்திற்குரிய AI இசையையும் சேர்</string>
+    <string name="ai_filter_include_suspected_subtitle">சோதனை முறை. AI லேபிள் உள்ள வீடியோக்களையும் பல உறுதிசெய்யப்பட்ட AI பாடல்கள் உள்ள கலைஞர்களையும் தவிர்க்கும்</string>
+    <string name="ai_filter_allow_manual">கைமுறை இயக்கத்தை அனுமதி</string>
+    <string name="ai_filter_allow_manual_subtitle">நீங்களே தேர்ந்தெடுக்கும் பாடல்கள் இயங்கும்</string>
+    <string name="ai_filter_blocked_songs">தடுக்கப்பட்ட பாடல்கள்</string>
+    <string name="ai_filter_blocked_songs_empty">தடுக்கப்பட்ட பாடல்கள் இல்லை</string>
+    <string name="ai_filter_unblock">தடையை நீக்கு</string>
+    <string name="ai_filter_classifications">AI இசை வகைப்பாடுகள்</string>
+    <string name="ai_filter_classifications_empty">இன்னும் AI வகைப்பாடுகள் இல்லை</string>
+    <string name="ai_filter_block_song">பாடலைத் தடு</string>
+    <string name="ai_filter_unblock_song">பாடலின் தடையை நீக்கு</string>
+    <string name="ai_filter_label">AI லேபிள்</string>
+    <string name="ai_filter_mark_ai_music">AI உருவாக்கிய இசை</string>
+    <string name="ai_filter_mark_ai_voice">AI உருவாக்கிய குரல்</string>
+    <string name="ai_filter_mark_not_ai">AI அல்ல</string>
+    <string name="ai_filter_clear_label">என் லேபிளை நீக்கு</string>
+    <string name="ai_filter_source_youtube">YouTube லேபிளிட்டது</string>
+    <string name="ai_filter_source_youtube_video">YouTube லேபிளிட்ட வீடியோ</string>
+    <string name="ai_filter_source_user">நீங்கள் குறித்தது</string>
+    <string name="ai_filter_skipped">AI இசை வடிகட்டி தவிர்த்தது</string>
 </resources>

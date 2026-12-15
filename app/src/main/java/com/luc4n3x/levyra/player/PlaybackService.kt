@@ -81,6 +81,7 @@ import com.luc4n3x.levyra.automix.render.MixRenderer
 import com.luc4n3x.levyra.data.FavoritesStore
 import com.luc4n3x.levyra.data.ExcludedArtistsStore
 import com.luc4n3x.levyra.data.LevyraPreferences
+import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.RecommendationFeedbackStore
 import com.luc4n3x.levyra.data.SPOTIFY_CLIP_ID_PREFIX
@@ -1152,6 +1153,11 @@ class PlaybackService : MediaLibraryService() {
         queueEngine = PersistentQueueEngine.get(this)
         serviceScope.launch {
             queueEngine.seedRecommendationFeedback(RecommendationFeedbackStore(applicationContext).load())
+        }
+        serviceScope.launch {
+            PlaybackContentFilterRepository.get(applicationContext).state.collect { filter ->
+                if (filter.loaded) clearPreparedQueueNextIfStaleInternal()
+            }
         }
         serviceScope.launch(Dispatchers.IO) { trackLoudnessMemory.load() }
         normalizationProcessor.measurementListener = { key, integratedLufs, measuredBlocks ->

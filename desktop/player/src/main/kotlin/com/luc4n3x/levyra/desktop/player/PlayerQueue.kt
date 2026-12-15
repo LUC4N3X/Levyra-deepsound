@@ -82,6 +82,30 @@ data class PlayerQueue(
         }
     }
 
+    fun advance(automatic: Boolean, skip: (Track) -> Boolean): PlayerQueue? {
+        val playing = current
+        if (automatic && repeat == RepeatMode.ONE && playing != null && !skip(playing)) return this
+        var step = advance(automatic = false) ?: return null
+        var remaining = items.size
+        while (remaining-- > 0) {
+            val candidate = step.current ?: return null
+            if (!skip(candidate)) return step
+            step = step.advance(automatic = false) ?: return null
+        }
+        return null
+    }
+
+    fun rewind(skip: (Track) -> Boolean): PlayerQueue? {
+        var step = rewind() ?: return null
+        var remaining = items.size
+        while (remaining-- > 0) {
+            val candidate = step.current ?: return null
+            if (!skip(candidate)) return step
+            step = step.rewind() ?: return null
+        }
+        return null
+    }
+
     fun rewind(): PlayerQueue? {
         if (items.isEmpty()) return null
         return when {

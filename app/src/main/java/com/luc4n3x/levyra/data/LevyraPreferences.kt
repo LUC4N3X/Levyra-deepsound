@@ -512,6 +512,22 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         write { it[KEY_PREFER_LOCAL_AUDIO] = value }
     }
 
+    fun aiMusicFilterSettings(): com.luc4n3x.levyra.domain.AiMusicFilterSettings = read {
+        com.luc4n3x.levyra.domain.AiMusicFilterSettings(
+            skipAiMusic = it[KEY_AI_FILTER_SKIP] ?: false,
+            includeSuspected = it[KEY_AI_FILTER_INCLUDE_SUSPECTED] ?: false,
+            allowManualPlayback = it[KEY_AI_FILTER_ALLOW_MANUAL] ?: true
+        )
+    }
+
+    fun setAiMusicFilterSettings(value: com.luc4n3x.levyra.domain.AiMusicFilterSettings) {
+        write {
+            it[KEY_AI_FILTER_SKIP] = value.skipAiMusic
+            it[KEY_AI_FILTER_INCLUDE_SUSPECTED] = value.includeSuspected
+            it[KEY_AI_FILTER_ALLOW_MANUAL] = value.allowManualPlayback
+        }
+    }
+
     val localModeEnabledFlow: kotlinx.coroutines.flow.Flow<Boolean> = store.preferences
         .map { it[KEY_LOCAL_MODE] ?: false }
         .distinctUntilChanged()
@@ -1819,6 +1835,9 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_SPONSORBLOCK = booleanPreferencesKey("sponsorblock_enabled")
         val KEY_SKIP_SILENCE = booleanPreferencesKey("skip_silence")
         val KEY_PREFER_LOCAL_AUDIO = booleanPreferencesKey("prefer_local_audio")
+        val KEY_AI_FILTER_SKIP = booleanPreferencesKey("ai_filter_skip")
+        val KEY_AI_FILTER_INCLUDE_SUSPECTED = booleanPreferencesKey("ai_filter_include_suspected")
+        val KEY_AI_FILTER_ALLOW_MANUAL = booleanPreferencesKey("ai_filter_allow_manual")
         val KEY_LOCAL_MODE = booleanPreferencesKey("local_mode_enabled")
         val KEY_LIVE_RADIO_SONG_ARTWORK = booleanPreferencesKey("live_radio_song_artwork")
         val KEY_AUTOMATION_BT_RESUME = booleanPreferencesKey("automation_bluetooth_resume")

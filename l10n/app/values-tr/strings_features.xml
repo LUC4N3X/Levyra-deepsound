@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Gizli klasörleri göster</string>
     <string name="local_mode_all_results">Tümü</string>
     <string name="local_mode_shuffle">Karışık</string>
+    <string name="ai_filter_title">Yapay zekâ müzik filtresi</string>
+    <string name="ai_filter_skip">Yapay zekâyla üretilen müziği atla</string>
+    <string name="ai_filter_skip_subtitle">YouTube\'un yapay zekâ etiketini ve kendi işaretlerini kullanır. Etiketsiz şarkılar asla yapay zekâ sayılmaz.</string>
+    <string name="ai_filter_include_suspected">Şüpheli yapay zekâ müziğini dahil et</string>
+    <string name="ai_filter_include_suspected_subtitle">Deneysel. Yapay zekâ etiketli videoları ve birden çok doğrulanmış yapay zekâ şarkısı olan sanatçıları da atlar</string>
+    <string name="ai_filter_allow_manual">Elle oynatmaya izin ver</string>
+    <string name="ai_filter_allow_manual_subtitle">Kendi seçtiğin şarkılar yine de çalar</string>
+    <string name="ai_filter_blocked_songs">Engellenen şarkılar</string>
+    <string name="ai_filter_blocked_songs_empty">Engellenen şarkı yok</string>
+    <string name="ai_filter_unblock">Engeli kaldır</string>
+    <string name="ai_filter_classifications">Yapay zekâ müzik sınıflandırmaları</string>
+    <string name="ai_filter_classifications_empty">Henüz yapay zekâ sınıflandırması yok</string>
+    <string name="ai_filter_block_song">Şarkıyı engelle</string>
+    <string name="ai_filter_unblock_song">Şarkının engelini kaldır</string>
+    <string name="ai_filter_label">Yapay zekâ etiketi</string>
+    <string name="ai_filter_mark_ai_music">Yapay zekâyla üretilen müzik</string>
+    <string name="ai_filter_mark_ai_voice">Yapay zekâyla üretilen ses</string>
+    <string name="ai_filter_mark_not_ai">Yapay zekâ değil</string>
+    <string name="ai_filter_clear_label">Etiketimi kaldır</string>
+    <string name="ai_filter_source_youtube">YouTube tarafından etiketlendi</string>
+    <string name="ai_filter_source_youtube_video">YouTube tarafından etiketlenen video</string>
+    <string name="ai_filter_source_user">Senin işaretlediğin</string>
+    <string name="ai_filter_skipped">Yapay zekâ müzik filtresi atladı</string>
 </resources>

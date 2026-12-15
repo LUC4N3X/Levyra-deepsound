@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
+import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
 import com.luc4n3x.levyra.domain.ListEntranceStyle
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
@@ -97,7 +98,8 @@ fun SettingsScreen(
     browserCookieImport: BrowserCookieImport? = null,
     playlistSync: com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync? = null,
     relayController: RelayController? = null,
-    donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository? = null
+    donationGoal: com.luc4n3x.levyra.data.donation.DonationGoalRepository? = null,
+    contentFilter: ContentFilterStore? = null
 ) {
     val strings = LocalStrings.current
 
@@ -156,6 +158,11 @@ fun SettingsScreen(
         }
         item(key = "settings-primary-$page") {
             Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { SettingsPrimaryPages(page, strings, settings, dataDirectory, vlcStatus, appVersion, audioOutputDevices, audioOutputDeviceMissing, onUpdate, onBrowseVlc, onVerifyVlc, onOpenDataFolder, onRefreshAudioOutputDevices, onImportPhoneBackup) }
+        }
+        if (page == SettingsPage.PLAYBACK && contentFilter != null) {
+            item(key = "settings-ai-music-filter") {
+                AiMusicFilterSettingsSection(contentFilter, strings.languageCode)
+            }
         }
         if (page == SettingsPage.PLAYBACK && relayController != null) {
             item(key = "settings-relay") {
@@ -241,7 +248,7 @@ private fun RelaySettingsSection(controller: RelayController, languageCode: Stri
 }
 
 @Composable
-private fun SettingsSection(title: String, content: @Composable () -> Unit) {
+internal fun SettingsSection(title: String, content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -302,7 +309,7 @@ private fun ListEntranceChoice(
 }
 
 @Composable
-private fun SettingsRow(
+internal fun SettingsRow(
     title: String,
     body: String = "",
     control: @Composable () -> Unit
@@ -345,7 +352,7 @@ private fun ShortcutRow(keys: String, label: String) {
 }
 
 @Composable
-private fun SettingsToggle(
+internal fun SettingsToggle(
     title: String,
     body: String,
     checked: Boolean,

@@ -105,3 +105,17 @@ Verified lessons from resolver, catalog and provider work.
 - Official endpoints if a Client ID path is added later: `/me/tracks` (limit 50),
   `/me/playlists` (limit 50, `items.total` replaces `tracks.total`),
   `/playlists/{id}/items` (limit 100, wrapper has `item`, older `track`).
+
+## AI content disclosure (issue #1475, 2026-12)
+
+- Only the WEB `next` response carries the "Made with AI" disclosure, inside
+  `structuredDescriptionContentRenderer.items[].howThisWasMadeSectionViewModel`.
+  WEB_REMIX, ANDROID_MUSIC, `player` and `get_queue` do not carry it.
+- Match the help link `/answer/15447836`, which stays the same in every UI
+  language. The same section also shows "Auto-dubbed" (`/answer/15569972`), so
+  the section alone is a false positive.
+- Many AI tracks have no disclosure. A missing label means unknown, never human.
+  Do not infer AI from words in titles or descriptions.
+- `StreamInfo.isSyntheticContentDisclosed` reads the `next` response the
+  extractor already downloads, so it adds no request. Related and radio rows have
+  no badge, so a track is classified only once it is resolved.

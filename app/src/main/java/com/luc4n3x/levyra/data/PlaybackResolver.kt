@@ -775,6 +775,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             }.fold(
                 onSuccess = { info ->
                     cacheYoutubeEngagement(videoId, info.likeCount, info.viewCount)
+                    recordSyntheticDisclosure(track, info)
                     track.withYoutubeEngagement(info.likeCount, info.viewCount)
                 },
                 onFailure = { error ->
@@ -784,6 +785,11 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
             )
         }
+    }
+
+    private fun recordSyntheticDisclosure(track: Track, info: StreamInfo) {
+        if (!info.isSyntheticContentDisclosed) return
+        PlaybackContentFilterRepository.get(context).recordPlatformDisclosure(track, info.id)
     }
 
     fun cached(requestedTrack: Track, isVideoMode: Boolean = false): Track? {
@@ -4219,6 +4225,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val sourceVideoUrl = "https://www.youtube.com/watch?v=$sourceVideoId"
         val info = StreamInfo.getInfo(ServiceList.YouTube, sourceVideoUrl)
         currentCoroutineContext().ensureActive()
+        recordSyntheticDisclosure(track, info)
         val completeAudioStreams = info.audioStreams.filter {
             it.isUrl &&
                 it.content.isNotBlank() &&
@@ -4305,6 +4312,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         val sourceVideoUrl = "https://www.youtube.com/watch?v=$sourceVideoId"
         val info = StreamInfo.getInfo(ServiceList.YouTube, sourceVideoUrl)
         currentCoroutineContext().ensureActive()
+        recordSyntheticDisclosure(track, info)
         val bestThumb = info.thumbnails.maxByOrNull { image ->
             image.width.coerceAtLeast(0) * image.height.coerceAtLeast(0)
         }?.url.orEmpty()
