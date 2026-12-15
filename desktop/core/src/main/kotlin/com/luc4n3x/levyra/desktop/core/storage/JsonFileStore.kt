@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.desktop.core.storage
 
+import java.io.IOException
+import java.nio.charset.CharacterCodingException
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -14,10 +16,13 @@ class JsonFileStore<T>(
     private val json: Json = DEFAULT_JSON
 ) {
 
+    @Volatile
+    private var preservationFailed = false
+
     fun read(): T {
         if (!Files.isRegularFile(file)) return defaultValue()
-        val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrElse {
-            quarantine()
+        val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrElse { error ->
+            if (error is CharacterCodingException) quarantine()
             return defaultValue()
         }
         if (raw.isBlank()) return defaultValue()
@@ -30,6 +35,7 @@ class JsonFileStore<T>(
 
     @Synchronized
     fun write(value: T) {
+        if (preservationFailed) throw IOException("$file is unreadable and could not be preserved")
         val parent = file.parent
         if (parent != null) {
             Files.createDirectories(parent)
@@ -51,7 +57,9 @@ class JsonFileStore<T>(
 
     private fun quarantine() {
         val broken = file.resolveSibling("${file.fileName}.invalid")
-        runCatching { Files.move(file, broken, StandardCopyOption.REPLACE_EXISTING) }
+        if (runCatching { Files.move(file, broken, StandardCopyOption.REPLACE_EXISTING) }.isFailure) {
+            preservationFailed = true
+        }
     }
 
     companion object {

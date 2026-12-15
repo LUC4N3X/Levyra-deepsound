@@ -54,6 +54,9 @@ internal class ArtistProfileController(
     private val artistCatalogLoadLock = Any()
     private var artistCatalogLoad: Pair<String, Deferred<List<Track>?>>? = null
     private var followedArtistsJob: Job? = null
+
+    @Volatile
+    private var followedArtistsFollowUpJob: Job? = null
     var followedArtistsGeneration = 0L
         private set
 
@@ -265,35 +268,52 @@ internal class ArtistProfileController(
         followedArtistsGeneration++
         val mutationGeneration = followedArtistsGeneration
         applyFollowedArtists(updated)
+        followedArtistsFollowUpJob?.cancel()
         val previousJob = followedArtistsJob
         followedArtistsJob = scope.launch(Dispatchers.IO) {
             previousJob?.join()
-            persistFollowedArtistMutation(target, current, exists, browseId, name, mutationGeneration)
+            val stored = persistFollowedArtistMutation(target, exists, browseId, name, mutationGeneration)
+                ?: return@launch
+            if (mutationGeneration != followedArtistsGeneration) return@launch
+            followedArtistsFollowUpJob = scope.launch(Dispatchers.IO) {
+                finishFollowedArtistMutation(current, stored, exists, browseId, name, mutationGeneration)
+            }
         }
     }
 
     private suspend fun persistFollowedArtistMutation(
         target: FollowedArtist,
-        previous: List<FollowedArtist>,
         wasFollowing: Boolean,
         browseId: String,
         name: String,
         mutationGeneration: Long
-    ) {
+    ): List<FollowedArtist>? {
         val stored = try {
             followedArtistsStore.setFollowing(target, following = !wasFollowing) { sameArtist(it, browseId, name) }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             Timber.w(error, "Followed artist update failed")
+            val confirmed = followedArtistsStore.loadOrNull()
             withContext(Dispatchers.Main) {
-                if (mutationGeneration == followedArtistsGeneration) applyFollowedArtists(previous)
+                if (confirmed != null && mutationGeneration == followedArtistsGeneration) applyFollowedArtists(confirmed)
             }
-            return
+            return null
         }
         withContext(Dispatchers.Main) {
             if (mutationGeneration == followedArtistsGeneration) applyFollowedArtists(stored)
         }
+        return stored
+    }
+
+    private suspend fun finishFollowedArtistMutation(
+        previous: List<FollowedArtist>,
+        stored: List<FollowedArtist>,
+        wasFollowing: Boolean,
+        browseId: String,
+        name: String,
+        mutationGeneration: Long
+    ) {
         if (mutationGeneration != followedArtistsGeneration) return
         if (wasFollowing) {
             previous.filter { sameArtist(it, browseId, name) }

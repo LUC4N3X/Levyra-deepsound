@@ -134,7 +134,11 @@ class FavoritesStore(context: Context) {
         }
         if (legacyPrefs.getBoolean(MIGRATION_COMPLETE_KEY, false)) return emptyList()
 
-        val legacy = loadLegacyForMigration() ?: return emptyList()
+        val legacy = loadLegacyForMigration()
+        if (legacy == null) {
+            check(!failOnReadError) { "Legacy favorites are not readable" }
+            return emptyList()
+        }
         replaceAll(legacy)
         completeLegacyMigration()
         return legacy

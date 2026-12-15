@@ -13,14 +13,14 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.Locale
 
+private val profileFileLock = Any()
 private val seedWhitespaceRegex = Regex("\\s+")
 private val seedDecorationRegex = Regex("(?i)\\s*[(\\[].*?(official|video|lyrics|audio|prod\\.|feat\\.).*?[)\\]]")
 
 class LevyraSmartMusicProfileStore(context: Context) {
-    private val lock = Any()
     private val file = AtomicFile(File(context.applicationContext.filesDir, "levyra_smart_music_profile.json"))
 
-    fun load(): SmartMusicProfile = synchronized(lock) {
+    fun load(): SmartMusicProfile = synchronized(profileFileLock) {
         readProfile()
     }
 
@@ -53,7 +53,7 @@ class LevyraSmartMusicProfileStore(context: Context) {
         profile.touchAlbum(album.title, album.artist, 10)
     }
 
-    private fun mutate(block: (MutableProfile) -> Unit): SmartMusicProfile = synchronized(lock) {
+    private fun mutate(block: (MutableProfile) -> Unit): SmartMusicProfile = synchronized(profileFileLock) {
         val profile = readMutableProfile()
         block(profile)
         profile.lastUpdated = System.currentTimeMillis()

@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.desktop.core.storage
 
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
 import com.luc4n3x.levyra.desktop.core.model.ThemeMode
+import java.io.IOException
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -69,6 +70,21 @@ class JsonFileStoreTest {
         val quarantined = directory.resolve("settings.json.invalid")
         assertTrue(Files.isRegularFile(quarantined))
         assertTrue(original.contentEquals(Files.readAllBytes(quarantined)))
+    }
+
+    @Test
+    fun `write refuses to replace an unreadable file that could not be preserved`() {
+        val file = directory.resolve("settings.json")
+        val original = byteArrayOf(0x7B, 0xC3.toByte(), 0x28, 0x7D)
+        Files.write(file, original)
+        val blocker = directory.resolve("settings.json.invalid")
+        Files.createDirectories(blocker)
+        Files.writeString(blocker.resolve("keep"), "x", StandardCharsets.UTF_8)
+
+        val store = newStore()
+        assertEquals(DesktopSettings(), store.read())
+        assertTrue(runCatching { store.write(DesktopSettings(volume = 7)) }.exceptionOrNull() is IOException)
+        assertTrue(original.contentEquals(Files.readAllBytes(file)))
     }
 
     @Test
