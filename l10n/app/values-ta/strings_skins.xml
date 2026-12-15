@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">கண்டுபிடிக்க புதிய பெயர்கள்</string>
     <string name="home_subtitle_trending_artists">உங்களுக்கு அருகில் பிரபலமானது</string>
     <string name="home_subtitle_trending_videos">இப்போது டிரெண்டிங்</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">ஐகான் மாற்றப்பட்டது. லாஞ்சர் அதைக் காட்ட சில வினாடிகள் ஆகலாம்.</string>
     <string name="icon_studio_apply">இந்த ஐகானைப் பயன்படுத்து</string>
     <string name="icon_studio_applying">பயன்படுத்துகிறது…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">சாயல்கள்</string>
     <string name="icon_studio_tones_hint">உங்கள் வால்பேப்பருக்கு ஏற்ற ஒரே சாயல் நிறங்கள்.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">தோற்றம்</string>
     <string name="mini_player_studio_artwork_shape">கவர் வடிவம்</string>
     <string name="mini_player_studio_artwork_size">கவர் அளவு</string>
