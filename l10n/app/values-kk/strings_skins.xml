@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Ашатын жаңа есімдер</string>
     <string name="home_subtitle_trending_artists">Сіздің өңірде танымал</string>
     <string name="home_subtitle_trending_videos">Қазір трендте</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Белгіше өзгертілді. Іске қосқышқа оны көрсету үшін бірнеше секунд керек болуы мүмкін.</string>
     <string name="icon_studio_apply">Осы белгішені қолдану</string>
     <string name="icon_studio_applying">Қолданылуда…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Реңктер</string>
     <string name="icon_studio_tones_hint">Тұсқағазыңызға сай бір реңктегі түстер.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Сыртқы түрі</string>
     <string name="mini_player_studio_artwork_shape">Мұқаба пішіні</string>
     <string name="mini_player_studio_artwork_size">Мұқаба өлшемі</string>
