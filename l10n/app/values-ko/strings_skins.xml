@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">새로운 아티스트 발견</string>
     <string name="home_subtitle_trending_artists">내 주변 인기 아티스트</string>
     <string name="home_subtitle_trending_videos">지금 인기 급상승</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">아이콘이 변경되었습니다. 런처에 표시되기까지 몇 초가 걸릴 수 있습니다.</string>
     <string name="icon_studio_apply">이 아이콘 사용</string>
     <string name="icon_studio_applying">적용 중…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">톤</string>
     <string name="icon_studio_tones_hint">배경화면에 어울리는 톤온톤 색상.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">모양새</string>
     <string name="mini_player_studio_artwork_shape">커버 모양</string>
     <string name="mini_player_studio_artwork_size">커버 크기</string>
