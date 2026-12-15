@@ -98,6 +98,20 @@ class FollowedArtistsStore(context: Context) {
 
     suspend fun saveDurable(artists: List<FollowedArtist>) = save(artists)
 
+    suspend fun setFollowing(
+        artist: FollowedArtist,
+        following: Boolean,
+        sameArtist: (FollowedArtist) -> Boolean
+    ): List<FollowedArtist> = mutationMutex.withLock {
+        check(migrateLegacyRowsIfNeeded()) { "Followed artists are not readable" }
+        database.withTransaction {
+            val replacedKeys = dao.all().map { it.toDomain() }.filter(sameArtist).map { it.storageKey() }
+            if (replacedKeys.isNotEmpty()) dao.deleteKeys(replacedKeys)
+            if (following) dao.upsertAll(listOf(artist.toEntity()))
+            dao.all().map { it.toDomain() }
+        }
+    }
+
     fun hasReleaseBaseline(artistKey: String): Boolean = prefs.contains(KEY_KNOWN_PREFIX + artistKey)
 
     fun knownReleases(artistKey: String): Set<String> =

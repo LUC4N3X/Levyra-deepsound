@@ -29,4 +29,7 @@ interface FollowedArtistsDao {
 
     @Query("DELETE FROM followed_artists")
     suspend fun clear()
+
+    @Query("DELETE FROM followed_artists WHERE artistKey IN (:artistKeys)")
+    suspend fun deleteKeys(artistKeys: List<String>)
 }

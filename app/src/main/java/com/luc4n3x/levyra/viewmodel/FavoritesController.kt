@@ -251,7 +251,9 @@ internal class FavoritesController(
         if (track.isLiveRadio()) return
         scope.launch {
             val (updated, isFavorite) = favoriteMutationMutex.withLock {
-                val updated = favoritesStore.toggleFavorite(track)
+                val updated = runCatchingPreservingCancellation { favoritesStore.toggleFavorite(track) }
+                    .onFailure { error -> Timber.w(error, "Favorite toggle failed") }
+                    .getOrNull() ?: return@launch
                 val timestamps = favoritesStore.loadTimestampsSuspending()
                 val isFavorite = areAllFavoriteTracks(updated, listOf(track))
                 uiState.update { state ->
@@ -293,7 +295,10 @@ internal class FavoritesController(
         if (cleanTracks.isEmpty()) return
         scope.launch {
             val updated = favoriteMutationMutex.withLock {
-                favoritesStore.toggleFavorites(cleanTracks).also { favorites ->
+                val toggled = runCatchingPreservingCancellation { favoritesStore.toggleFavorites(cleanTracks) }
+                    .onFailure { error -> Timber.w(error, "Favorites toggle failed") }
+                    .getOrNull() ?: return@launch
+                toggled.also { favorites ->
                     val timestamps = favoritesStore.loadTimestampsSuspending()
                     uiState.update { state ->
                         state.copy(

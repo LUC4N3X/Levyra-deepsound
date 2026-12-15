@@ -16,8 +16,11 @@ class JsonFileStore<T>(
 
     fun read(): T {
         if (!Files.isRegularFile(file)) return defaultValue()
-        val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrNull()
-        if (raw.isNullOrBlank()) return defaultValue()
+        val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrElse {
+            quarantine()
+            return defaultValue()
+        }
+        if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
             .getOrElse {
                 quarantine()

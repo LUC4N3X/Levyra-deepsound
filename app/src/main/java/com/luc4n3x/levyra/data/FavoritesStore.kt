@@ -73,7 +73,7 @@ class FavoritesStore(context: Context) {
 
     suspend fun toggleFavorite(track: Track): List<Track> = withContext(Dispatchers.IO) {
         favoritesStoreMutationMutex.withLock {
-            val current = loadInternal()
+            val current = loadInternal(failOnReadError = true)
             val targetKey = favoriteTrackKey(track)
             val existingIndex = current.indexOfFirst { favorite ->
                 favoriteTrackKey(favorite) == targetKey
@@ -115,7 +115,7 @@ class FavoritesStore(context: Context) {
 
     suspend fun toggleFavorites(tracks: List<Track>): List<Track> = withContext(Dispatchers.IO) {
         favoritesStoreMutationMutex.withLock {
-            val current = loadInternal()
+            val current = loadInternal(failOnReadError = true)
             val updated = toggleFavoriteTracks(current, tracks)
             if (updated != current) saveAndCompleteMigration(updated)
             updated

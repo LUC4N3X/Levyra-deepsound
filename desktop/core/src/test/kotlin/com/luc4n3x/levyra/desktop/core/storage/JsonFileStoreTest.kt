@@ -57,6 +57,21 @@ class JsonFileStoreTest {
     }
 
     @Test
+    fun `unreadable files are quarantined before the next write replaces them`() {
+        val file = directory.resolve("settings.json")
+        val original = byteArrayOf(0x7B, 0xC3.toByte(), 0x28, 0x7D)
+        Files.write(file, original)
+
+        val store = newStore()
+        assertEquals(DesktopSettings(), store.read())
+        store.write(DesktopSettings(volume = 7))
+
+        val quarantined = directory.resolve("settings.json.invalid")
+        assertTrue(Files.isRegularFile(quarantined))
+        assertTrue(original.contentEquals(Files.readAllBytes(quarantined)))
+    }
+
+    @Test
     fun `unknown fields are ignored`() {
         val file = directory.resolve("settings.json")
         Files.writeString(file, "{\"volume\":11,\"legacyField\":true}", StandardCharsets.UTF_8)

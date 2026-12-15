@@ -125,7 +125,10 @@ internal class AlbumDetailController(
         if (tracks.isEmpty() || albumFavoriteJob?.isActive == true) return
         albumFavoriteJob = scope.launch {
             val updated = favoriteMutationMutex.withLock {
-                favoritesStore.toggleFavorites(tracks).also { favorites ->
+                val toggled = runCatchingPreservingCancellation { favoritesStore.toggleFavorites(tracks) }
+                    .onFailure { error -> Timber.w(error, "Album favorites toggle failed") }
+                    .getOrNull() ?: return@launch
+                toggled.also { favorites ->
                     val timestamps = favoritesStore.loadTimestampsSuspending()
                     uiState.update { state ->
                         state.copy(
