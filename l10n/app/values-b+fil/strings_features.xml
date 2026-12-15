@@ -1378,7 +1378,7 @@
     <string name="local_mode_restore_folders">Ipakita ang mga nakatagong folder</string>
     <string name="local_mode_all_results">Lahat</string>
     <string name="local_mode_shuffle">Shuffle</string>
-    <string name="ai_filter_title">AI Music Filter</string>
+    <string name="ai_filter_title">Filter ng Musikang AI</string>
     <string name="ai_filter_skip">Laktawan ang musikang gawa ng AI</string>
     <string name="ai_filter_skip_subtitle">Ginagamit ang AI label ng YouTube at ang sarili mong marka. Hindi kailanman itinuturing na AI ang mga kantang walang label.</string>
     <string name="ai_filter_include_suspected">Isama ang pinaghihinalaang AI music</string>
@@ -1392,7 +1392,7 @@
     <string name="ai_filter_classifications_empty">Wala pang AI na klasipikasyon</string>
     <string name="ai_filter_block_song">I-block ang kanta</string>
     <string name="ai_filter_unblock_song">I-unblock ang kanta</string>
-    <string name="ai_filter_label">AI label</string>
+    <string name="ai_filter_label">Label ng AI</string>
     <string name="ai_filter_mark_ai_music">Musikang gawa ng AI</string>
     <string name="ai_filter_mark_ai_voice">Boses na gawa ng AI</string>
     <string name="ai_filter_mark_not_ai">Hindi AI</string>
