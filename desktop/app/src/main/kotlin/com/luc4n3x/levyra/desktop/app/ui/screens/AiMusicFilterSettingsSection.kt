@@ -38,7 +38,10 @@ internal fun AiMusicFilterSettingsSection(store: ContentFilterStore, languageCod
     val scope = rememberCoroutineScope()
     val data by store.data.collectAsState()
     val settings = data.settings
-    val records = remember(data) { data.records.sortedByDescending(AiTrackRecord::updatedAt).take(MAX_VISIBLE_RECORDS) }
+    val records = remember(data) {
+        val (user, platform) = data.records.sortedByDescending(AiTrackRecord::updatedAt).partition { it.label.isUserVerdict }
+        user + platform.take(MAX_VISIBLE_RECORDS)
+    }
     SettingsSection(title = copy.title) {
         SettingsToggle(
             title = copy.skip,

@@ -300,6 +300,7 @@ class PlaybackController(
             repeat = repeat
         )
         val start = positionMs.coerceAtLeast(0L)
+        resetManualPicks()
         internalState.update { state -> state.copy(queue = queue) }
         if (play) {
             startCurrent(start)
@@ -319,6 +320,7 @@ class PlaybackController(
     fun playTracks(tracks: List<Track>, startIndex: Int = 0) {
         if (tracks.isEmpty()) return
         if (routeRemotePlay(tracks, startIndex)) return
+        resetManualPicks()
         markManualPick(tracks.getOrNull(startIndex.coerceIn(0, tracks.lastIndex)))
         val queue = internalState.value.queue.replace(tracks, startIndex)
         internalState.update { state -> state.copy(queue = queue) }
@@ -330,6 +332,7 @@ class PlaybackController(
     fun playShuffled(tracks: List<Track>) {
         if (tracks.isEmpty()) return
         if (routeRemotePlay(tracks.shuffled(), 0)) return
+        resetManualPicks()
         val shuffled = internalState.value.queue.copy(shuffle = true).replace(tracks, 0)
         internalState.update { state -> state.copy(queue = shuffled) }
         startSelected()
@@ -809,6 +812,10 @@ class PlaybackController(
         return synchronized(manualPicks) { track.playbackQueueKey !in manualPicks }
     }
 
+    private fun resetManualPicks() {
+        synchronized(manualPicks) { manualPicks.clear() }
+    }
+
     private fun markManualPick(track: Track?) {
         val key = track?.playbackQueueKey ?: return
         synchronized(manualPicks) {
@@ -827,8 +834,9 @@ class PlaybackController(
     }
 
     private fun dropFilteredHandoff() {
-        val next = PrefetchPlanner.handoffTrack(internalState.value.queue) ?: return
-        if (isContentFiltered(next)) cancelTransition(onlyIfIdle = true)
+        val handoff = PrefetchPlanner.handoffTrack(internalState.value.queue) ?: return
+        if (!isContentFiltered(handoff)) return
+        if (cancelTransition()) next(automatic = true)
     }
 
     private fun noteFilterSkip() {
@@ -1227,6 +1235,9 @@ class PlaybackController(
                 handoffAttemptedTrackId = ""
                 runCatching { candidateCompanion.stop() }
                 player?.setVolume(internalState.value.volume)
+                if (outgoingFinishedDuringTransition.also { outgoingFinishedDuringTransition = false }) {
+                    playerScope.launch { next(automatic = true) }
+                }
                 return
             }
             incoming = candidateCompanion
@@ -1272,15 +1283,18 @@ class PlaybackController(
         persistSession()
     }
 
-    private fun cancelTransition(onlyIfIdle: Boolean = false) {
+    private fun cancelTransition(onlyIfIdle: Boolean = false): Boolean {
         val companion: AudioPlayer?
         val pendingPrepare: Job?
         val activeTransition: Job?
         val eventCollector: Job?
         val wasActive: Boolean
+        val outgoingFinished: Boolean
         synchronized(transitionLock) {
-            if (onlyIfIdle && transitionActive) return
+            if (onlyIfIdle && transitionActive) return false
             wasActive = transitionActive
+            outgoingFinished = transitionActive && outgoingFinishedDuringTransition
+            outgoingFinishedDuringTransition = false
             transitionActive = false
             preparedTrackId = ""
             preparedTransitionMs = 0L
@@ -1302,6 +1316,7 @@ class PlaybackController(
         if (wasActive) {
             player?.setVolume(internalState.value.volume)
         }
+        return outgoingFinished
     }
 
     private fun clearTransitionOwnership(ownerJob: Job) {

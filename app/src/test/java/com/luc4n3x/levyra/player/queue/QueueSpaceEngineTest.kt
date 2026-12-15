@@ -860,6 +860,15 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun replacingTheQueueDropsEarlierManualPicks() {
+        val engine = filterEngine(3, blockRules("2"))
+        engine.markManualPicks(listOf(track("2")))
+        engine.replace((1..3).map { track(it.toString()) }, 0)
+
+        assertEquals("3", engine.next()?.id)
+    }
+
+    @Test
     fun forgettingAManualPickFiltersItAgain() {
         val engine = filterEngine(3, blockRules("2"))
         engine.markManualPicks(listOf(track("2")))

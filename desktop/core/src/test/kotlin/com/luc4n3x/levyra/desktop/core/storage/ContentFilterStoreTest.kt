@@ -95,6 +95,19 @@ class ContentFilterStoreTest {
     }
 
     @Test
+    fun `two confirmed songs by an artist make the artist suspected`() {
+        val store = newStore()
+        store.setSettings(AiMusicFilterSettings(skipAiMusic = true, includeSuspected = true))
+        store.setUserLabel(track("aaaaaaaaaa1"), AiTrackLabel.USER_AI_MUSIC)
+        val other = track("aaaaaaaaaa3")
+
+        assertNull(store.rules.value.reasonFor(other))
+        store.setUserLabel(track("aaaaaaaaaa2"), AiTrackLabel.USER_AI_MUSIC)
+        assertEquals(ContentFilterReason.AI_SUSPECTED, store.rules.value.reasonFor(other))
+        assertNull(store.rules.value.reasonFor(other.copy(artist = "Someone Else")))
+    }
+
+    @Test
     fun `video disclosure is only suspected`() {
         val store = newStore()
         val video = track("aaaaaaaaaa1", musicVideo = true)

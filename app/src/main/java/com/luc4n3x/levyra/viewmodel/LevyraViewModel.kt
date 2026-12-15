@@ -6944,8 +6944,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val contextualQueue = queueForTrack(track)
         loopCurrentQueueOnCompletion = contextualQueue.size > 1
         val index = contextualQueue.indexOfFirst { samePlayableTrack(it, track) }.coerceAtLeast(0)
-        queueEngine.markManualPicks(listOfNotNull(contextualQueue.getOrNull(index)))
         queueEngine.replace(contextualQueue, index, keepPlaybackModes = true, radioEnabled = queueEngine.state.value.radioEnabled)
+        queueEngine.markManualPicks(listOfNotNull(contextualQueue.getOrNull(index)))
         queueIndex = index
         startResolve(contextualQueue.getOrElse(index) { track })
     }
@@ -6960,7 +6960,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         loopCurrentQueueOnCompletion = loopOnCompletion
         val index = list.indexOfFirst { samePlayableTrack(it, track) }.coerceAtLeast(0)
         val restoredPositionMs = startPositionMs.coerceAtLeast(0L)
-        queueEngine.markManualPicks(listOfNotNull(list.getOrNull(index)))
         queueEngine.replace(
             list,
             index,
@@ -6968,6 +6967,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             keepPlaybackModes = true,
             radioEnabled = queueEngine.state.value.radioEnabled
         )
+        queueEngine.markManualPicks(listOfNotNull(list.getOrNull(index)))
         if (restoredPositionMs > 0L) pendingSeekMs = restoredPositionMs
         queueIndex = index
         val start = list.getOrElse(index) { track }
@@ -7801,7 +7801,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private fun startPlayback(playable: Track, request: PlaybackResolveRequest) {
         if (request.id != playRequestId) return
         consecutiveUnavailableLocalSkips = 0
-        val startPaused = shouldStartPlaybackPaused(request, playRequestId)
+        val startPaused = shouldStartPlaybackPaused(request, playRequestId) || contentFilterBlocksStart(playable)
         val selectedIndex = queueEngine.state.value.currentIndex
         if (selectedIndex >= 0) queueEngine.updateTrackAt(selectedIndex, playable)
         repository.replace(playable)
