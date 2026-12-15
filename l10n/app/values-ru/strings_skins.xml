@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Новые имена для открытий</string>
     <string name="home_subtitle_trending_artists">Популярны рядом с вами</string>
     <string name="home_subtitle_trending_videos">Популярны прямо сейчас</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Значок изменён. Лаунчеру может понадобиться несколько секунд, чтобы его показать.</string>
     <string name="icon_studio_apply">Использовать этот значок</string>
     <string name="icon_studio_applying">Применение…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Оттенки</string>
     <string name="icon_studio_tones_hint">Тон-в-тон цвета под ваши обои.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Внешний вид</string>
     <string name="mini_player_studio_artwork_shape">Форма обложки</string>
     <string name="mini_player_studio_artwork_size">Размер обложки</string>
