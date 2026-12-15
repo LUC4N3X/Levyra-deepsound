@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">लपवलेले फोल्डर दाखवा</string>
     <string name="local_mode_all_results">सर्व</string>
     <string name="local_mode_shuffle">शफल</string>
+    <string name="ai_filter_title">AI संगीत फिल्टर</string>
+    <string name="ai_filter_skip">AI ने तयार केलेले संगीत वगळा</string>
+    <string name="ai_filter_skip_subtitle">YouTube चे AI लेबल आणि तुमच्या स्वतःच्या खुणा वापरते. लेबल नसलेली गाणी कधीही AI मानली जात नाहीत.</string>
+    <string name="ai_filter_include_suspected">संशयित AI संगीत समाविष्ट करा</string>
+    <string name="ai_filter_include_suspected_subtitle">प्रायोगिक. AI लेबल असलेले व्हिडिओ आणि अनेक पुष्टी झालेली AI गाणी असलेले कलाकारही वगळते</string>
+    <string name="ai_filter_allow_manual">मॅन्युअल प्लेबॅकला परवानगी द्या</string>
+    <string name="ai_filter_allow_manual_subtitle">तुम्ही स्वतः निवडलेली गाणी तरीही वाजतील</string>
+    <string name="ai_filter_blocked_songs">ब्लॉक केलेली गाणी</string>
+    <string name="ai_filter_blocked_songs_empty">ब्लॉक केलेले कोणतेही गाणे नाही</string>
+    <string name="ai_filter_unblock">अनब्लॉक करा</string>
+    <string name="ai_filter_classifications">AI संगीत वर्गीकरण</string>
+    <string name="ai_filter_classifications_empty">अद्याप कोणतेही AI वर्गीकरण नाही</string>
+    <string name="ai_filter_block_song">गाणे ब्लॉक करा</string>
+    <string name="ai_filter_unblock_song">गाणे अनब्लॉक करा</string>
+    <string name="ai_filter_label">AI लेबल</string>
+    <string name="ai_filter_mark_ai_music">AI ने तयार केलेले संगीत</string>
+    <string name="ai_filter_mark_ai_voice">AI ने तयार केलेला आवाज</string>
+    <string name="ai_filter_mark_not_ai">AI नाही</string>
+    <string name="ai_filter_clear_label">माझे लेबल काढा</string>
+    <string name="ai_filter_source_youtube">YouTube ने लेबल केले</string>
+    <string name="ai_filter_source_youtube_video">YouTube ने लेबल केलेला व्हिडिओ</string>
+    <string name="ai_filter_source_user">तुम्ही चिन्हांकित केले</string>
+    <string name="ai_filter_skipped">AI संगीत फिल्टरने वगळले</string>
 </resources>

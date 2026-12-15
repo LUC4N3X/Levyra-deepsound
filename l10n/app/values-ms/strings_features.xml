@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Tunjukkan folder tersembunyi</string>
     <string name="local_mode_all_results">Semua</string>
     <string name="local_mode_shuffle">Rawak</string>
+    <string name="ai_filter_title">Penapis Muzik AI</string>
+    <string name="ai_filter_skip">Langkau muzik yang dijana AI</string>
+    <string name="ai_filter_skip_subtitle">Menggunakan label AI daripada YouTube dan tanda anda sendiri. Lagu tanpa label tidak pernah dianggap AI.</string>
+    <string name="ai_filter_include_suspected">Sertakan muzik yang disyaki AI</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimen. Turut melangkau video berlabel AI dan artis dengan beberapa lagu AI yang disahkan</string>
+    <string name="ai_filter_allow_manual">Benarkan main secara manual</string>
+    <string name="ai_filter_allow_manual_subtitle">Lagu yang anda pilih sendiri tetap dimainkan</string>
+    <string name="ai_filter_blocked_songs">Lagu disekat</string>
+    <string name="ai_filter_blocked_songs_empty">Tiada lagu disekat</string>
+    <string name="ai_filter_unblock">Nyahsekat</string>
+    <string name="ai_filter_classifications">Klasifikasi muzik AI</string>
+    <string name="ai_filter_classifications_empty">Belum ada klasifikasi AI</string>
+    <string name="ai_filter_block_song">Sekat lagu</string>
+    <string name="ai_filter_unblock_song">Nyahsekat lagu</string>
+    <string name="ai_filter_label">Label AI</string>
+    <string name="ai_filter_mark_ai_music">Muzik dijana AI</string>
+    <string name="ai_filter_mark_ai_voice">Suara dijana AI</string>
+    <string name="ai_filter_mark_not_ai">Bukan AI</string>
+    <string name="ai_filter_clear_label">Buang label saya</string>
+    <string name="ai_filter_source_youtube">Dilabel oleh YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video dilabel oleh YouTube</string>
+    <string name="ai_filter_source_user">Ditandakan oleh anda</string>
+    <string name="ai_filter_skipped">Dilangkau oleh Penapis Muzik AI</string>
 </resources>

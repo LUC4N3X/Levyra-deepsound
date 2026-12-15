@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">הצג תיקיות מוסתרות</string>
     <string name="local_mode_all_results">הכל</string>
     <string name="local_mode_shuffle">ערבוב</string>
+    <string name="ai_filter_title">מסנן מוזיקת AI</string>
+    <string name="ai_filter_skip">דילוג על מוזיקה שנוצרה ב-AI</string>
+    <string name="ai_filter_skip_subtitle">משתמש בתווית ה-AI של YouTube ובסימונים שלך. שירים ללא תווית לעולם לא נחשבים AI.</string>
+    <string name="ai_filter_include_suspected">כולל מוזיקה חשודה כ-AI</string>
+    <string name="ai_filter_include_suspected_subtitle">ניסיוני. מדלג גם על סרטונים עם תווית AI ועל אמנים עם כמה שירי AI מאושרים</string>
+    <string name="ai_filter_allow_manual">אפשר השמעה ידנית</string>
+    <string name="ai_filter_allow_manual_subtitle">שירים שבחרת בעצמך עדיין מושמעים</string>
+    <string name="ai_filter_blocked_songs">שירים חסומים</string>
+    <string name="ai_filter_blocked_songs_empty">אין שירים חסומים</string>
+    <string name="ai_filter_unblock">בטל חסימה</string>
+    <string name="ai_filter_classifications">סיווגי מוזיקת AI</string>
+    <string name="ai_filter_classifications_empty">עדיין אין סיווגי AI</string>
+    <string name="ai_filter_block_song">חסום שיר</string>
+    <string name="ai_filter_unblock_song">בטל חסימת שיר</string>
+    <string name="ai_filter_label">תווית AI</string>
+    <string name="ai_filter_mark_ai_music">מוזיקה שנוצרה ב-AI</string>
+    <string name="ai_filter_mark_ai_voice">קול שנוצר ב-AI</string>
+    <string name="ai_filter_mark_not_ai">לא AI</string>
+    <string name="ai_filter_clear_label">הסר את התווית שלי</string>
+    <string name="ai_filter_source_youtube">סומן על ידי YouTube</string>
+    <string name="ai_filter_source_youtube_video">סרטון שסומן על ידי YouTube</string>
+    <string name="ai_filter_source_user">סומן על ידך</string>
+    <string name="ai_filter_skipped">דולג על ידי מסנן מוזיקת AI</string>
 </resources>

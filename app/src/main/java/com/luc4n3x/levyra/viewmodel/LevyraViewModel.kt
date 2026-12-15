@@ -77,6 +77,7 @@ import com.luc4n3x.levyra.feature.radio.RadioStore
 import com.luc4n3x.levyra.player.GentleWakeScheduler
 import com.luc4n3x.levyra.player.MotionGestureController
 import com.luc4n3x.levyra.domain.SmartAudioProfile
+import com.luc4n3x.levyra.data.PlaybackContentFilterRepository
 import com.luc4n3x.levyra.data.PlaybackResolver
 import com.luc4n3x.levyra.data.NewPipeRuntime
 import com.luc4n3x.levyra.data.PlaybackSourceIdentity
@@ -110,6 +111,9 @@ import com.luc4n3x.levyra.data.VideoSourceChoiceStore
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.local.toTrack
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import com.luc4n3x.levyra.domain.AiMusicFilterSettings
+import com.luc4n3x.levyra.domain.AiTrackLabel
+import com.luc4n3x.levyra.domain.AiTrackRecord
 import com.luc4n3x.levyra.domain.ArtistProfile
 import com.luc4n3x.levyra.domain.EXPLORE_SAMPLES_REQUEST
 import com.luc4n3x.levyra.domain.ArtistRelease
@@ -1165,6 +1169,16 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         skipCurrentTrackIfNewlyAvoided = ::skipCurrentTrackIfNewlyAvoided,
         recordSmartFavorite = ::recordSmartFavorite
     )
+    private val contentFilter = ContentFilterController(
+        scope = viewModelScope,
+        application = application,
+        queueEngine = queueEngine,
+        repository = PlaybackContentFilterRepository.get(application),
+        currentTrack = { _state.value.currentTrack },
+        languageCode = { _state.value.languageCode },
+        skipCurrentTrack = ::skipCurrentFilteredTrack
+    )
+    val contentFilterState = contentFilter.state
     private val officialMetadata = OfficialMetadataController(
         viewModelScope,
         application,
@@ -1744,6 +1758,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         loadPlaylists()
         favoritesController.loadExcludedArtists()
         favoritesController.loadRecommendationFeedback()
+        contentFilter.start()
         loadAmbientSettings()
         favoritesController.refreshForgottenFavorites()
         viewModelScope.launch(Dispatchers.Default) { officialMetadata.consumeOfficialMetadataQueue() }
@@ -2141,6 +2156,32 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
         next()
+    }
+
+    private fun skipCurrentFilteredTrack() {
+        if (_state.value.jam.isActive) return
+        if (queueEngine.upcoming(1).isEmpty() && !queueEngine.state.value.radioEnabled) {
+            pause()
+            return
+        }
+        next()
+    }
+
+    fun setAiMusicFilterSettings(settings: AiMusicFilterSettings) = contentFilter.setSettings(settings)
+
+    fun toggleBlockTrack(track: Track) = contentFilter.toggleBlock(track)
+
+    fun unblockContentTrack(trackKey: String) = contentFilter.unblock(trackKey)
+
+    fun setTrackAiLabel(track: Track, label: AiTrackLabel?) = contentFilter.setUserLabel(track, label)
+
+    fun setAiRecordLabel(record: AiTrackRecord, label: AiTrackLabel?) = contentFilter.setRecordLabel(record, label)
+
+    private fun contentFilterBlocksStart(track: Track): Boolean {
+        if (_state.value.jam.isActive) return false
+        if (queueEngine.contentFilterReason(track) == null) return false
+        val engineCurrent = queueEngine.state.value.currentTrack ?: return false
+        return playbackQueueIdentity(engineCurrent) == playbackQueueIdentity(track)
     }
 
     private fun loadAmbientSettings() {
@@ -5056,6 +5097,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 generation = preserved.generation + 1L
             )
         } else {
+            queueEngine.markManualPicks(listOf(track))
             queueEngine.addLast(track)
             refreshQueuePrefetch()
         }
@@ -5124,6 +5166,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
         if (!liveRadio.playNextInPreservedLiveRadioQueue(listOf(track))) {
+            queueEngine.markManualPicks(listOf(track))
             queueEngine.playNext(track)
             refreshQueuePrefetch()
         }
@@ -6806,6 +6849,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
         if (routeJamAction(JamAction.SelectIndex(index))) return
+        queueEngine.markManualPicks(listOf(snapshot.tracks[index]))
         queueEngine.select(index, positionMs = 0L, rememberCurrent = true)
         loopCurrentQueueOnCompletion = snapshot.tracks.size > 1
         startResolve(snapshot.tracks[index])
@@ -6900,6 +6944,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         val contextualQueue = queueForTrack(track)
         loopCurrentQueueOnCompletion = contextualQueue.size > 1
         val index = contextualQueue.indexOfFirst { samePlayableTrack(it, track) }.coerceAtLeast(0)
+        queueEngine.markManualPicks(listOfNotNull(contextualQueue.getOrNull(index)))
         queueEngine.replace(contextualQueue, index, keepPlaybackModes = true, radioEnabled = queueEngine.state.value.radioEnabled)
         queueIndex = index
         startResolve(contextualQueue.getOrElse(index) { track })
@@ -6915,6 +6960,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         loopCurrentQueueOnCompletion = loopOnCompletion
         val index = list.indexOfFirst { samePlayableTrack(it, track) }.coerceAtLeast(0)
         val restoredPositionMs = startPositionMs.coerceAtLeast(0L)
+        queueEngine.markManualPicks(listOfNotNull(list.getOrNull(index)))
         queueEngine.replace(
             list,
             index,
@@ -7122,13 +7168,24 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             _state.update { it.copy(isResolving = false, isPlaying = false) }
             return
         }
+        val filteredStart = !startPaused && contentFilterBlocksStart(track)
+        if (filteredStart) {
+            contentFilter.notifySkipped()
+            val nextTrack = nextPlayableQueueTrack(respectRepeatOne = false)
+            if (nextTrack != null) {
+                pendingSeekMs = 0L
+                startResolve(nextTrack, autoRetryWhenOffline)
+                return
+            }
+        }
+        val holdPaused = startPaused || filteredStart
         pendingResumeJob?.cancel()
         pendingResumeJob = null
         streamTransitionId++
         cancelResolutionSideJobs(preserveMotionPrefetchKey = MotionArtworkIdentityKey.create(track))
         val engagementVideoId = youtubeEngagementVideoId(track)
         val requestId = playbackGeneration.begin(playbackIdentity(track)).generation
-        val request = PlaybackResolveRequest(requestId, startPaused)
+        val request = PlaybackResolveRequest(requestId, holdPaused)
         PlaybackStartTimeline.shared.begin(track.id, if (startPaused) "restore" else "play")
         playJob?.cancel()
         cancelBackgroundWarmups(cancelList = true)

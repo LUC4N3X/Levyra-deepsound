@@ -442,6 +442,11 @@ public class StreamInfo extends Info {
             streamInfo.addError(e);
         }
         try {
+            streamInfo.setSyntheticContentDisclosed(extractor.isSyntheticContentDisclosed());
+        } catch (final Exception e) {
+            streamInfo.addError(e);
+        }
+        try {
             streamInfo.setPartitions(ExtractorHelper.getPartitionsOrLogError(streamInfo,
                     extractor));
         } catch (final Exception e) {
@@ -519,6 +524,7 @@ public class StreamInfo extends Info {
     private long startAt = -1;
     private List<StreamInfoItem> partitions = new ArrayList<>();
     private boolean shortFormContent = false;
+    private boolean syntheticContentDisclosed = false;
     private List<SponsorBlockSegment> sponsorBlockSegments = new ArrayList<>();
     private boolean fetchSponsorBlockFinished = false;
     private boolean membersOnly = false;
@@ -965,6 +971,14 @@ public class StreamInfo extends Info {
 
     public void setShortFormContent(final boolean isShortFormContent) {
         this.shortFormContent = isShortFormContent;
+    }
+
+    public boolean isSyntheticContentDisclosed() {
+        return syntheticContentDisclosed;
+    }
+
+    public void setSyntheticContentDisclosed(final boolean syntheticContentDisclosed) {
+        this.syntheticContentDisclosed = syntheticContentDisclosed;
     }
 
     public SponsorBlockSegment[] getSponsorBlockSegments() {

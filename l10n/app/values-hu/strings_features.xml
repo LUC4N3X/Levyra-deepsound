@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Rejtett mappák megjelenítése</string>
     <string name="local_mode_all_results">Összes</string>
     <string name="local_mode_shuffle">Keverés</string>
+    <string name="ai_filter_title">MI-zene szűrő</string>
+    <string name="ai_filter_skip">MI által készített zene kihagyása</string>
+    <string name="ai_filter_skip_subtitle">A YouTube MI-jelölését és a saját jelöléseidet használja. A jelölés nélküli dalok soha nem számítanak MI-nek.</string>
+    <string name="ai_filter_include_suspected">Gyanús MI-zene is</string>
+    <string name="ai_filter_include_suspected_subtitle">Kísérleti. Kihagyja az MI-jelölésű videókat és a több megerősített MI-dallal rendelkező előadókat is</string>
+    <string name="ai_filter_allow_manual">Kézi lejátszás engedélyezése</string>
+    <string name="ai_filter_allow_manual_subtitle">Az általad kiválasztott dalok így is lejátszódnak</string>
+    <string name="ai_filter_blocked_songs">Letiltott dalok</string>
+    <string name="ai_filter_blocked_songs_empty">Nincsenek letiltott dalok</string>
+    <string name="ai_filter_unblock">Feloldás</string>
+    <string name="ai_filter_classifications">MI-zene besorolások</string>
+    <string name="ai_filter_classifications_empty">Még nincs MI-besorolás</string>
+    <string name="ai_filter_block_song">Dal letiltása</string>
+    <string name="ai_filter_unblock_song">Dal feloldása</string>
+    <string name="ai_filter_label">MI-jelölés</string>
+    <string name="ai_filter_mark_ai_music">MI által készített zene</string>
+    <string name="ai_filter_mark_ai_voice">MI által készített hang</string>
+    <string name="ai_filter_mark_not_ai">Nem MI</string>
+    <string name="ai_filter_clear_label">Saját jelölésem törlése</string>
+    <string name="ai_filter_source_youtube">A YouTube jelölte</string>
+    <string name="ai_filter_source_youtube_video">A YouTube által jelölt videó</string>
+    <string name="ai_filter_source_user">Te jelölted</string>
+    <string name="ai_filter_skipped">Az MI-zene szűrő kihagyta</string>
 </resources>

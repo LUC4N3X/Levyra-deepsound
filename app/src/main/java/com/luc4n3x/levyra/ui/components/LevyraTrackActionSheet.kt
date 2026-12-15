@@ -46,6 +46,8 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Album
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.Add
@@ -95,6 +97,10 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.luc4n3x.levyra.ui.contentfilter.AiLabelMenu
+import com.luc4n3x.levyra.ui.contentfilter.TrackContentFilterActions
+import com.luc4n3x.levyra.ui.contentfilter.aiLabelName
+import com.luc4n3x.levyra.ui.i18n.aiMusicFilterCopy
 import com.luc4n3x.levyra.domain.RecommendationFeedbackKind
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.QueueSpaceSummary
@@ -162,7 +168,8 @@ internal fun LevyraTrackActionSheet(
     onLessLikeThis: () -> Unit,
     onToggleExcludeArtist: () -> Unit,
     isPinnedToHome: Boolean = false,
-    onTogglePinToHome: (() -> Unit)? = null
+    onTogglePinToHome: (() -> Unit)? = null,
+    contentFilter: TrackContentFilterActions? = null
 ) {
     val strings = LocalLevyraStrings.current
     val localMode = com.luc4n3x.levyra.ui.localmode.LocalLevyraLocalMode.current
@@ -379,6 +386,34 @@ internal fun LevyraTrackActionSheet(
                     tint = if (com.luc4n3x.levyra.ui.theme.LevyraIsSpotify) LevyraText else if (isArtistExcluded) LevyraCyan else LevyraPink,
                     onClick = { perform(onToggleExcludeArtist) }
                 )
+            }
+            contentFilter?.let { filter ->
+                val aiCopy = remember(strings.code) { aiMusicFilterCopy(strings.code) }
+                var labelMenuVisible by remember { mutableStateOf(false) }
+                TrackActionRow(
+                    icon = Icons.Rounded.Block,
+                    label = if (filter.isBlocked) aiCopy.unblockSong else aiCopy.blockSong,
+                    tint = if (filter.isBlocked) LevyraCyan else LevyraText,
+                    onClick = { perform(filter.onToggleBlock) }
+                )
+                Box {
+                    TrackActionRow(
+                        icon = Icons.Rounded.AutoAwesome,
+                        label = filter.userLabel?.let { "${aiCopy.label} · ${aiLabelName(it, aiCopy)}" } ?: aiCopy.label,
+                        onClick = { labelMenuVisible = true }
+                    )
+                    AiLabelMenu(
+                        expanded = labelMenuVisible,
+                        copy = aiCopy,
+                        current = filter.userLabel,
+                        removable = filter.userLabel != null,
+                        onDismiss = { labelMenuVisible = false },
+                        onSelect = { label ->
+                            labelMenuVisible = false
+                            perform { filter.onLabel(label) }
+                        }
+                    )
+                }
             }
         }
         }

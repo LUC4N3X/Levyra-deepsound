@@ -695,6 +695,10 @@ public abstract class StreamExtractor extends Extractor {
         return false;
     }
 
+    public boolean isSyntheticContentDisclosed() throws ParsingException {
+        return false;
+    }
+
     /**
      * Whether the stream is only available to channel members.
      *

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Vis skjulte mapper</string>
     <string name="local_mode_all_results">Alle</string>
     <string name="local_mode_shuffle">Tilfeldig</string>
+    <string name="ai_filter_title">KI-musikkfilter</string>
+    <string name="ai_filter_skip">Hopp over KI-generert musikk</string>
+    <string name="ai_filter_skip_subtitle">Bruker YouTubes KI-merking og dine egne markeringer. Sanger uten merking regnes aldri som KI.</string>
+    <string name="ai_filter_include_suspected">Ta med mistenkt KI-musikk</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimentelt. Hopper også over KI-merkede videoer og artister med flere bekreftede KI-sanger</string>
+    <string name="ai_filter_allow_manual">Tillat manuell avspilling</string>
+    <string name="ai_filter_allow_manual_subtitle">Sanger du velger selv, spilles likevel</string>
+    <string name="ai_filter_blocked_songs">Blokkerte sanger</string>
+    <string name="ai_filter_blocked_songs_empty">Ingen blokkerte sanger</string>
+    <string name="ai_filter_unblock">Opphev blokkering</string>
+    <string name="ai_filter_classifications">KI-musikkklassifiseringer</string>
+    <string name="ai_filter_classifications_empty">Ingen KI-klassifiseringer ennå</string>
+    <string name="ai_filter_block_song">Blokker sang</string>
+    <string name="ai_filter_unblock_song">Opphev blokkering av sang</string>
+    <string name="ai_filter_label">KI-merking</string>
+    <string name="ai_filter_mark_ai_music">KI-generert musikk</string>
+    <string name="ai_filter_mark_ai_voice">KI-generert stemme</string>
+    <string name="ai_filter_mark_not_ai">Ikke KI</string>
+    <string name="ai_filter_clear_label">Fjern min merking</string>
+    <string name="ai_filter_source_youtube">Merket av YouTube</string>
+    <string name="ai_filter_source_youtube_video">Video merket av YouTube</string>
+    <string name="ai_filter_source_user">Markert av deg</string>
+    <string name="ai_filter_skipped">Hoppet over av KI-musikkfilteret</string>
 </resources>

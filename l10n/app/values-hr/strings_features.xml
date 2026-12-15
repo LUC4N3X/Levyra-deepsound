@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Prikaži skrivene mape</string>
     <string name="local_mode_all_results">Sve</string>
     <string name="local_mode_shuffle">Nasumično</string>
+    <string name="ai_filter_title">Filtar UI glazbe</string>
+    <string name="ai_filter_skip">Preskoči glazbu stvorenu umjetnom inteligencijom</string>
+    <string name="ai_filter_skip_subtitle">Koristi YouTubeovu oznaku UI i tvoje vlastite oznake. Pjesme bez oznake nikad se ne smatraju UI.</string>
+    <string name="ai_filter_include_suspected">Uključi sumnjivu UI glazbu</string>
+    <string name="ai_filter_include_suspected_subtitle">Eksperimentalno. Preskače i videozapise označene kao UI i izvođače s nekoliko potvrđenih UI pjesama</string>
+    <string name="ai_filter_allow_manual">Dopusti ručnu reprodukciju</string>
+    <string name="ai_filter_allow_manual_subtitle">Pjesme koje sam odabereš i dalje se reproduciraju</string>
+    <string name="ai_filter_blocked_songs">Blokirane pjesme</string>
+    <string name="ai_filter_blocked_songs_empty">Nema blokiranih pjesama</string>
+    <string name="ai_filter_unblock">Deblokiraj</string>
+    <string name="ai_filter_classifications">Klasifikacije UI glazbe</string>
+    <string name="ai_filter_classifications_empty">Još nema UI klasifikacija</string>
+    <string name="ai_filter_block_song">Blokiraj pjesmu</string>
+    <string name="ai_filter_unblock_song">Deblokiraj pjesmu</string>
+    <string name="ai_filter_label">UI oznaka</string>
+    <string name="ai_filter_mark_ai_music">Glazba stvorena UI</string>
+    <string name="ai_filter_mark_ai_voice">Glas stvoren UI</string>
+    <string name="ai_filter_mark_not_ai">Nije UI</string>
+    <string name="ai_filter_clear_label">Ukloni moju oznaku</string>
+    <string name="ai_filter_source_youtube">Označio YouTube</string>
+    <string name="ai_filter_source_youtube_video">Videozapis označio YouTube</string>
+    <string name="ai_filter_source_user">Označio si ti</string>
+    <string name="ai_filter_skipped">Preskočio filtar UI glazbe</string>
 </resources>

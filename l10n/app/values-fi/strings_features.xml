@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Näytä piilotetut kansiot</string>
     <string name="local_mode_all_results">Kaikki</string>
     <string name="local_mode_shuffle">Sekoita</string>
+    <string name="ai_filter_title">Tekoälymusiikin suodatin</string>
+    <string name="ai_filter_skip">Ohita tekoälyllä tehty musiikki</string>
+    <string name="ai_filter_skip_subtitle">Käyttää YouTuben tekoälymerkintää ja omia merkintöjäsi. Merkitsemättömiä kappaleita ei koskaan pidetä tekoälynä.</string>
+    <string name="ai_filter_include_suspected">Sisällytä epäilty tekoälymusiikki</string>
+    <string name="ai_filter_include_suspected_subtitle">Kokeellinen. Ohittaa myös tekoälymerkityt videot ja artistit, joilla on useita vahvistettuja tekoälykappaleita</string>
+    <string name="ai_filter_allow_manual">Salli manuaalinen toisto</string>
+    <string name="ai_filter_allow_manual_subtitle">Itse valitsemasi kappaleet soivat silti</string>
+    <string name="ai_filter_blocked_songs">Estetyt kappaleet</string>
+    <string name="ai_filter_blocked_songs_empty">Ei estettyjä kappaleita</string>
+    <string name="ai_filter_unblock">Poista esto</string>
+    <string name="ai_filter_classifications">Tekoälymusiikin luokitukset</string>
+    <string name="ai_filter_classifications_empty">Ei vielä tekoälyluokituksia</string>
+    <string name="ai_filter_block_song">Estä kappale</string>
+    <string name="ai_filter_unblock_song">Poista kappaleen esto</string>
+    <string name="ai_filter_label">Tekoälymerkintä</string>
+    <string name="ai_filter_mark_ai_music">Tekoälyllä tehty musiikki</string>
+    <string name="ai_filter_mark_ai_voice">Tekoälyllä tehty ääni</string>
+    <string name="ai_filter_mark_not_ai">Ei tekoälyä</string>
+    <string name="ai_filter_clear_label">Poista oma merkintäni</string>
+    <string name="ai_filter_source_youtube">YouTuben merkitsemä</string>
+    <string name="ai_filter_source_youtube_video">YouTuben merkitsemä video</string>
+    <string name="ai_filter_source_user">Sinun merkitsemäsi</string>
+    <string name="ai_filter_skipped">Tekoälymusiikin suodatin ohitti</string>
 </resources>

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Hiện thư mục ẩn</string>
     <string name="local_mode_all_results">Tất cả</string>
     <string name="local_mode_shuffle">Trộn bài</string>
+    <string name="ai_filter_title">Bộ lọc nhạc AI</string>
+    <string name="ai_filter_skip">Bỏ qua nhạc do AI tạo</string>
+    <string name="ai_filter_skip_subtitle">Dùng nhãn AI của YouTube và đánh dấu của riêng bạn. Bài hát không có nhãn không bao giờ bị coi là AI.</string>
+    <string name="ai_filter_include_suspected">Bao gồm nhạc nghi là AI</string>
+    <string name="ai_filter_include_suspected_subtitle">Thử nghiệm. Cũng bỏ qua video có nhãn AI và nghệ sĩ có nhiều bài AI đã xác nhận</string>
+    <string name="ai_filter_allow_manual">Cho phép phát thủ công</string>
+    <string name="ai_filter_allow_manual_subtitle">Bài hát bạn tự chọn vẫn được phát</string>
+    <string name="ai_filter_blocked_songs">Bài hát đã chặn</string>
+    <string name="ai_filter_blocked_songs_empty">Không có bài hát nào bị chặn</string>
+    <string name="ai_filter_unblock">Bỏ chặn</string>
+    <string name="ai_filter_classifications">Phân loại nhạc AI</string>
+    <string name="ai_filter_classifications_empty">Chưa có phân loại AI</string>
+    <string name="ai_filter_block_song">Chặn bài hát</string>
+    <string name="ai_filter_unblock_song">Bỏ chặn bài hát</string>
+    <string name="ai_filter_label">Nhãn AI</string>
+    <string name="ai_filter_mark_ai_music">Nhạc do AI tạo</string>
+    <string name="ai_filter_mark_ai_voice">Giọng do AI tạo</string>
+    <string name="ai_filter_mark_not_ai">Không phải AI</string>
+    <string name="ai_filter_clear_label">Xóa nhãn của tôi</string>
+    <string name="ai_filter_source_youtube">Được YouTube gắn nhãn</string>
+    <string name="ai_filter_source_youtube_video">Video được YouTube gắn nhãn</string>
+    <string name="ai_filter_source_user">Do bạn đánh dấu</string>
+    <string name="ai_filter_skipped">Đã bị bộ lọc nhạc AI bỏ qua</string>
 </resources>

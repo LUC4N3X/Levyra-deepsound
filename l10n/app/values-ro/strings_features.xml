@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Afișează folderele ascunse</string>
     <string name="local_mode_all_results">Toate</string>
     <string name="local_mode_shuffle">Aleatoriu</string>
+    <string name="ai_filter_title">Filtru muzică IA</string>
+    <string name="ai_filter_skip">Omite muzica generată cu IA</string>
+    <string name="ai_filter_skip_subtitle">Folosește eticheta IA de la YouTube și marcajele tale. Melodiile fără etichetă nu sunt considerate niciodată IA.</string>
+    <string name="ai_filter_include_suspected">Include muzica suspectă de IA</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimental. Omite și videoclipurile etichetate IA și artiștii cu mai multe melodii IA confirmate</string>
+    <string name="ai_filter_allow_manual">Permite redarea manuală</string>
+    <string name="ai_filter_allow_manual_subtitle">Melodiile alese de tine sunt redate oricum</string>
+    <string name="ai_filter_blocked_songs">Melodii blocate</string>
+    <string name="ai_filter_blocked_songs_empty">Nicio melodie blocată</string>
+    <string name="ai_filter_unblock">Deblochează</string>
+    <string name="ai_filter_classifications">Clasificări muzică IA</string>
+    <string name="ai_filter_classifications_empty">Încă nu există clasificări IA</string>
+    <string name="ai_filter_block_song">Blochează melodia</string>
+    <string name="ai_filter_unblock_song">Deblochează melodia</string>
+    <string name="ai_filter_label">Etichetă IA</string>
+    <string name="ai_filter_mark_ai_music">Muzică generată cu IA</string>
+    <string name="ai_filter_mark_ai_voice">Voce generată cu IA</string>
+    <string name="ai_filter_mark_not_ai">Nu este IA</string>
+    <string name="ai_filter_clear_label">Elimină eticheta mea</string>
+    <string name="ai_filter_source_youtube">Etichetată de YouTube</string>
+    <string name="ai_filter_source_youtube_video">Videoclip etichetat de YouTube</string>
+    <string name="ai_filter_source_user">Marcată de tine</string>
+    <string name="ai_filter_skipped">Omisă de filtrul de muzică IA</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.luc4n3x.levyra.desktop.app.di
 
+import com.luc4n3x.levyra.desktop.core.model.Track
+import com.luc4n3x.levyra.desktop.core.storage.ContentFilterStore
+import com.luc4n3x.levyra.desktop.core.storage.desktopDisclosureOnAudioTrack
 import com.luc4n3x.levyra.desktop.core.account.BrowserCookieImport
 import com.luc4n3x.levyra.desktop.core.account.DesktopPlaylistSync
 import com.luc4n3x.levyra.desktop.core.account.DesktopYoutubeMusicAccounts
@@ -82,11 +85,20 @@ class AppContainer {
     private val playlistSync = DesktopPlaylistSync(youtubeMusicAccounts, libraryStore, {
         MoodsRepository.innerTubeLanguage(settingsStore.current.language.tag)
     })
+    val contentFilterStore: ContentFilterStore = ContentFilterStore.create(paths)
+    private val recordSyntheticDisclosure: (Track, String, String) -> Unit = { track, videoId, uploaderName ->
+        try {
+            contentFilterStore.recordPlatformDisclosure(track, videoId, desktopDisclosureOnAudioTrack(track, uploaderName))
+        } catch (error: Exception) {
+            System.getLogger("Levyra.Desktop").log(System.Logger.Level.WARNING, "AI disclosure write failed", error)
+        }
+    }
     private val catalogRepository = CatalogRepository(
         personalBrowse = youtubeMusicAccounts::browse,
-        personalAccount = { youtubeMusicAccounts.activeAccountId }
+        personalAccount = { youtubeMusicAccounts.activeAccountId },
+        onSyntheticDisclosure = recordSyntheticDisclosure
     )
-    private val youtubeResolver = YoutubeStreamResolver()
+    private val youtubeResolver = YoutubeStreamResolver(onSyntheticDisclosure = recordSyntheticDisclosure)
     private val streamResolver = DirectStreamResolver(DesktopHighQualityResolver.create(scope, youtubeResolver, paths.root.resolve("cache"),
         { HighQualityAudioMode.fromStorage(settingsStore.current.highQualityAudioMode) }))
     private val downloadResolver = DirectStreamResolver(DesktopHighQualityResolver.create(scope, YoutubeStreamResolver(), paths.root.resolve("cache"),
@@ -112,7 +124,8 @@ class AppContainer {
         findLibraryFile = { track ->
             if (!settingsStore.current.preferLocalAudio) null
             else withContext(Dispatchers.IO) { localLibraryStore.current.index.playableMatch(track) }
-        }
+        },
+        contentFilter = contentFilterStore
     )
 
     val downloadController: OfflineDownloadController = OfflineDownloadController(
@@ -274,7 +287,8 @@ class AppContainer {
             url = com.luc4n3x.levyra.data.donation.DONATION_GOAL_URL,
             userAgent = desktopUserAgent,
             scope = scope
-        )
+        ),
+        contentFilterStore = contentFilterStore
     )
 
     init {

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">దాచిన ఫోల్డర్‌లను చూపించు</string>
     <string name="local_mode_all_results">అన్నీ</string>
     <string name="local_mode_shuffle">షఫుల్ చేయండి</string>
+    <string name="ai_filter_title">AI సంగీత ఫిల్టర్</string>
+    <string name="ai_filter_skip">AI సృష్టించిన సంగీతాన్ని దాటవేయి</string>
+    <string name="ai_filter_skip_subtitle">YouTube AI లేబుల్‌ను మరియు మీ స్వంత గుర్తులను ఉపయోగిస్తుంది. లేబుల్ లేని పాటలను ఎప్పుడూ AIగా పరిగణించరు.</string>
+    <string name="ai_filter_include_suspected">అనుమానిత AI సంగీతాన్ని చేర్చు</string>
+    <string name="ai_filter_include_suspected_subtitle">ప్రయోగాత్మకం. AI లేబుల్ ఉన్న వీడియోలను, అనేక నిర్ధారిత AI పాటలున్న కళాకారులను కూడా దాటవేస్తుంది</string>
+    <string name="ai_filter_allow_manual">మాన్యువల్ ప్లేబ్యాక్‌ను అనుమతించు</string>
+    <string name="ai_filter_allow_manual_subtitle">మీరే ఎంచుకున్న పాటలు ప్లే అవుతాయి</string>
+    <string name="ai_filter_blocked_songs">బ్లాక్ చేసిన పాటలు</string>
+    <string name="ai_filter_blocked_songs_empty">బ్లాక్ చేసిన పాటలు లేవు</string>
+    <string name="ai_filter_unblock">అన్‌బ్లాక్ చేయి</string>
+    <string name="ai_filter_classifications">AI సంగీత వర్గీకరణలు</string>
+    <string name="ai_filter_classifications_empty">ఇంకా AI వర్గీకరణలు లేవు</string>
+    <string name="ai_filter_block_song">పాటను బ్లాక్ చేయి</string>
+    <string name="ai_filter_unblock_song">పాటను అన్‌బ్లాక్ చేయి</string>
+    <string name="ai_filter_label">AI లేబుల్</string>
+    <string name="ai_filter_mark_ai_music">AI సృష్టించిన సంగీతం</string>
+    <string name="ai_filter_mark_ai_voice">AI సృష్టించిన గొంతు</string>
+    <string name="ai_filter_mark_not_ai">AI కాదు</string>
+    <string name="ai_filter_clear_label">నా లేబుల్‌ను తీసివేయి</string>
+    <string name="ai_filter_source_youtube">YouTube లేబుల్ చేసింది</string>
+    <string name="ai_filter_source_youtube_video">YouTube లేబుల్ చేసిన వీడియో</string>
+    <string name="ai_filter_source_user">మీరు గుర్తించారు</string>
+    <string name="ai_filter_skipped">AI సంగీత ఫిల్టర్ దాటవేసింది</string>
 </resources>

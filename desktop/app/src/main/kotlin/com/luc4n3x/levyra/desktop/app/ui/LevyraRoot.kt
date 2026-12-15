@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.desktop.app.ui
 
+import com.luc4n3x.levyra.desktop.app.ui.components.DesktopContentFilterActions
+import com.luc4n3x.levyra.desktop.app.ui.components.LocalContentFilterActions
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -230,12 +232,20 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
         )
     }
 
+    val contentFilterActions = remember(model) {
+        DesktopContentFilterActions(
+            store = model.contentFilterStore,
+            onToggleBlock = model::toggleBlockTrack,
+            onLabel = model::setTrackAiLabel
+        )
+    }
     LevyraTheme(themeMode = settings.themeMode) {
         CompositionLocalProvider(
             LocalStrings provides strings,
             LocalAccentColor provides MaterialTheme.colorScheme.primary,
             LocalLayoutDirection provides layoutDirection,
             LocalDownloadActions provides downloadActions,
+            LocalContentFilterActions provides contentFilterActions,
             LocalDesktopListEntrance provides DesktopListEntrance(
                 com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(settings.listEntrance),
                 settings.listEntranceOnlyFirst
@@ -634,6 +644,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     spotifyLibrary = { DesktopSpotifyLibraryButton(model) },
                                                     relayController = model.relayController,
                                                     donationGoal = model.donationGoal,
+                                                    contentFilter = model.contentFilterStore,
                                                     settings = settings,
                                                     dataDirectory = model.paths.root.toString(),
                                                     vlcStatus = vlcStatus,

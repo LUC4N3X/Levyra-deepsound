@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">แสดงโฟลเดอร์ที่ซ่อน</string>
     <string name="local_mode_all_results">ทั้งหมด</string>
     <string name="local_mode_shuffle">สุ่ม</string>
+    <string name="ai_filter_title">ตัวกรองเพลง AI</string>
+    <string name="ai_filter_skip">ข้ามเพลงที่สร้างด้วย AI</string>
+    <string name="ai_filter_skip_subtitle">ใช้ป้าย AI จาก YouTube และเครื่องหมายของคุณเอง เพลงที่ไม่มีป้ายจะไม่ถูกถือว่าเป็น AI</string>
+    <string name="ai_filter_include_suspected">รวมเพลงที่สงสัยว่าเป็น AI</string>
+    <string name="ai_filter_include_suspected_subtitle">ทดลอง ข้ามวิดีโอที่มีป้าย AI และศิลปินที่มีเพลง AI ที่ยืนยันแล้วหลายเพลงด้วย</string>
+    <string name="ai_filter_allow_manual">อนุญาตให้เล่นด้วยตนเอง</string>
+    <string name="ai_filter_allow_manual_subtitle">เพลงที่คุณเลือกเองจะยังเล่นอยู่</string>
+    <string name="ai_filter_blocked_songs">เพลงที่บล็อก</string>
+    <string name="ai_filter_blocked_songs_empty">ไม่มีเพลงที่บล็อก</string>
+    <string name="ai_filter_unblock">เลิกบล็อก</string>
+    <string name="ai_filter_classifications">การจัดประเภทเพลง AI</string>
+    <string name="ai_filter_classifications_empty">ยังไม่มีการจัดประเภท AI</string>
+    <string name="ai_filter_block_song">บล็อกเพลง</string>
+    <string name="ai_filter_unblock_song">เลิกบล็อกเพลง</string>
+    <string name="ai_filter_label">ป้าย AI</string>
+    <string name="ai_filter_mark_ai_music">เพลงที่สร้างด้วย AI</string>
+    <string name="ai_filter_mark_ai_voice">เสียงร้องที่สร้างด้วย AI</string>
+    <string name="ai_filter_mark_not_ai">ไม่ใช่ AI</string>
+    <string name="ai_filter_clear_label">ลบป้ายของฉัน</string>
+    <string name="ai_filter_source_youtube">YouTube ติดป้าย</string>
+    <string name="ai_filter_source_youtube_video">วิดีโอที่ YouTube ติดป้าย</string>
+    <string name="ai_filter_source_user">คุณทำเครื่องหมาย</string>
+    <string name="ai_filter_skipped">ข้ามโดยตัวกรองเพลง AI</string>
 </resources>

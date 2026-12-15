@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Показать скрытые папки</string>
     <string name="local_mode_all_results">Все</string>
     <string name="local_mode_shuffle">Перемешать</string>
+    <string name="ai_filter_title">Фильтр ИИ-музыки</string>
+    <string name="ai_filter_skip">Пропускать музыку, созданную ИИ</string>
+    <string name="ai_filter_skip_subtitle">Использует метку ИИ от YouTube и ваши собственные отметки. Треки без метки никогда не считаются ИИ.</string>
+    <string name="ai_filter_include_suspected">Учитывать подозрительную ИИ-музыку</string>
+    <string name="ai_filter_include_suspected_subtitle">Экспериментально. Также пропускает видео с меткой ИИ и исполнителей с несколькими подтверждёнными ИИ-треками</string>
+    <string name="ai_filter_allow_manual">Разрешить ручное воспроизведение</string>
+    <string name="ai_filter_allow_manual_subtitle">Треки, выбранные вами, всё равно воспроизводятся</string>
+    <string name="ai_filter_blocked_songs">Заблокированные треки</string>
+    <string name="ai_filter_blocked_songs_empty">Нет заблокированных треков</string>
+    <string name="ai_filter_unblock">Разблокировать</string>
+    <string name="ai_filter_classifications">Классификация ИИ-музыки</string>
+    <string name="ai_filter_classifications_empty">Пока нет классификаций ИИ</string>
+    <string name="ai_filter_block_song">Заблокировать трек</string>
+    <string name="ai_filter_unblock_song">Разблокировать трек</string>
+    <string name="ai_filter_label">Метка ИИ</string>
+    <string name="ai_filter_mark_ai_music">Музыка, созданная ИИ</string>
+    <string name="ai_filter_mark_ai_voice">Голос, созданный ИИ</string>
+    <string name="ai_filter_mark_not_ai">Не ИИ</string>
+    <string name="ai_filter_clear_label">Удалить мою метку</string>
+    <string name="ai_filter_source_youtube">Отмечено YouTube</string>
+    <string name="ai_filter_source_youtube_video">Видео отмечено YouTube</string>
+    <string name="ai_filter_source_user">Отмечено вами</string>
+    <string name="ai_filter_skipped">Пропущено фильтром ИИ-музыки</string>
 </resources>

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Прикажи скривене фасцикле</string>
     <string name="local_mode_all_results">Све</string>
     <string name="local_mode_shuffle">Насумично</string>
+    <string name="ai_filter_title">Филтер ВИ музике</string>
+    <string name="ai_filter_skip">Прескочи музику направљену вештачком интелигенцијом</string>
+    <string name="ai_filter_skip_subtitle">Користи YouTube ознаку ВИ и твоје сопствене ознаке. Песме без ознаке се никада не сматрају ВИ.</string>
+    <string name="ai_filter_include_suspected">Укључи сумњиву ВИ музику</string>
+    <string name="ai_filter_include_suspected_subtitle">Експериментално. Прескаче и видео снимке означене као ВИ и извођаче са више потврђених ВИ песама</string>
+    <string name="ai_filter_allow_manual">Дозволи ручну репродукцију</string>
+    <string name="ai_filter_allow_manual_subtitle">Песме које сам изабереш се ипак пуштају</string>
+    <string name="ai_filter_blocked_songs">Блокиране песме</string>
+    <string name="ai_filter_blocked_songs_empty">Нема блокираних песама</string>
+    <string name="ai_filter_unblock">Одблокирај</string>
+    <string name="ai_filter_classifications">Класификације ВИ музике</string>
+    <string name="ai_filter_classifications_empty">Још нема ВИ класификација</string>
+    <string name="ai_filter_block_song">Блокирај песму</string>
+    <string name="ai_filter_unblock_song">Одблокирај песму</string>
+    <string name="ai_filter_label">ВИ ознака</string>
+    <string name="ai_filter_mark_ai_music">Музика направљена ВИ</string>
+    <string name="ai_filter_mark_ai_voice">Глас направљен ВИ</string>
+    <string name="ai_filter_mark_not_ai">Није ВИ</string>
+    <string name="ai_filter_clear_label">Уклони моју ознаку</string>
+    <string name="ai_filter_source_youtube">Означио YouTube</string>
+    <string name="ai_filter_source_youtube_video">Видео означио YouTube</string>
+    <string name="ai_filter_source_user">Означио си ти</string>
+    <string name="ai_filter_skipped">Прескочио филтер ВИ музике</string>
 </resources>

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">숨긴 폴더 표시</string>
     <string name="local_mode_all_results">전체</string>
     <string name="local_mode_shuffle">셔플</string>
+    <string name="ai_filter_title">AI 음악 필터</string>
+    <string name="ai_filter_skip">AI로 생성된 음악 건너뛰기</string>
+    <string name="ai_filter_skip_subtitle">YouTube의 AI 표시와 직접 지정한 표시를 사용합니다. 표시가 없는 곡은 절대 AI로 간주되지 않습니다.</string>
+    <string name="ai_filter_include_suspected">AI 의심 음악 포함</string>
+    <string name="ai_filter_include_suspected_subtitle">실험적 기능. AI 표시가 있는 동영상과 확인된 AI 곡이 여러 개인 아티스트도 건너뜁니다</string>
+    <string name="ai_filter_allow_manual">직접 재생 허용</string>
+    <string name="ai_filter_allow_manual_subtitle">직접 선택한 곡은 그대로 재생됩니다</string>
+    <string name="ai_filter_blocked_songs">차단한 곡</string>
+    <string name="ai_filter_blocked_songs_empty">차단한 곡이 없습니다</string>
+    <string name="ai_filter_unblock">차단 해제</string>
+    <string name="ai_filter_classifications">AI 음악 분류</string>
+    <string name="ai_filter_classifications_empty">아직 AI 분류가 없습니다</string>
+    <string name="ai_filter_block_song">곡 차단</string>
+    <string name="ai_filter_unblock_song">곡 차단 해제</string>
+    <string name="ai_filter_label">AI 표시</string>
+    <string name="ai_filter_mark_ai_music">AI로 생성된 음악</string>
+    <string name="ai_filter_mark_ai_voice">AI로 생성된 목소리</string>
+    <string name="ai_filter_mark_not_ai">AI 아님</string>
+    <string name="ai_filter_clear_label">내 표시 삭제</string>
+    <string name="ai_filter_source_youtube">YouTube에서 표시함</string>
+    <string name="ai_filter_source_youtube_video">YouTube에서 표시한 동영상</string>
+    <string name="ai_filter_source_user">내가 표시함</string>
+    <string name="ai_filter_skipped">AI 음악 필터가 건너뜀</string>
 </resources>

@@ -815,6 +815,11 @@ import com.luc4n3x.levyra.ui.components.LevyraArtistNameSpacing
 import com.luc4n3x.levyra.ui.components.LevyraArtistShelfItem
 import com.luc4n3x.levyra.ui.components.LevyraArtistShelfSpacing
 import com.luc4n3x.levyra.ui.components.LevyraTrackActionSheet
+import com.luc4n3x.levyra.ui.contentfilter.AiMusicFilterActions
+import com.luc4n3x.levyra.ui.contentfilter.aiMusicFilterSettingsItems
+import com.luc4n3x.levyra.ui.contentfilter.trackActions
+import com.luc4n3x.levyra.ui.i18n.aiMusicFilterCopy
+import com.luc4n3x.levyra.data.ContentFilterState
 import com.luc4n3x.levyra.ui.components.LevyraConnectedDefaults
 import com.luc4n3x.levyra.ui.components.LevyraConnectedPosition
 import com.luc4n3x.levyra.ui.components.LevyraConnectedStyle
@@ -3231,6 +3236,14 @@ fun LevyraApp(
 
             AnimatedVisibility(visible = state.showSettings, enter = panelEnter, exit = panelExit) {
                 val vaultSyncFile by viewModel.vaultSyncFile.collectAsStateWithLifecycle()
+                val contentFilterState by viewModel.contentFilterState.collectAsStateWithLifecycle()
+                val aiMusicFilterActions = remember(viewModel) {
+                    AiMusicFilterActions(
+                        onSettings = viewModel::setAiMusicFilterSettings,
+                        onUnblock = viewModel::unblockContentTrack,
+                        onRecordLabel = viewModel::setAiRecordLabel
+                    )
+                }
                 LaunchedEffect(Unit) { viewModel.loadVaultSyncFile() }
                 SettingsOverlay(
                     onExitApplication = onExitApplication,
@@ -3247,6 +3260,8 @@ fun LevyraApp(
                     interfaceSettings = state.interfaceSettings,
                     ambientSettings = state.ambientSettings,
                     excludedArtists = state.excludedArtists,
+                    contentFilterState = contentFilterState,
+                    aiMusicFilterActions = aiMusicFilterActions,
                     downloadSettings = state.downloadSettings,
                     smartOfflineSettings = state.smartOfflineSettings,
                     advancedQueuePrefetchTracks = state.audioSettings.advancedQueuePrefetchTracks,
@@ -4169,6 +4184,7 @@ fun LevyraApp(
             }
 
             trackActionTarget?.let { target ->
+                val contentFilterState by viewModel.contentFilterState.collectAsStateWithLifecycle()
                 val download = remember(state.downloads, target.id) {
                     state.downloads.firstOrNull { it.trackId == target.id }
                 }
@@ -4229,7 +4245,12 @@ fun LevyraApp(
                         )
                     },
                     isPinnedToHome = SpeedDial.songKey(target)?.let { key -> state.speedDialPins.any { it.key == key } } == true,
-                    onTogglePinToHome = { viewModel.toggleSpeedDialTrack(target) }
+                    onTogglePinToHome = { viewModel.toggleSpeedDialTrack(target) },
+                    contentFilter = contentFilterState.trackActions(
+                        track = target,
+                        onToggleBlock = { viewModel.toggleBlockTrack(target) },
+                        onLabel = { label -> viewModel.setTrackAiLabel(target, label) }
+                    )
                 )
             }
 
@@ -18540,6 +18561,8 @@ private fun SettingsOverlay(
     interfaceSettings: LevyraInterfaceSettings,
     ambientSettings: LevyraAmbientSettings,
     excludedArtists: List<ExcludedArtist>,
+    contentFilterState: ContentFilterState,
+    aiMusicFilterActions: AiMusicFilterActions,
     downloadSettings: LevyraDownloadSettings,
     smartOfflineSettings: LevyraSmartOfflineSettings,
     advancedQueuePrefetchTracks: Int,
@@ -19747,6 +19770,7 @@ private fun SettingsOverlay(
                                     )
                                 }
                             }
+                            aiMusicFilterSettingsItems(aiMusicFilterCopy(strings.code), contentFilterState, aiMusicFilterActions)
                             standaloneItem { SettingsSectionLabel(strings.excludedArtists) }
                             if (excludedArtists.isEmpty()) {
                                 item {
@@ -21197,12 +21221,16 @@ private fun DownloadQueueSettingsCard(
 }
 
 @Composable
-internal fun SettingsSectionLabel(text: String) {
+internal fun SettingsSectionLabel(text: String, preserveCase: Boolean = false) {
     val strings = LocalLevyraStrings.current
     val locale = remember(strings.code) { Locale.forLanguageTag(strings.code.replace('_', '-')) }
-    val title = remember(text, locale) {
-        text.trim().lowercase(locale).replaceFirstChar { character ->
-            if (character.isLowerCase()) character.titlecase(locale) else character.toString()
+    val title = remember(text, locale, preserveCase) {
+        if (preserveCase) {
+            text.trim()
+        } else {
+            text.trim().lowercase(locale).replaceFirstChar { character ->
+                if (character.isLowerCase()) character.titlecase(locale) else character.toString()
+            }
         }
     }
     if (LevyraIsIvory) {

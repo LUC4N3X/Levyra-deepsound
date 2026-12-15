@@ -209,6 +209,7 @@ fun TrackRow(
                         onAddToPlaylist()
                     }
                 )
+                TrackContentFilterMenuItems(track, strings.languageCode) { menuExpanded = false }
                 if (downloadActions != null && !track.isLocalFile) {
                     val record = downloadRecord
                     when (record?.status) {

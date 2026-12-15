@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Mostrar pastas ocultas</string>
     <string name="local_mode_all_results">Tudo</string>
     <string name="local_mode_shuffle">Modo aleatório</string>
+    <string name="ai_filter_title">Filtro de música IA</string>
+    <string name="ai_filter_skip">Pular música gerada por IA</string>
+    <string name="ai_filter_skip_subtitle">Usa o rótulo de IA do YouTube e suas próprias marcações. Músicas sem rótulo nunca são consideradas IA.</string>
+    <string name="ai_filter_include_suspected">Incluir música suspeita de IA</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimental. Também pula vídeos com rótulo de IA e artistas com várias músicas de IA confirmadas</string>
+    <string name="ai_filter_allow_manual">Permitir reprodução manual</string>
+    <string name="ai_filter_allow_manual_subtitle">As músicas que você escolhe continuam tocando</string>
+    <string name="ai_filter_blocked_songs">Músicas bloqueadas</string>
+    <string name="ai_filter_blocked_songs_empty">Nenhuma música bloqueada</string>
+    <string name="ai_filter_unblock">Desbloquear</string>
+    <string name="ai_filter_classifications">Classificações de música IA</string>
+    <string name="ai_filter_classifications_empty">Ainda não há classificações de IA</string>
+    <string name="ai_filter_block_song">Bloquear música</string>
+    <string name="ai_filter_unblock_song">Desbloquear música</string>
+    <string name="ai_filter_label">Rótulo de IA</string>
+    <string name="ai_filter_mark_ai_music">Música gerada por IA</string>
+    <string name="ai_filter_mark_ai_voice">Voz gerada por IA</string>
+    <string name="ai_filter_mark_not_ai">Não é IA</string>
+    <string name="ai_filter_clear_label">Remover meu rótulo</string>
+    <string name="ai_filter_source_youtube">Rotulada pelo YouTube</string>
+    <string name="ai_filter_source_youtube_video">Vídeo rotulado pelo YouTube</string>
+    <string name="ai_filter_source_user">Marcada por você</string>
+    <string name="ai_filter_skipped">Pulada pelo filtro de música IA</string>
 </resources>

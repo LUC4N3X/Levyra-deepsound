@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Показати приховані папки</string>
     <string name="local_mode_all_results">Усе</string>
     <string name="local_mode_shuffle">Перемішати</string>
+    <string name="ai_filter_title">Фільтр ШІ-музики</string>
+    <string name="ai_filter_skip">Пропускати музику, створену ШІ</string>
+    <string name="ai_filter_skip_subtitle">Використовує позначку ШІ від YouTube і ваші власні позначки. Треки без позначки ніколи не вважаються ШІ.</string>
+    <string name="ai_filter_include_suspected">Враховувати підозрілу ШІ-музику</string>
+    <string name="ai_filter_include_suspected_subtitle">Експериментально. Також пропускає відео з позначкою ШІ та виконавців із кількома підтвердженими ШІ-треками</string>
+    <string name="ai_filter_allow_manual">Дозволити ручне відтворення</string>
+    <string name="ai_filter_allow_manual_subtitle">Треки, які ви обираєте самі, все одно відтворюються</string>
+    <string name="ai_filter_blocked_songs">Заблоковані треки</string>
+    <string name="ai_filter_blocked_songs_empty">Немає заблокованих треків</string>
+    <string name="ai_filter_unblock">Розблокувати</string>
+    <string name="ai_filter_classifications">Класифікація ШІ-музики</string>
+    <string name="ai_filter_classifications_empty">Поки немає класифікацій ШІ</string>
+    <string name="ai_filter_block_song">Заблокувати трек</string>
+    <string name="ai_filter_unblock_song">Розблокувати трек</string>
+    <string name="ai_filter_label">Позначка ШІ</string>
+    <string name="ai_filter_mark_ai_music">Музика, створена ШІ</string>
+    <string name="ai_filter_mark_ai_voice">Голос, створений ШІ</string>
+    <string name="ai_filter_mark_not_ai">Не ШІ</string>
+    <string name="ai_filter_clear_label">Видалити мою позначку</string>
+    <string name="ai_filter_source_youtube">Позначено YouTube</string>
+    <string name="ai_filter_source_youtube_video">Відео позначено YouTube</string>
+    <string name="ai_filter_source_user">Позначено вами</string>
+    <string name="ai_filter_skipped">Пропущено фільтром ШІ-музики</string>
 </resources>

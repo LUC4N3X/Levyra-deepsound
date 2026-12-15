@@ -33,3 +33,12 @@
   `data/donation/DonationGoal.kt` and `ui/support/DonationGoalVisuals.kt`.
   Such files may use only OkHttp, `org.json`, coroutines and Compose
   Multiplatform APIs, never `android.*` or `BuildConfig`.
+
+## Queue filters and the handoff path (issue #1475, 2026-12)
+
+- `PrefetchPlanner.handoffTrack` and `nextTrack` read the raw next queue item.
+  A skip rule added only to `PlayerQueue.advance` still lets crossfade and
+  prewarm prepare the filtered track, and it plays during the fade. Apply the
+  same skip predicate where the handoff candidate is chosen.
+- Content-filter writes go through `JsonFileStore` and can reach a few hundred
+  KB, so UI callers launch them on `Dispatchers.IO`.

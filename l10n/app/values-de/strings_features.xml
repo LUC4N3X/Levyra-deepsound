@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Ausgeblendete Ordner anzeigen</string>
     <string name="local_mode_all_results">Alle</string>
     <string name="local_mode_shuffle">Zufall</string>
+    <string name="ai_filter_title">KI-Musikfilter</string>
+    <string name="ai_filter_skip">KI-generierte Musik überspringen</string>
+    <string name="ai_filter_skip_subtitle">Nutzt die KI-Kennzeichnung von YouTube und deine eigenen Markierungen. Songs ohne Kennzeichnung gelten nie als KI.</string>
+    <string name="ai_filter_include_suspected">Mutmaßliche KI-Musik einbeziehen</string>
+    <string name="ai_filter_include_suspected_subtitle">Experimentell. Überspringt auch KI-gekennzeichnete Videos und Künstler mit mehreren bestätigten KI-Songs</string>
+    <string name="ai_filter_allow_manual">Manuelle Wiedergabe erlauben</string>
+    <string name="ai_filter_allow_manual_subtitle">Songs, die du selbst auswählst, werden trotzdem abgespielt</string>
+    <string name="ai_filter_blocked_songs">Blockierte Songs</string>
+    <string name="ai_filter_blocked_songs_empty">Keine blockierten Songs</string>
+    <string name="ai_filter_unblock">Freigeben</string>
+    <string name="ai_filter_classifications">KI-Musik-Einstufungen</string>
+    <string name="ai_filter_classifications_empty">Noch keine KI-Einstufungen</string>
+    <string name="ai_filter_block_song">Song blockieren</string>
+    <string name="ai_filter_unblock_song">Song freigeben</string>
+    <string name="ai_filter_label">KI-Kennzeichnung</string>
+    <string name="ai_filter_mark_ai_music">KI-generierte Musik</string>
+    <string name="ai_filter_mark_ai_voice">KI-generierte Stimme</string>
+    <string name="ai_filter_mark_not_ai">Keine KI</string>
+    <string name="ai_filter_clear_label">Meine Kennzeichnung entfernen</string>
+    <string name="ai_filter_source_youtube">Von YouTube gekennzeichnet</string>
+    <string name="ai_filter_source_youtube_video">Video von YouTube gekennzeichnet</string>
+    <string name="ai_filter_source_user">Von dir markiert</string>
+    <string name="ai_filter_skipped">Vom KI-Musikfilter übersprungen</string>
 </resources>

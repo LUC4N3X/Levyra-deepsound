@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">إظهار المجلدات المخفية</string>
     <string name="local_mode_all_results">الكل</string>
     <string name="local_mode_shuffle">عشوائي</string>
+    <string name="ai_filter_title">فلتر موسيقى الذكاء الاصطناعي</string>
+    <string name="ai_filter_skip">تخطي الموسيقى المولدة بالذكاء الاصطناعي</string>
+    <string name="ai_filter_skip_subtitle">يستخدم تصنيف الذكاء الاصطناعي من YouTube وعلاماتك الخاصة. لا تُعامل الأغاني غير المصنفة كذكاء اصطناعي أبدًا.</string>
+    <string name="ai_filter_include_suspected">تضمين الموسيقى المشتبه بها</string>
+    <string name="ai_filter_include_suspected_subtitle">تجريبي. يتخطى أيضًا الفيديوهات المصنفة وفنانين لديهم عدة أغانٍ مؤكدة</string>
+    <string name="ai_filter_allow_manual">السماح بالتشغيل اليدوي</string>
+    <string name="ai_filter_allow_manual_subtitle">الأغاني التي تختارها بنفسك تُشغَّل دائمًا</string>
+    <string name="ai_filter_blocked_songs">الأغاني المحظورة</string>
+    <string name="ai_filter_blocked_songs_empty">لا توجد أغانٍ محظورة</string>
+    <string name="ai_filter_unblock">إلغاء الحظر</string>
+    <string name="ai_filter_classifications">تصنيفات موسيقى الذكاء الاصطناعي</string>
+    <string name="ai_filter_classifications_empty">لا توجد تصنيفات بعد</string>
+    <string name="ai_filter_block_song">حظر الأغنية</string>
+    <string name="ai_filter_unblock_song">إلغاء حظر الأغنية</string>
+    <string name="ai_filter_label">تصنيف الذكاء الاصطناعي</string>
+    <string name="ai_filter_mark_ai_music">موسيقى مولدة بالذكاء الاصطناعي</string>
+    <string name="ai_filter_mark_ai_voice">صوت مولد بالذكاء الاصطناعي</string>
+    <string name="ai_filter_mark_not_ai">ليست ذكاءً اصطناعيًا</string>
+    <string name="ai_filter_clear_label">إزالة تصنيفي</string>
+    <string name="ai_filter_source_youtube">مصنفة من YouTube</string>
+    <string name="ai_filter_source_youtube_video">فيديو مصنف من YouTube</string>
+    <string name="ai_filter_source_user">علّمتها أنت</string>
+    <string name="ai_filter_skipped">تم التخطي بواسطة فلتر الذكاء الاصطناعي</string>
 </resources>

@@ -1378,4 +1378,27 @@
     <string name="local_mode_restore_folders">Εμφάνιση κρυφών φακέλων</string>
     <string name="local_mode_all_results">Όλα</string>
     <string name="local_mode_shuffle">Τυχαία</string>
+    <string name="ai_filter_title">Φίλτρο μουσικής ΤΝ</string>
+    <string name="ai_filter_skip">Παράλειψη μουσικής που δημιουργήθηκε με ΤΝ</string>
+    <string name="ai_filter_skip_subtitle">Χρησιμοποιεί την ετικέτα ΤΝ του YouTube και τις δικές σου σημάνσεις. Τα τραγούδια χωρίς ετικέτα δεν θεωρούνται ποτέ ΤΝ.</string>
+    <string name="ai_filter_include_suspected">Συμπερίληψη ύποπτης μουσικής ΤΝ</string>
+    <string name="ai_filter_include_suspected_subtitle">Πειραματικό. Παραλείπει επίσης βίντεο με ετικέτα ΤΝ και καλλιτέχνες με αρκετά επιβεβαιωμένα τραγούδια ΤΝ</string>
+    <string name="ai_filter_allow_manual">Να επιτρέπεται η χειροκίνητη αναπαραγωγή</string>
+    <string name="ai_filter_allow_manual_subtitle">Τα τραγούδια που επιλέγεις εσύ παίζουν κανονικά</string>
+    <string name="ai_filter_blocked_songs">Αποκλεισμένα τραγούδια</string>
+    <string name="ai_filter_blocked_songs_empty">Δεν υπάρχουν αποκλεισμένα τραγούδια</string>
+    <string name="ai_filter_unblock">Κατάργηση αποκλεισμού</string>
+    <string name="ai_filter_classifications">Ταξινομήσεις μουσικής ΤΝ</string>
+    <string name="ai_filter_classifications_empty">Δεν υπάρχουν ακόμα ταξινομήσεις ΤΝ</string>
+    <string name="ai_filter_block_song">Αποκλεισμός τραγουδιού</string>
+    <string name="ai_filter_unblock_song">Κατάργηση αποκλεισμού τραγουδιού</string>
+    <string name="ai_filter_label">Ετικέτα ΤΝ</string>
+    <string name="ai_filter_mark_ai_music">Μουσική από ΤΝ</string>
+    <string name="ai_filter_mark_ai_voice">Φωνή από ΤΝ</string>
+    <string name="ai_filter_mark_not_ai">Όχι ΤΝ</string>
+    <string name="ai_filter_clear_label">Αφαίρεση της ετικέτας μου</string>
+    <string name="ai_filter_source_youtube">Με ετικέτα από το YouTube</string>
+    <string name="ai_filter_source_youtube_video">Βίντεο με ετικέτα από το YouTube</string>
+    <string name="ai_filter_source_user">Σημειώθηκε από εσένα</string>
+    <string name="ai_filter_skipped">Παραλείφθηκε από το φίλτρο μουσικής ΤΝ</string>
 </resources>
