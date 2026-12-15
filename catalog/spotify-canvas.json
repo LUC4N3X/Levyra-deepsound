@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T12:33:43Z",
+  "generatedAt": "2026-12-15T18:30:17Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -493,9 +493,9 @@
       "scope": "track"
     },
     {
-      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
+      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
       "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+      "album": "You Make It Feel Like Christmas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
@@ -577,6 +577,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Rein Me In (with Olivia Dean)",
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
@@ -602,6 +609,13 @@
       "artist": "Slade",
       "album": "Merry Xmas Everybody",
       "url": "https://canvaz.scdn.co/upload/artist/10n5lhNDoSMUHWLlnST1yw/video/f9bbaaceea78408489b5d1b23027e34d.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "album": "Chuck Berry - Rock n Roll",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -637,13 +651,6 @@
       "artist": "SIENNA SPIRO",
       "album": "Visitor",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/03877583cb194e8aaa8cb60f90e239ee.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
-      "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1137,13 +1144,6 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Christmas Time",
       "artist": "Bryan Adams",
       "album": "Christmas EP",
@@ -1153,7 +1153,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
+      "album": "A Pentatonix Christmas Deluxe",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -1188,7 +1188,7 @@
     {
       "song": "Es schneit",
       "artist": "Rolf Zuckowski",
-      "album": "Winterkinder ...auf der Suche nach Weihnachten",
+      "album": "In der Weihnachtsbäckerei",
       "url": "https://canvaz.scdn.co/upload/artist/2qn4hIXsvRUyFoboMi31XB/video/e026ebf978704e85acbc6301fd2888e7.cnvs.mp4",
       "scope": "track"
     },
@@ -1204,13 +1204,6 @@
       "artist": "Meghan Trainor",
       "album": "Title (Expanded Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6JL8zeS1NmiOftqZTRgdTz/video/863400552515450ab9ebf41f862cd37f.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Run Rudolph Run",
-      "artist": "Chuck Berry",
-      "album": "Chuck Berry - Rock n Roll",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1287,7 +1280,7 @@
       "song": "Cadeira Cativa - Ao Vivo",
       "artist": "Zé Neto & Cristiano",
       "album": "Vocês & Deus (Ao Vivo no Rio de Janeiro)",
-      "url": "https://canvaz.scdn.co/upload/artist/487N2T9nIPEHrlTZLL3SQs/video/3c52984b8c154b14babe7acb27617cdd.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/487N2T9nIPEHrlTZLL3SQs/video/43552e66954b474ca534f16648a0f32f.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1371,7 +1364,7 @@
       "song": "Oi, Tudo Bem? - Ao Vivo",
       "artist": "Zé Neto & Cristiano",
       "album": "Vocês & Deus (Ao Vivo no Rio de Janeiro)",
-      "url": "https://canvaz.scdn.co/upload/artist/487N2T9nIPEHrlTZLL3SQs/video/a659a51a53be44c1840903bf3a7bbd4e.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/487N2T9nIPEHrlTZLL3SQs/video/886948cb99a04612a0a64f7620f8d89a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -2196,7 +2189,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
+      "album": "A Pentatonix Christmas",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -4280,13 +4273,6 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Beauty And A Beat",
       "artist": "Justin Bieber, Nicki Minaj",
       "album": "Believe",
@@ -4308,24 +4294,10 @@
       "scope": "track"
     },
     {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Die With A Smile",
       "artist": "Lady Gaga, Bruno Mars",
       "album": "MAYHEM",
       "url": "https://canvaz.scdn.co/upload/artist/1HY2Jd0NmPuamShAr6KMms/video/904bbcf6ecb6434babef1fea651c4495.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
