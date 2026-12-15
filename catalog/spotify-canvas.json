@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T06:38:46Z",
+  "generatedAt": "2026-12-15T12:33:43Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -577,13 +577,6 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Rein Me In (with Olivia Dean)",
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
@@ -1144,6 +1137,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Christmas Time",
       "artist": "Bryan Adams",
       "album": "Christmas EP",
@@ -1153,7 +1153,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
+      "album": "A Pentatonix Christmas",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -1188,7 +1188,7 @@
     {
       "song": "Es schneit",
       "artist": "Rolf Zuckowski",
-      "album": "In der Weihnachtsbäckerei",
+      "album": "Winterkinder ...auf der Suche nach Weihnachten",
       "url": "https://canvaz.scdn.co/upload/artist/2qn4hIXsvRUyFoboMi31XB/video/e026ebf978704e85acbc6301fd2888e7.cnvs.mp4",
       "scope": "track"
     },
@@ -1204,6 +1204,13 @@
       "artist": "Meghan Trainor",
       "album": "Title (Expanded Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6JL8zeS1NmiOftqZTRgdTz/video/863400552515450ab9ebf41f862cd37f.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "album": "Chuck Berry - Rock n Roll",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/49876df4530945fc9f9534442d3a3b39.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1887,14 +1894,14 @@
     },
     {
       "song": "ROULETA",
-      "artist": "Trannos",
+      "artist": "Trannos, Don One",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/f7d87d38abe34e7a91c098ee8ee8830b.cnvs.mp4",
       "scope": "track"
     },
     {
       "song": "MUNDIAL",
-      "artist": "Trannos, CHEKKIS, SKEZ",
+      "artist": "Trannos, CHEKKIS, SKEZ, Don One",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/1b9da60ca21244cfb1928575cf4afcd5.cnvs.mp4",
       "scope": "track"
@@ -1908,7 +1915,7 @@
     },
     {
       "song": "PRISON BREAK",
-      "artist": "Trannos, CHEKKIS",
+      "artist": "Trannos, CHEKKIS, Don One",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/e55c04a9113949e0988490d77c6f9065.cnvs.mp4",
       "scope": "track"
@@ -1929,7 +1936,7 @@
     },
     {
       "song": "MIAMI VICE",
-      "artist": "Trannos",
+      "artist": "Trannos, Don One",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/0c713ea66be940a4b5bb6693d309d71d.cnvs.mp4",
       "scope": "track"
@@ -1943,14 +1950,14 @@
     },
     {
       "song": "PERMA BAN",
-      "artist": "Trannos, ItsOnlySkillz",
+      "artist": "Trannos, ItsOnlySkillz, Don One",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/87757c39df5e4b6385906ac9913166a8.cnvs.mp4",
       "scope": "track"
     },
     {
       "song": "CALL THE POLICE",
-      "artist": "Trannos",
+      "artist": "Trannos, Stanley",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/825a5af62ffb439896a57de24e245e0d.cnvs.mp4",
       "scope": "track"
@@ -1964,14 +1971,14 @@
     },
     {
       "song": "LA NOCHE",
-      "artist": "Trannos, Monde, Tale, CHEKKIS",
+      "artist": "Trannos, Monde, Tale, CHEKKIS, Lil Riico",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/4c8d516bfca247738eefa51e9ee97a00.cnvs.mp4",
       "scope": "track"
     },
     {
       "song": "FREE ENO",
-      "artist": "Trannos, SKEZ, ENO.StPaul",
+      "artist": "Trannos, SKEZ, ENO.StPaul, Stanley",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/120bc12bb8484ccbaab462741534160e.cnvs.mp4",
       "scope": "track"
@@ -2069,7 +2076,7 @@
     },
     {
       "song": "FACELIFT",
-      "artist": "Trannos",
+      "artist": "Trannos, Stanley",
       "album": "BECAUSE I ALWAYS WIN",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/f84745f13cb94ad4b6abd8dc8bed1089.cnvs.mp4",
       "scope": "track"
@@ -2184,6 +2191,13 @@
       "artist": "Just D",
       "album": "Juligen",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/1b23a0596a36408284a25b7540b690c7.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas Deluxe",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4289,8 +4303,15 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Stay with You",
+      "album": "Dizzy up the Girl",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4473,13 +4494,6 @@
       "artist": "Harry Styles",
       "album": "Kiss All The Time. Disco, Occasionally.",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/90cd2d10f13c4e18b7d9a73a6d6449f2.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Iris",
-      "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4735,13 +4749,6 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "PARADIXE",
       "artist": "Feid, El Americano 4KT, Pirlo",
       "album": "EL GREEN PRINT: La Saga (Disc 2) - EL CLUB DE LAS 19 FLORES",
@@ -4851,6 +4858,13 @@
       "artist": "Køddy G, Frvnz_la_F, Pty Audio, COLVISION COMPANY",
       "album": "Hagalo",
       "url": "https://canvaz.scdn.co/upload/artist/6DkH4Ke70caDBhPODwoL7p/video/569daaa8800d40e7b84524a2cad78e71.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {

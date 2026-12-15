@@ -898,16 +898,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d5304a8589bc85716b2ebe0a3ba177d2434d3bb"
   },
   {
-   "id": "levyra-554dd5c42365b295a2f5",
-   "genre": "dance-party",
-   "title": "Ferrari",
-   "artist": "James Hype, Miggy Dela Rosa",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736cc861b5c9c7cdef61b010b4",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/43BxCL6t4c73BQnIJtry5v/video/0a3fdefeac8143c49ed1d5dab5d823e4.cnvs.mp4",
-   "spotifyTrackId": "4zN21mbAuaD0WqtmaTZZeP",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3c21e0bea740ed198a79f0abf2b3b113b68f3f29"
-  },
-  {
    "id": "levyra-dc57d4ccf5149d1a9167",
    "genre": "dance-party",
    "title": "(It Goes Like) Nanana - Edit",
@@ -916,6 +906,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2mLA48B366zkELXYx7hcDN/video/6a2df4c8ca154df29a120ec8ee8f71f7.cnvs.mp4",
    "spotifyTrackId": "23RoR84KodL5HWvUTneQ1w",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e36e0bd4714844f1f9d992398b41a3e333f15cc9"
+  },
+  {
+   "id": "levyra-554dd5c42365b295a2f5",
+   "genre": "dance-party",
+   "title": "Ferrari",
+   "artist": "James Hype, Miggy Dela Rosa",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736cc861b5c9c7cdef61b010b4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/43BxCL6t4c73BQnIJtry5v/video/0a3fdefeac8143c49ed1d5dab5d823e4.cnvs.mp4",
+   "spotifyTrackId": "4zN21mbAuaD0WqtmaTZZeP",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3c21e0bea740ed198a79f0abf2b3b113b68f3f29"
   },
   {
    "id": "levyra-050fb9c7c4c5fa70256b",
@@ -1984,7 +1984,8 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1356b443072b4f8615af24d",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f4e6c404880b4fc5a49a4c297f9913c9.cnvs.mp4",
-   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u"
+   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e783ca11a260e924d9077092e74089cf9e4f0c19"
   },
   {
    "id": "levyra-9a5c20485bad1a6ec327",
@@ -1993,7 +1994,8 @@
    "artist": "Mavo, SSSoundGawd",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273631830a657b778edceecf4b3",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1VBjib1ykqXxss9Tw5YuR9/video/e3913e6201b94845b4bd7fb847ab2f8e.cnvs.mp4",
-   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM"
+   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c5768a91fca295cd14fc39bc9c8788d8f39987cc"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
