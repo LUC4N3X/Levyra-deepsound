@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Những cái tên mới để khám phá</string>
     <string name="home_subtitle_trending_artists">Phổ biến gần bạn</string>
     <string name="home_subtitle_trending_videos">Đang thịnh hành</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Đã đổi biểu tượng. Trình chạy có thể mất vài giây để hiển thị.</string>
     <string name="icon_studio_apply">Dùng biểu tượng này</string>
     <string name="icon_studio_applying">Đang áp dụng…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Sắc độ</string>
     <string name="icon_studio_tones_hint">Màu cùng tông hợp với hình nền của bạn.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Giao diện</string>
     <string name="mini_player_studio_artwork_shape">Hình dạng ảnh bìa</string>
     <string name="mini_player_studio_artwork_size">Kích thước ảnh bìa</string>
