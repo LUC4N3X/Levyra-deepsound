@@ -22,9 +22,10 @@ class JsonFileStore<T>(
     fun read(): T {
         if (!Files.isRegularFile(file)) return defaultValue()
         val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrElse { error ->
-            if (error is CharacterCodingException) quarantine()
+            if (error is CharacterCodingException) quarantine() else preservationFailed = true
             return defaultValue()
         }
+        preservationFailed = false
         if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
             .getOrElse {
