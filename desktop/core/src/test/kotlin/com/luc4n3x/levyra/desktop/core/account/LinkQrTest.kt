@@ -9,17 +9,15 @@ import java.awt.Color
 import java.awt.RenderingHints
 import java.awt.geom.RoundRectangle2D
 import java.awt.image.BufferedImage
-import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class LinkQrTest {
     @Test
     fun styledCodeStillScans() {
-        val host = DesktopYoutubeMusicAccounts(Files.createTempDirectory("levyra-qr")) { "en" }.newLinkHost()
-        host.start()
-        val code = (host.state.value as YoutubeMusicLinkState.Waiting).code
-        host.dispose()
+        val code = "levyra://ytm-link?v=1&h=192.168.1.24,10.0.0.7&p=48123" +
+            "&k=BFq3cJx0T2l9mK8vR1sQ4wYzN6aE5uHbG7dLpC3iO0fWjX2kV9tS8rU1yM4nA6eZ5hB7gD3cF0qP2oI9lK8jW1x" +
+            "&s=Qm9vdGhLaW5kZXJTZXNzaW9u"
         val matrix = QrMatrix.encode(code)
         listOf(3.0, 4.7).forEach { cell ->
             val image = render(matrix, cell)
