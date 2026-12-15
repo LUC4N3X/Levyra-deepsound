@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Νέα ονόματα για ανακάλυψη</string>
     <string name="home_subtitle_trending_artists">Δημοφιλείς κοντά σου</string>
     <string name="home_subtitle_trending_videos">Στις τάσεις τώρα</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Το εικονίδιο άλλαξε. Η εφαρμογή εκκίνησης ίσως χρειαστεί λίγα δευτερόλεπτα για να το εμφανίσει.</string>
     <string name="icon_studio_apply">Χρήση αυτού του εικονιδίου</string>
     <string name="icon_studio_applying">Εφαρμογή…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Αποχρώσεις</string>
     <string name="icon_studio_tones_hint">Χρώματα τόνος σε τόνο που ταιριάζουν με την ταπετσαρία σου.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Εμφάνιση</string>
     <string name="mini_player_studio_artwork_shape">Σχήμα εξωφύλλου</string>
     <string name="mini_player_studio_artwork_size">Μέγεθος εξωφύλλου</string>
