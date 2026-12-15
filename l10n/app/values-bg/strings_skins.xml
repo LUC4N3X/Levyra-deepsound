@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Нови имена за откриване</string>
     <string name="home_subtitle_trending_artists">Популярни около теб</string>
     <string name="home_subtitle_trending_videos">Популярни в момента</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Иконата е сменена. Стартерът може да има нужда от няколко секунди, за да я покаже.</string>
     <string name="icon_studio_apply">Използвай тази икона</string>
     <string name="icon_studio_applying">Прилагане…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Нюанси</string>
     <string name="icon_studio_tones_hint">Цветове тон в тон, подходящи за тапета ти.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Облик</string>
     <string name="mini_player_studio_artwork_shape">Форма на обложката</string>
     <string name="mini_player_studio_artwork_size">Размер на обложката</string>
