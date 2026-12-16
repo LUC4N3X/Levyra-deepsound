@@ -58,6 +58,7 @@ import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.screens.LegalTermsScreen
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
+import com.luc4n3x.levyra.ui.i18n.LevyraL10n
 import com.luc4n3x.levyra.ui.i18n.legalTermsRequired
 import com.luc4n3x.levyra.desktop.app.ui.i18n.rememberDesktopStrings
 import com.luc4n3x.levyra.desktop.app.ui.player.RelayButton
@@ -878,9 +879,13 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                         pendingFileImport = null
                                                         scope.launch {
                                                             val added = withContext(Dispatchers.IO) {
-                                                                model.libraryStore.addToPlaylist(playlist.id, fileImport.tracks, skipDuplicates)
+                                                                runCatching { model.libraryStore.addToPlaylist(playlist.id, fileImport.tracks, skipDuplicates) }
                                                             }
-                                                            model.notify(fileImportNotice(fileImport, added, strings))
+                                                            added.onSuccess { model.notify(fileImportNotice(fileImport, it, strings)) }
+                                                                .onFailure {
+                                                                    model.notify(LevyraL10n.app(strings.languageCode)["playlist_import_hub_failure_title"])
+                                                                    if (pendingFileImport == null) pendingFileImport = fileImport
+                                                                }
                                                         }
                                                     }
                                                     .padding(horizontal = 12.dp, vertical = 10.dp)
@@ -904,10 +909,16 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                             pendingFileImport = null
                                             scope.launch {
                                                 val added = withContext(Dispatchers.IO) {
-                                                    val playlistId = model.libraryStore.createPlaylist(name)
-                                                    model.libraryStore.addToPlaylist(playlistId, fileImport.tracks, skipDuplicates)
+                                                    runCatching {
+                                                        val playlistId = model.libraryStore.createPlaylist(name)
+                                                        model.libraryStore.addToPlaylist(playlistId, fileImport.tracks, skipDuplicates)
+                                                    }
                                                 }
-                                                model.notify(fileImportNotice(fileImport, added, strings))
+                                                added.onSuccess { model.notify(fileImportNotice(fileImport, it, strings)) }
+                                                    .onFailure {
+                                                        model.notify(LevyraL10n.app(strings.languageCode)["playlist_import_hub_failure_title"])
+                                                        if (pendingFileImport == null) pendingFileImport = fileImport
+                                                    }
                                             }
                                         },
                                         enabled = true

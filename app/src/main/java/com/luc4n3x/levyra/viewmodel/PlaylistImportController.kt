@@ -256,6 +256,7 @@ class PlaylistImportController(
     }
 
     fun setImportDuplicates(value: Boolean) {
+        if (_state.value.busy) return
         session = session?.copy(importDuplicates = value)
         _state.update { it.copy(importDuplicates = value) }
         schedulePersist()
@@ -410,13 +411,14 @@ class PlaylistImportController(
             return
         }
         val runGeneration = ++generation
-        _state.update { it.copy(step = PlaylistImportStep.SAVING, failure = null) }
+        targetJob?.cancel()
+        _state.update { it.copy(step = PlaylistImportStep.SAVING, failure = null, targetOptions = emptyList()) }
         job = scope.launch {
             val base = session ?: return@launch
             val resumeId = committedTarget(base)
             val targetId = resumeId ?: base.targetPlaylistId
             val playlistId = targetId ?: base.committedPlaylistId ?: UUID.randomUUID().toString()
-            val batch = committableEntries(working).filter { (position, id) -> base.committedEntries[position] != id }
+            val batch = committableEntries(working).filter { (position, id) -> id !in base.committedEntries[position].orEmpty() }
             val selection = PlaylistImportReview.commitSelection(working.filter { it.identity.position in batch })
             session = base.copy(committedPlaylistId = playlistId)
             try {
@@ -434,7 +436,7 @@ class PlaylistImportController(
                     gateway.commit(name, tracks, playlistId).id
                 }
                 if (runGeneration != generation) return@launch
-                session = session?.copy(committedPlaylistId = committed, committedEntries = base.committedEntries + batch)
+                session = session?.copy(committedPlaylistId = committed, committedEntries = base.committedEntries + batch.mapValues { (position, id) -> base.committedEntries[position].orEmpty() + id })
                 persistNow(PlaylistImportPhase.COMMITTED)
                 gateway.playlistsChanged()
                 val counts = PlaylistImportReview.counts(working)
@@ -808,7 +810,7 @@ class PlaylistImportController(
         }
     }
 
-    private fun targetLocked(): Boolean = session?.let(::committedTarget) != null
+    private fun targetLocked(): Boolean = _state.value.busy || session?.let(::committedTarget) != null
 
     private fun committedTarget(base: PlaylistImportSession): String? =
         base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED || base.committedEntries.isNotEmpty() }

@@ -171,6 +171,7 @@ private fun ReviewList(
                             FilterChip(
                                 selected = state.importDuplicates,
                                 onClick = { controller.setImportDuplicates(!state.importDuplicates) },
+                                enabled = !saving,
                                 label = { Text(copy["importDuplicatesAdd"], maxLines = 1) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                                 colors = FilterChipDefaults.filterChipColors(
@@ -179,7 +180,7 @@ private fun ReviewList(
                                     labelColor = LevyraMuted
                                 )
                             )
-                            if (state.committedPlaylistId == null) {
+                            if (state.committedPlaylistId == null && !saving) {
                                 TextButton(onClick = controller::clearTarget) {
                                     Text(copy["changeTarget"], color = LevyraMuted)
                                 }
@@ -202,7 +203,7 @@ private fun ReviewList(
                             cursorColor = LevyraCyan
                         )
                     )
-                    if (state.committedPlaylistId == null) {
+                    if (state.committedPlaylistId == null && !saving) {
                         TextButton(
                             onClick = { controller.loadTargetOptions() },
                             modifier = Modifier.padding(top = 4.dp)

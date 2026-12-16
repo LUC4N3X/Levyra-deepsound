@@ -289,6 +289,49 @@ class PlaylistImportControllerTest {
     }
 
     @Test
+    fun `the target cannot change while the import is being written`() {
+        val gate = CompletableDeferred<Unit>()
+        gateway.appendGate = gate
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SAVING }
+        act { clearTarget(); selectTarget(PlaylistTargetOption("existing-2", "Focus")); setImportDuplicates(true); loadTargetOptions() }
+        val saving = controller.state.value
+        assertEquals("existing-1", saving.targetPlaylistId)
+        assertFalse(saving.importDuplicates)
+        assertTrue(saving.targetOptions.isEmpty())
+        gate.complete(Unit)
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        assertEquals("existing-1", controller.state.value.targetPlaylistId)
+        act { finish() }
+    }
+
+    @Test
+    fun `an entry switched back to a candidate already written is not written again`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")); setImportDuplicates(true) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { chooseManual(0, candidate("b1", "Song B1")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { chooseManual(0, candidate("a1", "Song A1")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(listOf("a1", "b1"), gateway.playlists["existing-1"])
+        act { finish() }
+    }
+
+    @Test
     fun `appending reports the target playlist name in the summary`() {
         act { open() }
         importToReview(PLAYLIST_A)
@@ -472,6 +515,7 @@ class PlaylistImportControllerTest {
         val playlists = mutableMapOf<String, MutableList<String>>()
         var commitGate: CompletableDeferred<Unit>? = null
         var optionsGate: CompletableDeferred<Unit>? = null
+        var appendGate: CompletableDeferred<Unit>? = null
 
         override fun languageCode(): String = "en"
 
@@ -482,6 +526,7 @@ class PlaylistImportControllerTest {
         }
 
         override suspend fun append(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean): Int {
+            appendGate?.await()
             val ids = tracks.map { it.id }
             appends += Triple(playlistId, ids, skipDuplicates)
             val contents = playlists.getOrPut(playlistId) { mutableListOf() }

@@ -48,7 +48,7 @@ data class PlaylistImportSession(
     val targetPlaylistId: String? = null,
     val targetPlaylistName: String = "",
     val importDuplicates: Boolean = false,
-    val committedEntries: Map<Int, String> = emptyMap()
+    val committedEntries: Map<Int, Set<String>> = emptyMap()
 )
 
 data class PlaylistImportSessionSummary(
@@ -185,7 +185,7 @@ internal object PlaylistImportSessionCodec {
         .put("targetPlaylistId", session.targetPlaylistId ?: JSONObject.NULL)
         .put("targetPlaylistName", session.targetPlaylistName)
         .put("importDuplicates", session.importDuplicates)
-        .put("committedEntries", JSONObject().apply { session.committedEntries.forEach { (position, id) -> put(position.toString(), id) } })
+        .put("committedEntries", JSONObject().apply { session.committedEntries.forEach { (position, ids) -> put(position.toString(), JSONArray(ids.toList())) } })
         .put("descriptor", encodeDescriptor(session.descriptor))
         .put("completeness", encodeCompleteness(session.completeness))
         .put("entries", JSONArray().apply { session.entries.forEach { put(encodeEntry(it)) } })
@@ -214,7 +214,10 @@ internal object PlaylistImportSessionCodec {
             targetPlaylistName = json.optString("targetPlaylistName"),
             importDuplicates = json.optBoolean("importDuplicates", false),
             committedEntries = json.optJSONObject("committedEntries")?.let { written ->
-                written.keys().asSequence().mapNotNull { key -> key.toIntOrNull()?.let { it to written.getString(key) } }.toMap()
+                written.keys().asSequence().mapNotNull { key ->
+                    val ids = written.getJSONArray(key)
+                    key.toIntOrNull()?.let { it to (0 until ids.length()).map(ids::getString).toSet() }
+                }.toMap()
             }.orEmpty()
         )
     }

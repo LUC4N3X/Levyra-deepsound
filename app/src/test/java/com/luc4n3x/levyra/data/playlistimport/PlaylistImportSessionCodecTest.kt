@@ -44,7 +44,7 @@ class PlaylistImportSessionCodecTest {
             targetPlaylistId = "target-id",
             targetPlaylistName = "Weekly",
             importDuplicates = true,
-            committedEntries = mapOf(0 to "abcdefghijk")
+            committedEntries = mapOf(0 to setOf("abcdefghijk", "bcdefghijkl"))
         )
     }
 
