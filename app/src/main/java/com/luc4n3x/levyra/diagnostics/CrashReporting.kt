@@ -171,7 +171,13 @@ internal object CrashReporting {
                     CrashSession.write(
                         sessionDirectory(context),
                         Process.myPid(),
-                        CrashSession(System.currentTimeMillis(), snapshot.screen, snapshot.skin, trail.format(), PlaybackDiagnosticHistory.snapshot())
+                        CrashSession(
+                            System.currentTimeMillis(),
+                            snapshot.screen,
+                            snapshot.skin,
+                            trail.format() + memoryTimeline.format()?.let { "\nmemory_timeline:\n$it" }.orEmpty(),
+                            PlaybackDiagnosticHistory.snapshot()
+                        )
                     )
                 }
             }

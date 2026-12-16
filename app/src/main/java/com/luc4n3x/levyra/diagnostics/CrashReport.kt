@@ -137,7 +137,7 @@ internal fun formatMemoryOwners(owners: MemoryOwners): String = buildList {
     if (owners.imageCacheBytes != null && owners.imageCacheMaxBytes != null) {
         add("image cache ${owners.imageCacheBytes / (1024L * 1024L)}/${owners.imageCacheMaxBytes / (1024L * 1024L)} MB")
     }
-    add("activities ${owners.liveActivities} live, ${owners.destroyedActivities} destroyed still referenced")
+    add("main activity ${owners.liveActivities} live, ${owners.destroyedActivities} destroyed still referenced")
 }.joinToString("; ")
 
 internal fun formatExitMemory(pssKb: Long, rssKb: Long): String {

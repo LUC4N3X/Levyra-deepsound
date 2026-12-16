@@ -281,7 +281,7 @@ class CrashReportingTest {
     @Test fun memoryOwnersNameWhatHoldsMemory() {
         assertEquals(
             "pss java 254 MB, native 991 MB, graphics 40 MB; threads 143; image cache 120/256 MB; " +
-                "activities 1 live, 2 destroyed still referenced",
+                "main activity 1 live, 2 destroyed still referenced",
             formatMemoryOwners(
                 MemoryOwners(
                     pssKb = listOf("java" to 260_096L, "native" to 1_014_784L, "graphics" to 40_960L),
@@ -294,7 +294,7 @@ class CrashReportingTest {
             )
         )
         assertEquals(
-            "activities 0 live, 0 destroyed still referenced",
+            "main activity 0 live, 0 destroyed still referenced",
             formatMemoryOwners(MemoryOwners(emptyList(), null, null, null, 0, 0))
         )
         assertEquals("java 254 MB, native 991 MB", formatMemorySample(254L * 1024 * 1024, 991L * 1024 * 1024))
