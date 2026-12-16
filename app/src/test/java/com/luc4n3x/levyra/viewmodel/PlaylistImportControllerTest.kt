@@ -141,6 +141,24 @@ class PlaylistImportControllerTest {
     }
 
     @Test
+    fun `a failed append does not let a later create overwrite the old target`() {
+        gateway.appendFailure = java.io.IOException("disk")
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.REVIEW && it.failure != null }
+        gateway.appendFailure = null
+        act { clearTarget() }
+        await { it.targetPlaylistId == null }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        val created = requireNotNull(gateway.commits.singleOrNull())
+        assertFalse(created.first == "existing-1")
+        act { finish() }
+    }
+
+    @Test
     fun `confirming with a selected target appends to it instead of creating a playlist`() {
         act { open() }
         importToReview(PLAYLIST_A)
@@ -516,6 +534,7 @@ class PlaylistImportControllerTest {
         var commitGate: CompletableDeferred<Unit>? = null
         var optionsGate: CompletableDeferred<Unit>? = null
         var appendGate: CompletableDeferred<Unit>? = null
+        var appendFailure: Exception? = null
 
         override fun languageCode(): String = "en"
 
@@ -527,6 +546,7 @@ class PlaylistImportControllerTest {
 
         override suspend fun append(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean): Int {
             appendGate?.await()
+            appendFailure?.let { throw it }
             val ids = tracks.map { it.id }
             appends += Triple(playlistId, ids, skipDuplicates)
             val contents = playlists.getOrPut(playlistId) { mutableListOf() }

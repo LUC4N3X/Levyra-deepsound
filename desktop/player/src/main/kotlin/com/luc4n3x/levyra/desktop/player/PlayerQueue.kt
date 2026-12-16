@@ -36,7 +36,9 @@ data class PlayerQueue(
     fun replace(tracks: List<Track>, startIndex: Int = 0, random: Random = Random.Default): PlayerQueue {
         val unique = tracks.distinctBy { it.playbackQueueKey }
         if (unique.isEmpty()) return copy(items = emptyList(), original = emptyList(), index = -1)
-        val safeStart = startIndex.coerceIn(0, unique.lastIndex)
+        val startKey = tracks.getOrNull(startIndex)?.playbackQueueKey
+        val safeStart = unique.indexOfFirst { it.playbackQueueKey == startKey }.takeIf { it >= 0 }
+            ?: startIndex.coerceIn(0, unique.lastIndex)
         return if (shuffle) {
             val head = unique[safeStart]
             val rest = unique.filterIndexed { position, _ -> position != safeStart }.shuffled(random)

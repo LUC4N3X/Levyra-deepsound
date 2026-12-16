@@ -33,6 +33,12 @@ class PlayerQueueTest {
     }
 
     @Test
+    fun `replace starts the selected track when an earlier copy was dropped`() {
+        val queue = PlayerQueue().replace(listOf(track("a"), track("b"), track("a")), startIndex = 2)
+        assertEquals("a", queue.current?.id)
+    }
+
+    @Test
     fun `separate downloads survive queue replacement and shuffle`() {
         val first = track("a").copy(offlinePath = "/downloads/song.m4a")
         val second = first.copy(offlinePath = "/downloads/song.flac")
