@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Novos nomes para descobrir</string>
     <string name="home_subtitle_trending_artists">Populares perto de você</string>
     <string name="home_subtitle_trending_videos">Em alta agora</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ícone alterado. Seu launcher pode levar alguns segundos para mostrá-lo.</string>
     <string name="icon_studio_apply">Usar este ícone</string>
     <string name="icon_studio_applying">Aplicando…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Tons</string>
     <string name="icon_studio_tones_hint">Cores tom sobre tom para combinar com seu papel de parede.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Aparência</string>
     <string name="mini_player_studio_artwork_shape">Formato da capa</string>
     <string name="mini_player_studio_artwork_size">Tamanho da capa</string>

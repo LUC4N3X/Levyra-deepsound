@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">కనుగొనడానికి కొత్త పేర్లు</string>
     <string name="home_subtitle_trending_artists">మీకు సమీపంలో జనాదరణ పొందినది</string>
     <string name="home_subtitle_trending_videos">ప్రస్తుతం ట్రెండింగ్‌లో ఉంది</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">ఐకాన్ మార్చబడింది. లాంచర్ దాన్ని చూపడానికి కొన్ని సెకన్లు పట్టవచ్చు.</string>
     <string name="icon_studio_apply">ఈ ఐకాన్ ఉపయోగించండి</string>
     <string name="icon_studio_applying">వర్తింపజేస్తోంది…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">ఛాయలు</string>
     <string name="icon_studio_tones_hint">మీ వాల్‌పేపర్‌కు సరిపోయే ఒకే ఛాయ రంగులు.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">స్వరూపం</string>
     <string name="mini_player_studio_artwork_shape">కవర్ ఆకారం</string>
     <string name="mini_player_studio_artwork_size">కవర్ పరిమాణం</string>

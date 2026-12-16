@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">新しいアーティストを発見</string>
     <string name="home_subtitle_trending_artists">あなたの地域で人気</string>
     <string name="home_subtitle_trending_videos">いま話題</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">アイコンを変更しました。ランチャーに表示されるまで数秒かかることがあります。</string>
     <string name="icon_studio_apply">このアイコンを使う</string>
     <string name="icon_studio_applying">適用中…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">トーン</string>
     <string name="icon_studio_tones_hint">壁紙に合わせたトーンオントーンの配色。</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">外観</string>
     <string name="mini_player_studio_artwork_shape">アートワークの形</string>
     <string name="mini_player_studio_artwork_size">アートワークのサイズ</string>

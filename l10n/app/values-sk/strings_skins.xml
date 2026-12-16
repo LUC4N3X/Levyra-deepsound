@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Nové mená na objavenie</string>
     <string name="home_subtitle_trending_artists">Obľúbení vo vašom okolí</string>
     <string name="home_subtitle_trending_videos">Práve v trende</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ikona bola zmenená. Spúšťaču môže chvíľu trvať, kým ju zobrazí.</string>
     <string name="icon_studio_apply">Použiť túto ikonu</string>
     <string name="icon_studio_applying">Používa sa…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Odtiene</string>
     <string name="icon_studio_tones_hint">Farby tón v tóne zladené s tapetou.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Vzhľad</string>
     <string name="mini_player_studio_artwork_shape">Tvar obalu</string>
     <string name="mini_player_studio_artwork_size">Veľkosť obalu</string>

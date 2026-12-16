@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">שמות חדשים לגלות</string>
     <string name="home_subtitle_trending_artists">פופולריים באזור שלך</string>
     <string name="home_subtitle_trending_videos">בטרנד עכשיו</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">הסמל שונה. ייתכן שלמשגר יידרשו כמה שניות כדי להציג אותו.</string>
     <string name="icon_studio_apply">שימוש בסמל הזה</string>
     <string name="icon_studio_applying">מחיל…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">גוונים</string>
     <string name="icon_studio_tones_hint">צבעים בגוון על גוון שמתאימים לטפט שלכם.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">מראה</string>
     <string name="mini_player_studio_artwork_shape">צורת העטיפה</string>
     <string name="mini_player_studio_artwork_size">גודל העטיפה</string>

@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Nya namn att upptäcka</string>
     <string name="home_subtitle_trending_artists">Populära nära dig</string>
     <string name="home_subtitle_trending_videos">Trendar just nu</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ikonen har ändrats. Det kan ta några sekunder innan startprogrammet visar den.</string>
     <string name="icon_studio_apply">Använd den här ikonen</string>
     <string name="icon_studio_applying">Tillämpar…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Toner</string>
     <string name="icon_studio_tones_hint">Ton-i-ton-färger som matchar din bakgrund.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Utseende</string>
     <string name="mini_player_studio_artwork_shape">Omslagsform</string>
     <string name="mini_player_studio_artwork_size">Omslagsstorlek</string>

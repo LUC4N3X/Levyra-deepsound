@@ -235,14 +235,15 @@
     <string name="home_subtitle_similar_artists">Keşfedilecek yeni isimler</string>
     <string name="home_subtitle_trending_artists">Yakınında popüler</string>
     <string name="home_subtitle_trending_videos">Şu an trend</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Simge değiştirildi. Başlatıcının bunu göstermesi birkaç saniye sürebilir.</string>
     <string name="icon_studio_apply">Bu simgeyi kullan</string>
     <string name="icon_studio_applying">Uygulanıyor…</string>
     <string name="icon_studio_back">Geri</string>
     <string name="icon_studio_failed">Simge değiştirilemedi. Tekrar dene.</string>
     <string name="icon_studio_in_use">Kullanımda</string>
-    <string name="icon_studio_intro">Levyra'nın ana ekranında nasıl görüneceğini seç.</string>
-    <string name="icon_studio_launcher_note">Simge değişirken başlatıcın Levyra'yı kapatabilir ve ana ekrandaki kısayolunu kaldırabilir. Uygulama çekmecesinden yeniden ekle.</string>
+    <string name="icon_studio_intro">Levyra\'nın ana ekranında nasıl görüneceğini seç.</string>
+    <string name="icon_studio_launcher_note">Simge değişirken başlatıcın Levyra\'yı kapatabilir ve ana ekrandaki kısayolunu kaldırabilir. Uygulama çekmecesinden yeniden ekle.</string>
     <string name="icon_studio_minimal">Minimal</string>
     <string name="icon_studio_minimal_hint">Sade ana ekranlar için tek renkli bir işaret.</string>
     <string name="icon_studio_name_aurora">Aurora</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Tonlar</string>
     <string name="icon_studio_tones_hint">Duvar kâğıdına uyan ton sür ton renkler.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Görünüm</string>
     <string name="mini_player_studio_artwork_shape">Kapak şekli</string>
     <string name="mini_player_studio_artwork_size">Kapak boyutu</string>

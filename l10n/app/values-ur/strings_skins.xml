@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">دریافت کرنے کے لیے نئے نام</string>
     <string name="home_subtitle_trending_artists">آپ کے قریب مقبول</string>
     <string name="home_subtitle_trending_videos">ابھی ٹرینڈ ہو رہا ہے۔</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">آئیکن تبدیل ہو گیا۔ لانچر کو اسے دکھانے میں چند سیکنڈ لگ سکتے ہیں۔</string>
     <string name="icon_studio_apply">یہ آئیکن استعمال کریں</string>
     <string name="icon_studio_applying">لاگو ہو رہا ہے…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">رنگتیں</string>
     <string name="icon_studio_tones_hint">آپ کے وال پیپر سے میل کھاتے ہم رنگ رنگ۔</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">ظاہری شکل</string>
     <string name="mini_player_studio_artwork_shape">ڈھانپنے کی شکل</string>
     <string name="mini_player_studio_artwork_size">کور کا سائز</string>

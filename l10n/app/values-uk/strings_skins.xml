@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Нові імена для відкриття</string>
     <string name="home_subtitle_trending_artists">Популярні поруч із вами</string>
     <string name="home_subtitle_trending_videos">Популярні просто зараз</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Значок змінено. Лаунчеру може знадобитися кілька секунд, щоб його показати.</string>
     <string name="icon_studio_apply">Використати цей значок</string>
     <string name="icon_studio_applying">Застосування…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Відтінки</string>
     <string name="icon_studio_tones_hint">Кольори тон у тон до ваших шпалер.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Вигляд</string>
     <string name="mini_player_studio_artwork_shape">Форма обкладинки</string>
     <string name="mini_player_studio_artwork_size">Розмір обкладинки</string>

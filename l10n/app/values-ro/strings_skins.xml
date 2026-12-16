@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Nume noi de descoperit</string>
     <string name="home_subtitle_trending_artists">Populari în zona ta</string>
     <string name="home_subtitle_trending_videos">În tendințe acum</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Pictograma a fost schimbată. Lansatorul poate avea nevoie de câteva secunde ca s-o afișeze.</string>
     <string name="icon_studio_apply">Folosește această pictogramă</string>
     <string name="icon_studio_applying">Se aplică…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Nuanțe</string>
     <string name="icon_studio_tones_hint">Culori ton pe ton asortate cu imaginea de fundal.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Aspect</string>
     <string name="mini_player_studio_artwork_shape">Forma copertei</string>
     <string name="mini_player_studio_artwork_size">Dimensiunea copertei</string>

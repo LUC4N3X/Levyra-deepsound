@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Nama baru untuk ditemukan</string>
     <string name="home_subtitle_trending_artists">Populer di sekitarmu</string>
     <string name="home_subtitle_trending_videos">Sedang trending</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ikon diubah. Peluncur mungkin perlu beberapa detik untuk menampilkannya.</string>
     <string name="icon_studio_apply">Gunakan ikon ini</string>
     <string name="icon_studio_applying">Menerapkan…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Nada</string>
     <string name="icon_studio_tones_hint">Warna senada yang cocok dengan wallpaper Anda.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Tampilan</string>
     <string name="mini_player_studio_artwork_shape">Bentuk sampul</string>
     <string name="mini_player_studio_artwork_size">Ukuran sampul</string>

@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">আবিষ্কারের নতুন নাম</string>
     <string name="home_subtitle_trending_artists">আপনার কাছাকাছি জনপ্রিয়</string>
     <string name="home_subtitle_trending_videos">এখন ট্রেন্ডিং</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">আইকন বদলেছে। লঞ্চারে এটি দেখাতে কয়েক সেকেন্ড লাগতে পারে।</string>
     <string name="icon_studio_apply">এই আইকন ব্যবহার করুন</string>
     <string name="icon_studio_applying">প্রয়োগ করা হচ্ছে…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">আভা</string>
     <string name="icon_studio_tones_hint">আপনার ওয়ালপেপারের সঙ্গে মানানসই একই আভার রং।</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">চেহারা</string>
     <string name="mini_player_studio_artwork_shape">কভারের গড়ন</string>
     <string name="mini_player_studio_artwork_size">কভারের আকার</string>

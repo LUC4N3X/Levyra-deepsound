@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Uued nimed avastamiseks</string>
     <string name="home_subtitle_trending_artists">Populaarsed sinu lähedal</string>
     <string name="home_subtitle_trending_videos">Praegu trendis</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ikoon on muudetud. Käivitiil võib selle kuvamiseks kuluda mõni sekund.</string>
     <string name="icon_studio_apply">Kasuta seda ikooni</string>
     <string name="icon_studio_applying">Rakendamine…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Toonid</string>
     <string name="icon_studio_tones_hint">Toon-toonis värvid, mis sobivad sinu taustapildiga.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Välimus</string>
     <string name="mini_player_studio_artwork_shape">Kaanepildi kuju</string>
     <string name="mini_player_studio_artwork_size">Kaanepildi suurus</string>

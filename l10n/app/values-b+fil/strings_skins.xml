@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Mga bagong pangalang tuklasin</string>
     <string name="home_subtitle_trending_artists">Sikat malapit sa iyo</string>
     <string name="home_subtitle_trending_videos">Trending ngayon</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Napalitan na ang icon. Maaaring ilang segundo bago ito ipakita ng launcher mo.</string>
     <string name="icon_studio_apply">Gamitin ang icon na ito</string>
     <string name="icon_studio_applying">Inilalapat…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Mga Tono</string>
     <string name="icon_studio_tones_hint">Mga kulay na magkakatono na babagay sa wallpaper mo.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Hitsura</string>
     <string name="mini_player_studio_artwork_shape">Hugis ng cover</string>
     <string name="mini_player_studio_artwork_size">Laki ng cover</string>

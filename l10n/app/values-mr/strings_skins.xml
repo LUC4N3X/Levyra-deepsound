@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">शोधण्यासाठी नवीन नावे</string>
     <string name="home_subtitle_trending_artists">तुमच्या जवळील लोकप्रिय</string>
     <string name="home_subtitle_trending_videos">सध्या ट्रेंडिंग</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">आयकन बदलला. लाँचरला तो दाखवण्यासाठी काही सेकंद लागू शकतात.</string>
     <string name="icon_studio_apply">हा आयकन वापरा</string>
     <string name="icon_studio_applying">लागू करत आहे…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">छटा</string>
     <string name="icon_studio_tones_hint">तुमच्या वॉलपेपरला जुळणारे एकाच छटेचे रंग.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">देखावा</string>
     <string name="mini_player_studio_artwork_shape">कव्हर आकार</string>
     <string name="mini_player_studio_artwork_size">कव्हर आकार</string>

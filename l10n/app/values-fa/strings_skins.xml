@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">نام‌های تازه برای کشف</string>
     <string name="home_subtitle_trending_artists">محبوب در نزدیکی شما</string>
     <string name="home_subtitle_trending_videos">پرطرفدار همین حالا</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">نماد تغییر کرد. ممکن است لانچر چند ثانیه برای نمایش آن زمان نیاز داشته باشد.</string>
     <string name="icon_studio_apply">استفاده از این نماد</string>
     <string name="icon_studio_applying">در حال اعمال…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">سایه‌رنگ‌ها</string>
     <string name="icon_studio_tones_hint">رنگ‌های هم‌خانواده هماهنگ با تصویر زمینه شما.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">ظاهر</string>
     <string name="mini_player_studio_artwork_shape">شکل کاور</string>
     <string name="mini_player_studio_artwork_size">اندازه کاور</string>

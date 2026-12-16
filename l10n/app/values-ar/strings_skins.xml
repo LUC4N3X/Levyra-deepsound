@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">أسماء جديدة لتكتشفها</string>
     <string name="home_subtitle_trending_artists">رائجون بالقرب منك</string>
     <string name="home_subtitle_trending_videos">رائجة الآن</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">تم تغيير الأيقونة. قد يستغرق المشغّل بضع ثوانٍ لعرضها.</string>
     <string name="icon_studio_apply">استخدام هذه الأيقونة</string>
     <string name="icon_studio_applying">جارٍ التطبيق…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">درجات</string>
     <string name="icon_studio_tones_hint">ألوان متدرجة من اللون نفسه تناسب خلفيتك.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">المظهر</string>
     <string name="mini_player_studio_artwork_shape">شكل الغلاف</string>
     <string name="mini_player_studio_artwork_size">حجم الغلاف</string>

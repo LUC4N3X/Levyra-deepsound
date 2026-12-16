@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Uusia nimiä löydettäväksi</string>
     <string name="home_subtitle_trending_artists">Suosittuja lähelläsi</string>
     <string name="home_subtitle_trending_videos">Trendaa nyt</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Kuvake vaihdettu. Käynnistysohjelmalla voi kestää muutama sekunti näyttää se.</string>
     <string name="icon_studio_apply">Käytä tätä kuvaketta</string>
     <string name="icon_studio_applying">Otetaan käyttöön…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Sävyt</string>
     <string name="icon_studio_tones_hint">Sävy sävyyn -värit taustakuvasi mukaan.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Ulkoasu</string>
     <string name="mini_player_studio_artwork_shape">Kansikuvan muoto</string>
     <string name="mini_player_studio_artwork_size">Kansikuvan koko</string>

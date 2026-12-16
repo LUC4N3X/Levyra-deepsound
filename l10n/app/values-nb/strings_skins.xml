@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Nye navn å oppdage</string>
     <string name="home_subtitle_trending_artists">Populære nær deg</string>
     <string name="home_subtitle_trending_videos">Trender akkurat nå</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Ikonet er endret. Det kan ta noen sekunder før appstarteren viser det.</string>
     <string name="icon_studio_apply">Bruk dette ikonet</string>
     <string name="icon_studio_applying">Tar i bruk…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Toner</string>
     <string name="icon_studio_tones_hint">Ton-i-ton-farger som passer til bakgrunnen din.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Utseende</string>
     <string name="mini_player_studio_artwork_shape">Coverform</string>
     <string name="mini_player_studio_artwork_size">Coverstørrelse</string>

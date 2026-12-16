@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Нова имена за откривање</string>
     <string name="home_subtitle_trending_artists">Популарни у твојој близини</string>
     <string name="home_subtitle_trending_videos">Тренутно у тренду</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Икона је промењена. Покретачу може бити потребно неколико секунди да је прикаже.</string>
     <string name="icon_studio_apply">Користи ову икону</string>
     <string name="icon_studio_applying">Примена…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Тонови</string>
     <string name="icon_studio_tones_hint">Боје тон у тон усклађене са позадином.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Изглед</string>
     <string name="mini_player_studio_artwork_shape">Облик омота</string>
     <string name="mini_player_studio_artwork_size">Величина омота</string>

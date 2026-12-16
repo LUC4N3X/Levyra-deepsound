@@ -235,7 +235,8 @@
     <string name="home_subtitle_similar_artists">Emra të rinj për të zbuluar</string>
     <string name="home_subtitle_trending_artists">Të njohur pranë teje</string>
     <string name="home_subtitle_trending_videos">Në trend tani</string>
-    <string name="icon_studio_applied">Ikona u ndryshua. Nisësit mund t'i duhen disa sekonda për ta shfaqur.</string>
+    <!-- MiniPlayerStudio -->
+    <string name="icon_studio_applied">Ikona u ndryshua. Nisësit mund t\'i duhen disa sekonda për ta shfaqur.</string>
     <string name="icon_studio_apply">Përdor këtë ikonë</string>
     <string name="icon_studio_applying">Po zbatohet…</string>
     <string name="icon_studio_back">Prapa</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Tonet</string>
     <string name="icon_studio_tones_hint">Ngjyra ton mbi ton që përputhen me sfondin tënd.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Pamja</string>
     <string name="mini_player_studio_artwork_shape">Forma e kopertinës</string>
     <string name="mini_player_studio_artwork_size">Madhësia e kopertinës</string>

@@ -235,6 +235,7 @@
     <string name="home_subtitle_similar_artists">Felfedezendő új nevek</string>
     <string name="home_subtitle_trending_artists">Népszerű a közeledben</string>
     <string name="home_subtitle_trending_videos">Most felkapott</string>
+    <!-- MiniPlayerStudio -->
     <string name="icon_studio_applied">Az ikon megváltozott. Az indítónak néhány másodpercbe telhet megjeleníteni.</string>
     <string name="icon_studio_apply">Ikon használata</string>
     <string name="icon_studio_applying">Alkalmazás…</string>
@@ -265,7 +266,6 @@
     <string name="icon_studio_title">Icon Studio</string>
     <string name="icon_studio_tones">Árnyalatok</string>
     <string name="icon_studio_tones_hint">Tónusban egymáshoz illő színek a háttérképedhez.</string>
-    <!-- MiniPlayerStudio -->
     <string name="mini_player_studio_appearance">Megjelenés</string>
     <string name="mini_player_studio_artwork_shape">Borítóforma</string>
     <string name="mini_player_studio_artwork_size">Borítóméret</string>
