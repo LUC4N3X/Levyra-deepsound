@@ -112,6 +112,7 @@ data class PlaylistImportUiState(
     val targetPlaylistName: String? = null,
     val importDuplicates: Boolean = false,
     val targetOptions: List<PlaylistTargetOption> = emptyList(),
+    val targetLocked: Boolean = false,
     val sessionId: String? = null
 ) {
     val busy: Boolean
@@ -444,6 +445,7 @@ class PlaylistImportController(
                     it.copy(
                         step = PlaylistImportStep.SUMMARY,
                         committedPlaylistId = committed,
+                        targetLocked = true,
                         summary = PlaylistImportSummary(
                             playlistId = committed,
                             playlistName = name,
@@ -488,7 +490,7 @@ class PlaylistImportController(
     }
 
     fun retryUnresolved() {
-        if (working.isEmpty()) return
+        if (_state.value.busy || working.isEmpty()) return
         val positions = working.indices.filter { working[it].status in setOf(ImportEntryStatus.MISSING, ImportEntryStatus.ERROR) }
         if (positions.isEmpty()) return
         val runGeneration = ++generation
@@ -700,6 +702,7 @@ class PlaylistImportController(
                 targetPlaylistId = loaded.targetPlaylistId,
                 targetPlaylistName = loaded.targetPlaylistName.takeIf { it.isNotBlank() },
                 importDuplicates = loaded.importDuplicates,
+                targetLocked = committedTarget(loaded) != null,
                 failure = null
             )
         }

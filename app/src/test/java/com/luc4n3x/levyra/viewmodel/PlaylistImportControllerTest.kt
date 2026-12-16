@@ -33,6 +33,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -138,6 +139,25 @@ class PlaylistImportControllerTest {
         assertEquals(0, review.counts.errors)
         assertEquals((0 until size).map { "track-$it" }, review.entries.map { it.selected?.candidate?.id })
         assertTrue(attempts.values.all { it.get() <= 2 })
+    }
+
+    @Test
+    fun `a failed create keeps the target controls available after resume`() {
+        gateway.commitFailure = java.io.IOException("disk")
+        act { open() }
+        val review = importToReview(PLAYLIST_A)
+        val sessionId = requireNotNull(review.sessionId)
+        act { confirm() }
+        await { it.step == PlaylistImportStep.REVIEW && it.failure != null }
+        act { cancel() }
+        await { it.step == PlaylistImportStep.INPUT }
+        act { resume(sessionId) }
+        val resumed = await { it.step == PlaylistImportStep.REVIEW }
+        assertNotNull(resumed.committedPlaylistId)
+        assertFalse(resumed.targetLocked)
+        act { loadTargetOptions() }
+        await { it.targetOptions.isNotEmpty() }
+        act { finish() }
     }
 
     @Test
@@ -315,8 +335,9 @@ class PlaylistImportControllerTest {
         act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
         act { confirm() }
         await { it.step == PlaylistImportStep.SAVING }
-        act { clearTarget(); selectTarget(PlaylistTargetOption("existing-2", "Focus")); setImportDuplicates(true); loadTargetOptions() }
+        act { clearTarget(); selectTarget(PlaylistTargetOption("existing-2", "Focus")); setImportDuplicates(true); loadTargetOptions(); retryUnresolved() }
         val saving = controller.state.value
+        assertEquals(PlaylistImportStep.SAVING, saving.step)
         assertEquals("existing-1", saving.targetPlaylistId)
         assertFalse(saving.importDuplicates)
         assertTrue(saving.targetOptions.isEmpty())
@@ -535,11 +556,13 @@ class PlaylistImportControllerTest {
         var optionsGate: CompletableDeferred<Unit>? = null
         var appendGate: CompletableDeferred<Unit>? = null
         var appendFailure: Exception? = null
+        var commitFailure: Exception? = null
 
         override fun languageCode(): String = "en"
 
         override suspend fun commit(name: String, tracks: List<Track>, playlistId: String): Playlist {
             commitGate?.await()
+            commitFailure?.let { throw it }
             commits += playlistId to tracks.map { it.id }
             return Playlist(playlistId, name, "", tracks, 0L, 0L)
         }

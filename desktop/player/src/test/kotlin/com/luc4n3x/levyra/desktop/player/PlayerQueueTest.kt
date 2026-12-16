@@ -34,8 +34,9 @@ class PlayerQueueTest {
 
     @Test
     fun `replace starts the selected track when an earlier copy was dropped`() {
-        val queue = PlayerQueue().replace(listOf(track("a"), track("b"), track("a")), startIndex = 2)
+        val queue = PlayerQueue().replace(listOf(track("a"), track("b"), track("a"), track("c")), startIndex = 2)
         assertEquals("a", queue.current?.id)
+        assertEquals(listOf("c"), queue.upcoming.map { it.id })
     }
 
     @Test

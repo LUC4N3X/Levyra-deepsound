@@ -180,7 +180,7 @@ private fun ReviewList(
                                     labelColor = LevyraMuted
                                 )
                             )
-                            if (state.committedPlaylistId == null && !saving) {
+                            if (!state.targetLocked && !saving) {
                                 TextButton(onClick = controller::clearTarget) {
                                     Text(copy["changeTarget"], color = LevyraMuted)
                                 }
@@ -203,7 +203,7 @@ private fun ReviewList(
                             cursorColor = LevyraCyan
                         )
                     )
-                    if (state.committedPlaylistId == null && !saving) {
+                    if (!state.targetLocked && !saving) {
                         TextButton(
                             onClick = { controller.loadTargetOptions() },
                             modifier = Modifier.padding(top = 4.dp)
