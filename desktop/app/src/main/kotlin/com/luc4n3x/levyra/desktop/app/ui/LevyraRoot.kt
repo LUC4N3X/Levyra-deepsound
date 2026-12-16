@@ -917,7 +917,10 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                 added.onSuccess { model.notify(fileImportNotice(fileImport, it, strings)) }
                                                     .onFailure {
                                                         model.notify(LevyraL10n.app(strings.languageCode)["playlist_import_hub_failure_title"])
-                                                        if (pendingFileImport == null) pendingFileImport = fileImport
+                                                        if (pendingFileImport == null) {
+                                                            newPlaylistName = name
+                                                            pendingFileImport = fileImport
+                                                        }
                                                     }
                                             }
                                         },
