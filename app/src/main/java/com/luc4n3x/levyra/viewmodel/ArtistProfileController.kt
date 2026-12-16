@@ -54,6 +54,9 @@ internal class ArtistProfileController(
     private val artistCatalogLoadLock = Any()
     private var artistCatalogLoad: Pair<String, Deferred<List<Track>?>>? = null
     private var followedArtistsJob: Job? = null
+
+    @Volatile
+    private var followedArtistsFollowUpJob: Job? = null
     var followedArtistsGeneration = 0L
         private set
 
@@ -256,30 +259,61 @@ internal class ArtistProfileController(
         if (name.isBlank()) return
         val current = uiState.value.followedArtists
         val exists = current.any { sameArtist(it, browseId, name) }
+        val target = FollowedArtist(browseId, name, thumbnailUrl, System.currentTimeMillis())
         val updated = if (exists) {
             current.filterNot { sameArtist(it, browseId, name) }
         } else {
-            listOf(FollowedArtist(browseId, name, thumbnailUrl, System.currentTimeMillis())) +
-                current.filterNot { it.browseId.isBlank() && it.name.equals(name, ignoreCase = true) }
+            listOf(target) + current.filterNot { it.browseId.isBlank() && it.name.equals(name, ignoreCase = true) }
         }
         followedArtistsGeneration++
         val mutationGeneration = followedArtistsGeneration
         applyFollowedArtists(updated)
-        followedArtistsJob?.cancel()
+        followedArtistsFollowUpJob?.cancel()
+        val previousJob = followedArtistsJob
         followedArtistsJob = scope.launch(Dispatchers.IO) {
-            persistFollowedArtistMutation(updated, current, exists, browseId, name, mutationGeneration)
+            previousJob?.join()
+            val stored = persistFollowedArtistMutation(target, exists, browseId, name, mutationGeneration)
+                ?: return@launch
+            if (mutationGeneration != followedArtistsGeneration) return@launch
+            followedArtistsFollowUpJob = scope.launch(Dispatchers.IO) {
+                finishFollowedArtistMutation(current, stored, exists, browseId, name, mutationGeneration)
+            }
         }
     }
 
     private suspend fun persistFollowedArtistMutation(
-        updated: List<FollowedArtist>,
+        target: FollowedArtist,
+        wasFollowing: Boolean,
+        browseId: String,
+        name: String,
+        mutationGeneration: Long
+    ): List<FollowedArtist>? {
+        val stored = try {
+            followedArtistsStore.setFollowing(target, following = !wasFollowing) { sameArtist(it, browseId, name) }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Followed artist update failed")
+            val confirmed = followedArtistsStore.loadOrNull()
+            withContext(Dispatchers.Main) {
+                if (confirmed != null && mutationGeneration == followedArtistsGeneration) applyFollowedArtists(confirmed)
+            }
+            return null
+        }
+        withContext(Dispatchers.Main) {
+            if (mutationGeneration == followedArtistsGeneration) applyFollowedArtists(stored)
+        }
+        return stored
+    }
+
+    private suspend fun finishFollowedArtistMutation(
         previous: List<FollowedArtist>,
+        stored: List<FollowedArtist>,
         wasFollowing: Boolean,
         browseId: String,
         name: String,
         mutationGeneration: Long
     ) {
-        followedArtistsStore.save(updated)
         if (mutationGeneration != followedArtistsGeneration) return
         if (wasFollowing) {
             previous.filter { sameArtist(it, browseId, name) }
@@ -288,7 +322,7 @@ internal class ArtistProfileController(
             seedFollowedArtistReleaseBaseline(browseId, name, mutationGeneration)
         }
         if (mutationGeneration != followedArtistsGeneration) return
-        if (updated.isEmpty() || !uiState.value.interfaceSettings.releaseNotificationsEnabled) {
+        if (stored.isEmpty() || !uiState.value.interfaceSettings.releaseNotificationsEnabled) {
             ReleaseRadarWorker.cancel(context)
         } else {
             ReleaseRadarWorker.schedule(context)

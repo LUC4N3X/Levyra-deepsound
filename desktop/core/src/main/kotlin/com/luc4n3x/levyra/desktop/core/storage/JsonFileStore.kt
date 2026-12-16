@@ -1,9 +1,14 @@
 package com.luc4n3x.levyra.desktop.core.storage
 
+import java.io.IOException
+import java.nio.charset.CharacterCodingException
 import java.nio.charset.StandardCharsets
+import java.nio.file.FileAlreadyExistsException
 import java.nio.file.Files
+import java.nio.file.NoSuchFileException
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import java.nio.file.attribute.BasicFileAttributes
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 
@@ -14,10 +19,30 @@ class JsonFileStore<T>(
     private val json: Json = DEFAULT_JSON
 ) {
 
+    @Volatile
+    private var originalNeedsPreserving = false
+
     fun read(): T {
-        if (!Files.isRegularFile(file)) return defaultValue()
-        val raw = runCatching { Files.readString(file, StandardCharsets.UTF_8) }.getOrNull()
-        if (raw.isNullOrBlank()) return defaultValue()
+        val isFile = try {
+            Files.readAttributes(file, BasicFileAttributes::class.java).isRegularFile
+        } catch (missing: NoSuchFileException) {
+            false
+        } catch (error: IOException) {
+            originalNeedsPreserving = true
+            return defaultValue()
+        }
+        if (!isFile) return defaultValue()
+        val raw = try {
+            Files.readString(file, StandardCharsets.UTF_8)
+        } catch (error: CharacterCodingException) {
+            quarantine()
+            return defaultValue()
+        } catch (error: IOException) {
+            originalNeedsPreserving = true
+            return defaultValue()
+        }
+        originalNeedsPreserving = false
+        if (raw.isBlank()) return defaultValue()
         return runCatching { json.decodeFromString(serializer, raw) }
             .getOrElse {
                 quarantine()
@@ -27,6 +52,10 @@ class JsonFileStore<T>(
 
     @Synchronized
     fun write(value: T) {
+        if (originalNeedsPreserving) {
+            preserveOriginal()
+            originalNeedsPreserving = false
+        }
         val parent = file.parent
         if (parent != null) {
             Files.createDirectories(parent)
@@ -47,8 +76,23 @@ class JsonFileStore<T>(
     }
 
     private fun quarantine() {
-        val broken = file.resolveSibling("${file.fileName}.invalid")
-        runCatching { Files.move(file, broken, StandardCopyOption.REPLACE_EXISTING) }
+        if (runCatching { preserveOriginal() }.isFailure) originalNeedsPreserving = true
+    }
+
+    private fun preserveOriginal() {
+        val name = "${file.fileName}.invalid"
+        for (attempt in 0..99) {
+            val target = file.resolveSibling(if (attempt == 0) name else "$name-$attempt")
+            try {
+                Files.move(file, target)
+                return
+            } catch (missing: NoSuchFileException) {
+                return
+            } catch (taken: FileAlreadyExistsException) {
+                continue
+            }
+        }
+        throw IOException("No free quarantine name for $file")
     }
 
     companion object {

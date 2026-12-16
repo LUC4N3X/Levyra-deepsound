@@ -490,6 +490,11 @@ class PlaybackResolver private constructor(private val context: Context) {
         private const val RESCUE_NORMAL_BUDGET_MS = 19_000L
         private const val CATALOG_MATCH_SEARCH_BUDGET_MS = 3_000L
         private val youtubeVideoIdRegex = Regex(YOUTUBE_VIDEO_ID_PATTERN)
+        private val whitespaceRunRegex = Regex("\\s+")
+        private val controlCharacterRegex = Regex("[\u0000-\u001F]")
+        private val expireParameterRegex = Regex("(?:[?&])expires?=(\\d+)", RegexOption.IGNORE_CASE)
+        private val mimeCodecsRegex = Regex("codecs=\"([^\"]+)\"", RegexOption.IGNORE_CASE)
+        private val resolutionHeightRegex = Regex("(\\d+)p")
         private val youtubeVideoUrlRegex = Regex("(?:v=|/shorts/|/embed/|/live/|youtu\\.be/)($YOUTUBE_VIDEO_ID_PATTERN)")
         private val youtubeSearchResultVideoIdRegex = Regex("""\\?[\"]videoId\\?[\"]\s*:\s*\\?[\"]($YOUTUBE_VIDEO_ID_PATTERN)\\?[\"]""")
 
@@ -2983,8 +2988,8 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
 
     private fun String.cleanSearchToken(): String {
-        return replace(Regex("\\s+"), " ")
-            .replace(Regex("[\u0000-\u001F]"), "")
+        return replace(whitespaceRunRegex, " ")
+            .replace(controlCharacterRegex, "")
             .trim()
     }
 
@@ -3545,7 +3550,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
 
     private fun expireSeconds(url: String): Long? {
-        return Regex("(?:[?&])expires?=(\\d+)", RegexOption.IGNORE_CASE).find(url)?.groupValues?.getOrNull(1)?.toLongOrNull()
+        return expireParameterRegex.find(url)?.groupValues?.getOrNull(1)?.toLongOrNull()
     }
 
     private fun cacheKey(
@@ -4440,7 +4445,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
 
     private fun codecFromMimeType(mimeType: String): String {
-        return Regex("codecs=\"([^\"]+)\"", RegexOption.IGNORE_CASE)
+        return mimeCodecsRegex
             .find(mimeType)
             ?.groupValues
             ?.getOrNull(1)
@@ -4673,7 +4678,7 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     private fun heightOf(resolution: String?): Int {
         if (resolution.isNullOrBlank()) return 0
-        return Regex("(\\d+)p").find(resolution)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+        return resolutionHeightRegex.find(resolution)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
     }
 
     private fun playerUserAgent(profile: ClientProfile): String {

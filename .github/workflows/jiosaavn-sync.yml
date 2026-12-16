@@ -141,7 +141,7 @@ jobs:
 
       - name: Create or Update Bootstrap Draft PR
         if: steps.confirm.outputs.decision == 'bootstrap'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           commit-message: "chore(jiosaavn-sync): seed sanitized JioSaavn baseline"
           branch: automation/jiosaavn-sync-baseline
@@ -661,7 +661,7 @@ jobs:
 
       - name: Create or Update JioSaavn Sync Draft PR
         if: steps.confirm.outputs.decision == 'repair' && inputs.dry_run != true
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ github.token }}
           commit-message: ${{ steps.finalize.outputs.title }}

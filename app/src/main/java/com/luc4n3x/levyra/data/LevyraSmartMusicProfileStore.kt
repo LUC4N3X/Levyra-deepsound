@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data
 
 import android.content.Context
+import android.util.AtomicFile
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.SmartMusicProfile
 import com.luc4n3x.levyra.domain.SmartMusicTasteSeed
@@ -8,14 +9,19 @@ import com.luc4n3x.levyra.domain.Track
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
 import java.util.Locale
 
-class LevyraSmartMusicProfileStore(context: Context) {
-    private val lock = Any()
-    private val file = File(context.applicationContext.filesDir, "levyra_smart_music_profile.json")
+private val profileFileLock = Any()
+private val seedWhitespaceRegex = Regex("\\s+")
+private val seedDecorationRegex = Regex("(?i)\\s*[(\\[].*?(official|video|lyrics|audio|prod\\.|feat\\.).*?[)\\]]")
 
-    fun load(): SmartMusicProfile = synchronized(lock) {
-        readProfile()
+class LevyraSmartMusicProfileStore(context: Context) {
+    private val file = AtomicFile(File(context.applicationContext.filesDir, "levyra_smart_music_profile.json"))
+
+    fun load(): SmartMusicProfile = synchronized(profileFileLock) {
+        (readMutableProfile() ?: MutableProfile()).toStable()
     }
 
     fun recordPlayback(track: Track): SmartMusicProfile = mutate { profile ->
@@ -47,8 +53,8 @@ class LevyraSmartMusicProfileStore(context: Context) {
         profile.touchAlbum(album.title, album.artist, 10)
     }
 
-    private fun mutate(block: (MutableProfile) -> Unit): SmartMusicProfile = synchronized(lock) {
-        val profile = readMutableProfile()
+    private fun mutate(block: (MutableProfile) -> Unit): SmartMusicProfile = synchronized(profileFileLock) {
+        val profile = readMutableProfile() ?: throw IOException("Smart music profile is not readable")
         block(profile)
         profile.lastUpdated = System.currentTimeMillis()
         val stable = profile.toStable()
@@ -80,12 +86,17 @@ class LevyraSmartMusicProfileStore(context: Context) {
         if (next == 0) target.remove(key) else target[key] = next.coerceAtMost(9999)
     }
 
-    private fun readProfile(): SmartMusicProfile = readMutableProfile().toStable()
-
-    private fun readMutableProfile(): MutableProfile {
-        if (!file.isFile) return MutableProfile()
+    private fun readMutableProfile(): MutableProfile? {
+        val raw = try {
+            file.readFully().toString(Charsets.UTF_8)
+        } catch (missing: FileNotFoundException) {
+            return MutableProfile()
+        } catch (error: IOException) {
+            Timber.w(error, "Smart music profile read failed")
+            return null
+        }
         return runCatching {
-            val root = JSONObject(file.readText())
+            val root = JSONObject(raw)
             MutableProfile(
                 plays = root.optInt("plays", 0),
                 completedPlays = root.optInt("completedPlays", 0),
@@ -97,7 +108,11 @@ class LevyraSmartMusicProfileStore(context: Context) {
                 moods = root.optJSONObject("moods").toScoreMap(),
                 lastUpdated = root.optLong("lastUpdated", 0L)
             )
-        }.onFailure { Timber.w(it, "Smart music profile restore failed") }.getOrDefault(MutableProfile())
+        }.getOrElse { error ->
+            Timber.w(error, "Smart music profile restore failed")
+            val base = file.baseFile
+            if (base.renameTo(File("${base.path}.invalid-${System.currentTimeMillis()}"))) MutableProfile() else null
+        }
     }
 
     private fun writeStable(profile: SmartMusicProfile) {
@@ -111,8 +126,16 @@ class LevyraSmartMusicProfileStore(context: Context) {
             .put("artists", profile.topArtists.toScoreObject())
             .put("albums", profile.topAlbums.toAlbumScoreObject())
             .put("moods", profile.topMoods.toScoreObject())
-        runCatching { file.writeText(root.toString()) }
+        val stream = runCatching { file.startWrite() }
             .onFailure { Timber.w(it, "Smart music profile save failed") }
+            .getOrNull() ?: return
+        try {
+            stream.write(root.toString().toByteArray(Charsets.UTF_8))
+            file.finishWrite(stream)
+        } catch (error: IOException) {
+            file.failWrite(stream)
+            Timber.w(error, "Smart music profile save failed")
+        }
     }
 
     private fun JSONObject?.toScoreMap(): MutableMap<String, Int> {
@@ -192,8 +215,8 @@ class LevyraSmartMusicProfileStore(context: Context) {
 
     private fun String.cleanSeed(): String {
         return trim()
-            .replace(Regex("\\s+"), " ")
-            .replace(Regex("(?i)\\s*[(\\[].*?(official|video|lyrics|audio|prod\\.|feat\\.).*?[)\\]]"), "")
+            .replace(seedWhitespaceRegex, " ")
+            .replace(seedDecorationRegex, "")
             .trim(' ', '.', '-', '_', '•')
             .take(80)
             .lowercase(Locale.ROOT)
