@@ -182,6 +182,41 @@ class PlaylistImportControllerTest {
     }
 
     @Test
+    fun `reconfirming after fixMissing reuses the skip policy instead of re-adding everything`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { loadTargetOptions() }
+        await { it.targetOptions.isNotEmpty() }
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")); setImportDuplicates(true) }
+        await { it.importDuplicates }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(2, gateway.appends.size)
+        assertTrue(requireNotNull(summary.summary).appended)
+        assertTrue(gateway.appends.last().third)
+        assertEquals(0, requireNotNull(summary.summary).existingDuplicates)
+        act { finish() }
+    }
+
+    @Test
+    fun `appending reports the target playlist name in the summary`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { loadTargetOptions() }
+        await { it.targetOptions.isNotEmpty() }
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        await { it.targetPlaylistId == "existing-1" }
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals("Weekly", requireNotNull(summary.summary).playlistName)
+        act { finish() }
+    }
+
+    @Test
     fun `clearing the target returns to create mode`() {
         act { open() }
         importToReview(PLAYLIST_A)

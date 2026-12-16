@@ -368,10 +368,12 @@ class PlaylistStore(context: Context) {
 
     suspend fun addTracks(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean = true): Int =
         withContext(Dispatchers.IO) {
-            val cleanTracks = validPlaylistTracks(tracks).distinctBy { it.id }
+            val cleanTracks = validPlaylistTracks(tracks)
             if (cleanTracks.isEmpty()) return@withContext 0
             val existingIds = dao.tracksOf(playlistId).mapTo(hashSetOf()) { it.trackId }
-            val pending = if (skipDuplicates) cleanTracks.filterNot { it.id in existingIds } else cleanTracks
+            val pending = if (skipDuplicates) {
+                cleanTracks.distinctBy { it.id }.filterNot { it.id in existingIds }
+            } else cleanTracks
             if (pending.isEmpty()) return@withContext 0
             val now = System.currentTimeMillis()
             val startPosition = dao.nextPosition(playlistId)

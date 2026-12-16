@@ -409,15 +409,21 @@ class PlaylistImportController(
             val base = session ?: return@launch
             val resumeId = base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED }
             val targetId = resumeId ?: base.targetPlaylistId
-            val playlistId = targetId ?: UUID.randomUUID().toString()
+            val playlistId = targetId ?: base.committedPlaylistId ?: UUID.randomUUID().toString()
             session = base.copy(committedPlaylistId = playlistId)
             try {
                 persistNow()
                 val tracks = selection.map(::trackFor)
-                val name = current.playlistName.ifBlank { base.descriptor.title }.ifBlank { DEFAULT_NAME }
+                // A second confirm after fixMissing only carries the newly resolved
+                // entries; anything already committed is in the target now, so reuse
+                // the skip behavior for that run instead of re-adding everything.
+                val recommit = resumeId != null
+                val name = base.targetPlaylistName
+                    .takeIf { targetId != null && it.isNotBlank() }
+                    ?: current.playlistName.ifBlank { base.descriptor.title }.ifBlank { DEFAULT_NAME }
                 var added = selection.size
                 val committed = if (targetId != null) {
-                    added = gateway.append(targetId, tracks, skipDuplicates = !base.importDuplicates)
+                    added = gateway.append(targetId, tracks, skipDuplicates = !base.importDuplicates || recommit)
                     targetId
                 } else {
                     gateway.commit(name, tracks, playlistId).id
@@ -442,7 +448,9 @@ class PlaylistImportController(
                             manual = counts.manual,
                             mergedRepeats = counts.mergedRepeats,
                             appended = targetId != null,
-                            existingDuplicates = if (targetId != null && !base.importDuplicates) selection.size - added else 0
+                            existingDuplicates = if (targetId != null && !base.importDuplicates) {
+                                selection.size - added - counts.mergedRepeats
+                            } else 0
                         )
                     )
                 }
