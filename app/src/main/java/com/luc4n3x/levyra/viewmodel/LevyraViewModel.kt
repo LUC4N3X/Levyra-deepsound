@@ -1562,9 +1562,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch {
             val restoreTransitionId = streamTransitionId
-            val rankedQueue = moodEngine.buildQueue(startupMoods.firstOrNull(), startupTrackRanking.await().second)
             val fallbackQueue = restoredTrack
-                ?.let { track -> (listOf(track) + rankedQueue).distinctBy { playbackIdentity(it) } }
+                ?.let { track -> (listOf(track) + initialQueue).distinctBy { playbackIdentity(it) } }
                 .orEmpty()
             val fallbackIndex = restoredTrack
                 ?.let { target -> fallbackQueue.indexOfFirst { samePlayableTrack(it, target) } }
@@ -1795,7 +1794,10 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 }
             }
         }
-        refreshListeningPulse(force = true)
+        viewModelScope.launch {
+            startupFavorites.await()
+            refreshListeningPulse(force = true)
+        }
         viewModelScope.launch {
             _state.first { !it.showOnboarding }
             if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled()) {

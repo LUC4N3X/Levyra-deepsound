@@ -30,6 +30,24 @@ class StartupFavoritesMainThreadContractTest {
         assertTrue(load.contains("favoritesStore.loadTimestampsSuspending()"))
         assertTrue(load.contains("favoritesController.refreshForgottenFavorites()"))
         assertTrue(startup.contains("val favorites = startupFavorites.await()"))
+
+        val locked = load.substringAfter("favoriteMutationMutex.withLock {").substringBefore("favoritesController.refreshForgottenFavorites()")
+        assertTrue(locked.indexOf("favoritesStore.loadSuspending()") in 0 until locked.indexOf("_state.update"))
+    }
+
+    @Test
+    fun `startup work that reads favorites waits for them and queue restore does not`() {
+        val startup = initBlocks(viewModel).single { it.contains("favoritesController.observeFavoriteStore()") }
+        val ranking = startup.substringAfter("val startupTrackRanking = viewModelScope.async(Dispatchers.Default) {")
+        val albums = ranking.substringAfter("val (rankedOrbit, rankedTracks) = startupTrackRanking.await()")
+        val restore = startup.substringAfter("val restoreTransitionId = streamTransitionId").substringBefore("queueEngine.restore(")
+        val pulse = startup.substringBefore("refreshListeningPulse(force = true)").substringAfterLast("viewModelScope.launch {")
+
+        assertTrue(ranking.trimStart().startsWith("val favorites = startupFavorites.await()"))
+        assertTrue(albums.trimStart().startsWith("val favorites = startupFavorites.await()"))
+        assertTrue(pulse.trim() == "startupFavorites.await()")
+        assertFalse(restore.contains("startupFavorites"))
+        assertFalse(restore.contains("startupTrackRanking"))
     }
 
     private fun initBlocks(source: String): List<String> =
