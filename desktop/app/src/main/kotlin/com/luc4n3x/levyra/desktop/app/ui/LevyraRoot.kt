@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
@@ -51,6 +52,7 @@ import com.luc4n3x.levyra.desktop.app.ui.components.LocalDownloadActions
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
 import com.luc4n3x.levyra.desktop.app.ui.components.tracksTextInputFocus
+import com.luc4n3x.levyra.desktop.app.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.screens.LegalTermsScreen
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
@@ -162,6 +164,8 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     val scope = rememberCoroutineScope()
 
     var pendingPlaylistTrack by remember { mutableStateOf<Track?>(null) }
+    var pendingFileImport by remember { mutableStateOf<PendingFileImport?>(null) }
+    var importAddDuplicates by remember { mutableStateOf(false) }
     var newPlaylistName by remember { mutableStateOf("") }
     var vlcStatus by remember { mutableStateOf("") }
     var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
@@ -514,7 +518,26 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                 Destination.LIBRARY -> LibraryHost(
                                                     model = model,
                                                     library = library,
-                                                    actions = actions
+                                                    actions = actions,
+                                                    onImportPlaylistFile = {
+                                                        scope.launch {
+                                                            val selected = choosePlaylistFile(save = false, suggestedName = "")
+                                                            if (selected.isBlank()) return@launch
+                                                            val file = Path.of(selected)
+                                                            val (tracks, result) = model.localMusicController.readPlaylistFile(file)
+                                                            if (tracks.isEmpty()) {
+                                                                model.notify(strings.searchNoResults)
+                                                                return@launch
+                                                            }
+                                                            newPlaylistName = ""
+                                                            importAddDuplicates = false
+                                                            pendingFileImport = PendingFileImport(
+                                                                tracks = tracks,
+                                                                suggestedName = file.fileName.toString().substringBeforeLast('.'),
+                                                                skipped = result.skipped
+                                                            )
+                                                        }
+                                                    }
                                                 )
 
                                                 Destination.LOCAL_MUSIC -> LocalMusicScreen(
@@ -813,6 +836,86 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                 }
                             )
                         }
+
+                        val fileImport = pendingFileImport
+                        if (fileImport != null) {
+                            AlertDialog(
+                                onDismissRequest = { pendingFileImport = null },
+                                title = { Text(strings.playlistImport) },
+                                text = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(9.dp))
+                                                .clickable { importAddDuplicates = !importAddDuplicates }
+                                                .padding(horizontal = 4.dp)
+                                        ) {
+                                            Checkbox(
+                                                checked = importAddDuplicates,
+                                                onCheckedChange = { importAddDuplicates = it }
+                                            )
+                                            Text(
+                                                text = strings.playlistImportDuplicates,
+                                                style = MaterialTheme.typography.bodyLarge
+                                            )
+                                        }
+                                        library.playlists.forEach { playlist ->
+                                            Text(
+                                                text = "${playlist.name} · ${playlist.tracks.size}",
+                                                style = MaterialTheme.typography.bodyLarge,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(9.dp))
+                                                    .clickable {
+                                                        val added = model.libraryStore.addToPlaylist(
+                                                            playlist.id,
+                                                            fileImport.tracks,
+                                                            !importAddDuplicates
+                                                        )
+                                                        model.notify(fileImportNotice(fileImport, added, strings))
+                                                        pendingFileImport = null
+                                                    }
+                                                    .padding(horizontal = 12.dp, vertical = 10.dp)
+                                            )
+                                        }
+                                        OutlinedTextField(
+                                            value = newPlaylistName,
+                                            onValueChange = { newPlaylistName = it },
+                                            label = { Text(strings.playlistName) },
+                                            singleLine = true,
+                                            modifier = Modifier.fillMaxWidth().tracksTextInputFocus()
+                                        )
+                                    }
+                                },
+                                confirmButton = {
+                                    Button(
+                                        onClick = {
+                                            val playlistId = model.libraryStore.createPlaylist(
+                                                newPlaylistName.ifBlank { fileImport.suggestedName }
+                                            )
+                                            val added = model.libraryStore.addToPlaylist(
+                                                playlistId,
+                                                fileImport.tracks,
+                                                !importAddDuplicates
+                                            )
+                                            model.notify(fileImportNotice(fileImport, added, strings))
+                                            newPlaylistName = ""
+                                            pendingFileImport = null
+                                        },
+                                        enabled = true
+                                    ) {
+                                        Text(strings.playlistCreate)
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { pendingFileImport = null }) {
+                                        Text(strings.cancel)
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
             }
@@ -898,7 +1001,8 @@ private fun MoodsHost(
 private fun LibraryHost(
     model: LevyraAppModel,
     library: LibraryData,
-    actions: TrackActions
+    actions: TrackActions,
+    onImportPlaylistFile: () -> Unit
 ) {
     val downloads by model.downloadController.downloads.collectAsState()
     val scope = rememberCoroutineScope()
@@ -912,28 +1016,7 @@ private fun LibraryHost(
         onCreatePlaylist = { name -> model.libraryStore.createPlaylist(name) },
         spotifyLibrary = { DesktopSpotifyLibraryButton(model) },
         onImportUrl = model::openCollectionFromUrl,
-        onImportPlaylist = {
-            scope.launch {
-                val selected = choosePlaylistFile(save = false, suggestedName = "")
-                if (selected.isBlank()) return@launch
-                val file = Path.of(selected)
-                val (tracks, result) = model.localMusicController.readPlaylistFile(file)
-                if (tracks.isEmpty()) {
-                    model.notify(strings.searchNoResults)
-                    return@launch
-                }
-                val name = file.fileName.toString().substringBeforeLast('.')
-                val playlistId = model.libraryStore.createPlaylist(name)
-                model.libraryStore.addToPlaylist(playlistId, tracks)
-                model.notify(
-                    if (result.skipped > 0) {
-                        "${result.matched} · ${strings.playlistSkippedEntries}: ${result.skipped}"
-                    } else {
-                        "${strings.playlistImport}: ${result.matched}"
-                    }
-                )
-            }
-        },
+        onImportPlaylist = onImportPlaylistFile,
         onClearHistory = model.libraryStore::clearHistory,
         onOpenDownloadsFolder = {
             scope.launch { openDirectory(model.paths.downloadsDirectory.toString()) }
@@ -1156,3 +1239,17 @@ private const val LOCAL_SEARCH_PREVIEW_LIMIT = 6
 private const val LOCAL_SEARCH_DEBOUNCE_MS = 140L
 
 private val PushDestinations = setOf(Destination.COLLECTION, Destination.PLAYLIST, Destination.CURATED)
+
+private data class PendingFileImport(
+    val tracks: List<Track>,
+    val suggestedName: String,
+    val skipped: Int
+)
+
+private fun fileImportNotice(import: PendingFileImport, added: Int, strings: LevyraStrings): String =
+    buildString {
+        append(strings.playlistImport).append(": ").append(added)
+        if (import.skipped > 0) {
+            append(" · ").append(strings.playlistSkippedEntries).append(": ").append(import.skipped)
+        }
+    }
