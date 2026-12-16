@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">پذیرش {count} پیشنهاد</string>
     <string name="playlist_import_hub_merged_note">{count} مورد تکراری یک بار افزوده می‌شود</string>
     <string name="playlist_import_hub_playlist_name">نام فهرست</string>
+    <string name="playlist_import_hub_import_into_existing">وارد کردن به فهرست موجود</string>
+    <string name="playlist_import_hub_existing_target">در حال وارد کردن به {name}</string>
+    <string name="playlist_import_hub_change_target">تغییر</string>
+    <string name="playlist_import_hub_import_duplicates_add">افزودن موارد تکراری در هر صورت</string>
+    <string name="playlist_import_hub_existing_picker_title">یک فهرست انتخاب کنید</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} مورد که در فهرست بود رد شد</string>
     <string name="playlist_import_hub_sheet_source">در منبع</string>
     <string name="playlist_import_hub_sheet_selected">انتخاب‌شده</string>
     <string name="playlist_import_hub_sheet_alternatives">نامزدهای دیگر</string>

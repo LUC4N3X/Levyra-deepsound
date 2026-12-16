@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Chấp nhận {count} gợi ý</string>
     <string name="playlist_import_hub_merged_note">{count} mục lặp lại sẽ được thêm một lần</string>
     <string name="playlist_import_hub_playlist_name">Tên playlist</string>
+    <string name="playlist_import_hub_import_into_existing">Nhập vào playlist có sẵn</string>
+    <string name="playlist_import_hub_existing_target">Đang nhập vào {name}</string>
+    <string name="playlist_import_hub_change_target">Đổi</string>
+    <string name="playlist_import_hub_import_duplicates_add">Vẫn thêm bản trùng</string>
+    <string name="playlist_import_hub_existing_picker_title">Chọn playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">Đã bỏ qua {count} bài đã có trong playlist</string>
     <string name="playlist_import_hub_sheet_source">Trong nguồn</string>
     <string name="playlist_import_hub_sheet_selected">Đã chọn</string>
     <string name="playlist_import_hub_sheet_alternatives">Ứng viên khác</string>

@@ -135,8 +135,11 @@ class PlaylistImportEngine private constructor(context: Context) {
                 override suspend fun commit(name: String, tracks: List<Track>, playlistId: String) =
                     playlistStore.createWithTracks(name, tracks, playlistId)
 
-                override suspend fun append(playlistId: String, tracks: List<Track>) =
-                    playlistStore.addTracks(playlistId, tracks)
+                override suspend fun append(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean): Int =
+                    playlistStore.addTracks(playlistId, tracks, skipDuplicates)
+
+                override suspend fun existingPlaylists(): List<PlaylistTargetOption> =
+                    playlistStore.loadAll().map { PlaylistTargetOption(it.id, it.name) }
 
                 override fun playlistsChanged() {
                     host?.playlistsChanged()

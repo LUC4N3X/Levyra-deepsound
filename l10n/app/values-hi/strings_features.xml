@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} सुझाव स्वीकारें</string>
     <string name="playlist_import_hub_merged_note">{count} दोहराई प्रविष्टियाँ एक बार जोड़ी जाएँगी</string>
     <string name="playlist_import_hub_playlist_name">प्लेलिस्ट का नाम</string>
+    <string name="playlist_import_hub_import_into_existing">मौजूदा प्लेलिस्ट में इंपोर्ट करें</string>
+    <string name="playlist_import_hub_existing_target">{name} में इंपोर्ट हो रहा है</string>
+    <string name="playlist_import_hub_change_target">बदलें</string>
+    <string name="playlist_import_hub_import_duplicates_add">फिर भी डुप्लिकेट जोड़ें</string>
+    <string name="playlist_import_hub_existing_picker_title">प्लेलिस्ट चुनें</string>
+    <string name="playlist_import_hub_summary_duplicates">प्लेलिस्ट में पहले से मौजूद {count} छोड़े गए</string>
     <string name="playlist_import_hub_sheet_source">स्रोत में</string>
     <string name="playlist_import_hub_sheet_selected">चुना गया</string>
     <string name="playlist_import_hub_sheet_alternatives">अन्य विकल्प</string>

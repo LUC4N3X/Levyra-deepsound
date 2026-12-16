@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} 件の候補を承認</string>
     <string name="playlist_import_hub_merged_note">重複した {count} 件は 1 回だけ追加されます</string>
     <string name="playlist_import_hub_playlist_name">プレイリスト名</string>
+    <string name="playlist_import_hub_import_into_existing">既存のプレイリストにインポート</string>
+    <string name="playlist_import_hub_existing_target">{name} にインポート中</string>
+    <string name="playlist_import_hub_change_target">変更</string>
+    <string name="playlist_import_hub_import_duplicates_add">重複も追加する</string>
+    <string name="playlist_import_hub_existing_picker_title">プレイリストを選択</string>
+    <string name="playlist_import_hub_summary_duplicates">プレイリストにすでにある {count} 曲をスキップしました</string>
     <string name="playlist_import_hub_sheet_source">元データ</string>
     <string name="playlist_import_hub_sheet_selected">選択中</string>
     <string name="playlist_import_hub_sheet_alternatives">ほかの候補</string>

@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} ұсынысты қабылдау</string>
     <string name="playlist_import_hub_merged_note">{count} қайталанған жазба бір рет қосылады</string>
     <string name="playlist_import_hub_playlist_name">Ойнату тізімінің атауы</string>
+    <string name="playlist_import_hub_import_into_existing">Бар ойнату тізіміне импорттау</string>
+    <string name="playlist_import_hub_existing_target">{name} тізіміне импорттау</string>
+    <string name="playlist_import_hub_change_target">Өзгерту</string>
+    <string name="playlist_import_hub_import_duplicates_add">Қайталанатындарды бәрібір қосу</string>
+    <string name="playlist_import_hub_existing_picker_title">Ойнату тізімін таңдаңыз</string>
+    <string name="playlist_import_hub_summary_duplicates">Тізімде бұрыннан бар {count} өткізілді</string>
     <string name="playlist_import_hub_sheet_source">Дереккөзде</string>
     <string name="playlist_import_hub_sheet_selected">Таңдалған</string>
     <string name="playlist_import_hub_sheet_alternatives">Басқа үміткерлер</string>

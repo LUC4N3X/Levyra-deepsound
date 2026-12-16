@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} javaslat elfogadása</string>
     <string name="playlist_import_hub_merged_note">{count} ismétlődő elem egyszer kerül be</string>
     <string name="playlist_import_hub_playlist_name">Lista neve</string>
+    <string name="playlist_import_hub_import_into_existing">Importálás meglévő listába</string>
+    <string name="playlist_import_hub_existing_target">Importálás ide: {name}</string>
+    <string name="playlist_import_hub_change_target">Módosítás</string>
+    <string name="playlist_import_hub_import_duplicates_add">Ismétlődők hozzáadása mégis</string>
+    <string name="playlist_import_hub_existing_picker_title">Válassz listát</string>
+    <string name="playlist_import_hub_summary_duplicates">{count}, már a listában lévő kihagyva</string>
     <string name="playlist_import_hub_sheet_source">A forrásban</string>
     <string name="playlist_import_hub_sheet_selected">Kiválasztva</string>
     <string name="playlist_import_hub_sheet_alternatives">Más jelöltek</string>

@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} பரிந்துரைகளை ஏற்கவும்</string>
     <string name="playlist_import_hub_merged_note">{count} மீண்டும் மீண்டும் உள்ளீடுகள் ஒருமுறை சேர்க்கப்படும்</string>
     <string name="playlist_import_hub_playlist_name">பிளேலிஸ்ட் பெயர்</string>
+    <string name="playlist_import_hub_import_into_existing">ஏற்கனவே உள்ள பிளேலிஸ்ட்டில் இறக்குமதி செய்</string>
+    <string name="playlist_import_hub_existing_target">{name} இல் இறக்குமதி செய்கிறது</string>
+    <string name="playlist_import_hub_change_target">மாற்று</string>
+    <string name="playlist_import_hub_import_duplicates_add">இருந்தாலும் நகல்களைச் சேர்</string>
+    <string name="playlist_import_hub_existing_picker_title">பிளேலிஸ்ட்டைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="playlist_import_hub_summary_duplicates">பிளேலிஸ்ட்டில் ஏற்கனவே உள்ள {count} தவிர்க்கப்பட்டது</string>
     <string name="playlist_import_hub_sheet_source">மூலத்தில்</string>
     <string name="playlist_import_hub_sheet_selected">தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="playlist_import_hub_sheet_alternatives">மற்ற வேட்பாளர்கள்</string>

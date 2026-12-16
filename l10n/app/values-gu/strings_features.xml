@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} સૂચનો સ્વીકારો</string>
     <string name="playlist_import_hub_merged_note">{count} પુનરાવર્તિત એન્ટ્રીઓ એકવાર ઉમેરવામાં આવશે</string>
     <string name="playlist_import_hub_playlist_name">પ્લેલિસ્ટ નામ</string>
+    <string name="playlist_import_hub_import_into_existing">હાલની પ્લેલિસ્ટમાં આયાત કરો</string>
+    <string name="playlist_import_hub_existing_target">{name} માં આયાત કરી રહ્યાં છીએ</string>
+    <string name="playlist_import_hub_change_target">બદલો</string>
+    <string name="playlist_import_hub_import_duplicates_add">છતાં ડુપ્લિકેટ ઉમેરો</string>
+    <string name="playlist_import_hub_existing_picker_title">પ્લેલિસ્ટ પસંદ કરો</string>
+    <string name="playlist_import_hub_summary_duplicates">પ્લેલિસ્ટમાં પહેલેથી રહેલા {count} છોડ્યા</string>
     <string name="playlist_import_hub_sheet_source">સ્ત્રોતમાં</string>
     <string name="playlist_import_hub_sheet_selected">પસંદ કરેલ</string>
     <string name="playlist_import_hub_sheet_alternatives">અન્ય ઉમેદવારો</string>

@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Terima {count} cadangan</string>
     <string name="playlist_import_hub_merged_note">{count} entri berulang akan ditambah sekali</string>
     <string name="playlist_import_hub_playlist_name">Nama senarai main</string>
+    <string name="playlist_import_hub_import_into_existing">Import ke senarai main sedia ada</string>
+    <string name="playlist_import_hub_existing_target">Mengimport ke {name}</string>
+    <string name="playlist_import_hub_change_target">Tukar</string>
+    <string name="playlist_import_hub_import_duplicates_add">Tambah pendua juga</string>
+    <string name="playlist_import_hub_existing_picker_title">Pilih senarai main</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} yang sudah ada dalam senarai main dilangkau</string>
     <string name="playlist_import_hub_sheet_source">Dalam sumber</string>
     <string name="playlist_import_hub_sheet_selected">Dipilih</string>
     <string name="playlist_import_hub_sheet_alternatives">Calon lain</string>

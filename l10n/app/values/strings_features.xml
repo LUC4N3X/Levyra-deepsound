@@ -1375,6 +1375,12 @@
     <string name="playlist_import_hub_accept_suggestions">Accept {count} suggestions</string>
     <string name="playlist_import_hub_merged_note">{count} repeated entries will be added once</string>
     <string name="playlist_import_hub_playlist_name">Playlist name</string>
+    <string name="playlist_import_hub_import_into_existing">Import into an existing playlist</string>
+    <string name="playlist_import_hub_existing_target">Importing into {name}</string>
+    <string name="playlist_import_hub_change_target">Change</string>
+    <string name="playlist_import_hub_import_duplicates_add">Add duplicates anyway</string>
+    <string name="playlist_import_hub_existing_picker_title">Pick a playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} already in the playlist were skipped</string>
     <string name="playlist_import_hub_sheet_source">In the source</string>
     <string name="playlist_import_hub_sheet_selected">Selected</string>
     <string name="playlist_import_hub_sheet_alternatives">Other candidates</string>

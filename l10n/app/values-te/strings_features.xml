@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} సూచనలను ఆమోదించండి</string>
     <string name="playlist_import_hub_merged_note">{count} పునరావృత ఎంట్రీలు ఒకసారి జోడించబడతాయి</string>
     <string name="playlist_import_hub_playlist_name">ప్లేజాబితా పేరు</string>
+    <string name="playlist_import_hub_import_into_existing">ఉన్న ప్లేజాబితాలోకి దిగుమతి చేయండి</string>
+    <string name="playlist_import_hub_existing_target">{name}లోకి దిగుమతి చేస్తోంది</string>
+    <string name="playlist_import_hub_change_target">మార్చు</string>
+    <string name="playlist_import_hub_import_duplicates_add">అయినా నకిలీలను జోడించు</string>
+    <string name="playlist_import_hub_existing_picker_title">ప్లేజాబితాను ఎంచుకోండి</string>
+    <string name="playlist_import_hub_summary_duplicates">ప్లేజాబితాలో ఇప్పటికే ఉన్న {count} దాటవేయబడ్డాయి</string>
     <string name="playlist_import_hub_sheet_source">మూలం లో</string>
     <string name="playlist_import_hub_sheet_selected">ఎంపిక చేయబడింది</string>
     <string name="playlist_import_hub_sheet_alternatives">ఇతర అభ్యర్థులు</string>

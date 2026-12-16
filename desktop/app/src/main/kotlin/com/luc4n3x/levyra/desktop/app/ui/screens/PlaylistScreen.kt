@@ -61,7 +61,7 @@ fun PlaylistScreen(
     onShuffleAll: () -> Unit,
     onRename: (String) -> Unit,
     onDelete: () -> Unit,
-    onRemoveTrack: (String) -> Unit,
+    onRemoveTrack: (String, Int) -> Unit,
     onExport: () -> Unit,
     syncLink: PlaylistSyncLink? = null,
     syncing: Boolean = false,
@@ -80,7 +80,9 @@ fun PlaylistScreen(
     }
 
     val listState = rememberLazyListState()
-    val tracks = remember(playlist.tracks, sort) { sortedPlaylistTracks(playlist.tracks, sort) }
+    val rows = remember(playlist.tracks, sort) { sortedPlaylistRows(playlist.tracks, sort) }
+    val tracks = remember(rows) { rows.map { it.first } }
+    val occurrences = remember(rows) { rows.map { it.second } }
     ScrollableColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
@@ -218,7 +220,7 @@ fun PlaylistScreen(
             }
         }
 
-        itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
+        itemsIndexed(tracks, key = { index, track -> "${track.id}#${occurrences[index]}" }) { index, track ->
             TrackRow(
                 track = track,
                 isCurrent = track.id == actions.currentTrackId,
@@ -230,7 +232,7 @@ fun PlaylistScreen(
                 onAddToPlaylist = { actions.onAddToPlaylist(track) },
                 extraAction = TrackRowAction(
                     label = strings.removeFromPlaylist,
-                    onClick = { onRemoveTrack(track.id) }
+                    onClick = { onRemoveTrack(track.id, occurrences[index]) }
                 ),
                 position = index + 1
             )
@@ -241,5 +243,15 @@ fun PlaylistScreen(
 private const val PLAYLIST_HERO_KEY = "playlist-hero"
 private const val PLAYLIST_SORT_KEY = "playlist-sort"
 
+internal fun trackOccurrences(tracks: List<Track>): List<Int> {
+    val seen = HashMap<String, Int>()
+    return tracks.map { track -> seen.getOrDefault(track.id, 0).also { seen[track.id] = it + 1 } }
+}
+
+internal fun sortedPlaylistRows(tracks: List<Track>, sort: PlaylistTrackSort): List<Pair<Track, Int>> =
+    sortPlaylistEntries(tracks.zip(trackOccurrences(tracks)), sort) { it.first.sortFields() }
+
 fun sortedPlaylistTracks(tracks: List<Track>, sort: PlaylistTrackSort): List<Track> =
-    sortPlaylistEntries(tracks, sort) { PlaylistSortFields(it.title, it.artist, 0L, it.durationMs) }
+    sortPlaylistEntries(tracks, sort) { it.sortFields() }
+
+private fun Track.sortFields() = PlaylistSortFields(title, artist, 0L, durationMs)

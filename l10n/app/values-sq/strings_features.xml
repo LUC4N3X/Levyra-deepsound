@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Prano {count} sugjerime</string>
     <string name="playlist_import_hub_merged_note">{count} hyrje të përsëritura do të shtohen një herë</string>
     <string name="playlist_import_hub_playlist_name">Emri i listës</string>
+    <string name="playlist_import_hub_import_into_existing">Importo në një listë ekzistuese</string>
+    <string name="playlist_import_hub_existing_target">Po importohet në {name}</string>
+    <string name="playlist_import_hub_change_target">Ndrysho</string>
+    <string name="playlist_import_hub_import_duplicates_add">Shto dublikatat gjithsesi</string>
+    <string name="playlist_import_hub_existing_picker_title">Zgjidh një listë</string>
+    <string name="playlist_import_hub_summary_duplicates">U kapërcyen {count} që ishin tashmë në listë</string>
     <string name="playlist_import_hub_sheet_source">Në burim</string>
     <string name="playlist_import_hub_sheet_selected">E zgjedhur</string>
     <string name="playlist_import_hub_sheet_alternatives">Kandidatë të tjerë</string>

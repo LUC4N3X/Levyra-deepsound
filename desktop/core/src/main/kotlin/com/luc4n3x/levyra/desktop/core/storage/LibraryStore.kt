@@ -137,28 +137,35 @@ class LibraryStore(
         data.copy(playlistSyncs = data.playlistSyncs.filterNot { it.playlistId == playlistId })
     }
 
-    fun addToPlaylist(playlistId: String, tracks: List<Track>) = mutate { data ->
-        if (tracks.isEmpty()) return@mutate data
-        data.copy(
-            playlists = data.playlists.map { playlist ->
-                if (playlist.id != playlistId) {
-                    playlist
-                } else {
-                    val existing = playlist.tracks.map { it.id }.toSet()
-                    val additions = tracks.distinctBy { it.id }.filterNot { it.id in existing }
-                    playlist.copy(tracks = playlist.tracks + additions)
+    fun addToPlaylist(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean = true): Int {
+        var added = 0
+        mutate { data ->
+            if (tracks.isEmpty()) return@mutate data
+            data.copy(
+                playlists = data.playlists.map { playlist ->
+                    if (playlist.id != playlistId) {
+                        playlist
+                    } else {
+                        val existing = playlist.tracks.map { it.id }.toSet()
+                        val candidates = if (skipDuplicates) tracks.distinctBy { it.id } else tracks
+                        val additions = if (skipDuplicates) candidates.filterNot { it.id in existing } else candidates
+                        added += additions.size
+                        playlist.copy(tracks = playlist.tracks + additions)
+                    }
                 }
-            }
-        )
+            )
+        }
+        return added
     }
 
-    fun removeFromPlaylist(playlistId: String, trackId: String) = mutate { data ->
+    fun removeFromPlaylist(playlistId: String, trackId: String, occurrence: Int = 0) = mutate { data ->
         data.copy(
             playlists = data.playlists.map { playlist ->
                 if (playlist.id != playlistId) {
                     playlist
                 } else {
-                    playlist.copy(tracks = playlist.tracks.filterNot { it.id == trackId })
+                    val index = playlist.tracks.withIndex().filter { it.value.id == trackId }.getOrNull(occurrence)?.index
+                    if (index == null) playlist else playlist.copy(tracks = playlist.tracks.filterIndexed { i, _ -> i != index })
                 }
             }
         )

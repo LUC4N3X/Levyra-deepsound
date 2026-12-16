@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -154,21 +155,63 @@ private fun ReviewList(
                 }
             }
             item(key = "name") {
-                OutlinedTextField(
-                    value = state.playlistName,
-                    onValueChange = controller::setPlaylistName,
-                    label = { Text(copy["playlistName"]) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                    shape = ImportRowShape,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = LevyraText,
-                        unfocusedTextColor = LevyraText,
-                        focusedBorderColor = LevyraCyan.copy(alpha = 0.7f),
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
-                        cursorColor = LevyraCyan
+                if (state.targetPlaylistId != null) {
+                    Column(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                        Text(
+                            copy.format("existingTarget", "name" to (state.targetPlaylistName ?: "")),
+                            color = LevyraCyan,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            FilterChip(
+                                selected = state.importDuplicates,
+                                onClick = { controller.setImportDuplicates(!state.importDuplicates) },
+                                enabled = !saving && !state.targetLocked,
+                                label = { Text(copy["importDuplicatesAdd"], maxLines = 1) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = LevyraCyan.copy(alpha = 0.18f),
+                                    selectedLabelColor = LevyraText,
+                                    labelColor = LevyraMuted
+                                )
+                            )
+                            if (!state.targetLocked && !saving) {
+                                TextButton(onClick = controller::clearTarget) {
+                                    Text(copy["changeTarget"], color = LevyraMuted)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    OutlinedTextField(
+                        value = state.playlistName,
+                        onValueChange = controller::setPlaylistName,
+                        label = { Text(copy["playlistName"]) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                        shape = ImportRowShape,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = LevyraText,
+                            unfocusedTextColor = LevyraText,
+                            focusedBorderColor = LevyraCyan.copy(alpha = 0.7f),
+                            unfocusedBorderColor = Color.White.copy(alpha = 0.12f),
+                            cursorColor = LevyraCyan
+                        )
                     )
-                )
+                    if (!state.targetLocked && !saving) {
+                        TextButton(
+                            onClick = { controller.loadTargetOptions() },
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
+                            Text(copy["importIntoExisting"], color = LevyraCyan)
+                        }
+                    }
+                }
             }
             item(key = "filters") {
                 Row(
@@ -214,6 +257,28 @@ private fun ReviewList(
             items(visible, key = { state.entries[it].identity.position }, contentType = { "PlaylistImportReviewScreen-visible" }) { position ->
                 ReviewRow(state.entries[position], copy) { controller.openEntry(position) }
             }
+        }
+        if (state.targetOptions.isNotEmpty()) {
+            AlertDialog(
+                onDismissRequest = controller::clearTargetOptions,
+                title = { Text(copy["existingPickerTitle"], color = LevyraText) },
+                text = {
+                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                        items(state.targetOptions.size, key = { state.targetOptions[it].id }) { index ->
+                            val option = state.targetOptions[index]
+                            TextButton(onClick = { controller.selectTarget(option) }) {
+                                Text(option.name, color = LevyraText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = controller::clearTargetOptions) {
+                        Text(copy["cancel"], color = LevyraMuted)
+                    }
+                },
+                containerColor = LevyraPanel
+            )
         }
         ReviewBottomBar(
             ready = counts.ready,

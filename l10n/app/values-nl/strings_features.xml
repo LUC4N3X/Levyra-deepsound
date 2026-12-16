@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} suggesties accepteren</string>
     <string name="playlist_import_hub_merged_note">{count} herhaalde items worden één keer toegevoegd</string>
     <string name="playlist_import_hub_playlist_name">Naam van playlist</string>
+    <string name="playlist_import_hub_import_into_existing">Importeren in een bestaande playlist</string>
+    <string name="playlist_import_hub_existing_target">Importeren in {name}</string>
+    <string name="playlist_import_hub_change_target">Wijzigen</string>
+    <string name="playlist_import_hub_import_duplicates_add">Dubbele nummers toch toevoegen</string>
+    <string name="playlist_import_hub_existing_picker_title">Kies een playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} die al in de playlist stonden overgeslagen</string>
     <string name="playlist_import_hub_sheet_source">In de bron</string>
     <string name="playlist_import_hub_sheet_selected">Geselecteerd</string>
     <string name="playlist_import_hub_sheet_alternatives">Andere kandidaten</string>

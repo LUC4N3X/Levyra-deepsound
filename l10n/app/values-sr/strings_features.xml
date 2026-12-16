@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Прихвати {count} предлога</string>
     <string name="playlist_import_hub_merged_note">{count} поновљених уноса биће додато једном</string>
     <string name="playlist_import_hub_playlist_name">Назив плејлисте</string>
+    <string name="playlist_import_hub_import_into_existing">Увези у постојећу плејлисту</string>
+    <string name="playlist_import_hub_existing_target">Увоз у {name}</string>
+    <string name="playlist_import_hub_change_target">Промени</string>
+    <string name="playlist_import_hub_import_duplicates_add">Ипак додај дупликате</string>
+    <string name="playlist_import_hub_existing_picker_title">Изаберите плејлисту</string>
+    <string name="playlist_import_hub_summary_duplicates">Прескочено {count} који су већ у плејлисти</string>
     <string name="playlist_import_hub_sheet_source">У извору</string>
     <string name="playlist_import_hub_sheet_selected">Изабрано</string>
     <string name="playlist_import_hub_sheet_alternatives">Други кандидати</string>

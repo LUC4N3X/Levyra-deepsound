@@ -40,7 +40,11 @@ class PlaylistImportSessionCodecTest {
             playlistName = "Hits",
             entries = PlaylistImportHealer.heal(listOf(resolved, pending)).entries,
             tracks = emptyMap(),
-            committedPlaylistId = "committed-id"
+            committedPlaylistId = "committed-id",
+            targetPlaylistId = "target-id",
+            targetPlaylistName = "Weekly",
+            importDuplicates = true,
+            committedEntries = mapOf(0 to setOf("abcdefghijk", "bcdefghijkl"))
         )
     }
 

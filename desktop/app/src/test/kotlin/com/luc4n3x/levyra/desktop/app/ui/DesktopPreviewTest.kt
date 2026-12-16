@@ -29,9 +29,13 @@ import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
 import com.luc4n3x.levyra.desktop.app.ui.components.navigation.LevyraSidebar
 import com.luc4n3x.levyra.desktop.app.ui.i18n.*
 import com.luc4n3x.levyra.desktop.app.ui.screens.NowPlayingScreen
+import com.luc4n3x.levyra.desktop.app.ui.screens.PlaylistScreen
+import com.luc4n3x.levyra.desktop.app.ui.screens.sortedPlaylistRows
+import com.luc4n3x.levyra.domain.PlaylistTrackSort
 import com.luc4n3x.levyra.desktop.app.ui.player.PlayerBar
 import com.luc4n3x.levyra.desktop.app.ui.theme.*
 import com.luc4n3x.levyra.desktop.core.model.*
+import com.luc4n3x.levyra.desktop.core.storage.LocalPlaylist
 import com.luc4n3x.levyra.desktop.player.PlayerQueue
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import java.nio.file.Files
@@ -73,6 +77,35 @@ class DesktopPreviewTest {
                 }
             }
         }
+    }
+
+    @Test fun playlistWithARepeatedTrackRendersEveryRow() {
+        val track = Track("repeat", "Repeated recording", "Artist", videoUrl = "", durationMs = 200_000)
+        val playlist = LocalPlaylist("weekly", "Weekly", 0L, listOf(track, track))
+        val actions = TrackActions(track.id, { false }, { _, _ -> }, {}, {}, {}, {})
+        ImageComposeScene(1200, 800) {
+            LevyraTheme(ThemeMode.DARK) {
+                CompositionLocalProvider(LocalStrings provides stringsFor(AppLanguage.ENGLISH)) {
+                    PlaylistScreen(playlist, actions, {}, {}, {}, {}, {}, { _, _ -> }, {})
+                }
+            }
+        }.use { scene ->
+            scene.render().close()
+            val rows = scene.semanticsOwners.sumOf { countText(it.rootSemanticsNode, track.title) }
+            assertTrue("Expected both occurrences, found $rows", rows >= 2)
+        }
+    }
+
+    @Test fun sortedRowsKeepTheSavedOccurrenceOfRepeatedTracks() {
+        val first = Track("repeat", "Repeated recording", "Artist", videoUrl = "", durationMs = 200_000)
+        val other = Track("other", "Other recording", "Artist", videoUrl = "", durationMs = 180_000)
+        val rows = sortedPlaylistRows(listOf(first, other, first), PlaylistTrackSort.NewestFirst)
+        assertEquals(listOf("repeat" to 1, "other" to 0, "repeat" to 0), rows.map { it.first.id to it.second })
+    }
+
+    private fun countText(node: SemanticsNode, text: String): Int {
+        val own = if (node.config.getOrNull(SemanticsProperties.Text)?.any { it.text == text } == true) 1 else 0
+        return own + node.children.sumOf { countText(it, text) }
     }
 
     private fun findDescription(node: SemanticsNode, label: String): SemanticsNode? {

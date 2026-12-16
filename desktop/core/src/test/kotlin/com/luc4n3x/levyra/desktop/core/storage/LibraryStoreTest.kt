@@ -92,6 +92,22 @@ class LibraryStoreTest {
     }
 
     @Test
+    fun `addToPlaylist reports the added count and honors the duplicates policy`() {
+        val store = newStore()
+        val playlistId = store.createPlaylist("Weekly")
+        val other = track.copy(id = "def")
+
+        assertEquals(2, store.addToPlaylist(playlistId, listOf(track, track, other)))
+        assertEquals(0, store.addToPlaylist(playlistId, listOf(track), skipDuplicates = true))
+        assertEquals(1, store.addToPlaylist(playlistId, listOf(track), skipDuplicates = false))
+        assertEquals(3, store.current.playlists.single().tracks.size)
+        assertEquals(0, store.addToPlaylist("missing", listOf(track)))
+
+        store.removeFromPlaylist(playlistId, track.id, occurrence = 1)
+        assertEquals(listOf(track.id, other.id), store.current.playlists.single().tracks.map { it.id })
+    }
+
+    @Test
     fun `history keeps the latest entry first without duplicates`() {
         var now = 10L
         val store = newStore { now }

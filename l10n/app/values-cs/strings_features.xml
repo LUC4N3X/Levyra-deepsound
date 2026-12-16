@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Přijmout {count} návrhů</string>
     <string name="playlist_import_hub_merged_note">{count} opakovaných položek bude přidáno jednou</string>
     <string name="playlist_import_hub_playlist_name">Název playlistu</string>
+    <string name="playlist_import_hub_import_into_existing">Importovat do existujícího playlistu</string>
+    <string name="playlist_import_hub_existing_target">Import do {name}</string>
+    <string name="playlist_import_hub_change_target">Změnit</string>
+    <string name="playlist_import_hub_import_duplicates_add">Přesto přidat duplicity</string>
+    <string name="playlist_import_hub_existing_picker_title">Vyberte playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">Přeskočeno {count} skladeb, které už v playlistu jsou</string>
     <string name="playlist_import_hub_sheet_source">Ve zdroji</string>
     <string name="playlist_import_hub_sheet_selected">Vybráno</string>
     <string name="playlist_import_hub_sheet_alternatives">Další kandidáti</string>

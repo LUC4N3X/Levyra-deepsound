@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Akceptuj {count} sugestii</string>
     <string name="playlist_import_hub_merged_note">{count} powtórzonych pozycji zostanie dodanych raz</string>
     <string name="playlist_import_hub_playlist_name">Nazwa playlisty</string>
+    <string name="playlist_import_hub_import_into_existing">Importuj do istniejącej playlisty</string>
+    <string name="playlist_import_hub_existing_target">Import do {name}</string>
+    <string name="playlist_import_hub_change_target">Zmień</string>
+    <string name="playlist_import_hub_import_duplicates_add">Dodaj duplikaty mimo to</string>
+    <string name="playlist_import_hub_existing_picker_title">Wybierz playlistę</string>
+    <string name="playlist_import_hub_summary_duplicates">Pominięto {count} już obecnych w playliście</string>
     <string name="playlist_import_hub_sheet_source">W źródle</string>
     <string name="playlist_import_hub_sheet_selected">Wybrane</string>
     <string name="playlist_import_hub_sheet_alternatives">Inni kandydaci</string>

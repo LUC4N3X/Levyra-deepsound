@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">אישור {count} הצעות</string>
     <string name="playlist_import_hub_merged_note">{count} רשומות חוזרות יתווספו פעם אחת</string>
     <string name="playlist_import_hub_playlist_name">שם הפלייליסט</string>
+    <string name="playlist_import_hub_import_into_existing">ייבוא לפלייליסט קיים</string>
+    <string name="playlist_import_hub_existing_target">מייבא אל {name}</string>
+    <string name="playlist_import_hub_change_target">שינוי</string>
+    <string name="playlist_import_hub_import_duplicates_add">להוסיף כפילויות בכל זאת</string>
+    <string name="playlist_import_hub_existing_picker_title">בחירת פלייליסט</string>
+    <string name="playlist_import_hub_summary_duplicates">דולגו {count} שכבר נמצאים בפלייליסט</string>
     <string name="playlist_import_hub_sheet_source">במקור</string>
     <string name="playlist_import_hub_sheet_selected">נבחר</string>
     <string name="playlist_import_hub_sheet_alternatives">מועמדים נוספים</string>

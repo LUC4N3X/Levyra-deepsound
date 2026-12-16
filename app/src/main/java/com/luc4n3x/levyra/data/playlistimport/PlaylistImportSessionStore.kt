@@ -44,7 +44,11 @@ data class PlaylistImportSession(
     val playlistName: String,
     val entries: List<ImportEntry>,
     val tracks: Map<String, Track>,
-    val committedPlaylistId: String? = null
+    val committedPlaylistId: String? = null,
+    val targetPlaylistId: String? = null,
+    val targetPlaylistName: String = "",
+    val importDuplicates: Boolean = false,
+    val committedEntries: Map<Int, Set<String>> = emptyMap()
 )
 
 data class PlaylistImportSessionSummary(
@@ -178,6 +182,10 @@ internal object PlaylistImportSessionCodec {
         .put("preference", session.preference.name)
         .put("playlistName", session.playlistName)
         .put("committedPlaylistId", session.committedPlaylistId ?: JSONObject.NULL)
+        .put("targetPlaylistId", session.targetPlaylistId ?: JSONObject.NULL)
+        .put("targetPlaylistName", session.targetPlaylistName)
+        .put("importDuplicates", session.importDuplicates)
+        .put("committedEntries", JSONObject().apply { session.committedEntries.forEach { (position, ids) -> put(position.toString(), JSONArray(ids.toList())) } })
         .put("descriptor", encodeDescriptor(session.descriptor))
         .put("completeness", encodeCompleteness(session.completeness))
         .put("entries", JSONArray().apply { session.entries.forEach { put(encodeEntry(it)) } })
@@ -201,7 +209,16 @@ internal object PlaylistImportSessionCodec {
             playlistName = json.optString("playlistName"),
             entries = List(entriesJson.length()) { decodeEntry(entriesJson.getJSONObject(it)) },
             tracks = tracks,
-            committedPlaylistId = json.optString("committedPlaylistId").takeIf { !json.isNull("committedPlaylistId") && it.isNotBlank() }
+            committedPlaylistId = json.optString("committedPlaylistId").takeIf { !json.isNull("committedPlaylistId") && it.isNotBlank() },
+            targetPlaylistId = json.optString("targetPlaylistId").takeIf { !json.isNull("targetPlaylistId") && it.isNotBlank() },
+            targetPlaylistName = json.optString("targetPlaylistName"),
+            importDuplicates = json.optBoolean("importDuplicates", false),
+            committedEntries = json.optJSONObject("committedEntries")?.let { written ->
+                written.keys().asSequence().mapNotNull { key ->
+                    val ids = written.getJSONArray(key)
+                    key.toIntOrNull()?.let { it to (0 until ids.length()).map(ids::getString).toSet() }
+                }.toMap()
+            }.orEmpty()
         )
     }
 
