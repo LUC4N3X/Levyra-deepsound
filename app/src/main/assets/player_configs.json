@@ -544,6 +544,9 @@
     "7b29c0e6": { "sig": "Ro(2,4215,INPUT)", "nClass": "tG", "sts": 20797, "aliases": ["516b1817"] },
     "6ec13a02": { "sig": "$h(19,6687,INPUT)", "nClass": "Zh", "sts": 20798, "aliases": ["64f585ca"] },
     "75013312": { "sig": "Zj(19,6687,INPUT)", "nClass": "Yj", "sts": 20798, "aliases": ["6f46a3e1"] },
-    "1ba5f3ca": { "sig": "Al(1,4046,INPUT)", "nClass": "$d", "sts": 20801, "aliases": [] }
+    "1ba5f3ca": { "sig": "Al(1,4046,INPUT)", "nClass": "$d", "sts": 20801, "aliases": [] },
+    "3071538c": { "sig": "qm(1,1941,INPUT)", "nClass": "ro", "sts": 20802, "aliases": ["75eabf07"] },
+    "dc35a878": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["b3515587"] },
+    "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] }
   }
 }
