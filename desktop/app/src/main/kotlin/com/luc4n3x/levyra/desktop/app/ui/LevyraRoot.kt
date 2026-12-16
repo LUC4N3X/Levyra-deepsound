@@ -170,6 +170,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
     var pendingFileImport by remember { mutableStateOf<PendingFileImport?>(null) }
     var importAddDuplicates by remember { mutableStateOf(false) }
     var newPlaylistName by remember { mutableStateOf("") }
+    var importPlaylistName by remember { mutableStateOf("") }
     var vlcStatus by remember { mutableStateOf("") }
     var navCompactOverride by remember { mutableStateOf<Boolean?>(null) }
 
@@ -532,7 +533,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                                 model.notify(strings.searchNoResults)
                                                                 return@launch
                                                             }
-                                                            newPlaylistName = ""
+                                                            importPlaylistName = ""
                                                             importAddDuplicates = false
                                                             pendingFileImport = PendingFileImport(
                                                                 tracks = tracks,
@@ -892,8 +893,8 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                             )
                                         }
                                         OutlinedTextField(
-                                            value = newPlaylistName,
-                                            onValueChange = { newPlaylistName = it },
+                                            value = importPlaylistName,
+                                            onValueChange = { importPlaylistName = it },
                                             label = { Text(strings.playlistName) },
                                             singleLine = true,
                                             modifier = Modifier.fillMaxWidth().tracksTextInputFocus()
@@ -903,9 +904,9 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                 confirmButton = {
                                     Button(
                                         onClick = {
-                                            val name = newPlaylistName.ifBlank { fileImport.suggestedName }
+                                            val name = importPlaylistName.ifBlank { fileImport.suggestedName }
                                             val skipDuplicates = !importAddDuplicates
-                                            newPlaylistName = ""
+                                            importPlaylistName = ""
                                             pendingFileImport = null
                                             scope.launch {
                                                 val added = withContext(Dispatchers.IO) {
@@ -918,7 +919,7 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     .onFailure {
                                                         model.notify(LevyraL10n.app(strings.languageCode)["playlist_import_hub_failure_title"])
                                                         if (pendingFileImport == null) {
-                                                            newPlaylistName = name
+                                                            importPlaylistName = name
                                                             pendingFileImport = fileImport
                                                         }
                                                     }
