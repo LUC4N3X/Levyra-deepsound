@@ -257,7 +257,7 @@ class PlaylistImportController(
     }
 
     fun setImportDuplicates(value: Boolean) {
-        if (_state.value.busy) return
+        if (targetLocked()) return
         session = session?.copy(importDuplicates = value)
         _state.update { it.copy(importDuplicates = value) }
         schedulePersist()

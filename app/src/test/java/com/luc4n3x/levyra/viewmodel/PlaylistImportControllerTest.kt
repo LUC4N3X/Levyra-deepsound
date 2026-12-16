@@ -243,6 +243,23 @@ class PlaylistImportControllerTest {
     }
 
     @Test
+    fun `the duplicates policy cannot change after the first write`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { setImportDuplicates(true) }
+        assertFalse(controller.state.value.importDuplicates)
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        assertTrue(gateway.appends.last().third)
+        act { finish() }
+    }
+
+    @Test
     fun `entries resolved after the first import are appended with the duplicates policy`() {
         act { open() }
         importToReview(PLAYLIST_A)

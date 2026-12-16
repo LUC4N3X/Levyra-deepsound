@@ -171,7 +171,7 @@ private fun ReviewList(
                             FilterChip(
                                 selected = state.importDuplicates,
                                 onClick = { controller.setImportDuplicates(!state.importDuplicates) },
-                                enabled = !saving,
+                                enabled = !saving && !state.targetLocked,
                                 label = { Text(copy["importDuplicatesAdd"], maxLines = 1) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                                 colors = FilterChipDefaults.filterChipColors(
