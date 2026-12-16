@@ -1385,8 +1385,28 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         observeSimilarSongsSeed()
         observeConnectivity()
-        val favorites = favoritesStore.load()
-        val favoriteTimestamps = favoritesStore.loadTimestamps()
+        val startupFavorites = viewModelScope.async {
+            val favorites = favoriteMutationMutex.withLock {
+                try {
+                    val stored = favoritesStore.loadSuspending()
+                    val storedTimestamps = favoritesStore.loadTimestampsSuspending()
+                    _state.update {
+                        it.copy(
+                            favorites = stored,
+                            favoriteIds = stored.map { fav -> fav.id }.toSet(),
+                            favoriteTimestamps = storedTimestamps
+                        )
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Timber.w(error, "Startup favorites load failed")
+                }
+                _state.value.favorites
+            }
+            favoritesController.refreshForgottenFavorites()
+            favorites
+        }
         val settings = startupSettings
         val repairedRecentSearches = LevyraPersonalOrbit.repairStoredHistory(settings.recentSearches)
         val instantSnapshot = homeSnapshotCache.load(settings.languageCode)
@@ -1426,9 +1446,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 .ifEmpty { preferences.loadPersonalOrbitTracks(settings.languageCode) },
             settings.languageCode
         )
-        val startupOrbitSeed = mergeTracks(rawCachedOrbitTracks + repairedRecentSearches + favorites, startupHomeTracks + startupCharts)
         val cachedOrbitTracks = rawCachedOrbitTracks.take(LevyraPersonalOrbit.DISPLAY_LIMIT)
-        val initialTracks = mergeTracks(cachedOrbitTracks + repairedRecentSearches + favorites, startupHomeTracks + startupCharts)
+        val initialTracks = mergeTracks(cachedOrbitTracks + repairedRecentSearches, startupHomeTracks + startupCharts)
         val startupAlbums = preferences.loadHomeAlbums(settings.languageCode)
         val initialQueue = moodEngine.buildQueue(startupMoods.firstOrNull(), initialTracks)
         val restoredTrack = settings.lastTrack
@@ -1439,9 +1458,6 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         resolver.setAudioQuality(settings.audioQuality)
         _state.update {
             it.copy(
-                favorites = favorites,
-                favoriteIds = favorites.map { fav -> fav.id }.toSet(),
-                favoriteTimestamps = favoriteTimestamps,
                 recentSearches = repairedRecentSearches,
                 personalOrbitTracks = cachedOrbitTracks,
                 homeSections = startupHomeSections,
@@ -1484,6 +1500,8 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             )
         }
         val startupTrackRanking = viewModelScope.async(Dispatchers.Default) {
+            val favorites = startupFavorites.await()
+            val startupOrbitSeed = mergeTracks(rawCachedOrbitTracks + repairedRecentSearches + favorites, startupHomeTracks + startupCharts)
             val rankedOrbit = LevyraPersonalOrbit.build(
                 currentTrack = null,
                 recentSearches = repairedRecentSearches,
@@ -1507,6 +1525,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch(Dispatchers.Default) {
             val (rankedOrbit, rankedTracks) = startupTrackRanking.await()
+            val favorites = startupFavorites.await()
             val instantAlbums = instantAlbumRecommendationsFromTracks(
                 primary = repairedRecentSearches + favorites,
                 secondary = rankedOrbit + rankedTracks,
