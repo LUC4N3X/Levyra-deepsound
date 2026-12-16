@@ -45,7 +45,8 @@ class StartupFavoritesMainThreadContractTest {
 
         assertTrue(ranking.trimStart().startsWith("val favorites = startupFavorites.await()"))
         assertTrue(albums.trimStart().startsWith("val favorites = startupFavorites.await()"))
-        assertTrue(pulse.trim() == "startupFavorites.await()")
+        assertTrue(pulse.trim().startsWith("startupFavorites.await()"))
+        assertTrue(pulse.contains("listeningPulseRefreshJob?.join()"))
         assertFalse(restore.contains("startupFavorites"))
         assertFalse(restore.contains("startupTrackRanking"))
     }

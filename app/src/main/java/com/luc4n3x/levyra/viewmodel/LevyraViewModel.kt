@@ -1796,6 +1796,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch {
             startupFavorites.await()
+            while (listeningPulseRefreshJob?.isActive == true) listeningPulseRefreshJob?.join()
             refreshListeningPulse(force = true)
         }
         viewModelScope.launch {
