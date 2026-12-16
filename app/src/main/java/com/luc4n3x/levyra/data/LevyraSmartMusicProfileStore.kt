@@ -21,7 +21,7 @@ class LevyraSmartMusicProfileStore(context: Context) {
     private val file = AtomicFile(File(context.applicationContext.filesDir, "levyra_smart_music_profile.json"))
 
     fun load(): SmartMusicProfile = synchronized(profileFileLock) {
-        readProfile()
+        (readMutableProfile() ?: MutableProfile()).toStable()
     }
 
     fun recordPlayback(track: Track): SmartMusicProfile = mutate { profile ->
@@ -54,7 +54,7 @@ class LevyraSmartMusicProfileStore(context: Context) {
     }
 
     private fun mutate(block: (MutableProfile) -> Unit): SmartMusicProfile = synchronized(profileFileLock) {
-        val profile = readMutableProfile()
+        val profile = readMutableProfile() ?: throw IOException("Smart music profile is not readable")
         block(profile)
         profile.lastUpdated = System.currentTimeMillis()
         val stable = profile.toStable()
@@ -86,11 +86,17 @@ class LevyraSmartMusicProfileStore(context: Context) {
         if (next == 0) target.remove(key) else target[key] = next.coerceAtMost(9999)
     }
 
-    private fun readProfile(): SmartMusicProfile = readMutableProfile().toStable()
-
-    private fun readMutableProfile(): MutableProfile {
+    private fun readMutableProfile(): MutableProfile? {
+        val raw = try {
+            file.readFully().toString(Charsets.UTF_8)
+        } catch (missing: FileNotFoundException) {
+            return MutableProfile()
+        } catch (error: IOException) {
+            Timber.w(error, "Smart music profile read failed")
+            return null
+        }
         return runCatching {
-            val root = JSONObject(file.readFully().toString(Charsets.UTF_8))
+            val root = JSONObject(raw)
             MutableProfile(
                 plays = root.optInt("plays", 0),
                 completedPlays = root.optInt("completedPlays", 0),
@@ -103,8 +109,9 @@ class LevyraSmartMusicProfileStore(context: Context) {
                 lastUpdated = root.optLong("lastUpdated", 0L)
             )
         }.getOrElse { error ->
-            if (error !is FileNotFoundException) Timber.w(error, "Smart music profile restore failed")
-            MutableProfile()
+            Timber.w(error, "Smart music profile restore failed")
+            val base = file.baseFile
+            if (base.renameTo(File("${base.path}.invalid-${System.currentTimeMillis()}"))) MutableProfile() else null
         }
     }
 
