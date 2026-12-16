@@ -251,6 +251,55 @@ class CrashReportingTest {
         assertEquals("2m5s", formatCrashAge(125_000))
     }
 
+    @Test fun trailCollapsesRepeatedEventsAndKeepsTheLatestMemory() {
+        var now = 0L
+        var java = 100
+        val trail = CrashTrail(capacity = 3, memory = { "java $java MB" }) { now }
+        trail.record("screen Home -> Player")
+        repeat(7) { trail.record("playback service start no action, ongoing=true"); java += 10; now += 100 }
+        now += 2_000
+        trail.record("screen Player -> Lyrics over Player")
+        assertEquals(
+            "-2s screen Home -> Player [java 100 MB]\n" +
+                "-2s playback service start no action, ongoing=true (x7) [java 160 MB]\n" +
+                "-0s screen Player -> Lyrics over Player [java 170 MB]",
+            trail.format()
+        )
+    }
+
+    @Test fun memoryTimelineKeepsTheSessionBaselineAndOneSamplePerInterval() {
+        var now = 0L
+        val timeline = MemoryTimeline(capacity = 3, intervalMs = 60_000) { now }
+        assertNull(timeline.format())
+        listOf(40, 41, 90, 150, 240).forEach { java ->
+            timeline.offer("java $java MB")
+            now += if (java == 40) 30_000 else 60_000
+        }
+        assertEquals("  -4m30s java 40 MB\n  -2m0s java 150 MB\n  -1m0s java 240 MB", timeline.format())
+    }
+
+    @Test fun memoryOwnersNameWhatHoldsMemory() {
+        assertEquals(
+            "pss java 254 MB, native 991 MB, graphics 40 MB; threads 143; image cache 120/256 MB; " +
+                "main activity 1 live, 2 destroyed still referenced",
+            formatMemoryOwners(
+                MemoryOwners(
+                    pssKb = listOf("java" to 260_096L, "native" to 1_014_784L, "graphics" to 40_960L),
+                    threads = 143,
+                    imageCacheBytes = 120L * 1024 * 1024,
+                    imageCacheMaxBytes = 256L * 1024 * 1024,
+                    liveActivities = 1,
+                    destroyedActivities = 2
+                )
+            )
+        )
+        assertEquals(
+            "main activity 0 live, 0 destroyed still referenced",
+            formatMemoryOwners(MemoryOwners(emptyList(), null, null, null, 0, 0))
+        )
+        assertEquals("java 254 MB, native 991 MB", formatMemorySample(254L * 1024 * 1024, 991L * 1024 * 1024))
+    }
+
     @Test fun wrappedCrashNamesTheRootCauseBeforeTheTrace() {
         val root = IllegalArgumentException("cannot use a recycled source in createBitmap")
         val body = report(error = RuntimeException("artwork failed", IllegalStateException("decode", root))).body

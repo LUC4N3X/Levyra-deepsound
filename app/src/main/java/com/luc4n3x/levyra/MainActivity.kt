@@ -157,7 +157,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ForegroundUiPriority.boost()
         super.onCreate(savedInstanceState)
-        CrashReporting.recordActivityCreated(restored = savedInstanceState != null)
+        CrashReporting.recordActivityCreated(this, restored = savedInstanceState != null)
         if (savedInstanceState == null) showPendingCrashReport()
         applyOrientationPolicy()
         configureFastImageLoader()

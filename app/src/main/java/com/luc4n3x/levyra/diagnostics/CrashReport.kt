@@ -117,6 +117,29 @@ internal fun formatMemorySnapshot(
     }
 }
 
+internal fun formatMemorySample(javaUsedBytes: Long, nativeBytes: Long): String =
+    "java ${javaUsedBytes / (1024L * 1024L)} MB, native ${nativeBytes / (1024L * 1024L)} MB"
+
+internal data class MemoryOwners(
+    val pssKb: List<Pair<String, Long>>,
+    val threads: Int?,
+    val imageCacheBytes: Long?,
+    val imageCacheMaxBytes: Long?,
+    val liveActivities: Int,
+    val destroyedActivities: Int
+)
+
+internal fun formatMemoryOwners(owners: MemoryOwners): String = buildList {
+    owners.pssKb.takeIf { it.isNotEmpty() }?.let { pss ->
+        add("pss " + pss.joinToString(", ") { (name, kb) -> "$name ${kb / 1024L} MB" })
+    }
+    owners.threads?.let { add("threads $it") }
+    if (owners.imageCacheBytes != null && owners.imageCacheMaxBytes != null) {
+        add("image cache ${owners.imageCacheBytes / (1024L * 1024L)}/${owners.imageCacheMaxBytes / (1024L * 1024L)} MB")
+    }
+    add("main activity ${owners.liveActivities} live, ${owners.destroyedActivities} destroyed still referenced")
+}.joinToString("; ")
+
 internal fun formatExitMemory(pssKb: Long, rssKb: Long): String {
     fun mb(kb: Long) = if (kb > 0) "${kb / 1024L} MB" else "not recorded"
     return "PSS ${mb(pssKb)}, RSS ${mb(rssKb)} at exit (heap breakdown and device memory not recorded)"

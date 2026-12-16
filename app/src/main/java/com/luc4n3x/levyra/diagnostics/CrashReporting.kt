@@ -1,11 +1,13 @@
 package com.luc4n3x.levyra.diagnostics
 
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.DeadSystemException
+import android.os.Debug
 import android.os.Process
 import android.os.SystemClock
 import androidx.media3.common.util.UnstableApi
@@ -13,6 +15,7 @@ import com.luc4n3x.levyra.BuildConfig
 import com.luc4n3x.levyra.player.PlaybackDiagnosticHistory
 import com.luc4n3x.levyra.player.redactDiagnosticText
 import java.io.File
+import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
@@ -27,7 +30,9 @@ internal object CrashReporting {
     val presentation: CrashPresentation get() = currentContext.presentation
     private val reportScreens = AtomicInteger()
     private val sequence = AtomicInteger(Process.myPid())
-    private val trail = CrashTrail(capacity = 16, clock = SystemClock::elapsedRealtime)
+    private val memoryTimeline = MemoryTimeline(capacity = 30, intervalMs = 60_000L, clock = SystemClock::elapsedRealtime)
+    private val trail = CrashTrail(capacity = 24, memory = ::sampleMemory, clock = SystemClock::elapsedRealtime)
+    private val activities = mutableListOf<WeakReference<Activity>>()
     @Volatile private var appContext: Context? = null
     @Volatile private var environment: CrashEnvironment? = null
     private val sessionWritePending = AtomicBoolean()
@@ -166,7 +171,13 @@ internal object CrashReporting {
                     CrashSession.write(
                         sessionDirectory(context),
                         Process.myPid(),
-                        CrashSession(System.currentTimeMillis(), snapshot.screen, snapshot.skin, trail.format(), PlaybackDiagnosticHistory.snapshot())
+                        CrashSession(
+                            System.currentTimeMillis(),
+                            snapshot.screen,
+                            snapshot.skin,
+                            trail.format() + memoryTimeline.format()?.let { "\nmemory_timeline:\n$it" }.orEmpty(),
+                            PlaybackDiagnosticHistory.snapshot()
+                        )
                     )
                 }
             }
@@ -182,8 +193,18 @@ internal object CrashReporting {
             ?: CrashContext(presentation = currentContext.presentation, runtime = runtime)
     }
 
-    fun recordActivityCreated(restored: Boolean) =
+    fun recordActivityCreated(activity: Activity, restored: Boolean) {
+        synchronized(activities) {
+            activities.removeAll { it.get() == null }
+            activities += WeakReference(activity)
+        }
         record(if (restored) "activity recreated from saved state" else "activity created")
+    }
+
+    private fun sampleMemory(): String? = runCatching {
+        val runtime = Runtime.getRuntime()
+        formatMemorySample(runtime.totalMemory() - runtime.freeMemory(), Debug.getNativeHeapAllocatedSize())
+    }.getOrNull()?.also(memoryTimeline::offer)
 
     fun describe(configuration: Configuration): String {
         val orientation = if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) "landscape" else "portrait"
@@ -198,6 +219,8 @@ internal object CrashReporting {
         val context = appContext ?: return@buildString
         appendLine("configuration: ${describe(context.resources.configuration)}")
         memorySnapshot(context)?.let { appendLine("memory: $it") }
+        memoryOwners(context)?.let { appendLine("memory_owners: $it") }
+        memoryTimeline.format()?.let { appendLine("memory_timeline:\n$it") }
         previousProcessExit(context)?.let { appendLine("previous_process_exit: $it") }
     }.trimEnd()
 
@@ -217,6 +240,25 @@ internal object CrashReporting {
         )
     }.getOrNull()
 
+    private fun memoryOwners(context: Context): String? = runCatching {
+        val info = Debug.MemoryInfo().also { Debug.getMemoryInfo(it) }
+        val pss = pssSummaryStats.mapNotNull { (key, label) ->
+            info.getMemoryStat(key)?.toLongOrNull()?.let { label to it }
+        }
+        val imageCache = runCatching { coil3.SingletonImageLoader.get(context).memoryCache }.getOrNull()
+        val tracked = synchronized(activities) { activities.mapNotNull { it.get() } }
+        formatMemoryOwners(
+            MemoryOwners(
+                pssKb = pss,
+                threads = File("/proc/self/task").list()?.size,
+                imageCacheBytes = imageCache?.size,
+                imageCacheMaxBytes = imageCache?.maxSize,
+                liveActivities = tracked.count { !it.isDestroyed },
+                destroyedActivities = tracked.count { it.isDestroyed }
+            )
+        )
+    }.getOrNull()
+
     private fun previousProcessExit(context: Context): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val currentProcess = android.app.Application.getProcessName()
@@ -228,6 +270,16 @@ internal object CrashReporting {
         val reason = exitReasonNames[exit.reason] ?: "reason ${exit.reason}"
         return "$reason in ${exit.processName}, ${formatCrashAge(System.currentTimeMillis() - exit.timestamp)} ago"
     }
+
+    private val pssSummaryStats = listOf(
+        "summary.java-heap" to "java",
+        "summary.native-heap" to "native",
+        "summary.graphics" to "graphics",
+        "summary.code" to "code",
+        "summary.stack" to "stack",
+        "summary.private-other" to "other",
+        "summary.total-pss" to "total"
+    )
 
     private const val FIRST_EXIT_SCAN_WINDOW_MS = 3L * 24L * 60L * 60L * 1000L
     private const val MAX_EXIT_TRACE_BYTES = 262_144
