@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Hyväksy {count} ehdotusta</string>
     <string name="playlist_import_hub_merged_note">{count} toistuvaa merkintää lisätään kerran</string>
     <string name="playlist_import_hub_playlist_name">Soittolistan nimi</string>
+    <string name="playlist_import_hub_import_into_existing">Tuo olemassa olevaan soittolistaan</string>
+    <string name="playlist_import_hub_existing_target">Tuodaan soittolistaan {name}</string>
+    <string name="playlist_import_hub_change_target">Vaihda</string>
+    <string name="playlist_import_hub_import_duplicates_add">Lisää kaksoiskappaleet silti</string>
+    <string name="playlist_import_hub_existing_picker_title">Valitse soittolista</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} jo soittolistalla ollutta ohitettiin</string>
     <string name="playlist_import_hub_sheet_source">Lähteessä</string>
     <string name="playlist_import_hub_sheet_selected">Valittu</string>
     <string name="playlist_import_hub_sheet_alternatives">Muut ehdokkaat</string>

@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Tanggapin ang {count} mungkahi</string>
     <string name="playlist_import_hub_merged_note">Isang beses lang idadagdag ang {count} umuulit na entry</string>
     <string name="playlist_import_hub_playlist_name">Pangalan ng playlist</string>
+    <string name="playlist_import_hub_import_into_existing">I-import sa kasalukuyang playlist</string>
+    <string name="playlist_import_hub_existing_target">Ini-import sa {name}</string>
+    <string name="playlist_import_hub_change_target">Palitan</string>
+    <string name="playlist_import_hub_import_duplicates_add">Idagdag pa rin ang mga duplicate</string>
+    <string name="playlist_import_hub_existing_picker_title">Pumili ng playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} na nasa playlist na ang nilaktawan</string>
     <string name="playlist_import_hub_sheet_source">Sa source</string>
     <string name="playlist_import_hub_sheet_selected">Napili</string>
     <string name="playlist_import_hub_sheet_alternatives">Ibang kandidato</string>

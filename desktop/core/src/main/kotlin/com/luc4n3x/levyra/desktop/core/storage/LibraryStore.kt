@@ -158,13 +158,14 @@ class LibraryStore(
         return added
     }
 
-    fun removeFromPlaylist(playlistId: String, trackId: String) = mutate { data ->
+    fun removeFromPlaylist(playlistId: String, trackId: String, occurrence: Int = 0) = mutate { data ->
         data.copy(
             playlists = data.playlists.map { playlist ->
                 if (playlist.id != playlistId) {
                     playlist
                 } else {
-                    playlist.copy(tracks = playlist.tracks.filterNot { it.id == trackId })
+                    val index = playlist.tracks.withIndex().filter { it.value.id == trackId }.getOrNull(occurrence)?.index
+                    if (index == null) playlist else playlist.copy(tracks = playlist.tracks.filterIndexed { i, _ -> i != index })
                 }
             }
         )

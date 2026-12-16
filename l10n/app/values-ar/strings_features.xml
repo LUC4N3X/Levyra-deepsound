@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">قبول {count} اقتراح</string>
     <string name="playlist_import_hub_merged_note">ستُضاف {count} إدخالات مكررة مرة واحدة</string>
     <string name="playlist_import_hub_playlist_name">اسم القائمة</string>
+    <string name="playlist_import_hub_import_into_existing">استيراد إلى قائمة موجودة</string>
+    <string name="playlist_import_hub_existing_target">الاستيراد إلى {name}</string>
+    <string name="playlist_import_hub_change_target">تغيير</string>
+    <string name="playlist_import_hub_import_duplicates_add">إضافة المكررات على أي حال</string>
+    <string name="playlist_import_hub_existing_picker_title">اختر قائمة</string>
+    <string name="playlist_import_hub_summary_duplicates">تم تخطي {count} موجودة بالفعل في القائمة</string>
     <string name="playlist_import_hub_sheet_source">في المصدر</string>
     <string name="playlist_import_hub_sheet_selected">المحدد</string>
     <string name="playlist_import_hub_sheet_alternatives">مرشحون آخرون</string>

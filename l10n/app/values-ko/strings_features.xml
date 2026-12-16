@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">제안 {count}개 수락</string>
     <string name="playlist_import_hub_merged_note">반복 항목 {count}개는 한 번만 추가됩니다</string>
     <string name="playlist_import_hub_playlist_name">플레이리스트 이름</string>
+    <string name="playlist_import_hub_import_into_existing">기존 플레이리스트로 가져오기</string>
+    <string name="playlist_import_hub_existing_target">{name}(으)로 가져오는 중</string>
+    <string name="playlist_import_hub_change_target">변경</string>
+    <string name="playlist_import_hub_import_duplicates_add">중복 항목도 추가</string>
+    <string name="playlist_import_hub_existing_picker_title">플레이리스트 선택</string>
+    <string name="playlist_import_hub_summary_duplicates">이미 플레이리스트에 있는 {count}곡 건너뜀</string>
     <string name="playlist_import_hub_sheet_source">원본</string>
     <string name="playlist_import_hub_sheet_selected">선택됨</string>
     <string name="playlist_import_hub_sheet_alternatives">다른 후보</string>

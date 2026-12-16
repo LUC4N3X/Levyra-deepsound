@@ -147,6 +147,7 @@ class PlaylistImportController(
 
     private var job: Job? = null
     private var searchJob: Job? = null
+    private var targetJob: Job? = null
     private var persistJob: Job? = null
     private var generation = 0L
     private var fileText: String? = null
@@ -223,26 +224,32 @@ class PlaylistImportController(
     }
 
     fun loadTargetOptions() {
-        job = scope.launch {
+        if (targetLocked()) return
+        targetJob?.cancel()
+        targetJob = scope.launch {
             val options = gateway.existingPlaylists()
             if (options.isNotEmpty()) _state.update { it.copy(targetOptions = options) }
         }
     }
 
     fun clearTargetOptions() {
+        targetJob?.cancel()
         _state.update { it.copy(targetOptions = emptyList()) }
     }
 
     fun selectTarget(option: PlaylistTargetOption) {
+        clearTargetOptions()
+        if (targetLocked()) return
         session = session?.copy(
             targetPlaylistId = option.id,
             targetPlaylistName = option.name
         )
-        _state.update { it.copy(targetPlaylistId = option.id, targetPlaylistName = option.name, targetOptions = emptyList()) }
+        _state.update { it.copy(targetPlaylistId = option.id, targetPlaylistName = option.name) }
         schedulePersist()
     }
 
     fun clearTarget() {
+        if (targetLocked()) return
         session = session?.copy(targetPlaylistId = null, targetPlaylistName = "")
         _state.update { it.copy(targetPlaylistId = null, targetPlaylistName = null) }
         schedulePersist()
@@ -398,8 +405,7 @@ class PlaylistImportController(
     fun confirm() {
         val current = _state.value
         if (current.step != PlaylistImportStep.REVIEW || working.isEmpty()) return
-        val selection = PlaylistImportReview.commitSelection(working)
-        if (selection.isEmpty()) {
+        if (PlaylistImportReview.commitSelection(working).isEmpty()) {
             _state.update { it.copy(failure = PlaylistImportFailureKind.NO_MATCHES) }
             return
         }
@@ -407,29 +413,28 @@ class PlaylistImportController(
         _state.update { it.copy(step = PlaylistImportStep.SAVING, failure = null) }
         job = scope.launch {
             val base = session ?: return@launch
-            val resumeId = base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED }
+            val resumeId = committedTarget(base)
             val targetId = resumeId ?: base.targetPlaylistId
             val playlistId = targetId ?: base.committedPlaylistId ?: UUID.randomUUID().toString()
+            val batch = committableEntries(working).filter { (position, id) -> base.committedEntries[position] != id }
+            val selection = PlaylistImportReview.commitSelection(working.filter { it.identity.position in batch })
             session = base.copy(committedPlaylistId = playlistId)
             try {
                 persistNow()
                 val tracks = selection.map(::trackFor)
-                // A second confirm after fixMissing only carries the newly resolved
-                // entries; anything already committed is in the target now, so reuse
-                // the skip behavior for that run instead of re-adding everything.
-                val recommit = resumeId != null
                 val name = base.targetPlaylistName
                     .takeIf { targetId != null && it.isNotBlank() }
                     ?: current.playlistName.ifBlank { base.descriptor.title }.ifBlank { DEFAULT_NAME }
+                val skipDuplicates = !base.importDuplicates
                 var added = selection.size
                 val committed = if (targetId != null) {
-                    added = gateway.append(targetId, tracks, skipDuplicates = !base.importDuplicates || recommit)
+                    added = gateway.append(targetId, tracks, skipDuplicates)
                     targetId
                 } else {
                     gateway.commit(name, tracks, playlistId).id
                 }
                 if (runGeneration != generation) return@launch
-                session = session?.copy(committedPlaylistId = committed)
+                session = session?.copy(committedPlaylistId = committed, committedEntries = base.committedEntries + batch)
                 persistNow(PlaylistImportPhase.COMMITTED)
                 gateway.playlistsChanged()
                 val counts = PlaylistImportReview.counts(working)
@@ -448,8 +453,8 @@ class PlaylistImportController(
                             manual = counts.manual,
                             mergedRepeats = counts.mergedRepeats,
                             appended = targetId != null,
-                            existingDuplicates = if (targetId != null && !base.importDuplicates) {
-                                selection.size - added - counts.mergedRepeats
+                            existingDuplicates = if (targetId != null && skipDuplicates) {
+                                tracks.distinctBy { it.id }.size - added
                             } else 0
                         )
                     )
@@ -507,6 +512,7 @@ class PlaylistImportController(
     fun finish() {
         generation++
         job?.cancel()
+        targetJob?.cancel()
         clearWorking()
         _state.value = PlaylistImportUiState()
         refreshResumable()
@@ -802,9 +808,20 @@ class PlaylistImportController(
         }
     }
 
+    private fun targetLocked(): Boolean = session?.let(::committedTarget) != null
+
+    private fun committedTarget(base: PlaylistImportSession): String? =
+        base.committedPlaylistId.takeIf { base.phase == PlaylistImportPhase.COMMITTED || base.committedEntries.isNotEmpty() }
+
+    private fun committableEntries(entries: List<ImportEntry>): Map<Int, String> = entries
+        .filter { it.status == ImportEntryStatus.MATCHED }
+        .mapNotNull { entry -> entry.selected?.candidate?.id?.let { entry.identity.position to it } }
+        .toMap()
+
     private fun reset(keepVisible: Boolean) {
         generation++
         job?.cancel()
+        targetJob?.cancel()
         clearWorking()
         _state.update { PlaylistImportUiState(visible = keepVisible, resumable = it.resumable) }
     }

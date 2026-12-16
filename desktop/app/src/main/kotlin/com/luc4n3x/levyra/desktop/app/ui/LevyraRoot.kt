@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -601,9 +603,9 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                             playlist?.let { model.libraryStore.deletePlaylist(it.id) }
                                                             model.navigate(Destination.LIBRARY)
                                                         },
-                                                        onRemoveTrack = { trackId ->
+                                                        onRemoveTrack = { trackId, occurrence ->
                                                             playlist?.let {
-                                                                model.libraryStore.removeFromPlaylist(it.id, trackId)
+                                                                model.libraryStore.removeFromPlaylist(it.id, trackId, occurrence)
                                                             }
                                                         },
                                                         onExport = {
@@ -843,7 +845,10 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                 onDismissRequest = { pendingFileImport = null },
                                 title = { Text(strings.playlistImport) },
                                 text = {
-                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Column(
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier.verticalScroll(rememberScrollState())
+                                    ) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             modifier = Modifier
@@ -869,13 +874,14 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                                     .fillMaxWidth()
                                                     .clip(RoundedCornerShape(9.dp))
                                                     .clickable {
-                                                        val added = model.libraryStore.addToPlaylist(
-                                                            playlist.id,
-                                                            fileImport.tracks,
-                                                            !importAddDuplicates
-                                                        )
-                                                        model.notify(fileImportNotice(fileImport, added, strings))
+                                                        val skipDuplicates = !importAddDuplicates
                                                         pendingFileImport = null
+                                                        scope.launch {
+                                                            val added = withContext(Dispatchers.IO) {
+                                                                model.libraryStore.addToPlaylist(playlist.id, fileImport.tracks, skipDuplicates)
+                                                            }
+                                                            model.notify(fileImportNotice(fileImport, added, strings))
+                                                        }
                                                     }
                                                     .padding(horizontal = 12.dp, vertical = 10.dp)
                                             )
@@ -892,17 +898,17 @@ fun LevyraRoot(model: LevyraAppModel, onExit: () -> Unit) {
                                 confirmButton = {
                                     Button(
                                         onClick = {
-                                            val playlistId = model.libraryStore.createPlaylist(
-                                                newPlaylistName.ifBlank { fileImport.suggestedName }
-                                            )
-                                            val added = model.libraryStore.addToPlaylist(
-                                                playlistId,
-                                                fileImport.tracks,
-                                                !importAddDuplicates
-                                            )
-                                            model.notify(fileImportNotice(fileImport, added, strings))
+                                            val name = newPlaylistName.ifBlank { fileImport.suggestedName }
+                                            val skipDuplicates = !importAddDuplicates
                                             newPlaylistName = ""
                                             pendingFileImport = null
+                                            scope.launch {
+                                                val added = withContext(Dispatchers.IO) {
+                                                    val playlistId = model.libraryStore.createPlaylist(name)
+                                                    model.libraryStore.addToPlaylist(playlistId, fileImport.tracks, skipDuplicates)
+                                                }
+                                                model.notify(fileImportNotice(fileImport, added, strings))
+                                            }
                                         },
                                         enabled = true
                                     ) {

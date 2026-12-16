@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count} öneriyi kabul et</string>
     <string name="playlist_import_hub_merged_note">{count} tekrarlanan kayıt bir kez eklenecek</string>
     <string name="playlist_import_hub_playlist_name">Liste adı</string>
+    <string name="playlist_import_hub_import_into_existing">Mevcut bir listeye aktar</string>
+    <string name="playlist_import_hub_existing_target">{name} listesine aktarılıyor</string>
+    <string name="playlist_import_hub_change_target">Değiştir</string>
+    <string name="playlist_import_hub_import_duplicates_add">Yinelenenleri yine de ekle</string>
+    <string name="playlist_import_hub_existing_picker_title">Bir liste seç</string>
+    <string name="playlist_import_hub_summary_duplicates">Listede zaten olan {count} parça atlandı</string>
     <string name="playlist_import_hub_sheet_source">Kaynakta</string>
     <string name="playlist_import_hub_sheet_selected">Seçilen</string>
     <string name="playlist_import_hub_sheet_alternatives">Diğer adaylar</string>

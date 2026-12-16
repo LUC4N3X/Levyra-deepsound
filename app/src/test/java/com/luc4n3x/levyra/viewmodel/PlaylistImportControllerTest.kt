@@ -182,7 +182,7 @@ class PlaylistImportControllerTest {
     }
 
     @Test
-    fun `reconfirming after fixMissing reuses the skip policy instead of re-adding everything`() {
+    fun `reconfirming after fixMissing does not write already imported entries again`() {
         act { open() }
         importToReview(PLAYLIST_A)
         act { loadTargetOptions() }
@@ -197,8 +197,94 @@ class PlaylistImportControllerTest {
         val summary = await { it.step == PlaylistImportStep.SUMMARY }
         assertEquals(2, gateway.appends.size)
         assertTrue(requireNotNull(summary.summary).appended)
-        assertTrue(gateway.appends.last().third)
-        assertEquals(0, requireNotNull(summary.summary).existingDuplicates)
+        assertTrue(gateway.appends.last().second.isEmpty())
+        assertFalse(gateway.appends.last().third)
+        assertEquals(listOf("a1"), gateway.playlists["existing-1"])
+        assertEquals(0, requireNotNull(summary.summary).imported)
+        act { finish() }
+    }
+
+    @Test
+    fun `entries resolved after the first import are appended with the duplicates policy`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")); setImportDuplicates(true) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { chooseManual(1, candidate("a1", "Song A1")) }
+        await { it.counts.matched == 2 }
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(listOf("a1"), gateway.appends.last().second)
+        assertFalse(gateway.appends.last().third)
+        assertEquals(listOf("a1", "a1"), gateway.playlists["existing-1"])
+        assertEquals(1, requireNotNull(summary.summary).imported)
+        act { finish() }
+    }
+
+    @Test
+    fun `repeats inside the source are not reported as already in the target`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { chooseManual(1, candidate("a1", "Song A1")); selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(listOf("a1", "a1"), gateway.appends.single().second)
+        assertTrue(gateway.appends.single().third)
+        val report = requireNotNull(summary.summary)
+        assertEquals(1, report.imported)
+        assertEquals(0, report.existingDuplicates)
+        act { finish() }
+    }
+
+    @Test
+    fun `entries already in the target are reported as skipped duplicates`() {
+        gateway.playlists["existing-1"] = mutableListOf("a1")
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { chooseManual(1, candidate("a1", "Song A1")); selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        val report = requireNotNull(summary.summary)
+        assertEquals(0, report.imported)
+        assertEquals(1, report.existingDuplicates)
+        act { finish() }
+    }
+
+    @Test
+    fun `the target is locked once the import has been written`() {
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { selectTarget(PlaylistTargetOption("existing-1", "Weekly")) }
+        act { confirm() }
+        await { it.step == PlaylistImportStep.SUMMARY }
+        act { fixMissing() }
+        await { it.step == PlaylistImportStep.REVIEW }
+        act { selectTarget(PlaylistTargetOption("existing-2", "Focus")); clearTarget(); loadTargetOptions() }
+        val locked = controller.state.value
+        assertEquals("existing-1", locked.targetPlaylistId)
+        assertEquals("Weekly", locked.targetPlaylistName)
+        assertTrue(locked.targetOptions.isEmpty())
+        act { confirm() }
+        val summary = await { it.step == PlaylistImportStep.SUMMARY }
+        assertEquals(listOf("existing-1", "existing-1"), gateway.appends.map { it.first })
+        assertEquals("Weekly", requireNotNull(summary.summary).playlistName)
+        act { finish() }
+    }
+
+    @Test
+    fun `a picker load that finishes after the picker closed does not reopen it`() {
+        val gate = CompletableDeferred<Unit>()
+        gateway.optionsGate = gate
+        act { open() }
+        importToReview(PLAYLIST_A)
+        act { loadTargetOptions() }
+        act { clearTargetOptions() }
+        gate.complete(Unit)
+        act { }
+        assertTrue(controller.state.value.targetOptions.isEmpty())
         act { finish() }
     }
 
@@ -383,7 +469,9 @@ class PlaylistImportControllerTest {
     private class FakeGateway : PlaylistImportGateway {
         val commits = mutableListOf<Pair<String, List<String>>>()
         val appends = mutableListOf<Triple<String, List<String>, Boolean>>()
+        val playlists = mutableMapOf<String, MutableList<String>>()
         var commitGate: CompletableDeferred<Unit>? = null
+        var optionsGate: CompletableDeferred<Unit>? = null
 
         override fun languageCode(): String = "en"
 
@@ -394,12 +482,18 @@ class PlaylistImportControllerTest {
         }
 
         override suspend fun append(playlistId: String, tracks: List<Track>, skipDuplicates: Boolean): Int {
-            appends += Triple(playlistId, tracks.map { it.id }, skipDuplicates)
-            return tracks.size
+            val ids = tracks.map { it.id }
+            appends += Triple(playlistId, ids, skipDuplicates)
+            val contents = playlists.getOrPut(playlistId) { mutableListOf() }
+            val additions = if (skipDuplicates) ids.distinct().filterNot { it in contents } else ids
+            contents += additions
+            return additions.size
         }
 
-        override suspend fun existingPlaylists(): List<PlaylistTargetOption> =
-            listOf(PlaylistTargetOption("existing-1", "Weekly"))
+        override suspend fun existingPlaylists(): List<PlaylistTargetOption> {
+            optionsGate?.await()
+            return listOf(PlaylistTargetOption("existing-1", "Weekly"))
+        }
 
         override fun playlistsChanged() = Unit
 
@@ -412,6 +506,9 @@ class PlaylistImportControllerTest {
         const val PLAYLIST_B_ID = "37i9dQZF1DX0XUsuxWHRQd"
         const val PLAYLIST_A = "https://open.spotify.com/playlist/$PLAYLIST_A_ID"
         const val PLAYLIST_B = "https://open.spotify.com/playlist/$PLAYLIST_B_ID"
+
+        fun candidate(id: String, title: String) =
+            MatchCandidate(id, title, listOf("Artist"), durationMs = 200_000L, kind = CandidateKind.SONG)
 
         fun track(id: String, title: String) = Track(
             id = id,

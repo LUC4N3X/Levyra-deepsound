@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">接受 {count} 条建议</string>
     <string name="playlist_import_hub_merged_note">{count} 个重复条目将只添加一次</string>
     <string name="playlist_import_hub_playlist_name">播放列表名称</string>
+    <string name="playlist_import_hub_import_into_existing">导入到现有播放列表</string>
+    <string name="playlist_import_hub_existing_target">正在导入到 {name}</string>
+    <string name="playlist_import_hub_change_target">更改</string>
+    <string name="playlist_import_hub_import_duplicates_add">仍然添加重复项</string>
+    <string name="playlist_import_hub_existing_picker_title">选择播放列表</string>
+    <string name="playlist_import_hub_summary_duplicates">已跳过 {count} 首已在播放列表中的歌曲</string>
     <string name="playlist_import_hub_sheet_source">来源中</string>
     <string name="playlist_import_hub_sheet_selected">已选择</string>
     <string name="playlist_import_hub_sheet_alternatives">其他候选</string>

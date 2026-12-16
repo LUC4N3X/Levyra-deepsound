@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Terima {count} saran</string>
     <string name="playlist_import_hub_merged_note">{count} entri berulang akan ditambahkan sekali</string>
     <string name="playlist_import_hub_playlist_name">Nama playlist</string>
+    <string name="playlist_import_hub_import_into_existing">Impor ke playlist yang ada</string>
+    <string name="playlist_import_hub_existing_target">Mengimpor ke {name}</string>
+    <string name="playlist_import_hub_change_target">Ubah</string>
+    <string name="playlist_import_hub_import_duplicates_add">Tetap tambahkan duplikat</string>
+    <string name="playlist_import_hub_existing_picker_title">Pilih playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} yang sudah ada di playlist dilewati</string>
     <string name="playlist_import_hub_sheet_source">Di sumber</string>
     <string name="playlist_import_hub_sheet_selected">Dipilih</string>
     <string name="playlist_import_hub_sheet_alternatives">Kandidat lain</string>

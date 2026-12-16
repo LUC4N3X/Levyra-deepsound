@@ -45,7 +45,6 @@
     <string name="desktop_playlist_overwrite_confirm">Replace {name}?</string>
     <string name="desktop_playlist_overwrite_title">Confirm replacement</string>
     <string name="desktop_playlist_skipped_entries">Entries skipped</string>
-    <string name="desktop_playlist_import_duplicates">Add duplicates anyway</string>
     <string name="desktop_preload_next">Preload next track</string>
     <string name="desktop_preload_next_body">Prepares the next track while the current one plays</string>
     <string name="desktop_seek">Seek</string>

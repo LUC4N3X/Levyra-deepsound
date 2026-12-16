@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">{count}টি প্রস্তাব গ্রহণ করুন</string>
     <string name="playlist_import_hub_merged_note">{count}টি পুনরাবৃত্ত এন্ট্রি একবার যোগ করা হবে</string>
     <string name="playlist_import_hub_playlist_name">প্লেলিস্টের নাম</string>
+    <string name="playlist_import_hub_import_into_existing">বিদ্যমান প্লেলিস্টে ইমপোর্ট করুন</string>
+    <string name="playlist_import_hub_existing_target">{name}-এ ইমপোর্ট করা হচ্ছে</string>
+    <string name="playlist_import_hub_change_target">পরিবর্তন</string>
+    <string name="playlist_import_hub_import_duplicates_add">তবুও ডুপ্লিকেট যোগ করুন</string>
+    <string name="playlist_import_hub_existing_picker_title">একটি প্লেলিস্ট বেছে নিন</string>
+    <string name="playlist_import_hub_summary_duplicates">প্লেলিস্টে আগে থেকেই থাকা {count}টি বাদ দেওয়া হয়েছে</string>
     <string name="playlist_import_hub_sheet_source">উৎসে</string>
     <string name="playlist_import_hub_sheet_selected">নির্বাচিত</string>
     <string name="playlist_import_hub_sheet_alternatives">অন্যান্য প্রার্থী</string>

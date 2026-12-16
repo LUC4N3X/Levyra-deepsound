@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Acceptă {count} sugestii</string>
     <string name="playlist_import_hub_merged_note">{count} intrări repetate vor fi adăugate o dată</string>
     <string name="playlist_import_hub_playlist_name">Numele playlistului</string>
+    <string name="playlist_import_hub_import_into_existing">Importă într-un playlist existent</string>
+    <string name="playlist_import_hub_existing_target">Se importă în {name}</string>
+    <string name="playlist_import_hub_change_target">Schimbă</string>
+    <string name="playlist_import_hub_import_duplicates_add">Adaugă totuși duplicatele</string>
+    <string name="playlist_import_hub_existing_picker_title">Alege un playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} deja în playlist au fost omise</string>
     <string name="playlist_import_hub_sheet_source">În sursă</string>
     <string name="playlist_import_hub_sheet_selected">Selectat</string>
     <string name="playlist_import_hub_sheet_alternatives">Alți candidați</string>

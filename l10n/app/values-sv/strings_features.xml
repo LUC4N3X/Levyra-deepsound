@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Godkänn {count} förslag</string>
     <string name="playlist_import_hub_merged_note">{count} upprepade poster läggs till en gång</string>
     <string name="playlist_import_hub_playlist_name">Spellistans namn</string>
+    <string name="playlist_import_hub_import_into_existing">Importera till en befintlig spellista</string>
+    <string name="playlist_import_hub_existing_target">Importerar till {name}</string>
+    <string name="playlist_import_hub_change_target">Ändra</string>
+    <string name="playlist_import_hub_import_duplicates_add">Lägg till dubbletter ändå</string>
+    <string name="playlist_import_hub_existing_picker_title">Välj en spellista</string>
+    <string name="playlist_import_hub_summary_duplicates">{count} som redan fanns i spellistan hoppades över</string>
     <string name="playlist_import_hub_sheet_source">I källan</string>
     <string name="playlist_import_hub_sheet_selected">Vald</string>
     <string name="playlist_import_hub_sheet_alternatives">Andra kandidater</string>

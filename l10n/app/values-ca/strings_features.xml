@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Accepta {count} suggeriments</string>
     <string name="playlist_import_hub_merged_note">{count} entrades repetides s’afegiran una vegada</string>
     <string name="playlist_import_hub_playlist_name">Nom de la llista</string>
+    <string name="playlist_import_hub_import_into_existing">Importa a una llista existent</string>
+    <string name="playlist_import_hub_existing_target">S\'està important a {name}</string>
+    <string name="playlist_import_hub_change_target">Canvia</string>
+    <string name="playlist_import_hub_import_duplicates_add">Afegeix els duplicats igualment</string>
+    <string name="playlist_import_hub_existing_picker_title">Tria una llista</string>
+    <string name="playlist_import_hub_summary_duplicates">S\'han omès {count} que ja eren a la llista</string>
     <string name="playlist_import_hub_sheet_source">A l’origen</string>
     <string name="playlist_import_hub_sheet_selected">Seleccionada</string>
     <string name="playlist_import_hub_sheet_alternatives">Altres candidats</string>

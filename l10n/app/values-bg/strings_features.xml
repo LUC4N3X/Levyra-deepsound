@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Приеми {count} предложения</string>
     <string name="playlist_import_hub_merged_note">{count} повтарящи се записа ще бъдат добавени веднъж</string>
     <string name="playlist_import_hub_playlist_name">Име на плейлиста</string>
+    <string name="playlist_import_hub_import_into_existing">Импортиране в съществуващ плейлист</string>
+    <string name="playlist_import_hub_existing_target">Импортиране в {name}</string>
+    <string name="playlist_import_hub_change_target">Промяна</string>
+    <string name="playlist_import_hub_import_duplicates_add">Добавяне на дубликати въпреки това</string>
+    <string name="playlist_import_hub_existing_picker_title">Изберете плейлист</string>
+    <string name="playlist_import_hub_summary_duplicates">Пропуснати {count}, които вече са в плейлиста</string>
     <string name="playlist_import_hub_sheet_source">В източника</string>
     <string name="playlist_import_hub_sheet_selected">Избрано</string>
     <string name="playlist_import_hub_sheet_alternatives">Други кандидати</string>

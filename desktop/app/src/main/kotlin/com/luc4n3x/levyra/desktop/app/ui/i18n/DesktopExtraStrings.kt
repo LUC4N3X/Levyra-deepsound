@@ -124,7 +124,7 @@ internal object DesktopExtras {
             playlistExportSuccess = pack["desktop_playlist_export_success"],
             playlistExportFailed = pack["desktop_playlist_export_failed"],
             playlistSkippedEntries = pack["desktop_playlist_skipped_entries"],
-            playlistImportDuplicates = pack["desktop_playlist_import_duplicates"],
+            playlistImportDuplicates = LevyraL10n.app(tag)["playlist_import_hub_import_duplicates_add"],
             crossfade = pack["desktop_crossfade"],
             crossfadeBody = pack["desktop_crossfade_body"],
             smartCrossfade = pack["desktop_smart_crossfade"],

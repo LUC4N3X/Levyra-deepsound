@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Acceptér {count} forslag</string>
     <string name="playlist_import_hub_merged_note">{count} gentagne poster tilføjes én gang</string>
     <string name="playlist_import_hub_playlist_name">Playlistens navn</string>
+    <string name="playlist_import_hub_import_into_existing">Importér til en eksisterende playliste</string>
+    <string name="playlist_import_hub_existing_target">Importerer til {name}</string>
+    <string name="playlist_import_hub_change_target">Skift</string>
+    <string name="playlist_import_hub_import_duplicates_add">Tilføj dubletter alligevel</string>
+    <string name="playlist_import_hub_existing_picker_title">Vælg en playliste</string>
+    <string name="playlist_import_hub_summary_duplicates">{count}, der allerede er på playlisten, blev sprunget over</string>
     <string name="playlist_import_hub_sheet_source">I kilden</string>
     <string name="playlist_import_hub_sheet_selected">Valgt</string>
     <string name="playlist_import_hub_sheet_alternatives">Andre kandidater</string>

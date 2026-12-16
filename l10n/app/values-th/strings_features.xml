@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">ยอมรับ {count} คำแนะนำ</string>
     <string name="playlist_import_hub_merged_note">รายการซ้ำ {count} รายการจะถูกเพิ่มครั้งเดียว</string>
     <string name="playlist_import_hub_playlist_name">ชื่อเพลย์ลิสต์</string>
+    <string name="playlist_import_hub_import_into_existing">นำเข้าไปยังเพลย์ลิสต์ที่มีอยู่</string>
+    <string name="playlist_import_hub_existing_target">กำลังนำเข้าไปยัง {name}</string>
+    <string name="playlist_import_hub_change_target">เปลี่ยน</string>
+    <string name="playlist_import_hub_import_duplicates_add">ยังคงเพิ่มรายการที่ซ้ำ</string>
+    <string name="playlist_import_hub_existing_picker_title">เลือกเพลย์ลิสต์</string>
+    <string name="playlist_import_hub_summary_duplicates">ข้าม {count} รายการที่มีในเพลย์ลิสต์แล้ว</string>
     <string name="playlist_import_hub_sheet_source">ในต้นฉบับ</string>
     <string name="playlist_import_hub_sheet_selected">ที่เลือก</string>
     <string name="playlist_import_hub_sheet_alternatives">ตัวเลือกอื่น</string>

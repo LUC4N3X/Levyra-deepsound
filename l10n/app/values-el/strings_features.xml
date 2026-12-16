@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Αποδοχή {count} προτάσεων</string>
     <string name="playlist_import_hub_merged_note">{count} επαναλαμβανόμενες εγγραφές θα προστεθούν μία φορά</string>
     <string name="playlist_import_hub_playlist_name">Όνομα playlist</string>
+    <string name="playlist_import_hub_import_into_existing">Εισαγωγή σε υπάρχον playlist</string>
+    <string name="playlist_import_hub_existing_target">Εισαγωγή στο {name}</string>
+    <string name="playlist_import_hub_change_target">Αλλαγή</string>
+    <string name="playlist_import_hub_import_duplicates_add">Προσθήκη διπλότυπων ούτως ή άλλως</string>
+    <string name="playlist_import_hub_existing_picker_title">Επιλέξτε playlist</string>
+    <string name="playlist_import_hub_summary_duplicates">Παραλείφθηκαν {count} που υπάρχουν ήδη στο playlist</string>
     <string name="playlist_import_hub_sheet_source">Στην πηγή</string>
     <string name="playlist_import_hub_sheet_selected">Επιλεγμένο</string>
     <string name="playlist_import_hub_sheet_alternatives">Άλλοι υποψήφιοι</string>

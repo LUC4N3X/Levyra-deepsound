@@ -1289,6 +1289,12 @@
     <string name="playlist_import_hub_accept_suggestions">Prihvati {count} prijedloga</string>
     <string name="playlist_import_hub_merged_note">{count} ponovljenih unosa dodat će se jednom</string>
     <string name="playlist_import_hub_playlist_name">Naziv playliste</string>
+    <string name="playlist_import_hub_import_into_existing">Uvezi u postojeću playlistu</string>
+    <string name="playlist_import_hub_existing_target">Uvoz u {name}</string>
+    <string name="playlist_import_hub_change_target">Promijeni</string>
+    <string name="playlist_import_hub_import_duplicates_add">Ipak dodaj duplikate</string>
+    <string name="playlist_import_hub_existing_picker_title">Odaberite playlistu</string>
+    <string name="playlist_import_hub_summary_duplicates">Preskočeno {count} koje su već u playlisti</string>
     <string name="playlist_import_hub_sheet_source">U izvoru</string>
     <string name="playlist_import_hub_sheet_selected">Odabrano</string>
     <string name="playlist_import_hub_sheet_alternatives">Drugi kandidati</string>

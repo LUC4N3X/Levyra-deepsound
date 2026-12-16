@@ -179,8 +179,10 @@ private fun ReviewList(
                                     labelColor = LevyraMuted
                                 )
                             )
-                            TextButton(onClick = controller::clearTarget) {
-                                Text(copy["changeTarget"], color = LevyraMuted)
+                            if (state.committedPlaylistId == null) {
+                                TextButton(onClick = controller::clearTarget) {
+                                    Text(copy["changeTarget"], color = LevyraMuted)
+                                }
                             }
                         }
                     }
@@ -200,36 +202,14 @@ private fun ReviewList(
                             cursorColor = LevyraCyan
                         )
                     )
-                    TextButton(
-                        onClick = { controller.loadTargetOptions() },
-                        modifier = Modifier.padding(top = 4.dp)
-                    ) {
-                        Text(copy["importIntoExisting"], color = LevyraCyan)
+                    if (state.committedPlaylistId == null) {
+                        TextButton(
+                            onClick = { controller.loadTargetOptions() },
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
+                            Text(copy["importIntoExisting"], color = LevyraCyan)
+                        }
                     }
-                }
-            }
-            if (state.targetOptions.isNotEmpty()) {
-                item(key = "target-picker") {
-                    AlertDialog(
-                        onDismissRequest = controller::clearTargetOptions,
-                        title = { Text(copy["existingPickerTitle"], color = LevyraText) },
-                        text = {
-                            LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
-                                items(state.targetOptions.size, key = { state.targetOptions[it].id }) { index ->
-                                    val option = state.targetOptions[index]
-                                    TextButton(onClick = { controller.selectTarget(option) }) {
-                                        Text(option.name, color = LevyraText, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    }
-                                }
-                            }
-                        },
-                        confirmButton = {
-                            TextButton(onClick = controller::clearTargetOptions) {
-                                Text(copy["cancel"], color = LevyraMuted)
-                            }
-                        },
-                        containerColor = LevyraPanel
-                    )
                 }
             }
             item(key = "filters") {
@@ -276,6 +256,28 @@ private fun ReviewList(
             items(visible, key = { state.entries[it].identity.position }, contentType = { "PlaylistImportReviewScreen-visible" }) { position ->
                 ReviewRow(state.entries[position], copy) { controller.openEntry(position) }
             }
+        }
+        if (state.targetOptions.isNotEmpty()) {
+            AlertDialog(
+                onDismissRequest = controller::clearTargetOptions,
+                title = { Text(copy["existingPickerTitle"], color = LevyraText) },
+                text = {
+                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                        items(state.targetOptions.size, key = { state.targetOptions[it].id }) { index ->
+                            val option = state.targetOptions[index]
+                            TextButton(onClick = { controller.selectTarget(option) }) {
+                                Text(option.name, color = LevyraText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = controller::clearTargetOptions) {
+                        Text(copy["cancel"], color = LevyraMuted)
+                    }
+                },
+                containerColor = LevyraPanel
+            )
         }
         ReviewBottomBar(
             ready = counts.ready,
