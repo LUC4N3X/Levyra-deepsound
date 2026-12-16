@@ -41,6 +41,10 @@ class FavoritesStore(context: Context) {
         favoritesStoreMutationMutex.withLock { loadInternal() }
     }
 
+    suspend fun loadSuspending(): List<Track> = withContext(Dispatchers.IO) {
+        favoritesStoreMutationMutex.withLock { loadInternal() }
+    }
+
     fun loadTimestamps(): Map<String, Long> = runBlocking(Dispatchers.IO) {
         favoritesStoreMutationMutex.withLock { loadTimestampsInternal() }
     }
