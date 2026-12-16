@@ -31,18 +31,40 @@ import kotlin.system.exitProcess
 internal object DesktopCrashHandler {
     private val handling = AtomicBoolean(false)
     private val startedAtNanos = System.nanoTime()
-    private val trail = ArrayDeque<Pair<Long, String>>()
+    private class TrailEntry(var at: Long, val event: String, var memory: String, var repeats: Int = 1)
+
+    private val trail = ArrayDeque<TrailEntry>()
 
     fun record(event: String) {
+        val memory = javaHeapUsage()
         synchronized(trail) {
+            val now = System.nanoTime()
+            val last = trail.lastOrNull()
+            if (last?.event == event) {
+                last.at = now
+                last.memory = memory
+                last.repeats++
+                return
+            }
             if (trail.size == TRAIL_CAPACITY) trail.removeFirst()
-            trail.addLast(System.nanoTime() to event)
+            trail.addLast(TrailEntry(now, event, memory))
         }
     }
 
     internal fun recentActivity(nowNanos: Long = System.nanoTime()): String = synchronized(trail) {
         if (trail.isEmpty()) "None recorded"
-        else trail.joinToString("\n") { (at, event) -> "-${formatAge(nowNanos - at)} $event" }
+        else trail.joinToString("\n") { entry ->
+            buildString {
+                append("-${formatAge(nowNanos - entry.at)} ${entry.event}")
+                if (entry.repeats > 1) append(" (x${entry.repeats})")
+                append(" [${entry.memory}]")
+            }
+        }
+    }
+
+    private fun javaHeapUsage(): String {
+        val runtime = Runtime.getRuntime()
+        return "java ${(runtime.totalMemory() - runtime.freeMemory()) / BYTES_PER_MB} MB"
     }
 
     private fun formatAge(nanos: Long): String {
@@ -54,7 +76,8 @@ internal object DesktopCrashHandler {
         }
     }
 
-    private const val TRAIL_CAPACITY = 16
+    private const val TRAIL_CAPACITY = 24
+    private const val BYTES_PER_MB = 1024L * 1024L
 
     fun install() {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
@@ -89,6 +112,7 @@ internal object DesktopCrashHandler {
             appendLine("OS: ${System.getProperty("os.name")} ${System.getProperty("os.version")}")
             appendLine("Java: ${System.getProperty("java.version")}")
             appendLine("Uptime: ${formatAge(System.nanoTime() - startedAtNanos)}")
+            appendLine("Memory: ${javaHeapUsage()} of ${Runtime.getRuntime().maxMemory() / BYTES_PER_MB} MB max")
             appendLine()
             append(trace)
             appendLine()
