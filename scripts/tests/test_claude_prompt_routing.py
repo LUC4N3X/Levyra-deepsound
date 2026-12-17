@@ -169,12 +169,33 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             ("Full-send the playback crash fix", False),
             ("full send: update the README", True),
             ("full send: fix the playback crash and write PR description", True),
+            ("vai full send su #1619", False),
+            ("https://github.com/LUC4N3X/Levyra-deepsound/issues/1619 full send", True),
+            ("Fix the queue crash, full send", True),
         ):
             with self.subTest(prompt=prompt):
                 context = route(prompt, with_pstack=with_pstack)
                 self.assertIn("levyra-full-send", context)
                 self.assertEqual(1, context.count(".agents/skills/"))
                 self.assertNotIn("Selected primary workflow", context)
+
+    def test_mentioning_full_send_does_not_start_it(self) -> None:
+        for prompt in (
+            "Do not full send; audit mutable PendingIntent handling",
+            "Non fare full send, controlla la coda del player",
+            "Update the README to explain 'full send'",
+            "Full send is too slow, review the routing",
+            "Fix the levyra-full-send skill",
+            "Read .agents/skills/levyra-full-send/SKILL.md",
+        ):
+            for with_pstack in (False, True):
+                with self.subTest(prompt=prompt, with_pstack=with_pstack):
+                    self.assertNotIn("skills/levyra-full-send/", route(prompt, with_pstack=with_pstack))
+
+        audit = route("Do not full send; audit mutable PendingIntent handling")
+        self.assertIn("levyra-android-intent-security", audit)
+        self.assertIn("levyra-security-review", audit)
+        self.assertIn("Selected primary workflow", route("Update the README to explain 'full send'", with_pstack=True))
 
     def test_full_send_task_keeps_both_companion_skills(self) -> None:
         context = route("audit mutable PendingIntent handling")
