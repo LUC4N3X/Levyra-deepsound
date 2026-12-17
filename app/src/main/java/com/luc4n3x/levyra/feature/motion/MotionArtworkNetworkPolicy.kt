@@ -1,10 +1,10 @@
 package com.luc4n3x.levyra.feature.motion
 
-import android.app.ActivityManager
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.PowerManager
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 
 class MotionArtworkNetworkPolicy(context: Context) {
     private val appContext = context.applicationContext
@@ -24,14 +24,12 @@ class MotionArtworkNetworkPolicy(context: Context) {
         fun canAnimateLocally(context: Context): Boolean {
             val appContext = context.applicationContext
             val powerManager = appContext.getSystemService(PowerManager::class.java)
-            val activityManager = appContext.getSystemService(ActivityManager::class.java)
-            return powerManager?.isPowerSaveMode != true && activityManager?.isLowRamDevice != true
+            return powerManager?.isPowerSaveMode != true && !appContext.isMemoryConstrainedDevice()
         }
 
         fun conditions(context: Context): MotionCanvasConditions {
             val appContext = context.applicationContext
             val powerManager = appContext.getSystemService(PowerManager::class.java)
-            val activityManager = appContext.getSystemService(ActivityManager::class.java)
             val connectivity = appContext.getSystemService(ConnectivityManager::class.java)
             val capabilities = connectivity?.activeNetwork?.let(connectivity::getNetworkCapabilities)
             return MotionCanvasConditions(
@@ -39,7 +37,7 @@ class MotionArtworkNetworkPolicy(context: Context) {
                 dataSaverActive = connectivity?.restrictBackgroundStatus ==
                     ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED,
                 batterySaverActive = powerManager?.isPowerSaveMode == true,
-                lowRamDevice = activityManager?.isLowRamDevice == true
+                lowRamDevice = appContext.isMemoryConstrainedDevice()
             )
         }
 

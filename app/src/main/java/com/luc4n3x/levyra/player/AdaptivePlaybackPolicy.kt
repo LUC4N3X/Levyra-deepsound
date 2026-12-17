@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.PowerManager
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
 import com.luc4n3x.levyra.domain.PlaybackBufferSettings
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -21,7 +22,7 @@ class AdaptivePlaybackPolicy(context: Context) {
 
     fun current(videoMode: Boolean): PlaybackPrefetchPlan {
         val memoryInfo = ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
-        val lowRam = activityManager.isLowRamDevice || memoryInfo.lowMemory
+        val lowRam = appContext.isMemoryConstrainedDevice() || memoryInfo.lowMemory
         val manufacturer = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase(Locale.ROOT)
         val aggressiveOem = isAggressiveOem(manufacturer)
         val battery = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY).takeIf { it in 0..100 } ?: 100
@@ -73,7 +74,7 @@ class AdaptivePlaybackPolicy(context: Context) {
 
     fun serviceBuffers(): PlaybackBufferProfile {
         val memoryInfo = ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
-        val lowRam = activityManager.isLowRamDevice || memoryInfo.lowMemory
+        val lowRam = appContext.isMemoryConstrainedDevice() || memoryInfo.lowMemory
         val manufacturer = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase(Locale.ROOT)
         val aggressiveOem = isAggressiveOem(manufacturer)
         return when {

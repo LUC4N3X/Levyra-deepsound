@@ -1,9 +1,5 @@
 package com.luc4n3x.levyra.ui.tv
 
-import android.app.UiModeManager
-import android.content.Context
-import android.content.pm.PackageManager
-import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -11,6 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import com.luc4n3x.levyra.domain.LevyraTvMode
+import com.luc4n3x.levyra.isTelevision
 
 internal val LocalLevyraTvMode = staticCompositionLocalOf { false }
 
@@ -25,10 +22,4 @@ internal fun LevyraTvModeProvider(mode: LevyraTvMode, content: @Composable () ->
         LocalLevyraTvFocusStack provides focus,
         content = content
     )
-}
-
-internal fun Context.isTelevision(): Boolean {
-    val uiMode = getSystemService(UiModeManager::class.java)?.currentModeType
-    return uiMode == Configuration.UI_MODE_TYPE_TELEVISION ||
-        packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
 }
