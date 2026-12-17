@@ -103,7 +103,9 @@ class BrowserCookieImport internal constructor(
             BrowserKind.Opera to roaming.resolve("Opera Software/Opera Stable")
         )
     } else {
-        val config = environment("XDG_CONFIG_HOME")?.takeIf(String::isNotBlank)?.let(Path::of) ?: home.resolve(".config")
+        val sandboxed = !environment("FLATPAK_ID").isNullOrBlank()
+        val config = environment(if (sandboxed) "HOST_XDG_CONFIG_HOME" else "XDG_CONFIG_HOME")
+            ?.takeIf(String::isNotBlank)?.let(Path::of) ?: home.resolve(".config")
         listOf(
             BrowserKind.Chrome to config.resolve("google-chrome"),
             BrowserKind.Chromium to config.resolve("chromium"),

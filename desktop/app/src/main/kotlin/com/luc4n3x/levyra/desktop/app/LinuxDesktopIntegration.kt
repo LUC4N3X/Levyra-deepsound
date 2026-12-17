@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit
 
 internal object LinuxDesktopIntegration {
     fun executable(): Path? {
+        if (DesktopPlatform.isFlatpak) return null
         val launcher = System.getProperty("jpackage.app-path").orEmpty().ifBlank {
             ProcessHandle.current().info().command().orElse("")
         }

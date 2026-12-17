@@ -42,3 +42,22 @@
   same skip predicate where the handoff candidate is chosen.
 - Content-filter writes go through `JsonFileStore` and can reach a few hundred
   KB, so UI callers launch them on `Dispatchers.IO`.
+
+## Flatpak sandbox (issue #1620, 2026-12)
+
+- Inside Flatpak the session bus goes through xdg-dbus-proxy, which closes a
+  client that sends a serial not greater than its previous one (log line
+  `Invalid client serial`). dbus-java 5.2.2 takes the serial when a message is
+  built, not when it is written, so replies and signals built on different
+  threads can reach the socket out of order. Outside Flatpak the bus accepts
+  that. `LinuxMprisService` therefore uses one method-call thread, emits every
+  signal from one collector, and reconnects with backoff when the bus drops.
+- `HOST_XDG_CONFIG_HOME` is empty when the host never set `XDG_CONFIG_HOME`,
+  while `XDG_CONFIG_HOME` points into `~/.var/app/<id>/config`. Host browser
+  profiles are read from `HOST_XDG_CONFIG_HOME`, else `~/.config`.
+- `org.freedesktop.Platform` ships no `secret-tool`; the manifest builds
+  libsecret so `SecretBox` finds `/app/bin/secret-tool`.
+- libebml and libmatroska install into `lib64` by default, and VLC then builds
+  without its Matroska demuxer and without an error. The manifest sets
+  `CMAKE_INSTALL_LIBDIR=lib`, and CI fails if a required VLC plugin is missing.
+- The in-app update check is off in Flatpak; updates come from the next bundle.

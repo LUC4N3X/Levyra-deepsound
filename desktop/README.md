@@ -218,7 +218,7 @@ cd desktop
 
 Artifacts are generated in `app/build/compose/binaries/main-release/`. The workflow reads `levyraVersionName` from the root `gradle.properties`.
 
-After the APK release succeeds and its published checksums are verified, the Windows and Linux workflows package the same commit and attach their downloads to the APK release. Windows includes the MSI, EXE, portable ZIP, and SHA-256 checksums. Linux includes the DEB, RPM, portable archive, and SHA-256 checksums. Pull requests generate temporary workflow artifacts.
+After the APK release succeeds and its published checksums are verified, the Windows and Linux workflows package the same commit and attach their downloads to the APK release. Windows includes the MSI, EXE, portable ZIP, and SHA-256 checksums. Linux includes the DEB, RPM, portable archive, Flatpak bundle, and SHA-256 checksums. Pull requests generate temporary workflow artifacts.
 
 ## VLC Runtime
 
@@ -321,6 +321,29 @@ Update checks select the distribution's DEB or RPM and only
 shared `v<version>` releases or legacy Linux tags, verify SHA-256, then open the verified file
 in the system package manager. They never start a Windows installer on Linux.
 Other distributions use the portable archive and manual updates.
+Flatpak builds skip the in-app update check.
+
+### Flatpak
+
+The Flatpak bundle runs the same portable image on the `org.freedesktop.Platform`
+26.08 runtime. It ships its own libVLC 3.0, FFmpeg and Matroska libraries, so it
+does not need a system VLC. Build it on Linux after `prepare_assets.py` has written
+the portable archive:
+
+```bash
+python3 desktop/packaging/linux/flatpak/stage.py
+flatpak-builder --user --install-deps-from=flathub --force-clean \
+  --repo=desktop/build/flatpak/repo desktop/build/flatpak/build \
+  desktop/packaging/linux/flatpak/io.github.LUC4N3X.Levyra.yml
+```
+
+Install a release bundle with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak`.
+To update, install the next release bundle the same way.
+Flatpak data lives in `~/.var/app/io.github.LUC4N3X.Levyra/data/Levyra`, separate
+from DEB and RPM installs. Browser sign-in import reads supported browser profiles
+through read-only permissions declared in the manifest.
+CI installs the bundle and repeats the MPRIS playback, second-launch and relaunch
+checks inside the sandbox.
 
 The Linux CI runs native libVLC tests and rendered UI previews, installs the real
 DEB, and checks the installed app through MPRIS: local WAV playback, seek,

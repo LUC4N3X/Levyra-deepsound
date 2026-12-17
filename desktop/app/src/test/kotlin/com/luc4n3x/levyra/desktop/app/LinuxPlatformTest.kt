@@ -33,6 +33,7 @@ class LinuxPlatformTest {
         assertNull(DesktopUpdateTarget.detect("Linux", "aarch64", "ID=ubuntu"))
         assertNull(DesktopUpdateTarget.detect("Linux", "amd64", "ID=arch"))
         assertNull(DesktopUpdateTarget.detect("Mac OS X", "amd64"))
+        assertNull(DesktopUpdateTarget.detect("Linux", "amd64", "ID=ubuntu\nID_LIKE=debian", sandboxed = true))
     }
 
     @Test fun desktopEntryQuotesExecutableAndPreservesTheUriArgument() {
@@ -77,5 +78,12 @@ class LinuxPlatformTest {
             assertThrows(DBusExecutionException::class.java) { service.Set(LinuxMprisService.PLAYER, "Volume", Double.NaN) }
             assertThrows(DBusExecutionException::class.java) { service.Set(LinuxMprisService.PLAYER, "Metadata", "wrong") }
         } finally { service.close(); controller.shutdown() }
+    }
+
+    @Test fun mprisReconnectBacksOffUntilASessionStaysUp() {
+        assertEquals(1_000L, LinuxMprisService.reconnectDelay(0, 50))
+        assertEquals(2_000L, LinuxMprisService.reconnectDelay(1_000, 50))
+        assertEquals(60_000L, LinuxMprisService.reconnectDelay(40_000, 50))
+        assertEquals(1_000L, LinuxMprisService.reconnectDelay(60_000, 120_000))
     }
 }
