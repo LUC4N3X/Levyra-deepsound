@@ -968,16 +968,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
   },
   {
-   "id": "levyra-eb856260d385e91e9a37",
-   "genre": "dance-party",
-   "title": "Satisfaction",
-   "artist": "David Guetta, Benny Benassi",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273774f38d20ea492970bbd7ad9",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1Cs0zKBU1kc0i8ypK3B9ai/video/0c3cb750800245418c5b95358b7d4275.cnvs.mp4",
-   "spotifyTrackId": "0lwyzp7GppQxv0Eu6wRkUo",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
-  },
-  {
    "id": "levyra-046114c2c1e1bb7281bc",
    "genre": "dance-party",
    "title": "Give It To Me - Full Vocal Mix",
@@ -986,6 +976,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
    "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
+  },
+  {
+   "id": "levyra-032fa13818ecee393548",
+   "genre": "dance-party",
+   "title": "World Hold On - FISHER Rework",
+   "artist": "Bob Sinclar, FISHER, Steve Edwards",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
+   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
   },
   {
    "id": "levyra-abcefdcdd14811510835",
@@ -998,14 +998,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
-   "id": "levyra-032fa13818ecee393548",
+   "id": "levyra-eb856260d385e91e9a37",
    "genre": "dance-party",
-   "title": "World Hold On - FISHER Rework",
-   "artist": "Bob Sinclar, FISHER, Steve Edwards",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
-   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
+   "title": "Satisfaction",
+   "artist": "David Guetta, Benny Benassi",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273774f38d20ea492970bbd7ad9",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1Cs0zKBU1kc0i8ypK3B9ai/video/0c3cb750800245418c5b95358b7d4275.cnvs.mp4",
+   "spotifyTrackId": "0lwyzp7GppQxv0Eu6wRkUo",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9ba41fd56c50e4af303216b3a76bb1372ef1e00"
   },
   {
    "id": "levyra-7889f970e52cfa44e03a",
@@ -1028,16 +1028,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
   },
   {
-   "id": "levyra-9a72aa8d0bf7874d8d34",
-   "genre": "dance-party",
-   "title": "HIGHJACK (right back)",
-   "artist": "Alok, Łaszewo, A$AP Rocky",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
-   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
-  },
-  {
    "id": "levyra-26c5b7268c0b366bd4b0",
    "genre": "dance-party",
    "title": "Positive",
@@ -1048,14 +1038,24 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
   },
   {
-   "id": "levyra-3694cc14be3c6267960e",
+   "id": "levyra-9a72aa8d0bf7874d8d34",
    "genre": "dance-party",
-   "title": "Victory Lap",
-   "artist": "Fred again.., Skepta, PlaqueBoyMax",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273bf705b821b031cefe91d7b90",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4oLeXFyACqeem2VImYeBFe/video/9c078aa3c74646069b43d64e4db84b9d.cnvs.mp4",
-   "spotifyTrackId": "1lbNgoJ5iMrMluCyhI4OQP",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7a52939c36a748786e19a2a4d640c5852d4ae55b"
+   "title": "HIGHJACK (right back)",
+   "artist": "Alok, Łaszewo, A$AP Rocky",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273056ceb58d08145d9435d357e",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/0NGAZxHanS9e0iNHpR8f2W/video/b3b635eacbb94393b15a16821a62342d.cnvs.mp4",
+   "spotifyTrackId": "1Eqdkt6DfGNWElHpeujHGJ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
+  },
+  {
+   "id": "levyra-2f21990911f610c6f250",
+   "genre": "dance-party",
+   "title": "Addicted",
+   "artist": "Zerb, The Chainsmokers, Ink",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27386662f0bf0b8df09e7e6ee34",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6mDl7lQiLxT0iQ8LYhAlWy/video/66132e8ec0b242f6a6ec6d5c630b296b.cnvs.mp4",
+   "spotifyTrackId": "5ZUIPLoTLJZrPQh2kFZEUM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0f6ed1e0061fffcc2e67d06f33a8a92ab7cf2952"
   },
   {
    "id": "levyra-160b04826b9bbb641a14",
@@ -1066,6 +1066,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1Cs0zKBU1kc0i8ypK3B9ai/video/c5218566ce9b44568782b5098005ce67.cnvs.mp4",
    "spotifyTrackId": "3BKD1PwArikchz2Zrlp1qi",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/61ca04212592c397c7a20cfadb886fa0c94d7584"
+  },
+  {
+   "id": "levyra-ad26c0f6bb1b7877353e",
+   "genre": "dance-party",
+   "title": "H.O.U.S.E",
+   "artist": "HUGEL, Snoop Dogg",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27334f018a0d63e85c934020795",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5PlfkPxwCpRRWQJBxCa0By/video/5ddc81f7a2a5492f893f198af7671a92.cnvs.mp4",
+   "spotifyTrackId": "1BTZKp1hBSeApqQh1ngqpZ",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f892a3ffcb14a1d2557e105f7d5b4bdf94006794"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1984,8 +1994,7 @@
    "artist": "TxC, Davido, Shoday, Scotts Maphuma, Zlatan, Al Xapo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f91f29f049af023cc69b3d9f",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25j9xL1MTyuycuB2xy2Q9g/video/53303288650844519eb955f7b99e0cb7.cnvs.mp4",
-   "spotifyTrackId": "1p0zeYPLjmIGtw1DzmshZO",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80bae62baae7d5fa8fd8e09c2b59f37127edbbcd"
+   "spotifyTrackId": "1p0zeYPLjmIGtw1DzmshZO"
   },
   {
    "id": "levyra-b10557945be05fc0da3c",
@@ -1994,8 +2003,7 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b1356b443072b4f8615af24d",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/f4e6c404880b4fc5a49a4c297f9913c9.cnvs.mp4",
-   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e783ca11a260e924d9077092e74089cf9e4f0c19"
+   "spotifyTrackId": "3AcgT1ZcF0e9YknCUD269u"
   },
   {
    "id": "levyra-9a5c20485bad1a6ec327",
@@ -2004,8 +2012,7 @@
    "artist": "Mavo, SSSoundGawd",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273631830a657b778edceecf4b3",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1VBjib1ykqXxss9Tw5YuR9/video/e3913e6201b94845b4bd7fb847ab2f8e.cnvs.mp4",
-   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c5768a91fca295cd14fc39bc9c8788d8f39987cc"
+   "spotifyTrackId": "3JN8aItsGqTWapuekI8vxM"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
@@ -2014,8 +2021,7 @@
    "artist": "Asake",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d9cd09fb89c473c2e6ce70b1",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3dbi4qigPmtZEViiYdltO1/video/a7a5f75e3a2d4aa28190d6f96c87c56f.cnvs.mp4",
-   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/311b288866adfc55dc5c910dfcaaa330908aa497"
+   "spotifyTrackId": "7hiRlw64LXcHpGAVJ6eUzv"
   },
   {
    "id": "levyra-94e79bd14bf03a3cdd90",
@@ -2024,8 +2030,7 @@
    "artist": "BNXN, Sarz",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734a088f73affacb2ff9e2ca18",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/54cf2b39b4fa4aa3b2af7ec6ed145669.cnvs.mp4",
-   "spotifyTrackId": "5WTj1jVzufTuSzFMyjy60M",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7df8763ef00a399644e1b78d0d0e97edf81d65ec"
+   "spotifyTrackId": "5WTj1jVzufTuSzFMyjy60M"
   },
   {
    "id": "levyra-156dd3c1062f6de46d31",
@@ -2034,8 +2039,7 @@
    "artist": "Rema",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fb053c289f43a1baa247e1b5",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/3188bb6ff5b74486bb63700d108833e3.cnvs.mp4",
-   "spotifyTrackId": "1qObCJRmQydvmwO6Z0BMbK",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/545580b971c39bc4760214a3841f0615ff2915dc"
+   "spotifyTrackId": "1qObCJRmQydvmwO6Z0BMbK"
   },
   {
    "id": "levyra-aacc863a3e76873ec6cf",
@@ -2044,8 +2048,7 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
   },
   {
    "id": "levyra-1fdcc266ee7cf64ba906",
@@ -2054,8 +2057,7 @@
    "artist": "OMAH LAY",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a53811f3799c0c60744ad4fe",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5yOvAmpIR7hVxiS6Ls5DPO/video/d8226af8bf1a4b059029613f021d087a.cnvs.mp4",
-   "spotifyTrackId": "2XftaGClqnkE2hNEhQnR9W",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b2ce9b98c0946b677b5e33f0600d00e21a09a425"
+   "spotifyTrackId": "2XftaGClqnkE2hNEhQnR9W"
   },
   {
    "id": "levyra-1fcd207ea633d86759bc",
@@ -2064,8 +2066,7 @@
    "artist": "DJ Maphorisa, DJ Tunez, Wizkid, Mavo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739259bc2bba7b8c89fa5b204c",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/daae2c35b0e74f329b563aa408349eff.cnvs.mp4",
-   "spotifyTrackId": "12jMMRyPNMTNp3CRmdWMve",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7a94a25ac1061900c2ad47c3d0f6f2209df22870"
+   "spotifyTrackId": "12jMMRyPNMTNp3CRmdWMve"
   },
   {
    "id": "levyra-2203a6ee93d91fccdf3a",
@@ -2074,8 +2075,7 @@
    "artist": "Davido, JAZZWRLD, GL_Ceejay",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27306a99d1efeda0e4566bbfb92",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/d525052bc00d48d0a834bdf3b19a1fd9.cnvs.mp4",
-   "spotifyTrackId": "1TglprKNjHw9rmTNgVZpUu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/92a7b98e86337680adf4428c97e0d08bfe65d010"
+   "spotifyTrackId": "1TglprKNjHw9rmTNgVZpUu"
   },
   {
    "id": "levyra-884e07fb51524046b0e9",
@@ -2084,8 +2084,7 @@
    "artist": "TAEYEON",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ea746da090d254c3e524cc37",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/398gG8ZrUDMm0cA4Eg6rms/video/661d72af00914c028d06f278e119b9cf.cnvs.mp4",
-   "spotifyTrackId": "7dvxFnqujilfkzyHkfht5b",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8e14a313550a58671d47af7ca409a324aeb0cd2c"
+   "spotifyTrackId": "7dvxFnqujilfkzyHkfht5b"
   },
   {
    "id": "levyra-adea24036c6c0f4d9b22",
@@ -2094,8 +2093,7 @@
    "artist": "TOMORROW X TOGETHER",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737bd5372d3fd63e9f523113a4",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0ghlgldX5Dd6720Q3qFyQB/video/09e129ab797a4c729345faae6c219a95.cnvs.mp4",
-   "spotifyTrackId": "62pmQMfcm1leFyeKRfSaDq",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d5bfe1d66e0dc4d5b9ea2b44c5c27f7ed72ef78"
+   "spotifyTrackId": "62pmQMfcm1leFyeKRfSaDq"
   },
   {
    "id": "levyra-13c4186619059068c609",
@@ -2104,8 +2102,7 @@
    "artist": "BIGBANG",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a511ec1def1b2fa7b9681a92",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4Kxlr1PRlDKEB0ekOCyHgX/video/019aab2461dc4f2bba31b36d0c4c282c.cnvs.mp4",
-   "spotifyTrackId": "4i115Ijs5MbfNBYpNsM0Sq",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/bac331f9c728df23b7207f831ecb6698ba1e551e"
+   "spotifyTrackId": "4i115Ijs5MbfNBYpNsM0Sq"
   },
   {
    "id": "levyra-8879a128b7156b5f41cb",
@@ -2114,8 +2111,7 @@
    "artist": "WENDY",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273302ba057acdd5d16a8c0b5d7",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0FRUZvZNPzM3YJMABJxf2K/video/0b9fe681d2314876b7713e54927d7d92.cnvs.mp4",
-   "spotifyTrackId": "4ZkM1Zy8NYBP9Jsi9b3IKd",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3116b23e1d57141d8c3e20931230c5f016dbb285"
+   "spotifyTrackId": "4ZkM1Zy8NYBP9Jsi9b3IKd"
   },
   {
    "id": "levyra-bf821ca69600916be046",
@@ -2124,8 +2120,7 @@
    "artist": "CL",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738a7402245848c8b68373b7bb",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0tzSBCPJZmHTdOA3ZV2mN3/video/01a97840db254a86ac3ae4db26801f31.cnvs.mp4",
-   "spotifyTrackId": "1eP2AytiZlppmvR0VVdylu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9ba58d9e51436e64101b24584d4d0267296ba204"
+   "spotifyTrackId": "1eP2AytiZlppmvR0VVdylu"
   },
   {
    "id": "levyra-b2b282e4e1db993cf48b",
@@ -2134,8 +2129,7 @@
    "artist": "RESCENE",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c49aa7c420cc427c17714ec2",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5deOsjuFTKrNMJW3rKuL8S/video/a9b399d3aa724e09b27c442c7ee45790.cnvs.mp4",
-   "spotifyTrackId": "6GNvsmhrkdPp5skYLq42nY",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fa1bff1e805f5323637dec1d63e163322b8ad40d"
+   "spotifyTrackId": "6GNvsmhrkdPp5skYLq42nY"
   },
   {
    "id": "levyra-9ef7e312774512880c28",
@@ -2144,8 +2138,7 @@
    "artist": "ENHYPEN",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736c81f9e70bfc0bd5eff18533",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5t5FqBwTcgKTaWmfEbwQY9/video/4414111bf4d742eb890b6e49e31cd07b.cnvs.mp4",
-   "spotifyTrackId": "2C9poZVeujCvZsZ7RmI0gZ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a10a68eb0779db6fbd7dc6f57fe899dc4dba6206"
+   "spotifyTrackId": "2C9poZVeujCvZsZ7RmI0gZ"
   },
   {
    "id": "levyra-7574cc01284412483875",
@@ -2154,8 +2147,7 @@
    "artist": "NAYEON",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c97cebd58465439ee40ab6a8",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1VwDG9aBflQupaFNjUru9A/video/34c0e5ee0e524bd491ceea609dac309a.cnvs.mp4",
-   "spotifyTrackId": "5iaJ57VdY5qxFh8slxBkfp",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/96e0d96a1293201a577e5e37080b237104d71ddc"
+   "spotifyTrackId": "5iaJ57VdY5qxFh8slxBkfp"
   },
   {
    "id": "levyra-6e32bf197757d6990bd3",
@@ -2164,8 +2156,7 @@
    "artist": "ATEEZ",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f69b1e29cd8a05310d40da38",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/68KmkJeZGfwe1OUaivBa2L/video/9b512fa968064f4eb1fd5f56245fa5dd.cnvs.mp4",
-   "spotifyTrackId": "2DpMn9r9LPpa5PaR4XGFBP",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/15e31dfe146dc5bb9ff846f74e9b5ee2289c6d29"
+   "spotifyTrackId": "2DpMn9r9LPpa5PaR4XGFBP"
   },
   {
    "id": "levyra-1dbba553007a494bc804",
@@ -2174,8 +2165,7 @@
    "artist": "LNGSHOT",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27313fe1cd187180b2fd1926bf5",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2F4oTJOWkcD1JaTeKEa9h6/video/6895602cfa7f4c048b6dcdccb70523dd.cnvs.mp4",
-   "spotifyTrackId": "3pSMRG8QhKamtZjdHYe84G",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1666fbbc6ff741908a1d84934ba28467c4ef583b"
+   "spotifyTrackId": "3pSMRG8QhKamtZjdHYe84G"
   },
   {
    "id": "levyra-e5b279181e4c9f901e82",
@@ -2184,8 +2174,7 @@
    "artist": "NCT DREAM",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c4ed63d770ce49a173ba328d",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/398gG8ZrUDMm0cA4Eg6rms/video/a81614da93e54ebb8dee68e5dca89b32.cnvs.mp4",
-   "spotifyTrackId": "25aPAxdjuY65ndMA0Q4O8X",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/bf4051fdae47d9d486c8ffb1ac1e1c1385479a6b"
+   "spotifyTrackId": "25aPAxdjuY65ndMA0Q4O8X"
   },
   {
    "id": "levyra-4237c5e2e2cd435322c0",
@@ -2194,8 +2183,7 @@
    "artist": "IVE",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9ba6f2900e344f17c05a9aa",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6RHTUrRF63xao58xh9FXYJ/video/641bf3309f6a42fe9a96c78fafbb4aff.cnvs.mp4",
-   "spotifyTrackId": "79kqYxIkS29va2I9AeL9ak",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/799953328c717276ac971b57ec2aa1d006da3eae"
+   "spotifyTrackId": "79kqYxIkS29va2I9AeL9ak"
   },
   {
    "id": "levyra-0db1b8e37321d7ba9198",
@@ -2204,8 +2192,7 @@
    "artist": "A2O LITE, A2O",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27325b69ed0c9ed813822eb3a3a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0Vkn28k7P4K95Ce3knN0hQ/video/87d402dc914e43409b181bb5cc606c38.cnvs.mp4",
-   "spotifyTrackId": "5PvLNQRNRj61y3CU4SFIY4",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e6927d738f8e620590672727be3bb91de12a6dcf"
+   "spotifyTrackId": "5PvLNQRNRj61y3CU4SFIY4"
   },
   {
    "id": "levyra-86133abfffb75f3c9066",
@@ -2214,8 +2201,7 @@
    "artist": "JISOO",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273729eea5a028d73d2596e793e",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/732170c2bd5b4ea6a99aeeff1e6713ea.cnvs.mp4",
-   "spotifyTrackId": "0SqDNsDiJyvrbXGsIvt0hN",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a1ba4f80628534be193aa4afcbf8900a29c4891c"
+   "spotifyTrackId": "0SqDNsDiJyvrbXGsIvt0hN"
   },
   {
    "id": "levyra-c0c72ad28f64bdc3501f",
@@ -2224,8 +2210,7 @@
    "artist": "ILLIT",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27399a7ddb5c0a4f976b81b481b",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/36cgvBn0aadzOijnjjwqMN/video/687a9a8485fc46f78f6cb45c71e86422.cnvs.mp4",
-   "spotifyTrackId": "7IY0j2xsQqaWtVqb17xpJG",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/289c7ac42f3858a230fd02012aba74feb32db777"
+   "spotifyTrackId": "7IY0j2xsQqaWtVqb17xpJG"
   },
   {
    "id": "levyra-3ddcb66c892f08bab1a5",
@@ -2234,8 +2219,7 @@
    "artist": "BABYMONSTER",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27329c909f6216434515f2ab438",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1SIocsqdEefUTE6XKGUiVS/video/ceba5a5e0e724bc4a6fcd7568d37e794.cnvs.mp4",
-   "spotifyTrackId": "7It5Iy4mnJWMhESt7qfipt",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9d39c289b719b5573278a63934e1b8961ea91012"
+   "spotifyTrackId": "7It5Iy4mnJWMhESt7qfipt"
   },
   {
    "id": "levyra-4dee9a53ca0febc05060",
@@ -2244,8 +2228,7 @@
    "artist": "Mark Lee",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27352b36aaed6bf7901a14778ef",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/70DFixYAFPv4Pf9kgSfR9O/video/33835774e3f849169b9e765a9fa9ca07.cnvs.mp4",
-   "spotifyTrackId": "6PhiK9i3MgfOCqbAsYMmaE",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c48740905df452464c33d81f29713adce4124ab8"
+   "spotifyTrackId": "6PhiK9i3MgfOCqbAsYMmaE"
   },
   {
    "id": "levyra-b69060431a8d9df64d24",
@@ -2254,8 +2237,7 @@
    "artist": "ATEEZ",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273761f1b46b99f5b8407b4fb20",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/68KmkJeZGfwe1OUaivBa2L/video/52b98918744a42c7aeb7883ef338267a.cnvs.mp4",
-   "spotifyTrackId": "5JaMKAodzzLdFM2ARRTXb9",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/a3bbebe8366b4311176b142601af99defd7a72ba"
+   "spotifyTrackId": "5JaMKAodzzLdFM2ARRTXb9"
   },
   {
    "id": "levyra-688eea509d73047cfbd6",
@@ -2264,8 +2246,7 @@
    "artist": "LISA",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ae49c87dcf0b8e27f27303c5",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/e75b1325acdc4646a6b4f9a02ec899ff.cnvs.mp4",
-   "spotifyTrackId": "3bgnrHHwyYRtz3ykzAVImy",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1fcd70a1ac1cb767da9402e6f5e1da01d6872830"
+   "spotifyTrackId": "3bgnrHHwyYRtz3ykzAVImy"
   },
   {
    "id": "levyra-629e42be3cce06f2266c",
@@ -2274,8 +2255,7 @@
    "artist": "CORTIS",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27324ace1518851b27e9983f739",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ebt9HnXdyYA6KgLXr1n4P/video/abd068977a504d909d0e4add35b59d81.cnvs.mp4",
-   "spotifyTrackId": "2fCwv2ppU5nTRTckomIGsd",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/06fb2bb357494081a5b8e753e9c56ccc83520f11"
+   "spotifyTrackId": "2fCwv2ppU5nTRTckomIGsd"
   },
   {
    "id": "levyra-872f13beec00c946a241",
@@ -2284,8 +2264,7 @@
    "artist": "NMIXX",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f6d5b4cb596df033b99759ea",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/28ot3wh4oNmoFOdVajibBl/video/ac7465d9ba64477a96f69795c0f5fcf0.cnvs.mp4",
-   "spotifyTrackId": "6cnhP7JmTV1CHJJEonNC4b",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/fbdd3f6a4caeb1e02c9f3ba8a0c10e29d3287f8c"
+   "spotifyTrackId": "6cnhP7JmTV1CHJJEonNC4b"
   },
   {
    "id": "levyra-55448d6d02f3d66b5ae1",
@@ -2294,8 +2273,7 @@
    "artist": "Crush, IU",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739d506285395d9bc3850f904c",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6aLdhHUqgdKE86xbtNmY8g/video/2a844a3d86ba4b8aa4735c526b5ebfb3.cnvs.mp4",
-   "spotifyTrackId": "3lTdjfpGVeYLeHfrczXw1a",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f7bbca6bcabf82e1a465529fd3ad9ff696b0ada5"
+   "spotifyTrackId": "3lTdjfpGVeYLeHfrczXw1a"
   },
   {
    "id": "levyra-1e23882e6e380b95ba6d",
@@ -2304,8 +2282,7 @@
    "artist": "ALLDAY PROJECT",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e7a806163460fa1d4d12a033",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4gEMn0YPOdotLOygnk0Ng2/video/d0187053c6214d45a9523ad2a3f4d91f.cnvs.mp4",
-   "spotifyTrackId": "1hXVB56zx5oM7KUJsFRTxy",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/39be46480b7dcfa1cc54ac54b05de5da6ef0ea36"
+   "spotifyTrackId": "1hXVB56zx5oM7KUJsFRTxy"
   },
   {
    "id": "levyra-40f1e955154d74b8dd72",
@@ -2314,8 +2291,7 @@
    "artist": "SCH",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f8122693fb13ca2960e7c13a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2kXKa3aAFngGz2P4GjG5w2/video/10647658fb45418d9185d21c835aa507.cnvs.mp4",
-   "spotifyTrackId": "4xoRewbqiYpq33SWfYGBN2",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/feeb1429bae8e4d8db9d1e7696d9f8536835bbb1"
+   "spotifyTrackId": "4xoRewbqiYpq33SWfYGBN2"
   },
   {
    "id": "levyra-9b8dcbdcdd530269ad9d",
@@ -2324,8 +2300,7 @@
    "artist": "Josman",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27363eb0a9394dabd63f6097b3a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6dbdXbyAWk2qx8Qttw0knR/video/83449ec640c148729e5d91bbf151a1e8.cnvs.mp4",
-   "spotifyTrackId": "3u3NHYIAedYOLJ78nUYYLv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/48cd7fda07421ac003ed337a74fc9a9351335564"
+   "spotifyTrackId": "3u3NHYIAedYOLJ78nUYYLv"
   },
   {
    "id": "levyra-297ad0ab4530180463a9",
@@ -2334,8 +2309,7 @@
    "artist": "Mous-K, SDM",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735f1e5dcd729c0290ab357581",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0PpU8PcCrKiciHAMoUxASX/video/b604b5fb5bbe45738d991feab04218ac.cnvs.mp4",
-   "spotifyTrackId": "4SOQn0syuFMNrIjoJ5zqdZ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f37e0238f74efb8eb8e5763d16371b9d59b72999"
+   "spotifyTrackId": "4SOQn0syuFMNrIjoJ5zqdZ"
   },
   {
    "id": "levyra-66f07c1065a82c762e58",
@@ -2344,8 +2318,7 @@
    "artist": "JRK 19",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734cafcf1f919b52e4fa0d54da",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/081t7kkrq7re69pk4vTurz/video/ecf25aabfef8456aa0bc1931ca99f753.cnvs.mp4",
-   "spotifyTrackId": "5GcGhq6ABDtBJPze3Hdzf7",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9a60e39396491e4d4160244acf6fbb4b8dd05f2d"
+   "spotifyTrackId": "5GcGhq6ABDtBJPze3Hdzf7"
   },
   {
    "id": "levyra-1b2169aa8b9cc30f75c7",
@@ -2354,8 +2327,7 @@
    "artist": "Bouss",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27384529020ece11541f62d3a67",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/35f61af825f2433a8738996df4005588.cnvs.mp4",
-   "spotifyTrackId": "69I30UbOlSvSR4ditDfTj4",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1568131c116922b9cd0f36cea33185165a0232bc"
+   "spotifyTrackId": "69I30UbOlSvSR4ditDfTj4"
   },
   {
    "id": "levyra-127730441fee0548f7ae",
@@ -2364,8 +2336,7 @@
    "artist": "Dosseh",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ecb395712f6e228be4989da0",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3b5bg1k6N9u31OtzSfK2dP/video/03773203621d4607b217e09f726d4c97.cnvs.mp4",
-   "spotifyTrackId": "38dYCDZsLsZWQHDH0m9IMb",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b8c635149b1421dcccf5b4b45ca8820651351492"
+   "spotifyTrackId": "38dYCDZsLsZWQHDH0m9IMb"
   },
   {
    "id": "levyra-4c6e35002bafdb61ff73",
@@ -2374,8 +2345,7 @@
    "artist": "Skuluch, R2",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739c15fe697a1bfb7bec750fc6",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0HFn4Lzhue4IOp3RCoq6QO/video/6b4c84b7765446e59b82acb9047ec769.cnvs.mp4",
-   "spotifyTrackId": "0764GX5tsK7zEQyJ43pnAy",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f9cbff66e271ceeb8b728405b2d118881be0d94f"
+   "spotifyTrackId": "0764GX5tsK7zEQyJ43pnAy"
   },
   {
    "id": "levyra-e2e12a10b7f197a19c00",
@@ -2384,8 +2354,7 @@
    "artist": "Hornet La Frappe",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735f38d1106d8b2964bd09fb6c",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/37abf017bebc4b5d8dd7efa8ca725dc0.cnvs.mp4",
-   "spotifyTrackId": "2dzIC3DmQEpK0oTY0RwZLJ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/05ddbfe37d0ddb365316b6db134ee9f90f00c60a"
+   "spotifyTrackId": "2dzIC3DmQEpK0oTY0RwZLJ"
   },
   {
    "id": "levyra-5c9dc436191fdd6b58f1",
@@ -2394,8 +2363,7 @@
    "artist": "Timar",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27388ba126705c1a6e4b8365072",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4BUeuxQIWI69tEYuvzbv6D/video/263b510b100640779dcdfd421dddccb2.cnvs.mp4",
-   "spotifyTrackId": "4dPCai0UbSSKt5TXM6EUfM",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/dc27e38610208ad6add9bcd692c15805d3615b0a"
+   "spotifyTrackId": "4dPCai0UbSSKt5TXM6EUfM"
   },
   {
    "id": "levyra-5b46e14e8ef0118390c5",
@@ -2404,8 +2372,7 @@
    "artist": "Ziak",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e9855ab2b1f3a63a589c5fec",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2ubn2zwyYaLdHOCKnTouU2/video/a226381372bf48deb90f901f5d4963b4.cnvs.mp4",
-   "spotifyTrackId": "73p0TLnUOysRl61bSNI1qe",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7152bc99eb81c1d17d724be0514d8818de0c0165"
+   "spotifyTrackId": "73p0TLnUOysRl61bSNI1qe"
   },
   {
    "id": "levyra-d1f7f55bfc9fa11b419c",
@@ -2414,8 +2381,7 @@
    "artist": "RK, Gazo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b17ead58c3dee2b273149667",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/c0c73ee2b1a44c7f9e478a7334d8ca24.cnvs.mp4",
-   "spotifyTrackId": "6yhGsx1ET7fUex2i0eskcM",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e1dbd42b7eab718f8fc56d00667e2e6d20420f9f"
+   "spotifyTrackId": "6yhGsx1ET7fUex2i0eskcM"
   },
   {
    "id": "levyra-44b9ec0459620e3cd7bb",
@@ -2424,8 +2390,7 @@
    "artist": "YG Pablo",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732bf4d1d0fa4069489810114a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3UHc2YZGHYS6TEYMJeDf1D/video/fed81358ecfd455bab0655d1a5b54f4d.cnvs.mp4",
-   "spotifyTrackId": "0zYObn6pI5PrICpIkHicbv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec3260ad50244aad63bb522514fc293a5b5a5b1c"
+   "spotifyTrackId": "0zYObn6pI5PrICpIkHicbv"
   },
   {
    "id": "levyra-03521c7567dfac72b2f0",
@@ -2434,8 +2399,7 @@
    "artist": "Moji x Sboy",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a4b1405291cbfa0a9c66fb3e",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/2KCNcxgSFf7fmOcXRun2W4/video/755236d816374310a2b87336abb34a71.cnvs.mp4",
-   "spotifyTrackId": "1UFt4weX47oxBIhUN8eUfl",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/04cb217a22b62a0388e1d56a253221e793ae4a92"
+   "spotifyTrackId": "1UFt4weX47oxBIhUN8eUfl"
   },
   {
    "id": "levyra-3f190e563376a7430592",
@@ -2444,8 +2408,7 @@
    "artist": "ISHA, SEAN MACSON",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736ab28ae21325916aa16cedfa",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0dSh0CIa0HPd9kJmJSmGQo/video/b5fb027e557f4ccfb38e55a3bea451b1.cnvs.mp4",
-   "spotifyTrackId": "0QTsgJ2u25XoS0kkpB4FHu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/37a6da5af7e0b774d40dfa731f28f3ae77533b18"
+   "spotifyTrackId": "0QTsgJ2u25XoS0kkpB4FHu"
   },
   {
    "id": "levyra-145fa5485f94a24542f3",
@@ -2454,8 +2417,7 @@
    "artist": "Leto",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fad4c9ef1ddb1752d0a82ca3",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/ecb9c807040c43ef8052b15d1f2cedfc.cnvs.mp4",
-   "spotifyTrackId": "3x2bi0JFnZnuPYrAGIw76J",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/bcf6c2609bbc9a13ba1fcfc01664086fa7d9e560"
+   "spotifyTrackId": "3x2bi0JFnZnuPYrAGIw76J"
   },
   {
    "id": "levyra-788b00f801d00c76e05a",
@@ -2464,8 +2426,7 @@
    "artist": "PA Sports",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735ceddca2de2ddf0c4de388ad",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2qMezKrAKRh2Z2uR3fCqHt/video/49a263f58d9f4fdf9a3fdba3e29ed7c7.cnvs.mp4",
-   "spotifyTrackId": "5s5JelHuz0i1FQmBWZ4WPm",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ee71443ca53dc6bc20e2060a5aafdb5289b68fd2"
+   "spotifyTrackId": "5s5JelHuz0i1FQmBWZ4WPm"
   },
   {
    "id": "levyra-e12a2353c92a4e5c7ce2",
@@ -2474,8 +2435,7 @@
    "artist": "ZAH1DE",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d0a1624f6f90aafd41c1d935",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3efIR8hdrilpdBfWxVrxRd/video/cb1393dcb1e3490d8e9d7f1253621b93.cnvs.mp4",
-   "spotifyTrackId": "6pBp0n0YrQfrvvQdJ9S6S0",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f7b0e7377864ee53188cd080eb952182163d7de2"
+   "spotifyTrackId": "6pBp0n0YrQfrvvQdJ9S6S0"
   },
   {
    "id": "levyra-1964d5b93aa6e964df87",
@@ -2484,8 +2444,7 @@
    "artist": "Faroon, Lolito",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732d8304d648bee6ad9ef398c7",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/697ZbUKLJSEWWhtayAGxBY/video/ea94b577861a4636a2927e9291d7f54c.cnvs.mp4",
-   "spotifyTrackId": "5OdcuFOAmYE34QZZxlV5WD",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c6716265f42c7545c4b23141c8064540cc52ddc9"
+   "spotifyTrackId": "5OdcuFOAmYE34QZZxlV5WD"
   },
   {
    "id": "levyra-546e2dc0eafb1c022102",
@@ -2494,8 +2453,7 @@
    "artist": "FiNCH",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fa6dbf4dd25dfc844c2565ef",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1ZyqnbV7Brg5LgyS4EZCUD/video/357a12bde9164f0b9daff2445c12f9ec.cnvs.mp4",
-   "spotifyTrackId": "78HvZNCXduK3WG6YDPUDoK",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f1a37f64d102653aa920d55b07512c4a4c2334b6"
+   "spotifyTrackId": "78HvZNCXduK3WG6YDPUDoK"
   },
   {
    "id": "levyra-ef366190bda20cf43004",
@@ -2504,8 +2462,7 @@
    "artist": "102 Boyz, Stacks102, Chapo102, Duke102",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734a21d0092ff023fffa75c085",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/78TTCmh2koperK5NBn7DgR/video/7fcfde7e79154c208a07a691dcd255ef.cnvs.mp4",
-   "spotifyTrackId": "2THbzdCW2e3ZUTEhOUNnII",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7d1c9a164479a76b2d43b47f3e43bc24e7e06ffc"
+   "spotifyTrackId": "2THbzdCW2e3ZUTEhOUNnII"
   },
   {
    "id": "levyra-c3ac52059eefbf0b4091",
@@ -2514,8 +2471,7 @@
    "artist": "18 Karat",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27328888a807be50d255e2a778a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5oWFxbBrbk2Mw86PLUg3OZ/video/67f5d54ae73547c8a375d32582b24a15.cnvs.mp4",
-   "spotifyTrackId": "0TURsyGC87WccXHRkeBF6E",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/48953017105a52ecefbeeca4b9b48ddba3050347"
+   "spotifyTrackId": "0TURsyGC87WccXHRkeBF6E"
   },
   {
    "id": "levyra-f1c28b56521ef83e0e8a",
@@ -2524,8 +2480,7 @@
    "artist": "Liaze",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c3a2035015e79359c8abeab6",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/744jIBAAvzMa5eVtUZDxR1/video/c46d18931c174a288c80462702d969ed.cnvs.mp4",
-   "spotifyTrackId": "1V9rhZGb30UPqgCkCRuSVU",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aa1ed34bfffb648bbca169e6745b1d8b0dd7abbc"
+   "spotifyTrackId": "1V9rhZGb30UPqgCkCRuSVU"
   },
   {
    "id": "levyra-18184654bd017a9122a6",
@@ -2534,8 +2489,7 @@
    "artist": "Dorian",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734b1385687be3bf48cfa560bf",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3Wxidvy1joh0HaRNyvpIdb/video/1066d0acee17432b85761d5830e9d4af.cnvs.mp4",
-   "spotifyTrackId": "3JC3QSbOxrzKPrMtco891Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/352142c71903ae516b2f49f365b88a8ac446b0da"
+   "spotifyTrackId": "3JC3QSbOxrzKPrMtco891Z"
   },
   {
    "id": "levyra-9ebc261b847acfbbb699",
@@ -2544,8 +2498,7 @@
    "artist": "tosha",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27395d702bb3ca2bf2528cb8b12",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5jkiK9die380dtxct1EnEQ/video/48fcd48c2870464c8a0ba63f94cd9004.cnvs.mp4",
-   "spotifyTrackId": "7ploXwW6XBRiJAjdLmTTTI",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/efb2a156629a65da488db24d8f70f27358e94f9a"
+   "spotifyTrackId": "7ploXwW6XBRiJAjdLmTTTI"
   },
   {
    "id": "levyra-78c23dfb5538f70f51aa",
@@ -2554,8 +2507,7 @@
    "artist": "AYCA",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738babf3c5fe899d1227a8393a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1TTuqb5JjZomJNoG2nyjYr/video/f1db15c12c294a38ac33cc0ced489afe.cnvs.mp4",
-   "spotifyTrackId": "3PVKK6mIxXeCp1Owjwqiim",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/990ed921d7bf0bf07fa645e840630679d3ee8938"
+   "spotifyTrackId": "3PVKK6mIxXeCp1Owjwqiim"
   },
   {
    "id": "levyra-8754268d099fcd0fa539",
@@ -2564,8 +2516,7 @@
    "artist": "OG LU",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273486cf79645205874f4231594",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6PHq9kP7J6k8Ot7MuKVx0W/video/cdafffe92bf54776b2f61944b73f7ecc.cnvs.mp4",
-   "spotifyTrackId": "2ooRTE7ZxYE3r1CV7xD8kl",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/927d20d48cba50452ac071062704795dd6bad8f0"
+   "spotifyTrackId": "2ooRTE7ZxYE3r1CV7xD8kl"
   }
  ]
 }
