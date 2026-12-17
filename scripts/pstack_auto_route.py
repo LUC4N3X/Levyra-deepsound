@@ -9,6 +9,11 @@ import os
 import re
 from pathlib import Path
 
+try:
+    from scripts.agent_skill_router import FULL_SEND
+except ModuleNotFoundError:
+    from agent_skill_router import FULL_SEND
+
 PLUGIN_ID = "pstack@cursor-plugins"
 AUTOMATED_MARKERS = ("<github-webhook-activity", "<untrusted_external_data", "<system-reminder")
 
@@ -64,7 +69,7 @@ def pick_skill(prompt: str) -> str | None:
     lowered = prompt.strip().lower()
     if not lowered or any(marker in lowered for marker in AUTOMATED_MARKERS):
         return None
-    if explicit_command(prompt):
+    if explicit_command(prompt) or FULL_SEND.pattern.search(prompt):
         return None
     clean = COMMAND_MENTION.sub("", lowered)
     forbidden = {match.group(1) for match in FORBIDDEN_COMMAND.finditer(lowered)}

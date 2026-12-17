@@ -163,13 +163,22 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         self.assertIn("levyra-project-manager", context)
         self.assertNotIn("levyra-real-engineering", context)
 
-    def test_full_send_routes_with_its_domain_skill(self) -> None:
-        for prompt in ("full send: fix the playback crash", "Full-send the playback crash fix"):
+    def test_full_send_owns_its_setup_phase(self) -> None:
+        for prompt, with_pstack in (
+            ("full send: audit mutable PendingIntent handling", False),
+            ("Full-send the playback crash fix", False),
+            ("full send: update the README", True),
+        ):
             with self.subTest(prompt=prompt):
-                context = route(prompt)
+                context = route(prompt, with_pstack=with_pstack)
                 self.assertIn("levyra-full-send", context)
-                self.assertIn("levyra-player", context)
-                self.assertEqual(2, context.count(".agents/skills/"))
+                self.assertEqual(1, context.count(".agents/skills/"))
+                self.assertNotIn("Selected primary workflow", context)
+
+    def test_full_send_task_keeps_both_companion_skills(self) -> None:
+        context = route("audit mutable PendingIntent handling")
+        self.assertIn("levyra-android-intent-security", context)
+        self.assertIn("levyra-security-review", context)
 
     def test_desktop_route(self) -> None:
         self.assertIn("levyra-desktop", route("Work on the Windows Desktop mini player"))

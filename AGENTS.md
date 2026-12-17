@@ -102,7 +102,7 @@ The compact rules above replace automatic loading of `levyra-context-efficiency`
 `scripts/agent_skill_router.py` selects only the current phase; the owner never needs to name a skill, and no more than two skill bodies load at once. Implementation/debugging loads the narrowest domain skill first. Ordinary bugs do not automatically load the large `levyra-real-engineering` workflow; reserve it for explicit architecture, cross-domain, multi-step, concurrency, root-cause, specification, or similarly complex work. If implementation and PR/release work are requested together, finish the implementation phase first and defer review, release, and prose skills until their phase.
 
 Phase routes:
-- owner says "full send" -> `levyra-full-send`;
+- owner says "full send" -> `levyra-full-send` alone, which routes the domain skills again for its implementation phase;
 - playback/Media3/queue -> `levyra-player`;
 - motion artwork -> `levyra-motion-artwork`;
 - extraction/InnerTube/network fallback -> `levyra-extractor`;

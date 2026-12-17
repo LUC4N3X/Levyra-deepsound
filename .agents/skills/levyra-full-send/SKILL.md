@@ -19,6 +19,15 @@ Read the issue and search open and closed PRs for overlap. Ask the owner before 
 
 ## Implement
 
+The router selects only this skill for a "full send" prompt, so that the implementation phase keeps both skill slots. Before you edit, run both routers with the task text and without the words "full send":
+
+```bash
+python3 scripts/agent_skill_router.py --plain --prompt "<task>"
+python3 scripts/pstack_auto_route.py --plain --prompt "<task>"
+```
+
+Load what the first one selects. In Claude Code, the second one wins when it prints a skill.
+
 Follow the Levyra Engineering Protocol and these `AGENTS.md` sections: "Code without AI tells", "Improve what you touch", and "Dependencies". These rules decide most runs:
 
 1. Ship every APK change to Windows and Linux in the same PR, and write any platform limit in the PR body.
