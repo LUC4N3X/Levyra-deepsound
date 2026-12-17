@@ -77,7 +77,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.domain.YoutubeComment
 import com.luc4n3x.levyra.domain.YoutubeCommentsState
@@ -124,8 +123,7 @@ internal fun PlayerYoutubeCommentsSheet(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .zIndex(100f)
-            .levyraTvOverlay()
+            .levyraTvOverlay(zIndex = 100f)
     ) {
         Box(
             modifier = Modifier

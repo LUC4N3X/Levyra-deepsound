@@ -81,6 +81,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.ui.theme.LevyraThemeController
 import com.luc4n3x.levyra.ui.theme.LevyraThemes
 import com.luc4n3x.levyra.ui.tv.LevyraTvModeProvider
+import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 import com.luc4n3x.levyra.ui.update.LevyraUpdateBanner
 import com.luc4n3x.levyra.ui.update.LevyraUpdatePhase
 import com.luc4n3x.levyra.ui.update.LevyraUpdateScreen
@@ -283,20 +284,21 @@ class MainActivity : ComponentActivity() {
                 MusicNewsReaderOverlay(activityUiState.languageCode, fluidPulse.contentReady, pipMode.value)
             }
         }
+        val supportPromptsAllowed = !LocalLevyraTvMode.current
         RemoteAnnouncementGate(
-            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
                 !activityUiState.showSettings && (supportPromptThisLaunch == false || donationPromptClosed),
             languageCode = activityUiState.languageCode
         )
         SupportDonationUpdateGate(
-            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
                 !activityUiState.showSettings,
             languageCode = activityUiState.languageCode,
             onDecided = { show -> donationPromptThisLaunch = show },
             onClosed = { donationPromptClosed = true }
         )
         LevyraSupportPromptGate(
-            enabled = !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
+            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
                 !activityUiState.showSettings && donationPromptThisLaunch == false,
             languageCode = activityUiState.languageCode,
             onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },

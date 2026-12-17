@@ -12,9 +12,11 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.focusGroup
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,24 +38,31 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.center
 import androidx.compose.ui.unit.toOffset
+import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 
 private const val LandingAttempts = 20
 private const val LandingRetryMs = 60L
+private const val ConfirmSettleMs = 240L
+private val ConfirmKeys = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
 
 internal val LocalLevyraTvFocusStack = staticCompositionLocalOf<LevyraTvFocusStack?> { null }
 
-internal class LevyraTvFocusLayer {
+private val LocalLevyraTvLayerZ = staticCompositionLocalOf { 0f }
+
+internal class LevyraTvFocusLayer(val z: Float = 0f) {
     val container = FocusRequester()
     var hasFocus by mutableStateOf(false)
     var childFocused by mutableStateOf(false)
     var railFocused by mutableStateOf(false)
+    var confirmations by mutableIntStateOf(0)
     var railItem: FocusRequester? = null
     var landOnTarget = true
     var backPressed = false
@@ -85,8 +94,10 @@ internal class LevyraTvFocusStack(val view: View) {
 
     fun open(layer: LevyraTvFocusLayer) {
         if (layer in layers) return
-        top?.let { it.landOnTarget = it.railFocused }
-        layers += layer
+        val previous = top
+        val above = layers.indexOfFirst { it.z > layer.z }
+        layers.add(if (above < 0) layers.size else above, layer)
+        if (top === layer) previous?.let { it.landOnTarget = it.railFocused }
     }
 
     fun openBase(layer: LevyraTvFocusLayer) {
@@ -101,7 +112,7 @@ internal class LevyraTvFocusStack(val view: View) {
 @Composable
 internal fun rememberLevyraTvBaseLayer(): LevyraTvFocusLayer? {
     val stack = LocalLevyraTvFocusStack.current ?: return null
-    val layer = remember(stack) { LevyraTvFocusLayer() }
+    val layer = remember(stack) { LevyraTvFocusLayer(Float.NEGATIVE_INFINITY) }
     DisposableEffect(stack, layer) {
         stack.openBase(layer)
         onDispose { stack.close(layer) }
@@ -133,32 +144,42 @@ internal fun Modifier.levyraTvBaseRail(layer: LevyraTvFocusLayer, selectedTab: F
 }
 
 @Composable
-internal fun Modifier.levyraTvOverlay(visible: Boolean = true, landing: FocusRequester? = null): Modifier {
-    val stack = LocalLevyraTvFocusStack.current ?: return this
-    val layer = remember(stack) { LevyraTvFocusLayer() }
+internal fun Modifier.levyraTvOverlay(
+    visible: Boolean = true,
+    landing: FocusRequester? = null,
+    zIndex: Float = 0f
+): Modifier {
+    val layered = this.zIndex(zIndex)
+    val stack = LocalLevyraTvFocusStack.current ?: return layered
+    val z = maxOf(LocalLevyraTvLayerZ.current, zIndex)
+    val layer = remember(stack, z) { LevyraTvFocusLayer(z) }
     DisposableEffect(stack, layer, visible) {
         if (visible) stack.open(layer)
         onDispose { stack.close(layer) }
     }
     LevyraTvLayerEffects(stack, layer, landing)
-    return levyraTvLayerTarget(stack, layer)
+    return layered.levyraTvLayerTarget(stack, layer)
 }
 
 @Composable
 internal fun LevyraOverlayVisibility(
     visible: Boolean,
     modifier: Modifier = Modifier,
+    zIndex: Float = 0f,
     enter: EnterTransition,
     exit: ExitTransition,
     content: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
+    val tv = LocalLevyraTvMode.current
+    val z = maxOf(LocalLevyraTvLayerZ.current, zIndex)
     AnimatedVisibility(
         visible = visible,
-        modifier = if (LocalLevyraTvMode.current) modifier.levyraTvOverlay(visible) else modifier,
+        modifier = if (tv) modifier.levyraTvOverlay(visible, zIndex = zIndex) else modifier.zIndex(zIndex),
         enter = enter,
-        exit = exit,
-        content = content
-    )
+        exit = exit
+    ) {
+        CompositionLocalProvider(LocalLevyraTvLayerZ provides z) { content() }
+    }
 }
 
 @Composable
@@ -179,7 +200,20 @@ private fun LevyraTvLayerEffects(stack: LevyraTvFocusStack, layer: LevyraTvFocus
 private fun Modifier.levyraTvLayerTarget(stack: LevyraTvFocusStack, layer: LevyraTvFocusLayer): Modifier {
     val focusManager = LocalFocusManager.current
     val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    LaunchedEffect(layer, layer.confirmations) {
+        if (layer.confirmations == 0) return@LaunchedEffect
+        delay(ConfirmSettleMs)
+        if (stack.top !== layer || !layer.childFocused || stack.view.onCheckIsTextEditor()) return@LaunchedEffect
+        if (layer.container.saveFocusedChild()) {
+            focusManager.clearFocus(force = true)
+            layer.container.restoreFocusedChild()
+        }
+    }
     return onPlaced { layer.coordinates = it }
+        .onPreviewKeyEvent { event ->
+            if (event.type == KeyEventType.KeyUp && event.key in ConfirmKeys) layer.confirmations++
+            false
+        }
         .onKeyEvent { event -> handleLayerKey(event, stack, layer, focusManager, back) }
         .focusProperties {
             canFocus = stack.top === layer && !layer.childFocused

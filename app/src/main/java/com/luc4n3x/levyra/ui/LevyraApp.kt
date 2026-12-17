@@ -3736,7 +3736,7 @@ fun LevyraApp(
                 if (playlistPreviewOpen) openAlbumIdentity.takeIf { state.showAlbum }.also { lastAlbumUnderPlaylist[0] = it } else lastAlbumUnderPlaylist[0]
             }
             val playlistAboveAlbum = state.showAlbum && albumUnderPlaylist == openAlbumIdentity
-            CardTransformHost(visible = state.showAlbum, identity = state.albumDetail?.album?.let { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }, modifier = Modifier.zIndex(40f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.showAlbum, identity = state.albumDetail?.album?.let { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }, zIndex = 40f, enter = detailEnter, exit = pageExit) {
                 AlbumOverlay(
                     state = state,
                     onPlayAll = viewModel::playCurrentAlbum,
@@ -3824,7 +3824,7 @@ fun LevyraApp(
             }
 
             val lastPlaylistHitPreview = rememberLastNonNull(state.playlistHitPreview)
-            CardTransformHost(visible = state.playlistHitPreview != null, identity = state.playlistHitPreview?.hit?.let { it.playlistId.ifBlank { it.browseId } }, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.playlistHitPreview != null, identity = state.playlistHitPreview?.hit?.let { it.playlistId.ifBlank { it.browseId } }, zIndex = if (playlistAboveAlbum) 40.5f else 0f, enter = detailEnter, exit = pageExit) {
                 lastPlaylistHitPreview?.let { preview ->
                     PlaylistHitOverlay(
                         preview = preview,
@@ -3922,7 +3922,7 @@ fun LevyraApp(
 
             LevyraOverlayVisibility(
                 visible = state.showAmbient,
-                modifier = Modifier.zIndex(50f),
+                zIndex = 50f,
                 enter = fadeIn(tween(320)),
                 exit = fadeOut(tween(240))
             ) {

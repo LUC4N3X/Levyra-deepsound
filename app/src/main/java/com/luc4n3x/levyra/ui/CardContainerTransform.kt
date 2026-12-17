@@ -269,6 +269,7 @@ internal fun CardTransformHost(
     enter: EnterTransition,
     exit: ExitTransition,
     modifier: Modifier = Modifier,
+    zIndex: Float = 0f,
     content: @Composable () -> Unit
 ) {
     val enabled = LevyraIsDefaultSkin && LocalAnimationsEnabled.current && LocalLevyraVisualCapabilities.current.depthTransitions
@@ -290,6 +291,7 @@ internal fun CardTransformHost(
     LevyraOverlayVisibility(
         visible = visible,
         modifier = modifier,
+        zIndex = zIndex,
         enter = if (origin != null) EnterTransition.None else enter,
         exit = if (morphing) ExitTransition.None else exit
     ) {

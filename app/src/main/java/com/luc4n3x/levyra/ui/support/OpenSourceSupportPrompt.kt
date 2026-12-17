@@ -69,6 +69,7 @@ import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraOrange
 import com.luc4n3x.levyra.ui.theme.LevyraViolet
+import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -142,6 +143,7 @@ fun SupportLevyraSettingsLink(
     modifier: Modifier = Modifier
 ) {
     if (!BuildConfig.REMOTE_ANNOUNCEMENTS_ENABLED) return
+    if (LocalLevyraTvMode.current) return
     val context = LocalContext.current.applicationContext
     val repository = remember(context) { RemoteAnnouncementRepository(context) }
     val announcement by produceState<RemoteAnnouncementPresentation?>(

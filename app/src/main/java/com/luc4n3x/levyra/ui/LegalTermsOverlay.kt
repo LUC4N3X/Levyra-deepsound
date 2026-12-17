@@ -72,7 +72,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.ui.i18n.LEGAL_NOTICE_URL
@@ -96,7 +95,7 @@ internal fun LegalTermsOverlay(
         visible = visible,
         enter = LevyraMotion.overlayEnter(animated),
         exit = LevyraMotion.overlayExit(animated),
-        modifier = Modifier.zIndex(LegalTermsZIndex)
+        zIndex = LegalTermsZIndex
     ) {
         LegalTermsScreen(languageCode = languageCode, onAccept = viewModel::acceptTerms, onDecline = onDecline)
     }

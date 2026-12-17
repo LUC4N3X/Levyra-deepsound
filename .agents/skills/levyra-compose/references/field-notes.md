@@ -102,3 +102,18 @@ Hard limits and traps found in Levyra Compose code.
   `Modifier.levyraTvOverlay()`, otherwise the TV remote keeps moving focus on
   the screen underneath. Remote navigation can be checked without an emulator
   on the desktop JVM with `ImageComposeScene` and `sendKeyEvent`.
+- TV focus layers sort by `zIndex`, not by opening order: pass an overlay's
+  z through `levyraTvOverlay(zIndex = ...)` or `LevyraOverlayVisibility(zIndex
+  = ...)` instead of a separate `Modifier.zIndex`, or a screen opened later
+  underneath steals the remote.
+- With the inset focus ring, M3 `Surface`, `Button` and toggles build their
+  ripple from the component shape. A focused control whose shape changes gets
+  a new indication node that never sees the earlier focus event, so the ring
+  disappears. The TV layer re-announces focus shortly after OK/Enter; a shape
+  driven by async state still needs a fixed shape on TV.
+- On TV a fixed footer under a lazy list is unreachable with the D-pad until
+  the list ends. Put the actions beside the content (onboarding side actions)
+  so RIGHT reaches them from any row.
+- Compose text fields hand D-pad keys to focus search only for non-virtual
+  DPAD devices. `adb shell input` events are virtual, so a text field looks
+  like a focus trap on the emulator; a real remote moves on.

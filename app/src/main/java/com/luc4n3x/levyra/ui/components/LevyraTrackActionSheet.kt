@@ -96,7 +96,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import com.luc4n3x.levyra.ui.contentfilter.AiLabelMenu
 import com.luc4n3x.levyra.ui.contentfilter.TrackContentFilterActions
 import com.luc4n3x.levyra.ui.contentfilter.aiLabelName
@@ -487,8 +486,7 @@ internal fun LevyraActionSheetFrame(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .zIndex(60f)
-            .levyraTvOverlay(visible)
+            .levyraTvOverlay(visible, zIndex = 60f)
     ) {
         AnimatedVisibility(
             visible = visible,
