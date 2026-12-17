@@ -122,6 +122,8 @@ internal class LevyraTvControls {
     var interactions by mutableIntStateOf(0)
         private set
     private var revealing = false
+    private var pressed = false
+    private var pressReveals = false
 
     fun touched() {
         interactions++
@@ -134,6 +136,15 @@ internal class LevyraTvControls {
         if (down && !revealing) revealing = !visible && key in RevealKeys
         val consumed = revealing
         if (down) touched() else revealing = false
+        return consumed
+    }
+
+    fun onPointer(down: Boolean): Boolean {
+        if (down && !pressed) pressReveals = !visible
+        val consumed = pressReveals
+        pressed = down
+        if (!down) pressReveals = false
+        touched()
         return consumed
     }
 }
@@ -191,8 +202,8 @@ private fun rememberTvControlsAlpha(state: LevyraUiState, controls: LevyraTvCont
 private fun Modifier.revealControlsOnTouch(controls: LevyraTvControls): Modifier = pointerInput(controls) {
     awaitPointerEventScope {
         while (true) {
-            awaitPointerEvent(PointerEventPass.Initial)
-            controls.touched()
+            val changes = awaitPointerEvent(PointerEventPass.Initial).changes
+            if (controls.onPointer(changes.any { it.pressed })) changes.forEach { it.consume() }
         }
     }
 }

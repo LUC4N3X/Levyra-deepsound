@@ -41,6 +41,20 @@ class LevyraTvModeTest {
     }
 
     @Test
+    fun aTouchThatRevealsTheControlsDoesNotPressThem() {
+        val controls = LevyraTvControls().apply { visible = false }
+        assertTrue(controls.onPointer(down = true))
+        controls.visible = true
+        assertTrue(controls.onPointer(down = true))
+        assertTrue(controls.onPointer(down = false))
+
+        assertFalse(controls.onPointer(down = true))
+        controls.visible = false
+        assertFalse(controls.onPointer(down = true))
+        assertFalse(controls.onPointer(down = false))
+    }
+
+    @Test
     fun backAndMediaKeysWorkWithHiddenControls() {
         val controls = LevyraTvControls().apply { visible = false }
         assertFalse(controls.onKey(Key.Back, down = true))
