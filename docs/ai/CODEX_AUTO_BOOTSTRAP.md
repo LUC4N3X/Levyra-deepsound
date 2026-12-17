@@ -25,6 +25,11 @@ in `.agents/claude/settings.json`. These selected command rules follow the
 approach in [titus-ai](https://github.com/ChrisTitusTech/titus-ai), adapted to
 Levyra's existing runtime projection.
 
+The rules forbid `git reset --hard`, `git clean`, a `git push` that starts with a
+force flag, and `gh repo delete`, with or without the `rtk` prefix for Git. They
+match the start of a command, so `git push origin main --force` still depends on
+the written rule in `AGENTS.md`.
+
 Shells, generic wrappers (`rtk proxy`, `rtk run`), arbitrary `gh api` calls,
 installs, commits, pushes, PR changes, and releases receive no new allow rule.
 Existing sandbox, trust, secret-denial, and owner-authorization requirements

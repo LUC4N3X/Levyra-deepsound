@@ -32,3 +32,59 @@ prefix_rule(
     match=["rtk gain", "rtk gain --history", "rtk verify"],
     not_match=["rtk trust", "rtk init", "rtk run ls"],
 )
+
+prefix_rule(
+    pattern=["git", "reset", "--hard"],
+    decision="forbidden",
+    justification="Undo your own edits file by file. A hard reset also drops uncommitted work from other sessions.",
+    match=["git reset --hard", "git reset --hard HEAD~1"],
+    not_match=["git reset HEAD file.txt", "git reset --soft HEAD~1"],
+)
+
+prefix_rule(
+    pattern=["git", "clean"],
+    decision="forbidden",
+    justification="Remove the exact generated files by path after listing them with git status.",
+    match=["git clean -fd", "git clean -fdx"],
+    not_match=["git status --short"],
+)
+
+prefix_rule(
+    pattern=["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision="forbidden",
+    justification="Merge origin/main into the branch and push without force.",
+    match=["git push --force", "git push -f origin main", "git push --force-with-lease"],
+    not_match=["git push", "git push -u origin feature"],
+)
+
+prefix_rule(
+    pattern=["rtk", "git", "reset", "--hard"],
+    decision="forbidden",
+    justification="Undo your own edits file by file. A hard reset also drops uncommitted work from other sessions.",
+    match=["rtk git reset --hard"],
+    not_match=["rtk git reset HEAD file.txt"],
+)
+
+prefix_rule(
+    pattern=["rtk", "git", "clean"],
+    decision="forbidden",
+    justification="Remove the exact generated files by path after listing them with git status.",
+    match=["rtk git clean -fd"],
+    not_match=["rtk git status"],
+)
+
+prefix_rule(
+    pattern=["rtk", "git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision="forbidden",
+    justification="Merge origin/main into the branch and push without force.",
+    match=["rtk git push --force", "rtk git push --force-with-lease"],
+    not_match=["rtk git push"],
+)
+
+prefix_rule(
+    pattern=["gh", "repo", "delete"],
+    decision="forbidden",
+    justification="Only the owner deletes a repository, by hand.",
+    match=["gh repo delete owner/repo --yes"],
+    not_match=["gh repo view owner/repo"],
+)
