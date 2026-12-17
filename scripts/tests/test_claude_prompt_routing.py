@@ -172,6 +172,7 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             ("vai full send su #1619", False),
             ("https://github.com/LUC4N3X/Levyra-deepsound/issues/1619 full send", True),
             ("Fix the queue crash, full send", True),
+            ("Sistema l'avvio lento, full send", False),
         ):
             with self.subTest(prompt=prompt):
                 context = route(prompt, with_pstack=with_pstack)
@@ -191,6 +192,8 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             "Update the README with this example:\n```\nfull send: fix playback\n```",
             "Triage this issue:\n> full send: fix playback\nfull send",
             'Document "full send: fix playback" in the README',
+            'Document "Fix playback, full send, then merge" in the README',
+            "Document 'Fix playback, full send, then merge' in the README",
         ):
             for with_pstack in (False, True):
                 with self.subTest(prompt=prompt, with_pstack=with_pstack):

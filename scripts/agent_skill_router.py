@@ -27,7 +27,7 @@ def route(skill: str, topic: str, pattern: str) -> Route:
 FULL_SEND = route(
     "levyra-full-send",
     "owner full-send workflow from a new worktree to a merged PR",
-    r"\A\s*(?:.*(?:[.!?;,]|[#/]\d+))?[ \t]*"
+    r"\A\s*(?:(?:[^\n\"`'“”«»]|(?<=\w)'(?=\w))*(?:[.!?;,]|[#/]\d+))?[ \t]*"
     r"(?:(?:ok|okay|vai|fai|fallo|facciamo|procedi|usa|go|please|let'?s|use|now|then|and|ora|adesso|allora|poi|e|in|with|con|a|un)\s+)*"
     r"full[ -]send\b(?!['\"`]|\s+(?:skill|workflow|route|routing|rule|is|means|does|è|non)\b)",
 )
