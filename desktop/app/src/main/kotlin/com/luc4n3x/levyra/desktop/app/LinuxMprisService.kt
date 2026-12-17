@@ -229,16 +229,15 @@ internal class LinuxMprisService(
         const val PLAYER = "org.mpris.MediaPlayer2.Player"
         private val ACTIVE = setOf(PlaybackStatus.PLAYING, PlaybackStatus.OPENING, PlaybackStatus.BUFFERING)
 
-        internal fun reconnectDelay(previousMs: Long, sessionMs: Long): Long =
-            if (sessionMs >= 60_000L) 1_000L else (previousMs * 2).coerceIn(1_000L, 60_000L)
+        internal fun reconnectDelay(previousMs: Long, served: Boolean): Long =
+            if (served) 1_000L else (previousMs * 2).coerceIn(1_000L, 60_000L)
 
         internal suspend fun keepServing(isClosed: () -> Boolean, serve: suspend () -> Boolean) {
             var retryMs = 0L
             while (!isClosed()) {
-                val began = System.nanoTime()
                 val served = serve()
                 if (isClosed()) return
-                retryMs = reconnectDelay(retryMs, (System.nanoTime() - began) / 1_000_000L)
+                retryMs = reconnectDelay(retryMs, served)
                 if (served) System.getLogger("Levyra.MPRIS").log(System.Logger.Level.INFO, "MPRIS connection lost, reconnecting in {0} ms", retryMs)
                 delay(retryMs)
             }

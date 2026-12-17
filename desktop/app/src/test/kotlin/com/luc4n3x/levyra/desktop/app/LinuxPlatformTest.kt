@@ -80,11 +80,21 @@ class LinuxPlatformTest {
         } finally { service.close(); controller.shutdown() }
     }
 
-    @Test fun mprisReconnectBacksOffUntilASessionStaysUp() {
-        assertEquals(1_000L, LinuxMprisService.reconnectDelay(0, 50))
-        assertEquals(2_000L, LinuxMprisService.reconnectDelay(1_000, 50))
-        assertEquals(60_000L, LinuxMprisService.reconnectDelay(40_000, 50))
-        assertEquals(1_000L, LinuxMprisService.reconnectDelay(60_000, 120_000))
+    @Test fun mprisReconnectBacksOffOnlyWhileConnectingFails() {
+        assertEquals(1_000L, LinuxMprisService.reconnectDelay(0, served = false))
+        assertEquals(2_000L, LinuxMprisService.reconnectDelay(1_000, served = false))
+        assertEquals(60_000L, LinuxMprisService.reconnectDelay(40_000, served = false))
+        assertEquals(1_000L, LinuxMprisService.reconnectDelay(60_000, served = true))
+    }
+
+    @Test fun mprisReconnectsWithinASecondAfterRepeatedShortSessions() = runTest {
+        var attempts = 0
+        LinuxMprisService.keepServing({ attempts == 5 }) {
+            attempts++
+            true
+        }
+        assertEquals(5, attempts)
+        assertEquals(4_000L, testScheduler.currentTime)
     }
 
     @Test fun mprisKeepsRetryingAfterAFailedReconnect() = runTest {
