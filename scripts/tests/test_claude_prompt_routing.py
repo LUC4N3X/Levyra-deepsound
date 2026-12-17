@@ -163,6 +163,14 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         self.assertIn("levyra-project-manager", context)
         self.assertNotIn("levyra-real-engineering", context)
 
+    def test_full_send_routes_with_its_domain_skill(self) -> None:
+        for prompt in ("full send: fix the playback crash", "Full-send the playback crash fix"):
+            with self.subTest(prompt=prompt):
+                context = route(prompt)
+                self.assertIn("levyra-full-send", context)
+                self.assertIn("levyra-player", context)
+                self.assertEqual(2, context.count(".agents/skills/"))
+
     def test_desktop_route(self) -> None:
         self.assertIn("levyra-desktop", route("Work on the Windows Desktop mini player"))
 

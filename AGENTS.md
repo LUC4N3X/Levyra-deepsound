@@ -42,7 +42,7 @@ Check every diff for these patterns before commit and remove them:
 - comments or KDoc that narrate the code, and commented-out code;
 - guards inside trusted code, such as repeated null checks, re-validation, or `try`/`catch` around calls that cannot fail. Validate and handle errors where data enters from the network, disk, database, intents, or user input, and trust internal types after that;
 - exceptions that are swallowed, logged and ignored, or turned into `null` with `runCatching { }.getOrNull()` when the caller needs to know about the failure;
-- wrappers, interfaces, managers, and helpers with one caller or one implementation;
+- wrappers, interfaces, managers, and helpers that only forward to one caller or one implementation. Keep one that serves as a test seam, a platform split, or a module boundary;
 - parameters, options, defaults, and branches that no caller uses;
 - one decision repeated in several places instead of one source of truth;
 - generic names such as `data`, `result`, `item`, `handle`, `process`, or `manager`, and names that repeat their type;
@@ -69,7 +69,7 @@ Add a library only when it clearly beats writing and maintaining the code yourse
 - its license is free and compatible with Levyra's GPL license, because F-Droid builds Levyra. No Play Services, proprietary SDK, tracking, or analytics;
 - it comes from Maven Central or Google Maven, with an exact version in the module's `gradle/libs.versions.toml` and no new repository;
 - it had a release in the last 12 months and has no open critical CVE;
-- the release APK size, and the desktop package size when desktop uses it, is measured before and after and reported;
+- the size of each affected artifact is measured before and after and reported: the release APK when Android uses the library, and the desktop package when desktop uses it;
 - its R8 consumer rules are checked, and the CI release compile and Dependency Review pass;
 - shared logic uses it on desktop too, or the PR records the platform limit;
 - its transitive dependencies are reviewed, and no Kotlin, AGP, Gradle, or Compose version moves as a side effect.
@@ -102,6 +102,7 @@ The compact rules above replace automatic loading of `levyra-context-efficiency`
 `scripts/agent_skill_router.py` selects only the current phase; the owner never needs to name a skill, and no more than two skill bodies load at once. Implementation/debugging loads the narrowest domain skill first. Ordinary bugs do not automatically load the large `levyra-real-engineering` workflow; reserve it for explicit architecture, cross-domain, multi-step, concurrency, root-cause, specification, or similarly complex work. If implementation and PR/release work are requested together, finish the implementation phase first and defer review, release, and prose skills until their phase.
 
 Phase routes:
+- owner says "full send" -> `levyra-full-send`;
 - playback/Media3/queue -> `levyra-player`;
 - motion artwork -> `levyra-motion-artwork`;
 - extraction/InnerTube/network fallback -> `levyra-extractor`;

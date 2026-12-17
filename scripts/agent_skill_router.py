@@ -25,6 +25,7 @@ def route(skill: str, topic: str, pattern: str) -> Route:
 
 
 ROUTES = (
+    route("levyra-full-send", "owner full-send workflow from a new worktree to a merged PR", r"\bfull[ -]send\b"),
     route("levyra-project-manager", "requirements, roadmap, acceptance criteria, or implementation handoff", r"requirements?|requisit|roadmap|acceptance criteria|criteri.*accett|active phase|fase attiv|task status|stato.*task|milestone|implementation handoff|handoff.*implement|docs/project/(?:spec|roadmap|tasks)"),
     route("levyra-openclaw-orchestrator", "OpenClaw delegation or worker/reviewer coordination", r"openclaw|levyra-worker|levyra-reviewer|levyra-ci|delegat.*(?:agent|runtime|review|ci)|orchestrat"),
     route("levyra-real-engineering", "complex engineering workflow", r"architecture|architett|cross.?domain|multi.?step|pi[uù].*modul|across.*module|concurrenc|race condition|root cause|causa radice|specification|specifica|grill-with-docs|wayfinder|to-spec|to-tickets|large unresolved|unclear defect|complex refactor|riprogett"),
@@ -92,7 +93,7 @@ def route_prompt(prompt: str) -> list[tuple[str, str]]:
             _add(matched, "levyra-security-review", "artifact trust-boundary review")
 
     priority = {
-        "levyra-android-reverse-engineering": 0, "levyra-android-intent-security": 0, "levyra-design-taste": 0, "levyra-openclaw-orchestrator": 0,
+        "levyra-full-send": 0, "levyra-android-reverse-engineering": 0, "levyra-android-intent-security": 0, "levyra-design-taste": 0, "levyra-openclaw-orchestrator": 0,
         "levyra-r8-proguard": 1, "levyra-security-review": 1, "levyra-android-performance": 1, "levyra-compose": 1, "levyra-desktop": 1,
         "levyra-player": 1, "levyra-extractor": 1, "levyra-database": 1, "levyra-ci-workflows": 1, "levyra-motion-artwork": 1, "levyra-project-manager": 1,
         "levyra-engineering": 2, "levyra-real-engineering": 2, "levyra-codex-bootstrap": 2, "levyra-pr-review": 3, "levyra-release-check": 3, "levyra-humanizer": 4,
