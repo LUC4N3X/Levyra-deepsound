@@ -27,7 +27,8 @@ Levyra is also available through the alternative Android repositories listed on 
 1. Open the [latest Levyra release](https://github.com/LUC4N3X/Levyra-deepsound/releases/latest).
 2. Download the package for your distribution:
    - Ubuntu and Debian (x64): install the DEB with `sudo apt install ./LEVYRA-Linux-*-x64.deb`.
-   - Fedora and RPM-based distributions (x64): install VLC from your distribution, then install the RPM package.
+   - Fedora and RPM-based distributions (x64): install the RPM with `sudo dnf install ./LEVYRA-Linux-*-x64.rpm`, which also installs VLC.
+   - Any Linux desktop with Flatpak (x64): install the bundle with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak`.
    - Other Linux desktops (x64): install VLC, extract the portable `tar.gz` archive, and run `Levyra/bin/Levyra`.
 
 Choose your platform's download on the release page for that version.

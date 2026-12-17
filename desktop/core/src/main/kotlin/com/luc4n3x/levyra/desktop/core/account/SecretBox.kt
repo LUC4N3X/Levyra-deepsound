@@ -149,7 +149,7 @@ internal object SecretKeys {
     private const val FILE_SOURCE = "file"
 }
 
-internal fun secretToolPath(): String? = listOf("/usr/bin/secret-tool", "/usr/local/bin/secret-tool", "/bin/secret-tool")
+internal fun secretToolPath(): String? = listOf("/usr/bin/secret-tool", "/usr/local/bin/secret-tool", "/bin/secret-tool", "/app/bin/secret-tool")
     .firstOrNull { Files.isExecutable(Path.of(it)) }
 
 internal fun runSecretTool(command: List<String>, input: ByteArray? = null, timeoutSeconds: Long = SECRET_TOOL_TIMEOUT_S): ByteArray? {

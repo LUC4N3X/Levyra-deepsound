@@ -1,0 +1,173 @@
+app-id: io.github.LUC4N3X.Levyra
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: levyra
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --own-name=org.mpris.MediaPlayer2.levyra
+  - --talk-name=org.freedesktop.secrets
+  - --filesystem=xdg-data/Levyra:create
+  - --filesystem=xdg-music
+  - --filesystem=xdg-download
+  - --filesystem=~/.mozilla/firefox:ro
+  - --filesystem=~/snap/firefox/common/.mozilla/firefox:ro
+  - --filesystem=~/.var/app/org.mozilla.firefox/.mozilla/firefox:ro
+  - --filesystem=~/.librewolf:ro
+  - --filesystem=~/.var/app/io.gitlab.librewolf-community/.librewolf:ro
+  - --filesystem=xdg-config/google-chrome:ro
+  - --filesystem=~/.var/app/com.google.Chrome/config/google-chrome:ro
+  - --filesystem=xdg-config/chromium:ro
+  - --filesystem=~/snap/chromium/common/chromium:ro
+  - --filesystem=~/.var/app/org.chromium.Chromium/config/chromium:ro
+  - --filesystem=xdg-config/microsoft-edge:ro
+  - --filesystem=~/.var/app/com.microsoft.Edge/config/microsoft-edge:ro
+  - --filesystem=xdg-config/BraveSoftware/Brave-Browser:ro
+  - --filesystem=~/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser:ro
+  - --filesystem=xdg-config/vivaldi:ro
+  - --filesystem=~/.var/app/com.vivaldi.Vivaldi/config/vivaldi:ro
+  - --filesystem=xdg-config/opera:ro
+  - --filesystem=~/.var/app/com.opera.Opera/config/opera:ro
+  - --env=LEVYRA_VLC_PATH=/app/lib
+  - --env=VLC_PLUGIN_PATH=/app/lib/vlc/plugins
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/doc
+  - /share/man
+  - /share/aclocal
+  - /share/applications/vlc*.desktop
+  - /share/icons/hicolor/*/apps/vlc*
+  - /share/metainfo/vlc*
+  - /share/kde4
+  - /share/solid
+  - /bin/vlc
+  - /bin/cvlc
+  - /bin/nvlc
+  - /bin/rvlc
+  - /bin/qvlc
+  - /bin/svlc
+  - /bin/vlc-wrapper
+  - '*.la'
+  - '*.a'
+cleanup-commands:
+  - rm -f /app/lib/vlc/plugins/plugins.dat
+  - /app/lib/vlc/vlc-cache-gen /app/lib/vlc/plugins
+modules:
+  - name: dav1d
+    buildsystem: meson
+    config-opts:
+      - -Denable_tools=false
+      - -Denable_tests=false
+    sources:
+      - type: archive
+        url: https://download.videolan.org/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz
+        sha256: ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e
+
+  - name: ffmpeg
+    config-opts:
+      - --enable-pic
+      - --enable-shared
+      - --disable-static
+      - --disable-doc
+      - --disable-programs
+      - --enable-libdav1d
+      - --enable-libvpx
+      - --enable-libmp3lame
+      - --enable-libvorbis
+      - --enable-libopus
+    sources:
+      - type: archive
+        url: https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz
+        sha256: 7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3
+
+  - name: utfcpp
+    builddir: true
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DUTF8CPP_ENABLE_TESTS=OFF
+      - -DCMAKE_INSTALL_LIBDIR=lib
+    sources:
+      - type: archive
+        url: https://github.com/nemtrif/utfcpp/archive/refs/tags/v4.0.9.tar.gz
+        sha256: 397a9a2a6ed5238f854f490b0177b840abc6b62571ec3e07baa0bb94d3f14d5a
+
+  - name: libebml
+    builddir: true
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: archive
+        url: https://dl.matroska.org/downloads/libebml/libebml-1.4.7.tar.xz
+        sha256: 5b08214f929ee54c6187c370f84235fc9d0f2a2258c4d320d68eae6e2bdfd3f7
+
+  - name: libmatroska
+    builddir: true
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: archive
+        url: https://dl.matroska.org/downloads/libmatroska/libmatroska-1.7.2.tar.xz
+        sha256: f3e4d406daf7f1399962c43940e4a87de089474d5bcfbf2e6ca516e98bb87cfc
+
+  - name: vlc
+    config-opts:
+      - BUILDCC=/usr/bin/gcc -std=gnu99
+      - --disable-a52
+      - --disable-lua
+      - --disable-qt
+      - --disable-skins2
+      - --disable-ncurses
+      - --disable-chromecast
+      - --disable-update-check
+    sources:
+      - type: archive
+        url: https://download.videolan.org/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz
+        sha256: e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf
+      - type: patch
+        path: vlc-ignore-time-for-cache.patch
+
+  - name: libsecret
+    buildsystem: meson
+    config-opts:
+      - -Dmanpage=false
+      - -Dvapi=false
+      - -Dgtk_doc=false
+      - -Dintrospection=false
+      - -Dbash_completion=disabled
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz
+        sha256: 142948339c5b971d8f6a8c7099521f6fd319b6fe73d2694b4e6d3310ed28b6e6
+
+  - name: levyra
+    buildsystem: simple
+    sources:
+      - type: dir
+        path: ../../../build/flatpak/staging
+      - type: file
+        path: io.github.LUC4N3X.Levyra.desktop
+      - type: file
+        path: ../../../app/src/main/resources/icons/levyra.png
+    build-commands:
+      - cp -a Levyra /app/levyra
+      - install -d /app/bin
+      - ln -s /app/levyra/bin/Levyra /app/bin/levyra
+      - install -Dm644 io.github.LUC4N3X.Levyra.desktop /app/share/applications/io.github.LUC4N3X.Levyra.desktop
+      - install -Dm644 levyra.png /app/share/icons/hicolor/512x512/apps/io.github.LUC4N3X.Levyra.png
+      - install -Dm644 io.github.LUC4N3X.Levyra.metainfo.xml /app/share/metainfo/io.github.LUC4N3X.Levyra.metainfo.xml

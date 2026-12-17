@@ -218,7 +218,7 @@ cd desktop
 
 Artifacts are generated in `app/build/compose/binaries/main-release/`. The workflow reads `levyraVersionName` from the root `gradle.properties`.
 
-After the APK release succeeds and its published checksums are verified, the Windows and Linux workflows package the same commit and attach their downloads to the APK release. Windows includes the MSI, EXE, portable ZIP, and SHA-256 checksums. Linux includes the DEB, RPM, portable archive, and SHA-256 checksums. Pull requests generate temporary workflow artifacts.
+After the APK release succeeds and its published checksums are verified, the Windows and Linux workflows package the same commit and attach their downloads to the APK release. Windows includes the MSI, EXE, portable ZIP, and SHA-256 checksums. Linux includes the DEB, RPM, portable archive, Flatpak bundle, and SHA-256 checksums. Pull requests generate temporary workflow artifacts.
 
 ## VLC Runtime
 
@@ -300,8 +300,9 @@ cd ..
 python3 desktop/packaging/linux/prepare_assets.py
 ```
 
-The DEB declares libVLC and codec-plugin dependencies. RPM and portable users must
-install VLC from their distribution before starting Levyra. Install the DEB with
+The DEB and RPM declare libVLC and codec-plugin dependencies. On Fedora,
+`sudo dnf install ./LEVYRA-Linux-*-x64.rpm` pulls VLC from the official repositories.
+Portable users must install VLC from their distribution before starting Levyra. Install the DEB with
 `sudo apt install ./desktop/build/linux-assets/LEVYRA-Linux-*-x64.deb`.
 Portable archives include Java; extract and run `Levyra/bin/Levyra`.
 All three packages and SHA-256 sidecars are uploaded by `desktop-linux.yml`.
@@ -321,9 +322,37 @@ Update checks select the distribution's DEB or RPM and only
 shared `v<version>` releases or legacy Linux tags, verify SHA-256, then open the verified file
 in the system package manager. They never start a Windows installer on Linux.
 Other distributions use the portable archive and manual updates.
+Flatpak builds skip the in-app update check.
+
+### Flatpak
+
+The Flatpak bundle runs the same portable image on the `org.freedesktop.Platform`
+26.08 runtime. It ships its own libVLC 3.0, FFmpeg and Matroska libraries, so it
+does not need a system VLC. Build it on Linux after `prepare_assets.py` has written
+the portable archive:
+
+```bash
+python3 desktop/packaging/linux/flatpak/stage.py
+flatpak-builder --user --install-deps-from=flathub --force-clean \
+  --repo=desktop/build/flatpak/repo desktop/build/flatpak/build \
+  desktop/packaging/linux/flatpak/io.github.LUC4N3X.Levyra.yml
+```
+
+Install a release bundle with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak`.
+To update, install the next release bundle the same way.
+The Flatpak uses the same data folder as DEB and RPM installs,
+`~/.local/share/Levyra`, so switching between them keeps the library, downloads and
+settings. The single-instance lock lives there too, so only one of them runs at a time.
+The sandbox can read and write the Music and Downloads folders. Music on another
+drive needs one extra permission, for example
+`flatpak override --user --filesystem=/media io.github.LUC4N3X.Levyra`.
+Browser sign-in import reads supported browser profiles, including Flatpak browsers,
+through read-only permissions declared in the manifest.
+CI installs the bundle and repeats the MPRIS playback, second-launch and relaunch
+checks inside the sandbox.
 
 The Linux CI runs native libVLC tests and rendered UI previews, installs the real
-DEB, and checks the installed app through MPRIS: local WAV playback, seek,
-pause/resume, track switching, second launch, exit and reopening. Real GNOME/KDE
-Wayland, tray extensions, hardware media keys and RPM installation still need
-desktop-session acceptance checks.
+DEB on Ubuntu and the real RPM in a Fedora container, and checks each installed app
+through MPRIS: local WAV playback, seek, pause/resume, track switching, second launch,
+exit and reopening. Real GNOME/KDE Wayland, tray extensions and hardware media keys
+still need desktop-session acceptance checks.

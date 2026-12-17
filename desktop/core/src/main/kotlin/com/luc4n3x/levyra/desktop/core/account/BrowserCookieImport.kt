@@ -103,7 +103,9 @@ class BrowserCookieImport internal constructor(
             BrowserKind.Opera to roaming.resolve("Opera Software/Opera Stable")
         )
     } else {
-        val config = environment("XDG_CONFIG_HOME")?.takeIf(String::isNotBlank)?.let(Path::of) ?: home.resolve(".config")
+        val sandboxed = !environment("FLATPAK_ID").isNullOrBlank()
+        val config = environment(if (sandboxed) "HOST_XDG_CONFIG_HOME" else "XDG_CONFIG_HOME")
+            ?.takeIf(String::isNotBlank)?.let(Path::of) ?: home.resolve(".config")
         listOf(
             BrowserKind.Chrome to config.resolve("google-chrome"),
             BrowserKind.Chromium to config.resolve("chromium"),
@@ -111,7 +113,13 @@ class BrowserCookieImport internal constructor(
             BrowserKind.Edge to config.resolve("microsoft-edge"),
             BrowserKind.Brave to config.resolve("BraveSoftware/Brave-Browser"),
             BrowserKind.Vivaldi to config.resolve("vivaldi"),
-            BrowserKind.Opera to config.resolve("opera")
+            BrowserKind.Opera to config.resolve("opera"),
+            BrowserKind.Chrome to home.resolve(".var/app/com.google.Chrome/config/google-chrome"),
+            BrowserKind.Chromium to home.resolve(".var/app/org.chromium.Chromium/config/chromium"),
+            BrowserKind.Edge to home.resolve(".var/app/com.microsoft.Edge/config/microsoft-edge"),
+            BrowserKind.Brave to home.resolve(".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser"),
+            BrowserKind.Vivaldi to home.resolve(".var/app/com.vivaldi.Vivaldi/config/vivaldi"),
+            BrowserKind.Opera to home.resolve(".var/app/com.opera.Opera/config/opera")
         )
     }
 

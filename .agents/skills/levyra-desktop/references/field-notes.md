@@ -42,3 +42,38 @@
   same skip predicate where the handoff candidate is chosen.
 - Content-filter writes go through `JsonFileStore` and can reach a few hundred
   KB, so UI callers launch them on `Dispatchers.IO`.
+
+## Fedora RPM dependencies (2026-12)
+
+- jpackage builds the RPM with no VLC dependency, so `dnf install` succeeded and the app had no libVLC. `packageReleaseRpm` now passes `--linux-package-deps`.
+- Compose writes `freeArgs` into the jpackage argfile unquoted. A value with spaces must carry its own double quotes, or jpackage fails with `Invalid Option: [(vlc-plugins-base]`.
+- Fedora 43 splits the plugins: `vlc-plugins-base` (mp4, adaptive, opus, https), `vlc-plugins-extra` (mkv/WebM), `vlc-plugin-ffmpeg` (avcodec) and `vlc-plugin-pulseaudio`. All four are in the official Fedora repositories, not RPM Fusion.
+- Every Fedora name sits behind `(pkg if vlc-libs)` and the base requirement is the soname `libvlc.so.5()(64bit)`, so other RPM distributions keep their own VLC packaging.
+- Verified: `dnf install` on a clean `fedora:43` container pulled the four plugin packages, and `smoke_installed.py` passed every playback and relaunch check. The `fedora` CI job repeats this check.
+- GitHub container jobs run as root with `HOME=/github/home`, which belongs to the runner user, so `pulseaudio -D` fails with `Daemon startup failed`. The smoke step exports `HOME=/root` first; reproduced with podman and a HOME owned by uid 1001.
+- `publish` attaches the RPM only when the `fedora` job succeeded, the same way the Flatpak is optional.
+
+## Flatpak sandbox (issue #1620, 2026-12)
+
+- Inside Flatpak the session bus goes through xdg-dbus-proxy, which closes a
+  client that sends a serial not greater than its previous one (log line
+  `Invalid client serial`). dbus-java 5.2.2 takes the serial when a message is
+  built, not when it is written, so replies and signals built on different
+  threads can reach the socket out of order. Outside Flatpak the bus accepts
+  that, and xdg-dbus-proxy 0.1.6 dropped the check, but 0.1.5 on Ubuntu 24.04
+  still has it. `LinuxMprisService` therefore uses one method-call thread, emits every
+  signal from one collector, and reconnects with backoff when the bus drops.
+- `HOST_XDG_CONFIG_HOME` is empty when the host never set `XDG_CONFIG_HOME`,
+  while `XDG_CONFIG_HOME` points into `~/.var/app/<id>/config`. Host browser
+  profiles are read from `HOST_XDG_CONFIG_HOME`, else `~/.config`.
+- The Flatpak keeps its data in the host `~/.local/share/Levyra` through
+  `--filesystem=xdg-data/Levyra:create`, like DEB and RPM. `AppPaths.linuxRoot`
+  reads `HOST_XDG_DATA_HOME` inside the sandbox for the same reason as above.
+- `JFileChooser` is not a portal, so the sandbox only sees folders the manifest
+  grants. The manifest grants Music and Downloads.
+- `org.freedesktop.Platform` ships no `secret-tool`; the manifest builds
+  libsecret so `SecretBox` finds `/app/bin/secret-tool`.
+- libebml and libmatroska install into `lib64` by default, and VLC then builds
+  without its Matroska demuxer and without an error. The manifest sets
+  `CMAKE_INSTALL_LIBDIR=lib`, and CI fails if a required VLC plugin is missing.
+- The in-app update check is off in Flatpak; updates come from the next bundle.

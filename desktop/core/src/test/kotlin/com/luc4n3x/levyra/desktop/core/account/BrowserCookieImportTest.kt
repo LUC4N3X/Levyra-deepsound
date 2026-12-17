@@ -109,6 +109,39 @@ class BrowserCookieImportTest {
     }
 
     @Test
+    fun chromiumInsideFlatpakReadsTheHostConfigDirectory() = runBlocking {
+        val hostConfig = Files.createDirectories(home.resolve("host-config"))
+        Files.write(Files.createDirectories(hostConfig.resolve("google-chrome/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val sandboxConfig = Files.createDirectories(home.resolve(".var/app/io.github.LUC4N3X.Levyra/config"))
+        Files.write(Files.createDirectories(sandboxConfig.resolve("chromium/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val environment = mapOf(
+            "FLATPAK_ID" to "io.github.LUC4N3X.Levyra",
+            "HOST_XDG_CONFIG_HOME" to hostConfig.toString(),
+            "XDG_CONFIG_HOME" to sandboxConfig.toString()
+        )
+        val chrome = BrowserCookieImport(home, environment::get, windows = false, keyringPassword = { null }).profiles().single()
+        assertEquals(BrowserKind.Chrome, chrome.kind)
+        assertEquals(BrowserProfileStatus.Ready, chrome.status)
+    }
+
+    @Test
+    fun chromiumInsideFlatpakFallsBackToTheHostDotConfig() = runBlocking {
+        Files.write(Files.createDirectories(home.resolve(".config/google-chrome/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val sandboxConfig = Files.createDirectories(home.resolve(".var/app/io.github.LUC4N3X.Levyra/config"))
+        Files.write(Files.createDirectories(sandboxConfig.resolve("chromium/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val environment = mapOf("FLATPAK_ID" to "io.github.LUC4N3X.Levyra", "XDG_CONFIG_HOME" to sandboxConfig.toString())
+        val chrome = BrowserCookieImport(home, environment::get, windows = false, keyringPassword = { null }).profiles().single()
+        assertEquals(BrowserKind.Chrome, chrome.kind)
+    }
+
+    @Test
+    fun chromiumInstalledAsFlatpakIsFound() = runBlocking {
+        Files.write(Files.createDirectories(home.resolve(".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val brave = BrowserCookieImport(home, emptyMap<String, String>()::get, windows = false, keyringPassword = { null }).profiles().single()
+        assertEquals(BrowserKind.Brave, brave.kind)
+    }
+
+    @Test
     fun cookieHeaderPrefersTheMusicHostAndDropsUnsafeValues() {
         val header = youtubeCookieHeader(listOf(
             BrowserCookie(".youtube.com", "PREF", "global", "/", 0),

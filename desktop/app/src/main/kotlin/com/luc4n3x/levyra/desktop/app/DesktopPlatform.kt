@@ -7,13 +7,14 @@ import java.util.Locale
 internal object DesktopPlatform {
     val isLinux: Boolean = System.getProperty("os.name").orEmpty().startsWith("Linux", true)
     val isWindows: Boolean = System.getProperty("os.name").orEmpty().startsWith("Windows", true)
+    val isFlatpak: Boolean = isLinux && (Files.exists(Path.of("/.flatpak-info")) || !System.getenv("FLATPAK_ID").isNullOrBlank())
     val displayName: String = if (isLinux) "Linux" else "Windows"
 
     fun updateTarget(): DesktopUpdateTarget? {
         val os = System.getProperty("os.name").orEmpty()
         val arch = System.getProperty("os.arch").orEmpty()
         val distribution = if (isLinux) runCatching { Files.readString(Path.of("/etc/os-release")) }.getOrDefault("") else ""
-        return DesktopUpdateTarget.detect(os, arch, distribution)
+        return DesktopUpdateTarget.detect(os, arch, distribution, sandboxed = isFlatpak)
     }
 }
 
@@ -21,7 +22,8 @@ internal data class DesktopUpdateTarget(val tagPrefix: String, val platform: Str
     fun assetName(version: String): String = "LEVYRA-$platform-$version-x64.$extension"
 
     companion object {
-        fun detect(os: String, arch: String, distribution: String = ""): DesktopUpdateTarget? {
+        fun detect(os: String, arch: String, distribution: String = "", sandboxed: Boolean = false): DesktopUpdateTarget? {
+            if (sandboxed) return null
             if (arch.lowercase(Locale.ROOT) !in setOf("amd64", "x86_64")) return null
             if (os.startsWith("Windows", true)) return DesktopUpdateTarget("desktop-v", "Windows", "msi")
             if (!os.startsWith("Linux", true)) return null

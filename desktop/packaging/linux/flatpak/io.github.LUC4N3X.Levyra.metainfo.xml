@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.LUC4N3X.Levyra</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Levyra</name>
+  <summary>Play what you stream and what you already own</summary>
+  <developer id="io.github.luc4n3x">
+    <name>LUC4N3X</name>
+  </developer>
+  <description>
+    <p>Levyra plays streamed tracks and local files from one library, with offline downloads and lyrics. It needs no account and has no ads or telemetry.</p>
+    <ul>
+      <li>Native playback through libVLC with crossfade and playback speed control</li>
+      <li>Equalizer with presets</li>
+      <li>Offline downloads you can play without a connection</li>
+      <li>Playlists, favorites and listening history stored on your computer</li>
+      <li>Media controls through MPRIS and a compact mini player</li>
+    </ul>
+    <p>Only stream, download or share content you have the rights to use, and follow the terms of each service.</p>
+  </description>
+  <launchable type="desktop-id">io.github.LUC4N3X.Levyra.desktop</launchable>
+  <url type="homepage">https://github.com/LUC4N3X/Levyra-deepsound</url>
+  <url type="bugtracker">https://github.com/LUC4N3X/Levyra-deepsound/issues</url>
+  <url type="vcs-browser">https://github.com/LUC4N3X/Levyra-deepsound</url>
+  <url type="help">https://levyra.dpdns.org/docs/</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <provides>
+    <binary>levyra</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+</component>

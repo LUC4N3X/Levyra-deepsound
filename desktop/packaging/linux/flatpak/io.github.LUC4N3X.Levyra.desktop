@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Levyra
+GenericName=Music Player
+Comment=Stream, download and organize your music
+Exec=levyra %u
+Icon=io.github.LUC4N3X.Levyra
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;streaming;lyrics;playlist;
+MimeType=x-scheme-handler/levyra;
+StartupNotify=true
+SingleMainWindow=true

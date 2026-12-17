@@ -83,6 +83,7 @@ jobs:
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
       - name: Install Linux runtime and packaging dependencies
         run: |
+          grep -rlZ packages.microsoft.com /etc/apt/sources.list.d | xargs -0r sudo rm -f
           sudo apt-get update
           sudo apt-get install -y rpm fakeroot libvlc5 vlc-bin vlc-plugin-base xvfb dbus-x11 pulseaudio pulseaudio-utils desktop-file-utils libglib2.0-bin fonts-noto-core fonts-noto-cjk
           pulseaudio --start --exit-idle-time=-1
@@ -124,10 +125,144 @@ jobs:
             desktop/build/linux-smoke.log
           retention-days: 14
 
+  flatpak:
+    name: Linux x64 Flatpak and sandboxed playback
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      APP_ID: io.github.LUC4N3X.Levyra
+      MANIFEST: desktop/packaging/linux/flatpak/io.github.LUC4N3X.Levyra.yml
+      VERSION: ${{ needs.linux.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: Levyra-Linux-x64
+          path: desktop/build/linux-assets
+      - name: Verify the portable image
+        working-directory: desktop/build/linux-assets
+        run: sha256sum --check "LEVYRA-Linux-$VERSION-portable-x64.tar.gz.sha256"
+      - name: Install Flatpak tooling
+        run: |
+          grep -rlZ packages.microsoft.com /etc/apt/sources.list.d | xargs -0r sudo rm -f
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder appstream desktop-file-utils xvfb dbus-x11 pulseaudio pulseaudio-utils libglib2.0-bin
+          if [[ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Restore compiled native modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: desktop/build/flatpak/state
+          key: flatpak-modules-${{ hashFiles('desktop/packaging/linux/flatpak/*.yml', 'desktop/packaging/linux/flatpak/*.patch') }}
+          restore-keys: flatpak-modules-
+      - name: Build the Flatpak
+        run: |
+          set -euo pipefail
+          python3 desktop/packaging/linux/flatpak/stage.py
+          flatpak-builder --user --disable-rofiles-fuse --force-clean --install-deps-from=flathub \
+            --repo=desktop/build/flatpak/repo --state-dir=desktop/build/flatpak/state \
+            desktop/build/flatpak/build "$MANIFEST"
+      - name: Validate desktop entry and AppStream metadata
+        run: |
+          set -euo pipefail
+          files=desktop/build/flatpak/build/files
+          desktop-file-validate "$files/share/applications/$APP_ID.desktop"
+          appstreamcli validate --no-net --explain "$files/share/metainfo/$APP_ID.metainfo.xml"
+          grep -q "<release version=\"$VERSION\"" "$files/share/metainfo/$APP_ID.metainfo.xml"
+          for plugin in demux/libmkv demux/libmp4 demux/libadaptive codec/libavcodec codec/libopus \
+            audio_output/libpulse audio_output/libamem audio_filter/libequalizer access/libhttps misc/libgnutls \
+            stream_out/libstream_out_transcode mux/libmux_dummy access_output/libaccess_output_file video_output/libvmem; do
+            test -f "$files/lib/vlc/plugins/${plugin}_plugin.so" || { echo "::error::Missing libVLC plugin $plugin"; exit 1; }
+          done
+          test -x "$files/bin/secret-tool"
+      - name: Bundle with checksum
+        run: |
+          set -euo pipefail
+          mkdir -p desktop/build/flatpak-assets
+          bundle="LEVYRA-Linux-$VERSION-x64.flatpak"
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+            desktop/build/flatpak/repo "desktop/build/flatpak-assets/$bundle" "$APP_ID"
+          cd desktop/build/flatpak-assets
+          sha256sum "$bundle" > "$bundle.sha256"
+          ls -l "$bundle"
+      - name: Install the bundle and smoke test sandboxed playback
+        run: |
+          set -euo pipefail
+          flatpak install --user -y --noninteractive "desktop/build/flatpak-assets/LEVYRA-Linux-$VERSION-x64.flatpak"
+          flatpak info --show-permissions "$APP_ID"
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=levyra_test
+          dbus-run-session -- xvfb-run -a python3 desktop/packaging/linux/smoke_installed.py --flatpak "$APP_ID"
+      - name: Upload Flatpak bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-Linux-x64-flatpak
+          path: desktop/build/flatpak-assets/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Flatpak smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-Linux-flatpak-evidence
+          path: desktop/build/linux-flatpak-smoke.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  fedora:
+    name: Fedora RPM install and native playback
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: registry.fedoraproject.org/fedora:43
+    env:
+      VERSION: ${{ needs.linux.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: Levyra-Linux-x64
+          path: desktop/build/linux-assets
+      - name: Install the RPM and its VLC dependencies from Fedora repositories
+        run: |
+          set -euo pipefail
+          cd desktop/build/linux-assets
+          sha256sum --check "LEVYRA-Linux-$VERSION-x64.rpm.sha256"
+          dnf -y install "./LEVYRA-Linux-$VERSION-x64.rpm" python3 xorg-x11-server-Xvfb dbus-daemon pulseaudio pulseaudio-utils glib2
+          rpm -q levyra vlc-libs vlc-plugins-base vlc-plugins-extra vlc-plugin-ffmpeg vlc-plugin-pulseaudio
+          for plugin in demux/libmkv demux/libmp4 demux/libadaptive codec/libavcodec codec/libopus \
+            audio_output/libpulse audio_output/libamem audio_filter/libequalizer access/libhttps misc/libgnutls \
+            stream_out/libstream_out_transcode mux/libmux_dummy access_output/libaccess_output_file video_output/libvmem; do
+            test -f "/usr/lib64/vlc/plugins/${plugin}_plugin.so" || { echo "::error::Missing libVLC plugin $plugin"; exit 1; }
+          done
+      - name: Smoke test the installed RPM
+        run: |
+          set -euo pipefail
+          export HOME=/root
+          pulseaudio -D --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=levyra_test
+          mkdir -p desktop/build
+          dbus-run-session -- xvfb-run -a python3 desktop/packaging/linux/smoke_installed.py
+      - name: Upload Fedora smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-Linux-fedora-evidence
+          path: desktop/build/linux-smoke.log
+          if-no-files-found: ignore
+          retention-days: 14
+
   publish:
     name: Attach Linux packages to APK release
-    if: inputs.release_version != '' && github.ref == 'refs/heads/main'
-    needs: linux
+    if: ${{ !cancelled() && needs.linux.result == 'success' && inputs.release_version != '' && github.ref == 'refs/heads/main' }}
+    needs: [linux, flatpak, fedora]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -141,11 +276,18 @@ jobs:
         with:
           name: Levyra-Linux-x64
           path: release-assets
+      - uses: actions/download-artifact@v8
+        if: needs.flatpak.result == 'success'
+        with:
+          name: Levyra-Linux-x64-flatpak
+          path: release-assets
       - name: Upload checksummed Linux packages
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.linux.outputs.version }}
           APK_COMMIT: ${{ inputs.apk_commit }}
+          FLATPAK_RESULT: ${{ needs.flatpak.result }}
+          FEDORA_RESULT: ${{ needs.fedora.result }}
         working-directory: release-assets
         run: |
           set -euo pipefail
@@ -155,7 +297,17 @@ jobs:
           release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets)
           jq -e '.isDraft == false' <<< "$release" >/dev/null
 
-          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-x64.rpm" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz")
+          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz")
+          if [[ "$FEDORA_RESULT" == success ]]; then
+            packages+=("LEVYRA-Linux-$VERSION-x64.rpm")
+          else
+            echo "::warning::Fedora RPM job ended with $FEDORA_RESULT; attaching the other Linux packages"
+          fi
+          if [[ "$FLATPAK_RESULT" == success ]]; then
+            packages+=("LEVYRA-Linux-$VERSION-x64.flatpak")
+          else
+            echo "::warning::Flatpak job ended with $FLATPAK_RESULT; attaching the other Linux packages"
+          fi
           patterns=()
           verified=$(mktemp -d)
 
