@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.LevyraTabLabel
 import com.luc4n3x.levyra.ui.theme.atelierCarbon
 import androidx.compose.animation.core.animateFloatAsState
@@ -132,7 +133,7 @@ private fun AtelierTabKey(entry: LevyraTabEntry, active: Boolean, modifier: Modi
                     )
                 }
             }
-            .selectable(active, interaction, indication = null, role = Role.Tab, onClick = onClick),
+            .selectable(active, interaction, indication = LevyraFocusIndication, role = Role.Tab, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
     ) {
         val showLabel = lit > 0.5f

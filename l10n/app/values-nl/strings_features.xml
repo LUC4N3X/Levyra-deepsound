@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video gelabeld door YouTube</string>
     <string name="ai_filter_source_user">Door jou gemarkeerd</string>
     <string name="ai_filter_skipped">Overgeslagen door het AI-muziekfilter</string>
+    <string name="tv_mode_title">Tv-interface</string>
+    <string name="tv_mode_subtitle">Zijmenu, navigatie met de afstandsbediening en een speler voor het grote scherm</string>
+    <string name="tv_mode_auto">Automatisch</string>
+    <string name="tv_mode_always">Altijd</string>
+    <string name="tv_mode_never">Nooit</string>
 </resources>

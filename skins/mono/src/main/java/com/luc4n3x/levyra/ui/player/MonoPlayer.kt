@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.player
 
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.LevyraMediaTitle
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.animation.Crossfade
@@ -381,7 +382,7 @@ private fun MonoPlayDisc(playing: Boolean, resolving: Boolean, label: String, on
             .graphicsLayer { scaleX = press; scaleY = press }
             .clip(CircleShape)
             .background(MonoDesign.accent)
-            .clickable(interaction, indication = null, enabled = !resolving, role = Role.Button, onClick = onToggle)
+            .clickable(interaction, indication = LevyraFocusIndication, enabled = !resolving, role = Role.Button, onClick = onToggle)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) {

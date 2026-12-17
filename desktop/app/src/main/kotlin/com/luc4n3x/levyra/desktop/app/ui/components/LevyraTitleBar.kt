@@ -192,7 +192,7 @@ private fun SearchPill(
             .border(1.dp, edge, shape)
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick)
             .padding(start = 12.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -262,7 +262,7 @@ private fun MiniPlayerButton(
             .clip(RoundedCornerShape(8.dp))
             .background(colors.onBackground.copy(alpha = if (hovered) LevyraMotion.SELECTED_ALPHA else 0f))
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) {
@@ -295,7 +295,7 @@ private fun CaptionButton(
             .fillMaxHeight()
             .background(background)
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) {

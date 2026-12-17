@@ -95,6 +95,7 @@ import com.luc4n3x.levyra.domain.ParametricEqProfile
 import com.luc4n3x.levyra.domain.ParametricEqualizer
 import com.luc4n3x.levyra.domain.ParametricFilterType
 import com.luc4n3x.levyra.domain.ParametricProfiles
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.ParametricEqCopy
 import com.luc4n3x.levyra.ui.i18n.ParametricProfileCopy
@@ -853,6 +854,7 @@ private fun ParametricValueEditor(
         }
         error?.let { Text(it, color = LevyraPink, fontSize = 11.sp, fontWeight = FontWeight.Medium) }
         Slider(
+            modifier = Modifier.levyraSliderFocus(),
             state = sliderState,
             onValueChange = { position ->
                 sliderState.value = position

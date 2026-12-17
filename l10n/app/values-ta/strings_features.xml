@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube லேபிளிட்ட வீடியோ</string>
     <string name="ai_filter_source_user">நீங்கள் குறித்தது</string>
     <string name="ai_filter_skipped">AI இசை வடிகட்டி தவிர்த்தது</string>
+    <string name="tv_mode_title">டிவி இடைமுகம்</string>
+    <string name="tv_mode_subtitle">பக்க மெனு, ரிமோட் மூலம் வழிசெலுத்தல், பெரிய திரைக்கான பிளேயர்</string>
+    <string name="tv_mode_auto">தானியங்கு</string>
+    <string name="tv_mode_always">எப்போதும்</string>
+    <string name="tv_mode_never">ஒருபோதும் இல்லை</string>
 </resources>

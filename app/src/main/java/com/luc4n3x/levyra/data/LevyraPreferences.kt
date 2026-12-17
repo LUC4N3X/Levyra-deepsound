@@ -14,6 +14,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.luc4n3x.levyra.domain.ADVANCED_QUEUE_PREFETCH_OFF
 import com.luc4n3x.levyra.domain.AlbumHit
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import com.luc4n3x.levyra.domain.LevyraTvMode
 import com.luc4n3x.levyra.domain.withPlaylistTrackSort
 import com.luc4n3x.levyra.domain.LevyraAudioQuality
 import com.luc4n3x.levyra.domain.HomeSection
@@ -316,6 +317,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_UI_STARTUP_ANIMATION] = normalizedInterface.startupAnimation
             mutable[KEY_UI_LIST_ENTRANCE] = normalizedInterface.listEntrance.storageValue
             mutable[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] = normalizedInterface.listEntranceOnlyFirst
+            mutable[KEY_UI_TV_MODE] = normalizedInterface.tvMode.storageId
             mutable[KEY_UI_SKIN] = normalizedInterface.skin.name
             mutable[KEY_PRISM_APPEARANCE] = normalizedInterface.prism.appearance.name
             mutable[KEY_PRISM_PLAYER_LAYOUT] = normalizedInterface.prism.playerLayout.name
@@ -590,6 +592,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_UI_STARTUP_ANIMATION] = normalized.startupAnimation
             it[KEY_UI_LIST_ENTRANCE] = normalized.listEntrance.storageValue
             it[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] = normalized.listEntranceOnlyFirst
+            it[KEY_UI_TV_MODE] = normalized.tvMode.storageId
             it[KEY_UI_SKIN] = normalized.skin.name
             it[KEY_PRISM_APPEARANCE] = normalized.prism.appearance.name
             it[KEY_PRISM_PLAYER_LAYOUT] = normalized.prism.playerLayout.name
@@ -1156,6 +1159,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             startupAnimation = preferences[KEY_UI_STARTUP_ANIMATION] ?: true,
             listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(preferences[KEY_UI_LIST_ENTRANCE]),
             listEntranceOnlyFirst = preferences[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] ?: false,
+            tvMode = LevyraTvMode.from(preferences[KEY_UI_TV_MODE]),
             skin = com.luc4n3x.levyra.domain.LevyraSkin.from(preferences[KEY_UI_SKIN].orEmpty()),
             prism = com.luc4n3x.levyra.domain.PrismSettings.from(
                 preferences[KEY_PRISM_APPEARANCE].orEmpty(),
@@ -1949,6 +1953,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_UI_STARTUP_ANIMATION = booleanPreferencesKey("ui_startup_animation")
         val KEY_UI_LIST_ENTRANCE = stringPreferencesKey("ui_list_entrance")
         val KEY_UI_LIST_ENTRANCE_ONLY_FIRST = booleanPreferencesKey("ui_list_entrance_only_first")
+        val KEY_UI_TV_MODE = stringPreferencesKey("ui_tv_mode")
         val KEY_UI_SKIN = stringPreferencesKey("ui_skin")
         val KEY_PRISM_APPEARANCE = stringPreferencesKey("prism_appearance")
         val KEY_PRISM_PLAYER_LAYOUT = stringPreferencesKey("prism_player_layout")

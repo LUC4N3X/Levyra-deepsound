@@ -35,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.components.LocalHomeSectionHeader
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.CompositionLocalProvider
@@ -626,7 +627,7 @@ private fun DiscoverCard(track: Track, reason: String?, onClick: () -> Unit) {
             )
             .border(1.dp, Color.White.copy(alpha = 0.06f + 0.10f * lift), shape)
             .hoverable(interaction)
-            .clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick)
             .padding(10.dp)
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp))) {
@@ -757,7 +758,7 @@ internal fun CuratedCard(title: String, subtitle: String, artworkUrl: String, mo
     val hovered by interaction.collectIsHoveredAsState()
     val lift by animateHoverLift(hovered)
     Column(
-        modifier.hoverable(interaction).clickable(interaction, indication = null, role = Role.Button, onClick = onClick),
+        modifier.hoverable(interaction).clickable(interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         val stack by produceState(MaterialTheme.colorScheme.surfaceContainerHighest, artworkUrl) {
@@ -859,7 +860,7 @@ internal fun ArtistBubble(name: String, portraitUrl: String, onClick: () -> Unit
     val hovered by interaction.collectIsHoveredOrFocusedAsState()
     val lift by animateHoverLift(hovered)
     Column(
-        Modifier.width(150.dp).hoverable(interaction).clickable(interaction, indication = null, role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
+        Modifier.width(150.dp).hoverable(interaction).clickable(interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {

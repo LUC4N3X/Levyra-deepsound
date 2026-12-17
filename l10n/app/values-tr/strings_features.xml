@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube tarafından etiketlenen video</string>
     <string name="ai_filter_source_user">Senin işaretlediğin</string>
     <string name="ai_filter_skipped">Yapay zekâ müzik filtresi atladı</string>
+    <string name="tv_mode_title">TV arayüzü</string>
+    <string name="tv_mode_subtitle">Yan menü, kumandayla gezinme ve büyük ekran için tasarlanmış oynatıcı</string>
+    <string name="tv_mode_auto">Otomatik</string>
+    <string name="tv_mode_always">Her zaman</string>
+    <string name="tv_mode_never">Hiçbir zaman</string>
 </resources>

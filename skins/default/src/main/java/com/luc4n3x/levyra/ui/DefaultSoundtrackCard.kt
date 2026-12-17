@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.contentDescription
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.rememberLevyraHeroPlayShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -164,7 +165,7 @@ internal fun DefaultSoundtrackCard(
                 Modifier
                     .fillMaxWidth()
                     .then(body)
-                    .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = playLabel, onClick = onOpen)
+                    .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Button, onClickLabel = playLabel, onClick = onOpen)
             ) {
                 val details: @Composable (Modifier) -> Unit = { modifier ->
                     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {

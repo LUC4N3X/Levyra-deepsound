@@ -87,6 +87,7 @@ fun LevyraWavySeekbar(
                     true
                 }
             }
+            .levyraKeySeekable(positionMs, durationMs, latestOnSeek)
             .pointerInput(durationMs) {
                 detectTapGestures { offset ->
                     if (durationMs > 0L) latestOnSeek((offset.x / size.width).coerceIn(0f, 1f))

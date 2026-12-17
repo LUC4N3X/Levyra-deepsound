@@ -88,3 +88,17 @@ Hard limits and traps found in Levyra Compose code.
   current locale, so acronyms such as "AI", "KI" or "IA" turn into "Ai". Pass
   `preserveCase = true` for a label whose translations keep an acronym, and
   check the rendered label on the emulator, not only the string resource.
+
+- Focus rings and TV mode (#1013). `clickable` creates its indication node the
+  first time focus arrives. If that node is a `FocusEventModifierNode`, the
+  late attach leaves the focus system invalidated and Compose drops every
+  following key event ("Dispatching key event while focus system is
+  invalidated"). A ring used as an `Indication` must collect
+  `FocusInteraction` from its `InteractionSource`; only a ring placed as a
+  normal modifier may observe focus events. Use `LevyraFocusIndication`
+  instead of `indication = null` on anything clickable, `levyraPointerOnly()`
+  on scrims, and `levyraSliderFocus()` on sliders.
+- New full-screen overlays use `LevyraOverlayVisibility` or
+  `Modifier.levyraTvOverlay()`, otherwise the TV remote keeps moving focus on
+  the screen underneath. Remote navigation can be checked without an emulator
+  on the desktop JVM with `ImageComposeScene` and `sendKeyEvent`.

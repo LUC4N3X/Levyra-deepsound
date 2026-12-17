@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.glassBackdropSource
 import com.luc4n3x.levyra.ui.glassSurface
 import com.luc4n3x.levyra.ui.rememberGlassBackdropState
@@ -268,7 +269,7 @@ private fun GlassLevelTile(
                         modifier = Modifier.height(GlassSliderTrackHeight)
                     )
                 },
-                modifier = Modifier.semantics {
+                modifier = Modifier.levyraSliderFocus().semantics {
                     contentDescription = label
                     stateDescription = percent
                 }
@@ -408,7 +409,7 @@ private fun GlassLookTile(
                         modifier = Modifier.height(GlassSliderTrackHeight)
                     )
                 },
-                modifier = Modifier.semantics {
+                modifier = Modifier.levyraSliderFocus().semantics {
                     contentDescription = copy.look
                     stateDescription = positionLabel
                 }

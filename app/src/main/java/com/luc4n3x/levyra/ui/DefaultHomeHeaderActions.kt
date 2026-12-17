@@ -53,6 +53,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.graphics.shapes.Morph
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.LevyraMorphShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -80,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.R
 import com.luc4n3x.levyra.domain.ExploreZone
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
+import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.experiences.LocalMusicExperiences
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraHomeDesign
@@ -122,6 +124,7 @@ internal fun DefaultHomeBrowseHeader(
                 Modifier
                     .matchParentSize()
                     .clearAndSetSemantics { }
+                    .levyraPointerOnly()
                     .clickable(interactionSource = null, indication = null) { actionsOpen = false }
             )
         }
@@ -227,7 +230,7 @@ private fun DefaultHomeLogo(open: Boolean, loading: Boolean, actionLabel: String
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
             .clickable(
                 interactionSource = interaction,
-                indication = null,
+                indication = LevyraFocusIndication,
                 role = Role.Button,
                 onClickLabel = actionLabel,
                 onClick = onClick

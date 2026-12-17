@@ -71,6 +71,7 @@ import com.luc4n3x.levyra.domain.LevyraAutomationSettings
 import com.luc4n3x.levyra.domain.PlaybackSleepTimerMode
 import com.luc4n3x.levyra.domain.SLEEP_WITH_MUSIC_DURATION_PRESETS
 import com.luc4n3x.levyra.domain.SleepWithMusicSettings
+import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.i18n.LevyraSmartListeningCopy
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.automationCopy
@@ -151,6 +152,7 @@ internal fun LevyraSleepTimerSheet(
             modifier = Modifier
                 .fillMaxSize()
                 .background(LevyraBlack.copy(alpha = 0.72f))
+                .levyraPointerOnly()
                 .clickable(interactionSource = blocker, indication = null, onClick = onClose),
             contentAlignment = Alignment.BottomCenter
         ) {
@@ -161,6 +163,7 @@ internal fun LevyraSleepTimerSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
+                    .levyraPointerOnly()
                     .clickable(interactionSource = blocker, indication = null) {}
             ) {
                 Column(

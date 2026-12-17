@@ -44,6 +44,7 @@ import com.luc4n3x.levyra.ui.i18n.musicExperience
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.LevyraText
+import com.luc4n3x.levyra.ui.tv.levyraTvOverlay
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 
@@ -83,7 +84,7 @@ internal fun RewindPresentation(state: RewindState, onClose: () -> Unit, onYear:
         else onClose()
     }
 
-    Surface(color = style.background, contentColor = style.text, modifier = Modifier.fillMaxSize().testTag("rewind-screen")) {
+    Surface(color = style.background, contentColor = style.text, modifier = Modifier.fillMaxSize().levyraTvOverlay().testTag("rewind-screen")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("LEVYRA / REWIND", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f).padding(start = 12.dp))

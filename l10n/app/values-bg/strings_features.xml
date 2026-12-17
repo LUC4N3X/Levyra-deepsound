@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Видео с етикет от YouTube</string>
     <string name="ai_filter_source_user">Отбелязано от теб</string>
     <string name="ai_filter_skipped">Пропуснато от филтъра за ИИ музика</string>
+    <string name="tv_mode_title">Телевизионен интерфейс</string>
+    <string name="tv_mode_subtitle">Странично меню, навигация с дистанционно и плейър за големия екран</string>
+    <string name="tv_mode_auto">Автоматично</string>
+    <string name="tv_mode_always">Винаги</string>
+    <string name="tv_mode_never">Никога</string>
 </resources>

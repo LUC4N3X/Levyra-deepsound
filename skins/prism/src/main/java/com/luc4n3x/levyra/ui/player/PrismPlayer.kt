@@ -29,6 +29,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.PrismPlayDisc
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.formatSeekbarMillis
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.*
 
@@ -207,7 +208,7 @@ internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, 
         Slider(
             state = sliderState, onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let(onSeek); dragging = null },
-            enabled = durationMs > 0L, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
+            enabled = durationMs > 0L, modifier = Modifier.levyraSliderFocus().fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
             thumb = { Box(Modifier.size(if (dragging != null) 18.dp else 12.dp).clip(CircleShape).background(LevyraText)) },
             track = { state ->
                 Box(Modifier.fillMaxWidth().height(PrismDesign.seekbarHeight).clip(trackShape).background(PrismAccent.Hairline)) {

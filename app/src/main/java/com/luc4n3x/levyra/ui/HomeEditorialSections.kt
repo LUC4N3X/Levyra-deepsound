@@ -2,6 +2,7 @@
 
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.theme.*
 import com.luc4n3x.levyra.domain.playableTrackCount
 import com.luc4n3x.levyra.domain.exploreSamplesRequestIndex
@@ -1162,7 +1163,7 @@ internal fun HomeEditorialSpotlight(
                     .height(heroBodyHeight)
                     .clickable(
                         interactionSource = interaction,
-                        indication = null,
+                        indication = LevyraFocusIndication,
                         onClick = onOpen
                     )
             ) {

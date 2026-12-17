@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">วิดีโอที่ YouTube ติดป้าย</string>
     <string name="ai_filter_source_user">คุณทำเครื่องหมาย</string>
     <string name="ai_filter_skipped">ข้ามโดยตัวกรองเพลง AI</string>
+    <string name="tv_mode_title">อินเทอร์เฟซทีวี</string>
+    <string name="tv_mode_subtitle">เมนูด้านข้าง การควบคุมด้วยรีโมต และเครื่องเล่นสำหรับจอใหญ่</string>
+    <string name="tv_mode_auto">อัตโนมัติ</string>
+    <string name="tv_mode_always">เสมอ</string>
+    <string name="tv_mode_never">ไม่ใช้</string>
 </resources>

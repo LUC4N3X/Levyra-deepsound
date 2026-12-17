@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video mærket af YouTube</string>
     <string name="ai_filter_source_user">Markeret af dig</string>
     <string name="ai_filter_skipped">Sprunget over af AI-musikfilteret</string>
+    <string name="tv_mode_title">TV-grænseflade</string>
+    <string name="tv_mode_subtitle">Sidemenu, navigation med fjernbetjening og en afspiller til den store skærm</string>
+    <string name="tv_mode_auto">Automatisk</string>
+    <string name="tv_mode_always">Altid</string>
+    <string name="tv_mode_never">Aldrig</string>
 </resources>

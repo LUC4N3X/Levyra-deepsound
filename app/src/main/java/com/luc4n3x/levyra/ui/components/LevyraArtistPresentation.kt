@@ -169,7 +169,7 @@ internal fun LevyraArtistShelfItem(
             .width(LevyraArtistItemWidth)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = LevyraFocusIndication,
                 onClick = onClick
             ),
         horizontalAlignment = Alignment.CenterHorizontally,

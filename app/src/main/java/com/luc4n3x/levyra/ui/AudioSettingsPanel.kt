@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.levyraKeyAdjustable
+import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.settings.PureDirectSection
 
 import com.luc4n3x.levyra.domain.PlaybackTransitionMode
@@ -224,6 +226,7 @@ private val AudioScrollFade = 28.dp
 private val AudioPanelGutter = 20.dp
 private val AudioCardGutter = 18.dp
 private const val DISABLED_ALPHA = 0.42f
+private const val EqualizerBandKeyStep = 5f
 private const val CROSSFADE_CURVE_SAMPLE_COUNT = 49
 private val EqualizerHandleRadius = 5.dp
 
@@ -320,6 +323,7 @@ internal fun AudioSettingsPanel(
         modifier = Modifier
             .fillMaxSize()
             .background(LevyraBlack.copy(alpha = 0.62f))
+            .levyraPointerOnly()
             .clickable(interactionSource = blocker, indication = null) { onClose() },
         contentAlignment = Alignment.BottomCenter
     ) {
@@ -330,6 +334,7 @@ internal fun AudioSettingsPanel(
                 .fillMaxWidth()
                 .fillMaxHeight(0.94f)
                 .navigationBarsPadding()
+                .levyraPointerOnly()
                 .clickable(interactionSource = blocker, indication = null) {}
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -2454,6 +2459,13 @@ private fun EqualizerCurve(
                                         }
                                     }
                                 }
+                                .levyraKeyAdjustable(
+                                    value = level.toFloat(),
+                                    step = EqualizerBandKeyStep,
+                                    range = -100f..100f,
+                                    enabled = enabled,
+                                    vertical = true
+                                ) { target -> onBandLevel(index, target.roundToInt()) }
                         )
                     }
                 }
@@ -2562,6 +2574,7 @@ private fun AudioLevelSlider(
                     true
                 }
             }
+            .levyraKeyAdjustable(bounded, step = span / 40f, range = range, reversed = rtl, onValue = onValue)
             .pointerInput(range, rtl) {
                 detectTapGestures(onTap = { offset -> onValue(valueAt(offset.x, size.width)) })
             }

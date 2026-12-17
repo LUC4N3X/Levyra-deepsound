@@ -95,7 +95,7 @@ fun TrackRow(
             .hoverable(interactionSource)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = LevyraFocusIndication,
                 onClick = onPlay
             )
             .padding(horizontal = 10.dp, vertical = 7.dp),

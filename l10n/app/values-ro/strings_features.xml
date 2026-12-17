@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Videoclip etichetat de YouTube</string>
     <string name="ai_filter_source_user">Marcată de tine</string>
     <string name="ai_filter_skipped">Omisă de filtrul de muzică IA</string>
+    <string name="tv_mode_title">Interfață TV</string>
+    <string name="tv_mode_subtitle">Meniu lateral, navigare cu telecomanda și un player gândit pentru ecranul mare</string>
+    <string name="tv_mode_auto">Automată</string>
+    <string name="tv_mode_always">Întotdeauna</string>
+    <string name="tv_mode_never">Niciodată</string>
 </resources>

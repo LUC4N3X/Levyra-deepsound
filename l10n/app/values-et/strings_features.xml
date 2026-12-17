@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube\'i märgisega video</string>
     <string name="ai_filter_source_user">Sinu märgitud</string>
     <string name="ai_filter_skipped">Tehisintellekti muusika filter jättis vahele</string>
+    <string name="tv_mode_title">Teleri liides</string>
+    <string name="tv_mode_subtitle">Külgmenüü, puldiga liikumine ja suurele ekraanile loodud pleier</string>
+    <string name="tv_mode_auto">Automaatne</string>
+    <string name="tv_mode_always">Alati</string>
+    <string name="tv_mode_never">Mitte kunagi</string>
 </resources>

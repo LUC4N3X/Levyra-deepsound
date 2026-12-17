@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube દ્વારા લેબલ કરેલો વિડિયો</string>
     <string name="ai_filter_source_user">તમે ચિહ્નિત કર્યું</string>
     <string name="ai_filter_skipped">AI સંગીત ફિલ્ટરે છોડ્યું</string>
+    <string name="tv_mode_title">ટીવી ઇન્ટરફેસ</string>
+    <string name="tv_mode_subtitle">સાઇડ મેનુ, રિમોટથી નેવિગેશન અને મોટી સ્ક્રીન માટે બનાવેલું પ્લેયર</string>
+    <string name="tv_mode_auto">આપમેળે</string>
+    <string name="tv_mode_always">હંમેશાં</string>
+    <string name="tv_mode_never">ક્યારેય નહીં</string>
 </resources>

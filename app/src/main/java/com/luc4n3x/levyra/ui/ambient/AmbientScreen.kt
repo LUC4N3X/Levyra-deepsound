@@ -83,6 +83,7 @@ import com.luc4n3x.levyra.feature.motion.MotionArtwork
 import com.luc4n3x.levyra.domain.ambientPixelShiftOffset
 import com.luc4n3x.levyra.ui.MotionArtworkLayer
 import com.luc4n3x.levyra.ui.MotionArtworkPresentation
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 import java.util.Calendar
@@ -740,7 +741,7 @@ private fun AmbientIconButton(
         modifier = Modifier
             .size(maxOf(size + 22.dp, MINIMUM_TOUCH_TARGET))
             .clip(RoundedCornerShape(50))
-            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
+            .clickable(interactionSource = interactionSource, indication = LevyraFocusIndication, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

@@ -55,6 +55,7 @@ import com.luc4n3x.levyra.data.LevyraBackupManager
 import com.luc4n3x.levyra.domain.AppUpdateInfo
 import com.luc4n3x.levyra.domain.ChartsCatalog
 import com.luc4n3x.levyra.domain.LevyraFontPreset
+import com.luc4n3x.levyra.domain.LevyraTvMode
 import com.luc4n3x.levyra.feature.recognition.LevyraRecognitionCenter
 import com.luc4n3x.levyra.feature.recognition.MusicRecognitionService
 import com.luc4n3x.levyra.player.LevyraPipBridge
@@ -79,6 +80,7 @@ import com.luc4n3x.levyra.ui.splash.rememberFluidPulseSplashState
 import com.luc4n3x.levyra.ui.theme.LevyraTheme
 import com.luc4n3x.levyra.ui.theme.LevyraThemeController
 import com.luc4n3x.levyra.ui.theme.LevyraThemes
+import com.luc4n3x.levyra.ui.tv.LevyraTvModeProvider
 import com.luc4n3x.levyra.ui.update.LevyraUpdateBanner
 import com.luc4n3x.levyra.ui.update.LevyraUpdatePhase
 import com.luc4n3x.levyra.ui.update.LevyraUpdateScreen
@@ -110,6 +112,7 @@ private data class MainActivityUiSlice(
     val glassLook: Int,
     val showSettings: Boolean,
     val showOnboarding: Boolean,
+    val tvMode: LevyraTvMode,
     val languageCode: String,
     val updateInfo: AppUpdateInfo?,
     val showUpdatePrompt: Boolean
@@ -129,6 +132,7 @@ private fun LevyraUiState.toMainActivityUiSlice(): MainActivityUiSlice = MainAct
     glassLook = interfaceSettings.glassLook,
     showSettings = showSettings,
     showOnboarding = showOnboarding,
+    tvMode = interfaceSettings.tvMode,
     languageCode = languageCode,
     updateInfo = updateInfo,
     showUpdatePrompt = showUpdatePrompt
@@ -186,10 +190,12 @@ class MainActivity : ComponentActivity() {
                 fontPreset = activityUiState.fontPreset,
                 animationsEnabled = activityUiState.animationsEnabled
             ) {
-                MainActivityContent(
-                    activityUiState = activityUiState,
-                    fluidPulseRequested = fluidPulseRequested
-                )
+                LevyraTvModeProvider(activityUiState.tvMode) {
+                    MainActivityContent(
+                        activityUiState = activityUiState,
+                        fluidPulseRequested = fluidPulseRequested
+                    )
+                }
             }
         }
     }

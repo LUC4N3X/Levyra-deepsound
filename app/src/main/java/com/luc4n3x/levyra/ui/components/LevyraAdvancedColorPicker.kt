@@ -1448,7 +1448,7 @@ private fun ColorChannelSlider(
         Slider(
             state = sliderState,
             onValueChange = onValueChange,
-            modifier = Modifier
+            modifier = Modifier.levyraSliderFocus()
                 .fillMaxWidth()
                 .semantics { contentDescription = label }
         )

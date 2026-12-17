@@ -116,6 +116,7 @@ import com.luc4n3x.levyra.ui.theme.LevyraPanel
 import com.luc4n3x.levyra.ui.theme.LevyraPink
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.LevyraViolet
+import com.luc4n3x.levyra.ui.tv.levyraTvOverlay
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -487,6 +488,7 @@ internal fun LevyraActionSheetFrame(
         modifier = Modifier
             .fillMaxSize()
             .zIndex(60f)
+            .levyraTvOverlay(visible)
     ) {
         AnimatedVisibility(
             visible = visible,
@@ -497,6 +499,7 @@ internal fun LevyraActionSheetFrame(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black.copy(alpha = 0.58f))
+                    .levyraPointerOnly()
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -516,6 +519,7 @@ internal fun LevyraActionSheetFrame(
                     .fillMaxWidth()
                     .widthIn(max = 620.dp)
                     .offset { IntOffset(0, dragOffset.value.roundToInt()) }
+                    .levyraPointerOnly()
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -901,7 +905,7 @@ private fun Modifier.trackActionPressable(
         .graphicsLayer { scaleX = scale; scaleY = scale }
         .clickable(
             interactionSource = interaction,
-            indication = if (animationsEnabled) null else LocalIndication.current,
+            indication = if (animationsEnabled) LevyraFocusIndication else LocalIndication.current,
             onClick = onClick
         )
 }

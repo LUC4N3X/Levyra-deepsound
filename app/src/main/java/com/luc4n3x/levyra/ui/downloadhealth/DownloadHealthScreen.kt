@@ -42,6 +42,7 @@ import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.MusicExperienceText
 import com.luc4n3x.levyra.ui.i18n.musicExperience
+import com.luc4n3x.levyra.ui.tv.levyraTvOverlay
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -107,7 +108,7 @@ internal fun DownloadHealthPresentation(state: DownloadHealthState, onClose: () 
     val issues = state.results.size - healthy
     val visible = remember(state.results, issuesOnly) { state.results.filter { !issuesOnly || it.health != DownloadHealth.Healthy } }
     BackHandler(onBack = onClose)
-    Surface(color = style.background, contentColor = style.text, modifier = Modifier.fillMaxSize().testTag("download-health-screen")) {
+    Surface(color = style.background, contentColor = style.text, modifier = Modifier.fillMaxSize().levyraTvOverlay().testTag("download-health-screen")) {
         LazyColumn(contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 32.dp),
             modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item(key = "header") {

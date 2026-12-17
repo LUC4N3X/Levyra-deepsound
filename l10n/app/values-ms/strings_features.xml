@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video dilabel oleh YouTube</string>
     <string name="ai_filter_source_user">Ditandakan oleh anda</string>
     <string name="ai_filter_skipped">Dilangkau oleh Penapis Muzik AI</string>
+    <string name="tv_mode_title">Antara muka TV</string>
+    <string name="tv_mode_subtitle">Menu sisi, navigasi dengan alat kawalan jauh dan pemain untuk skrin besar</string>
+    <string name="tv_mode_auto">Automatik</string>
+    <string name="tv_mode_always">Sentiasa</string>
+    <string name="tv_mode_never">Tidak sekali-kali</string>
 </resources>

@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube が表示した動画</string>
     <string name="ai_filter_source_user">あなたがマーク</string>
     <string name="ai_filter_skipped">AI 音楽フィルターでスキップしました</string>
+    <string name="tv_mode_title">テレビ用インターフェース</string>
+    <string name="tv_mode_subtitle">サイドメニュー、リモコン操作、大画面向けプレーヤー</string>
+    <string name="tv_mode_auto">自動</string>
+    <string name="tv_mode_always">常にオン</string>
+    <string name="tv_mode_never">オフ</string>
 </resources>

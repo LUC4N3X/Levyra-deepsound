@@ -27,7 +27,7 @@ internal fun LevyraSlider(
     Slider(
         state = state,
         onValueChange = onValueChange,
-        modifier = modifier,
+        modifier = modifier.levyraSliderFocus(),
         enabled = enabled,
         onValueChangeFinished = onValueChangeFinished,
         colors = colors,

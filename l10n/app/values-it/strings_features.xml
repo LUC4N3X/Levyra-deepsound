@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video etichettato da YouTube</string>
     <string name="ai_filter_source_user">Segnalato da te</string>
     <string name="ai_filter_skipped">Saltato dal filtro musica IA</string>
+    <string name="tv_mode_title">Interfaccia TV</string>
+    <string name="tv_mode_subtitle">Menu laterale, navigazione con il telecomando e un player pensato per lo schermo grande</string>
+    <string name="tv_mode_auto">Automatica</string>
+    <string name="tv_mode_always">Sempre</string>
+    <string name="tv_mode_never">Mai</string>
 </resources>

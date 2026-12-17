@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Βίντεο με ετικέτα από το YouTube</string>
     <string name="ai_filter_source_user">Σημειώθηκε από εσένα</string>
     <string name="ai_filter_skipped">Παραλείφθηκε από το φίλτρο μουσικής ΤΝ</string>
+    <string name="tv_mode_title">Περιβάλλον TV</string>
+    <string name="tv_mode_subtitle">Πλαϊνό μενού, πλοήγηση με τηλεχειριστήριο και πρόγραμμα αναπαραγωγής για μεγάλη οθόνη</string>
+    <string name="tv_mode_auto">Αυτόματα</string>
+    <string name="tv_mode_always">Πάντα</string>
+    <string name="tv_mode_never">Ποτέ</string>
 </resources>

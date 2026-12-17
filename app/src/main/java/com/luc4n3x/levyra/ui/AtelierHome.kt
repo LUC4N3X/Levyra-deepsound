@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.LevyraMediaTitle
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import androidx.compose.foundation.layout.widthIn
@@ -321,7 +322,7 @@ internal fun AtelierHardwareKey(
                     )
                 }
             }
-            .clickable(interaction, indication = null, enabled = !busy, role = Role.Button, onClick = onClick)
+            .clickable(interaction, indication = LevyraFocusIndication, enabled = !busy, role = Role.Button, onClick = onClick)
             .semantics {
                 contentDescription = label
                 if (lit) stateDescription = playing

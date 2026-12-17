@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">فيديو مصنف من YouTube</string>
     <string name="ai_filter_source_user">علّمتها أنت</string>
     <string name="ai_filter_skipped">تم التخطي بواسطة فلتر الذكاء الاصطناعي</string>
+    <string name="tv_mode_title">واجهة التلفاز</string>
+    <string name="tv_mode_subtitle">قائمة جانبية وتنقل بجهاز التحكم ومشغّل مصمم للشاشة الكبيرة</string>
+    <string name="tv_mode_auto">تلقائي</string>
+    <string name="tv_mode_always">دائمًا</string>
+    <string name="tv_mode_never">أبدًا</string>
 </resources>

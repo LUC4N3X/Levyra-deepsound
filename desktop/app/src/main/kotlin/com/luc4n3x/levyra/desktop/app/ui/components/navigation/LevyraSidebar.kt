@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.state.Destination
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.i18n.LocalStrings
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.icons.OfflineIcons
@@ -162,7 +163,7 @@ private fun NavItem(
                 .clip(ItemShape)
                 .background(fill)
                 .hoverable(interaction)
-                .clickable(interactionSource = interaction, indication = null, role = Role.Tab, onClick = onClick)
+                .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Tab, onClick = onClick)
                 .semantics { this.selected = selected }
         ) {
             Row(

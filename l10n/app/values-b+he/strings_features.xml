@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">סרטון שסומן על ידי YouTube</string>
     <string name="ai_filter_source_user">סומן על ידך</string>
     <string name="ai_filter_skipped">דולג על ידי מסנן מוזיקת AI</string>
+    <string name="tv_mode_title">ממשק טלוויזיה</string>
+    <string name="tv_mode_subtitle">תפריט צד, ניווט בשלט ונגן שתוכנן למסך הגדול</string>
+    <string name="tv_mode_auto">אוטומטי</string>
+    <string name="tv_mode_always">תמיד</string>
+    <string name="tv_mode_never">אף פעם</string>
 </resources>

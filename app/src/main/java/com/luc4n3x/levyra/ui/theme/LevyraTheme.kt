@@ -2,12 +2,19 @@ package com.luc4n3x.levyra.ui.theme
 
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
@@ -17,6 +24,7 @@ import androidx.compose.ui.graphics.luminance
 import com.luc4n3x.levyra.domain.LevyraCustomTheme
 import com.luc4n3x.levyra.domain.LevyraFontPreset
 import com.luc4n3x.levyra.domain.LevyraSkin
+import com.luc4n3x.levyra.ui.components.LevyraTouchAndFocusIndication
 
 data class LevyraPalette(
     val id: String,
@@ -695,9 +703,25 @@ fun LevyraTheme(
         colorScheme = colorScheme,
         motionScheme = motionScheme,
         shapes = shapes,
-        typography = levyraThemeTypography(nocturne, ivory, prism, fontPreset),
-        content = content
-    )
+        typography = levyraThemeTypography(nocturne, ivory, prism, fontPreset)
+    ) {
+        CompositionLocalProvider(
+            LocalIndication provides LevyraTouchAndFocusIndication,
+            LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+            LocalRippleConfiguration provides rememberFocusRingRipple(),
+            content = content
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun rememberFocusRingRipple(): RippleConfiguration {
+    val outer = LevyraText
+    val inner = LevyraBlack
+    return remember(outer, inner) {
+        RippleConfiguration(focus = RippleConfiguration.Focus.InsetRing(outerStrokeColor = outer, innerStrokeColor = inner))
+    }
 }
 
 private fun levyraThemeTypography(

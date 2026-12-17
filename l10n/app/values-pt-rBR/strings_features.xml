@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Vídeo rotulado pelo YouTube</string>
     <string name="ai_filter_source_user">Marcada por você</string>
     <string name="ai_filter_skipped">Pulada pelo filtro de música IA</string>
+    <string name="tv_mode_title">Interface para TV</string>
+    <string name="tv_mode_subtitle">Menu lateral, navegação com o controle remoto e um player feito para a tela grande</string>
+    <string name="tv_mode_auto">Automática</string>
+    <string name="tv_mode_always">Sempre</string>
+    <string name="tv_mode_never">Nunca</string>
 </resources>
