@@ -168,6 +168,7 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             ("full send: audit mutable PendingIntent handling", False),
             ("Full-send the playback crash fix", False),
             ("full send: update the README", True),
+            ("full send: fix the playback crash and write PR description", True),
         ):
             with self.subTest(prompt=prompt):
                 context = route(prompt, with_pstack=with_pstack)
