@@ -227,18 +227,17 @@ class HighQualityAudioResolver(
             created.also { inFlight[identityKey] = it }
         }
         lookup.invokeOnCompletion {
-            synchronized(inFlightLock) {
-                if (inFlight.remove(identityKey, lookup)) {
-                    playbackDeadlines.remove(identityKey)
-                    if (queued) {
-                        backgroundLookups.remove(identityKey)
-                        queuedBackground.remove(identityKey)
-                    }
-                }
-            }
+            synchronized(inFlightLock) { releaseLookup(identityKey, lookup) }
         }
         lookup.start()
         return lookup
+    }
+
+    private fun releaseLookup(identityKey: String, lookup: Deferred<HighQualityResolution>) {
+        if (!inFlight.remove(identityKey, lookup)) return
+        playbackDeadlines.remove(identityKey)
+        backgroundLookups.remove(identityKey)
+        queuedBackground.remove(identityKey)
     }
 
     private fun reuseLookupOrPromotePrefetch(
@@ -253,9 +252,7 @@ class HighQualityAudioResolver(
         }
 
         existing.cancel()
-        inFlight.remove(identityKey, existing)
-        backgroundLookups.remove(identityKey)
-        playbackDeadlines.remove(identityKey)
+        releaseLookup(identityKey, existing)
         return null
     }
 
@@ -329,6 +326,9 @@ class HighQualityAudioResolver(
         if (!failedLossless || providerTrackId.isBlank()) quarantine(quarantinedIdentities, identityKey, until)
         if (providerTrackId.isNotBlank()) quarantine(quarantinedProviderTracks, trackKey(providerId, providerTrackId), until)
         mappingStore.remove(identityKey, providerId)
+        synchronized(inFlightLock) {
+            inFlight[identityKey]?.takeIf { it.isCompleted }?.let { releaseLookup(identityKey, it) }
+        }
         HighQualityAudioDiagnostics.fallback(HighQualityFallbackReason.QUARANTINED, "playback failure: ${reason.take(80)}", providerTrackId)
     }
 
