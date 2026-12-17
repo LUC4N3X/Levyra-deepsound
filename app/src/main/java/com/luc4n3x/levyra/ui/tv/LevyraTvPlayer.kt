@@ -41,6 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -144,13 +145,32 @@ internal fun LevyraTvPlayer(
     val accent = rememberNowPlayingAccent(track, LevyraCyan)
     val pureBlack = state.interfaceSettings.pureBlack
     val surfaces = remember(accent, pureBlack) { playerSurfaceTokens(accent, pureBlack) }
-    val backdrop = remember(accent, pureBlack) {
-        val base = if (pureBlack) Color.Black else PlayerDarkSurface
-        val depth = if (pureBlack) BackdropPureBlackDepth else BackdropDepth
-        Brush.linearGradient(listOf(accent.playerMix(base, depth), base))
-    }
+    val backdrop = remember(accent, pureBlack) { tvPlayerBackdrop(accent, pureBlack) }
     val playButton = remember { FocusRequester() }
     val controls = remember { LevyraTvControls() }
+    val controlsAlpha = rememberTvControlsAlpha(state, controls)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(backdrop)
+            .revealControlsOnTouch(controls)
+            .onPreviewKeyEvent(controls::onKey)
+            .levyraTvOverlay(landing = playButton)
+    ) {
+        if (track == null) return@Box
+        if (state.isVideoMode) videoSurface(Modifier.fillMaxSize().levyraPointerOnly())
+        TvPlayerContent(viewModel, track, state, accent, surfaces, playButton) { controlsAlpha.value }
+    }
+}
+
+private fun tvPlayerBackdrop(accent: Color, pureBlack: Boolean): Brush {
+    val base = if (pureBlack) Color.Black else PlayerDarkSurface
+    val depth = if (pureBlack) BackdropPureBlackDepth else BackdropDepth
+    return Brush.linearGradient(listOf(accent.playerMix(base, depth), base))
+}
+
+@Composable
+private fun rememberTvControlsAlpha(state: LevyraUiState, controls: LevyraTvControls): State<Float> {
     val autoHide = state.isVideoMode && state.isPlaying && !state.isResolving
     LaunchedEffect(autoHide, controls.interactions) {
         controls.visible = true
@@ -158,64 +178,67 @@ internal fun LevyraTvPlayer(
         delay(ControlsIdleMs)
         controls.visible = false
     }
-    val controlsAlpha by animateFloatAsState(
+    return animateFloatAsState(
         targetValue = if (controls.visible) 1f else 0f,
         animationSpec = if (state.animationsEnabled) tween(ControlsFadeMs) else snap(),
         label = "tv-player-controls"
     )
-    Box(
+}
+
+private fun Modifier.revealControlsOnTouch(controls: LevyraTvControls): Modifier = pointerInput(controls) {
+    awaitPointerEventScope {
+        while (true) {
+            awaitPointerEvent(PointerEventPass.Initial)
+            controls.touched()
+        }
+    }
+}
+
+@Composable
+private fun TvPlayerContent(
+    viewModel: PlayerViewModel,
+    track: Track,
+    state: LevyraUiState,
+    accent: Color,
+    surfaces: PlayerSurfaceTokens,
+    playButton: FocusRequester,
+    alpha: () -> Float
+) {
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(backdrop)
-            .pointerInput(controls) {
-                awaitPointerEventScope {
-                    while (true) {
-                        awaitPointerEvent(PointerEventPass.Initial)
-                        controls.touched()
-                    }
-                }
+            .graphicsLayer {
+                this.alpha = alpha()
+                compositingStrategy = CompositingStrategy.ModulateAlpha
             }
-            .onPreviewKeyEvent(controls::onKey)
-            .levyraTvOverlay(landing = playButton)
+            .then(if (state.isVideoMode) Modifier.background(VideoControlsScrim) else Modifier)
+            .padding(horizontal = PlayerHorizontalInset, vertical = PlayerVerticalInset)
     ) {
-        if (track == null) return@Box
-        if (state.isVideoMode) videoSurface(Modifier.fillMaxSize().levyraPointerOnly())
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    alpha = controlsAlpha
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
-                .then(if (state.isVideoMode) Modifier.background(VideoControlsScrim) else Modifier)
-                .padding(horizontal = PlayerHorizontalInset, vertical = PlayerVerticalInset)
-        ) {
-            if (state.isVideoMode) {
-                Spacer(Modifier.weight(1f))
-                TvHeadline(track, state, surfaces)
-            } else {
-                TvStage(track, state, accent, surfaces, Modifier.fillMaxWidth().weight(1f))
-            }
-            Spacer(Modifier.height(16.dp))
-            if (!track.isLiveRadio()) {
-                PlayerProgress(
-                    positionMs = state.positionMs,
-                    bufferedPositionMs = state.bufferedPositionMs,
-                    durationMs = state.durationMs,
-                    activeColor = surfaces.hero,
-                    secondaryColor = surfaces.hero,
-                    surfaces = surfaces,
-                    isPlaying = state.isPlaying,
-                    playbackSpeed = state.audioSettings.playbackSpeed,
-                    animationsEnabled = false,
-                    motionActive = false,
-                    compact = true,
-                    onSeek = viewModel::seekTo
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            TvControls(viewModel, track, state, surfaces, playButton)
+        if (state.isVideoMode) {
+            Spacer(Modifier.weight(1f))
+            TvHeadline(track, state, surfaces)
+        } else {
+            TvStage(track, state, accent, surfaces, Modifier.fillMaxWidth().weight(1f))
         }
+        Spacer(Modifier.height(16.dp))
+        if (!track.isLiveRadio()) {
+            PlayerProgress(
+                positionMs = state.positionMs,
+                bufferedPositionMs = state.bufferedPositionMs,
+                durationMs = state.durationMs,
+                activeColor = surfaces.hero,
+                secondaryColor = surfaces.hero,
+                surfaces = surfaces,
+                isPlaying = state.isPlaying,
+                playbackSpeed = state.audioSettings.playbackSpeed,
+                animationsEnabled = false,
+                motionActive = false,
+                compact = true,
+                onSeek = viewModel::seekTo
+            )
+            Spacer(Modifier.height(8.dp))
+        }
+        TvControls(viewModel, track, state, surfaces, playButton)
     }
 }
 
