@@ -184,9 +184,13 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             "Do not full send; audit mutable PendingIntent handling",
             "Non fare full send, controlla la coda del player",
             "Update the README to explain 'full send'",
+            "Update the README to document the full send workflow",
             "Full send is too slow, review the routing",
             "Fix the levyra-full-send skill",
             "Read .agents/skills/levyra-full-send/SKILL.md",
+            "Update the README with this example:\n```\nfull send: fix playback\n```",
+            "Triage this issue:\n> full send: fix playback\nfull send",
+            'Document "full send: fix playback" in the README',
         ):
             for with_pstack in (False, True):
                 with self.subTest(prompt=prompt, with_pstack=with_pstack):
