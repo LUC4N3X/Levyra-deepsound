@@ -547,6 +547,7 @@
     "1ba5f3ca": { "sig": "Al(1,4046,INPUT)", "nClass": "$d", "sts": 20801, "aliases": [] },
     "3071538c": { "sig": "qm(1,1941,INPUT)", "nClass": "ro", "sts": 20802, "aliases": ["75eabf07"] },
     "dc35a878": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["b3515587"] },
-    "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] }
+    "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] },
+    "dfa87582": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["5f9e1a4a"] }
   }
 }
