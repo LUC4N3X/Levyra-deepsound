@@ -223,9 +223,6 @@ class MainActivity : ComponentActivity() {
         activityUiState: MainActivityUiSlice,
         fluidPulseRequested: Boolean
     ) {
-        var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
-        var donationPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
-        var donationPromptClosed by rememberSaveable { mutableStateOf(false) }
         val termsRequired by viewModel.termsRequired.collectAsStateWithLifecycle()
         val fluidPulse = rememberFluidPulseSplashState(
             requested = fluidPulseRequested,
@@ -284,25 +281,10 @@ class MainActivity : ComponentActivity() {
                 MusicNewsReaderOverlay(activityUiState.languageCode, fluidPulse.contentReady, pipMode.value)
             }
         }
-        val supportPromptsAllowed = !LocalLevyraTvMode.current
-        RemoteAnnouncementGate(
-            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
-                !activityUiState.showSettings && (supportPromptThisLaunch == false || donationPromptClosed),
+        SupportPromptGates(
+            eligible = !LocalLevyraTvMode.current && !termsRequired && !activityUiState.showOnboarding &&
+                !pipMode.value && !activityUiState.showSettings,
             languageCode = activityUiState.languageCode
-        )
-        SupportDonationUpdateGate(
-            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
-                !activityUiState.showSettings,
-            languageCode = activityUiState.languageCode,
-            onDecided = { show -> donationPromptThisLaunch = show },
-            onClosed = { donationPromptClosed = true }
-        )
-        LevyraSupportPromptGate(
-            enabled = supportPromptsAllowed && !termsRequired && !activityUiState.showOnboarding && !pipMode.value &&
-                !activityUiState.showSettings && donationPromptThisLaunch == false,
-            languageCode = activityUiState.languageCode,
-            onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
-            onClosed = { supportPromptThisLaunch = false }
         )
         if (
             BuildConfig.UPSTREAM_UPDATES_ENABLED &&
@@ -321,6 +303,29 @@ class MainActivity : ComponentActivity() {
             background = MaterialTheme.colorScheme.background,
             accent = MaterialTheme.colorScheme.primary,
             icon = loadedAppIcon ?: LevyraAppIcon.Default
+        )
+    }
+
+    @Composable
+    private fun SupportPromptGates(eligible: Boolean, languageCode: String) {
+        var supportPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        var donationPromptThisLaunch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        var donationPromptClosed by rememberSaveable { mutableStateOf(false) }
+        RemoteAnnouncementGate(
+            enabled = eligible && (supportPromptThisLaunch == false || donationPromptClosed),
+            languageCode = languageCode
+        )
+        SupportDonationUpdateGate(
+            enabled = eligible,
+            languageCode = languageCode,
+            onDecided = { show -> donationPromptThisLaunch = show },
+            onClosed = { donationPromptClosed = true }
+        )
+        LevyraSupportPromptGate(
+            enabled = eligible && donationPromptThisLaunch == false,
+            languageCode = languageCode,
+            onDecided = { show -> if (supportPromptThisLaunch != true) supportPromptThisLaunch = show },
+            onClosed = { supportPromptThisLaunch = false }
         )
     }
 

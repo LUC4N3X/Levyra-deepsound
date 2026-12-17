@@ -46,30 +46,25 @@ class AdaptivePlaybackPolicy(context: Context) {
             powerConstrained = constrained,
             unmetered = unmetered
         )
-        val primeBytes = when {
-            videoMode && constrained -> 192L * 1024L
-            videoMode -> 384L * 1024L
-            constrained -> 160L * 1024L
-            fastTransport && charging -> 640L * 1024L
-            unmetered -> 448L * 1024L
-            else -> 256L * 1024L
-        }
-        val concurrency = when {
-            constrained -> 1
-            aggressiveOem && !charging -> 1
-            unmetered && fastTransport -> 2
-            else -> 1
-        }
         return PlaybackPrefetchPlan(
             resolveCount = resolveCount,
             primeCount = primeCount,
-            concurrency = concurrency,
-            primeBytes = primeBytes,
+            concurrency = if (!constrained && (charging || !aggressiveOem) && unmetered && fastTransport) 2 else 1,
+            primeBytes = primeBytes(videoMode, constrained, unmetered, fastAndCharging = fastTransport && charging),
             staggerMs = if (constrained) 120L else if (unmetered) 30L else 70L,
             lowRam = lowRam,
             powerConstrained = constrained,
             manufacturer = manufacturer
         )
+    }
+
+    private fun primeBytes(videoMode: Boolean, constrained: Boolean, unmetered: Boolean, fastAndCharging: Boolean): Long = when {
+        videoMode && constrained -> 192L * 1024L
+        videoMode -> 384L * 1024L
+        constrained -> 160L * 1024L
+        fastAndCharging -> 640L * 1024L
+        unmetered -> 448L * 1024L
+        else -> 256L * 1024L
     }
 
     fun serviceBuffers(): PlaybackBufferProfile {
