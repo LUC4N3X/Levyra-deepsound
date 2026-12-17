@@ -1,10 +1,15 @@
 package com.luc4n3x.levyra.ui.components
 
 import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.pointer.PointerEvent
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.PointerInputChange
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import kotlin.math.roundToInt
 
 class LevyraKeyAdjustTest {
     @Test
@@ -52,6 +57,61 @@ class LevyraKeyAdjustTest {
         press(50f, now = 1_000L, step = 2.5f)
         assertEquals(22.5f, press(20f, now = 1_100L, step = 2.5f), 0f)
     }
+
+    @Test
+    fun aPointerEditInsideTheBurstRangeBecomesTheNewStart() {
+        assertEquals(52.5f, press(50f, now = 1_000L, step = 2.5f), 0f)
+        burst.onPointer(pointerEvent(pressed = false))
+        assertEquals(55f, press(50f, now = 1_100L, step = 2.5f), 0f)
+        burst.onPointer(pointerEvent(pressed = true))
+        assertEquals(50.5f, press(48f, now = 1_200L, step = 2.5f), 0f)
+    }
+
+    @Test
+    fun slowPressesAlwaysMoveARoundedSlider() {
+        val crossfade = slowPresses(0f, 0f..12f, minimum = 1f) { it.roundToInt().toFloat() }
+        assertEquals(listOf(1f, 2f, 3f), crossfade)
+        val playbackBuffer = slowPresses(0.5f, 0.5f..2f, minimum = 0.1f) { (it * 10f).roundToInt() / 10f }
+        assertEquals(listOf(0.6f, 0.7f, 0.8f), playbackBuffer)
+    }
+
+    @Test
+    fun aWideSliderKeepsItsProportionalStep() {
+        assertEquals(2.5f, keyAdjustStep(0f..100f, minimum = 0f), 0f)
+        assertEquals(2.5f, keyAdjustStep(0f..100f, minimum = 1f), 0f)
+    }
+
+    private fun slowPresses(
+        start: Float,
+        range: ClosedFloatingPointRange<Float>,
+        minimum: Float,
+        round: (Float) -> Float
+    ): List<Float> {
+        val step = keyAdjustStep(range, minimum)
+        var value = start
+        return List(3) { index ->
+            val now = 1_000L * (index + 1)
+            val target = keyAdjustedValue(burst.base("slider", now, value, step), 1, step, range)!!
+            burst.record("slider", now, target)
+            value = round(target)
+            value
+        }
+    }
+
+    private fun pointerEvent(pressed: Boolean) = PointerEvent(
+        listOf(
+            PointerInputChange(
+                id = PointerId(0L),
+                uptimeMillis = 0L,
+                position = Offset.Zero,
+                pressed = pressed,
+                previousUptimeMillis = 0L,
+                previousPosition = Offset.Zero,
+                previousPressed = false,
+                isInitiallyConsumed = false
+            )
+        )
+    )
 
     @Test
     fun aTrackThatRestartsIgnoresTheSeekTargetNearItsEnd() {

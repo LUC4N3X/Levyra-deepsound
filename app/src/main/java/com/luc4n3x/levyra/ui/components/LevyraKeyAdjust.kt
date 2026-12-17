@@ -9,15 +9,20 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.KeyInputModifierNode
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.unit.IntSize
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 
 internal const val LevyraSeekKeyStepMs = 10_000L
 private const val KeyAdjustBurstMs = 900L
+private const val KeyAdjustSteps = 40f
 
 internal fun Modifier.levyraKeyAdjustable(
     value: Float,
@@ -61,6 +66,9 @@ internal fun keyAdjustedValue(
     return target.takeIf { it != current }
 }
 
+internal fun keyAdjustStep(range: ClosedFloatingPointRange<Float>, minimum: Float): Float =
+    maxOf((range.endInclusive - range.start) / KeyAdjustSteps, minimum)
+
 internal fun keyAdjustDirection(key: Key, vertical: Boolean, reversed: Boolean): Int {
     val direction = when (key) {
         Key.DirectionRight -> if (vertical) 0 else 1
@@ -94,6 +102,10 @@ internal class KeyAdjustBurst {
         target = value
         reached = minOf(reached.start, value)..maxOf(reached.endInclusive, value)
     }
+
+    fun onPointer(event: PointerEvent) {
+        if (event.changes.any { it.pressed || it.previousPressed }) target = null
+    }
 }
 
 private data class KeyAdjustElement(
@@ -117,8 +129,17 @@ private data class KeyAdjustElement(
     }
 }
 
-private class KeyAdjustNode(var spec: KeyAdjustElement) : Modifier.Node(), KeyInputModifierNode {
+private class KeyAdjustNode(var spec: KeyAdjustElement) :
+    Modifier.Node(),
+    KeyInputModifierNode,
+    PointerInputModifierNode {
     private val burst = KeyAdjustBurst()
+
+    override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
+        if (pass == PointerEventPass.Initial) burst.onPointer(pointerEvent)
+    }
+
+    override fun onCancelPointerInput() = Unit
 
     override fun onPreKeyEvent(event: KeyEvent): Boolean = false
 

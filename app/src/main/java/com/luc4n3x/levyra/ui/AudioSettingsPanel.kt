@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.keyAdjustStep
 import com.luc4n3x.levyra.ui.components.levyraKeyAdjustable
 import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.settings.PureDirectSection
@@ -2579,7 +2580,7 @@ private fun AudioLevelSlider(
                     true
                 }
             }
-            .levyraKeyAdjustable(bounded, step = maxOf(span / 40f, minKeyStep), range = range, reversed = rtl, onValue = onValue)
+            .levyraKeyAdjustable(bounded, step = keyAdjustStep(range, minKeyStep), range = range, reversed = rtl, onValue = onValue)
             .pointerInput(range, rtl) {
                 detectTapGestures(onTap = { offset -> onValue(valueAt(offset.x, size.width)) })
             }
