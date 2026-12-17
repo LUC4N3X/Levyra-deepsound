@@ -50,6 +50,8 @@
 - Fedora 43 splits the plugins: `vlc-plugins-base` (mp4, adaptive, opus, https), `vlc-plugins-extra` (mkv/WebM), `vlc-plugin-ffmpeg` (avcodec) and `vlc-plugin-pulseaudio`. All four are in the official Fedora repositories, not RPM Fusion.
 - Every Fedora name sits behind `(pkg if vlc-libs)` and the base requirement is the soname `libvlc.so.5()(64bit)`, so other RPM distributions keep their own VLC packaging.
 - Verified: `dnf install` on a clean `fedora:43` container pulled the four plugin packages, and `smoke_installed.py` passed every playback and relaunch check. The `fedora` CI job repeats this check.
+- GitHub container jobs run as root with `HOME=/github/home`, which belongs to the runner user, so `pulseaudio -D` fails with `Daemon startup failed`. The smoke step exports `HOME=/root` first; reproduced with podman and a HOME owned by uid 1001.
+- `publish` attaches the RPM only when the `fedora` job succeeded, the same way the Flatpak is optional.
 
 ## Flatpak sandbox (issue #1620, 2026-12)
 

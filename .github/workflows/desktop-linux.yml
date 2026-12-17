@@ -245,6 +245,7 @@ jobs:
       - name: Smoke test the installed RPM
         run: |
           set -euo pipefail
+          export HOME=/root
           pulseaudio -D --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=levyra_test
           mkdir -p desktop/build
@@ -261,7 +262,7 @@ jobs:
   publish:
     name: Attach Linux packages to APK release
     if: ${{ !cancelled() && needs.linux.result == 'success' && inputs.release_version != '' && github.ref == 'refs/heads/main' }}
-    needs: [linux, flatpak]
+    needs: [linux, flatpak, fedora]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -286,6 +287,7 @@ jobs:
           VERSION: ${{ needs.linux.outputs.version }}
           APK_COMMIT: ${{ inputs.apk_commit }}
           FLATPAK_RESULT: ${{ needs.flatpak.result }}
+          FEDORA_RESULT: ${{ needs.fedora.result }}
         working-directory: release-assets
         run: |
           set -euo pipefail
@@ -295,7 +297,12 @@ jobs:
           release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets)
           jq -e '.isDraft == false' <<< "$release" >/dev/null
 
-          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-x64.rpm" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz")
+          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz")
+          if [[ "$FEDORA_RESULT" == success ]]; then
+            packages+=("LEVYRA-Linux-$VERSION-x64.rpm")
+          else
+            echo "::warning::Fedora RPM job ended with $FEDORA_RESULT; attaching the other Linux packages"
+          fi
           if [[ "$FLATPAK_RESULT" == success ]]; then
             packages+=("LEVYRA-Linux-$VERSION-x64.flatpak")
           else
