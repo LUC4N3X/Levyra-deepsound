@@ -2,6 +2,7 @@ import java.util.Properties
 import org.gradle.language.jvm.tasks.ProcessResources
 import org.gradle.api.tasks.Sync
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -195,6 +196,16 @@ compose.resources {
     publicResClass = true
     packageOfResClass = "com.luc4n3x.levyra.desktop.app.generated.resources"
     customDirectory("main", prepareComposeResources.map { generatedComposeResources.get() })
+}
+
+tasks.withType<AbstractJPackageTask>().configureEach {
+    if (name.endsWith("Rpm")) {
+        freeArgs.addAll(
+            "--linux-package-deps",
+            "\"libvlc.so.5()(64bit), (vlc-plugins-base if vlc-libs), (vlc-plugins-extra if vlc-libs), " +
+                "(vlc-plugin-ffmpeg if vlc-libs), (vlc-plugin-pulseaudio if vlc-libs)\"",
+        )
+    }
 }
 
 compose.desktop {

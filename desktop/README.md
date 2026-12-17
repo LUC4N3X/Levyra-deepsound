@@ -300,8 +300,9 @@ cd ..
 python3 desktop/packaging/linux/prepare_assets.py
 ```
 
-The DEB declares libVLC and codec-plugin dependencies. RPM and portable users must
-install VLC from their distribution before starting Levyra. Install the DEB with
+The DEB and RPM declare libVLC and codec-plugin dependencies. On Fedora,
+`sudo dnf install ./LEVYRA-Linux-*-x64.rpm` pulls VLC from the official repositories.
+Portable users must install VLC from their distribution before starting Levyra. Install the DEB with
 `sudo apt install ./desktop/build/linux-assets/LEVYRA-Linux-*-x64.deb`.
 Portable archives include Java; extract and run `Levyra/bin/Levyra`.
 All three packages and SHA-256 sidecars are uploaded by `desktop-linux.yml`.
@@ -351,7 +352,7 @@ CI installs the bundle and repeats the MPRIS playback, second-launch and relaunc
 checks inside the sandbox.
 
 The Linux CI runs native libVLC tests and rendered UI previews, installs the real
-DEB, and checks the installed app through MPRIS: local WAV playback, seek,
-pause/resume, track switching, second launch, exit and reopening. Real GNOME/KDE
-Wayland, tray extensions, hardware media keys and RPM installation still need
-desktop-session acceptance checks.
+DEB on Ubuntu and the real RPM in a Fedora container, and checks each installed app
+through MPRIS: local WAV playback, seek, pause/resume, track switching, second launch,
+exit and reopening. Real GNOME/KDE Wayland, tray extensions and hardware media keys
+still need desktop-session acceptance checks.

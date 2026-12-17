@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -47,7 +48,8 @@ def position():
 
 
 def installed_launcher():
-    installed = subprocess.check_output(['dpkg-query', '-L', 'levyra'], text=True).splitlines()
+    query = ['dpkg-query', '-L', 'levyra'] if shutil.which('dpkg-query') else ['rpm', '-ql', 'levyra']
+    installed = subprocess.check_output(query, text=True).splitlines()
     launchers = [Path(name) for name in installed if name.endswith('/bin/Levyra')]
     if len(launchers) != 1:
         raise AssertionError(f'Expected one installed launcher, got {launchers}')

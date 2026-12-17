@@ -43,6 +43,14 @@
 - Content-filter writes go through `JsonFileStore` and can reach a few hundred
   KB, so UI callers launch them on `Dispatchers.IO`.
 
+## Fedora RPM dependencies (2026-12)
+
+- jpackage builds the RPM with no VLC dependency, so `dnf install` succeeded and the app had no libVLC. `packageReleaseRpm` now passes `--linux-package-deps`.
+- Compose writes `freeArgs` into the jpackage argfile unquoted. A value with spaces must carry its own double quotes, or jpackage fails with `Invalid Option: [(vlc-plugins-base]`.
+- Fedora 43 splits the plugins: `vlc-plugins-base` (mp4, adaptive, opus, https), `vlc-plugins-extra` (mkv/WebM), `vlc-plugin-ffmpeg` (avcodec) and `vlc-plugin-pulseaudio`. All four are in the official Fedora repositories, not RPM Fusion.
+- Every Fedora name sits behind `(pkg if vlc-libs)` and the base requirement is the soname `libvlc.so.5()(64bit)`, so other RPM distributions keep their own VLC packaging.
+- Verified: `dnf install` on a clean `fedora:43` container pulled the four plugin packages, and `smoke_installed.py` passed every playback and relaunch check. The `fedora` CI job repeats this check.
+
 ## Flatpak sandbox (issue #1620, 2026-12)
 
 - Inside Flatpak the session bus goes through xdg-dbus-proxy, which closes a

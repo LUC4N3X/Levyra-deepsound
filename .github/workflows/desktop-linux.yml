@@ -214,6 +214,50 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  fedora:
+    name: Fedora RPM install and native playback
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: registry.fedoraproject.org/fedora:43
+    env:
+      VERSION: ${{ needs.linux.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: Levyra-Linux-x64
+          path: desktop/build/linux-assets
+      - name: Install the RPM and its VLC dependencies from Fedora repositories
+        run: |
+          set -euo pipefail
+          cd desktop/build/linux-assets
+          sha256sum --check "LEVYRA-Linux-$VERSION-x64.rpm.sha256"
+          dnf -y install "./LEVYRA-Linux-$VERSION-x64.rpm" python3 xorg-x11-server-Xvfb dbus-daemon pulseaudio pulseaudio-utils glib2
+          rpm -q levyra vlc-libs vlc-plugins-base vlc-plugins-extra vlc-plugin-ffmpeg vlc-plugin-pulseaudio
+          for plugin in demux/libmkv demux/libmp4 demux/libadaptive codec/libavcodec codec/libopus \
+            audio_output/libpulse audio_output/libamem audio_filter/libequalizer access/libhttps misc/libgnutls \
+            stream_out/libstream_out_transcode mux/libmux_dummy access_output/libaccess_output_file video_output/libvmem; do
+            test -f "/usr/lib64/vlc/plugins/${plugin}_plugin.so" || { echo "::error::Missing libVLC plugin $plugin"; exit 1; }
+          done
+      - name: Smoke test the installed RPM
+        run: |
+          set -euo pipefail
+          pulseaudio -D --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=levyra_test
+          mkdir -p desktop/build
+          dbus-run-session -- xvfb-run -a python3 desktop/packaging/linux/smoke_installed.py
+      - name: Upload Fedora smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Levyra-Linux-fedora-evidence
+          path: desktop/build/linux-smoke.log
+          if-no-files-found: ignore
+          retention-days: 14
+
   publish:
     name: Attach Linux packages to APK release
     if: ${{ !cancelled() && needs.linux.result == 'success' && inputs.release_version != '' && github.ref == 'refs/heads/main' }}
