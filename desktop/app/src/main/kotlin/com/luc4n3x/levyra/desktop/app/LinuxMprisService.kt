@@ -61,16 +61,7 @@ internal class LinuxMprisService(
     fun start() {
         if (!DesktopPlatform.isLinux || System.getenv("DBUS_SESSION_BUS_ADDRESS").isNullOrBlank()) return
         if (!started.compareAndSet(false, true)) return
-        scope.launch {
-            var retryMs = 0L
-            while (!closed.get()) {
-                val began = System.nanoTime()
-                if (!serve()) return@launch
-                retryMs = reconnectDelay(retryMs, (System.nanoTime() - began) / 1_000_000L)
-                System.getLogger("Levyra.MPRIS").log(System.Logger.Level.INFO, "MPRIS connection lost, reconnecting in {0} ms", retryMs)
-                delay(retryMs)
-            }
-        }
+        scope.launch { keepServing(closed::get, ::serve) }
     }
 
     private suspend fun serve(): Boolean {
@@ -240,5 +231,17 @@ internal class LinuxMprisService(
 
         internal fun reconnectDelay(previousMs: Long, sessionMs: Long): Long =
             if (sessionMs >= 60_000L) 1_000L else (previousMs * 2).coerceIn(1_000L, 60_000L)
+
+        internal suspend fun keepServing(isClosed: () -> Boolean, serve: suspend () -> Boolean) {
+            var retryMs = 0L
+            while (!isClosed()) {
+                val began = System.nanoTime()
+                val served = serve()
+                if (isClosed()) return
+                retryMs = reconnectDelay(retryMs, (System.nanoTime() - began) / 1_000_000L)
+                if (served) System.getLogger("Levyra.MPRIS").log(System.Logger.Level.INFO, "MPRIS connection lost, reconnecting in {0} ms", retryMs)
+                delay(retryMs)
+            }
+        }
     }
 }

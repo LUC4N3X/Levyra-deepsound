@@ -50,7 +50,8 @@
   `Invalid client serial`). dbus-java 5.2.2 takes the serial when a message is
   built, not when it is written, so replies and signals built on different
   threads can reach the socket out of order. Outside Flatpak the bus accepts
-  that. `LinuxMprisService` therefore uses one method-call thread, emits every
+  that, and xdg-dbus-proxy 0.1.6 dropped the check, but 0.1.5 on Ubuntu 24.04
+  still has it. `LinuxMprisService` therefore uses one method-call thread, emits every
   signal from one collector, and reconnects with backoff when the bus drops.
 - `HOST_XDG_CONFIG_HOME` is empty when the host never set `XDG_CONFIG_HOME`,
   while `XDG_CONFIG_HOME` points into `~/.var/app/<id>/config`. Host browser

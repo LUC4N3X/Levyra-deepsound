@@ -86,4 +86,16 @@ class LinuxPlatformTest {
         assertEquals(60_000L, LinuxMprisService.reconnectDelay(40_000, 50))
         assertEquals(1_000L, LinuxMprisService.reconnectDelay(60_000, 120_000))
     }
+
+    @Test fun mprisKeepsRetryingAfterAFailedReconnect() = runTest {
+        val outcomes = ArrayDeque(listOf(true, false, true))
+        var closed = false
+        var attempts = 0
+        LinuxMprisService.keepServing({ closed }) {
+            attempts++
+            outcomes.removeFirst().also { if (outcomes.isEmpty()) closed = true }
+        }
+        assertEquals(3, attempts)
+        assertEquals(3_000L, testScheduler.currentTime)
+    }
 }
