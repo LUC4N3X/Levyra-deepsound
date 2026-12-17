@@ -316,7 +316,7 @@ fun PremiumSeekbar(
                         }
                     }
                 }
-                .levyraKeySeekable(positionMs, durationMs) { targetFraction ->
+                .levyraKeySeekable(positionMs, durationMs, interactionKey) { targetFraction ->
                     pendingSeekFraction = targetFraction
                     onSeekTo(seekbarSeekMillis(targetFraction, durationMs))
                 }

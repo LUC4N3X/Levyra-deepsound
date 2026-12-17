@@ -529,7 +529,7 @@ internal fun EmberWaveSeek(
                     }
                 }
             }
-            .levyraKeySeekable(positionMs, durationMs, onSeek)
+            .levyraKeySeekable(positionMs, durationMs, interactionKey, onSeek)
             .pointerInput(interactionKey, enabled) {
                 if (!enabled) return@pointerInput
                 detectTapGestures { offset -> onSeek((offset.x / size.width).coerceIn(0f, 1f)) }

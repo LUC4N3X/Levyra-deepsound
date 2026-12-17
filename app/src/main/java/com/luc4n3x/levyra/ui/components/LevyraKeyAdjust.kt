@@ -26,18 +26,25 @@ internal fun Modifier.levyraKeyAdjustable(
     enabled: Boolean = true,
     vertical: Boolean = false,
     reversed: Boolean = false,
+    interactionKey: Any? = null,
     onValue: (Float) -> Unit
 ): Modifier = this
-    .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, onValue))
+    .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, interactionKey, onValue))
     .levyraFocusRing()
     .focusable(enabled)
 
-internal fun Modifier.levyraKeySeekable(positionMs: Long, durationMs: Long, onSeek: (Float) -> Unit): Modifier {
+internal fun Modifier.levyraKeySeekable(
+    positionMs: Long,
+    durationMs: Long,
+    interactionKey: Any?,
+    onSeek: (Float) -> Unit
+): Modifier {
     val enabled = durationMs > 0L
     return levyraKeyAdjustable(
         value = if (enabled) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
         step = if (enabled) LevyraSeekKeyStepMs.toFloat() / durationMs else 0f,
         enabled = enabled,
+        interactionKey = interactionKey,
         onValue = onSeek
     )
 }
@@ -65,6 +72,21 @@ internal fun keyAdjustDirection(key: Key, vertical: Boolean, reversed: Boolean):
     return if (reversed) -direction else direction
 }
 
+internal class KeyAdjustBurst {
+    private var value: Float? = null
+    private var key: Any? = null
+    private var time = 0L
+
+    fun valueFor(interactionKey: Any?, now: Long): Float? =
+        value.takeIf { key == interactionKey && now - time < KeyAdjustBurstMs }
+
+    fun record(interactionKey: Any?, now: Long, target: Float) {
+        key = interactionKey
+        time = now
+        value = target
+    }
+}
+
 private data class KeyAdjustElement(
     val value: Float,
     val step: Float,
@@ -72,6 +94,7 @@ private data class KeyAdjustElement(
     val enabled: Boolean,
     val vertical: Boolean,
     val reversed: Boolean,
+    val interactionKey: Any?,
     val onValue: (Float) -> Unit
 ) : ModifierNodeElement<KeyAdjustNode>() {
     override fun create(): KeyAdjustNode = KeyAdjustNode(this)
@@ -86,8 +109,7 @@ private data class KeyAdjustElement(
 }
 
 private class KeyAdjustNode(var spec: KeyAdjustElement) : Modifier.Node(), KeyInputModifierNode {
-    private var burstValue = 0f
-    private var burstTime = Long.MIN_VALUE
+    private val burst = KeyAdjustBurst()
 
     override fun onPreKeyEvent(event: KeyEvent): Boolean = false
 
@@ -97,10 +119,9 @@ private class KeyAdjustNode(var spec: KeyAdjustElement) : Modifier.Node(), KeyIn
         val direction = keyAdjustDirection(event.key, current.vertical, current.reversed)
         if (direction == 0) return false
         val now = event.nativeKeyEvent.eventTime
-        val base = if (burstTime != Long.MIN_VALUE && now - burstTime < KeyAdjustBurstMs) burstValue else current.value
+        val base = burst.valueFor(current.interactionKey, now) ?: current.value
         val target = keyAdjustedValue(base, direction, current.step, current.range) ?: return false
-        burstValue = target
-        burstTime = now
+        burst.record(current.interactionKey, now, target)
         current.onValue(target)
         return true
     }

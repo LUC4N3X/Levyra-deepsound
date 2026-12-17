@@ -25,6 +25,22 @@ class LevyraKeyAdjustTest {
     }
 
     @Test
+    fun quickPressesContinueFromTheLastTargetOnTheSameTrack() {
+        val burst = KeyAdjustBurst()
+        assertNull(burst.valueFor("first", 1_000L))
+        burst.record("first", 1_000L, 0.4f)
+        assertEquals(0.4f, burst.valueFor("first", 1_899L)!!, 0f)
+        assertNull(burst.valueFor("first", 1_900L))
+    }
+
+    @Test
+    fun aNewTrackIgnoresTheSeekTargetOfThePreviousOne() {
+        val burst = KeyAdjustBurst()
+        burst.record("first", 1_000L, 1f)
+        assertNull(burst.valueFor("second", 1_100L))
+    }
+
+    @Test
     fun ringFollowsCapsulesAndCapsTheCornerOnLargeSurfaces() {
         assertEquals(24f, focusRingRadius(48f, capsuleLimit = 72f, maxRadius = 20f), 0f)
         assertEquals(20f, focusRingRadius(200f, capsuleLimit = 72f, maxRadius = 20f), 0f)

@@ -90,7 +90,8 @@ internal fun PlayerProgress(
                 animated = animationsEnabled && motionActive,
                 activeColor = activeColor,
                 inactiveColor = LevyraPlayerDesign.TrackInactive,
-                onSeek = onSeek
+                onSeek = onSeek,
+                interactionKey = mediaId
             )
         } else {
             PremiumSeekbar(
