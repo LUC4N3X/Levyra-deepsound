@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T00:37:43Z",
+  "generatedAt": "2026-12-17T06:29:31Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -528,9 +528,9 @@
       "scope": "track"
     },
     {
-      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
+      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
       "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+      "album": "You Make It Feel Like Christmas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
@@ -593,8 +593,15 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "The Art of Loving",
+      "album": "Man I Need",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1736,20 +1743,6 @@
       "artist": "Yves Berendse",
       "album": "Zou Niet Willen Dat Ik Kerst Mis",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/e2ddf9912e7945afb7bd0e75852bb8fc.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "Man I Need",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4427,6 +4420,13 @@
       "scope": "track"
     },
     {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
       "album": "Stay with You",
@@ -4576,7 +4576,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4910,13 +4910,6 @@
       "scope": "track"
     },
     {
-      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
-      "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "PARADIXE",
       "artist": "Feid, El Americano 4KT, Pirlo",
       "album": "EL GREEN PRINT: La Saga (Disc 2) - EL CLUB DE LAS 19 FLORES",
@@ -4991,13 +4984,6 @@
       "artist": "Køddy G, Ryan Castro, THE FAVORITES",
       "album": "HAGALO (Remix)",
       "url": "https://canvaz.scdn.co/upload/artist/4N1uqOIvymj2CbBSH33cks/video/cafb61e64cde45f6aabe099cc6b17dce.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "El Teléfono",
-      "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5089,6 +5075,13 @@
       "artist": "La Factoria, Eddy Lover",
       "album": "Nuevas Metas",
       "url": "https://canvaz.scdn.co/upload/artist/7gR53ad9JjCweCv4f9MWEX/video/fbdf2e79f6824470b7e9b8e36fc76bf3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "El Teléfono",
+      "artist": "Héctor \"El Father\", Wisin & Yandel",
+      "album": "The Bad Boy",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {

@@ -978,16 +978,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
-   "id": "levyra-032fa13818ecee393548",
-   "genre": "dance-party",
-   "title": "World Hold On - FISHER Rework",
-   "artist": "Bob Sinclar, FISHER, Steve Edwards",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
-   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
-  },
-  {
    "id": "levyra-abcefdcdd14811510835",
    "genre": "dance-party",
    "title": "Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit",
@@ -996,6 +986,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/617e7b002d6f4df8a703a096dfcc7efb.cnvs.mp4",
    "spotifyTrackId": "4cG7HUWYHBV6R6tHn1gxrl",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
+  },
+  {
+   "id": "levyra-032fa13818ecee393548",
+   "genre": "dance-party",
+   "title": "World Hold On - FISHER Rework",
+   "artist": "Bob Sinclar, FISHER, Steve Edwards",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731145b908b1822b273a2379de",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YFS41yoX0YuFY39fq21oN/video/557a03099be6415c86c6955268e7a373.cnvs.mp4",
+   "spotifyTrackId": "6t180YbVeK9MWrj2zjMr5Z",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
   },
   {
    "id": "levyra-eb856260d385e91e9a37",
@@ -1984,8 +1984,7 @@
    "artist": "Victony",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a05fb0f5a67090d2d08e7e98",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/0e8e065f79d04f46a445911902d5d36c.cnvs.mp4",
-   "spotifyTrackId": "5PU6gIDtiehjkK1iKWU4KR",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/9b07716e7013bc6e07e8d6ee2d0d8961f36e9c4b"
+   "spotifyTrackId": "5PU6gIDtiehjkK1iKWU4KR"
   },
   {
    "id": "levyra-507a3761a17ee0b3d1de",
@@ -2274,15 +2273,6 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739d506285395d9bc3850f904c",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6aLdhHUqgdKE86xbtNmY8g/video/2a844a3d86ba4b8aa4735c526b5ebfb3.cnvs.mp4",
    "spotifyTrackId": "3lTdjfpGVeYLeHfrczXw1a"
-  },
-  {
-   "id": "levyra-1e23882e6e380b95ba6d",
-   "genre": "k-pop",
-   "title": "CRASH",
-   "artist": "ALLDAY PROJECT",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e7a806163460fa1d4d12a033",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/4gEMn0YPOdotLOygnk0Ng2/video/d0187053c6214d45a9523ad2a3f4d91f.cnvs.mp4",
-   "spotifyTrackId": "1hXVB56zx5oM7KUJsFRTxy"
   },
   {
    "id": "levyra-40f1e955154d74b8dd72",
