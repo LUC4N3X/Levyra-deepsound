@@ -8,6 +8,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -23,14 +25,22 @@ private val FocusRingMaxRadius = 14.dp
 
 object LevyraFocusIndication : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode =
-        LevyraFocusRingNode(interactionSource)
+        LevyraFocusRingNode(interactionSource, shape = null)
 
     override fun equals(other: Any?): Boolean = other === this
 
     override fun hashCode(): Int = System.identityHashCode(this)
 }
 
-private class LevyraFocusRingNode(private val interactionSource: InteractionSource) : Modifier.Node(), DrawModifierNode {
+data class LevyraShapedFocusIndication(private val shape: Shape) : IndicationNodeFactory {
+    override fun create(interactionSource: InteractionSource): DelegatableNode =
+        LevyraFocusRingNode(interactionSource, shape)
+}
+
+private class LevyraFocusRingNode(
+    private val interactionSource: InteractionSource,
+    private val shape: Shape?
+) : Modifier.Node(), DrawModifierNode {
     private var focusCount = 0
 
     override fun onAttach() {
@@ -54,6 +64,12 @@ private class LevyraFocusRingNode(private val interactionSource: InteractionSour
         drawContent()
         if (focusCount <= 0) return
         val width = FocusRingWidth.toPx()
+        if (shape != null) {
+            val outline = shape.createOutline(size, layoutDirection, this)
+            drawOutline(outline, Color.Black, style = Stroke(width * 4f))
+            drawOutline(outline, Color.White, style = Stroke(width * 2f))
+            return
+        }
         drawRing(Color.White, width, inset = width / 2f)
         drawRing(Color.Black, width, inset = width * 1.5f)
     }

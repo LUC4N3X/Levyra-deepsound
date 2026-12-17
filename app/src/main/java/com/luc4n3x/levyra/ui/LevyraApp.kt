@@ -17957,10 +17957,6 @@ private fun PlayerScreen(
     collapseActions: PlayerCollapseActions,
     motionSuspended: Boolean
 ) {
-    if (LocalLevyraTvMode.current) {
-        LevyraTvPlayer(viewModel, state) { modifier -> LevyraVideoSurface(state = state, modifier = modifier) }
-        return
-    }
     val track = state.currentTrack
     if (track != null && track.isStoryPost()) {
         val posts by viewModel.storyPosts.collectAsStateWithLifecycle()
@@ -17973,6 +17969,10 @@ private fun PlayerScreen(
             onCollapse = collapseActions.collapse, onShowVideo = viewModel::showStoryPostVideo,
             videoSurface = { m -> LevyraVideoSurface(state = state, modifier = m) }
         )
+        return
+    }
+    if (LocalLevyraTvMode.current) {
+        LevyraTvPlayer(viewModel, state) { modifier -> LevyraVideoSurface(state = state, modifier = modifier) }
         return
     }
     val strings = LocalLevyraStrings.current

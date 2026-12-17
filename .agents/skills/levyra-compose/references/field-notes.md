@@ -117,3 +117,16 @@ Hard limits and traps found in Levyra Compose code.
 - Compose text fields hand D-pad keys to focus search only for non-virtual
   DPAD devices. `adb shell input` events are virtual, so a text field looks
   like a focus trap on the emulator; a real remote moves on.
+- Entering a nested focus target also runs `onEnter` of every inactive ancestor.
+  A TV overlay composed inside another one must therefore admit focus while it
+  is an ancestor of the top layer (`LevyraTvFocusStack.admits`), and the nested
+  layer cancels `onExit` so the remote cannot step back to the hidden parent.
+- A remote-adjustable value must survive its own callback. If `onValue` rounds
+  to whole seconds or tenths, pass that rounding as the minimum key step, or
+  slow presses round back to the old value and the control looks stuck.
+- An indication node created on a focused control first receives `Unfocus`, so
+  its focus counter must not drop below zero. Compose Multiplatform desktop
+  keeps the same counter in `InputModeFilterInteractionSource` and drops every
+  later `Focus`: on desktop never swap the indication of a focused control.
+- A rectangular ring is cut away by a scalloped or cookie clip. Draw the
+  outline of the clip shape itself (`LevyraShapedFocusIndication`).

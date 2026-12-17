@@ -7,7 +7,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -99,8 +102,8 @@ private const val ControlsIdleMs = 4_000L
 private const val ControlsFadeMs = 220
 private const val BackdropDepth = 0.62f
 private const val BackdropPureBlackDepth = 0.86f
-private val PlayerHorizontalInset = 48.dp
-private val PlayerVerticalInset = 28.dp
+internal val LevyraTvPlayerInsets = PaddingValues(horizontal = 48.dp, vertical = 28.dp)
+private val SingleRowControlsWidth = 800.dp
 private val ArtworkShape = RoundedCornerShape(20.dp)
 
 private val RevealKeys = setOf(
@@ -212,7 +215,7 @@ private fun TvPlayerContent(
                 compositingStrategy = CompositingStrategy.ModulateAlpha
             }
             .then(if (state.isVideoMode) Modifier.background(VideoControlsScrim) else Modifier)
-            .padding(horizontal = PlayerHorizontalInset, vertical = PlayerVerticalInset)
+            .padding(LevyraTvPlayerInsets)
     ) {
         if (state.isVideoMode) {
             Spacer(Modifier.weight(1f))
@@ -334,48 +337,91 @@ private fun TvControls(
     val live = track.isLiveRadio()
     val radioFavorites by viewModel.favoriteRadioStations.collectAsStateWithLifecycle(initialValue = emptyList())
     val canSkip = !live || liveRadioSkipAvailable(radioFavorites, track.id)
-    Box(Modifier.fillMaxWidth()) {
+    val transport: @Composable (Modifier) -> Unit = { modifier ->
+        TvTransport(viewModel, state, surfaces, strings, live, canSkip, playButton, modifier)
+    }
+    val favorite: @Composable () -> Unit = {
+        if (!live) TvFavoriteAndVideo(viewModel, track, state, surfaces, strings)
+    }
+    val extras: @Composable () -> Unit = { TvExtras(viewModel, state, surfaces, strings, live) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= SingleRowControlsWidth) {
+            Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(8.dp)) { favorite() }
+            transport(Modifier.align(Alignment.Center))
+            Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(8.dp)) { extras() }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                transport(Modifier)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    favorite()
+                    extras()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TvTransport(
+    viewModel: PlayerViewModel,
+    state: LevyraUiState,
+    surfaces: PlayerSurfaceTokens,
+    strings: LevyraStrings,
+    live: Boolean,
+    canSkip: Boolean,
+    playButton: FocusRequester,
+    modifier: Modifier
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         if (!live) {
-            Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TvFavoriteAndVideo(viewModel, track, state, surfaces, strings)
-            }
+            TvButton(Icons.Rounded.Shuffle, strings.shuffle, surfaces, viewModel::toggleShuffle, active = state.shuffleEnabled)
         }
-        Row(
-            modifier = Modifier.align(Alignment.Center),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (!live) {
-                TvButton(Icons.Rounded.Shuffle, strings.shuffle, surfaces, viewModel::toggleShuffle, active = state.shuffleEnabled)
-            }
-            if (canSkip) TvButton(Icons.Rounded.SkipPrevious, strings.previous, surfaces, viewModel::previous)
-            TvPlayButton(state, surfaces, strings, viewModel::togglePlay, Modifier.focusRequester(playButton))
-            if (canSkip) TvButton(Icons.Rounded.SkipNext, strings.next, surfaces, viewModel::next)
-            if (!live) {
-                TvButton(
-                    icon = if (state.repeatMode == RepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                    label = strings.repeat,
-                    surfaces = surfaces,
-                    onClick = viewModel::toggleRepeat,
-                    active = state.repeatMode != RepeatMode.Off
-                )
-            }
-        }
-        Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!live) {
-                TvButton(Icons.Rounded.Lyrics, strings.lyrics, surfaces, viewModel::openLyrics)
-                TvButton(Icons.AutoMirrored.Rounded.QueueMusic, strings.queue, surfaces, viewModel::openQueue)
-            }
-            TvButton(Icons.Rounded.GraphicEq, strings.audioEngine, surfaces, viewModel::openAudioQualityPanel)
+        if (canSkip) TvButton(Icons.Rounded.SkipPrevious, strings.previous, surfaces, viewModel::previous)
+        TvPlayButton(state, surfaces, strings, viewModel::togglePlay, Modifier.focusRequester(playButton))
+        if (canSkip) TvButton(Icons.Rounded.SkipNext, strings.next, surfaces, viewModel::next)
+        if (!live) {
             TvButton(
-                icon = Icons.Rounded.Timer,
-                label = strings.sleepTimer,
+                icon = if (state.repeatMode == RepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                label = strings.repeat,
                 surfaces = surfaces,
-                onClick = viewModel::openSleepTimer,
-                active = state.sleepTimerMinutes > 0 || state.sleepTimerEndOfTrack
+                onClick = viewModel::toggleRepeat,
+                active = state.repeatMode != RepeatMode.Off
             )
         }
     }
+}
+
+@Composable
+private fun TvExtras(
+    viewModel: PlayerViewModel,
+    state: LevyraUiState,
+    surfaces: PlayerSurfaceTokens,
+    strings: LevyraStrings,
+    live: Boolean
+) {
+    if (!live) {
+        TvButton(Icons.Rounded.Lyrics, strings.lyrics, surfaces, viewModel::openLyrics)
+        TvButton(Icons.AutoMirrored.Rounded.QueueMusic, strings.queue, surfaces, viewModel::openQueue)
+    }
+    TvButton(Icons.Rounded.GraphicEq, strings.audioEngine, surfaces, viewModel::openAudioQualityPanel)
+    TvButton(
+        icon = Icons.Rounded.Timer,
+        label = strings.sleepTimer,
+        surfaces = surfaces,
+        onClick = viewModel::openSleepTimer,
+        active = state.sleepTimerMinutes > 0 || state.sleepTimerEndOfTrack
+    )
 }
 
 @Composable

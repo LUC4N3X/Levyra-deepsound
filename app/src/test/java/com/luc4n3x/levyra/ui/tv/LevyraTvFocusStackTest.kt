@@ -1,7 +1,9 @@
 package com.luc4n3x.levyra.ui.tv
 
 import android.view.View
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
 
@@ -38,5 +40,22 @@ class LevyraTvFocusStackTest {
         assertSame(queue, stack.top)
         stack.close(queue)
         assertSame(base, stack.top)
+    }
+
+    @Test
+    fun aNestedOverlayAdmitsOnlyTheLayersThatContainIt() {
+        val player = LevyraTvFocusLayer()
+        val settings = LevyraTvFocusLayer()
+        val picker = LevyraTvFocusLayer().apply { parent = settings }
+        stack.open(player)
+        stack.open(settings)
+        assertTrue(stack.admits(settings))
+        stack.open(picker)
+        assertTrue(stack.admits(picker))
+        assertTrue(stack.admits(settings))
+        assertFalse(stack.admits(player))
+        stack.close(picker)
+        assertFalse(stack.admits(picker))
+        assertTrue(stack.admits(settings))
     }
 }

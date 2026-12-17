@@ -73,17 +73,26 @@ internal fun keyAdjustDirection(key: Key, vertical: Boolean, reversed: Boolean):
 }
 
 internal class KeyAdjustBurst {
-    private var value: Float? = null
+    private var target: Float? = null
     private var key: Any? = null
     private var time = 0L
+    private var reached = 0f..0f
 
-    fun valueFor(interactionKey: Any?, now: Long): Float? =
-        value.takeIf { key == interactionKey && now - time < KeyAdjustBurstMs }
+    fun base(interactionKey: Any?, now: Long, value: Float, step: Float): Float {
+        val pending = target.takeIf {
+            key == interactionKey &&
+                now - time < KeyAdjustBurstMs &&
+                value in reached.start - step..reached.endInclusive + step
+        }
+        if (pending == null) reached = value..value
+        return pending ?: value
+    }
 
-    fun record(interactionKey: Any?, now: Long, target: Float) {
+    fun record(interactionKey: Any?, now: Long, value: Float) {
         key = interactionKey
         time = now
-        value = target
+        target = value
+        reached = minOf(reached.start, value)..maxOf(reached.endInclusive, value)
     }
 }
 
@@ -119,7 +128,7 @@ private class KeyAdjustNode(var spec: KeyAdjustElement) : Modifier.Node(), KeyIn
         val direction = keyAdjustDirection(event.key, current.vertical, current.reversed)
         if (direction == 0) return false
         val now = event.nativeKeyEvent.eventTime
-        val base = burst.valueFor(current.interactionKey, now) ?: current.value
+        val base = burst.base(current.interactionKey, now, current.value, current.step)
         val target = keyAdjustedValue(base, direction, current.step, current.range) ?: return false
         burst.record(current.interactionKey, now, target)
         current.onValue(target)

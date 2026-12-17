@@ -2,6 +2,7 @@ package com.luc4n3x.levyra.ui.components
 
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.material3.ripple
 import androidx.compose.ui.Modifier
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.ui.theme.LevyraBlack
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvFocusStack
+import com.luc4n3x.levyra.ui.tv.enclosingTvLayer
 import kotlinx.coroutines.launch
 
 private val FocusRingOuterWidth = 3.dp
@@ -87,11 +89,7 @@ private class InteractionFocusRingNode(private val interactionSource: Interactio
         coroutineScope.launch {
             var focusCount = 0
             interactionSource.interactions.collect { interaction ->
-                when (interaction) {
-                    is FocusInteraction.Focus -> focusCount++
-                    is FocusInteraction.Unfocus -> focusCount--
-                    else -> return@collect
-                }
+                focusCount = focusCountAfter(focusCount, interaction)
                 showFocus(focusCount > 0)
             }
         }
@@ -120,7 +118,7 @@ private abstract class LevyraFocusRingNode :
 
     private fun rememberForRemote() {
         val stack = currentValueOf(LocalLevyraTvFocusStack) ?: return
-        if (currentValueOf(LocalView) === stack.view) stack.top?.remember(this)
+        if (currentValueOf(LocalView) === stack.view) (enclosingTvLayer() ?: stack.top)?.remember(this)
     }
 
     override fun ContentDrawScope.draw() {
@@ -147,6 +145,12 @@ private fun DrawScope.drawRingStroke(color: Color, width: Float, inset: Float, r
         cornerRadius = CornerRadius((radius - inset).coerceAtLeast(0f)),
         style = Stroke(width)
     )
+}
+
+internal fun focusCountAfter(count: Int, interaction: Interaction): Int = when (interaction) {
+    is FocusInteraction.Focus -> count + 1
+    is FocusInteraction.Unfocus -> (count - 1).coerceAtLeast(0)
+    else -> count
 }
 
 internal fun focusRingRadius(minDimension: Float, capsuleLimit: Float, maxRadius: Float): Float =

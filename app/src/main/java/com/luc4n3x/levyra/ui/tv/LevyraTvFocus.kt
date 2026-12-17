@@ -42,6 +42,11 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.node.DelegatableNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.TraversableNode
+import androidx.compose.ui.node.findNearestAncestor
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.center
 import androidx.compose.ui.unit.toOffset
@@ -64,6 +69,7 @@ internal class LevyraTvFocusLayer(val z: Float = 0f) {
     var railFocused by mutableStateOf(false)
     var confirmations by mutableIntStateOf(0)
     var railItem: FocusRequester? = null
+    var parent: LevyraTvFocusLayer? = null
     var landOnTarget = true
     var backPressed = false
     var coordinates: LayoutCoordinates? = null
@@ -92,6 +98,8 @@ internal class LevyraTvFocusStack(val view: View) {
 
     val top: LevyraTvFocusLayer? get() = layers.lastOrNull()
 
+    fun admits(layer: LevyraTvFocusLayer): Boolean = generateSequence(top) { it.parent }.any { it === layer }
+
     fun open(layer: LevyraTvFocusLayer) {
         if (layer in layers) return
         val previous = top
@@ -106,6 +114,39 @@ internal class LevyraTvFocusStack(val view: View) {
 
     fun close(layer: LevyraTvFocusLayer) {
         layers -= layer
+    }
+}
+
+internal fun DelegatableNode.enclosingTvLayer(): LevyraTvFocusLayer? =
+    (findNearestAncestor(TvLayerKey) as? TvLayerNode)?.layer
+
+private object TvLayerKey
+
+private data class TvLayerElement(val layer: LevyraTvFocusLayer) : ModifierNodeElement<TvLayerNode>() {
+    override fun create(): TvLayerNode = TvLayerNode(layer)
+
+    override fun update(node: TvLayerNode) = node.replace(layer)
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "levyraTvLayer"
+    }
+}
+
+private class TvLayerNode(var layer: LevyraTvFocusLayer) : Modifier.Node(), TraversableNode {
+    override val traverseKey: Any get() = TvLayerKey
+
+    override fun onAttach() {
+        layer.parent = enclosingTvLayer()
+    }
+
+    override fun onDetach() {
+        layer.parent = null
+    }
+
+    fun replace(next: LevyraTvFocusLayer) {
+        layer.parent = null
+        layer = next
+        next.parent = enclosingTvLayer()
     }
 }
 
@@ -209,7 +250,8 @@ private fun Modifier.levyraTvLayerTarget(stack: LevyraTvFocusStack, layer: Levyr
             layer.container.restoreFocusedChild()
         }
     }
-    return onPlaced { layer.coordinates = it }
+    return then(TvLayerElement(layer))
+        .onPlaced { layer.coordinates = it }
         .onPreviewKeyEvent { event ->
             if (event.type == KeyEventType.KeyUp && event.key in ConfirmKeys) layer.confirmations++
             false
@@ -217,7 +259,11 @@ private fun Modifier.levyraTvLayerTarget(stack: LevyraTvFocusStack, layer: Levyr
         .onKeyEvent { event -> handleLayerKey(event, stack, layer, focusManager, back) }
         .focusProperties {
             canFocus = stack.top === layer && !layer.childFocused
-            onEnter = { if (stack.top !== layer) cancelFocusChange() }
+            onEnter = { if (!stack.admits(layer)) cancelFocusChange() }
+            onExit = {
+                val leaving = requestedFocusDirection != FocusDirection.Exit
+                if (leaving && layer.parent != null && stack.top === layer) cancelFocusChange()
+            }
         }
         .focusRequester(layer.container)
         .onFocusChanged {

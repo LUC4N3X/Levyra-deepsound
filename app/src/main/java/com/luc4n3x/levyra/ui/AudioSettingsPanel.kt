@@ -1737,6 +1737,7 @@ private fun PlaybackBufferSlider(
         valueLabel = "${formatBufferSeconds(value, languageCode)} s",
         value = value,
         range = range,
+        minKeyStep = 0.1f,
         onValue = { onValue((it * 10f).roundToInt() / 10f) }
     )
 }
@@ -2006,6 +2007,7 @@ private fun AudioSliderRow(
     range: ClosedFloatingPointRange<Float>,
     icon: Boolean = false,
     step: Float? = null,
+    minKeyStep: Float = 0f,
     onValue: (Float) -> Unit
 ) {
     Surface(
@@ -2051,6 +2053,7 @@ private fun AudioSliderRow(
                     range = range,
                     label = title,
                     valueLabel = valueLabel,
+                    minKeyStep = minKeyStep,
                     onValue = onValue
                 )
             } else {
@@ -2067,6 +2070,7 @@ private fun AudioSliderRow(
                             range = range,
                             label = title,
                             valueLabel = valueLabel,
+                            minKeyStep = minKeyStep,
                             onValue = onValue
                         )
                     }
@@ -2539,6 +2543,7 @@ private fun AudioLevelSlider(
     range: ClosedFloatingPointRange<Float>,
     label: String,
     valueLabel: String,
+    minKeyStep: Float,
     onValue: (Float) -> Unit
 ) {
     val span = (range.endInclusive - range.start).takeIf { it > 0f } ?: 1f
@@ -2574,7 +2579,7 @@ private fun AudioLevelSlider(
                     true
                 }
             }
-            .levyraKeyAdjustable(bounded, step = span / 40f, range = range, reversed = rtl, onValue = onValue)
+            .levyraKeyAdjustable(bounded, step = maxOf(span / 40f, minKeyStep), range = range, reversed = rtl, onValue = onValue)
             .pointerInput(range, rtl) {
                 detectTapGestures(onTap = { offset -> onValue(valueAt(offset.x, size.width)) })
             }
@@ -3095,6 +3100,7 @@ private fun LazyListScope.transitionSettingsItems(
                 valueLabel = "${audioSettings.crossfadeSeconds}s",
                 value = audioSettings.crossfadeSeconds.toFloat(),
                 range = if (autoMix == null) 0f..12f else 1f..12f,
+                minKeyStep = 1f,
                 onValue = { onCrossfade(it.roundToInt()) }
             )
         }
