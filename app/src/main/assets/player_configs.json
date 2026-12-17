@@ -548,6 +548,10 @@
     "3071538c": { "sig": "qm(1,1941,INPUT)", "nClass": "ro", "sts": 20802, "aliases": ["75eabf07"] },
     "dc35a878": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["b3515587"] },
     "32ecd6ef": { "sig": "Eu(1,1941,INPUT)", "nClass": "qL", "sts": 20802, "aliases": ["ae204376"] },
-    "dfa87582": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["5f9e1a4a"] }
+    "dfa87582": { "sig": "Dp(1,1941,INPUT)", "nClass": "Aj", "sts": 20802, "aliases": ["5f9e1a4a"] },
+    "f0922d86": { "sig": "dE(1,1941,INPUT)", "nClass": "YL", "sts": 20802, "aliases": ["14219953"] },
+    "bf5d5f5b": { "sig": "Zk(1,1941,INPUT)", "nClass": "ur", "sts": 20802, "aliases": ["aabf66bb"] },
+    "07b7697b": { "sig": "Uq(1,1941,INPUT)", "nClass": "Tq", "sts": 20802, "aliases": ["40cfe472"] },
+    "adc1f0ef": { "sig": "Zk(1,1941,INPUT)", "nClass": "ur", "sts": 20802, "aliases": [] }
   }
 }
