@@ -339,8 +339,13 @@ flatpak-builder --user --install-deps-from=flathub --force-clean \
 
 Install a release bundle with `flatpak install --user ./LEVYRA-Linux-*-x64.flatpak`.
 To update, install the next release bundle the same way.
-Flatpak data lives in `~/.var/app/io.github.LUC4N3X.Levyra/data/Levyra`, separate
-from DEB and RPM installs. Browser sign-in import reads supported browser profiles
+The Flatpak uses the same data folder as DEB and RPM installs,
+`~/.local/share/Levyra`, so switching between them keeps the library, downloads and
+settings. The single-instance lock lives there too, so only one of them runs at a time.
+The sandbox can read and write the Music and Downloads folders. Music on another
+drive needs one extra permission, for example
+`flatpak override --user --filesystem=/media io.github.LUC4N3X.Levyra`.
+Browser sign-in import reads supported browser profiles, including Flatpak browsers,
 through read-only permissions declared in the manifest.
 CI installs the bundle and repeats the MPRIS playback, second-launch and relaunch
 checks inside the sandbox.

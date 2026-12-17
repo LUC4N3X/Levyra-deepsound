@@ -55,6 +55,11 @@
 - `HOST_XDG_CONFIG_HOME` is empty when the host never set `XDG_CONFIG_HOME`,
   while `XDG_CONFIG_HOME` points into `~/.var/app/<id>/config`. Host browser
   profiles are read from `HOST_XDG_CONFIG_HOME`, else `~/.config`.
+- The Flatpak keeps its data in the host `~/.local/share/Levyra` through
+  `--filesystem=xdg-data/Levyra:create`, like DEB and RPM. `AppPaths.linuxRoot`
+  reads `HOST_XDG_DATA_HOME` inside the sandbox for the same reason as above.
+- `JFileChooser` is not a portal, so the sandbox only sees folders the manifest
+  grants. The manifest grants Music and Downloads.
 - `org.freedesktop.Platform` ships no `secret-tool`; the manifest builds
   libsecret so `SecretBox` finds `/app/bin/secret-tool`.
 - libebml and libmatroska install into `lib64` by default, and VLC then builds

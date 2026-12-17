@@ -44,15 +44,14 @@ class AppPaths(val root: Path) {
 
                 osName.contains("mac") -> Paths.get(home, "Library", "Application Support", APP_DIRECTORY)
 
-                else -> {
-                    val xdg = System.getenv("XDG_DATA_HOME")
-                    if (xdg.isNullOrBlank()) {
-                        Paths.get(home, ".local", "share", APP_DIRECTORY)
-                    } else {
-                        Paths.get(xdg, APP_DIRECTORY)
-                    }
-                }
+                else -> linuxRoot(home, System::getenv)
             }
+        }
+
+        fun linuxRoot(home: String, environment: (String) -> String?): Path {
+            val variable = if (environment("FLATPAK_ID").isNullOrBlank()) "XDG_DATA_HOME" else "HOST_XDG_DATA_HOME"
+            val xdg = environment(variable)
+            return if (xdg.isNullOrBlank()) Paths.get(home, ".local", "share", APP_DIRECTORY) else Paths.get(xdg, APP_DIRECTORY)
         }
     }
 }

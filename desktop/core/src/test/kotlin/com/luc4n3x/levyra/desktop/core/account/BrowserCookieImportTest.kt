@@ -135,6 +135,13 @@ class BrowserCookieImportTest {
     }
 
     @Test
+    fun chromiumInstalledAsFlatpakIsFound() = runBlocking {
+        Files.write(Files.createDirectories(home.resolve(".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser/Default/Network")).resolve("Cookies"), byteArrayOf(0))
+        val brave = BrowserCookieImport(home, emptyMap<String, String>()::get, windows = false, keyringPassword = { null }).profiles().single()
+        assertEquals(BrowserKind.Brave, brave.kind)
+    }
+
+    @Test
     fun cookieHeaderPrefersTheMusicHostAndDropsUnsafeValues() {
         val header = youtubeCookieHeader(listOf(
             BrowserCookie(".youtube.com", "PREF", "global", "/", 0),

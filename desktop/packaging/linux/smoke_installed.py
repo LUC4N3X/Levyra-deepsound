@@ -66,8 +66,10 @@ def main(arguments):
         if flatpak:
             executable = ['flatpak', 'run', arguments[1]]
             sandbox = Path.home() / '.var/app' / arguments[1]
-            if sandbox.exists():
-                raise AssertionError(f'{sandbox} already exists; run the Flatpak smoke test on a clean account')
+            shared = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share') / 'Levyra'
+            for existing in (sandbox, shared):
+                if existing.exists():
+                    raise AssertionError(f'{existing} already exists; run the Flatpak smoke test on a clean account')
             root = sandbox / 'smoke'
             root.mkdir(parents=True)
             data_home = sandbox / 'data'
@@ -87,7 +89,7 @@ def main(arguments):
                 fixture.writeframes(bytes(8000 * 2 * seconds))
             tracks.append({'id': f'local:linux-{index}', 'title': f'Linux native fixture {index}',
                 'artist': 'Fixture', 'videoUrl': '', 'offlinePath': str(audio), 'durationMs': seconds * 1000})
-        data = data_home / 'Levyra'
+        data = shared if flatpak else data_home / 'Levyra'
         data.mkdir(parents=True)
         (data / 'settings.json').write_text(json.dumps({'termsAcceptedVersion': 1, 'globalMediaKeys': True, 'resumeOnStartup': True,
             'sponsorBlock': False, 'preloadNextTrack': False, 'autoplayRadio': False}))
@@ -98,7 +100,10 @@ def main(arguments):
                 'installed application and MPRIS registration', process)
             if flatpak:
                 assert not (data_home / 'applications/levyra-url.desktop').exists(), 'Sandboxed app wrote a host launcher'
-                print('PASS: sandbox detected, no host launcher written', flush=True)
+                assert (shared / 'offline').is_dir(), 'Sandboxed app did not use the shared data directory'
+                entry = call('org.freedesktop.DBus.Properties.Get', 'org.mpris.MediaPlayer2', 'DesktopEntry')
+                assert arguments[1] in entry, f'MPRIS DesktopEntry is {entry}'
+                print('PASS: sandbox detected, shared data directory, no host launcher written', flush=True)
             call(f'{PLAYER}.Play')
             wait_for(lambda: position() >= 500_000, 'native WAV decoding and advancing clock', process)
             call(f'{PLAYER}.Seek', '5000000')

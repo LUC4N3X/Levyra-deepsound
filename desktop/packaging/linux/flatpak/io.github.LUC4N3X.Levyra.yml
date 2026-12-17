@@ -11,16 +11,27 @@ finish-args:
   - --device=dri
   - --own-name=org.mpris.MediaPlayer2.levyra
   - --talk-name=org.freedesktop.secrets
+  - --filesystem=xdg-data/Levyra:create
+  - --filesystem=xdg-music
+  - --filesystem=xdg-download
   - --filesystem=~/.mozilla/firefox:ro
   - --filesystem=~/snap/firefox/common/.mozilla/firefox:ro
+  - --filesystem=~/.var/app/org.mozilla.firefox/.mozilla/firefox:ro
   - --filesystem=~/.librewolf:ro
+  - --filesystem=~/.var/app/io.gitlab.librewolf-community/.librewolf:ro
   - --filesystem=xdg-config/google-chrome:ro
+  - --filesystem=~/.var/app/com.google.Chrome/config/google-chrome:ro
   - --filesystem=xdg-config/chromium:ro
   - --filesystem=~/snap/chromium/common/chromium:ro
+  - --filesystem=~/.var/app/org.chromium.Chromium/config/chromium:ro
   - --filesystem=xdg-config/microsoft-edge:ro
+  - --filesystem=~/.var/app/com.microsoft.Edge/config/microsoft-edge:ro
   - --filesystem=xdg-config/BraveSoftware/Brave-Browser:ro
+  - --filesystem=~/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser:ro
   - --filesystem=xdg-config/vivaldi:ro
+  - --filesystem=~/.var/app/com.vivaldi.Vivaldi/config/vivaldi:ro
   - --filesystem=xdg-config/opera:ro
+  - --filesystem=~/.var/app/com.opera.Opera/config/opera:ro
   - --env=LEVYRA_VLC_PATH=/app/lib
   - --env=VLC_PLUGIN_PATH=/app/lib/vlc/plugins
 cleanup:

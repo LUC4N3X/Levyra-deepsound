@@ -83,6 +83,7 @@ jobs:
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
       - name: Install Linux runtime and packaging dependencies
         run: |
+          grep -rlZ packages.microsoft.com /etc/apt/sources.list.d | xargs -0r sudo rm -f
           sudo apt-get update
           sudo apt-get install -y rpm fakeroot libvlc5 vlc-bin vlc-plugin-base xvfb dbus-x11 pulseaudio pulseaudio-utils desktop-file-utils libglib2.0-bin fonts-noto-core fonts-noto-cjk
           pulseaudio --start --exit-idle-time=-1
@@ -146,6 +147,7 @@ jobs:
         run: sha256sum --check "LEVYRA-Linux-$VERSION-portable-x64.tar.gz.sha256"
       - name: Install Flatpak tooling
         run: |
+          grep -rlZ packages.microsoft.com /etc/apt/sources.list.d | xargs -0r sudo rm -f
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder appstream desktop-file-utils xvfb dbus-x11 pulseaudio pulseaudio-utils libglib2.0-bin
           if [[ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
@@ -214,7 +216,7 @@ jobs:
 
   publish:
     name: Attach Linux packages to APK release
-    if: inputs.release_version != '' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.linux.result == 'success' && inputs.release_version != '' && github.ref == 'refs/heads/main' }}
     needs: [linux, flatpak]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -230,6 +232,7 @@ jobs:
           name: Levyra-Linux-x64
           path: release-assets
       - uses: actions/download-artifact@v8
+        if: needs.flatpak.result == 'success'
         with:
           name: Levyra-Linux-x64-flatpak
           path: release-assets
@@ -238,6 +241,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.linux.outputs.version }}
           APK_COMMIT: ${{ inputs.apk_commit }}
+          FLATPAK_RESULT: ${{ needs.flatpak.result }}
         working-directory: release-assets
         run: |
           set -euo pipefail
@@ -247,7 +251,12 @@ jobs:
           release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets)
           jq -e '.isDraft == false' <<< "$release" >/dev/null
 
-          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-x64.rpm" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz" "LEVYRA-Linux-$VERSION-x64.flatpak")
+          packages=("LEVYRA-Linux-$VERSION-x64.deb" "LEVYRA-Linux-$VERSION-x64.rpm" "LEVYRA-Linux-$VERSION-portable-x64.tar.gz")
+          if [[ "$FLATPAK_RESULT" == success ]]; then
+            packages+=("LEVYRA-Linux-$VERSION-x64.flatpak")
+          else
+            echo "::warning::Flatpak job ended with $FLATPAK_RESULT; attaching the other Linux packages"
+          fi
           patterns=()
           verified=$(mktemp -d)
 
