@@ -18,7 +18,7 @@ Current repository evidence outranks memory, old comments, previous agent output
 - Explicit owner execution cues such as `VAI`, `PROCEDI`, `INTERVIENI`, `FAI TU` are core behavior, not a reason to load `levyra-mode`.
 - `only this`, `solo questo`, and equivalents are hard scope boundaries.
 - Investigation does not authorize implementation; implementation does not authorize publication.
-- Do not perform unrelated refactors, dependency churn, version changes, renames, cleanup, or architecture work.
+- Do not perform unrelated refactors, dependency churn, version changes, or architecture work. Cleanup inside the code a task edits follows "Improve what you touch" below.
 - Do not add explanatory source-code comments. Prefer clear names and structure.
 
 ## Levyra Engineering Protocol
@@ -30,10 +30,49 @@ Evidence, not intent, decides every rule.
 3. **Root cause first.** Inspect current code and nearby tests, capture evidence, and confirm the hypothesis before editing. Fix the owning layer with the smallest coherent change, reusing existing owners; no symptom patch, swallowed exception, or empty catch.
 4. **Autonomous engineering.** Proceed on authorized, reversible, low-risk steps and answer questions from the repository first. Ask only when an indispensable input is missing or an action is destructive, irreversible, security-sensitive, or outside authorization. Name a better approach in one sentence, still finish the requested scope, and offer extras instead of doing them.
 5. **Regression shield.** Trace callers, dependencies, persisted data, and shared state before editing, and keep Android, Windows, and Linux working. Touch an uninvolved platform only for required parity or a stated technical need.
-6. **Performance first.** Weigh CPU, memory, latency, jank, battery, network, and artifact size when affected, and keep blocking network, database, disk, parsing, decoding, extraction, and native media work off UI threads. No unneeded dependency and no performance claim without a before/after measurement.
+6. **Performance first.** Weigh CPU, memory, latency, jank, battery, network, and artifact size when affected, and keep blocking network, database, disk, parsing, decoding, extraction, and native media work off UI threads. Add a dependency only under "Dependencies" below, and make no performance claim without a before/after measurement.
 7. **Evidence-based testing.** Iterate with the fastest focused check, then run the checks covering the whole change, following the owner's build and gate preferences. Never skip, weaken, or rewrite tests, assertions, lint, hooks, or gates to get green. Name each check that could not run and why, including physical hardware.
 8. **Independent final audit.** After the last material edit, review the complete diff as an outside reviewer for regressions, logic errors, races, leaks, lifecycle, security, and out-of-scope churn, through `/code-review` or the runtime's review stage; fix and re-review.
-9. **Security and integrity.** Never expose or commit secrets, tokens, cookies, private URLs, keystores, signing material, `.env`, or `local.properties`. Read and get authorization before running scripts or installs from external sources. Never bypass security checks, permissions, hooks, or repository protections, or rewrite Git history, without explicit authorization. Edit agent instructions or memory only when that is the task.
+9. **Security and integrity.** Never expose or commit secrets, tokens, cookies, private URLs, keystores, signing material, `.env`, or `local.properties`. Read and get authorization before running scripts or installs from external sources. Never bypass security checks, permissions, hooks, or repository protections, or rewrite Git history, without explicit authorization. Edit agent instructions or memory only when that is the task. An owner "full send" also covers verified lessons under `.agents/skills/*/references/`.
+
+## Code without AI tells
+
+Check every diff for these patterns before commit and remove them:
+
+- comments or KDoc that narrate the code, and commented-out code;
+- guards inside trusted code, such as repeated null checks, re-validation, or `try`/`catch` around calls that cannot fail. Validate and handle errors where data enters from the network, disk, database, intents, or user input, and trust internal types after that;
+- exceptions that are swallowed, logged and ignored, or turned into `null` with `runCatching { }.getOrNull()` when the caller needs to know about the failure;
+- wrappers, interfaces, managers, and helpers that only forward to one caller or one implementation. Keep one that serves as a test seam, a platform split, or a module boundary;
+- parameters, options, defaults, and branches that no caller uses;
+- one decision repeated in several places instead of one source of truth;
+- generic names such as `data`, `result`, `item`, `handle`, `process`, or `manager`, and names that repeat their type;
+- log lines that narrate each step or report success;
+- tests that assert mocks, call order, or private helpers instead of behavior a caller can observe;
+- commit messages and PR text with the prose patterns that pstack `unslop` lists, or `levyra-humanizer` when pstack is missing.
+
+## Improve what you touch
+
+Inside the functions and classes a task edits, plus the private helpers they call, fix what you find. That covers the patterns in "Code without AI tells", blocking work on the main thread, repeated work in loops or recomposition, needless allocations on hot paths, dead code, duplicated logic, unused imports, unclear names, tangled control flow, latent bugs, and missing error handling. `only this`, `solo questo`, or a hotfix turns this off.
+
+- In a file over 500 lines, the area is the edited functions, never the whole file. Report real problems outside the area in one line instead of fixing them.
+- Never change a name that is persisted or read from outside: Room entities, columns, and queries; DataStore and SharedPreferences keys; backup and JSON fields; `@SerialName` values; enum names stored as strings; string resource ids; intent actions and deep links; notification channel ids; MediaSession commands; classes kept by R8 rules or reached by reflection; public signatures used by desktop or another module. Never change user-visible behavior, defaults, or settings.
+- Delete dead code only when a search across `app/`, `desktop/`, `providers/`, `skins/`, tests, R8 rules, and resources finds no reference.
+- Each improvement keeps behavior and runs under an existing or new test. A latent bug fix changes behavior, so it gets its own test and a mention in the PR description.
+- Commit the task first and the improvements in a separate `Tidy <area>` commit. When the improvements grow past the task diff or about 80 lines, keep only the task and propose the rest as a separate PR.
+- When the desktop counterpart has the same flaw, fix it there too or report it.
+- List each improvement in the Result Card.
+
+## Dependencies
+
+Add a library only when it clearly beats writing and maintaining the code yourself, and only when all of these hold:
+
+- its license is free and compatible with Levyra's GPL license, because F-Droid builds Levyra. No Play Services, proprietary SDK, tracking, or analytics;
+- it comes from Maven Central or Google Maven, with an exact version in the module's `gradle/libs.versions.toml` and no new repository;
+- it had a release in the last 12 months and has no open critical CVE;
+- the size of each affected artifact is measured before and after and reported: the release APK when Android uses the library, and the desktop package when desktop uses it;
+- its R8 consumer rules are checked, and the CI release compile and Dependency Review pass;
+- shared logic uses it on desktop too, or the PR records the platform limit;
+- its transitive dependencies are reviewed, and no Kotlin, AGP, Gradle, or Compose version moves as a side effect.
 
 ## Always-on context budget
 
@@ -63,6 +102,7 @@ The compact rules above replace automatic loading of `levyra-context-efficiency`
 `scripts/agent_skill_router.py` selects only the current phase; the owner never needs to name a skill, and no more than two skill bodies load at once. Implementation/debugging loads the narrowest domain skill first. Ordinary bugs do not automatically load the large `levyra-real-engineering` workflow; reserve it for explicit architecture, cross-domain, multi-step, concurrency, root-cause, specification, or similarly complex work. If implementation and PR/release work are requested together, finish the implementation phase first and defer review, release, and prose skills until their phase.
 
 Phase routes:
+- owner says "full send" -> `levyra-full-send` alone, which routes the domain skills again for its implementation phase;
 - playback/Media3/queue -> `levyra-player`;
 - motion artwork -> `levyra-motion-artwork`;
 - extraction/InnerTube/network fallback -> `levyra-extractor`;
@@ -83,7 +123,7 @@ Phase routes:
 - OpenClaw coordination -> `levyra-openclaw-orchestrator`;
 - Android binary analysis -> `levyra-android-reverse-engineering`.
 
-`levyra-mode` and `levyra-context-efficiency` are core-rule skills the router never auto-loads; read them only when their extended procedure is explicitly needed. Do not preload skill bodies; read only routed `.agents/skills/<name>/SKILL.md` files for the active phase. External workflows in `docs/ai/MATT_POCOCK_SKILLS.md` and `docs/ai/PSTACK_INTEGRATION.md` remain subordinate to Levyra rules; never stack equivalent workflows.
+`levyra-full-send` runs only when the owner says "full send" and carries one task from a new worktree to a merged PR. `levyra-mode` and `levyra-context-efficiency` are core-rule skills the router never auto-loads; read them only when their extended procedure is explicitly needed. Do not preload skill bodies; read only routed `.agents/skills/<name>/SKILL.md` files for the active phase. External workflows in `docs/ai/MATT_POCOCK_SKILLS.md` and `docs/ai/PSTACK_INTEGRATION.md` remain subordinate to Levyra rules; never stack equivalent workflows.
 
 ## Product invariants
 

@@ -24,6 +24,14 @@ def route(skill: str, topic: str, pattern: str) -> Route:
     return Route(skill, topic, re.compile(pattern, re.I))
 
 
+FULL_SEND = route(
+    "levyra-full-send",
+    "owner full-send workflow from a new worktree to a merged PR",
+    r"\A\s*(?:(?:[^\n\"`'“”«»]|(?<=\w)'(?=\w))*(?:[.!?;,]|[#/]\d+))?[ \t]*"
+    r"(?:(?:ok|okay|vai|fai|fallo|facciamo|procedi|usa|go|please|let'?s|use|now|then|and|ora|adesso|allora|poi|e|in|with|con|a|un)\s+)*"
+    r"full[ -]send\b(?!['\"`]|\s+(?:skill|workflow|route|routing|rule|is|means|does|è|non)\b)",
+)
+
 ROUTES = (
     route("levyra-project-manager", "requirements, roadmap, acceptance criteria, or implementation handoff", r"requirements?|requisit|roadmap|acceptance criteria|criteri.*accett|active phase|fase attiv|task status|stato.*task|milestone|implementation handoff|handoff.*implement|docs/project/(?:spec|roadmap|tasks)"),
     route("levyra-openclaw-orchestrator", "OpenClaw delegation or worker/reviewer coordination", r"openclaw|levyra-worker|levyra-reviewer|levyra-ci|delegat.*(?:agent|runtime|review|ci)|orchestrat"),
@@ -72,6 +80,8 @@ def route_prompt(prompt: str) -> list[tuple[str, str]]:
     text = prompt.strip().lower()
     if not text or any(marker in text for marker in AUTOMATED_MARKERS):
         return []
+    if FULL_SEND.pattern.search(text):
+        return [(FULL_SEND.skill, FULL_SEND.topic)]
 
     matched = [(skill, topic) for skill, topic in _matched(text) if skill not in CORE_RULE_SKILLS]
     implementation = [(skill, topic) for skill, topic in matched if skill not in DEFERRED_SKILLS]
