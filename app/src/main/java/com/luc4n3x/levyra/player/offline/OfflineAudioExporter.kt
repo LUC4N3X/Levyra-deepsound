@@ -919,18 +919,6 @@ class OfflineAudioExporter(
         } else {
             0L
         }
-        ensureStorageAvailable(
-            workspace,
-            expectedLength,
-            existingBytes,
-            requiresAudioExtraction,
-            embedsMetadata = settings.embedMetadata && container.supportsEmbeddedMetadata
-        )
-        if (expectedLength > 0L && existingBytes == expectedLength) {
-            reportProgress(82)
-            return DownloadedAudio(partial, container, requiresAudioExtraction)
-        }
-        val parallelChunkSize = parallelAudioChunkSizeForSettings(expectedLength)
         val parallelEligible = !lossless && !useRange && existingBytes == 0L &&
             shouldUseParallelOfflineRanges(track.source)
         val journal = if (parallelEligible && settings.resumable && !restartsFromZero && expectedLength > 0L) {
@@ -939,6 +927,18 @@ class OfflineAudioExporter(
             null
         }
         val completedRanges = journal?.completedRanges(expectedLength).orEmpty()
+        ensureStorageAvailable(
+            workspace,
+            expectedLength,
+            existingBytes + completedRanges.sumOf { it.length },
+            requiresAudioExtraction,
+            embedsMetadata = settings.embedMetadata && container.supportsEmbeddedMetadata
+        )
+        if (expectedLength > 0L && existingBytes == expectedLength) {
+            reportProgress(82)
+            return DownloadedAudio(partial, container, requiresAudioExtraction)
+        }
+        val parallelChunkSize = parallelAudioChunkSizeForSettings(expectedLength)
         if (!lossless && !useRange && existingBytes == 0L && expectedLength > 0L && completedRanges.isEmpty()) {
             val cachedSeed = prepareCachedPlaybackSeed(
                 track = track,
