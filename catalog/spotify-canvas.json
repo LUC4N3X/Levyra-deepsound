@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T18:22:28Z",
+  "generatedAt": "2026-12-18T00:37:53Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -602,13 +602,6 @@
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6zlR5ttMfMNmwf2lecU9Cc/video/c376916e9524470db551c735393b9866.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Man I Need",
-      "artist": "Olivia Dean",
-      "album": "The Art of Loving",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4420,10 +4413,10 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4436,7 +4429,7 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Stay with You",
+      "album": "Dizzy up the Girl",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
@@ -4604,7 +4597,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4613,13 +4606,6 @@
       "artist": "Alex Rose, Rauw Alejandro, Lenny Tavárez, Lyanno, Cazzu",
       "album": "Toda (Remix)",
       "url": "https://canvaz.scdn.co/upload/artist/2DspEsT7UXGKd2VaaedgG4/video/1b8ff568ec35444a8e3af882ac97a6b3.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Iris",
-      "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5012,13 +4998,6 @@
       "artist": "Køddy G, Frvnz_la_F, Pty Audio, COLVISION COMPANY",
       "album": "Hagalo",
       "url": "https://canvaz.scdn.co/upload/artist/6DkH4Ke70caDBhPODwoL7p/video/569daaa8800d40e7b84524a2cad78e71.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "El Teléfono",
-      "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5848,486 +5827,549 @@
       "scope": "track"
     },
     {
-      "song": "Heaven Knows",
-      "artist": "X CLUB., KETTAMA",
-      "album": "Heaven Knows",
-      "url": "https://canvaz.scdn.co/upload/artist/4CYPaFp9yDrNduNptv0DPQ/video/3fa6fe4cf1f3487bb4cd39169e0d3880.cnvs.mp4",
+      "song": "BADDIE (with Skillibeng & Ice Beats Slide)",
+      "artist": "Uncle Waffles, Skillibeng, Ice Beats Slide",
+      "album": "BADDIE (with Skillibeng & Ice Beats Slide)",
+      "url": "https://canvaz.scdn.co/upload/artist/68McnNC9twEtiynOAJRRgZ/video/db6c68d331cc411f8cdcf8e09ae713ae.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "What A Life",
-      "artist": "Aaron Rowe",
-      "album": "What A Life",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/901ddc9dd70e45c3896e8938e31147c6.cnvs.mp4",
+      "song": "Great Dreams",
+      "artist": "Helena Deland",
+      "album": "Great Dreams",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/1204c8fd70d94006bd5aff88d6379264.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "You Know (Southside)",
-      "artist": "Krept & Konan, Dirtbike Lb, D-Block Europe, Ling Hussle",
-      "album": "You Know (Southside)",
-      "url": "https://canvaz.scdn.co/upload/artist/31lnFZEM6ysvjOx59VyxRE/video/6b37a5d7a8ff4e6089bd838071a1e1df.cnvs.mp4",
+      "song": "Welcome 2 The Real World",
+      "artist": "South Arcade",
+      "album": "Welcome 2 The Real World",
+      "url": "https://canvaz.scdn.co/upload/artist/3vEL65ycUboLH76pgdtqlF/video/d95bf6856da14835b012cab9674e1b99.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Metamorphosis",
-      "artist": "Cassyette",
-      "album": "Metamorphosis",
-      "url": "https://canvaz.scdn.co/upload/licensor/6dJSbPldmCbLoypm560fme/video/bfe128365ce64d4da5d843870e6aecde.cnvs.mp4",
+      "song": "Let Me Back (feat. Kaleena Zanders)",
+      "artist": "Collect 200, Kaleena Zanders",
+      "album": "Let Me Back (feat. Kaleena Zanders)",
+      "url": "https://canvaz.scdn.co/upload/artist/3MFpHeyqVwW0n7mZbJPNyE/video/f4dfd2a6107746b88609d5c16f9c715c.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Fammi sapere",
-      "artist": "Marco Mengoni",
-      "album": "felice sì, ma tutto sbagliato",
-      "url": "https://canvaz.scdn.co/upload/artist/3xGlLcG9CUrs5MvFkSLOS5/video/ad523941328e48a0a33fe7cf853c99fd.cnvs.mp4",
+      "song": "Dogfight",
+      "artist": "Carrie Okay, salem ilese, Alna, LØLØ",
+      "album": "Dogfight",
+      "url": "https://canvaz.scdn.co/upload/artist/5Xcl05w3NMn0R7SEcfIWjT/video/a2da9ff523b34f7ea43c0e91cda666ad.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Liberi liberi",
-      "artist": "okgiorgio, PARISI",
-      "album": "riflessi riflessi",
-      "url": "https://canvaz.scdn.co/upload/artist/3SAZh4k4iDPFngB60QKpxg/video/c3557b8a21cc45e3ae12f2453bc8e8a3.cnvs.mp4",
+      "song": "My mess",
+      "artist": "Lucy Blue",
+      "album": "My mess",
+      "url": "https://canvaz.scdn.co/upload/artist/2bhd3BPOa3430RfyyB6moo/video/183173ab0d1a466892ef2ff88cb883d2.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Formidabile (feat. Massimo Pericolo)",
-      "artist": "Nabi, Massimo Pericolo",
-      "album": "LIVIDI",
-      "url": "https://canvaz.scdn.co/upload/artist/5CqlDzj8DSqsklkXuTYfSd/video/6fe32038728048a5b761d7e04039b6b8.cnvs.mp4",
+      "song": "Troppo",
+      "artist": "Michele Bravi, Arisa",
+      "album": "Troppo",
+      "url": "https://canvaz.scdn.co/upload/artist/1CF7hrTuWgErEa6HBFJ8d3/video/7ee68450d0864957b2ce02decc3fd7b7.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Se hai paura dammi un bacio",
-      "artist": "Sissi",
-      "album": "Se hai paura dammi un bacio",
-      "url": "https://canvaz.scdn.co/upload/artist/6P7jNZ4DCs766yu5td601i/video/d68e7b9539eb4b04941164d66c58a1f7.cnvs.mp4",
+      "song": "LA COSA GIUSTA (Abbey Rd. Session)",
+      "artist": "The Kolors",
+      "album": "LA COSA GIUSTA (Abbey Rd. Session)",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/e698edfedb98487bbf55649e14d2b60a.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "TU RICORDATI - THE OFFICE Live Session",
-      "artist": "Shablo, LILCR, Joshua, Giōsas",
-      "album": "TU RICORDATI (THE OFFICE Live Session)",
-      "url": "https://canvaz.scdn.co/upload/artist/6hkKbkZGvAXuvle2FhCnxy/video/1a08e6754893463da74037ed476df12b.cnvs.mp4",
+      "song": "L’Amante & il Bpolare",
+      "artist": "G.Mineiro, Flatpearl, Succo",
+      "album": "L’Amante & il Bpolare",
+      "url": "https://canvaz.scdn.co/upload/artist/1dlyjeDlgXalzt5oqbgWDs/video/a9a7d7fb87df4ab79b3a021d3776e23c.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "STFU",
-      "artist": "Marte",
-      "album": "STFU",
-      "url": "https://canvaz.scdn.co/upload/artist/3IWdXZamAg5bhIa0KyRBNb/video/aa5de795dff8461186a591518396c8d4.cnvs.mp4",
+      "song": "Regole",
+      "artist": "Pinguini Tattici Nucleari",
+      "album": "Replay",
+      "url": "https://canvaz.scdn.co/upload/artist/6RdcIWVKYYzNzjQRd3oyHS/video/0cd6ed4ff1664570abec8e05f5150288.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "STORTA",
-      "artist": "IRBIS37",
-      "album": "STORTA",
-      "url": "https://canvaz.scdn.co/upload/artist/2u9Wpl7T6gCu1t3ymd6aXL/video/e33bfeb5d54944da91396983968ae815.cnvs.mp4",
+      "song": "Sopravvivo",
+      "artist": "Mina",
+      "album": "Sottosopra",
+      "url": "https://canvaz.scdn.co/upload/artist/3HL1CyOnDLFJo1Rr8YBlKy/video/f9d4028f31294121aa60e1a00d8ef217.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "LA CURA (con Salmo)",
-      "artist": "Pitta, Salmo",
-      "album": "LA CURA (con Salmo)",
-      "url": "https://canvaz.scdn.co/upload/artist/33KV7opyVMdhw1rHHckMDT/video/dbf30fa0f5c942bf9152ed04f1501c8c.cnvs.mp4",
+      "song": "I coriandoli degli altri",
+      "artist": "Angie",
+      "album": "Sogni di Vetro (Trasparente)",
+      "url": "https://canvaz.scdn.co/upload/artist/7vFaBCvPdgAsrWJiv5NI3Z/video/c83e078814f1486b9cb4f5cf26b16fb2.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "LUPO SOLITARIO",
-      "artist": "LILCR, Ay Mazza",
-      "album": "LUPO SOLITARIO",
-      "url": "https://canvaz.scdn.co/upload/artist/44pyDZDAHZP2Tt0kcPHK1S/video/36b06da869f04dd88ef21319c71238c1.cnvs.mp4",
+      "song": "Medicina",
+      "artist": "Gente De Zona",
+      "album": "Medicina",
+      "url": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/64de1a18abb74f1b905c5284c913f280.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "IMPAGABLES",
-      "artist": "Natos y Waor, Recycled J, Duki, YSY A, Hijos de la Ruina",
-      "album": "IMPAGABLES",
-      "url": "https://canvaz.scdn.co/upload/artist/1QJbbsxg2wqidJj51d3otw/video/bfc13b7dfb03434f98fb402be7cdc833.cnvs.mp4",
+      "song": "Nissan Micra",
+      "artist": "dj set, Zoe, Umarell",
+      "album": "Nissan Micra",
+      "url": "https://canvaz.scdn.co/upload/artist/3x99VxtGkA6KaeWlu6zeOQ/video/b0f9856dec5b4edf9c7dbf3039ecd6b5.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Aunque a veces duela",
-      "artist": "Rvfv",
-      "album": "Aunque a veces duela",
-      "url": "https://canvaz.scdn.co/upload/licensor/5uLVk9z85B8hFw1WN5oMel/video/9ca6a2158e5a473daab60aa0ce69499d.cnvs.mp4",
+      "song": "NON CI SAREMO PIÙ (l'apocalisse)",
+      "artist": "Tancredi",
+      "album": "NON CI SAREMO PIÙ (l'apocalisse)",
+      "url": "https://canvaz.scdn.co/upload/artist/6BeaPpdgW7R4Q1ZGqENbV0/video/c5bd13ea2ae14f1aa23fc468fb2fe310.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "LOS ANORMALES - Remix",
-      "artist": "Farruko, Wisin, Hanzel La H, Yomo",
-      "album": "LOS ANORMALES (Remix)",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/60e3564b03ab45c2bd2c11ea5de58105.cnvs.mp4",
+      "song": "Non Importa",
+      "artist": "Les Votives",
+      "album": "Non Importa",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/81733b08b48249698a324bfd58446659.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Plakata",
-      "artist": "Dlomalo, MARCE, Kristina, Metrika, Saint Cairo, DiseloWaliyo",
-      "album": "Plakata",
-      "url": "https://canvaz.scdn.co/upload/artist/2PUiO6Pd4s3mEGgXkOBR4c/video/f84109a82911479197d2781ddb7d2b58.cnvs.mp4",
+      "song": "Top Del Top",
+      "artist": "DECE, Baby Gang",
+      "album": "Top Del Top",
+      "url": "https://canvaz.scdn.co/upload/artist/2HKtgBTmN62XHz06cIZiOZ/video/cf8eae34dc4f49edb453a730fcc5274d.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Me Hiciste Mierda",
-      "artist": "KHEA, La T y La M",
-      "album": "Me Hiciste Mierda",
-      "url": "https://canvaz.scdn.co/upload/artist/4m6ubhNsdwF4psNf3R8kwR/video/f0de1e0292254687add059e3ecb22d3b.cnvs.mp4",
+      "song": "Solamente Tú - Sinfønico",
+      "artist": "Pablo Alborán",
+      "album": "Sinfønico",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/1966e848944643db9da6d94c1cf93acf.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Know U Don't",
-      "artist": "Diplo, Wiz Khalifa",
-      "album": "Know U Don't",
-      "url": "https://canvaz.scdn.co/upload/licensor/1fuU0gg6EyiGvG75dZkhJo/video/a2e40148253a4206aef528cb7845f633.cnvs.mp4",
+      "song": "Fuimos Felices Aquí (Con Repion)",
+      "artist": "Viva Suecia, Repion",
+      "album": "Hecho En Tiempos De Paz (Edición Especial)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/a05142540002487bb9e38f3a4e05d724.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Supersubmarina",
-      "artist": "Vetusta Morla",
-      "album": "Supersubmarina",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/b0f1485252ee4ac79d7f246967b979d3.cnvs.mp4",
+      "song": "Estrellas Perennes",
+      "artist": "Carlos Sadness",
+      "album": "Estrellas Perennes",
+      "url": "https://canvaz.scdn.co/upload/artist/2LCcy9CZWwZ7Vvykt8IVVq/video/f0a17eb36ccb4826802d26d3ddc76279.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Bellacona",
-      "artist": "El Jhota, Chimbala, Omega",
-      "album": "Bellacona",
-      "url": "https://canvaz.scdn.co/upload/artist/0YX8LuMQAh6ousnyhwXbkz/video/1bd7cc4299d647349e22d1a52b9c6037.cnvs.mp4",
+      "song": "Typing...",
+      "artist": "Bon Calso",
+      "album": "Typing...",
+      "url": "https://canvaz.scdn.co/upload/artist/7ayZ0ZHp9SC1Bp6rzDd6gu/video/ced1938e10474e34b2b4886249c1dd1a.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "LOLA",
-      "artist": "Los Yakis",
-      "album": "LOLA",
-      "url": "https://canvaz.scdn.co/upload/artist/0IeW4k5OZdeYhrqtILPrb1/video/c542b35fca23425980f95b0600b8457f.cnvs.mp4",
+      "song": "où aller ?",
+      "artist": "Loïc Nottet",
+      "album": "où aller ?",
+      "url": "https://canvaz.scdn.co/upload/artist/5nAiCPenjjdpUJAmElxmuu/video/6003bdadefa74a54aad32f1f01300bc8.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Si Camelo",
-      "artist": "Angeliyo El Blanco",
-      "album": "Si Camelo",
-      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/31178af14da84c6fb295337837f61afe.cnvs.mp4",
+      "song": "Rockstar",
+      "artist": "Blaiz Fayah, Jok'air",
+      "album": "Rockstar",
+      "url": "https://canvaz.scdn.co/upload/artist/2WyypmYjOdaXg0bXDP67j7/video/e1d36fb6216d4ac4957141829efa3597.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Memento MORI",
-      "artist": "Josman",
-      "album": "Memento MORI",
-      "url": "https://canvaz.scdn.co/upload/artist/6dbdXbyAWk2qx8Qttw0knR/video/83449ec640c148729e5d91bbf151a1e8.cnvs.mp4",
+      "song": "TIKA",
+      "artist": "Argy, Omiki",
+      "album": "TIKA",
+      "url": "https://canvaz.scdn.co/upload/artist/1NaQOKgddaJipUtmptb7GI/video/e59bc1ba44934e09b4d99de0642f5646.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Amour Rodéo",
-      "artist": "Eloïz",
-      "album": "Amour Rodéo",
-      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/e98f9ac4ad8841d9a6349ee3b3eeae56.cnvs.mp4",
+      "song": "Haus ohne Fenster",
+      "artist": "Mucco, Niyas",
+      "album": "Haus ohne Fenster",
+      "url": "https://canvaz.scdn.co/upload/artist/0AfMiUTAbsDPQSCXmBva4y/video/9d08e565d6fd49afa44e0e72f3bda69e.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Zahide Allein zu Haus",
-      "artist": "ZAH1DE",
-      "album": "Zahide Allein zu Haus",
-      "url": "https://canvaz.scdn.co/upload/artist/3efIR8hdrilpdBfWxVrxRd/video/cb1393dcb1e3490d8e9d7f1253621b93.cnvs.mp4",
+      "song": "Aschemeer",
+      "artist": "Anna Grey",
+      "album": "Aschemeer",
+      "url": "https://canvaz.scdn.co/upload/artist/5SFwozJTdBZNUFYYrAqH4q/video/c776405189ec40ed87c56b0834103a04.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "I Love Myself",
-      "artist": "Leony",
-      "album": "I Love Myself",
-      "url": "https://canvaz.scdn.co/upload/artist/2NpPlwwDVYR5dIj0F31EcC/video/36711fef055c43809ca1e7bb8d0c0658.cnvs.mp4",
+      "song": "Gottlos",
+      "artist": "Haftbefehl",
+      "album": "Gottlos",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/325a634204f84f219560e3fd4a06c3e4.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Fall in Love with Your Friends",
-      "artist": "Neptunica",
-      "album": "Fall in Love with Your Friends",
-      "url": "https://canvaz.scdn.co/upload/artist/5dGsIOepO9ufQlXjW8KrPL/video/47f31a7729964ec98687bf66d543a59a.cnvs.mp4",
+      "song": "Licht Remix",
+      "artist": "Haftbefehl, reezy",
+      "album": "Licht",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/3bdc18ce55b6454791c8e2fd33b21882.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Baggersee",
-      "artist": "102 Boyz, Stacks102, Chapo102, Duke102",
-      "album": "Baggersee",
-      "url": "https://canvaz.scdn.co/upload/artist/78TTCmh2koperK5NBn7DgR/video/7fcfde7e79154c208a07a691dcd255ef.cnvs.mp4",
+      "song": "weil ich anders bin.",
+      "artist": "IBRA",
+      "album": "weil ich anders bin.",
+      "url": "https://canvaz.scdn.co/upload/artist/7cuo0m2sTg2Pc65nc6vZTb/video/ca1c858245784883acb3e83dfd546865.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Out of Time",
-      "artist": "Roosevelt",
-      "album": "Out of Time",
-      "url": "https://canvaz.scdn.co/upload/licensor/0aoG0YOalg2ScKXBhSVmIQ/video/3e06129714dd412e840c35c89b29f8dd.cnvs.mp4",
+      "song": "Need You",
+      "artist": "BENNETT",
+      "album": "Need You",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/92a33dbb88ca40be8119177fe36cb4ef.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Gangster Bxtch (feat. Sexyy Red & DaBaby)",
-      "artist": "Additup, Sexyy Red, DaBaby",
-      "album": "Gangster Bxtch (feat. Sexyy Red & DaBaby)",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/821304aaadb94819be07ce73a4983738.cnvs.mp4",
+      "song": "NO CALLER ID",
+      "artist": "Issah, Jonna Fraser",
+      "album": "NO CALLER ID",
+      "url": "https://canvaz.scdn.co/upload/artist/59ZjXKy0c97P7681qe7Tsq/video/df567683971c4361846d4ecc4922e6e0.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "TUT MIR LEID",
-      "artist": "PA Sports",
-      "album": "TUT MIR LEID",
-      "url": "https://canvaz.scdn.co/upload/artist/2qMezKrAKRh2Z2uR3fCqHt/video/49a263f58d9f4fdf9a3fdba3e29ed7c7.cnvs.mp4",
+      "song": "Keeping It Light",
+      "artist": "Sarah Julia",
+      "album": "Keeping It Light",
+      "url": "https://canvaz.scdn.co/upload/licensor/6dJSbPldmCbLoypm560fme/video/86b7f7897dfd4f068487294a1407f393.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "MY TYPE?",
-      "artist": "Spanker, Frenna, Carel",
-      "album": "MY TYPE?",
-      "url": "https://canvaz.scdn.co/upload/artist/6m1LYS5NQonxjOcQFPQOb5/video/fde09dbcda9547308a9c47e3c346a421.cnvs.mp4",
+      "song": "Don't Fall In Love With Me",
+      "artist": "Pegassi",
+      "album": "Don't Fall In Love With Me",
+      "url": "https://canvaz.scdn.co/upload/artist/2A4uiWrfuBpVFugyvxAt4c/video/7d0d91e450f34a6780bdfde0d212a8b0.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Love Overdosis (feat. Jayh)",
-      "artist": "CHO, Jayh",
-      "album": "In De Tussentijd",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/defd1680cc314851a4b6ed847abe3b5f.cnvs.mp4",
+      "song": "Berlin",
+      "artist": "Dressed Like Boys",
+      "album": "Berlin",
+      "url": "https://canvaz.scdn.co/upload/artist/5qQLp6Xal6S6KXEHgvxmvp/video/28d09c8f387947ec912803300f6bb557.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "For The Love Of It",
-      "artist": "Ilse DeLange",
-      "album": "For The Love Of It",
-      "url": "https://canvaz.scdn.co/upload/artist/3FTKP1k9VbOng3m1rgnsqx/video/a76d1901eb85440fb3aa523aaa31eaef.cnvs.mp4",
+      "song": "Acid",
+      "artist": "Reinier Zonneveld, Fēlēs",
+      "album": "Acid",
+      "url": "https://canvaz.scdn.co/upload/licensor/2Y9QpVq23PTBtMZwyCwosk/video/ac8a2daefe064a0ab8a23904105ed5ac.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Bella",
-      "artist": "Dior, Dylisa",
-      "album": "Bella",
-      "url": "https://canvaz.scdn.co/upload/artist/5aR7M98Z0H5SzbGOIfkIQt/video/a887421c55694d48a7de392feefdcb53.cnvs.mp4",
+      "song": "WHERE HAVE YOU BEEN",
+      "artist": "4444 OF A KIND, D-Block & S-te-Fan, Sub Zero Project",
+      "album": "WHERE HAVE YOU BEEN",
+      "url": "https://canvaz.scdn.co/upload/artist/69aOmjpvxqUDUaZUvuw6Di/video/c55fdc6157d448ccad60e0d4c829b45a.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Droomdate",
-      "artist": "Daymian Van Os",
-      "album": "Droomdate",
-      "url": "https://canvaz.scdn.co/upload/artist/0wJ3lSX1D60OTNub53er9p/video/8d8357d59fef4b3096b08aa85c881939.cnvs.mp4",
+      "song": "Lost In Blue",
+      "artist": "BELA",
+      "album": "Lost In Blue",
+      "url": "https://canvaz.scdn.co/upload/licensor/6qyKrQEO2WBi316ZPKF34O/video/da54f0456d0d40e7bdd9875c66ab1f5f.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "New Beginnings",
-      "artist": "Ruben Hein",
-      "album": "New Beginnings",
-      "url": "https://canvaz.scdn.co/upload/artist/2O4jyeF4uyGLsGcjY49zbS/video/83cbc9a78ccd42e9a2cc7d5c33027785.cnvs.mp4",
+      "song": "Trzeci dzień",
+      "artist": "Pezet, Sokół, Livka",
+      "album": "Trzeci dzień",
+      "url": "https://canvaz.scdn.co/upload/artist/4z93wkjfGntA0XFqnv4wj7/video/cdaedf324ce749a7873e853c79bfb23d.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "OMG",
-      "artist": "Kizo, rów babicze, BeMelo",
-      "album": "OMG",
-      "url": "https://canvaz.scdn.co/upload/artist/2IHoZ3RrDJIikMRsYgHjhy/video/2bd462f5609e4b65b690a0f96617c5ce.cnvs.mp4",
+      "song": "Zabierz mnie do domu",
+      "artist": "Ola Poskrop",
+      "album": "Zabierz mnie do domu",
+      "url": "https://canvaz.scdn.co/upload/artist/2CJ1ODOHx6DhVpaDJaq6dy/video/7d753f4e30dd400aa2845e114649ebc8.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "EJ MAŁA",
-      "artist": "Inee, Gibbs, DOPEHOUSE",
-      "album": "EJ MAŁA",
-      "url": "https://canvaz.scdn.co/upload/artist/30UBxEPvKc0CPtKeRfp6Ih/video/83eef15e43734709a6c260659a0db27a.cnvs.mp4",
+      "song": "VENI VIDI VICI",
+      "artist": "javier",
+      "album": "VVV",
+      "url": "https://canvaz.scdn.co/upload/artist/7cLA1cTY8dCn9Kb8r8JdKY/video/482384f9961a47f1ae43555b96373eae.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Matki módlcie się za nas",
-      "artist": "Wojciech Baranowski",
-      "album": "Matki módlcie się za nas",
-      "url": "https://canvaz.scdn.co/upload/artist/0VpXPTuw4wRvor9ZZq1hbB/video/1ea33e1abb3d437dbc6468df144c1409.cnvs.mp4",
+      "song": "Obcy",
+      "artist": "Immortal Onion, Miły ATZ",
+      "album": "Obcy",
+      "url": "https://canvaz.scdn.co/upload/artist/4CwsKWauDN6Dt84QVNnfGz/video/abb1b72a1aa44b69b2c343b16dffd445.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "w klubie złamanych serc",
-      "artist": "Dominika Płonka",
-      "album": "w klubie złamanych serc",
-      "url": "https://canvaz.scdn.co/upload/artist/7CyMpvAC2CTnxaZVFh9aO8/video/5e7adf316c2f4eb597b19fb6eb325474.cnvs.mp4",
+      "song": "Hania",
+      "artist": "Białas",
+      "album": "Hania",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/2ffcf2b42b7542958ff732d131d9cd83.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "BINGO",
-      "artist": "Dani Gambino",
-      "album": "TERATA KAI ASPIRINES",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/d05c2a50ed3b4417be11c0dfbfa88e42.cnvs.mp4",
+      "song": "PODAJ MI CHOĆ JEDNĄ DŁOŃ",
+      "artist": "Hinol Polska Wersja, Kara, PSR",
+      "album": "PODAJ MI CHOĆ JEDNĄ DŁOŃ",
+      "url": "https://canvaz.scdn.co/upload/artist/7jrtLe4eVfWhYWZn5vsopg/video/d1ddcbc3c73a4cc79e81a30c19643818.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "BEKOFONIAS",
-      "artist": "DAIMA, JACK",
-      "album": "BEKOFONIAS",
-      "url": "https://canvaz.scdn.co/upload/artist/7r4upKMzJSsSZUrSBSBrwN/video/3a1f1beb2146408d8a0bcb448c97ad68.cnvs.mp4",
+      "song": "CO ICH BOLI",
+      "artist": "Waima, krvchy",
+      "album": "EXTAZZA (DELUXE)",
+      "url": "https://canvaz.scdn.co/upload/artist/1gfxO9EsNea8tyDzrHexdp/video/113afd5363684767b13a1f6dac3767dc.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Ektos Apo Esena",
-      "artist": "Mariz, Evan Spikes",
-      "album": "Ektos Apo Esena",
-      "url": "https://canvaz.scdn.co/upload/artist/34YHmuvHC9zd9gkZ9FhJoB/video/52da42dd19844b2db725a14a26d92f52.cnvs.mp4",
+      "song": "UFO",
+      "artist": "Beteo",
+      "album": "UFO",
+      "url": "https://canvaz.scdn.co/upload/artist/0kh9Gvy9lGZsq84x7I37DC/video/40179383759b4c95836435328de43082.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "La Haine",
-      "artist": "BORAC",
-      "album": "SPLIT 2",
-      "url": "https://canvaz.scdn.co/upload/artist/0GWmVguOlm1wG9ewMP4iBO/video/d8b4ae5dff454f0b856336ba76d3b6df.cnvs.mp4",
+      "song": "Kochasz aftery",
+      "artist": "Sarius, Blaga",
+      "album": "Kochasz aftery",
+      "url": "https://canvaz.scdn.co/upload/artist/6p0joBE2P2Ho4dsNtFaPQF/video/6b74009321954ef5857331bd0a29df0e.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Millennial Rhapsody",
-      "artist": "Solmeister, _sunset",
-      "album": "CKND III: Millennium",
-      "url": "https://canvaz.scdn.co/upload/artist/24Dj1piBfpK6bL3WwIFq48/video/18408873e1a1403d84588f47df6e8c08.cnvs.mp4",
+      "song": "do jutra",
+      "artist": "obi, Zeamsone",
+      "album": "do jutra",
+      "url": "https://canvaz.scdn.co/upload/artist/6Gh0YoujtVlBjRqHG2i7Pk/video/506279de357f4d6290294503ca0f0eeb.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "När hon ler",
-      "artist": "Joakim Berg",
-      "album": "Hiraeth",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/9976ae9cd3da4b24a0d2c3e9a64b4a44.cnvs.mp4",
+      "song": "2027",
+      "artist": "Polskii",
+      "album": "2027",
+      "url": "https://canvaz.scdn.co/upload/artist/3K9F67zinkRZv0KQ24v35c/video/85519eba8930484f833b27ff46620cf9.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "summer's over",
-      "artist": "finnjävel",
-      "album": "marras",
-      "url": "https://canvaz.scdn.co/upload/artist/5YQtvxTvGSShjMTOMyCuPT/video/0cdee76a445a4b07b95266e58e18bcd3.cnvs.mp4",
+      "song": "EUROBANK",
+      "artist": "Ivan Greko",
+      "album": "GANGSTA DISEASE",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/a6f2e800aa6442399231ef27bc7ff5dc.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Dennis jag saknar dig",
-      "artist": "Korslagda",
-      "album": "Dennis jag saknar dig",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/6bbbbd813bbd401f81ad5470adc994b6.cnvs.mp4",
+      "song": "Mono Mia Hari",
+      "artist": "Christos Mastoras",
+      "album": "Mono Mia Hari",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/278b94e6ab8f4da58e4fc1a133af36ea.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Dalal",
-      "artist": "Ricky Rich",
-      "album": "Dalal",
-      "url": "https://canvaz.scdn.co/upload/artist/1gm1katIowFM22Ldqcw6DK/video/a655fd4e80f643d8a7db2d3f1f915879.cnvs.mp4",
+      "song": "Do The Dance",
+      "artist": "Lil Koni, Echo, Yama",
+      "album": "IKONIK DELUXE",
+      "url": "https://canvaz.scdn.co/upload/artist/4md2OwykkDpAVx2keVXBBV/video/7014f56bf3924e378ab06c039e350624.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Surreal",
-      "artist": "Jasper Tygner, Megra",
-      "album": "Surreal",
-      "url": "https://canvaz.scdn.co/upload/artist/2D7akgJBXcsp8Y2FKdPJCh/video/84377b6fe066407ba4c579939184839d.cnvs.mp4",
+      "song": "Kapou Allou",
+      "artist": "Solmeister, Marseaux, _sunset",
+      "album": "CKND: The Complete Trilogy",
+      "url": "https://canvaz.scdn.co/upload/artist/7wW1i3pFTsdxc7yqYAH2Vu/video/6635ff8f27f149e38dd62748719b9f97.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Downtown",
-      "artist": "Shout Out Louds",
-      "album": "Downtown",
-      "url": "https://canvaz.scdn.co/upload/artist/0UOrN3LNaKApiOSdvJiETl/video/ff26abbf8c7d413a8d89842f3b8602fd.cnvs.mp4",
+      "song": "ME THELEIS",
+      "artist": "Yolte",
+      "album": "O ENAS",
+      "url": "https://canvaz.scdn.co/upload/artist/41Pv6UAIHbAoaWNKRTdENm/video/d31cbddb7fd64c70a74afa474e6397d6.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Girl at the Door",
-      "artist": "Brimheim",
-      "album": "Girl at the Door",
-      "url": "https://canvaz.scdn.co/upload/licensor/3zQMAX3jvXrQSwvcazsqzQ/video/e6270f6845b44b5c90ad7836ac94c7ae.cnvs.mp4",
+      "song": "FAFLATAS",
+      "artist": "SOLO",
+      "album": "FAFLATAS",
+      "url": "https://canvaz.scdn.co/upload/artist/3qed23BFf5AfvaRV0h8YX8/video/d871a09275ce4d1bada7939b63c32417.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Energi",
-      "artist": "NOBU, Artigeardit",
-      "album": "Mørke Sind",
-      "url": "https://canvaz.scdn.co/upload/artist/2ORL4PIXALcP2XTywKrnk9/video/645c8d7a535a4fe58f358e1ce9c66bd6.cnvs.mp4",
+      "song": "M' Exei Peiraksei",
+      "artist": "Nikiforos Vithoulkas",
+      "album": "M' Exei Peiraksei",
+      "url": "https://canvaz.scdn.co/upload/artist/3uNZcGFziYYu8twdT7pCs9/video/84e647efd6ec4ede8b14a71628bd6562.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "STILIKON",
-      "artist": "Izzy18",
-      "album": "STILIKON",
-      "url": "https://canvaz.scdn.co/upload/artist/0MaOERaUJ2WX8YxMNHZDIc/video/96f71d4fb68e424eb0dd98c23ff7715e.cnvs.mp4",
+      "song": "Backdoor To Heaven",
+      "artist": "Deki Alem",
+      "album": "Backdoor To Heaven / Pretty Toes",
+      "url": "https://canvaz.scdn.co/upload/artist/2AK3F4tVjxYuqSGefozy52/video/351afc4d84864ecc8e40a05cef2f6167.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Out of pocket (Everything a lot)",
-      "artist": "Borges",
-      "album": "Out of pocket (Everything a lot)",
-      "url": "https://canvaz.scdn.co/upload/artist/6ZgRbTYShay2xD3hae3AMH/video/ebba76d2963240098db94c163906273a.cnvs.mp4",
+      "song": "A World So Cold",
+      "artist": "Smash Into Pieces",
+      "album": "A World So Cold",
+      "url": "https://canvaz.scdn.co/upload/artist/2vhrwzjf9H3icunkVFi9tq/video/933a960920ad47ff8e7815d1ea7ce529.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Table For One",
-      "artist": "Theresa Rex",
-      "album": "Table For One",
-      "url": "https://canvaz.scdn.co/upload/artist/6t9tbRO9Lv6Oq6xtVwfdrn/video/f96117d3dd8c49d29067ee3f29632048.cnvs.mp4",
+      "song": "Simple Man",
+      "artist": "Prof. Stranger",
+      "album": "Certified Music From The Heart",
+      "url": "https://canvaz.scdn.co/upload/artist/10oCYNVAWe1XK0Ui8sgzgp/video/5c807fec2a524f76b549eec46b5bc48e.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Forevigt lidt ulykkelig",
-      "artist": "Laura Hammer",
-      "album": "Forevigt lidt ulykkelig",
-      "url": "https://canvaz.scdn.co/upload/artist/0FJd0zlIjsGmfwBayMhPU8/video/45715e140a5b4185b0ac70726009943b.cnvs.mp4",
+      "song": "I Still Care For You",
+      "artist": "April Snow, Irya Gmeyner",
+      "album": "I Still Care For You",
+      "url": "https://canvaz.scdn.co/upload/artist/7HMZinZS1LbGtnmELcvVmQ/video/d677405888ae4c16bbfeefbe69f694e4.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Bazen - Elektra",
-      "artist": "Sıla, Tolga Şanlı",
-      "album": "Elektra",
-      "url": "https://canvaz.scdn.co/upload/artist/5gFPi3KWXEwA9bLEO47Ow0/video/8ef92622c6284913bffdfcb96d2dcba1.cnvs.mp4",
+      "song": "Loose Clue",
+      "artist": "Lonely Orbit",
+      "album": "Loose Clue",
+      "url": "https://canvaz.scdn.co/upload/artist/3GI8DE56Gyo4ETE7bjkOD6/video/9c1a2fa29e1e467dbfe217d150b8762b.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Vurgun",
-      "artist": "Ersay Üner",
-      "album": "Vurgun",
-      "url": "https://canvaz.scdn.co/upload/artist/6kf7koRM31Dgsj2WbByZpB/video/96a8c12f3f38415194d02d0576e11613.cnvs.mp4",
+      "song": "Special Pheeling",
+      "artist": "Jimi Somewhere, phem",
+      "album": "Special Pheeling",
+      "url": "https://canvaz.scdn.co/upload/artist/5rXanKVc707nhQmW1Is2pB/video/760efd89d02543c9b71541c71b29a343.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Sevmeyi Mi Bıraktın",
-      "artist": "İntizar",
-      "album": "Bu Güneş Batmaz",
-      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/7c12a7478b0d4c24925caaf6bb139c2d.cnvs.mp4",
+      "song": "Elsk med dig selv",
+      "artist": "dreng&piger",
+      "album": "Elsk med dig selv",
+      "url": "https://canvaz.scdn.co/upload/artist/07JRf49TUGMnobtGeXPY73/video/33a5a2e080c54002918d3ad3d9939783.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Yangınlara Doğdu Güneş",
-      "artist": "Emre Fel",
-      "album": "Yangınlara Doğdu Güneş",
-      "url": "https://canvaz.scdn.co/upload/artist/1kRAeenoDZ5jBdzboZQuKa/video/0655ffafc832430a83cbf0587c9cde39.cnvs.mp4",
+      "song": "Work",
+      "artist": "HEISING",
+      "album": "Work",
+      "url": "https://canvaz.scdn.co/upload/artist/2lLGHMeB6AaHqkD4eMVw6p/video/254d128e63a942fa8b8090f4b512b897.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Desert Chant - from \"Dune: Part Three\"",
-      "artist": "Timothée Chalamet, Hans Zimmer",
-      "album": "Dune: Part Three (Original Motion Picture Soundtrack)",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/2de6c56d7e8d4138826796629805610e.cnvs.mp4",
+      "song": "Stemning",
+      "artist": "Balloh & Ajay7",
+      "album": "Stemning",
+      "url": "https://canvaz.scdn.co/upload/artist/6Pgy4jOfyOhhYz6y8v5GqN/video/699c30ca516a4b1880a6c45b3e3ca83b.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Öyle Hatırla",
-      "artist": "Gökhan Namlı",
-      "album": "AGÂH",
-      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/16f735be26f54d53aa270a842b1785ff.cnvs.mp4",
+      "song": "Posh",
+      "artist": "Loke Deph, AMALIE COPPA",
+      "album": "Posh",
+      "url": "https://canvaz.scdn.co/upload/artist/3oRPfWPis1iIWdFElveUuN/video/c3b8a078dfab4589843b9d334d07237c.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Suya Hapsettim - Akustik",
-      "artist": "Deniz Seki",
-      "album": "Suya Hapsettim (Akustik)",
-      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/5a533caa556c48d29c61510d9409b2ac.cnvs.mp4",
+      "song": "Havets växlingar",
+      "artist": "blutille, Late Verlane",
+      "album": "Havets växlingar",
+      "url": "https://canvaz.scdn.co/upload/artist/6CjYEVzLxggFO372sZJN6i/video/50d9260e4acc46389670ce1120313a46.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Blue Light",
-      "artist": "Dead Man's Bones",
-      "album": "Blue Light",
-      "url": "https://canvaz.scdn.co/upload/artist/66uU7VPJQ8eC06LAZyqYYk/video/a49c49b4a1a44c0286cc5b83a3f8969f.cnvs.mp4",
+      "song": "GOLDEN",
+      "artist": "BESA TAFARI",
+      "album": "GOLDEN",
+      "url": "https://canvaz.scdn.co/upload/artist/3i2SQtdQYT81DySrh1MFUY/video/d62e2b00013e40f1977ed9aad8026eea.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Kalbin Mümkünleri",
-      "artist": "Ayşegül Aldinç",
-      "album": "Kalbin Mümkünleri",
-      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/a0a2768bb2b0481ebe71c0295b14d0f6.cnvs.mp4",
+      "song": "Puzzles",
+      "artist": "Mat Eclair",
+      "album": "Puzzles",
+      "url": "https://canvaz.scdn.co/upload/artist/42lEg1ppWhuHrBKLKdVdSa/video/3ce2a124e48c4cc0bbd1f99a42750f7d.cnvs.mp4",
       "scope": "track"
     },
     {
-      "song": "Al Ömrümü",
-      "artist": "Mahsun Kırmızıgül",
-      "album": "Gönlümdeki Şarkılar",
-      "url": "https://canvaz.scdn.co/upload/artist/6MQG9Qgu1mfyG5AdqGWcnU/video/27afdbde91154bf09cae71c3660a881c.cnvs.mp4",
+      "song": "louisiana",
+      "artist": "wadiwasneverhere",
+      "album": "louisiana",
+      "url": "https://canvaz.scdn.co/upload/artist/0cg1dZt1fxg4ei0nXsrxNg/video/3b39b0430aba469197425ac1c8d3384e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "illüzyon",
+      "artist": "CRUSH, EDIS",
+      "album": "illüzyon",
+      "url": "https://canvaz.scdn.co/upload/artist/2JEo6ivzJS4vQbHZycSsS6/video/12e779e8215846ab9c4808ac9ea5652b.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Kimin Umrunda ?",
+      "artist": "Motive",
+      "album": "Kimin Umrunda ?",
+      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/315f8e2189e74bdd9b8e13492f5a25aa.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Üzüm",
+      "artist": "Gökhan Türkmen",
+      "album": "Üzüm",
+      "url": "https://canvaz.scdn.co/upload/artist/4uGB0nZ5d1iCXS3sHR3pzm/video/f139c1b5f263408596cdd76d3b99f5b2.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Deliler Gibi",
+      "artist": "Aykut Aksöz",
+      "album": "Deliler Gibi",
+      "url": "https://canvaz.scdn.co/upload/artist/522C8COCHkV0bFW4FPSvWh/video/680ad17dc80849ec9bb05841188b6e84.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Güneş Doğarken İzin Almaz",
+      "artist": "Tekir",
+      "album": "Güneş Doğarken İzin Almaz",
+      "url": "https://canvaz.scdn.co/upload/licensor/1V4aEaeqxeV7j6HmnKGDpz/video/5558f77efb7d4b59a307c9782e45cc46.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Rica - Live",
+      "artist": "Elif Buse Doğan",
+      "album": "Rica (Live)",
+      "url": "https://canvaz.scdn.co/upload/artist/56hgP8k96P8s7hQyMvXCHS/video/b32e2668e9704b3dac2d04be6e051be1.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Say To Me",
+      "artist": "Sean Paul, Barrington Levy",
+      "album": "Say To Me",
+      "url": "https://canvaz.scdn.co/upload/artist/3Isy6kedDrgPYoTS1dazA9/video/ffc61d0a47b84a4ba052432f01935849.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "vasiyet",
+      "artist": "wayb, Afra",
+      "album": "vasiyet",
+      "url": "https://canvaz.scdn.co/upload/artist/4TofTRvEUQsznrSPnYnHx9/video/9e2c81424cf44d2a8c3f92a662c3975e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "İhtimaller",
+      "artist": "Pınar Soykan, Furkaner",
+      "album": "İhtimaller",
+      "url": "https://canvaz.scdn.co/upload/artist/4ykWcjdf4zhyro66SWXsB6/video/0b389e2ce26443d1a7ac7df74ec1c520.cnvs.mp4",
       "scope": "track"
     },
     {
