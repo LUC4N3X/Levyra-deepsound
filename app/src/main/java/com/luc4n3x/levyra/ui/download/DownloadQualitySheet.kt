@@ -1270,6 +1270,18 @@ private fun QualityPrimaryButton(
     }
 }
 
+internal fun DownloadQualityCopy.tierTitle(tier: DownloadQualityTier): String = when (tier) {
+    DownloadQualityTier.HiResLossless -> hiResLossless
+    DownloadQualityTier.Lossless -> lossless
+    DownloadQualityTier.High -> high
+    DownloadQualityTier.Standard -> standard
+    DownloadQualityTier.Compact -> compact
+}
+
+internal fun DownloadQualityCopy.deliveredQuality(tier: DownloadQualityTier, codec: String, kbps: Int): String =
+    listOfNotNull(tierTitle(tier), codec.takeIf { it.isNotBlank() }, kbps.takeIf { it > 0 }?.let { "$it kbps" })
+        .joinToString(" · ")
+
 private fun tierIcon(tier: DownloadQualityTier): ImageVector = when (tier) {
     DownloadQualityTier.HiResLossless, DownloadQualityTier.Lossless -> Icons.Rounded.GraphicEq
     DownloadQualityTier.High -> Icons.Rounded.HighQuality

@@ -4,6 +4,7 @@ import com.luc4n3x.levyra.domain.LevyraContentLocales
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.MoodEngine
 import com.luc4n3x.levyra.player.offline.DownloadQualityTier
+import com.luc4n3x.levyra.ui.download.deliveredQuality
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

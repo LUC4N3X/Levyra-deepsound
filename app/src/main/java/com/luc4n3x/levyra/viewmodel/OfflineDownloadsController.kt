@@ -35,6 +35,7 @@ import com.luc4n3x.levyra.player.offline.DownloadQualityTier
 import com.luc4n3x.levyra.player.offline.OfflineAudioExporter
 import com.luc4n3x.levyra.player.offline.work.OfflineDownloadBatchRef
 import com.luc4n3x.levyra.player.offline.work.OfflineExportWorker
+import com.luc4n3x.levyra.ui.download.deliveredQuality
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.artistCatalogCopy
