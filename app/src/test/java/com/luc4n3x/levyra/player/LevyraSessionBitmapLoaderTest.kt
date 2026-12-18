@@ -96,6 +96,13 @@ class LevyraSessionBitmapLoaderTest {
     }
 
     @Test
+    fun sharedRadioArtworkContentUriIsKeptForLiveRadio() {
+        val logo = "content://com.luc4n3x.levyra.live-radio-artwork/${"a".repeat(64)}"
+
+        assertEquals(listOf<Any>(logo), sessionArtworkModels(null, logo, emptyList(), liveRadio = true))
+    }
+
+    @Test
     fun transientFailureRetriesOnABoundedSchedule() {
         var attempts = 0
 

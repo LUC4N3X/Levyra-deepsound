@@ -82,6 +82,11 @@
             android:initOrder="100" />
 
         <provider
+            android:name=".feature.radio.LiveRadioArtworkProvider"
+            android:authorities="${applicationId}.live-radio-artwork"
+            android:exported="true" />
+
+        <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.update-files"
             android:enabled="${upstreamUpdatesEnabled}"

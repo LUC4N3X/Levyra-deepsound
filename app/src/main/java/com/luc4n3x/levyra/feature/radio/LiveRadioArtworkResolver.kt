@@ -1,11 +1,11 @@
 package com.luc4n3x.levyra.feature.radio
 
 import android.content.Context
-import android.net.Uri
 import android.os.SystemClock
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
+import java.security.SecureRandom
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
@@ -28,7 +28,11 @@ internal object LiveRadioArtworkResolver {
     private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) Levyra Live Radio"
     private const val MAX_ARTWORK_BYTES = 1024 * 1024
     private const val MAX_STORED_ARTWORKS = 48
-    private const val ARTWORK_DIRECTORY = "live-radio-artwork"
+    private const val NAME_SALT_PREFERENCES = "live_radio_artwork"
+    private const val NAME_SALT_KEY = "name_salt"
+
+    @Volatile
+    private var nameSalt: String? = null
 
     private val client: OkHttpClient by lazy {
         LiveRadioArtworkLoader.client.newBuilder()
@@ -95,11 +99,11 @@ internal object LiveRadioArtworkResolver {
     private fun storeArtwork(context: Context, url: String): String? {
         if (!RadioUrlPolicy.isAllowed(url)) return null
         return try {
-            val directory = File(context.cacheDir, ARTWORK_DIRECTORY).apply { mkdirs() }
-            val target = File(directory, sha256(url))
+            val directory = File(context.cacheDir, LIVE_RADIO_ARTWORK_DIRECTORY).apply { mkdirs() }
+            val target = File(directory, sha256(nameSalt(context) + url))
             if (target.length() > 0L) {
                 target.setLastModified(System.currentTimeMillis())
-                return Uri.fromFile(target).toString()
+                return liveRadioArtworkUri(context.packageName, target.name)
             }
             val bytes = downloadArtwork(url) ?: return null
             val temporary = File.createTempFile("artwork", ".tmp", directory)
@@ -111,12 +115,22 @@ internal object LiveRadioArtworkResolver {
             }
             if (!stored) return null
             pruneStoredArtwork(directory)
-            Uri.fromFile(target).toString()
+            liveRadioArtworkUri(context.packageName, target.name)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun nameSalt(context: Context): String = nameSalt ?: synchronized(lock) {
+        nameSalt ?: run {
+            val preferences = context.getSharedPreferences(NAME_SALT_PREFERENCES, Context.MODE_PRIVATE)
+            preferences.getString(NAME_SALT_KEY, null) ?: ByteArray(16)
+                .also(SecureRandom()::nextBytes)
+                .joinToString("") { byte -> "%02x".format(byte) }
+                .also { preferences.edit().putString(NAME_SALT_KEY, it).apply() }
+        }.also { nameSalt = it }
     }
 
     private fun downloadArtwork(url: String): ByteArray? {
