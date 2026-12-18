@@ -531,12 +531,29 @@ class HighQualityLosslessPriorityTest {
     @Test
     fun aFailureOfAnotherProviderKeepsTheLookupThatJustFinished() {
         val monochrome = losslessProvider("monochrome") { ProviderStreamOutcome.Resolved(flacStream(it)) }
-        val resolver = resolver(HighQualityAudioMode.PREFER_LOSSLESS, monochrome, jioSaavn())
-        val selected = resolver.resolveNow()
+        val backup = losslessProvider("backup") { awaitCancellation() }
+        val retry = CompletableDeferred<Deferred<HighQualityResolution>>()
+        lateinit var resolver: HighQualityAudioResolver
+        val settling = SettlingJob(SupervisorJob()) {
+            resolver.reportPlaybackFailure("key", "backup-1", "offline export", "backup")
+            retry.complete(resolver.begin("key", query()))
+        }
+        val lookupScope = CoroutineScope(Dispatchers.Default + settling)
+        resolver = HighQualityAudioResolver(
+            providers = listOf(monochrome, backup, jioSaavn()),
+            mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
+            scope = lookupScope
+        ).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
 
-        assertTrue(selected.selectedFromAnotherProvider("jiosaavn"))
-        assertFalse(selected.selectedFromAnotherProvider("monochrome"))
-        assertFalse(HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT).selectedFromAnotherProvider("jiosaavn"))
+        try {
+            val lookup = resolver.begin("key", query())
+            val joined = runBlocking { withTimeout(5_000L) { retry.await() } }
+            assertSame(lookup, joined)
+            val resolution = runBlocking { resolver.await(joined, 5_000L) }
+            assertEquals("monochrome", (resolution as HighQualityResolution.Selected).stream.providerId)
+        } finally {
+            lookupScope.cancel()
+        }
     }
 
     @Suppress("DEPRECATION_ERROR")
