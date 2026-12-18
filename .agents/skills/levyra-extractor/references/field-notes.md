@@ -139,3 +139,8 @@ Verified lessons from resolver, catalog and provider work.
 - The download preset is a request, not a result. After every export the saved
   message reports the tier, codec and kbps of the stream actually written, from
   `Track.deliveredDownloadQuality()`, so a 48 kbps fallback reads as Data saver.
+- Parallel range downloads resume after a pause when resumable downloads are on.
+  `ParallelRangeJournal` keeps the bytes in `resume-<task>.<ext>.parallel.part`
+  and logs each finished range, after an fsync, in the `.id` sidecar under the
+  stream identity. A resume fetches only `missingAudioRanges`; another stream
+  identity or an I/O failure discards both files.
