@@ -67,14 +67,16 @@ class ParallelRangeJournalTest {
     }
 
     @Test
-    fun completedDownloadDropsTheJournal() {
+    fun fullyDownloadedFileSurvivesAnInterruptionBeforeCommit() {
         val journal = ParallelRangeJournal.open(partial(), identity, length)
         allocate(journal.file)
         journal.record(AudioDownloadRange(0L, length - 1L))
-        journal.complete()
 
-        assertFalse(File(temporaryFolder.root, "resume-key.m4a.parallel.part.id").exists())
-        assertTrue(ParallelRangeJournal.open(partial(), identity, length).completedRanges(length).isEmpty())
+        val reopened = ParallelRangeJournal.open(partial(), identity, length)
+
+        assertEquals(listOf(AudioDownloadRange(0L, length - 1L)), reopened.completedRanges(length))
+        assertEquals(length, reopened.file.length())
+        assertTrue(missingAudioRanges(length, reopened.completedRanges(length), 1_000_000L).isEmpty())
     }
 
     @Test

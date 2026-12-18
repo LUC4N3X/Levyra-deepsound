@@ -143,4 +143,6 @@ Verified lessons from resolver, catalog and provider work.
   `ParallelRangeJournal` keeps the bytes in `resume-<task>.<ext>.parallel.part`
   and logs each finished range, after an fsync, in the `.id` sidecar under the
   stream identity. A resume fetches only `missingAudioRanges`; another stream
-  identity or an I/O failure discards both files.
+  identity or an I/O failure discards both files. The sidecar stays until the
+  export cleanup deletes it with the staged file, so a stop between the last
+  range and the commit keeps the finished bytes.
