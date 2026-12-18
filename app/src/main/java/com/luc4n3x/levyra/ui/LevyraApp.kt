@@ -241,9 +241,11 @@ import android.content.Context
 import android.content.Intent
 import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
 import com.luc4n3x.levyra.ui.tv.LevyraTvContentBottomInset
+import com.luc4n3x.levyra.ui.tv.LevyraTvLayerZ
 import com.luc4n3x.levyra.ui.tv.LevyraTvPlayer
 import com.luc4n3x.levyra.ui.tv.LevyraTvRail
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
+import com.luc4n3x.levyra.ui.tv.PlayerAboveDetailZ
 import com.luc4n3x.levyra.ui.tv.levyraTvTabContent
 import com.luc4n3x.levyra.ui.tv.rememberLevyraTvShell
 import com.luc4n3x.levyra.ui.tv.tvModeSettingItem
@@ -3134,7 +3136,7 @@ fun LevyraApp(
                     (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
                 Box(
                     modifier = Modifier
-                        .zIndex(if (playerAboveDetail) 41f else if (settingsDockVisible) 1f else 0f)
+                        .zIndex(if (playerAboveDetail) PlayerAboveDetailZ else if (settingsDockVisible) 1f else 0f)
                         .fillMaxSize()
                         .graphicsLayer {
                             val expansion = expansionProvider()
@@ -3164,20 +3166,22 @@ fun LevyraApp(
                         .playerMorphContainer(morphAnchors)
                         .blockTouchesBehind()
                 ) {
-                    val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)
-                    PlayerScreen(
-                        viewModel = playerViewModel,
-                        state = playerScreenState,
-                        morphAnchors = morphAnchors,
-                        morphActive = { false },
-                        collapseActions = PlayerCollapseActions(
-                            collapse = collapsePlayer,
-                            dragStart = onExpansionDragStart,
-                            drag = onExpansionDrag,
-                            dragEnd = { velocity -> settleExpansion(velocity, true) }
-                        ),
-                        motionSuspended = state.showAlbum || state.showArtist || (state.showLyrics && lyricsLandscapeActive)
-                    )
+                    LevyraTvLayerZ(if (playerAboveDetail) PlayerAboveDetailZ else 0f) {
+                        val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)
+                        PlayerScreen(
+                            viewModel = playerViewModel,
+                            state = playerScreenState,
+                            morphAnchors = morphAnchors,
+                            morphActive = { false },
+                            collapseActions = PlayerCollapseActions(
+                                collapse = collapsePlayer,
+                                dragStart = onExpansionDragStart,
+                                drag = onExpansionDrag,
+                                dragEnd = { velocity -> settleExpansion(velocity, true) }
+                            ),
+                            motionSuspended = state.showAlbum || state.showArtist || (state.showLyrics && lyricsLandscapeActive)
+                        )
+                    }
                 }
             }
 
@@ -3450,13 +3454,15 @@ fun LevyraApp(
                 }
             }
             if (showYoutubeMusic) {
-                com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicAccountOverlay(
-                    viewModel = viewModel,
-                    accountViewModel = youtubeMusicViewModel,
-                    languageCode = state.languageCode,
-                    onClose = { showYoutubeMusic = false },
-                    modifier = Modifier.zIndex(40.6f)
-                )
+                LevyraTvLayerZ(40.6f) {
+                    com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicAccountOverlay(
+                        viewModel = viewModel,
+                        accountViewModel = youtubeMusicViewModel,
+                        languageCode = state.languageCode,
+                        onClose = { showYoutubeMusic = false },
+                        modifier = Modifier.zIndex(40.6f)
+                    )
+                }
             }
 
             state.backupPreview?.let { preview ->

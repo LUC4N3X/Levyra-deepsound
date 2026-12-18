@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.IntSize
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
+import kotlin.math.abs
 
 internal const val LevyraSeekKeyStepMs = 10_000L
 private const val KeyAdjustBurstMs = 900L
@@ -84,15 +85,15 @@ internal class KeyAdjustBurst {
     private var target: Float? = null
     private var key: Any? = null
     private var time = 0L
-    private var reached = 0f..0f
+    private var observed = 0f
 
     fun base(interactionKey: Any?, now: Long, value: Float, step: Float): Float {
-        val pending = target.takeIf {
+        val pending = target?.takeIf {
             key == interactionKey &&
                 now - time < KeyAdjustBurstMs &&
-                value in reached.start - step..reached.endInclusive + step
+                abs(value - it) <= abs(observed - it) + step
         }
-        if (pending == null) reached = value..value
+        observed = value
         return pending ?: value
     }
 
@@ -100,7 +101,6 @@ internal class KeyAdjustBurst {
         key = interactionKey
         time = now
         target = value
-        reached = minOf(reached.start, value)..maxOf(reached.endInclusive, value)
     }
 
     fun onPointer(event: PointerEvent) {

@@ -23,6 +23,16 @@ class LevyraTvFocusStackTest {
     }
 
     @Test
+    fun thePlayerShownOverAnOpenAlbumTakesTheFocus() {
+        val album = LevyraTvFocusLayer(40f)
+        val player = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(album)
+        stack.open(player)
+        assertSame(player, stack.top)
+        assertFalse(stack.admits(album))
+    }
+
+    @Test
     fun layersOnTheSameLevelFollowOpeningOrder() {
         val settings = LevyraTvFocusLayer()
         val lyrics = LevyraTvFocusLayer()

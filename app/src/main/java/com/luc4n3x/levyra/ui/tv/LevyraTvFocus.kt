@@ -62,6 +62,15 @@ internal val LocalLevyraTvFocusStack = staticCompositionLocalOf<LevyraTvFocusSta
 
 private val LocalLevyraTvLayerZ = staticCompositionLocalOf { 0f }
 
+internal const val PlayerAboveDetailZ = 41f
+
+@Composable
+internal fun LevyraTvLayerZ(z: Float, content: @Composable () -> Unit) {
+    val current = LocalLevyraTvLayerZ.current
+    val layerZ = if (LocalLevyraTvMode.current) maxOf(current, z) else current
+    CompositionLocalProvider(LocalLevyraTvLayerZ provides layerZ, content = content)
+}
+
 internal class LevyraTvFocusLayer(val z: Float = 0f) {
     val container = FocusRequester()
     var hasFocus by mutableStateOf(false)

@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -68,11 +66,13 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -256,6 +256,17 @@ private fun TvPlayerContent(
     }
 }
 
+internal fun tvArtworkSide(maxWidth: Int, maxHeight: Int): Int =
+    minOf(maxHeight, (maxWidth * ArtworkMaxWidthShare).toInt())
+
+private fun Modifier.tvArtworkSquare(): Modifier = layout { measurable, constraints ->
+    val side = tvArtworkSide(constraints.maxWidth, constraints.maxHeight)
+    val placeable = measurable.measure(Constraints.fixed(side, side))
+    layout(side, side) { placeable.place(0, 0) }
+}
+
+private const val ArtworkMaxWidthShare = 0.5f
+
 private val VideoControlsScrim = Brush.verticalGradient(
     0f to Color.Transparent,
     0.45f to Color.Transparent,
@@ -273,7 +284,7 @@ private fun TvStage(
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         SeamlessArtworkImage(
             preferredPlayerArtworkUrl(track),
-            Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true).clip(ArtworkShape),
+            Modifier.tvArtworkSquare().clip(ArtworkShape),
             contentDescription = null
         ) {
             Box(Modifier.fillMaxSize().background(surfaces.tonal), contentAlignment = Alignment.Center) {
