@@ -98,10 +98,10 @@ internal class KeyAdjustBurst {
         return pending ?: value
     }
 
-    fun record(interactionKey: Any?, now: Long, value: Float) {
+    fun record(interactionKey: Any?, now: Long, value: Float, range: ClosedFloatingPointRange<Float>) {
         key = interactionKey
         time = now
-        target = value
+        target = value.takeIf { it < range.endInclusive }
     }
 
     fun onPointer(event: PointerEvent) {
@@ -152,7 +152,7 @@ private class KeyAdjustNode(var spec: KeyAdjustElement) :
         val now = event.nativeKeyEvent.eventTime
         val base = burst.base(current.interactionKey, now, current.value, current.step)
         val target = keyAdjustedValue(base, direction, current.step, current.range) ?: return false
-        burst.record(current.interactionKey, now, target)
+        burst.record(current.interactionKey, now, target, current.range)
         current.onValue(target)
         return true
     }

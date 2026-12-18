@@ -2291,6 +2291,8 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_LIBRARY -> viewModel.selectTab(LevyraTab.Library)
             LevyraLaunchActions.SHORTCUT_FLOW -> viewModel.playDailyFlow()
             LevyraLaunchActions.SHORTCUT_LYRICS -> {
+                viewModel.closeLyricsStudio()
+                viewModel.closeAutoMixStudio()
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openLyrics()
             }
@@ -2302,6 +2304,8 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_RESUME -> viewModel.resumePlaybackFromShortcut()
             LevyraLaunchActions.SHORTCUT_PLAYER -> viewModel.selectTab(LevyraTab.Player)
             LevyraLaunchActions.SHORTCUT_QUEUE -> {
+                viewModel.closeLyricsStudio()
+                viewModel.closeAutoMixStudio()
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openQueue()
             }

@@ -34,7 +34,7 @@ class LevyraKeyAdjustTest {
 
     private fun press(value: Float, now: Long, step: Float, direction: Int = 1, key: String = "first"): Float {
         val target = keyAdjustedValue(burst.base(key, now, value, step), direction, step, 0f..200f)!!
-        burst.record(key, now, target)
+        burst.record(key, now, target, 0f..200f)
         return target
     }
 
@@ -92,7 +92,7 @@ class LevyraKeyAdjustTest {
         return List(3) { index ->
             val now = 1_000L * (index + 1)
             val target = keyAdjustedValue(burst.base("slider", now, value, step), 1, step, range)!!
-            burst.record("slider", now, target)
+            burst.record("slider", now, target, range)
             value = round(target)
             value
         }
@@ -125,6 +125,13 @@ class LevyraKeyAdjustTest {
         repeat(4) { value = press(value, now = 1_000L + it * 100L, step = 50f) }
         assertEquals(200f, value, 0f)
         assertEquals(0f, burst.base("first", 1_400L, 0f, 50f), 0f)
+    }
+
+    @Test
+    fun aBurstThatReachesTheEndStepsFromTheRestartedPosition() {
+        assertEquals(100f, press(0f, now = 1_000L, step = 100f), 0f)
+        assertEquals(200f, press(0f, now = 1_100L, step = 100f), 0f)
+        assertEquals(0f, burst.base("first", 1_200L, 0f, 100f), 0f)
     }
 
     @Test
