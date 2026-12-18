@@ -1722,33 +1722,39 @@ private fun SetupFooter(
                 .focusRequester(focus.primary)
                 .onFocusChanged { focus.primaryFocused = it.isFocused }
         ) {
-            SetupPrimaryLabel(model.label, maxLines = if (side) 2 else 1)
+            SetupPrimaryLabel(model.label, side)
         }
-        if (!hero) SetupSkipAction(skipLabel, focus.skip, onSkip)
+        if (!hero) SetupSkipAction(skipLabel, side, focus.skip, onSkip)
     }
 }
 
 @Composable
-private fun RowScope.SetupPrimaryLabel(label: String, maxLines: Int) {
+private fun RowScope.SetupPrimaryLabel(label: String, side: Boolean) {
     Text(
         text = label,
         fontSize = 17.sp,
         fontWeight = FontWeight.Black,
-        textAlign = TextAlign.Center,
-        maxLines = maxLines,
+        textAlign = if (side) TextAlign.Center else TextAlign.Unspecified,
+        maxLines = if (side) 2 else 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.weight(1f, fill = false)
+        modifier = if (side) Modifier.weight(1f, fill = false) else Modifier
     )
     Spacer(modifier = Modifier.width(8.dp))
     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(22.dp))
 }
 
 @Composable
-private fun SetupSkipAction(label: String?, focus: FocusRequester, onSkip: () -> Unit) {
-    Box(modifier = Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+private fun SetupSkipAction(label: String?, side: Boolean, focus: FocusRequester, onSkip: () -> Unit) {
+    Box(modifier = if (side) Modifier.heightIn(min = 48.dp) else Modifier.height(48.dp), contentAlignment = Alignment.Center) {
         if (label != null) {
             TextButton(onClick = onSkip, modifier = Modifier.focusRequester(focus)) {
-                Text(label, color = SetupMuted, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(
+                    label,
+                    color = SetupMuted,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = if (side) TextAlign.Center else TextAlign.Unspecified
+                )
             }
         }
     }

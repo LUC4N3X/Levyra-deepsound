@@ -248,6 +248,7 @@ import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 import com.luc4n3x.levyra.ui.tv.PlayerAboveDetailZ
 import com.luc4n3x.levyra.ui.tv.levyraTvTabContent
 import com.luc4n3x.levyra.ui.tv.rememberLevyraTvShell
+import com.luc4n3x.levyra.ui.tv.tvModeSettingAvailable
 import com.luc4n3x.levyra.ui.tv.tvModeSettingItem
 import com.luc4n3x.levyra.update.AppUpdateContract
 import android.net.Uri
@@ -2283,6 +2284,7 @@ fun LevyraApp(
         }
     }
     val pendingShortcut by LevyraLaunchActions.pendingShortcut
+    val tvMode = LocalLevyraTvMode.current
     LaunchedEffect(pendingShortcut) {
         when (pendingShortcut) {
             LevyraLaunchActions.SHORTCUT_FAVORITES -> viewModel.selectTab(LevyraTab.Library)
@@ -2291,8 +2293,10 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_LIBRARY -> viewModel.selectTab(LevyraTab.Library)
             LevyraLaunchActions.SHORTCUT_FLOW -> viewModel.playDailyFlow()
             LevyraLaunchActions.SHORTCUT_LYRICS -> {
-                viewModel.closeLyricsStudio()
-                viewModel.closeAutoMixStudio()
+                if (tvMode) {
+                    viewModel.closeLyricsStudio()
+                    viewModel.closeAutoMixStudio()
+                }
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openLyrics()
             }
@@ -2304,8 +2308,10 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_RESUME -> viewModel.resumePlaybackFromShortcut()
             LevyraLaunchActions.SHORTCUT_PLAYER -> viewModel.selectTab(LevyraTab.Player)
             LevyraLaunchActions.SHORTCUT_QUEUE -> {
-                viewModel.closeLyricsStudio()
-                viewModel.closeAutoMixStudio()
+                if (tvMode) {
+                    viewModel.closeLyricsStudio()
+                    viewModel.closeAutoMixStudio()
+                }
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openQueue()
             }
@@ -3132,7 +3138,7 @@ fun LevyraApp(
             val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
             val playerAboveDetail = playerVisible && detailUnderPlayer &&
                 (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
-            val playerPanelZ = if (playerAboveDetail) PlayerAboveDetailZ else 0f
+            val playerPanelZ = if (tvMode && playerAboveDetail) PlayerAboveDetailZ else 0f
             if (playerVisible) {
                 DisposableEffect(morphAnchors) {
                     onDispose { morphAnchors.playerContainer = null }
@@ -18825,6 +18831,7 @@ private fun SettingsOverlay(
                     LevyraUtilityBackdrop(listState = settingsListState)
                 }
             }
+            val tvModeSettingShown = tvModeSettingAvailable(interfaceSettings)
             LazyColumn(
                 state = settingsListState,
                 modifier = Modifier
@@ -19095,7 +19102,7 @@ private fun SettingsOverlay(
                             }
                             startupAnimationSettingItem(strings, interfaceSettings, onInterfaceSettings)
                             listEntranceSettingItems(strings, interfaceSettings, onInterfaceSettings)
-                            tvModeSettingItem(strings, interfaceSettings, onInterfaceSettings)
+                            tvModeSettingItem(strings, interfaceSettings, tvModeSettingShown, onInterfaceSettings)
                             item {
                                 SettingsChoiceRow(
                                     icon = Icons.Rounded.Speed,

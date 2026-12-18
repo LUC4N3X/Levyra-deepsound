@@ -7,9 +7,10 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.material3.ripple
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusEventModifierNode
+import androidx.compose.ui.focus.FocusProperties
+import androidx.compose.ui.focus.FocusPropertiesModifierNode
 import androidx.compose.ui.focus.FocusRequesterModifierNode
 import androidx.compose.ui.focus.FocusState
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.ui.theme.LevyraBlack
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvFocusStack
+import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 import com.luc4n3x.levyra.ui.tv.enclosingTvLayer
 import kotlinx.coroutines.launch
 
@@ -61,7 +63,27 @@ internal object LevyraTouchAndFocusIndication : IndicationNodeFactory {
 
 internal fun Modifier.levyraFocusRing(): Modifier = this then LevyraFocusRingElement
 
-internal fun Modifier.levyraPointerOnly(): Modifier = focusProperties { canFocus = false }
+internal fun Modifier.levyraPointerOnly(): Modifier = this then LevyraPointerOnlyElement
+
+private object LevyraPointerOnlyElement : ModifierNodeElement<PointerOnlyNode>() {
+    override fun create(): PointerOnlyNode = PointerOnlyNode()
+
+    override fun update(node: PointerOnlyNode) = Unit
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "levyraPointerOnly"
+    }
+
+    override fun equals(other: Any?): Boolean = other === this
+
+    override fun hashCode(): Int = System.identityHashCode(this)
+}
+
+private class PointerOnlyNode : Modifier.Node(), FocusPropertiesModifierNode, CompositionLocalConsumerModifierNode {
+    override fun applyFocusProperties(focusProperties: FocusProperties) {
+        if (currentValueOf(LocalLevyraTvMode)) focusProperties.canFocus = false
+    }
+}
 
 private object LevyraFocusRingElement : ModifierNodeElement<ModifierFocusRingNode>() {
     override fun create(): ModifierFocusRingNode = ModifierFocusRingNode()
@@ -123,7 +145,7 @@ private abstract class LevyraFocusRingNode :
 
     override fun ContentDrawScope.draw() {
         drawContent()
-        if (focused) drawFocusRing(outer = LevyraText, inner = LevyraBlack)
+        if (focused && currentValueOf(LocalLevyraTvMode)) drawFocusRing(outer = LevyraText, inner = LevyraBlack)
     }
 }
 

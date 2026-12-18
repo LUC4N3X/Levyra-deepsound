@@ -319,6 +319,7 @@ private fun Modifier.scrollWithKeys(scroll: ScrollState, enabled: Boolean): Modi
 private fun StoryPostCaption(caption: String, postId: String) {
     var expanded by rememberSaveable(postId) { mutableStateOf(false) }
     val scroll = rememberScrollState()
+    val tv = LocalLevyraTvMode.current
     Text(
         text = caption,
         style = MaterialTheme.typography.bodyMedium,
@@ -328,9 +329,18 @@ private fun StoryPostCaption(caption: String, postId: String) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 200.dp)
-            .scrollWithKeys(scroll, enabled = expanded)
-            .clickable { expanded = !expanded }
-            .verticalScroll(scroll, enabled = expanded)
+            .then(
+                if (tv) {
+                    Modifier
+                        .scrollWithKeys(scroll, enabled = expanded)
+                        .clickable { expanded = !expanded }
+                        .verticalScroll(scroll, enabled = expanded)
+                } else {
+                    Modifier
+                        .verticalScroll(scroll, enabled = expanded)
+                        .clickable { expanded = !expanded }
+                }
+            )
     )
 }
 

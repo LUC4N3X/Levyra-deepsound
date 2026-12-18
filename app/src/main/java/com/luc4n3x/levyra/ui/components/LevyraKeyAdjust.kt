@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.ui.components
 
 import androidx.compose.foundation.focusable
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.input.key.Key
@@ -25,6 +26,7 @@ private const val KeyAdjustBurstMs = 900L
 private const val KeyAdjustSteps = 40f
 private const val KeyAdjustDrift = 0.25f
 
+@Composable
 internal fun Modifier.levyraKeyAdjustable(
     value: Float,
     step: Float,
@@ -35,11 +37,15 @@ internal fun Modifier.levyraKeyAdjustable(
     interactionKey: Any? = null,
     restartsAtEnd: Boolean = false,
     onValue: (Float) -> Unit
-): Modifier = this
-    .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, interactionKey, restartsAtEnd, onValue))
-    .levyraFocusRing()
-    .focusable(enabled)
+): Modifier {
+    if (!LocalLevyraTvMode.current) return this
+    return this
+        .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, interactionKey, restartsAtEnd, onValue))
+        .levyraFocusRing()
+        .focusable(enabled)
+}
 
+@Composable
 internal fun Modifier.levyraKeySeekable(
     positionMs: Long,
     durationMs: Long,
