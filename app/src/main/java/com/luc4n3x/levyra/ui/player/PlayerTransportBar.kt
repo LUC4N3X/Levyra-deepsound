@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -115,6 +116,114 @@ internal fun PlayerTransportBar(
         PrismTransport(isPlaying, isResolving, shuffleOn, repeatMode, labels, onShuffle, onPrevious, onTogglePlay, onNext, onRepeat, modifier)
         return
     }
+    TransportRow(
+        isPlaying = isPlaying,
+        isResolving = isResolving,
+        surfaces = surfaces,
+        compact = compact,
+        animated = animated,
+        useAuraPlayPause = useAuraPlayPause,
+        useExpressivePlayPill = useExpressivePlayPill,
+        labels = labels,
+        skipEnabled = true,
+        playEnabled = true,
+        onPrevious = onPrevious,
+        onTogglePlay = onTogglePlay,
+        onNext = onNext,
+        modifier = modifier,
+        leadingMode = {
+            PlayerToggleControl(
+                icon = Icons.Rounded.Shuffle,
+                label = labels.shuffle,
+                active = shuffleOn,
+                toggle = true,
+                surfaces = surfaces,
+                animated = animated,
+                glyph = LevyraPlayerDesign.TransportModeGlyph,
+                onClick = onShuffle
+            )
+        },
+        trailingMode = {
+            PlayerToggleControl(
+                icon = if (repeatMode == RepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                label = labels.repeat,
+                active = repeatMode != RepeatMode.Off,
+                toggle = true,
+                surfaces = surfaces,
+                animated = animated,
+                glyph = LevyraPlayerDesign.TransportModeGlyph,
+                onClick = onRepeat
+            )
+        }
+    )
+}
+
+@Composable
+internal fun PlayerLiveRadioTransportBar(
+    isPlaying: Boolean,
+    isResolving: Boolean,
+    surfaces: PlayerSurfaceTokens,
+    compact: Boolean,
+    animated: Boolean,
+    useAuraPlayPause: Boolean,
+    useExpressivePlayPill: Boolean,
+    labels: PlayerControlLabels,
+    stopLabel: String,
+    canSkip: Boolean,
+    onStop: () -> Unit,
+    onPrevious: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onNext: () -> Unit
+) {
+    TransportRow(
+        isPlaying = isPlaying,
+        isResolving = isResolving,
+        surfaces = surfaces,
+        compact = compact,
+        animated = animated,
+        useAuraPlayPause = useAuraPlayPause,
+        useExpressivePlayPill = useExpressivePlayPill,
+        labels = labels,
+        skipEnabled = canSkip,
+        playEnabled = !isResolving,
+        onPrevious = onPrevious,
+        onTogglePlay = onTogglePlay,
+        onNext = onNext,
+        leadingMode = {
+            PlayerToggleControl(
+                icon = Icons.Rounded.Stop,
+                label = stopLabel,
+                active = false,
+                toggle = false,
+                surfaces = surfaces,
+                animated = animated,
+                glyph = LevyraPlayerDesign.TransportModeGlyph,
+                onClick = onStop
+            )
+        },
+        trailingMode = {}
+    )
+}
+
+@Composable
+private fun TransportRow(
+    isPlaying: Boolean,
+    isResolving: Boolean,
+    surfaces: PlayerSurfaceTokens,
+    compact: Boolean,
+    animated: Boolean,
+    useAuraPlayPause: Boolean,
+    useExpressivePlayPill: Boolean,
+    labels: PlayerControlLabels,
+    skipEnabled: Boolean,
+    playEnabled: Boolean,
+    onPrevious: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onNext: () -> Unit,
+    leadingMode: @Composable () -> Unit,
+    trailingMode: @Composable () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val height = if (compact) LevyraPlayerDesign.TransportHeightCompact else LevyraPlayerDesign.TransportHeight
     val skipGlyph = if (compact) LevyraPlayerDesign.TransportGlyphCompact else LevyraPlayerDesign.TransportGlyph
 
@@ -129,18 +238,7 @@ internal fun PlayerTransportBar(
             horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.TransportGap),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            PlayerModeSlot(weight = weights.modeWeight) {
-                PlayerToggleControl(
-                    icon = Icons.Rounded.Shuffle,
-                    label = labels.shuffle,
-                    active = shuffleOn,
-                    toggle = true,
-                    surfaces = surfaces,
-                    animated = animated,
-                    glyph = LevyraPlayerDesign.TransportModeGlyph,
-                    onClick = onShuffle
-                )
-            }
+            PlayerModeSlot(weight = weights.modeWeight, content = leadingMode)
             PlayerSegmentButton(
                 position = LevyraSegment.Single,
                 weight = weights.skipWeight,
@@ -148,6 +246,7 @@ internal fun PlayerTransportBar(
                 innerCorner = LevyraPlayerDesign.TransportInnerCorner,
                 contentDescription = labels.previous,
                 animated = animated,
+                enabled = skipEnabled,
                 outline = surfaces.segmentOutline,
                 haptic = LevyraHapticAction.Transport,
                 onClick = onPrevious
@@ -163,7 +262,8 @@ internal fun PlayerTransportBar(
                     surfaces = surfaces,
                     animated = animated,
                     onClick = onTogglePlay,
-                    modifier = Modifier.weight(weights.playWeight)
+                    modifier = Modifier.weight(weights.playWeight),
+                    enabled = playEnabled
                 )
             } else if (useAuraPlayPause) {
                 PlayerModeSlot(weight = weights.playWeight) {
@@ -171,7 +271,8 @@ internal fun PlayerTransportBar(
                         isPlaying = isPlaying,
                         isResolving = isResolving,
                         labels = labels,
-                        onTogglePlay = onTogglePlay
+                        onTogglePlay = onTogglePlay,
+                        enabled = playEnabled
                     )
                 }
             } else {
@@ -184,7 +285,8 @@ internal fun PlayerTransportBar(
                     animated = animated,
                     labels = labels,
                     weight = weights.playWeight,
-                    onClick = onTogglePlay
+                    onClick = onTogglePlay,
+                    enabled = playEnabled
                 )
             }
             PlayerSegmentButton(
@@ -194,24 +296,14 @@ internal fun PlayerTransportBar(
                 innerCorner = LevyraPlayerDesign.TransportInnerCorner,
                 contentDescription = labels.next,
                 animated = animated,
+                enabled = skipEnabled,
                 outline = surfaces.segmentOutline,
                 haptic = LevyraHapticAction.Transport,
                 onClick = onNext
             ) {
                 PlayerIcon(Icons.Rounded.SkipNext, surfaces.content, Modifier.size(skipGlyph))
             }
-            PlayerModeSlot(weight = weights.modeWeight) {
-                PlayerToggleControl(
-                    icon = if (repeatMode == RepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                    label = labels.repeat,
-                    active = repeatMode != RepeatMode.Off,
-                    toggle = true,
-                    surfaces = surfaces,
-                    animated = animated,
-                    glyph = LevyraPlayerDesign.TransportModeGlyph,
-                    onClick = onRepeat
-                )
-            }
+            PlayerModeSlot(weight = weights.modeWeight, content = trailingMode)
         }
     }
 }
@@ -238,7 +330,8 @@ internal fun RowScope.PlayerPlaySegment(
     animated: Boolean,
     labels: PlayerControlLabels,
     weight: Float,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true
 ) {
     val innerCorner = levyraExpressiveToggleCorner(
         checked = isPlaying,
@@ -268,6 +361,7 @@ internal fun RowScope.PlayerPlaySegment(
         innerCorner = innerCorner,
         contentDescription = playDescription(isPlaying, labels),
         animated = animated,
+        enabled = enabled,
         haptic = LevyraHapticAction.Transport,
         shapeOverride = if (LevyraIsNocturne) RoundedCornerShape(Nocturne78Design.controlCorner) else morphShape,
         outline = if (LevyraIsNocturne) surfaces.outline else Color.Transparent,

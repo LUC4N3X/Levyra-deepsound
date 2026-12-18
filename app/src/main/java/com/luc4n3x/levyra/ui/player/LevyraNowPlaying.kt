@@ -67,11 +67,6 @@ import com.luc4n3x.levyra.ui.trackAlbumHit
 import java.util.Locale
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -177,7 +172,6 @@ import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraHapticAction
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerShapes
-import com.luc4n3x.levyra.ui.theme.LevyraSegment
 import com.luc4n3x.levyra.ui.theme.LevyraViolet
 import com.luc4n3x.levyra.ui.theme.LocalLevyraHaptics
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
@@ -1097,17 +1091,20 @@ private fun LevyraNowPlayingContent(
         val transportBlock: @Composable () -> Unit = {
             if (liveRadio) {
                 val radioFavorites by viewModel.favoriteRadioStations.collectAsStateWithLifecycle(initialValue = emptyList())
-                PlayerLiveRadioTransport(
+                PlayerLiveRadioTransportBar(
                     isPlaying = state.isPlaying,
                     isResolving = state.isResolving,
                     surfaces = surfaces,
                     compact = compactPlayer,
                     animated = animated,
-                    strings = strings,
+                    useAuraPlayPause = !nocturne && visualMode.usesAuraPlayPause(),
+                    useExpressivePlayPill = !nocturne && visualMode.usesExpressivePlayPill(),
+                    labels = playerControlLabels,
+                    stopLabel = strings.close,
                     canSkip = liveRadioSkipAvailable(radioFavorites, track?.id),
                     onStop = viewModel::closePlayer,
                     onPrevious = viewModel::previous,
-                    onToggle = viewModel::togglePlay,
+                    onTogglePlay = viewModel::togglePlay,
                     onNext = viewModel::next
                 )
             } else {
@@ -2275,89 +2272,6 @@ private fun PlayerLiveRadioMetadata(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-        }
-    }
-}
-
-@Composable
-private fun PlayerLiveRadioTransport(
-    isPlaying: Boolean,
-    isResolving: Boolean,
-    surfaces: PlayerSurfaceTokens,
-    compact: Boolean,
-    animated: Boolean,
-    strings: LevyraStrings,
-    canSkip: Boolean,
-    onStop: () -> Unit,
-    onPrevious: () -> Unit,
-    onToggle: () -> Unit,
-    onNext: () -> Unit
-) {
-    val outline = if (surfaces.amoled) surfaces.outline else Color.Transparent
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(if (compact) LevyraPlayerDesign.TransportHeightCompact else LevyraPlayerDesign.TransportHeight),
-        horizontalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.TransportGap)
-    ) {
-        PlayerSegmentButton(
-            position = LevyraSegment.Leading,
-            weight = 1f,
-            container = surfaces.control,
-            innerCorner = LevyraPlayerDesign.TransportInnerCorner,
-            contentDescription = strings.close,
-            animated = animated,
-            outline = outline,
-            onClick = onStop
-        ) {
-            PlayerIcon(Icons.Rounded.Stop, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
-        }
-        if (canSkip) {
-            PlayerSegmentButton(
-                position = LevyraSegment.Middle,
-                weight = 1f,
-                container = surfaces.control,
-                innerCorner = LevyraPlayerDesign.TransportInnerCorner,
-                contentDescription = strings.previous,
-                animated = animated,
-                outline = outline,
-                haptic = LevyraHapticAction.Transport,
-                onClick = onPrevious
-            ) {
-                PlayerIcon(Icons.Rounded.SkipPrevious, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
-            }
-        }
-        PlayerSegmentButton(
-            position = if (canSkip) LevyraSegment.Middle else LevyraSegment.Trailing,
-            weight = 2f,
-            container = surfaces.hero,
-            innerCorner = LevyraPlayerDesign.TransportInnerCorner,
-            contentDescription = if (isPlaying) strings.pause else strings.play,
-            animated = animated,
-            enabled = !isResolving,
-            haptic = LevyraHapticAction.Transport,
-            onClick = onToggle
-        ) {
-            PlayerIcon(
-                icon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                tint = surfaces.heroContent,
-                modifier = Modifier.size(LevyraPlayerDesign.TransportPlayGlyph)
-            )
-        }
-        if (canSkip) {
-            PlayerSegmentButton(
-                position = LevyraSegment.Trailing,
-                weight = 1f,
-                container = surfaces.control,
-                innerCorner = LevyraPlayerDesign.TransportInnerCorner,
-                contentDescription = strings.next,
-                animated = animated,
-                outline = outline,
-                haptic = LevyraHapticAction.Transport,
-                onClick = onNext
-            ) {
-                PlayerIcon(Icons.Rounded.SkipNext, surfaces.content, Modifier.size(LevyraPlayerDesign.TransportGlyph))
-            }
         }
     }
 }
