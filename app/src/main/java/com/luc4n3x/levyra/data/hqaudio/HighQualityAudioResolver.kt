@@ -9,6 +9,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.channels.Channel
@@ -59,6 +60,9 @@ sealed interface HighQualityResolution {
         val detail: String = ""
     ) : HighQualityResolution
 }
+
+internal fun HighQualityResolution.selectedFromAnotherProvider(providerId: String): Boolean =
+    this is HighQualityResolution.Selected && stream.providerId != providerId
 
 class HighQualityAudioResolver(
     private val providers: List<HighQualityAudioProvider>,
@@ -233,6 +237,10 @@ class HighQualityAudioResolver(
         return lookup
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun Deferred<HighQualityResolution>.selectedFromAnotherProvider(providerId: String): Boolean =
+        !isCancelled && getCompletionExceptionOrNull() == null && getCompleted().selectedFromAnotherProvider(providerId)
+
     private fun releaseLookup(identityKey: String, lookup: Deferred<HighQualityResolution>) {
         if (!inFlight.remove(identityKey, lookup)) return
         playbackDeadlines.remove(identityKey)
@@ -327,7 +335,8 @@ class HighQualityAudioResolver(
         if (providerTrackId.isNotBlank()) quarantine(quarantinedProviderTracks, trackKey(providerId, providerTrackId), until)
         mappingStore.remove(identityKey, providerId)
         synchronized(inFlightLock) {
-            inFlight[identityKey]?.takeIf { it.isCompleted }?.let { releaseLookup(identityKey, it) }
+            inFlight[identityKey]?.takeIf { it.isCompleted && !it.selectedFromAnotherProvider(providerId) }
+                ?.let { releaseLookup(identityKey, it) }
         }
         HighQualityAudioDiagnostics.fallback(HighQualityFallbackReason.QUARANTINED, "playback failure: ${reason.take(80)}", providerTrackId)
     }

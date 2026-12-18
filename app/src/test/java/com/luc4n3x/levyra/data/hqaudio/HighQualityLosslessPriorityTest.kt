@@ -528,6 +528,17 @@ class HighQualityLosslessPriorityTest {
         }
     }
 
+    @Test
+    fun aFailureOfAnotherProviderKeepsTheLookupThatJustFinished() {
+        val monochrome = losslessProvider("monochrome") { ProviderStreamOutcome.Resolved(flacStream(it)) }
+        val resolver = resolver(HighQualityAudioMode.PREFER_LOSSLESS, monochrome, jioSaavn())
+        val selected = resolver.resolveNow()
+
+        assertTrue(selected.selectedFromAnotherProvider("jiosaavn"))
+        assertFalse(selected.selectedFromAnotherProvider("monochrome"))
+        assertFalse(HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT).selectedFromAnotherProvider("jiosaavn"))
+    }
+
     @Suppress("DEPRECATION_ERROR")
     @OptIn(InternalCoroutinesApi::class, InternalForInheritanceCoroutinesApi::class)
     private class SettlingJob(
