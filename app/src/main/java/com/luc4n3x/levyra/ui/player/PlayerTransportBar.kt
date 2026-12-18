@@ -185,7 +185,7 @@ internal fun PlayerLiveRadioTransportBar(
         labels = labels,
         skipEnabled = canSkip,
         onPrevious = onPrevious,
-        onTogglePlay = onTogglePlay,
+        onTogglePlay = { if (!isResolving) onTogglePlay() },
         onNext = onNext,
         leadingMode = {
             PlayerToggleControl(
