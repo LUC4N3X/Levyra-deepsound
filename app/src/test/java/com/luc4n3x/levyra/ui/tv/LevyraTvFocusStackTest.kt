@@ -43,6 +43,38 @@ class LevyraTvFocusStackTest {
     }
 
     @Test
+    fun theQueueShortcutFromLyricsStudioOverAnAlbumLandsOnTheQueue() {
+        val album = LevyraTvFocusLayer(40f)
+        val player = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        val lyricsStudio = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(album)
+        stack.open(player)
+        stack.open(lyricsStudio)
+        assertSame(lyricsStudio, stack.top)
+        stack.close(lyricsStudio)
+        val queue = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(queue)
+        assertSame(queue, stack.top)
+        assertFalse(stack.admits(album))
+        assertFalse(stack.admits(lyricsStudio))
+    }
+
+    @Test
+    fun theLyricsShortcutFromAutoMixStudioOverAnAlbumLandsOnTheLyrics() {
+        val album = LevyraTvFocusLayer(40f)
+        val player = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        val autoMixStudio = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(album)
+        stack.open(player)
+        stack.open(autoMixStudio)
+        stack.close(autoMixStudio)
+        val lyrics = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(lyrics)
+        assertSame(lyrics, stack.top)
+        assertFalse(stack.admits(album))
+    }
+
+    @Test
     fun layersOnTheSameLevelFollowOpeningOrder() {
         val settings = LevyraTvFocusLayer()
         val lyrics = LevyraTvFocusLayer()
