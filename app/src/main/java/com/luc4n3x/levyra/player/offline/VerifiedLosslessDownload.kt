@@ -61,6 +61,6 @@ internal fun Track.hasFreshVerifiedLosslessSource(nowMs: Long = System.currentTi
     }
 
 internal fun isAllowedOfflineExportSource(track: Track): Boolean =
-    track.hasVerifiedLosslessSource() || track.hasVerifiedHighBitrateSource() || isAllowedOfflineReelSource(
+    track.hasVerifiedLosslessSource() || track.hasVerifiedHighBitrateSource() || isAllowedOfflineYoutubeSource(
         track.source, track.playbackManifest?.provider.orEmpty(), track.streamUrl
     )

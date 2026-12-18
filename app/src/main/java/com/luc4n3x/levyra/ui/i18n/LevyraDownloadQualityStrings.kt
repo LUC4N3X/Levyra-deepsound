@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.ui.i18n
 
+import com.luc4n3x.levyra.player.offline.DownloadQualityTier
+
 internal data class DownloadQualityCopy(
     val title: String,
     val checking: String,
@@ -17,7 +19,19 @@ internal data class DownloadQualityCopy(
     val errorBody: String,
     val retry: String,
     val qualityLost: String
-)
+) {
+    fun tierTitle(tier: DownloadQualityTier): String = when (tier) {
+        DownloadQualityTier.HiResLossless -> hiResLossless
+        DownloadQualityTier.Lossless -> lossless
+        DownloadQualityTier.High -> high
+        DownloadQualityTier.Standard -> standard
+        DownloadQualityTier.Compact -> compact
+    }
+
+    fun deliveredQuality(tier: DownloadQualityTier, codec: String, kbps: Int): String =
+        listOfNotNull(tierTitle(tier), codec.takeIf { it.isNotBlank() }, kbps.takeIf { it > 0 }?.let { "$it kbps" })
+            .joinToString(" · ")
+}
 
 internal object LevyraDownloadQualityStrings {
     fun forCode(code: String): DownloadQualityCopy =

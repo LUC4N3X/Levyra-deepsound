@@ -67,25 +67,10 @@ class OfflineAudioExporterTest {
     }
 
     @Test
-    fun reelAndPoTokenDownloadsUseSerialResumableTransfer() {
-        assertFalse(
-            shouldUseParallelOfflineRanges(
-                "YouTube Android Reel · preferred",
-                "https://rr1---sn.googlevideo.com/videoplayback?itag=18"
-            )
-        )
-        assertFalse(
-            shouldUseParallelOfflineRanges(
-                "YouTube",
-                "https://rr1---sn.googlevideo.com/videoplayback?itag=140&pot=proof"
-            )
-        )
-        assertTrue(
-            shouldUseParallelOfflineRanges(
-                "YouTube Android VR",
-                "https://rr1---sn.googlevideo.com/videoplayback?itag=140&ratebypass=yes"
-            )
-        )
+    fun onlyReelDownloadsUseSerialResumableTransfer() {
+        assertFalse(shouldUseParallelOfflineRanges("YouTube Android Reel · preferred"))
+        assertTrue(shouldUseParallelOfflineRanges("YouTube YouTube Music Web"))
+        assertTrue(shouldUseParallelOfflineRanges("YouTube Android VR"))
     }
 
     @Test

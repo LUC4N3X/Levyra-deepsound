@@ -37,20 +37,27 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 internal fun supportsContinuousPrefetch(streamUrl: String): Boolean {
-    return isMp4AudioExportUrl(streamUrl) && YoutubeStreamCapability.servesCompleteStream(streamUrl)
+    return isMp4AudioExportUrl(streamUrl) &&
+        YoutubeStreamCapability.servesCompleteStream(streamUrl) &&
+        !hasProofOfOriginToken(streamUrl)
 }
 
-internal fun isAllowedOfflineReelSource(
+internal fun isAllowedOfflineYoutubeSource(
     source: String,
     manifestProvider: String,
     streamUrl: String
 ): Boolean {
+    if (
+        streamUrl.isBlank() ||
+        !isSupportedOfflineSource("", streamUrl) ||
+        !YoutubeStreamCapability.servesCompleteStream(streamUrl)
+    ) return false
     val reelIdentity = source.contains("Android Reel", ignoreCase = true) ||
         manifestProvider.contains("Android Reel", ignoreCase = true)
-    return reelIdentity &&
-        streamUrl.isNotBlank() &&
-        isSupportedOfflineSource("", streamUrl) &&
-        YoutubeStreamCapability.servesCompleteStream(streamUrl)
+    val attestedAudio = isMp4AudioExportUrl(streamUrl) &&
+        YoutubeStreamCapability.isTrustedGoogleVideoMedia(streamUrl) &&
+        hasProofOfOriginToken(streamUrl)
+    return reelIdentity || attestedAudio
 }
 
 internal fun offlineContinuousDownloadProgress(bytesCached: Long, contentLength: Long): Int {
@@ -242,7 +249,7 @@ internal class OfflineExportPipeline(
         if (resolved.streamUrl.isBlank()) throw IOException("Stream audio non disponibile")
         if (qualityChoice != null && !qualityChoice.isSatisfiedBy(resolved)) throw DownloadQualityUnavailableException()
         if (!isAllowedOfflineExportSource(resolved)) {
-            throw IOException("Download non disponibile: nessuna sorgente Android Reel compatibile")
+            throw IOException("Download non disponibile: nessuna sorgente YouTube completa compatibile")
         }
         return resolved
     }

@@ -452,11 +452,11 @@ internal fun offlineRangeConcurrency(url: String, requested: Int): Int {
     }
 }
 
-internal fun shouldUseParallelOfflineRanges(source: String, url: String): Boolean {
-    val hasPoToken = url.toHttpUrlOrNull()?.queryParameter("pot")?.isNotBlank() == true ||
-        Regex("(?:[?&])pot=", RegexOption.IGNORE_CASE).containsMatchIn(url)
-    return !source.contains("Android Reel", ignoreCase = true) && !hasPoToken
-}
+internal fun hasProofOfOriginToken(url: String): Boolean =
+    url.toHttpUrlOrNull()?.queryParameter("pot")?.isNotBlank() == true
+
+internal fun shouldUseParallelOfflineRanges(source: String): Boolean =
+    !source.contains("Android Reel", ignoreCase = true)
 
 internal fun audioContentLengthFromRangeHeader(contentRange: String): Long {
     return contentRange.substringAfterLast('/', "")
@@ -645,7 +645,8 @@ class OfflineAudioExporter(
                     fileName = fileName,
                     fileMetadataEmbedded = embeddedFile.fileMetadataEmbedded,
                     mimeType = embeddedFile.container.mimeType,
-                    destinationLabel = stored.destinationLabel
+                    destinationLabel = stored.destinationLabel,
+                    deliveredQuality = playable.deliveredDownloadQuality()
                 )
             } finally {
                 runCatching { downloaded.file.delete() }
@@ -918,7 +919,7 @@ class OfflineAudioExporter(
         val parallelRanges = if (
             !lossless && !useRange &&
                 existingBytes == 0L &&
-                shouldUseParallelOfflineRanges(track.source, sourceUrl)
+                shouldUseParallelOfflineRanges(track.source)
         ) {
             planParallelAudioRanges(
                 contentLength = expectedLength,
@@ -2151,7 +2152,8 @@ data class OfflineExportResult(
     val fileName: String,
     val fileMetadataEmbedded: Boolean,
     val mimeType: String,
-    val destinationLabel: String = ""
+    val destinationLabel: String = "",
+    val deliveredQuality: DownloadQualityOption? = null
 )
 
 private data class SavedAudioDestination(

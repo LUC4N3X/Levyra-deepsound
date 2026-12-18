@@ -763,7 +763,7 @@ private fun ExpressiveLabels(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = tierTitle(option.tier, copy),
+                text = copy.tierTitle(option.tier),
                 color = onContainer,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -877,7 +877,7 @@ private fun NocturneOption(
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = label(tierTitle(option.tier, copy), style),
+                text = label(copy.tierTitle(option.tier), style),
                 color = style.content,
                 style = MaterialTheme.typography.labelLarge,
                 letterSpacing = 1.2.sp,
@@ -934,7 +934,7 @@ private fun PrismOption(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = tierTitle(option.tier, copy),
+                    text = copy.tierTitle(option.tier),
                     color = style.content,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
@@ -1006,7 +1006,7 @@ private fun TorqueOption(
                 .padding(vertical = 12.dp)
         ) {
             Text(
-                text = label(tierTitle(option.tier, copy), style),
+                text = label(copy.tierTitle(option.tier), style),
                 color = style.content,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Black,
@@ -1053,7 +1053,7 @@ private fun IvoryOption(
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                text = tierTitle(option.tier, copy),
+                text = copy.tierTitle(option.tier),
                 color = content,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
@@ -1104,7 +1104,7 @@ private fun SpotifyOption(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = tierTitle(option.tier, copy),
+                text = copy.tierTitle(option.tier),
                 color = if (selected) style.accent else style.content,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -1137,7 +1137,7 @@ private fun AppleOption(
                 .padding(horizontal = 16.dp, vertical = 10.dp)
         ) {
             Column(Modifier.weight(1f)) {
-                Text(tierTitle(option.tier, copy), color = style.content, fontSize = 17.sp)
+                Text(copy.tierTitle(option.tier), color = style.content, fontSize = 17.sp)
                 Text(technicalLine(option, copy), color = style.muted, fontSize = 13.sp)
             }
             if (selected) {
@@ -1177,7 +1177,7 @@ private fun YouTubeOption(
         )
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(tierTitle(option.tier, copy), color = style.content, style = MaterialTheme.typography.titleMedium)
+            Text(copy.tierTitle(option.tier), color = style.content, style = MaterialTheme.typography.titleMedium)
             Text(technicalLine(option, copy), color = style.muted, style = MaterialTheme.typography.bodySmall)
         }
     }
@@ -1268,14 +1268,6 @@ private fun QualityPrimaryButton(
             style = MaterialTheme.typography.titleSmall
         )
     }
-}
-
-private fun tierTitle(tier: DownloadQualityTier, copy: DownloadQualityCopy): String = when (tier) {
-    DownloadQualityTier.HiResLossless -> copy.hiResLossless
-    DownloadQualityTier.Lossless -> copy.lossless
-    DownloadQualityTier.High -> copy.high
-    DownloadQualityTier.Standard -> copy.standard
-    DownloadQualityTier.Compact -> copy.compact
 }
 
 private fun tierIcon(tier: DownloadQualityTier): ImageVector = when (tier) {
