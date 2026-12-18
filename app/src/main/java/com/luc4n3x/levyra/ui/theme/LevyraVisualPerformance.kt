@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.theme
 
-import android.app.ActivityManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -17,6 +16,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.luc4n3x.levyra.domain.LevyraVisualPerformance
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 
 @Immutable
 data class LevyraVisualCapabilities(
@@ -73,9 +73,7 @@ fun rememberLevyraVisualCapabilities(
     animationsEnabled: Boolean
 ): LevyraVisualCapabilities {
     val context = LocalContext.current.applicationContext
-    val lowRamDevice = remember(context) {
-        context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
-    }
+    val lowRamDevice = remember(context) { context.isMemoryConstrainedDevice() }
     val powerSaveMode = rememberPowerSaveMode()
     return remember(selected, animationsEnabled, lowRamDevice, powerSaveMode) {
         resolveVisualCapabilities(selected, animationsEnabled, lowRamDevice, powerSaveMode)

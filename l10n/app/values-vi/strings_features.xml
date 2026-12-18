@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video được YouTube gắn nhãn</string>
     <string name="ai_filter_source_user">Do bạn đánh dấu</string>
     <string name="ai_filter_skipped">Đã bị bộ lọc nhạc AI bỏ qua</string>
+    <string name="tv_mode_title">Giao diện TV</string>
+    <string name="tv_mode_subtitle">Menu bên, điều hướng bằng điều khiển từ xa và trình phát dành cho màn hình lớn</string>
+    <string name="tv_mode_auto">Tự động</string>
+    <string name="tv_mode_always">Luôn bật</string>
+    <string name="tv_mode_never">Không bao giờ</string>
 </resources>

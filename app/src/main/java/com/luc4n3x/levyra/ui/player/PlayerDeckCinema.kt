@@ -442,7 +442,7 @@ private fun CinemaThumbnail(url: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun CinemaLyricsStage(
+internal fun CinemaLyricsStage(
     lyrics: PlayerCinemaLyrics,
     isPlaying: Boolean,
     tone: Color,

@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.CookieShape
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraShapedFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.components.rememberArtworkRequest
 import com.luc4n3x.levyra.desktop.app.ui.icons.LevyraIcons
 import com.luc4n3x.levyra.desktop.app.ui.theme.ArtworkPalette
@@ -242,7 +243,7 @@ private fun HeroPlayButton(
             .clip(CookieShape)
             .background(if (enabled) LevyraBrand.soft else MaterialTheme.colorScheme.surfaceContainerHighest)
             .hoverable(interaction)
-            .clickable(enabled = enabled, interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = label, onClick = onClick),
+            .clickable(enabled = enabled, interactionSource = interaction, indication = HeroPlayFocus, role = Role.Button, onClickLabel = label, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (loading) {
@@ -273,6 +274,7 @@ private fun leadEmphasis(lead: String, artists: List<String>, emphasis: Color): 
     }
 }
 
+private val HeroPlayFocus = LevyraShapedFocusIndication(CookieShape)
 private val HeroHeight = 360.dp
 private val HeroInset = 32.dp
 private const val PortraitAspect = 1.35f

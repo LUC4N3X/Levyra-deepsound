@@ -57,7 +57,7 @@ fun CollectionCard(
             .hoverable(interactionSource)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = LevyraFocusIndication,
                 onClick = onClick
             )
             .padding(10.dp),

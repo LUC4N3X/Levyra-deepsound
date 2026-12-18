@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -89,6 +88,7 @@ import com.luc4n3x.levyra.data.news.MusicNewsStory
 import com.luc4n3x.levyra.ui.i18n.NewsReaderCopy
 import com.luc4n3x.levyra.ui.i18n.exploreEditorialCopy
 import com.luc4n3x.levyra.ui.i18n.newsReaderCopy
+import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
 import com.luc4n3x.levyra.viewmodel.MusicNewsReaderSession
 import kotlin.math.roundToInt
 
@@ -125,7 +125,7 @@ internal fun MusicNewsReaderHost(
 ) {
     var shown by remember { mutableStateOf<MusicNewsReaderState?>(null) }
     if (state != null && state != shown) shown = state
-    AnimatedVisibility(
+    LevyraOverlayVisibility(
         visible = state != null,
         enter = slideInVertically(tween(340)) { it / 10 } + fadeIn(tween(260)),
         exit = slideOutVertically(tween(220)) { it / 10 } + fadeOut(tween(180))

@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luc4n3x.levyra.desktop.app.state.PlaybackUiState
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.player.PlaybackStatus
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
 import com.luc4n3x.levyra.desktop.app.ui.components.collectIsHoveredOrFocusedAsState
@@ -417,7 +418,7 @@ private fun PlayPauseButton(
                 }
                 .clip(CircleShape)
                 .background(container)
-                .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+                .clickable(interactionSource = interaction, indication = LevyraFocusIndication, enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = if (playing) pauseLabel else playLabel },
             contentAlignment = Alignment.Center
         ) {

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.ListeningPulse
 import com.luc4n3x.levyra.domain.PulseDay
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraCyan
@@ -287,6 +288,17 @@ private fun PulseActiveContent(
     }
 }
 
+private fun pulseBarBrush(isPeak: Boolean, listened: Boolean, isSelected: Boolean): Brush = Brush.verticalGradient(
+    when {
+        isPeak -> listOf(LevyraCyan, LevyraViolet.copy(alpha = 0.85f))
+        listened -> listOf(
+            LevyraCyan.copy(alpha = if (isSelected) 1f else 0.70f),
+            LevyraViolet.copy(alpha = if (isSelected) 0.85f else 0.45f)
+        )
+        else -> listOf(Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0.04f))
+    }
+)
+
 @Composable
 private fun PulseDailyActivityVisualizer(
     week: List<PulseDay>,
@@ -355,20 +367,7 @@ private fun PulseDailyActivityVisualizer(
                     label = "bar-$index"
                 )
 
-                val barBrush = when {
-                    isPeak -> Brush.verticalGradient(
-                        listOf(LevyraCyan, LevyraViolet.copy(alpha = 0.85f))
-                    )
-                    day.listenedMs > 0L -> Brush.verticalGradient(
-                        listOf(
-                            LevyraCyan.copy(alpha = if (isSelected) 1f else 0.70f),
-                            LevyraViolet.copy(alpha = if (isSelected) 0.85f else 0.45f)
-                        )
-                    )
-                    else -> Brush.verticalGradient(
-                        listOf(Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0.04f))
-                    )
-                }
+                val barBrush = pulseBarBrush(isPeak, listened = day.listenedMs > 0L, isSelected)
 
                 val dayLabel = day.date.dayOfWeek
                     .getDisplayName(DayTextStyle.SHORT_STANDALONE, locale)
@@ -387,7 +386,7 @@ private fun PulseDailyActivityVisualizer(
                         }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
+                            indication = LevyraFocusIndication,
                             role = Role.Button,
                             onClick = { onSelectDay(index) }
                         ),

@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTuben merkitsemä video</string>
     <string name="ai_filter_source_user">Sinun merkitsemäsi</string>
     <string name="ai_filter_skipped">Tekoälymusiikin suodatin ohitti</string>
+    <string name="tv_mode_title">TV-käyttöliittymä</string>
+    <string name="tv_mode_subtitle">Sivuvalikko, ohjaus kaukosäätimellä ja isolle näytölle tehty soitin</string>
+    <string name="tv_mode_auto">Automaattinen</string>
+    <string name="tv_mode_always">Aina</string>
+    <string name="tv_mode_never">Ei koskaan</string>
 </resources>

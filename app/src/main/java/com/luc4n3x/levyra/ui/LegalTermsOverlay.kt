@@ -1,7 +1,6 @@
 package com.luc4n3x.levyra.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,7 +72,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.ui.i18n.LEGAL_NOTICE_URL
@@ -81,6 +79,7 @@ import com.luc4n3x.levyra.ui.i18n.LegalTermsCopy
 import com.luc4n3x.levyra.ui.i18n.LevyraLegalTermsStrings
 import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
+import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 import timber.log.Timber
 
@@ -92,11 +91,11 @@ internal fun LegalTermsOverlay(
 ) {
     val visible by viewModel.termsRequired.collectAsStateWithLifecycle()
     val animated = LocalAnimationsEnabled.current
-    AnimatedVisibility(
+    LevyraOverlayVisibility(
         visible = visible,
         enter = LevyraMotion.overlayEnter(animated),
         exit = LevyraMotion.overlayExit(animated),
-        modifier = Modifier.zIndex(LegalTermsZIndex)
+        zIndex = LegalTermsZIndex
     ) {
         LegalTermsScreen(languageCode = languageCode, onAccept = viewModel::acceptTerms, onDecline = onDecline)
     }

@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Film oznaczony przez YouTube</string>
     <string name="ai_filter_source_user">Oznaczone przez Ciebie</string>
     <string name="ai_filter_skipped">Pominięte przez filtr muzyki AI</string>
+    <string name="tv_mode_title">Interfejs TV</string>
+    <string name="tv_mode_subtitle">Menu boczne, nawigacja pilotem i odtwarzacz zaprojektowany na duży ekran</string>
+    <string name="tv_mode_auto">Automatycznie</string>
+    <string name="tv_mode_always">Zawsze</string>
+    <string name="tv_mode_never">Nigdy</string>
 </resources>

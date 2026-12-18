@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -638,7 +639,7 @@ private fun CustomThemeEditorDialog(
                         Slider(
                             state = cornerState,
                             onValueChange = { draft = draft.copy(cornerScale = it.roundToInt()) },
-                            modifier = Modifier.semantics { contentDescription = copy[ThemeLibraryText.Corners] }
+                            modifier = Modifier.levyraSliderFocus().semantics { contentDescription = copy[ThemeLibraryText.Corners] }
                         )
                     }
                 }

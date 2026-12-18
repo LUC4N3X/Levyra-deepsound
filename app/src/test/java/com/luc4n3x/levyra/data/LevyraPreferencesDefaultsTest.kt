@@ -43,12 +43,15 @@ class LevyraPreferencesDefaultsTest {
             startupAnimation = false,
             listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.FromRight,
             listEntranceOnlyFirst = true,
+            tvMode = com.luc4n3x.levyra.domain.LevyraTvMode.Always,
             playerColorMode = PlayerColorMode.Custom,
             playerColorAccent = 0xFF1256AB.toInt()
         )
         assertEquals(original, backupInterfaceSettingsFromJson(backupInterfaceSettingsToJson(original)))
         assertEquals(com.luc4n3x.levyra.domain.ListEntranceStyle.Default, backupInterfaceSettingsFromJson(JSONObject()).listEntrance)
         assertFalse(backupInterfaceSettingsFromJson(JSONObject()).listEntranceOnlyFirst)
+        assertEquals(com.luc4n3x.levyra.domain.LevyraTvMode.Auto, backupInterfaceSettingsFromJson(JSONObject()).tvMode)
+        assertEquals(com.luc4n3x.levyra.domain.LevyraTvMode.Auto, LevyraInterfaceSettings().tvMode)
         assertEquals(com.luc4n3x.levyra.domain.ListEntranceStyle.Default, LevyraInterfaceSettings().listEntrance)
         assertEquals(com.luc4n3x.levyra.domain.LevyraSkin.Default, backupInterfaceSettingsFromJson(JSONObject()).skin)
         assertEquals(com.luc4n3x.levyra.domain.LevyraSkin.Default, LevyraInterfaceSettings().skin)

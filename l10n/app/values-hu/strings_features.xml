@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">A YouTube által jelölt videó</string>
     <string name="ai_filter_source_user">Te jelölted</string>
     <string name="ai_filter_skipped">Az MI-zene szűrő kihagyta</string>
+    <string name="tv_mode_title">TV-felület</string>
+    <string name="tv_mode_subtitle">Oldalsó menü, távirányítós navigáció és nagy képernyőre tervezett lejátszó</string>
+    <string name="tv_mode_auto">Automatikus</string>
+    <string name="tv_mode_always">Mindig</string>
+    <string name="tv_mode_never">Soha</string>
 </resources>

@@ -2,6 +2,7 @@
 package com.luc4n3x.levyra.ui
 
 import com.luc4n3x.levyra.ui.automix.AutoMixStudioHost
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.levyraUtilityColors
 import com.luc4n3x.levyra.ui.components.LevyraPastelAmber
 import com.luc4n3x.levyra.ui.components.LevyraPastelPeriwinkle
@@ -238,6 +239,17 @@ import android.content.ClipData
 import android.media.AudioManager
 import android.content.Context
 import android.content.Intent
+import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
+import com.luc4n3x.levyra.ui.tv.LevyraTvContentBottomInset
+import com.luc4n3x.levyra.ui.tv.LevyraTvLayerZ
+import com.luc4n3x.levyra.ui.tv.LevyraTvPlayer
+import com.luc4n3x.levyra.ui.tv.LevyraTvRail
+import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
+import com.luc4n3x.levyra.ui.tv.PlayerAboveDetailZ
+import com.luc4n3x.levyra.ui.tv.levyraTvTabContent
+import com.luc4n3x.levyra.ui.tv.rememberLevyraTvShell
+import com.luc4n3x.levyra.ui.tv.tvModeSettingAvailable
+import com.luc4n3x.levyra.ui.tv.tvModeSettingItem
 import com.luc4n3x.levyra.update.AppUpdateContract
 import android.net.Uri
 import android.os.Build
@@ -1193,7 +1205,7 @@ private fun HomeOfflinePlaylistRow(
                         .width(cardWidth)
                         .clickable(
                             interactionSource = interaction,
-                            indication = null,
+                            indication = LevyraFocusIndication,
                             onClick = { onOpen(playlist) }
                         ),
                     verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionTopGap)
@@ -2272,6 +2284,7 @@ fun LevyraApp(
         }
     }
     val pendingShortcut by LevyraLaunchActions.pendingShortcut
+    val tvMode = LocalLevyraTvMode.current
     LaunchedEffect(pendingShortcut) {
         when (pendingShortcut) {
             LevyraLaunchActions.SHORTCUT_FAVORITES -> viewModel.selectTab(LevyraTab.Library)
@@ -2280,6 +2293,10 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_LIBRARY -> viewModel.selectTab(LevyraTab.Library)
             LevyraLaunchActions.SHORTCUT_FLOW -> viewModel.playDailyFlow()
             LevyraLaunchActions.SHORTCUT_LYRICS -> {
+                if (tvMode) {
+                    viewModel.closeLyricsStudio()
+                    viewModel.closeAutoMixStudio()
+                }
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openLyrics()
             }
@@ -2291,6 +2308,10 @@ fun LevyraApp(
             LevyraLaunchActions.SHORTCUT_RESUME -> viewModel.resumePlaybackFromShortcut()
             LevyraLaunchActions.SHORTCUT_PLAYER -> viewModel.selectTab(LevyraTab.Player)
             LevyraLaunchActions.SHORTCUT_QUEUE -> {
+                if (tvMode) {
+                    viewModel.closeLyricsStudio()
+                    viewModel.closeAutoMixStudio()
+                }
                 viewModel.selectTab(LevyraTab.Player)
                 viewModel.openQueue()
             }
@@ -2614,6 +2635,7 @@ fun LevyraApp(
                 collapsePlayer()
             }
 
+            val tvShell = rememberLevyraTvShell()
             LaunchedEffect(backgroundTab) { dockState.expand() }
             LaunchedEffect(state.currentTrack == null) { dockState.expand() }
             LaunchedEffect(chromeVisible, state.showSettings) {
@@ -2646,6 +2668,7 @@ fun LevyraApp(
                 targetState = backgroundTab,
                 modifier = Modifier
                     .fillMaxSize()
+                    .levyraTvTabContent(tvShell)
                     .playerRecedeLayer(expansionProvider, pushDepth),
                 transitionSpec = {
                     val forward = targetState.ordinal >= initialState.ordinal
@@ -2837,7 +2860,16 @@ fun LevyraApp(
             }
             }
 
-            if (chromeVisible) {
+            if (chromeVisible && tvShell != null) {
+                LevyraTvRail(
+                    shell = tvShell,
+                    order = skinNavigationSettings(navigationStudio.settings).activeTuning().visibleOrder(),
+                    selected = backgroundTab,
+                    nowPlaying = state.currentTrack,
+                    onTab = viewModel::selectTab,
+                    onSettings = viewModel::openSettings
+                )
+            } else if (chromeVisible) {
                 val miniMaxWidth = levyraMiniPlayerMaxWidthDp(rootLayoutMode)
                 val bottomTabsScrimVisible = !state.showSettings && !LevyraIsSpotify &&
                     !skinNavigationSettings(navigationStudio.settings).style.floating
@@ -3086,7 +3118,7 @@ fun LevyraApp(
                 }
             }
 
-            if (state.interfaceSettings.floatingNav.enabled) {
+            if (tvShell == null && state.interfaceSettings.floatingNav.enabled) {
                 FloatingNavSidebar(
                     settings = state.interfaceSettings.floatingNav,
                     navigation = skinNavigationSettings(navigationStudio.settings),
@@ -3103,18 +3135,19 @@ fun LevyraApp(
                 )
             }
 
+            val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
+            val playerAboveDetail = playerVisible && detailUnderPlayer &&
+                (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
+            val playerPanelZ = if (tvMode && playerAboveDetail) PlayerAboveDetailZ else 0f
             if (playerVisible) {
                 DisposableEffect(morphAnchors) {
                     onDispose { morphAnchors.playerContainer = null }
                 }
                 val playerViewModel: PlayerViewModel = composeViewModel(key = "levyra-player", factory = screenViewModelFactory)
                 val playerScreenState by playerViewModel.state.collectAsStateWithLifecycle()
-                val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
-                val playerAboveDetail = detailUnderPlayer &&
-                    (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
                 Box(
                     modifier = Modifier
-                        .zIndex(if (playerAboveDetail) 41f else if (settingsDockVisible) 1f else 0f)
+                        .zIndex(if (playerAboveDetail) PlayerAboveDetailZ else if (settingsDockVisible) 1f else 0f)
                         .fillMaxSize()
                         .graphicsLayer {
                             val expansion = expansionProvider()
@@ -3144,20 +3177,22 @@ fun LevyraApp(
                         .playerMorphContainer(morphAnchors)
                         .blockTouchesBehind()
                 ) {
-                    val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)
-                    PlayerScreen(
-                        viewModel = playerViewModel,
-                        state = playerScreenState,
-                        morphAnchors = morphAnchors,
-                        morphActive = { false },
-                        collapseActions = PlayerCollapseActions(
-                            collapse = collapsePlayer,
-                            dragStart = onExpansionDragStart,
-                            drag = onExpansionDrag,
-                            dragEnd = { velocity -> settleExpansion(velocity, true) }
-                        ),
-                        motionSuspended = state.showAlbum || state.showArtist || (state.showLyrics && lyricsLandscapeActive)
-                    )
+                    LevyraTvLayerZ(playerPanelZ) {
+                        val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)
+                        PlayerScreen(
+                            viewModel = playerViewModel,
+                            state = playerScreenState,
+                            morphAnchors = morphAnchors,
+                            morphActive = { false },
+                            collapseActions = PlayerCollapseActions(
+                                collapse = collapsePlayer,
+                                dragStart = onExpansionDragStart,
+                                drag = onExpansionDrag,
+                                dragEnd = { velocity -> settleExpansion(velocity, true) }
+                            ),
+                            motionSuspended = state.showAlbum || state.showArtist || (state.showLyrics && lyricsLandscapeActive)
+                        )
+                    }
                 }
             }
 
@@ -3191,7 +3226,7 @@ fun LevyraApp(
 
             LegalTermsOverlay(viewModel, state.languageCode, onExitApplication)
 
-            AnimatedVisibility(visible = state.showOnboarding, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showOnboarding, enter = overlayEnter, exit = overlayExit) {
                 if (state.showOnboarding) {
                     val onboardingArtwork by viewModel.onboardingArtwork.collectAsStateWithLifecycle()
                     OnboardingOverlay(
@@ -3234,7 +3269,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showSettings, enter = panelEnter, exit = panelExit) {
+            LevyraOverlayVisibility(visible = state.showSettings, enter = panelEnter, exit = panelExit) {
                 val vaultSyncFile by viewModel.vaultSyncFile.collectAsStateWithLifecycle()
                 val contentFilterState by viewModel.contentFilterState.collectAsStateWithLifecycle()
                 val aiMusicFilterActions = remember(viewModel) {
@@ -3430,13 +3465,15 @@ fun LevyraApp(
                 }
             }
             if (showYoutubeMusic) {
-                com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicAccountOverlay(
-                    viewModel = viewModel,
-                    accountViewModel = youtubeMusicViewModel,
-                    languageCode = state.languageCode,
-                    onClose = { showYoutubeMusic = false },
-                    modifier = Modifier.zIndex(40.6f)
-                )
+                LevyraTvLayerZ(40.6f) {
+                    com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicAccountOverlay(
+                        viewModel = viewModel,
+                        accountViewModel = youtubeMusicViewModel,
+                        languageCode = state.languageCode,
+                        onClose = { showYoutubeMusic = false },
+                        modifier = Modifier.zIndex(40.6f)
+                    )
+                }
             }
 
             state.backupPreview?.let { preview ->
@@ -3467,7 +3504,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showLyrics, enter = panelEnter, exit = panelExit) {
+            LevyraOverlayVisibility(visible = state.showLyrics, zIndex = playerPanelZ, enter = panelEnter, exit = panelExit) {
                 LyricsOverlay(
                     state = state,
                     onTranslation = viewModel::setLyricsTranslationEnabled,
@@ -3496,7 +3533,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showAudioQualityPanel, enter = miniEnter, exit = miniExit) {
+            LevyraOverlayVisibility(visible = state.showAudioQualityPanel, zIndex = playerPanelZ, enter = miniEnter, exit = miniExit) {
                 val autoEqCatalog by viewModel.autoEqCatalog.collectAsStateWithLifecycle()
                 val smartAudioOpen by viewModel.showSmartAudioProfiles.collectAsStateWithLifecycle()
                 AudioSettingsPanel(
@@ -3641,10 +3678,10 @@ fun LevyraApp(
                 )
             }
 
-            AutoMixStudioHost(viewModel, panelEnter, panelExit)
+            AutoMixStudioHost(viewModel, panelEnter, panelExit, playerPanelZ)
 
             val lyricsPhraseSearch by viewModel.lyricsPhraseSearch.collectAsStateWithLifecycle()
-            AnimatedVisibility(visible = lyricsPhraseSearch.visible, enter = panelEnter, exit = panelExit) {
+            LevyraOverlayVisibility(visible = lyricsPhraseSearch.visible, zIndex = playerPanelZ, enter = panelEnter, exit = panelExit) {
                 LyricsPhraseSearchScreen(
                     state = lyricsPhraseSearch,
                     animated = state.animationsEnabled,
@@ -3657,7 +3694,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showQueue, enter = LevyraMotion.queueEnter(state.animationsEnabled), exit = LevyraMotion.queueExit(state.animationsEnabled)) {
+            LevyraOverlayVisibility(visible = state.showQueue, zIndex = playerPanelZ, enter = LevyraMotion.queueEnter(state.animationsEnabled), exit = LevyraMotion.queueExit(state.animationsEnabled)) {
                 val offlineLabel = LocalLevyraStrings.current.offline
                 QueueOverlay(
                     state = state,
@@ -3716,7 +3753,7 @@ fun LevyraApp(
                 if (playlistPreviewOpen) openAlbumIdentity.takeIf { state.showAlbum }.also { lastAlbumUnderPlaylist[0] = it } else lastAlbumUnderPlaylist[0]
             }
             val playlistAboveAlbum = state.showAlbum && albumUnderPlaylist == openAlbumIdentity
-            CardTransformHost(visible = state.showAlbum, identity = state.albumDetail?.album?.let { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }, modifier = Modifier.zIndex(40f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.showAlbum, identity = state.albumDetail?.album?.let { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }, zIndex = 40f, enter = detailEnter, exit = pageExit) {
                 AlbumOverlay(
                     state = state,
                     onPlayAll = viewModel::playCurrentAlbum,
@@ -3804,7 +3841,7 @@ fun LevyraApp(
             }
 
             val lastPlaylistHitPreview = rememberLastNonNull(state.playlistHitPreview)
-            CardTransformHost(visible = state.playlistHitPreview != null, identity = state.playlistHitPreview?.hit?.let { it.playlistId.ifBlank { it.browseId } }, modifier = Modifier.zIndex(if (playlistAboveAlbum) 40.5f else 0f), enter = detailEnter, exit = pageExit) {
+            CardTransformHost(visible = state.playlistHitPreview != null, identity = state.playlistHitPreview?.hit?.let { it.playlistId.ifBlank { it.browseId } }, zIndex = if (playlistAboveAlbum) 40.5f else 0f, enter = detailEnter, exit = pageExit) {
                 lastPlaylistHitPreview?.let { preview ->
                     PlaylistHitOverlay(
                         preview = preview,
@@ -3844,7 +3881,7 @@ fun LevyraApp(
 
             val studioSession by viewModel.playlistStudio.session.collectAsStateWithLifecycle()
             val lastStudioSession = rememberLastNonNull(studioSession)
-            AnimatedVisibility(
+            LevyraOverlayVisibility(
                 visible = studioSession != null,
                 enter = LevyraMotion.sheetEnter(state.animationsEnabled),
                 exit = LevyraMotion.overlayExit(state.animationsEnabled)
@@ -3862,7 +3899,7 @@ fun LevyraApp(
 
             val moodJourneySession by viewModel.moodJourney.session.collectAsStateWithLifecycle()
             val lastMoodJourneySession = rememberLastNonNull(moodJourneySession)
-            AnimatedVisibility(
+            LevyraOverlayVisibility(
                 visible = moodJourneySession != null,
                 enter = LevyraMotion.sheetEnter(state.animationsEnabled),
                 exit = LevyraMotion.overlayExit(state.animationsEnabled)
@@ -3883,7 +3920,7 @@ fun LevyraApp(
 
             val mixLabSession by viewModel.mixLab.session.collectAsStateWithLifecycle()
             val lastMixLabSession = rememberLastNonNull(mixLabSession)
-            AnimatedVisibility(
+            LevyraOverlayVisibility(
                 visible = mixLabSession != null,
                 enter = LevyraMotion.sheetEnter(state.animationsEnabled),
                 exit = LevyraMotion.overlayExit(state.animationsEnabled)
@@ -3900,9 +3937,9 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(
+            LevyraOverlayVisibility(
                 visible = state.showAmbient,
-                modifier = Modifier.zIndex(50f),
+                zIndex = 50f,
                 enter = fadeIn(tween(320)),
                 exit = fadeOut(tween(240))
             ) {
@@ -3911,11 +3948,11 @@ fun LevyraApp(
 
             CardTransformReturnLayer(Modifier.zIndex(60f))
 
-            AnimatedVisibility(visible = showDownloadsFolder, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = showDownloadsFolder, enter = overlayEnter, exit = overlayExit) {
                 DownloadsFolderOverlay(state = state, viewModel = viewModel, onClose = { showDownloadsFolder = false })
             }
 
-            AnimatedVisibility(visible = state.showRecognition, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showRecognition, enter = overlayEnter, exit = overlayExit) {
                 LevyraRecognitionOverlay(
                     state = state.recognitionState,
                     history = state.recognitionHistory,
@@ -3938,7 +3975,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showJam, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showJam, enter = overlayEnter, exit = overlayExit) {
                 LevyraJamOverlay(
                     jam = state.jam,
                     qrScanner = jamQrScanner,
@@ -3963,7 +4000,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showThemeStudio, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showThemeStudio, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 LevyraThemeStudioOverlay(
                     selectedPresetId = state.themePreset,
@@ -4017,7 +4054,7 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = state.showLyricsStudio, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showLyricsStudio, zIndex = playerPanelZ, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 LyricsStudioOverlay(
                     settings = state.lyricsStudioSettings,
@@ -4033,7 +4070,7 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = state.showHomeStudio, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showHomeStudio, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 HomeStudioOverlay(
                     settings = state.homeStudioSettings,
@@ -4047,7 +4084,7 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = miniPlayerStudio.visible, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = miniPlayerStudio.visible, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 MiniPlayerStudioOverlay(
                     settings = miniPlayerStudio.settings,
@@ -4065,7 +4102,7 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = navigationStudio.visible, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = navigationStudio.visible, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 NavigationStudioOverlay(
                     settings = navigationStudio.settings,
@@ -4075,7 +4112,7 @@ fun LevyraApp(
                 }
             }
 
-            AnimatedVisibility(visible = state.showYourSound, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showYourSound, enter = overlayEnter, exit = overlayExit) {
                 LevyraYourSoundOverlay(
                     dna = state.listeningDna,
                     period = state.listeningDnaPeriod,
@@ -4099,7 +4136,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showListeningRecap, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showListeningRecap, enter = overlayEnter, exit = overlayExit) {
                 LevyraListeningRecapOverlay(
                     recap = state.listeningRecap,
                     period = state.listeningRecapPeriod,
@@ -4114,7 +4151,7 @@ fun LevyraApp(
                 )
             }
 
-            AnimatedVisibility(visible = state.showListeningInsights, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showListeningInsights, enter = overlayEnter, exit = overlayExit) {
                 ListeningInsightsScreen(
                     accent = yourSoundAccent,
                     onPlayTrack = viewModel::playListeningInsightsTrack,
@@ -4512,6 +4549,7 @@ private fun downloadHudBottomPadding(state: LevyraUiState, dockSideBySide: Boole
 
 @Composable
 private fun tabBarBottomContentInset(miniPlayerVisible: Boolean, animationsEnabled: Boolean): Dp {
+    if (LocalLevyraTvMode.current) return LevyraTvContentBottomInset
     val navigationBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val navigationHeight = when {
         LevyraIsNocturne -> (LocalNocturneNavigationHeight.current?.value ?: 64.dp) + 1.dp
@@ -17950,6 +17988,10 @@ private fun PlayerScreen(
         )
         return
     }
+    if (LocalLevyraTvMode.current) {
+        LevyraTvPlayer(viewModel, state) { modifier -> LevyraVideoSurface(state = state, modifier = modifier) }
+        return
+    }
     val strings = LocalLevyraStrings.current
     var playlistTarget by remember(track?.id) { mutableStateOf<Track?>(null) }
     val queuedTrackIds = remember(state.queue) {
@@ -18789,6 +18831,7 @@ private fun SettingsOverlay(
                     LevyraUtilityBackdrop(listState = settingsListState)
                 }
             }
+            val tvModeSettingShown = tvModeSettingAvailable(interfaceSettings)
             LazyColumn(
                 state = settingsListState,
                 modifier = Modifier
@@ -19059,6 +19102,7 @@ private fun SettingsOverlay(
                             }
                             startupAnimationSettingItem(strings, interfaceSettings, onInterfaceSettings)
                             listEntranceSettingItems(strings, interfaceSettings, onInterfaceSettings)
+                            tvModeSettingItem(strings, interfaceSettings, tvModeSettingShown, onInterfaceSettings)
                             item {
                                 SettingsChoiceRow(
                                     icon = Icons.Rounded.Speed,
@@ -22259,7 +22303,7 @@ private fun HomeAlbumHitRow(albums: List<AlbumHit>, animationsEnabled: Boolean, 
                         .width(cardWidth)
                         .clickable(
                             interactionSource = interaction,
-                            indication = null,
+                            indication = LevyraFocusIndication,
                             onClick = { onOpen(album) }
                         ),
                     verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionTopGap)
@@ -22412,7 +22456,7 @@ private fun AlbumArtworkCard(
             .width(width)
             .clickable(
                 interactionSource = interaction,
-                indication = null,
+                indication = LevyraFocusIndication,
                 onClick = onPlay
             ),
         verticalArrangement = Arrangement.spacedBy(LevyraCardDesign.CaptionTopGap)

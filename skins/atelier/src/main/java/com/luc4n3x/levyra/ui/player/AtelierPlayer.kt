@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui.player
 
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.theme.atelierCarbon
 import android.content.Context
 import android.graphics.Bitmap
@@ -910,7 +911,7 @@ private fun AtelierDeckKey(
                     )
                 }
             }
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .clickable(interaction, indication = LevyraFocusIndication, enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center
     ) { glyph() }

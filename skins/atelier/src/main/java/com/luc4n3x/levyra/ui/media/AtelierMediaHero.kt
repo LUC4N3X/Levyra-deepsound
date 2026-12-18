@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.atelierUppercaseLabel
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.levyraPressable
@@ -447,7 +448,7 @@ internal fun AtelierMediaKey(
                 }
             }
             .clickable(
-                interactionSource = interaction, indication = null, enabled = enabled && !loading,
+                interactionSource = interaction, indication = LevyraFocusIndication, enabled = enabled && !loading,
                 role = Role.Button, onClickLabel = onClickLabel, onClick = onClick
             )
             .padding(horizontal = 22.dp, vertical = 10.dp),

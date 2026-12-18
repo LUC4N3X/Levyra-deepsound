@@ -266,6 +266,7 @@ data class LevyraInterfaceSettings(
     val startupAnimation: Boolean = true,
     val listEntrance: ListEntranceStyle = ListEntranceStyle.Default,
     val listEntranceOnlyFirst: Boolean = false,
+    val tvMode: LevyraTvMode = LevyraTvMode.Auto,
     val hapticFeedback: Boolean = true,
     val immersive: LevyraImmersiveSettings = LevyraImmersiveSettings(),
     val floatingNav: LevyraFloatingNavSettings = LevyraFloatingNavSettings(),

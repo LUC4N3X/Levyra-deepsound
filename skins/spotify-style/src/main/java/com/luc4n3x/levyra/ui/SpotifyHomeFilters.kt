@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.luc4n3x.levyra.domain.HomeSectionId
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.LevyraSpotifyChartStrings
 import com.luc4n3x.levyra.ui.i18n.LevyraSpotifySkinStrings
@@ -198,8 +199,8 @@ private fun SpotifyFilterChip(
     Box(
         modifier.minimumInteractiveComponentSize()
             .then(
-                if (toggle) Modifier.selectable(selected = selected, interactionSource = interaction, indication = null, role = role, onClick = onClick)
-                else Modifier.clickable(interactionSource = interaction, indication = null, role = role, onClick = onClick)
+                if (toggle) Modifier.selectable(selected = selected, interactionSource = interaction, indication = LevyraFocusIndication, role = role, onClick = onClick)
+                else Modifier.clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = role, onClick = onClick)
             ),
         contentAlignment = Alignment.Center
     ) {

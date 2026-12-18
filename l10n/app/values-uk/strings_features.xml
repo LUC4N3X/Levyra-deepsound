@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Відео позначено YouTube</string>
     <string name="ai_filter_source_user">Позначено вами</string>
     <string name="ai_filter_skipped">Пропущено фільтром ШІ-музики</string>
+    <string name="tv_mode_title">Інтерфейс для ТБ</string>
+    <string name="tv_mode_subtitle">Бічне меню, керування з пульта та плеєр для великого екрана</string>
+    <string name="tv_mode_auto">Автоматично</string>
+    <string name="tv_mode_always">Завжди</string>
+    <string name="tv_mode_never">Ніколи</string>
 </resources>

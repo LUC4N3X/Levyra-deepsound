@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.getValue
+import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.theme.*
 import com.luc4n3x.levyra.ui.components.levyraGroupedListShape
 import androidx.compose.runtime.key
@@ -76,11 +77,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.domain.YoutubeComment
 import com.luc4n3x.levyra.domain.YoutubeCommentsState
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
+import com.luc4n3x.levyra.ui.tv.levyraTvOverlay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -122,12 +123,13 @@ internal fun PlayerYoutubeCommentsSheet(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .zIndex(100f)
+            .levyraTvOverlay(zIndex = 100f)
     ) {
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(Color.Black.copy(alpha = 0.62f))
+                .levyraPointerOnly()
                 .clickable(onClick = onDismiss)
         )
 
@@ -138,6 +140,7 @@ internal fun PlayerYoutubeCommentsSheet(
                 .widthIn(max = 620.dp)
                 .fillMaxHeight(0.82f)
                 .navigationBarsPadding()
+                .levyraPointerOnly()
                 .clickable(
                     interactionSource = sheetInteraction,
                     indication = null,

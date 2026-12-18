@@ -12,6 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.data.youtubemusic.PlaylistSyncError
 import com.luc4n3x.levyra.data.youtubemusic.PlaylistSyncOutcome
 import com.luc4n3x.levyra.data.youtubemusic.canonicalYoutubeMusicPlaylistId
+import com.luc4n3x.levyra.ui.tv.levyraTvOverlay
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 import com.luc4n3x.levyra.viewmodel.youtubemusic.YoutubeMusicAccountViewModel
 
@@ -27,7 +28,7 @@ internal fun YoutubeMusicAccountOverlay(
     val running by viewModel.playlistSync.syncing.collectAsStateWithLifecycle()
     val syncedRemotes = remember(links, running) { links.values.associate { it.remotePlaylistId to (it.playlistId in running) } }
     var failure by remember { mutableStateOf<Pair<String, PlaylistSyncError>?>(null) }
-    Box(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize().levyraTvOverlay()) {
         YoutubeMusicAccountScreen(
             viewModel = accountViewModel,
             languageCode = languageCode,

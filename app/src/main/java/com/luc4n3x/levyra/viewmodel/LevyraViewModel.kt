@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.viewmodel
 import com.luc4n3x.levyra.automix.plan.MixIntensity
 import com.luc4n3x.levyra.data.apple.get
 import com.luc4n3x.levyra.domain.PlaybackTransitionMode
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.SECTION_LOOP_POLL_MS
 import com.luc4n3x.levyra.player.SectionLoopState
@@ -535,7 +536,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
     private val adaptivePlaybackPolicy = AdaptivePlaybackPolicy(application.applicationContext)
     private val chartWarmupCompact: Boolean by lazy {
         val manager = application.getSystemService(android.app.ActivityManager::class.java)
-        manager == null || manager.isLowRamDevice || manager.memoryClass <= CHART_WARMUP_COMPACT_HEAP_MB
+        manager == null || application.isMemoryConstrainedDevice() || manager.memoryClass <= CHART_WARMUP_COMPACT_HEAP_MB
     }
     private val queueEngine = PersistentQueueEngine.get(application.applicationContext)
     private val localLibrary = LocalLibraryRepository.get(application.applicationContext)

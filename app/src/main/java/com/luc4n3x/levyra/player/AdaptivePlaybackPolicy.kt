@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.PowerManager
 import com.luc4n3x.levyra.domain.PlaybackBufferMode
 import com.luc4n3x.levyra.domain.PlaybackBufferSettings
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -21,7 +22,7 @@ class AdaptivePlaybackPolicy(context: Context) {
 
     fun current(videoMode: Boolean): PlaybackPrefetchPlan {
         val memoryInfo = ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
-        val lowRam = activityManager.isLowRamDevice || memoryInfo.lowMemory
+        val lowRam = appContext.isMemoryConstrainedDevice() || memoryInfo.lowMemory
         val manufacturer = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase(Locale.ROOT)
         val aggressiveOem = isAggressiveOem(manufacturer)
         val battery = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY).takeIf { it in 0..100 } ?: 100
@@ -45,25 +46,11 @@ class AdaptivePlaybackPolicy(context: Context) {
             powerConstrained = constrained,
             unmetered = unmetered
         )
-        val primeBytes = when {
-            videoMode && constrained -> 192L * 1024L
-            videoMode -> 384L * 1024L
-            constrained -> 160L * 1024L
-            fastTransport && charging -> 640L * 1024L
-            unmetered -> 448L * 1024L
-            else -> 256L * 1024L
-        }
-        val concurrency = when {
-            constrained -> 1
-            aggressiveOem && !charging -> 1
-            unmetered && fastTransport -> 2
-            else -> 1
-        }
         return PlaybackPrefetchPlan(
             resolveCount = resolveCount,
             primeCount = primeCount,
-            concurrency = concurrency,
-            primeBytes = primeBytes,
+            concurrency = if (!constrained && (charging || !aggressiveOem) && unmetered && fastTransport) 2 else 1,
+            primeBytes = primeBytes(videoMode, constrained, unmetered, fastAndCharging = fastTransport && charging),
             staggerMs = if (constrained) 120L else if (unmetered) 30L else 70L,
             lowRam = lowRam,
             powerConstrained = constrained,
@@ -71,9 +58,18 @@ class AdaptivePlaybackPolicy(context: Context) {
         )
     }
 
+    private fun primeBytes(videoMode: Boolean, constrained: Boolean, unmetered: Boolean, fastAndCharging: Boolean): Long = when {
+        videoMode && constrained -> 192L * 1024L
+        videoMode -> 384L * 1024L
+        constrained -> 160L * 1024L
+        fastAndCharging -> 640L * 1024L
+        unmetered -> 448L * 1024L
+        else -> 256L * 1024L
+    }
+
     fun serviceBuffers(): PlaybackBufferProfile {
         val memoryInfo = ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
-        val lowRam = activityManager.isLowRamDevice || memoryInfo.lowMemory
+        val lowRam = appContext.isMemoryConstrainedDevice() || memoryInfo.lowMemory
         val manufacturer = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase(Locale.ROOT)
         val aggressiveOem = isAggressiveOem(manufacturer)
         return when {

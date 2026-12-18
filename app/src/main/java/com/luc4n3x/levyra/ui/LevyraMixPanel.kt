@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.ui
 
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.theme.LevyraIsNocturne
 import com.luc4n3x.levyra.ui.theme.Nocturne78Design
 
@@ -343,7 +344,7 @@ internal fun MixBalanceSlider(
                     modifier = Modifier.height(5.dp)
                 )
             },
-            modifier = Modifier
+            modifier = Modifier.levyraSliderFocus()
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
                 .semantics { contentDescription = "$familiarLabel / $discoveryLabel" }

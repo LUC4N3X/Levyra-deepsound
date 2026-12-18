@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.ui
 
 import android.content.Context
 import android.os.SystemClock
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
@@ -66,6 +65,7 @@ import com.luc4n3x.levyra.ui.artwork.cachedArtworkKey
 import com.luc4n3x.levyra.ui.theme.LevyraIsDefaultSkin
 import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
 
 @Stable
 internal class CardTransformSource(val imageUrl: String, val cornerRadius: Dp) {
@@ -269,6 +269,7 @@ internal fun CardTransformHost(
     enter: EnterTransition,
     exit: ExitTransition,
     modifier: Modifier = Modifier,
+    zIndex: Float = 0f,
     content: @Composable () -> Unit
 ) {
     val enabled = LevyraIsDefaultSkin && LocalAnimationsEnabled.current && LocalLevyraVisualCapabilities.current.depthTransitions
@@ -287,9 +288,10 @@ internal fun CardTransformHost(
     memory.wasVisible = visible
     val origin = memory.origin?.takeIf { enabled }
     val morphing = origin != null && (visible || memory.returning)
-    AnimatedVisibility(
+    LevyraOverlayVisibility(
         visible = visible,
         modifier = modifier,
+        zIndex = zIndex,
         enter = if (origin != null) EnterTransition.None else enter,
         exit = if (morphing) ExitTransition.None else exit
     ) {

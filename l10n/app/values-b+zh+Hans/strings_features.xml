@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">视频由 YouTube 标注</string>
     <string name="ai_filter_source_user">由你标记</string>
     <string name="ai_filter_skipped">已被 AI 音乐过滤跳过</string>
+    <string name="tv_mode_title">电视界面</string>
+    <string name="tv_mode_subtitle">侧边菜单、遥控器导航，以及为大屏幕设计的播放器</string>
+    <string name="tv_mode_auto">自动</string>
+    <string name="tv_mode_always">始终</string>
+    <string name="tv_mode_never">从不</string>
 </resources>

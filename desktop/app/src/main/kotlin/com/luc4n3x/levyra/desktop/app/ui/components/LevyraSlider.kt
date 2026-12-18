@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.height
@@ -63,7 +64,7 @@ fun LevyraSlider(
         modifier = modifier
             .height(if (waveform != null) 26.dp else 16.dp)
             .hoverable(interaction, enabled)
-            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand).sliderInput(fraction, description, { dragging = it }, { change(it) }, { finished() }) else Modifier.sliderSemantics(fraction, description))
+            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand).sliderInput(interaction, fraction, description, { dragging = it }, { change(it) }, { finished() }) else Modifier.sliderSemantics(fraction, description))
     ) {
         if (waveform != null) {
             drawWaveform(
@@ -157,6 +158,7 @@ private fun Modifier.sliderSemantics(fraction: Float, description: String, onSet
 }
 
 private fun Modifier.sliderInput(
+    interaction: MutableInteractionSource,
     fraction: Float,
     description: String,
     onDragging: (Boolean) -> Unit,
@@ -175,7 +177,8 @@ private fun Modifier.sliderInput(
         }
         true
     }
-    .focusable()
+    .indication(interaction, LevyraFocusIndication)
+    .focusable(interactionSource = interaction)
     .sliderSemantics(fraction, description) { target ->
         change(target)
         finished()

@@ -96,6 +96,7 @@ import com.luc4n3x.levyra.feature.relay.RelayRemoteSnapshot
 import com.luc4n3x.levyra.feature.relay.RelayRepeat
 import com.luc4n3x.levyra.feature.relay.RelayState
 import com.luc4n3x.levyra.feature.relay.RelayTrack
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.relayAllow
 import com.luc4n3x.levyra.ui.i18n.relayConnected
@@ -474,7 +475,7 @@ private fun RelayRemotePlayer(
                 viewModel.sendRelayCommand(RelayCommand.Volume((volume * 100).toInt()))
                 adjusting = false
             },
-            modifier = Modifier.weight(1f).semantics { contentDescription = strings.relayVolume },
+            modifier = Modifier.levyraSliderFocus().weight(1f).semantics { contentDescription = strings.relayVolume },
             colors = SliderDefaults.colors(thumbColor = surfaces.content, activeTrackColor = surfaces.content, inactiveTrackColor = surfaces.controlQuiet)
         )
     }
@@ -494,6 +495,7 @@ private fun RelaySeekBar(viewModel: LevyraViewModel, snapshot: RelayRemoteSnapsh
     val duration = state.durationMs.coerceAtLeast(1L)
     Column {
         Slider(
+            modifier = Modifier.levyraSliderFocus(),
             value = scrubbing ?: (position.toFloat() / duration).coerceIn(0f, 1f),
             onValueChange = { scrubbing = it },
             onValueChangeFinished = {

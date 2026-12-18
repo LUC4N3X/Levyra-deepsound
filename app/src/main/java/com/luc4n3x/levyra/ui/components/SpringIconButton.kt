@@ -70,7 +70,7 @@ fun SpringIconButton(
                 .matchParentSize()
                 .clickable(
                     interactionSource = interactionSource,
-                    indication = null,
+                    indication = LevyraFocusIndication,
                     enabled = enabled,
                     onClickLabel = contentDescription,
                     onClick = onClick

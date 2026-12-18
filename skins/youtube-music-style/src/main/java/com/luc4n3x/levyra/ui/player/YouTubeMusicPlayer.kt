@@ -40,6 +40,7 @@ import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.formatSeekbarMillis
 import com.luc4n3x.levyra.ui.components.levyraPressable
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LevyraYouTubeMusicSkinStrings
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.rememberSpotifyCoverTone
@@ -300,7 +301,7 @@ internal fun YouTubeMusicSeekbar(positionMs: Long, bufferedMs: Long, durationMs:
         Slider(
             state = sliderState, onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let(onSeek); dragging = null },
-            enabled = durationMs > 0L, modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp).semantics { contentDescription = seekLabel },
+            enabled = durationMs > 0L, modifier = Modifier.levyraSliderFocus().fillMaxWidth().heightIn(min = 32.dp).semantics { contentDescription = seekLabel },
             thumb = { Box(Modifier.size(if (dragging != null) 14.dp else 0.dp).clip(CircleShape).background(Color.White)) },
             track = { state ->
                 Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(YouTubeMusicDesign.seekTrack)) {

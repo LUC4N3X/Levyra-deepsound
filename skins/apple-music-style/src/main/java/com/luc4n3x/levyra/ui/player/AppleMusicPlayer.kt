@@ -51,6 +51,7 @@ import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.formatSeekbarMillis
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.rememberSpotifyCoverTone
 import com.luc4n3x.levyra.ui.theme.AppleMusicDesign
@@ -248,7 +249,7 @@ internal fun AppleMusicVolumeRow(volume: MusicStreamVolume, modifier: Modifier =
                     volume.set(it)
                 },
                 onValueChangeFinished = { dragging = false },
-                modifier = Modifier.weight(1f).height(48.dp).semantics {
+                modifier = Modifier.levyraSliderFocus().weight(1f).height(48.dp).semantics {
                     contentDescription = label
                     stateDescription = percent
                 },
@@ -430,7 +431,7 @@ internal fun AppleMusicSeekbar(positionMs: Long, bufferedMs: Long, durationMs: L
         Slider(
             state = sliderState, onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let(onSeek); dragging = null },
-            enabled = durationMs > 0L, modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).semantics { contentDescription = seekLabel },
+            enabled = durationMs > 0L, modifier = Modifier.levyraSliderFocus().fillMaxWidth().heightIn(min = 36.dp).semantics { contentDescription = seekLabel },
             thumb = { Spacer(Modifier.size(1.dp)) },
             track = { state ->
                 val shape = RoundedCornerShape(barHeight / 2)

@@ -88,3 +88,45 @@ Hard limits and traps found in Levyra Compose code.
   current locale, so acronyms such as "AI", "KI" or "IA" turn into "Ai". Pass
   `preserveCase = true` for a label whose translations keep an acronym, and
   check the rendered label on the emulator, not only the string resource.
+
+- Focus rings and TV mode (#1013). `clickable` creates its indication node the
+  first time focus arrives. If that node is a `FocusEventModifierNode`, the
+  late attach leaves the focus system invalidated and Compose drops every
+  following key event ("Dispatching key event while focus system is
+  invalidated"). A ring used as an `Indication` must collect
+  `FocusInteraction` from its `InteractionSource`; only a ring placed as a
+  normal modifier may observe focus events. Use `LevyraFocusIndication`
+  instead of `indication = null` on anything clickable, `levyraPointerOnly()`
+  on scrims, and `levyraSliderFocus()` on sliders.
+- New full-screen overlays use `LevyraOverlayVisibility` or
+  `Modifier.levyraTvOverlay()`, otherwise the TV remote keeps moving focus on
+  the screen underneath. Remote navigation can be checked without an emulator
+  on the desktop JVM with `ImageComposeScene` and `sendKeyEvent`.
+- TV focus layers sort by `zIndex`, not by opening order: pass an overlay's
+  z through `levyraTvOverlay(zIndex = ...)` or `LevyraOverlayVisibility(zIndex
+  = ...)` instead of a separate `Modifier.zIndex`, or a screen opened later
+  underneath steals the remote.
+- With the inset focus ring, M3 `Surface`, `Button` and toggles build their
+  ripple from the component shape. A focused control whose shape changes gets
+  a new indication node that never sees the earlier focus event, so the ring
+  disappears. The TV layer re-announces focus shortly after OK/Enter; a shape
+  driven by async state still needs a fixed shape on TV.
+- On TV a fixed footer under a lazy list is unreachable with the D-pad until
+  the list ends. Put the actions beside the content (onboarding side actions)
+  so RIGHT reaches them from any row.
+- Compose text fields hand D-pad keys to focus search only for non-virtual
+  DPAD devices. `adb shell input` events are virtual, so a text field looks
+  like a focus trap on the emulator; a real remote moves on.
+- Entering a nested focus target also runs `onEnter` of every inactive ancestor.
+  A TV overlay composed inside another one must therefore admit focus while it
+  is an ancestor of the top layer (`LevyraTvFocusStack.admits`), and the nested
+  layer cancels `onExit` so the remote cannot step back to the hidden parent.
+- A remote-adjustable value must survive its own callback. If `onValue` rounds
+  to whole seconds or tenths, pass that rounding as the minimum key step, or
+  slow presses round back to the old value and the control looks stuck.
+- An indication node created on a focused control first receives `Unfocus`, so
+  its focus counter must not drop below zero. Compose Multiplatform desktop
+  keeps the same counter in `InputModeFilterInteractionSource` and drops every
+  later `Focus`: on desktop never swap the indication of a focused control.
+- A rectangular ring is cut away by a scalloped or cookie clip. Draw the
+  outline of the clip shape itself (`LevyraShapedFocusIndication`).

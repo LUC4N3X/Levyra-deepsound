@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Videozapis označio YouTube</string>
     <string name="ai_filter_source_user">Označio si ti</string>
     <string name="ai_filter_skipped">Preskočio filtar UI glazbe</string>
+    <string name="tv_mode_title">TV sučelje</string>
+    <string name="tv_mode_subtitle">Bočni izbornik, navigacija daljinskim upravljačem i reproduktor za veliki zaslon</string>
+    <string name="tv_mode_auto">Automatski</string>
+    <string name="tv_mode_always">Uvijek</string>
+    <string name="tv_mode_never">Nikad</string>
 </resources>

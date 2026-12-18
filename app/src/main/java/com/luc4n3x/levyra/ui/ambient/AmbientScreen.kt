@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui.ambient
 
-import android.app.ActivityManager
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -81,8 +80,10 @@ import com.luc4n3x.levyra.domain.LevyraAmbientSettings
 import com.luc4n3x.levyra.domain.LevyraCanvasQuality
 import com.luc4n3x.levyra.feature.motion.MotionArtwork
 import com.luc4n3x.levyra.domain.ambientPixelShiftOffset
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import com.luc4n3x.levyra.ui.MotionArtworkLayer
 import com.luc4n3x.levyra.ui.MotionArtworkPresentation
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
 import java.util.Calendar
@@ -740,7 +741,7 @@ private fun AmbientIconButton(
         modifier = Modifier
             .size(maxOf(size + 22.dp, MINIMUM_TOUCH_TARGET))
             .clip(RoundedCornerShape(50))
-            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
+            .clickable(interactionSource = interactionSource, indication = LevyraFocusIndication, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -798,8 +799,7 @@ private fun rememberAmbientLowResources(): Boolean {
     }
     return remember(context, token) {
         val power = context.getSystemService(PowerManager::class.java)
-        val activity = context.getSystemService(ActivityManager::class.java)
-        power?.isPowerSaveMode == true || activity?.isLowRamDevice == true
+        power?.isPowerSaveMode == true || context.isMemoryConstrainedDevice()
     }
 }
 

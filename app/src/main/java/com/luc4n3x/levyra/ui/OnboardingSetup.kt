@@ -31,9 +31,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -95,6 +98,8 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
@@ -119,6 +124,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -140,6 +146,7 @@ import com.luc4n3x.levyra.ui.youtubemusic.YoutubeMusicLoginScreen
 import com.luc4n3x.levyra.viewmodel.youtubemusic.YoutubeMusicAccountError
 import com.luc4n3x.levyra.viewmodel.youtubemusic.YoutubeMusicAccountUiState
 import com.luc4n3x.levyra.ui.theme.LevyraTypeRhythm
+import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -178,6 +185,8 @@ private val SetupHeroGradient: Brush
     get() = Brush.linearGradient(listOf(SetupPeach, SetupRose, SetupLavender))
 private val SetupError: Color get() = if (LevyraIsLight) Color(0xFFBA1A1A) else Color(0xFFFFB4AB)
 private val SetupContentMaxWidth = 560.dp
+private val SetupSideActionsWidth = 264.dp
+private val SetupTvSafeInset = 48.dp
 private val SetupHeroIntroSize = 112.dp
 private val SetupHeroStepSize = 88.dp
 private const val SetupHeroTurnDegrees = 45f
@@ -241,15 +250,29 @@ internal fun OnboardingOverlay(
     BackHandler(enabled = step != OnboardingStep.Intro) { step = step.previous() }
     val layoutDirection = if (LevyraLanguageCatalog.isRtl(languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .background(SetupBase)
                 .setupAmbience(accent) { introLevel.value }
         ) {
+            val layout = rememberSetupSideLayout(maxWidth, step, animated)
+            val footerModel = setupFooterModel(step, strings, youtubeMusicCopy, youtubeMusic, selected.size)
+            val skip: () -> Unit = { if (step == OnboardingStep.Taste) step = step.next() else finish() }
+            val footer: @Composable (Boolean) -> Unit = { side ->
+                SetupFooter(
+                    model = footerModel,
+                    accent = accent,
+                    side = side,
+                    claimFocus = side || layout.sideActionsShown,
+                    onPrimary = advance,
+                    onSkip = skip
+                )
+            }
             Column(
                 modifier = Modifier
-                    .align(Alignment.TopCenter)
+                    .align(Alignment.TopStart)
+                    .padding(start = layout.contentStart)
                     .widthIn(max = SetupContentMaxWidth)
                     .fillMaxSize()
                     .statusBarsPadding()
@@ -294,15 +317,10 @@ internal fun OnboardingOverlay(
                         }
                     )
                 }
-                SetupFooter(
-                    hero = step == OnboardingStep.Intro,
-                    label = setupPrimaryLabel(step, strings, youtubeMusicCopy, youtubeMusicAccount != null, youtubeMusicError != null),
-                    accent = accent,
-                    enabled = setupPrimaryEnabled(step, selected.size, youtubeMusic),
-                    skipLabel = setupSkipLabel(step, selected.size, strings, youtubeMusicCopy, youtubeMusicAccount != null),
-                    onPrimary = advance,
-                    onSkip = { if (step == OnboardingStep.Taste) step = step.next() else finish() }
-                )
+                if (!layout.sideActions) footer(false)
+            }
+            SetupSideActions(visible = layout.sideActions, sideStart = layout.sideStart, animated = animated) {
+                footer(true)
             }
             if (youtubeMusic.showLogin) {
                 SetupYoutubeMusicLogin(
@@ -320,6 +338,81 @@ internal fun OnboardingOverlay(
 
 private fun <T> setupMotion(animated: Boolean, spec: AnimationSpec<T>): AnimationSpec<T> =
     if (animated) spec else snap()
+
+private class SetupSideLayout(
+    val sideActions: Boolean,
+    val sideStart: Dp,
+    val contentStart: Dp,
+    val sideActionsShown: Boolean
+)
+
+@Composable
+private fun rememberSetupSideLayout(maxWidth: Dp, step: OnboardingStep, animated: Boolean): SetupSideLayout {
+    val tvMode = LocalLevyraTvMode.current
+    val sideStart = ((maxWidth - SetupContentMaxWidth - SetupSideActionsWidth) / 2).coerceAtLeast(0.dp)
+    val sideActions = tvMode && step != OnboardingStep.Intro && sideStart >= SetupTvSafeInset
+    val centered = ((maxWidth - SetupContentMaxWidth) / 2).coerceAtLeast(0.dp)
+    val contentTarget = if (sideActions) sideStart else centered
+    val contentSlide by animateDpAsState(
+        targetValue = contentTarget,
+        animationSpec = setupMotion(animated && tvMode, tween(520)),
+        label = "setup-content-start"
+    )
+    var sideActionsShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(sideActions) { if (sideActions) sideActionsShown = true }
+    return SetupSideLayout(
+        sideActions = sideActions,
+        sideStart = sideStart,
+        contentStart = if (tvMode) contentSlide else contentTarget,
+        sideActionsShown = sideActionsShown
+    )
+}
+
+@Composable
+private fun BoxScope.SetupSideActions(
+    visible: Boolean,
+    sideStart: Dp,
+    animated: Boolean,
+    content: @Composable () -> Unit
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(if (animated) 320 else 0, delayMillis = if (animated) 200 else 0)),
+        exit = fadeOut(tween(if (animated) 160 else 0)),
+        modifier = Modifier
+            .align(Alignment.CenterStart)
+            .padding(start = sideStart + SetupContentMaxWidth)
+            .width(SetupSideActionsWidth)
+            .navigationBarsPadding()
+            .padding(start = 24.dp, end = SetupTvSafeInset)
+    ) {
+        content()
+    }
+}
+
+private class SetupFooterModel(
+    val hero: Boolean,
+    val label: String,
+    val enabled: Boolean,
+    val skipLabel: String?
+)
+
+private fun setupFooterModel(
+    step: OnboardingStep,
+    strings: LevyraStrings,
+    youtubeMusicCopy: OnboardingYoutubeMusicCopy,
+    youtubeMusic: YoutubeMusicAccountUiState,
+    selectedCount: Int
+): SetupFooterModel {
+    val connected = youtubeMusic.active != null
+    val failed = youtubeMusic.error != null && !connected && !youtubeMusic.restoring
+    return SetupFooterModel(
+        hero = step == OnboardingStep.Intro,
+        label = setupPrimaryLabel(step, strings, youtubeMusicCopy, connected, failed),
+        enabled = setupPrimaryEnabled(step, selectedCount, youtubeMusic),
+        skipLabel = setupSkipLabel(step, selectedCount, strings, youtubeMusicCopy, connected)
+    )
+}
 
 @Composable
 private fun rememberSetupIntroLevel(step: OnboardingStep, animated: Boolean): State<Float> =
@@ -1578,26 +1671,43 @@ private fun setupLinkGlow(phase: Float?, index: Int): Float =
 
 private const val SetupLinkDots = 5
 
+private class SetupFooterFocus {
+    val primary = FocusRequester()
+    val skip = FocusRequester()
+    var primaryFocused by mutableStateOf(false)
+}
+
+@Composable
+private fun rememberSetupFooterFocus(claimFocus: Boolean, enabled: Boolean, skipAvailable: Boolean): SetupFooterFocus {
+    val focus = remember { SetupFooterFocus() }
+    val focusedBeforeChange = focus.primaryFocused
+    LaunchedEffect(claimFocus) { if (claimFocus) focus.primary.requestFocus() }
+    LaunchedEffect(enabled) { if (!enabled && focusedBeforeChange && skipAvailable) focus.skip.requestFocus() }
+    return focus
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SetupFooter(
-    hero: Boolean,
-    label: String,
+    model: SetupFooterModel,
     accent: Color,
-    enabled: Boolean,
-    skipLabel: String?,
+    side: Boolean,
+    claimFocus: Boolean,
     onPrimary: () -> Unit,
     onSkip: () -> Unit
 ) {
+    val hero = model.hero
+    val skipLabel = model.skipLabel?.takeUnless { hero }
+    val focus = rememberSetupFooterFocus(claimFocus, model.enabled, skipLabel != null)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 12.dp),
+            .padding(horizontal = if (side) 0.dp else 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Button(
             onClick = onPrimary,
-            enabled = enabled,
+            enabled = model.enabled,
             shapes = if (hero) ButtonDefaults.shapes(shape = CircleShape, pressedShape = CircleShape) else ButtonDefaults.shapes(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = if (hero) SetupLavender else accent,
@@ -1605,21 +1715,46 @@ private fun SetupFooter(
                 disabledContainerColor = SetupVeil.copy(alpha = 0.10f),
                 disabledContentColor = SetupMuted
             ),
-            contentPadding = PaddingValues(horizontal = 28.dp),
+            contentPadding = PaddingValues(horizontal = if (side) 20.dp else 28.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
-
+                .focusRequester(focus.primary)
+                .onFocusChanged { focus.primaryFocused = it.isFocused }
         ) {
-            Text(text = label, fontSize = 17.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Spacer(modifier = Modifier.width(8.dp))
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(22.dp))
+            SetupPrimaryLabel(model.label, side)
         }
-        if (!hero) Box(modifier = Modifier.height(48.dp), contentAlignment = Alignment.Center) {
-            if (skipLabel != null) {
-                TextButton(onClick = onSkip) {
-                    Text(skipLabel, color = SetupMuted, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                }
+        if (!hero) SetupSkipAction(skipLabel, side, focus.skip, onSkip)
+    }
+}
+
+@Composable
+private fun RowScope.SetupPrimaryLabel(label: String, side: Boolean) {
+    Text(
+        text = label,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Black,
+        textAlign = if (side) TextAlign.Center else TextAlign.Unspecified,
+        maxLines = if (side) 2 else 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = if (side) Modifier.weight(1f, fill = false) else Modifier
+    )
+    Spacer(modifier = Modifier.width(8.dp))
+    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(22.dp))
+}
+
+@Composable
+private fun SetupSkipAction(label: String?, side: Boolean, focus: FocusRequester, onSkip: () -> Unit) {
+    Box(modifier = if (side) Modifier.heightIn(min = 48.dp) else Modifier.height(48.dp), contentAlignment = Alignment.Center) {
+        if (label != null) {
+            TextButton(onClick = onSkip, modifier = Modifier.focusRequester(focus)) {
+                Text(
+                    label,
+                    color = SetupMuted,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = if (side) TextAlign.Center else TextAlign.Unspecified
+                )
             }
         }
     }

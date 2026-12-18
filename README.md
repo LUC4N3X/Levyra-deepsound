@@ -8,7 +8,7 @@
 
 # Levyra
 
-**A music player for Android, Windows and Linux that plays what you stream and what you already own.**
+**A music player for Android, Android TV, Windows and Linux that plays what you stream and what you already own.**
 
 Play streamed tracks and local files from one library, with offline downloads and synced lyrics. You don't need a Levyra account, and there are no ads or telemetry.
 
@@ -144,6 +144,7 @@ I maintain the project independently alongside contributors who translate the ap
 - **Unison** shared listening over local Wi-Fi
 - On-device listening stats and **Rewind** recaps, with optional Last.fm and ListenBrainz scrobbling
 - Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
+- Android TV mode in the same APK, with side navigation, a full-screen player and a visible focus ring for the remote. It turns on by itself on a TV, and Settings can set it to Always or Never.
 - Desktop always-on-top mini player, `levyra://` deep links, global media keys and MPRIS
 - In-app updates on Android GitHub builds and SHA-256 verified updates on Windows
 

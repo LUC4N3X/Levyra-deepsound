@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video na may label mula sa YouTube</string>
     <string name="ai_filter_source_user">Minarkahan mo</string>
     <string name="ai_filter_skipped">Nilaktawan ng AI Music Filter</string>
+    <string name="tv_mode_title">TV interface</string>
+    <string name="tv_mode_subtitle">Side menu, pag-navigate gamit ang remote, at player na gawa para sa malaking screen</string>
+    <string name="tv_mode_auto">Awtomatiko</string>
+    <string name="tv_mode_always">Palagi</string>
+    <string name="tv_mode_never">Hindi kailanman</string>
 </resources>

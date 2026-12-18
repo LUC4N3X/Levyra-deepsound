@@ -88,6 +88,7 @@ import com.luc4n3x.levyra.ui.LevyraAdaptiveCardDeep
 import com.luc4n3x.levyra.ui.LevyraAdaptiveHairline
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.levyraPressable
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.formatLibraryDuration
 import com.luc4n3x.levyra.ui.theme.LevyraBlack
@@ -681,7 +682,7 @@ private fun MixLabSliderSection(
                 activeTrackColor = LevyraCyan,
                 inactiveTrackColor = LevyraPlayerDesign.TrackInactive
             ),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.levyraSliderFocus().fillMaxWidth()
         )
         Row(
             modifier = Modifier.fillMaxWidth(),

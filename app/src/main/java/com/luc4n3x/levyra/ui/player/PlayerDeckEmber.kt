@@ -74,6 +74,7 @@ import com.luc4n3x.levyra.ui.components.LevyraPlayPauseGlyph
 import com.luc4n3x.levyra.ui.components.LevyraPressScale
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.PlayerIcon
+import com.luc4n3x.levyra.ui.components.levyraKeySeekable
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.playerMix
@@ -528,6 +529,7 @@ internal fun EmberWaveSeek(
                     }
                 }
             }
+            .levyraKeySeekable(positionMs, durationMs, interactionKey, onSeek)
             .pointerInput(interactionKey, enabled) {
                 if (!enabled) return@pointerInput
                 detectTapGestures { offset -> onSeek((offset.x / size.width).coerceIn(0f, 1f)) }

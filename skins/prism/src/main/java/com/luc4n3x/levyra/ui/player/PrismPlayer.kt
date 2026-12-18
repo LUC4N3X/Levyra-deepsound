@@ -29,6 +29,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.PrismPlayDisc
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
 import com.luc4n3x.levyra.ui.components.formatSeekbarMillis
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.*
 
@@ -162,7 +163,6 @@ private fun PrismModeButton(icon: ImageVector, label: String, active: Boolean, o
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier, playing: Boolean = true) {
     if (LevyraIsAtelier) {
@@ -197,6 +197,12 @@ internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, 
         IvorySeekbar(positionMs, bufferedMs, durationMs, onSeek, modifier)
         return
     }
+    PrismDefaultSeekbar(positionMs, bufferedMs, durationMs, onSeek, modifier)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PrismDefaultSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier) {
     var dragging by remember(durationMs) { mutableStateOf<Float?>(null) }
     val fraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val sliderState = rememberSliderState(value = dragging ?: fraction, trackRange = 0f..1f)
@@ -207,7 +213,7 @@ internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, 
         Slider(
             state = sliderState, onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let(onSeek); dragging = null },
-            enabled = durationMs > 0L, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
+            enabled = durationMs > 0L, modifier = Modifier.levyraSliderFocus().fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
             thumb = { Box(Modifier.size(if (dragging != null) 18.dp else 12.dp).clip(CircleShape).background(LevyraText)) },
             track = { state ->
                 Box(Modifier.fillMaxWidth().height(PrismDesign.seekbarHeight).clip(trackShape).background(PrismAccent.Hairline)) {

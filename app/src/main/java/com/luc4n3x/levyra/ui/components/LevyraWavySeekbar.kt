@@ -54,7 +54,8 @@ fun LevyraWavySeekbar(
     activeColor: Color,
     inactiveColor: Color,
     onSeek: (Float) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    interactionKey: Any? = null
 ) {
     var dragFraction by remember { mutableStateOf<Float?>(null) }
     val latestOnSeek by rememberUpdatedState(onSeek)
@@ -87,6 +88,7 @@ fun LevyraWavySeekbar(
                     true
                 }
             }
+            .levyraKeySeekable(positionMs, durationMs, interactionKey, latestOnSeek)
             .pointerInput(durationMs) {
                 detectTapGestures { offset ->
                     if (durationMs > 0L) latestOnSeek((offset.x / size.width).coerceIn(0f, 1f))

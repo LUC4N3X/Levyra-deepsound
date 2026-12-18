@@ -80,6 +80,7 @@ import com.luc4n3x.levyra.ui.InstantArtworkPlaceholder
 import com.luc4n3x.levyra.ui.PlayerDarkSurface
 import com.luc4n3x.levyra.ui.artwork.SeamlessArtworkImage
 import com.luc4n3x.levyra.ui.components.PlayerIcon
+import com.luc4n3x.levyra.ui.components.levyraPointerOnly
 import com.luc4n3x.levyra.ui.playerMix
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
 import com.luc4n3x.levyra.ui.theme.LevyraSegment
@@ -281,6 +282,7 @@ private fun PlayerSheetScrim(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = 0.56f))
+                .levyraPointerOnly()
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.rememberSpotifyCoverTone
 import com.luc4n3x.levyra.ui.components.LevyraLoadingIndicator
 import com.luc4n3x.levyra.ui.components.PlayerControlLabels
@@ -218,7 +219,7 @@ internal fun SpotifySeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long
         Slider(
             state = sliderState, onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let(onSeek); dragging = null },
-            enabled = durationMs > 0L, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
+            enabled = durationMs > 0L, modifier = Modifier.levyraSliderFocus().fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = seekLabel },
             thumb = { Box(Modifier.size(if (dragging != null) 16.dp else 12.dp).clip(CircleShape).background(Color.White)) },
             track = { state ->
                 Box(Modifier.fillMaxWidth().height(4.dp).clip(shape).background(Color.White.copy(alpha = 0.3f))) {

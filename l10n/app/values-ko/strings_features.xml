@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube에서 표시한 동영상</string>
     <string name="ai_filter_source_user">내가 표시함</string>
     <string name="ai_filter_skipped">AI 음악 필터가 건너뜀</string>
+    <string name="tv_mode_title">TV 인터페이스</string>
+    <string name="tv_mode_subtitle">사이드 메뉴, 리모컨 탐색, 큰 화면에 맞춘 플레이어</string>
+    <string name="tv_mode_auto">자동</string>
+    <string name="tv_mode_always">항상</string>
+    <string name="tv_mode_never">사용 안 함</string>
 </resources>

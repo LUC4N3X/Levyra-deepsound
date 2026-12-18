@@ -1493,4 +1493,11 @@
     <string name="ai_filter_source_youtube_video">Video labeled by YouTube</string>
     <string name="ai_filter_source_user">Marked by you</string>
     <string name="ai_filter_skipped">Skipped by AI Music Filter</string>
+
+    <!-- TvMode -->
+    <string name="tv_mode_title">TV interface</string>
+    <string name="tv_mode_subtitle">Side menu, remote control navigation and a player made for the big screen</string>
+    <string name="tv_mode_auto">Automatic</string>
+    <string name="tv_mode_always">Always</string>
+    <string name="tv_mode_never">Never</string>
 </resources>

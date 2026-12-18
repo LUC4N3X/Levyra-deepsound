@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">ویدیوی برچسب‌خورده توسط YouTube</string>
     <string name="ai_filter_source_user">علامت‌گذاری‌شده توسط تو</string>
     <string name="ai_filter_skipped">توسط فیلتر موسیقی هوش مصنوعی رد شد</string>
+    <string name="tv_mode_title">رابط تلویزیون</string>
+    <string name="tv_mode_subtitle">منوی کناری، پیمایش با کنترل و پخش‌کننده‌ای برای صفحهٔ بزرگ</string>
+    <string name="tv_mode_auto">خودکار</string>
+    <string name="tv_mode_always">همیشه</string>
+    <string name="tv_mode_never">هرگز</string>
 </resources>

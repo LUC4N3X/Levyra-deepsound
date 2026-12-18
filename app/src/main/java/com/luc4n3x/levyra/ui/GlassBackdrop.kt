@@ -1,6 +1,5 @@
 package com.luc4n3x.levyra.ui
 
-import android.app.ActivityManager
 import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.Shader as AndroidShader
 import android.graphics.RuntimeShader
@@ -66,6 +65,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toIntSize
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 import kotlin.math.ceil
@@ -319,9 +319,7 @@ private const val LegacyGlassIntervalMs = 240L
 fun rememberGlassBlurAllowed(): Boolean {
     if (!LocalLevyraVisualCapabilities.current.heavyBlur) return false
     val context = LocalContext.current.applicationContext
-    val lowRam = remember(context) {
-        context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
-    }
+    val lowRam = remember(context) { context.isMemoryConstrainedDevice() }
     val powerSave = rememberPowerSaveMode()
     return !lowRam && !powerSave
 }

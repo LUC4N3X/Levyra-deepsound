@@ -103,6 +103,7 @@ import com.luc4n3x.levyra.domain.MiniTypography
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.components.LevyraBackButton
 import com.luc4n3x.levyra.ui.components.levyraPressable
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.MiniPlayerStudioCopy
 import com.luc4n3x.levyra.ui.i18n.MiniStudioText
@@ -1012,7 +1013,7 @@ internal fun MiniStudioSlider(
                 dragValue = null
             },
             enabled = adjustable,
-            modifier = Modifier
+            modifier = Modifier.levyraSliderFocus()
                 .fillMaxWidth()
                 .semantics { contentDescription = title }
         )

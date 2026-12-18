@@ -24,6 +24,9 @@ caused real regressions.
 - Composing full Home under the onboarding overlay pushed low-RAM phones into
   lmkd kills; gate heavy screens on onboarding end.
 - Low-RAM devices: Coil RGB_565 and no smart crop below a 256 MB large heap.
+- Low-RAM decisions read `isMemoryConstrainedDevice()`, not
+  `ActivityManager.isLowRamDevice` alone: it also covers TVs with 2.5 GB or
+  less, where the OEM-set low-RAM flag is not guaranteed.
 - Cold start: an `activity-alias` launcher instead of a trampoline activity
   halved cold start on the test phone.
 - Startup baseline profile comes only from the startup journey; the release

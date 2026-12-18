@@ -316,6 +316,10 @@ fun PremiumSeekbar(
                         }
                     }
                 }
+                .levyraKeySeekable(positionMs, durationMs, interactionKey) { targetFraction ->
+                    pendingSeekFraction = targetFraction
+                    onSeekTo(seekbarSeekMillis(targetFraction, durationMs))
+                }
                 .pointerInput(durationMs, interactionKey) {
                     detectTapGestures { offset ->
                         if (durationMs > 0L && size.width > 0) {

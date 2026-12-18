@@ -3,10 +3,20 @@ package com.luc4n3x.levyra.data.hqaudio
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.ChildHandle
+import kotlinx.coroutines.ChildJob
+import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.InternalCoroutinesApi
+import kotlinx.coroutines.InternalForInheritanceCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
@@ -491,5 +501,85 @@ class HighQualityLosslessPriorityTest {
         assertNull(resolver.cachedSelection("key"))
         val retry = resolver.resolveNow()
         assertEquals("jiosaavn", (retry as HighQualityResolution.Selected).stream.providerId)
+    }
+
+    @Test
+    fun aFailureReportedWhileTheLookupSettlesDoesNotServeTheSameStreamAgain() {
+        val monochrome = losslessProvider("monochrome") { ProviderStreamOutcome.Resolved(flacStream(it)) }
+        val retry = CompletableDeferred<Deferred<HighQualityResolution>>()
+        lateinit var resolver: HighQualityAudioResolver
+        val settling = SettlingJob(SupervisorJob()) {
+            resolver.reportPlaybackFailure("key", "monochrome-1", "HTTP 429", "monochrome")
+            retry.complete(resolver.begin("key", query()))
+        }
+        val lookupScope = CoroutineScope(Dispatchers.Default + settling)
+        resolver = HighQualityAudioResolver(
+            providers = listOf(monochrome, jioSaavn()),
+            mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
+            scope = lookupScope
+        ).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
+
+        try {
+            resolver.begin("key", query())
+            val resolution = runBlocking { resolver.await(withTimeout(5_000L) { retry.await() }, 5_000L) }
+            assertEquals("jiosaavn", (resolution as HighQualityResolution.Selected).stream.providerId)
+        } finally {
+            lookupScope.cancel()
+        }
+    }
+
+    @Test
+    fun aFailureOfAnotherProviderKeepsTheLookupThatJustFinished() {
+        val monochrome = losslessProvider("monochrome") { ProviderStreamOutcome.Resolved(flacStream(it)) }
+        val backup = losslessProvider("backup") { awaitCancellation() }
+        val retry = CompletableDeferred<Deferred<HighQualityResolution>>()
+        lateinit var resolver: HighQualityAudioResolver
+        val settling = SettlingJob(SupervisorJob()) {
+            resolver.reportPlaybackFailure("key", "backup-1", "offline export", "backup")
+            retry.complete(resolver.begin("key", query()))
+        }
+        val lookupScope = CoroutineScope(Dispatchers.Default + settling)
+        resolver = HighQualityAudioResolver(
+            providers = listOf(monochrome, backup, jioSaavn()),
+            mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
+            scope = lookupScope
+        ).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
+
+        try {
+            val lookup = resolver.begin("key", query())
+            val joined = runBlocking { withTimeout(5_000L) { retry.await() } }
+            assertSame(lookup, joined)
+            val resolution = runBlocking { resolver.await(joined, 5_000L) }
+            assertEquals("monochrome", (resolution as HighQualityResolution.Selected).stream.providerId)
+        } finally {
+            lookupScope.cancel()
+        }
+    }
+
+    @Suppress("DEPRECATION_ERROR")
+    @OptIn(InternalCoroutinesApi::class, InternalForInheritanceCoroutinesApi::class)
+    private class SettlingJob(
+        private val owner: CompletableJob,
+        private val onFirstLookupSettled: () -> Unit
+    ) : Job by owner {
+        private val notified = AtomicBoolean()
+
+        @Suppress("UNCHECKED_CAST")
+        override fun <E : CoroutineContext.Element> get(key: CoroutineContext.Key<E>): E? = if (key === Job) this as E else null
+
+        override fun <R> fold(initial: R, operation: (R, CoroutineContext.Element) -> R): R = operation(initial, this)
+
+        override fun minusKey(key: CoroutineContext.Key<*>): CoroutineContext = if (key === Job) EmptyCoroutineContext else this
+
+        override fun attachChild(child: ChildJob): ChildHandle {
+            val handle = owner.attachChild(child)
+            if (child !is Deferred<*>) return handle
+            return object : ChildHandle by handle {
+                override fun dispose() {
+                    handle.dispose()
+                    if (notified.compareAndSet(false, true)) onFirstLookupSettled()
+                }
+            }
+        }
     }
 }

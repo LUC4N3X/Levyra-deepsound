@@ -81,6 +81,7 @@ import com.luc4n3x.levyra.ui.i18n.AutoMixLabel
 import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.autoMixCopy
+import com.luc4n3x.levyra.ui.tv.LevyraOverlayVisibility
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 import java.util.Locale
 import kotlin.math.abs
@@ -90,9 +91,9 @@ import kotlin.math.roundToInt
 private class LaneMarker(val seconds: Double, val color: Color)
 
 @Composable
-internal fun AutoMixStudioHost(viewModel: LevyraViewModel, enter: EnterTransition, exit: ExitTransition) {
+internal fun AutoMixStudioHost(viewModel: LevyraViewModel, enter: EnterTransition, exit: ExitTransition, zIndex: Float) {
     val open by viewModel.showAutoMixStudio.collectAsStateWithLifecycle()
-    AnimatedVisibility(visible = open, enter = enter, exit = exit) {
+    LevyraOverlayVisibility(visible = open, zIndex = zIndex, enter = enter, exit = exit) {
         val uiState = viewModel.state.collectAsStateWithLifecycle()
         AutoMixStudioScreen(
             autoMixEnabled = uiState.value.audioSettings.autoMixEnabled,

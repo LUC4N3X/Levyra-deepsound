@@ -48,7 +48,7 @@ fun Modifier.levyraPressable(
         animationSpec = LevyraMotion.physics(animationsEnabled, LevyraMotion.press),
         label = "levyra-press"
     )
-    val indication = if (animationsEnabled) null else LocalIndication.current
+    val indication = if (animationsEnabled) LevyraFocusIndication else LocalIndication.current
     val currentOnClick by rememberUpdatedState(onClick)
     val currentOnLongClick by rememberUpdatedState(onLongClick)
     val currentHaptic by rememberUpdatedState(haptic)

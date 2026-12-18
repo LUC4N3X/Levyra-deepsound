@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.luc4n3x.levyra.desktop.app.state.MoodsUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.Artwork
+import com.luc4n3x.levyra.desktop.app.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.desktop.app.ui.components.hoverLift
 import com.luc4n3x.levyra.desktop.app.ui.components.animateHoverLift
 import com.luc4n3x.levyra.desktop.app.ui.components.ExpressiveSectionHeader
@@ -217,7 +218,7 @@ private fun BrowseCard(title: String, artworkUrl: String, accent: Pair<Color, Co
             .clip(TileShape)
             .background(Brush.linearGradient(listOf(lerp(start, Color.Black, 0.18f), lerp(end, Color.Black, 0.38f))))
             .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = LevyraFocusIndication, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = title }
     ) {
         TiltedCover(

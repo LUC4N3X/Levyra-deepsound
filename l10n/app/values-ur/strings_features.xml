@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">YouTube کی لیبل کردہ ویڈیو</string>
     <string name="ai_filter_source_user">آپ نے نشان لگایا</string>
     <string name="ai_filter_skipped">اے آئی میوزک فلٹر نے چھوڑ دیا</string>
+    <string name="tv_mode_title">ٹی وی انٹرفیس</string>
+    <string name="tv_mode_subtitle">سائیڈ مینو، ریموٹ سے نیویگیشن اور بڑی اسکرین کے لیے بنا پلیئر</string>
+    <string name="tv_mode_auto">خودکار</string>
+    <string name="tv_mode_always">ہمیشہ</string>
+    <string name="tv_mode_never">کبھی نہیں</string>
 </resources>

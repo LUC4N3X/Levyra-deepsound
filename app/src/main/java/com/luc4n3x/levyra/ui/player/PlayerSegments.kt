@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.max
+import com.luc4n3x.levyra.ui.components.LevyraFocusIndication
 import com.luc4n3x.levyra.ui.components.PlayerIcon
 import com.luc4n3x.levyra.ui.theme.LevyraHapticAction
 import com.luc4n3x.levyra.ui.theme.LevyraHaptics
@@ -117,8 +118,8 @@ private fun segmentCorner(innerCorner: Dp, squished: Boolean): Dp =
 private fun segmentAlpha(enabled: Boolean): Float = if (enabled) 1f else DisabledSegmentAlpha
 
 @Composable
-private fun segmentIndication(animated: Boolean): Indication? =
-    if (animated) null else LocalIndication.current
+private fun segmentIndication(animated: Boolean): Indication =
+    if (animated) LevyraFocusIndication else LocalIndication.current
 
 private fun LevyraHaptics.performOptional(action: LevyraHapticAction?) {
     if (action != null) perform(action)

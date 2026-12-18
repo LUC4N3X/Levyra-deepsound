@@ -1,7 +1,6 @@
 package com.luc4n3x.levyra.player
 
 import android.annotation.SuppressLint
-import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
@@ -31,6 +30,7 @@ import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.locallibrary.isLocalArtworkModel
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkLoader
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
+import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import java.io.FileNotFoundException
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -255,7 +255,7 @@ internal class LevyraSessionBitmapLoader(
         fun create(context: Context, scope: CoroutineScope): LevyraSessionBitmapLoader {
             val appContext = context.applicationContext
             LevyraArtworkCache.configure(appContext)
-            val lowRam = appContext.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+            val lowRam = appContext.isMemoryConstrainedDevice()
             val limitPx = sessionArtworkLimitPx(
                 media3LimitPx = MediaSession.getBitmapDimensionLimit(appContext),
                 frameworkLimitPx = frameworkMetadataBitmapLimitPx(context),

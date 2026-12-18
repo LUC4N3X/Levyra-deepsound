@@ -1407,4 +1407,9 @@
     <string name="ai_filter_source_youtube_video">Video von YouTube gekennzeichnet</string>
     <string name="ai_filter_source_user">Von dir markiert</string>
     <string name="ai_filter_skipped">Vom KI-Musikfilter übersprungen</string>
+    <string name="tv_mode_title">TV-Oberfläche</string>
+    <string name="tv_mode_subtitle">Seitenmenü, Bedienung per Fernbedienung und ein Player für den großen Bildschirm</string>
+    <string name="tv_mode_auto">Automatisch</string>
+    <string name="tv_mode_always">Immer</string>
+    <string name="tv_mode_never">Nie</string>
 </resources>

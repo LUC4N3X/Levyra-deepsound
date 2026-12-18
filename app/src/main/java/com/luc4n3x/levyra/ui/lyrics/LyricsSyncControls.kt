@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.data.MAX_LYRICS_OFFSET_MS
 import com.luc4n3x.levyra.data.MAX_LYRICS_TRACK_OFFSET_MS
 import com.luc4n3x.levyra.ui.components.LevyraExpressiveIconButton
+import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.i18n.LyricsSyncCopy
 import com.luc4n3x.levyra.ui.i18n.lyricsSyncCopy
@@ -383,7 +384,7 @@ private fun LyricsSyncTrackSlider(trackOffsetMs: Long, stateLabel: String, onSet
                 onSetTrack(snapped)
             }
         },
-        modifier = Modifier
+        modifier = Modifier.levyraSliderFocus()
             .fillMaxWidth()
             .semantics { stateDescription = stateLabel }
     )

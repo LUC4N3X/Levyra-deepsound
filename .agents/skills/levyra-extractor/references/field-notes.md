@@ -119,3 +119,4 @@ Verified lessons from resolver, catalog and provider work.
 - `StreamInfo.isSyntheticContentDisclosed` reads the `next` response the
   extractor already downloads, so it adds no request. Related and radio rows have
   no badge, so a track is classified only once it is resolved.
+- A `Deferred` reports `isCompleted` before its `invokeOnCompletion` handlers run. A map cleaned only by such a handler can still hand out the settled lookup, so any path that invalidates a result must drop the settled entry itself. To test that window, wrap the parent `Job` and act in the `ChildHandle.dispose` of the child: it runs between the two (PR #1632).
