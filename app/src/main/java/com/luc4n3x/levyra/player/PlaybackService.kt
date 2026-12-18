@@ -1417,7 +1417,10 @@ class PlaybackService : MediaLibraryService() {
                     _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
                     liveRadioPausedAtMs = C.TIME_UNSET
                     liveRadioReconnectJob?.cancel()
-                    if (isLiveRadioMediaItem(mediaItem) && mediaItem?.mediaMetadata?.artworkUri?.scheme != "file") {
+                    val artwork = mediaItem?.mediaMetadata?.artworkUri
+                    if (isLiveRadioMediaItem(mediaItem) && artwork?.scheme != "file" &&
+                        !isLiveRadioCachedLogo(artwork?.toString().orEmpty())
+                    ) {
                         refreshLiveRadioStationLogo(mediaItem?.mediaId.orEmpty())
                     }
                 }

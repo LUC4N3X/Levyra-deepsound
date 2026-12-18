@@ -30,6 +30,7 @@ import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.data.locallibrary.isLocalArtworkModel
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkLoader
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
+import com.luc4n3x.levyra.feature.radio.isLiveRadioArtworkContentUri
 import com.luc4n3x.levyra.isMemoryConstrainedDevice
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -288,4 +289,5 @@ internal class LevyraSessionBitmapLoader(
 }
 
 internal fun isLiveRadioCachedLogo(model: String): Boolean =
-    model.startsWith("file:/") && "/cache/live-radio-artwork/" in model && ".." !in model
+    isLiveRadioArtworkContentUri(model) ||
+        model.startsWith("file:/") && "/cache/live-radio-artwork/" in model && ".." !in model
