@@ -452,7 +452,7 @@
    "genre": "latino",
    "title": "OLIVIA LA FLAKA",
    "artist": "Natanael Cano, Tito Double P, Victor Mendivil, Ovi",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273340356d2fc73f7acae0174bb",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cced381930e69a351db530ae",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/9fd6a197fc2c4ae48c10ab9e0bd5caad.cnvs.mp4",
    "spotifyTrackId": "6756nr1dYiw5aNLSgIHNOI",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ddb3e473c29405f73e9c1a151fee6cb6e98d108c"
@@ -488,9 +488,9 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b4a2c7c890500423c37e29e33104434187604f29"
   },
   {
-   "id": "levyra-fe21adc3edd1dbc504be",
+   "id": "levyra-83bba15a7971e53a62f3",
    "genre": "reggaeton",
-   "title": "GS2 VOL 2",
+   "title": "GS VOL 2",
    "artist": "Feid, Alvaro Diaz",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273689d43224380e401618adfcb",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/23dce8fb8dc14fa9a717af41c33e7578.cnvs.mp4",
@@ -2265,6 +2265,15 @@
    "spotifyTrackId": "3lTdjfpGVeYLeHfrczXw1a"
   },
   {
+   "id": "levyra-1e01f8c087dfc964ce7f",
+   "genre": "fr-rap",
+   "title": "Azul",
+   "artist": "Rim'K",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273d1a9946824f432db49740c03",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2eh8cEKZk4VeruUrGq748D/video/5d283393612543bab60adbd55ba253a5.cnvs.mp4",
+   "spotifyTrackId": "1O2r56wYzCjZx37RrmNeUh"
+  },
+  {
    "id": "levyra-40f1e955154d74b8dd72",
    "genre": "fr-rap",
    "title": "Romanée-Conti",
@@ -2299,6 +2308,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e64aa4775427a9378c956975",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1HH5TlkjRt2FG8dpkWNm5j/video/9471780d471b4471a4118f8fe0ec58a5.cnvs.mp4",
    "spotifyTrackId": "0NR5H4HrfumuitEGiinO3w"
+  },
+  {
+   "id": "levyra-2c6c4b5ea8b952cdd95d",
+   "genre": "fr-rap",
+   "title": "Vampire",
+   "artist": "Favé",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27307d7aab0ec97724ec90be5b0",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/6d23725a952344119510609907e92981.cnvs.mp4",
+   "spotifyTrackId": "1S3eOCasyIupyUZJrkMGla"
   },
   {
    "id": "levyra-64b44114a19c3b5975a6",
@@ -2391,6 +2409,15 @@
    "spotifyTrackId": "0Pzj0gmw5dV33T7JXdOX6f"
   },
   {
+   "id": "levyra-b9d4bc303e01d32863b1",
+   "genre": "de-rap",
+   "title": "Keine reichen Kinder",
+   "artist": "Capital Bra, Samra",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27304378fd08f3230133f44f0c8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/4526f8c75e96422a8c919ba6b42704ff.cnvs.mp4",
+   "spotifyTrackId": "22KbVVqM2uVfQjWEO1WxWl"
+  },
+  {
    "id": "levyra-4a304c8a71bc7ee7ec6e",
    "genre": "de-rap",
    "title": "So So Def II",
@@ -2481,10 +2508,10 @@
    "spotifyTrackId": "2vaQ2nBEbeA1s7t4t12gyi"
   },
   {
-   "id": "levyra-2d9bca2cc9c6e9110317",
+   "id": "levyra-1cada5020d9131b3ed4f",
    "genre": "de-rap",
    "title": "Labelboss",
-   "artist": "Kurdo, Zkr",
+   "artist": "Kurdo, Zkr, Chahid",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736cb8a5fed711edf1ea51dbee",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/1yIifIA91WgmfzBcjbQB8i/video/3ee03c1b4ed64363b1d2978d7f3c1555.cnvs.mp4",
    "spotifyTrackId": "2e1z2byUqyhSufmrQFWWV3"
