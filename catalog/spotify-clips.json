@@ -668,24 +668,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/996766a8ff70e5a277cbae88259a7396349005a7"
   },
   {
-   "id": "levyra-086200ba0141862027cb",
+   "id": "levyra-4c2f2716d4079ebdc95a",
    "genre": "rnb",
-   "title": "On Me",
-   "artist": "USHER",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273309273da6b806f6324359e54",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/23zg3TcAtWQy7J6upgbUnj/video/ff3722c636ee40e7868d117d39244445.cnvs.mp4",
-   "spotifyTrackId": "5NR4YjS8uoKOCA0AUFon86",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/4809c25b5bb96921bd06badb71ecf3565d861cb5"
-  },
-  {
-   "id": "levyra-1082b2849965ae5d79cb",
-   "genre": "rnb",
-   "title": "MSG (feat. SZA)",
-   "artist": "Don Toliver, SZA",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737daa0908e25a26eb577f6f26",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/de24e8dcb3a34fe3bc307864fc6db3df.cnvs.mp4",
-   "spotifyTrackId": "2CFsjQ7l5naH1TDFchGMgy",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/504ba08a61009114a1db1b7f610d000ca81284a9"
+   "title": "Won't Force You",
+   "artist": "Jai'Len Josey",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c9056688226b48159cebda17",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1BAN8UUSAMDeNfP1Wo5WWr/video/3bda97cf4e894ef3ac8faa569d30767c.cnvs.mp4",
+   "spotifyTrackId": "4c7awiaRsAal1uZXPDbpBr",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c3d6c7ea9e5257994c15982e7363c4fe573bb8b3"
   },
   {
    "id": "levyra-11fa46dd463b509c5b20",
@@ -698,6 +688,26 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2e99ab678e6ff4db09b7fe51009f19fb073914c7"
   },
   {
+   "id": "levyra-1082b2849965ae5d79cb",
+   "genre": "rnb",
+   "title": "MSG (feat. SZA)",
+   "artist": "Don Toliver, SZA",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737daa0908e25a26eb577f6f26",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/de24e8dcb3a34fe3bc307864fc6db3df.cnvs.mp4",
+   "spotifyTrackId": "2CFsjQ7l5naH1TDFchGMgy",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/504ba08a61009114a1db1b7f610d000ca81284a9"
+  },
+  {
+   "id": "levyra-0c920fe78c33b78b4a07",
+   "genre": "rnb",
+   "title": "After The Club",
+   "artist": "Odeal",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27314f4a3e90e0779e661558b36",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2BPwxhCvvcb8xDl8GWIjbh/video/3e51c46a07714d49ae4c0541489e4346.cnvs.mp4",
+   "spotifyTrackId": "5sy9yiJcr7XzxBMRdYeAcv",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1d260bb1428798f8dfc70b3a7d4114f0434c3e4f"
+  },
+  {
    "id": "levyra-7cc174159021a43fa5a0",
    "genre": "rnb",
    "title": "Fly U Out",
@@ -706,6 +716,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/a1f83c1bc0de4e4ba2dccb22b2663489.cnvs.mp4",
    "spotifyTrackId": "0J6kLqNvkt4IYOmyvOBiWA",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f5856d936719aaecbf77f8835ef7f47d1a55e1b4"
+  },
+  {
+   "id": "levyra-234e40846a2094038fdb",
+   "genre": "rnb",
+   "title": "I can’t be high around you anymore",
+   "artist": "FLO",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732803beb3ed94503f7d1fb379",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/1dc7598a13f346fabb76976bfbb6a689.cnvs.mp4",
+   "spotifyTrackId": "47SWX89TEMbqdL1CyAzDGb",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b4659015ab62308bcedffe927a96cae127542e18"
   },
   {
    "id": "levyra-8474c3e99ec60b60ccac",
@@ -718,14 +738,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f873c5091519c99f20677144abaef2c511204c8f"
   },
   {
-   "id": "levyra-0c920fe78c33b78b4a07",
+   "id": "levyra-086200ba0141862027cb",
    "genre": "rnb",
-   "title": "After The Club",
-   "artist": "Odeal",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27314f4a3e90e0779e661558b36",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2BPwxhCvvcb8xDl8GWIjbh/video/3e51c46a07714d49ae4c0541489e4346.cnvs.mp4",
-   "spotifyTrackId": "5sy9yiJcr7XzxBMRdYeAcv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/1d260bb1428798f8dfc70b3a7d4114f0434c3e4f"
+   "title": "On Me",
+   "artist": "USHER",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273309273da6b806f6324359e54",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/23zg3TcAtWQy7J6upgbUnj/video/ff3722c636ee40e7868d117d39244445.cnvs.mp4",
+   "spotifyTrackId": "5NR4YjS8uoKOCA0AUFon86",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/4809c25b5bb96921bd06badb71ecf3565d861cb5"
   },
   {
    "id": "levyra-c1396f8b32ba3af3d808",
@@ -748,36 +768,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/045cc7c3a7e2116a8d0635d04fda9abf6fd7fb95"
   },
   {
-   "id": "levyra-a80333dbdccdb66a5534",
-   "genre": "rnb",
-   "title": "Some of Your Love",
-   "artist": "PARTYNEXTDOOR",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273279b3e89d5c179aeb939f588",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2HPaUgqeutzr3jx5a9WyDV/video/21ce1a23ead24a3c9db48c86d0ab9552.cnvs.mp4",
-   "spotifyTrackId": "554p4ro2rs7dHqGPwQX67H",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/77b925286fc5582870fde3a5852b013f478935f6"
-  },
-  {
-   "id": "levyra-234e40846a2094038fdb",
-   "genre": "rnb",
-   "title": "I can’t be high around you anymore",
-   "artist": "FLO",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2732803beb3ed94503f7d1fb379",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/1dc7598a13f346fabb76976bfbb6a689.cnvs.mp4",
-   "spotifyTrackId": "47SWX89TEMbqdL1CyAzDGb",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b4659015ab62308bcedffe927a96cae127542e18"
-  },
-  {
-   "id": "levyra-e7e2ffe48a95bd423e56",
-   "genre": "rnb",
-   "title": "r u?",
-   "artist": "nomi.",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27301e189b0425446b855a65bf7",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/6d5e1af0aa8d4dc2889ce48b0874735e.cnvs.mp4",
-   "spotifyTrackId": "4WxZocojIggeAJJtDLAKHr",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2c29b2d7a2f357b2c27342abe97585e7de47bdba"
-  },
-  {
    "id": "levyra-a7af7859d4c8eb1d2de8",
    "genre": "rnb",
    "title": "options",
@@ -798,24 +788,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/4ae828c0a82ded8a67ae6de3cfc1f3fc40634729"
   },
   {
-   "id": "levyra-4c2f2716d4079ebdc95a",
+   "id": "levyra-a80333dbdccdb66a5534",
    "genre": "rnb",
-   "title": "Won't Force You",
-   "artist": "Jai'Len Josey",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c9056688226b48159cebda17",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1BAN8UUSAMDeNfP1Wo5WWr/video/3bda97cf4e894ef3ac8faa569d30767c.cnvs.mp4",
-   "spotifyTrackId": "4c7awiaRsAal1uZXPDbpBr",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c3d6c7ea9e5257994c15982e7363c4fe573bb8b3"
-  },
-  {
-   "id": "levyra-ffabdcd2de5829feaca4",
-   "genre": "rnb",
-   "title": "Juicy",
-   "artist": "Victoria Monét",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731fd2b883a4f4b2d35ee4ee03",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/4c5d63b1573c43c69f893c6ba09458b8.cnvs.mp4",
-   "spotifyTrackId": "64WK0FPVYNJkFsRFICD4kA",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aaf19d60c8ed5644b3d0b081c6baef39cf2743cf"
+   "title": "Some of Your Love",
+   "artist": "PARTYNEXTDOOR",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273279b3e89d5c179aeb939f588",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2HPaUgqeutzr3jx5a9WyDV/video/21ce1a23ead24a3c9db48c86d0ab9552.cnvs.mp4",
+   "spotifyTrackId": "554p4ro2rs7dHqGPwQX67H",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/77b925286fc5582870fde3a5852b013f478935f6"
   },
   {
    "id": "levyra-7d83828e8a51f365e9f5",
@@ -828,24 +808,34 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/60a928e92cd859ee7a9c2ca59a9c067c4ed3e819"
   },
   {
-   "id": "levyra-7505d8bd0d568e4b563f",
+   "id": "levyra-e7e2ffe48a95bd423e56",
    "genre": "rnb",
-   "title": "He Belongs",
-   "artist": "Jhené Aiko",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27349bd89da3bd906d2f8406875",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/e6ea9200a62e48b8ad08729b3f71b82e.cnvs.mp4",
-   "spotifyTrackId": "6jScFgIYIeBtgORD6sJ1CD",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/09658facf46857cf7d20b844bd557f1070d72766"
+   "title": "r u?",
+   "artist": "nomi.",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27301e189b0425446b855a65bf7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/6d5e1af0aa8d4dc2889ce48b0874735e.cnvs.mp4",
+   "spotifyTrackId": "4WxZocojIggeAJJtDLAKHr",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2c29b2d7a2f357b2c27342abe97585e7de47bdba"
   },
   {
-   "id": "levyra-5165c947d143124a89fb",
+   "id": "levyra-ffabdcd2de5829feaca4",
    "genre": "rnb",
-   "title": "HOT TUBS",
-   "artist": "Tyla",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27371b6298448489f77d1df30bd",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/d7bee5926c494f218b1d81ff4123859f.cnvs.mp4",
-   "spotifyTrackId": "21tv8Xg7cKJmyDE124jRDv",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f73670b2a9104d43de7cc10303d6517ec94c3731"
+   "title": "Juicy",
+   "artist": "Victoria Monét",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731fd2b883a4f4b2d35ee4ee03",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/4c5d63b1573c43c69f893c6ba09458b8.cnvs.mp4",
+   "spotifyTrackId": "64WK0FPVYNJkFsRFICD4kA",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/aaf19d60c8ed5644b3d0b081c6baef39cf2743cf"
+  },
+  {
+   "id": "levyra-575770b411bfd4577052",
+   "genre": "rnb",
+   "title": "Talking Dirty",
+   "artist": "Chlöe, Timbaland",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738044ca65f0b347711fcb047c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/dd1a53d8831b434e9375b5547e37bed1.cnvs.mp4",
+   "spotifyTrackId": "0TvgV79xVI0t2022ABkxS4",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/792cea03ca97d2a670c8d84e1549efe4b14c49a2"
   },
   {
    "id": "levyra-c1333472cb11910e3d74",
@@ -1166,6 +1156,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4CYPaFp9yDrNduNptv0DPQ/video/3fa6fe4cf1f3487bb4cd39169e0d3880.cnvs.mp4",
    "spotifyTrackId": "1UZVJ5rRvLkFJgUaL9V5zz",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/8eed6f4068d92578022972897d1e62d8be2f03ca"
+  },
+  {
+   "id": "levyra-570af04d141b09e84bd1",
+   "genre": "house",
+   "title": "Wanting You",
+   "artist": "Franky Rizardo",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273b8b2c5ecd596e428dbce8127",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0vB9eYI1uKeemSWN2m6jtK/video/cef920afac1841db89eda9f1344b69a5.cnvs.mp4",
+   "spotifyTrackId": "2qI5CQUcDP4xulByOQ3vBK",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/4018da5988adcf4264ad0e70327ca64a90ca21d1"
   },
   {
    "id": "levyra-b63a53d8c125be64e169",
@@ -1894,7 +1894,8 @@
    "artist": "Uncle Waffles, Skillibeng, Ice Beats Slide",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2738484017cb0b8ff206d2af220",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/68McnNC9twEtiynOAJRRgZ/video/db6c68d331cc411f8cdcf8e09ae713ae.cnvs.mp4",
-   "spotifyTrackId": "28d0MATLzjwtSStTzNyQs5"
+   "spotifyTrackId": "28d0MATLzjwtSStTzNyQs5",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/31b9ca843bef7d73627dc33c75fcef0fc824e399"
   },
   {
    "id": "levyra-31e3bbbedb6d365c17cc",
@@ -1973,8 +1974,7 @@
    "artist": "BNXN",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c304f82b70048ac2b0d1b936",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/8d41e01a3e5d44b29da4765e1dc11375.cnvs.mp4",
-   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5d446d841f38ace30d7277e8635564868d3d009d"
+   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06"
   },
   {
    "id": "levyra-aacc863a3e76873ec6cf",
@@ -1983,8 +1983,7 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
@@ -2405,7 +2404,7 @@
    "genre": "de-rap",
    "title": "FOREIGN",
    "artist": "KALIM, Shindy",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734f819a1b656c12f8dd6a06ee",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737962881cc987c43686531067",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2NJWI8byqTSqDaJRnqJY2z/video/35230dc3a2e445fdb2a2d55c8434845d.cnvs.mp4",
    "spotifyTrackId": "1ZNAgv77ByDbutMVn4QDvZ"
   },
@@ -2437,6 +2436,15 @@
    "spotifyTrackId": "6eQK4yRRUMVESATUiV9LLj"
   },
   {
+   "id": "levyra-1fd4ba4649c59591c5b3",
+   "genre": "de-rap",
+   "title": "DON QUIJOTE",
+   "artist": "idolinjo",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739158da73be12187bde415734",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7slJ8mgbVwvyPEzQMJ5qYO/video/7f7b3d6975a34417aa86f8beb6dd184d.cnvs.mp4",
+   "spotifyTrackId": "5Y9CB5dLRGP44j6JCUlr7k"
+  },
+  {
    "id": "levyra-ca0c5ada432fca30bb8e",
    "genre": "de-rap",
    "title": "SIDE EYE",
@@ -2450,7 +2458,7 @@
    "genre": "de-rap",
    "title": "jingle bells",
    "artist": "cherice",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27387a0cea28242bbb95853397b",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273ef89d2a6feef64d4781d684a",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3hdHRmL8PsniFkBS3WwuA7/video/cc4ef5384f51424f8d5a11771a5bda77.cnvs.mp4",
    "spotifyTrackId": "2dFE55iHkiqExpjBtk6lHC"
   },

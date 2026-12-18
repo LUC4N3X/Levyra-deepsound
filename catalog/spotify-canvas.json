@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T06:29:09Z",
+  "generatedAt": "2026-12-18T12:25:54Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -355,7 +355,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -551,7 +551,7 @@
     {
       "song": "Man I Need",
       "artist": "Olivia Dean",
-      "album": "Man I Need",
+      "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
@@ -602,6 +602,13 @@
       "artist": "Sam Fender, Olivia Dean",
       "album": "People Watching (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/artist/6zlR5ttMfMNmwf2lecU9Cc/video/c376916e9524470db551c735393b9866.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Man I Need",
+      "artist": "Olivia Dean",
+      "album": "Man I Need",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/655fb49a305a403d89621d7f290a8419.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1209,7 +1216,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
+      "album": "A Pentatonix Christmas Deluxe",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -1739,6 +1746,13 @@
       "scope": "track"
     },
     {
+      "song": "Mistletoe",
+      "artist": "Justin Bieber",
+      "album": "Under The Mistletoe (Deluxe Edition)",
+      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Pijnstiller",
       "artist": "Suzan & Freek",
       "album": "Pijnstiller",
@@ -1995,6 +2009,13 @@
       "artist": "Light",
       "album": "Baba Yaga",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/8ebadd08c1e0475abfcfccc031505e6c.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "KAKO DUO",
+      "artist": "Ivan Greko, Light",
+      "album": "KAKO DUO",
+      "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/81d3e8edbdbf414a9f236cf12f4290d5.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4406,10 +4427,10 @@
       "scope": "track"
     },
     {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
+      "song": "The Christmas Song (Merry Christmas To You)",
+      "artist": "Nat King Cole",
+      "album": "The Christmas Song",
+      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4422,7 +4443,7 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
+      "album": "Stay with You",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
@@ -4590,7 +4611,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
+      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4599,6 +4620,13 @@
       "artist": "Alex Rose, Rauw Alejandro, Lenny Tavárez, Lyanno, Cazzu",
       "album": "Toda (Remix)",
       "url": "https://canvaz.scdn.co/upload/artist/2DspEsT7UXGKd2VaaedgG4/video/1b8ff568ec35444a8e3af882ac97a6b3.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Iris",
+      "artist": "The Goo Goo Dolls",
+      "album": "Dizzy up the Girl",
+      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4683,6 +4711,13 @@
       "artist": "Harry Styles",
       "album": "Kiss All The Time. Disco, Occasionally.",
       "url": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/8a3fc38b934b4cb986ab45a649c74956.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5869,6 +5904,13 @@
       "scope": "track"
     },
     {
+      "song": "JOVEN GANADOR",
+      "artist": "C Marí",
+      "album": "JOVEN GANADOR",
+      "url": "https://canvaz.scdn.co/upload/licensor/2ihNpZNPbbQ6eQ6usuTcMm/video/ff6625477ed94cfd9653d8b17ba9ab7e.cnvs.mp4",
+      "scope": "track"
+    },
+    {
       "song": "Solamente Tú - Sinfønico",
       "artist": "Pablo Alborán",
       "album": "Sinfønico",
@@ -5887,6 +5929,13 @@
       "artist": "Carlos Sadness",
       "album": "Estrellas Perennes",
       "url": "https://canvaz.scdn.co/upload/artist/2LCcy9CZWwZ7Vvykt8IVVq/video/f0a17eb36ccb4826802d26d3ddc76279.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "CAPÍTULO 6 - Bienvenidos a La Vida Adulta",
+      "artist": "Conchita",
+      "album": "CAPÍTULO 6 - Bienvenidos a La Vida Adulta",
+      "url": "https://canvaz.scdn.co/upload/artist/0TPv1jIhKn4d0boGDxy4LI/video/51562726bfc84012b97599c596b60b48.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -5963,7 +6012,14 @@
       "song": "NO CALLER ID",
       "artist": "Issah, Jonna Fraser",
       "album": "NO CALLER ID",
-      "url": "https://canvaz.scdn.co/upload/artist/59ZjXKy0c97P7681qe7Tsq/video/df567683971c4361846d4ecc4922e6e0.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/59ZjXKy0c97P7681qe7Tsq/video/d8701db93b1344cb9ec4e9b9930484f4.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Wanting You",
+      "artist": "Franky Rizardo",
+      "album": "Wanting You",
+      "url": "https://canvaz.scdn.co/upload/licensor/0vB9eYI1uKeemSWN2m6jtK/video/cef920afac1841db89eda9f1344b69a5.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6034,6 +6090,13 @@
       "artist": "Immortal Onion, Miły ATZ",
       "album": "Obcy",
       "url": "https://canvaz.scdn.co/upload/artist/4CwsKWauDN6Dt84QVNnfGz/video/abb1b72a1aa44b69b2c343b16dffd445.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Noelka",
+      "artist": "MaRina",
+      "album": "Noelka",
+      "url": "https://canvaz.scdn.co/upload/artist/5RYLofQHxZcrEl9Bl23MCS/video/428c71de4ddc44aebb6b71cdb24ef5dc.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6236,7 +6299,7 @@
       "song": "illüzyon",
       "artist": "CRUSH, EDIS",
       "album": "illüzyon",
-      "url": "https://canvaz.scdn.co/upload/artist/2JEo6ivzJS4vQbHZycSsS6/video/12e779e8215846ab9c4808ac9ea5652b.cnvs.mp4",
+      "url": "https://canvaz.scdn.co/upload/artist/2JEo6ivzJS4vQbHZycSsS6/video/69369a3a434e4748b8f8b4092280942b.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6286,13 +6349,6 @@
       "artist": "wayb, Afra",
       "album": "vasiyet",
       "url": "https://canvaz.scdn.co/upload/artist/4TofTRvEUQsznrSPnYnHx9/video/9e2c81424cf44d2a8c3f92a662c3975e.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "İhtimaller",
-      "artist": "Pınar Soykan, Furkaner",
-      "album": "İhtimaller",
-      "url": "https://canvaz.scdn.co/upload/artist/4ykWcjdf4zhyro66SWXsB6/video/0b389e2ce26443d1a7ac7df74ec1c520.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -6398,6 +6454,13 @@
       "artist": "Saabirose",
       "album": "Nhấc máy lên",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/9ccd4037f33c49ebb82ea79fee1d3f07.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "ไม่ได้ตั้งตัว (Without Goodbye)",
+      "artist": "BLVCKHEART",
+      "album": "BLOOD",
+      "url": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/2e51c0b71aef423cae128abb16b88343.cnvs.mp4",
       "scope": "track"
     },
     {
