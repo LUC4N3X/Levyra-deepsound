@@ -148,4 +148,5 @@ Verified lessons from resolver, catalog and provider work.
   range and the commit keeps the finished bytes. A pause during tagging or
   saving keeps `resume-*` staged files too; success, failure or a task cancel
   deletes them. A resume whose staged file no longer has the full length drops
-  the journal instead of counting the logged ranges.
+  the journal instead of counting the logged ranges, and assembly only succeeds
+  when the journal still covers the whole file.

@@ -318,6 +318,9 @@ internal class ParallelRangeJournal private constructor(
         )
     }
 
+    fun coversWholeFile(contentLength: Long): Boolean =
+        completedRanges(contentLength) == listOf(AudioDownloadRange(0L, contentLength - 1L))
+
     @Synchronized
     fun record(range: AudioDownloadRange) {
         if (!log.isFile) log.writeText(serializeOfflineStreamIdentity(identity) + "\n", Charsets.UTF_8)
@@ -1318,6 +1321,9 @@ class OfflineAudioExporter(
             )
             if (downloadedBytes.get() != targetLength || temp.length() != targetLength) {
                 throw IOException("Download parallelo incompleto: ${downloadedBytes.get()}/$targetLength byte")
+            }
+            if (journal != null && !journal.coversWholeFile(targetLength)) {
+                throw IOException("Parallel resume journal lost ranges")
             }
             reportProgress(82)
             DownloadedAudio(temp, container, !isMp4AudioSource(contentType, track.streamUrl))

@@ -80,6 +80,29 @@ class ParallelRangeJournalTest {
     }
 
     @Test
+    fun cleanupDuringAssemblyLeavesTheJournalShortOfTheWholeFile() {
+        val journal = ParallelRangeJournal.open(partial(), identity, length)
+        allocate(journal.file)
+        journal.record(AudioDownloadRange(0L, 1_499_999L))
+        journal.file.delete()
+        File(temporaryFolder.root, "resume-key.m4a.parallel.part.id").delete()
+        allocate(journal.file)
+        journal.record(AudioDownloadRange(1_500_000L, length - 1L))
+
+        assertFalse(journal.coversWholeFile(length))
+    }
+
+    @Test
+    fun everyRecordedRangeCoversTheWholeFile() {
+        val journal = ParallelRangeJournal.open(partial(), identity, length)
+        allocate(journal.file)
+        journal.record(AudioDownloadRange(1_500_000L, length - 1L))
+        journal.record(AudioDownloadRange(0L, 1_499_999L))
+
+        assertTrue(journal.coversWholeFile(length))
+    }
+
+    @Test
     fun pauseBeforeCommitKeepsOnlyResumableStagedFiles() {
         assertTrue(keepsResumableDownloadOnCancel(true, "resume-key.m4a.parallel.part"))
         assertTrue(keepsResumableDownloadOnCancel(true, "resume-key.m4a.part"))
