@@ -145,4 +145,7 @@ Verified lessons from resolver, catalog and provider work.
   stream identity. A resume fetches only `missingAudioRanges`; another stream
   identity or an I/O failure discards both files. The sidecar stays until the
   export cleanup deletes it with the staged file, so a stop between the last
-  range and the commit keeps the finished bytes.
+  range and the commit keeps the finished bytes. A pause during tagging or
+  saving keeps `resume-*` staged files too; success, failure or a task cancel
+  deletes them. A resume whose staged file no longer has the full length drops
+  the journal instead of counting the logged ranges.

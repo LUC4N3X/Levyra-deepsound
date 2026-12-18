@@ -298,6 +298,9 @@ internal fun parseOfflineStreamIdentity(raw: String): OfflineStreamIdentity? {
     return OfflineStreamIdentity(videoId = parts[0], itag = parts[1], contentLength = contentLength, mimeType = parts[3])
 }
 
+internal fun keepsResumableDownloadOnCancel(resumable: Boolean, fileName: String): Boolean =
+    resumable && isOfflineResumeArtifact(fileName)
+
 internal class ParallelRangeJournal private constructor(
     val file: File,
     private val log: File,
@@ -653,6 +656,7 @@ class OfflineAudioExporter(
                 }
             }
             var embeddedFile: PreparedAudioFile? = null
+            var keepsResumableFile = false
             val audioFile = if (downloaded.requiresAudioExtraction) {
                 extractAudioTrack(downloaded.file, downloaded.container, workspace)
             } else {
@@ -690,9 +694,14 @@ class OfflineAudioExporter(
                     destinationLabel = stored.destinationLabel,
                     deliveredQuality = playable.deliveredDownloadQuality()
                 )
+            } catch (error: CancellationException) {
+                keepsResumableFile = keepsResumableDownloadOnCancel(settings.resumable, downloaded.file.name)
+                throw error
             } finally {
-                runCatching { downloaded.file.delete() }
-                runCatching { resumeIdentitySidecar(downloaded.file).delete() }
+                if (!keepsResumableFile) {
+                    runCatching { downloaded.file.delete() }
+                    runCatching { resumeIdentitySidecar(downloaded.file).delete() }
+                }
                 if (audioFile != downloaded.file) runCatching { audioFile.delete() }
                 embeddedFile?.file
                     ?.takeIf { it != downloaded.file && it != audioFile }
@@ -1289,6 +1298,9 @@ class OfflineAudioExporter(
         )
         val limiter = Semaphore(concurrency)
         try {
+            if (journal != null && initialDownloadedBytes > 0L && temp.length() != targetLength) {
+                throw IOException("Parallel resume file changed")
+            }
             if (existingFile == null) {
                 RandomAccessFile(temp, "rw").use { file -> file.setLength(targetLength) }
             } else if (temp.length() != targetLength) {

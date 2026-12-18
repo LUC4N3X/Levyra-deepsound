@@ -80,6 +80,14 @@ class ParallelRangeJournalTest {
     }
 
     @Test
+    fun pauseBeforeCommitKeepsOnlyResumableStagedFiles() {
+        assertTrue(keepsResumableDownloadOnCancel(true, "resume-key.m4a.parallel.part"))
+        assertTrue(keepsResumableDownloadOnCancel(true, "resume-key.m4a.part"))
+        assertFalse(keepsResumableDownloadOnCancel(true, "raw-123.m4a"))
+        assertFalse(keepsResumableDownloadOnCancel(false, "resume-key.m4a.parallel.part"))
+    }
+
+    @Test
     fun cancelledTaskCleanupRemovesParallelArtifacts() {
         assertTrue(isOfflineResumeArtifact("resume-key.m4a.parallel.part"))
         assertTrue(isOfflineResumeArtifact("resume-key.m4a.parallel.part.id"))
