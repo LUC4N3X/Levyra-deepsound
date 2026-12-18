@@ -151,6 +151,7 @@ import com.luc4n3x.levyra.feature.systemintegration.LevyraDeviceProfiles
 import com.luc4n3x.levyra.feature.systemintegration.levyraIslandAdapters
 import com.luc4n3x.levyra.feature.systemintegration.levyraIslandPlayerState
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
+import com.luc4n3x.levyra.feature.radio.cachedLiveRadioArtworkFile
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupTrack
@@ -1010,8 +1011,11 @@ class PlaybackService : MediaLibraryService() {
         romMediaGeneration = (romMediaGeneration + 1L).coerceAtLeast(1L)
     }
 
-    private fun refreshLiveRadioStationLogo(trackId: String) {
+    private fun refreshLiveRadioStationLogo(trackId: String, currentArtwork: String) {
         serviceScope.launch {
+            if (withContext(Dispatchers.IO) { cachedLiveRadioArtworkFile(cacheDir, currentArtwork) } != null) {
+                return@launch
+            }
             val artwork = try {
                 val station = autoLibrary.favoriteRadioStation(trackId) ?: return@launch
                 LiveRadioArtworkResolver.playerArtwork(this@PlaybackService, station)
@@ -1417,11 +1421,11 @@ class PlaybackService : MediaLibraryService() {
                     _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
                     liveRadioPausedAtMs = C.TIME_UNSET
                     liveRadioReconnectJob?.cancel()
-                    val artwork = mediaItem?.mediaMetadata?.artworkUri
-                    if (isLiveRadioMediaItem(mediaItem) && artwork?.scheme != "file" &&
-                        !isLiveRadioCachedLogo(artwork?.toString().orEmpty())
-                    ) {
-                        refreshLiveRadioStationLogo(mediaItem?.mediaId.orEmpty())
+                    if (isLiveRadioMediaItem(mediaItem)) {
+                        refreshLiveRadioStationLogo(
+                            mediaItem?.mediaId.orEmpty(),
+                            mediaItem?.mediaMetadata?.artworkUri?.toString().orEmpty()
+                        )
                     }
                 }
                 updateRomMediaGeneration(mediaItem)

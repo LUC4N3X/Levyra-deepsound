@@ -9,7 +9,8 @@ changes.
   full-screen templates draw bitmaps Levyra loads. Android Auto accepts only
   `content://` or `android.resource://` artwork, so a private `file://` cache path
   left the split-screen radio card blank (#1631). Stored radio artwork is served by
-  `LiveRadioArtworkProvider` under salted names.
+  `LiveRadioArtworkProvider` under salted names in a folder of its own, so
+  cache files written before the provider existed stay private.
 - Current phone hosts render Levyra through the Car App templates
   (`player/car/LevyraCarAppService.kt`), not the plain media-browser UI. A browse
   change must be checked in both `AndroidAutoLibrary` and the template screens.
