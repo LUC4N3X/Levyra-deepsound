@@ -54,6 +54,13 @@ class LevyraKeyAdjustTest {
     }
 
     @Test
+    fun aRejectedPressAtTheEdgeDropsTheStaleTarget() {
+        assertEquals(52.5f, press(50f, now = 1_000L, step = 2.5f, seek = false), 0f)
+        assertNull(keyAdjustedValue(burst.base("first", 1_100L, 200f, 2.5f), 1, 2.5f, 0f..200f))
+        assertEquals(197.5f, press(200f, now = 1_200L, step = 2.5f, direction = -1, seek = false), 0f)
+    }
+
+    @Test
     fun aNewTrackIgnoresTheSeekTargetOfThePreviousOne() {
         press(50f, now = 1_000L, step = 10f)
         assertEquals(60f, press(50f, now = 1_100L, step = 10f, key = "second"), 0f)

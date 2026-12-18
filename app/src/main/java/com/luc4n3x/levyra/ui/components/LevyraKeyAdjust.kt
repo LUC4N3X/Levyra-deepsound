@@ -102,6 +102,7 @@ internal class KeyAdjustBurst {
                 now - time < KeyAdjustBurstMs &&
                 value in minOf(observed, it) - drift..maxOf(observed, it) + drift
         }
+        if (pending == null) target = null
         observed = value
         return pending ?: value
     }
