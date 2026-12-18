@@ -30,6 +30,11 @@ class LevyraTvFocusStackTest {
         stack.open(player)
         assertSame(player, stack.top)
         assertFalse(stack.admits(album))
+        val queue = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(queue)
+        assertSame(queue, stack.top)
+        stack.close(queue)
+        assertSame(player, stack.top)
     }
 
     @Test

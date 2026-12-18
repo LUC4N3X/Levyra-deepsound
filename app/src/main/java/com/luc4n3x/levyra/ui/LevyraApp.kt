@@ -3125,15 +3125,16 @@ fun LevyraApp(
                 )
             }
 
+            val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
+            val playerAboveDetail = playerVisible && detailUnderPlayer &&
+                (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
+            val playerPanelZ = if (playerAboveDetail) PlayerAboveDetailZ else 0f
             if (playerVisible) {
                 DisposableEffect(morphAnchors) {
                     onDispose { morphAnchors.playerContainer = null }
                 }
                 val playerViewModel: PlayerViewModel = composeViewModel(key = "levyra-player", factory = screenViewModelFactory)
                 val playerScreenState by playerViewModel.state.collectAsStateWithLifecycle()
-                val moodJourneyOpen = viewModel.moodJourney.session.collectAsStateWithLifecycle().value != null
-                val playerAboveDetail = detailUnderPlayer &&
-                    (state.showAlbum || state.showArtist || state.openPlaylist != null || state.playlistHitPreview != null || moodJourneyOpen)
                 Box(
                     modifier = Modifier
                         .zIndex(if (playerAboveDetail) PlayerAboveDetailZ else if (settingsDockVisible) 1f else 0f)
@@ -3166,7 +3167,7 @@ fun LevyraApp(
                         .playerMorphContainer(morphAnchors)
                         .blockTouchesBehind()
                 ) {
-                    LevyraTvLayerZ(if (playerAboveDetail) PlayerAboveDetailZ else 0f) {
+                    LevyraTvLayerZ(playerPanelZ) {
                         val lyricsLandscapeActive = lyricsLandscapeLayoutActive(LocalConfiguration.current)
                         PlayerScreen(
                             viewModel = playerViewModel,
@@ -3493,7 +3494,7 @@ fun LevyraApp(
                 )
             }
 
-            LevyraOverlayVisibility(visible = state.showLyrics, enter = panelEnter, exit = panelExit) {
+            LevyraOverlayVisibility(visible = state.showLyrics, zIndex = playerPanelZ, enter = panelEnter, exit = panelExit) {
                 LyricsOverlay(
                     state = state,
                     onTranslation = viewModel::setLyricsTranslationEnabled,
@@ -3522,7 +3523,7 @@ fun LevyraApp(
                 )
             }
 
-            LevyraOverlayVisibility(visible = state.showAudioQualityPanel, enter = miniEnter, exit = miniExit) {
+            LevyraOverlayVisibility(visible = state.showAudioQualityPanel, zIndex = playerPanelZ, enter = miniEnter, exit = miniExit) {
                 val autoEqCatalog by viewModel.autoEqCatalog.collectAsStateWithLifecycle()
                 val smartAudioOpen by viewModel.showSmartAudioProfiles.collectAsStateWithLifecycle()
                 AudioSettingsPanel(
@@ -3670,7 +3671,7 @@ fun LevyraApp(
             AutoMixStudioHost(viewModel, panelEnter, panelExit)
 
             val lyricsPhraseSearch by viewModel.lyricsPhraseSearch.collectAsStateWithLifecycle()
-            LevyraOverlayVisibility(visible = lyricsPhraseSearch.visible, enter = panelEnter, exit = panelExit) {
+            LevyraOverlayVisibility(visible = lyricsPhraseSearch.visible, zIndex = playerPanelZ, enter = panelEnter, exit = panelExit) {
                 LyricsPhraseSearchScreen(
                     state = lyricsPhraseSearch,
                     animated = state.animationsEnabled,
@@ -3683,7 +3684,7 @@ fun LevyraApp(
                 )
             }
 
-            LevyraOverlayVisibility(visible = state.showQueue, enter = LevyraMotion.queueEnter(state.animationsEnabled), exit = LevyraMotion.queueExit(state.animationsEnabled)) {
+            LevyraOverlayVisibility(visible = state.showQueue, zIndex = playerPanelZ, enter = LevyraMotion.queueEnter(state.animationsEnabled), exit = LevyraMotion.queueExit(state.animationsEnabled)) {
                 val offlineLabel = LocalLevyraStrings.current.offline
                 QueueOverlay(
                     state = state,
