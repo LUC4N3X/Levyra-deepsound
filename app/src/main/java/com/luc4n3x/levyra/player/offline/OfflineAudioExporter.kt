@@ -83,6 +83,9 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -297,6 +300,9 @@ internal fun parseOfflineStreamIdentity(raw: String): OfflineStreamIdentity? {
     val contentLength = parts[2].toLongOrNull() ?: return null
     return OfflineStreamIdentity(videoId = parts[0], itag = parts[1], contentLength = contentLength, mimeType = parts[3])
 }
+
+internal fun openStagedRangeOutput(file: File): FileChannel =
+    FileChannel.open(file.toPath(), StandardOpenOption.WRITE)
 
 internal fun keepsResumableDownloadOnCancel(resumable: Boolean, fileName: String): Boolean =
     resumable && isOfflineResumeArtifact(fileName)
@@ -1450,8 +1456,8 @@ class OfflineAudioExporter(
             }
             var written = 0L
             body.byteStream().use { input ->
-                RandomAccessFile(outputFile, "rw").use { output ->
-                    output.seek(range.start)
+                openStagedRangeOutput(outputFile).use { output ->
+                    output.position(range.start)
                     val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
                     while (written < range.length) {
                         currentCoroutineContext().ensureActive()
@@ -1459,10 +1465,11 @@ class OfflineAudioExporter(
                         val read = input.read(buffer, 0, maxRead)
                         if (read < 0) break
                         rateLimiter.consume(read)
-                        output.write(buffer, 0, read)
+                        val chunk = ByteBuffer.wrap(buffer, 0, read)
+                        while (chunk.hasRemaining()) output.write(chunk)
                         written += read.toLong()
                     }
-                    if (journal != null && written == range.length) output.fd.sync()
+                    if (journal != null && written == range.length) output.force(true)
                 }
             }
             if (written != range.length) {

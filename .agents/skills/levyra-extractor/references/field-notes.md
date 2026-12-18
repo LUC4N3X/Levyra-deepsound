@@ -149,4 +149,6 @@ Verified lessons from resolver, catalog and provider work.
   saving keeps `resume-*` staged files too; success, failure or a task cancel
   deletes them. A resume whose staged file no longer has the full length drops
   the journal instead of counting the logged ranges, and assembly only succeeds
-  when the journal still covers the whole file.
+  when the journal still covers the whole file. Range writers open the staged
+  file without CREATE, so a cleanup delete fails the range instead of
+  recreating an empty file.

@@ -1,9 +1,12 @@
 package com.luc4n3x.levyra.player.offline
 
 import java.io.File
+import java.io.IOException
 import java.io.RandomAccessFile
+import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -90,6 +93,21 @@ class ParallelRangeJournalTest {
         journal.record(AudioDownloadRange(1_500_000L, length - 1L))
 
         assertFalse(journal.coversWholeFile(length))
+    }
+
+    @Test
+    fun rangeWriterNeverRecreatesADeletedStagedFile() {
+        val journal = ParallelRangeJournal.open(partial(), identity, length)
+        allocate(journal.file)
+        openStagedRangeOutput(journal.file).use { it.position(10L).write(ByteBuffer.wrap(byteArrayOf(7))) }
+        assertEquals(length, journal.file.length())
+        assertEquals(7, RandomAccessFile(journal.file, "r").use { it.seek(10L); it.read() })
+        journal.record(AudioDownloadRange(0L, 1_499_999L))
+        journal.file.delete()
+
+        assertThrows(IOException::class.java) { openStagedRangeOutput(journal.file).close() }
+        assertFalse(journal.file.exists())
+        assertEquals(listOf(AudioDownloadRange(0L, 1_499_999L)), journal.completedRanges(length))
     }
 
     @Test
