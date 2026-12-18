@@ -487,7 +487,8 @@ internal fun PlayerAuraPlayPauseButton(
     isPlaying: Boolean,
     isResolving: Boolean,
     labels: PlayerControlLabels,
-    onTogglePlay: () -> Unit
+    onTogglePlay: () -> Unit,
+    enabled: Boolean = true
 ) {
     val haptics = LocalLevyraHaptics.current
     Box(
@@ -498,6 +499,7 @@ internal fun PlayerAuraPlayPauseButton(
                     haptics.perform(LevyraHapticAction.Transport)
                     onTogglePlay()
                 },
+                enabled = enabled,
                 role = Role.Button,
                 pressedScale = LevyraPressScale.Control
             )

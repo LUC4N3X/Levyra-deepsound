@@ -126,6 +126,7 @@ internal fun PlayerTransportBar(
         useExpressivePlayPill = useExpressivePlayPill,
         labels = labels,
         skipEnabled = true,
+        playEnabled = true,
         onPrevious = onPrevious,
         onTogglePlay = onTogglePlay,
         onNext = onNext,
@@ -184,8 +185,9 @@ internal fun PlayerLiveRadioTransportBar(
         useExpressivePlayPill = useExpressivePlayPill,
         labels = labels,
         skipEnabled = canSkip,
+        playEnabled = !isResolving,
         onPrevious = onPrevious,
-        onTogglePlay = { if (!isResolving) onTogglePlay() },
+        onTogglePlay = onTogglePlay,
         onNext = onNext,
         leadingMode = {
             PlayerToggleControl(
@@ -214,6 +216,7 @@ private fun TransportRow(
     useExpressivePlayPill: Boolean,
     labels: PlayerControlLabels,
     skipEnabled: Boolean,
+    playEnabled: Boolean,
     onPrevious: () -> Unit,
     onTogglePlay: () -> Unit,
     onNext: () -> Unit,
@@ -259,7 +262,8 @@ private fun TransportRow(
                     surfaces = surfaces,
                     animated = animated,
                     onClick = onTogglePlay,
-                    modifier = Modifier.weight(weights.playWeight)
+                    modifier = Modifier.weight(weights.playWeight),
+                    enabled = playEnabled
                 )
             } else if (useAuraPlayPause) {
                 PlayerModeSlot(weight = weights.playWeight) {
@@ -267,7 +271,8 @@ private fun TransportRow(
                         isPlaying = isPlaying,
                         isResolving = isResolving,
                         labels = labels,
-                        onTogglePlay = onTogglePlay
+                        onTogglePlay = onTogglePlay,
+                        enabled = playEnabled
                     )
                 }
             } else {
@@ -280,7 +285,8 @@ private fun TransportRow(
                     animated = animated,
                     labels = labels,
                     weight = weights.playWeight,
-                    onClick = onTogglePlay
+                    onClick = onTogglePlay,
+                    enabled = playEnabled
                 )
             }
             PlayerSegmentButton(
@@ -324,7 +330,8 @@ internal fun RowScope.PlayerPlaySegment(
     animated: Boolean,
     labels: PlayerControlLabels,
     weight: Float,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true
 ) {
     val innerCorner = levyraExpressiveToggleCorner(
         checked = isPlaying,
@@ -354,6 +361,7 @@ internal fun RowScope.PlayerPlaySegment(
         innerCorner = innerCorner,
         contentDescription = playDescription(isPlaying, labels),
         animated = animated,
+        enabled = enabled,
         haptic = LevyraHapticAction.Transport,
         shapeOverride = if (LevyraIsNocturne) RoundedCornerShape(Nocturne78Design.controlCorner) else morphShape,
         outline = if (LevyraIsNocturne) surfaces.outline else Color.Transparent,
