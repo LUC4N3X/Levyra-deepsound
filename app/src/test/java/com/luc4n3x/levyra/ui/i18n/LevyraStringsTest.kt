@@ -3,6 +3,8 @@ package com.luc4n3x.levyra.ui.i18n
 import com.luc4n3x.levyra.domain.LevyraContentLocales
 import com.luc4n3x.levyra.domain.LevyraLanguageCatalog
 import com.luc4n3x.levyra.domain.MoodEngine
+import com.luc4n3x.levyra.player.offline.DownloadQualityTier
+import com.luc4n3x.levyra.ui.download.deliveredQuality
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -477,6 +479,14 @@ class LevyraStringsTest {
         assertTrue(LevyraStrings.forCode("en").formatOfflineExportSaved("track.m4a", true).startsWith("Saved for offline listening"))
         assertTrue(LevyraStrings.forCode("en").formatOfflineExportSaved("track.m4a", true, "Music/Levyra").startsWith("Saved in Music/Levyra: "))
         assertTrue(LevyraStrings.forCode("it").formatOfflineExportSaved("track.m4a", false, "Music/Levyra").startsWith("Salvato in Music/Levyra: "))
+        val english = LevyraStrings.forCode("en")
+        val compact = english.downloadQuality.deliveredQuality(DownloadQualityTier.Compact, "AAC", 48)
+        assertEquals("Data saver · AAC · 48 kbps", compact)
+        assertEquals("Lossless · FLAC", english.downloadQuality.deliveredQuality(DownloadQualityTier.Lossless, "FLAC", 0))
+        assertEquals(
+            "Saved for offline listening: track.m4a · Data saver · AAC · 48 kbps",
+            english.formatOfflineExportSaved("track.m4a", false, quality = compact)
+        )
         assertEquals("Loading playlist", LevyraStrings.forCode("en").loadingSharedPlaylist)
         assertEquals("No results found for Levyra", LevyraStrings.forCode("en").formatNoSearchResults("Levyra"))
     }

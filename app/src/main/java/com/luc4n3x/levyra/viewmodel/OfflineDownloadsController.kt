@@ -31,9 +31,11 @@ import com.luc4n3x.levyra.domain.shouldSkipExistingDownload
 import com.luc4n3x.levyra.domain.withDownloadQualityChoice
 import com.luc4n3x.levyra.feature.jam.JamRole
 import com.luc4n3x.levyra.player.offline.DownloadQualityProbe
+import com.luc4n3x.levyra.player.offline.DownloadQualityTier
 import com.luc4n3x.levyra.player.offline.OfflineAudioExporter
 import com.luc4n3x.levyra.player.offline.work.OfflineDownloadBatchRef
 import com.luc4n3x.levyra.player.offline.work.OfflineExportWorker
+import com.luc4n3x.levyra.ui.download.deliveredQuality
 import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.ui.i18n.LevyraStrings
 import com.luc4n3x.levyra.ui.i18n.artistCatalogCopy
@@ -688,6 +690,15 @@ internal class OfflineDownloadsController(
         val destinationLabel = workInfo.outputData.getString(OfflineExportWorker.KEY_DESTINATION_LABEL).orEmpty()
         val embedded = workInfo.outputData.getBoolean(OfflineExportWorker.KEY_EMBEDDED_METADATA, false)
         val strings = LevyraStrings.forCode(uiState.value.languageCode)
+        val qualityTier = workInfo.outputData.getString(OfflineExportWorker.KEY_QUALITY_TIER)
+            ?.let { name -> DownloadQualityTier.entries.firstOrNull { it.name == name } }
+        val quality = qualityTier?.let { tier ->
+            strings.downloadQuality.deliveredQuality(
+                tier = tier,
+                codec = workInfo.outputData.getString(OfflineExportWorker.KEY_QUALITY_CODEC).orEmpty(),
+                kbps = workInfo.outputData.getInt(OfflineExportWorker.KEY_QUALITY_KBPS, 0)
+            )
+        }.orEmpty()
         completedTrack?.let { host.recordSmartDownload(it) }
         uiState.update {
             it.copy(
@@ -695,7 +706,8 @@ internal class OfflineDownloadsController(
                 offlineExportMessage = strings.formatOfflineExportSaved(
                     fileName = fileName,
                     embeddedMetadata = embedded,
-                    destination = destinationLabel
+                    destination = destinationLabel,
+                    quality = quality
                 ),
                 embeddedMetadataWriterReady = offlineExporter.embeddedMetadataWriterReady,
                 downloadingTrackIds = it.downloadingTrackIds - trackId,

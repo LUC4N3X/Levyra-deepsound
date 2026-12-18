@@ -59,6 +59,8 @@ import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
 data class OfflineDownloadBatchRef(
@@ -131,7 +133,8 @@ class OfflineExportWorker(
             var persistedAtMs = SystemClock.elapsedRealtime()
             var foregroundProgress = previousProgress
             var foregroundAtMs = persistedAtMs
-            val publishProgress: suspend (Int) -> Unit = { value ->
+            val progressLock = Mutex()
+            val publishProgress: suspend (Int) -> Unit = { value -> progressLock.withLock {
                 val safeProgress = value.coerceIn(0, 100)
                 val monotonicProgress = maxOf(safeProgress, persistedProgress)
                 val nowElapsed = SystemClock.elapsedRealtime()
@@ -161,7 +164,7 @@ class OfflineExportWorker(
                         createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle))
                     )
                 }
-            }
+            } }
             val pipeline = OfflineExportPipeline(
                 context = applicationContext,
                 progress = publishProgress,
@@ -186,7 +189,10 @@ class OfflineExportWorker(
                     KEY_EMBEDDED_METADATA to result.fileMetadataEmbedded,
                     KEY_MIME_TYPE to result.mimeType,
                     KEY_URI to result.uri.toString(),
-                    KEY_DESTINATION_LABEL to result.destinationLabel
+                    KEY_DESTINATION_LABEL to result.destinationLabel,
+                    KEY_QUALITY_TIER to result.deliveredQuality?.tier?.name,
+                    KEY_QUALITY_CODEC to result.deliveredQuality?.codecLabel,
+                    KEY_QUALITY_KBPS to (result.deliveredQuality?.kbps ?: 0)
                 )
             )
         } catch (error: CancellationException) {
@@ -374,6 +380,9 @@ class OfflineExportWorker(
         const val KEY_MIME_TYPE = "mime_type"
         const val KEY_URI = "uri"
         const val KEY_DESTINATION_LABEL = "destination_label"
+        const val KEY_QUALITY_TIER = "quality_tier"
+        const val KEY_QUALITY_CODEC = "quality_codec"
+        const val KEY_QUALITY_KBPS = "quality_kbps"
         const val KEY_ERROR = "error"
         const val KEY_PROGRESS = "progress"
         const val KEY_OWNERSHIP = "ownership"

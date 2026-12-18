@@ -1483,14 +1483,16 @@ class LevyraStrings private constructor(
     fun formatOfflineExportSaved(
         fileName: String,
         embeddedMetadata: Boolean,
-        destination: String = ""
+        destination: String = "",
+        quality: String = ""
     ): String {
         val prefix = if (destination.isBlank()) {
             offlineSavedForListening
         } else {
             downloadSavedIn.replace("{destination}", directionalValue(destination))
         }
-        val saved = if (fileName.isBlank()) prefix else "$prefix: ${directionalValue(fileName)}"
+        val named = if (fileName.isBlank()) prefix else "$prefix: ${directionalValue(fileName)}"
+        val saved = if (quality.isBlank()) named else "$named · ${directionalValue(quality)}"
         return if (embeddedMetadata) "$saved ($coverAndTags)" else saved
     }
 

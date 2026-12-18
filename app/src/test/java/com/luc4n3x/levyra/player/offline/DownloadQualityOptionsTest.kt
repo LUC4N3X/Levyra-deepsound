@@ -152,6 +152,21 @@ class DownloadQualityOptionsTest {
     }
 
     @Test
+    fun deliveredQualityReportsTheSavedStreamInsteadOfThePreset() {
+        val lowYoutube = reelAudio(averageBitrate = 48_000).deliveredDownloadQuality()!!
+        assertEquals(DownloadQualitySource.Standard, lowYoutube.source)
+        assertEquals(48, lowYoutube.kbps)
+        assertEquals(DownloadQualityTier.Compact, lowYoutube.tier)
+
+        val jioSaavn = jioSaavn(320).deliveredDownloadQuality()!!
+        assertEquals(DownloadQualitySource.HighBitrate, jioSaavn.source)
+        assertEquals(DownloadQualityTier.High, jioSaavn.tier)
+
+        assertEquals(DownloadQualityTier.Lossless, flac().deliveredDownloadQuality()!!.tier)
+        assertNull(reelMuxed().deliveredDownloadQuality())
+    }
+
+    @Test
     fun chosenQualityRejectsHiddenDowngrades() {
         val hiRes = DownloadQualityChoice(DownloadQualitySource.Lossless, bitDepth = 24, sampleRateHz = 96_000)
         assertTrue(hiRes.isSatisfiedBy(flac(24, 96_000)))

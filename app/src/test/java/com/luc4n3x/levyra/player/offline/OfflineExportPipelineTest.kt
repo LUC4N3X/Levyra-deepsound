@@ -34,7 +34,7 @@ class OfflineExportPipelineTest {
 
         assertFalse(supportsContinuousPrefetch(adaptiveMp4Audio))
         assertTrue(supportsContinuousPrefetch("$adaptiveMp4Audio&ratebypass=yes"))
-        assertTrue(supportsContinuousPrefetch("$adaptiveMp4Audio&pot=token-value"))
+        assertFalse(supportsContinuousPrefetch("$adaptiveMp4Audio&pot=token-value"))
         assertFalse(
             supportsContinuousPrefetch(
                 "https://rr3---sn-example.googlevideo.com/videoplayback?itag=251&" +
@@ -44,20 +44,29 @@ class OfflineExportPipelineTest {
     }
 
     @Test
-    fun offlinePipelineAcceptsOnlyCompleteAndroidReelSources() {
+    fun offlinePipelineAcceptsCompleteReelOrAttestedAudioSources() {
         val muxedReel = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=18&" +
             "mime=video%2Fmp4&ratebypass=yes&clen=15857332"
         val attestedAudio = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
             "mime=audio%2Fmp4&gir=yes&clen=3168361&pot=token-value"
+        val attestedWebAudio = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
+            "mime=audio%2Fmp4&gir=yes&clen=3168361&c=WEB_REMIX&pot=token-value"
+        val attestedMuxed = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=18&" +
+            "mime=video%2Fmp4&clen=15857332&c=WEB_REMIX&pot=token-value"
+        val untrustedAttestedAudio = "https://media.example.com/videoplayback?itag=140&" +
+            "mime=audio%2Fmp4&clen=3168361&pot=token-value"
         val legacyMp4 = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
             "mime=audio%2Fmp4&gir=yes&clen=3168361&ratebypass=yes&c=ANDROID_VR"
         val incompleteReel = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
             "mime=audio%2Fmp4&gir=yes&clen=3168361"
 
-        assertTrue(isAllowedOfflineReelSource("YouTube Android Reel", "", muxedReel))
-        assertTrue(isAllowedOfflineReelSource("", "YouTube Android Reel Audio", attestedAudio))
-        assertFalse(isAllowedOfflineReelSource("YouTube Android VR", "LevyraExtractor", legacyMp4))
-        assertFalse(isAllowedOfflineReelSource("YouTube Android Reel Audio", "", incompleteReel))
+        assertTrue(isAllowedOfflineYoutubeSource("YouTube Android Reel", "", muxedReel))
+        assertTrue(isAllowedOfflineYoutubeSource("", "YouTube Android Reel Audio", attestedAudio))
+        assertTrue(isAllowedOfflineYoutubeSource("YouTube Music Web", "YouTube Music Web", attestedWebAudio))
+        assertFalse(isAllowedOfflineYoutubeSource("YouTube Music Web", "YouTube Music Web", attestedMuxed))
+        assertFalse(isAllowedOfflineYoutubeSource("YouTube Music Web", "", untrustedAttestedAudio))
+        assertFalse(isAllowedOfflineYoutubeSource("YouTube Android VR", "LevyraExtractor", legacyMp4))
+        assertFalse(isAllowedOfflineYoutubeSource("YouTube Android Reel Audio", "", incompleteReel))
     }
 
     @Test

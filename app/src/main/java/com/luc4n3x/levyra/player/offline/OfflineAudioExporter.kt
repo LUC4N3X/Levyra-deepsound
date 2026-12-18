@@ -83,6 +83,9 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -298,6 +301,57 @@ internal fun parseOfflineStreamIdentity(raw: String): OfflineStreamIdentity? {
     return OfflineStreamIdentity(videoId = parts[0], itag = parts[1], contentLength = contentLength, mimeType = parts[3])
 }
 
+internal fun openStagedRangeOutput(file: File): FileChannel =
+    FileChannel.open(file.toPath(), StandardOpenOption.WRITE)
+
+internal fun keepsResumableDownloadOnCancel(resumable: Boolean, fileName: String): Boolean =
+    resumable && isOfflineResumeArtifact(fileName)
+
+internal class ParallelRangeJournal private constructor(
+    val file: File,
+    private val log: File,
+    private val identity: OfflineStreamIdentity
+) {
+    fun completedRanges(contentLength: Long): List<AudioDownloadRange> {
+        if (!log.isFile) return emptyList()
+        return mergeAudioRanges(
+            log.readLines(Charsets.UTF_8).drop(IDENTITY_LINES).mapNotNull { line ->
+                val start = line.substringBefore('-').toLongOrNull()
+                val end = line.substringAfter('-', "").toLongOrNull()
+                if (start == null || end == null || start < 0L || end < start || end >= contentLength) null
+                else AudioDownloadRange(start, end)
+            }
+        )
+    }
+
+    fun coversWholeFile(contentLength: Long): Boolean =
+        completedRanges(contentLength) == listOf(AudioDownloadRange(0L, contentLength - 1L))
+
+    @Synchronized
+    fun record(range: AudioDownloadRange) {
+        if (!log.isFile) log.writeText(serializeOfflineStreamIdentity(identity) + "\n", Charsets.UTF_8)
+        log.appendText("${range.start}-${range.endInclusive}\n", Charsets.UTF_8)
+    }
+
+    fun discard() {
+        runCatching { file.delete() }
+        runCatching { log.delete() }
+    }
+
+    companion object {
+        private const val IDENTITY_LINES = 4
+
+        fun open(file: File, identity: OfflineStreamIdentity, contentLength: Long): ParallelRangeJournal {
+            val log = File(file.parentFile, "${file.name}.id")
+            val stored = log.takeIf { it.isFile }
+                ?.let { runCatching { parseOfflineStreamIdentity(it.readText(Charsets.UTF_8)) }.getOrNull() }
+            val journal = ParallelRangeJournal(file, log, identity)
+            if (stored != identity || !file.isFile || file.length() != contentLength) journal.discard()
+            return journal
+        }
+    }
+}
+
 internal fun resumableBytesForStreamIdentity(
     existingBytes: Long,
     storedIdentity: OfflineStreamIdentity?,
@@ -452,11 +506,11 @@ internal fun offlineRangeConcurrency(url: String, requested: Int): Int {
     }
 }
 
-internal fun shouldUseParallelOfflineRanges(source: String, url: String): Boolean {
-    val hasPoToken = url.toHttpUrlOrNull()?.queryParameter("pot")?.isNotBlank() == true ||
-        Regex("(?:[?&])pot=", RegexOption.IGNORE_CASE).containsMatchIn(url)
-    return !source.contains("Android Reel", ignoreCase = true) && !hasPoToken
-}
+internal fun hasProofOfOriginToken(url: String): Boolean =
+    url.toHttpUrlOrNull()?.queryParameter("pot")?.isNotBlank() == true
+
+internal fun shouldUseParallelOfflineRanges(source: String): Boolean =
+    !source.contains("Android Reel", ignoreCase = true)
 
 internal fun audioContentLengthFromRangeHeader(contentRange: String): Long {
     return contentRange.substringAfterLast('/', "")
@@ -611,6 +665,7 @@ class OfflineAudioExporter(
                 }
             }
             var embeddedFile: PreparedAudioFile? = null
+            var keepsResumableFile = false
             val audioFile = if (downloaded.requiresAudioExtraction) {
                 extractAudioTrack(downloaded.file, downloaded.container, workspace)
             } else {
@@ -645,11 +700,17 @@ class OfflineAudioExporter(
                     fileName = fileName,
                     fileMetadataEmbedded = embeddedFile.fileMetadataEmbedded,
                     mimeType = embeddedFile.container.mimeType,
-                    destinationLabel = stored.destinationLabel
+                    destinationLabel = stored.destinationLabel,
+                    deliveredQuality = playable.deliveredDownloadQuality()
                 )
+            } catch (error: CancellationException) {
+                keepsResumableFile = keepsResumableDownloadOnCancel(settings.resumable, downloaded.file.name)
+                throw error
             } finally {
-                runCatching { downloaded.file.delete() }
-                runCatching { resumeIdentitySidecar(downloaded.file).delete() }
+                if (!keepsResumableFile) {
+                    runCatching { downloaded.file.delete() }
+                    runCatching { resumeIdentitySidecar(downloaded.file).delete() }
+                }
                 if (audioFile != downloaded.file) runCatching { audioFile.delete() }
                 embeddedFile?.file
                     ?.takeIf { it != downloaded.file && it != audioFile }
@@ -872,10 +933,14 @@ class OfflineAudioExporter(
         } else {
             0L
         }
+        val parallelEligible = !lossless && !useRange && existingBytes == 0L &&
+            shouldUseParallelOfflineRanges(track.source)
+        val journal = openParallelJournal(partial, currentIdentity, expectedLength, parallelEligible && !restartsFromZero)
+        val completedRanges = journal?.completedRanges(expectedLength).orEmpty()
         ensureStorageAvailable(
             workspace,
             expectedLength,
-            existingBytes,
+            existingBytes + completedRanges.sumOf { it.length },
             requiresAudioExtraction,
             embedsMetadata = settings.embedMetadata && container.supportsEmbeddedMetadata
         )
@@ -884,7 +949,7 @@ class OfflineAudioExporter(
             return DownloadedAudio(partial, container, requiresAudioExtraction)
         }
         val parallelChunkSize = parallelAudioChunkSizeForSettings(expectedLength)
-        if (!lossless && !useRange && existingBytes == 0L && expectedLength > 0L) {
+        if (!lossless && !useRange && existingBytes == 0L && expectedLength > 0L && completedRanges.isEmpty()) {
             val cachedSeed = prepareCachedPlaybackSeed(
                 track = track,
                 workspace = workspace,
@@ -915,34 +980,16 @@ class OfflineAudioExporter(
                 }
             }
         }
-        val parallelRanges = if (
-            !lossless && !useRange &&
-                existingBytes == 0L &&
-                shouldUseParallelOfflineRanges(track.source, sourceUrl)
-        ) {
-            planParallelAudioRanges(
-                contentLength = expectedLength,
+        if (parallelEligible) {
+            downloadParallelAudio(
+                track = track.copy(streamUrl = sourceUrl),
+                workspace = workspace,
+                expectedLength = expectedLength,
+                contentType = contentType,
                 chunkSize = parallelChunkSize,
-                minLength = rangedDownloadMinLength(sourceUrl)
-            )
-        } else {
-            emptyList()
-        }
-        if (parallelRanges.isNotEmpty()) {
-            try {
-                return downloadAudioRanges(
-                    track = track.copy(streamUrl = sourceUrl),
-                    workspace = workspace,
-                    targetLength = expectedLength,
-                    contentType = contentType,
-                    ranges = parallelRanges
-                )
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: IOException) {
-                if (isOfflineStorageExhausted(error)) throw error
-                Timber.w(error, "Parallel offline download failed, falling back to serial")
-            }
+                journal = journal,
+                completedRanges = completedRanges
+            )?.let { return it }
         }
         val rangeStart = existingBytes.takeIf { settings.resumable && it > 0L && expectedLength > it } ?: 0L
         val downloadUrl = when {
@@ -1027,6 +1074,55 @@ class OfflineAudioExporter(
         }
     }
 
+    private fun openParallelJournal(
+        partial: File,
+        identity: OfflineStreamIdentity,
+        expectedLength: Long,
+        eligible: Boolean
+    ): ParallelRangeJournal? {
+        if (!eligible || !settings.resumable || expectedLength <= 0L) return null
+        return ParallelRangeJournal.open(parallelPartialFile(partial), identity, expectedLength)
+    }
+
+    private suspend fun downloadParallelAudio(
+        track: Track,
+        workspace: File,
+        expectedLength: Long,
+        contentType: String,
+        chunkSize: Long,
+        journal: ParallelRangeJournal?,
+        completedRanges: List<AudioDownloadRange>
+    ): DownloadedAudio? {
+        val plannedRanges = planParallelAudioRanges(
+            contentLength = expectedLength,
+            chunkSize = chunkSize,
+            minLength = rangedDownloadMinLength(track.streamUrl)
+        )
+        if (plannedRanges.isEmpty()) return null
+        return try {
+            downloadAudioRanges(
+                track = track,
+                workspace = workspace,
+                targetLength = expectedLength,
+                contentType = contentType,
+                ranges = if (completedRanges.isEmpty()) {
+                    plannedRanges
+                } else {
+                    missingAudioRanges(expectedLength, completedRanges, chunkSize)
+                },
+                existingFile = journal?.file,
+                initialDownloadedBytes = completedRanges.sumOf { it.length },
+                journal = journal
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: IOException) {
+            if (isOfflineStorageExhausted(error)) throw error
+            Timber.w(error, "Parallel offline download failed, falling back to serial")
+            null
+        }
+    }
+
     private suspend fun extractAudioTrack(
         source: File,
         container: AudioContainer,
@@ -1076,6 +1172,9 @@ class OfflineAudioExporter(
         val safeKey = offlineDownloadTaskFileKey(taskKey.ifBlank { "${System.nanoTime()}" })
         return File(workspace, "resume-$safeKey.${container.extension}.part")
     }
+
+    private fun parallelPartialFile(partial: File): File =
+        File(partial.parentFile, partial.name.removeSuffix(".part") + ".parallel.part")
 
     private fun resumeIdentitySidecar(partial: File): File {
         return File(partial.parentFile, "${partial.name}.id")
@@ -1191,7 +1290,8 @@ class OfflineAudioExporter(
         contentType: String,
         ranges: List<AudioDownloadRange>,
         existingFile: File? = null,
-        initialDownloadedBytes: Long = 0L
+        initialDownloadedBytes: Long = 0L,
+        journal: ParallelRangeJournal? = null
     ): DownloadedAudio = coroutineScope {
         val container = detectContainer(contentType, track.streamUrl)
         val temp = existingFile ?: File(workspace, "raw-${System.nanoTime()}.${container.extension}")
@@ -1207,6 +1307,9 @@ class OfflineAudioExporter(
         )
         val limiter = Semaphore(concurrency)
         try {
+            if (journal != null && initialDownloadedBytes > 0L && temp.length() != targetLength) {
+                throw IOException("Parallel resume file changed")
+            }
             if (existingFile == null) {
                 RandomAccessFile(temp, "rw").use { file -> file.setLength(targetLength) }
             } else if (temp.length() != targetLength) {
@@ -1219,18 +1322,23 @@ class OfflineAudioExporter(
                 downloadedBytes = downloadedBytes,
                 lastProgress = lastProgress,
                 targetLength = targetLength,
-                limiter = limiter
+                limiter = limiter,
+                journal = journal
             )
             if (downloadedBytes.get() != targetLength || temp.length() != targetLength) {
                 throw IOException("Download parallelo incompleto: ${downloadedBytes.get()}/$targetLength byte")
             }
+            if (journal != null && !journal.coversWholeFile(targetLength)) {
+                throw IOException("Parallel resume journal lost ranges")
+            }
             reportProgress(82)
             DownloadedAudio(temp, container, !isMp4AudioSource(contentType, track.streamUrl))
         } catch (error: CancellationException) {
-            runCatching { temp.delete() }
+            if (journal == null) runCatching { temp.delete() }
             throw error
         } catch (error: IOException) {
             runCatching { temp.delete() }
+            journal?.discard()
             throw error
         }
     }
@@ -1242,7 +1350,8 @@ class OfflineAudioExporter(
         downloadedBytes: AtomicLong,
         lastProgress: AtomicInteger,
         targetLength: Long,
-        limiter: Semaphore
+        limiter: Semaphore,
+        journal: ParallelRangeJournal?
     ) {
         var pending = ranges
         var lastFailures = emptyList<RangeDownloadFailure>()
@@ -1254,7 +1363,8 @@ class OfflineAudioExporter(
                 downloadedBytes = downloadedBytes,
                 lastProgress = lastProgress,
                 targetLength = targetLength,
-                limiter = limiter
+                limiter = limiter,
+                journal = journal
             )
             if (failures.isEmpty()) return
             firstRejectedRangeFailure(failures)?.let { throw it }
@@ -1281,13 +1391,14 @@ class OfflineAudioExporter(
         downloadedBytes: AtomicLong,
         lastProgress: AtomicInteger,
         targetLength: Long,
-        limiter: Semaphore
+        limiter: Semaphore,
+        journal: ParallelRangeJournal?
     ): List<RangeDownloadFailure> = supervisorScope {
         ranges.map { range ->
             async(Dispatchers.IO) {
                 try {
                     limiter.withPermit {
-                        downloadAudioRange(url, range, outputFile, downloadedBytes, lastProgress, targetLength)
+                        downloadAudioRange(url, range, outputFile, downloadedBytes, lastProgress, targetLength, journal)
                     }
                     null
                 } catch (error: CancellationException) {
@@ -1305,10 +1416,11 @@ class OfflineAudioExporter(
         outputFile: File,
         downloadedBytes: AtomicLong,
         lastProgress: AtomicInteger,
-        targetLength: Long
+        targetLength: Long,
+        journal: ParallelRangeJournal?
     ) {
         retryRangeDownload(RANGE_RETRY_COUNT, RANGE_RETRY_DELAY_MS, { millis -> delay(millis) }) {
-            downloadAudioRangeAttempt(url, range, outputFile, downloadedBytes, lastProgress, targetLength)
+            downloadAudioRangeAttempt(url, range, outputFile, downloadedBytes, lastProgress, targetLength, journal)
         }
     }
 
@@ -1318,7 +1430,8 @@ class OfflineAudioExporter(
         outputFile: File,
         downloadedBytes: AtomicLong,
         lastProgress: AtomicInteger,
-        targetLength: Long
+        targetLength: Long,
+        journal: ParallelRangeJournal?
     ) {
         val rangeUrl = withGoogleVideoRange(url, range)
         val rangeParamApplied = rangeUrl != url
@@ -1343,8 +1456,8 @@ class OfflineAudioExporter(
             }
             var written = 0L
             body.byteStream().use { input ->
-                RandomAccessFile(outputFile, "rw").use { output ->
-                    output.seek(range.start)
+                openStagedRangeOutput(outputFile).use { output ->
+                    output.position(range.start)
                     val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
                     while (written < range.length) {
                         currentCoroutineContext().ensureActive()
@@ -1352,14 +1465,17 @@ class OfflineAudioExporter(
                         val read = input.read(buffer, 0, maxRead)
                         if (read < 0) break
                         rateLimiter.consume(read)
-                        output.write(buffer, 0, read)
+                        val chunk = ByteBuffer.wrap(buffer, 0, read)
+                        while (chunk.hasRemaining()) output.write(chunk)
                         written += read.toLong()
                     }
+                    if (journal != null && written == range.length) output.force(true)
                 }
             }
             if (written != range.length) {
                 throw IOException("Range troncato: ${range.start}-${range.endInclusive} ($written/${range.length} byte)")
             }
+            journal?.record(range)
             val total = downloadedBytes.addAndGet(range.length)
             updateParallelProgress(lastProgress, downloadProgress(total, targetLength))
         }
@@ -2151,7 +2267,8 @@ data class OfflineExportResult(
     val fileName: String,
     val fileMetadataEmbedded: Boolean,
     val mimeType: String,
-    val destinationLabel: String = ""
+    val destinationLabel: String = "",
+    val deliveredQuality: DownloadQualityOption? = null
 )
 
 private data class SavedAudioDestination(

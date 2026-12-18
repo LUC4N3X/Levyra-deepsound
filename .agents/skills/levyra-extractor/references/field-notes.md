@@ -120,3 +120,35 @@ Verified lessons from resolver, catalog and provider work.
   extractor already downloads, so it adds no request. Related and radio rows have
   no badge, so a track is classified only once it is resolved.
 - A `Deferred` reports `isCompleted` before its `invokeOnCompletion` handlers run. A map cleaned only by such a handler can still hand out the settled lookup, so any path that invalidates a result must drop the settled entry itself. To test that window, wrap the parent `Job` and act in the `ChildHandle.dispose` of the child: it runs between the two (PR #1632).
+
+## Offline download sources (issues #1638 and #1640, 2026-12)
+
+- The ANDROID client on `reel/reel_item_watch` (version 21.03.36) now answers
+  with SABR only: no `formats`, and `adaptiveFormats` without `url` or
+  `signatureCipher`, only `serverAbrStreamingUrl`. Reel muxed and Reel audio give
+  no direct URL, so a Reel-only offline gate blocks every YouTube download.
+- ANDROID_VR adaptive URLs carry neither `ratebypass` nor `pot` and answer 403
+  to a plain range request. They stay rejected for downloads.
+- The offline resolver still finds a complete M4A audio stream from YouTube Music
+  Web with a `pot` parameter. `isAllowedOfflineYoutubeSource` accepts a Reel
+  source or a `pot`-attested audio-only MP4 on a trusted googlevideo host.
+- A single open-ended request for a `pot` audio URL is paced by googlevideo:
+  2.7 MB took about 53 s through the continuous prefetch. The same kind of source
+  fetched as 1 MB `range` chunks over 4 connections finished 3.5 MB in about 4 s
+  on the emulator, so `pot` sources skip the prefetch and use parallel ranges.
+- The download preset is a request, not a result. After every export the saved
+  message reports the tier, codec and kbps of the stream actually written, from
+  `Track.deliveredDownloadQuality()`, so a 48 kbps fallback reads as Data saver.
+- Parallel range downloads resume after a pause when resumable downloads are on.
+  `ParallelRangeJournal` keeps the bytes in `resume-<task>.<ext>.parallel.part`
+  and logs each finished range, after an fsync, in the `.id` sidecar under the
+  stream identity. A resume fetches only `missingAudioRanges`; another stream
+  identity or an I/O failure discards both files. The sidecar stays until the
+  export cleanup deletes it with the staged file, so a stop between the last
+  range and the commit keeps the finished bytes. A pause during tagging or
+  saving keeps `resume-*` staged files too; success, failure or a task cancel
+  deletes them. A resume whose staged file no longer has the full length drops
+  the journal instead of counting the logged ranges, and assembly only succeeds
+  when the journal still covers the whole file. Range writers open the staged
+  file without CREATE, so a cleanup delete fails the range instead of
+  recreating an empty file.
