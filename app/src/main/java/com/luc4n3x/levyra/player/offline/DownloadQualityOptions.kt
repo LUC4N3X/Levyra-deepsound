@@ -142,7 +142,7 @@ internal fun Track.deliveredDownloadQuality(): DownloadQualityOption? = download
         hasVerifiedHighBitrateSource() -> DownloadQualitySource.HighBitrate
         else -> DownloadQualitySource.Standard
     }
-)
+)?.takeIf { it.lossless || it.kbps > 0 }
 
 internal fun DownloadQualityChoice.isSatisfiedBy(track: Track): Boolean {
     val option = track.downloadQualityOption(source) ?: return false

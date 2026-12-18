@@ -163,6 +163,7 @@ class DownloadQualityOptionsTest {
         assertEquals(DownloadQualityTier.High, jioSaavn.tier)
 
         assertEquals(DownloadQualityTier.Lossless, flac().deliveredDownloadQuality()!!.tier)
+        assertNull(reelMuxed().deliveredDownloadQuality())
     }
 
     @Test

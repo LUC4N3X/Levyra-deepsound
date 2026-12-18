@@ -59,6 +59,8 @@ import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
 data class OfflineDownloadBatchRef(
@@ -131,7 +133,8 @@ class OfflineExportWorker(
             var persistedAtMs = SystemClock.elapsedRealtime()
             var foregroundProgress = previousProgress
             var foregroundAtMs = persistedAtMs
-            val publishProgress: suspend (Int) -> Unit = { value ->
+            val progressLock = Mutex()
+            val publishProgress: suspend (Int) -> Unit = { value -> progressLock.withLock {
                 val safeProgress = value.coerceIn(0, 100)
                 val monotonicProgress = maxOf(safeProgress, persistedProgress)
                 val nowElapsed = SystemClock.elapsedRealtime()
@@ -161,7 +164,7 @@ class OfflineExportWorker(
                         createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle))
                     )
                 }
-            }
+            } }
             val pipeline = OfflineExportPipeline(
                 context = applicationContext,
                 progress = publishProgress,
