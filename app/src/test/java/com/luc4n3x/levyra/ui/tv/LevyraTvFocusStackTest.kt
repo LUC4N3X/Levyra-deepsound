@@ -35,6 +35,11 @@ class LevyraTvFocusStackTest {
         assertSame(queue, stack.top)
         stack.close(queue)
         assertSame(player, stack.top)
+        val lyrics = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        val lyricsStudio = LevyraTvFocusLayer(PlayerAboveDetailZ)
+        stack.open(lyrics)
+        stack.open(lyricsStudio)
+        assertSame(lyricsStudio, stack.top)
     }
 
     @Test

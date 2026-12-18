@@ -3668,7 +3668,7 @@ fun LevyraApp(
                 )
             }
 
-            AutoMixStudioHost(viewModel, panelEnter, panelExit)
+            AutoMixStudioHost(viewModel, panelEnter, panelExit, playerPanelZ)
 
             val lyricsPhraseSearch by viewModel.lyricsPhraseSearch.collectAsStateWithLifecycle()
             LevyraOverlayVisibility(visible = lyricsPhraseSearch.visible, zIndex = playerPanelZ, enter = panelEnter, exit = panelExit) {
@@ -4044,7 +4044,7 @@ fun LevyraApp(
                 }
             }
 
-            LevyraOverlayVisibility(visible = state.showLyricsStudio, enter = overlayEnter, exit = overlayExit) {
+            LevyraOverlayVisibility(visible = state.showLyricsStudio, zIndex = playerPanelZ, enter = overlayEnter, exit = overlayExit) {
                 com.luc4n3x.levyra.ui.components.LevyraStudioTheme {
                 LyricsStudioOverlay(
                     settings = state.lyricsStudioSettings,

@@ -128,6 +128,13 @@ class LevyraKeyAdjustTest {
     }
 
     @Test
+    fun aShortTrackRestartStepsFromTheRestartedPosition() {
+        assertEquals(100f, press(0f, now = 1_000L, step = 100f), 0f)
+        assertEquals(200f, press(100f, now = 1_100L, step = 100f), 0f)
+        assertEquals(0f, burst.base("first", 1_200L, 0f, 100f), 0f)
+    }
+
+    @Test
     fun aRingCreatedOnAFocusedControlReturnsWithTheNextFocus() {
         val previous = FocusInteraction.Focus()
         val afterExit = focusCountAfter(0, FocusInteraction.Unfocus(previous))

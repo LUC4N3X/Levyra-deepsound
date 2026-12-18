@@ -19,11 +19,11 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.IntSize
 import com.luc4n3x.levyra.ui.tv.LocalLevyraTvMode
-import kotlin.math.abs
 
 internal const val LevyraSeekKeyStepMs = 10_000L
 private const val KeyAdjustBurstMs = 900L
 private const val KeyAdjustSteps = 40f
+private const val KeyAdjustDrift = 0.25f
 
 internal fun Modifier.levyraKeyAdjustable(
     value: Float,
@@ -88,10 +88,11 @@ internal class KeyAdjustBurst {
     private var observed = 0f
 
     fun base(interactionKey: Any?, now: Long, value: Float, step: Float): Float {
+        val drift = step * KeyAdjustDrift
         val pending = target?.takeIf {
             key == interactionKey &&
                 now - time < KeyAdjustBurstMs &&
-                abs(value - it) <= abs(observed - it) + step
+                value in minOf(observed, it) - drift..maxOf(observed, it) + drift
         }
         observed = value
         return pending ?: value
