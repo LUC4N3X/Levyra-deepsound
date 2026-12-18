@@ -32,9 +32,16 @@ class LevyraKeyAdjustTest {
 
     private val burst = KeyAdjustBurst()
 
-    private fun press(value: Float, now: Long, step: Float, direction: Int = 1, key: String = "first"): Float {
+    private fun press(
+        value: Float,
+        now: Long,
+        step: Float,
+        direction: Int = 1,
+        key: String = "first",
+        seek: Boolean = true
+    ): Float {
         val target = keyAdjustedValue(burst.base(key, now, value, step), direction, step, 0f..200f)!!
-        burst.record(key, now, target, 0f..200f)
+        burst.record(key, now, target, seek && target >= 200f)
         return target
     }
 
@@ -92,7 +99,7 @@ class LevyraKeyAdjustTest {
         return List(3) { index ->
             val now = 1_000L * (index + 1)
             val target = keyAdjustedValue(burst.base("slider", now, value, step), 1, step, range)!!
-            burst.record("slider", now, target, range)
+            burst.record("slider", now, target, restarts = false)
             value = round(target)
             value
         }
@@ -132,6 +139,12 @@ class LevyraKeyAdjustTest {
         assertEquals(100f, press(0f, now = 1_000L, step = 100f), 0f)
         assertEquals(200f, press(0f, now = 1_100L, step = 100f), 0f)
         assertEquals(0f, burst.base("first", 1_200L, 0f, 100f), 0f)
+    }
+
+    @Test
+    fun aPagerKeepsItsTargetAtTheLastPage() {
+        assertEquals(200f, press(100f, now = 1_000L, step = 100f, seek = false), 0f)
+        assertEquals(100f, press(100f, now = 1_100L, step = 100f, direction = -1, seek = false), 0f)
     }
 
     @Test

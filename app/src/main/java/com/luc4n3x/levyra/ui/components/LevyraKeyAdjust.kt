@@ -33,9 +33,10 @@ internal fun Modifier.levyraKeyAdjustable(
     vertical: Boolean = false,
     reversed: Boolean = false,
     interactionKey: Any? = null,
+    restartsAtEnd: Boolean = false,
     onValue: (Float) -> Unit
 ): Modifier = this
-    .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, interactionKey, onValue))
+    .then(KeyAdjustElement(value, step, range, enabled, vertical, reversed, interactionKey, restartsAtEnd, onValue))
     .levyraFocusRing()
     .focusable(enabled)
 
@@ -51,6 +52,7 @@ internal fun Modifier.levyraKeySeekable(
         step = if (enabled) LevyraSeekKeyStepMs.toFloat() / durationMs else 0f,
         enabled = enabled,
         interactionKey = interactionKey,
+        restartsAtEnd = true,
         onValue = onSeek
     )
 }
@@ -98,10 +100,10 @@ internal class KeyAdjustBurst {
         return pending ?: value
     }
 
-    fun record(interactionKey: Any?, now: Long, value: Float, range: ClosedFloatingPointRange<Float>) {
+    fun record(interactionKey: Any?, now: Long, value: Float, restarts: Boolean) {
         key = interactionKey
         time = now
-        target = value.takeIf { it < range.endInclusive }
+        target = value.takeUnless { restarts }
     }
 
     fun onPointer(event: PointerEvent) {
@@ -117,6 +119,7 @@ private data class KeyAdjustElement(
     val vertical: Boolean,
     val reversed: Boolean,
     val interactionKey: Any?,
+    val restartsAtEnd: Boolean,
     val onValue: (Float) -> Unit
 ) : ModifierNodeElement<KeyAdjustNode>() {
     override fun create(): KeyAdjustNode = KeyAdjustNode(this)
@@ -152,7 +155,7 @@ private class KeyAdjustNode(var spec: KeyAdjustElement) :
         val now = event.nativeKeyEvent.eventTime
         val base = burst.base(current.interactionKey, now, current.value, current.step)
         val target = keyAdjustedValue(base, direction, current.step, current.range) ?: return false
-        burst.record(current.interactionKey, now, target, current.range)
+        burst.record(current.interactionKey, now, target, current.restartsAtEnd && target >= current.range.endInclusive)
         current.onValue(target)
         return true
     }
