@@ -26,6 +26,44 @@ def _sha256_urlsafe_nopad(path: pathlib.Path) -> tuple[str, int]:
     return encoded, size
 
 
+def _has_graphify_entry_point(dist: importlib.metadata.Distribution) -> bool:
+    for ep in dist.entry_points:
+        module = ep.value.split(":", 1)[0].split(".", 1)[0]
+        if ep.group == "console_scripts" and ep.name == "graphify" and module == "graphify":
+            return True
+    return False
+
+
+def _resolve_recorded_path(
+    recorded: importlib.metadata.PackagePath,
+    resolved_scripts_dir: pathlib.Path,
+    names: tuple[str, ...],
+) -> pathlib.Path | None:
+    if recorded.hash is None or recorded.hash.mode != "sha256" or recorded.size is None:
+        return None
+    try:
+        candidate = pathlib.Path(recorded.locate())
+        if candidate.is_symlink():
+            return None
+        resolved_candidate = candidate.resolve()
+    except OSError:
+        return None
+    if resolved_candidate.parent != resolved_scripts_dir or resolved_candidate.name not in names:
+        return None
+    if not resolved_candidate.is_file() or not os.access(resolved_candidate, os.X_OK):
+        return None
+    return resolved_candidate
+
+
+def _matches_recorded_file(recorded: importlib.metadata.PackagePath, path: pathlib.Path) -> bool:
+    try:
+        expected_size = int(recorded.size)
+        actual_hash, actual_size = _sha256_urlsafe_nopad(path)
+    except (TypeError, ValueError, OSError):
+        return False
+    return actual_size == expected_size and actual_hash == recorded.hash.value
+
+
 def _verify_dist_script(
     site_paths: list[pathlib.Path],
     scripts_dir: pathlib.Path,
@@ -39,46 +77,15 @@ def _verify_dist_script(
     names = _script_names()
 
     for dist in importlib.metadata.distributions(path=existing_sites):
-        if (dist.metadata.get("Name") or "").lower() != "graphifyy":
+        if (dist.metadata.get("Name") or "").lower() != "graphifyy" or dist.version != expected_version:
             continue
-        if dist.version != expected_version:
+        if not _has_graphify_entry_point(dist):
             continue
-        has_entry = any(
-            ep.group == "console_scripts"
-            and ep.name == "graphify"
-            and ep.value.split(":", 1)[0].split(".", 1)[0] == "graphify"
-            for ep in dist.entry_points
-        )
-        if not has_entry:
-            continue
-
         verified: dict[str, pathlib.Path] = {}
         for recorded in dist.files or ():
-            if recorded.hash is None or recorded.hash.mode != "sha256" or recorded.size is None:
-                continue
-            try:
-                expected_size = int(recorded.size)
-            except (TypeError, ValueError):
-                continue
-            try:
-                candidate = pathlib.Path(recorded.locate())
-                if candidate.is_symlink():
-                    continue
-                resolved_candidate = candidate.resolve()
-            except OSError:
-                continue
-            if resolved_candidate.parent != resolved_scripts_dir or resolved_candidate.name not in names:
-                continue
-            if not resolved_candidate.is_file() or not os.access(resolved_candidate, os.X_OK):
-                continue
-            try:
-                actual_hash, actual_size = _sha256_urlsafe_nopad(resolved_candidate)
-            except OSError:
-                continue
-            if actual_size != expected_size or actual_hash != recorded.hash.value:
-                continue
-            verified[resolved_candidate.name] = resolved_candidate
-
+            matched = _resolve_recorded_path(recorded, resolved_scripts_dir, names)
+            if matched is not None and _matches_recorded_file(recorded, matched):
+                verified[matched.name] = matched
         for name in names:
             if name in verified:
                 return verified[name]
