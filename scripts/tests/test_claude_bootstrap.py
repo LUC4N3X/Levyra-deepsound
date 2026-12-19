@@ -371,19 +371,6 @@ class ClaudeBootstrapTest(unittest.TestCase):
             wrong_ep = subprocess.run([setup_python, str(resolver), "--version", "0.9.125"], env=env, capture_output=True, text=True)
             self.assertNotEqual(0, wrong_ep.returncode)
 
-            symlink_target = temp / "external_graphify"
-            symlink_target.write_bytes(user_bytes)
-            symlink_target.chmod(0o755)
-            user_script.unlink()
-            os.symlink(symlink_target, user_script)
-            _write_graphify_dist(
-                user_site,
-                [f"{rel_user},{_sha256_record_digest(user_bytes)},{len(user_bytes)}"],
-            )
-            symlinked = subprocess.run([setup_python, str(resolver), "--version", "0.9.125"], env=env, capture_output=True, text=True)
-            self.assertNotEqual(0, symlinked.returncode)
-            user_script.unlink()
-
             tool_dir = uv_tools / "graphifyy"
             tool_site = tool_dir / ("Lib/site-packages" if os.name == "nt" else "lib/python3.14/site-packages")
             tool_scripts = tool_dir / ("Scripts" if os.name == "nt" else "bin")
@@ -418,6 +405,41 @@ class ClaudeBootstrapTest(unittest.TestCase):
                 text=True,
             )
             self.assertNotEqual(0, tampered_uv.returncode)
+
+    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks unavailable")
+    def test_resolve_managed_graphify_rejects_symlink(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        resolver = root / "scripts" / "resolve_managed_graphify.py"
+
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            user_base = temp / "userbase"
+            env = os.environ.copy()
+            env["HOME"] = str(temp / "home")
+            env["PYTHONUSERBASE"] = str(user_base)
+            setup_python = _resolve_setup_python(env)
+            user_site, scripts_dir = _query_user_python_paths(setup_python, env)
+            user_site.mkdir(parents=True, exist_ok=True)
+            scripts_dir.mkdir(parents=True, exist_ok=True)
+
+            target_name = "graphify.exe" if os.name == "nt" else "graphify"
+            user_script = scripts_dir / target_name
+            user_bytes = b"#!/usr/bin/env bash\necho user-pip\n"
+            external = temp / "external_graphify"
+            external.write_bytes(user_bytes)
+            external.chmod(0o755)
+            try:
+                os.symlink(external, user_script)
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable: {exc}")
+
+            rel_user = os.path.relpath(user_script, user_site).replace("\\", "/")
+            _write_graphify_dist(
+                user_site,
+                [f"{rel_user},{_sha256_record_digest(user_bytes)},{len(user_bytes)}"],
+            )
+            symlinked = subprocess.run([setup_python, str(resolver), "--version", "0.9.125"], env=env, capture_output=True, text=True)
+            self.assertNotEqual(0, symlinked.returncode)
 
 
 if __name__ == "__main__":

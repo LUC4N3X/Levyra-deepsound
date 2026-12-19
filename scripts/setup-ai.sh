@@ -247,8 +247,8 @@ write_graphify_trust() {
   fi
   [[ "$hash_value" =~ ^[0-9a-f]{64}$ ]] || return 1
   trust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/levyra"
-  mkdir -p "$trust_dir"
-  printf '%s  %s\n' "$hash_value" "$resolved_path" > "$trust_dir/graphify.trusted"
+  mkdir -p "$trust_dir" || return 1
+  printf '%s  %s\n' "$hash_value" "$resolved_path" > "$trust_dir/graphify.trusted" || return 1
   echo "[ok] Trusted graphify executable: $resolved_path (sha256: $hash_value)"
 }
 
