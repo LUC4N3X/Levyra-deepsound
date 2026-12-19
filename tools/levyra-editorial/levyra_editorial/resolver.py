@@ -74,15 +74,22 @@ EDITION_TERMS = frozenset({
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
 RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
+RELEASE_EDITION_TERM = r"(?:deluxe|remaster(?:ed)?)"
+RELEASE_EDITION_YEAR = r"(?:19|20)\d{2}"
+RELEASE_EDITION_SEPARATOR = r"[\s_:.,\-\u2013\u2014]+"
+RELEASE_EDITION_PUNCTUATION = r"(?:[^\w()\[\]]|_)+"
 RELEASE_YEAR_FIRST_EDITION = re.compile(
-    r"(?:(?<=[(\[])\s*|(?<= [-\u2013\u2014])\s+)(?:19|20)\d{2}(?:\s|[-_:.,\u2013\u2014])+"
-    r"(?=(?:deluxe|remaster(?:ed)?)(?:[\W_]+edition)?\s*[)\]]?"
+    rf"(?:(?<=[(\[])\s*|(?<= [-\u2013\u2014])\s+){RELEASE_EDITION_YEAR}{RELEASE_EDITION_SEPARATOR}"
+    rf"(?={RELEASE_EDITION_TERM}(?:{RELEASE_EDITION_PUNCTUATION}edition)?\s*[)\]]?"
+    rf"(?:\s*[(\[]\s*(?:{RELEASE_EDITION_YEAR}{RELEASE_EDITION_SEPARATOR})?"
+    rf"{RELEASE_EDITION_TERM}(?:{RELEASE_EDITION_PUNCTUATION}edition|"
+    rf"{RELEASE_EDITION_SEPARATOR}{RELEASE_EDITION_YEAR})*\s*[)\]])*"
     r"(?:[\W_]*(?:single|ep))?\s*$)",
     re.I,
 )
 RELEASE_EDITION_LABEL = re.compile(
-    r"(?: (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
-    r"(?: edition(?: (?:19|20)\d{2})?)?)+(?= (?:single|ep)$|$)"
+    rf"(?: {RELEASE_EDITION_TERM}(?: {RELEASE_EDITION_YEAR})?"
+    rf"(?: edition(?: {RELEASE_EDITION_YEAR})?)?)+(?= (?:single|ep)$|$)"
 )
 ALBUM_COUNT_LABEL = re.compile(
     r"^\d[\d.,]*(?:\s*(?:k|m|b|mila|mln|mrd|bn))?\s+"
