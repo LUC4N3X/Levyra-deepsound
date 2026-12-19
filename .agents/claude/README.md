@@ -46,28 +46,38 @@ The projected `.claude/CLAUDE.md` contains Claude-specific runtime guidance only
 root `CLAUDE.md` + imported `AGENTS.md` remain the reliable startup contract.
 
 After a fresh clone, a new worktree, or agent-infrastructure changes, project
-the checkout-local Claude surface without changing user-wide tools:
+and check the checkout-local Claude and Codex files without changing user-wide
+tools:
 
 ```bash
-python3 scripts/sync_agent_runtime.py --runtime claude --quiet
-python3 scripts/sync_agent_runtime.py --runtime claude --check
+python3 scripts/sync_agent_runtime.py --runtime all --quiet
+python3 scripts/sync_agent_runtime.py --runtime all --check
 ```
 
-Use `--runtime all` to project Claude and Codex together. SessionStart/resume
-refreshes the projection again once native project settings are active.
-
-On a machine that has not been set up yet, offer full setup and run it only
-after the user agrees, because it installs RTK, graphify, pstack, and global
-Codex skills at user scope in addition to running `sync_agent_runtime.py`:
+On Windows without `python3`, use `py -3.14`:
 
 ```powershell
-.\scripts\setup-ai.ps1
+py -3.14 scripts/sync_agent_runtime.py --runtime all --quiet
+py -3.14 scripts/sync_agent_runtime.py --runtime all --check
+```
+
+Pass `--runtime claude` when you only want to refresh or check `.claude/`.
+SessionStart/resume refreshes the projection again once native project settings
+are active.
+
+On a machine that has not been set up yet, offer full setup and run it only
+after the user agrees, because it installs RTK (with `-InstallRtk` /
+`--install-rtk`), graphify, pstack, and global Codex skills at user scope in
+addition to running `sync_agent_runtime.py`:
+
+```powershell
+.\scripts\setup-ai.ps1 -InstallRtk
 ```
 
 or:
 
 ```bash
-./scripts/setup-ai.sh
+./scripts/setup-ai.sh --install-rtk
 ```
 
 ## Automatic instruction and skill loading
