@@ -284,38 +284,77 @@ elseif ($DisableHeadroom) {
     }
 }
 
-function Test-PinnedGraphify {
-    param([Parameter(Mandatory)][string] $ExpectedVersion)
-    if (-not (Test-Command 'graphify')) {
-        return $false
+function Resolve-ManagedGraphify {
+    param(
+        [Parameter(Mandatory)][string] $ExpectedVersion,
+        [Parameter(Mandatory)][string] $PythonCommand
+    )
+
+    if (Test-Command 'uv') {
+        $global:LASTEXITCODE = 0
+        $toolLines = @(& uv tool list 2>$null)
+        if ($LASTEXITCODE -eq 0 -and ($toolLines | Where-Object { "$_".Trim() -eq "graphifyy v$ExpectedVersion" })) {
+            $global:LASTEXITCODE = 0
+            $binDir = ((@(& uv tool dir --bin 2>$null) | Select-Object -First 1) -as [string])
+            if ($LASTEXITCODE -eq 0 -and $binDir) {
+                $binDir = $binDir.Trim()
+                foreach ($name in @('graphify.exe', 'graphify')) {
+                    $candidate = Join-Path $binDir $name
+                    if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+                        return ([System.IO.Path]::GetFullPath($candidate) -replace '\\', '/')
+                    }
+                }
+            }
+        }
     }
 
+    $pyScript = @'
+import importlib.metadata, os, pathlib, site, sys, sysconfig
+version = sys.argv[1]
+user_site = site.getusersitepackages()
+scheme = "nt_user" if os.name == "nt" else "posix_user"
+scripts_dir = sysconfig.get_path("scripts", scheme)
+if not user_site or not scripts_dir:
+    raise SystemExit(1)
+dists = importlib.metadata.distributions(path=[user_site])
+if not any((d.metadata.get("Name") or "").lower() == "graphifyy" and d.version == version for d in dists):
+    raise SystemExit(1)
+scripts = pathlib.Path(scripts_dir)
+for name in (("graphify.exe", "graphify") if os.name == "nt" else ("graphify",)):
+    candidate = scripts / name
+    if candidate.is_file():
+        print(candidate.resolve().as_posix())
+        raise SystemExit(0)
+raise SystemExit(1)
+'@
     $global:LASTEXITCODE = 0
-    $output = & graphify --version 2>$null | Select-Object -First 1
-    return $LASTEXITCODE -eq 0 -and ("$output".Trim() -eq "graphify $ExpectedVersion")
+    $resolved = (@($pyScript | & $PythonCommand - $ExpectedVersion 2>$null) | Select-Object -First 1)
+    if ($LASTEXITCODE -eq 0 -and $resolved) {
+        return "$resolved".Trim()
+    }
+    return $null
 }
 
 function Write-GraphifyTrust {
-    $graphifyCommand = Get-Command 'graphify' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $graphifyCommand -or -not $graphifyCommand.Source) {
-        return
-    }
+    param([Parameter(Mandatory)][string] $GraphifyPath)
 
-    $graphifyTarget = $graphifyCommand.Source -replace '\\', '/'
-    $graphifyHash = (Get-FileHash -LiteralPath $graphifyCommand.Source -Algorithm SHA256).Hash.ToLowerInvariant()
+    $graphifyTarget = $GraphifyPath -replace '\\', '/'
+    $graphifyHash = (Get-FileHash -LiteralPath $GraphifyPath -Algorithm SHA256).Hash.ToLowerInvariant()
     $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
     $trustDir = Join-Path $configRoot 'levyra'
     New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
     $trustPath = Join-Path $trustDir 'graphify.trusted'
     [System.IO.File]::WriteAllText($trustPath, "$graphifyHash  $graphifyTarget`n", [System.Text.UTF8Encoding]::new($false))
+    Write-Output "[ok] Trusted graphify executable: $graphifyTarget (sha256: $graphifyHash)"
 }
 
 if (-not $SkipExternalSkills) {
     $graphifyVersion = '0.9.125'
     $graphifyPackage = "graphifyy==$graphifyVersion"
     try {
-        if (Test-PinnedGraphify $graphifyVersion) {
-            Write-Output "[skip] graphify $graphifyVersion is already installed"
+        $managedGraphify = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+        if ($managedGraphify) {
+            Write-Output "[skip] graphify $graphifyVersion is already installed at $managedGraphify"
         }
         elseif (Test-Command 'uv') {
             Invoke-SetupCommand 'Install the graphify code map' { uv tool install --force $graphifyPackage }
@@ -323,20 +362,23 @@ if (-not $SkipExternalSkills) {
         else {
             Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade $graphifyPackage }
         }
-        if ((Test-PinnedGraphify $graphifyVersion) -or $DryRun) {
+        if (-not $DryRun -and -not $managedGraphify) {
+            $managedGraphify = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+        }
+        if ($managedGraphify -or $DryRun) {
             if (-not $DryRun) {
-                Write-GraphifyTrust
+                Write-GraphifyTrust -GraphifyPath $managedGraphify
             }
             Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
                 Push-Location $repoRoot
                 $previousBackend = $env:GRAPHIFY_BACKEND
                 try {
-                    graphify hook install
+                    & $managedGraphify hook install
                     if ($LASTEXITCODE -ne 0) {
                         Write-Warning "graphify git hooks were not installed (exit code $LASTEXITCODE)."
                     }
                     $env:GRAPHIFY_BACKEND = 'none'
-                    graphify update .
+                    & $managedGraphify update .
                 }
                 finally {
                     $env:GRAPHIFY_BACKEND = $previousBackend
