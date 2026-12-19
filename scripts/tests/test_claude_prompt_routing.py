@@ -152,6 +152,15 @@ class ClaudePromptRoutingTest(unittest.TestCase):
             with self.subTest(prompt=prompt):
                 self.assertIn("levyra-security-review", route(prompt))
 
+    def test_component_boundary_survives_the_skill_cap(self) -> None:
+        context = route("Fix PendingIntent handling in player Compose UI")
+        self.assertIn("levyra-security-review", context)
+        self.assertIn("levyra-player", context)
+
+    def test_canvas_jank_keeps_performance_and_artwork_canvas_keeps_player(self) -> None:
+        self.assertIn("levyra-android-performance", route("Investigate Compose canvas jank"))
+        self.assertIn("levyra-player", route("The artwork canvas loop does not start"))
+
     def test_reverse_engineering_r8_stays_within_two_skills(self) -> None:
         context = route("Decompile this APK and recover Kotlin R8 metadata")
         self.assertIn("levyra-android-reverse-engineering", context)
