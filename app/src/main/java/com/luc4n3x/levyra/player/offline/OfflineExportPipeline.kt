@@ -54,11 +54,13 @@ internal fun isAllowedOfflineYoutubeSource(
     ) return false
     val reelIdentity = source.contains("Android Reel", ignoreCase = true) ||
         manifestProvider.contains("Android Reel", ignoreCase = true)
-    val attestedAudio = isMp4AudioExportUrl(streamUrl) &&
+    return reelIdentity || isAttestedOfflineAudio(streamUrl)
+}
+
+internal fun isAttestedOfflineAudio(streamUrl: String): Boolean =
+    isMp4AudioExportUrl(streamUrl) &&
         YoutubeStreamCapability.isTrustedGoogleVideoMedia(streamUrl) &&
         hasProofOfOriginToken(streamUrl)
-    return reelIdentity || attestedAudio
-}
 
 internal fun offlineContinuousDownloadProgress(bytesCached: Long, contentLength: Long): Int {
     if (contentLength <= 0L) return 12

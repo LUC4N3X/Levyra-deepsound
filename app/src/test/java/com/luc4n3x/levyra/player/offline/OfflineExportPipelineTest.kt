@@ -70,6 +70,25 @@ class OfflineExportPipelineTest {
     }
 
     @Test
+    fun resolverRacesCloseOnlyOnSourcesThePipelineAccepts() {
+        val attested = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
+            "mime=audio%2Fmp4&gir=yes&clen=3168361&c=WEB_REMIX&pot=token-value"
+        val withoutToken = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
+            "mime=audio%2Fmp4&gir=yes&clen=3168361&ratebypass=yes&c=TVHTML5"
+        val muxedAttested = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=18&" +
+            "mime=video%2Fmp4&clen=15857332&pot=token-value"
+
+        assertTrue(isAttestedOfflineAudio(attested))
+        assertFalse(isAttestedOfflineAudio(withoutToken))
+        assertFalse(isAttestedOfflineAudio(muxedAttested))
+
+        val resolver = Files.readString(sourceFile("data/PlaybackResolver.kt"))
+        assertTrue(resolver.contains("val exportable = isAttestedOfflineAudio(stream.url)"))
+        assertTrue(resolver.contains("if (isAttestedOfflineAudio(it.streamUrl)) winner.complete(it)"))
+        assertTrue(resolver.contains("isAllowedOfflineExportSource(track) && ("))
+    }
+
+    @Test
     fun pipelineUsesMedia3CacheWriterAndYoutubeAwareDataSource() {
         val source = Files.readString(sourceFile("player/offline/OfflineExportPipeline.kt"))
 
