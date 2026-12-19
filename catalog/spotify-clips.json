@@ -338,6 +338,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c9f22179ac8608e20bcd4f7c5e51bbe501bc36b1"
   },
   {
+   "id": "levyra-ae44b3e0c63f97906361",
+   "genre": "latino",
+   "title": "DMX - Olivia La Flaka 2",
+   "artist": "Natanael Cano, Tito Double P, Victor Mendivil, Ovi",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27303e5975beaf53967ec3338c7",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/812780e37bcd4f738f73afdd2fada1eb.cnvs.mp4",
+   "spotifyTrackId": "5c33mICcgyyVw6XlSYrmTT",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/630b1152dce85f3a4f1c57f2c69a90c8c25bb5be"
+  },
+  {
    "id": "levyra-4460d710c6a044f5172e",
    "genre": "latino",
    "title": "Te Imagino",
@@ -452,7 +462,7 @@
    "genre": "latino",
    "title": "OLIVIA LA FLAKA",
    "artist": "Natanael Cano, Tito Double P, Victor Mendivil, Ovi",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273cced381930e69a351db530ae",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739ec43c477108382b3d6e785b",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/9fd6a197fc2c4ae48c10ab9e0bd5caad.cnvs.mp4",
    "spotifyTrackId": "6756nr1dYiw5aNLSgIHNOI",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ddb3e473c29405f73e9c1a151fee6cb6e98d108c"
@@ -506,16 +516,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/4q3ewBCX7sLwd24euuV69X/video/8e55d97e5a5e47c2a65bf122c1ba3377.cnvs.mp4",
    "spotifyTrackId": "6J5kc12BW5HuP3d7C3vvx8",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/273838848cd631b92cce79f1e22d154860a5975b"
-  },
-  {
-   "id": "levyra-5c6cb86ceb0b8382196f",
-   "genre": "reggaeton",
-   "title": "CARITA FELIZ",
-   "artist": "Myke Towers",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273473607ed589132daa78ca202",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7iK8PXO48WeuP03g8YR51W/video/b38c12d292d44f3cb5161277c049f2fb.cnvs.mp4",
-   "spotifyTrackId": "6bQsFck5fRznOrCfJMxF1c",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/840234f81bae12ce0f7d0a32bf18c8f36df4b561"
   },
   {
    "id": "levyra-f60e9489c2ed0e1f182b",
@@ -576,6 +576,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/6BV37tKh6pY97mnNdTCzly/video/f79c11c4c06c4cf29f39b63662865e0d.cnvs.mp4",
    "spotifyTrackId": "49PGN1jRbJ2Qk2izoGzv5r",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f987b88a05c8fd5036ffaaab4e263e50284d1672"
+  },
+  {
+   "id": "levyra-5c6cb86ceb0b8382196f",
+   "genre": "reggaeton",
+   "title": "CARITA FELIZ",
+   "artist": "Myke Towers",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273473607ed589132daa78ca202",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7iK8PXO48WeuP03g8YR51W/video/b38c12d292d44f3cb5161277c049f2fb.cnvs.mp4",
+   "spotifyTrackId": "6bQsFck5fRznOrCfJMxF1c",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/840234f81bae12ce0f7d0a32bf18c8f36df4b561"
   },
   {
    "id": "levyra-9502109d5de50fab80cb",
@@ -656,16 +666,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/5YqI7p8zYsOpKJtjxYdOce/video/69873dea9ba3410ba89d526c31f1baf8.cnvs.mp4",
    "spotifyTrackId": "2dsx6BZCzxQXUqXG6MbuEr",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/7d6d8a5d13a3c58a344c1af3304a6946ce6c0bf9"
-  },
-  {
-   "id": "levyra-d412c8f67de79f5700a0",
-   "genre": "reggaeton",
-   "title": "ZIZI",
-   "artist": "Ozuna, Omar Courtz",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273eb31ebdbca6acd99c23b4d31",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/79e8823a83654667b3599c60a0e7bf2f.cnvs.mp4",
-   "spotifyTrackId": "5BsvzSvw98mLqpZznMjuLX",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/996766a8ff70e5a277cbae88259a7396349005a7"
   },
   {
    "id": "levyra-4c2f2716d4079ebdc95a",
@@ -1076,16 +1076,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/327472d482ae422d9ddfcebb426cfd2a.cnvs.mp4",
    "spotifyTrackId": "0cZN3g7rtfNE6vsmX0k8OF",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/265e15be487a4b6bbabacc8c565afdbee404e045"
-  },
-  {
-   "id": "levyra-e32935668cb20681852b",
-   "genre": "dance-party",
-   "title": "Prada",
-   "artist": "cassö, RAYE, D-Block Europe",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273e4b7dccdfd54375ded9ccc5c",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/5bSw7fRotCnRCcO9br14W5/video/bcb5bcd55e5549759ae03392df3a8b12.cnvs.mp4",
-   "spotifyTrackId": "59NraMJsLaMCVtwXTSia8i",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/07ca5d41f53802807fd40d2778e66f633a2f3b8b"
   },
   {
    "id": "levyra-9159afd6bd25dca2936b",
@@ -1974,7 +1964,8 @@
    "artist": "BNXN",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c304f82b70048ac2b0d1b936",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/3zaDigUwjHvjOkSn0NDf9x/video/8d41e01a3e5d44b29da4765e1dc11375.cnvs.mp4",
-   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06"
+   "spotifyTrackId": "6d4YQtaZ7M4WwoYiTC2U06",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/5d446d841f38ace30d7277e8635564868d3d009d"
   },
   {
    "id": "levyra-aacc863a3e76873ec6cf",
@@ -1983,7 +1974,8 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
@@ -1992,7 +1984,8 @@
    "artist": "DopeNation",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734d6bd65debb0a33826a55519",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25vbw2Uw68Ny6ae7tekmky/video/7abd4712a5ef472ca73be22c90032359.cnvs.mp4",
-   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x"
+   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/04b939108cc25e5c3564f1812ccc36d450a204d1"
   },
   {
    "id": "levyra-57b6a99d47caa77d7d15",
@@ -2001,7 +1994,8 @@
    "artist": "Kweku Smoke",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fbc6fdde9efef4a8786e6a9b",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7AP5AMBQvTzTBB7IUSVLzO/video/e174f9be40c348669355a3cc4edc558a.cnvs.mp4",
-   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e"
+   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/15d9d697145f77d422d6be778a4fbe606e8e8236"
   },
   {
    "id": "levyra-1fcd207ea633d86759bc",
@@ -2274,6 +2268,15 @@
    "spotifyTrackId": "1O2r56wYzCjZx37RrmNeUh"
   },
   {
+   "id": "levyra-69dd82db2bca685e2dc4",
+   "genre": "fr-rap",
+   "title": "Comme Toi",
+   "artist": "Josman",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273a4cd08d0aa15fd3d30d10c7c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6dbdXbyAWk2qx8Qttw0knR/video/7b19703a0bb64b5e91768d5f0c2b5795.cnvs.mp4",
+   "spotifyTrackId": "5bnXIPpI9I38cyuL88dK8G"
+  },
+  {
    "id": "levyra-40f1e955154d74b8dd72",
    "genre": "fr-rap",
    "title": "Romanée-Conti",
@@ -2434,6 +2437,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2737962881cc987c43686531067",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2NJWI8byqTSqDaJRnqJY2z/video/35230dc3a2e445fdb2a2d55c8434845d.cnvs.mp4",
    "spotifyTrackId": "1ZNAgv77ByDbutMVn4QDvZ"
+  },
+  {
+   "id": "levyra-4565cb2557b37a10a4ca",
+   "genre": "de-rap",
+   "title": "Helfinator",
+   "artist": "Kool Savas",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2739c30f83b895769e60fa2190c",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/1SUu1Bi7ev9HbOzyVC77qD/video/6b2571938f79473fa05f5d4d9d1ee049.cnvs.mp4",
+   "spotifyTrackId": "4Hy8eTdv7ZMFQqNcIRqioX"
   },
   {
    "id": "levyra-c7ada055380b97b367d0",
