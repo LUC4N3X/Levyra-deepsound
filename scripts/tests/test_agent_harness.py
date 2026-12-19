@@ -164,6 +164,7 @@ class AgentHarnessTest(unittest.TestCase):
             claude = self.capture(harness.user_prompt, {"session_id": "k", "prompt": "Fix playback"})
         self.assertIn("Levyra hard contract", codex)
         self.assertIn("Result Card", codex)
+        self.assertIn("Ponytail", codex)
         self.assertNotIn("Levyra hard contract", claude)
         self.assertIn("Levyra guards active", claude)
 

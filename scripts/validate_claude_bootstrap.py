@@ -184,6 +184,7 @@ def main() -> int:
             "Levyra hard contract (re-anchored on every prompt)",
             "root CLAUDE.md natively imports AGENTS.md",
             "smallest coherent root-cause fix",
+            "Ponytail is mandatory for every code edit",
         ),
         errors,
     )
