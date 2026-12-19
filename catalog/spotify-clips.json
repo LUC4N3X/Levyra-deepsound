@@ -918,16 +918,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/2d5304a8589bc85716b2ebe0a3ba177d2434d3bb"
   },
   {
-   "id": "levyra-554dd5c42365b295a2f5",
-   "genre": "dance-party",
-   "title": "Ferrari",
-   "artist": "James Hype, Miggy Dela Rosa",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736cc861b5c9c7cdef61b010b4",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/43BxCL6t4c73BQnIJtry5v/video/0a3fdefeac8143c49ed1d5dab5d823e4.cnvs.mp4",
-   "spotifyTrackId": "4zN21mbAuaD0WqtmaTZZeP",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3c21e0bea740ed198a79f0abf2b3b113b68f3f29"
-  },
-  {
    "id": "levyra-dc57d4ccf5149d1a9167",
    "genre": "dance-party",
    "title": "(It Goes Like) Nanana - Edit",
@@ -936,6 +926,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/2mLA48B366zkELXYx7hcDN/video/6a2df4c8ca154df29a120ec8ee8f71f7.cnvs.mp4",
    "spotifyTrackId": "23RoR84KodL5HWvUTneQ1w",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e36e0bd4714844f1f9d992398b41a3e333f15cc9"
+  },
+  {
+   "id": "levyra-554dd5c42365b295a2f5",
+   "genre": "dance-party",
+   "title": "Ferrari",
+   "artist": "James Hype, Miggy Dela Rosa",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736cc861b5c9c7cdef61b010b4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/43BxCL6t4c73BQnIJtry5v/video/0a3fdefeac8143c49ed1d5dab5d823e4.cnvs.mp4",
+   "spotifyTrackId": "4zN21mbAuaD0WqtmaTZZeP",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/3c21e0bea740ed198a79f0abf2b3b113b68f3f29"
   },
   {
    "id": "levyra-050fb9c7c4c5fa70256b",
@@ -988,16 +988,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0a9ed687dddcd95c83e37099958bdc6d54430e4d"
   },
   {
-   "id": "levyra-046114c2c1e1bb7281bc",
-   "genre": "dance-party",
-   "title": "Give It To Me - Full Vocal Mix",
-   "artist": "Matt Sassari",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
-   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
-  },
-  {
    "id": "levyra-eb856260d385e91e9a37",
    "genre": "dance-party",
    "title": "Satisfaction",
@@ -1018,6 +1008,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/adae361145c433bcc47279b57374767940b96957"
   },
   {
+   "id": "levyra-046114c2c1e1bb7281bc",
+   "genre": "dance-party",
+   "title": "Give It To Me - Full Vocal Mix",
+   "artist": "Matt Sassari",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736a1e9d7201b74142e2d47b69",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/63HSZmQDZXIeK1J4mJ55hX/video/741fb252d45c4856b3d63edfe826c7db.cnvs.mp4",
+   "spotifyTrackId": "5ZduaRci3iNUiDfJbBfAaf",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
+  },
+  {
    "id": "levyra-7e8226d7a02f6f0a7d93",
    "genre": "dance-party",
    "title": "Set Me Free",
@@ -1026,16 +1026,6 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
    "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
-  },
-  {
-   "id": "levyra-8739c72808e270fed5b2",
-   "genre": "dance-party",
-   "title": "Vois sur ton chemin - Techno Mix",
-   "artist": "BENNETT",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
-   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
   },
   {
    "id": "levyra-9a72aa8d0bf7874d8d34",
@@ -1048,6 +1038,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
   },
   {
+   "id": "levyra-8739c72808e270fed5b2",
+   "genre": "dance-party",
+   "title": "Vois sur ton chemin - Techno Mix",
+   "artist": "BENNETT",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
+   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
+  },
+  {
    "id": "levyra-7889f970e52cfa44e03a",
    "genre": "dance-party",
    "title": "WHERE IS MY HUSBAND! - Remix",
@@ -1058,14 +1058,14 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e10dac73398cf6dcf6d3f90925bb35fe7330190b"
   },
   {
-   "id": "levyra-ad26c0f6bb1b7877353e",
+   "id": "levyra-2f21990911f610c6f250",
    "genre": "dance-party",
-   "title": "H.O.U.S.E",
-   "artist": "HUGEL, Snoop Dogg",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27334f018a0d63e85c934020795",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/5PlfkPxwCpRRWQJBxCa0By/video/5ddc81f7a2a5492f893f198af7671a92.cnvs.mp4",
-   "spotifyTrackId": "1BTZKp1hBSeApqQh1ngqpZ",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/f892a3ffcb14a1d2557e105f7d5b4bdf94006794"
+   "title": "Addicted",
+   "artist": "Zerb, The Chainsmokers, Ink",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27386662f0bf0b8df09e7e6ee34",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/6mDl7lQiLxT0iQ8LYhAlWy/video/66132e8ec0b242f6a6ec6d5c630b296b.cnvs.mp4",
+   "spotifyTrackId": "5ZUIPLoTLJZrPQh2kFZEUM",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/0f6ed1e0061fffcc2e67d06f33a8a92ab7cf2952"
   },
   {
    "id": "levyra-26c5b7268c0b366bd4b0",
@@ -1168,10 +1168,10 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b1b5fe26e423bfa661521fdb13ab4eb05ef8a891"
   },
   {
-   "id": "levyra-0634019aa5afc525d2be",
+   "id": "levyra-bccda2109ce62f808089",
    "genre": "house",
    "title": "Tere Bin",
-   "artist": "Ahadadream, Nusrat Fateh Ali Khan",
+   "artist": "Ahadadream, Nusrat Fateh Ali Khan, Partners in Rhyme",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b27314ffd006d2b21dac6911f925",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/2a860db608db42478e2097442edbdb36.cnvs.mp4",
    "spotifyTrackId": "087MDv8WDe3nNLYd9h6V07",
@@ -1974,8 +1974,7 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
@@ -1984,8 +1983,7 @@
    "artist": "DopeNation",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2734d6bd65debb0a33826a55519",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/25vbw2Uw68Ny6ae7tekmky/video/7abd4712a5ef472ca73be22c90032359.cnvs.mp4",
-   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/04b939108cc25e5c3564f1812ccc36d450a204d1"
+   "spotifyTrackId": "1p5F0slR5AF49EDX5o125x"
   },
   {
    "id": "levyra-57b6a99d47caa77d7d15",
@@ -1994,8 +1992,7 @@
    "artist": "Kweku Smoke",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273fbc6fdde9efef4a8786e6a9b",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/7AP5AMBQvTzTBB7IUSVLzO/video/e174f9be40c348669355a3cc4edc558a.cnvs.mp4",
-   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/15d9d697145f77d422d6be778a4fbe606e8e8236"
+   "spotifyTrackId": "5To9w1yLFlEOfs2EK7Ld7e"
   },
   {
    "id": "levyra-1fcd207ea633d86759bc",
@@ -2470,7 +2467,7 @@
    "genre": "de-rap",
    "title": "4k",
    "artist": "pepino",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2736eea5ce59aa6934d135f11a2",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273f5ed3ea6086c7c3dd56b9dbb",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/0lE1by0S3JE5W2BrEopkUh/video/8a9a4b3eee7e4b7b946e7c160c7cbfd2.cnvs.mp4",
    "spotifyTrackId": "6eQK4yRRUMVESATUiV9LLj"
   },
