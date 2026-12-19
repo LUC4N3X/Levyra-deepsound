@@ -290,45 +290,22 @@ function Resolve-ManagedGraphify {
         [Parameter(Mandatory)][string] $PythonCommand
     )
 
+    $uvToolsDir = ''
     if (Test-Command 'uv') {
         $global:LASTEXITCODE = 0
-        $toolLines = @(& uv tool list 2>$null)
-        if ($LASTEXITCODE -eq 0 -and ($toolLines | Where-Object { "$_".Trim() -eq "graphifyy v$ExpectedVersion" })) {
-            $global:LASTEXITCODE = 0
-            $binDir = ((@(& uv tool dir --bin 2>$null) | Select-Object -First 1) -as [string])
-            if ($LASTEXITCODE -eq 0 -and $binDir) {
-                $binDir = $binDir.Trim()
-                foreach ($name in @('graphify.exe', 'graphify')) {
-                    $candidate = Join-Path $binDir $name
-                    if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-                        return ([System.IO.Path]::GetFullPath($candidate) -replace '\\', '/')
-                    }
-                }
-            }
+        $uvDirLine = ((@(& uv tool dir 2>$null) | Select-Object -First 1) -as [string])
+        if ($LASTEXITCODE -eq 0 -and $uvDirLine) {
+            $uvToolsDir = $uvDirLine.Trim()
         }
     }
 
-    $pyScript = @'
-import importlib.metadata, os, pathlib, site, sys, sysconfig
-version = sys.argv[1]
-user_site = site.getusersitepackages()
-scheme = "nt_user" if os.name == "nt" else "posix_user"
-scripts_dir = sysconfig.get_path("scripts", scheme)
-if not user_site or not scripts_dir:
-    raise SystemExit(1)
-dists = importlib.metadata.distributions(path=[user_site])
-if not any((d.metadata.get("Name") or "").lower() == "graphifyy" and d.version == version for d in dists):
-    raise SystemExit(1)
-scripts = pathlib.Path(scripts_dir)
-for name in (("graphify.exe", "graphify") if os.name == "nt" else ("graphify",)):
-    candidate = scripts / name
-    if candidate.is_file():
-        print(candidate.resolve().as_posix())
-        raise SystemExit(0)
-raise SystemExit(1)
-'@
+    $resolverScript = Join-Path $repoRoot 'scripts/resolve_managed_graphify.py'
+    $resolverArgs = @('--version', $ExpectedVersion)
+    if ($uvToolsDir) {
+        $resolverArgs += @('--uv-tools-dir', $uvToolsDir)
+    }
     $global:LASTEXITCODE = 0
-    $resolved = (@($pyScript | & $PythonCommand - $ExpectedVersion 2>$null) | Select-Object -First 1)
+    $resolved = (@(& $PythonCommand $resolverScript @resolverArgs 2>$null) | Select-Object -First 1)
     if ($LASTEXITCODE -eq 0 -and $resolved) {
         return "$resolved".Trim()
     }
@@ -360,7 +337,7 @@ if (-not $SkipExternalSkills) {
             Invoke-SetupCommand 'Install the graphify code map' { uv tool install --force $graphifyPackage }
         }
         else {
-            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade $graphifyPackage }
+            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade --force-reinstall $graphifyPackage }
         }
         if (-not $DryRun -and -not $managedGraphify) {
             $managedGraphify = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
@@ -385,6 +362,9 @@ if (-not $SkipExternalSkills) {
                     Pop-Location
                 }
             }
+        }
+        elseif (-not $DryRun) {
+            Write-Warning 'graphify executable could not be verified against package metadata; automatic indexing skipped.'
         }
     }
     catch {

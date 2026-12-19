@@ -223,50 +223,15 @@ elif [[ "$DISABLE_HEADROOM" -eq 1 ]]; then
 fi
 
 resolve_managed_graphify() {
+  local uv_tools_dir=""
+  local -a resolver_args=("--version" "$GRAPHIFY_VERSION")
   if has_command uv; then
-    local tool_line bin_dir candidate
-    tool_line="$(uv tool list 2>/dev/null | tr -d '\015' | grep -Fx "graphifyy v$GRAPHIFY_VERSION" || true)"
-    if [[ -n "$tool_line" ]]; then
-      bin_dir="$(uv tool dir --bin 2>/dev/null | tr -d '\015' | tr '\\' '/' | head -n 1)"
-      if [[ -n "$bin_dir" ]]; then
-        for candidate in "$bin_dir/graphify.exe" "$bin_dir/graphify"; do
-          if [[ -f "$candidate" && -x "$candidate" ]]; then
-            if command -v realpath >/dev/null 2>&1; then
-              realpath "$candidate" 2>/dev/null || printf '%s\n' "$candidate"
-            else
-              printf '%s\n' "$candidate"
-            fi
-            return 0
-          fi
-        done
-      fi
+    uv_tools_dir="$(uv tool dir 2>/dev/null | tr -d '\015' | head -n 1 || true)"
+    if [[ -n "$uv_tools_dir" ]]; then
+      resolver_args+=("--uv-tools-dir" "$uv_tools_dir")
     fi
   fi
-  "$PYTHON_COMMAND" - "$GRAPHIFY_VERSION" <<'PY' 2>/dev/null || true
-import importlib.metadata
-import os
-import pathlib
-import site
-import sys
-import sysconfig
-
-version = sys.argv[1]
-user_site = site.getusersitepackages()
-scheme = "nt_user" if os.name == "nt" else "posix_user"
-scripts_dir = sysconfig.get_path("scripts", scheme)
-if not user_site or not scripts_dir:
-    raise SystemExit(1)
-dists = importlib.metadata.distributions(path=[user_site])
-if not any((d.metadata.get("Name") or "").lower() == "graphifyy" and d.version == version for d in dists):
-    raise SystemExit(1)
-scripts = pathlib.Path(scripts_dir)
-for name in (("graphify.exe", "graphify") if os.name == "nt" else ("graphify",)):
-    candidate = scripts / name
-    if candidate.is_file():
-        print(candidate.resolve().as_posix())
-        raise SystemExit(0)
-raise SystemExit(1)
-PY
+  "$PYTHON_COMMAND" "$REPO_ROOT/scripts/resolve_managed_graphify.py" "${resolver_args[@]}" 2>/dev/null || true
 }
 
 write_graphify_trust() {
@@ -294,7 +259,7 @@ if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
   elif has_command uv; then
     run_step "Install the graphify code map" uv tool install --force "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   else
-    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade --force-reinstall "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   fi
   if [[ "$DRY_RUN" -eq 0 && -z "$managed_graphify" ]]; then
     managed_graphify="$(resolve_managed_graphify)"
@@ -308,6 +273,8 @@ if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
   elif [[ "$DRY_RUN" -eq 1 ]]; then
     (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
     (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
+  else
+    echo "[warn] graphify executable could not be verified against package metadata; automatic indexing skipped." >&2
   fi
 fi
 
