@@ -153,16 +153,30 @@ class ClaudePromptRoutingTest(unittest.TestCase):
                 self.assertIn("levyra-security-review", route(prompt))
 
     def test_component_boundary_survives_the_skill_cap(self) -> None:
-        context = route("Fix PendingIntent handling in player Compose UI")
-        self.assertIn("levyra-security-review", context)
-        self.assertIn("levyra-player", context)
+        for prompt, companion in (
+            ("Fix PendingIntent handling in player Compose UI", "levyra-player"),
+            ("Fix Intent permission checks in player Compose UI", "levyra-player"),
+            ("Use OpenClaw to fix PendingIntent handling in Material 3 UI", "levyra-openclaw-orchestrator"),
+        ):
+            with self.subTest(prompt=prompt):
+                context = route(prompt)
+                self.assertIn("levyra-security-review", context)
+                self.assertIn(companion, context)
 
     def test_canvas_jank_keeps_performance_and_artwork_canvas_keeps_player(self) -> None:
-        self.assertIn("levyra-android-performance", route("Investigate Compose canvas jank"))
+        for prompt in (
+            "Investigate Compose canvas jank",
+            "Investigate Compose Canvas clipping jank",
+            "Investigate Compose canvas loop jank",
+        ):
+            with self.subTest(prompt=prompt):
+                context = route(prompt)
+                self.assertIn("levyra-compose", context)
+                self.assertIn("levyra-android-performance", context)
+                self.assertNotIn("levyra-player", context)
         self.assertIn("levyra-player", route("The artwork canvas loop does not start"))
         self.assertIn("levyra-player", route("Fix Canvas videos not loading"))
         self.assertIn("levyra-player", route("The Canvas resolver returns the wrong clip"))
-        self.assertNotIn("levyra-player", route("Investigate Compose canvas jank"))
 
     def test_reverse_engineering_r8_stays_within_two_skills(self) -> None:
         context = route("Decompile this APK and recover Kotlin R8 metadata")

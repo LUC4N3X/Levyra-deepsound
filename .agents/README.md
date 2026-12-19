@@ -50,19 +50,16 @@ skill router. Session/mutation/compaction/stop hooks add evidence and safety
 guards, but correctness must not depend on optional tooling being available.
 
 The generated `.claude/` projection still supplies project settings, hooks,
-agents, rules, and the native skill view. Refresh it with:
-
-```powershell
-.\scripts\setup-ai.ps1
-```
-
-or:
+agents, rules, and the native skill view. Refresh checkout-local projections
+with `scripts/sync_agent_runtime.py`:
 
 ```bash
-./scripts/setup-ai.sh
+python3 scripts/sync_agent_runtime.py --runtime all --quiet
 ```
 
-The projection manager is `scripts/sync_agent_runtime.py`.
+On Windows without `python3`, run `py -3.14 scripts/sync_agent_runtime.py --runtime all --quiet`.
+Run user-scope setup (`.\scripts\setup-ai.ps1` or `./scripts/setup-ai.sh`) only
+once per machine after the user agrees.
 
 ## Automatic skill discovery
 

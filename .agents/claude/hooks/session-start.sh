@@ -99,9 +99,11 @@ fi
 if command -v graphify >/dev/null 2>&1; then
   if [ -f graphify-out/graph.json ]; then
     lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run graphify query, explain, or path and read only the files it names (levyra-code-map).")
-  else
+  elif [ "$(graphify --version 2>/dev/null | tr -d '\015' | head -n 1)" = "graphify 0.9.125" ]; then
     (GRAPHIFY_BACKEND=none nohup graphify update . >/dev/null 2>&1 &)
     lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")
+  else
+    lines+=("graphify: found on PATH, but version is not the pinned graphify 0.9.125. Offer ./scripts/setup-ai.sh to install the pinned package and use bounded native search meanwhile.")
   fi
 else
   lines+=("graphify: not installed. Offer ./scripts/setup-ai.sh and use bounded native search meanwhile.")

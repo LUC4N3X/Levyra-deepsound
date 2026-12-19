@@ -3,7 +3,8 @@ set -euo pipefail
 
 DRY_RUN=0
 INSTALL_RTK=0
-GRAPHIFY_PACKAGE="graphifyy==0.9.125"
+GRAPHIFY_VERSION="0.9.125"
+GRAPHIFY_PACKAGE="graphifyy==$GRAPHIFY_VERSION"
 INSTALL_PLUGINS=0
 INSTALL_CLAUDE_MEM=0
 ENABLE_HEADROOM=0
@@ -221,15 +222,20 @@ elif [[ "$DISABLE_HEADROOM" -eq 1 ]]; then
   run_step "Disable optional Headroom integration" "$PYTHON_COMMAND" scripts/headroom_adapter.py disable
 fi
 
+graphify_ready() {
+  has_command graphify &&
+    [[ "$(graphify --version 2>/dev/null | tr -d '\015' | head -n 1)" == "graphify $GRAPHIFY_VERSION" ]]
+}
+
 if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
-  if has_command graphify; then
-    echo "[skip] graphify is already installed"
+  if graphify_ready; then
+    echo "[skip] graphify $GRAPHIFY_VERSION is already installed"
   elif has_command uv; then
-    run_step "Install the graphify code map" uv tool install "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+    run_step "Install the graphify code map" uv tool install --force "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   else
-    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   fi
-  if has_command graphify || [[ "$DRY_RUN" -eq 1 ]]; then
+  if graphify_ready || [[ "$DRY_RUN" -eq 1 ]]; then
     (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
     (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
   fi

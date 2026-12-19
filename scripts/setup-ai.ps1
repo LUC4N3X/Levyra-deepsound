@@ -284,24 +284,39 @@ elseif ($DisableHeadroom) {
     }
 }
 
+function Test-PinnedGraphify {
+    param([Parameter(Mandatory)][string] $ExpectedVersion)
+    if (-not (Test-Command 'graphify')) {
+        return $false
+    }
+
+    $global:LASTEXITCODE = 0
+    $output = & graphify --version 2>$null | Select-Object -First 1
+    return $LASTEXITCODE -eq 0 -and ("$output".Trim() -eq "graphify $ExpectedVersion")
+}
+
 if (-not $SkipExternalSkills) {
-    $graphifyPackage = 'graphifyy==0.9.125'
+    $graphifyVersion = '0.9.125'
+    $graphifyPackage = "graphifyy==$graphifyVersion"
     try {
-        if (Test-Command 'graphify') {
-            Write-Output '[skip] graphify is already installed'
+        if (Test-PinnedGraphify $graphifyVersion) {
+            Write-Output "[skip] graphify $graphifyVersion is already installed"
         }
         elseif (Test-Command 'uv') {
-            Invoke-SetupCommand 'Install the graphify code map' { uv tool install $graphifyPackage }
+            Invoke-SetupCommand 'Install the graphify code map' { uv tool install --force $graphifyPackage }
         }
         else {
-            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user $graphifyPackage }
+            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade $graphifyPackage }
         }
-        if ((Test-Command 'graphify') -or $DryRun) {
+        if ((Test-PinnedGraphify $graphifyVersion) -or $DryRun) {
             Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
                 Push-Location $repoRoot
                 $previousBackend = $env:GRAPHIFY_BACKEND
                 try {
                     graphify hook install
+                    if ($LASTEXITCODE -ne 0) {
+                        Write-Warning "graphify git hooks were not installed (exit code $LASTEXITCODE)."
+                    }
                     $env:GRAPHIFY_BACKEND = 'none'
                     graphify update .
                 }

@@ -45,7 +45,20 @@ Runtime setup materializes the optional native surface:
 The projected `.claude/CLAUDE.md` contains Claude-specific runtime guidance only;
 root `CLAUDE.md` + imported `AGENTS.md` remain the reliable startup contract.
 
-Run setup after a fresh clone or after agent-infrastructure changes:
+After a fresh clone, a new worktree, or agent-infrastructure changes, project
+the checkout-local Claude surface without changing user-wide tools:
+
+```bash
+python3 scripts/sync_agent_runtime.py --runtime claude --quiet
+python3 scripts/sync_agent_runtime.py --runtime claude --check
+```
+
+Use `--runtime all` to project Claude and Codex together. SessionStart/resume
+refreshes the projection again once native project settings are active.
+
+On a machine that has not been set up yet, offer full setup and run it only
+after the user agrees, because it installs RTK, graphify, pstack, and global
+Codex skills at user scope in addition to running `sync_agent_runtime.py`:
 
 ```powershell
 .\scripts\setup-ai.ps1
@@ -55,16 +68,6 @@ or:
 
 ```bash
 ./scripts/setup-ai.sh
-```
-
-Both invoke `scripts/sync_agent_runtime.py`. SessionStart/resume refreshes the
-projection again once native project settings are active.
-
-Manual Claude-only refresh/check:
-
-```bash
-python3 scripts/sync_agent_runtime.py --runtime claude --quiet
-python3 scripts/sync_agent_runtime.py --runtime claude --check
 ```
 
 ## Automatic instruction and skill loading
@@ -101,25 +104,29 @@ must not block normal coding. Validation claims remain evidence-based.
 
 ## Ponytail coding mode
 
-The canonical `.agents/claude/settings.json` registers the upstream
+The repository skill at `.agents/skills/ponytail/SKILL.md` is the default
+Ponytail mode for every runtime. Root `AGENTS.md` makes it mandatory for every
+code edit, and the `UserPromptSubmit` hook repeats that rule on each prompt, so
+the owner never has to ask for it. The canonical `.agents/claude/settings.json`
+also registers the upstream
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-marketplace and enables `ponytail@ponytail` (5.4.0 or newer). Root `AGENTS.md`
-makes Ponytail mandatory for every code edit, and the `UserPromptSubmit` hook
-repeats that rule on each prompt, so the owner never has to ask for it.
+marketplace and enables the optional `ponytail@ponytail` plugin (5.4.0 or
+newer).
 
-How each Ponytail skill fits Levyra:
+How each Ponytail skill fits Levyra (the extra `ponytail:*` commands apply when
+the optional plugin is installed):
 
 | Skill | When |
 |-------|------|
-| `ponytail:ponytail` (level `full`) | Invoke it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
+| `.agents/skills/ponytail/SKILL.md` (level `full`; optional plugin equivalent: `ponytail:ponytail`) | Read it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
 | `ponytail:ponytail-review` | Part of the independent final audit, next to `/code-review`, on the complete diff. |
 | `ponytail:ponytail-audit`, `ponytail:ponytail-debt` | Only when the owner asks for a codebase or debt audit. |
 | `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the body format in the root `AGENTS.md` owner rules, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
 | `ponytail:ponytail-gain`, `ponytail:ponytail-help` | On request. |
 
-The same skill ships in `.agents/skills/ponytail/SKILL.md`, so the plugin is
-optional: agents without it read the repository skill. To add the plugin, run
-these commands separately and start a new session:
+Because the core skill ships in `.agents/skills/ponytail/SKILL.md`, installing
+the plugin is optional. To add the plugin for its extra commands, run these
+commands separately and start a new session:
 
 ```text
 /plugin marketplace add DietrichGebert/ponytail
