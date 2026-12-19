@@ -2276,14 +2276,10 @@ class PlaybackService : MediaLibraryService() {
         return START_STICKY
     }
 
+    @Suppress("DEPRECATION")
     private fun isRunningInForeground(): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            foregroundServiceType != android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
-        } else {
-            getSystemService(android.app.NotificationManager::class.java).activeNotifications.any {
-                it.id in PLAYBACK_FOREGROUND_NOTIFICATION_IDS &&
-                    it.notification.flags and android.app.Notification.FLAG_FOREGROUND_SERVICE != 0
-            }
+        getSystemService(ActivityManager::class.java).getRunningServices(Int.MAX_VALUE).any {
+            it.service.className == PlaybackService::class.java.name && it.foreground
         }
 
     private fun handleSystemMediaCommand(
@@ -5481,11 +5477,7 @@ internal fun liveRadioLoadRetryDelayMs(error: Throwable, errorCount: Int): Long 
 internal const val WATCHDOG_RECOVERIES_WITHOUT_PROGRESS = 1
 private const val WATCHDOG_PROGRESS_THRESHOLD_MS = 250L
 private const val RETIRED_PLAYBACK_LIVE_UPDATE_CHANNEL_ID = "levyra_playback_live_update"
-private const val MEDIA_BUTTON_START_NOTIFICATION_ID = 5482
-private val PLAYBACK_FOREGROUND_NOTIFICATION_IDS = setOf(
-    DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID,
-    GentleWakeScheduler.GENTLE_WAKE_NOTIFICATION_ID
-)
+private const val MEDIA_BUTTON_START_NOTIFICATION_ID = 0x4c4d4253
 
 internal class WatchdogRecoveryAllowance(private val limit: Int = WATCHDOG_RECOVERIES_WITHOUT_PROGRESS) {
     private var used = 0

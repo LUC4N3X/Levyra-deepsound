@@ -86,6 +86,10 @@ class PlaybackResourceLifecycleContractTest {
         assertFalse(start.contains("isPlaybackOngoing"))
         assertTrue(start.contains("MEDIA_BUTTON_START_NOTIFICATION_ID"))
         assertFalse(start.contains("DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID"))
+        val foregroundCheck = service.substringAfter("fun isRunningInForeground()").substringBefore("private fun ")
+        assertTrue(foregroundCheck.contains("getRunningServices"))
+        assertTrue(foregroundCheck.contains("it.foreground"))
+        assertFalse(foregroundCheck.contains("foregroundServiceType"))
     }
 
     private fun readSource(relativePath: String): String =
