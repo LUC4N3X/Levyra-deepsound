@@ -9,21 +9,23 @@ graphify turns the repository into an AST graph at `graphify-out/graph.json`. It
 
 ## Commands
 
-- `graphify query "<question>"` returns the files and relations that answer a question.
-- `graphify explain "<Symbol>"` lists the file a symbol lives in, its callers, and its callees.
-- `graphify path "A" "B"` gives the shortest dependency path between two symbols.
-- `graphify section "docs/file.md#Heading"` prints one Markdown section without reading the whole file.
+Run queries through the verified launcher (`python3 scripts/resolve_managed_graphify.py --run -- <command>`, Windows: `py -3.14 scripts/resolve_managed_graphify.py --run -- <command>`). It verifies the SHA-256 trust record before running and never falls back to an unmanaged `PATH` binary.
+
+- `query "<question>"` returns the files and relations that answer a question.
+- `explain "<Symbol>"` lists the file a symbol lives in, its callers, and its callees.
+- `path "A" "B"` gives the shortest dependency path between two symbols.
+- `section "docs/file.md#Heading"` prints one Markdown section without reading the whole file.
 - Exit code 3 means the name is ambiguous. Ask again with a more specific name.
 
 ## Keeping it fresh
 
-- `scripts/setup-ai.sh` installs the pinned `graphifyy` package and the git hooks that rebuild the graph after commit, checkout, merge, and rewrite. It also builds the first graph.
-- The Claude session-start hook builds the graph in the background when a checkout has none.
-- After `git pull` or large uncommitted edits, run `GRAPHIFY_BACKEND=none graphify update .`.
+- `scripts/setup-ai.sh` (or `scripts/setup-ai.ps1`) installs the pinned `graphifyy` package, writes its SHA-256 trust record, installs git hooks, and builds the first graph.
+- The Claude session-start hook builds the graph in the background when a checkout has none and the launcher trust check passes.
+- After `git pull` or large uncommitted edits, run `python3 scripts/resolve_managed_graphify.py --run -- update .` (Windows: `py -3.14 scripts/resolve_managed_graphify.py --run -- update .`).
 
 ## Limits
 
 - The graph shows structure, not behavior. Confirm what you need in the source before you edit.
 - Use Grep for exact text inside the files the graph named, not across the whole tree.
-- If graphify is missing or fails, use bounded native search and say so once.
+- If the verified launcher is unconfigured, fails verification, or returns non-zero, do not run bare `graphify` from `PATH`. Use bounded native search and say so once.
 - Never commit `graphify-out/`.

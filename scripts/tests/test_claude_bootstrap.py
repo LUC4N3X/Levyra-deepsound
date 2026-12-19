@@ -192,6 +192,25 @@ class ClaudeBootstrapTest(unittest.TestCase):
             self.assertTrue(marker.is_file())
             self.assertEqual("none:update .", marker.read_text(encoding="utf-8").strip())
 
+            graph_json = project / "graphify-out" / "graph.json"
+            graph_json.parent.mkdir()
+            graph_json.write_text("{}", encoding="utf-8")
+
+            result = subprocess.run([bash, str(hook)], cwd=project, env=env, capture_output=True, text=True, check=True)
+            self.assertIn("resolve_managed_graphify.py --run", result.stdout)
+
+            trust_file.write_text(f"{'0' * 64}  {fake_graphify.as_posix()}\n", encoding="utf-8", newline="\n")
+            result = subprocess.run([bash, str(hook)], cwd=project, env=env, capture_output=True, text=True, check=True)
+            self.assertIn("Do not run bare graphify", result.stdout)
+            self.assertIn("trusted executable check failed", result.stdout)
+            self.assertNotIn("resolve_managed_graphify.py --run", result.stdout)
+
+            trust_file.unlink()
+            result = subprocess.run([bash, str(hook)], cwd=project, env=env, capture_output=True, text=True, check=True)
+            self.assertIn("Do not run bare graphify", result.stdout)
+            self.assertIn("automatic indexing not configured", result.stdout)
+            self.assertNotIn("resolve_managed_graphify.py --run", result.stdout)
+
     def test_setup_ai_ignores_unmanaged_path_graphify(self) -> None:
         bash = find_bash()
         if not bash:
@@ -440,6 +459,114 @@ class ClaudeBootstrapTest(unittest.TestCase):
             )
             symlinked = subprocess.run([setup_python, str(resolver), "--version", "0.9.125"], env=env, capture_output=True, text=True)
             self.assertNotEqual(0, symlinked.returncode)
+
+    def test_resolve_managed_graphify_trust_format_and_verified_run(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        resolver = root / "scripts" / "resolve_managed_graphify.py"
+
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            home = temp / "home"
+            user_base = temp / "userbase"
+            bin_dir = temp / "bin"
+            home.mkdir()
+            user_base.mkdir()
+            bin_dir.mkdir()
+
+            env = os.environ.copy()
+            env["HOME"] = str(home)
+            env["XDG_CONFIG_HOME"] = str(home / ".config")
+            env["PYTHONUSERBASE"] = str(user_base)
+            env["PATH"] = f"{bin_dir}{os.pathsep}{env.get('PATH', '')}"
+
+            path_marker = temp / "path_ran.txt"
+            (bin_dir / "graphify").write_text(f"#!/usr/bin/env bash\ntouch '{path_marker.as_posix()}'\n", encoding="utf-8", newline="\n")
+            (bin_dir / "graphify").chmod(0o755)
+            (bin_dir / "graphify.cmd").write_text(f"@echo off\r\ntype nul > \"{path_marker}\"\r\n", encoding="utf-8", newline="\n")
+
+            setup_python = _resolve_setup_python(env)
+            unconfigured = subprocess.run(
+                [setup_python, str(resolver), "--run", "--", "query", "PlaybackService"],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(1, unconfigured.returncode)
+            self.assertIn("trusted executable not configured", unconfigured.stderr)
+            self.assertFalse(path_marker.exists())
+
+            disallowed = subprocess.run(
+                [setup_python, str(resolver), "--run", "--", "hook", "install"],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(2, disallowed.returncode)
+            self.assertFalse(path_marker.exists())
+
+            verified_marker = temp / "verified_ran.txt"
+            if os.name == "nt":
+                trusted_bin = temp / "trusted_graphify.cmd"
+                trusted_bin.write_text(
+                    f"@echo off\r\necho %GRAPHIFY_BACKEND%:%* > \"{verified_marker}\"\r\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+            else:
+                trusted_bin = temp / "trusted_graphify"
+                trusted_bin.write_text(
+                    f"#!/usr/bin/env bash\nprintf '%s:%s\\n' \"${{GRAPHIFY_BACKEND:-}}\" \"$*\" > '{verified_marker.as_posix()}'\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                trusted_bin.chmod(0o755)
+
+            user_site, scripts_dir = _query_user_python_paths(setup_python, env)
+            user_site.mkdir(parents=True, exist_ok=True)
+            scripts_dir.mkdir(parents=True, exist_ok=True)
+            target_name = "graphify.exe" if os.name == "nt" else "graphify"
+            installed_bin = scripts_dir / target_name
+            installed_bytes = trusted_bin.read_bytes()
+            installed_bin.write_bytes(installed_bytes)
+            installed_bin.chmod(0o755)
+            rel_path = os.path.relpath(installed_bin, user_site).replace("\\", "/")
+            _write_graphify_dist(
+                user_site,
+                [f"{rel_path},{_sha256_record_digest(installed_bytes)},{len(installed_bytes)}"],
+            )
+            trust_out = subprocess.run(
+                [setup_python, str(resolver), "--version", "0.9.125", "--format", "trust"],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            expected_digest = hashlib.sha256(installed_bytes).hexdigest()
+            self.assertEqual(f"{expected_digest}  {installed_bin.resolve().as_posix()}", trust_out.stdout.strip())
+
+            trust_file = home / ".config" / "levyra" / "graphify.trusted"
+            trust_file.parent.mkdir(parents=True, exist_ok=True)
+            trust_file.write_text(f"{hashlib.sha256(installed_bytes).hexdigest()}  {trusted_bin.as_posix()}\n", encoding="utf-8", newline="\n")
+
+            verified_run = subprocess.run(
+                [setup_python, str(resolver), "--run", "--", "query", "PlaybackService"],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(0, verified_run.returncode, verified_run.stderr)
+            self.assertFalse(path_marker.exists())
+            self.assertEqual("none:query PlaybackService", verified_marker.read_text(encoding="utf-8").strip())
+
+            trusted_bin.write_bytes(b"tampered")
+            tampered_run = subprocess.run(
+                [setup_python, str(resolver), "--run", "--", "query", "PlaybackService"],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(1, tampered_run.returncode)
+            self.assertIn("trusted executable check failed", tampered_run.stderr)
 
 
 if __name__ == "__main__":

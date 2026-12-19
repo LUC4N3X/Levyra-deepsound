@@ -224,7 +224,7 @@ fi
 
 resolve_managed_graphify() {
   local uv_tools_dir=""
-  local -a resolver_args=("--version" "$GRAPHIFY_VERSION")
+  local -a resolver_args=("--version" "$GRAPHIFY_VERSION" "--format" "trust")
   if has_command uv; then
     uv_tools_dir="$(uv tool dir 2>/dev/null | tr -d '\015' | head -n 1 || true)"
     if [[ -n "$uv_tools_dir" ]]; then
@@ -235,25 +235,23 @@ resolve_managed_graphify() {
 }
 
 write_graphify_trust() {
-  local resolved_path="$1"
-  local hash_value trust_dir
-  [[ -n "$resolved_path" && -f "$resolved_path" ]] || return 1
-  if command -v sha256sum >/dev/null 2>&1; then
-    hash_value="$(sha256sum "$resolved_path" 2>/dev/null | cut -d ' ' -f 1)"
-  elif command -v shasum >/dev/null 2>&1; then
-    hash_value="$(shasum -a 256 "$resolved_path" 2>/dev/null | cut -d ' ' -f 1)"
-  else
-    hash_value="$("$PYTHON_COMMAND" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$resolved_path" 2>/dev/null || true)"
-  fi
-  [[ "$hash_value" =~ ^[0-9a-f]{64}$ ]] || return 1
+  local trust_entry="$1"
+  local hash_value="${trust_entry%%  *}"
+  local resolved_path="${trust_entry#*  }"
+  local trust_dir
+  [[ "$hash_value" != "$trust_entry" && "$hash_value" =~ ^[0-9a-f]{64}$ && -n "$resolved_path" ]] || return 1
   trust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/levyra"
   mkdir -p "$trust_dir" || return 1
-  printf '%s  %s\n' "$hash_value" "$resolved_path" > "$trust_dir/graphify.trusted" || return 1
+  printf '%s\n' "$trust_entry" > "$trust_dir/graphify.trusted" || return 1
   echo "[ok] Trusted graphify executable: $resolved_path (sha256: $hash_value)"
 }
 
 if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
-  managed_graphify="$(resolve_managed_graphify)"
+  trust_entry="$(resolve_managed_graphify)"
+  managed_graphify=""
+  if [[ "$trust_entry" =~ ^[0-9a-f]{64}\ \ (.+)$ ]]; then
+    managed_graphify="${BASH_REMATCH[1]}"
+  fi
   if [[ -n "$managed_graphify" ]]; then
     echo "[skip] graphify $GRAPHIFY_VERSION is already installed at $managed_graphify"
   elif has_command uv; then
@@ -262,11 +260,14 @@ if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
     run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade --force-reinstall "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   fi
   if [[ "$DRY_RUN" -eq 0 && -z "$managed_graphify" ]]; then
-    managed_graphify="$(resolve_managed_graphify)"
+    trust_entry="$(resolve_managed_graphify)"
+    if [[ "$trust_entry" =~ ^[0-9a-f]{64}\ \ (.+)$ ]]; then
+      managed_graphify="${BASH_REMATCH[1]}"
+    fi
   fi
   if [[ -n "$managed_graphify" ]]; then
     if [[ "$DRY_RUN" -eq 0 ]]; then
-      write_graphify_trust "$managed_graphify" || echo "[warn] graphify trust record was not written" >&2
+      write_graphify_trust "$trust_entry" || echo "[warn] graphify trust record was not written" >&2
     fi
     (cd "$REPO_ROOT" && run_step "Install graphify git hooks" "$managed_graphify" hook install) || echo "[warn] graphify git hooks were not installed" >&2
     (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" "$managed_graphify" update .) || echo "[warn] graphify could not build the code map" >&2

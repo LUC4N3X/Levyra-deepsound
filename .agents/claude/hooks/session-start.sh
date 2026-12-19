@@ -104,7 +104,7 @@ if [ ! -L "$graphify_trust_file" ] && [ -f "$graphify_trust_file" ]; then
   trust_entry="${trust_entry%$'\r'}"
   expected_hash="${trust_entry%%  *}"
   candidate_bin="${trust_entry#*  }"
-  if [ "$expected_hash" != "$trust_entry" ] && [[ "$expected_hash" =~ ^[0-9a-f]{64}$ ]] && [ -f "$candidate_bin" ] && [ -x "$candidate_bin" ]; then
+  if [ "$expected_hash" != "$trust_entry" ] && [[ "$expected_hash" =~ ^[0-9a-f]{64}$ ]] && [ ! -L "$candidate_bin" ] && [ -f "$candidate_bin" ] && [ -x "$candidate_bin" ]; then
     actual_hash=""
     if command -v sha256sum >/dev/null 2>&1; then
       actual_hash="$(sha256sum "$candidate_bin" 2>/dev/null | cut -d ' ' -f 1)"
@@ -123,15 +123,17 @@ if [ ! -L "$graphify_trust_file" ] && [ -f "$graphify_trust_file" ]; then
   fi
 fi
 
-if [ -f graphify-out/graph.json ]; then
-  lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run graphify query, explain, or path and read only the files it names (levyra-code-map).")
-elif [ -n "$trusted_graphify_bin" ]; then
-  (GRAPHIFY_BACKEND=none nohup "$trusted_graphify_bin" update . </dev/null >/dev/null 2>&1 &)
-  lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")
+if [ -n "$trusted_graphify_bin" ]; then
+  if [ -f graphify-out/graph.json ]; then
+    lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run python3 scripts/resolve_managed_graphify.py --run -- query, explain, or path (Windows: py -3.14) and read only the files it names (levyra-code-map).")
+  else
+    (GRAPHIFY_BACKEND=none nohup "$trusted_graphify_bin" update . </dev/null >/dev/null 2>&1 &)
+    lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")
+  fi
 elif [ "$graphify_trust_mismatch" -eq 1 ]; then
-  lines+=("graphify: trusted executable check failed. Offer ./scripts/setup-ai.sh after user approval to re-pin it, and use bounded native search meanwhile.")
+  lines+=("graphify: trusted executable check failed. Do not run bare graphify from PATH; offer ./scripts/setup-ai.sh after user approval to re-pin it, and use bounded native search meanwhile.")
 else
-  lines+=("graphify: automatic indexing not configured. Offer ./scripts/setup-ai.sh after user approval to pin and trust it, and use bounded native search meanwhile.")
+  lines+=("graphify: automatic indexing not configured. Do not run bare graphify from PATH; offer ./scripts/setup-ai.sh after user approval to pin and trust it, and use bounded native search meanwhile.")
 fi
 
 if [ -f local.properties ]; then

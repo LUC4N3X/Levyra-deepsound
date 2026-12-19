@@ -13,7 +13,7 @@ Run only when `origin` is `LUC4N3X/Levyra-deepsound`, compared case-insensitivel
 
 ## Start
 
-Every run starts on its own worktree and branch. Branch `<type>/<issue>-<slug>` from `origin/main`, with `<type>` one of `feat`, `fix`, or `chore`, such as `fix/1619-battery-drain`. Create the worktree next to the main checkout as `../Levyra-<issue or slug>`. Never use `git stash` there, because the stash list is shared with the owner's backups. Run `GRAPHIFY_BACKEND=none graphify update .` once in the new worktree when graphify is installed.
+Every run starts on its own worktree and branch. Branch `<type>/<issue>-<slug>` from `origin/main`, with `<type>` one of `feat`, `fix`, or `chore`, such as `fix/1619-battery-drain`. Create the worktree next to the main checkout as `../Levyra-<issue or slug>`. Never use `git stash` there, because the stash list is shared with the owner's backups. When `graphify-out/` is missing and the verified launcher is configured, run `python3 scripts/resolve_managed_graphify.py --run -- update .` (Windows: `py -3.14 scripts/resolve_managed_graphify.py --run -- update .`) once; do not run bare `graphify` from `PATH`.
 
 Read the issue and search open and closed PRs for overlap. Ask the owner before going further when the task duplicates an active PR, leaves product behavior unclear, or would change existing users' settings, sound, profiles, or defaults.
 

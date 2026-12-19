@@ -300,7 +300,7 @@ function Resolve-ManagedGraphify {
     }
 
     $resolverScript = Join-Path $repoRoot 'scripts/resolve_managed_graphify.py'
-    $resolverArgs = @('--version', $ExpectedVersion)
+    $resolverArgs = @('--version', $ExpectedVersion, '--format', 'trust')
     if ($uvToolsDir) {
         $resolverArgs += @('--uv-tools-dir', $uvToolsDir)
     }
@@ -313,15 +313,18 @@ function Resolve-ManagedGraphify {
 }
 
 function Write-GraphifyTrust {
-    param([Parameter(Mandatory)][string] $GraphifyPath)
+    param([Parameter(Mandatory)][string] $TrustEntry)
 
-    $graphifyTarget = $GraphifyPath -replace '\\', '/'
-    $graphifyHash = (Get-FileHash -LiteralPath $GraphifyPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($TrustEntry -notmatch '^[0-9a-f]{64}  (.+)$') {
+        throw "Invalid graphify trust entry: $TrustEntry"
+    }
+    $graphifyHash = $TrustEntry.Substring(0, 64)
+    $graphifyTarget = $Matches[1]
     $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
     $trustDir = Join-Path $configRoot 'levyra'
     New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
     $trustPath = Join-Path $trustDir 'graphify.trusted'
-    [System.IO.File]::WriteAllText($trustPath, "$graphifyHash  $graphifyTarget`n", [System.Text.UTF8Encoding]::new($false))
+    [System.IO.File]::WriteAllText($trustPath, "$TrustEntry`n", [System.Text.UTF8Encoding]::new($false))
     Write-Output "[ok] Trusted graphify executable: $graphifyTarget (sha256: $graphifyHash)"
 }
 
@@ -329,7 +332,8 @@ if (-not $SkipExternalSkills) {
     $graphifyVersion = '0.9.125'
     $graphifyPackage = "graphifyy==$graphifyVersion"
     try {
-        $managedGraphify = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+        $trustEntry = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+        $managedGraphify = if ($trustEntry -and $trustEntry -match '^[0-9a-f]{64}  (.+)$') { $Matches[1] } else { $null }
         if ($managedGraphify) {
             Write-Output "[skip] graphify $graphifyVersion is already installed at $managedGraphify"
         }
@@ -340,11 +344,12 @@ if (-not $SkipExternalSkills) {
             Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade --force-reinstall $graphifyPackage }
         }
         if (-not $DryRun -and -not $managedGraphify) {
-            $managedGraphify = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+            $trustEntry = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+            $managedGraphify = if ($trustEntry -and $trustEntry -match '^[0-9a-f]{64}  (.+)$') { $Matches[1] } else { $null }
         }
         if ($managedGraphify -or $DryRun) {
             if (-not $DryRun) {
-                Write-GraphifyTrust -GraphifyPath $managedGraphify
+                Write-GraphifyTrust -TrustEntry $trustEntry
             }
             Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
                 Push-Location $repoRoot

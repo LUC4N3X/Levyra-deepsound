@@ -124,8 +124,8 @@ These decisions come from the owner and outrank older documents, but never weake
 - Text for the owner or for publication gets one pass with `unslop`, read in full each time.
 - Every verified lesson goes into `.agents/skills/<skill>/references/field-notes.md` in the same PR as the work.
 - Run the fast gate with Python 3.14 (`py -3.14` on Windows), because 3.10 fails `validate_ai_efficiency`. Never pass `--no-daemon` to `./gradlew`, and never pipe Gradle into `tail` or `grep` without keeping its exit status.
-- Builds with neither `-PlevyraFdroidBuild=true` nor `YOUTUBE_INNERTUBE_API_KEY` / `youtubeInnertubeApiKey` cannot load album tracks because no key is configured; when either key path is active, album-track failures require investigation.
-- Before broad Grep or Read sweeps, orient with the graphify code map (`levyra-code-map`), and run noisy commands through RTK. Both save tokens without cutting evidence. Never commit `graphify-out/`.
+- Builds with neither `-PlevyraFdroidBuild=true` nor `YOUTUBE_INNERTUBE_API_KEY` / `youtubeInnertubeApiKey` cannot load Android InnerTube album tracks because no key is configured; when either key path is active, those failures require investigation. Desktop local and Apple Music album failures do not depend on this key and require normal investigation.
+- Before broad Grep or Read sweeps, orient with the verified code map launcher (`levyra-code-map`, via `scripts/resolve_managed_graphify.py --run`), and run noisy commands through RTK. Both save tokens without cutting evidence. Never commit `graphify-out/`.
 - Device checks run on the phone over wireless adb (`adb mdns services`), never USB, unless the owner moves them to the emulator; follow `levyra-release-check/references/field-notes.md`.
 - An update never changes existing users' settings, sound, profiles, or defaults: new behavior is opt-in and gets a legacy-path test with old data.
 - New UI goes in dedicated files, never in `LevyraApp.kt`. Skins have no "Levyra" in their names, no "inspired by" in descriptions, and every surface distinct per skin.

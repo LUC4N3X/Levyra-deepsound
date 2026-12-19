@@ -8,7 +8,7 @@ The generated `.claude/` projection may load this file, hooks, rules, agents, an
 
 Apply the root "Always-on context budget" with Claude tools:
 
-- Use native Glob/Grep for bounded path/text discovery and Read for source ranges; use `graphify query` for orientation when `graphify-out/` exists, and expand to native tools when broader flow matters.
+- Use native Glob/Grep for bounded path/text discovery and Read for source ranges; when `graphify-out/` exists and the trusted launcher passes verification, run `python3 scripts/resolve_managed_graphify.py --run -- query` (Windows: `py -3.14`) instead of bare `graphify`, and expand to native tools when broader flow matters.
 - Batch independent searches and checks in one tool turn; keep dependent edits, validation, and publication sequential.
 - Avoid shell pipelines that truncate failure evidence and track the exit status of each command; a successful final command does not prove an earlier test passed.
 - Use the existing RTK routes for noisy output and rerun raw when exact diagnostics, security/signing, Perfetto, or R8 evidence matters. Load `levyra-context-efficiency` only when its extended procedure is useful.
