@@ -322,8 +322,14 @@ function Write-GraphifyTrust {
     $graphifyTarget = $Matches[1]
     $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
     $trustDir = Join-Path $configRoot 'levyra'
-    New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
     $trustPath = Join-Path $trustDir 'graphify.trusted'
+    $trustDirItem = Get-Item -LiteralPath $trustDir -Force -ErrorAction SilentlyContinue
+    $trustPathItem = Get-Item -LiteralPath $trustPath -Force -ErrorAction SilentlyContinue
+    if (($trustDirItem -and ($trustDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) -or
+        ($trustPathItem -and ($trustPathItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint))) {
+        throw "Refusing symlinked graphify trust path: $trustPath. Remove the symlink and re-run setup."
+    }
+    New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
     [System.IO.File]::WriteAllText($trustPath, "$TrustEntry`n", [System.Text.UTF8Encoding]::new($false))
     Write-Output "[ok] Trusted graphify executable: $graphifyTarget (sha256: $graphifyHash)"
 }

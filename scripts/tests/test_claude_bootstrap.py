@@ -5,6 +5,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -567,6 +568,102 @@ class ClaudeBootstrapTest(unittest.TestCase):
             )
             self.assertEqual(1, tampered_run.returncode)
             self.assertIn("trusted executable check failed", tampered_run.stderr)
+
+    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks unavailable")
+    def test_write_graphify_trust_rejects_symlink(self) -> None:
+        bash = find_bash()
+        if not bash:
+            self.skipTest("Bash is required for setup-ai.sh trust writer test")
+        root = Path(__file__).resolve().parents[2]
+        sh_text = (root / "scripts" / "setup-ai.sh").read_text(encoding="utf-8")
+        sh_fn_match = re.search(r"(?ms)^write_graphify_trust\(\) \{.*?^\}", sh_text)
+        self.assertIsNotNone(sh_fn_match)
+        sh_fn = sh_fn_match.group(0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            target = temp / "existing_target.txt"
+            target.write_text("keep-me\n", encoding="utf-8", newline="\n")
+            trust_entry = f"{'a' * 64}  {(temp / 'graphify').as_posix()}"
+
+            sh_config = temp / "sh_cfg"
+            sh_trust_dir = sh_config / "levyra"
+            sh_trust_dir.mkdir(parents=True)
+            sh_trust_file = sh_trust_dir / "graphify.trusted"
+            try:
+                os.symlink(target, sh_trust_file)
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable: {exc}")
+
+            sh_env = os.environ.copy()
+            sh_env["HOME"] = str(temp / "home")
+            sh_env["XDG_CONFIG_HOME"] = str(sh_config)
+            sh_symlink = subprocess.run(
+                [bash, "-c", f"{sh_fn}\nwrite_graphify_trust \"$1\"", "_", trust_entry],
+                env=sh_env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(0, sh_symlink.returncode)
+            self.assertNotIn("[ok] Trusted", sh_symlink.stdout)
+            self.assertIn("Refusing symlinked graphify trust path", sh_symlink.stderr)
+            self.assertEqual("keep-me\n", target.read_text(encoding="utf-8"))
+
+            sh_trust_file.unlink()
+            sh_regular = subprocess.run(
+                [bash, "-c", f"{sh_fn}\nwrite_graphify_trust \"$1\"", "_", trust_entry],
+                env=sh_env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("[ok] Trusted graphify executable", sh_regular.stdout)
+            self.assertEqual(f"{trust_entry}\n", sh_trust_file.read_text(encoding="utf-8"))
+
+            powershell = find_powershell()
+            if powershell:
+                ps_text = (root / "scripts" / "setup-ai.ps1").read_text(encoding="utf-8")
+                ps_fn_match = re.search(r"(?ms)^function Write-GraphifyTrust \{.*?^\}", ps_text)
+                self.assertIsNotNone(ps_fn_match)
+                ps_harness = temp / "invoke_trust.ps1"
+                ps_harness.write_text(
+                    "$ErrorActionPreference = 'Stop'\n"
+                    f"{ps_fn_match.group(0)}\n"
+                    f"Write-GraphifyTrust -TrustEntry '{trust_entry}'\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+
+                ps_config = temp / "ps_cfg"
+                ps_trust_dir = ps_config / "levyra"
+                ps_trust_dir.mkdir(parents=True)
+                ps_trust_file = ps_trust_dir / "graphify.trusted"
+                os.symlink(target, ps_trust_file)
+
+                ps_env = os.environ.copy()
+                ps_env["HOME"] = str(temp / "home")
+                ps_env["XDG_CONFIG_HOME"] = str(ps_config)
+                ps_symlink = subprocess.run(
+                    [powershell, "-NoProfile", "-File", str(ps_harness)],
+                    env=ps_env,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(0, ps_symlink.returncode)
+                self.assertNotIn("[ok] Trusted", ps_symlink.stdout)
+                self.assertIn("Refusing symlinked graphify trust path", ps_symlink.stderr)
+                self.assertEqual("keep-me\n", target.read_text(encoding="utf-8"))
+
+                ps_trust_file.unlink()
+                ps_regular = subprocess.run(
+                    [powershell, "-NoProfile", "-File", str(ps_harness)],
+                    env=ps_env,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                self.assertIn("[ok] Trusted graphify executable", ps_regular.stdout)
+                self.assertEqual(f"{trust_entry}\n", ps_trust_file.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -125,7 +125,7 @@ fi
 
 if [ -n "$trusted_graphify_bin" ]; then
   if [ -f graphify-out/graph.json ]; then
-    lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run python3 scripts/resolve_managed_graphify.py --run -- query, explain, or path (Windows: py -3.14) and read only the files it names (levyra-code-map).")
+    lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run python3 scripts/resolve_managed_graphify.py --run -- query \"<question>\" (or explain \"<Symbol>\" / path \"A\" \"B\"; Windows: py -3.14) and read only the files it names (levyra-code-map).")
   else
     (GRAPHIFY_BACKEND=none nohup "$trusted_graphify_bin" update . </dev/null >/dev/null 2>&1 &)
     lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")

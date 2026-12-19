@@ -238,11 +238,20 @@ write_graphify_trust() {
   local trust_entry="$1"
   local hash_value="${trust_entry%%  *}"
   local resolved_path="${trust_entry#*  }"
-  local trust_dir
+  local trust_dir trust_path
   [[ "$hash_value" != "$trust_entry" && "$hash_value" =~ ^[0-9a-f]{64}$ && -n "$resolved_path" ]] || return 1
   trust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/levyra"
+  trust_path="$trust_dir/graphify.trusted"
+  if [[ -L "$trust_dir" || -L "$trust_path" ]]; then
+    echo "[warn] Refusing symlinked graphify trust path: $trust_path. Remove the symlink and re-run setup." >&2
+    return 1
+  fi
   mkdir -p "$trust_dir" || return 1
-  printf '%s\n' "$trust_entry" > "$trust_dir/graphify.trusted" || return 1
+  if [[ -L "$trust_dir" || -L "$trust_path" ]]; then
+    echo "[warn] Refusing symlinked graphify trust path: $trust_path. Remove the symlink and re-run setup." >&2
+    return 1
+  fi
+  printf '%s\n' "$trust_entry" > "$trust_path" || return 1
   echo "[ok] Trusted graphify executable: $resolved_path (sha256: $hash_value)"
 }
 
@@ -266,11 +275,17 @@ if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
     fi
   fi
   if [[ -n "$managed_graphify" ]]; then
+    can_index=1
     if [[ "$DRY_RUN" -eq 0 ]]; then
-      write_graphify_trust "$trust_entry" || echo "[warn] graphify trust record was not written" >&2
+      if ! write_graphify_trust "$trust_entry"; then
+        echo "[warn] graphify trust record was not written; git hooks and indexing skipped." >&2
+        can_index=0
+      fi
     fi
-    (cd "$REPO_ROOT" && run_step "Install graphify git hooks" "$managed_graphify" hook install) || echo "[warn] graphify git hooks were not installed" >&2
-    (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" "$managed_graphify" update .) || echo "[warn] graphify could not build the code map" >&2
+    if [[ "$can_index" -eq 1 ]]; then
+      (cd "$REPO_ROOT" && run_step "Install graphify git hooks" "$managed_graphify" hook install) || echo "[warn] graphify git hooks were not installed" >&2
+      (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" "$managed_graphify" update .) || echo "[warn] graphify could not build the code map" >&2
+    fi
   elif [[ "$DRY_RUN" -eq 1 ]]; then
     (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
     (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
