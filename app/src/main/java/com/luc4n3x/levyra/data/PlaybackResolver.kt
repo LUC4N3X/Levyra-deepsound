@@ -2536,13 +2536,16 @@ class PlaybackResolver private constructor(private val context: Context) {
         audioQuality: String
     ): Track? = coroutineScope {
         val winner = CompletableDeferred<Track?>()
-        val unattestedExtractorTrack = AtomicReference<Track?>(null)
         val extractorJob = launch {
             delay(LevyraResolverLatency.extractorHedgeDelayMs(isVideoMode = false, preferMp4Audio = true))
             if (winner.isCompleted) return@launch
             val resolved = runCatchingPreservingCancellation { resolveWithLevyraExtractor(track, true, audioQuality) }
             resolved.onSuccess {
-                if (isAttestedOfflineAudio(it.streamUrl)) winner.complete(it) else unattestedExtractorTrack.set(it)
+                if (isAttestedOfflineAudio(it.streamUrl)) {
+                    winner.complete(it)
+                } else {
+                    errors += "LevyraExtractor: stream senza prova di origine, non esportabile"
+                }
             }
                 .onFailure { error ->
                     errors += "LevyraExtractor: ${error.playbackDiagnostic()}"
@@ -2559,7 +2562,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 extractorJob.join()
                 innerTubeJob.join()
             }
-            winner.complete(unattestedExtractorTrack.get())
+            winner.complete(null)
         }
         val result = winner.await()
         coroutineContext.cancelChildren()

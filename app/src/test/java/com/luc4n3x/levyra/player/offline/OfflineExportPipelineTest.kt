@@ -70,7 +70,7 @@ class OfflineExportPipelineTest {
     }
 
     @Test
-    fun resolverRacesCloseOnlyOnSourcesThePipelineAccepts() {
+    fun attestedOfflineAudioMatchesWhatThePipelineAccepts() {
         val attested = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
             "mime=audio%2Fmp4&gir=yes&clen=3168361&c=WEB_REMIX&pot=token-value"
         val withoutToken = "https://rr3---sn-example.googlevideo.com/videoplayback?itag=140&" +
