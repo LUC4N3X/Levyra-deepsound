@@ -220,6 +220,12 @@ def test_sequel_album_rejected_without_isrc() -> None:
         ("After Hours (Deluxe Edition)", "After Hours"),
         ("Night Roads (Remastered Edition)", "Night Roads"),
         ("Night Roads (Remastered 2019)", "Night Roads"),
+        ("Night Roads (2019 Remaster)", "Night Roads"),
+        ("Night Roads (Deluxe Edition) - Single", "Night Roads"),
+        ("Night Roads", "Night Roads (Deluxe Edition)"),
+        ("Night Roads", "Night Roads (Remastered Edition 2019)"),
+        ("1989 (Remastered 2019)", "1989"),
+        ("Night Roads", "Unknown Album"),
         ("Seventh Road - Single", "Seventh Road"),
     ],
 )
@@ -239,11 +245,31 @@ def test_unusable_query_album_does_not_reject(query_album: str) -> None:
     assert CanvasTrackMatcher().match_candidate(album_query(query_album), cand).accepted
 
 
-@pytest.mark.parametrize("query_album", ["123 Nights", "First Edition"])
-def test_real_album_names_still_require_a_matching_release(query_album: str) -> None:
-    candidate = make_candidate(name="Seventh Road", album="Night Roads", duration_ms=197_000)
+@pytest.mark.parametrize(
+    ("query_album", "candidate_album"),
+    [
+        ("123 Nights", "Night Roads"),
+        ("First Edition", "Night Roads"),
+        ("24K Magic", "Night Roads"),
+        ("Red Blue", "Blue Red"),
+        ("1989", "1999"),
+        ("Night Roads 1989", "Night Roads 1999"),
+        ("The Single Life", "The Life"),
+        ("The EP Years", "The Years"),
+    ],
+)
+def test_real_album_names_still_require_a_matching_release(query_album: str, candidate_album: str) -> None:
+    candidate = make_candidate(name="Seventh Road", album=candidate_album, duration_ms=197_000)
     outcome = CanvasTrackMatcher().match_candidate(album_query(query_album), candidate)
     assert outcome.reason == "album_mismatch"
+
+
+def test_album_edition_exception_does_not_apply_to_track_title() -> None:
+    candidate = make_candidate(
+        name="Seventh Road (Deluxe Edition)", album="Night Roads (Deluxe Edition)", duration_ms=197_000
+    )
+    outcome = CanvasTrackMatcher().match_candidate(album_query("Night Roads"), candidate)
+    assert outcome.reason == "edition_mismatch_deluxe"
 
 
 def album_query(album: str) -> TrackQuery:

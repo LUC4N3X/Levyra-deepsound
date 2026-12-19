@@ -74,11 +74,13 @@ EDITION_TERMS = frozenset({
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
 RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
-RELEASE_YEAR_TOKEN = re.compile(r"^(19|20)\d\d$")
-RELEASE_EDITION_LABEL = re.compile(r"\b(deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})? edition\b")
+RELEASE_EDITION_LABEL = re.compile(
+    r"(?: (?:19|20)\d{2})? (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
+    r"(?: edition)?(?: (?:19|20)\d{2})?(?= (?:single|ep)$|$)"
+)
 ALBUM_COUNT_LABEL = re.compile(
-    r"^\d[\d.,]*\s*(?:(?:k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]|"
-    r"\s+(?:views?|plays?|listens?|visualizzazion[ei]|ascolt[io])$)"
+    r"^\d[\d.,]*(?:\s+(?:k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]|"
+    r"(?:\s*(?:k|m|b|mila|mln|mrd|bn))?\s+(?:views?|plays?|listens?|visualizzazion[ei]|ascolt[io])$)"
 )
 GENERIC_ALBUM_NAMES = frozenset({
     "youtube",
@@ -150,19 +152,15 @@ def usable_album(value: str) -> bool:
     return not (ALBUM_COUNT_LABEL.match(raw) or ALBUM_COUNT_LABEL.match(normalized))
 
 
-def release_core_tokens(value: str) -> set[str]:
-    return {
-        token
-        for token in RELEASE_EDITION_LABEL.sub(r"\1", normalize_text(value)).split()
-        if token not in FEATURE_TOKENS
-        and token not in EDITION_TERMS
-        and token not in RELEASE_SUFFIX_TOKENS
-        and not RELEASE_YEAR_TOKEN.match(token)
-    }
+def release_core_tokens(value: str) -> tuple[str, ...]:
+    tokens = RELEASE_EDITION_LABEL.sub("", normalize_text(value)).split()
+    if len(tokens) > 1 and tokens[-1] in RELEASE_SUFFIX_TOKENS:
+        tokens.pop()
+    return tuple(token for token in tokens if token not in FEATURE_TOKENS and token not in EDITION_TERMS)
 
 
 def same_release(query_album: str, candidate_album: str) -> bool:
-    if not usable_album(query_album) or not candidate_album.strip():
+    if not usable_album(query_album) or not usable_album(candidate_album):
         return True
     return release_core_tokens(query_album) == release_core_tokens(candidate_album)
 
@@ -259,8 +257,10 @@ class CanvasTrackMatcher:
         if unsafe_diff:
             return MatchOutcome(False, 0.0, f"unsafe_terms_{','.join(sorted(unsafe_diff))}")
 
-        ref_tokens = comparison_tokens(ref_text)
-        cand_tokens = comparison_tokens(cand_text)
+        ref_album = RELEASE_EDITION_LABEL.sub("", normalize_text(query.album))
+        candidate_album = RELEASE_EDITION_LABEL.sub("", normalize_text(cand_album))
+        ref_tokens = comparison_tokens(f"{query.title} {ref_album}")
+        cand_tokens = comparison_tokens(f"{cand_title} {candidate_album}")
         edition_diff = (cand_tokens & EDITION_TERMS) - ref_tokens
         if edition_diff:
             return MatchOutcome(False, 0.0, f"edition_mismatch_{','.join(sorted(edition_diff))}")
