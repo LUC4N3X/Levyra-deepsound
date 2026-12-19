@@ -138,6 +138,20 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         context = route("Audit mutable PendingIntent handling")
         self.assertIn("levyra-security-review", context)
 
+    def test_android_component_prompts_route_to_security_review(self) -> None:
+        for prompt in (
+            "Audit exported receiver",
+            "Fix nested intent forwarding",
+            "Check the intent redirect in MainActivity",
+            "Use FLAG_IMMUTABLE for the widget intent",
+            "Verify callingUid before handling the binder caller",
+            "Review grantUriPermission on the share sheet",
+            "Controlla il receiver esportato",
+            "Harden the component boundary of the media button service",
+        ):
+            with self.subTest(prompt=prompt):
+                self.assertIn("levyra-security-review", route(prompt))
+
     def test_reverse_engineering_r8_stays_within_two_skills(self) -> None:
         context = route("Decompile this APK and recover Kotlin R8 metadata")
         self.assertIn("levyra-android-reverse-engineering", context)
