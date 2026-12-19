@@ -20,6 +20,7 @@ Current repository evidence outranks memory, old comments, previous agent output
 - Investigation does not authorize implementation; implementation does not authorize publication.
 - Do not perform unrelated refactors, dependency churn, version changes, or architecture work. Cleanup inside the code a task edits follows "Improve what you touch" below.
 - Do not add explanatory source-code comments. Prefer clear names and structure.
+- Ponytail is mandatory whenever code is written, without the owner asking: production code, tests, fixtures, scripts, hooks, and build files. Before the first code edit of a task, Claude Code invokes `ponytail:ponytail` at level `full`; runtimes without the plugin apply the same method from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): list every place the change must reach, then take the first complete option among existing code, platform, installed dependency, one line, minimum new code. Ponytail is a core rule, outside the two-skill cap. Levyra rules win on conflict: its `shortcut:` comment goes in the PR text, and brevity never removes validation, error handling, security, accessibility, or tests.
 
 ## Levyra Engineering Protocol
 

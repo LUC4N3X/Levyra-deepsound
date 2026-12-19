@@ -104,9 +104,19 @@ must not block normal coding. Validation claims remain evidence-based.
 
 The canonical `.agents/claude/settings.json` registers the upstream
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-marketplace and enables `ponytail@ponytail`. When Claude Code has the plugin
-installed and enabled, its default `full` mode applies during code writing,
-bug fixing, refactoring, and subagent work, not just PR review.
+marketplace and enables `ponytail@ponytail` (5.4.0 or newer). Root `AGENTS.md`
+makes Ponytail mandatory for every code edit, and the `UserPromptSubmit` hook
+repeats that rule on each prompt, so the owner never has to ask for it.
+
+How each Ponytail skill fits Levyra:
+
+| Skill | When |
+|-------|------|
+| `ponytail:ponytail` (level `full`) | Invoke it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
+| `ponytail:ponytail-review` | Part of the independent final audit, next to `/code-review`, on the complete diff. |
+| `ponytail:ponytail-audit`, `ponytail:ponytail-debt` | Only when the owner asks for a codebase or debt audit. |
+| `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the full `.github/pull_request_template.md`, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
+| `ponytail:ponytail-gain`, `ponytail:ponytail-help` | On request. |
 
 If the local Claude Code installation has not downloaded the plugin, run these
 commands separately and start a new session:
@@ -116,16 +126,21 @@ commands separately and start a new session:
 /plugin install ponytail@ponytail
 ```
 
-Use `/ponytail full` to select the normal coding mode explicitly. The plugin
-uses Node.js for its lifecycle hooks; if Node.js is unavailable or the plugin
-fails to load, Levyra's always-on `AGENTS.md` coding rules still apply. Project
-settings declare the plugin but do not prove it is installed on a given machine.
+Update an existing install with `claude plugin marketplace update ponytail`
+followed by `claude plugin update ponytail@ponytail --scope <scope>` once for
+each scope that `claude plugin list` shows for Ponytail. The new version
+loads in the next session.
 
-Levyra's root/scoped `AGENTS.md`, two-skill phase budget, product invariants,
-validation gates, and owner-controlled publication always take precedence over
-external Ponytail advice. Do not vendor Ponytail, replace existing project
-instructions, auto-load its full skill alongside domain skills, or use shorter
-code as a reason to skip necessary checks.
+The plugin uses Node.js for its lifecycle hooks; if Node.js is unavailable or
+the plugin fails to load, apply the same method by hand from `AGENTS.md`.
+Project settings declare the plugin but do not prove it is installed on a given
+machine.
+
+Levyra's root/scoped `AGENTS.md`, product invariants, validation gates, and
+owner-controlled publication take precedence over Ponytail advice. Its
+`shortcut:` code comment conflicts with the no-comment rule, so the limit goes
+in the PR text instead. Do not vendor Ponytail, and never use shorter code as a
+reason to skip validation, error handling, security, accessibility, or tests.
 
 ## Personal local overrides
 
