@@ -85,6 +85,7 @@ active task matches them; never preload the whole tree.
 - `levyra-android-performance`
 - `levyra-android-reverse-engineering`
 - `levyra-ci-workflows`
+- `levyra-code-map` (graphify code map; read before broad searches, outside the two-skill cap)
 - `levyra-compose`
 - `levyra-context-efficiency`
 - `levyra-database`

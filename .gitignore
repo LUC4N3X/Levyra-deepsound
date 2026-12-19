@@ -21,6 +21,7 @@ skills-lock.json
 # Generated native runtime projections. Canonical tracked sources live under .agents/.
 /.claude/
 /.codex/
+/graphify-out/
 
 # Project-local AI usage tooling binaries and caches
 /.levyra-tools/

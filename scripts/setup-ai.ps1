@@ -284,6 +284,39 @@ elseif ($DisableHeadroom) {
     }
 }
 
+if (-not $SkipExternalSkills) {
+    $graphifyPackage = 'graphifyy==0.9.125'
+    try {
+        if (Test-Command 'graphify') {
+            Write-Output '[skip] graphify is already installed'
+        }
+        elseif (Test-Command 'uv') {
+            Invoke-SetupCommand 'Install the graphify code map' { uv tool install $graphifyPackage }
+        }
+        else {
+            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user $graphifyPackage }
+        }
+        if ((Test-Command 'graphify') -or $DryRun) {
+            Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
+                Push-Location $repoRoot
+                $previousBackend = $env:GRAPHIFY_BACKEND
+                try {
+                    graphify hook install
+                    $env:GRAPHIFY_BACKEND = 'none'
+                    graphify update .
+                }
+                finally {
+                    $env:GRAPHIFY_BACKEND = $previousBackend
+                    Pop-Location
+                }
+            }
+        }
+    }
+    catch {
+        Write-Warning "graphify setup did not complete; agents fall back to native search. $_"
+    }
+}
+
 Invoke-SetupCommand 'Verify Levyra Context Optimizer' {
     Push-Location $repoRoot
     try {

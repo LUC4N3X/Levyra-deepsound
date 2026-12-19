@@ -15,7 +15,7 @@ Current repository evidence outranks memory, old comments, previous agent output
 
 ## First session in a checkout
 
-Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `python3 scripts/sync_agent_runtime.py --runtime all` before other work. It only writes the ignored `.claude/` and `.codex/` projections of `.agents/` inside the checkout, so hooks, routing, and the project skills load from the next session start. On a machine that has never run it, offer `./scripts/setup-ai.sh` (Windows: `scripts/setup-ai.ps1`) and run it once the user agrees, because it installs RTK, pstack, and global Codex skills at user scope. Ponytail and `unslop` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
+Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `python3 scripts/sync_agent_runtime.py --runtime all` before other work. It only writes the ignored `.claude/` and `.codex/` projections of `.agents/` inside the checkout, so hooks, routing, and the project skills load from the next session start. On a machine that has never run it, offer `./scripts/setup-ai.sh` (Windows: `scripts/setup-ai.ps1`) and run it once the user agrees, because it installs RTK, graphify, pstack, and global Codex skills at user scope. Ponytail and `unslop` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
 
 ## Execution contract
 
@@ -125,7 +125,7 @@ These decisions come from the owner and outrank older documents, but never weake
 - Every verified lesson goes into `.agents/skills/<skill>/references/field-notes.md` in the same PR as the work.
 - Run the fast gate with Python 3.14 (`py -3.14` on Windows), because 3.10 fails `validate_ai_efficiency`. Never pass `--no-daemon` to `./gradlew`, and never pipe Gradle into `tail` or `grep` without keeping its exit status.
 - Debug builds cannot load album tracks because CI secrets are missing; that is not a regression.
-- When `graphify-out/` exists, orient with `graphify query "<question>"` or `graphify explain "<Symbol>"`; never commit `graphify-out/`.
+- Before broad Grep or Read sweeps, orient with the graphify code map (`levyra-code-map`), and run noisy commands through RTK. Both save tokens without cutting evidence. Never commit `graphify-out/`.
 - Device checks run on the phone over wireless adb (`adb mdns services`), never USB, unless the owner moves them to the emulator; follow `levyra-release-check/references/field-notes.md`.
 - An update never changes existing users' settings, sound, profiles, or defaults: new behavior is opt-in and gets a legacy-path test with old data.
 - New UI goes in dedicated files, never in `LevyraApp.kt`. Skins have no "Levyra" in their names, no "inspired by" in descriptions, and every surface distinct per skin.

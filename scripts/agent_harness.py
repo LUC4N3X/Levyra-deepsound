@@ -290,7 +290,7 @@ def user_prompt(data: dict[str, Any]) -> int:
         state["latest_prompt"] = prompt
     state["task_complete"] = False
     _save(data, state)
-    context = "Levyra guards active: scoped instructions, current-file freshness, evidence gates, final-diff review, and compact/resume re-anchoring. For structural work prefer available LSP/AST, then bounded native search."
+    context = "Levyra guards active: scoped instructions, current-file freshness, evidence gates, final-diff review, and compact/resume re-anchoring. For structural work query the graphify code map first, then available LSP/AST, then bounded native search."
     if not os.environ.get("CLAUDE_PROJECT_DIR"):
         context = f"{context}\n{HARD_CONTRACT}"
     _context_output("UserPromptSubmit", context)

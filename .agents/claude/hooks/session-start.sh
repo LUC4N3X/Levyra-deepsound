@@ -92,8 +92,19 @@ fi
 
 if [ -x desktop/gradlew ]; then
   if command -v java >/dev/null 2>&1; then
-    lines+=("Desktop: ./desktop/gradlew is JVM-only and does not need the Android SDK. Use 'cd desktop && ./gradlew --no-daemon check' for desktop changes.")
+    lines+=("Desktop: ./desktop/gradlew is JVM-only and does not need the Android SDK. Use 'cd desktop && ./gradlew check' for desktop changes.")
   fi
+fi
+
+if command -v graphify >/dev/null 2>&1; then
+  if [ -f graphify-out/graph.json ]; then
+    lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run graphify query, explain, or path and read only the files it names (levyra-code-map).")
+  else
+    (GRAPHIFY_BACKEND=none nohup graphify update . >/dev/null 2>&1 &)
+    lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")
+  fi
+else
+  lines+=("graphify: not installed. Offer ./scripts/setup-ai.sh and use bounded native search meanwhile.")
 fi
 
 if [ -f local.properties ]; then

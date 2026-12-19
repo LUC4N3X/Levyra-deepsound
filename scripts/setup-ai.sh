@@ -3,6 +3,7 @@ set -euo pipefail
 
 DRY_RUN=0
 INSTALL_RTK=0
+GRAPHIFY_PACKAGE="graphifyy==0.9.125"
 INSTALL_PLUGINS=0
 INSTALL_CLAUDE_MEM=0
 ENABLE_HEADROOM=0
@@ -24,7 +25,7 @@ Options:
   --disable-headroom  Disable optional Headroom context integration
   --skip-hooks        Do not initialize RTK instructions/hooks/integrations
   --skip-matt-skills  Do not install Matt Pocock engineering skills for Codex
-  --skip-external-skills  Do not install Kotlin footguns / Material 3 skills for Codex
+  --skip-external-skills  Do not install Kotlin footguns / Material 3 skills for Codex or graphify
   -h, --help          Show this help
 EOF
 }
@@ -218,6 +219,20 @@ if [[ "$ENABLE_HEADROOM" -eq 1 ]]; then
   run_step "Enable optional Headroom integration" "$PYTHON_COMMAND" scripts/headroom_adapter.py enable
 elif [[ "$DISABLE_HEADROOM" -eq 1 ]]; then
   run_step "Disable optional Headroom integration" "$PYTHON_COMMAND" scripts/headroom_adapter.py disable
+fi
+
+if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
+  if has_command graphify; then
+    echo "[skip] graphify is already installed"
+  elif has_command uv; then
+    run_step "Install the graphify code map" uv tool install "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+  else
+    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+  fi
+  if has_command graphify || [[ "$DRY_RUN" -eq 1 ]]; then
+    (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
+    (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
+  fi
 fi
 
 run_step "Verify Levyra Context Optimizer" "$PYTHON_COMMAND" scripts/levyra_context_optimizer.py stats
