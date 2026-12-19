@@ -160,6 +160,9 @@ class ClaudePromptRoutingTest(unittest.TestCase):
     def test_canvas_jank_keeps_performance_and_artwork_canvas_keeps_player(self) -> None:
         self.assertIn("levyra-android-performance", route("Investigate Compose canvas jank"))
         self.assertIn("levyra-player", route("The artwork canvas loop does not start"))
+        self.assertIn("levyra-player", route("Fix Canvas videos not loading"))
+        self.assertIn("levyra-player", route("The Canvas resolver returns the wrong clip"))
+        self.assertNotIn("levyra-player", route("Investigate Compose canvas jank"))
 
     def test_reverse_engineering_r8_stays_within_two_skills(self) -> None:
         context = route("Decompile this APK and recover Kotlin R8 metadata")
