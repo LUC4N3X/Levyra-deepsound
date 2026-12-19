@@ -235,6 +235,9 @@ def test_sequel_album_rejected_without_isrc() -> None:
         ("Night Roads - 1989 (Deluxe Edition)", "Night Roads 1989"),
         ("Night Roads (Deluxe Edition) - Single", "Night Roads"),
         ("Night Roads", "Night Roads (Deluxe Edition)"),
+        ("Night Roads (Remastered Edition) (Deluxe Edition)", "Night Roads"),
+        ("Night Roads", "Night Roads (Remastered Edition) (Deluxe Edition)"),
+        ("Live (Remastered 2019)", "Live"),
         ("Night Roads", "Night Roads (Remastered Edition 2019)"),
         ("1989 (Remastered 2019)", "1989"),
         ("Night Roads", "Unknown Album"),
@@ -263,6 +266,10 @@ def test_unusable_query_album_does_not_reject(query_album: str) -> None:
         ("123 Nights", "Night Roads"),
         ("First Edition", "Night Roads"),
         ("24K Magic", "Night Roads"),
+        ("5 B Sides", "Night Roads"),
+        ("E", "W"),
+        ("Rock and Roll", "Rock Roll"),
+        ("Night Roads 1989 Remaster", "Night Roads 1999 Remaster"),
         ("Red Blue", "Blue Red"),
         ("1989", "1999"),
         ("Night Roads 1989", "Night Roads 1999"),
@@ -275,6 +282,24 @@ def test_real_album_names_still_require_a_matching_release(query_album: str, can
     candidate = make_candidate(name="Seventh Road", album=candidate_album, duration_ms=197_000)
     outcome = CanvasTrackMatcher().match_candidate(album_query(query_album), candidate)
     assert outcome.reason == "album_mismatch"
+
+
+def test_edition_word_can_be_the_entire_album_name() -> None:
+    query = TrackQuery(isrc="", title="Mix", artist="Test Artist", album="Live", duration_ms=197_000)
+    candidate = make_candidate(name="Mix", album="Mix", duration_ms=197_000, isrc="")
+    assert CanvasTrackMatcher().match_candidate(query, candidate).reason == "album_mismatch"
+
+
+def test_album_mismatch_is_rejected_if_candidate_cannot_confirm_query_isrc() -> None:
+    query = TrackQuery(
+        isrc="USUM71703861",
+        title="Seventh Road",
+        artist="Test Artist",
+        album="Night Roads 2",
+        duration_ms=197_000,
+    )
+    candidate = make_candidate(name="Seventh Road", album="Night Roads", duration_ms=197_000, isrc="")
+    assert CanvasTrackMatcher().match_candidate(query, candidate).reason == "album_mismatch"
 
 
 def test_album_edition_exception_does_not_apply_to_track_title() -> None:

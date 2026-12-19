@@ -81,12 +81,12 @@ RELEASE_YEAR_FIRST_EDITION = re.compile(
     re.I,
 )
 RELEASE_EDITION_LABEL = re.compile(
-    r" (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
-    r"(?: edition)?(?: (?:19|20)\d{2})?(?= (?:single|ep)$|$)"
+    r"(?: (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
+    r"(?: edition(?: (?:19|20)\d{2})?)?)+(?= (?:single|ep)$|$)"
 )
 ALBUM_COUNT_LABEL = re.compile(
-    r"^\d[\d.,]*(?:\s+(?:k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]|"
-    r"(?:\s*(?:k|m|b|mila|mln|mrd|bn))?\s+(?:views?|plays?|listens?|visualizzazion[ei]|ascolt[io])$)"
+    r"^\d[\d.,]*(?:\s*(?:k|m|b|mila|mln|mrd|bn))?\s+"
+    r"(?:views?|plays?|listens?|(?:di\s+)?(?:visualizzazion[ei]|ascolt[io]))$"
 )
 GENERIC_ALBUM_NAMES = frozenset({
     "youtube",
@@ -167,7 +167,7 @@ def release_core_tokens(value: str) -> tuple[str, ...]:
     tokens = album_without_edition(value).split()
     if len(tokens) > 1 and tokens[-1] in RELEASE_SUFFIX_TOKENS:
         tokens.pop()
-    return tuple(token for token in tokens if token not in FEATURE_TOKENS and token not in EDITION_TERMS)
+    return tuple(token for token in tokens if token not in EDITION_TERMS) or tuple(tokens)
 
 
 def same_release(query_album: str, candidate_album: str) -> bool:
