@@ -128,7 +128,7 @@ commands separately and start a new session:
 
 Update an existing install with `claude plugin marketplace update ponytail`
 followed by `claude plugin update ponytail@ponytail --scope user` (and
-`--scope project` when it is also enabled for the project). The new version
+`--scope project` only when the plugin was installed with `--scope project`). The new version
 loads in the next session.
 
 The plugin uses Node.js for its lifecycle hooks; if Node.js is unavailable or

@@ -185,6 +185,7 @@ def main() -> int:
             "root CLAUDE.md natively imports AGENTS.md",
             "smallest coherent root-cause fix",
             "Ponytail is mandatory for every code edit",
+            "Ponytail full for code edits;",
         ),
         errors,
     )
