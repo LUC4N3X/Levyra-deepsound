@@ -556,6 +556,8 @@
     "60e8e7c3": { "sig": "Af(10,6440,INPUT)", "nClass": "Sp", "sts": 20804, "aliases": ["6aea12a5"] },
     "5149525c": { "sig": "Af(10,6440,INPUT)", "nClass": "Sp", "sts": 20804, "aliases": ["0870b2fa"] },
     "8cf5a9b2": { "sig": "Mf(10,6440,INPUT)", "nClass": "fq", "sts": 20804, "aliases": ["4d4301ad"] },
-    "36f5193a": { "sig": "Db(20,4176,INPUT)", "nClass": "Cb", "sts": 20805, "aliases": ["cd3a996a"] }
+    "36f5193a": { "sig": "Db(20,4176,INPUT)", "nClass": "Cb", "sts": 20805, "aliases": ["cd3a996a"] },
+    "27c9c1b9": { "sig": "Jr(20,4176,INPUT)", "nClass": "oK", "sts": 20805, "aliases": ["9478e54a"] },
+    "042c769e": { "sig": "ge(20,4176,INPUT)", "nClass": "kc", "sts": 20805, "aliases": ["063c3559"] }
   }
 }
