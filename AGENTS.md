@@ -15,7 +15,7 @@ Current repository evidence outranks memory, old comments, previous agent output
 
 ## First session in a checkout
 
-Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `./scripts/setup-ai.sh` (Windows: `scripts/setup-ai.ps1`) once before other work. It projects `.agents/` into the ignored native `.claude/` and `.codex/` runtimes, so hooks, routing, and the project skills load from the next session start, and it installs the pinned tooling Levyra uses. Ponytail and `unslop` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
+Any agent, in a fresh clone or a new worktree without `.claude/` or `.codex/`, runs `python3 scripts/sync_agent_runtime.py --runtime all` before other work. It only writes the ignored `.claude/` and `.codex/` projections of `.agents/` inside the checkout, so hooks, routing, and the project skills load from the next session start. On a machine that has never run it, offer `./scripts/setup-ai.sh` (Windows: `scripts/setup-ai.ps1`) and run it once the user agrees, because it installs RTK, pstack, and global Codex skills at user scope. Ponytail and `unslop` ship in `.agents/skills/`, so no plugin is required. A failed step never blocks work: continue under this file and report the gap once.
 
 ## Execution contract
 

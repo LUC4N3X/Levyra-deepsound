@@ -114,11 +114,12 @@ How each Ponytail skill fits Levyra:
 | `ponytail:ponytail` (level `full`) | Invoke it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
 | `ponytail:ponytail-review` | Part of the independent final audit, next to `/code-review`, on the complete diff. |
 | `ponytail:ponytail-audit`, `ponytail:ponytail-debt` | Only when the owner asks for a codebase or debt audit. |
-| `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the full `.github/pull_request_template.md`, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
+| `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the body format in the root `AGENTS.md` owner rules, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
 | `ponytail:ponytail-gain`, `ponytail:ponytail-help` | On request. |
 
-If the local Claude Code installation has not downloaded the plugin, run these
-commands separately and start a new session:
+The same skill ships in `.agents/skills/ponytail/SKILL.md`, so the plugin is
+optional: agents without it read the repository skill. To add the plugin, run
+these commands separately and start a new session:
 
 ```text
 /plugin marketplace add DietrichGebert/ponytail
@@ -131,14 +132,15 @@ each scope that `claude plugin list` shows for Ponytail. The new version
 loads in the next session.
 
 The plugin uses Node.js for its lifecycle hooks; if Node.js is unavailable or
-the plugin fails to load, apply the same method by hand from `AGENTS.md`.
+the plugin fails to load, read `.agents/skills/ponytail/SKILL.md` instead.
 Project settings declare the plugin but do not prove it is installed on a given
 machine.
 
 Levyra's root/scoped `AGENTS.md`, product invariants, validation gates, and
 owner-controlled publication take precedence over Ponytail advice. Its
 `shortcut:` code comment conflicts with the no-comment rule, so the limit goes
-in the PR text instead. Do not vendor Ponytail, and never use shorter code as a
+in the PR text instead. Update the vendored copy from upstream instead of editing
+its rules, and never use shorter code as a
 reason to skip validation, error handling, security, accessibility, or tests.
 
 ## Personal local overrides
