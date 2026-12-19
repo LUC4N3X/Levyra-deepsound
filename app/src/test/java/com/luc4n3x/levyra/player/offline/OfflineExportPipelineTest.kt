@@ -81,11 +81,8 @@ class OfflineExportPipelineTest {
         assertTrue(isAttestedOfflineAudio(attested))
         assertFalse(isAttestedOfflineAudio(withoutToken))
         assertFalse(isAttestedOfflineAudio(muxedAttested))
-
-        val resolver = Files.readString(sourceFile("data/PlaybackResolver.kt"))
-        assertTrue(resolver.contains("val exportable = isAttestedOfflineAudio(stream.url)"))
-        assertTrue(resolver.contains("if (isAttestedOfflineAudio(it.streamUrl)) winner.complete(it)"))
-        assertTrue(resolver.contains("isAllowedOfflineExportSource(track) && ("))
+        assertTrue(isAllowedOfflineYoutubeSource("", "YouTube Android Reel", withoutToken))
+        assertFalse(isAllowedOfflineYoutubeSource("", "LevyraExtractor", withoutToken))
     }
 
     @Test

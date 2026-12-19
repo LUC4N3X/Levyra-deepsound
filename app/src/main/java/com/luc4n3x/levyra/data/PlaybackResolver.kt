@@ -52,6 +52,7 @@ import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.player.PlaybackCacheHintStore
 import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.offline.isAllowedOfflineExportSource
+import com.luc4n3x.levyra.player.offline.isAllowedOfflineYoutubeSource
 import com.luc4n3x.levyra.player.offline.isAttestedOfflineAudio
 import com.luc4n3x.levyra.player.playbackCacheReadSpec
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
@@ -2775,7 +2776,10 @@ class PlaybackResolver private constructor(private val context: Context) {
         if (manifest == null || manifest.selectedAudioUrl.isBlank()) return false
         if (isPlaybackUrlBlocked(manifest.selectedAudioUrl) || !streamStillFresh(manifest.selectedAudioUrl)) return false
         if (!isVideoMode && !isPlayableAudioUrl(manifest.selectedAudioUrl)) return false
-        if (preferMp4Audio && !supportsOfflineExport(manifest)) return false
+        if (preferMp4Audio &&
+            !(supportsOfflineExport(manifest) &&
+                isAllowedOfflineYoutubeSource("", manifest.provider, manifest.selectedAudioUrl))
+        ) return false
         val videoUrl = manifest.selectedVideoUrl
         if (videoUrl.isNotBlank() && (isPlaybackUrlBlocked(videoUrl) || !streamStillFresh(videoUrl))) return false
         return true
