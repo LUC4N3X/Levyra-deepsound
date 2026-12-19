@@ -2220,8 +2220,9 @@ class PlaybackService : MediaLibraryService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        CrashReporting.record("playback service start ${intent?.action ?: "no action"}, ongoing=$isPlaybackOngoing")
-        if (intent?.action == Intent.ACTION_MEDIA_BUTTON && !isPlaybackOngoing) {
+        val inForeground = isRunningInForeground()
+        CrashReporting.record("playback service start ${intent?.action ?: "no action"}, foreground=$inForeground")
+        if (intent?.action == Intent.ACTION_MEDIA_BUTTON && !inForeground) {
             runCatching {
                 val channelId = DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -2240,7 +2241,7 @@ class PlaybackService : MediaLibraryService() {
                     .build()
                 androidx.core.app.ServiceCompat.startForeground(
                     this,
-                    DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID,
+                    MEDIA_BUTTON_START_NOTIFICATION_ID,
                     notification,
                     android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
                 )
@@ -2274,6 +2275,12 @@ class PlaybackService : MediaLibraryService() {
         if (intent == null && !scheduleStickyPlaybackRestore(startId)) return START_NOT_STICKY
         return START_STICKY
     }
+
+    @Suppress("DEPRECATION")
+    private fun isRunningInForeground(): Boolean =
+        getSystemService(ActivityManager::class.java).getRunningServices(Int.MAX_VALUE).any {
+            it.service.className == PlaybackService::class.java.name && it.foreground
+        }
 
     private fun handleSystemMediaCommand(
         command: SystemMediaCommand,
@@ -5470,6 +5477,7 @@ internal fun liveRadioLoadRetryDelayMs(error: Throwable, errorCount: Int): Long 
 internal const val WATCHDOG_RECOVERIES_WITHOUT_PROGRESS = 1
 private const val WATCHDOG_PROGRESS_THRESHOLD_MS = 250L
 private const val RETIRED_PLAYBACK_LIVE_UPDATE_CHANNEL_ID = "levyra_playback_live_update"
+private const val MEDIA_BUTTON_START_NOTIFICATION_ID = 0x4c4d4253
 
 internal class WatchdogRecoveryAllowance(private val limit: Int = WATCHDOG_RECOVERIES_WITHOUT_PROGRESS) {
     private var used = 0
