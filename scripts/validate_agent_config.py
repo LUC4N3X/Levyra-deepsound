@@ -31,7 +31,7 @@ REQUIRED_FILES = (
     ".agents/skills/levyra-design-taste/SKILL.md",
     ".agents/skills/levyra-android-performance/SKILL.md",
     ".agents/skills/levyra-r8-proguard/SKILL.md",
-    ".agents/skills/levyra-android-intent-security/SKILL.md",
+    ".agents/skills/levyra-security-review/references/android-components.md",
     f"{CLAUDE_ROOT}/CLAUDE.md",
     f"{CLAUDE_ROOT}/settings.json",
     f"{CLAUDE_ROOT}/hooks/user-prompt-submit.sh",
@@ -75,7 +75,6 @@ AUTOMATIC_ROUTED_SKILLS = (
     "levyra-design-taste",
     "levyra-android-performance",
     "levyra-r8-proguard",
-    "levyra-android-intent-security",
     "levyra-ci-workflows",
     "levyra-context-efficiency",
     "levyra-pr-review",
@@ -83,7 +82,7 @@ AUTOMATIC_ROUTED_SKILLS = (
 )
 
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-SKILL_REFERENCE_RE = re.compile(r"`(levyra-[a-z0-9-]+)`")
+SKILL_REFERENCE_RE = re.compile(r"`(levyra-[a-z0-9-]+|ponytail|unslop)`")
 DOCUMENTED_AGENT_IDS = {"levyra-ci", "levyra-reviewer", "levyra-worker"}
 
 
@@ -241,7 +240,7 @@ def main() -> int:
                 ".agents/claude/",
                 ".agents/codex/",
                 ".github/pull_request_template.md",
-                "levyra-humanizer",
+                "unslop",
             ),
             "Codex context/code-quality/runtime-source contract",
         )
@@ -261,7 +260,7 @@ def main() -> int:
                 "code-review",
                 ".agents/claude/rules/",
                 ".github/pull_request_template.md",
-                "levyra-humanizer",
+                "unslop",
             ),
             "ChatGPT shared guardrail/review/canonical-rule route",
         )
@@ -290,7 +289,7 @@ def main() -> int:
                 "/code-review",
                 "Do not add explanatory source-code comments",
                 ".github/pull_request_template.md",
-                "levyra-humanizer",
+                "unslop",
             ),
             "Claude immediate context/review contract",
         )
@@ -305,14 +304,14 @@ def main() -> int:
             errors,
             CLAUDE_ROUTER_PATH,
             claude_router,
-            ("Levyra context budget", "code-review", "levyra-humanizer"),
+            ("Levyra context budget", "code-review", "unslop"),
             "Claude hook context/review reminder",
         )
 
     for relative_path, terms, label in (
         (
             "scripts/agent_skill_router.py",
-            ("levyra-humanizer", "pull request description"),
+            ("unslop", "pull request description"),
             "shared PR-description skill route",
         ),
         (
@@ -322,7 +321,7 @@ def main() -> int:
         ),
         (
             "docs/ai/WORKFLOW.md",
-            (".github/pull_request_template.md", "levyra-humanizer", "leave unperformed"),
+            (".github/pull_request_template.md", "unslop", "leave unperformed"),
             "shared PR publication prose contract",
         ),
     ):

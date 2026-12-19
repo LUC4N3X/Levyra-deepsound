@@ -112,12 +112,13 @@ class PstackAutoRouteTests(unittest.TestCase):
     def test_one_skill_per_prompt_and_missing_skill_fallback(self) -> None:
         selected = context_for("Scrivi descrizione PR", self.skill_root)
         self.assertIn("pstack unslop", selected)
-        self.assertIn("Do not also invoke levyra-humanizer", selected)
+        self.assertIn("Do not also invoke the pstack plugin copy of unslop", selected)
+        self.assertIn(".agents/skills/unslop/SKILL.md", selected.replace("\\", "/"))
         self.assertNotIn("pstack technical-writing", selected)
         self.assertEqual("", context_for("Fix the playback crash", self.skill_root))
         self.assertEqual("", context_for("Scrivi descrizione PR", None))
-        (self.skill_root / "skills" / "unslop" / "SKILL.md").unlink()
-        self.assertEqual("", context_for("Scrivi descrizione PR", self.skill_root))
+        (self.skill_root / "skills" / "technical-writing" / "SKILL.md").unlink()
+        self.assertEqual("", context_for("Riscrivi il README", self.skill_root))
 
 
 if __name__ == "__main__":

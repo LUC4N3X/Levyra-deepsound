@@ -10,7 +10,7 @@ description: Automatically use for Levyra pre-merge/pre-release validation, Andr
 1. Read the root `AGENTS.md`, `app/AGENTS.md`, `desktop/AGENTS.md`, and `.github/AGENTS.md` as applicable.
 2. Read `.agents/claude/rules/testing-release.md`.
 3. Read `docs/ai/RELEASE_NOTES_STYLE.md` whenever preparing, rewriting, reviewing, or publishing release notes.
-4. Load `.agents/skills/levyra-humanizer/SKILL.md` whenever authoring or rewriting release notes, Fastlane changelogs, release descriptions, or other product-facing release prose.
+4. Load `.agents/skills/unslop/SKILL.md` whenever authoring or rewriting release notes, Fastlane changelogs, release descriptions, or other product-facing release prose.
 5. Inspect the complete diff, version files, build configuration, signing inputs, release workflows, artifact paths, and release notes.
 
 ## Boundaries
@@ -25,13 +25,13 @@ Verify the `v<version>` APK release, then attach Windows and Linux packages buil
 
 Treat release notes as a product-facing artifact, not a generated commit summary.
 
-Follow `docs/ai/RELEASE_NOTES_STYLE.md` as the canonical Levyra editorial contract, then apply `levyra-humanizer` in embedded mode as the mandatory final prose pass.
+Follow `docs/ai/RELEASE_NOTES_STYLE.md` as the canonical Levyra editorial contract, then apply `unslop` in embedded mode as the mandatory final prose pass.
 
 Authoring order:
 
 1. build the factual release story from the current repository, merged changes, version wiring, and direct validation evidence;
 2. write the release notes in Levyra's product voice, preserving every workflow-required heading and exact version field;
-3. run `levyra-humanizer` over the user-facing prose to remove AI-sounding patterns, filler, inflated claims, repetitive structure, stock wording, forced punchlines, unnecessary bold, and chatbot artifacts;
+3. run `unslop` over the user-facing prose to remove AI-sounding patterns, filler, inflated claims, repetitive structure, stock wording, forced punchlines, unnecessary bold, and chatbot artifacts;
 4. compare the humanized result against the factual draft and restore any claim, caveat, version value, validation detail, Markdown target, or required heading that was accidentally changed or removed;
 5. read the complete final notes once as a user and once as a release reviewer before publication.
 
@@ -61,8 +61,8 @@ Before publication, read the complete release notes once as a user. Rewrite any 
 
 - inspect repository status/diff for unrelated edits, conflict markers, secrets, keystores, APKs, ZIPs, generated output, and private configuration;
 - verify version changes are intentional, monotonic, and limited to the requested platform;
-- verify release notes follow `docs/ai/RELEASE_NOTES_STYLE.md` and `levyra-humanizer`, remain truthful, and match the current repository;
-- compare the pre-humanizer and post-humanizer factual claims when release prose was rewritten;
+- verify release notes follow `docs/ai/RELEASE_NOTES_STYLE.md` and `unslop`, remain truthful, and match the current repository;
+- compare the pre-unslop and post-unslop factual claims when release prose was rewritten;
 - run focused tests first;
 - run the applicable Android or Desktop wrapper checks when the environment supports them;
 - verify signing and API inputs are supplied only through approved local or CI mechanisms;

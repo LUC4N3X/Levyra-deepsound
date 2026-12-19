@@ -1,6 +1,6 @@
 ---
 name: levyra-security-review
-description: Perform an evidence-based Levyra security review and Codex Security workflow covering threat modeling, attack paths, validation, remediation, revalidation, secrets, provider URLs, redirects, SSRF, MIME confusion, permissions, privacy, logging, workflows, dependency changes, update verification, and untrusted input. Use automatically for vulnerability scans, security findings, dependency risk, authentication, trust-boundary changes, sensitive data, or security-related pull requests.
+description: Perform an evidence-based Levyra security review, including Android Intent, PendingIntent, deep-link, exported component, URI-grant and FileProvider boundaries, and Codex Security workflow covering threat modeling, attack paths, validation, remediation, revalidation, secrets, provider URLs, redirects, SSRF, MIME confusion, permissions, privacy, logging, workflows, dependency changes, update verification, and untrusted input. Use automatically for vulnerability scans, security findings, dependency risk, authentication, trust-boundary changes, sensitive data, or security-related pull requests.
 ---
 
 # Levyra security review workflow
@@ -12,9 +12,12 @@ description: Perform an evidence-based Levyra security review and Codex Security
 3. Inspect the complete diff plus surrounding code, tests, build files,
    manifests, dependency catalogs, clients, parsers, shell commands,
    persistence, signing, release, update, and GitHub workflow configuration.
-4. Load `levyra-context-efficiency` only for noisy non-sensitive output. Keep
-   exploit evidence, security validation, signatures, checksums, secrets scans,
-   and exact reproduction output raw inside the trusted working context.
+4. For Android Intent, deep-link, PendingIntent, exported component, receiver,
+   service, provider, URI-grant, FileProvider, caller-verification, or
+   `onNewIntent` work, also read `references/android-components.md`.
+5. Compact only noisy non-sensitive output. Keep exploit evidence, security
+   validation, signatures, checksums, secrets scans, and exact reproduction
+   output raw inside the trusted working context.
 
 ## Finding lifecycle
 

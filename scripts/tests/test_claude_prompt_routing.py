@@ -136,7 +136,6 @@ class ClaudePromptRoutingTest(unittest.TestCase):
 
     def test_intent_security_adds_general_security_review(self) -> None:
         context = route("Audit mutable PendingIntent handling")
-        self.assertIn("levyra-android-intent-security", context)
         self.assertIn("levyra-security-review", context)
 
     def test_reverse_engineering_r8_stays_within_two_skills(self) -> None:
@@ -200,13 +199,11 @@ class ClaudePromptRoutingTest(unittest.TestCase):
                     self.assertNotIn("skills/levyra-full-send/", route(prompt, with_pstack=with_pstack))
 
         audit = route("Do not full send; audit mutable PendingIntent handling")
-        self.assertIn("levyra-android-intent-security", audit)
         self.assertIn("levyra-security-review", audit)
         self.assertIn("Selected primary workflow", route("Update the README to explain 'full send'", with_pstack=True))
 
     def test_full_send_task_keeps_both_companion_skills(self) -> None:
         context = route("audit mutable PendingIntent handling")
-        self.assertIn("levyra-android-intent-security", context)
         self.assertIn("levyra-security-review", context)
 
     def test_desktop_route(self) -> None:
@@ -218,9 +215,8 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         self.assertIn("levyra-project-manager", context)
         self.assertNotIn("levyra-context-efficiency", context)
 
-    def test_cross_domain_route_adds_engineering_coordinator(self) -> None:
+    def test_cross_domain_route_uses_real_engineering(self) -> None:
         context = route("Investigate a cross-domain architecture issue across subsystems")
-        self.assertIn("levyra-engineering", context)
         self.assertIn("levyra-real-engineering", context)
         self.assertNotIn("levyra-context-efficiency", context)
 
@@ -232,9 +228,8 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         ):
             with self.subTest(prompt=prompt):
                 context = route(prompt)
-                self.assertIn("levyra-humanizer", context)
+                self.assertIn("unslop", context)
                 self.assertIn("levyra-pr-review", context)
-                self.assertNotIn("levyra-mode", context)
 
     def test_installed_pstack_writing_is_single_phase(self) -> None:
         context = route("Update the PR description", with_pstack=True)
@@ -270,9 +265,8 @@ class ClaudePromptRoutingTest(unittest.TestCase):
         self.assertIn("levyra-player", context)
         for deferred in (
             "levyra-pr-review",
-            "levyra-humanizer",
+            "unslop",
             "levyra-release-check",
-            "levyra-mode",
             "levyra-context-efficiency",
         ):
             with self.subTest(skill=deferred):

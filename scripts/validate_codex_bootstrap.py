@@ -17,7 +17,6 @@ CODEX_ROOT = ".agents/codex"
 REQUIRED_FILES = (
     f"{CODEX_ROOT}/config.toml",
     f"{CODEX_ROOT}/hooks.json",
-    ".agents/skills/levyra-codex-bootstrap/SKILL.md",
     "scripts/ensure-codex-tooling.ps1",
     "scripts/ensure-codex-tooling.sh",
     "scripts/sync_agent_runtime.py",
@@ -61,17 +60,16 @@ def main() -> int:
                 if required not in serialized:
                     errors.append(f"SessionStart hook is missing: {required}")
 
-    skill_path = ROOT / ".agents/skills/levyra-codex-bootstrap/SKILL.md"
-    if skill_path.is_file():
-        skill = skill_path.read_text(encoding="utf-8")
-        for required in (
-            "fail-open",
-            "Do not add read/search blocking rules",
-            "Token savings never override correctness",
-            "Do not add Token Optimizer",
-        ):
-            if required not in skill:
-                errors.append(f"Codex bootstrap skill is missing safety rule: {required}")
+    bootstrap_doc = ROOT / "docs/ai/CODEX_AUTO_BOOTSTRAP.md"
+    doc = bootstrap_doc.read_text(encoding="utf-8") if bootstrap_doc.is_file() else ""
+    for required in (
+        "fail-open",
+        "Do not add read/search blocking rules",
+        "Token savings never override correctness",
+        "Do not add Token Optimizer",
+    ):
+        if required not in doc:
+            errors.append(f"docs/ai/CODEX_AUTO_BOOTSTRAP.md is missing safety rule: {required}")
 
     sync_path = ROOT / "scripts/sync_agent_runtime.py"
     if sync_path.is_file():

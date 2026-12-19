@@ -156,7 +156,6 @@ def main() -> int:
             "EVIDENCE_GATED_COMPLETION.md",
             "levyra-project-manager",
             "levyra-desktop",
-            "levyra-engineering",
             "levyra-openclaw-orchestrator",
             "Levyra hard contract (re-anchored on every prompt)",
             "root CLAUDE.md natively imports AGENTS.md",

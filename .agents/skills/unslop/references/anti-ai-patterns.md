@@ -1,6 +1,6 @@
 # Anti-AI writing patterns
 
-Apply every rule to the drafted text, then run the final scan. Rules 3 to 33 use the same ids as pstack `unslop`, so both skills cite the same rule. `L` rules are Levyra additions. No rule overrides claim parity, a required template, a code block, a quoted string, an identifier, or a technical term.
+Apply every rule to the drafted text, then run the final scan. Rules 3 to 33 are the numbered rules in `SKILL.md`. `L` rules are Levyra additions. No rule overrides claim parity, a required template, a code block, a quoted string, an identifier, or a technical term.
 
 ## Content
 

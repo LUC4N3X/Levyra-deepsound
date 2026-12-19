@@ -2,6 +2,8 @@
 
 Levyra treats Codex setup as repository infrastructure rather than a manual checklist. Once the project-local `.codex` layer is trusted, a Codex `SessionStart` hook checks the owner-authorized tooling automatically on `startup` and `resume`.
 
+The bootstrap stays idempotent and fail-open. A missing package manager, unavailable network, or failed install must never disable Codex's native repository tools or block normal coding. Do not add read/search blocking rules. Do not add Token Optimizer or another always-on compression proxy without a separate owner decision. Token savings never override correctness, validation, security evidence, or repository architecture.
+
 ## What is automatic
 
 - RTK is verified through the existing pinned Levyra bootstrap and installed only when missing.

@@ -19,7 +19,7 @@ Apply the root "Always-on context budget" with Claude tools:
 
 `UserPromptSubmit` runs the shared router. Every item reported under **Mandatory skill load** must be loaded before broad repository reading, editing, or shell work. The owner never needs to name a skill. Do not scan or preload the whole skill tree; invoke only the routed skill bodies.
 
-Compatibility inventory for automatic routes: `levyra-real-engineering`, `levyra-compose`, `levyra-design-taste`, `levyra-android-performance`, `levyra-r8-proguard`, `levyra-android-intent-security`, `levyra-ci-workflows`, `levyra-context-efficiency`, `levyra-pr-review`, `levyra-release-check`. The shared router may additionally select `levyra-player`, `levyra-extractor`, `levyra-database`, `levyra-desktop`, `levyra-security-review`, `levyra-project-manager`, `levyra-engineering`, `levyra-humanizer`, and other focused Levyra skills.
+Compatibility inventory for automatic routes: `levyra-real-engineering`, `levyra-compose`, `levyra-design-taste`, `levyra-android-performance`, `levyra-r8-proguard`, `levyra-ci-workflows`, `levyra-context-efficiency`, `levyra-pr-review`, `levyra-release-check`. The shared router may additionally select `levyra-player`, `levyra-extractor`, `levyra-database`, `levyra-desktop`, `levyra-security-review`, `levyra-project-manager`, `unslop`, and other focused Levyra skills.
 
 ## Subagent token discipline
 
@@ -41,4 +41,4 @@ If optional RTK, memory, or projection setup fails, continue with native tools a
 
 ## Review and PRs
 
-The protocol's independent final audit runs through `/code-review` when available, otherwise through the repository review stage. PR text follows the root publication rule: complete `.github/pull_request_template.md`, unperformed checks left unmarked, one prose pass with pstack `unslop` when routed, else `levyra-humanizer`.
+The protocol's independent final audit runs through `/code-review` when available, otherwise through the repository review stage. PR text follows the root publication rule: the Owner rules body format, else the complete `.github/pull_request_template.md` with unperformed checks left unmarked, and one prose pass with `unslop`.

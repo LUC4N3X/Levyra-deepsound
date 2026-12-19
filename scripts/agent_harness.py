@@ -26,7 +26,7 @@ HARD_CONTRACT = (
     "Work only the requested scope; inspect current code/tests before edits; use the smallest coherent root-cause fix and only routed skills. "
     "Save tokens only by removing redundant context/output, never engineering depth: keep focused validation, final diff review, code-review, "
     "and truthful PASS/FAIL/BLOCKED/UNRUN states. Apply the root Levyra Engineering Protocol and end significant work with its Result Card. "
-    "Apply the Ponytail method (DietrichGebert/ponytail, level full) to every code edit. Publication/version actions require owner authorization."
+    "Apply Ponytail (.agents/skills/ponytail/SKILL.md, level full) to every code edit. Publication/version actions require owner authorization."
 )
 PROTECTED_NAMES = {"local.properties", ".env"}
 PROTECTED_SUFFIXES = {".jks", ".keystore", ".p12", ".pfx", ".pem", ".key"}

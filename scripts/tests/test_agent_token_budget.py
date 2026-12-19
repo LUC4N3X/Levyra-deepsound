@@ -15,8 +15,7 @@ class AgentTokenBudgetTest(unittest.TestCase):
 
     def test_service_skill_bodies_stay_compact(self) -> None:
         limits = {
-            ".agents/skills/levyra-mode/SKILL.md": 4096,
-            ".agents/skills/levyra-humanizer/SKILL.md": 4096,
+            ".agents/skills/unslop/SKILL.md": 4096,
             ".agents/skills/levyra-context-efficiency/SKILL.md": 6144,
             ".agents/claude/hooks/user-prompt-submit.sh": 3072,
         }
@@ -52,7 +51,6 @@ class AgentTokenBudgetTest(unittest.TestCase):
                 selected = self.selected(prompt)
                 self.assertEqual(expected, selected)
                 self.assertNotIn("levyra-context-efficiency", selected)
-                self.assertNotIn("levyra-mode", selected)
 
     def test_owner_execution_cues_do_not_consume_skill_budget(self) -> None:
         self.assertEqual(("levyra-player",), self.selected("VAI sistema il playback crash"))
@@ -66,12 +64,10 @@ class AgentTokenBudgetTest(unittest.TestCase):
             with self.subTest(prompt=prompt):
                 selected = self.selected(prompt)
                 self.assertEqual(expected, selected)
-                self.assertNotIn("levyra-mode", selected)
 
     def test_owner_execution_cues_are_core_contract_behavior(self) -> None:
         contract = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("Explicit owner execution cues", contract)
-        self.assertIn("not a reason to load `levyra-mode`", contract)
         self.assertIn("maximum of two skill bodies active for the current phase", contract)
 
     def test_context_efficiency_is_core_not_an_automatic_skill(self) -> None:
@@ -95,8 +91,7 @@ class AgentTokenBudgetTest(unittest.TestCase):
         for deferred in (
             "levyra-pr-review",
             "levyra-release-check",
-            "levyra-humanizer",
-            "levyra-mode",
+            "unslop",
             "levyra-context-efficiency",
         ):
             with self.subTest(skill=deferred):

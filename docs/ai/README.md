@@ -59,13 +59,11 @@ apply to one task.
 - `levyra-extractor`
 - `levyra-database`
 - `levyra-compose`
-- `levyra-motion-artwork`
 - `levyra-desktop`
 - `levyra-security-review`
 - `levyra-ci-workflows`
 - `levyra-pr-review`
 - `levyra-release-check`
-- `levyra-engineering`
 
 Automatically load `levyra-real-engineering` for non-trivial features,
 architectural changes, unclear defects, or multi-step work. It routes only the
