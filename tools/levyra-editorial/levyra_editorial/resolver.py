@@ -74,8 +74,13 @@ EDITION_TERMS = frozenset({
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
 RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
+RELEASE_YEAR_FIRST_REMASTER = re.compile(
+    r"(?<=[(\[])\s*(?:19|20)\d{2}\s+"
+    r"(?=remaster(?:ed)?(?:\s+edition)?\s*[)\]](?:\s*[-\u2013\u2014]?\s*(?:single|ep))?\s*$)",
+    re.I,
+)
 RELEASE_EDITION_LABEL = re.compile(
-    r"(?: (?:19|20)\d{2})? (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
+    r" (?:deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})?"
     r"(?: edition)?(?: (?:19|20)\d{2})?(?= (?:single|ep)$|$)"
 )
 ALBUM_COUNT_LABEL = re.compile(
@@ -152,8 +157,13 @@ def usable_album(value: str) -> bool:
     return not (ALBUM_COUNT_LABEL.match(raw) or ALBUM_COUNT_LABEL.match(normalized))
 
 
+def album_without_edition(value: str) -> str:
+    album = RELEASE_YEAR_FIRST_REMASTER.sub("", value)
+    return RELEASE_EDITION_LABEL.sub("", normalize_text(album))
+
+
 def release_core_tokens(value: str) -> tuple[str, ...]:
-    tokens = RELEASE_EDITION_LABEL.sub("", normalize_text(value)).split()
+    tokens = album_without_edition(value).split()
     if len(tokens) > 1 and tokens[-1] in RELEASE_SUFFIX_TOKENS:
         tokens.pop()
     return tuple(token for token in tokens if token not in FEATURE_TOKENS and token not in EDITION_TERMS)
@@ -257,8 +267,8 @@ class CanvasTrackMatcher:
         if unsafe_diff:
             return MatchOutcome(False, 0.0, f"unsafe_terms_{','.join(sorted(unsafe_diff))}")
 
-        ref_album = RELEASE_EDITION_LABEL.sub("", normalize_text(query.album))
-        candidate_album = RELEASE_EDITION_LABEL.sub("", normalize_text(cand_album))
+        ref_album = album_without_edition(query.album)
+        candidate_album = album_without_edition(cand_album)
         ref_tokens = comparison_tokens(f"{query.title} {ref_album}")
         cand_tokens = comparison_tokens(f"{cand_title} {candidate_album}")
         edition_diff = (cand_tokens & EDITION_TERMS) - ref_tokens
