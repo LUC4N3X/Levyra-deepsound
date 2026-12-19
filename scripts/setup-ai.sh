@@ -227,6 +227,28 @@ graphify_ready() {
     [[ "$(graphify --version 2>/dev/null | tr -d '\015' | head -n 1)" == "graphify $GRAPHIFY_VERSION" ]]
 }
 
+write_graphify_trust() {
+  local bin_path resolved_path hash_value trust_dir
+  bin_path="$(command -v graphify 2>/dev/null || true)"
+  [[ -n "$bin_path" ]] || return 1
+  if command -v realpath >/dev/null 2>&1; then
+    resolved_path="$(realpath "$bin_path" 2>/dev/null || printf '%s' "$bin_path")"
+  else
+    resolved_path="$bin_path"
+  fi
+  if command -v sha256sum >/dev/null 2>&1; then
+    hash_value="$(sha256sum "$resolved_path" 2>/dev/null | cut -d ' ' -f 1)"
+  elif command -v shasum >/dev/null 2>&1; then
+    hash_value="$(shasum -a 256 "$resolved_path" 2>/dev/null | cut -d ' ' -f 1)"
+  else
+    hash_value="$("$PYTHON_COMMAND" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$resolved_path" 2>/dev/null || true)"
+  fi
+  [[ "$hash_value" =~ ^[0-9a-f]{64}$ ]] || return 1
+  trust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/levyra"
+  mkdir -p "$trust_dir"
+  printf '%s  %s\n' "$hash_value" "$resolved_path" > "$trust_dir/graphify.trusted"
+}
+
 if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
   if graphify_ready; then
     echo "[skip] graphify $GRAPHIFY_VERSION is already installed"
@@ -236,6 +258,9 @@ if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
     run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
   fi
   if graphify_ready || [[ "$DRY_RUN" -eq 1 ]]; then
+    if [[ "$DRY_RUN" -eq 0 ]]; then
+      write_graphify_trust || echo "[warn] graphify trust record was not written" >&2
+    fi
     (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
     (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
   fi

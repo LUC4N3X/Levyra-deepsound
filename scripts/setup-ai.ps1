@@ -295,6 +295,21 @@ function Test-PinnedGraphify {
     return $LASTEXITCODE -eq 0 -and ("$output".Trim() -eq "graphify $ExpectedVersion")
 }
 
+function Write-GraphifyTrust {
+    $graphifyCommand = Get-Command 'graphify' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $graphifyCommand -or -not $graphifyCommand.Source) {
+        return
+    }
+
+    $graphifyTarget = $graphifyCommand.Source -replace '\\', '/'
+    $graphifyHash = (Get-FileHash -LiteralPath $graphifyCommand.Source -Algorithm SHA256).Hash.ToLowerInvariant()
+    $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
+    $trustDir = Join-Path $configRoot 'levyra'
+    New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
+    $trustPath = Join-Path $trustDir 'graphify.trusted'
+    [System.IO.File]::WriteAllText($trustPath, "$graphifyHash  $graphifyTarget`n", [System.Text.UTF8Encoding]::new($false))
+}
+
 if (-not $SkipExternalSkills) {
     $graphifyVersion = '0.9.125'
     $graphifyPackage = "graphifyy==$graphifyVersion"
@@ -309,6 +324,9 @@ if (-not $SkipExternalSkills) {
             Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade $graphifyPackage }
         }
         if ((Test-PinnedGraphify $graphifyVersion) -or $DryRun) {
+            if (-not $DryRun) {
+                Write-GraphifyTrust
+            }
             Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
                 Push-Location $repoRoot
                 $previousBackend = $env:GRAPHIFY_BACKEND
