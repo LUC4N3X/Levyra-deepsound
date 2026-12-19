@@ -15,6 +15,7 @@ except ModuleNotFoundError:
     from agent_skill_router import FULL_SEND
 
 PLUGIN_ID = "pstack@cursor-plugins"
+REPO_SKILLS = Path(__file__).resolve().parents[1] / ".agents" / "skills"
 AUTOMATED_MARKERS = ("<github-webhook-activity", "<untrusted_external_data", "<system-reminder")
 
 ROUTES = (
@@ -124,7 +125,7 @@ def context_for(prompt: str, root: Path | None) -> str:
     skill = pick_skill(prompt)
     if skill is None:
         return ""
-    target = root / "skills" / skill / "SKILL.md"
+    target = (REPO_SKILLS if skill == "unslop" else root / "skills") / skill / "SKILL.md"
     if not target.is_file():
         return ""
     adapter = root / "docs" / "harness" / "claude-code.md"
@@ -133,7 +134,7 @@ def context_for(prompt: str, root: Path | None) -> str:
         f"Read {target} and follow it for this phase. "
         "The plugin disables automatic Skill-tool invocation for many skills; "
         "read the installed skill file rather than calling a disabled skill command.\n"
-        "Do not also invoke levyra-humanizer, another writing/review workflow, "
+        "Do not also invoke the pstack plugin copy of unslop, another writing/review workflow, "
         "poteto-mode, Matt Pocock equivalents, or competing agents in this phase. "
         "Root and nearest scoped AGENTS.md, real tests, security and publication rules still apply. "
         "Do not automatically start subagents or multi-model panels."

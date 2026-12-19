@@ -360,7 +360,7 @@ REVIEW_SKILLS=(
   levyra-pr-review levyra-security-review levyra-release-check
   levyra-context-efficiency levyra-real-engineering levyra-player
   levyra-extractor levyra-database levyra-compose levyra-android-performance
-  levyra-r8-proguard levyra-android-intent-security levyra-design-taste
+  levyra-r8-proguard levyra-design-taste
   levyra-desktop levyra-ci-workflows
 )
 CI_SKILLS=(

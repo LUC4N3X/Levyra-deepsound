@@ -92,8 +92,48 @@ fi
 
 if [ -x desktop/gradlew ]; then
   if command -v java >/dev/null 2>&1; then
-    lines+=("Desktop: ./desktop/gradlew is JVM-only and does not need the Android SDK. Use 'cd desktop && ./gradlew --no-daemon check' for desktop changes.")
+    lines+=("Desktop: ./desktop/gradlew is JVM-only and does not need the Android SDK. Use 'cd desktop && ./gradlew check' for desktop changes.")
   fi
+fi
+
+graphify_trust_file="${XDG_CONFIG_HOME:-$HOME/.config}/levyra/graphify.trusted"
+trusted_graphify_bin=""
+graphify_trust_mismatch=0
+if [ ! -L "$graphify_trust_file" ] && [ -f "$graphify_trust_file" ]; then
+  IFS= read -r trust_entry < "$graphify_trust_file" || trust_entry=""
+  trust_entry="${trust_entry%$'\r'}"
+  expected_hash="${trust_entry%%  *}"
+  candidate_bin="${trust_entry#*  }"
+  if [ "$expected_hash" != "$trust_entry" ] && [[ "$expected_hash" =~ ^[0-9a-f]{64}$ ]] && [ ! -L "$candidate_bin" ] && [ -f "$candidate_bin" ] && [ -x "$candidate_bin" ]; then
+    actual_hash=""
+    if command -v sha256sum >/dev/null 2>&1; then
+      actual_hash="$(sha256sum "$candidate_bin" 2>/dev/null | cut -d ' ' -f 1)"
+    elif command -v shasum >/dev/null 2>&1; then
+      actual_hash="$(shasum -a 256 "$candidate_bin" 2>/dev/null | cut -d ' ' -f 1)"
+    elif command -v python3 >/dev/null 2>&1; then
+      actual_hash="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$candidate_bin" 2>/dev/null || true)"
+    fi
+    if [ "$actual_hash" = "$expected_hash" ]; then
+      trusted_graphify_bin="$candidate_bin"
+    else
+      graphify_trust_mismatch=1
+    fi
+  elif [ -n "$trust_entry" ]; then
+    graphify_trust_mismatch=1
+  fi
+fi
+
+if [ -n "$trusted_graphify_bin" ]; then
+  if [ -f graphify-out/graph.json ]; then
+    lines+=("graphify: code map ready at graphify-out/graph.json. Before broad Grep/Read, run python3 scripts/resolve_managed_graphify.py --run -- query \"<question>\" (or explain \"<Symbol>\" / path \"A\" \"B\"; Windows: py -3.14) and read only the files it names (levyra-code-map).")
+  else
+    (GRAPHIFY_BACKEND=none nohup "$trusted_graphify_bin" update . </dev/null >/dev/null 2>&1 &)
+    lines+=("graphify: building the code map in the background. Use bounded native search until graphify-out/graph.json exists.")
+  fi
+elif [ "$graphify_trust_mismatch" -eq 1 ]; then
+  lines+=("graphify: trusted executable check failed. Do not run bare graphify from PATH; offer ./scripts/setup-ai.sh after user approval to re-pin it, and use bounded native search meanwhile.")
+else
+  lines+=("graphify: automatic indexing not configured. Do not run bare graphify from PATH; offer ./scripts/setup-ai.sh after user approval to pin and trust it, and use bounded native search meanwhile.")
 fi
 
 if [ -f local.properties ]; then

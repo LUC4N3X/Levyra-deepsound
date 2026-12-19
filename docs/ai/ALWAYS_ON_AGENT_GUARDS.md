@@ -49,7 +49,7 @@ After compaction, resume, or a deliberate fresh session, restore only the latest
 
 ## Tool and context discipline
 
-Use the smallest useful search/read and expand only for a concrete unanswered question. For structural ownership/reference work prefer project jCodeMunch, then an already-available LSP/AST tool, then bounded native search/read. RTK may compact routine terminal output, but rerun raw whenever exact failures, stack traces, security/signing evidence, Perfetto/R8 evidence, or ambiguous output matter. Install only a specific missing task-required tool from a trusted source; never perform broad upgrades, privilege escalation, sandbox weakening, or unrelated plugin installation.
+Use the smallest useful search/read and expand only for a concrete unanswered question. For structural ownership/reference work prefer an already-available LSP/AST tool, then bounded native search/read. RTK may compact routine terminal output, but rerun raw whenever exact failures, stack traces, security/signing evidence, Perfetto/R8 evidence, or ambiguous output matter. Install only a specific missing task-required tool from a trusted source; never perform broad upgrades, privilege escalation, sandbox weakening, or unrelated plugin installation.
 
 ## AI-comment slop is rejected
 

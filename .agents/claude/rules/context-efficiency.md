@@ -1,6 +1,6 @@
 # Context-efficient execution
 
-The root "Always-on context budget" applies first. Prefer project jCodeMunch for non-trivial symbol discovery, then available LSP/AST tooling, then bounded Claude native Read/Grep/Glob/Bash when broader evidence is needed.
+The root "Always-on context budget" applies first. Prefer available LSP/AST tooling for symbol discovery, then bounded Claude native Read/Grep/Glob/Bash when broader evidence is needed.
 
 Invoke `levyra-context-efficiency` for noisy builds, tests, lint, logs, broad searches, dependency/Git/GitHub/CI output, or other high-volume work. Project RTK filters remain in `.rtk/filters.toml`. Use RTK only when filtered output is sufficient. Rerun the exact command raw for exact failures, stack traces, security/signing evidence, Perfetto/R8 evidence, or ambiguous results.
 

@@ -3,6 +3,8 @@ set -euo pipefail
 
 DRY_RUN=0
 INSTALL_RTK=0
+GRAPHIFY_VERSION="0.9.125"
+GRAPHIFY_PACKAGE="graphifyy==$GRAPHIFY_VERSION"
 INSTALL_PLUGINS=0
 INSTALL_CLAUDE_MEM=0
 ENABLE_HEADROOM=0
@@ -24,7 +26,7 @@ Options:
   --disable-headroom  Disable optional Headroom context integration
   --skip-hooks        Do not initialize RTK instructions/hooks/integrations
   --skip-matt-skills  Do not install Matt Pocock engineering skills for Codex
-  --skip-external-skills  Do not install Kotlin footguns / Material 3 skills for Codex
+  --skip-external-skills  Do not install Kotlin footguns / Material 3 skills for Codex or graphify
   -h, --help          Show this help
 EOF
 }
@@ -218,6 +220,78 @@ if [[ "$ENABLE_HEADROOM" -eq 1 ]]; then
   run_step "Enable optional Headroom integration" "$PYTHON_COMMAND" scripts/headroom_adapter.py enable
 elif [[ "$DISABLE_HEADROOM" -eq 1 ]]; then
   run_step "Disable optional Headroom integration" "$PYTHON_COMMAND" scripts/headroom_adapter.py disable
+fi
+
+resolve_managed_graphify() {
+  local uv_tools_dir=""
+  local -a resolver_args=("--version" "$GRAPHIFY_VERSION" "--format" "trust")
+  if has_command uv; then
+    uv_tools_dir="$(uv tool dir 2>/dev/null | tr -d '\015' | head -n 1 || true)"
+    if [[ -n "$uv_tools_dir" ]]; then
+      resolver_args+=("--uv-tools-dir" "$uv_tools_dir")
+    fi
+  fi
+  "$PYTHON_COMMAND" "$REPO_ROOT/scripts/resolve_managed_graphify.py" "${resolver_args[@]}" 2>/dev/null || true
+}
+
+write_graphify_trust() {
+  local trust_entry="$1"
+  local hash_value="${trust_entry%%  *}"
+  local resolved_path="${trust_entry#*  }"
+  local trust_dir trust_path
+  [[ "$hash_value" != "$trust_entry" && "$hash_value" =~ ^[0-9a-f]{64}$ && -n "$resolved_path" ]] || return 1
+  trust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/levyra"
+  trust_path="$trust_dir/graphify.trusted"
+  if [[ -L "$trust_dir" || -L "$trust_path" ]]; then
+    echo "[warn] Refusing symlinked graphify trust path: $trust_path. Remove the symlink and re-run setup." >&2
+    return 1
+  fi
+  mkdir -p "$trust_dir" || return 1
+  if [[ -L "$trust_dir" || -L "$trust_path" ]]; then
+    echo "[warn] Refusing symlinked graphify trust path: $trust_path. Remove the symlink and re-run setup." >&2
+    return 1
+  fi
+  printf '%s\n' "$trust_entry" > "$trust_path" || return 1
+  echo "[ok] Trusted graphify executable: $resolved_path (sha256: $hash_value)"
+}
+
+if [[ "$SKIP_EXTERNAL_SKILLS" -ne 1 ]]; then
+  trust_entry="$(resolve_managed_graphify)"
+  managed_graphify=""
+  if [[ "$trust_entry" =~ ^[0-9a-f]{64}\ \ (.+)$ ]]; then
+    managed_graphify="${BASH_REMATCH[1]}"
+  fi
+  if [[ -n "$managed_graphify" ]]; then
+    echo "[skip] graphify $GRAPHIFY_VERSION is already installed at $managed_graphify"
+  elif has_command uv; then
+    run_step "Install the graphify code map" uv tool install --force "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+  else
+    run_step "Install the graphify code map" "$PYTHON_COMMAND" -m pip install --user --upgrade --force-reinstall "$GRAPHIFY_PACKAGE" || echo "[warn] graphify install failed; agents fall back to native search" >&2
+  fi
+  if [[ "$DRY_RUN" -eq 0 && -z "$managed_graphify" ]]; then
+    trust_entry="$(resolve_managed_graphify)"
+    if [[ "$trust_entry" =~ ^[0-9a-f]{64}\ \ (.+)$ ]]; then
+      managed_graphify="${BASH_REMATCH[1]}"
+    fi
+  fi
+  if [[ -n "$managed_graphify" ]]; then
+    can_index=1
+    if [[ "$DRY_RUN" -eq 0 ]]; then
+      if ! write_graphify_trust "$trust_entry"; then
+        echo "[warn] graphify trust record was not written; git hooks and indexing skipped." >&2
+        can_index=0
+      fi
+    fi
+    if [[ "$can_index" -eq 1 ]]; then
+      (cd "$REPO_ROOT" && run_step "Install graphify git hooks" "$managed_graphify" hook install) || echo "[warn] graphify git hooks were not installed" >&2
+      (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" "$managed_graphify" update .) || echo "[warn] graphify could not build the code map" >&2
+    fi
+  elif [[ "$DRY_RUN" -eq 1 ]]; then
+    (cd "$REPO_ROOT" && run_step "Install graphify git hooks" graphify hook install) || echo "[warn] graphify git hooks were not installed" >&2
+    (cd "$REPO_ROOT" && GRAPHIFY_BACKEND=none run_step "Build the graphify code map" graphify update .) || echo "[warn] graphify could not build the code map" >&2
+  else
+    echo "[warn] graphify executable could not be verified against package metadata; automatic indexing skipped." >&2
+  fi
 fi
 
 run_step "Verify Levyra Context Optimizer" "$PYTHON_COMMAND" scripts/levyra_context_optimizer.py stats

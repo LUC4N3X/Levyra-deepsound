@@ -74,7 +74,7 @@ from memory.
 
 The shared automatic routes include `levyra-real-engineering`, `levyra-compose`,
 `levyra-design-taste`, `levyra-android-performance`, `levyra-r8-proguard`,
-`levyra-android-intent-security`, `levyra-ci-workflows`,
+`levyra-ci-workflows`,
 `levyra-context-efficiency`, `levyra-pr-review`, and `levyra-release-check`.
 
 This includes `levyra-android-reverse-engineering` for APK/XAPK/AAB/DEX/JAR/AAR,
@@ -84,8 +84,8 @@ when obfuscation/shrinker behavior matters. The canonical
 `levyra-real-engineering`, `levyra-design-taste`, and reverse-engineering adapters
 remain authoritative over upstream packages.
 
-For security-sensitive work, load `levyra-security-review` (paired with
-`levyra-android-intent-security` for Android component-boundary work) and
+For security-sensitive work, load `levyra-security-review` (its
+`references/android-components.md` covers Android component boundaries) and
 follow the shared cycle: threat model, identification, safe validation, minimal
 remediation, human review, revalidation. RTK reduces command output; it is not
 validation authority — rerun the exact command raw whenever compact output

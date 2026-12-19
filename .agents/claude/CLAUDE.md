@@ -8,7 +8,7 @@ The generated `.claude/` projection may load this file, hooks, rules, agents, an
 
 Apply the root "Always-on context budget" with Claude tools:
 
-- Use native Glob/Grep for bounded path/text discovery and Read for source ranges; use project jCodeMunch first for symbol ownership and references, and expand to native tools when the index is unavailable or broader flow matters.
+- Use native Glob/Grep for bounded path/text discovery and Read for source ranges; when `graphify-out/` exists and the trusted launcher passes verification, run `python3 scripts/resolve_managed_graphify.py --run -- query "<question>"` (Windows: `py -3.14`) instead of bare `graphify`, and expand to native tools when broader flow matters.
 - Batch independent searches and checks in one tool turn; keep dependent edits, validation, and publication sequential.
 - Avoid shell pipelines that truncate failure evidence and track the exit status of each command; a successful final command does not prove an earlier test passed.
 - Use the existing RTK routes for noisy output and rerun raw when exact diagnostics, security/signing, Perfetto, or R8 evidence matters. Load `levyra-context-efficiency` only when its extended procedure is useful.
@@ -19,7 +19,7 @@ Apply the root "Always-on context budget" with Claude tools:
 
 `UserPromptSubmit` runs the shared router. Every item reported under **Mandatory skill load** must be loaded before broad repository reading, editing, or shell work. The owner never needs to name a skill. Do not scan or preload the whole skill tree; invoke only the routed skill bodies.
 
-Compatibility inventory for automatic routes: `levyra-real-engineering`, `levyra-compose`, `levyra-design-taste`, `levyra-android-performance`, `levyra-r8-proguard`, `levyra-android-intent-security`, `levyra-ci-workflows`, `levyra-context-efficiency`, `levyra-pr-review`, `levyra-release-check`. The shared router may additionally select `levyra-player`, `levyra-extractor`, `levyra-database`, `levyra-desktop`, `levyra-security-review`, `levyra-project-manager`, `levyra-engineering`, `levyra-humanizer`, and other focused Levyra skills.
+Compatibility inventory for automatic routes: `levyra-real-engineering`, `levyra-compose`, `levyra-design-taste`, `levyra-android-performance`, `levyra-r8-proguard`, `levyra-ci-workflows`, `levyra-context-efficiency`, `levyra-pr-review`, `levyra-release-check`. The shared router may additionally select `levyra-player`, `levyra-extractor`, `levyra-database`, `levyra-desktop`, `levyra-security-review`, `levyra-project-manager`, `unslop`, and other focused Levyra skills.
 
 ## Subagent token discipline
 
@@ -37,8 +37,8 @@ Claude lifecycle hooks are a second enforcement layer, not the only source of in
 - compaction hooks re-anchor open task state;
 - the Stop audit checks evidence before completion.
 
-If optional RTK, jCodeMunch, memory, or projection setup fails, continue with native tools and report the limitation once. Never weaken safety or validation to make optional tooling work.
+If optional RTK, memory, or projection setup fails, continue with native tools and report the limitation once. Never weaken safety or validation to make optional tooling work.
 
 ## Review and PRs
 
-The protocol's independent final audit runs through `/code-review` when available, otherwise through the repository review stage. PR text follows the root publication rule: complete `.github/pull_request_template.md`, unperformed checks left unmarked, one prose pass with pstack `unslop` when routed, else `levyra-humanizer`.
+The protocol's independent final audit runs through `/code-review` when available, otherwise through the repository review stage. PR text follows the root publication rule: the Owner rules body format, else the complete `.github/pull_request_template.md` with unperformed checks left unmarked, and one prose pass with `unslop`.

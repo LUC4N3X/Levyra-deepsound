@@ -14,7 +14,7 @@ For Android jank, frame misses, latency, startup, Perfetto/System Trace, CPU/thr
 
 For R8, Proguard, minification, resource shrinking, keep/consumer rules, mapping files, missing classes, reflection/serialization/JNI shrinker issues, APK-size work, or a failure that appears only in a minified release build, automatically load `levyra-r8-proguard` and `levyra-release-check`; also load `levyra-ci-workflows` when build tooling/configuration changes.
 
-For Android Intent/deep-link/PendingIntent/component-boundary work, automatically load both `levyra-android-intent-security` and `levyra-security-review`, plus the affected Android domain skill. This includes exported activities/services/receivers/providers, incoming or nested Intents, URI grants, mutable PendingIntents, FileProvider/ContentProvider exposure, signature permissions, `onNewIntent`, and caller identity/permission checks.
+For Android Intent/deep-link/PendingIntent/component-boundary work, automatically load `levyra-security-review` with its `references/android-components.md`, plus the affected Android domain skill. This includes exported activities/services/receivers/providers, incoming or nested Intents, URI grants, mutable PendingIntents, FileProvider/ContentProvider exposure, signature permissions, `onNewIntent`, and caller identity/permission checks.
 
 ## Material 3 Expressive design contract
 

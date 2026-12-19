@@ -14,8 +14,8 @@
           },
           {
             "type": "command",
-            "command": "bash -lc '\"$(git rev-parse --show-toplevel)/scripts/ensure-codex-tooling.sh\" --quiet >/dev/null 2>&1 || true; printf \"%s\\n\" \"Levyra Codex bootstrap is automatic. Prefer jCodeMunch for non-trivial code discovery, but use native reads/search whenever broader context is needed for correctness. Token savings never override correctness.\"'",
-            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command '$root=(git rev-parse --show-toplevel); & (Join-Path $root ''scripts/ensure-codex-tooling.ps1'') -Quiet *> $null; Write-Output ''Levyra Codex bootstrap is automatic. Prefer jCodeMunch for non-trivial code discovery, but use native reads/search whenever broader context is needed for correctness. Token savings never override correctness.''; exit 0'",
+            "command": "bash -lc '\"$(git rev-parse --show-toplevel)/scripts/ensure-codex-tooling.sh\" --quiet >/dev/null 2>&1 || true; printf \"%s\\n\" \"Levyra Codex bootstrap is automatic. Use native reads/search with the context correctness needs. Token savings never override correctness.\"'",
+            "commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -Command '$root=(git rev-parse --show-toplevel); & (Join-Path $root ''scripts/ensure-codex-tooling.ps1'') -Quiet *> $null; Write-Output ''Levyra Codex bootstrap is automatic. Use native reads/search with the context correctness needs. Token savings never override correctness.''; exit 0'",
             "timeout": 600,
             "statusMessage": "Preparing Levyra Codex tooling"
           },

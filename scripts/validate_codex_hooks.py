@@ -107,12 +107,12 @@ def main() -> int:
     require_terms(
         errors,
         "scripts/ensure-codex-tooling.sh",
-        ("scripts/ensure-rtk.sh", "codex_jcodemunch.py", "mattpocock/skills"),
+        ("scripts/ensure-rtk.sh", "mattpocock/skills"),
     )
     require_terms(
         errors,
         "scripts/ensure-codex-tooling.ps1",
-        ("ensure-rtk.ps1", "codex_jcodemunch.py", "mattpocock/skills"),
+        ("ensure-rtk.ps1", "mattpocock/skills"),
     )
 
     for relative_path in ("scripts/ensure-rtk.sh", "scripts/ensure-rtk.ps1"):

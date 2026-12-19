@@ -13,7 +13,7 @@ Run only when `origin` is `LUC4N3X/Levyra-deepsound`, compared case-insensitivel
 
 ## Start
 
-Every run starts on its own worktree and branch. Branch `<type>/<issue>-<slug>` from `origin/main`, with `<type>` one of `feat`, `fix`, or `chore`, such as `fix/1619-battery-drain`. Create the worktree next to the main checkout as `../Levyra-<issue or slug>`. Never use `git stash` there, because the stash list is shared with the owner's backups. Run `GRAPHIFY_BACKEND=none graphify update .` once in the new worktree when graphify is installed.
+Every run starts on its own worktree and branch. Branch `<type>/<issue>-<slug>` from `origin/main`, with `<type>` one of `feat`, `fix`, or `chore`, such as `fix/1619-battery-drain`. Create the worktree next to the main checkout as `../Levyra-<issue or slug>`. Never use `git stash` there, because the stash list is shared with the owner's backups. When `graphify-out/` is missing and the verified launcher is configured, run `python3 scripts/resolve_managed_graphify.py --run -- update .` (Windows: `py -3.14 scripts/resolve_managed_graphify.py --run -- update .`) once; do not run bare `graphify` from `PATH`.
 
 Read the issue and search open and closed PRs for overlap. Ask the owner before going further when the task duplicates an active PR, leaves product behavior unclear, or would change existing users' settings, sound, profiles, or defaults.
 
@@ -76,7 +76,7 @@ When the CLI is missing, signed out, out of quota, or cannot finish a review, ru
 
 ## Open the PR
 
-Write the title and body yourself. Use the PR body format in `~/.agents/levyra-owner.md` when that file sets one. Otherwise fill the complete `.github/pull_request_template.md`, and leave unperformed checks unmarked. Put `Closes #<n>` in the body when an issue exists. Make one pass over the title and body with pstack `unslop`, or `levyra-humanizer` when pstack is missing, after reading the skill in full. Add no AI usage line.
+Write the title and body yourself. Use the PR body format in the root `AGENTS.md` owner rules. Otherwise fill the complete `.github/pull_request_template.md`, and leave unperformed checks unmarked. Put `Closes #<n>` in the body when an issue exists. Make one pass over the title and body with `unslop`, after reading the skill in full. Add no AI usage line.
 
 Open the PR against `main`, ready for review.
 

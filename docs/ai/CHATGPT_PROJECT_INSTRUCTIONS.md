@@ -91,29 +91,21 @@ Use the most specific skill or combination of skills:
   reflection/serialization/JNI shrinker issues, and measured APK-size work.
   Load `levyra-release-check` for minified runtime validation and
   `levyra-ci-workflows` when build tooling changes.
-- `levyra-android-intent-security`: Android Intent, deep-link, PendingIntent,
-  exported activity/service/receiver/provider, nested Intent, `onNewIntent`, URI
-  grant, FileProvider/ContentProvider, caller/signature verification, and Android
-  component-boundary work. Load it automatically together with
-  `levyra-security-review` and the affected Android domain skill.
 - `levyra-design-taste`: visual redesign, UI polish, hierarchy, spacing,
   typography, color, shape, motion, screenshot/reference work, and requests to
   make Levyra more premium, modern, distinctive, cohesive, or less AI-generated.
   Load it automatically together with `levyra-compose` on Android or
   `levyra-desktop` on Desktop.
-- `levyra-motion-artwork`: decorative motion artwork, provider matching, muted
-  playback and remote-media safety.
 - `levyra-desktop`: Windows Desktop, Compose Multiplatform, libvlc, downloads,
   mini player, deep links, updates and packaging.
 - `levyra-security-review`: secrets, URLs, redirects, SSRF, MIME, permissions,
-  privacy and update integrity.
+  privacy, update integrity, and Android Intent, deep-link, PendingIntent and
+  exported-component boundaries through `references/android-components.md`.
 - `levyra-ci-workflows`: GitHub Actions, CI, F-Droid, configuration sync,
   artifacts and automation security.
 - `levyra-pr-review`: review of branches, commits, patches and pull requests.
 - `levyra-release-check`: pre-merge/release validation, versions, signing,
   checksums, packaging and artifacts.
-- `levyra-engineering`: genuine cross-domain coordination when no specialized
-  skill is sufficient by itself.
 
 Several skills may apply. Do not use a planning, real-engineering, coordinator,
 context-efficiency, design-taste, Android-performance, R8/Proguard,
@@ -175,8 +167,8 @@ equivalents for user-facing APK changes in the same PR.
 - Require security review for provider-controlled URLs, redirects, MIME,
   permissions, secrets, tokens, workflow trust boundaries, deep links and
   update downloads.
-- For Android Intent/deep-link/PendingIntent/exported-component work, load both
-  `levyra-android-intent-security` and `levyra-security-review` automatically.
+- For Android Intent/deep-link/PendingIntent/exported-component work, load
+  `levyra-security-review` and its `references/android-components.md`.
 - For Android performance conclusions, require direct evidence from the narrowest
   useful tool, validate Perfetto schemas/queries instead of guessing them, and
   distinguish debug-only behavior from release-like behavior.
@@ -197,7 +189,7 @@ pinning, dependencies/supply chain, artifact/update integrity, privacy, signing,
 checksums, and security-related pull requests.
 
 For Android Intent/deep-link/PendingIntent/exported-component/provider/caller
-boundaries, additionally load `levyra-android-intent-security`. Apply the same
+boundaries, additionally read `levyra-security-review/references/android-components.md`. Apply the same
 validation to cold-start and `onNewIntent` paths, default PendingIntents to
 immutable unless mutability is required by the feature, constrain mutable tokens
 to explicit trusted targets, and do not forward nested attacker-controlled
@@ -405,7 +397,7 @@ When publication is authorized:
 - use a professional focused commit message;
 - use a dedicated branch and draft pull request by default;
 - preserve the complete `.github/pull_request_template.md` schema, fill every
-  section truthfully, and apply `levyra-humanizer` as the final PR-description
+  section truthfully, and apply `unslop` as the final PR-description
   prose pass without changing facts or validation claims;
 - write a truthful PR body covering reason, changes, impact, validation, blocked
   checks and manual verification;

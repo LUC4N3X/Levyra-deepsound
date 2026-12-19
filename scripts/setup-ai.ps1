@@ -284,6 +284,105 @@ elseif ($DisableHeadroom) {
     }
 }
 
+function Resolve-ManagedGraphify {
+    param(
+        [Parameter(Mandatory)][string] $ExpectedVersion,
+        [Parameter(Mandatory)][string] $PythonCommand
+    )
+
+    $uvToolsDir = ''
+    if (Test-Command 'uv') {
+        $global:LASTEXITCODE = 0
+        $uvDirLine = ((@(& uv tool dir 2>$null) | Select-Object -First 1) -as [string])
+        if ($LASTEXITCODE -eq 0 -and $uvDirLine) {
+            $uvToolsDir = $uvDirLine.Trim()
+        }
+    }
+
+    $resolverScript = Join-Path $repoRoot 'scripts/resolve_managed_graphify.py'
+    $resolverArgs = @('--version', $ExpectedVersion, '--format', 'trust')
+    if ($uvToolsDir) {
+        $resolverArgs += @('--uv-tools-dir', $uvToolsDir)
+    }
+    $global:LASTEXITCODE = 0
+    $resolved = (@(& $PythonCommand $resolverScript @resolverArgs 2>$null) | Select-Object -First 1)
+    if ($LASTEXITCODE -eq 0 -and $resolved) {
+        return "$resolved".Trim()
+    }
+    return $null
+}
+
+function Write-GraphifyTrust {
+    param([Parameter(Mandatory)][string] $TrustEntry)
+
+    if ($TrustEntry -notmatch '^[0-9a-f]{64}  (.+)$') {
+        throw "Invalid graphify trust entry: $TrustEntry"
+    }
+    $graphifyHash = $TrustEntry.Substring(0, 64)
+    $graphifyTarget = $Matches[1]
+    $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
+    $trustDir = Join-Path $configRoot 'levyra'
+    $trustPath = Join-Path $trustDir 'graphify.trusted'
+    $trustDirItem = Get-Item -LiteralPath $trustDir -Force -ErrorAction SilentlyContinue
+    $trustPathItem = Get-Item -LiteralPath $trustPath -Force -ErrorAction SilentlyContinue
+    if (($trustDirItem -and ($trustDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) -or
+        ($trustPathItem -and ($trustPathItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint))) {
+        throw "Refusing symlinked graphify trust path: $trustPath. Remove the symlink and re-run setup."
+    }
+    New-Item -ItemType Directory -Path $trustDir -Force | Out-Null
+    [System.IO.File]::WriteAllText($trustPath, "$TrustEntry`n", [System.Text.UTF8Encoding]::new($false))
+    Write-Output "[ok] Trusted graphify executable: $graphifyTarget (sha256: $graphifyHash)"
+}
+
+if (-not $SkipExternalSkills) {
+    $graphifyVersion = '0.9.125'
+    $graphifyPackage = "graphifyy==$graphifyVersion"
+    try {
+        $trustEntry = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+        $managedGraphify = if ($trustEntry -and $trustEntry -match '^[0-9a-f]{64}  (.+)$') { $Matches[1] } else { $null }
+        if ($managedGraphify) {
+            Write-Output "[skip] graphify $graphifyVersion is already installed at $managedGraphify"
+        }
+        elseif (Test-Command 'uv') {
+            Invoke-SetupCommand 'Install the graphify code map' { uv tool install --force $graphifyPackage }
+        }
+        else {
+            Invoke-SetupCommand 'Install the graphify code map' { & $pythonCommand -m pip install --user --upgrade --force-reinstall $graphifyPackage }
+        }
+        if (-not $DryRun -and -not $managedGraphify) {
+            $trustEntry = Resolve-ManagedGraphify -ExpectedVersion $graphifyVersion -PythonCommand $pythonCommand
+            $managedGraphify = if ($trustEntry -and $trustEntry -match '^[0-9a-f]{64}  (.+)$') { $Matches[1] } else { $null }
+        }
+        if ($managedGraphify -or $DryRun) {
+            if (-not $DryRun) {
+                Write-GraphifyTrust -TrustEntry $trustEntry
+            }
+            Invoke-SetupCommand 'Install graphify git hooks and build the code map' {
+                Push-Location $repoRoot
+                $previousBackend = $env:GRAPHIFY_BACKEND
+                try {
+                    & $managedGraphify hook install
+                    if ($LASTEXITCODE -ne 0) {
+                        Write-Warning "graphify git hooks were not installed (exit code $LASTEXITCODE)."
+                    }
+                    $env:GRAPHIFY_BACKEND = 'none'
+                    & $managedGraphify update .
+                }
+                finally {
+                    $env:GRAPHIFY_BACKEND = $previousBackend
+                    Pop-Location
+                }
+            }
+        }
+        elseif (-not $DryRun) {
+            Write-Warning 'graphify executable could not be verified against package metadata; automatic indexing skipped.'
+        }
+    }
+    catch {
+        Write-Warning "graphify setup did not complete; agents fall back to native search. $_"
+    }
+}
+
 Invoke-SetupCommand 'Verify Levyra Context Optimizer' {
     Push-Location $repoRoot
     try {

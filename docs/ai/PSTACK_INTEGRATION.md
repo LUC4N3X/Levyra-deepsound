@@ -35,9 +35,9 @@ Claude prompt-hook tests run with an isolated `CLAUDE_CONFIG_DIR`. Tests for a s
 
 The owner wants human writing in Italian, English and Russian: direct, concise, natural punctuation, restrained formatting, and no marketing language or chatbot filler. Keep technical terms precise. Match real samples of the owner's voice when available. Never remove or invent test claims, version numbers, limitations, links, release facts, or mandatory PR sections.
 
-- **With installed pstack:** short public prose, release notes, and PR descriptions select `unslop` automatically when the prompt is a writing task. It **replaces**, not precedes, `levyra-humanizer`.
+- **With installed pstack:** short public prose, release notes, and PR descriptions select the repository `unslop` skill (`.agents/skills/unslop/SKILL.md`, pstack rules plus Levyra additions) automatically when the prompt is a writing task.
 - **For substantial technical documentation:** the router chooses `technical-writing` automatically. It already incorporates Unslop guidance internally. Never run `/pstack:unslop` separately as a second polishing pass.
-- **If pstack is unavailable:** the original `levyra-humanizer` remains the fallback for PR descriptions; write other text directly in the same human style. Do not install an additional competing humanizer.
+- **If pstack is unavailable:** the shared router still loads the repository `unslop` for PR descriptions, and the release check loads it for release prose. Do not install an additional competing humanizer.
 - **For explicit slash commands:** `/pstack:unslop` and `/pstack:technical-writing` take priority for that request. Do not append another writing skill.
 
 The writing phase comes after the technical change and verification. Do one editing pass and check factual parity. The PR template is mandatory, and an attractive description does not prove that builds or tests passed.
@@ -52,7 +52,7 @@ The writing phase comes after the technical change and verification. Do one edit
 | Change impact | `/pstack:blast-radius` *or* existing impact investigation |
 | Pull-request review | `/pstack:interrogate` *or* `levyra-pr-review`; retain required review and quality gates |
 | Benchmark planning | `/pstack:benchmark-checklist` *or* the established performance procedure |
-| Human writing | `/pstack:unslop` *or* `levyra-humanizer` |
+| Human writing | repository `unslop` |
 | Technical writing | `/pstack:technical-writing` instead of an additional writing pass |
 
 Advanced orchestration such as `/pstack:poteto-mode`, swarm, arena, or autonomous modes should not be the default for Levyra. It is easy for them to bypass the single-owner model or silently add duplicate work. Use them only for an expressly requested, bounded task with supported tools and verified isolation.

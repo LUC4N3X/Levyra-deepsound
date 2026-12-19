@@ -45,27 +45,39 @@ Runtime setup materializes the optional native surface:
 The projected `.claude/CLAUDE.md` contains Claude-specific runtime guidance only;
 root `CLAUDE.md` + imported `AGENTS.md` remain the reliable startup contract.
 
-Run setup after a fresh clone or after agent-infrastructure changes:
+After a fresh clone, a new worktree, or agent-infrastructure changes, project
+and check the checkout-local Claude and Codex files without changing user-wide
+tools:
+
+```bash
+python3 scripts/sync_agent_runtime.py --runtime all --quiet
+python3 scripts/sync_agent_runtime.py --runtime all --check
+```
+
+On Windows without `python3`, use `py -3.14`:
 
 ```powershell
-.\scripts\setup-ai.ps1
+py -3.14 scripts/sync_agent_runtime.py --runtime all --quiet
+py -3.14 scripts/sync_agent_runtime.py --runtime all --check
+```
+
+Pass `--runtime claude` when you only want to refresh or check `.claude/`.
+SessionStart/resume refreshes the projection again once native project settings
+are active.
+
+On a machine that has not been set up yet, offer full setup and run it only
+after the user agrees, because it installs RTK (with `-InstallRtk` /
+`--install-rtk`), graphify, pstack, and global Codex skills at user scope in
+addition to running `sync_agent_runtime.py`:
+
+```powershell
+.\scripts\setup-ai.ps1 -InstallRtk
 ```
 
 or:
 
 ```bash
-./scripts/setup-ai.sh
-```
-
-Both invoke `scripts/sync_agent_runtime.py`. SessionStart/resume refreshes the
-projection again once native project settings are active. The project
-jCodeMunch launcher also performs a best-effort refresh.
-
-Manual Claude-only refresh/check:
-
-```bash
-python3 scripts/sync_agent_runtime.py --runtime claude --quiet
-python3 scripts/sync_agent_runtime.py --runtime claude --check
+./scripts/setup-ai.sh --install-rtk
 ```
 
 ## Automatic instruction and skill loading
@@ -90,35 +102,40 @@ Tracked settings live at `.agents/claude/settings.json`; generated
 `.claude/settings.json` is what Claude Code consumes locally.
 
 The settings preserve permission guardrails, project plugins, SessionStart
-environment checks, jCodeMunch bootstrap, prompt routing, always-on harness,
+environment checks, prompt routing, always-on harness,
 checkpointing, comment guard, compaction re-anchoring, and completion audit.
 
 `UserPromptSubmit` must always inject the compact hard contract even if skill
 routing returns no specialized match. If Python is unavailable, the hook emits a
 minimal static fallback rather than silently providing no context.
 
-Optional tooling is fail-open: unavailable RTK, jCodeMunch, or memory tooling
+Optional tooling is fail-open: unavailable RTK or memory tooling
 must not block normal coding. Validation claims remain evidence-based.
 
 ## Ponytail coding mode
 
-The canonical `.agents/claude/settings.json` registers the upstream
+The repository skill at `.agents/skills/ponytail/SKILL.md` is the default
+Ponytail mode for every runtime. Root `AGENTS.md` makes it mandatory for every
+code edit, and the `UserPromptSubmit` hook repeats that rule on each prompt, so
+the owner never has to ask for it. The canonical `.agents/claude/settings.json`
+also registers the upstream
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-marketplace and enables `ponytail@ponytail` (5.4.0 or newer). Root `AGENTS.md`
-makes Ponytail mandatory for every code edit, and the `UserPromptSubmit` hook
-repeats that rule on each prompt, so the owner never has to ask for it.
+marketplace and enables the optional `ponytail@ponytail` plugin (5.4.0 or
+newer).
 
-How each Ponytail skill fits Levyra:
+How each Ponytail skill fits Levyra (the extra `ponytail:*` commands apply when
+the optional plugin is installed):
 
 | Skill | When |
 |-------|------|
-| `ponytail:ponytail` (level `full`) | Invoke it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
+| `.agents/skills/ponytail/SKILL.md` (level `full`; optional plugin equivalent: `ponytail:ponytail`) | Read it before the first code edit of every task: production code, tests, scripts, hooks, build files. It sits outside the two-skill cap. |
 | `ponytail:ponytail-review` | Part of the independent final audit, next to `/code-review`, on the complete diff. |
 | `ponytail:ponytail-audit`, `ponytail:ponytail-debt` | Only when the owner asks for a codebase or debt audit. |
-| `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the full `.github/pull_request_template.md`, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
+| `ponytail:ponytail-task-to-pr` | Only when the owner types `/ponytail-task-to-pr`. It runs inside Levyra's rules: worktree from `origin/main`, draft PR with the body format in the root `AGENTS.md` owner rules, fast quality gate before each push, and the owner's no-subagent rule unless the owner allows review agents for that run. |
 | `ponytail:ponytail-gain`, `ponytail:ponytail-help` | On request. |
 
-If the local Claude Code installation has not downloaded the plugin, run these
+Because the core skill ships in `.agents/skills/ponytail/SKILL.md`, installing
+the plugin is optional. To add the plugin for its extra commands, run these
 commands separately and start a new session:
 
 ```text
@@ -132,14 +149,15 @@ each scope that `claude plugin list` shows for Ponytail. The new version
 loads in the next session.
 
 The plugin uses Node.js for its lifecycle hooks; if Node.js is unavailable or
-the plugin fails to load, apply the same method by hand from `AGENTS.md`.
+the plugin fails to load, read `.agents/skills/ponytail/SKILL.md` instead.
 Project settings declare the plugin but do not prove it is installed on a given
 machine.
 
 Levyra's root/scoped `AGENTS.md`, product invariants, validation gates, and
 owner-controlled publication take precedence over Ponytail advice. Its
 `shortcut:` code comment conflicts with the no-comment rule, so the limit goes
-in the PR text instead. Do not vendor Ponytail, and never use shorter code as a
+in the PR text instead. Update the vendored copy from upstream instead of editing
+its rules, and never use shorter code as a
 reason to skip validation, error handling, security, accessibility, or tests.
 
 ## Personal local overrides

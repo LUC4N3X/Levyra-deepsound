@@ -1,9 +1,4 @@
----
-name: levyra-android-intent-security
-description: Automatically use for Levyra Android Intent, deep-link, PendingIntent, exported component, receiver, service, provider, URI-grant, FileProvider, caller-verification, or onNewIntent security work. Pair it with levyra-security-review and the affected Android domain skill.
----
-
-# Levyra Android Intent security workflow
+# Android component-boundary security
 
 ## Purpose
 
@@ -11,7 +6,7 @@ This is Levyra's Android-specific component-boundary security layer. It adapts
 selected practices from Google's `android/skills` Android Intent security guide
 to Levyra's actual architecture and minSdk without vendoring the upstream skill.
 
-Always pair it with `levyra-security-review`. Also load the affected domain skill
+`levyra-security-review` loads this file. Also load the affected domain skill
 such as `levyra-player`, `levyra-compose`, or `levyra-release-check` when the
 boundary belongs to that area.
 

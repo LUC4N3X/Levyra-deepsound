@@ -1,6 +1,6 @@
 ---
 name: levyra-player
-description: Implement, debug, or review Levyra playback, queue, Media3, MediaSession, notification, Android Auto, prefetch, audio mode, video mode, and player lifecycle changes.
+description: Implement, debug, or review Levyra playback, queue, Media3, MediaSession, notification, Android Auto, prefetch, audio mode, video mode, decorative motion artwork, and player lifecycle changes.
 ---
 
 # Levyra player workflow
@@ -63,6 +63,31 @@ For affected changes, add or rerun focused PlayerGesturesTest, SmartListeningTes
 - Virtual sensors such as gravity often have no FIFO: request `maxReportLatencyUs` only when `fifoMaxEventCount > 0`, and retry without batching if registration fails. Some firmwares return `false` instead of falling back, which silently disables flip-to-pause.
 - Track requested and registered sensors separately. Retry only the missing target; re-registering everything on each playback change drops the working gesture.
 - If gravity cannot register, flip can use the accelerometer; the flip detector tolerates raw accelerometer samples.
+
+## Motion artwork
+
+Decorative motion artwork follows these rules on top of the player workflow.
+
+### Behavior
+
+- Motion artwork belongs only to song/audio mode.
+- It must never replace, overlay, delay, or interfere with native music-video mode.
+- It must remain muted and independent from audible MediaSession playback.
+- Static artwork must appear immediately and remain the permanent fallback.
+
+### Guardrails
+
+- Require canonical track/album and primary-artist compatibility; preserve grouped artist identities.
+- Validate HTTPS, allowed media hosts, ports, DNS/IP destinations, MIME types, response bounds, and every redirect hop.
+- Deduplicate shared lookups in engine-owned supervised work; one caller's cancellation must not poison other waiters.
+- Use identity plus generation checks before publishing or clearing ownership.
+- Negative-cache only conclusive no-match or invalid results, never transient provider or verifier failures.
+- Limit prefetch to the immediate next item and do not instantiate a decoder for prefetched artwork.
+- Bound decoder, memory, network, cache, and lifecycle resource use.
+
+### Motion artwork tests
+
+Add focused tests for primary-versus-guest artists, grouped names, redirect and host rejection, invalid MIME, transient failure, cancellation, stale publication, audio/video mode separation, lifecycle cleanup, and static fallback.
 
 ## Validation
 

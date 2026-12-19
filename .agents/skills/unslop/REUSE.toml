@@ -4,6 +4,7 @@ version = 1
 path = "**"
 precedence = "override"
 SPDX-FileCopyrightText = [
+  "2026 Lauren Tan",
   "2025 Siqi Chen",
   "2026 LUC4N3X",
 ]

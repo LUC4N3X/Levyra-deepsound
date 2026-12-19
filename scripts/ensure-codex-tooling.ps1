@@ -1,8 +1,7 @@
 [CmdletBinding()]
 param(
     [switch] $DryRun,
-    [switch] $Quiet,
-    [switch] $SkipIndex
+    [switch] $Quiet
 )
 
 Set-StrictMode -Version Latest
@@ -60,15 +59,6 @@ function Invoke-FailOpen {
     }
 }
 
-function Get-PythonCommand {
-    foreach ($candidate in @('python3', 'python', 'py')) {
-        if (Test-Command $candidate) {
-            return $candidate
-        }
-    }
-    return $null
-}
-
 $ensureRtk = Join-Path $PSScriptRoot 'ensure-rtk.ps1'
 if (Test-Path -LiteralPath $ensureRtk -PathType Leaf) {
     Invoke-FailOpen 'Ensure pinned RTK' {
@@ -77,25 +67,6 @@ if (Test-Path -LiteralPath $ensureRtk -PathType Leaf) {
 }
 else {
     $failures.Add('Ensure pinned RTK: scripts/ensure-rtk.ps1 is missing')
-}
-
-$pythonCommand = Get-PythonCommand
-$jCodeMunchRuntime = Join-Path $PSScriptRoot 'codex_jcodemunch.py'
-if (-not $pythonCommand) {
-    $failures.Add('Ensure jCodeMunch: Python is unavailable')
-}
-elseif (-not (Test-Path -LiteralPath $jCodeMunchRuntime -PathType Leaf)) {
-    $failures.Add('Ensure jCodeMunch: scripts/codex_jcodemunch.py is missing')
-}
-else {
-    Invoke-FailOpen 'Ensure pinned jCodeMunch' {
-        & $pythonCommand $jCodeMunchRuntime ensure --quiet
-    }
-    if (-not $SkipIndex) {
-        Invoke-FailOpen 'Refresh Levyra jCodeMunch index' {
-            & $pythonCommand $jCodeMunchRuntime index --quiet
-        }
-    }
 }
 
 $skillRoot = Join-Path $HOME '.agents\skills'

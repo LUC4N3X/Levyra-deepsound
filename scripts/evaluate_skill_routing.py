@@ -39,14 +39,14 @@ CASES = (
     EvalCase(
         "owner-action-mode",
         "VAI, intervieni e apri la PR",
-        required=("levyra-pr-review", "levyra-humanizer"),
-        forbidden=("levyra-mode", "levyra-context-efficiency"),
+        required=("levyra-pr-review", "unslop"),
+        forbidden=("levyra-context-efficiency",),
     ),
     EvalCase(
         "owner-action-playback",
         "VAI sistema il playback crash",
         required=("levyra-player",),
-        forbidden=("levyra-mode", "levyra-real-engineering", "levyra-context-efficiency"),
+        forbidden=("levyra-real-engineering", "levyra-context-efficiency"),
         max_skills=1,
     ),
     EvalCase(
@@ -54,11 +54,10 @@ CASES = (
         "VAI fix playback crash, test release APK, review and open PR",
         required=("levyra-player",),
         forbidden=(
-            "levyra-mode",
             "levyra-real-engineering",
             "levyra-context-efficiency",
             "levyra-pr-review",
-            "levyra-humanizer",
+            "unslop",
             "levyra-release-check",
         ),
         max_skills=1,
@@ -66,20 +65,20 @@ CASES = (
     EvalCase(
         "owner-mode-near-miss-edit",
         "Modifica il README",
-        forbidden=("levyra-mode", "levyra-context-efficiency"),
+        forbidden=("levyra-context-efficiency",),
         max_skills=1,
     ),
     EvalCase(
         "owner-mode-near-miss-compose",
         "Implementa una piccola modifica Compose",
         required=("levyra-compose",),
-        forbidden=("levyra-mode", "levyra-context-efficiency"),
+        forbidden=("levyra-context-efficiency",),
         max_skills=1,
     ),
     EvalCase(
         "context-near-miss-analysis",
         "Analyze this function",
-        forbidden=("levyra-context-efficiency", "levyra-mode"),
+        forbidden=("levyra-context-efficiency",),
         max_skills=1,
     ),
     EvalCase(
@@ -105,7 +104,7 @@ CASES = (
     EvalCase(
         "pending-intent-security",
         "Audit mutable PendingIntent handling",
-        required=("levyra-android-intent-security", "levyra-security-review"),
+        required=("levyra-security-review",),
     ),
     EvalCase(
         "reverse-r8",
@@ -156,7 +155,7 @@ CASES = (
     EvalCase(
         "extractor-near-miss-agent-token",
         "Reduce Claude token usage in the coding agents",
-        required=("levyra-codex-bootstrap",),
+        required=(),
         forbidden=("levyra-extractor", "levyra-context-efficiency"),
         max_skills=1,
     ),
@@ -201,7 +200,7 @@ CASES = (
     EvalCase(
         "cross-domain",
         "Investigate a cross-domain architecture issue across subsystems",
-        required=("levyra-real-engineering", "levyra-engineering"),
+        required=("levyra-real-engineering",),
         forbidden=("levyra-context-efficiency",),
     ),
     EvalCase(
