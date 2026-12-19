@@ -182,6 +182,64 @@ def test_strict_metadata_fallback() -> None:
     assert best == "weeknd1"
 
 
+def test_sequel_album_rejected_without_isrc() -> None:
+    matcher = CanvasTrackMatcher()
+    query = TrackQuery(
+        isrc="",
+        title="Seventh Road",
+        artist="Test Artist",
+        album="Night Roads 2",
+        duration_ms=197_000,
+    )
+    cand_first = make_candidate(
+        track_id="first_album",
+        name="Seventh Road",
+        album="Night Roads",
+        duration_ms=197_000,
+        isrc="ISRC11111111",
+    )
+    outcome = matcher.match_candidate(query, cand_first)
+    assert not outcome.accepted
+    assert outcome.reason == "album_mismatch"
+    assert matcher.select_best_candidate(query, [cand_first]) is None
+
+    cand_sequel = make_candidate(
+        track_id="sequel_album",
+        name="Seventh Road",
+        album="Night Roads 2",
+        duration_ms=197_000,
+        isrc="ISRC22222222",
+    )
+    assert matcher.select_best_candidate(query, [cand_first, cand_sequel]) == "sequel_album"
+
+
+@pytest.mark.parametrize(
+    ("query_album", "candidate_album"),
+    [
+        ("After Hours (Deluxe)", "After Hours"),
+        ("Night Roads (Remastered 2019)", "Night Roads"),
+        ("Seventh Road - Single", "Seventh Road"),
+    ],
+)
+def test_same_release_variants_accepted(query_album: str, candidate_album: str) -> None:
+    query = album_query(query_album)
+    cand = make_candidate(name="Seventh Road", album=candidate_album, duration_ms=197_000)
+    assert CanvasTrackMatcher().match_candidate(query, cand).accepted
+
+
+@pytest.mark.parametrize(
+    "query_album",
+    ["", "1.2M views", "12 mln di visualizzazioni", "YouTube Music", "Single"],
+)
+def test_unusable_query_album_does_not_reject(query_album: str) -> None:
+    cand = make_candidate(name="Seventh Road", album="Night Roads", duration_ms=197_000)
+    assert CanvasTrackMatcher().match_candidate(album_query(query_album), cand).accepted
+
+
+def album_query(album: str) -> TrackQuery:
+    return TrackQuery(isrc="", title="Seventh Road", artist="Test Artist", album=album, duration_ms=197_000)
+
+
 def test_wrong_artist_rejected() -> None:
     matcher = CanvasTrackMatcher()
     query = TrackQuery(

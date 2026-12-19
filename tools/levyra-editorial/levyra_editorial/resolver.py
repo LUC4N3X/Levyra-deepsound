@@ -73,6 +73,21 @@ EDITION_TERMS = frozenset({
 
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
+RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
+RELEASE_YEAR_TOKEN = re.compile(r"^(19|20)\d\d$")
+ALBUM_COUNT_LABEL = re.compile(r"^\d[\d.,]*\s*(k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]", re.UNICODE)
+GENERIC_ALBUM_NAMES = frozenset({
+    "youtube",
+    "youtube music",
+    "youtube music video",
+    "youtube music charts",
+    "youtube shorts",
+    "apple music charts",
+    "unknown album",
+    "single",
+    "ep",
+})
+
 DEFAULT_POSITIVE_TTL_SECONDS = 24 * 3600
 DEFAULT_NEGATIVE_TTL_SECONDS = 600
 MAX_REQUEST_BODY_BYTES = 16 * 1024
@@ -121,6 +136,30 @@ def text_similarity(first: str, second: str) -> float:
     intersection = tokens_first & tokens_second
     union = tokens_first | tokens_second
     return len(intersection) / len(union)
+
+
+def usable_album(value: str) -> bool:
+    raw = value.strip().lower()
+    normalized = normalize_text(value)
+    if not normalized or normalized in GENERIC_ALBUM_NAMES:
+        return False
+    return not (ALBUM_COUNT_LABEL.match(raw) or ALBUM_COUNT_LABEL.match(normalized))
+
+
+def release_core_tokens(value: str) -> set[str]:
+    return {
+        token
+        for token in comparison_tokens(value)
+        if token not in EDITION_TERMS
+        and token not in RELEASE_SUFFIX_TOKENS
+        and not RELEASE_YEAR_TOKEN.match(token)
+    }
+
+
+def same_release(query_album: str, candidate_album: str) -> bool:
+    if not usable_album(query_album) or not candidate_album.strip():
+        return True
+    return release_core_tokens(query_album) == release_core_tokens(candidate_album)
 
 
 def primary_artist_matches(ref_artists: Sequence[str], candidate_artists: Sequence[str]) -> bool:
@@ -267,6 +306,9 @@ class CanvasTrackMatcher:
         token_outcome = CanvasTrackMatcher._check_tokens(query, cand_title, cand_album)
         if token_outcome is not None:
             return token_outcome
+
+        if not same_release(query.album, cand_album):
+            return MatchOutcome(False, 0.0, "album_mismatch")
 
         if query.duration_ms > 0 and cand_duration_ms > 0:
             delta_ms = abs(query.duration_ms - cand_duration_ms)
