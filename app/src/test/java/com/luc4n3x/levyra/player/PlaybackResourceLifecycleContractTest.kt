@@ -74,6 +74,20 @@ class PlaybackResourceLifecycleContractTest {
         assertFalse(sync.contains("mediaSession"))
     }
 
+    @Test
+    fun `media button start reaches foreground unless the service already is`() {
+        val service = readSource("player/PlaybackService.kt")
+        val start = service
+            .substringAfter("override fun onStartCommand")
+            .substringBefore("super.onStartCommand(intent, flags, startId)")
+
+        assertTrue(start.contains("intent?.action == Intent.ACTION_MEDIA_BUTTON && !inForeground"))
+        assertTrue(start.contains("val inForeground = isRunningInForeground()"))
+        assertFalse(start.contains("isPlaybackOngoing"))
+        assertTrue(start.contains("MEDIA_BUTTON_START_NOTIFICATION_ID"))
+        assertFalse(start.contains("DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID"))
+    }
+
     private fun readSource(relativePath: String): String =
         Files.readString(sourceFile(relativePath)).replace("\r\n", "\n")
 
