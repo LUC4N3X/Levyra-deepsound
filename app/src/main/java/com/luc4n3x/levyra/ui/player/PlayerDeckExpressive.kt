@@ -118,7 +118,7 @@ internal fun PlayerExpressiveDeck(
         ) {
             val side = minOf(maxWidth, maxHeight)
             val artworkShape = rememberLevyraArtworkMorphShape(
-                playing = rememberSteadyPlaying(isPlaying, isResolving),
+                playing = rememberSteadyPlaying(track, isPlaying, isResolving),
                 animated = animated
             )
             slots.stage(

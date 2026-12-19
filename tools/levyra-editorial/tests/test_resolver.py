@@ -217,6 +217,8 @@ def test_sequel_album_rejected_without_isrc() -> None:
     ("query_album", "candidate_album"),
     [
         ("After Hours (Deluxe)", "After Hours"),
+        ("After Hours (Deluxe Edition)", "After Hours"),
+        ("Night Roads (Remastered Edition)", "Night Roads"),
         ("Night Roads (Remastered 2019)", "Night Roads"),
         ("Seventh Road - Single", "Seventh Road"),
     ],
@@ -229,11 +231,19 @@ def test_same_release_variants_accepted(query_album: str, candidate_album: str) 
 
 @pytest.mark.parametrize(
     "query_album",
-    ["", "1.2M views", "12 mln di visualizzazioni", "YouTube Music", "Single"],
+    ["", "123 views", "123 visualizzazioni", "1.2M views",
+     "12 mln di visualizzazioni", "YouTube Music", "Single"],
 )
 def test_unusable_query_album_does_not_reject(query_album: str) -> None:
     cand = make_candidate(name="Seventh Road", album="Night Roads", duration_ms=197_000)
     assert CanvasTrackMatcher().match_candidate(album_query(query_album), cand).accepted
+
+
+@pytest.mark.parametrize("query_album", ["123 Nights", "First Edition"])
+def test_real_album_names_still_require_a_matching_release(query_album: str) -> None:
+    candidate = make_candidate(name="Seventh Road", album="Night Roads", duration_ms=197_000)
+    outcome = CanvasTrackMatcher().match_candidate(album_query(query_album), candidate)
+    assert outcome.reason == "album_mismatch"
 
 
 def album_query(album: str) -> TrackQuery:

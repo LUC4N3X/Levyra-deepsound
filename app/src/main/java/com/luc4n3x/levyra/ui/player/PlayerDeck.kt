@@ -56,14 +56,19 @@ internal fun PlayerVisualMode.deckLayout(): PlayerDeckLayout = when (this) {
     PlayerVisualMode.Ember -> PlayerDeckLayout.Ember
 }
 
-internal fun steadyPlaying(isPlaying: Boolean, isResolving: Boolean, settledPlaying: Boolean): Boolean =
-    isPlaying || isResolving && settledPlaying
+internal fun steadyPlaying(
+    isPlaying: Boolean,
+    isResolving: Boolean,
+    hasStream: Boolean,
+    settledPlaying: Boolean
+): Boolean = isPlaying || isResolving && !hasStream && settledPlaying
 
 @Composable
-internal fun rememberSteadyPlaying(isPlaying: Boolean, isResolving: Boolean): Boolean {
+internal fun rememberSteadyPlaying(track: Track, isPlaying: Boolean, isResolving: Boolean): Boolean {
     var settledPlaying by remember { mutableStateOf(isPlaying) }
-    SideEffect { if (!isResolving) settledPlaying = isPlaying }
-    return steadyPlaying(isPlaying, isResolving, settledPlaying)
+    val playing = steadyPlaying(isPlaying, isResolving, track.streamUrl.isNotBlank(), settledPlaying)
+    SideEffect { settledPlaying = playing }
+    return playing
 }
 
 internal fun PlayerVisualMode.usesAuraPlayPause(): Boolean =

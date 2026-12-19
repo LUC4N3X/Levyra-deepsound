@@ -75,7 +75,11 @@ FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and"
 
 RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
 RELEASE_YEAR_TOKEN = re.compile(r"^(19|20)\d\d$")
-ALBUM_COUNT_LABEL = re.compile(r"^\d[\d.,]*\s*(k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]", re.UNICODE)
+RELEASE_EDITION_LABEL = re.compile(r"\b(deluxe|remaster(?:ed)?)(?: (?:19|20)\d{2})? edition\b")
+ALBUM_COUNT_LABEL = re.compile(
+    r"^\d[\d.,]*\s*(?:(?:k|m|b|mila|mln|mrd|bn)\s+[^\W\d_]|"
+    r"\s+(?:views?|plays?|listens?|visualizzazion[ei]|ascolt[io])$)"
+)
 GENERIC_ALBUM_NAMES = frozenset({
     "youtube",
     "youtube music",
@@ -149,8 +153,9 @@ def usable_album(value: str) -> bool:
 def release_core_tokens(value: str) -> set[str]:
     return {
         token
-        for token in comparison_tokens(value)
-        if token not in EDITION_TERMS
+        for token in RELEASE_EDITION_LABEL.sub(r"\1", normalize_text(value)).split()
+        if token not in FEATURE_TOKENS
+        and token not in EDITION_TERMS
         and token not in RELEASE_SUFFIX_TOKENS
         and not RELEASE_YEAR_TOKEN.match(token)
     }
