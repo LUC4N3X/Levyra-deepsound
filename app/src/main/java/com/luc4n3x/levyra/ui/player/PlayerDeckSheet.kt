@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
@@ -124,6 +125,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -218,14 +220,14 @@ internal fun PlayerDeckSheet(
         }
         val washed = LevyraUtilityStyleActive
         val chrome = if (washed) levyraUtilityColors().accent else accent
-        Box(modifier = Modifier.fillMaxWidth()) {
+        Box(modifier = Modifier.fillMaxSize()) {
         if (washed) LevyraUtilityBackdrop(
             modifier = Modifier.matchParentSize().graphicsLayer { translationY = -DeckWashLift.toPx() },
             strength = DeckWashStrength
         )
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = LevyraPlayerDesign.SpaceXl),
             verticalArrangement = Arrangement.spacedBy(LevyraPlayerDesign.SpaceMd)
@@ -305,32 +307,47 @@ private fun PlayerDeckStageTitle(
             accent = accent,
             surfaces = surfaces
         )
-        Crossfade(
-            targetState = mode,
-            animationSpec = if (animated) LevyraPlayerDesign.standardTween<Float>() else snap(),
-            label = "player-deck-title"
-        ) { shown ->
-            Column {
-                Text(
-                    text = playerDeckLabel(shown, strings),
-                    color = surfaces.content,
-                    fontSize = 34.sp,
-                    lineHeight = LevyraTypeRhythm.lineHeight(34.sp),
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.8).sp,
-                    maxLines = 2,
-                    modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs).semantics { heading() }
-                )
-                Text(
-                    text = playerDeckHint(shown, strings),
-                    color = surfaces.contentMuted,
-                    fontSize = 14.sp,
-                    lineHeight = LevyraTypeRhythm.lineHeight(14.sp),
-                    minLines = 2,
-                    modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs)
-                )
+        Box {
+            PlayerDeckOrder.forEach { sizer ->
+                PlayerDeckTitleCopy(sizer, surfaces, Modifier.alpha(0f).clearAndSetSemantics {})
+            }
+            Crossfade(
+                targetState = mode,
+                animationSpec = if (animated) LevyraPlayerDesign.standardTween<Float>() else snap(),
+                label = "player-deck-title"
+            ) { shown ->
+                PlayerDeckTitleCopy(shown, surfaces)
             }
         }
+    }
+}
+
+@Composable
+private fun PlayerDeckTitleCopy(
+    mode: PlayerVisualMode,
+    surfaces: PlayerSurfaceTokens,
+    modifier: Modifier = Modifier
+) {
+    val strings = LocalLevyraStrings.current
+    Column(modifier = modifier) {
+        Text(
+            text = playerDeckLabel(mode, strings),
+            color = surfaces.content,
+            fontSize = 34.sp,
+            lineHeight = LevyraTypeRhythm.lineHeight(34.sp),
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.8).sp,
+            maxLines = 2,
+            modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs).semantics { heading() }
+        )
+        Text(
+            text = playerDeckHint(mode, strings),
+            color = surfaces.contentMuted,
+            fontSize = 14.sp,
+            lineHeight = LevyraTypeRhythm.lineHeight(14.sp),
+            minLines = 2,
+            modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs)
+        )
     }
 }
 

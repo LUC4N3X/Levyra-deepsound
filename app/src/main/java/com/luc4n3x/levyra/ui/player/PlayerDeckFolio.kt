@@ -141,7 +141,7 @@ internal fun PlayerFolioDeck(
         animationSpec = LevyraPlayerDesign.motion(animated, LevyraPlayerDesign.paletteTween()),
         label = "player-folio-ink-content"
     )
-    val artworkShape = rememberFolioArtworkShape(isPlaying, animated)
+    val artworkShape = rememberFolioArtworkShape(rememberSteadyPlaying(isPlaying, isResolving), animated)
     Column(
         modifier = modifier
             .background(paper)
