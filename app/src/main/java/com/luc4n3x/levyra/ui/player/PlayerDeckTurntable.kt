@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
@@ -331,7 +332,9 @@ internal fun PlayerTurntableDeck(
             onToggleFavorite = onToggleFavorite,
             modifier = headlineModifier.fillMaxWidth()
         )
-        if (engagementShown) slots.engagement(track)
+        Box(modifier = Modifier.fillMaxWidth().heightIn(min = LevyraPlayerDesign.MinimumTouchTarget)) {
+            if (engagementShown) slots.engagement(track)
+        }
         Spacer(Modifier.height(gap))
         TurntableTransport(
             isPlaying = isPlaying,
@@ -927,26 +930,24 @@ private fun TurntableReadout(
                 maxLines = 1
             )
         }
-        if (details.isNotEmpty()) {
-            Spacer(Modifier.height(6.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)
-                    .background(Color.White.copy(alpha = 0.06f))
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = details,
-                color = surfaces.contentFaint,
-                fontSize = 11.sp,
-                letterSpacing = 0.4.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+        Spacer(Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(Color.White.copy(alpha = 0.06f))
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = details,
+            color = surfaces.contentFaint,
+            fontSize = 11.sp,
+            letterSpacing = 0.4.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -974,17 +975,23 @@ private fun TurntableHeadline(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 val titleSize = if (compact) 22.sp else 27.sp
-                Text(
-                    text = shown.title,
-                    color = surfaces.content,
-                    fontSize = titleSize,
-                    lineHeight = titleSize * 1.08f,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.6).sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics { heading() }
-                )
+                val titleLineHeight = titleSize * 1.08f
+                Box(
+                    modifier = Modifier.heightIn(min = with(LocalDensity.current) { (titleLineHeight * 2).toDp() }),
+                    contentAlignment = Alignment.BottomStart
+                ) {
+                    Text(
+                        text = shown.title,
+                        color = surfaces.content,
+                        fontSize = titleSize,
+                        lineHeight = titleLineHeight,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.6).sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                }
                 PlayerArtistText(
                     track = shown,
                     color = surfaces.contentMuted,

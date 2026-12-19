@@ -73,6 +73,40 @@ EDITION_TERMS = frozenset({
 
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
+RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
+RELEASE_EDITION_TERM = r"(?:deluxe|remaster(?:ed)?)"
+RELEASE_EDITION_YEAR = r"(?:19|20)\d{2}"
+RELEASE_EDITION_SEPARATOR = r"[\s_:.,\-\u2013\u2014]+"
+RELEASE_EDITION_PUNCTUATION = r"(?:[^\w()\[\]]|_)+"
+RELEASE_YEAR_FIRST_EDITION = re.compile(
+    rf"(?:(?<=[(\[])\s*|(?<= [-\u2013\u2014])\s+){RELEASE_EDITION_YEAR}{RELEASE_EDITION_SEPARATOR}"
+    rf"(?={RELEASE_EDITION_TERM}(?:{RELEASE_EDITION_PUNCTUATION}edition)?\s*[)\]]?"
+    rf"(?:\s*[(\[]\s*(?:{RELEASE_EDITION_YEAR}{RELEASE_EDITION_SEPARATOR})?"
+    rf"{RELEASE_EDITION_TERM}(?:{RELEASE_EDITION_PUNCTUATION}edition|"
+    rf"{RELEASE_EDITION_SEPARATOR}{RELEASE_EDITION_YEAR})*\s*[)\]])*"
+    r"(?:[\W_]*(?:single|ep))?\s*$)",
+    re.I,
+)
+RELEASE_EDITION_LABEL = re.compile(
+    rf"(?: {RELEASE_EDITION_TERM}(?: {RELEASE_EDITION_YEAR})?"
+    rf"(?: edition(?: {RELEASE_EDITION_YEAR})?)?)+(?= (?:single|ep)$|$)"
+)
+ALBUM_COUNT_LABEL = re.compile(
+    r"^\d[\d.,]*(?:\s*(?:k|m|b|mila|mln|mrd|bn))?\s+"
+    r"(?:views?|plays?|listens?|(?:di\s+)?(?:visualizzazion[ei]|ascolt[io]))$"
+)
+GENERIC_ALBUM_NAMES = frozenset({
+    "youtube",
+    "youtube music",
+    "youtube music video",
+    "youtube music charts",
+    "youtube shorts",
+    "apple music charts",
+    "unknown album",
+    "single",
+    "ep",
+})
+
 DEFAULT_POSITIVE_TTL_SECONDS = 24 * 3600
 DEFAULT_NEGATIVE_TTL_SECONDS = 600
 MAX_REQUEST_BODY_BYTES = 16 * 1024
@@ -121,6 +155,32 @@ def text_similarity(first: str, second: str) -> float:
     intersection = tokens_first & tokens_second
     union = tokens_first | tokens_second
     return len(intersection) / len(union)
+
+
+def usable_album(value: str) -> bool:
+    raw = value.strip().lower()
+    normalized = normalize_text(value)
+    if not normalized or normalized in GENERIC_ALBUM_NAMES:
+        return False
+    return not (ALBUM_COUNT_LABEL.match(raw) or ALBUM_COUNT_LABEL.match(normalized))
+
+
+def album_without_edition(value: str) -> str:
+    album = RELEASE_YEAR_FIRST_EDITION.sub("", value)
+    return RELEASE_EDITION_LABEL.sub("", normalize_text(album))
+
+
+def release_core_tokens(value: str) -> tuple[str, ...]:
+    tokens = album_without_edition(value).split()
+    if len(tokens) > 1 and tokens[-1] in RELEASE_SUFFIX_TOKENS:
+        tokens.pop()
+    return tuple(token for token in tokens if token not in EDITION_TERMS) or tuple(tokens)
+
+
+def same_release(query_album: str, candidate_album: str) -> bool:
+    if not usable_album(query_album) or not usable_album(candidate_album):
+        return True
+    return release_core_tokens(query_album) == release_core_tokens(candidate_album)
 
 
 def primary_artist_matches(ref_artists: Sequence[str], candidate_artists: Sequence[str]) -> bool:
@@ -215,8 +275,10 @@ class CanvasTrackMatcher:
         if unsafe_diff:
             return MatchOutcome(False, 0.0, f"unsafe_terms_{','.join(sorted(unsafe_diff))}")
 
-        ref_tokens = comparison_tokens(ref_text)
-        cand_tokens = comparison_tokens(cand_text)
+        ref_album = album_without_edition(query.album)
+        candidate_album = album_without_edition(cand_album)
+        ref_tokens = comparison_tokens(f"{query.title} {ref_album}")
+        cand_tokens = comparison_tokens(f"{cand_title} {candidate_album}")
         edition_diff = (cand_tokens & EDITION_TERMS) - ref_tokens
         if edition_diff:
             return MatchOutcome(False, 0.0, f"edition_mismatch_{','.join(sorted(edition_diff))}")
@@ -267,6 +329,9 @@ class CanvasTrackMatcher:
         token_outcome = CanvasTrackMatcher._check_tokens(query, cand_title, cand_album)
         if token_outcome is not None:
             return token_outcome
+
+        if not same_release(query.album, cand_album):
+            return MatchOutcome(False, 0.0, "album_mismatch")
 
         if query.duration_ms > 0 and cand_duration_ms > 0:
             delta_ms = abs(query.duration_ms - cand_duration_ms)
