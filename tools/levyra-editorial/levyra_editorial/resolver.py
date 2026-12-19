@@ -74,9 +74,10 @@ EDITION_TERMS = frozenset({
 FEATURE_TOKENS = frozenset({"feat", "featuring", "ft", "con", "with", "w", "and", "e"})
 
 RELEASE_SUFFIX_TOKENS = frozenset({"single", "ep"})
-RELEASE_YEAR_FIRST_REMASTER = re.compile(
-    r"(?<=[(\[])\s*(?:19|20)\d{2}\s+"
-    r"(?=remaster(?:ed)?(?:\s+edition)?\s*[)\]](?:\s*[-\u2013\u2014]?\s*(?:single|ep))?\s*$)",
+RELEASE_YEAR_FIRST_EDITION = re.compile(
+    r"(?:(?<=[(\[])\s*|(?<= [-\u2013\u2014])\s+)(?:19|20)\d{2}(?:\s|[-_:.,\u2013\u2014])+"
+    r"(?=(?:deluxe|remaster(?:ed)?)(?:[\W_]+edition)?\s*[)\]]?"
+    r"(?:[\W_]*(?:single|ep))?\s*$)",
     re.I,
 )
 RELEASE_EDITION_LABEL = re.compile(
@@ -158,7 +159,7 @@ def usable_album(value: str) -> bool:
 
 
 def album_without_edition(value: str) -> str:
-    album = RELEASE_YEAR_FIRST_REMASTER.sub("", value)
+    album = RELEASE_YEAR_FIRST_EDITION.sub("", value)
     return RELEASE_EDITION_LABEL.sub("", normalize_text(album))
 
 
