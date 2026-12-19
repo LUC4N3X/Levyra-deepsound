@@ -3,6 +3,11 @@ package com.luc4n3x.levyra.ui.player
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -49,6 +54,21 @@ internal fun PlayerVisualMode.deckLayout(): PlayerDeckLayout = when (this) {
     PlayerVisualMode.Folio -> PlayerDeckLayout.Folio
     PlayerVisualMode.Flow -> PlayerDeckLayout.Flow
     PlayerVisualMode.Ember -> PlayerDeckLayout.Ember
+}
+
+internal fun steadyPlaying(
+    isPlaying: Boolean,
+    isResolving: Boolean,
+    hasStream: Boolean,
+    settledPlaying: Boolean
+): Boolean = isPlaying || isResolving && !hasStream && settledPlaying
+
+@Composable
+internal fun rememberSteadyPlaying(track: Track, isPlaying: Boolean, isResolving: Boolean): Boolean {
+    var settledPlaying by remember { mutableStateOf(isPlaying) }
+    val playing = steadyPlaying(isPlaying, isResolving, track.streamUrl.isNotBlank(), settledPlaying)
+    SideEffect { settledPlaying = playing }
+    return playing
 }
 
 internal fun PlayerVisualMode.usesAuraPlayPause(): Boolean =

@@ -117,7 +117,10 @@ internal fun PlayerExpressiveDeck(
             contentAlignment = Alignment.Center
         ) {
             val side = minOf(maxWidth, maxHeight)
-            val artworkShape = rememberLevyraArtworkMorphShape(playing = isPlaying, animated = animated)
+            val artworkShape = rememberLevyraArtworkMorphShape(
+                playing = rememberSteadyPlaying(track, isPlaying, isResolving),
+                animated = animated
+            )
             slots.stage(
                 track,
                 Modifier
