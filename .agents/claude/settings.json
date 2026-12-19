@@ -98,8 +98,7 @@
       "Bash(rtk gh pr diff *)",
       "Bash(rtk gh run view *)",
       "Bash(rtk gh run list*)",
-      "Bash(python3 scripts/check_android_regex_compatibility.py)",
-      "mcp__jcodemunch"
+      "Bash(python3 scripts/check_android_regex_compatibility.py)"
     ],
     "deny": [
       "Read(./local.properties)",
@@ -136,12 +135,6 @@
             "command": "\"${CLAUDE_PROJECT_DIR}/.agents/claude/hooks/session-start.sh\"",
             "timeout": 600,
             "statusMessage": "Preparing Levyra tooling"
-          },
-          {
-            "type": "command",
-            "command": "\"${CLAUDE_PROJECT_DIR}/.agents/claude/hooks/jcodemunch-start.sh\"",
-            "timeout": 600,
-            "statusMessage": "Preparing Levyra jCodeMunch"
           },
           {
             "type": "command",

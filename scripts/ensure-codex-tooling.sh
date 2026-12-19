@@ -3,12 +3,10 @@ set -u
 
 DRY_RUN=0
 QUIET=0
-SKIP_INDEX=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
     --quiet) QUIET=1 ;;
-    --skip-index) SKIP_INDEX=1 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -43,20 +41,6 @@ if [[ -f "$ROOT/scripts/ensure-rtk.sh" ]]; then
   fail_open "Ensure pinned RTK" "$ROOT/scripts/ensure-rtk.sh" --quiet || true
 else
   FAILURES+=("Ensure pinned RTK: scripts/ensure-rtk.sh is missing")
-fi
-
-PYTHON=""
-for candidate in python3 python; do
-  if command -v "$candidate" >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
-done
-
-if [[ -z "$PYTHON" ]]; then
-  FAILURES+=("Ensure jCodeMunch: Python is unavailable")
-else
-  fail_open "Ensure pinned jCodeMunch" "$PYTHON" "$ROOT/scripts/codex_jcodemunch.py" ensure --quiet || true
-  if [[ "$SKIP_INDEX" -eq 0 ]]; then
-    fail_open "Refresh Levyra jCodeMunch index" "$PYTHON" "$ROOT/scripts/codex_jcodemunch.py" index --quiet || true
-  fi
 fi
 
 SKILL_ROOT="$HOME/.agents/skills"

@@ -172,9 +172,7 @@ normal native project paths from the ignored generated `.claude/` projection:
 - `.agents/claude/agents/` → `.claude/agents/`;
 - `.agents/claude/settings.json` → `.claude/settings.json`.
 
-The setup scripts are the deterministic first projection path. `.mcp.json` and
-`scripts/claude-jcodemunch-mcp.sh` provide an additional best-effort clean-clone
-projection path before launching the project-scoped jCodeMunch server. If the
+The setup scripts are the deterministic projection path. If the
 projection first appears after a Claude process has already built its project
 inventory, start a new session so native instructions, settings, and skills are
 actually discovered; creating the files mid-session is not treated as proof they

@@ -58,8 +58,7 @@ or:
 ```
 
 Both invoke `scripts/sync_agent_runtime.py`. SessionStart/resume refreshes the
-projection again once native project settings are active. The project
-jCodeMunch launcher also performs a best-effort refresh.
+projection again once native project settings are active.
 
 Manual Claude-only refresh/check:
 
@@ -90,14 +89,14 @@ Tracked settings live at `.agents/claude/settings.json`; generated
 `.claude/settings.json` is what Claude Code consumes locally.
 
 The settings preserve permission guardrails, project plugins, SessionStart
-environment checks, jCodeMunch bootstrap, prompt routing, always-on harness,
+environment checks, prompt routing, always-on harness,
 checkpointing, comment guard, compaction re-anchoring, and completion audit.
 
 `UserPromptSubmit` must always inject the compact hard contract even if skill
 routing returns no specialized match. If Python is unavailable, the hook emits a
 minimal static fallback rather than silently providing no context.
 
-Optional tooling is fail-open: unavailable RTK, jCodeMunch, or memory tooling
+Optional tooling is fail-open: unavailable RTK or memory tooling
 must not block normal coding. Validation claims remain evidence-based.
 
 ## Ponytail coding mode

@@ -53,7 +53,7 @@ ROUTES = (
     route("levyra-release-check", "runtime, pre-merge, or release validation", r"release|rilasci|versionname|versioncode|app version|release version|versione (?:app|release)|\bapk\b|signing|firma|tag\b|publish|pubblic|emulator|emulatore|physical device|device test|test dispositivo|\badb\b|connectedcheck|smoke test|runtime verification|runtime validation|verifica runtime|pre.?merge"),
     route("levyra-engineering", "cross-domain work or repository architecture orientation", r"cross.?domain|pi[uù].*sottosistem|multiple subsystems|several subsystems|repository orientation|architecture orientation|orient.*(?:repo|codebase|architett)"),
     route("levyra-android-reverse-engineering", "Android artifact decompilation, compiled API extraction, or binary analysis", r"decompil|reverse[ -]?engineer|jadx|smali|bundletool|apktool|binary analysis|r8 metadata|kotlin metadata recovery|(?:apk|xapk|aab|dex|jar|aar).{0,40}(?:analy[sz]|inspect|extract|decompil)|(?:analy[sz]|inspect|extract|decompil).{0,40}(?:apk|xapk|aab|dex|jar|aar)|extract.{0,30}(?:api|endpoint).{0,30}(?:apk|xapk|aab|dex|jar|aar)"),
-    route("levyra-codex-bootstrap", "Claude/Codex bootstrap, skill routing, or token-efficiency infrastructure", r"claude|codex|agent skill|skill rout|token usage|token budget|jcodemunch|rtk|bootstrap|\.agents/|\.claude/|\.codex/"),
+    route("levyra-codex-bootstrap", "Claude/Codex bootstrap, skill routing, or token-efficiency infrastructure", r"claude|codex|agent skill|skill rout|token usage|token budget|rtk|bootstrap|\.agents/|\.claude/|\.codex/"),
 )
 
 AUTOMATED_MARKERS = ("<github-webhook-activity", "<untrusted_external_data", "<system-reminder")

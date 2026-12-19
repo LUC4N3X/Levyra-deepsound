@@ -126,7 +126,7 @@ Domain-specific safety and mandatory validation are unaffected.
 `AGENTS.md` intentionally stays concise. Detailed multi-step procedure belongs in
 path-scoped instructions, `docs/ai/`, or a matching skill. Use
 `levyra-context-efficiency` when command output or repository exploration would
-otherwise flood the active context. RTK/jCodeMunch are optimization layers only;
+otherwise flood the active context. RTK is an optimization layer only;
 rerun raw when compact output hides decisive evidence.
 
 ## Security

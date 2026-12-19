@@ -70,24 +70,8 @@ def main() -> int:
     if (ROOT / CLAUDE_ROOT / "skills").exists():
         errors.append(".agents/claude/skills must stay absent; .agents/skills is the only tracked skill tree")
 
-    mcp = read_json(".mcp.json", errors)
-    servers = mcp.get("mcpServers") if isinstance(mcp, dict) else None
-    server = servers.get("jcodemunch") if isinstance(servers, dict) else None
-    if not isinstance(server, dict):
-        errors.append(".mcp.json must define project-scoped jcodemunch")
-    else:
-        if server.get("command") != "bash":
-            errors.append(".mcp.json jcodemunch must launch through bash")
-        args = server.get("args")
-        if not isinstance(args, list) or not any("scripts/claude-jcodemunch-mcp.sh" in str(item) for item in args):
-            errors.append(".mcp.json jcodemunch must use the checked-in Claude launcher")
-
     settings_relative = f"{CLAUDE_ROOT}/settings.json"
     settings = read_json(settings_relative, errors)
-    permissions = settings.get("permissions") if isinstance(settings, dict) else None
-    allowed = permissions.get("allow") if isinstance(permissions, dict) else None
-    if not isinstance(allowed, list) or "mcp__jcodemunch" not in allowed:
-        errors.append(f"{settings_relative} must allow the project jcodemunch MCP server")
     if settings.get("skillListingBudgetFraction") != 0.01:
         errors.append(f"{settings_relative} skillListingBudgetFraction must stay at 0.01")
     if settings.get("maxSkillDescriptionChars") != 768:
@@ -118,16 +102,9 @@ def main() -> int:
             "sync_agent_runtime.py",
             "--runtime claude",
             ".agents/claude/hooks/session-start.sh",
-            ".agents/claude/hooks/jcodemunch-start.sh",
         ):
             if required not in command_text:
                 errors.append(f"Claude SessionStart is missing automatic contract {required!r}")
-        jcodemunch_handler = next(
-            (handler for handler in handlers if "jcodemunch-start.sh" in str(handler.get("command", ""))),
-            None,
-        )
-        if jcodemunch_handler is not None and jcodemunch_handler.get("timeout") != 600:
-            errors.append("Claude jCodeMunch SessionStart timeout must be 600 seconds")
 
     prompt_groups = hooks.get("UserPromptSubmit") if isinstance(hooks, dict) else None
     prompt_commands = [
@@ -190,13 +167,8 @@ def main() -> int:
         errors,
     )
     require_terms(
-        f"{CLAUDE_ROOT}/hooks/jcodemunch-start.sh",
-        ("codex_jcodemunch.py", "index --quiet", "Read/Grep/Glob/Bash", "Token savings never override correctness", "exit 0"),
-        errors,
-    )
-    require_terms(
         f"{CLAUDE_ROOT}/rules/context-efficiency.md",
-        ("jCodeMunch", "Claude native Read/Grep/Glob/Bash", ".rtk/filters.toml", "Rerun the exact command raw", "Token savings never override correctness"),
+        ("Claude native Read/Grep/Glob/Bash", ".rtk/filters.toml", "Rerun the exact command raw", "Token savings never override correctness"),
         errors,
     )
     require_terms(
@@ -204,18 +176,10 @@ def main() -> int:
         ('ROOT / ".agents" / "skills"', 'Path("skills")', 'ROOT / ".claude"', "--check"),
         errors,
     )
-    require_terms(
-        "scripts/claude-jcodemunch-mcp.sh",
-        ("sync_agent_runtime.py", "--runtime claude", "--quiet", "|| true"),
-        errors,
-    )
 
     for relative_path in (
-        ".mcp.json",
         settings_relative,
-        f"{CLAUDE_ROOT}/hooks/jcodemunch-start.sh",
         f"{CLAUDE_ROOT}/hooks/user-prompt-submit.sh",
-        "scripts/claude-jcodemunch-mcp.sh",
     ):
         path = ROOT / relative_path
         if path.is_file() and "dangerously-skip-permissions" in path.read_text(encoding="utf-8"):
@@ -230,7 +194,7 @@ def main() -> int:
     print(
         "Claude bootstrap validation passed: native root CLAUDE.md -> AGENTS.md startup chain, "
         "canonical .agents/claude config, prompt re-anchoring, shared skill projection, evidence gates, "
-        "jCodeMunch, and permission safety verified."
+        "and permission safety verified."
     )
     return 0
 
