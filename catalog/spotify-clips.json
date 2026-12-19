@@ -1974,7 +1974,8 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
@@ -2344,6 +2345,15 @@
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2735f1e5dcd729c0290ab357581",
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/0PpU8PcCrKiciHAMoUxASX/video/b604b5fb5bbe45738d991feab04218ac.cnvs.mp4",
    "spotifyTrackId": "4SOQn0syuFMNrIjoJ5zqdZ"
+  },
+  {
+   "id": "levyra-09a756745e86edbd5a89",
+   "genre": "fr-rap",
+   "title": "En Vrai",
+   "artist": "BBP, La Chine, CODE 95",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273472483c204b1b34c35f7bbe4",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/2WOgrgre1PL6qmyHT2mBxD/video/45fc2837c56e43ef9599d18b5788b1ae.cnvs.mp4",
+   "spotifyTrackId": "3VVWfssUdoei1Whut3yY13"
   },
   {
    "id": "levyra-9b8dcbdcdd530269ad9d",
