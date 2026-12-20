@@ -1568,14 +1568,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 (track.videoStreamUrl.isBlank() || !isPlaybackUrlBlocked(track.videoStreamUrl)) &&
                 streamStillFresh(it) &&
                 (if (isVideoMode) track.hasReusableVideoPlaybackPayload() else isPlayableAudioUrl(it)) &&
-                (
-                    !preferMp4Audio || (
-                        isAllowedOfflineExportSource(track) && (
-                            track.playbackManifest?.let(::supportsOfflineExport) == true ||
-                                (isMp4AudioUrl(it) && YoutubeStreamCapability.servesCompleteStream(it))
-                            )
-                        )
-                    )
+                (!preferMp4Audio || canReuseForOfflineExport(track, it))
         }?.let { return@coroutineScope track }
         if (!preferMp4Audio) {
             val cacheLookupTrack = if (reuseProvidedStream) track else track.copy(streamUrl = "", videoStreamUrl = "")
@@ -3097,6 +3090,12 @@ class PlaybackResolver private constructor(private val context: Context) {
         )
     }
 
+    private fun canReuseForOfflineExport(track: Track, streamUrl: String): Boolean =
+        isAllowedOfflineExportSource(track) && (
+            track.playbackManifest?.let(::supportsOfflineExport) == true ||
+                (isMp4AudioUrl(streamUrl) && YoutubeStreamCapability.servesCompleteStream(streamUrl))
+            )
+
     private suspend fun raceInnerTube(
         track: Track,
         errors: MutableList<String>,
@@ -3105,7 +3104,6 @@ class PlaybackResolver private constructor(private val context: Context) {
         audioQuality: String = selectedAudioQuality
     ): DirectStream? = coroutineScope {
         val winner = CompletableDeferred<DirectStream?>()
-        val fallback = AtomicReference<DirectStream?>(null)
         val workers = orderedProfiles().mapIndexed { index, profile ->
             launch {
                 val dynamicDelay = profile.delayMs + index * 20L
@@ -3125,7 +3123,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                             isMp4AudioUrl(stream.url),
                             YoutubeStreamCapability.servesCompleteStream(stream.url)
                         )
-                        if (exportable) winner.complete(stream) else fallback.compareAndSet(null, stream)
+                        if (exportable) winner.complete(stream)
                     } else {
                         winner.complete(stream)
                     }
@@ -3136,9 +3134,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         launch {
             workers.joinAll()
-            val candidate = fallback.get()
-            if (!isVideoMode && preferMp4Audio && candidate != null) delay(700L)
-            winner.complete(candidate)
+            winner.complete(null)
         }
         val result = winner.await()
         coroutineContext.cancelChildren()
