@@ -237,7 +237,8 @@ class LocalEmbeddedTagWriterTest {
 
     @Test
     fun v24FramesWithLengthIndicatorAreRead() {
-        val payload = byteArrayOf(0, 0, 0, 7, 3) + "Title".toByteArray()
+        val text = byteArrayOf(1, 0xFF.toByte(), 0xFE.toByte()) + "Title".toByteArray(StandardCharsets.UTF_16LE)
+        val payload = syncSafe(text.size) + text
         val frame = "TIT2".toByteArray() + syncSafe(payload.size) + byteArrayOf(0, 3) + payload
         val file = File.createTempFile("levyra-tag-check", ".mp3")
         try {
