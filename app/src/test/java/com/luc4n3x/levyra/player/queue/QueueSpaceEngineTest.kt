@@ -443,8 +443,9 @@ class QueueSpaceEngineTest {
     @Test
     fun failedRestoreDoesNotOverwriteTheSavedQueue() = runBlocking {
         val storage = FakeQueueSpaceStorage()
-        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 1, positionMs = 9_000L))
-        storage.activeId = "a"
+        val spaceId = PlaybackQueueSnapshot().spaceId
+        storage.put(persisted(spaceId, listOf(track("1"), track("2")), currentIndex = 1, positionMs = 9_000L))
+        storage.activeId = spaceId
         storage.loadFails = true
         val dispatcher = ManualDispatcher()
         val engine = PersistentQueueEngine(storage, dispatcher)
@@ -453,7 +454,7 @@ class QueueSpaceEngineTest {
         dispatcher.runAll()
         engine.flush()
 
-        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+        assertEquals(listOf("1", "2"), storage.saved.getValue(spaceId).tracks.map { it.id })
 
         storage.loadFails = false
         assertEquals(listOf("1", "2"), engine.restore(emptyList(), -1, 0L).tracks.map { it.id })
