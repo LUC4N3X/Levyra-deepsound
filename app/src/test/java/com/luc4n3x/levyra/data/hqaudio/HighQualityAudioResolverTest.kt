@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.data.hqaudio
 import com.luc4n3x.levyra.domain.AlternativeMatchVerdict
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -590,20 +591,31 @@ class HighQualityAudioResolverTest {
 
     @Test
     fun inferredIsrcMismatchStillSelectsMatchingMetadata() = runBlocking {
-        val provider = FakeHighQualityProvider(
-            searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(isrc = "GBAYE0000001"))) },
-            lookupOutcome = { ProviderLookupOutcome.Found(candidate(isrc = "GBAYE0000001")) }
-        )
-        val resolver = HighQualityAudioResolver(
-            providers = listOf(provider),
-            mappingStore = HighQualityMappingStore(storage),
-            scope = scope,
-            isrcEnricher = IsrcEnricher { "USUG11904206" },
-            enrichBeforeDownload = true
-        ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+        suspend fun confidenceFor(candidateIsrc: String): Int {
+            val lookups = AtomicInteger(0)
+            val provider = FakeHighQualityProvider(
+                searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(duration = 202, isrc = candidateIsrc))) },
+                lookupOutcome = { ProviderLookupOutcome.Found(candidate(duration = 202, isrc = candidateIsrc)) }
+            )
+            val resolver = HighQualityAudioResolver(
+                providers = listOf(provider),
+                mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
+                scope = scope,
+                isrcEnricher = IsrcEnricher {
+                    lookups.incrementAndGet()
+                    "USUG11904206"
+                },
+                enrichBeforeDownload = true
+            ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+            val result = resolver.begin(identity, query(isrc = "")).await()
+            assertEquals(1, lookups.get())
+            return (result as HighQualityResolution.Selected).evaluation.confidence
+        }
 
-        val result = resolver.begin(identity, query(isrc = "")).await()
-        assertTrue(result is HighQualityResolution.Selected)
+        val confirmed = confidenceFor("USUG11904206")
+        val mismatched = confidenceFor("GBAYE0000001")
+        assertEquals(100, confirmed)
+        assertTrue("mismatched confidence $mismatched", mismatched < confirmed)
     }
 
     @Test
