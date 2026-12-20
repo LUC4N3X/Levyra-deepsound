@@ -174,25 +174,29 @@ private class BackdropClock {
     var elapsedMs = 0L
 }
 
+private suspend fun loadAppleBackdropArtwork(context: android.content.Context, artworkUrl: String): Bitmap? =
+    withContext(Dispatchers.IO) {
+        val request = ImageRequest.Builder(context)
+            .data(artworkUrl)
+            .size(Size(BACKDROP_ARTWORK_PX, BACKDROP_ARTWORK_PX))
+            .allowHardware(false)
+            .build()
+        try {
+            (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image?.toBitmap()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+    }
+
 @Composable
 internal fun AppleLyricsBackdrop(artworkUrl: String?, animate: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
     val artwork by produceState<Bitmap?>(null, artworkUrl) {
         value = null
-        if (artworkUrl.isNullOrBlank()) return@produceState
-        value = withContext(Dispatchers.IO) {
-            val request = ImageRequest.Builder(context)
-                .data(artworkUrl)
-                .size(Size(BACKDROP_ARTWORK_PX, BACKDROP_ARTWORK_PX))
-                .allowHardware(false)
-                .build()
-            try {
-                (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image?.toBitmap()
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                null
-            }
+        if (!artworkUrl.isNullOrBlank()) {
+            value = loadAppleBackdropArtwork(context, artworkUrl)
         }
     }
     val densityDpi = (LocalDensity.current.density * 160f).roundToInt()
@@ -202,43 +206,54 @@ internal fun AppleLyricsBackdrop(artworkUrl: String?, animate: Boolean, modifier
         val heightPx = constraints.maxHeight
         val source = artwork
         if (source != null && widthPx > 0 && heightPx > 0) {
-            val renderer = remember(source, widthPx, heightPx, downsample) {
-                AppleLyricsBackdropRenderer(source, widthPx, heightPx, downsample)
-            }
-            DisposableEffect(renderer) { onDispose { renderer.recycle() } }
-            val clock = remember(source) { BackdropClock() }
-            val frame = remember(renderer) { mutableIntStateOf(0) }
-            val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-            val shouldAnimate = animate && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
-            LaunchedEffect(renderer, shouldAnimate) {
-                val rendered = withContext(Dispatchers.Default) { renderer.render(clock.elapsedMs) }
-                if (!rendered) return@LaunchedEffect
-                frame.intValue++
-                if (!shouldAnimate) return@LaunchedEffect
-                var last = android.os.SystemClock.elapsedRealtime()
-                while (true) {
-                    delay(BACKDROP_FRAME_MS)
-                    val now = android.os.SystemClock.elapsedRealtime()
-                    clock.elapsedMs += now - last
-                    last = now
-                    val updated = withContext(Dispatchers.Default) { renderer.render(clock.elapsedMs) }
-                    if (!updated) return@LaunchedEffect
-                    frame.intValue++
-                }
-            }
-            val alpha by animateFloatAsState(if (frame.intValue > 0) 1f else 0f, tween(600), label = "apple-lyrics-backdrop")
-            val target = remember { RectF() }
-            val bitmapPaint = remember { Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG) }
-            Box(
-                Modifier.fillMaxSize().drawBehind {
-                    frame.intValue
-                    val overscanX = size.width * (BACKDROP_OVERSCAN - 1f) / 2f
-                    val overscanY = size.height * (BACKDROP_OVERSCAN - 1f) / 2f
-                    target.set(-overscanX, -overscanY, size.width + overscanX, size.height + overscanY)
-                    bitmapPaint.alpha = (alpha * 255).roundToInt()
-                    drawIntoCanvas { it.nativeCanvas.drawBitmap(renderer.bitmap, null, target, bitmapPaint) }
-                }
-            )
+            AppleLyricsBackdropCanvas(source, widthPx, heightPx, downsample, animate)
         }
     }
+}
+
+@Composable
+private fun AppleLyricsBackdropCanvas(
+    source: Bitmap,
+    widthPx: Int,
+    heightPx: Int,
+    downsample: Float,
+    animate: Boolean
+) {
+    val renderer = remember(source, widthPx, heightPx, downsample) {
+        AppleLyricsBackdropRenderer(source, widthPx, heightPx, downsample)
+    }
+    DisposableEffect(renderer) { onDispose { renderer.recycle() } }
+    val clock = remember(source) { BackdropClock() }
+    val frame = remember(renderer) { mutableIntStateOf(0) }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val shouldAnimate = animate && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
+    LaunchedEffect(renderer, shouldAnimate) {
+        val rendered = withContext(Dispatchers.Default) { renderer.render(clock.elapsedMs) }
+        if (!rendered) return@LaunchedEffect
+        frame.intValue++
+        if (!shouldAnimate) return@LaunchedEffect
+        var last = android.os.SystemClock.elapsedRealtime()
+        while (true) {
+            delay(BACKDROP_FRAME_MS)
+            val now = android.os.SystemClock.elapsedRealtime()
+            clock.elapsedMs += now - last
+            last = now
+            val updated = withContext(Dispatchers.Default) { renderer.render(clock.elapsedMs) }
+            if (!updated) return@LaunchedEffect
+            frame.intValue++
+        }
+    }
+    val alpha by animateFloatAsState(if (frame.intValue > 0) 1f else 0f, tween(600), label = "apple-lyrics-backdrop")
+    val target = remember { RectF() }
+    val bitmapPaint = remember { Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG) }
+    Box(
+        Modifier.fillMaxSize().drawBehind {
+            frame.intValue
+            val overscanX = size.width * (BACKDROP_OVERSCAN - 1f) / 2f
+            val overscanY = size.height * (BACKDROP_OVERSCAN - 1f) / 2f
+            target.set(-overscanX, -overscanY, size.width + overscanX, size.height + overscanY)
+            bitmapPaint.alpha = (alpha * 255).roundToInt()
+            drawIntoCanvas { it.nativeCanvas.drawBitmap(renderer.bitmap, null, target, bitmapPaint) }
+        }
+    )
 }

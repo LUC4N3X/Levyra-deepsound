@@ -143,10 +143,10 @@ fun LevyraWavySeekbar(
             val step = 2.dp.toPx().coerceAtLeast(1f)
             wavePath.reset()
             var x = stroke / 2f
-            wavePath.moveTo(x, centerY + amp * sin(((x + shift) / wavelength) * 2f * PI.toFloat()))
+            wavePath.moveTo(x, centerY + amp * sin((x + shift) / wavelength * 2f * PI.toFloat()))
             while (x < waveEnd) {
                 x = (x + step).coerceAtMost(waveEnd)
-                wavePath.lineTo(x, centerY + amp * sin(((x + shift) / wavelength) * 2f * PI.toFloat()))
+                wavePath.lineTo(x, centerY + amp * sin((x + shift) / wavelength * 2f * PI.toFloat()))
             }
             drawPath(wavePath, activeColor, style = waveStroke)
         }
