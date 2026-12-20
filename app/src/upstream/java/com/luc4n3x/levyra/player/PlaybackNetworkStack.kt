@@ -10,6 +10,7 @@ import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.TransferListener
 import androidx.media3.datasource.cronet.CronetDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import com.luc4n3x.levyra.data.hqaudio.tidal.LoudlStreams
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 import com.luc4n3x.levyra.data.network.LevyraNetworkConfiguration
 import com.luc4n3x.levyra.data.network.byedpi.ByeDpiSupervisor
@@ -133,8 +134,8 @@ object PlaybackNetworkStack {
     }
 
     private fun createOkHttpFactory(): HttpDataSource.Factory {
-        val context = appContext
-        return OkHttpDataSource.Factory(LevyraHttpClientFactory.streaming(context))
+        val client = LevyraHttpClientFactory.streaming(appContext).newBuilder().addInterceptor(LoudlStreams.shared).build()
+        return OkHttpDataSource.Factory(client)
             .setUserAgent(USER_AGENT)
     }
 
@@ -219,7 +220,7 @@ object PlaybackNetworkStack {
 
         override fun open(dataSpec: DataSpec): Long {
             check(activeSource == null) { "Data source is already open" }
-            val cronetFactory = createCronetFactory(requestPriority)
+            val cronetFactory = if (dataSpec.uri.host == LoudlStreams.HOST) null else createCronetFactory(requestPriority)
             if (cronetFactory != null) {
                 val cronetSource = prepareSource(prepareFactory(cronetFactory).createDataSource())
                 activeSource = cronetSource

@@ -7,7 +7,6 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -22,6 +21,7 @@ import com.luc4n3x.levyra.data.hqaudio.HighQualityResolution
 import com.luc4n3x.levyra.data.hqaudio.OkHttpProviderExchange
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.domain.PlaybackDeliveryMethod
+import com.luc4n3x.levyra.player.PlaybackNetworkStack
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.dash.DashMediaSource
 import java.io.File
@@ -137,7 +137,7 @@ class LosslessFallbackLiveTest {
             Log.i("LosslessFallbackLiveTest", "title=${query.title} candidate=${evaluation.candidate.providerTrackId} '${evaluation.candidate.title}' album='${evaluation.candidate.album}' verdict=${evaluation.verdict} bits=${stream.bitDepth} rate=${stream.sampleRateHz}")
             Log.i("LosslessFallbackLiveTest", "title=${query.title} selected=${stream.providerId} resolveMs=${SystemClock.elapsedRealtime() - started}")
             instrumentation.runOnMainSync {
-                val dataSource = DefaultHttpDataSource.Factory().setConnectTimeoutMs(6_000).setReadTimeoutMs(15_000)
+                val dataSource = PlaybackNetworkStack.playbackFactory(instrumentation.targetContext)
                 ownedPlayer = ExoPlayer.Builder(instrumentation.targetContext).build().apply {
                     volume = 0.05f
                     addListener(object : Player.Listener {

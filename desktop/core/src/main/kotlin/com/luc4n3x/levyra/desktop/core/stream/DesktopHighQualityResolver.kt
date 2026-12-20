@@ -21,7 +21,8 @@ class DesktopHighQualityResolver internal constructor(
     private val mode: () -> HighQualityAudioMode,
     private val forDownload: Boolean,
     private val clock: () -> Long,
-    private val jumoPlaybackUrl: (String) -> String = DesktopJumoStream.shared::playbackUrl
+    private val jumoPlaybackUrl: (String) -> String = DesktopJumoStream.shared::playbackUrl,
+    private val dashPlaybackUrl: (String) -> String = DesktopDashRelay.shared::playbackUrl
 ) : StreamResolver {
     private val selected = ConcurrentHashMap<String, ResolvedHighQualityStream>()
 
@@ -77,10 +78,11 @@ class DesktopHighQualityResolver internal constructor(
         if (!rescue && (!mode().enabled || stream.tier.lossless && !mode().lossless)) return null
         if (!rescue && !stream.tier.lossless && stream.tier != AudioQualityTier.KBPS_320) return null
         if (forDownload && (!stream.offlineAllowed || stream.deliveryMethod !in setOf(PlaybackDeliveryMethod.PROGRESSIVE, PlaybackDeliveryMethod.DASH))) return null
-        val url = if (!forDownload && DesktopJumoStream.isJumoUrl(stream.url)) {
-            runCatching { jumoPlaybackUrl(stream.url) }.getOrNull() ?: return null
-        } else {
-            stream.url
+        val url = when {
+            forDownload -> stream.url
+            DesktopJumoStream.isJumoUrl(stream.url) -> runCatching { jumoPlaybackUrl(stream.url) }.getOrNull() ?: return null
+            stream.deliveryMethod == PlaybackDeliveryMethod.DASH -> runCatching { dashPlaybackUrl(stream.url) }.getOrNull() ?: return null
+            else -> stream.url
         }
         if (selected.size >= 192) selected.keys.firstOrNull()?.let(selected::remove)
         selected[track.id] = stream

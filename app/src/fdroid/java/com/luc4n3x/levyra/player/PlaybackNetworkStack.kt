@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import com.luc4n3x.levyra.data.hqaudio.tidal.LoudlStreams
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
 
 @UnstableApi
@@ -23,7 +24,8 @@ object PlaybackNetworkStack {
     }
 
     private fun createOkHttpFactory(context: Context): HttpDataSource.Factory {
-        return OkHttpDataSource.Factory(LevyraHttpClientFactory.streaming(context.applicationContext))
+        val client = LevyraHttpClientFactory.streaming(context.applicationContext).newBuilder().addInterceptor(LoudlStreams.shared).build()
+        return OkHttpDataSource.Factory(client)
             .setUserAgent(USER_AGENT)
     }
 }

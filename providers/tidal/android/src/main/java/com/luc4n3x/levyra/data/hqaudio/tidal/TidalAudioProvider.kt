@@ -22,6 +22,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -34,6 +35,7 @@ internal class TidalAudioProvider(
     override val displayName = "TIDAL"
     override val lossless = true
     @Volatile private var unavailableUntil = 0L
+    @Volatile private var loudlUnavailableUntil = 0L
     private val recent = object : LinkedHashMap<String, Pair<AlternativeTrackCandidate, Long>>(64, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<AlternativeTrackCandidate, Long>>) = size > RECENT_LIMIT
     }
@@ -66,6 +68,7 @@ internal class TidalAudioProvider(
 
     override suspend fun resolveStream(candidate: AlternativeTrackCandidate): ProviderStreamOutcome {
         if (!TidalPayload.isTrackId(candidate.providerTrackId)) return ProviderStreamOutcome.Unavailable(listOf(StreamRejection.NO_MEDIA))
+        resolveLoudl(candidate)?.let { return it }
         return attempt<ProviderStreamOutcome> {
             val quality = if (candidate.mediaToken == HI_RES) HI_RES else LOSSLESS
             val description = coroutineScope {
@@ -76,8 +79,25 @@ internal class TidalAudioProvider(
             if (!info.durationMatches(candidate.durationSeconds) || info.sampleRateHz != description.sampleRateHz) {
                 return@attempt ProviderStreamOutcome.Unavailable(listOf(StreamRejection.DURATION_MISMATCH))
             }
-            ProviderStreamOutcome.Resolved(resolvedStream(candidate, description, info))
+            ProviderStreamOutcome.Resolved(resolvedStream(candidate, description, info, STREAM_TTL_MS))
         }.getOrElse { ProviderStreamOutcome.Failed(failure(it)) }
+    }
+
+    private suspend fun resolveLoudl(candidate: AlternativeTrackCandidate): ProviderStreamOutcome.Resolved? {
+        if (clock() < loudlUnavailableUntil) return null
+        return runCatchingPreservingCancellation {
+            val grant = api.loudlGrant(candidate.providerTrackId)
+            val (info, segmentSamples) = coroutineScope {
+                val second = if (grant.mediaSegments < 2) null else async { probed(LoudlStreams.segmentUrl(grant.id, 2), SEGMENT_PROBE_BYTES) }
+                val info = TidalPayload.streamInfo(probed(LoudlStreams.segmentUrl(grant.id, 0), INIT_PROBE_BYTES))
+                info to (second?.await()?.let(TidalPayload::decodeTime) ?: info.totalSamples)
+            }
+            if (!info.durationMatches(candidate.durationSeconds)) throw TidalFailure(ProviderFailure.NOT_FOUND)
+            val description = TidalDashManifest.fromLoudl(grant, info, segmentSamples)
+            ProviderStreamOutcome.Resolved(resolvedStream(candidate, description, info, LOUDL_STREAM_TTL_MS))
+        }.onFailure {
+            if ((it as? TidalFailure)?.failure != ProviderFailure.NOT_FOUND) loudlUnavailableUntil = clock() + LOUDL_COOLDOWN_MS
+        }.getOrNull()
     }
 
     private fun TidalDashManifest.declaredStreamInfo(): FlacStreamInfo? = bitDepth.takeIf { it > 0 }?.let {
@@ -85,24 +105,29 @@ internal class TidalAudioProvider(
     }
 
     private suspend fun probeStreamInfo(description: TidalDashManifest): FlacStreamInfo {
-        val response = api.probe(description.initialization, INIT_PROBE_BYTES)
+        return TidalPayload.streamInfo(probed(description.initialization, INIT_PROBE_BYTES))
+    }
+
+    private suspend fun probed(url: HttpUrl, limit: Int): ByteArray {
+        val response = api.probe(url, limit)
         if (response.code !in setOf(200, 206)) throw TidalFailure(ProviderFailure.HTTP_ERROR)
         val type = response.header("Content-Type").orEmpty().substringBefore(';').lowercase()
         if (type !in setOf("audio/mp4", "video/mp4", "application/mp4", "application/octet-stream", "binary/octet-stream")) throw TidalFailure(ProviderFailure.MALFORMED_RESPONSE)
-        return TidalPayload.streamInfo(response.body)
+        return response.body
     }
 
     private suspend fun resolvedStream(
         candidate: AlternativeTrackCandidate,
         description: TidalDashManifest,
-        info: FlacStreamInfo
+        info: FlacStreamInfo,
+        ttlMs: Long
     ): ResolvedHighQualityStream {
         val file = withContext(Dispatchers.IO) { TidalManifestFiles.write(manifestDirectory, description.toMpd(), clock()) }
         val tier = if (info.bitsPerSample > 16 || info.sampleRateHz > 48_000) AudioQualityTier.LOSSLESS_HI_RES else AudioQualityTier.LOSSLESS
         return ResolvedHighQualityStream(
             providerId = id, providerTrackId = candidate.providerTrackId, url = Uri.fromFile(file).toString(),
             tier = tier, mimeType = MIME_TYPE, container = "mp4", codec = "flac",
-            contentLength = 0L, estimatedKbps = description.bandwidth / 1_000, expiresAtMs = clock() + STREAM_TTL_MS,
+            contentLength = 0L, estimatedKbps = description.bandwidth / 1_000, expiresAtMs = clock() + ttlMs,
             bitDepth = info.bitsPerSample, sampleRateHz = info.sampleRateHz, deliveryMethod = PlaybackDeliveryMethod.DASH
         )
     }
@@ -131,7 +156,10 @@ internal class TidalAudioProvider(
         private const val LOSSLESS = "LOSSLESS"
         private const val PAGE_SIZE = 20
         private const val INIT_PROBE_BYTES = 65_536
+        private const val SEGMENT_PROBE_BYTES = 2_048
         private const val STREAM_TTL_MS = 120_000L
+        private const val LOUDL_STREAM_TTL_MS = 9L * 60L * 1_000L
+        private const val LOUDL_COOLDOWN_MS = 60_000L
         private const val RECENT_TTL_MS = 5L * 60L * 1_000L
         private const val RECENT_LIMIT = 256
     }
@@ -159,6 +187,14 @@ internal object TidalPayload {
             isrc = json.optString("isrc").takeUnless { it.equals("null", true) }.orEmpty().uppercase(),
             mediaToken = if ((0 until tags.length()).any { tags.optString(it) == "HIRES_LOSSLESS" }) "HI_RES_LOSSLESS" else "LOSSLESS"
         )
+    }
+
+    fun decodeTime(segment: ByteArray): Long {
+        val marker = "tfdt".toByteArray(Charsets.ISO_8859_1)
+        val offset = (0..segment.size - 16).firstOrNull { index -> marker.indices.all { segment[index + it] == marker[it] } }
+            ?: throw TidalFailure(ProviderFailure.MALFORMED_RESPONSE)
+        val bytes = if (segment[offset + 4].toInt() == 1) 8 else 4
+        return (0 until bytes).fold(0L) { value, index -> (value shl 8) or (segment[offset + 8 + index].toLong() and 0xFF) }
     }
 
     fun streamInfo(init: ByteArray): FlacStreamInfo {
