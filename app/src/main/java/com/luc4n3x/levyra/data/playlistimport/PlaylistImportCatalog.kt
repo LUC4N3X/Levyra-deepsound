@@ -352,6 +352,7 @@ class PlaylistImportCatalog(
             }
             if (stageBudgetMs <= 0L) return false
             val corroborated = reference
+            val earlierFailure = failure
             val matched = withTimeoutOrNull(minOf(stageBudgetMs, ISRC_STAGE_MS)) {
                 val inferred = corroborated.isrc.isBlank()
                 val isrc = if (inferred) isrcLookup?.invoke(corroborated).orEmpty() else corroborated.isrc
@@ -361,6 +362,7 @@ class PlaylistImportCatalog(
                 reliable()
             } == true
             if (!matched) reference = corroborated
+            if (corroborated.isrc.isBlank()) failure = earlierFailure
             return matched
         }
 

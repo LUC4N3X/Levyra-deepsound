@@ -173,7 +173,7 @@ internal object AlternativeTrackFingerprint {
                 AlternativeTrackText.album(query.album).core,
                 (query.durationMs / 1_000L).toString(),
                 query.explicit?.toString() ?: "unknown",
-                query.isrc.trim().uppercase()
+                if (query.isrcInferred) "" else query.isrc.trim().uppercase()
             ).joinToString("|")
         )
     }

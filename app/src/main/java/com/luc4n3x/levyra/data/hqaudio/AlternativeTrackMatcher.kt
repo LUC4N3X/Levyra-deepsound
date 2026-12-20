@@ -208,8 +208,11 @@ class AlternativeTrackMatcher {
             ledByExpectedArtist || ledByCreditedCreator
         )?.let { return rejectedEvaluation(candidate, candidateTitle, delta, it) }
 
-        val isrcConfirmed = isIsrcConfirmed(query.isrc, candidate.isrc)
         val relation = albumRelation(query.album, candidate, expectedTitle, candidateTitle)
+        val isrcConfirmed = isIsrcConfirmed(query.isrc, candidate.isrc) && (
+            !query.isrcInferred ||
+                albumOrVersionRejection(query, candidate, expectedTitle, candidateTitle, relation, delta, false) == null
+            )
         albumOrVersionRejection(query, candidate, expectedTitle, candidateTitle, relation, delta, isrcConfirmed)?.let {
             return rejectedEvaluation(candidate, candidateTitle, delta, it, relation)
         }

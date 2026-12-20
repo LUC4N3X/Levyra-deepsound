@@ -125,6 +125,16 @@ class PlaylistImportCatalogTest {
     }
 
     @Test
+    fun failedInferredIsrcSearchIsNotReportedAsALookupFailure() = runBlocking {
+        val repo = FakeYoutubeRepository(songsHandler = { query -> if (query == "USQX91300809") throw IOException("unavailable") else emptyList() })
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L)
+        val resolved = PlaylistImportCatalog(repo, { emptyList() }, { "en" }, isrcLookup = { "USQX91300809" })
+            .resolve(identity, false, ResolutionPreference.SMART)
+        assertTrue(repo.songsQueries.contains("USQX91300809"))
+        assertEquals(null, resolved.outcome.selected)
+    }
+
+    @Test
     fun existingIsrcSkipsLookup() = runBlocking {
         val lookups = AtomicInteger(0)
         val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L, isrc = "USQX91300809")

@@ -580,6 +580,32 @@ class HighQualityAudioResolverTest {
     }
 
     @Test
+    fun inferredIsrcDoesNotOverrideAConflictingAlbum() = runBlocking {
+        val conflicting = candidate(album = "Greatest Hits 2020", isrc = "USUG11904206")
+        val provider = FakeHighQualityProvider(
+            searchOutcome = { ProviderSearchOutcome.Found(listOf(conflicting)) },
+            lookupOutcome = { ProviderLookupOutcome.Found(conflicting) }
+        )
+        val resolver = HighQualityAudioResolver(
+            providers = listOf(provider),
+            mappingStore = HighQualityMappingStore(InMemoryMappingStorage()),
+            scope = scope,
+            isrcEnricher = IsrcEnricher { "USUG11904206" },
+            enrichBeforeDownload = true
+        ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+
+        val result = resolver.begin(identity, query(isrc = "")).await()
+        assertEquals(HighQualityFallbackReason.NO_MATCH, (result as HighQualityResolution.Fallback).reason)
+    }
+
+    @Test
+    fun inferredIsrcDoesNotChangeTheStoredQueryFingerprint() {
+        val blank = AlternativeTrackFingerprint.of(query())
+        assertEquals(blank, AlternativeTrackFingerprint.of(query(isrc = "USUG11904206").copy(isrcInferred = true)))
+        assertTrue(blank != AlternativeTrackFingerprint.of(query(isrc = "USUG11904206")))
+    }
+
+    @Test
     fun conflictingIsrcIsNeverSelected() {
         val provider = FakeHighQualityProvider(
             searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(isrc = "GBAYE0000001"))) }
