@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +43,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
+import com.luc4n3x.levyra.ui.theme.LevyraMotionScale
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
@@ -107,6 +111,7 @@ import timber.log.Timber
 private data class MainActivityUiSlice(
     val fontPreset: LevyraFontPreset,
     val animationsEnabled: Boolean,
+    val animationSpeed: Float,
     val startupAnimation: Boolean,
     val liquidGlassEnabled: Boolean,
     val glassStyle: LevyraGlassStyle,
@@ -122,6 +127,7 @@ private data class MainActivityUiSlice(
 private fun LevyraUiState.toMainActivityUiSlice(): MainActivityUiSlice = MainActivityUiSlice(
     fontPreset = interfaceSettings.fontPreset,
     animationsEnabled = animationsEnabled,
+    animationSpeed = interfaceSettings.animationSpeed,
     startupAnimation = interfaceSettings.startupAnimation,
     liquidGlassEnabled = interfaceSettings.liquidGlassEnabled && interfaceSettings.skin == com.luc4n3x.levyra.domain.LevyraSkin.Default,
     glassStyle = LevyraGlassStyle(
@@ -143,6 +149,7 @@ class MainActivity : ComponentActivity() {
     private var exitApplicationRequested = false
     private val pipMode = mutableStateOf(false)
     private val viewModel: LevyraViewModel by viewModels()
+    private lateinit var motionScale: LevyraMotionScale
     private val updatePhase = mutableStateOf<LevyraUpdatePhase>(LevyraUpdatePhase.Idle)
     private val updateSpeedTracker = AppUpdateSpeedTracker()
     private val updateInstaller by lazy { AppUpdateInstaller(applicationContext) }
@@ -159,6 +166,7 @@ class MainActivity : ComponentActivity() {
         if (granted) startMicrophoneRecognitionService()
     }
 
+    @OptIn(InternalComposeUiApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         ForegroundUiPriority.boost()
         super.onCreate(savedInstanceState)
@@ -177,7 +185,11 @@ class MainActivity : ComponentActivity() {
             update = ::updatePictureInPictureParams
         )
         val initialActivityUiState = viewModel.state.value.toMainActivityUiSlice()
-        setContent {
+        motionScale = LevyraMotionScale(contentResolver).apply {
+            speed = initialActivityUiState.animationSpeed
+            start()
+        }
+        setContent(parent = window.decorView.createLifecycleAwareWindowRecomposer(motionScale, lifecycle)) {
             val activityStateFlow = remember(viewModel) {
                 viewModel.state
                     .map(LevyraUiState::toMainActivityUiSlice)
@@ -186,6 +198,7 @@ class MainActivity : ComponentActivity() {
             val activityUiState by activityStateFlow.collectAsStateWithLifecycle(
                 initialValue = initialActivityUiState
             )
+            SideEffect { motionScale.speed = activityUiState.animationSpeed }
 
             LevyraTheme(
                 fontPreset = activityUiState.fontPreset,
@@ -485,6 +498,7 @@ class MainActivity : ComponentActivity() {
         CrashReporting.record(if (isChangingConfigurations) "activity destroyed for recreation" else "activity destroyed")
         updateJob?.cancel()
         LevyraPipBridge.unbind()
+        motionScale.stop()
         super.onDestroy()
         if (exitApplicationRequested) android.os.Process.killProcess(android.os.Process.myPid())
     }

@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">రివర్స్ స్కేల్</string>
     <string name="visual_craft_list_animation_only_first">మొదటి అంశాలను మాత్రమే యానిమేట్ చేయి</string>
     <string name="visual_craft_list_animation_only_first_subtitle">స్క్రోల్ చేస్తున్నప్పుడు కనిపించే వరుసలు యానిమేషన్ లేకుండా వస్తాయి</string>
+    <string name="visual_craft_motion_presets_subtitle">సిద్ధంగా ఉన్న శైలిని ఎంచుకోండి లేదా ప్రతి వివరాన్ని సర్దుబాటు చేయండి</string>
+    <string name="visual_craft_motion_off">ఆఫ్</string>
+    <string name="visual_craft_motion_calm">ప్రశాంతం</string>
+    <string name="visual_craft_motion_standard">ప్రామాణికం</string>
+    <string name="visual_craft_motion_snappy">చురుకైనది</string>
+    <string name="visual_craft_motion_custom">అనుకూలం</string>
+    <string name="visual_craft_motion_customize">అనుకూలీకరించండి</string>
+    <string name="visual_craft_animation_speed">యానిమేషన్ వేగం</string>
+    <string name="visual_craft_animation_speed_subtitle">సిస్టమ్ యానిమేషన్ వేగంపై అదనంగా వర్తిస్తుంది</string>
+    <string name="visual_craft_animation_speed_slower">నెమ్మదిగా</string>
+    <string name="visual_craft_animation_speed_faster">వేగంగా</string>
     <string name="visual_craft_story_eyebrow">ఇప్పుడు ప్లే అవుతోంది</string>
     <string name="visual_craft_story_preview">కథ ప్రివ్యూ</string>
     <string name="visual_craft_story_title">కథనంగా షేర్ చేయండి</string>

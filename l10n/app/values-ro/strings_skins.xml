@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Scalare inversă</string>
     <string name="visual_craft_list_animation_only_first">Animează doar primele elemente</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rândurile afișate în timpul derulării apar fără animație</string>
+    <string name="visual_craft_motion_presets_subtitle">Alege un stil gata făcut sau ajustează fiecare detaliu</string>
+    <string name="visual_craft_motion_off">Oprite</string>
+    <string name="visual_craft_motion_calm">Calme</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Alerte</string>
+    <string name="visual_craft_motion_custom">Personalizate</string>
+    <string name="visual_craft_motion_customize">Personalizează</string>
+    <string name="visual_craft_animation_speed">Viteza animațiilor</string>
+    <string name="visual_craft_animation_speed_subtitle">Se aplică peste viteza animațiilor din sistem</string>
+    <string name="visual_craft_animation_speed_slower">Mai lent</string>
+    <string name="visual_craft_animation_speed_faster">Mai rapid</string>
     <string name="visual_craft_story_eyebrow">Se redă acum</string>
     <string name="visual_craft_story_preview">Previzualizare story</string>
     <string name="visual_craft_story_title">Distribuie ca story</string>

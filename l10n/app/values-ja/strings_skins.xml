@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">逆拡大</string>
     <string name="visual_craft_list_animation_only_first">最初の項目のみアニメーション</string>
     <string name="visual_craft_list_animation_only_first_subtitle">スクロール中に表示される行はアニメーションなしで表示されます</string>
+    <string name="visual_craft_motion_presets_subtitle">用意されたスタイルを選ぶか、細かく調整できます</string>
+    <string name="visual_craft_motion_off">オフ</string>
+    <string name="visual_craft_motion_calm">ゆったり</string>
+    <string name="visual_craft_motion_standard">標準</string>
+    <string name="visual_craft_motion_snappy">きびきび</string>
+    <string name="visual_craft_motion_custom">カスタム</string>
+    <string name="visual_craft_motion_customize">カスタマイズ</string>
+    <string name="visual_craft_animation_speed">アニメーション速度</string>
+    <string name="visual_craft_animation_speed_subtitle">システムのアニメーション速度に上乗せして適用されます</string>
+    <string name="visual_craft_animation_speed_slower">遅く</string>
+    <string name="visual_craft_animation_speed_faster">速く</string>
     <string name="visual_craft_story_eyebrow">再生中</string>
     <string name="visual_craft_story_preview">ストーリーのプレビュー</string>
     <string name="visual_craft_story_title">ストーリーでシェア</string>

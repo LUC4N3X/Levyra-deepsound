@@ -6,7 +6,6 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -106,6 +106,12 @@ internal object FluidPulseLaunch {
     }
 }
 
+internal fun splashDurationScale(durationScale: Float): Float =
+    durationScale.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(MaxDurationScale) ?: 1f
+
+internal fun splashTimeoutMs(scale: Float): Long =
+    (SafetyTimeoutMs * splashDurationScale(scale).coerceAtLeast(1f)).toLong().coerceAtMost(MaxSafetyTimeoutMs)
+
 @Stable
 internal class FluidPulseSplashState(active: Boolean) {
     var visible by mutableStateOf(active)
@@ -121,8 +127,8 @@ internal class FluidPulseSplashState(active: Boolean) {
 
     suspend fun play(durationScale: Float) {
         try {
-            withTimeoutOrNull(SafetyTimeoutMs) {
-                val scale = durationScale.takeIf { it > 0f } ?: 1f
+            val scale = splashDurationScale(durationScale)
+            withTimeoutOrNull(splashTimeoutMs(scale)) {
                 var last = withFrameNanos { it }
                 contentReady = true
                 while (elapsedMs < TotalMs) {
@@ -163,8 +169,7 @@ internal fun Modifier.fluidPulseContentEntrance(state: FluidPulseSplashState): M
 @Composable
 internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, accent: Color, icon: LevyraAppIcon) {
     if (!state.visible) return
-    val context = LocalContext.current
-    val resources = context.resources
+    val resources = LocalContext.current.resources
     val logo by produceState<ImageBitmap?>(null) {
         value = withContext(Dispatchers.IO) {
             runCatching {
@@ -174,7 +179,7 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
         }
     }
     LaunchedEffect(state) {
-        state.play(Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f))
+        state.play(coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f)
     }
     val dark = background.luminance() < 0.5f
     val logoTint = icon.logoColors(dark)
@@ -424,7 +429,7 @@ private fun taper(along: Float): Float = sin(PI.toFloat() * along.pow(0.8f)).coe
 
 private fun window(t: Float, start: Float, end: Float): Float = ((t - start) / (end - start)).coerceIn(0f, 1f)
 
-private const val TotalMs = 1400f
+internal const val TotalMs = 1400f
 private const val AwakenEnd = 200f
 private const val FlowStart = 140f
 private const val FlowEnd = 560f
@@ -435,6 +440,8 @@ private const val RevealStart = 1060f
 private const val WavePeriodMs = 900f
 private const val MaxFrameStepMs = 48f
 private const val SafetyTimeoutMs = 3_000L
+private const val MaxSafetyTimeoutMs = 30_000L
+private const val MaxDurationScale = 20f
 private const val ContentStartScale = 0.965f
 private const val FlowSpread = 1.3f
 private const val MorphStagger = 0.3f

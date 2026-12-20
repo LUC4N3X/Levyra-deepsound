@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">ขยายย้อนกลับ</string>
     <string name="visual_craft_list_animation_only_first">เคลื่อนไหวเฉพาะรายการแรก ๆ</string>
     <string name="visual_craft_list_animation_only_first_subtitle">แถวที่ปรากฏขณะเลื่อนจะแสดงโดยไม่มีแอนิเมชัน</string>
+    <string name="visual_craft_motion_presets_subtitle">เลือกสไตล์สำเร็จรูป หรือปรับทุกรายละเอียดเอง</string>
+    <string name="visual_craft_motion_off">ปิด</string>
+    <string name="visual_craft_motion_calm">นุ่มนวล</string>
+    <string name="visual_craft_motion_standard">มาตรฐาน</string>
+    <string name="visual_craft_motion_snappy">ฉับไว</string>
+    <string name="visual_craft_motion_custom">กำหนดเอง</string>
+    <string name="visual_craft_motion_customize">ปรับแต่ง</string>
+    <string name="visual_craft_animation_speed">ความเร็วภาพเคลื่อนไหว</string>
+    <string name="visual_craft_animation_speed_subtitle">ใช้ร่วมกับความเร็วภาพเคลื่อนไหวของระบบ</string>
+    <string name="visual_craft_animation_speed_slower">ช้าลง</string>
+    <string name="visual_craft_animation_speed_faster">เร็วขึ้น</string>
     <string name="visual_craft_story_eyebrow">กำลังเล่น</string>
     <string name="visual_craft_story_preview">ตัวอย่างสตอรี่</string>
     <string name="visual_craft_story_title">แชร์เป็นสตอรี่</string>

@@ -264,6 +264,7 @@ data class LevyraInterfaceSettings(
     val keepScreenOnWhilePlaying: Boolean = false,
     val pureBlack: Boolean = false,
     val startupAnimation: Boolean = true,
+    val animationSpeed: Float = DEFAULT_ANIMATION_SPEED,
     val listEntrance: ListEntranceStyle = ListEntranceStyle.Default,
     val listEntranceOnlyFirst: Boolean = false,
     val tvMode: LevyraTvMode = LevyraTvMode.Auto,
@@ -290,6 +291,7 @@ data class LevyraInterfaceSettings(
     fun normalized(): LevyraInterfaceSettings = copy(
         doubleTapSeekSeconds = doubleTapSeekSeconds.coerceIn(5, 30),
         longPressSpeed = longPressSpeed.coerceIn(1.25f, 3f),
+        animationSpeed = normalizeAnimationSpeed(animationSpeed),
         glassBlur = glassBlur.coerceIn(0, 100),
         glassTransparency = glassTransparency.coerceIn(0, 100),
         glassTint = glassTint.coerceIn(0, 100),

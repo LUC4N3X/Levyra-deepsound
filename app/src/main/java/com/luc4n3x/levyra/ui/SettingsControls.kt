@@ -337,13 +337,13 @@ private fun SettingsSelectionMark(active: Boolean) {
 }
 
 @Composable
-private fun settingsSelectionColor(): Color {
+internal fun settingsSelectionColor(): Color {
     if (!SkinChrome.active) return LocalSettingsAccent.current ?: LevyraCyan
     val container = SkinChrome.chipSelectedContainer
     return if (container == Color.Transparent) SkinChrome.chipSelectedContent else container
 }
 
-private fun settingsSelectionContent(): Color {
+internal fun settingsSelectionContent(): Color {
     if (!SkinChrome.active) return LevyraBlack
     return if (SkinChrome.chipSelectedContainer == Color.Transparent) LevyraBlack else SkinChrome.chipSelectedContent
 }

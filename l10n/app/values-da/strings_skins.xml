@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Omvendt skalering</string>
     <string name="visual_craft_list_animation_only_first">Animer kun de første elementer</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rækker, der vises under rulning, kommer frem uden animation</string>
+    <string name="visual_craft_motion_presets_subtitle">Vælg en færdig stil, eller finjuster hver detalje</string>
+    <string name="visual_craft_motion_off">Fra</string>
+    <string name="visual_craft_motion_calm">Rolige</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Kvikke</string>
+    <string name="visual_craft_motion_custom">Tilpasset</string>
+    <string name="visual_craft_motion_customize">Tilpas</string>
+    <string name="visual_craft_animation_speed">Animationshastighed</string>
+    <string name="visual_craft_animation_speed_subtitle">Lægges oven i systemets animationshastighed</string>
+    <string name="visual_craft_animation_speed_slower">Langsommere</string>
+    <string name="visual_craft_animation_speed_faster">Hurtigere</string>
     <string name="visual_craft_story_eyebrow">Afspilles nu</string>
     <string name="visual_craft_story_preview">Forhåndsvisning af story</string>
     <string name="visual_craft_story_title">Del som story</string>

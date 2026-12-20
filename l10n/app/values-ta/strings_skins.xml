@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">தலைகீழ் அளவீடு</string>
     <string name="visual_craft_list_animation_only_first">முதல் உருப்படிகளை மட்டும் அனிமேட் செய்</string>
     <string name="visual_craft_list_animation_only_first_subtitle">உருட்டும்போது தெரியும் வரிசைகள் அனிமேஷன் இல்லாமல் தோன்றும்</string>
+    <string name="visual_craft_motion_presets_subtitle">தயாரான பாணியைத் தேர்வுசெய்யவும் அல்லது ஒவ்வொரு விவரத்தையும் சரிசெய்யவும்</string>
+    <string name="visual_craft_motion_off">முடக்கம்</string>
+    <string name="visual_craft_motion_calm">அமைதியான</string>
+    <string name="visual_craft_motion_standard">நிலையான</string>
+    <string name="visual_craft_motion_snappy">சுறுசுறுப்பான</string>
+    <string name="visual_craft_motion_custom">தனிப்பயன்</string>
+    <string name="visual_craft_motion_customize">தனிப்பயனாக்கு</string>
+    <string name="visual_craft_animation_speed">அனிமேஷன் வேகம்</string>
+    <string name="visual_craft_animation_speed_subtitle">சிஸ்டம் அனிமேஷன் வேகத்தின் மேல் பயன்படுத்தப்படும்</string>
+    <string name="visual_craft_animation_speed_slower">மெதுவாக</string>
+    <string name="visual_craft_animation_speed_faster">வேகமாக</string>
     <string name="visual_craft_story_eyebrow">இப்போது இயங்குகிறது</string>
     <string name="visual_craft_story_preview">கதை முன்னோட்டம்</string>
     <string name="visual_craft_story_title">கதையாகப் பகிரவும்</string>

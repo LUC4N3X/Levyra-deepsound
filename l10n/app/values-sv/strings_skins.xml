@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Omvänd skalning</string>
     <string name="visual_craft_list_animation_only_first">Animera bara de första objekten</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rader som visas när du rullar kommer fram utan animering</string>
+    <string name="visual_craft_motion_presets_subtitle">Välj en färdig stil eller finjustera varje detalj</string>
+    <string name="visual_craft_motion_off">Av</string>
+    <string name="visual_craft_motion_calm">Lugna</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Kvicka</string>
+    <string name="visual_craft_motion_custom">Anpassade</string>
+    <string name="visual_craft_motion_customize">Anpassa</string>
+    <string name="visual_craft_animation_speed">Animationshastighet</string>
+    <string name="visual_craft_animation_speed_subtitle">Läggs ovanpå systemets animationshastighet</string>
+    <string name="visual_craft_animation_speed_slower">Långsammare</string>
+    <string name="visual_craft_animation_speed_faster">Snabbare</string>
     <string name="visual_craft_story_eyebrow">Spelas nu</string>
     <string name="visual_craft_story_preview">Förhandsvisning av story</string>
     <string name="visual_craft_story_title">Dela som story</string>

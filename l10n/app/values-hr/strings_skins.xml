@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Obrnuto skaliranje</string>
     <string name="visual_craft_list_animation_only_first">Animiraj samo prve stavke</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Redovi otkriveni tijekom pomicanja pojavljuju se bez animacije</string>
+    <string name="visual_craft_motion_presets_subtitle">Odaberite gotov stil ili podesite svaki detalj</string>
+    <string name="visual_craft_motion_off">Isključeno</string>
+    <string name="visual_craft_motion_calm">Mirne</string>
+    <string name="visual_craft_motion_standard">Standardne</string>
+    <string name="visual_craft_motion_snappy">Žustre</string>
+    <string name="visual_craft_motion_custom">Prilagođene</string>
+    <string name="visual_craft_motion_customize">Prilagodi</string>
+    <string name="visual_craft_animation_speed">Brzina animacija</string>
+    <string name="visual_craft_animation_speed_subtitle">Primjenjuje se povrh sistemske brzine animacija</string>
+    <string name="visual_craft_animation_speed_slower">Sporije</string>
+    <string name="visual_craft_animation_speed_faster">Brže</string>
     <string name="visual_craft_story_eyebrow">Trenutačno svira</string>
     <string name="visual_craft_story_preview">Pregled priče</string>
     <string name="visual_craft_story_title">Podijeli kao priču</string>

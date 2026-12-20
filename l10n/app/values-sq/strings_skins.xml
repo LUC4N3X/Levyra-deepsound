@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Shkallëzim i kundërt</string>
     <string name="visual_craft_list_animation_only_first">Anima vetëm elementet e para</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rreshtat që shfaqen gjatë rrëshqitjes dalin pa animacion</string>
+    <string name="visual_craft_motion_presets_subtitle">Zgjidh një stil të gatshëm ose rregullo çdo detaj</string>
+    <string name="visual_craft_motion_off">Joaktive</string>
+    <string name="visual_craft_motion_calm">Të qeta</string>
+    <string name="visual_craft_motion_standard">Standarde</string>
+    <string name="visual_craft_motion_snappy">Të shpejta</string>
+    <string name="visual_craft_motion_custom">Të personalizuara</string>
+    <string name="visual_craft_motion_customize">Personalizo</string>
+    <string name="visual_craft_animation_speed">Shpejtësia e animacioneve</string>
+    <string name="visual_craft_animation_speed_subtitle">Zbatohet mbi shpejtësinë e animacioneve të sistemit</string>
+    <string name="visual_craft_animation_speed_slower">Më ngadalë</string>
+    <string name="visual_craft_animation_speed_faster">Më shpejt</string>
     <string name="visual_craft_story_eyebrow">Po luhet tani</string>
     <string name="visual_craft_story_preview">Pamja paraprake e historisë</string>
     <string name="visual_craft_story_title">Ndaj si histori</string>

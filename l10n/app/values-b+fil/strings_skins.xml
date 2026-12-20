@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Baligtad na scale</string>
     <string name="visual_craft_list_animation_only_first">I-animate lang ang mga unang item</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Lumilitaw nang walang animasyon ang mga hilerang lumalabas habang nag-i-scroll</string>
+    <string name="visual_craft_motion_presets_subtitle">Pumili ng handang istilo o ayusin ang bawat detalye</string>
+    <string name="visual_craft_motion_off">Naka-off</string>
+    <string name="visual_craft_motion_calm">Kalmado</string>
+    <string name="visual_craft_motion_standard">Karaniwan</string>
+    <string name="visual_craft_motion_snappy">Maliksi</string>
+    <string name="visual_craft_motion_custom">Custom</string>
+    <string name="visual_craft_motion_customize">I-customize</string>
+    <string name="visual_craft_animation_speed">Bilis ng animation</string>
+    <string name="visual_craft_animation_speed_subtitle">Idinadagdag sa bilis ng animation ng system</string>
+    <string name="visual_craft_animation_speed_slower">Mas mabagal</string>
+    <string name="visual_craft_animation_speed_faster">Mas mabilis</string>
     <string name="visual_craft_story_eyebrow">Nagpe-play ngayon</string>
     <string name="visual_craft_story_preview">Preview ng story</string>
     <string name="visual_craft_story_title">Ibahagi bilang story</string>

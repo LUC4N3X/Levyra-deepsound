@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Обратно мащабиране</string>
     <string name="visual_craft_list_animation_only_first">Анимиране само на първите елементи</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Редовете, показани при превъртане, се появяват без анимация</string>
+    <string name="visual_craft_motion_presets_subtitle">Изберете готов стил или настройте всеки детайл</string>
+    <string name="visual_craft_motion_off">Изключени</string>
+    <string name="visual_craft_motion_calm">Спокойни</string>
+    <string name="visual_craft_motion_standard">Стандартни</string>
+    <string name="visual_craft_motion_snappy">Бързи</string>
+    <string name="visual_craft_motion_custom">Персонализирани</string>
+    <string name="visual_craft_motion_customize">Персонализиране</string>
+    <string name="visual_craft_animation_speed">Скорост на анимациите</string>
+    <string name="visual_craft_animation_speed_subtitle">Прилага се върху системната скорост на анимациите</string>
+    <string name="visual_craft_animation_speed_slower">По-бавно</string>
+    <string name="visual_craft_animation_speed_faster">По-бързо</string>
     <string name="visual_craft_story_eyebrow">Сега звучи</string>
     <string name="visual_craft_story_preview">Преглед на историята</string>
     <string name="visual_craft_story_title">Споделяне като история</string>

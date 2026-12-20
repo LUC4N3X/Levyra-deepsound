@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">הגדלה הפוכה</string>
     <string name="visual_craft_list_animation_only_first">הנפשה לפריטים הראשונים בלבד</string>
     <string name="visual_craft_list_animation_only_first_subtitle">שורות שנחשפות בזמן גלילה מופיעות ללא הנפשה</string>
+    <string name="visual_craft_motion_presets_subtitle">בחרו סגנון מוכן או כווננו כל פרט</string>
+    <string name="visual_craft_motion_off">כבוי</string>
+    <string name="visual_craft_motion_calm">רגוע</string>
+    <string name="visual_craft_motion_standard">רגיל</string>
+    <string name="visual_craft_motion_snappy">זריז</string>
+    <string name="visual_craft_motion_custom">מותאם אישית</string>
+    <string name="visual_craft_motion_customize">התאמה אישית</string>
+    <string name="visual_craft_animation_speed">מהירות אנימציה</string>
+    <string name="visual_craft_animation_speed_subtitle">פועלת מעל מהירות האנימציה של המערכת</string>
+    <string name="visual_craft_animation_speed_slower">איטי יותר</string>
+    <string name="visual_craft_animation_speed_faster">מהיר יותר</string>
     <string name="visual_craft_story_eyebrow">מתנגן עכשיו</string>
     <string name="visual_craft_story_preview">תצוגה מקדימה של הסטורי</string>
     <string name="visual_craft_story_title">שיתוף כסטורי</string>

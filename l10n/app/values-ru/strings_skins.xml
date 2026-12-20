@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Обратный масштаб</string>
     <string name="visual_craft_list_animation_only_first">Анимировать только первые элементы</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Строки, открывающиеся при прокрутке, появляются без анимации</string>
+    <string name="visual_craft_motion_presets_subtitle">Выберите готовый стиль или настройте каждую деталь</string>
+    <string name="visual_craft_motion_off">Выкл.</string>
+    <string name="visual_craft_motion_calm">Плавные</string>
+    <string name="visual_craft_motion_standard">Стандартные</string>
+    <string name="visual_craft_motion_snappy">Быстрые</string>
+    <string name="visual_craft_motion_custom">Свои</string>
+    <string name="visual_craft_motion_customize">Настроить</string>
+    <string name="visual_craft_animation_speed">Скорость анимации</string>
+    <string name="visual_craft_animation_speed_subtitle">Применяется поверх системной скорости анимации</string>
+    <string name="visual_craft_animation_speed_slower">Медленнее</string>
+    <string name="visual_craft_animation_speed_faster">Быстрее</string>
     <string name="visual_craft_story_eyebrow">Сейчас играет</string>
     <string name="visual_craft_story_preview">Предпросмотр истории</string>
     <string name="visual_craft_story_title">Поделиться в истории</string>

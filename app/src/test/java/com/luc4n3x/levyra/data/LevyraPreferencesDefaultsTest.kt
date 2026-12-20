@@ -41,6 +41,7 @@ class LevyraPreferencesDefaultsTest {
             skin = com.luc4n3x.levyra.domain.LevyraSkin.Nocturne78,
             pureBlack = true,
             startupAnimation = false,
+            animationSpeed = 1.75f,
             listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.FromRight,
             listEntranceOnlyFirst = true,
             tvMode = com.luc4n3x.levyra.domain.LevyraTvMode.Always,
@@ -57,6 +58,9 @@ class LevyraPreferencesDefaultsTest {
         assertEquals(com.luc4n3x.levyra.domain.LevyraSkin.Default, LevyraInterfaceSettings().skin)
         assertTrue(backupInterfaceSettingsFromJson(JSONObject()).startupAnimation)
         assertTrue(LevyraInterfaceSettings().startupAnimation)
+        assertEquals(1f, backupInterfaceSettingsFromJson(JSONObject()).animationSpeed)
+        assertEquals(2f, backupInterfaceSettingsFromJson(JSONObject().put("animationSpeed", 40.0)).animationSpeed)
+        assertEquals(1f, LevyraInterfaceSettings().animationSpeed)
     }
 
     @Test

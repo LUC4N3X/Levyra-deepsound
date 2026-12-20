@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Umgekehrt skalieren</string>
     <string name="visual_craft_list_animation_only_first">Nur erste Einträge animieren</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Beim Scrollen sichtbar werdende Zeilen erscheinen ohne Animation</string>
+    <string name="visual_craft_motion_presets_subtitle">Wähle einen fertigen Stil oder passe jedes Detail an</string>
+    <string name="visual_craft_motion_off">Aus</string>
+    <string name="visual_craft_motion_calm">Ruhig</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Flott</string>
+    <string name="visual_craft_motion_custom">Eigene</string>
+    <string name="visual_craft_motion_customize">Anpassen</string>
+    <string name="visual_craft_animation_speed">Animationstempo</string>
+    <string name="visual_craft_animation_speed_subtitle">Wirkt zusätzlich zum Animationstempo des Systems</string>
+    <string name="visual_craft_animation_speed_slower">Langsamer</string>
+    <string name="visual_craft_animation_speed_faster">Schneller</string>
     <string name="visual_craft_story_eyebrow">Läuft gerade</string>
     <string name="visual_craft_story_preview">Story-Vorschau</string>
     <string name="visual_craft_story_title">Als Story teilen</string>
