@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.player.queue
 
 import android.content.Context
+import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.local.DEFAULT_QUEUE_SPACE_ID
 import com.luc4n3x.levyra.data.locallibrary.withoutPreferredLocalStream
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
@@ -1432,7 +1433,8 @@ internal fun resolvedQueueTrackForHandoff(
 internal fun Track.queueStoredCopy(): Track {
     val stored = withoutPreferredLocalStream()
     val localStream = stored.streamUrl.takeIf { value ->
-        value.startsWith("content://", ignoreCase = true) || value.startsWith("file://", ignoreCase = true)
+        !RetiredAudioProviders.isTidalManifestUri(value) &&
+            (value.startsWith("content://", ignoreCase = true) || value.startsWith("file://", ignoreCase = true))
     }.orEmpty()
     return stored.copy(streamUrl = localStream, videoStreamUrl = "")
 }

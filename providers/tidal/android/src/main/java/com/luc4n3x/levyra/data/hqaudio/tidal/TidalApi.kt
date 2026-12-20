@@ -30,7 +30,8 @@ import org.json.JSONObject
 
 internal class TidalApi(
     private val exchange: TidalExchange = TidalNetwork,
-    private val clock: () -> Long = System::currentTimeMillis
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val loudlStreams: LoudlStreams = LoudlStreams.shared
 ) {
     private class Token(val value: String, val expiresAtMs: Long)
     private class TokenSource(val url: HttpUrl) {
@@ -62,12 +63,21 @@ internal class TidalApi(
         return response.body
     }
 
+    suspend fun loudlGrant(trackId: String): LoudlGrant {
+        val response = exchange.execute(Request.Builder().url(LoudlStreams.prepareUrl(trackId)).build(), LoudlStreams.MAX_GRANT_BYTES.toInt())
+        if (!response.isSuccessful) throw TidalFailure(failureFor(response.code))
+        val grant = runCatching { LoudlGrant.parse(response.bodyText) }.getOrElse { throw TidalFailure(ProviderFailure.MALFORMED_RESPONSE) }
+        loudlStreams.register(trackId, grant)
+        return grant
+    }
+
     suspend fun warmCatalog() {
         runCatchingPreservingCancellation { token(catalog, null) }
     }
 
     suspend fun warmStream() {
         coroutineScope {
+            launch { runCatchingPreservingCancellation { exchange.execute(Request.Builder().url(LoudlStreams.warmupUrl).build(), TOKEN_LIMIT) } }
             launch { runCatchingPreservingCancellation { token(streaming, null) } }
             runCatchingPreservingCancellation { mediaProxy() }
         }
@@ -174,6 +184,7 @@ internal object TidalNetwork : TidalExchange {
         return base.newBuilder().connectTimeout(3, TimeUnit.SECONDS).readTimeout(5, TimeUnit.SECONDS)
             .callTimeout(30, TimeUnit.SECONDS).followRedirects(false).followSslRedirects(false)
             .retryOnConnectionFailure(false)
+            .addInterceptor(LoudlStreams.shared)
             .dns(Dns { host -> base.dns.lookup(host).also { addresses ->
                 if (addresses.isEmpty() || addresses.any { !SafeImageUrlPolicy.isPublicAddress(it) }) throw IOException("Blocked TIDAL destination")
             } })
@@ -186,7 +197,8 @@ internal object TidalNetwork : TidalExchange {
 
     fun allowsMedia(url: HttpUrl): Boolean = isPlainHttps(url) && (url.host.endsWith(".tidal.com") || url.host.endsWith(".tidalhifi.com"))
 
-    fun allows(url: HttpUrl): Boolean = allowsMedia(url) || TidalMediaProxy.accepts(url) || (isPlainHttps(url) && url.host in workerHosts)
+    fun allows(url: HttpUrl): Boolean = allowsMedia(url) || TidalMediaProxy.accepts(url) || LoudlStreams.accepts(url) ||
+        (isPlainHttps(url) && url.host in workerHosts)
 
     private fun isPlainHttps(url: HttpUrl) = url.isHttps && url.port == 443 && url.username.isEmpty() && url.password.isEmpty()
 

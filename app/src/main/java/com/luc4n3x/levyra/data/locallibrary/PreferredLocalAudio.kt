@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import androidx.room.InvalidationTracker
 import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.collections.isPersonalCollectionTrack
+import com.luc4n3x.levyra.data.hqaudio.RetiredAudioProviders
 import com.luc4n3x.levyra.data.local.LevyraDatabase
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.Track
@@ -182,7 +183,10 @@ internal fun Track.withPreferredLocalStream(uri: String): Track {
 }
 
 fun Track.withoutPreferredLocalStream(): Track =
-    if (isPreferredLocalSubstitute()) copy(streamUrl = "", videoStreamUrl = "") else this
+    if (isPreferredLocalSubstitute() || isRestoredLosslessManifest()) copy(streamUrl = "", videoStreamUrl = "") else this
+
+private fun Track.isRestoredLosslessManifest(): Boolean =
+    playbackManifest == null && RetiredAudioProviders.isTidalManifestUri(streamUrl)
 
 private fun substitutionKey(track: Track): String =
     listOf(track.id, track.source, track.streamUrl).joinToString("\u001f")
