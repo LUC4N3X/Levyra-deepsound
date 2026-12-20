@@ -22,6 +22,19 @@ private val liveRadioPlaylistContentTypes = setOf(
     "application/x-mpegurl"
 )
 
+internal class LiveRadioHlsManifestException(val manifestUrl: String) : IOException("Live radio stream is an HLS manifest")
+
+internal fun isLiveRadioHlsResponse(url: String, contentType: String?): Boolean {
+    val path = runCatching { URI(url.trim()).path }.getOrNull().orEmpty()
+    return path.endsWith(".m3u8", ignoreCase = true) ||
+        contentType?.substringBefore(';')?.trim().equals("application/vnd.apple.mpegurl", ignoreCase = true)
+}
+
+internal fun isHlsManifest(body: String): Boolean = body.contains("#EXT-X-", ignoreCase = true)
+
+internal fun liveRadioHlsManifestUrl(error: Throwable): String? =
+    generateSequence(error) { it.cause }.filterIsInstance<LiveRadioHlsManifestException>().firstOrNull()?.manifestUrl
+
 private val liveRadioPlaylistKeyValue = Regex("""^([A-Za-z]+)\d*\s*=\s*(.*)$""")
 
 internal fun isResolvableRadioPlaylistUrl(value: String): Boolean {
@@ -39,7 +52,7 @@ internal fun isLiveRadioPlaylistResponse(url: String, contentType: String?): Boo
 }
 
 internal fun liveRadioPlaylistStreamUrl(body: String, baseUrl: String): String? {
-    if (body.contains("#EXT-X-", ignoreCase = true)) return null
+    if (isHlsManifest(body)) return null
     val base = runCatching { URI(baseUrl.trim()) }.getOrNull() ?: return null
     return body.lineSequence()
         .map { it.trim().removePrefix("\uFEFF") }
@@ -73,8 +86,14 @@ internal class LiveRadioPlaylistDataSource(private val upstream: DataSource) : D
         repeat(LIVE_RADIO_PLAYLIST_MAX_DEPTH) {
             val length = upstream.open(spec)
             val url = upstream.uri?.toString() ?: spec.uri.toString()
-            if (!isLiveRadioPlaylistResponse(url, contentTypeOf(upstream.responseHeaders))) return length
+            val contentType = contentTypeOf(upstream.responseHeaders)
+            if (isLiveRadioHlsResponse(url, contentType)) {
+                upstream.close()
+                throw LiveRadioHlsManifestException(url)
+            }
+            if (!isLiveRadioPlaylistResponse(url, contentType)) return length
             val body = try { readBounded() } finally { upstream.close() }
+            if (isHlsManifest(body)) throw LiveRadioHlsManifestException(url)
             val next = liveRadioPlaylistStreamUrl(body, url)
                 ?: throw IOException("Live radio playlist has no playable entry")
             spec = spec.buildUpon()

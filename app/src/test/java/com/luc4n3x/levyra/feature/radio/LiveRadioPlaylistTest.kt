@@ -83,4 +83,21 @@ class LiveRadioPlaylistTest {
         assertTrue(isLiveRadioPlaylistResponse("https://c14.radioboss.fm/playlist/33/stream.m3u", "audio/x-mpegurl"))
         assertTrue(isLiveRadioPlaylistResponse("https://somafm.com/groovesalad.pls", "text/plain"))
     }
+
+    @Test
+    fun hlsManifestsAreRecognizedWithoutAnM3u8Path() {
+        assertTrue(isLiveRadioHlsResponse("https://radio.example/live", "application/vnd.apple.mpegurl; charset=utf-8"))
+        assertTrue(isLiveRadioHlsResponse("https://radio.example/live.m3u8?token=1", null))
+        assertFalse(isLiveRadioHlsResponse("https://radio.example/live", "audio/mpeg"))
+        assertTrue(isHlsManifest("#EXTM3U\n#EXT-X-TARGETDURATION:6\nchunk.aac"))
+        assertFalse(isHlsManifest("#EXTM3U\nhttps://radio.example/stream"))
+    }
+
+    @Test
+    fun hlsManifestUrlIsFoundThroughWrappedErrors() {
+        val manifest = LiveRadioHlsManifestException("https://radio.example/live")
+
+        assertEquals("https://radio.example/live", liveRadioHlsManifestUrl(IllegalStateException(manifest)))
+        assertNull(liveRadioHlsManifestUrl(IllegalStateException("other")))
+    }
 }
