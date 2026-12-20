@@ -123,7 +123,7 @@ internal class FluidPulseSplashState(active: Boolean) {
 
     suspend fun play(durationScale: Float) {
         try {
-            val scale = durationScale.takeIf { it > 0f } ?: 1f
+            val scale = durationScale.takeIf { it.isFinite() && it > 0f } ?: 1f
             withTimeoutOrNull(splashTimeoutMs(scale)) {
                 var last = withFrameNanos { it }
                 contentReady = true
