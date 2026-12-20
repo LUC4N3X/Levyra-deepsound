@@ -4,6 +4,7 @@ import kotlinx.coroutines.launch
 import com.luc4n3x.levyra.data.runCatchingPreservingCancellation
 import com.luc4n3x.levyra.domain.HighQualityAudioMode
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -72,7 +73,9 @@ class HighQualityAudioResolver(
     private val clock: () -> Long = System::currentTimeMillis,
     private val lookupBudgetMs: Long = LOOKUP_BUDGET_MS,
     private val losslessLaneBudgetMs: Long = LOSSLESS_LANE_BUDGET_MS,
-    private val arcodMinimumTimeoutBudgetMs: Long = 0L
+    private val arcodMinimumTimeoutBudgetMs: Long = 0L,
+    private val isrcEnricher: IsrcEnricher? = null,
+    private val enrichBeforeDownload: Boolean = false
 ) {
     constructor(
         provider: HighQualityAudioProvider,
@@ -97,6 +100,7 @@ class HighQualityAudioResolver(
             isQuarantined(quarantinedProviderTracks, trackKey(provider.id, providerTrackId))
         }
     }
+    private val warmingIsrc = AtomicBoolean(false)
     private val streams = ConcurrentHashMap<String, HighQualityResolution.Selected>()
     private val losslessRetryAfter = ConcurrentHashMap<String, Long>()
     private val quarantinedIdentities = ConcurrentHashMap<String, Long>()
@@ -304,7 +308,7 @@ class HighQualityAudioResolver(
         cachedSelection(identityKey)?.takeIf { !it.stream.tier.lossless && it.stream.offlineAllowed }?.let { return it }
         val lossy = offlineLanes.filter { !it.provider.lossless }
         if (lossy.isEmpty()) return HighQualityResolution.Fallback(HighQualityFallbackReason.DISABLED)
-        return withTimeoutOrNull(lookupBudgetMs) { resolveByPriority(identityKey, query, lossy) }
+        return withTimeoutOrNull(lookupBudgetMs) { resolveByPriority(identityKey, enrich(query, wait = true), lossy) }
             ?: HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT, "lossy lookup budget")
     }
 
@@ -341,6 +345,21 @@ class HighQualityAudioResolver(
         HighQualityAudioDiagnostics.fallback(HighQualityFallbackReason.QUARANTINED, "playback failure: ${reason.take(80)}", providerTrackId)
     }
 
+    private suspend fun enrich(query: AlternativeTrackQuery, wait: Boolean): AlternativeTrackQuery {
+        val enricher = isrcEnricher ?: return query
+        if (query.isrc.isNotBlank()) return query
+        val isrc = if (wait) enricher.isrcFor(query) else enricher.cachedIsrcFor(query)
+        if (!wait && isrc.isBlank() && query.durationMs > 0L && warmingIsrc.compareAndSet(false, true)) {
+            scope.launch { enricher.isrcFor(query) }.invokeOnCompletion { warmingIsrc.set(false) }
+        }
+        if (isrc.isBlank()) return query
+        return query.copy(
+            isrc = isrc,
+            isrcInferred = true,
+            alternateReading = query.alternateReading?.copy(isrc = isrc, isrcInferred = true)
+        )
+    }
+
     private suspend fun lookup(
         identityKey: String,
         query: AlternativeTrackQuery,
@@ -349,7 +368,10 @@ class HighQualityAudioResolver(
         val active = lanes.filter { (mode.lossless || !it.provider.lossless) &&
             (qobuzEnabled || it.provider.id != RetiredAudioProviders.QOBUZ_ID) }
         if (active.isEmpty()) return HighQualityResolution.Fallback(HighQualityFallbackReason.DISABLED)
-        val resolution = withTimeoutOrNull(lookupBudgetMs) { resolveByPriority(identityKey, query, active, playbackDeadline) }
+        val resolution = withTimeoutOrNull(lookupBudgetMs) {
+            val enriched = enrich(query, wait = enrichBeforeDownload)
+            resolveByPriority(identityKey, enriched, active, playbackDeadline)
+        }
             ?: HighQualityResolution.Fallback(HighQualityFallbackReason.TIMEOUT, "lookup budget")
         val lookupContext = currentCoroutineContext()
         synchronized(inFlightLock) {

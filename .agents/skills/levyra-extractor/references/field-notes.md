@@ -157,3 +157,9 @@ Verified lessons from resolver, catalog and provider work.
   when the journal still covers the whole file. Range writers open the staged
   file without CREATE, so a cleanup delete fails the range instead of
   recreating an empty file.
+
+## MusicBrainz ISRC enrichment
+
+The recording search returns candidate IDs, scores, lengths and credited artists. Fetch the unique matching recording with inc=isrcs to read its ISRCs. Search score alone can rank a radio edit ahead of an exact title at the same duration. Keep title qualifiers, credited artist and duration in the acceptance check and decline ambiguous recordings or ISRCs.
+
+Reuse the shared provider exchange and one resolver for playback, downloads and playlist imports. Space requests at least 1.1 seconds apart and keep a bounded session cache of positive matches. HTTP 503 can clear on retry. A timeout or transient failure must leave the track eligible for a later lookup. Playback reads cached ISRCs and can warm one missing entry in the background. Downloads count enrichment against the provider lookup budget.

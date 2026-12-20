@@ -71,6 +71,32 @@ class PlaylistImportCatalogTest {
     }
 
     @Test
+    fun missingIsrcIsLookedUpAndSearchedWhenTitleSearchFails() = runBlocking {
+        val target = testTrack("isrc1", "Get Lucky", "Daft Punk", durationMs = 248_000L)
+        val repo = FakeYoutubeRepository(songsHandler = { query -> if (query == "USQX91300809") listOf(target) else emptyList() })
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L)
+
+        val resolved = PlaylistImportCatalog(repo, { emptyList() }, { "en" }, isrcLookup = { "USQX91300809" })
+            .resolve(identity, false, ResolutionPreference.SMART)
+        assertTrue(repo.songsQueries.contains("USQX91300809"))
+        assertEquals("isrc1", resolved.outcome.selected?.candidate?.id)
+
+        val legacyRepo = FakeYoutubeRepository(songsHandler = { emptyList() })
+        PlaylistImportCatalog(legacyRepo, { emptyList() }, { "en" })
+            .resolve(identity, false, ResolutionPreference.SMART)
+        assertFalse(legacyRepo.songsQueries.contains("USQX91300809"))
+    }
+
+    @Test
+    fun existingIsrcSkipsLookup() = runBlocking {
+        val lookups = AtomicInteger(0)
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L, isrc = "USQX91300809")
+        PlaylistImportCatalog(FakeYoutubeRepository(), { emptyList() }, { "en" }, isrcLookup = { lookups.incrementAndGet(); "" })
+            .resolve(identity, false, ResolutionPreference.SMART)
+        assertEquals(0, lookups.get())
+    }
+
+    @Test
     fun test1_searchSongsPageHasThreeResultsWithoutTarget_generalSearchHasTarget_targetFound() = runBlocking {
         val wrongSongs = listOf(
             testTrack("w1", "Random Tribute 1", "Tribute Band"),

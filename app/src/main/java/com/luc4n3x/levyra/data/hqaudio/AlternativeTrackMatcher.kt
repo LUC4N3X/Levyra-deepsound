@@ -13,7 +13,8 @@ data class AlternativeTrackQuery(
     val explicit: Boolean?,
     val isrc: String = "",
     val alternateReading: AlternativeTrackQuery? = null,
-    val musicVideo: Boolean = false
+    val musicVideo: Boolean = false,
+    val isrcInferred: Boolean = false
 )
 
 data class AlternativeTrackCandidate(
@@ -270,7 +271,7 @@ class AlternativeTrackMatcher {
     ): MatchRejection? = when {
         expectedTitle.core.isBlank() || expectedCredit.primary.isBlank() -> MatchRejection.INSUFFICIENT_IDENTITY
         delta < 0 -> MatchRejection.DURATION_UNKNOWN
-        hasIsrcMismatch(query.isrc, candidate.isrc) -> MatchRejection.ISRC_MISMATCH
+        !query.isrcInferred && hasIsrcMismatch(query.isrc, candidate.isrc) -> MatchRejection.ISRC_MISMATCH
         !matchesTitleCoreOrVariant(expectedTitle, candidateTitle, candidate.language) -> MatchRejection.TITLE_MISMATCH
         expectedTitle.versionSignature != candidateTitle.versionSignature &&
             !isRemasterOfUnmarkedTitle(expectedTitle, candidateTitle) -> MatchRejection.VERSION_MISMATCH

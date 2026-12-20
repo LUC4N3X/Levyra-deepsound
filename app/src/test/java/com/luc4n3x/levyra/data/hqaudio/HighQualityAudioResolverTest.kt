@@ -7,6 +7,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -46,6 +47,45 @@ class HighQualityAudioResolverTest {
         searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate())) },
         lookupOutcome = { ProviderLookupOutcome.Found(candidate()) }
     )
+
+    @Test
+    fun playbackLookupCanSelectWhileIsrcLookupIsSuspended() = runBlocking {
+        val warming = CompletableDeferred<Unit>()
+        val resolver = HighQualityAudioResolver(
+            providers = listOf(exactProvider()),
+            mappingStore = HighQualityMappingStore(storage),
+            scope = scope,
+            isrcEnricher = IsrcEnricher {
+                warming.complete(Unit)
+                awaitCancellation()
+            }
+        ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+
+        val pending = resolver.begin(identity, query(isrc = ""))
+        withTimeout(5_000L) { warming.await() }
+        assertTrue(withTimeout(5_000L) { pending.await() } is HighQualityResolution.Selected)
+    }
+
+    @Test
+    fun downloadTimeoutIncludesIsrcLookup() = runBlocking {
+        val provider = exactProvider()
+        val resolver = HighQualityAudioResolver(
+            providers = listOf(provider),
+            mappingStore = HighQualityMappingStore(storage),
+            scope = scope,
+            lookupBudgetMs = 100L,
+            isrcEnricher = IsrcEnricher { awaitCancellation() },
+            enrichBeforeDownload = true
+        ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+
+        withTimeout(5_000L) {
+            val lossless = resolver.begin(identity, query(isrc = "")).await()
+            val lossy = resolver.resolveLossy(identity, query(isrc = ""))
+            assertEquals(HighQualityFallbackReason.TIMEOUT, (lossless as HighQualityResolution.Fallback).reason)
+            assertEquals(HighQualityFallbackReason.TIMEOUT, (lossy as HighQualityResolution.Fallback).reason)
+        }
+        assertTrue(provider.searches.isEmpty())
+    }
 
     @Test
     fun disabledModeDoesNotContactProvider() {
@@ -537,6 +577,24 @@ class HighQualityAudioResolverTest {
         val result = resolver(provider).resolveNow(query(isrc = "USUG11904206"))
         assertEquals(HighQualityFallbackReason.NO_MATCH, (result as HighQualityResolution.Fallback).reason)
         assertTrue(provider.streamRequests.isEmpty())
+    }
+
+    @Test
+    fun inferredIsrcMismatchStillSelectsMatchingMetadata() = runBlocking {
+        val provider = FakeHighQualityProvider(
+            searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(isrc = "GBAYE0000001"))) },
+            lookupOutcome = { ProviderLookupOutcome.Found(candidate(isrc = "GBAYE0000001")) }
+        )
+        val resolver = HighQualityAudioResolver(
+            providers = listOf(provider),
+            mappingStore = HighQualityMappingStore(storage),
+            scope = scope,
+            isrcEnricher = IsrcEnricher { "USUG11904206" },
+            enrichBeforeDownload = true
+        ).apply { mode = HighQualityAudioMode.AUTOMATIC }
+
+        val result = resolver.begin(identity, query(isrc = "")).await()
+        assertTrue(result is HighQualityResolution.Selected)
     }
 
     @Test

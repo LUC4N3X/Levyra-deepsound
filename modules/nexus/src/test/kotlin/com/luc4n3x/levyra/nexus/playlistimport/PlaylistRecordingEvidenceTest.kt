@@ -149,11 +149,24 @@ class PlaylistRecordingEvidenceTest {
         val source = ImportedTrackIdentity(0, "Hurricane", listOf("Bob Dylan"), durationMs = 512_609, isrc = "USSM17500001")
         val song = MatchCandidate("song", "Hurricane", listOf("Bob Dylan"), durationMs = 513_000, kind = CandidateKind.SONG)
         assertTrue(PlaylistMatchEngine.isrcSearchCorroborates(source, song))
+        assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(isrc = "USSM17500002")))
         assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(title = "Hurricane (Live)")))
         assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(artists = listOf("Covers Band"))))
         assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(durationMs = 470_000)))
         assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(kind = CandidateKind.USER_VIDEO)))
         assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(source.copy(isrc = ""), song))
+
+        val featSource = ImportedTrackIdentity(0, "Song (feat. Guest)", listOf("Main", "Guest"), durationMs = 200_000, isrc = "USSM17500001")
+        val soloSong = MatchCandidate("solo", "Song", listOf("Main"), durationMs = 200_000, kind = CandidateKind.SONG)
+        assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(featSource, soloSong, inferredIsrc = true))
+        assertTrue(PlaylistMatchEngine.isrcSearchCorroborates(featSource, soloSong.copy(isrc = "USSM17500001"), inferredIsrc = true))
+        assertTrue(PlaylistMatchEngine.isrcSearchCorroborates(source, song, inferredIsrc = true))
+        assertTrue(PlaylistMatchEngine.isrcSearchCorroborates(source, song.copy(album = "Other Album"), inferredIsrc = true))
+        assertFalse(PlaylistMatchEngine.isrcSearchCorroborates(
+            ImportedTrackIdentity(0, "Song", listOf("Main", "Guest"), durationMs = 200_000, isrc = "USSM17500001"),
+            soloSong,
+            inferredIsrc = true
+        ))
     }
 
     @Test

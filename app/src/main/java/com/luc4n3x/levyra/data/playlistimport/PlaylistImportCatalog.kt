@@ -154,7 +154,8 @@ class PlaylistImportCatalog(
     private val youtubeSearch: (suspend (String) -> List<Track>)? = null,
     private val albumSource: ImportAlbumSource? = null,
     private val durationLookup: (suspend (String, String) -> Long)? = null,
-    private val searchBackoff: ImportSearchBackoff? = null
+    private val searchBackoff: ImportSearchBackoff? = null,
+    private val isrcLookup: (suspend (ImportedTrackIdentity) -> String)? = null
 ) : PlaylistCandidateProvider {
     private val localMutex = Mutex()
     private var localIndex: Map<String, List<Track>>? = null
@@ -258,8 +259,7 @@ class PlaylistImportCatalog(
         val metadata = safeMetadata(identity)
         lookup.reference = corroborateImportIdentity(identity, metadata)
         if (lookup.reliable()) return lookup.result()
-        lookup.searchIsrc()
-        if (lookup.reliable()) return lookup.result()
+        if (lookup.resolveByIsrc()) return lookup.result()
         val fallback = (metadataQueries(identity, metadata) + ImportTransliteration.latinQuery(normalized)).distinct()
         if (lookup.searchUntilReliable(fallback.map { it to false })) return lookup.result()
         lookup.search(normalized, true)
@@ -339,13 +339,32 @@ class PlaylistImportCatalog(
             }.onFailure { failure = it }
         }
 
-        suspend fun searchIsrc() {
+        suspend fun resolveByIsrc(): Boolean {
+            val corroborated = reference
+            val inferred = corroborated.isrc.isBlank()
+            val isrc = if (inferred) isrcLookup?.invoke(corroborated).orEmpty() else corroborated.isrc
+            if (inferred && isrc.isNotEmpty()) reference = corroborated.copy(isrc = isrc)
+            searchIsrc(inferredIsrc = inferred && isrc.isNotEmpty())
+            if (reliable()) return true
+            reference = corroborated
+            return false
+        }
+
+        suspend fun searchIsrc(inferredIsrc: Boolean = false) {
             val isrc = PlaylistMatchEngine.normalizeIsrc(reference.isrc)
             if (isrc.isEmpty() || !queried.add("isrc:$isrc")) return
             val response = runSearch { retrying { songs(isrc, language) } }
             response.onSuccess { tracks ->
-                tracks.take(MAX_ISRC_RESULTS).map(Track::toMatchCandidate).forEach { result ->
-                    if (PlaylistMatchEngine.isrcSearchCorroborates(reference, result.candidate)) {
+                val results = tracks.take(MAX_ISRC_RESULTS).map(Track::toMatchCandidate)
+                val corroboratedIds = results
+                    .filter { PlaylistMatchEngine.isrcSearchCorroborates(reference, it.candidate, inferredIsrc) }
+                    .map { it.candidate.id }
+                    .toSet()
+                val assignIsrc = !inferredIsrc || corroboratedIds.size == 1
+                results.forEach { result ->
+                    if (result.candidate.id in corroboratedIds && assignIsrc &&
+                        (!inferredIsrc || PlaylistMatchEngine.normalizeIsrc(result.candidate.isrc).isEmpty())
+                    ) {
                         found.removeAll { it.candidate.id == result.candidate.id }
                         found += result.copy(candidate = result.candidate.copy(isrc = isrc))
                     } else {

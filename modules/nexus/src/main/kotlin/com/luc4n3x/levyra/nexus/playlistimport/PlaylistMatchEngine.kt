@@ -365,12 +365,24 @@ object PlaylistMatchEngine {
 
     fun provisional(evaluation: MatchEvaluation): Boolean = evaluation.reasons.any { it.detail == TITLE_CREDIT_DETAIL }
 
-    fun isrcSearchCorroborates(source: ImportedTrackIdentity, candidate: MatchCandidate): Boolean {
-        if (normalizeIsrc(source.isrc).isEmpty() || candidate.kind != CandidateKind.SONG) return false
+    fun isrcSearchCorroborates(
+        source: ImportedTrackIdentity,
+        candidate: MatchCandidate,
+        inferredIsrc: Boolean = false
+    ): Boolean {
+        val sourceIsrc = normalizeIsrc(source.isrc)
+        if (sourceIsrc.isEmpty() || candidate.kind != CandidateKind.SONG) return false
+        val candidateIsrc = normalizeIsrc(candidate.isrc)
+        if (candidateIsrc.isNotEmpty() && candidateIsrc != sourceIsrc) return false
         val signals = evaluateMetadata(source.copy(isrc = ""), candidate.copy(isrc = ""), titleCredit = false)
             .reasons.map { it.signal }.toSet()
+        val artistMatches = if (inferredIsrc && candidateIsrc.isEmpty()) {
+            MatchSignal.ARTIST_EXACT in signals
+        } else {
+            MatchSignal.ARTIST_EXACT in signals || MatchSignal.ARTIST_PRIMARY in signals
+        }
         return MatchSignal.TITLE_EXACT in signals &&
-            (MatchSignal.ARTIST_EXACT in signals || MatchSignal.ARTIST_PRIMARY in signals) &&
+            artistMatches &&
             MatchSignal.VERSION_CONFLICT !in signals && MatchSignal.EXPLICIT_CONFLICT !in signals &&
             MatchSignal.DURATION_CLOSE in signals &&
             MatchSignal.DURATION_FAR !in signals && MatchSignal.DURATION_DRIFT !in signals

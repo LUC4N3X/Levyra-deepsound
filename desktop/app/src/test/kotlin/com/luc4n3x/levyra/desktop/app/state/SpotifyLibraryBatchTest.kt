@@ -143,4 +143,22 @@ class SpotifyLibraryBatchTest {
         assertFalse(batch.idle().busy)
         assertTrue(writes.isEmpty())
     }
+
+    @Test fun inferredIsrcPreservesAmbiguityForMultipleCorroboratedCandidates() {
+        val isrc = "USQX91300809"
+        val reference = ImportedTrackIdentity(0, "Song", listOf("Main"), durationMs = 200_000L, isrc = isrc)
+        val first = Track("a", "Song", "Main", durationMs = 198_000L, videoUrl = "https://example.test/a")
+            .toDiscoveryTrack().toMatchCandidate()
+        val second = Track("b", "Song", "Main", durationMs = 202_000L, videoUrl = "https://example.test/b")
+            .toDiscoveryTrack().toMatchCandidate()
+
+        val ambiguous = inferredIsrcCandidates(reference, isrc, listOf(first, second))
+        assertTrue(ambiguous.all { it.candidate.isrc.isEmpty() })
+        val ambiguousOutcome = PlaylistMatchEngine.select(reference, ambiguous.map { it.candidate }, ResolutionPreference.SMART)
+        assertFalse(ambiguousOutcome.confidence.autoAccepted)
+
+        val unique = inferredIsrcCandidates(reference, isrc, listOf(first))
+        assertEquals(isrc, unique.single().candidate.isrc)
+        assertTrue(PlaylistMatchEngine.select(reference, unique.map { it.candidate }, ResolutionPreference.SMART).confidence.autoAccepted)
+    }
 }

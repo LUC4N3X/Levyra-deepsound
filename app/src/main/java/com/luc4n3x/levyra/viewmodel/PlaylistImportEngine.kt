@@ -6,6 +6,8 @@ import com.luc4n3x.levyra.data.LevyraPreferences
 import com.luc4n3x.levyra.data.PlaylistStore
 import com.luc4n3x.levyra.data.YoutubeMusicRepository
 import com.luc4n3x.levyra.data.apple.AppleMetadataEnricher
+import com.luc4n3x.levyra.data.hqaudio.AlternativeTrackQuery
+import com.luc4n3x.levyra.data.hqaudio.MusicBrainzIsrcResolver
 import com.luc4n3x.levyra.data.locallibrary.LocalLibraryRepository
 import com.luc4n3x.levyra.data.locallibrary.toLocalTrack
 import com.luc4n3x.levyra.data.network.LevyraHttpClientFactory
@@ -88,7 +90,18 @@ class PlaylistImportEngine private constructor(context: Context) {
                     repository.albumTracksForImport(album, languageCode)
             },
             durationLookup = { videoId, languageCode -> repository.videoDurationForImport(videoId, languageCode) },
-            searchBackoff = ImportSearchBackoff()
+            searchBackoff = ImportSearchBackoff(),
+            isrcLookup = { identity ->
+                MusicBrainzIsrcResolver.shared.isrcFor(
+                    AlternativeTrackQuery(
+                        title = identity.title,
+                        artist = identity.primaryArtist,
+                        album = identity.album,
+                        durationMs = identity.durationMs,
+                        explicit = identity.explicit
+                    )
+                )
+            }
         )
     }
 

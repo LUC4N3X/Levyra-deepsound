@@ -28,6 +28,7 @@ import com.luc4n3x.levyra.data.hqaudio.HighQualityMappingStore
 import com.luc4n3x.levyra.data.hqaudio.HighQualityBackgroundLookup
 import com.luc4n3x.levyra.data.hqaudio.HighQualityPlaybackCoordinator
 import com.luc4n3x.levyra.data.hqaudio.HighQualityProviderHttpClient
+import com.luc4n3x.levyra.data.hqaudio.MusicBrainzIsrcResolver
 import com.luc4n3x.levyra.data.hqaudio.OkHttpProviderExchange
 import com.luc4n3x.levyra.data.hqaudio.ProviderHttpExchange
 import com.luc4n3x.levyra.data.hqaudio.SharedPreferencesMappingStorage
@@ -553,7 +554,8 @@ class PlaybackResolver private constructor(private val context: Context) {
                 HighQualityProviderHttpClient::client
             ),
             mappingStore = HighQualityMappingStore(SharedPreferencesMappingStorage(context)),
-            scope = resolveScope
+            scope = resolveScope,
+            isrcEnricher = MusicBrainzIsrcResolver.shared
         )
     ).apply {
         mode = userPreferences.highQualityAudioMode()
@@ -572,7 +574,9 @@ class PlaybackResolver private constructor(private val context: Context) {
             scope = resolveScope,
             lookupBudgetMs = HighQualityPlaybackCoordinator.DOWNLOAD_LOOKUP_BUDGET_MS,
             losslessLaneBudgetMs = HighQualityPlaybackCoordinator.DOWNLOAD_LANE_BUDGET_MS,
-            arcodMinimumTimeoutBudgetMs = HighQualityProviderHttpClient.DOWNLOAD_READ_TIMEOUT_MS
+            arcodMinimumTimeoutBudgetMs = HighQualityProviderHttpClient.DOWNLOAD_READ_TIMEOUT_MS,
+            isrcEnricher = MusicBrainzIsrcResolver.shared,
+            enrichBeforeDownload = true
         )).apply { mode = highQualityPlayback.mode }
     }
     private val highQualityDownloads by highQualityDownloadDelegate
