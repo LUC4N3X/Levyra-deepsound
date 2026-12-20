@@ -1,28 +1,21 @@
 package com.luc4n3x.levyra.ui.settings
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
@@ -39,7 +32,6 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -54,7 +46,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luc4n3x.levyra.domain.ANIMATION_SPEED_STEPS
@@ -87,7 +78,6 @@ import com.luc4n3x.levyra.ui.theme.LevyraMuted
 import com.luc4n3x.levyra.ui.theme.LevyraText
 import com.luc4n3x.levyra.ui.theme.LocalLevyraHaptics
 import com.luc4n3x.levyra.ui.theme.SkinChrome
-import kotlin.math.roundToInt
 
 internal val MOTION_CUSTOM_SEARCH_IDS = setOf("design.startup_animation", "design.animation_speed")
 
@@ -114,8 +104,6 @@ internal fun SettingsGroupCollector.motionSettingItems(
             title = strings.animations,
             craft = craft,
             selected = if (animationsEnabled && customOpen) null else preset,
-            animated = animationsEnabled,
-            replay = setup.speed,
             onPreset = { chosen ->
                 onCustomOpen(false)
                 val next = chosen.applyTo(setup)
@@ -192,8 +180,6 @@ private fun MotionPresetCard(
     title: String,
     craft: VisualCraftCopy,
     selected: MotionPreset?,
-    animated: Boolean,
-    replay: Float,
     onPreset: (MotionPreset) -> Unit,
     onCustom: () -> Unit
 ) {
@@ -210,7 +196,6 @@ private fun MotionPresetCard(
                     subtitle = craft[VisualCraftText.MotionPresetsSubtitle],
                     modifier = Modifier.weight(1f)
                 )
-                MotionPreview(animated = animated, accent = accent, replay = selected to replay)
             }
             FlowRow(
                 modifier = Modifier.fillMaxWidth().selectableGroup(),
@@ -278,35 +263,6 @@ private fun MotionPresetPill(label: String, icon: ImageVector, selected: Boolean
             Text(label, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold)
         }
     }
-}
-
-@Composable
-private fun MotionPreview(animated: Boolean, accent: Color, replay: Any?) {
-    Box(
-        modifier = Modifier
-            .size(width = 64.dp, height = 32.dp)
-            .background(LevyraText.copy(alpha = 0.08f), CircleShape)
-            .padding(5.dp)
-    ) {
-        if (animated) MovingDot(accent, replay) else Box(Modifier.size(22.dp).background(LevyraMuted.copy(alpha = 0.5f), CircleShape))
-    }
-}
-
-@Composable
-private fun MovingDot(accent: Color, replay: Any?) {
-    val travel = remember { Animatable(0f) }
-    LaunchedEffect(replay) {
-        repeat(2) {
-            travel.animateTo(1f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-            travel.animateTo(0f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-        }
-    }
-    Box(
-        Modifier
-            .offset { IntOffset((travel.value * (64 - 10 - 22).dp.toPx()).roundToInt(), 0) }
-            .size(22.dp)
-            .background(accent, CircleShape)
-    )
 }
 
 @Composable

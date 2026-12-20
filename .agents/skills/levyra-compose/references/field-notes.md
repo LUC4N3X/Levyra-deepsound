@@ -135,3 +135,7 @@ Hard limits and traps found in Levyra Compose code.
   Passing one replaces the Compose tracker of the system animator scale, so
   `LevyraMotionScale` observes `ANIMATOR_DURATION_SCALE` itself. Dialogs and
   sheets inherit it through the parent composition.
+- A small rounded track with a dot at one end reads as a switch, even when it
+  is only a decorative preview. On the phone the motion preview, parked at the
+  start after its replay, looked like an Off toggle that could not be turned on.
+  Keep non-interactive previews out of the trailing slot of a settings row.

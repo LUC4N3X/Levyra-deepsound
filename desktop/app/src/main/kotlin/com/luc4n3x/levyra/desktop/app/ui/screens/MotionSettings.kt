@@ -1,26 +1,16 @@
 package com.luc4n3x.levyra.desktop.app.ui.screens
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,10 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraChip
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraSlider
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
@@ -82,7 +69,6 @@ internal fun MotionSettings(
                     }
                 )
             }
-            MotionPreview(animated = settings.animationsEnabled, replay = selected to settings.animationSpeed)
         }
     }
     if (selected == null) {
@@ -118,39 +104,6 @@ internal fun AnimationSpeedSlider(
             }
         }
     }
-}
-
-@Composable
-private fun MotionPreview(animated: Boolean, replay: Any?) {
-    Box(
-        modifier = Modifier
-            .size(width = 56.dp, height = 28.dp)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
-            .padding(4.dp)
-    ) {
-        if (animated) {
-            MovingDot(MaterialTheme.colorScheme.primary, replay)
-        } else {
-            Box(Modifier.size(20.dp).background(MaterialTheme.colorScheme.outlineVariant, CircleShape))
-        }
-    }
-}
-
-@Composable
-private fun MovingDot(color: Color, replay: Any?) {
-    val travel = remember { Animatable(0f) }
-    LaunchedEffect(replay) {
-        repeat(2) {
-            travel.animateTo(1f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-            travel.animateTo(0f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-        }
-    }
-    Box(
-        Modifier
-            .offset { IntOffset((travel.value * (56 - 8 - 20).dp.toPx()).roundToInt(), 0) }
-            .size(20.dp)
-            .background(color, CircleShape)
-    )
 }
 
 private fun DesktopSettings.motionSetup(): MotionSetup = MotionSetup(
