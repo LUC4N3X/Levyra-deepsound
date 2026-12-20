@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.ui.settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -235,23 +236,25 @@ private fun MotionPresetCard(
     }
 }
 
+private fun <T> pillSpec(animate: Boolean): AnimationSpec<T> = if (animate) spring() else snap()
+
 @Composable
 private fun MotionPresetPill(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
     val haptics = LocalLevyraHaptics.current
     val animate = LocalAnimationsEnabled.current
     val corner by animateDpAsState(
         if (selected) 14.dp else 24.dp,
-        animationSpec = if (animate) spring() else snap(),
+        animationSpec = pillSpec(animate),
         label = "motion-preset-corner"
     )
     val container by animateColorAsState(
         if (selected) settingsSelectionColor() else if (SkinChrome.active) Color.Transparent else LevyraText.copy(alpha = 0.07f),
-        animationSpec = if (animate) spring() else snap(),
+        animationSpec = pillSpec(animate),
         label = "motion-preset-container"
     )
     val content by animateColorAsState(
         if (selected) settingsSelectionContent() else LevyraText,
-        animationSpec = if (animate) spring() else snap(),
+        animationSpec = pillSpec(animate),
         label = "motion-preset-content"
     )
     Surface(
