@@ -749,12 +749,13 @@ class AndroidAutoLibrary(
         val track = findTrack(mediaId)
             ?: mediaItem.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
             ?: return mediaItem
+        val ready = resolveAutoTrack(track)
         leaveAutoRadio()
+        currentCoroutineContext().ensureActive()
         val queueSnapshot = queueEngine.state.value
         val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
-        if (queueIndex >= 0) queueEngine.select(queueIndex, positionMs = 0L, rememberCurrent = true)
-        val ready = resolveAutoTrack(track)
         if (queueIndex >= 0) {
+            queueEngine.select(queueIndex, positionMs = 0L, rememberCurrent = true)
             queueEngine.updateTrackAt(queueIndex, ready)
         } else {
             queueEngine.replace(
