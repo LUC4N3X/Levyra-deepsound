@@ -14,8 +14,10 @@ internal fun parseRadioPlaylist(text: String): List<RadioPlaylistEntry> {
     var pendingImage = ""
     for (line in lines) {
         if (line.startsWith("#EXTINF", ignoreCase = true)) {
-            pendingName = line.substringAfter(',', "").trim()
-            pendingImage = TvgLogoAttribute.find(line.substringBefore(','))?.groupValues?.get(1)?.trim().orEmpty()
+            val nameSeparator = extinfNameSeparator(line)
+            pendingName = if (nameSeparator < 0) "" else line.substring(nameSeparator + 1).trim()
+            val attributes = if (nameSeparator < 0) line else line.substring(0, nameSeparator)
+            pendingImage = TvgLogoAttribute.find(attributes)?.groupValues?.get(1)?.trim().orEmpty()
             continue
         }
         if (line.startsWith("#")) continue
@@ -28,6 +30,17 @@ internal fun parseRadioPlaylist(text: String): List<RadioPlaylistEntry> {
         pendingImage = ""
     }
     return entries
+}
+
+private fun extinfNameSeparator(line: String): Int {
+    var quoted = false
+    line.forEachIndexed { index, char ->
+        when {
+            char == '"' -> quoted = !quoted
+            char == ',' && !quoted -> return index
+        }
+    }
+    return -1
 }
 
 private val TvgLogoAttribute = Regex("""tvg-logo\s*=\s*"([^"]*)"""", RegexOption.IGNORE_CASE)

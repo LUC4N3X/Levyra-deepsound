@@ -38,6 +38,7 @@ internal data class LiveRadioUiState(
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
     val canLoadMore: Boolean = true,
+    val browseOffset: Int = 0,
     val showingCachedCatalog: Boolean = false,
     val error: String? = null,
     val stationListMode: Boolean = false,
@@ -207,7 +208,7 @@ internal class LiveRadioViewModel(
             return
         }
         browseJob?.cancel()
-        val filter = currentFilter(offset = snapshot.stations.size)
+        val filter = currentFilter(offset = snapshot.browseOffset)
         browseJob = viewModelScope.launch {
             runCatching { repository.discover(snapshot.preference, filter, localeBoost = false) }
                 .onSuccess { additions ->
@@ -221,11 +222,11 @@ internal class LiveRadioViewModel(
                         }
                         val merged = filterAndRankRadioStations(current.stations + additions)
                             .take(MAX_VISIBLE_STATIONS)
-                        val grew = merged.size > current.stations.size
                         current.copy(
                             stations = merged,
                             loadingMore = false,
-                            canLoadMore = grew && merged.size < MAX_VISIBLE_STATIONS && additions.size >= PAGE_SIZE / 2,
+                            browseOffset = nextRadioBrowseOffset(filter, localeBoost = false),
+                            canLoadMore = merged.size < MAX_VISIBLE_STATIONS && additions.size >= PAGE_SIZE / 2,
                             error = null
                         )
                     }
@@ -341,12 +342,14 @@ internal class LiveRadioViewModel(
         browseJob = viewModelScope.launch {
             _state.update { it.copy(loading = true, loadingMore = false, canLoadMore = true, error = null) }
             val snapshot = _state.value
-            runCatching { repository.discover(snapshot.preference, currentFilter(), localeBoost) }
+            val filter = currentFilter()
+            runCatching { repository.discover(snapshot.preference, filter, localeBoost) }
                 .onSuccess { stations ->
                     _state.update {
                         it.copy(
                             stations = stations,
                             loading = false,
+                            browseOffset = nextRadioBrowseOffset(filter, localeBoost),
                             canLoadMore = stations.size >= PAGE_SIZE / 2,
                             showingCachedCatalog = false,
                             error = null

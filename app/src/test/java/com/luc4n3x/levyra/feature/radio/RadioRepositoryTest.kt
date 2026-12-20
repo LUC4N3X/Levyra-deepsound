@@ -38,4 +38,14 @@ class RadioRepositoryTest {
             serverPool = RadioBrowserServerPool(lookup = { emptyArray() })
         )
     )
+
+    @Test
+    fun browsingAfterTheLocalePageStartsTheMainListFromItsFirstPage() {
+        val first = RadioFilter(category = RadioCategory.Popular, offset = 0, limit = 32)
+
+        assertEquals(0, nextRadioBrowseOffset(first, localeBoost = true))
+        assertEquals(32, nextRadioBrowseOffset(first, localeBoost = false))
+        assertEquals(64, nextRadioBrowseOffset(first.copy(offset = 32), localeBoost = false))
+        assertEquals(32, nextRadioBrowseOffset(first.copy(category = RadioCategory.Rock), localeBoost = true))
+    }
 }
