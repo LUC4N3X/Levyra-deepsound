@@ -60,6 +60,20 @@ class EnhancedAudioContinuityTest {
     }
 
     @Test
+    fun losslessAudioAfterAnEnhancedTrackStaysUntouchedAndTheNextTrackFadesIn() {
+        warmUp()
+        processor.isLosslessSource = true
+
+        assertEquals(0.0, rms(nextResidual(), 0, BLOCK_FRAMES), 0.0)
+        assertEquals(0.0, rms(nextResidual(), 0, BLOCK_FRAMES), 0.0)
+
+        processor.isLosslessSource = false
+        var fadeIn = nextResidual()
+        while (rms(fadeIn, 0, BLOCK_FRAMES) == 0.0) fadeIn = nextResidual()
+        assertTrue(rms(fadeIn, 0, EDGE) < rms(fadeIn, BLOCK_FRAMES - EDGE, BLOCK_FRAMES) * 0.25)
+    }
+
+    @Test
     fun blocksThatFinishWellWithinTheirOwnDurationAreNotOverload() {
         warmUp()
         callCostNs = 8_000_000L

@@ -110,7 +110,10 @@ class EnhancedAudioProcessor(
         val bypassReason = currentBypassReason()
         if (bypassReason != null) {
             if (enhancementAudible) {
-                fadeOutEnhancement(inputBuffer, inputLimit, frames, frameSize)
+                fadeOutEnhancement(
+                    inputBuffer, remaining, inputLimit, frames, frameSize,
+                    keepSource = bypassReason == EnhancedAudioBypassReason.ALREADY_LOSSLESS
+                )
             } else {
                 passThrough(inputBuffer, remaining, inputLimit)
             }
@@ -121,15 +124,27 @@ class EnhancedAudioProcessor(
         processEnhancedAudio(inputBuffer, remaining, inputLimit, frames, frameSize)
     }
 
-    private fun fadeOutEnhancement(inputBuffer: ByteBuffer, inputLimit: Int, frames: Int, frameSize: Int) {
+    private fun fadeOutEnhancement(
+        inputBuffer: ByteBuffer,
+        remaining: Int,
+        inputLimit: Int,
+        frames: Int,
+        frameSize: Int,
+        keepSource: Boolean
+    ) {
         val totalSamples = frames * format.channelCount
+        val inputStart = inputBuffer.position()
         ensureFloatCapacity(totalSamples)
         readInputToFloats(inputBuffer, totalSamples)
         mutableMetrics.adaptiveResidualGain = 0f
-        if (!activeEngine.process(floatInput, floatOutput, 0, frames, mutableMetrics)) {
-            System.arraycopy(floatInput, 0, floatOutput, 0, totalSamples)
-        }
+        val processed = activeEngine.process(floatInput, floatOutput, 0, frames, mutableMetrics)
         enhancementAudible = false
+        if (keepSource) {
+            inputBuffer.position(inputStart)
+            passThrough(inputBuffer, remaining, inputLimit)
+            return
+        }
+        if (!processed) System.arraycopy(floatInput, 0, floatOutput, 0, totalSamples)
         writeFloatsToOutput(totalSamples, frames, frameSize)
         inputBuffer.position(inputLimit)
     }
