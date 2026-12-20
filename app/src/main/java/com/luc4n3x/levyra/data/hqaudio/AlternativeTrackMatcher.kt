@@ -354,7 +354,7 @@ class AlternativeTrackMatcher {
             expectedTitle.core != candidateTitle.core && !recordingConfirmed -> MatchRejection.TITLE_MISMATCH
             ledByCreditedCreator && !recordingConfirmed -> MatchRejection.PRIMARY_ARTIST_MISMATCH
             !candidateArtists.containsAll(expectedCredit.names) -> MatchRejection.PRIMARY_ARTIST_MISMATCH
-            isRemasterOfUnmarkedTitle(expectedTitle, candidateTitle) && !isrcConfirmed && !artistsExact ->
+            isRemasterOfUnmarkedTitle(expectedTitle, candidateTitle) && (!isrcConfirmed || query.isrcInferred) && !artistsExact ->
                 MatchRejection.VERSION_MISMATCH
             else -> null
         }

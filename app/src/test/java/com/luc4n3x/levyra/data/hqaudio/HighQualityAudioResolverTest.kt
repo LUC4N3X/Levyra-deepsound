@@ -606,6 +606,24 @@ class HighQualityAudioResolverTest {
     }
 
     @Test
+    fun inferredIsrcDoesNotAcceptARemasterWithOtherPrimaryArtists() {
+        val remaster = candidate(
+            title = "Hotel California (2013 Remaster)",
+            primary = listOf("Eagles", "Other"),
+            album = "",
+            duration = 391,
+            isrc = "USUG11904206"
+        )
+        val expected = query(title = "Hotel California", artist = "Eagles", album = "", durationMs = 391_000L, isrc = "USUG11904206")
+        val matcher = AlternativeTrackMatcher()
+        assertEquals(
+            MatchRejection.VERSION_MISMATCH,
+            matcher.evaluate(expected.copy(isrcInferred = true), remaster).rejection
+        )
+        assertEquals(null, matcher.evaluate(expected, remaster).rejection)
+    }
+
+    @Test
     fun conflictingIsrcIsNeverSelected() {
         val provider = FakeHighQualityProvider(
             searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(isrc = "GBAYE0000001"))) }
