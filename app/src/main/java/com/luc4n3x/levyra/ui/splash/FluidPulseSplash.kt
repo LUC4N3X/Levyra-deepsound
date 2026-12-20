@@ -106,7 +106,11 @@ internal object FluidPulseLaunch {
     }
 }
 
-internal fun splashTimeoutMs(scale: Float): Long = (SafetyTimeoutMs * scale.coerceAtLeast(1f)).toLong()
+internal fun splashDurationScale(durationScale: Float): Float =
+    durationScale.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(MaxDurationScale) ?: 1f
+
+internal fun splashTimeoutMs(scale: Float): Long =
+    (SafetyTimeoutMs * splashDurationScale(scale).coerceAtLeast(1f)).toLong().coerceAtMost(MaxSafetyTimeoutMs)
 
 @Stable
 internal class FluidPulseSplashState(active: Boolean) {
@@ -123,7 +127,7 @@ internal class FluidPulseSplashState(active: Boolean) {
 
     suspend fun play(durationScale: Float) {
         try {
-            val scale = durationScale.takeIf { it.isFinite() && it > 0f } ?: 1f
+            val scale = splashDurationScale(durationScale)
             withTimeoutOrNull(splashTimeoutMs(scale)) {
                 var last = withFrameNanos { it }
                 contentReady = true
@@ -436,6 +440,8 @@ private const val RevealStart = 1060f
 private const val WavePeriodMs = 900f
 private const val MaxFrameStepMs = 48f
 private const val SafetyTimeoutMs = 3_000L
+private const val MaxSafetyTimeoutMs = 30_000L
+private const val MaxDurationScale = 20f
 private const val ContentStartScale = 0.965f
 private const val FlowSpread = 1.3f
 private const val MorphStagger = 0.3f
