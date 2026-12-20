@@ -106,6 +106,8 @@ internal object FluidPulseLaunch {
     }
 }
 
+internal fun splashTimeoutMs(scale: Float): Long = (SafetyTimeoutMs * scale.coerceAtLeast(1f)).toLong()
+
 @Stable
 internal class FluidPulseSplashState(active: Boolean) {
     var visible by mutableStateOf(active)
@@ -121,8 +123,8 @@ internal class FluidPulseSplashState(active: Boolean) {
 
     suspend fun play(durationScale: Float) {
         try {
-            withTimeoutOrNull(SafetyTimeoutMs) {
-                val scale = durationScale.takeIf { it > 0f } ?: 1f
+            val scale = durationScale.takeIf { it > 0f } ?: 1f
+            withTimeoutOrNull(splashTimeoutMs(scale)) {
                 var last = withFrameNanos { it }
                 contentReady = true
                 while (elapsedMs < TotalMs) {
@@ -423,7 +425,7 @@ private fun taper(along: Float): Float = sin(PI.toFloat() * along.pow(0.8f)).coe
 
 private fun window(t: Float, start: Float, end: Float): Float = ((t - start) / (end - start)).coerceIn(0f, 1f)
 
-private const val TotalMs = 1400f
+internal const val TotalMs = 1400f
 private const val AwakenEnd = 200f
 private const val FlowStart = 140f
 private const val FlowEnd = 560f
