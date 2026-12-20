@@ -59,6 +59,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -532,8 +535,10 @@ private fun rememberTurntableArm(engaged: Boolean, fraction: Float, animated: Bo
 private fun rememberTurntableSpin(isPlaying: Boolean, animated: Boolean): FloatState {
     val spin = remember { mutableFloatStateOf(0f) }
     val speed = remember { Animatable(0f) }
-    LaunchedEffect(isPlaying, animated) {
-        if (!animated) {
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = animated && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
+    LaunchedEffect(isPlaying, allowed) {
+        if (!allowed) {
             speed.snapTo(0f)
             return@LaunchedEffect
         }

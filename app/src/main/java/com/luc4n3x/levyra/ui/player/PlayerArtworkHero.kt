@@ -22,8 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -76,18 +75,17 @@ internal fun PlayerArtworkHero(
     staticPresentation: Boolean = false,
     staticArtworkMotion: Boolean = true
 ) {
-    val artworkShadow by animateDpAsState(
+    val artworkShadow = animateDpAsState(
         targetValue = if (isPlaying && !staticPresentation) 28.dp else 12.dp,
         animationSpec = LevyraPlayerDesign.motion(animationsEnabled, LevyraPlayerDesign.emphasizedTween(420)),
         label = "player-artwork-hero-shadow"
     )
-    val glowAlpha by animateFloatAsState(
+    val glowAlpha = animateFloatAsState(
         targetValue = if (isPlaying) ArtworkGlowPlaying else ArtworkGlowPaused,
         animationSpec = LevyraPlayerDesign.motion(animationsEnabled, LevyraPlayerDesign.emphasizedTween(520)),
         label = "player-artwork-hero-glow"
     )
-    val landing by rememberArtworkLanding(morphActive(), animationsEnabled)
-    val landedShadow = lerp(PlayerMorphFlightShadow, artworkShadow, landing)
+    val landing = rememberArtworkLanding(morphActive(), animationsEnabled)
     val trackChangeScale = rememberTrackChangeScale(track.id, animationsEnabled, staticPresentation)
     val artworkShape = RoundedCornerShape(nonNegativeCornerRadius(cornerRadius))
 
@@ -102,7 +100,7 @@ internal fun PlayerArtworkHero(
                 translationY = artOffset.toPx()
                 alpha = if (morphActive()) 0f else 1f
             }
-            .artworkGlow(staticPresentation, glowColor) { glowAlpha * landing },
+            .artworkGlow(staticPresentation, glowColor) { glowAlpha.value * landing.value },
         contentAlignment = Alignment.Center
     ) {
         PlayerArtworkHeroSurface(
@@ -115,7 +113,7 @@ internal fun PlayerArtworkHero(
             cornerRadius = cornerRadius,
             canvasQuality = canvasQuality,
             artworkShape = artworkShape,
-            elevation = landedShadow,
+            elevation = { lerp(PlayerMorphFlightShadow, artworkShadow.value, landing.value) },
             glowColor = glowColor,
             dynamicBackdropEnabled = dynamicBackdropEnabled,
             onDynamicBackdropPalette = onDynamicBackdropPalette,
@@ -146,23 +144,25 @@ private fun rememberTrackChangeScale(trackId: String, animationsEnabled: Boolean
 }
 
 private fun Modifier.artworkGlow(staticPresentation: Boolean, glowColor: Color, strength: () -> Float): Modifier =
-    drawBehind {
-        if (staticPresentation || glowColor.alpha <= 0f) return@drawBehind
-        val alpha = strength()
+    drawWithCache {
+        val disabled = staticPresentation || glowColor.alpha <= 0f
         val radius = size.minDimension * ArtworkGlowReach
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(
-                    glowColor.copy(alpha = alpha),
-                    glowColor.copy(alpha = alpha * 0.32f),
-                    Color.Transparent
-                ),
-                center = center.copy(y = center.y + size.height * ArtworkGlowDrop),
+        val dropCenter = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f + size.height * ArtworkGlowDrop)
+        val brush = if (disabled) {
+            null
+        } else {
+            Brush.radialGradient(
+                colors = listOf(glowColor, glowColor.copy(alpha = glowColor.alpha * 0.32f), Color.Transparent),
+                center = dropCenter,
                 radius = radius
-            ),
-            radius = radius,
-            center = center.copy(y = center.y + size.height * ArtworkGlowDrop)
-        )
+            )
+        }
+        onDrawBehind {
+            if (brush == null) return@onDrawBehind
+            val alpha = strength().coerceIn(0f, 1f)
+            if (alpha <= 0.001f) return@onDrawBehind
+            drawCircle(brush = brush, radius = radius, center = dropCenter, alpha = alpha)
+        }
     }
 
 @Composable
@@ -176,7 +176,7 @@ private fun PlayerArtworkHeroSurface(
     cornerRadius: Dp,
     canvasQuality: LevyraCanvasQuality,
     artworkShape: RoundedCornerShape,
-    elevation: Dp,
+    elevation: () -> Dp,
     glowColor: Color,
     dynamicBackdropEnabled: Boolean,
     onDynamicBackdropPalette: (MotionBackdropPalette?) -> Unit,
@@ -186,13 +186,13 @@ private fun PlayerArtworkHeroSurface(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .shadow(
-                elevation = elevation,
-                shape = artworkShape,
-                clip = false,
-                ambientColor = glowColor.copy(alpha = 0.42f),
-                spotColor = Color.Black.copy(alpha = 0.80f)
-            )
+            .graphicsLayer {
+                shadowElevation = elevation().toPx()
+                shape = artworkShape
+                clip = false
+                ambientShadowColor = glowColor.copy(alpha = 0.42f)
+                spotShadowColor = Color.Black.copy(alpha = 0.80f)
+            }
             .clip(artworkShape)
             .background(Color.Black.copy(alpha = 0.24f), artworkShape)
     ) {

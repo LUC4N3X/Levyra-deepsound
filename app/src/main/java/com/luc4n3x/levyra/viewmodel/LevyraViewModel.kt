@@ -2233,7 +2233,13 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
 
     fun openAmbient() {
         if (_state.value.showAmbient) return
-        _state.update { it.copy(showAmbient = true) }
+        val position = livePlaybackPositionMs()
+        _state.update {
+            it.copy(
+                showAmbient = true,
+                activeLyric = lyricsEngine.currentLine(position, it.lyrics)
+            )
+        }
     }
 
     fun closeAmbient() {
@@ -8997,18 +9003,31 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (player.isRendering) playbackFailureGuard.onHealthyPlayback()
                 val position = livePlaybackPositionMs()
                 val buffered = (player.bufferedPositionMs / 1_000L) * 1_000L
-                val active = lyricsEngine.currentLine(position, snapshot.lyrics)
+                val clampedBuffered = buffered.coerceAtLeast(position)
+                val active = if (snapshot.showAmbient) {
+                    lyricsEngine.currentLine(position, snapshot.lyrics)
+                } else {
+                    snapshot.activeLyric
+                }
                 val playbackStateChanged = snapshot.isPlaying != player.isPlaying
-                val shouldPublishUi = snapshot.selectedTab == LevyraTab.Player ||
-                    snapshot.showLyrics ||
-                    nowElapsed - lastBackgroundUiUpdateMs >= 1_000L ||
+                val valuesChanged = snapshot.positionMs != position ||
+                    snapshot.bufferedPositionMs != clampedBuffered ||
+                    snapshot.durationMs != duration ||
                     playbackStateChanged ||
-                    snapshot.durationMs != duration
+                    snapshot.activeLyric != active
+                val shouldPublishUi = valuesChanged && (
+                    snapshot.selectedTab == LevyraTab.Player ||
+                        snapshot.showLyrics ||
+                        snapshot.showAmbient ||
+                        nowElapsed - lastBackgroundUiUpdateMs >= 1_000L ||
+                        playbackStateChanged ||
+                        snapshot.durationMs != duration
+                    )
                 if (shouldPublishUi) {
                     _state.update {
                         it.copy(
                             positionMs = position,
-                            bufferedPositionMs = buffered.coerceAtLeast(position),
+                            bufferedPositionMs = clampedBuffered,
                             durationMs = duration,
                             isPlaying = player.isPlaying,
                             activeLyric = active
@@ -9029,7 +9048,9 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (playbackStateChanged) {
                     updateWidget()
                 }
-                delay(if (snapshot.showLyrics) 50L else 500L)
+                val fastTicker = snapshot.showAmbient ||
+                    (snapshot.sponsorBlockEnabled && sponsorSegments.isNotEmpty() && player.isPlaying)
+                delay(if (fastTicker) 50L else 500L)
             }
         }
     }

@@ -20,7 +20,7 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.withFrameNanos
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -154,18 +154,28 @@ internal fun atelierMiniSurface(seed: Color): Color {
 }
 
 @Composable
-internal fun AtelierMiniSleeve(track: Track, playing: Boolean, animated: Boolean, modifier: Modifier) {
+internal fun AtelierMiniSleeve(
+    track: Track,
+    playing: Boolean,
+    animated: Boolean,
+    modifier: Modifier,
+    motionActive: Boolean = true
+) {
     val rotation = remember { mutableFloatStateOf(0f) }
     val peek by animateFloatAsState(if (playing) 1f else 0.35f, if (animated) spring(dampingRatio = 0.72f, stiffness = 170f) else snap(), label = "atelier-mini-peek")
-    val spinning = playing && animated
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val spinning = playing && animated && motionActive &&
+        lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
+        com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.microMotion &&
+        !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     LaunchedEffect(spinning) {
         if (!spinning) return@LaunchedEffect
-        var last = 0L
+        val start = rotation.floatValue
+        val startMillis = androidx.compose.runtime.withFrameMillis { it }
         while (true) {
-            withFrameNanos { now ->
-                if (last != 0L) rotation.floatValue = (rotation.floatValue + (now - last) / 1_000_000_000f * 200f) % 360f
-                last = now
-            }
+            val now = androidx.compose.runtime.withFrameMillis { it }
+            rotation.floatValue = (start + (now - startMillis) * 200f / 1_000f) % 360f
+            kotlinx.coroutines.delay(com.luc4n3x.levyra.ui.MiniPlayerSpinStepMillis)
         }
     }
     Box(modifier) {

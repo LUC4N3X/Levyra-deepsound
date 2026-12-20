@@ -145,6 +145,7 @@ internal fun PlayerAuraDeck(
     headlineModifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.background(Color.Black)) {
+        AuraBlurredBackground(artworkUrl = artworkUrl)
         MotionArtworkLayer(
             artwork = motionArtwork,
             enabled = motionEnabled,
@@ -155,7 +156,7 @@ internal fun PlayerAuraDeck(
             livingArtwork = livingArtwork,
             modifier = Modifier.fillMaxSize()
         ) {
-            AuraStaticArtwork(artworkUrl = artworkUrl)
+            AuraSharpArtwork(artworkUrl = artworkUrl)
         }
         Box(modifier = Modifier.fillMaxSize().background(AuraScrim))
         Column(
@@ -219,20 +220,28 @@ internal fun PlayerAuraDeck(
 }
 
 @Composable
-private fun AuraStaticArtwork(artworkUrl: String) {
+private fun AuraBlurredBackground(artworkUrl: String) {
     val canBlur = LocalLevyraVisualCapabilities.current.heavyBlur &&
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+    if (!canBlur) return
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-        if (canBlur) {
-            SeamlessArtworkImage(
-                url = artworkUrl,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { alpha = 0.72f }
-                    .blur(80.dp, BlurredEdgeTreatment.Rectangle)
-            ) {}
-            Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f)))
-        }
+        SeamlessArtworkImage(
+            url = artworkUrl,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    alpha = 0.72f
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                }
+                .blur(80.dp, BlurredEdgeTreatment.Rectangle)
+        ) {}
+        Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f)))
+    }
+}
+
+@Composable
+private fun AuraSharpArtwork(artworkUrl: String) {
+    Box(modifier = Modifier.fillMaxSize()) {
         SeamlessArtworkImage(
             url = artworkUrl,
             modifier = Modifier

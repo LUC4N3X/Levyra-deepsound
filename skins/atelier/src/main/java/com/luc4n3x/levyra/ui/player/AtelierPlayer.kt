@@ -269,7 +269,8 @@ private fun fillRectQuad(out: FloatArray, left: Float, top: Float, right: Float,
 @Composable
 internal fun AtelierPlayerScene(
     track: Track, slots: PlayerDeckSlots, playing: Boolean, progress: Float, hasCanvas: Boolean,
-    metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier
+    metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier,
+    motionSuspended: Boolean = false
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -309,7 +310,9 @@ internal fun AtelierPlayerScene(
         moveAtelierArm(arm, playing, grooveTarget, animated)
     }
     val clockProvider = AtelierStage.expansion
-    val spinning = (playing || spinSpeed.value > 0.5f) && animated && lifecycle.isAtLeast(Lifecycle.State.STARTED)
+    val spinMoving by remember { androidx.compose.runtime.derivedStateOf { spinSpeed.value > 0.5f } }
+    val spinning = (playing || spinMoving) && animated && !motionSuspended &&
+        lifecycle.isAtLeast(Lifecycle.State.STARTED)
     LaunchedEffect(spinning) {
         if (!spinning) return@LaunchedEffect
         runAtelierSpin(spinDegrees, spinSpeed, clockProvider)
@@ -324,7 +327,7 @@ internal fun AtelierPlayerScene(
             Canvas(Modifier.fillMaxSize()) {
                 drawIntoCanvas { drawAtelierRoom(it.nativeCanvas, renderer, AtelierStage.expansion().coerceIn(0f, 1f), size.width, size.height, toneProvider) }
             }
-            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl)
+            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl, playing = playing, motionSuspended = motionSuspended)
         }
         Canvas(Modifier.fillMaxSize()) {
             drawAtelierStage(
@@ -754,7 +757,8 @@ private fun BoxScope.AtelierSceneTopChrome(
 
 @Composable
 private fun AtelierSceneProjection(
-    track: Track, slots: PlayerDeckSlots, sizePx: Pair<Int, Int>, density: Density, hasCanvas: Boolean, coverUrl: String
+    track: Track, slots: PlayerDeckSlots, sizePx: Pair<Int, Int>, density: Density, hasCanvas: Boolean, coverUrl: String,
+    playing: Boolean = true, motionSuspended: Boolean = false
 ) {
     val wallPx = sizePx.second * 0.205f + sizePx.first * (AtelierDeckGeometry.Aspect + AtelierDeckPlinth)
     val room = AtelierDesign.room
@@ -770,7 +774,12 @@ private fun AtelierSceneProjection(
         if (hasCanvas) {
             slots.stage(track, Modifier.fillMaxSize(), 0.dp)
         } else {
-            val drift = if (LocalAnimationsEnabled.current) {
+            val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+            val canDrift = LocalAnimationsEnabled.current && playing && !motionSuspended &&
+                lifecycle.isAtLeast(Lifecycle.State.STARTED) &&
+                com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
+                !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
+            val drift = if (canDrift) {
                 androidx.compose.animation.core.rememberInfiniteTransition(label = "atelier-wall").animateFloat(
                     0f, 1f,
                     androidx.compose.animation.core.infiniteRepeatable(
@@ -974,14 +983,26 @@ private fun AtelierModeButton(icon: ImageVector, label: String, active: Boolean,
 }
 
 @Composable
-internal fun AtelierSeekbar(positionMs: Long, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier, playing: Boolean = true) {
+internal fun AtelierSeekbar(
+    positionMs: Long,
+    durationMs: Long,
+    onSeek: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    playing: Boolean = true,
+    motionActive: Boolean = true
+) {
     var dragging by remember(durationMs) { mutableStateOf<Float?>(null) }
     val fraction = dragging ?: if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val seekLabel = LocalLevyraStrings.current.gestureActionSeek
     val animated = com.luc4n3x.levyra.ui.LocalAnimationsEnabled.current
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val waving = animated && playing && motionActive &&
+        lifecycle.isAtLeast(Lifecycle.State.STARTED) &&
+        com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val phaseState = remember { Animatable(0f) }
-    LaunchedEffect(animated, playing) {
-        if (!animated || !playing) {
+    LaunchedEffect(waving) {
+        if (!waving) {
             phaseState.snapTo(0f)
             return@LaunchedEffect
         }
@@ -990,9 +1011,14 @@ internal fun AtelierSeekbar(positionMs: Long, durationMs: Long, onSeek: (Float) 
             phaseState.animateTo(1f, tween(1600, easing = androidx.compose.animation.core.LinearEasing))
         }
     }
+    val density = LocalDensity.current
+    val stroke = remember(density) {
+        androidx.compose.ui.graphics.drawscope.Stroke(with(density) { 3.dp.toPx() }, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+    }
+    val wave = remember { Path() }
     Column(modifier.fillMaxWidth()) {
         Canvas(
-            Modifier.fillMaxWidth().height(34.dp).drawWithContent { drawContent() }.semantics {
+            Modifier.fillMaxWidth().height(34.dp).semantics {
                 contentDescription = seekLabel
                 progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
                 if (durationMs > 0L) setProgress { target -> onSeek(target.coerceIn(0f, 1f)); true }
@@ -1015,16 +1041,16 @@ internal fun AtelierSeekbar(positionMs: Long, durationMs: Long, onSeek: (Float) 
             val head = size.width * fraction
             val amplitude = (if (dragging != null) 2.dp else 3.5.dp).toPx()
             val wavelength = 22.dp.toPx()
-            val stroke = 3.dp.toPx()
-            val wave = Path()
+            val step = 2.dp.toPx().coerceAtLeast(1f)
+            wave.reset()
             var x = 0f
             wave.moveTo(0f, middle)
             while (x < head) {
-                x = (x + 2f).coerceAtMost(head)
+                x = (x + step).coerceAtMost(head)
                 wave.lineTo(x, middle + kotlin.math.sin((x / wavelength + phase) * 2f * Math.PI.toFloat()) * amplitude)
             }
-            drawPath(wave, AtelierDesign.accent, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round))
-            drawLine(AtelierDesign.hairlineStrong, Offset(head, middle), Offset(size.width, middle), stroke * 0.6f, androidx.compose.ui.graphics.StrokeCap.Round)
+            drawPath(wave, AtelierDesign.accent, style = stroke)
+            drawLine(AtelierDesign.hairlineStrong, Offset(head, middle), Offset(size.width, middle), stroke.width * 0.6f, androidx.compose.ui.graphics.StrokeCap.Round)
             drawRoundRect(AtelierDesign.accentBright, Offset(head - 2.dp.toPx(), middle - 9.dp.toPx()), Size(4.dp.toPx(), 18.dp.toPx()), CornerRadius(2.dp.toPx()))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

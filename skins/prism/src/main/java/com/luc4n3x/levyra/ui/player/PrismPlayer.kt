@@ -37,10 +37,11 @@ import com.luc4n3x.levyra.ui.theme.*
 internal fun PrismPlayerScene(
     track: Track, slots: PlayerDeckSlots, artworkCap: Dp,
     metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier,
-    playing: Boolean = true, progress: Float = 0f, hasCanvas: Boolean = false
+    playing: Boolean = true, progress: Float = 0f, hasCanvas: Boolean = false,
+    motionSuspended: Boolean = false
 ) {
     if (LevyraIsAtelier) {
-        AtelierPlayerScene(track, slots, playing, progress, hasCanvas, metadata, transport, modifier)
+        AtelierPlayerScene(track, slots, playing, progress, hasCanvas, metadata, transport, modifier, motionSuspended = motionSuspended)
         return
     }
     if (LevyraIsQobuz) {

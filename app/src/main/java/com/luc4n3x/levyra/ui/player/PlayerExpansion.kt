@@ -152,3 +152,36 @@ data class PlayerContainerShape(val heightPx: Float, val cornerPx: Float) : Shap
         return Outline.Rounded(RoundRect(0f, 0f, size.width, height, CornerRadius(radius)))
     }
 }
+
+internal fun playerMotionSuspended(
+    playerAboveDetail: Boolean,
+    showLyrics: Boolean,
+    showQueue: Boolean,
+    showAmbient: Boolean,
+    showLyricsStudio: Boolean,
+    showThemeStudio: Boolean,
+    showHomeStudio: Boolean,
+    showJam: Boolean,
+    showRecognition: Boolean,
+    showYourSound: Boolean,
+    showListeningInsights: Boolean,
+    showListeningRecap: Boolean,
+    showDownloadsFolder: Boolean,
+    showComments: Boolean,
+    showAlbum: Boolean,
+    showArtist: Boolean,
+    openPlaylist: Boolean,
+    playlistHitPreview: Boolean,
+    sharedMediaPreview: Boolean,
+    moodJourneyOpen: Boolean,
+    musicExperienceOpen: Boolean
+): Boolean {
+    val coversPlayer = showLyrics || showQueue || showAmbient || showLyricsStudio ||
+        showThemeStudio || showHomeStudio || showJam || showRecognition ||
+        showYourSound || showListeningInsights || showListeningRecap ||
+        showDownloadsFolder || showComments || sharedMediaPreview || musicExperienceOpen
+    val detailCoversPlayer = !playerAboveDetail && (
+        showAlbum || showArtist || openPlaylist || playlistHitPreview || moodJourneyOpen
+        )
+    return coversPlayer || detailCoversPlayer
+}

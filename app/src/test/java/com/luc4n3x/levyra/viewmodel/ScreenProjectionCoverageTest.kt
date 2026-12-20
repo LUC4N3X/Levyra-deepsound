@@ -116,6 +116,14 @@ class ScreenProjectionCoverageTest {
     }
 
     @Test
+    fun `player projection ignores playback position ticks`() {
+        assertEquals(
+            playerProjection(base),
+            playerProjection(base.copy(positionMs = 12_345L, bufferedPositionMs = 20_000L))
+        )
+    }
+
+    @Test
     fun `player projection reacts to every new playlist while paused`() {
         val playlists = (1..40).map { index ->
             com.luc4n3x.levyra.domain.Playlist("p$index", "Mix $index", "", emptyList(), index.toLong(), index.toLong())

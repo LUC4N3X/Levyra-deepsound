@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
@@ -56,21 +57,13 @@ internal fun SpotifyPlayerScene(
         val artSize = minOf(maxWidth - gutter * 2, maxHeight * 0.46f, artworkCap)
         val viewport = maxHeight
         val preview = slots.lyricsPreview?.takeIf { it.trackId == track.id }
-        val activeLine = preview?.let { rememberSpotifyActiveLine(it) } ?: -1
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Column(Modifier.fillMaxWidth().heightIn(min = viewport), verticalArrangement = Arrangement.SpaceBetween) {
                 Box(Modifier.padding(horizontal = 4.dp)) { slots.header() }
                 Box(Modifier.fillMaxWidth().padding(horizontal = gutter, vertical = 8.dp), contentAlignment = Alignment.Center) {
                     slots.stage(track, Modifier.size(artSize), SpotifyDesign.cornerLarge)
                 }
-                val currentText = preview?.lines?.getOrNull(activeLine)?.text?.takeIf { preview.synced && it.isNotBlank() }
-                if (currentText != null) Text(
-                    currentText, color = SpotifyDesign.text, fontSize = 16.sp, lineHeight = 20.sp,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth()
-                        .padding(start = gutter, end = gutter, top = 8.dp, bottom = 8.dp)
-                )
+                if (preview != null) SpotifyCurrentLyricLine(preview, gutter)
                 Column(Modifier.fillMaxWidth().padding(horizontal = gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     metadata()
                     slots.progress(PlayerProgressStyle.Classic)
@@ -83,7 +76,7 @@ internal fun SpotifyPlayerScene(
                 }
             }
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if (preview != null) SpotifyLyricsPreviewCard(track, preview, activeLine, Modifier)
+                if (preview != null) SpotifyLyricsPreviewCard(track, preview, Modifier)
                 slots.artistPanel?.takeIf { it.trackId == track.id }?.let { panel -> SpotifyArtistCards(track, panel) }
             }
         }
@@ -92,17 +85,32 @@ internal fun SpotifyPlayerScene(
 
 @Composable
 private fun rememberSpotifyActiveLine(preview: PlayerLyricsPreview): Int {
-    val position = preview.positionMs
+    val tick by preview.playbackTick.collectAsStateWithLifecycle()
+    val position = tick.positionMs
     return remember(preview.lines, preview.synced, position / 100) {
         if (preview.synced) com.luc4n3x.levyra.ui.lyrics.activeLyricIndex(position, preview.lines) else -1
     }
+}
+
+@Composable
+private fun SpotifyCurrentLyricLine(preview: PlayerLyricsPreview, gutter: Dp) {
+    val activeLine = rememberSpotifyActiveLine(preview)
+    val currentText = preview.lines.getOrNull(activeLine)?.text?.takeIf { preview.synced && it.isNotBlank() }
+    if (currentText != null) Text(
+        currentText, color = SpotifyDesign.text, fontSize = 16.sp, lineHeight = 20.sp,
+        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth()
+            .padding(start = gutter, end = gutter, top = 8.dp, bottom = 8.dp)
+    )
 }
 
 private const val SpotifyPreviewWindow = 5
 private const val SpotifyPreviewActiveScale = 1.18f
 
 @Composable
-private fun SpotifyLyricsPreviewCard(track: Track, preview: PlayerLyricsPreview, activeLine: Int, modifier: Modifier) {
+private fun SpotifyLyricsPreviewCard(track: Track, preview: PlayerLyricsPreview, modifier: Modifier) {
+    val activeLine = rememberSpotifyActiveLine(preview)
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { com.luc4n3x.levyra.ui.i18n.LevyraSpotifySkinStrings.forCode(strings.code) }
     val surface by rememberSpotifyCoverTone(track, SpotifyDesign::lyricsSurface)

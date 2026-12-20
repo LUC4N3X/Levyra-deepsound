@@ -11,8 +11,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -31,6 +36,14 @@ const val LYRICS_AMBIENT_DEEP_LUMINANCE = 0.035f
 private const val LYRICS_AMBIENT_DECODE_PX = 24
 private const val LYRICS_AMBIENT_DRIFT_MS = 26_000
 private val LyricsAmbientFloor = Color(0xFF07070A)
+private val LyricsAmbientScrimBrush = Brush.verticalGradient(
+    colors = listOf(
+        Color.Black.copy(alpha = 0.40f),
+        Color.Black.copy(alpha = 0.32f),
+        Color.Black.copy(alpha = 0.50f),
+        Color.Black.copy(alpha = 0.80f)
+    )
+)
 
 fun lyricsAmbientTone(color: Color, maxLuminance: Float): Color {
     val luminance = color.luminance()
@@ -81,7 +94,7 @@ fun LyricsAmbientBackdrop(
                 model = request,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                filterQuality = FilterQuality.High,
+                filterQuality = FilterQuality.Low,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
@@ -101,23 +114,16 @@ fun LyricsAmbientBackdrop(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Black.copy(alpha = 0.40f),
-                            Color.Black.copy(alpha = 0.32f),
-                            Color.Black.copy(alpha = 0.50f),
-                            Color.Black.copy(alpha = 0.80f)
-                        )
-                    )
-                )
+                .background(LyricsAmbientScrimBrush)
         )
     }
 }
 
 @Composable
 private fun lyricsAmbientDrift(enabled: Boolean): State<Float> {
-    if (!enabled) return remember { mutableFloatStateOf(0.5f) }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = enabled && lifecycleState.isAtLeast(Lifecycle.State.STARTED) && !rememberPowerSaveMode()
+    if (!allowed) return remember { mutableFloatStateOf(0.5f) }
     val transition = rememberInfiniteTransition(label = "lyrics-ambient")
     return transition.animateFloat(
         initialValue = 0f,

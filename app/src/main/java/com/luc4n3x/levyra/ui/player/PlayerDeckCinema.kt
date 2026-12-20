@@ -121,6 +121,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraMotion
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
 import com.luc4n3x.levyra.ui.theme.LocalLevyraHaptics
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
@@ -192,16 +195,20 @@ internal fun PlayerCinemaDeck(
     onTogglePlay: () -> Unit,
     onNext: () -> Unit,
     modifier: Modifier = Modifier,
-    headlineModifier: Modifier = Modifier
+    headlineModifier: Modifier = Modifier,
+    motionSuspended: Boolean = false
 ) {
     val tone by animateColorAsState(
         targetValue = accent,
         animationSpec = LevyraPlayerDesign.motion(animated, LevyraPlayerDesign.paletteTween()),
         label = "player-cinema-tone"
     )
-    val drift = animated && isPlaying && LocalLevyraVisualCapabilities.current.decorativeMotion
-    val motion = if (drift) rememberInfiniteTransition(label = "player-cinema-motion") else null
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val showLyrics = lyrics.trackId == track.id && lyrics.lines.isNotEmpty()
+    val drift = animated && isPlaying && !motionSuspended && !showLyrics &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion
+    val motion = if (drift) rememberInfiniteTransition(label = "player-cinema-motion") else null
     val url = artworkUrl.ifBlank { track.thumbnailUrl }
     Box(modifier = modifier) {
         CinemaBackdrop(url = url, tone = tone, motion = motion, animated = animated)

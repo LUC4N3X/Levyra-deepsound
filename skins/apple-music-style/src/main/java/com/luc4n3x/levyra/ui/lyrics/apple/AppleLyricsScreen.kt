@@ -669,6 +669,7 @@ private fun AppleVocalRow(
         focus = { focusState.value },
         inactive = { lerp(AppleLyricsTokens.tertiary, AppleLyricsTokens.secondary, manualState.value) }
     )
+    val blurCache = remember { AppleBlurCache() }
     Box(modifier.fillMaxWidth().padding(horizontal = AppleLyricsTokens.rowMargin), contentAlignment = if (end) Alignment.CenterEnd else Alignment.CenterStart) {
         Column(
             Modifier
@@ -684,7 +685,7 @@ private fun AppleVocalRow(
                     start = AppleLyricsTokens.textPaddingHorizontal, end = AppleLyricsTokens.textPaddingHorizontal,
                     top = AppleLyricsTokens.textPaddingTop, bottom = AppleLyricsTokens.textPaddingBottom
                 )
-                .appleVocalLayer(focusState, blurState, pivotX),
+                .appleVocalLayer(focusState, blurState, pivotX, blurCache),
             horizontalAlignment = if (end) Alignment.End else Alignment.Start
         ) {
             AppleVocalLines(row, content, text)
@@ -697,17 +698,28 @@ private fun Modifier.appleVocalSurface(duet: Boolean, selected: Boolean): Modifi
         .clip(RoundedCornerShape(AppleLyricsTokens.rippleCorner))
         .background(if (selected) AppleLyricsTokens.quaternary else Color.Transparent)
 
+private class AppleBlurCache {
+    var radiusStep = -1
+    var effect: BlurEffect? = null
+}
+
 private fun Modifier.appleVocalLayer(
     focus: androidx.compose.runtime.State<Float>,
     blur: androidx.compose.runtime.State<Float>,
-    pivotX: Float
+    pivotX: Float,
+    blurCache: AppleBlurCache
 ): Modifier = graphicsLayer {
     val scale = AppleLyricsTokens.INACTIVE_SCALE + (1f - AppleLyricsTokens.INACTIVE_SCALE) * focus.value
     scaleX = scale
     scaleY = scale
     transformOrigin = TransformOrigin(pivotX, 0.5f)
     val radius = blur.value.dp.toPx()
-    renderEffect = if (radius > 0.5f) BlurEffect(radius, radius, TileMode.Decal) else null
+    val step = if (radius > 0.5f) (radius * 2f).toInt() else 0
+    if (step != blurCache.radiusStep) {
+        blurCache.radiusStep = step
+        blurCache.effect = if (step > 0) BlurEffect(step / 2f, step / 2f, TileMode.Decal) else null
+    }
+    renderEffect = blurCache.effect
 }
 
 @Stable

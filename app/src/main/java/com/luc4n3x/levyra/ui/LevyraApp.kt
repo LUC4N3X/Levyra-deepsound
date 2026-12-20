@@ -2991,6 +2991,7 @@ fun LevyraApp(
                                         end = { velocity -> settleExpansion(velocity, false) }
                                     )
                                     val miniStudio = skinMiniSettings(miniPlayerStudio.settings)
+                                    val miniMotionActive by remember { derivedStateOf { playerExpansion.value < PlayerExpansionExpanded } }
                                     if (miniStudio.style == MiniPlayerStyle.Original) {
                                         MiniPlayer(
                                             model = miniModel,
@@ -2999,7 +3000,8 @@ fun LevyraApp(
                                             artworkHidden = { false },
                                             playbackActions = miniPlaybackActions,
                                             expansionActions = miniExpansionActions,
-                                            fixedAccents = rememberPlayerFixedAccents(state.interfaceSettings)
+                                            fixedAccents = rememberPlayerFixedAccents(state.interfaceSettings),
+                                            motionActive = miniMotionActive
                                         )
                                     } else {
                                         StyledMiniPlayer(
@@ -3012,7 +3014,8 @@ fun LevyraApp(
                                             playbackActions = miniPlaybackActions,
                                             expansionActions = miniExpansionActions,
                                             glass = dockGlass,
-                                            link = dockLink.takeIf { miniStudio.style == MiniPlayerStyle.Connected }
+                                            link = dockLink.takeIf { miniStudio.style == MiniPlayerStyle.Connected },
+                                            motionActive = miniMotionActive
                                         )
                                     }
                                 }
@@ -3190,7 +3193,29 @@ fun LevyraApp(
                                 drag = onExpansionDrag,
                                 dragEnd = { velocity -> settleExpansion(velocity, true) }
                             ),
-                            motionSuspended = state.showAlbum || state.showArtist || (state.showLyrics && lyricsLandscapeActive)
+                            motionSuspended = com.luc4n3x.levyra.ui.player.playerMotionSuspended(
+                                playerAboveDetail = playerAboveDetail,
+                                showLyrics = state.showLyrics,
+                                showQueue = state.showQueue,
+                                showAmbient = state.showAmbient,
+                                showLyricsStudio = state.showLyricsStudio,
+                                showThemeStudio = state.showThemeStudio,
+                                showHomeStudio = state.showHomeStudio,
+                                showJam = state.showJam,
+                                showRecognition = state.showRecognition,
+                                showYourSound = state.showYourSound,
+                                showListeningInsights = state.showListeningInsights,
+                                showListeningRecap = state.showListeningRecap,
+                                showDownloadsFolder = showDownloadsFolder,
+                                showComments = state.youtubeEngagement.comments.visible,
+                                showAlbum = state.showAlbum,
+                                showArtist = state.showArtist,
+                                openPlaylist = state.openPlaylist != null,
+                                playlistHitPreview = state.playlistHitPreview != null,
+                                sharedMediaPreview = state.sharedMediaPreview != null,
+                                moodJourneyOpen = moodJourneyOpen,
+                                musicExperienceOpen = musicExperience != null
+                            )
                         )
                     }
                 }
@@ -17977,10 +18002,11 @@ private fun PlayerScreen(
     val track = state.currentTrack
     if (track != null && track.isStoryPost()) {
         val posts by viewModel.storyPosts.collectAsStateWithLifecycle()
+        val tick by viewModel.playbackTick.collectAsStateWithLifecycle()
         StoryPostPlayer(
             post = posts.firstOrNull { it.trackId == track.id }, track = track,
             isPlaying = state.isPlaying, isVideoMode = state.isVideoMode,
-            positionMs = state.positionMs, durationMs = state.durationMs,
+            positionMs = tick.positionMs, durationMs = state.durationMs,
             onTogglePlay = viewModel::togglePlay, onSeek = viewModel::seekTo,
             onPrevious = viewModel::previous, onNext = viewModel::next,
             onCollapse = collapseActions.collapse, onShowVideo = viewModel::showStoryPostVideo,

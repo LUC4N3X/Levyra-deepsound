@@ -15,6 +15,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import androidx.compose.runtime.getValue
 import com.luc4n3x.levyra.ui.player.*
@@ -120,15 +123,18 @@ internal fun MiniPlayer(
     artworkHidden: () -> Boolean,
     playbackActions: MiniPlayerPlaybackActions,
     expansionActions: MiniPlayerExpansionActions,
-    fixedAccents: PlayerAccentPair? = null
+    fixedAccents: PlayerAccentPair? = null,
+    motionActive: Boolean = true
 ) {
     val track = model.track
     val isPlaying = model.isPlaying
     val isResolving = model.isResolving
     val liveRadio = track.isLiveRadio()
     val animated = model.animated
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val visualActive = motionActive && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
     val microMotion = LocalLevyraVisualCapabilities.current.microMotion
-    val spinAllowed = microMotion && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
+    val spinAllowed = microMotion && visualActive && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val gesturesEnabled = model.gesturesEnabled
     val strings = LocalLevyraStrings.current
     val radioStrings = com.luc4n3x.levyra.ui.i18n.LevyraLiveRadioCatalog.forCode(strings.code)
@@ -300,7 +306,8 @@ internal fun MiniPlayer(
                         progress = { animatedProgress.value },
                         accent = miniProgressColor,
                         animated = animated,
-                        onToggle = playbackActions.toggle
+                        onToggle = playbackActions.toggle,
+                        motionActive = visualActive
                     )
                     Row(
                         modifier = Modifier.dockFoldWidth(compaction),
@@ -348,11 +355,12 @@ internal fun MiniPlayerToggleButton(
     accent: Color,
     animated: Boolean,
     onToggle: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    motionActive: Boolean = true
 ) {
     val strings = LocalLevyraStrings.current
     val morphShape = rememberLevyraPlayMorphShape(playing = isPlaying, animated = animated)
-    val ringWaves = isPlaying && animated && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
+    val ringWaves = isPlaying && animated && motionActive && !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     val ringTrack = Color.White.copy(alpha = 0.14f)
     val ringStroke = with(LocalDensity.current) { Stroke(width = MiniPlayerRingStroke.toPx(), cap = StrokeCap.Round) }
     Box(
