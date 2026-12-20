@@ -57,10 +57,11 @@ object GentleWakeScheduler {
     const val GENTLE_WAKE_NOTIFICATION_ID = 5480
     const val MORNING_RESUME_NOTIFICATION_ID = 5481
 
-    @Volatile
-    private var snoozeUntilEpochMs: Long = 0L
+    fun currentSnoozeUntilEpochMs(context: Context): Long = snoozeStore(context).untilEpochMs
 
-    fun currentSnoozeUntilEpochMs(): Long = snoozeUntilEpochMs
+    private fun snoozeStore(context: Context) = GentleWakeSnoozeStore(
+        context.applicationContext.getSharedPreferences(GentleWakeSnoozeStore.PREFERENCES, Context.MODE_PRIVATE)
+    )
 
     fun reliabilityStatus(context: Context): GentleWakeReliabilityStatus {
         val appContext = context.applicationContext
@@ -114,6 +115,7 @@ object GentleWakeScheduler {
         val appContext = context.applicationContext
         val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return null
         val normalized = settings.normalized()
+        val snoozeUntilEpochMs = snoozeStore(appContext).untilEpochMs
 
         if (!normalized.enabled && snoozeUntilEpochMs <= now.toInstant().toEpochMilli()) {
             cancelScheduledWake(appContext, alarmManager)
@@ -175,18 +177,18 @@ object GentleWakeScheduler {
         val delayMs = (customDelayMs ?: (settings.normalized().snoozeMinutes * 60_000L))
             .coerceIn(5_000L, 30 * 60_000L)
         val targetEpochMs = System.currentTimeMillis() + delayMs
-        snoozeUntilEpochMs = targetEpochMs
+        snoozeStore(context).untilEpochMs = targetEpochMs
         apply(context.applicationContext, settings)
         return targetEpochMs
     }
 
     fun clearSnooze(context: Context, settings: GentleWakeSettings) {
-        snoozeUntilEpochMs = 0L
+        snoozeStore(context).untilEpochMs = 0L
         apply(context.applicationContext, settings)
     }
 
     fun cancelScheduledWake(context: Context, alarmManager: AlarmManager? = null) {
-        snoozeUntilEpochMs = 0L
+        snoozeStore(context).untilEpochMs = 0L
         val appContext = context.applicationContext
         val manager = alarmManager ?: appContext.getSystemService(AlarmManager::class.java) ?: return
         val existing = wakeTriggerPendingIntent(appContext, PendingIntent.FLAG_NO_CREATE) ?: return
@@ -446,7 +448,7 @@ class GentleWakeAlarmReceiver : BroadcastReceiver() {
                 when (action) {
                     GentleWakeScheduler.ACTION_TRIGGER_GENTLE_WAKE -> {
                         val todayIso = LocalDate.now().toString()
-                        val wasSnoozed = GentleWakeScheduler.currentSnoozeUntilEpochMs() > 0L
+                        val wasSnoozed = GentleWakeScheduler.currentSnoozeUntilEpochMs(appContext) > 0L
                         GentleWakeScheduler.clearSnooze(appContext, wakeSettings)
                         if (!wasSnoozed && (!wakeSettings.enabled || wakeSettings.dismissedDateIso == todayIso)) {
                             return@launch
