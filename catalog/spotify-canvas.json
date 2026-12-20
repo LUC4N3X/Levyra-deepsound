@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T00:37:50Z",
+  "generatedAt": "2026-12-20T06:28:09Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -320,7 +320,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -507,9 +507,9 @@
       "scope": "track"
     },
     {
-      "song": "You Make It Feel Like Christmas (with Blake Shelton)",
+      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
       "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+      "album": "You Make It Feel Like Christmas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
@@ -665,13 +665,6 @@
       "artist": "Sabrina Carpenter",
       "album": "A Nonsense Christmas",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/f6284a0406c3431b81ffa72c77e29b3b.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "You Make It Feel Like Christmas (feat. Blake Shelton)",
-      "artist": "Gwen Stefani, Blake Shelton",
-      "album": "You Make It Feel Like Christmas",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/84eaae14c7cd4b9fa52f67cdd0afbb86.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -1160,7 +1153,7 @@
     {
       "song": "Hallelujah",
       "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas Deluxe",
+      "album": "A Pentatonix Christmas",
       "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
@@ -1425,7 +1418,7 @@
     },
     {
       "song": "Contagem Regressiva 2",
-      "artist": "Mc IG, MC Ryan SP, Menó Prodígio, MC Meno K, Dj TC, MC Jvila, MUC4, Mc Lele JP",
+      "artist": "Mc IG, MC Ryan SP, MC Jvila, MC Meno K, Dj TC, MUC4, Mc Lele JP, Menó Prodígio",
       "album": "Contagem Regressiva 2",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/d6452cae66244f01b5828b3b48d737f3.cnvs.mp4",
       "scope": "track"
@@ -1694,13 +1687,6 @@
       "artist": "Yves Berendse",
       "album": "Zou Niet Willen Dat Ik Kerst Mis",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/e2ddf9912e7945afb7bd0e75852bb8fc.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -2177,6 +2163,13 @@
       "artist": "Babblarna",
       "album": "Upp och ner och hit och dit med Babblarna",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/4d4958a1209645508c94ac1124b2b685.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "Hallelujah",
+      "artist": "Pentatonix",
+      "album": "A Pentatonix Christmas Deluxe",
+      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4294,13 +4287,6 @@
       "scope": "track"
     },
     {
-      "song": "The Christmas Song (Merry Christmas To You)",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/5aa095aaa53749e78d1895236412d043.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Nicole Kidman",
       "artist": "ADÉLA",
       "album": "PRIMA",
@@ -4331,15 +4317,8 @@
     {
       "song": "Iris",
       "artist": "The Goo Goo Dolls",
-      "album": "Stay with You",
+      "album": "Dizzy up the Girl",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Deck The Hall",
-      "artist": "Nat King Cole",
-      "album": "The Christmas Song",
-      "url": "https://canvaz.scdn.co/upload/artist/7v4imS0moSyGdXyLgVTIV7/video/c75ddc975fbb477e8d047464578f2c19.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4450,7 +4429,7 @@
     {
       "song": "El Teléfono",
       "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
+      "album": "The Bad Boy",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
@@ -4508,13 +4487,6 @@
       "artist": "Olivia Dean",
       "album": "The Art of Loving",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/2c92898d3bcd432abbecf16a85706f90.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "Iris",
-      "artist": "The Goo Goo Dolls",
-      "album": "Dizzy up the Girl",
-      "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4ab38c8ea56645c5ab7d8ebfb5e4edc2.cnvs.mp4",
       "scope": "track"
     },
     {
@@ -4756,13 +4728,6 @@
       "scope": "track"
     },
     {
-      "song": "Hallelujah",
-      "artist": "Pentatonix",
-      "album": "A Pentatonix Christmas",
-      "url": "https://canvaz.scdn.co/upload/artist/26AHtbjWKiwYzsoGoUZq53/video/e2fce84fa9cc48d68093ef0269514b51.cnvs.mp4",
-      "scope": "track"
-    },
-    {
       "song": "Christmas (Baby Please Come Home)",
       "artist": "Mariah Carey",
       "album": "Merry Christmas",
@@ -4991,13 +4956,6 @@
       "artist": "La Factoria, Eddy Lover",
       "album": "Nuevas Metas",
       "url": "https://canvaz.scdn.co/upload/artist/7gR53ad9JjCweCv4f9MWEX/video/fbdf2e79f6824470b7e9b8e36fc76bf3.cnvs.mp4",
-      "scope": "track"
-    },
-    {
-      "song": "El Teléfono",
-      "artist": "Héctor \"El Father\", Wisin & Yandel",
-      "album": "The Bad Boy",
-      "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/b23b719ccbb445188126f29f094d154a.cnvs.mp4",
       "scope": "track"
     },
     {
