@@ -127,6 +127,9 @@ import androidx.lifecycle.compose.currentStateAsState
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private val CinemaDockShape = RoundedCornerShape(28.dp)
 private val CinemaThumbShape = RoundedCornerShape(10.dp)
@@ -162,7 +165,7 @@ internal class PlayerCinemaLyrics(
     val trackId: String,
     val lines: List<LyricLine>,
     val synced: Boolean,
-    val positionMs: Long,
+    val playbackTick: StateFlow<PlayerPlaybackTick>,
     val playbackSpeed: Float,
     val latencyProfiles: LyricsLatencyProfiles
 )
@@ -205,7 +208,7 @@ internal fun PlayerCinemaDeck(
     )
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val showLyrics = lyrics.trackId == track.id && lyrics.lines.isNotEmpty()
-    val drift = animated && isPlaying && !motionSuspended && !showLyrics &&
+    val drift = animated && isPlaying && !motionSuspended &&
         lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
         LocalLevyraVisualCapabilities.current.decorativeMotion
     val motion = if (drift) rememberInfiniteTransition(label = "player-cinema-motion") else null
@@ -462,9 +465,10 @@ internal fun CinemaLyricsStage(
     val offsetMs = lyrics.latencyProfiles.effectiveOffsetMs(lyrics.trackId, route?.stableKey, route?.bluetooth == true)
     val currentOffsetMs by rememberUpdatedState(offsetMs)
     val synced = lyrics.synced
+    val tick by lyrics.playbackTick.collectAsStateWithLifecycle()
     val clock = rememberLyricsPlaybackClock(
         trackKey = lyrics.trackId,
-        reportedPositionMs = lyrics.positionMs,
+        reportedPositionMs = tick.positionMs,
         isPlaying = isPlaying,
         speed = lyrics.playbackSpeed,
         smoothingEnabled = synced && animated

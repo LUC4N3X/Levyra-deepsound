@@ -8974,24 +8974,28 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
             var lastBackgroundUiUpdateMs = 0L
             var lastQueueUpdateMs = 0L
             var lastPlaybackSaveMs = 0L
+            var nextUiTickMs = 0L
             while (isActive && !exitingApplication) {
                 val snapshot = _state.value
                 val current = snapshot.currentTrack
-                val duration = current?.let { effectiveDuration(it) } ?: player.durationMs
-
                 val sponsorMediaKey = current?.id
-                if (
+                val checkSponsorSegments =
                     snapshot.sponsorBlockEnabled &&
                     sponsorSegments.isNotEmpty() &&
-                    sponsorMediaKey != null &&
                     player.isPlaying
-                ) {
+                if (checkSponsorSegments && sponsorMediaKey != null) {
                     sponsorSkipTracker
                         .planSkip(sponsorMediaKey, player.positionMs, sponsorSegments)
                         ?.let(player::seekTo)
                 }
 
                 val nowElapsed = android.os.SystemClock.elapsedRealtime()
+                if (nowElapsed < nextUiTickMs) {
+                    delay(minOf(50L, nextUiTickMs - nowElapsed))
+                    continue
+                }
+                nextUiTickMs = nowElapsed + 500L
+                val duration = current?.let { effectiveDuration(it) } ?: player.durationMs
                 if (listeningSession.listenSessionTrack != null && player.isPlaying && listeningSession.listenTickElapsedMs > 0L) {
                     val delta = nowElapsed - listeningSession.listenTickElapsedMs
                     if (delta in 1..2_000L) listeningSession.listenSessionAccumulatedMs += delta
@@ -9048,9 +9052,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (playbackStateChanged) {
                     updateWidget()
                 }
-                val fastTicker = snapshot.showAmbient ||
-                    (snapshot.sponsorBlockEnabled && sponsorSegments.isNotEmpty() && player.isPlaying)
-                delay(if (fastTicker) 50L else 500L)
+                delay(if (checkSponsorSegments) 50L else 500L)
             }
         }
     }

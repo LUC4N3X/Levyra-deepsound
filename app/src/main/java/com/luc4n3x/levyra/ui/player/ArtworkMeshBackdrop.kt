@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -43,7 +44,6 @@ import com.luc4n3x.levyra.data.ArtworkPaletteCache
 import com.luc4n3x.levyra.data.LevyraArtworkCache
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
-import com.luc4n3x.levyra.ui.artwork.softBlurPixels
 import com.luc4n3x.levyra.ui.preferredPlayerArtworkUrl
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -53,8 +53,7 @@ import kotlin.math.roundToInt
 
 private const val MeshFadeMs = 900
 private const val FadeEdgeSteps = 12
-private const val MeshSoftBlurRadius = 2
-private const val MeshSoftBlurPasses = 2
+private val MeshBlur = 44.dp
 private val MeshScrimBrush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.06f), 1f to Color.Black.copy(alpha = 0.30f))
 
 @Immutable
@@ -102,8 +101,6 @@ private suspend fun loadArtworkMesh(context: Context, url: String, seed: Int): A
         val pixels = IntArray(width * height)
         bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
         buildArtworkMesh(pixels, width, height, seed)?.let { built ->
-            softBlurPixels(built.texels, ArtworkMeshTexture, ArtworkMeshTexture, MeshSoftBlurRadius, MeshSoftBlurPasses)
-            softBlurPixels(built.topEdge, ArtworkMeshTexture, 1, MeshSoftBlurRadius, MeshSoftBlurPasses)
             ArtworkMesh(
                 image = Bitmap.createBitmap(built.texels, ArtworkMeshTexture, ArtworkMeshTexture, Bitmap.Config.ARGB_8888).asImageBitmap(),
                 topEdge = Bitmap.createBitmap(built.topEdge, ArtworkMeshTexture, 1, Bitmap.Config.ARGB_8888).asImageBitmap(),
@@ -140,7 +137,7 @@ internal fun ArtworkMeshBackdrop(mesh: ArtworkMesh?, seam: Dp, topHold: Dp, fall
         shown = next
         incoming = null
     }
-    Canvas(modifier.fillMaxSize().background(fallback)) {
+    Canvas(modifier.fillMaxSize().background(fallback).blur(MeshBlur)) {
         val seamY = seam.toPx().coerceIn(0f, size.height)
         val topHoldY = topHold.toPx().coerceIn(0f, seamY)
         shown?.let { drawArtworkMesh(it, seamY, topHoldY, 1f) }

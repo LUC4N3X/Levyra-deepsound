@@ -57,8 +57,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import androidx.compose.runtime.withFrameMillis
-import kotlinx.coroutines.delay
 import com.luc4n3x.levyra.ui.artwork.rememberArtworkPalette
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -1592,14 +1590,7 @@ private fun SkinSpinningArtwork(
         LocalLevyraVisualCapabilities.current.microMotion &&
         !rememberPowerSaveMode()
     LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
-        val start = rotation.floatValue
-        val startMillis = withFrameMillis { it }
-        while (true) {
-            val now = withFrameMillis { it }
-            rotation.floatValue = miniPlayerSpinAngle(start, now - startMillis)
-            delay(MiniPlayerSpinStepMillis)
-        }
+        if (spinning) runMiniPlayerSpin(rotation)
     }
     Box(modifier.clip(CircleShape).background(PrismAccent.gradient()).padding(2.dp).clip(CircleShape).background(LevyraBlack).padding(1.dp)) {
         Box(Modifier.fillMaxSize().graphicsLayer { rotationZ = rotation.floatValue }.clip(CircleShape)) {

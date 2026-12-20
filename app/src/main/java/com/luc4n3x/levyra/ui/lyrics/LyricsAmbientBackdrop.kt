@@ -94,7 +94,7 @@ fun LyricsAmbientBackdrop(
                 model = request,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                filterQuality = FilterQuality.Low,
+                filterQuality = FilterQuality.High,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {

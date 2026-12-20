@@ -20,6 +20,7 @@ import com.luc4n3x.levyra.ui.LevyraPlayerPane
 import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
 import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 internal enum class PlayerDeckLayout {
     Levyra,
@@ -237,6 +238,15 @@ internal class PlayerLyricsPreview(
     val playbackTick: StateFlow<PlayerPlaybackTick>,
     val onOpen: () -> Unit
 )
+
+@Composable
+internal fun WithPlaybackTick(
+    playbackTick: StateFlow<PlayerPlaybackTick>,
+    content: @Composable (PlayerPlaybackTick) -> Unit
+) {
+    val tick by playbackTick.collectAsStateWithLifecycle()
+    content(tick)
+}
 
 internal val DefaultPlayerVisualMode: PlayerVisualMode = LevyraInterfaceSettings().playerVisualMode
 

@@ -3207,12 +3207,10 @@ fun LevyraApp(
                                 showListeningInsights = state.showListeningInsights,
                                 showListeningRecap = state.showListeningRecap,
                                 showDownloadsFolder = showDownloadsFolder,
-                                showComments = state.youtubeEngagement.comments.visible,
                                 showAlbum = state.showAlbum,
                                 showArtist = state.showArtist,
                                 openPlaylist = state.openPlaylist != null,
                                 playlistHitPreview = state.playlistHitPreview != null,
-                                sharedMediaPreview = state.sharedMediaPreview != null,
                                 moodJourneyOpen = moodJourneyOpen,
                                 musicExperienceOpen = musicExperience != null
                             )

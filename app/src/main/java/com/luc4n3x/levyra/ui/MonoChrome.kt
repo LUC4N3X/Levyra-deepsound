@@ -108,7 +108,6 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 internal object MonoChromeState {
@@ -372,14 +371,7 @@ internal fun MonoMiniArtwork(
         LocalLevyraVisualCapabilities.current.microMotion &&
         !rememberPowerSaveMode()
     LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
-        val start = angle.floatValue
-        val startMillis = androidx.compose.runtime.withFrameMillis { it }
-        while (true) {
-            val now = androidx.compose.runtime.withFrameMillis { it }
-            angle.floatValue = (start + (now - startMillis) * 360f / MonoMiniSpinMs) % 360f
-            delay(MiniPlayerSpinStepMillis)
-        }
+        if (spinning) runMiniPlayerSpin(angle, MonoMiniSpinMs)
     }
     Box(
         modifier.drawBehind {

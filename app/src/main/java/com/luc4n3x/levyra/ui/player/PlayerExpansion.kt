@@ -167,19 +167,17 @@ internal fun playerMotionSuspended(
     showListeningInsights: Boolean,
     showListeningRecap: Boolean,
     showDownloadsFolder: Boolean,
-    showComments: Boolean,
     showAlbum: Boolean,
     showArtist: Boolean,
     openPlaylist: Boolean,
     playlistHitPreview: Boolean,
-    sharedMediaPreview: Boolean,
     moodJourneyOpen: Boolean,
     musicExperienceOpen: Boolean
 ): Boolean {
     val coversPlayer = showLyrics || showQueue || showAmbient || showLyricsStudio ||
         showThemeStudio || showHomeStudio || showJam || showRecognition ||
         showYourSound || showListeningInsights || showListeningRecap ||
-        showDownloadsFolder || showComments || sharedMediaPreview || musicExperienceOpen
+        showDownloadsFolder || musicExperienceOpen
     val detailCoversPlayer = !playerAboveDetail && (
         showAlbum || showArtist || openPlaylist || playlistHitPreview || moodJourneyOpen
         )

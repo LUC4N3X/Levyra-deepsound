@@ -12,7 +12,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
@@ -28,10 +27,9 @@ import androidx.graphics.shapes.toPath
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import com.luc4n3x.levyra.ui.MiniPlayerSpinStepMillis
+import com.luc4n3x.levyra.ui.runMiniPlayerSpin
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
-import kotlinx.coroutines.delay
 
 private const val PlaySpinPeriodDegrees = 30f
 private const val PlaySpinPeriodMillis = 5_200
@@ -171,14 +169,7 @@ private fun rememberSpinningMorphShape(
         LocalLevyraVisualCapabilities.current.decorativeMotion && !powerSave
     val angle = remember(label) { mutableFloatStateOf(0f) }
     LaunchedEffect(spinning, spinDegrees, spinMillis) {
-        if (!spinning) return@LaunchedEffect
-        val start = angle.floatValue
-        val startMillis = withFrameMillis { it }
-        while (true) {
-            val now = withFrameMillis { it }
-            angle.floatValue = (start + (now - startMillis) * spinDegrees / spinMillis) % spinDegrees
-            delay(MiniPlayerSpinStepMillis)
-        }
+        if (spinning) runMiniPlayerSpin(angle, spinMillis, spinDegrees)
     }
     if (!spinning) {
         return remember(morph, progress) { LevyraMorphShape(morph, progress) }

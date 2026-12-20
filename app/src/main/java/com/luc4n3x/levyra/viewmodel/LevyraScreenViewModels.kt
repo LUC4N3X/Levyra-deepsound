@@ -613,13 +613,13 @@ class LibraryViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::li
 }
 
 class PlayerViewModel(root: LevyraViewModel) : LevyraScreenViewModel(root, ::playerProjection) {
-    val playbackTick: StateFlow<PlayerPlaybackTick> = root.state
+    val playbackTick: StateFlow<PlayerPlaybackTick> = stablePlaybackState
         .map { PlayerPlaybackTick(it.positionMs, it.bufferedPositionMs) }
         .distinctUntilChanged()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
-            initialValue = PlayerPlaybackTick(root.state.value.positionMs, root.state.value.bufferedPositionMs)
+            initialValue = PlayerPlaybackTick(stablePlaybackState.value.positionMs, stablePlaybackState.value.bufferedPositionMs)
         )
     fun livePlaybackPositionMs(): Long = root.livePlaybackPositionMs()
     internal val favoriteRadioStations = root.favoriteRadioStations

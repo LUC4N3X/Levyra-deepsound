@@ -97,6 +97,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 
 private val AuraInk = Color.White
 private val AuraInkSoft = Color.White.copy(alpha = 0.64f)
@@ -127,7 +129,7 @@ internal fun PlayerAuraDeck(
     isDownloaded: Boolean,
     isPlaying: Boolean,
     isResolving: Boolean,
-    positionMs: Long,
+    playbackTick: StateFlow<PlayerPlaybackTick>,
     durationMs: Long,
     labels: PlayerControlLabels,
     animated: Boolean,
@@ -145,7 +147,6 @@ internal fun PlayerAuraDeck(
     headlineModifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.background(Color.Black)) {
-        AuraBlurredBackground(artworkUrl = artworkUrl)
         MotionArtworkLayer(
             artwork = motionArtwork,
             enabled = motionEnabled,
@@ -156,7 +157,7 @@ internal fun PlayerAuraDeck(
             livingArtwork = livingArtwork,
             modifier = Modifier.fillMaxSize()
         ) {
-            AuraSharpArtwork(artworkUrl = artworkUrl)
+            AuraStaticArtwork(artworkUrl = artworkUrl)
         }
         Box(modifier = Modifier.fillMaxSize().background(AuraScrim))
         Column(
@@ -187,12 +188,14 @@ internal fun PlayerAuraDeck(
                 modifier = headlineModifier
             )
             Spacer(Modifier.height(14.dp))
-            AuraLine(
-                fraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
-                enabled = durationMs > 0L,
-                onCommit = onSeek
-            )
-            AuraTimes(positionMs = positionMs, durationMs = durationMs)
+            WithPlaybackTick(playbackTick) { tick ->
+                AuraLine(
+                    fraction = if (durationMs > 0L) (tick.positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
+                    enabled = durationMs > 0L,
+                    onCommit = onSeek
+                )
+                AuraTimes(positionMs = tick.positionMs, durationMs = durationMs)
+            }
             Spacer(Modifier.height(10.dp))
             AuraTransport(
                 isPlaying = isPlaying,
@@ -220,28 +223,23 @@ internal fun PlayerAuraDeck(
 }
 
 @Composable
-private fun AuraBlurredBackground(artworkUrl: String) {
+private fun AuraStaticArtwork(artworkUrl: String) {
     val canBlur = LocalLevyraVisualCapabilities.current.heavyBlur &&
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
-    if (!canBlur) return
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-        SeamlessArtworkImage(
-            url = artworkUrl,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    alpha = 0.72f
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
-                .blur(80.dp, BlurredEdgeTreatment.Rectangle)
-        ) {}
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f)))
-    }
-}
-
-@Composable
-private fun AuraSharpArtwork(artworkUrl: String) {
-    Box(modifier = Modifier.fillMaxSize()) {
+        if (canBlur) {
+            SeamlessArtworkImage(
+                url = artworkUrl,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        alpha = 0.72f
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    }
+                    .blur(80.dp, BlurredEdgeTreatment.Rectangle)
+            ) {}
+            Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f)))
+        }
         SeamlessArtworkImage(
             url = artworkUrl,
             modifier = Modifier

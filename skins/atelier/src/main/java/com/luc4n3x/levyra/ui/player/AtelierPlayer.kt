@@ -153,6 +153,8 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 
 private const val SpinDegreesPerSecond = 200f
 private const val SleeveTravelRoll = -6f
@@ -268,7 +270,7 @@ private fun fillRectQuad(out: FloatArray, left: Float, top: Float, right: Float,
 
 @Composable
 internal fun AtelierPlayerScene(
-    track: Track, slots: PlayerDeckSlots, playing: Boolean, progress: Float, hasCanvas: Boolean,
+    track: Track, slots: PlayerDeckSlots, playing: Boolean, playbackTick: StateFlow<PlayerPlaybackTick>, durationMs: Long, hasCanvas: Boolean,
     metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier,
     motionSuspended: Boolean = false
 ) {
@@ -302,13 +304,10 @@ internal fun AtelierPlayerScene(
     val spinDegrees = remember { mutableFloatStateOf(0f) }
     val spinSpeed = remember { Animatable(0f) }
     val arm = remember { Animatable(AtelierDeckGeometry.RestAngle) }
-    val grooveTarget = AtelierDeckGeometry.armAngleForRadius(AtelierDeckGeometry.grooveRadius(progress))
     LaunchedEffect(playing, animated) {
         animateAtelierSpinSpeed(spinSpeed, playing, animated)
     }
-    LaunchedEffect(playing, (grooveTarget * 8f).roundToInt(), animated) {
-        moveAtelierArm(arm, playing, grooveTarget, animated)
-    }
+    AtelierArmFollower(arm, playing, animated, playbackTick, durationMs)
     val clockProvider = AtelierStage.expansion
     val spinMoving by remember { androidx.compose.runtime.derivedStateOf { spinSpeed.value > 0.5f } }
     val spinning = (playing || spinMoving) && animated && !motionSuspended &&
@@ -327,7 +326,7 @@ internal fun AtelierPlayerScene(
             Canvas(Modifier.fillMaxSize()) {
                 drawIntoCanvas { drawAtelierRoom(it.nativeCanvas, renderer, AtelierStage.expansion().coerceIn(0f, 1f), size.width, size.height, toneProvider) }
             }
-            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl, playing = playing, motionSuspended = motionSuspended)
+            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl, motionSuspended)
         }
         Canvas(Modifier.fillMaxSize()) {
             drawAtelierStage(
@@ -441,6 +440,19 @@ private fun bakeAtelierDeckAssets(deckWidthPx: Int, rich: Boolean): AtelierDeckA
 private suspend fun animateAtelierSpinSpeed(spinSpeed: Animatable<Float, AnimationVector1D>, playing: Boolean, animated: Boolean) {
     val target = if (playing && animated) SpinDegreesPerSecond else 0f
     spinSpeed.animateTo(target, tween(if (playing) 620 else 1500, easing = FastOutSlowInEasing))
+}
+
+@Composable
+private fun AtelierArmFollower(
+    arm: Animatable<Float, AnimationVector1D>, playing: Boolean, animated: Boolean,
+    playbackTick: StateFlow<PlayerPlaybackTick>, durationMs: Long
+) {
+    val tick by playbackTick.collectAsStateWithLifecycle()
+    val progress = if (durationMs > 0L) (tick.positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
+    val grooveTarget = AtelierDeckGeometry.armAngleForRadius(AtelierDeckGeometry.grooveRadius(progress))
+    LaunchedEffect(playing, (grooveTarget * 8f).roundToInt(), animated) {
+        moveAtelierArm(arm, playing, grooveTarget, animated)
+    }
 }
 
 private suspend fun moveAtelierArm(arm: Animatable<Float, AnimationVector1D>, playing: Boolean, grooveTarget: Float, animated: Boolean) {
@@ -758,7 +770,7 @@ private fun BoxScope.AtelierSceneTopChrome(
 @Composable
 private fun AtelierSceneProjection(
     track: Track, slots: PlayerDeckSlots, sizePx: Pair<Int, Int>, density: Density, hasCanvas: Boolean, coverUrl: String,
-    playing: Boolean = true, motionSuspended: Boolean = false
+    motionSuspended: Boolean
 ) {
     val wallPx = sizePx.second * 0.205f + sizePx.first * (AtelierDeckGeometry.Aspect + AtelierDeckPlinth)
     val room = AtelierDesign.room
@@ -775,7 +787,7 @@ private fun AtelierSceneProjection(
             slots.stage(track, Modifier.fillMaxSize(), 0.dp)
         } else {
             val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-            val canDrift = LocalAnimationsEnabled.current && playing && !motionSuspended &&
+            val canDrift = LocalAnimationsEnabled.current && !motionSuspended &&
                 lifecycle.isAtLeast(Lifecycle.State.STARTED) &&
                 com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
                 !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()

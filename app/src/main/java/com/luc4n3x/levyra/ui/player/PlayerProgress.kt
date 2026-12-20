@@ -56,7 +56,7 @@ internal fun PlayerProgress(
     style: PlayerProgressStyle = PlayerProgressStyle.Classic
 ) {
     if (PlayerPrismStyle) {
-        PrismSeekbar(positionMs, bufferedPositionMs, durationMs, onSeek, modifier, isPlaying)
+        PrismSeekbar(positionMs, bufferedPositionMs, durationMs, onSeek, modifier, isPlaying, motionActive)
         return
     }
     val context = LocalContext.current.applicationContext

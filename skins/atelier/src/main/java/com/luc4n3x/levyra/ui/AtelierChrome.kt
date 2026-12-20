@@ -153,6 +153,8 @@ internal fun atelierMiniSurface(seed: Color): Color {
     return Color(ColorUtils.HSLToColor(hsl))
 }
 
+private const val AtelierMiniSpinMillis = 1_800
+
 @Composable
 internal fun AtelierMiniSleeve(
     track: Track,
@@ -169,14 +171,7 @@ internal fun AtelierMiniSleeve(
         com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.microMotion &&
         !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
     LaunchedEffect(spinning) {
-        if (!spinning) return@LaunchedEffect
-        val start = rotation.floatValue
-        val startMillis = androidx.compose.runtime.withFrameMillis { it }
-        while (true) {
-            val now = androidx.compose.runtime.withFrameMillis { it }
-            rotation.floatValue = (start + (now - startMillis) * 200f / 1_000f) % 360f
-            kotlinx.coroutines.delay(com.luc4n3x.levyra.ui.MiniPlayerSpinStepMillis)
-        }
+        if (spinning) runMiniPlayerSpin(rotation, AtelierMiniSpinMillis)
     }
     Box(modifier) {
         Canvas(

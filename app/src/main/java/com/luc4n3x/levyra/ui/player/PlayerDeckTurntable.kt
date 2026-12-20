@@ -130,6 +130,8 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlinx.coroutines.launch
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 
 internal object TurntableGeometry {
     const val CenterX = 0.47f
@@ -259,7 +261,7 @@ internal fun PlayerTurntableDeck(
     engagementAvailability: TurntableEngagementAvailability,
     shuffleOn: Boolean,
     repeatMode: RepeatMode,
-    positionMs: Long,
+    playbackTick: StateFlow<PlayerPlaybackTick>,
     durationMs: Long,
     labels: PlayerControlLabels,
     animated: Boolean,
@@ -284,7 +286,6 @@ internal fun PlayerTurntableDeck(
         label = "player-turntable-tone"
     )
     val scrub = remember(track.id) { mutableFloatStateOf(-1f) }
-    val playedFraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val gap = if (compact) LevyraPlayerDesign.SpaceSm else LevyraPlayerDesign.SpaceMd
     var settledEngagementShown by remember { mutableStateOf(false) }
     val engagementShown = turntableEngagementShown(engagementAvailability, settledEngagementShown)
@@ -301,28 +302,31 @@ internal fun PlayerTurntableDeck(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         slots.header()
-        TurntableStage(
-            track = track,
-            slots = slots,
-            tone = tone,
-            surfaces = surfaces,
-            isPlaying = isPlaying,
-            playedFraction = playedFraction,
-            seekable = durationMs > 0L,
-            scrub = scrub,
-            animated = animated,
-            stepDirection = stepDirection,
-            onSeek = onSeek,
-            modifier = turntableStageModifier(scrollable)
-        )
-        TurntableReadout(
-            positionMs = positionMs,
-            durationMs = durationMs,
-            scrubFraction = scrub.floatValue,
-            tone = tone,
-            surfaces = surfaces,
-            compact = compact
-        )
+        val stageModifier = turntableStageModifier(scrollable)
+        WithPlaybackTick(playbackTick) { tick ->
+            TurntableStage(
+                track = track,
+                slots = slots,
+                tone = tone,
+                surfaces = surfaces,
+                isPlaying = isPlaying,
+                playedFraction = if (durationMs > 0L) (tick.positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
+                seekable = durationMs > 0L,
+                scrub = scrub,
+                animated = animated,
+                stepDirection = stepDirection,
+                onSeek = onSeek,
+                modifier = stageModifier
+            )
+            TurntableReadout(
+                positionMs = tick.positionMs,
+                durationMs = durationMs,
+                scrubFraction = scrub.floatValue,
+                tone = tone,
+                surfaces = surfaces,
+                compact = compact
+            )
+        }
         Spacer(Modifier.height(gap))
         TurntableHeadline(
             track = track,

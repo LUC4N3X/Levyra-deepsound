@@ -281,7 +281,7 @@ private fun PlayerArtworkMist(
             contentDescription = null,
             contentScale = ContentScale.Crop,
             colorFilter = colorFilter,
-            filterQuality = FilterQuality.Low,
+            filterQuality = FilterQuality.High,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {

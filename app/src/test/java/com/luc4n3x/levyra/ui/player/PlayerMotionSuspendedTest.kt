@@ -19,12 +19,10 @@ class PlayerMotionSuspendedTest {
         showListeningInsights: Boolean = false,
         showListeningRecap: Boolean = false,
         showDownloadsFolder: Boolean = false,
-        showComments: Boolean = false,
         showAlbum: Boolean = false,
         showArtist: Boolean = false,
         openPlaylist: Boolean = false,
         playlistHitPreview: Boolean = false,
-        sharedMediaPreview: Boolean = false,
         moodJourneyOpen: Boolean = false,
         musicExperienceOpen: Boolean = false
     ) = playerMotionSuspended(
@@ -41,12 +39,10 @@ class PlayerMotionSuspendedTest {
         showListeningInsights = showListeningInsights,
         showListeningRecap = showListeningRecap,
         showDownloadsFolder = showDownloadsFolder,
-        showComments = showComments,
         showAlbum = showAlbum,
         showArtist = showArtist,
         openPlaylist = openPlaylist,
         playlistHitPreview = playlistHitPreview,
-        sharedMediaPreview = sharedMediaPreview,
         moodJourneyOpen = moodJourneyOpen,
         musicExperienceOpen = musicExperienceOpen
     )
@@ -64,7 +60,6 @@ class PlayerMotionSuspendedTest {
         assertTrue(suspended(showLyricsStudio = true))
         assertTrue(suspended(showJam = true))
         assertTrue(suspended(showRecognition = true))
-        assertTrue(suspended(showComments = true))
         assertTrue(suspended(musicExperienceOpen = true))
     }
 
