@@ -3,6 +3,7 @@ package com.luc4n3x.levyra.data.locallibrary
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.charset.StandardCharsets
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -244,6 +245,35 @@ class LocalEmbeddedTagWriterTest {
             assertTrue(LocalDeepTagReader.readTagMap(file)["TITLE"] == "Title")
         } finally {
             file.delete()
+        }
+    }
+
+    @Test
+    fun largeAudioIsCopiedByteForByteAroundRewrittenTags() {
+        val audio = ByteArray(300_001) { (it * 31 + 7).toByte() }
+        val legacy = "TAG".toByteArray(StandardCharsets.ISO_8859_1) + ByteArray(125)
+        val mp3 = rewriteMp3(id3v24(textFrame("TIT2", "Old")) + audio + legacy, edits(title = "New", composer = ""))
+        val tagEnd = 10 + (mp3[6].toInt() shl 21 or (mp3[7].toInt() shl 14) or (mp3[8].toInt() shl 7) or mp3[9].toInt())
+
+        assertTrue(mp3.copyOfRange(tagEnd, tagEnd + audio.size).contentEquals(audio))
+        assertEquals(tagEnd + audio.size + 128, mp3.size)
+
+        val input = File.createTempFile("levyra-tag-input", ".flac")
+        val output = File.createTempFile("levyra-tag-output", ".flac")
+        try {
+            input.writeBytes(
+                "fLaC".toByteArray(StandardCharsets.ISO_8859_1) +
+                    flacBlock(type = 0, last = false, payload = ByteArray(34)) +
+                    flacBlock(type = 4, last = true, payload = vorbisComment("TITLE=Old")) +
+                    audio
+            )
+            assertTrue(LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Flac, edits(title = "New", composer = "")).success)
+            val flac = output.readBytes()
+            assertTrue(flac.copyOfRange(flac.size - audio.size, flac.size).contentEquals(audio))
+            assertTrue(LocalDeepTagReader.readTagMap(output)["TITLE"] == "New")
+        } finally {
+            input.delete()
+            output.delete()
         }
     }
 
