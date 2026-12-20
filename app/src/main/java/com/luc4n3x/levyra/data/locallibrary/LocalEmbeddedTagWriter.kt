@@ -194,10 +194,12 @@ internal object LocalEmbeddedTagWriter {
             if (source.copyOfRange(cursor, minOf(cursor + 4, end)).all { it == 0.toByte() }) break
             val id = String(source, cursor, 4, StandardCharsets.ISO_8859_1)
             if (!validFrameId(id)) break
-            val frameSize = if (version == 4) syncSafeInt(source, cursor + 4) else int32be(source, cursor + 4)
+            val frameSize = if (version == 4) id3v24FrameSize(source, cursor, end) else int32be(source, cursor + 4)
             if (frameSize < 0 || cursor + 10L + frameSize > end) return null
             val frameEnd = cursor + 10 + frameSize
-            frames += Id3Frame(id, source.copyOfRange(cursor, frameEnd))
+            val bytes = source.copyOfRange(cursor, frameEnd)
+            if (version == 4) syncSafe(frameSize).copyInto(bytes, destinationOffset = 4)
+            frames += Id3Frame(id, bytes)
             cursor = frameEnd
         }
         return frames

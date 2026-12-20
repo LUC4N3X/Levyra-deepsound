@@ -212,6 +212,41 @@ class LocalEmbeddedTagWriterTest {
         assertTrue(latin.takeLast(128).toByteArray().toString(StandardCharsets.ISO_8859_1).startsWith("TAGCafé"))
     }
 
+    @Test
+    fun mp3V24WithPlainFrameSizesKeepsTheWholeCover() {
+        val cover = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte()) + ByteArray(200_000) { (0x80 or (it and 0x7F)).toByte() }
+        val apic = byteArrayOf(0) + "image/jpeg".toByteArray() + byteArrayOf(0, 3, 0) + cover
+        val plainApic = "APIC".toByteArray() + int32be(apic.size) + byteArrayOf(0, 0) + apic
+        val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+
+        val output = rewriteMp3(
+            id3v24(concat(plainApic, textFrame("TPE1", "Kept artist"), textFrame("TIT2", "Old"))) + audio,
+            edits(title = "New", composer = "").copy(artist = "Kept artist")
+        )
+        val file = File.createTempFile("levyra-tag-check", ".mp3")
+        try {
+            file.writeBytes(output)
+            assertTrue(LocalDeepTagReader.readEmbeddedArtwork(file).contentEquals(cover))
+            assertTrue(LocalDeepTagReader.read(file).artist.contains("Kept artist"))
+            assertTrue(output.takeLast(4).toByteArray().contentEquals(audio))
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test
+    fun v24FramesWithLengthIndicatorAreRead() {
+        val payload = byteArrayOf(0, 0, 0, 7, 3) + "Title".toByteArray()
+        val frame = "TIT2".toByteArray() + syncSafe(payload.size) + byteArrayOf(0, 3) + payload
+        val file = File.createTempFile("levyra-tag-check", ".mp3")
+        try {
+            file.writeBytes(id3v24(frame) + byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64))
+            assertTrue(LocalDeepTagReader.readTagMap(file)["TITLE"] == "Title")
+        } finally {
+            file.delete()
+        }
+    }
+
     private fun rewriteMp3(source: ByteArray, changed: LocalTagEdits): ByteArray {
         val input = File.createTempFile("levyra-tag-input", ".mp3")
         val output = File.createTempFile("levyra-tag-output", ".mp3")

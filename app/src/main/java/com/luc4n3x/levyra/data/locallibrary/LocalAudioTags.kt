@@ -234,12 +234,13 @@ internal object LocalDeepTagReader {
 
         var payload = ByteArray(size)
         source.readFully(payload)
-        if (header[5].toInt() and 0x80 != 0) payload = deUnsynchronize(payload)
+        val tagUnsynchronized = header[5].toInt() and 0x80 != 0
+        if (tagUnsynchronized && version < 4) payload = deUnsynchronize(payload)
         val cursor = id3FramesStart(payload, version, header[5].toInt() and 0xFF)
         if (version == 2) {
             walkId3v22Frames(payload, cursor, visit)
         } else {
-            walkId3v23PlusFrames(payload, cursor, version, visit)
+            walkId3v23PlusFrames(payload, cursor, version, tagUnsynchronized, visit)
         }
     }
 
@@ -281,20 +282,25 @@ internal object LocalDeepTagReader {
         payload: ByteArray,
         start: Int,
         version: Int,
+        tagUnsynchronized: Boolean,
         visit: (String, ByteArray) -> Unit
     ) {
         var cursor = start
         while (cursor + 10 <= payload.size) {
             val id = ascii(payload, cursor, 4)
             if (!validFrameId(id)) break
-            val frameSize = if (version == 4) syncSafeInt(payload, cursor + 4) else int32be(payload, cursor + 4)
+            val frameSize = if (version == 4) id3v24FrameSize(payload, cursor, payload.size) else int32be(payload, cursor + 4)
             val flags = ((payload[cursor + 8].toInt() and 0xFF) shl 8) or
                 (payload[cursor + 9].toInt() and 0xFF)
             cursor += 10
             if (frameSize <= 0 || cursor + frameSize > payload.size) break
-            var frame = payload.copyOfRange(cursor, cursor + frameSize)
-            if (version == 4 && flags and 0x0002 != 0) frame = deUnsynchronize(frame)
-            visit(id, frame)
+            val unreadable = if (version == 4) ID3V24_COMPRESSED_OR_ENCRYPTED else ID3V23_COMPRESSED_OR_ENCRYPTED
+            if (flags and unreadable == 0) {
+                val lengthPrefix = if (version == 4 && flags and ID3V24_DATA_LENGTH != 0) 4 else 0
+                var frame = payload.copyOfRange((cursor + lengthPrefix).coerceAtMost(cursor + frameSize), cursor + frameSize)
+                if (version == 4 && (tagUnsynchronized || flags and ID3V24_UNSYNCHRONIZED != 0)) frame = deUnsynchronize(frame)
+                visit(id, frame)
+            }
             cursor += frameSize
         }
     }
@@ -1061,3 +1067,29 @@ internal fun LocalMediaEntity.matchesFullTagQuery(query: String): Boolean {
 
 internal fun LocalMediaEntity.isSafeTagEditorFormat(): Boolean =
     LocalEmbeddedTagWriter.formatOf(mimeType, displayName) != LocalEditableTagFormat.Unsupported
+
+internal fun id3v24FrameSize(bytes: ByteArray, frameStart: Int, end: Int): Int {
+    val sizeOffset = frameStart + 4
+    if (sizeOffset + 4 > bytes.size) return -1
+    val raw = (0 until 4).fold(0L) { size, index -> (size shl 8) or (bytes[sizeOffset + index].toLong() and 0xFF) }
+    val syncSafe = (0 until 4).fold(0L) { size, index -> (size shl 7) or (bytes[sizeOffset + index].toLong() and 0x7F) }
+    val plainOnly = (0 until 4).any { bytes[sizeOffset + it].toInt() and 0x80 != 0 }
+    fun fits(size: Long): Boolean {
+        val next = frameStart + 10L + size
+        if (next > end) return false
+        if (next + 4 > end) return true
+        val nextId = String(bytes, next.toInt(), 4, Charsets.ISO_8859_1)
+        return nextId == "\u0000\u0000\u0000\u0000" || nextId.all { it in 'A'..'Z' || it in '0'..'9' }
+    }
+    val size = when {
+        plainOnly -> raw
+        fits(syncSafe) || !fits(raw) -> syncSafe
+        else -> raw
+    }
+    return size.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+}
+
+private const val ID3V24_UNSYNCHRONIZED = 0x0002
+private const val ID3V24_DATA_LENGTH = 0x0001
+private const val ID3V24_COMPRESSED_OR_ENCRYPTED = 0x000C
+private const val ID3V23_COMPRESSED_OR_ENCRYPTED = 0x00C0
