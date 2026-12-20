@@ -1618,8 +1618,9 @@ class OfflineAudioExporter(
         return if (tagResult.success && output.exists() && output.length() > 0L) {
             PreparedAudioFile(output, fileName, container, fileMetadataEmbedded = true)
         } else {
-            runCatching { output.delete() }
-            throw IOException("Unable to embed M4A metadata: ${tagResult.reason}")
+            output.delete()
+            Timber.w("Offline export keeps the file without embedded metadata: %s", tagResult.reason)
+            PreparedAudioFile(input, fileName, container, fileMetadataEmbedded = false)
         }
     }
 
