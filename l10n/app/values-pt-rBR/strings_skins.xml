@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Escala invertida</string>
     <string name="visual_craft_list_animation_only_first">Animar só os primeiros itens</string>
     <string name="visual_craft_list_animation_only_first_subtitle">As linhas que aparecem ao rolar surgem sem animação</string>
+    <string name="visual_craft_motion_presets_subtitle">Escolha um estilo pronto ou ajuste cada detalhe</string>
+    <string name="visual_craft_motion_off">Desligadas</string>
+    <string name="visual_craft_motion_calm">Calmas</string>
+    <string name="visual_craft_motion_standard">Padrão</string>
+    <string name="visual_craft_motion_snappy">Ágeis</string>
+    <string name="visual_craft_motion_custom">Personalizadas</string>
+    <string name="visual_craft_motion_customize">Personalizar</string>
+    <string name="visual_craft_animation_speed">Velocidade das animações</string>
+    <string name="visual_craft_animation_speed_subtitle">Aplicada sobre a velocidade de animação do sistema</string>
+    <string name="visual_craft_animation_speed_slower">Mais lentas</string>
+    <string name="visual_craft_animation_speed_faster">Mais rápidas</string>
     <string name="visual_craft_story_eyebrow">Em reprodução</string>
     <string name="visual_craft_story_preview">Pré-visualização da história</string>
     <string name="visual_craft_story_title">Compartilhar como uma história</string>

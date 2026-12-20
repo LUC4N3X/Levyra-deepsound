@@ -482,7 +482,8 @@ import com.luc4n3x.levyra.data.ArtworkCropPolicy
 import com.luc4n3x.levyra.domain.ArtworkCropMode
 import com.luc4n3x.levyra.ui.i18n.VisualCraftText
 import com.luc4n3x.levyra.ui.i18n.visualCraftCopy
-import com.luc4n3x.levyra.ui.splash.startupAnimationSettingItem
+import com.luc4n3x.levyra.ui.settings.MOTION_CUSTOM_SEARCH_IDS
+import com.luc4n3x.levyra.ui.settings.motionSettingItems
 import androidx.compose.material.icons.rounded.Swipe
 import androidx.compose.material.icons.rounded.SwipeVertical
 import androidx.compose.material.icons.rounded.TouchApp
@@ -18724,6 +18725,7 @@ private fun SettingsOverlay(
         onDispose { batteryLifecycleOwner.lifecycle.removeObserver(observer) }
     }
     var downloadsAdvancedOpen by rememberSaveable { mutableStateOf(false) }
+    var motionCustomOpen by rememberSaveable { mutableStateOf(false) }
     val hubEntrance = remember { Animatable(if (animationsEnabled) 0f else 1f) }
     LaunchedEffect(Unit) { hubEntrance.animateTo(1f, tween(durationMillis = 720, easing = LinearEasing)) }
     val hubEntranceEnabled = !SkinChrome.active && !LevyraIsAtelier && !LevyraIsQobuz && !com.luc4n3x.levyra.ui.theme.LevyraIsMono
@@ -18887,6 +18889,7 @@ private fun SettingsOverlay(
                                     onOpenYoutubeMusic()
                                 } else {
                                     if (result.id in DOWNLOADS_ADVANCED_SEARCH_IDS) downloadsAdvancedOpen = true
+                                    if (result.id in MOTION_CUSTOM_SEARCH_IDS) motionCustomOpen = true
                                     settingsSearchFocusTitle = result.title
                                     activeCategory = result.categoryId
                                 }
@@ -19091,17 +19094,15 @@ private fun SettingsOverlay(
                                 )
                             }
                             })
-                            item {
-                                SettingsToggle(
-                                    icon = Icons.Rounded.Bolt,
-                                    title = strings.animations,
-                                    subtitle = strings.animationsSubtitle,
-                                    checked = animationsEnabled,
-                                    onCheckedChange = onAnimations
-                                )
-                            }
-                            startupAnimationSettingItem(strings, interfaceSettings, onInterfaceSettings)
-                            listEntranceSettingItems(strings, interfaceSettings, onInterfaceSettings)
+                            motionSettingItems(
+                                strings = strings,
+                                animationsEnabled = animationsEnabled,
+                                interfaceSettings = interfaceSettings,
+                                customOpen = motionCustomOpen,
+                                onCustomOpen = { motionCustomOpen = it },
+                                onAnimations = onAnimations,
+                                onInterfaceSettings = onInterfaceSettings
+                            )
                             tvModeSettingItem(strings, interfaceSettings, tvModeSettingShown, onInterfaceSettings)
                             item {
                                 SettingsChoiceRow(

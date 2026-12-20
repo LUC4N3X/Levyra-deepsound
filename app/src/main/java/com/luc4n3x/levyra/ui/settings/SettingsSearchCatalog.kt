@@ -95,6 +95,7 @@ private fun MutableList<SettingsSearchEntry>.appearanceEntries(strings: LevyraSt
     entry("design.icon_studio", strings.iconStudioCopy[IconStudioText.Title], strings.iconStudioCopy[IconStudioText.Intro], "icon app icon launcher home screen minimal", categories.design)
     entry("design.app_font", strings.appFont, strings.appFontSubtitle, "font typography text", categories.design)
     entry("design.animations", strings.animations, strings.animationsSubtitle, "animation motion", categories.design)
+    entry("design.animation_speed", strings.visualCraftCopy[VisualCraftText.AnimationSpeed], strings.visualCraftCopy[VisualCraftText.AnimationSpeedSubtitle], "animation speed motion fast slow transitions", categories.design)
     entry("design.startup_animation", strings.visualCraftCopy[VisualCraftText.StartupAnimation], strings.visualCraftCopy[VisualCraftText.StartupAnimationSubtitle], "startup splash launch logo intro", categories.design)
     entry("design.visual_performance", strings.visualPerformance, strings.visualPerformanceFullSubtitle, "${strings.visualPerformanceAuto} ${strings.visualPerformanceSmooth} performance fps", categories.design)
     entry("design.liquid_glass", strings.liquidGlass, strings.liquidGlassSubtitle, "glass blur transparency", categories.design)

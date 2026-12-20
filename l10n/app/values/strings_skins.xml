@@ -1004,6 +1004,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Reverse scale</string>
     <string name="visual_craft_list_animation_only_first">Animate only first items</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rows revealed while scrolling appear without animation</string>
+    <string name="visual_craft_motion_presets_subtitle">Pick a ready-made feel or tune every detail</string>
+    <string name="visual_craft_motion_off">Off</string>
+    <string name="visual_craft_motion_calm">Calm</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Snappy</string>
+    <string name="visual_craft_motion_custom">Custom</string>
+    <string name="visual_craft_motion_customize">Customize</string>
+    <string name="visual_craft_animation_speed">Animation speed</string>
+    <string name="visual_craft_animation_speed_subtitle">Works on top of the system animation speed</string>
+    <string name="visual_craft_animation_speed_slower">Slower</string>
+    <string name="visual_craft_animation_speed_faster">Faster</string>
     <string name="visual_craft_story_eyebrow">Now playing</string>
     <string name="visual_craft_story_preview">Story preview</string>
     <string name="visual_craft_story_title">Share as a story</string>

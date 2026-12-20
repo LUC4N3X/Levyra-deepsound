@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Odwrócone skalowanie</string>
     <string name="visual_craft_list_animation_only_first">Animuj tylko pierwsze elementy</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Wiersze odsłaniane podczas przewijania pojawiają się bez animacji</string>
+    <string name="visual_craft_motion_presets_subtitle">Wybierz gotowy styl lub dopracuj każdy szczegół</string>
+    <string name="visual_craft_motion_off">Wyłączone</string>
+    <string name="visual_craft_motion_calm">Spokojne</string>
+    <string name="visual_craft_motion_standard">Standardowe</string>
+    <string name="visual_craft_motion_snappy">Żwawe</string>
+    <string name="visual_craft_motion_custom">Własne</string>
+    <string name="visual_craft_motion_customize">Dostosuj</string>
+    <string name="visual_craft_animation_speed">Szybkość animacji</string>
+    <string name="visual_craft_animation_speed_subtitle">Działa dodatkowo do systemowej szybkości animacji</string>
+    <string name="visual_craft_animation_speed_slower">Wolniej</string>
+    <string name="visual_craft_animation_speed_faster">Szybciej</string>
     <string name="visual_craft_story_eyebrow">Teraz odtwarzane</string>
     <string name="visual_craft_story_preview">Podgląd relacji</string>
     <string name="visual_craft_story_title">Udostępnij jako relację</string>

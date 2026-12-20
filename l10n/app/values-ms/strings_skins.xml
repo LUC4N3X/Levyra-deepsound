@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Skala songsang</string>
     <string name="visual_craft_list_animation_only_first">Animasikan item awal sahaja</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Baris yang muncul semasa menatal dipaparkan tanpa animasi</string>
+    <string name="visual_craft_motion_presets_subtitle">Pilih gaya sedia ada atau laraskan setiap butiran</string>
+    <string name="visual_craft_motion_off">Mati</string>
+    <string name="visual_craft_motion_calm">Tenang</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Pantas</string>
+    <string name="visual_craft_motion_custom">Tersuai</string>
+    <string name="visual_craft_motion_customize">Suaikan</string>
+    <string name="visual_craft_animation_speed">Kelajuan animasi</string>
+    <string name="visual_craft_animation_speed_subtitle">Digunakan di atas kelajuan animasi sistem</string>
+    <string name="visual_craft_animation_speed_slower">Lebih perlahan</string>
+    <string name="visual_craft_animation_speed_faster">Lebih laju</string>
     <string name="visual_craft_story_eyebrow">Sedang dimainkan</string>
     <string name="visual_craft_story_preview">Pratonton cerita</string>
     <string name="visual_craft_story_title">Kongsi sebagai cerita</string>

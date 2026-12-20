@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Käänteinen skaalaus</string>
     <string name="visual_craft_list_animation_only_first">Animoi vain ensimmäiset kohteet</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Vierittäessä esiin tulevat rivit näkyvät ilman animaatiota</string>
+    <string name="visual_craft_motion_presets_subtitle">Valitse valmis tyyli tai säädä jokainen yksityiskohta</string>
+    <string name="visual_craft_motion_off">Pois</string>
+    <string name="visual_craft_motion_calm">Rauhalliset</string>
+    <string name="visual_craft_motion_standard">Vakio</string>
+    <string name="visual_craft_motion_snappy">Napakat</string>
+    <string name="visual_craft_motion_custom">Mukautetut</string>
+    <string name="visual_craft_motion_customize">Mukauta</string>
+    <string name="visual_craft_animation_speed">Animaatioiden nopeus</string>
+    <string name="visual_craft_animation_speed_subtitle">Vaikuttaa järjestelmän animaationopeuden lisäksi</string>
+    <string name="visual_craft_animation_speed_slower">Hitaammin</string>
+    <string name="visual_craft_animation_speed_faster">Nopeammin</string>
     <string name="visual_craft_story_eyebrow">Nyt soi</string>
     <string name="visual_craft_story_preview">Tarinan esikatselu</string>
     <string name="visual_craft_story_title">Jaa tarinana</string>

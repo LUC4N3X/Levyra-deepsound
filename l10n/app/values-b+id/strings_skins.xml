@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Skala terbalik</string>
     <string name="visual_craft_list_animation_only_first">Animasikan hanya item awal</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Baris yang muncul saat menggulir tampil tanpa animasi</string>
+    <string name="visual_craft_motion_presets_subtitle">Pilih gaya siap pakai atau atur setiap detail</string>
+    <string name="visual_craft_motion_off">Mati</string>
+    <string name="visual_craft_motion_calm">Tenang</string>
+    <string name="visual_craft_motion_standard">Standar</string>
+    <string name="visual_craft_motion_snappy">Gesit</string>
+    <string name="visual_craft_motion_custom">Kustom</string>
+    <string name="visual_craft_motion_customize">Sesuaikan</string>
+    <string name="visual_craft_animation_speed">Kecepatan animasi</string>
+    <string name="visual_craft_animation_speed_subtitle">Berlaku di atas kecepatan animasi sistem</string>
+    <string name="visual_craft_animation_speed_slower">Lebih lambat</string>
+    <string name="visual_craft_animation_speed_faster">Lebih cepat</string>
     <string name="visual_craft_story_eyebrow">Sedang diputar</string>
     <string name="visual_craft_story_preview">Pratinjau story</string>
     <string name="visual_craft_story_title">Bagikan sebagai story</string>

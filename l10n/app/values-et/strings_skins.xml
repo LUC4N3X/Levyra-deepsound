@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Vastupidine suurendus</string>
     <string name="visual_craft_list_animation_only_first">Animeeri ainult esimesi üksusi</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Kerimisel nähtavale tulevad read ilmuvad animatsioonita</string>
+    <string name="visual_craft_motion_presets_subtitle">Vali valmis stiil või häälesta iga detail</string>
+    <string name="visual_craft_motion_off">Väljas</string>
+    <string name="visual_craft_motion_calm">Rahulikud</string>
+    <string name="visual_craft_motion_standard">Tavalised</string>
+    <string name="visual_craft_motion_snappy">Kiired</string>
+    <string name="visual_craft_motion_custom">Kohandatud</string>
+    <string name="visual_craft_motion_customize">Kohanda</string>
+    <string name="visual_craft_animation_speed">Animatsioonide kiirus</string>
+    <string name="visual_craft_animation_speed_subtitle">Rakendub süsteemi animatsioonikiiruse peale</string>
+    <string name="visual_craft_animation_speed_slower">Aeglasemalt</string>
+    <string name="visual_craft_animation_speed_faster">Kiiremini</string>
     <string name="visual_craft_story_eyebrow">Praegu mängib</string>
     <string name="visual_craft_story_preview">Loo eelvaade</string>
     <string name="visual_craft_story_title">Jaga loona</string>

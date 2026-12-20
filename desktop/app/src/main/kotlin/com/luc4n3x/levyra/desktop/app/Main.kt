@@ -26,7 +26,10 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
-import androidx.compose.ui.window.application
+import androidx.compose.ui.window.awaitApplication
+import androidx.compose.runtime.SideEffect
+import kotlinx.coroutines.runBlocking
+import kotlin.system.exitProcess
 import androidx.compose.ui.window.rememberWindowState
 import coil3.ImageLoader
 import coil3.annotation.ExperimentalCoilApi
@@ -71,8 +74,9 @@ fun main(args: Array<String>) {
     DesktopCrashHandler.install()
     val initialPayload = DesktopLinkRouter.launchPayload(args)
     val instanceManager = DesktopInstanceManager.acquire(initialPayload) ?: return
+    val motionScale = DesktopMotionScale()
 
-    application {
+    runBlocking(motionScale) { awaitApplication {
         val container = remember { AppContainer() }
         val lifecycleScope = rememberCoroutineScope()
         var quitting by remember { mutableStateOf(false) }
@@ -95,6 +99,7 @@ fun main(args: Array<String>) {
         var restorePulse by remember { mutableIntStateOf(0) }
         val trayAvailable = remember { !java.awt.GraphicsEnvironment.isHeadless() && java.awt.SystemTray.isSupported() }
         val settings by container.settingsStore.settings.collectAsState()
+        SideEffect { motionScale.follow(settings) }
         val termsPending = legalTermsRequired(settings.termsAcceptedVersion)
         val library by container.libraryStore.library.collectAsState()
         val chromePlaybackFlow = remember(container) {
@@ -209,7 +214,7 @@ fun main(args: Array<String>) {
             onDispose { mediaKeys?.stop(); linuxMedia?.close() }
         }
 
-        val activeStrings = strings ?: return@application
+        val activeStrings = strings ?: return@awaitApplication
         val selectedAppIcon = LevyraAppIcon.fromId(settings.appIcon)
         val appIcon = levyraAppIconPainter(selectedAppIcon)
         LaunchedEffect(container, selectedAppIcon) {
@@ -349,7 +354,8 @@ fun main(args: Array<String>) {
                 onClose = { miniPlayerVisible = false }
             )
         }
-    }
+    } }
+    exitProcess(0)
 }
 
 @Composable

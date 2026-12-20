@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Αντίστροφη κλιμάκωση</string>
     <string name="visual_craft_list_animation_only_first">Κίνηση μόνο στα πρώτα στοιχεία</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Οι γραμμές που εμφανίζονται κατά την κύλιση έρχονται χωρίς κίνηση</string>
+    <string name="visual_craft_motion_presets_subtitle">Επιλέξτε έτοιμο στιλ ή ρυθμίστε κάθε λεπτομέρεια</string>
+    <string name="visual_craft_motion_off">Ανενεργές</string>
+    <string name="visual_craft_motion_calm">Ήρεμες</string>
+    <string name="visual_craft_motion_standard">Τυπικές</string>
+    <string name="visual_craft_motion_snappy">Γρήγορες</string>
+    <string name="visual_craft_motion_custom">Προσαρμοσμένες</string>
+    <string name="visual_craft_motion_customize">Προσαρμογή</string>
+    <string name="visual_craft_animation_speed">Ταχύτητα κινήσεων</string>
+    <string name="visual_craft_animation_speed_subtitle">Εφαρμόζεται πάνω από την ταχύτητα κινήσεων του συστήματος</string>
+    <string name="visual_craft_animation_speed_slower">Πιο αργά</string>
+    <string name="visual_craft_animation_speed_faster">Πιο γρήγορα</string>
     <string name="visual_craft_story_eyebrow">Αναπαράγεται τώρα</string>
     <string name="visual_craft_story_preview">Προεπισκόπηση ιστορίας</string>
     <string name="visual_craft_story_title">Κοινοποίηση ως ιστορία</string>

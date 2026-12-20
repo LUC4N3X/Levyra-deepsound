@@ -10,7 +10,9 @@ enum class VisualCraftText {
     StartupAnimation, StartupAnimationSubtitle,
     ListAnimation, ListAnimationSubtitle, ListAnimationDefault, ListAnimationNone, ListAnimationScale,
     ListAnimationFade, ListAnimationRise, ListAnimationFromLeft, ListAnimationFromRight, ListAnimationReverseScale,
-    ListAnimationOnlyFirst, ListAnimationOnlyFirstSubtitle
+    ListAnimationOnlyFirst, ListAnimationOnlyFirstSubtitle,
+    MotionPresetsSubtitle, MotionOff, MotionCalm, MotionStandard, MotionSnappy, MotionCustom, MotionCustomize,
+    AnimationSpeed, AnimationSpeedSubtitle, AnimationSpeedSlower, AnimationSpeedFaster
 }
 
 class VisualCraftCopy internal constructor(private val texts: Map<VisualCraftText, String>) {

@@ -111,7 +111,7 @@ class LevyraPreferencesStoreTest {
         )
         val saved = LevyraInterfaceSettings(
             skin = com.luc4n3x.levyra.domain.LevyraSkin.Prism,
-            prism = prism, playerVisualMode = PlayerVisualMode.Flow, pureBlack = true, startupAnimation = false,
+            prism = prism, playerVisualMode = PlayerVisualMode.Flow, pureBlack = true, startupAnimation = false, animationSpeed = 0.75f,
             listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.ReverseScale, listEntranceOnlyFirst = true,
             tvMode = com.luc4n3x.levyra.domain.LevyraTvMode.Never
         )
@@ -124,6 +124,7 @@ class LevyraPreferencesStoreTest {
         assertEquals(PlayerVisualMode.Flow, reopen().interfaceSettings().playerVisualMode)
         assertTrue(reopen().interfaceSettings().pureBlack)
         assertFalse(reopen().interfaceSettings().startupAnimation)
+        assertEquals(0.75f, reopen().interfaceSettings().animationSpeed)
     }
 
     @Test
