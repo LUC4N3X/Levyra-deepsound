@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T06:28:09Z",
+  "generatedAt": "2026-12-20T12:23:50Z",
   "collections": [
     {
       "id": "top-50-it",
@@ -308,6 +308,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -325,6 +331,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -348,12 +360,6 @@
           },
           "durationMs": 211250,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "iAq2Kk5lu3c",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCcVStX6y07F8-euPi0A7hLA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f3a372869f049effdc61ccbf"
         },
         {
@@ -662,7 +668,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -784,12 +790,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -973,12 +973,6 @@
           },
           "durationMs": 174866,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "zS9JZEO8NLQ",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCcVStX6y07F8-euPi0A7hLA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f3a372869f049effdc61ccbf"
         },
         {
@@ -1102,6 +1096,12 @@
           },
           "durationMs": 190588,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "S5yFh0ujK10",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCG8dba9iFwcp5UYB76Eu3gA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02106c24b2e7323189f68e8a4c"
         },
         {
@@ -1187,6 +1187,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -1305,14 +1311,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -1389,14 +1387,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -1414,6 +1404,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -1431,12 +1427,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -1480,7 +1470,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -1491,7 +1481,7 @@
         },
         {
           "position": 17,
-          "id": "levyra-b064b401f1f6a91394f5",
+          "id": "levyra-eecde1c2665ccdfa5d2b",
           "title": "Mistletoe",
           "artists": [
             {
@@ -1499,7 +1489,7 @@
             }
           ],
           "album": {
-            "name": "Under The Mistletoe (Deluxe Edition)",
+            "name": "Under The Mistletoe",
             "releaseDate": "2011-01-01"
           },
           "durationMs": 182946,
@@ -1512,7 +1502,7 @@
             "confidence": 100,
             "artistBrowseId": "UCGvj8kfUV5Q6lzECIrGY19g"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02af0aff7f601df9ed6d2d531d"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02150735e299793260f515b194"
         },
         {
           "position": 18,
@@ -1726,12 +1716,6 @@
           },
           "durationMs": 175333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "BtdEufWBDo8",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC3BuiU3nA2hT9Fq0ekBIcuQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028004cd6b343732b0e1e666f5"
         },
         {
@@ -1749,12 +1733,6 @@
           },
           "durationMs": 231746,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "xukbqwRuN5w",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCecnyZYofHiBVDJpx1XNYOQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028606848da949bbaddf447d87"
         },
         {
@@ -1820,6 +1798,12 @@
           },
           "durationMs": 166963,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "pOz5wfCnEMw",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC_DRP-u7c3iOwytg4-ddifw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a1a04f5b1f06b342028e9a09"
         },
         {
@@ -2105,8 +2089,8 @@
         },
         {
           "position": 46,
-          "id": "levyra-15fb1ade368e6eba8e76",
-          "title": "You Make It Feel Like Christmas (feat. Blake Shelton)",
+          "id": "levyra-89786fc3a3f363374ffe",
+          "title": "You Make It Feel Like Christmas (with Blake Shelton)",
           "artists": [
             {
               "name": "Gwen Stefani"
@@ -2116,18 +2100,12 @@
             }
           ],
           "album": {
-            "name": "You Make It Feel Like Christmas",
-            "releaseDate": "2017-10-06"
+            "name": "You Make It Feel Like Christmas (Deluxe Edition - 2020)",
+            "releaseDate": "2020-10-23"
           },
           "durationMs": 156773,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "foazQajBRIc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCAuQUWRAPnCVryLUuPbMphg"
-          },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f1ead165a7504b97e66ea7c4"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027b66011c60568cca5a2da9f5"
         },
         {
           "position": 47,
@@ -2314,6 +2292,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -2414,6 +2398,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -2448,12 +2438,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -2491,6 +2475,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -2508,14 +2500,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -2598,12 +2582,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -2661,14 +2639,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -2687,7 +2657,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -2872,14 +2842,6 @@
           },
           "durationMs": 223720,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "4TP7X5nDBPI",
-            "audioConfidence": 100,
-            "videoId": "PTslBTBl1X8",
-            "videoConfidence": 99,
-            "confidence": 100,
-            "artistBrowseId": "UCTiZm7SEm4wYHDuT6qYmxlw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02758f4d7a3f9e85e7f54c9342"
         },
         {
@@ -3268,12 +3230,6 @@
           },
           "durationMs": 153099,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "4OTvCzGChJE",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCz51ZodJbYUNfkdPHOjJKKw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024601ead4fc2b9b65627b8298"
         },
         {
@@ -3742,12 +3698,6 @@
           },
           "durationMs": 159840,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "XQVq2I8nngY",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -4507,6 +4457,12 @@
           },
           "durationMs": 151048,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "OI-ofZNs5js",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCVcoqmzOo3QmzMdf8InN_Tw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ca4982d10588f35750f07a7d"
         },
         {
@@ -4706,12 +4662,6 @@
           },
           "durationMs": 169586,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "IO_GLvVB5Vc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCYDzQWGEXMMdqIjGb2DEjBw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02aba4577db2879cde6f4c70ba"
         },
         {
@@ -5170,6 +5120,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -5333,6 +5291,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -5806,12 +5770,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -5871,6 +5829,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -5960,7 +5924,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -6001,6 +5965,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -6086,11 +6056,19 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
           "position": 18,
-          "id": "levyra-711c3a6f9780e85ab6b0",
+          "id": "levyra-ea98df2d850a50c74537",
           "title": "In der Weihnachtsbäckerei",
           "artists": [
             {
@@ -6098,12 +6076,12 @@
             }
           ],
           "album": {
-            "name": "In der Weihnachtsbäckerei",
-            "releaseDate": "2012-01-01"
+            "name": "Winterkinder ...auf der Suche nach Weihnachten",
+            "releaseDate": "1987-01-01"
           },
-          "durationMs": 172680,
+          "durationMs": 172906,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c6b73f9c80a6b5f2b84b614f"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0220a3bdc06fdf5de1ef88e0ce"
         },
         {
           "position": 19,
@@ -6299,12 +6277,6 @@
           },
           "durationMs": 154693,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "SyQ-7Vny-vg",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCE7_p3lcXA-YXRZp2PjrgYw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0297702f483912e125848da621"
         },
         {
@@ -6418,14 +6390,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -6483,12 +6447,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -7572,12 +7530,6 @@
           },
           "durationMs": 133563,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "9eWo9z6zUi0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC9-9vwb1adgdq2VlZfXVeGw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024b475e7b048541cd6fcc3bdc"
         },
         {
@@ -7769,12 +7721,6 @@
           },
           "durationMs": 135226,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "Ww1e3TksvPk",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UClG_7_PRAIW6VeGCbeA2U0w"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027f267127d3fd0ad1126b4226"
         },
         {
@@ -7818,12 +7764,6 @@
           },
           "durationMs": 127161,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "QEfoiY_ki5o",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCFxRv6UVAdDTiOxtTA2uSIA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028e81e4e067ee4858ad3f79d1"
         },
         {
@@ -8032,12 +7972,6 @@
           },
           "durationMs": 178882,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "x-fBZopZ_ZI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCffWjqUO0JDOvH_F05qF4JA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020d5f00c853be5debb5eba851"
         },
         {
@@ -8518,12 +8452,6 @@
           },
           "durationMs": 147200,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "8QlDHUi2Mw4",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC5TYeA9Hw3L5VlZYtMt3pqg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0238ccaf860a6c35e2e3f8a0a7"
         },
         {
@@ -8672,14 +8600,6 @@
           },
           "durationMs": 198058,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "-bIE7hduGkM",
-            "audioConfidence": 100,
-            "videoId": "Xs31-zaz5dc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCHqMn3yv_kft6-kpbiMgDoA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020c3ba1d7cd1468c7e5a2ddda"
         },
         {
@@ -8869,12 +8789,6 @@
           },
           "durationMs": 225880,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "sD9UX5_GiUc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCxTyOt1nVVexDlQub6kvvNQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020697c8807331635b1ca25e84"
         },
         {
@@ -9012,12 +8926,6 @@
           },
           "durationMs": 197007,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "A0H_z03_6CU",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCzmabbKsmXlWnI9N2kKQ4lA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a9e6a250ea86a8f387873ef9"
         },
         {
@@ -9035,12 +8943,6 @@
           },
           "durationMs": 186360,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "nlrHL6wGups",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6WOKGoIqmQOmPy--pkKe4Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e3dd9f273535e21ed496b58b"
         },
         {
@@ -9580,6 +9482,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -9631,6 +9539,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -9648,14 +9562,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -9673,12 +9579,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -9696,6 +9596,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -9731,7 +9639,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -9823,12 +9731,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -10079,14 +9981,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -10261,12 +10155,6 @@
           },
           "durationMs": 245693,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "vsdFDqU-7oU",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCgMC8ubnWVkb0th05UiEtCA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a90379a9b5dd172eb0c756d1"
         },
         {
@@ -10358,12 +10246,6 @@
           },
           "durationMs": 231746,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "xukbqwRuN5w",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCecnyZYofHiBVDJpx1XNYOQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028606848da949bbaddf447d87"
         },
         {
@@ -10460,7 +10342,7 @@
         },
         {
           "position": 47,
-          "id": "levyra-ef444afbdd8812785bd5",
+          "id": "levyra-35844a86b63c91c223c1",
           "title": "Man I Need",
           "artists": [
             {
@@ -10468,12 +10350,12 @@
             }
           ],
           "album": {
-            "name": "Man I Need",
-            "releaseDate": "2025-08-15"
+            "name": "The Art of Loving",
+            "releaseDate": "2025-09-26"
           },
           "durationMs": 184000,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e3d69e17dde129037a1f09e2"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029a336bfb6d40bbd90a507417"
         },
         {
           "position": 48,
@@ -10673,6 +10555,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -10707,6 +10595,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -10750,12 +10644,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -10909,12 +10797,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -10932,14 +10814,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -10958,7 +10832,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -11398,14 +11272,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -11984,6 +11850,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -12067,12 +11939,6 @@
           },
           "durationMs": 157834,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "5xzcm_LaZdg",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCUfYDPYsR_AVR8cvcIB_YDA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f5dfd46cd0ec08e56179f638"
         },
         {
@@ -12107,6 +11973,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -12415,12 +12287,6 @@
           },
           "durationMs": 183439,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "qlBd6QFKHr0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCUfYDPYsR_AVR8cvcIB_YDA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c3d0e502fcd62f4c0841b16a"
         },
         {
@@ -12899,7 +12765,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -13966,12 +13832,6 @@
           },
           "durationMs": 224640,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oHJhF1yzAco",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC3Djd6gmdl76YuSiPEFn1nA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f7611064ebf5031f9c335c54"
         },
         {
@@ -14093,12 +13953,6 @@
           },
           "durationMs": 290333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "mga06aF8qew",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UColuxD90ufJykDZ8cVhAV5A"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027e60c24ad1a05a173534f0e5"
         },
         {
@@ -14116,11 +13970,17 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
           "position": 5,
-          "id": "levyra-fd40ce08a4fd52c67980",
+          "id": "levyra-aa8d0e536c168fddae37",
           "title": "Feliz Navidad",
           "artists": [
             {
@@ -14129,11 +13989,11 @@
           ],
           "album": {
             "name": "Feliz Navidad",
-            "releaseDate": "2002-09-24"
+            "releaseDate": "2006"
           },
-          "durationMs": 181794,
+          "durationMs": 182066,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ddf52275ffabcc1151c65cae"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022ac93e41d74e138cf5740b9e"
         },
         {
           "position": 6,
@@ -14265,6 +14125,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -14300,7 +14166,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -14615,6 +14481,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -14657,12 +14531,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -14816,12 +14684,6 @@
           },
           "durationMs": 161293,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "UNF8fVMbJyE",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCVmNVCMYZYoYn1_iCxxD5BQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ab42679cd5110ef62c44971e"
         },
         {
@@ -14862,14 +14724,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -14999,12 +14853,6 @@
           },
           "durationMs": 160333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "utGFf0VO1O0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCVmNVCMYZYoYn1_iCxxD5BQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ab42679cd5110ef62c44971e"
         },
         {
@@ -15085,12 +14933,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         }
       ]
@@ -15263,12 +15105,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -15377,12 +15213,6 @@
           },
           "durationMs": 294626,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "dHnjZw9K0do",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCioxdHx_TJta-YnNATer3vw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e025be5025443e7cd084ac2f8a7"
         },
         {
@@ -15434,6 +15264,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -15454,6 +15290,12 @@
           },
           "durationMs": 204240,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "o3HtMgfCJKs",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCBOsxClxhnKcKmvJDCUmr5Q"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c3e393ed3d7caaf3ef2b9ef3"
         },
         {
@@ -15471,6 +15313,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -15512,7 +15360,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -15975,14 +15823,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -16017,6 +15857,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -16291,6 +16139,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -16440,6 +16294,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -16803,7 +16663,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -16827,12 +16687,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -17720,6 +17574,12 @@
           },
           "durationMs": 195789,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "nF8tpNRO89I",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCEu1MLny5crjlbBtuoVlK6Q"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0238898009d002b12da70ea103"
         },
         {
@@ -17740,12 +17600,6 @@
           },
           "durationMs": 243216,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "iB19IUDzsZg",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCq9AyCFPCQdCPvTV1FF1EJg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f11c6591539f00f15400e828"
         },
         {
@@ -18013,14 +17867,6 @@
           },
           "durationMs": 186240,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "JXAh7591pLo",
-            "audioConfidence": 100,
-            "videoId": "iHRDPJh-DAA",
-            "videoConfidence": 96,
-            "confidence": 100,
-            "artistBrowseId": "UCyfGeZjxrFZrSAL-f_G3zeQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e023f5930956f09d8e720087d56"
         },
         {
@@ -18213,6 +18059,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -18240,7 +18092,6 @@
       "market": "RU",
       "title": "Top 50 Россия",
       "description": "Most popular songs in Russia.",
-      "artworkUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cf82bc59cc189c089641f76b8",
       "totalSourceItems": 313,
       "tracks": [
         {
@@ -18310,6 +18161,12 @@
           },
           "durationMs": 140806,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "_QLZBF_v3HA",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UChCdZyKChG9-zIaMbVgul6A"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02970052f75dcdcdb1f416355b"
         },
         {
@@ -18456,6 +18313,12 @@
           },
           "durationMs": 169714,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "eNOWGn5XXRc",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC6_Ano4w7Ky_CYQHtEC_qmQ"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02343ec3969d6a9b6043f4024f"
         },
         {
@@ -18522,6 +18385,12 @@
           },
           "durationMs": 195611,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "SE9oY62Z8_k",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCTovrJXOehv3K8dfcUjal9Q"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f2b13c0ce6cf78f107fe9d7c"
         },
         {
@@ -18699,12 +18568,6 @@
           },
           "durationMs": 129230,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "qiPlX_dEgPE",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCIpOl-_M89Z1BoCOXrr4q9Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028dd0033ef40f6c4abdd360c0"
         },
         {
@@ -18779,6 +18642,12 @@
           },
           "durationMs": 139800,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "SwNErSAdJsA",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCJQNEMBRHN0QgBK6keAzdlw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02aa98b01a41aac54abdd237a2"
         },
         {
@@ -18868,12 +18737,6 @@
           },
           "durationMs": 133995,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "IGmYmNIrmfg",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UClerF4C1oBcAM5Pvh54ndXg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0256c8d488895d35036081a1f1"
         },
         {
@@ -18963,12 +18826,6 @@
           },
           "durationMs": 198139,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "1gkLM0CQI-o",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCD1FwB3qZO85704DLapIq3Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0209d04a934238b53442e71b1d"
         },
         {
@@ -19126,6 +18983,12 @@
           },
           "durationMs": 118129,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "qtN_LlQWknM",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCoYSUjqFPZjzO5FvfGApxOA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02eb6de4f20a114bebd7a29da5"
         },
         {
@@ -19163,6 +19026,12 @@
           },
           "durationMs": 130562,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "WL-A4PV2rD8",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCAVxOGpfeZ9JO2586H4fCsg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02663d7be65d53187537df128c"
         },
         {
@@ -19534,12 +19403,6 @@
           },
           "durationMs": 153230,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "nKHGXOdJlNc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCZpmeLoLLb3vmxgscRyLPgw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0229728fe23025da14d5695ddb"
         },
         {
@@ -19707,6 +19570,12 @@
           },
           "durationMs": 205566,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "QYNNj_gjULQ",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCQ-asW57N-k-vcUKg0vPmog"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024c69c512b0e3d0ed3f7480a7"
         },
         {
@@ -19823,14 +19692,6 @@
           },
           "durationMs": 202431,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "XyiTiiXSpZs",
-            "audioConfidence": 100,
-            "videoId": "kXKhNI4DLHM",
-            "videoConfidence": 98,
-            "confidence": 100,
-            "artistBrowseId": "UCavTTSUSD6aYPeF-F3ND9Yg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0268bf830b9d954889967c81b2"
         },
         {
@@ -19957,6 +19818,14 @@
           },
           "durationMs": 213906,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "gCAMQm--CZA",
+            "audioConfidence": 100,
+            "videoId": "aQb_uxNfcGk",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCJjP9Yna08Zq5_TimlS429w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ef515a24ca4190ad477b3363"
         },
         {
@@ -20395,6 +20264,12 @@
           },
           "durationMs": 270602,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "h0sWoHekGu0",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCu-ns_GIkp_42RIQ8ylxYNw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ba632c08e3ca8342c20017a5"
         },
         {
@@ -20855,14 +20730,6 @@
           },
           "durationMs": 240400,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cULQhvuq1Zc",
-            "audioConfidence": 100,
-            "videoId": "GCdwKhTtNNw",
-            "videoConfidence": 99,
-            "confidence": 100,
-            "artistBrowseId": "UC1cnYMXqKdazz-gDPKaDFyg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028265a736a1eb838ad5a0b921"
         },
         {
@@ -20951,14 +20818,6 @@
           },
           "durationMs": 213466,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "HfpR4tAmI7E",
-            "audioConfidence": 100,
-            "videoId": "cswfR85D7jM",
-            "videoConfidence": 99,
-            "confidence": 100,
-            "artistBrowseId": "UCN8pGtbprga7vJL5B4dhXrg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020e62daaea2c7b94053e1c142"
         },
         {
@@ -21160,6 +21019,14 @@
           },
           "durationMs": 227333,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "64wxAbbWNag",
+            "audioConfidence": 100,
+            "videoId": "Ahha3Cqe_fk",
+            "videoConfidence": 96,
+            "confidence": 100,
+            "artistBrowseId": "UC_7s69e1mDS3lgcTMJEPjCg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021d955011a3ed477dc77865ad"
         },
         {
@@ -21471,12 +21338,6 @@
           },
           "durationMs": 191500,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "eqQRPRcoIYo",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCzVb0SIXp9q9PeKCcFjsBtA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c8b29eb380509bdaee35e15c"
         }
       ]
@@ -21702,12 +21563,6 @@
           },
           "durationMs": 138284,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "XDzGoMtSqZA",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCNVIo0UJXTdEnsRkCB9Q03w"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0261eea484e31bca065904f1c6"
         },
         {
@@ -21816,12 +21671,6 @@
           },
           "durationMs": 194066,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "VZvXcMXaEFQ",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC9idvkFBGCI3xSTwSTMHQtA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ffffd73723e720ebc9117046"
         },
         {
@@ -22170,6 +22019,12 @@
           },
           "durationMs": 306626,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "UbxtCV8nXnA",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCQG5sjqWWe4MRhYM_OAEIyw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e023bc8c5a65f225815fa3844e1"
         },
         {
@@ -22372,12 +22227,6 @@
           },
           "durationMs": 207200,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "u8aBtdeb68Q",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCVznsJmPM4qyjLYyORcu0Tg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c175a1d89c39c1cd297cb669"
         },
         {
@@ -22499,12 +22348,6 @@
           },
           "durationMs": 194066,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "VZvXcMXaEFQ",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC9idvkFBGCI3xSTwSTMHQtA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ffffd73723e720ebc9117046"
         },
         {
@@ -22579,6 +22422,12 @@
           },
           "durationMs": 208000,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "rlYOsUfpi3M",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCcy9NwrIzmzITEqiVstaN1A"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0225b69ed0c9ed813822eb3a3a"
         },
         {
@@ -22769,12 +22618,6 @@
           },
           "durationMs": 138284,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "XDzGoMtSqZA",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCNVIo0UJXTdEnsRkCB9Q03w"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0261eea484e31bca065904f1c6"
         },
         {
@@ -22948,6 +22791,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -23546,12 +23395,6 @@
           },
           "durationMs": 173138,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cw-Jnb6IIEA",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCs8PJDBt1jl1p3NpvRpgP-Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0285a09efa7b28fd0715932d1d"
         },
         {
@@ -23627,12 +23470,6 @@
           },
           "durationMs": 217625,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ufCaQrNCUC4",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCSmK5WX5U4gdtebWjoL81og"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02eb7fb9d70260e95cb38bf214"
         },
         {
@@ -23650,12 +23487,6 @@
           },
           "durationMs": 296222,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "KrJ5c-Egz-U",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCqi9QQgLNdZVTXmvzR8-uxg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d421c37d9cf4bbee71844c24"
         },
         {
@@ -23826,12 +23657,6 @@
           },
           "durationMs": 269184,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "Lxl_ISBf-QA",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCDxKh1gFWeYsqePvgVzmPoQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028a7ae7092464f6685355dc3c"
         },
         {
@@ -23858,6 +23683,12 @@
           },
           "durationMs": 374205,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "7eEysaev0kw",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCDxKh1gFWeYsqePvgVzmPoQ"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e7fe7d656750737e8d369f95"
         },
         {
@@ -24211,12 +24042,6 @@
           },
           "durationMs": 299333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "d0eMHMSG6wU",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCDxKh1gFWeYsqePvgVzmPoQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02627b5b17cb48f6e6956b842e"
         },
         {
@@ -24601,12 +24426,6 @@
           },
           "durationMs": 180000,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cWIGUPQqnSk",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCSmK5WX5U4gdtebWjoL81og"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0289e8f71cb6f3b6cc60944858"
         },
         {
@@ -24630,6 +24449,12 @@
           },
           "durationMs": 290867,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "LvEamw9flNs",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCCTN01plFzn4npREHKT2_9Q"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0251254298dc72d4c9f0c02ed4"
         }
       ]
@@ -24777,12 +24602,6 @@
           },
           "durationMs": 326490,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "4PgOJwUCdIc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCNrTdctAV0JMT7RBQvpA5lw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0200702474f8e0e2b6155d48e3"
         },
         {
@@ -25078,14 +24897,6 @@
           },
           "durationMs": 250000,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ngam3hAnnYk",
-            "audioConfidence": 100,
-            "videoId": "nwNs_xzenFk",
-            "videoConfidence": 98,
-            "confidence": 100,
-            "artistBrowseId": "UC-ER36426qLKgZAeEFagAtg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02322ce4ba8eb959ebee609fd8"
         },
         {
@@ -25308,6 +25119,14 @@
           },
           "durationMs": 227333,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "64wxAbbWNag",
+            "audioConfidence": 100,
+            "videoId": "Ahha3Cqe_fk",
+            "videoConfidence": 96,
+            "confidence": 100,
+            "artistBrowseId": "UC_7s69e1mDS3lgcTMJEPjCg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021d955011a3ed477dc77865ad"
         },
         {
@@ -25732,6 +25551,12 @@
           },
           "durationMs": 274589,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "PnGk00MuNM4",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCZzzKGVP9wqbVOtjK0nCSFA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0216d614a859798e628354b232"
         },
         {
@@ -25967,14 +25792,6 @@
           },
           "durationMs": 315311,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "rzVP8ix-H9Y",
-            "audioConfidence": 100,
-            "videoId": "fTXd-DpN3AI",
-            "videoConfidence": 98,
-            "confidence": 100,
-            "artistBrowseId": "UC27GA5_WXOpo39rdGI0kpEQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e025a0419100f999929e19c6ca7"
         },
         {
@@ -26182,12 +25999,6 @@
           },
           "durationMs": 283333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "nGa6UaPxQ_w",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCxz2csaZmtzHCW_HLKXgJ-g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e1b3669f2b8eba5bb7b10b3b"
         },
         {
@@ -26259,12 +26070,6 @@
           },
           "durationMs": 256000,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "IlVAy_wTG_s",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-FbBvrUwI1CmCnurnJlc6Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029786a600b159da21312fb356"
         },
         {
@@ -26370,17 +26175,11 @@
           ],
           "album": {
             "name": "Tình Mình Lạ Kì",
-            "releaseDate": "2026-01-21"
+            "releaseDate": "2021-07-11"
           },
           "durationMs": 300750,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "iD2ew9_RLJw",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC7YW0GrFcKggrDkdPkiQ8FQ"
-          },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c5336e2fba1a96d84161ce99"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02921051f4f50a3d20946afb16"
         },
         {
           "position": 33,
@@ -26437,6 +26236,12 @@
           },
           "durationMs": 216500,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "L7py6QJyERE",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC7zM1_Wnhl75Hh_SPa1DuRw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02819219f4ea0ad1e11cb78411"
         },
         {
@@ -26523,12 +26328,6 @@
           },
           "durationMs": 260117,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "qHpE45b4INk",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC3muIvzjhubNpJ4Pn_0kCQw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02794744c57c9f35db88249842"
         },
         {
@@ -26546,12 +26345,6 @@
           },
           "durationMs": 210067,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "FpL-aKcV940",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCRR908cRMgRkekWQXpk31sA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024992bf290fe8c9f82a0e66e4"
         },
         {
@@ -26595,6 +26388,12 @@
           },
           "durationMs": 241919,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "YWKjGyKZC0k",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCL1WryAjTA3pNwsWuUqxT-A"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022461003df8139247949c8a9d"
         },
         {
@@ -26736,6 +26535,12 @@
           },
           "durationMs": 258281,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "lz3v23n_pzo",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCz3Q1vuUWCX5aFide-RS-qA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020b97a73cab024885e9819a9e"
         },
         {
@@ -27013,12 +26818,6 @@
           },
           "durationMs": 239770,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "KQQ5YszMNfc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCnsvZoTQmhrVwal5PKZpbQA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c57a351eb9777e70862c2b9a"
         },
         {
@@ -27170,6 +26969,12 @@
           },
           "durationMs": 277973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "dTHqV-h5J2Q",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCnZwZlTHa1mbe65FR13JHzA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02f53de7e7f13243e6a5cbde0d"
         },
         {
@@ -27244,12 +27049,6 @@
           },
           "durationMs": 200170,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cnlR0V0kN4U",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCisqQ75K4Czp5nnbkmfzZKA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0233f30427a31a6e97322cd88c"
         },
         {
@@ -27766,12 +27565,6 @@
           },
           "durationMs": 288923,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "SZMepaJ1lB4",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCu6NHPS6IIGwLe4GyHBEGeA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020ab8a1ffe150dffb21b27db4"
         },
         {
@@ -27834,12 +27627,6 @@
           },
           "durationMs": 199028,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "BpiOyAVFAPI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCOY87Nh1fZbKbgtOR7ypVPQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b107c6c23cc32e8e2fbde8aa"
         },
         {
@@ -28114,12 +27901,6 @@
           },
           "durationMs": 219200,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "ZheBdm8BHT8",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCC9GAKV5NiaGP9iMeBqbZtw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0214795c6392bb3090c435943b"
         },
         {
@@ -28245,6 +28026,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -28410,12 +28199,6 @@
           },
           "durationMs": 326490,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "4PgOJwUCdIc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCNrTdctAV0JMT7RBQvpA5lw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0200702474f8e0e2b6155d48e3"
         },
         {
@@ -29095,6 +28878,12 @@
           },
           "durationMs": 214545,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "XOZtWgDoYLs",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCfoT511okwEjffmXx1KeVoQ"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028fb09d825227f9738b6a1eef"
         },
         {
@@ -29132,6 +28921,12 @@
           },
           "durationMs": 175265,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "4QfJDdYIQtI",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCVo-NkGfizAbTefk_vZTU-A"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02464ef299a4fdfd05342e9642"
         },
         {
@@ -29169,6 +28964,12 @@
           },
           "durationMs": 196157,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "d2SFfJPQmPg",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC2ER_hfZXNYGt0YEIuQZTDw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02cb6f8a53db68377a91a213e2"
         },
         {
@@ -29334,12 +29135,6 @@
           },
           "durationMs": 188591,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "jJ8fPgsiwvg",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCNsMksDl9za5N9R7hyYa97g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02759a0f224bec949bf7218a2d"
         },
         {
@@ -29655,6 +29450,12 @@
           },
           "durationMs": 176336,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "2q6EkkAluaA",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCNsMksDl9za5N9R7hyYa97g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02366bf9c410199523e24c7a0e"
         },
         {
@@ -29729,6 +29530,12 @@
           },
           "durationMs": 216428,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "6AvBcEk2-s4",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC2ER_hfZXNYGt0YEIuQZTDw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0219f178290299d729331bed7b"
         },
         {
@@ -29847,6 +29654,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -29864,6 +29677,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -29902,7 +29721,7 @@
         },
         {
           "position": 8,
-          "id": "levyra-fd40ce08a4fd52c67980",
+          "id": "levyra-aa8d0e536c168fddae37",
           "title": "Feliz Navidad",
           "artists": [
             {
@@ -29911,11 +29730,11 @@
           ],
           "album": {
             "name": "Feliz Navidad",
-            "releaseDate": "2002-09-24"
+            "releaseDate": "2006"
           },
-          "durationMs": 181794,
+          "durationMs": 182066,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ddf52275ffabcc1151c65cae"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022ac93e41d74e138cf5740b9e"
         },
         {
           "position": 9,
@@ -29975,7 +29794,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -30047,14 +29866,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -30072,12 +29883,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -30111,7 +29916,7 @@
         },
         {
           "position": 17,
-          "id": "levyra-b064b401f1f6a91394f5",
+          "id": "levyra-eecde1c2665ccdfa5d2b",
           "title": "Mistletoe",
           "artists": [
             {
@@ -30119,7 +29924,7 @@
             }
           ],
           "album": {
-            "name": "Under The Mistletoe (Deluxe Edition)",
+            "name": "Under The Mistletoe",
             "releaseDate": "2011-01-01"
           },
           "durationMs": 182946,
@@ -30132,7 +29937,7 @@
             "confidence": 100,
             "artistBrowseId": "UCGvj8kfUV5Q6lzECIrGY19g"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02af0aff7f601df9ed6d2d531d"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02150735e299793260f515b194"
         },
         {
           "position": 18,
@@ -30149,6 +29954,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -30236,32 +30049,24 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
           "position": 23,
-          "id": "levyra-44ea17476b2654a1ec27",
-          "title": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
+          "id": "levyra-43fb1d271946996cb5b5",
+          "title": "The Christmas Song (Merry Christmas To You)",
           "artists": [
             {
               "name": "Nat King Cole"
             }
           ],
           "album": {
-            "name": "Christmas Hits",
-            "releaseDate": "2025-10-17"
+            "name": "The Christmas Song",
+            "releaseDate": "2018-09-21"
           },
-          "durationMs": 192160,
+          "durationMs": 192150,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02949c89eb8a7466785716df04"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0235a0455defef176fd6f85bc5"
         },
         {
           "position": 24,
@@ -30324,12 +30129,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -30554,7 +30353,7 @@
         },
         {
           "position": 36,
-          "id": "levyra-9824cf7c6204b58ac7c7",
+          "id": "levyra-eade1c4be5015d681297",
           "title": "Iris",
           "artists": [
             {
@@ -30562,7 +30361,7 @@
             }
           ],
           "album": {
-            "name": "Dizzy up the Girl",
+            "name": "Stay with You",
             "releaseDate": "1998"
           },
           "durationMs": 289533,
@@ -30573,7 +30372,7 @@
             "confidence": 100,
             "artistBrowseId": "UCjOkbXu7vYeeQrA7R3-OfXQ"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02eda9478c39a21e1cdc6609ca"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029858a6eb4467d1916fe1d569"
         },
         {
           "position": 37,
@@ -30658,6 +30457,14 @@
           },
           "durationMs": 227333,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "64wxAbbWNag",
+            "audioConfidence": 100,
+            "videoId": "Ahha3Cqe_fk",
+            "videoConfidence": 96,
+            "confidence": 100,
+            "artistBrowseId": "UC_7s69e1mDS3lgcTMJEPjCg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021d955011a3ed477dc77865ad"
         },
         {
@@ -30816,20 +30623,26 @@
         },
         {
           "position": 48,
-          "id": "levyra-ee5eb6b163d493f12e1e",
-          "title": "Deck The Hall - Remastered 1999",
+          "id": "levyra-db6252d4754b5e5e6bf4",
+          "title": "Deck The Hall",
           "artists": [
             {
               "name": "Nat King Cole"
             }
           ],
           "album": {
-            "name": "Christmas Hits",
-            "releaseDate": "2025-10-17"
+            "name": "The Christmas Song",
+            "releaseDate": "2018-09-21"
           },
-          "durationMs": 68760,
+          "durationMs": 68758,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02949c89eb8a7466785716df04"
+          "youtubeMusic": {
+            "audioVideoId": "VDca6wJ26zU",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCirPLQsYtHWBmalEbX1LcAA"
+          },
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0235a0455defef176fd6f85bc5"
         },
         {
           "position": 49,
@@ -30962,12 +30775,6 @@
           },
           "durationMs": 159840,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "XQVq2I8nngY",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -31269,14 +31076,6 @@
           },
           "durationMs": 145573,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "7GMqtiRLs_8",
-            "audioConfidence": 100,
-            "videoId": "NPHAbKe9spU",
-            "videoConfidence": 99,
-            "confidence": 100,
-            "artistBrowseId": "UCWQkKXi8fqIm8o5lFVK4N9g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e025f3ffec35c36addba66616dd"
         },
         {
@@ -31600,6 +31399,12 @@
           },
           "durationMs": 245738,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "kx2yOsRnz88",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -31648,12 +31453,6 @@
           },
           "durationMs": 235336,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "yIQ2VtGPt_E",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCiY3z8HAGD6BlSNKVn2kSvQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02bbd45c8d36e0e045ef640411"
         },
         {
@@ -31783,17 +31582,11 @@
           },
           "durationMs": 247066,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "D9jS-19FRFU",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCp1U6alu7Y5BnjLZu2cfqmg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b6b739714fc074063d1137fc"
         },
         {
           "position": 39,
-          "id": "levyra-9732deedafb1e85ddf12",
+          "id": "levyra-79aafaad1677796e9e52",
           "title": "El Teléfono",
           "artists": [
             {
@@ -31804,12 +31597,12 @@
             }
           ],
           "album": {
-            "name": "The Bad Boy",
+            "name": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
             "releaseDate": "2006-01-01"
           },
-          "durationMs": 235626,
+          "durationMs": 235760,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d48062765f4871ca6a2917e1"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029a28798e2425c4bb9be0fbd1"
         },
         {
           "position": 40,
@@ -32038,12 +31831,6 @@
           },
           "durationMs": 214125,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "s2L-ypbCipE",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028cce3c807c4a560c09a86e9a"
         },
         {
@@ -32170,6 +31957,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -32238,6 +32031,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -32255,12 +32056,6 @@
           },
           "durationMs": 231746,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "xukbqwRuN5w",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCecnyZYofHiBVDJpx1XNYOQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028606848da949bbaddf447d87"
         },
         {
@@ -32340,6 +32135,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -32386,12 +32187,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -32410,7 +32205,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -32539,14 +32334,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -32810,14 +32597,6 @@
           },
           "durationMs": 186964,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "TR19QSL7WuQ",
-            "audioConfidence": 100,
-            "videoId": "u2ah9tWTkmk",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCXATF3-9RFGyY-it_d2hB6A"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028d18d73bbfc8985d52865edf"
         },
         {
@@ -32977,6 +32756,14 @@
           },
           "durationMs": 180740,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "R-hYM3BqTbA",
+            "audioConfidence": 100,
+            "videoId": "mh4AQkw4Jjc",
+            "videoConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCpWebSe88U-TOiO8YfKnTgg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d6c26d2ae723f7ab553d64cc"
         },
         {
@@ -33011,14 +32798,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -33036,14 +32815,6 @@
           },
           "durationMs": 340706,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oHVVoe2Vj8s",
-            "audioConfidence": 100,
-            "videoId": "qN4ooNx77u0",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCVacQ2t5GUZ2t_J3Ia9BynA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e023f8b8a9c71b2bd2f3019940b"
         },
         {
@@ -33086,12 +32857,6 @@
           },
           "durationMs": 214400,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "q3MkrF5fPew",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCs6cmuHkS7U7Az22s18lQXw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0261ffafd5e31a37336531cf95"
         },
         {
@@ -33243,12 +33008,6 @@
           },
           "durationMs": 220160,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ectgjkpq6As",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC6LQN6mrPulaH_jLWeW3gMQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d962f3b4235f8c6429a829fb"
         },
         {
@@ -33300,6 +33059,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -33317,6 +33082,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -33389,7 +33160,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -33614,14 +33385,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -33662,6 +33425,14 @@
           },
           "durationMs": 178822,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "G_FNGJeAWlk",
+            "audioConfidence": 100,
+            "videoId": "HQoB61gvVOw",
+            "videoConfidence": 99,
+            "confidence": 100,
+            "artistBrowseId": "UCZmJI2qFjPa_MLCQhGKSOzg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02762978a11f6ddee8c55781e7"
         },
         {
@@ -33728,7 +33499,7 @@
         },
         {
           "position": 27,
-          "id": "levyra-909101e0ae5376668585",
+          "id": "levyra-8fbbf3d092c14956aa67",
           "title": "Hallelujah",
           "artists": [
             {
@@ -33736,10 +33507,10 @@
             }
           ],
           "album": {
-            "name": "A Pentatonix Christmas Deluxe",
-            "releaseDate": "2017-12-06"
+            "name": "A Pentatonix Christmas",
+            "releaseDate": "2016-10-21"
           },
-          "durationMs": 268937,
+          "durationMs": 268956,
           "explicit": false,
           "youtubeMusic": {
             "audioVideoId": "Sc9SyCGobWM",
@@ -33749,7 +33520,7 @@
             "confidence": 100,
             "artistBrowseId": "UC9ouIc5bVUPVzZ0X_JETPEA"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024170bf990141a556b4dc3b90"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022fbeaac6a873e249523e948d"
         },
         {
           "position": 28,
@@ -33791,12 +33562,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -34048,14 +33813,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -34305,12 +34062,6 @@
           },
           "durationMs": 143132,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "lO8W7CJ7sl0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCOzNAnz_-jDitVS9xdpAYpg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0238fc68e23311c1e94312588a"
         },
         {
@@ -34380,12 +34131,6 @@
           },
           "durationMs": 185925,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "3gdj0-_Z_9M",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCI2vmeAPvMg0WrkMn9JystA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02dd89a94078ea3cafbe1cbbfa"
         },
         {
@@ -34406,6 +34151,12 @@
           },
           "durationMs": 159374,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "Yp6lG5QQSSw",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCdNdmPpLwjd5xfGQMkHuhVg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c35c2e37ff416c6c498fea0f"
         },
         {
@@ -34472,6 +34223,12 @@
           },
           "durationMs": 163636,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "1-KqaMROGT4",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCK-_aBXjrCFoUb99WiOiqvA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b559e9ad74f6a57235c6925c"
         },
         {
@@ -34624,6 +34381,12 @@
           },
           "durationMs": 194418,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "gmFAqi3hDyE",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC17JGBQYZGkTZ8M1-_vck-g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0260d04c298701e239642c63d1"
         },
         {
@@ -34976,12 +34739,6 @@
           },
           "durationMs": 207760,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "18KU5LGqVa8",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCdNdmPpLwjd5xfGQMkHuhVg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029f68164d50fb447e3f282d14"
         },
         {
@@ -35150,12 +34907,6 @@
           },
           "durationMs": 246099,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "pvH9x_VcNps",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCi9nsNBWGqHBtG1v36iMe9A"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e026d08eb87cbc58379574e68f4"
         },
         {
@@ -35481,6 +35232,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -35532,6 +35289,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -35566,14 +35329,6 @@
           },
           "durationMs": 181266,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "oH4WG1x_KR8",
-            "audioConfidence": 100,
-            "videoId": "DkXIJe8CaIc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJGP43sKxv1SaS2CugSkBWQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021f0d5a8ff630fd5944c3936d"
         },
         {
@@ -35592,7 +35347,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -35633,12 +35388,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -35723,14 +35472,6 @@
           },
           "durationMs": 166453,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "LyI-2f9B0w0",
-            "audioConfidence": 100,
-            "videoId": "vf4ZXBzbAio",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC-nxjZ6Tmzwv_zTFs1U3NNA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd7a4fa3bc9f9ce069a647f4"
         },
         {
@@ -35876,12 +35617,6 @@
           },
           "durationMs": 231746,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "xukbqwRuN5w",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCecnyZYofHiBVDJpx1XNYOQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028606848da949bbaddf447d87"
         },
         {
@@ -36121,12 +35856,6 @@
           },
           "durationMs": 175333,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "BtdEufWBDo8",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC3BuiU3nA2hT9Fq0ekBIcuQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028004cd6b343732b0e1e666f5"
         },
         {
@@ -36347,6 +36076,12 @@
           },
           "durationMs": 166963,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "pOz5wfCnEMw",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC_DRP-u7c3iOwytg4-ddifw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a1a04f5b1f06b342028e9a09"
         },
         {
@@ -36385,7 +36120,7 @@
         },
         {
           "position": 47,
-          "id": "levyra-8fbbf3d092c14956aa67",
+          "id": "levyra-909101e0ae5376668585",
           "title": "Hallelujah",
           "artists": [
             {
@@ -36393,10 +36128,10 @@
             }
           ],
           "album": {
-            "name": "A Pentatonix Christmas",
-            "releaseDate": "2016-10-21"
+            "name": "A Pentatonix Christmas Deluxe",
+            "releaseDate": "2017-12-06"
           },
-          "durationMs": 268956,
+          "durationMs": 268937,
           "explicit": false,
           "youtubeMusic": {
             "audioVideoId": "Sc9SyCGobWM",
@@ -36406,7 +36141,7 @@
             "confidence": 100,
             "artistBrowseId": "UC9ouIc5bVUPVzZ0X_JETPEA"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022fbeaac6a873e249523e948d"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024170bf990141a556b4dc3b90"
         },
         {
           "position": 48,
@@ -36907,12 +36642,6 @@
           },
           "durationMs": 159840,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "XQVq2I8nngY",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -37031,12 +36760,6 @@
           },
           "durationMs": 225880,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "sD9UX5_GiUc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCxTyOt1nVVexDlQub6kvvNQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020697c8807331635b1ca25e84"
         },
         {
@@ -37239,12 +36962,6 @@
           },
           "durationMs": 146086,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "h8yCqJbjtE0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCGTKMCLP6zCiTumnyJzpyAQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0238d387c8592057da3e42f758"
         },
         {
@@ -37463,7 +37180,7 @@
         },
         {
           "position": 41,
-          "id": "levyra-9732deedafb1e85ddf12",
+          "id": "levyra-79aafaad1677796e9e52",
           "title": "El Teléfono",
           "artists": [
             {
@@ -37474,12 +37191,12 @@
             }
           ],
           "album": {
-            "name": "The Bad Boy",
+            "name": "Roc La Familia & Hector Bambino \"EL FATHER\" Present Los Rompe Discotekas",
             "releaseDate": "2006-01-01"
           },
-          "durationMs": 235626,
+          "durationMs": 235760,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d48062765f4871ca6a2917e1"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029a28798e2425c4bb9be0fbd1"
         },
         {
           "position": 42,
@@ -37968,12 +37685,6 @@
           },
           "durationMs": 225880,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "sD9UX5_GiUc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCxTyOt1nVVexDlQub6kvvNQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020697c8807331635b1ca25e84"
         },
         {
@@ -38403,12 +38114,6 @@
           },
           "durationMs": 321555,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "v9SJykY5_T8",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCOhTWa4ul4v4zT80X6QAQTg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02cf206ae0c2100b85d30ab24c"
         },
         {
@@ -38446,12 +38151,6 @@
           },
           "durationMs": 159840,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "XQVq2I8nngY",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -38689,6 +38388,12 @@
           },
           "durationMs": 188612,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "1ywXRvrxll4",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCRneYa6UK2F3zUP6M820eng"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a8659bf75fee7dc8c01afc67"
         },
         {
@@ -38752,12 +38457,6 @@
           },
           "durationMs": 199114,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "LgbYE3cIdhs",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCiY3z8HAGD6BlSNKVn2kSvQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02bbd45c8d36e0e045ef640411"
         },
         {
@@ -38976,6 +38675,12 @@
           },
           "durationMs": 165900,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "ZylIsujDIIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCaPIRYCKs51kvD4jrbwMH1w"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a75e532b61dac3ddafd022ef"
         },
         {
@@ -39088,7 +38793,7 @@
         },
         {
           "position": 13,
-          "id": "levyra-9efdf3b59438e382799b",
+          "id": "levyra-bdb2fab4f0fe75fdcef4",
           "title": "Tulkoon joulu",
           "artists": [
             {
@@ -39096,12 +38801,12 @@
             }
           ],
           "album": {
-            "name": "Kaikki joululaulut",
-            "releaseDate": "2024-11-15"
+            "name": "Tulkoon joulu",
+            "releaseDate": "2009-11-06"
           },
           "durationMs": 277493,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d5072f3c1e29b9421302f4b3"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0206d08a64560e2564d5690414"
         },
         {
           "position": 14,
@@ -39119,7 +38824,7 @@
           "durationMs": 207199,
           "explicit": false,
           "youtubeMusic": {
-            "audioVideoId": "EVctSiqceA0",
+            "audioVideoId": "Meh4tHXaaGM",
             "audioConfidence": 100,
             "videoId": "0bhsXykXxfg",
             "videoConfidence": 100,
@@ -39272,6 +38977,12 @@
           },
           "durationMs": 130973,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "RNfL8JSw-1A",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCjdRB1vDNhRQUTrV87_nGHw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02fd56f3c7a294f5cfe51c7b17"
         },
         {
@@ -39375,7 +39086,7 @@
         },
         {
           "position": 27,
-          "id": "levyra-fd40ce08a4fd52c67980",
+          "id": "levyra-aa8d0e536c168fddae37",
           "title": "Feliz Navidad",
           "artists": [
             {
@@ -39384,11 +39095,11 @@
           ],
           "album": {
             "name": "Feliz Navidad",
-            "releaseDate": "2002-09-24"
+            "releaseDate": "2006"
           },
-          "durationMs": 181794,
+          "durationMs": 182066,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ddf52275ffabcc1151c65cae"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022ac93e41d74e138cf5740b9e"
         },
         {
           "position": 28,
@@ -39628,12 +39339,6 @@
           },
           "durationMs": 121526,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "NOBmGcepcTI",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCJWJd67r42sByfpOe6S__zw"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b0e67635ab4a1bc52847cfc2"
         },
         {
@@ -40100,12 +39805,6 @@
           },
           "durationMs": 225880,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "sD9UX5_GiUc",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCxTyOt1nVVexDlQub6kvvNQ"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020697c8807331635b1ca25e84"
         },
         {
@@ -40169,14 +39868,6 @@
           },
           "durationMs": 198058,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "-bIE7hduGkM",
-            "audioConfidence": 100,
-            "videoId": "Xs31-zaz5dc",
-            "videoConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCHqMn3yv_kft6-kpbiMgDoA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020c3ba1d7cd1468c7e5a2ddda"
         },
         {
@@ -40237,12 +39928,6 @@
           },
           "durationMs": 197007,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "A0H_z03_6CU",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCzmabbKsmXlWnI9N2kKQ4lA"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a9e6a250ea86a8f387873ef9"
         },
         {
@@ -40626,12 +40311,6 @@
           },
           "durationMs": 147200,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "8QlDHUi2Mw4",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UC5TYeA9Hw3L5VlZYtMt3pqg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0238ccaf860a6c35e2e3f8a0a7"
         },
         {
@@ -40675,12 +40354,6 @@
           },
           "durationMs": 221226,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "iFr8CfY47b0",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCVLOoodmwGO9P0PtEAzTJrg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024d3284cb82010acda8f51ade"
         },
         {
@@ -41741,12 +41414,6 @@
           },
           "durationMs": 196105,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "WlmU6u3oyvo",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCO8VSPOAbS1f2cvLk4M6jmg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e023cc7ae25598982b2d7b8db37"
         },
         {
@@ -42287,12 +41954,6 @@
           },
           "durationMs": 217625,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "ufCaQrNCUC4",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCSmK5WX5U4gdtebWjoL81og"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02eb7fb9d70260e95cb38bf214"
         },
         {
@@ -42591,6 +42252,12 @@
           },
           "durationMs": 258750,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "tdnkkMK3N88",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCIxb5vQaEq47-IdQhSC7lIQ"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022fd007511b40dc84fc38be17"
         },
         {
@@ -42608,12 +42275,6 @@
           },
           "durationMs": 296222,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "KrJ5c-Egz-U",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCqi9QQgLNdZVTXmvzR8-uxg"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d421c37d9cf4bbee71844c24"
         },
         {
@@ -42631,6 +42292,12 @@
           },
           "durationMs": 214264,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "CvlWnG1yiyQ",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCNMewQFJlBeyXpWwo2dezSw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020295f44c90127ce4c40d3a60"
         },
         {
@@ -42648,6 +42315,12 @@
           },
           "durationMs": 158961,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "CM5fRjgeWf0",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCAXcs-nC963rgclog7yPqrw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0255628e3fd617a8420e943c4c"
         },
         {
@@ -42714,12 +42387,6 @@
           },
           "durationMs": 173138,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cw-Jnb6IIEA",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCs8PJDBt1jl1p3NpvRpgP-Q"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0285a09efa7b28fd0715932d1d"
         },
         {
@@ -42740,6 +42407,12 @@
           },
           "durationMs": 176000,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "fImgNQqBxOA",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCENfSbhakhx_AkS2SsPSf_g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02db055ba83d3809eec4c86527"
         },
         {
@@ -42760,6 +42433,12 @@
           },
           "durationMs": 150000,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "IrJTF2c2J8U",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCrfVuA1heyEkOVYHPM5FQhw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ba8e35769b6a52d1bc9c8221"
         },
         {
@@ -42800,6 +42479,12 @@
           },
           "durationMs": 119618,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "37ueAQ9O8d0",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCENfSbhakhx_AkS2SsPSf_g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d5a957eac4e9a4aeb12f6c5c"
         },
         {
@@ -42846,6 +42531,12 @@
           },
           "durationMs": 132000,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "uUfFOFtMey0",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC07I0Miu2TaxsDLvnK8CoQg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e025029faece8841747a383be83"
         },
         {
@@ -42866,6 +42557,12 @@
           },
           "durationMs": 175686,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "eD8lmkBCma4",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCENfSbhakhx_AkS2SsPSf_g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027a7cc8411fe9e9e3ac5487f5"
         },
         {
@@ -42903,6 +42600,14 @@
           },
           "durationMs": 205338,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "YcDsm21VkGA",
+            "audioConfidence": 100,
+            "videoId": "zdz8swOQUqw",
+            "videoConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCDoxhZGShhNvN4Bc3nWZptg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02c0f250dab1c948d1208e8221"
         },
         {
@@ -42926,6 +42631,12 @@
           },
           "durationMs": 155820,
           "explicit": true,
+          "youtubeMusic": {
+            "audioVideoId": "jf6tbohQG_E",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCJahbEL5v1_o4QCWPhmPBGg"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02baf43c5433ef41254203332d"
         },
         {
@@ -42960,6 +42671,12 @@
           },
           "durationMs": 140250,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "-IrHSWo-MIY",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCWnOR_kg6P1LD_G_Xj4YLNw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d968dc9090c04aef184ab00f"
         },
         {
@@ -43002,6 +42719,12 @@
           },
           "durationMs": 157043,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "kX_QK6T5_4E",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCqIb_LeUuYyuk6FtsBPxoJw"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02d9ec72f6881955432b329f32"
         },
         {
@@ -43071,6 +42794,12 @@
           },
           "durationMs": 174729,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "_6_OJJpfKtc",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UC7a1tClTvIIttpI-r2PwiQA"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e322c3f78f58f473a2a60546"
         },
         {
@@ -43088,6 +42817,12 @@
           },
           "durationMs": 244800,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "J03k42UlJVE",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCIxb5vQaEq47-IdQhSC7lIQ"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0213ab28ad75ecb95ed5fbdb19"
         },
         {
@@ -43108,6 +42843,12 @@
           },
           "durationMs": 200258,
           "explicit": false,
+          "youtubeMusic": {
+            "audioVideoId": "HnvSv38vL9w",
+            "audioConfidence": 100,
+            "confidence": 100,
+            "artistBrowseId": "UCENfSbhakhx_AkS2SsPSf_g"
+          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02a7fdc721f4ac2c0415593273"
         },
         {
@@ -43148,12 +42889,6 @@
           },
           "durationMs": 180000,
           "explicit": false,
-          "youtubeMusic": {
-            "audioVideoId": "cWIGUPQqnSk",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCSmK5WX5U4gdtebWjoL81og"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0289e8f71cb6f3b6cc60944858"
         },
         {
@@ -43614,12 +43349,6 @@
           },
           "durationMs": 159840,
           "explicit": true,
-          "youtubeMusic": {
-            "audioVideoId": "XQVq2I8nngY",
-            "audioConfidence": 100,
-            "confidence": 100,
-            "artistBrowseId": "UCbBaYg2UToDaoOwo-R6xi4g"
-          },
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b7a7358892930f2e6f92aca2"
         },
         {
@@ -44359,7 +44088,7 @@
         },
         {
           "position": 49,
-          "id": "levyra-6eba3d0a71942cb43a16",
+          "id": "levyra-75ec95faf2ef720979e4",
           "title": "Es un Secreto",
           "artists": [
             {
@@ -44367,10 +44096,10 @@
             }
           ],
           "album": {
-            "name": "House Of Pleasure",
+            "name": "House of Pleasure",
             "releaseDate": "2010-07-20"
           },
-          "durationMs": 190560,
+          "durationMs": 192120,
           "explicit": false,
           "youtubeMusic": {
             "audioVideoId": "8-MBTuSM6_A",
@@ -44378,7 +44107,7 @@
             "confidence": 100,
             "artistBrowseId": "UCptlL_RcC46JkGIcjkNspnA"
           },
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ddc196bb4c3306560af82238"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022bf273f977582e8f890192fe"
         },
         {
           "position": 50,
@@ -52709,7 +52438,7 @@
           },
           "durationMs": 198120,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0284f590a5b5221e7e08a5d6c3"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02e671273c4f8812bae4491a14"
         },
         {
           "position": 15,
@@ -55887,26 +55616,6 @@
         },
         {
           "position": 3,
-          "id": "levyra-68fc89cf6e10a6c2b283",
-          "title": "Sugar (feat. Francesco Yates)",
-          "artists": [
-            {
-              "name": "Robin Schulz"
-            },
-            {
-              "name": "Francesco Yates"
-            }
-          ],
-          "album": {
-            "name": "Sugar",
-            "releaseDate": "2015-09-25"
-          },
-          "durationMs": 219043,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0270dd2ebd8a41b3cab44f0c7b"
-        },
-        {
-          "position": 4,
           "id": "levyra-0c7874adfa4c130bf7bf",
           "title": "Prayer in C - Robin Schulz Radio Edit",
           "artists": [
@@ -55924,6 +55633,26 @@
           "durationMs": 189413,
           "explicit": false,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020538d5d965798a403219a470"
+        },
+        {
+          "position": 4,
+          "id": "levyra-68fc89cf6e10a6c2b283",
+          "title": "Sugar (feat. Francesco Yates)",
+          "artists": [
+            {
+              "name": "Robin Schulz"
+            },
+            {
+              "name": "Francesco Yates"
+            }
+          ],
+          "album": {
+            "name": "Sugar",
+            "releaseDate": "2015-09-25"
+          },
+          "durationMs": 219043,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0270dd2ebd8a41b3cab44f0c7b"
         },
         {
           "position": 5,
@@ -55944,6 +55673,23 @@
         },
         {
           "position": 6,
+          "id": "levyra-15bc2fb1acdbd78bce0f",
+          "title": "Whistle",
+          "artists": [
+            {
+              "name": "Flo Rida"
+            }
+          ],
+          "album": {
+            "name": "Wild Ones",
+            "releaseDate": "2012-06-22"
+          },
+          "durationMs": 224653,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0215785fa4f22f8c50902b3a42"
+        },
+        {
+          "position": 7,
           "id": "levyra-df4d9902090baca2cdb5",
           "title": "Nothin' on You (feat. Bruno Mars)",
           "artists": [
@@ -55961,23 +55707,6 @@
           "durationMs": 268320,
           "explicit": false,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02caa23612279c2d059a0d3a82"
-        },
-        {
-          "position": 7,
-          "id": "levyra-15bc2fb1acdbd78bce0f",
-          "title": "Whistle",
-          "artists": [
-            {
-              "name": "Flo Rida"
-            }
-          ],
-          "album": {
-            "name": "Wild Ones",
-            "releaseDate": "2012-06-22"
-          },
-          "durationMs": 224653,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0215785fa4f22f8c50902b3a42"
         },
         {
           "position": 8,
@@ -56055,23 +55784,6 @@
         },
         {
           "position": 12,
-          "id": "levyra-f6663bc35697e813e41d",
-          "title": "Wonderwall - Remastered",
-          "artists": [
-            {
-              "name": "Oasis"
-            }
-          ],
-          "album": {
-            "name": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
-            "releaseDate": "1995"
-          },
-          "durationMs": 258773,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027a4c8c59851c88f6794c3cbf"
-        },
-        {
-          "position": 13,
           "id": "levyra-b13c7111132670955828",
           "title": "Piece Of Your Heart",
           "artists": [
@@ -56089,6 +55801,23 @@
           "durationMs": 152913,
           "explicit": false,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e028d7f3300dd80d2704664ff16"
+        },
+        {
+          "position": 13,
+          "id": "levyra-f6663bc35697e813e41d",
+          "title": "Wonderwall - Remastered",
+          "artists": [
+            {
+              "name": "Oasis"
+            }
+          ],
+          "album": {
+            "name": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
+            "releaseDate": "1995"
+          },
+          "durationMs": 258773,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027a4c8c59851c88f6794c3cbf"
         },
         {
           "position": 14,
@@ -58731,26 +58460,6 @@
         },
         {
           "position": 8,
-          "id": "levyra-7ad32c6f6634451d5ffa",
-          "title": "Ric Flair Drip (with Metro Boomin)",
-          "artists": [
-            {
-              "name": "Offset"
-            },
-            {
-              "name": "Metro Boomin"
-            }
-          ],
-          "album": {
-            "name": "Without Warning",
-            "releaseDate": "2017-10-30"
-          },
-          "durationMs": 172800,
-          "explicit": true,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020db43130a9aaa7bae56967ed"
-        },
-        {
-          "position": 9,
           "id": "levyra-1f3220775b933f8c422c",
           "title": "It's Not Right But It's Okay",
           "artists": [
@@ -58767,7 +58476,7 @@
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e027ff2229742b38393c18ffa4e"
         },
         {
-          "position": 10,
+          "position": 9,
           "id": "levyra-30c16fb5a2f134eb8f54",
           "title": "PERFuMITO NUEVO",
           "artists": [
@@ -58787,7 +58496,7 @@
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02bbd45c8d36e0e045ef640411"
         },
         {
-          "position": 11,
+          "position": 10,
           "id": "levyra-1c945d16f02b17b84459",
           "title": "São Paulo (feat. Anitta)",
           "artists": [
@@ -58807,7 +58516,7 @@
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02de79f330bc297af3fae736da"
         },
         {
-          "position": 12,
+          "position": 11,
           "id": "levyra-2c35a8f2a9e67b1a6ca3",
           "title": "CARNIVAL",
           "artists": [
@@ -58828,6 +58537,26 @@
           "durationMs": 264334,
           "explicit": true,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e029c654f315df05ae7c6ec8980"
+        },
+        {
+          "position": 12,
+          "id": "levyra-7ad32c6f6634451d5ffa",
+          "title": "Ric Flair Drip (with Metro Boomin)",
+          "artists": [
+            {
+              "name": "Offset"
+            },
+            {
+              "name": "Metro Boomin"
+            }
+          ],
+          "album": {
+            "name": "Without Warning",
+            "releaseDate": "2017-10-30"
+          },
+          "durationMs": 172800,
+          "explicit": true,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e020db43130a9aaa7bae56967ed"
         },
         {
           "position": 13,
@@ -60195,7 +59924,7 @@
       "kind": "genre",
       "market": "GLOBAL",
       "title": "Brazilian",
-      "description": "Brazilian Funk Club music for you. Also try brazilian funk , dance , latin , electro , budots",
+      "description": "Brazilian Funk Club music for you. Also try brazilian funk , dance , latin , budots , electro",
       "youtubeParams": "ggMPOg1uX3Vmb2NXbUdLcHNU",
       "sectionIndex": 1,
       "sectionTitle": "Genres",
@@ -62409,23 +62138,6 @@
         },
         {
           "position": 15,
-          "id": "levyra-141f51bb525025c680e6",
-          "title": "Party In The U.S.A.",
-          "artists": [
-            {
-              "name": "Miley Cyrus"
-            }
-          ],
-          "album": {
-            "name": "The Time Of Our Lives (International Version)",
-            "releaseDate": "2009-01-01"
-          },
-          "durationMs": 202066,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024ea6653890e297d53e93e3e0"
-        },
-        {
-          "position": 16,
           "id": "levyra-79df38877cbff76b8dfe",
           "title": "American Pie",
           "artists": [
@@ -62440,6 +62152,23 @@
           "durationMs": 515866,
           "explicit": false,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02b387752e21389aa53753329e"
+        },
+        {
+          "position": 16,
+          "id": "levyra-141f51bb525025c680e6",
+          "title": "Party In The U.S.A.",
+          "artists": [
+            {
+              "name": "Miley Cyrus"
+            }
+          ],
+          "album": {
+            "name": "The Time Of Our Lives (International Version)",
+            "releaseDate": "2009-01-01"
+          },
+          "durationMs": 202066,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024ea6653890e297d53e93e3e0"
         }
       ]
     },
@@ -63901,23 +63630,23 @@
         },
         {
           "position": 14,
-          "id": "levyra-485dc156c0dd8465898f",
-          "title": "Dream A Little Dream Of Me - Single Version",
+          "id": "levyra-32ee0f9bf6e6be145f64",
+          "title": "In A Sentimental Mood",
           "artists": [
             {
-              "name": "Ella Fitzgerald"
+              "name": "Duke Ellington"
             },
             {
-              "name": "Louis Armstrong"
+              "name": "John Coltrane"
             }
           ],
           "album": {
-            "name": "Love, Ella",
-            "releaseDate": "2007-05-03"
+            "name": "Duke Ellington & John Coltrane",
+            "releaseDate": "1963-02"
           },
-          "durationMs": 185160,
+          "durationMs": 255226,
           "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e0288ab39d88260598e95ebf5f4"
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e022def9ef3f6a82c8d6fd8c143"
         },
         {
           "position": 15,
@@ -65069,6 +64798,23 @@
         },
         {
           "position": 10,
+          "id": "levyra-25e740ca359a971be43c",
+          "title": "Marilag",
+          "artists": [
+            {
+              "name": "Dionela"
+            }
+          ],
+          "album": {
+            "name": "Marilag",
+            "releaseDate": "2024-11-08"
+          },
+          "durationMs": 157692,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024fac68d7fc631af679325118"
+        },
+        {
+          "position": 11,
           "id": "levyra-678885d36107f8264484",
           "title": "Gusto",
           "artists": [
@@ -65088,41 +64834,7 @@
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02cdd39bd0b8dcff3df94afba8"
         },
         {
-          "position": 11,
-          "id": "levyra-25e740ca359a971be43c",
-          "title": "Marilag",
-          "artists": [
-            {
-              "name": "Dionela"
-            }
-          ],
-          "album": {
-            "name": "Marilag",
-            "releaseDate": "2024-11-08"
-          },
-          "durationMs": 157692,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024fac68d7fc631af679325118"
-        },
-        {
           "position": 12,
-          "id": "levyra-4d6ce1b68549101e2fff",
-          "title": "Kalimutan Ka",
-          "artists": [
-            {
-              "name": "Skusta Clee"
-            }
-          ],
-          "album": {
-            "name": "Kalimutan Ka",
-            "releaseDate": "2025-02-12"
-          },
-          "durationMs": 288000,
-          "explicit": false,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021b463d79605f00026aa6bf1e"
-        },
-        {
-          "position": 13,
           "id": "levyra-49b58ef8815cd9ef8058",
           "title": "Ale",
           "artists": [
@@ -65139,7 +64851,7 @@
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e024c24cfc89324e43fa71479e5"
         },
         {
-          "position": 14,
+          "position": 13,
           "id": "levyra-0d6b8d3cb6ecbf1d3958",
           "title": "Nicotine",
           "artists": [
@@ -65154,6 +64866,23 @@
           "durationMs": 120581,
           "explicit": true,
           "artworkUrl": "https://i.scdn.co/image/ab67616d00001e026bd7ce34f9b0e6b6755c7450"
+        },
+        {
+          "position": 14,
+          "id": "levyra-ddad19070539c158e0fd",
+          "title": "ERE",
+          "artists": [
+            {
+              "name": "juan karlos"
+            }
+          ],
+          "album": {
+            "name": "ERE",
+            "releaseDate": "2023-08-04"
+          },
+          "durationMs": 284812,
+          "explicit": true,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02efb0e42ba1da26bc1fc7b8e7"
         },
         {
           "position": 15,
@@ -65174,20 +64903,20 @@
         },
         {
           "position": 16,
-          "id": "levyra-ddad19070539c158e0fd",
-          "title": "ERE",
+          "id": "levyra-4d6ce1b68549101e2fff",
+          "title": "Kalimutan Ka",
           "artists": [
             {
-              "name": "juan karlos"
+              "name": "Skusta Clee"
             }
           ],
           "album": {
-            "name": "ERE",
-            "releaseDate": "2023-08-04"
+            "name": "Kalimutan Ka",
+            "releaseDate": "2025-02-12"
           },
-          "durationMs": 284812,
-          "explicit": true,
-          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02efb0e42ba1da26bc1fc7b8e7"
+          "durationMs": 288000,
+          "explicit": false,
+          "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021b463d79605f00026aa6bf1e"
         }
       ]
     },
@@ -66091,7 +65820,7 @@
       "kind": "genre",
       "market": "GLOBAL",
       "title": "Songwriters & producers",
-      "description": "Nandor Love , Carol Nantongo e REAL HATIM",
+      "description": "Kataleya & Kandle Music , Nandor Love e Carol Nantongo",
       "youtubeParams": "ggMPOg1uX0cyenN2blVadXBC",
       "sectionIndex": 1,
       "sectionTitle": "Genres",
