@@ -968,6 +968,16 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/099eb86040fe00c6e7f14328f5cec483542728a5"
   },
   {
+   "id": "levyra-7e8226d7a02f6f0a7d93",
+   "genre": "dance-party",
+   "title": "Set Me Free",
+   "artist": "Nic Fanciulli, Robert Courtois",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
+   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
+   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
+  },
+  {
    "id": "levyra-d0c6a3df6261d6950c9d",
    "genre": "dance-party",
    "title": "Pump It Up",
@@ -1018,16 +1028,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/50081928cfabde0d63a4d78f893542711259652d"
   },
   {
-   "id": "levyra-7e8226d7a02f6f0a7d93",
-   "genre": "dance-party",
-   "title": "Set Me Free",
-   "artist": "Nic Fanciulli, Robert Courtois",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b273c1718d34b5a65b301ea4b1b3",
-   "canvasUrl": "https://canvaz.scdn.co/upload/artist/7btR5VXutQv39SDEzcfXEk/video/52d674056ff1432da4703e2a74c87962.cnvs.mp4",
-   "spotifyTrackId": "4FOTUoZP8r4mYZ8H7aUVsu",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/80c0bd68e652b85b6dfeac9c51da3c6e712116d7"
-  },
-  {
    "id": "levyra-9a72aa8d0bf7874d8d34",
    "genre": "dance-party",
    "title": "HIGHJACK (right back)",
@@ -1038,16 +1038,6 @@
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/ec2aa978d0aa75eb24054af59554e0e63d44537e"
   },
   {
-   "id": "levyra-8739c72808e270fed5b2",
-   "genre": "dance-party",
-   "title": "Vois sur ton chemin - Techno Mix",
-   "artist": "BENNETT",
-   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
-   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
-   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
-  },
-  {
    "id": "levyra-7889f970e52cfa44e03a",
    "genre": "dance-party",
    "title": "WHERE IS MY HUSBAND! - Remix",
@@ -1056,6 +1046,16 @@
    "canvasUrl": "https://canvaz.scdn.co/upload/licensor/7eUoEowYzdOzp0xETZgqjt/video/c70e8f241f3d441d98d13de41ee0ccdd.cnvs.mp4",
    "spotifyTrackId": "0vYSTV1Lye2Z2zktF6P39C",
    "audioPreviewUrl": "https://p.scdn.co/mp3-preview/e10dac73398cf6dcf6d3f90925bb35fe7330190b"
+  },
+  {
+   "id": "levyra-8739c72808e270fed5b2",
+   "genre": "dance-party",
+   "title": "Vois sur ton chemin - Techno Mix",
+   "artist": "BENNETT",
+   "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2731c4b40593176f9b7b7be23b8",
+   "canvasUrl": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/01231dfaba99496da45c170952a99266.cnvs.mp4",
+   "spotifyTrackId": "31nfdEooLEq7dn3UMcIeB5",
+   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/c310d4c62be3d6c647fa1bf1d523ec0f4f80bc45"
   },
   {
    "id": "levyra-2f21990911f610c6f250",
@@ -1974,8 +1974,7 @@
    "artist": "Shoday",
    "artworkUrl": "https://i.scdn.co/image/ab67616d0000b2733f73135e08018e5d0ec1a15d",
    "canvasUrl": "https://canvaz.scdn.co/upload/artist/23R4AtMwVv0pbJYB1joioW/video/d2e32b84a6684f00824bb874e6e98ab6.cnvs.mp4",
-   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w",
-   "audioPreviewUrl": "https://p.scdn.co/mp3-preview/b0581626e5d1c8069acc0857d3a4a463a6abe598"
+   "spotifyTrackId": "1tTWlIdLDCWepo55CRkU0w"
   },
   {
    "id": "levyra-28d2f04a3b3f66768581",
