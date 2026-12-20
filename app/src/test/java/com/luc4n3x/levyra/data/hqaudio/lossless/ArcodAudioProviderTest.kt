@@ -61,10 +61,12 @@ class ArcodAudioProviderTest {
     fun rejectsLookalikesCredentialsAndUnexpectedStreamRoutes() {
         listOf("http://api.arcod.xyz/v2/stream/play?t=x", "https://api.arcod.xyz.evil.test/v2/stream/play?t=x",
             "https://api.arcod.xyz:8443/v2/stream/play?t=x", "https://user@api.arcod.xyz/v2/stream/play?t=x",
+            "https://relay.arcod.xyz/v2/stream/play?t=x", "https://relay.arcod.xyz.evil.test/stream?t=x",
             "https://api.arcod.xyz/admin?t=x", "https://127.0.0.1/v2/stream/play?t=x").forEach {
             assertFalse(it, ArcodPayloadParser.isStreamUrl(it))
         }
         assertTrue(ArcodPayloadParser.isStreamUrl("https://api.arcod.xyz/v2/stream/play?t=synthetic"))
+        assertTrue(ArcodPayloadParser.isStreamUrl("https://relay.arcod.xyz/stream?t=synthetic"))
     }
 
     @Test

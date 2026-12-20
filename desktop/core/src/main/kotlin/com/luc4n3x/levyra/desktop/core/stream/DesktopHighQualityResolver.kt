@@ -4,7 +4,6 @@ import com.luc4n3x.levyra.data.hqaudio.*
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JioSaavnAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
-import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.desktop.core.model.AudioQuality
 import com.luc4n3x.levyra.desktop.core.model.PreferredCodec
@@ -121,7 +120,6 @@ class DesktopHighQualityResolver internal constructor(
             val exchange = OkHttpProviderExchange(if (forDownload) HighQualityProviderHttpClient::downloadClient else HighQualityProviderHttpClient::client)
             val providers = buildList {
                 add(TidalAudioProvider(cache.resolve("tidal-manifests").toFile()))
-                add(JumoAudioProvider(if (forDownload) HighQualityProviderHttpClient::downloadClient else HighQualityProviderHttpClient::client))
                 add(KuwoAudioProvider(exchange))
                 add(ArcodAudioProvider(exchange))
                 add(JioSaavnAudioProvider(exchange))

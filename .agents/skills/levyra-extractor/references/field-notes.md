@@ -157,3 +157,5 @@ Verified lessons from resolver, catalog and provider work.
   when the journal still covers the whole file. Range writers open the staged
   file without CREATE, so a cleanup delete fails the range instead of
   recreating an empty file.
+
+- 2026-12-20, lossless sources checked live: Arcod moved its stream URL from `api.arcod.xyz/v2/stream/play` to `relay.arcod.xyz/stream`, so a strict URL check reported `MALFORMED_RESPONSE` while the service worked. Jumo rotated its API paths and now answers them with its HTML home page, so it is detached from both provider lists and its code stays. When a source returns `MALFORMED_RESPONSE` on every track, read the raw response before calling it dead.
