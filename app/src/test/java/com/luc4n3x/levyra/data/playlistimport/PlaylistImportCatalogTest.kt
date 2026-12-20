@@ -51,7 +51,7 @@ class PlaylistImportCatalogTest {
     )
 
     private class FakeYoutubeRepository(
-        private val songsHandler: (String) -> List<Track> = { emptyList() },
+        private val songsHandler: suspend (String) -> List<Track> = { emptyList() },
         private val searchHandler: (String, Int) -> List<Track> = { _, _ -> emptyList() }
     ) : YoutubeMusicRepository(null) {
         val songsQueries = mutableListOf<String>()
@@ -100,6 +100,28 @@ class PlaylistImportCatalogTest {
             }).resolve(identity, false, ResolutionPreference.SMART)
         }
         assertEquals(1, lookups.get())
+    }
+
+    @Test
+    fun hangingInferredIsrcSearchStillLeavesTimeForFallback() = runBlocking {
+        val repo = FakeYoutubeRepository(songsHandler = { query -> if (query == "USQX91300809") awaitCancellation() else emptyList() })
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L)
+        withTimeout(20_000L) {
+            PlaylistImportCatalog(repo, { emptyList() }, { "en" }, isrcLookup = { "USQX91300809" })
+                .resolve(identity, false, ResolutionPreference.SMART)
+        }
+        assertTrue(repo.songsQueries.contains("USQX91300809"))
+    }
+
+    @Test
+    fun inferredIsrcIsNotAssignedWhenAnEarlierCandidateAlsoMatches() = runBlocking {
+        val first = testTrack("near1", "Get Lucky", "Daft Punk", durationMs = 198_000L)
+        val second = testTrack("near2", "Get Lucky", "Daft Punk", durationMs = 202_000L)
+        val repo = FakeYoutubeRepository(songsHandler = { query -> if (query == "USQX91300809") listOf(first) else listOf(first, second) })
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 200_000L)
+        val resolved = PlaylistImportCatalog(repo, { emptyList() }, { "en" }, isrcLookup = { "USQX91300809" })
+            .resolve(identity, false, ResolutionPreference.SMART)
+        assertTrue(resolved.candidates.none { it.candidate.isrc == "USQX91300809" })
     }
 
     @Test

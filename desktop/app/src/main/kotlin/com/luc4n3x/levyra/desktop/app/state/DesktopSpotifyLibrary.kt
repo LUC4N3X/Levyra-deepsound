@@ -14,6 +14,7 @@ import com.luc4n3x.levyra.nexus.playlistimport.PlaylistMatchEngine
 import com.luc4n3x.levyra.nexus.playlistimport.ResolutionPreference
 import java.io.IOException
 import java.nio.file.Path
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import org.schabi.newpipe.extractor.ServiceList
@@ -48,10 +49,12 @@ private class DesktopImportCatalog(private val repository: CatalogRepository) : 
         val reference = identity.copy(isrc = isrc)
         val isrcResults = try {
             search(isrc, CandidateOrigin.ONLINE)
-        } catch (_: IOException) {
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
             return original
         }
-        val candidates = inferredIsrcCandidates(reference, isrc, isrcResults)
+        val candidates = inferredIsrcCandidates(reference, isrc, (isrcResults + original.candidates).distinctBy { it.candidate.id })
         val outcome = PlaylistMatchEngine.select(reference, candidates.map { it.candidate }, preference)
         return if (outcome.confidence.autoAccepted) CatalogResolution(candidates, outcome) else original
     }
