@@ -1728,7 +1728,6 @@ class PlaybackService : MediaLibraryService() {
                         val item = if (isForPlayback) {
                             val resolved = resolveQueueTrack(track)
                             queueEngine.updateTrackAt(snapshot.currentIndex, resolved)
-                            if (!isLocalPlaybackTrack(resolved)) prefetchServiceQueueNext()
                             LevyraMediaItemFactory.build(resolved)
                         } else {
                             LevyraMediaItemFactory.metadataOnly(track)
@@ -1738,7 +1737,15 @@ class PlaybackService : MediaLibraryService() {
                             0,
                             snapshot.positionMs.coerceAtLeast(0L)
                         )
-                    }.onSuccess(future::set).onFailure(future::setException)
+                    }.onSuccess { resumption ->
+                        future.set(resumption)
+                        if (isForPlayback) {
+                            withContext(Dispatchers.Main) {
+                                val resumed = queueEngine.state.value.currentTrack
+                                if (resumed != null && !isLocalPlaybackTrack(resumed)) prefetchServiceQueueNext()
+                            }
+                        }
+                    }.onFailure(future::setException)
                 }
                 return future
             }
