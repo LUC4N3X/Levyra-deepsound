@@ -767,6 +767,11 @@ private fun BoxScope.AtelierSceneTopChrome(
     }
 }
 
+internal fun atelierDriftValue(phase: Float): Float {
+    val wrapped = (phase % 2f + 2f) % 2f
+    return if (wrapped <= 1f) wrapped else 2f - wrapped
+}
+
 @Composable
 private fun AtelierSceneProjection(
     track: Track, slots: PlayerDeckSlots, sizePx: Pair<Int, Int>, density: Density, hasCanvas: Boolean, coverUrl: String,
@@ -791,23 +796,17 @@ private fun AtelierSceneProjection(
                 lifecycle.isAtLeast(Lifecycle.State.STARTED) &&
                 com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
                 !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
-            val drift = if (canDrift) {
-                androidx.compose.animation.core.rememberInfiniteTransition(label = "atelier-wall").animateFloat(
-                    0f, 1f,
-                    androidx.compose.animation.core.infiniteRepeatable(
-                        tween<Float>(ProjectionDriftMillis, easing = androidx.compose.animation.core.LinearEasing),
-                        androidx.compose.animation.core.RepeatMode.Reverse
-                    ),
-                    label = "atelier-wall-drift"
-                )
-            } else null
+            val driftPhase = remember { mutableFloatStateOf(0.5f) }
+            LaunchedEffect(canDrift) {
+                if (canDrift) com.luc4n3x.levyra.ui.runMiniPlayerSpin(driftPhase, ProjectionDriftMillis * 2, 2f)
+            }
             coil3.compose.AsyncImage(
                 model = coverUrl,
                 contentDescription = null,
                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
                     .graphicsLayer {
-                        val t = drift?.value ?: 0.5f
+                        val t = atelierDriftValue(driftPhase.floatValue)
                         val zoom = 1.12f + t * 0.14f
                         scaleX = zoom
                         scaleY = zoom
