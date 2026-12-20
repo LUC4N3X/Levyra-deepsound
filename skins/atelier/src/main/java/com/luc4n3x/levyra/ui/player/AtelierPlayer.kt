@@ -326,7 +326,7 @@ internal fun AtelierPlayerScene(
             Canvas(Modifier.fillMaxSize()) {
                 drawIntoCanvas { drawAtelierRoom(it.nativeCanvas, renderer, AtelierStage.expansion().coerceIn(0f, 1f), size.width, size.height, toneProvider) }
             }
-            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl, motionSuspended)
+            AtelierSceneProjection(track, slots, sizePx, density, hasCanvas, coverUrl, playing, motionSuspended)
         }
         Canvas(Modifier.fillMaxSize()) {
             drawAtelierStage(
@@ -770,7 +770,7 @@ private fun BoxScope.AtelierSceneTopChrome(
 @Composable
 private fun AtelierSceneProjection(
     track: Track, slots: PlayerDeckSlots, sizePx: Pair<Int, Int>, density: Density, hasCanvas: Boolean, coverUrl: String,
-    motionSuspended: Boolean
+    playing: Boolean, motionSuspended: Boolean
 ) {
     val wallPx = sizePx.second * 0.205f + sizePx.first * (AtelierDeckGeometry.Aspect + AtelierDeckPlinth)
     val room = AtelierDesign.room
@@ -787,7 +787,7 @@ private fun AtelierSceneProjection(
             slots.stage(track, Modifier.fillMaxSize(), 0.dp)
         } else {
             val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-            val canDrift = LocalAnimationsEnabled.current && !motionSuspended &&
+            val canDrift = playing && LocalAnimationsEnabled.current && !motionSuspended &&
                 lifecycle.isAtLeast(Lifecycle.State.STARTED) &&
                 com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
                 !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()

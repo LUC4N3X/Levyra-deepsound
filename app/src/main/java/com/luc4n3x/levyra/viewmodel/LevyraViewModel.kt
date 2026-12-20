@@ -8989,8 +8989,15 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                         ?.let(player::seekTo)
                 }
 
+                val fastAmbientLyrics = snapshot.showAmbient && player.isPlaying
                 val nowElapsed = android.os.SystemClock.elapsedRealtime()
                 if (nowElapsed < nextUiTickMs) {
+                    if (fastAmbientLyrics) {
+                        val active = lyricsEngine.currentLine(livePlaybackPositionMs(), snapshot.lyrics)
+                        if (snapshot.activeLyric != active) {
+                            _state.update { it.copy(activeLyric = active) }
+                        }
+                    }
                     delay(minOf(50L, nextUiTickMs - nowElapsed))
                     continue
                 }
@@ -9052,7 +9059,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
                 if (playbackStateChanged) {
                     updateWidget()
                 }
-                delay(if (checkSponsorSegments) 50L else 500L)
+                delay(if (checkSponsorSegments || fastAmbientLyrics) 50L else 500L)
             }
         }
     }
