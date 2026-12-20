@@ -966,6 +966,21 @@ internal fun LocalMediaEntity.withDeepTagsFrom(previous: LocalMediaEntity): Loca
     }
 )
 
+internal fun LocalMediaEntity.loadedTagEdits(): LocalTagEdits = LocalTagEdits(
+    title = title,
+    artist = artist,
+    album = album,
+    albumArtist = albumArtist,
+    genre = genre,
+    year = year.takeIf { it > 0 }?.toString().orEmpty(),
+    trackNumber = trackNumber.takeIf { it > 0 }?.toString().orEmpty(),
+    discNumber = discNumber.takeIf { it > 0 }?.toString().orEmpty(),
+    composer = composer,
+    lyricist = lyricist,
+    comment = comment,
+    copyright = copyright
+)
+
 internal fun LocalMediaEntity.withTagEdits(edits: LocalTagEdits, deepTags: LocalDeepTags): LocalMediaEntity {
     val nextTitle = edits.title.trim().ifBlank { localTitleFallback("", displayName, mediaStoreId) }
     val nextArtist = cleanMediaStoreText(edits.artist)

@@ -23,6 +23,7 @@ internal class LocalAudioTagEditor(context: Context) {
     private val appContext = context.applicationContext
     private val resolver = appContext.contentResolver
     private val artworkProcessor = LocalArtworkProcessor(appContext)
+    private val recovery = LocalTagRecovery(File(appContext.noBackupFilesDir, "local-tag-editor"))
 
     suspend fun write(row: LocalMediaEntity, edits: LocalTagEdits): LocalTagWriteResult {
         val result = withContext(Dispatchers.IO) { writeInternal(row, edits) }
@@ -34,6 +35,15 @@ internal class LocalAudioTagEditor(context: Context) {
         LocalDeepTagReader.readEmbeddedLyrics(appContext, row)
     }
 
+    suspend fun recoverInterruptedWrites() {
+        withContext(Dispatchers.IO) { restoreInterruptedWrites() }
+    }
+
+    private fun restoreInterruptedWrites(): Map<String, Exception> = recovery.recover(
+        open = { uri -> resolver.openInputStream(Uri.parse(uri)) ?: throw FileNotFoundException("media_unavailable") },
+        write = { uri, source -> replaceContent(Uri.parse(uri), source) }
+    ).onEach { (_, error) -> Timber.w(error, "Interrupted local tag write not restored yet") }
+
     private fun writeInternal(row: LocalMediaEntity, edits: LocalTagEdits): LocalTagWriteResult {
         val format = LocalEmbeddedTagWriter.formatOf(row.mimeType, row.displayName)
         if (format == LocalEditableTagFormat.Unsupported) return LocalTagWriteResult.UnsupportedFormat
@@ -42,8 +52,13 @@ internal class LocalAudioTagEditor(context: Context) {
 
         val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull()
             ?: return LocalTagWriteResult.FileUnavailable
-        val workspace = File(appContext.cacheDir, "local-tag-editor").apply { mkdirs() }
-        if (workspace.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) return LocalTagWriteResult.InsufficientSpace
+        restoreInterruptedWrites()[row.contentUri]?.let { error ->
+            return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
+                ?: LocalTagWriteResult.Failed
+        }
+        if (appContext.noBackupFilesDir.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) {
+            return LocalTagWriteResult.InsufficientSpace
+        }
 
         val artwork = when (val edit = edits.artwork) {
             LocalArtworkEdit.Keep -> LocalArtworkWrite.Keep
@@ -52,7 +67,7 @@ internal class LocalAudioTagEditor(context: Context) {
                 ?: return LocalTagWriteResult.InvalidArtwork
         }
         val session = try {
-            createSession(workspace, uri, format)
+            createSession(uri, format)
         } catch (error: IOException) {
             Timber.w(error, "Local tag workspace unavailable")
             return LocalTagWriteResult.InsufficientSpace
@@ -60,27 +75,19 @@ internal class LocalAudioTagEditor(context: Context) {
         return try {
             writeSession(row, edits, artwork, session, sizeLimit)
         } finally {
-            session.input.delete()
-            session.output.delete()
+            if (!session.restoreFailed) session.files.discard()
         }
     }
 
     @Throws(IOException::class)
-    private fun createSession(workspace: File, uri: Uri, format: LocalEditableTagFormat): EditSession {
+    private fun createSession(uri: Uri, format: LocalEditableTagFormat): EditSession {
         val extension = when (format) {
             LocalEditableTagFormat.M4a -> ".m4a"
             LocalEditableTagFormat.Mp3 -> ".mp3"
             LocalEditableTagFormat.Flac -> ".flac"
             LocalEditableTagFormat.Unsupported -> ".audio"
         }
-        val input = File.createTempFile("source-", extension, workspace)
-        val output = try {
-            File.createTempFile("edited-", extension, workspace)
-        } catch (error: IOException) {
-            input.delete()
-            throw error
-        }
-        return EditSession(uri = uri, format = format, input = input, output = output)
+        return EditSession(uri = uri, format = format, files = recovery.begin(extension))
     }
 
     private fun writeSession(
@@ -98,13 +105,15 @@ internal class LocalAudioTagEditor(context: Context) {
         }
         if (sourceFailure != null) return sourceFailure
 
+        val loaded = row.loadedTagEdits()
         val writerResult = try {
             LocalEmbeddedTagWriter.write(
                 input = session.input,
                 output = session.output,
                 format = session.format,
                 edits = edits,
-                artwork = artwork
+                artwork = artwork,
+                loaded = loaded
             )
         } catch (error: IOException) {
             Timber.w(error, "Local tag working copy could not be written")
@@ -115,7 +124,7 @@ internal class LocalAudioTagEditor(context: Context) {
             }
         }
         writerFailure(writerResult, session.output)?.let { return it }
-        if (!LocalEmbeddedTagWriter.verify(session.output, edits, artwork)) {
+        if (!LocalEmbeddedTagWriter.verify(session.output, edits, artwork, session.input, loaded)) {
             Timber.w("Local tag working copy failed validation for %s", row.identityKey)
             return LocalTagWriteResult.Failed
         }
@@ -150,15 +159,19 @@ internal class LocalAudioTagEditor(context: Context) {
         } ?: return LocalTagWriteResult.FileUnavailable
         runCatching { probe.close() }
 
-        val outcome = replaceWithRollback(session.output, session.input) { source ->
-            val descriptor = resolver.openFileDescriptor(session.uri, "rw") ?: throw FileNotFoundException("media_unavailable")
-            descriptor.use { replaceContent(it.fileDescriptor, source) }
+        try {
+            session.files.markReplacing(row.contentUri)
+        } catch (error: IOException) {
+            Timber.w(error, "Local tag recovery copy unavailable")
+            return LocalTagWriteResult.InsufficientSpace
         }
+        val outcome = replaceWithRollback(session.output, session.input) { source -> replaceContent(session.uri, source) }
         return when (outcome) {
             LocalReplaceOutcome.Replaced -> null
             LocalReplaceOutcome.RolledBack -> LocalTagWriteResult.Failed
             LocalReplaceOutcome.RollbackFailed -> {
-                Timber.e("Local tag restore failed for %s", row.identityKey)
+                session.restoreFailed = true
+                Timber.e("Local tag restore failed for %s, original kept for recovery", row.identityKey)
                 LocalTagWriteResult.Failed
             }
         }
@@ -218,7 +231,9 @@ internal class LocalAudioTagEditor(context: Context) {
         } ?: return CopySourceResult.Unavailable
         return try {
             val copied = stream.use { input ->
-                target.outputStream().buffered().use { output -> copyBounded(input, output, sizeLimit) }
+                FileOutputStream(target).use { output ->
+                    copyBounded(input, output, sizeLimit).also { output.fd.sync() }
+                }
             }
             when {
                 !copied -> CopySourceResult.TooLarge
@@ -243,6 +258,12 @@ internal class LocalAudioTagEditor(context: Context) {
             read = input.read(buffer)
         }
         return true
+    }
+
+    @Throws(IOException::class)
+    private fun replaceContent(uri: Uri, source: File) {
+        val descriptor = resolver.openFileDescriptor(uri, "rw") ?: throw FileNotFoundException("media_unavailable")
+        descriptor.use { replaceContent(it.fileDescriptor, source) }
     }
 
     @Throws(IOException::class)
@@ -277,12 +298,15 @@ internal class LocalAudioTagEditor(context: Context) {
         return null
     }
 
-    private data class EditSession(
+    private class EditSession(
         val uri: Uri,
         val format: LocalEditableTagFormat,
-        val input: File,
-        val output: File
-    )
+        val files: LocalTagRecovery.Session
+    ) {
+        val input: File get() = files.source
+        val output: File get() = files.edited
+        var restoreFailed = false
+    }
 
     private enum class CopySourceResult { Ok, TooLarge, Unavailable, NoSpace }
 

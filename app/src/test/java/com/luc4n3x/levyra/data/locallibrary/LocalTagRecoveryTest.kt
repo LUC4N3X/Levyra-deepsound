@@ -1,0 +1,93 @@
+package com.luc4n3x.levyra.data.locallibrary
+
+import java.io.File
+import java.io.IOException
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class LocalTagRecoveryTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private val original = ByteArray(200_000) { (it * 7).toByte() }
+    private val edited = ByteArray(210_000) { (it * 11).toByte() }
+    private val media by lazy { folder.newFile("song.mp3") }
+    private val backups by lazy { File(folder.root, "backups") }
+    private val recovery by lazy { LocalTagRecovery(backups) }
+
+    @Test
+    fun interruptedReplacementIsRestoredFromTheBackup() {
+        listOf(0, 1_000, 150_000).forEach { writtenBytes ->
+            interruptedReplacement()
+            media.writeBytes(edited.copyOf(writtenBytes))
+
+            assertTrue(recover().isEmpty())
+
+            assertArrayEquals(original, media.readBytes())
+            assertTrue(backups.listFiles().orEmpty().isEmpty())
+        }
+    }
+
+    @Test
+    fun finishedReplacementIsNotUndone() {
+        interruptedReplacement()
+        media.writeBytes(edited)
+
+        recover()
+
+        assertArrayEquals(edited, media.readBytes())
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+    }
+
+    @Test
+    fun backupSurvivesUntilTheMediaCanBeWritten() {
+        interruptedReplacement()
+        media.writeBytes(ByteArray(0))
+
+        val failures = recovery.recover({ media.inputStream() }) { _, _ -> throw IOException("disk full") }
+
+        assertEquals(setOf(TARGET), failures.keys)
+        recover()
+        assertArrayEquals(original, media.readBytes())
+    }
+
+    @Test
+    fun fileChangedByAnotherAppIsLeftAlone() {
+        interruptedReplacement()
+        val foreign = ByteArray(5_000) { 42 }
+        media.writeBytes(foreign)
+
+        recover()
+
+        assertArrayEquals(foreign, media.readBytes())
+        assertEquals(1, backups.listFiles().orEmpty().size)
+    }
+
+    @Test
+    fun workspaceThatNeverReachedTheMediaIsRemoved() {
+        recovery.begin(".mp3").source.writeBytes(original)
+        media.writeBytes(original)
+
+        recover()
+
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+    }
+
+    private fun interruptedReplacement() {
+        val session = recovery.begin(".mp3")
+        session.source.writeBytes(original)
+        session.edited.writeBytes(edited)
+        session.markReplacing(TARGET)
+    }
+
+    private fun recover(): Map<String, Exception> =
+        recovery.recover({ media.inputStream() }) { _, source -> source.copyTo(media, overwrite = true) }
+
+    private companion object {
+        const val TARGET = "content://media/external/audio/media/7"
+    }
+}

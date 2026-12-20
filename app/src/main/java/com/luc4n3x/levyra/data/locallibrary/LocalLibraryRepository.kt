@@ -240,6 +240,7 @@ class LocalLibraryRepository internal constructor(
         if (!refreshPermission()) {
             return LocalScanResult(mode = mode, permissionDenied = true, finishedAt = now)
         }
+        tagEditor.recoverInterruptedWrites()
         val volumes = scanner.mountedVolumes()
         val changeVersion = scanner.changeToken(volumes)
         val excluded = _status.value.excludedFolders

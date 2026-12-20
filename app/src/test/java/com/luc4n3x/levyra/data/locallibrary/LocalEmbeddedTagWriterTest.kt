@@ -146,6 +146,105 @@ class LocalEmbeddedTagWriterTest {
         }
     }
 
+    @Test
+    fun flacTitleEditKeepsMultipleArtistsAndTheFullDate() {
+        val loaded = edits(title = "Old title", composer = "").copy(artist = "First; Second", year = "2001", trackNumber = "3")
+        val raw = rewriteFlac(
+            listOf("TITLE=Old title", "ARTIST=First", "ARTIST=Second", "DATE=2001-05-17", "TRACKNUMBER=3/12"),
+            loaded.copy(title = "New title"),
+            loaded
+        )
+
+        assertTrue(raw.contains("TITLE=New title"))
+        assertFalse(raw.contains("Old title"))
+        assertTrue(raw.contains("ARTIST=First"))
+        assertTrue(raw.contains("ARTIST=Second"))
+        assertFalse(raw.contains("First; Second"))
+        assertTrue(raw.contains("DATE=2001-05-17"))
+        assertTrue(raw.contains("TRACKNUMBER=3/12"))
+    }
+
+    @Test
+    fun flacArtistEditReplacesEveryPreviousArtist() {
+        val loaded = edits(title = "Title", composer = "").copy(artist = "First; Second")
+        val raw = rewriteFlac(listOf("TITLE=Title", "ARTIST=First", "ARTIST=Second"), loaded.copy(artist = "First"), loaded)
+
+        assertTrue(raw.contains("ARTIST=First"))
+        assertFalse(raw.contains("Second"))
+    }
+
+    @Test
+    fun mp3TitleEditKeepsUntouchedFramesUnchanged() {
+        val input = File.createTempFile("levyra-tag-input", ".mp3")
+        val output = File.createTempFile("levyra-tag-output", ".mp3")
+        try {
+            input.writeBytes(
+                id3v24(concat(textFrame("TIT2", "Old title"), textFrame("TDRC", "2001-05-17"), textFrame("TRCK", "3/12"))) +
+                    byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+            )
+            val loaded = edits(title = "Old title", composer = "").copy(year = "2001", trackNumber = "3")
+            val changed = loaded.copy(title = "New title")
+
+            val result = LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Mp3, changed, loaded = loaded)
+
+            val raw = output.readBytes().toString(StandardCharsets.UTF_8)
+            assertTrue(result.success)
+            assertTrue(LocalEmbeddedTagWriter.verify(output, changed, source = input, loaded = loaded))
+            assertTrue(raw.contains("New title"))
+            assertTrue(raw.contains("2001-05-17"))
+            assertTrue(raw.contains("3/12"))
+        } finally {
+            input.delete()
+            output.delete()
+        }
+    }
+
+    @Test
+    fun mp3DropsTheLegacyTagWhenItCannotHoldTheText() {
+        val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+        val legacy = "TAG".toByteArray(StandardCharsets.ISO_8859_1) + ByteArray(125)
+
+        val cyrillic = rewriteMp3(audio + legacy, edits(title = "Обійми", composer = ""))
+        val latin = rewriteMp3(audio + legacy, edits(title = "Café", composer = ""))
+
+        assertTrue(cyrillic.takeLast(4).toByteArray().contentEquals(audio))
+        assertTrue(cyrillic.toString(StandardCharsets.UTF_8).contains("Обійми"))
+        assertTrue(latin.takeLast(128).toByteArray().toString(StandardCharsets.ISO_8859_1).startsWith("TAGCafé"))
+    }
+
+    private fun rewriteMp3(source: ByteArray, changed: LocalTagEdits): ByteArray {
+        val input = File.createTempFile("levyra-tag-input", ".mp3")
+        val output = File.createTempFile("levyra-tag-output", ".mp3")
+        return try {
+            input.writeBytes(source)
+            assertTrue(LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Mp3, changed).success)
+            output.readBytes()
+        } finally {
+            input.delete()
+            output.delete()
+        }
+    }
+
+    private fun rewriteFlac(comments: List<String>, changed: LocalTagEdits, loaded: LocalTagEdits): String {
+        val input = File.createTempFile("levyra-tag-input", ".flac")
+        val output = File.createTempFile("levyra-tag-output", ".flac")
+        return try {
+            input.writeBytes(
+                "fLaC".toByteArray(StandardCharsets.ISO_8859_1) +
+                    flacBlock(type = 0, last = false, payload = ByteArray(34)) +
+                    flacBlock(type = 4, last = true, payload = vorbisComment(*comments.toTypedArray())) +
+                    byteArrayOf(1, 2, 3, 4)
+            )
+            val result = LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Flac, changed, loaded = loaded)
+            assertTrue(result.success)
+            assertTrue(LocalEmbeddedTagWriter.verify(output, changed, source = input, loaded = loaded))
+            output.readBytes().toString(StandardCharsets.UTF_8)
+        } finally {
+            input.delete()
+            output.delete()
+        }
+    }
+
     private fun edits(title: String, composer: String) = LocalTagEdits(
         title = title,
         artist = "Artist",
