@@ -34,12 +34,14 @@ class MusicBrainzIsrcResolver(
         if (title.isBlank() || artist.isBlank() || query.durationMs <= 0L) return ""
         val key = cacheKey(title, artist, query.durationMs)
         readCache(key)?.let { return it }
-        return gate.withLock {
-            readCache(key)?.let { return@withLock it }
-            val isrc = withTimeoutOrNull(TOTAL_BUDGET_MS) { resolve(query, title, artist) }.orEmpty()
-            if (isrc.isNotEmpty()) synchronized(cache) { cache[key] = isrc to clock() }
-            isrc
-        }
+        return withTimeoutOrNull(TOTAL_BUDGET_MS) {
+            gate.withLock {
+                readCache(key)?.let { return@withLock it }
+                val isrc = resolve(query, title, artist)
+                if (isrc.isNotEmpty()) synchronized(cache) { cache[key] = isrc to clock() }
+                isrc
+            }
+        }.orEmpty()
     }
 
     override fun cachedIsrcFor(query: AlternativeTrackQuery): String =
@@ -59,8 +61,10 @@ class MusicBrainzIsrcResolver(
         val low = (query.durationMs - DURATION_TOLERANCE_MS).coerceAtLeast(0L)
         val high = query.durationMs + DURATION_TOLERANCE_MS
         val lucene = "recording:\"${lucene(query.title)}\" AND artist:\"${lucene(query.artist)}\" AND dur:[$low TO $high]"
-        val recordings = getJson("$BASE/recording?query=${encode(lucene)}&fmt=json&limit=$SEARCH_LIMIT")
-            ?.optJSONArray("recordings") ?: return ""
+        val page = getJson("$BASE/recording?query=${encode(lucene)}&fmt=json&limit=$SEARCH_LIMIT") ?: return ""
+        val recordings = page.optJSONArray("recordings") ?: return ""
+        val lastScore = recordings.optJSONObject(recordings.length() - 1)?.optInt("score") ?: 0
+        if (page.optInt("count") > recordings.length() && lastScore >= MIN_SCORE) return ""
         val matchingIds = buildSet {
             for (index in 0 until recordings.length()) {
                 val recording = recordings.optJSONObject(index) ?: continue

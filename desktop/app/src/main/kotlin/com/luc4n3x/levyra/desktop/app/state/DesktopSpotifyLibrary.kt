@@ -88,5 +88,5 @@ internal fun inferredIsrcCandidates(
     if (corroborated.size != 1) return corroborated
     val only = corroborated.single()
     if (PlaylistMatchEngine.normalizeIsrc(only.candidate.isrc).isNotEmpty()) return corroborated
-    return listOf(only.copy(candidate = only.candidate.copy(isrc = isrc)))
+    return listOf(only.copy(candidate = only.candidate.copy(isrc = isrc), track = only.track.copy(isrc = isrc)))
 }

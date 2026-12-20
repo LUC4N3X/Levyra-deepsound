@@ -103,10 +103,9 @@ class MusicBrainzIsrcResolverTest {
     }
 
     @Test
-    fun coordinatesFourConcurrentLookupsWithinBudgets() = runBlocking {
+    fun queuedLookupsGiveUpWithinTheirOwnBudget() = runBlocking {
         val active = AtomicInteger(0)
         val maxActive = AtomicInteger(0)
-        val requestTimes = mutableListOf<Long>()
         val ids = listOf(
             "11111111-1111-1111-1111-111111111111" to "USAAA1100001",
             "22222222-2222-2222-2222-222222222222" to "USAAA1100002",
@@ -116,7 +115,6 @@ class MusicBrainzIsrcResolverTest {
         val exchange = ProviderHttpExchange { request ->
             val current = active.incrementAndGet()
             maxActive.accumulateAndGet(current, Math::max)
-            synchronized(requestTimes) { requestTimes += System.nanoTime() / 1_000_000L }
             try {
                 delay(1_150L)
                 val body = if (request.url.contains("inc=isrcs")) {
@@ -133,6 +131,7 @@ class MusicBrainzIsrcResolverTest {
             }
         }
         val resolver = MusicBrainzIsrcResolver(exchange)
+        val started = System.nanoTime()
         val resolved = withTimeout(20_000L) {
             ids.indices.map { index ->
                 async(Dispatchers.Default) {
@@ -140,11 +139,23 @@ class MusicBrainzIsrcResolverTest {
                 }
             }.awaitAll()
         }
-        assertEquals(ids.map { it.second }, resolved)
+        val elapsedMs = (System.nanoTime() - started) / 1_000_000L
         assertEquals(1, maxActive.get())
-        assertEquals(8, requestTimes.size)
-        for (i in 1 until requestTimes.size) {
-            assertTrue("spacing ${requestTimes[i] - requestTimes[i - 1]}ms", requestTimes[i] - requestTimes[i - 1] >= 1_000L)
+        assertEquals("one lookup fits the budget: $resolved", 1, resolved.count { it.isNotEmpty() })
+        assertTrue("elapsed ${elapsedMs}ms", elapsedMs < 5_500L)
+    }
+
+    @Test
+    fun declinesWhenHighScoringResultsContinuePastThePage() = runBlocking {
+        val exact = """{"id":"744787e9-927d-4c8f-a243-46a9db594cb9","score":100,"title":"Get Lucky","length":248000,"artist-credit":[{"name":"Daft Punk"}]}"""
+        val others = (1..4).joinToString(",") {
+            """{"id":"744787e9-927d-4c8f-a243-46a9db594cb$it","score":95,"title":"Other","length":248000,"artist-credit":[{"name":"Daft Punk"}]}"""
         }
+        val exchange = ScriptedExchange(
+            mutableListOf(200 to """{"count":40,"recordings":[$exact,$others]}""", 200 to isrcsBody("USQX91300809"))
+        )
+        val resolver = MusicBrainzIsrcResolver(exchange, ::fastClock)
+        assertEquals("", resolver.isrcFor(query()))
+        assertEquals(1, exchange.calls)
     }
 }
