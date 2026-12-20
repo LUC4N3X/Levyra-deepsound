@@ -57,7 +57,11 @@ class TidalAudioProviderTest {
         val hosts = mutableListOf<String>()
         val exchange = TidalExchange { request, _ ->
             synchronized(hosts) { hosts += request.url.host }
-            response(503, "")
+            if (request.url.host == "proxy.odskyler.workers.dev") {
+                response(200, """{"active":[{"status":200,"url":"https://media.odskyler.com"}]}""")
+            } else {
+                response(503, "")
+            }
         }
         val provider = TidalAudioProvider(temporaryFolder.root, TidalApi(exchange))
         repeat(2) { assertTrue(provider.resolveStream(candidate) is ProviderStreamOutcome.Failed) }
@@ -70,7 +74,11 @@ class TidalAudioProviderTest {
         val hosts = mutableListOf<String>()
         val exchange = TidalExchange { request, _ ->
             synchronized(hosts) { hosts += request.url.host }
-            if (request.url.host == "loudl.top") awaitCancellation() else response(503, "")
+            when (request.url.host) {
+                "loudl.top" -> awaitCancellation()
+                "proxy.odskyler.workers.dev" -> response(200, """{"active":[{"status":200,"url":"https://media.odskyler.com"}]}""")
+                else -> response(503, "")
+            }
         }
         val provider = TidalAudioProvider(temporaryFolder.root, TidalApi(exchange), loudlBudgetMs = 50L)
         withTimeout(5_000L) { repeat(2) { val outcome = provider.resolveStream(candidate); assertTrue("$outcome $hosts", outcome is ProviderStreamOutcome.Failed) } }
