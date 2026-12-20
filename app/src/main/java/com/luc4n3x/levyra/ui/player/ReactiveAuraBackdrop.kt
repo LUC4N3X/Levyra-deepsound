@@ -97,22 +97,27 @@ internal fun ReactiveAuraBackdrop(
 
     LaunchedEffect(animate, isPlaying, tuning) {
         if (!animate) return@LaunchedEffect
-        var lastNanos = 0L
-        var carryNanos = 0L
-        while (true) {
-            withFrameNanos { now ->
-                if (lastNanos != 0L) {
-                    carryNanos += now - lastNanos
-                    if (carryNanos >= tuning.minFrameNanos) {
-                        val samples = if (isPlaying) VisualizerAudioProcessor.waveformState.value else NoSignal
-                        clock.step(carryNanos / 1_000_000_000f, tuning, samples, advancePhase = isPlaying)
-                        carryNanos = 0L
+        VisualizerAudioProcessor.acquireWaveformDemand()
+        try {
+            var lastNanos = 0L
+            var carryNanos = 0L
+            while (true) {
+                withFrameNanos { now ->
+                    if (lastNanos != 0L) {
+                        carryNanos += now - lastNanos
+                        if (carryNanos >= tuning.minFrameNanos) {
+                            val samples = if (isPlaying) VisualizerAudioProcessor.waveformState.value else NoSignal
+                            clock.step(carryNanos / 1_000_000_000f, tuning, samples, advancePhase = isPlaying)
+                            carryNanos = 0L
+                        }
                     }
+                    lastNanos = now
                 }
-                lastNanos = now
+                if (!isPlaying && clock.settled) break
+                if (clock.settled) delay(SilentPollMillis)
             }
-            if (!isPlaying && clock.settled) break
-            if (clock.settled) delay(SilentPollMillis)
+        } finally {
+            VisualizerAudioProcessor.releaseWaveformDemand()
         }
     }
 
