@@ -17,7 +17,10 @@ import com.luc4n3x.levyra.domain.PlayerBackgroundMode
 import com.luc4n3x.levyra.domain.PlayerVisualMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.LevyraPlayerPane
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 internal enum class PlayerDeckLayout {
     Levyra,
@@ -232,9 +235,18 @@ internal class PlayerLyricsPreview(
     val trackId: String,
     val lines: List<com.luc4n3x.levyra.domain.LyricLine>,
     val synced: Boolean,
-    val positionMs: Long,
+    val playbackTick: StateFlow<PlayerPlaybackTick>,
     val onOpen: () -> Unit
 )
+
+@Composable
+internal fun WithPlaybackTick(
+    playbackTick: StateFlow<PlayerPlaybackTick>,
+    content: @Composable (PlayerPlaybackTick) -> Unit
+) {
+    val tick by playbackTick.collectAsStateWithLifecycle()
+    content(tick)
+}
 
 internal val DefaultPlayerVisualMode: PlayerVisualMode = LevyraInterfaceSettings().playerVisualMode
 

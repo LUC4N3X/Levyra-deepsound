@@ -138,6 +138,8 @@ import kotlin.math.ceil
 import kotlin.math.sign
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 
 private val StackCardCorner = 30.dp
 private val StackCardShape = RoundedCornerShape(StackCardCorner)
@@ -251,7 +253,7 @@ internal fun PlayerStackDeck(
     repeatMode: RepeatMode,
     swipeEnabled: Boolean,
     gesturesEnabled: Boolean,
-    positionMs: Long,
+    playbackTick: StateFlow<PlayerPlaybackTick>,
     durationMs: Long,
     onSeek: (Float) -> Unit,
     isFavorite: Boolean,
@@ -351,16 +353,18 @@ internal fun PlayerStackDeck(
                 onArtistClick = onArtistClick,
                 modifier = headlineModifier
             )
-            StackSeekbar(
-                trackKey = track.id,
-                positionMs = positionMs,
-                durationMs = durationMs,
-                tone = tone,
-                surfaces = surfaces,
-                animated = animated,
-                onSeek = onSeek,
-                modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs)
-            )
+            WithPlaybackTick(playbackTick) { tick ->
+                StackSeekbar(
+                    trackKey = track.id,
+                    positionMs = tick.positionMs,
+                    durationMs = durationMs,
+                    tone = tone,
+                    surfaces = surfaces,
+                    animated = animated,
+                    onSeek = onSeek,
+                    modifier = Modifier.padding(top = LevyraPlayerDesign.SpaceXs)
+                )
+            }
             slots.status()
             StackToolRow(
                 actions = slots.dockActions(track),

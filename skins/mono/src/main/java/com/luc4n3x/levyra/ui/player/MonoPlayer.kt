@@ -96,6 +96,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
@@ -137,13 +139,14 @@ private const val MonoPreviewWindow = 5
 internal fun MonoPlayerScene(
     track: Track, slots: PlayerDeckSlots, artworkCap: Dp, playing: Boolean,
     metadata: @Composable () -> Unit, transport: @Composable () -> Unit, actions: MonoPlayerActions,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    motionSuspended: Boolean = false
 ) {
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { LevyraMonoPlayerStrings.forCode(strings.code) }
     var showSimilar by rememberSaveable(track.id) { mutableStateOf(false) }
     Box(modifier.fillMaxSize()) {
-        MonoPlayerBackdrop(track, playing)
+        MonoPlayerBackdrop(track, playing, motionSuspended = motionSuspended)
         BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             val gutter = MonoDesign.gutter
             val artSize = minOf(maxWidth - gutter * 2, maxHeight * 0.42f, artworkCap)
@@ -222,8 +225,13 @@ private fun MonoHero(track: Track, slots: PlayerDeckSlots, size: Dp, playing: Bo
 @Composable
 internal fun rememberMonoClock(running: Boolean): FloatState {
     val clock = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(running) {
-        if (!running) return@LaunchedEffect
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = running &&
+        lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
+        com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode()
+    LaunchedEffect(allowed) {
+        if (!allowed) return@LaunchedEffect
         var last = withFrameNanos { it }
         while (true) {
             withFrameNanos { now ->
@@ -236,10 +244,10 @@ internal fun rememberMonoClock(running: Boolean): FloatState {
 }
 
 @Composable
-private fun MonoPlayerBackdrop(track: Track, playing: Boolean) {
+private fun MonoPlayerBackdrop(track: Track, playing: Boolean, motionSuspended: Boolean = false) {
     val animated = LocalAnimationsEnabled.current
     val mesh = rememberArtworkMesh(track)
-    val clock = rememberMonoClock(playing && animated)
+    val clock = rememberMonoClock(playing && animated && !motionSuspended)
     Box(Modifier.fillMaxSize().background(MonoDesign.base).clipToBounds()) {
         Crossfade(mesh, animationSpec = if (animated) tween(900) else snap(), label = "mono-backdrop") { shown ->
             if (shown != null) Canvas(
@@ -549,8 +557,10 @@ private fun MonoCardAction(label: String, onClick: () -> Unit) {
 private fun MonoLyricsPreviewCard(preview: PlayerLyricsPreview, copy: MonoPlayerCopy) {
     val strings = LocalLevyraStrings.current
     val animated = LocalAnimationsEnabled.current
-    val active = remember(preview.lines, preview.synced, preview.positionMs / 100) {
-        if (preview.synced) activeLyricIndex(preview.positionMs, preview.lines) else -1
+    val tick by preview.playbackTick.collectAsStateWithLifecycle()
+    val positionMs = tick.positionMs
+    val active = remember(preview.lines, preview.synced, positionMs / 100) {
+        if (preview.synced) activeLyricIndex(positionMs, preview.lines) else -1
     }
     val start = (active - 1).coerceAtLeast(0)
     val window = remember(preview.lines, start) {

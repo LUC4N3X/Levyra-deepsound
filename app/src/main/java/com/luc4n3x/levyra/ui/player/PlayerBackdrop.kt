@@ -24,12 +24,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
@@ -68,6 +72,13 @@ private const val MistFadeOutMillis = 320
 private val DarkBackdropTop = Color(0xFF15161C)
 private val DarkBackdropMiddle = Color(0xFF0C0D11)
 private val DarkBackdropBottom = Color(0xFF050608)
+private val DarkBackdropBrush = Brush.verticalGradient(listOf(DarkBackdropTop, DarkBackdropMiddle, DarkBackdropBottom))
+private val AuroraScrimBrush = Brush.verticalGradient(
+    0f to Color.Black.copy(alpha = 0.10f),
+    0.55f to Color.Black.copy(alpha = 0.22f),
+    1f to Color.Black.copy(alpha = 0.62f)
+)
+private val DuotoneHighlightColors = listOf(Color.White.copy(alpha = 0.16f), Color.Transparent)
 
 @Composable
 internal fun PlayerBackdrop(
@@ -79,7 +90,8 @@ internal fun PlayerBackdrop(
     modifier: Modifier = Modifier,
     fixedColors: Boolean = false,
     focusY: Float = 0.34f,
-    reactiveAura: ReactiveAuraStyle = ReactiveAuraStyle.Default
+    reactiveAura: ReactiveAuraStyle = ReactiveAuraStyle.Default,
+    motionSuspended: Boolean = false
 ) {
     if (LocalAppleMusicPlayerPalette.current != null) {
         Box(modifier.background(Color.Black))
@@ -93,6 +105,9 @@ internal fun PlayerBackdrop(
         Box(modifier.background(Color.Black))
         return
     }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val motionAllowed = !motionSuspended && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
+    val effectiveAnimations = animationsEnabled && motionAllowed
     val colorSpec = LevyraPlayerDesign.motion(
         animationsEnabled,
         tween<Color>(BackdropColorMillis, easing = LevyraPlayerDesign.Decelerate)
@@ -118,9 +133,7 @@ internal fun PlayerBackdrop(
         PlayerBackgroundMode.Dark -> {
             Box(
                 modifier = modifier
-                    .background(
-                        Brush.verticalGradient(listOf(DarkBackdropTop, DarkBackdropMiddle, DarkBackdropBottom))
-                    )
+                    .background(DarkBackdropBrush)
                     .drawBehind {
                         drawAmbientGlow(primary.value, 0.14f * glowStrength.value, focusY, 0.72f)
                     }
@@ -143,7 +156,7 @@ internal fun PlayerBackdrop(
         }
         PlayerBackgroundMode.Aurora -> {
             val base = animateColorAsState(ambience.base, colorSpec, label = "player-backdrop-aurora-base")
-            val drifting = isPlaying && animationsEnabled && LocalLevyraVisualCapabilities.current.decorativeMotion
+            val drifting = isPlaying && effectiveAnimations && LocalLevyraVisualCapabilities.current.decorativeMotion
             val drift = if (drifting) {
                 rememberInfiniteTransition(label = "player-backdrop-aurora").animateFloat(
                     initialValue = 0f,
@@ -154,18 +167,24 @@ internal fun PlayerBackdrop(
             } else {
                 null
             }
-            val auroraColors = remember(primary.value, secondary.value) {
-                listOf(
-                    vividBackdropColor(primary.value),
-                    vividBackdropColor(primary.value, 48f),
-                    vividBackdropColor(secondary.value, -56f)
-                )
-            }
+            val palette = remember { Array(4) { Color.Unspecified } }
+            val lastColors = remember { Array(2) { Color.Unspecified } }
             Box(
                 modifier = modifier.drawBehind {
+                    val p = primary.value
+                    val s = secondary.value
+                    if (lastColors[0] != p || lastColors[1] != s) {
+                        val c0 = vividBackdropColor(p)
+                        palette[0] = c0
+                        palette[1] = vividBackdropColor(p, 48f)
+                        palette[2] = vividBackdropColor(s, -56f)
+                        palette[3] = c0
+                        lastColors[0] = p
+                        lastColors[1] = s
+                    }
                     drawAuroraBackdrop(
                         base = base.value,
-                        colors = auroraColors,
+                        palette = palette,
                         phase = drift?.value ?: 0f
                     )
                 }
@@ -173,14 +192,12 @@ internal fun PlayerBackdrop(
         }
         PlayerBackgroundMode.Gradient -> {
             val base = animateColorAsState(ambience.base, colorSpec, label = "player-backdrop-gradient-base")
-            val first = remember(primary.value) { vividBackdropColor(primary.value) }
-            val second = remember(secondary.value) { vividBackdropColor(secondary.value) }
             Box(
                 modifier = modifier.drawBehind {
                     drawDuotoneBackdrop(
                         base = base.value,
-                        first = first,
-                        second = second
+                        first = vividBackdropColor(primary.value),
+                        second = vividBackdropColor(secondary.value)
                     )
                 }
             )
@@ -188,7 +205,7 @@ internal fun PlayerBackdrop(
         PlayerBackgroundMode.Dynamic -> {
             val base = animateColorAsState(ambience.base, colorSpec, label = "player-backdrop-base")
             val ambientColorFilter = if (fixedColors) {
-                val tint = primary.value
+                val tint = ambience.primary
                 remember(tint) { ColorFilter.colorMatrix(createPlayerTintedMistMatrix(tint)) }
             } else {
                 remember { ColorFilter.colorMatrix(createPlayerAmbientColorMatrix()) }
@@ -214,7 +231,7 @@ internal fun PlayerBackdrop(
                 secondary = secondary,
                 base = base,
                 isPlaying = isPlaying,
-                animationsEnabled = animationsEnabled,
+                animationsEnabled = effectiveAnimations,
                 style = reactiveAura,
                 focusY = focusY,
                 modifier = modifier
@@ -271,6 +288,7 @@ private fun PlayerArtworkMist(
                     scaleX = MistScale
                     scaleY = MistScale
                     alpha = mistAlpha
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .blur(48.dp)
         )
@@ -339,35 +357,26 @@ private fun DrawScope.drawAura(
     )
 }
 
-private fun DrawScope.drawAuroraBackdrop(base: Color, colors: List<Color>, phase: Float) {
+private fun DrawScope.drawAuroraBackdrop(base: Color, palette: Array<Color>, phase: Float) {
     drawRect(lerp(base, Color.Black, 0.35f))
     val angle = phase * 2f * PI.toFloat()
-    val anchors = listOf(
-        Offset(0.15f + 0.22f * cos(angle), 0.12f + 0.12f * sin(angle)),
-        Offset(0.88f + 0.12f * cos(angle + 2.1f), 0.30f + 0.16f * sin(angle + 2.1f)),
-        Offset(0.30f + 0.24f * cos(angle + 4.2f), 0.62f + 0.10f * sin(angle + 4.2f)),
-        Offset(0.80f + 0.14f * sin(angle + 1.3f), 0.86f + 0.08f * cos(angle + 1.3f))
-    )
-    val palette = colors + colors.first()
     val radius = size.maxDimension * 0.52f
-    palette.zip(anchors).forEach { (color, anchor) ->
-        val center = Offset(size.width * anchor.x, size.height * anchor.y)
-        drawCircle(
-            brush = Brush.radialGradient(
-                colors = listOf(color.copy(alpha = 0.9f), color.copy(alpha = 0.35f), Color.Transparent),
-                center = center,
-                radius = radius
-            ),
-            radius = radius,
-            center = center
-        )
-    }
-    drawRect(
-        Brush.verticalGradient(
-            0f to Color.Black.copy(alpha = 0.10f),
-            0.55f to Color.Black.copy(alpha = 0.22f),
-            1f to Color.Black.copy(alpha = 0.62f)
-        )
+    drawAuroraLobe(palette[0], Offset(size.width * (0.15f + 0.22f * cos(angle)), size.height * (0.12f + 0.12f * sin(angle))), radius)
+    drawAuroraLobe(palette[1], Offset(size.width * (0.88f + 0.12f * cos(angle + 2.1f)), size.height * (0.30f + 0.16f * sin(angle + 2.1f))), radius)
+    drawAuroraLobe(palette[2], Offset(size.width * (0.30f + 0.24f * cos(angle + 4.2f)), size.height * (0.62f + 0.10f * sin(angle + 4.2f))), radius)
+    drawAuroraLobe(palette[3], Offset(size.width * (0.80f + 0.14f * sin(angle + 1.3f)), size.height * (0.86f + 0.08f * cos(angle + 1.3f))), radius)
+    drawRect(AuroraScrimBrush)
+}
+
+private fun DrawScope.drawAuroraLobe(color: Color, center: Offset, radius: Float) {
+    drawCircle(
+        brush = Brush.radialGradient(
+            colors = listOf(color.copy(alpha = 0.9f), color.copy(alpha = 0.35f), Color.Transparent),
+            center = center,
+            radius = radius
+        ),
+        radius = radius,
+        center = center
     )
 }
 
@@ -381,7 +390,7 @@ private fun DrawScope.drawDuotoneBackdrop(base: Color, first: Color, second: Col
     )
     drawCircle(
         brush = Brush.radialGradient(
-            colors = listOf(Color.White.copy(alpha = 0.16f), Color.Transparent),
+            colors = DuotoneHighlightColors,
             center = Offset(size.width * 0.2f, size.height * 0.08f),
             radius = size.maxDimension * 0.5f
         ),

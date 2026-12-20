@@ -50,6 +50,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -97,7 +98,12 @@ import com.luc4n3x.levyra.ui.components.dockMorphReveal
 import com.luc4n3x.levyra.ui.components.levyraPressable
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.LevyraHapticAction
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.MonoDesign
+import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -119,7 +125,12 @@ private val MonoStillClock = object : State<Float> {
 
 @Composable
 private fun rememberMonoWaveClock(active: Boolean): State<Float> {
-    if (!active || !LocalAnimationsEnabled.current) return MonoStillClock
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = active && LocalAnimationsEnabled.current &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !rememberPowerSaveMode()
+    if (!allowed) return MonoStillClock
     val transition = rememberInfiniteTransition(label = "mono-chrome-wave")
     return transition.animateFloat(
         0f, 2f * PI.toFloat(), infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "mono-chrome-wave-phase"
@@ -266,7 +277,12 @@ private fun MonoTabRow(
 
 @Composable
 private fun rememberGlacierBreath(active: Boolean): State<Float> {
-    if (!active) return MonoStillClock
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = active &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !rememberPowerSaveMode()
+    if (!allowed) return MonoStillClock
     val transition = rememberInfiniteTransition(label = "glacier-breath")
     return transition.animateFloat(0f, 1f, infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "glacier-breath-value")
 }
@@ -301,8 +317,14 @@ private fun MonoTab(
 }
 
 @Composable
-internal fun GlacierMiniBackdrop(artworkColor: Color, progress: () -> Float, showProgress: Boolean, playing: Boolean) {
-    val breath = rememberGlacierBreath(playing && LocalAnimationsEnabled.current)
+internal fun GlacierMiniBackdrop(
+    artworkColor: Color,
+    progress: () -> Float,
+    showProgress: Boolean,
+    playing: Boolean,
+    motionActive: Boolean = true
+) {
+    val breath = rememberGlacierBreath(playing && motionActive && LocalAnimationsEnabled.current)
     Spacer(
         Modifier.fillMaxSize().drawWithCache {
             val body = Brush.verticalGradient(listOf(MonoDesign.raised, MonoDesign.surface))
@@ -335,18 +357,21 @@ internal fun GlacierMiniBackdrop(artworkColor: Color, progress: () -> Float, sho
 }
 
 @Composable
-internal fun MonoMiniArtwork(track: Track, playing: Boolean, animated: Boolean, modifier: Modifier) {
-    val angle = remember { Animatable(0f) }
-    val spinning = playing && animated
+internal fun MonoMiniArtwork(
+    track: Track,
+    playing: Boolean,
+    animated: Boolean,
+    modifier: Modifier,
+    motionActive: Boolean = true
+) {
+    val angle = remember { mutableFloatStateOf(0f) }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val spinning = playing && animated && motionActive &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.microMotion &&
+        !rememberPowerSaveMode()
     LaunchedEffect(spinning) {
-        if (!spinning) {
-            angle.stop()
-            return@LaunchedEffect
-        }
-        while (true) {
-            angle.animateTo(angle.value + 360f, tween(MonoMiniSpinMs, easing = LinearEasing))
-            angle.snapTo(angle.value % 360f)
-        }
+        if (spinning) runMiniPlayerSpin(angle, MonoMiniSpinMs)
     }
     Box(
         modifier.drawBehind {
@@ -355,7 +380,7 @@ internal fun MonoMiniArtwork(track: Track, playing: Boolean, animated: Boolean, 
     ) {
         Box(
             Modifier.matchParentSize()
-                .graphicsLayer { rotationZ = angle.value }
+                .graphicsLayer { rotationZ = angle.floatValue }
                 .clip(CircleShape)
                 .background(MonoDesign.raised)
         ) {

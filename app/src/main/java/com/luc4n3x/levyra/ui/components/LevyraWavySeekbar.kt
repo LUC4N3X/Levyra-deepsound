@@ -32,7 +32,13 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -61,7 +67,11 @@ fun LevyraWavySeekbar(
     val latestOnSeek by rememberUpdatedState(onSeek)
     val playedFraction = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val fraction = dragFraction ?: playedFraction
-    val waving = isPlaying && animated && dragFraction == null
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val waving = isPlaying && animated && dragFraction == null &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !rememberPowerSaveMode()
     val amplitude by animateDpAsState(
         targetValue = if (waving) WavyAmplitude else 0.dp,
         animationSpec = spring(stiffness = 300f),
@@ -77,6 +87,9 @@ fun LevyraWavySeekbar(
     } else {
         null
     }
+    val density = LocalDensity.current
+    val waveStroke = remember(density) { Stroke(width = with(density) { WavyStroke.toPx() }, cap = StrokeCap.Round) }
+    val wavePath = remember { Path() }
     Canvas(
         modifier = modifier
             .fillMaxWidth()
@@ -127,14 +140,15 @@ fun LevyraWavySeekbar(
             val amp = amplitude.toPx()
             val wavelength = WavyLength.toPx()
             val shift = (phaseState?.value ?: 0f) * wavelength
-            val path = Path()
+            val step = 2.dp.toPx().coerceAtLeast(1f)
+            wavePath.reset()
             var x = stroke / 2f
-            path.moveTo(x, centerY + amp * sin(((x + shift) / wavelength) * 2f * PI.toFloat()))
+            wavePath.moveTo(x, centerY + amp * sin((x + shift) / wavelength * 2f * PI.toFloat()))
             while (x < waveEnd) {
-                x = (x + 2f).coerceAtMost(waveEnd)
-                path.lineTo(x, centerY + amp * sin(((x + shift) / wavelength) * 2f * PI.toFloat()))
+                x = (x + step).coerceAtMost(waveEnd)
+                wavePath.lineTo(x, centerY + amp * sin((x + shift) / wavelength * 2f * PI.toFloat()))
             }
-            drawPath(path, activeColor, style = Stroke(width = stroke, cap = StrokeCap.Round))
+            drawPath(wavePath, activeColor, style = waveStroke)
         }
         val thumbWidth = WavyThumbWidth.toPx()
         val thumbHeight = WavyThumbHeight.toPx()

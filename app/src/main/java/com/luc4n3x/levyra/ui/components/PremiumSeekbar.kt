@@ -54,12 +54,16 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.ui.theme.LevyraHapticAction
 import com.luc4n3x.levyra.ui.theme.LevyraMuted
 import com.luc4n3x.levyra.ui.theme.LevyraPlayerDesign
 import com.luc4n3x.levyra.ui.theme.LocalLevyraHaptics
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
@@ -225,12 +229,16 @@ fun PremiumSeekbar(
     }
 
     val wavePhase = remember { Animatable(0f) }
+    val wavePath = remember { Path() }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val waveMotion = measuredWaveform == null &&
         animated &&
         decorativeMotion &&
         motionActive &&
         isPlaying &&
-        !isDragging
+        !isDragging &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        !rememberPowerSaveMode()
     LaunchedEffect(waveMotion, interactionKey) {
         if (!waveMotion) return@LaunchedEffect
         val fullPhase = 2f * PI.toFloat()
@@ -431,6 +439,7 @@ fun PremiumSeekbar(
                         top = centerY - trackHeight / 2f - WaveCrestHeight.toPx(),
                         bottom = centerY + trackHeight / 2f
                     ),
+                    wavePath = wavePath,
                     waveIntensity = waveIntensity.value,
                     style = if (thumbShape == SeekbarThumbShape.Notched) RefinedWave else ClassicWave
                 )
@@ -560,6 +569,7 @@ private fun DrawScope.drawAnimatedWaveform(
     trailingColor: Color,
     activeColor: Color,
     waveBrush: Brush,
+    wavePath: Path,
     waveIntensity: Float,
     style: SeekbarWaveStyle
 ) {
@@ -610,33 +620,32 @@ private fun DrawScope.drawAnimatedWaveform(
                 center = Offset(trackStart + capRadius, centerY)
             )
         }
-        val waveFill = Path().apply {
-            moveTo(trackStart + capRadius, baselineY)
-            lineTo(trackStart + capRadius, topBaseY)
-            var x = trackStart + capRadius
-            while (x < handleX) {
-                val localX = x - trackStart
-                val phase = (localX / waveLength) * (2f * PI.toFloat()) + phaseOffset
-                val primaryCrest = (1f - cos(phase)) * 0.5f
-                val waterProfile = (primaryCrest + sin(phase * 2f) * style.ripple).coerceIn(0f, 1f)
-                val envelope = waveEdgeEnvelope(localX, activeSpan, edgeFeather, style.smoothEdges)
-                lineTo(
-                    x,
-                    topBaseY - waveHeight * waterProfile * envelope
-                )
-                x += step
-            }
-            lineTo(handleX, topBaseY)
-            lineTo(handleX, baselineY)
-            close()
+        wavePath.reset()
+        wavePath.moveTo(trackStart + capRadius, baselineY)
+        wavePath.lineTo(trackStart + capRadius, topBaseY)
+        var x = trackStart + capRadius
+        while (x < handleX) {
+            val localX = x - trackStart
+            val phase = (localX / waveLength) * (2f * PI.toFloat()) + phaseOffset
+            val primaryCrest = (1f - cos(phase)) * 0.5f
+            val waterProfile = (primaryCrest + sin(phase * 2f) * style.ripple).coerceIn(0f, 1f)
+            val envelope = waveEdgeEnvelope(localX, activeSpan, edgeFeather, style.smoothEdges)
+            wavePath.lineTo(
+                x,
+                topBaseY - waveHeight * waterProfile * envelope
+            )
+            x += step
         }
+        wavePath.lineTo(handleX, topBaseY)
+        wavePath.lineTo(handleX, baselineY)
+        wavePath.close()
 
         drawPath(
-            path = waveFill,
+            path = wavePath,
             color = trailingColor.copy(alpha = trailingColor.alpha * waveAlpha * 0.24f)
         )
         drawPath(
-            path = waveFill,
+            path = wavePath,
             brush = waveBrush,
             alpha = activeColor.alpha * waveAlpha
         )
