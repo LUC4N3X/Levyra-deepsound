@@ -128,6 +128,17 @@ class PlaybackCacheHintStoreTest {
     }
 
     @Test
+    fun cacheKeysWithLanguageOrLengthKeepTheirQuality() {
+        listOf("itag-251-clen-4183920", "itag-251-lang-it-acont-original-clen-4183920").forEach { variant ->
+            val hint = hintForItag(251).copy(cacheKey = "levyra:Audio123456:stream-v2:$variant")
+
+            assertTrue(isPlaybackCacheHintQualityCompatible(hint, "High"))
+            assertFalse(isPlaybackCacheHintQualityCompatible(hint, "Low"))
+        }
+        assertFalse(isPlaybackCacheHintQualityCompatible(hintForItag(2510), "High"))
+    }
+
+    @Test
     fun ambiguousOrUnknownCacheVariantsFallBackToNormalResolution() {
         val mediumHint = hintForItag(140)
         val directHint = PlaybackCacheHint(
