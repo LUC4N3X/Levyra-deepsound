@@ -6,7 +6,6 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -163,8 +163,7 @@ internal fun Modifier.fluidPulseContentEntrance(state: FluidPulseSplashState): M
 @Composable
 internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, accent: Color, icon: LevyraAppIcon) {
     if (!state.visible) return
-    val context = LocalContext.current
-    val resources = context.resources
+    val resources = LocalContext.current.resources
     val logo by produceState<ImageBitmap?>(null) {
         value = withContext(Dispatchers.IO) {
             runCatching {
@@ -174,7 +173,7 @@ internal fun FluidPulseSplash(state: FluidPulseSplashState, background: Color, a
         }
     }
     LaunchedEffect(state) {
-        state.play(Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f))
+        state.play(coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f)
     }
     val dark = background.luminance() < 0.5f
     val logoTint = icon.logoColors(dark)

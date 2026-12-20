@@ -52,7 +52,8 @@ fun LevyraSlider(
     activeColor: Color = MaterialTheme.colorScheme.onSurface,
     inactiveColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f),
     description: String = "",
-    waveform: FloatArray? = null
+    waveform: FloatArray? = null,
+    keyStep: Float = KEY_STEP
 ) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
@@ -64,7 +65,7 @@ fun LevyraSlider(
         modifier = modifier
             .height(if (waveform != null) 26.dp else 16.dp)
             .hoverable(interaction, enabled)
-            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand).sliderInput(interaction, fraction, description, { dragging = it }, { change(it) }, { finished() }) else Modifier.sliderSemantics(fraction, description))
+            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand).sliderInput(interaction, fraction, keyStep, description, { dragging = it }, { change(it) }, { finished() }) else Modifier.sliderSemantics(fraction, description))
     ) {
         if (waveform != null) {
             drawWaveform(
@@ -160,6 +161,7 @@ private fun Modifier.sliderSemantics(fraction: Float, description: String, onSet
 private fun Modifier.sliderInput(
     interaction: MutableInteractionSource,
     fraction: Float,
+    keyStep: Float,
     description: String,
     onDragging: (Boolean) -> Unit,
     change: (Float) -> Unit,
@@ -167,8 +169,8 @@ private fun Modifier.sliderInput(
 ): Modifier = this
     .onPreviewKeyEvent { event ->
         val step = when (event.key) {
-            Key.DirectionRight, Key.DirectionUp -> KEY_STEP
-            Key.DirectionLeft, Key.DirectionDown -> -KEY_STEP
+            Key.DirectionRight, Key.DirectionUp -> keyStep
+            Key.DirectionLeft, Key.DirectionDown -> -keyStep
             else -> return@onPreviewKeyEvent false
         }
         if (event.type == KeyEventType.KeyDown) {

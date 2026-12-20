@@ -35,6 +35,7 @@ import kotlin.math.roundToInt
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraChip
 import com.luc4n3x.levyra.desktop.app.ui.components.LevyraSlider
 import com.luc4n3x.levyra.desktop.core.model.DesktopSettings
+import com.luc4n3x.levyra.domain.ANIMATION_SPEED_STEP
 import com.luc4n3x.levyra.domain.ListEntranceStyle
 import com.luc4n3x.levyra.domain.MAX_ANIMATION_SPEED
 import com.luc4n3x.levyra.domain.MIN_ANIMATION_SPEED
@@ -91,7 +92,7 @@ internal fun MotionSettings(
 }
 
 @Composable
-private fun AnimationSpeedSlider(
+internal fun AnimationSpeedSlider(
     settings: DesktopSettings,
     craft: LevyraL10nPack,
     onUpdate: ((DesktopSettings) -> DesktopSettings) -> Unit
@@ -108,6 +109,7 @@ private fun AnimationSpeedSlider(
                 onChangeFinished = { onUpdate { it.copy(animationSpeed = preview) } },
                 activeColor = MaterialTheme.colorScheme.primary,
                 description = title,
+                keyStep = ANIMATION_SPEED_STEP / (MAX_ANIMATION_SPEED - MIN_ANIMATION_SPEED),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

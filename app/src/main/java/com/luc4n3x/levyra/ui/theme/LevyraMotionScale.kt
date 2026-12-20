@@ -5,6 +5,9 @@ import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.MotionDurationScale
 import com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED
 import com.luc4n3x.levyra.domain.animationDurationScale
@@ -13,8 +16,7 @@ internal class LevyraMotionScale(private val resolver: ContentResolver) : Motion
     @Volatile
     var speed: Float = DEFAULT_ANIMATION_SPEED
 
-    @Volatile
-    private var systemScale: Float = readSystemScale()
+    private var systemScale by mutableFloatStateOf(readSystemScale())
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) {

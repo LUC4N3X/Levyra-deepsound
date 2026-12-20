@@ -4,6 +4,8 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -63,6 +65,7 @@ import com.luc4n3x.levyra.domain.MotionPreset
 import com.luc4n3x.levyra.domain.MotionSetup
 import com.luc4n3x.levyra.domain.animationSpeedLabel
 import com.luc4n3x.levyra.domain.normalizeAnimationSpeed
+import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
 import com.luc4n3x.levyra.ui.SettingsChoiceRow
 import com.luc4n3x.levyra.ui.SettingsGroupCollector
 import com.luc4n3x.levyra.ui.SettingsTile
@@ -101,7 +104,8 @@ internal fun SettingsGroupCollector.motionSettingItems(
         enabled = animationsEnabled,
         speed = interfaceSettings.animationSpeed,
         listEntrance = interfaceSettings.listEntrance,
-        listEntranceOnlyFirst = interfaceSettings.listEntranceOnlyFirst
+        listEntranceOnlyFirst = interfaceSettings.listEntranceOnlyFirst,
+        startupAnimation = interfaceSettings.startupAnimation
     )
     val preset = MotionPreset.of(setup)
     standaloneItem {
@@ -114,16 +118,17 @@ internal fun SettingsGroupCollector.motionSettingItems(
             onPreset = { chosen ->
                 onCustomOpen(false)
                 val next = chosen.applyTo(setup)
-                if (next.enabled != animationsEnabled) onAnimations(next.enabled)
                 if (next != setup.copy(enabled = next.enabled)) {
                     onInterfaceSettings(
                         interfaceSettings.copy(
                             animationSpeed = next.speed,
                             listEntrance = next.listEntrance,
-                            listEntranceOnlyFirst = next.listEntranceOnlyFirst
+                            listEntranceOnlyFirst = next.listEntranceOnlyFirst,
+                            startupAnimation = next.startupAnimation
                         )
                     )
                 }
+                if (next.enabled != animationsEnabled) onAnimations(next.enabled)
             },
             onCustom = {
                 if (!animationsEnabled) onAnimations(true)
@@ -233,13 +238,20 @@ private fun MotionPresetCard(
 @Composable
 private fun MotionPresetPill(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
     val haptics = LocalLevyraHaptics.current
-    val corner by animateDpAsState(if (selected) 14.dp else 24.dp, label = "motion-preset-corner")
+    val animate = LocalAnimationsEnabled.current
+    val corner by animateDpAsState(
+        if (selected) 14.dp else 24.dp,
+        animationSpec = if (animate) spring() else snap(),
+        label = "motion-preset-corner"
+    )
     val container by animateColorAsState(
         if (selected) settingsSelectionColor() else if (SkinChrome.active) Color.Transparent else LevyraText.copy(alpha = 0.07f),
+        animationSpec = if (animate) spring() else snap(),
         label = "motion-preset-container"
     )
     val content by animateColorAsState(
         if (selected) settingsSelectionContent() else LevyraText,
+        animationSpec = if (animate) spring() else snap(),
         label = "motion-preset-content"
     )
     Surface(

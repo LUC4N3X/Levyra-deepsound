@@ -35,6 +35,14 @@ class MotionPresetTest {
     }
 
     @Test
+    fun disabledStartupAnimationReadsAsCustomUntilAPresetIsChosen() {
+        val setup = MotionSetup(startupAnimation = false)
+        assertNull(MotionPreset.of(setup))
+        assertEquals(MotionSetup(), MotionPreset.Standard.applyTo(setup))
+        assertEquals(setup.copy(enabled = false), MotionPreset.Off.applyTo(setup))
+    }
+
+    @Test
     fun onlyFirstIsIgnoredWhenTheListStyleCannotUseIt() {
         assertEquals(MotionPreset.Standard, MotionPreset.of(MotionSetup(listEntranceOnlyFirst = true)))
         assertNull(MotionPreset.of(MotionSetup(speed = 0.75f, listEntrance = ListEntranceStyle.Fade, listEntranceOnlyFirst = true)))

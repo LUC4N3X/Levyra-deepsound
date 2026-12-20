@@ -27,7 +27,8 @@ data class MotionSetup(
     val enabled: Boolean = true,
     val speed: Float = DEFAULT_ANIMATION_SPEED,
     val listEntrance: ListEntranceStyle = ListEntranceStyle.Default,
-    val listEntranceOnlyFirst: Boolean = false
+    val listEntranceOnlyFirst: Boolean = false,
+    val startupAnimation: Boolean = true
 )
 
 enum class MotionPreset(private val setup: MotionSetup) {
