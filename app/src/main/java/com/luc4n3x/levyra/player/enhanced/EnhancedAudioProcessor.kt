@@ -60,6 +60,7 @@ class EnhancedAudioProcessor(
     private var consecutiveOverruns = 0
     private var isOverloadBypassed = false
     private var cooldownRemainingBlocks = 0
+    private var enhancementAudible = false
 
     private var format: AudioFormat = AudioFormat.NOT_SET
     private var configured = false
@@ -108,19 +109,39 @@ class EnhancedAudioProcessor(
 
         val bypassReason = currentBypassReason()
         if (bypassReason != null) {
-            handleBypassPassthrough(inputBuffer, remaining, inputLimit, bypassReason)
+            if (enhancementAudible) {
+                fadeOutEnhancement(inputBuffer, inputLimit, frames, frameSize)
+            } else {
+                passThrough(inputBuffer, remaining, inputLimit)
+            }
+            finishBypassedBlock(bypassReason)
             return
         }
 
         processEnhancedAudio(inputBuffer, remaining, inputLimit, frames, frameSize)
     }
 
-    private fun handleBypassPassthrough(
-        inputBuffer: ByteBuffer,
-        remaining: Int,
-        inputLimit: Int,
-        bypassReason: EnhancedAudioBypassReason
-    ) {
+    private fun fadeOutEnhancement(inputBuffer: ByteBuffer, inputLimit: Int, frames: Int, frameSize: Int) {
+        val totalSamples = frames * format.channelCount
+        ensureFloatCapacity(totalSamples)
+        readInputToFloats(inputBuffer, totalSamples)
+        mutableMetrics.adaptiveResidualGain = 0f
+        if (!activeEngine.process(floatInput, floatOutput, 0, frames, mutableMetrics)) {
+            System.arraycopy(floatInput, 0, floatOutput, 0, totalSamples)
+        }
+        enhancementAudible = false
+        writeFloatsToOutput(totalSamples, frames, frameSize)
+        inputBuffer.position(inputLimit)
+    }
+
+    private fun passThrough(inputBuffer: ByteBuffer, remaining: Int, inputLimit: Int) {
+        val out = replaceOutputBuffer(remaining)
+        out.put(inputBuffer)
+        inputBuffer.position(inputLimit)
+        out.flip()
+    }
+
+    private fun finishBypassedBlock(bypassReason: EnhancedAudioBypassReason) {
         if (isOverloadBypassed) {
             cooldownRemainingBlocks--
             if (cooldownRemainingBlocks <= 0) {
@@ -128,11 +149,6 @@ class EnhancedAudioProcessor(
                 consecutiveOverruns = 0
             }
         }
-
-        val out = replaceOutputBuffer(remaining)
-        out.put(inputBuffer)
-        inputBuffer.position(inputLimit)
-        out.flip()
 
         mutableMetrics.reset()
         mutableMetrics.setBypass(bypassReason)
@@ -161,13 +177,14 @@ class EnhancedAudioProcessor(
             if (!success) {
                 System.arraycopy(floatInput, 0, floatOutput, 0, totalSamples)
             }
+            enhancementAudible = success && mutableMetrics.adaptiveResidualGain > 0f
 
             writeFloatsToOutput(totalSamples, frames, frameSize)
 
             val blockEndNs = timeProvider.nanoTime()
             val elapsedUs = (blockEndNs - blockStartNs) / 1_000L
             mutableMetrics.processingTimeUs = elapsedUs
-            evaluateWatchdogOverrun(elapsedUs)
+            evaluateWatchdogOverrun(elapsedUs, frames)
 
             maybeEmitMetrics(mutableMetrics)
         } catch (error: Throwable) {
@@ -211,8 +228,9 @@ class EnhancedAudioProcessor(
         out.flip()
     }
 
-    private fun evaluateWatchdogOverrun(elapsedUs: Long) {
-        if (elapsedUs > config.maxAllowedProcessingTimeUs) {
+    private fun evaluateWatchdogOverrun(elapsedUs: Long, frames: Int) {
+        val blockDurationUs = frames * 1_000_000L / format.sampleRate
+        if (elapsedUs > max(config.maxAllowedProcessingTimeUs, blockDurationUs / 2)) {
             consecutiveOverruns++
             if (consecutiveOverruns >= OVERRUN_HYSTERESIS_LIMIT) {
                 isOverloadBypassed = true
@@ -301,6 +319,7 @@ class EnhancedAudioProcessor(
     private fun clearBuffers() {
         outputBuffer = AudioProcessor.EMPTY_BUFFER
         inputEnded = false
+        enhancementAudible = false
     }
 
     private fun bytesPerSample(): Int = if (format.encoding == C.ENCODING_PCM_FLOAT) 4 else 2
