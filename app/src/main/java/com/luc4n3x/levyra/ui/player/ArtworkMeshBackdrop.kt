@@ -54,6 +54,7 @@ import kotlin.math.roundToInt
 private const val MeshFadeMs = 900
 private const val FadeEdgeSteps = 12
 private val MeshBlur = 44.dp
+private val MeshScrimBrush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.06f), 1f to Color.Black.copy(alpha = 0.30f))
 
 @Immutable
 internal class ArtworkMesh(val image: ImageBitmap, val topEdge: ImageBitmap, val topLuminance: Float)
@@ -141,7 +142,7 @@ internal fun ArtworkMeshBackdrop(mesh: ArtworkMesh?, seam: Dp, topHold: Dp, fall
         val topHoldY = topHold.toPx().coerceIn(0f, seamY)
         shown?.let { drawArtworkMesh(it, seamY, topHoldY, 1f) }
         incoming?.let { drawArtworkMesh(it, seamY, topHoldY, fade.value) }
-        drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.06f), 1f to Color.Black.copy(alpha = 0.30f)))
+        drawRect(MeshScrimBrush)
     }
 }
 

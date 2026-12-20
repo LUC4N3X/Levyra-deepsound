@@ -196,3 +196,8 @@ changes.
   now keeps the natural continuation while it stays within the search window,
   holding one fixed offset that `MixRenderer.incomingReferenceSeconds` adds to
   the alignment reference.
+- Player position (PR #1653): when projection equality excludes position,
+  Focus, TV and deck controls must read the playback tick at the leaf.
+  Derive the tick from stabilized playback state so a same-track stream
+  re-resolve keeps the last known position. Read the live player position
+  when the user selects a timestamped share action.

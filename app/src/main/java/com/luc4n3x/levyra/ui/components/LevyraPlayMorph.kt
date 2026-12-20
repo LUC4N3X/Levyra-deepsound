@@ -1,19 +1,16 @@
 package com.luc4n3x.levyra.ui.components
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Matrix
@@ -27,6 +24,10 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.rectangle
 import androidx.graphics.shapes.toPath
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.luc4n3x.levyra.ui.runMiniPlayerSpin
 import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
 import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 
@@ -125,7 +126,11 @@ internal fun rememberLevyraPlayMorphShape(
 )
 
 @Composable
-internal fun rememberLevyraArtworkMorphShape(playing: Boolean, animated: Boolean): Shape =
+internal fun rememberLevyraArtworkMorphShape(
+    playing: Boolean,
+    animated: Boolean,
+    motionActive: Boolean = true
+): Shape =
     rememberSpinningMorphShape(
         morph = ArtworkMorph,
         active = playing,
@@ -133,7 +138,8 @@ internal fun rememberLevyraArtworkMorphShape(playing: Boolean, animated: Boolean
         spin = true,
         spinDegrees = 360f,
         spinMillis = ArtworkSpinPeriodMillis,
-        label = "levyra-artwork-morph"
+        label = "levyra-artwork-morph",
+        motionActive = motionActive
     )
 
 @Composable
@@ -144,7 +150,8 @@ private fun rememberSpinningMorphShape(
     spin: Boolean,
     spinDegrees: Float,
     spinMillis: Int,
-    label: String
+    label: String,
+    motionActive: Boolean = true
 ): Shape {
     val progress by animateFloatAsState(
         targetValue = if (active) 1f else 0f,
@@ -156,21 +163,18 @@ private fun rememberSpinningMorphShape(
         label = label
     )
     val powerSave = rememberPowerSaveMode()
-    val spinning = spin && animated && (active || progress > 0f) &&
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val spinning = spin && animated && motionActive && (active || progress > 0f) &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
         LocalLevyraVisualCapabilities.current.decorativeMotion && !powerSave
+    val angle = remember(label) { mutableFloatStateOf(0f) }
+    LaunchedEffect(spinning, spinDegrees, spinMillis) {
+        if (spinning) runMiniPlayerSpin(angle, spinMillis, spinDegrees)
+    }
     if (!spinning) {
         return remember(morph, progress) { LevyraMorphShape(morph, progress) }
     }
-    val angle by rememberInfiniteTransition(label = "$label-spin").animateFloat(
-        initialValue = 0f,
-        targetValue = spinDegrees,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = spinMillis, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "$label-spin-angle"
-    )
-    val rotation = angle * progress
+    val rotation = angle.floatValue * progress
     return remember(morph, progress, rotation) { LevyraMorphShape(morph, progress, rotation) }
 }
 

@@ -17,7 +17,8 @@ internal fun PlayerVisualHost(
     modifier: Modifier = Modifier,
     fixedColors: Boolean = false,
     backdropFocus: Float = 0.34f,
-    reactiveAura: ReactiveAuraStyle = ReactiveAuraStyle.Default
+    reactiveAura: ReactiveAuraStyle = ReactiveAuraStyle.Default,
+    motionSuspended: Boolean = false
 ) {
     Box(modifier = modifier) {
         PlayerBackdrop(
@@ -29,6 +30,7 @@ internal fun PlayerVisualHost(
             fixedColors = fixedColors,
             focusY = backdropFocus,
             reactiveAura = reactiveAura,
+            motionSuspended = motionSuspended,
             modifier = Modifier.fillMaxSize()
         )
     }

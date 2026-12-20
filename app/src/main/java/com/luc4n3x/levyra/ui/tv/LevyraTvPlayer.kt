@@ -97,6 +97,9 @@ import com.luc4n3x.levyra.ui.theme.LevyraCyan
 import com.luc4n3x.levyra.viewmodel.LevyraUiState
 import com.luc4n3x.levyra.viewmodel.PlayerViewModel
 import kotlinx.coroutines.delay
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
+import com.luc4n3x.levyra.ui.player.WithPlaybackTick
 
 private const val ControlsIdleMs = 4_000L
 private const val ControlsFadeMs = 220
@@ -232,24 +235,26 @@ private fun TvPlayerContent(
             Spacer(Modifier.weight(1f))
             TvHeadline(track, state, surfaces)
         } else {
-            TvStage(track, state, accent, surfaces, Modifier.fillMaxWidth().weight(1f))
+            TvStage(track, state, viewModel.playbackTick, accent, surfaces, Modifier.fillMaxWidth().weight(1f))
         }
         Spacer(Modifier.height(16.dp))
         if (!track.isLiveRadio()) {
-            PlayerProgress(
-                positionMs = state.positionMs,
-                bufferedPositionMs = state.bufferedPositionMs,
-                durationMs = state.durationMs,
-                activeColor = surfaces.hero,
-                secondaryColor = surfaces.hero,
-                surfaces = surfaces,
-                isPlaying = state.isPlaying,
-                playbackSpeed = state.audioSettings.playbackSpeed,
-                animationsEnabled = false,
-                motionActive = false,
-                compact = true,
-                onSeek = viewModel::seekTo
-            )
+            WithPlaybackTick(viewModel.playbackTick) { tick ->
+                PlayerProgress(
+                    positionMs = tick.positionMs,
+                    bufferedPositionMs = tick.bufferedPositionMs,
+                    durationMs = state.durationMs,
+                    activeColor = surfaces.hero,
+                    secondaryColor = surfaces.hero,
+                    surfaces = surfaces,
+                    isPlaying = state.isPlaying,
+                    playbackSpeed = state.audioSettings.playbackSpeed,
+                    animationsEnabled = false,
+                    motionActive = false,
+                    compact = true,
+                    onSeek = viewModel::seekTo
+                )
+            }
             Spacer(Modifier.height(8.dp))
         }
         TvControls(viewModel, track, state, surfaces, playButton)
@@ -277,6 +282,7 @@ private val VideoControlsScrim = Brush.verticalGradient(
 private fun TvStage(
     track: Track,
     state: LevyraUiState,
+    playbackTick: StateFlow<PlayerPlaybackTick>,
     accent: Color,
     surfaces: PlayerSurfaceTokens,
     modifier: Modifier
@@ -302,7 +308,7 @@ private fun TvStage(
                             trackId = track.id,
                             lines = state.lyrics,
                             synced = state.lyricsSynced,
-                            positionMs = state.positionMs,
+                            playbackTick = playbackTick,
                             playbackSpeed = state.audioSettings.playbackSpeed,
                             latencyProfiles = state.lyricsLatencyProfiles
                         ),

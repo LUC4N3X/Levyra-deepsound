@@ -9,6 +9,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,7 +21,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.luc4n3x.levyra.ui.LocalAnimationsEnabled
+import com.luc4n3x.levyra.ui.theme.LocalLevyraVisualCapabilities
+import com.luc4n3x.levyra.ui.theme.rememberPowerSaveMode
 
 private const val BarCount = 4
 private val BarDurations = intArrayOf(620, 480, 720, 540)
@@ -39,7 +45,12 @@ fun LevyraPlayingIndicator(
     contentDescription: String? = null
 ) {
     val animationsEnabled = LocalAnimationsEnabled.current
-    val bars = rememberPlayingIndicatorBars(playingIndicatorAnimates(playing, animationsEnabled))
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val canAnimate = playingIndicatorAnimates(playing, animationsEnabled) &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !rememberPowerSaveMode()
+    val bars = rememberPlayingIndicatorBars(canAnimate)
     val semanticsModifier = if (contentDescription != null) {
         Modifier.clearAndSetSemantics { this.contentDescription = contentDescription }
     } else {

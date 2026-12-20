@@ -53,6 +53,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.luc4n3x.levyra.ui.artwork.rememberArtworkPalette
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -429,11 +433,14 @@ internal fun StyledMiniPlayer(
     expansionActions: MiniPlayerExpansionActions,
     glass: GlassBackdropState?,
     interactive: Boolean = true,
-    link: DockLink? = null
+    link: DockLink? = null,
+    motionActive: Boolean = true
 ) {
     val track = model.track
     val liveRadio = track.isLiveRadio()
     val animated = model.animated && tuning.motion != MiniMotion.Reduced
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val visualActive = motionActive && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
     val haptics = LocalLevyraHaptics.current
     val palette = rememberMiniPlayerPalette(style, tuning, track, model.animated)
     val progressState = animateFloatAsState(
@@ -489,7 +496,7 @@ internal fun StyledMiniPlayer(
         ) {
             if (LevyraIsMono) {
                 val artwork = rememberMiniArtworkPalette(track)
-                GlacierMiniBackdrop(Color(artwork.start), progress, !liveRadio, model.isPlaying)
+                GlacierMiniBackdrop(Color(artwork.start), progress, !liveRadio, model.isPlaying, motionActive = visualActive)
             } else {
                 MiniBackdropLayers(style, tuning, track, palette, progress, liveRadio)
             }
@@ -515,7 +522,8 @@ internal fun StyledMiniPlayer(
                     liveRadio = liveRadio,
                     anchors = morphAnchors.takeIf { interactive },
                     compaction = dockCompaction,
-                    artworkHidden = artworkHidden
+                    artworkHidden = artworkHidden,
+                    motionActive = visualActive
                 )
                 MiniStyledControls(
                     style = style,
@@ -543,7 +551,7 @@ internal fun StyledMiniPlayer(
                     progress = progress,
                     attach = attach,
                     height = layout.height,
-                    waving = model.isPlaying && animated
+                    waving = model.isPlaying && animated && visualActive && !rememberPowerSaveMode()
                 )
             }
         }
@@ -684,7 +692,8 @@ private fun RowScope.MiniTrackContent(
     liveRadio: Boolean,
     anchors: PlayerMorphAnchors?,
     compaction: () -> Float,
-    artworkHidden: () -> Boolean
+    artworkHidden: () -> Boolean,
+    motionActive: Boolean = true
 ) {
     val track = model.track
     val motion = LocalLevyraVisualCapabilities.current.microMotion && animated
@@ -716,6 +725,7 @@ private fun RowScope.MiniTrackContent(
                 palette = palette,
                 playing = current && model.isPlaying,
                 animated = animated,
+                motionActive = motionActive,
                 modifier = Modifier
                     .morphAnchorWhen(current, anchors, PlayerMorphSlot.Mini)
                     .dockLerpSize(compaction, layout.artworkSize, layout.artworkCompact)
@@ -730,6 +740,7 @@ private fun RowScope.MiniTrackContent(
                 subtitle = miniSubtitle(shownTrack, liveRadio, model.liveNowPlaying, radioStrings.live),
                 playing = current && model.isPlaying,
                 animated = animated,
+                motionActive = motionActive,
                 compaction = compaction,
                 modifier = Modifier
                     .weight(1f)
@@ -1019,7 +1030,8 @@ private fun MiniStyledArtwork(
     palette: MiniPlayerPalette,
     modifier: Modifier,
     playing: Boolean = false,
-    animated: Boolean = false
+    animated: Boolean = false,
+    motionActive: Boolean = true
 ) {
     if (LevyraIsSpotify) {
         Box(modifier.clip(SpotifyDesign.coverShape).background(SpotifyDesign.placeholder)) { CoverImage(track, Modifier.fillMaxSize()) }
@@ -1034,11 +1046,11 @@ private fun MiniStyledArtwork(
         return
     }
     if (LevyraIsAtelier) {
-        AtelierMiniSleeve(track, playing, animated, modifier)
+        AtelierMiniSleeve(track, playing, animated, modifier, motionActive = motionActive)
         return
     }
     if (LevyraIsMono) {
-        MonoMiniArtwork(track, playing, animated, modifier)
+        MonoMiniArtwork(track, playing, animated, modifier, motionActive = motionActive)
         return
     }
     if (LevyraIsQobuz) {
@@ -1046,7 +1058,7 @@ private fun MiniStyledArtwork(
         return
     }
     if (LevyraIsPrism) {
-        SkinSpinningArtwork(track, playing, animated, modifier)
+        SkinSpinningArtwork(track, playing, animated, modifier, motionActive = motionActive)
         return
     }
     val shape = miniArtworkShape(tuning.artworkShape)
@@ -1115,7 +1127,8 @@ private fun MiniStyledMetadata(
     playing: Boolean,
     animated: Boolean,
     compaction: () -> Float,
-    modifier: Modifier
+    modifier: Modifier,
+    motionActive: Boolean = true
 ) {
     val compact = style == MiniPlayerStyle.UltraCompact
     val editorial = tuning.typography == MiniTypography.Editorial
@@ -1124,7 +1137,7 @@ private fun MiniStyledMetadata(
             if (style == MiniPlayerStyle.SuperExpressive) {
                 MiniEqualizerBars(
                     playing = playing,
-                    animated = animated,
+                    animated = animated && motionActive,
                     color = palette.accent.playerMix(Color.White, 0.45f),
                     modifier = Modifier
                         .padding(end = 6.dp)
@@ -1163,7 +1176,12 @@ private fun miniStyledSubtitleTextStyle(typography: MiniTypography, compact: Boo
 
 @Composable
 private fun MiniEqualizerBars(playing: Boolean, animated: Boolean, color: Color, modifier: Modifier) {
-    if (playing && animated) {
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val animating = playing && animated &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.decorativeMotion &&
+        !rememberPowerSaveMode()
+    if (animating) {
         MiniMovingEqualizerBars(color = color, modifier = modifier)
     } else {
         val levels = if (playing) MiniEqualizerPlayingLevels else MiniEqualizerRestingLevels
@@ -1195,8 +1213,12 @@ private fun MiniMovingEqualizerBars(color: Color, modifier: Modifier) {
         animationSpec = infiniteRepeatable(tween(640), RepeatMode.Reverse),
         label = "styled-mini-eq-3"
     )
+    val levels = remember { FloatArray(3) }
     Canvas(modifier = modifier) {
-        drawMiniEqualizer(floatArrayOf(first.value, second.value, third.value), color)
+        levels[0] = first.value
+        levels[1] = second.value
+        levels[2] = third.value
+        drawMiniEqualizer(levels, color)
     }
 }
 
@@ -1554,17 +1576,24 @@ internal fun MiniPlayerStylePreview(
 }
 
 @Composable
-private fun SkinSpinningArtwork(track: Track, playing: Boolean, animated: Boolean, modifier: Modifier) {
-    val rotation = remember { androidx.compose.animation.core.Animatable(0f) }
-    LaunchedEffect(playing, animated) {
-        if (!playing || !animated) return@LaunchedEffect
-        while (true) {
-            rotation.snapTo(rotation.value % 360f)
-            rotation.animateTo(rotation.value + 360f, tween(14_000, easing = androidx.compose.animation.core.LinearEasing))
-        }
+private fun SkinSpinningArtwork(
+    track: Track,
+    playing: Boolean,
+    animated: Boolean,
+    modifier: Modifier,
+    motionActive: Boolean = true
+) {
+    val rotation = remember { mutableFloatStateOf(0f) }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val spinning = playing && animated && motionActive &&
+        lifecycleState.isAtLeast(Lifecycle.State.STARTED) &&
+        LocalLevyraVisualCapabilities.current.microMotion &&
+        !rememberPowerSaveMode()
+    LaunchedEffect(spinning) {
+        if (spinning) runMiniPlayerSpin(rotation)
     }
     Box(modifier.clip(CircleShape).background(PrismAccent.gradient()).padding(2.dp).clip(CircleShape).background(LevyraBlack).padding(1.dp)) {
-        Box(Modifier.fillMaxSize().graphicsLayer { rotationZ = rotation.value }.clip(CircleShape)) {
+        Box(Modifier.fillMaxSize().graphicsLayer { rotationZ = rotation.floatValue }.clip(CircleShape)) {
             CoverImage(track, Modifier.fillMaxSize())
         }
         Box(Modifier.align(Alignment.Center).size(7.dp).clip(CircleShape).background(LevyraBlack))

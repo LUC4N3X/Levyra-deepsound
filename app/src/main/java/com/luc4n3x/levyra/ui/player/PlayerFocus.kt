@@ -132,11 +132,13 @@ private fun FocusControls(viewModel: PlayerViewModel, state: LevyraUiState, erro
         Text(track.title, style = MaterialTheme.typography.headlineMedium, color = LevyraText, maxLines = 3, overflow = TextOverflow.Ellipsis)
         Text(track.artist, style = MaterialTheme.typography.titleMedium, color = LevyraMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (!track.isLiveRadio()) {
-            PlayerProgress(
-                state.positionMs, state.bufferedPositionMs, state.durationMs, LevyraCyan, LevyraMuted, surfaces,
-                state.isPlaying, state.audioSettings.playbackSpeed, state.animationsEnabled,
-                motionActive = false, compact = false, onSeek = viewModel::seekTo
-            )
+            WithPlaybackTick(viewModel.playbackTick) { tick ->
+                PlayerProgress(
+                    tick.positionMs, tick.bufferedPositionMs, state.durationMs, LevyraCyan, LevyraMuted, surfaces,
+                    state.isPlaying, state.audioSettings.playbackSpeed, state.animationsEnabled,
+                    motionActive = false, compact = false, onSeek = viewModel::seekTo
+                )
+            }
         }
         errorContent?.invoke()
         val canSkip = if (track.isLiveRadio()) {

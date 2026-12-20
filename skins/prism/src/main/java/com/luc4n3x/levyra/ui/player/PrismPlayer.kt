@@ -32,15 +32,18 @@ import com.luc4n3x.levyra.ui.components.formatSeekbarMillis
 import com.luc4n3x.levyra.ui.components.levyraSliderFocus
 import com.luc4n3x.levyra.ui.i18n.LocalLevyraStrings
 import com.luc4n3x.levyra.ui.theme.*
+import com.luc4n3x.levyra.viewmodel.PlayerPlaybackTick
+import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 internal fun PrismPlayerScene(
     track: Track, slots: PlayerDeckSlots, artworkCap: Dp,
     metadata: @Composable () -> Unit, transport: @Composable () -> Unit, modifier: Modifier = Modifier,
-    playing: Boolean = true, progress: Float = 0f, hasCanvas: Boolean = false
+    playbackTick: StateFlow<PlayerPlaybackTick>, durationMs: Long, playing: Boolean = true, hasCanvas: Boolean = false,
+    motionSuspended: Boolean = false
 ) {
     if (LevyraIsAtelier) {
-        AtelierPlayerScene(track, slots, playing, progress, hasCanvas, metadata, transport, modifier)
+        AtelierPlayerScene(track, slots, playing, playbackTick, durationMs, hasCanvas, metadata, transport, modifier, motionSuspended = motionSuspended)
         return
     }
     if (LevyraIsQobuz) {
@@ -164,13 +167,13 @@ private fun PrismModeButton(icon: ImageVector, label: String, active: Boolean, o
 }
 
 @Composable
-internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier, playing: Boolean = true) {
+internal fun PrismSeekbar(positionMs: Long, bufferedMs: Long, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier, playing: Boolean = true, motionActive: Boolean = true) {
     if (LevyraIsAtelier) {
-        AtelierSeekbar(positionMs, durationMs, onSeek, modifier, playing)
+        AtelierSeekbar(positionMs, durationMs, onSeek, modifier, playing, motionActive)
         return
     }
     if (LevyraIsMono) {
-        MonoSeekbar(positionMs, durationMs, onSeek, modifier, playing)
+        MonoSeekbar(positionMs, durationMs, onSeek, modifier, playing && motionActive)
         return
     }
     if (LevyraIsTorque) {
