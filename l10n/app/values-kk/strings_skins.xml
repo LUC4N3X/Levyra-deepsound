@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Кері масштаб</string>
     <string name="visual_craft_list_animation_only_first">Тек алғашқы элементтерді анимациялау</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Айналдыру кезінде ашылған жолдар анимациясыз пайда болады</string>
+    <string name="visual_craft_motion_presets_subtitle">Дайын стильді таңдаңыз немесе әр бөлшекті баптаңыз</string>
+    <string name="visual_craft_motion_off">Өшірулі</string>
+    <string name="visual_craft_motion_calm">Сабырлы</string>
+    <string name="visual_craft_motion_standard">Стандартты</string>
+    <string name="visual_craft_motion_snappy">Ширақ</string>
+    <string name="visual_craft_motion_custom">Реттелген</string>
+    <string name="visual_craft_motion_customize">Баптау</string>
+    <string name="visual_craft_animation_speed">Анимация жылдамдығы</string>
+    <string name="visual_craft_animation_speed_subtitle">Жүйенің анимация жылдамдығына қосылып қолданылады</string>
+    <string name="visual_craft_animation_speed_slower">Баяуырақ</string>
+    <string name="visual_craft_animation_speed_faster">Жылдамырақ</string>
     <string name="visual_craft_story_eyebrow">Қазір ойнап тұр</string>
     <string name="visual_craft_story_preview">Сторис алдын ала көрінісі</string>
     <string name="visual_craft_story_title">Сторис ретінде бөлісу</string>

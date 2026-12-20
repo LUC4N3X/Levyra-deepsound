@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">उल्टा स्केल</string>
     <string name="visual_craft_list_animation_only_first">केवल पहले आइटम एनिमेट करें</string>
     <string name="visual_craft_list_animation_only_first_subtitle">स्क्रॉल करते समय दिखने वाली पंक्तियाँ बिना एनिमेशन के आती हैं</string>
+    <string name="visual_craft_motion_presets_subtitle">तैयार स्टाइल चुनें या हर बारीकी खुद सेट करें</string>
+    <string name="visual_craft_motion_off">बंद</string>
+    <string name="visual_craft_motion_calm">शांत</string>
+    <string name="visual_craft_motion_standard">स्टैंडर्ड</string>
+    <string name="visual_craft_motion_snappy">फुर्तीला</string>
+    <string name="visual_craft_motion_custom">कस्टम</string>
+    <string name="visual_craft_motion_customize">कस्टमाइज़ करें</string>
+    <string name="visual_craft_animation_speed">ऐनिमेशन की गति</string>
+    <string name="visual_craft_animation_speed_subtitle">सिस्टम की ऐनिमेशन गति के ऊपर लागू होती है</string>
+    <string name="visual_craft_animation_speed_slower">धीमा</string>
+    <string name="visual_craft_animation_speed_faster">तेज़</string>
     <string name="visual_craft_story_eyebrow">अभी चल रहा है</string>
     <string name="visual_craft_story_preview">स्टोरी का प्रीव्यू</string>
     <string name="visual_craft_story_title">स्टोरी के रूप में शेयर करें</string>

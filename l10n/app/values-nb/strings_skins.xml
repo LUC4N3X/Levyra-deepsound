@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Omvendt skalering</string>
     <string name="visual_craft_list_animation_only_first">Animer bare de første elementene</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rader som vises under rulling, kommer frem uten animasjon</string>
+    <string name="visual_craft_motion_presets_subtitle">Velg en ferdig stil eller finjuster hver detalj</string>
+    <string name="visual_craft_motion_off">Av</string>
+    <string name="visual_craft_motion_calm">Rolige</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Kjappe</string>
+    <string name="visual_craft_motion_custom">Egendefinert</string>
+    <string name="visual_craft_motion_customize">Tilpass</string>
+    <string name="visual_craft_animation_speed">Animasjonshastighet</string>
+    <string name="visual_craft_animation_speed_subtitle">Kommer i tillegg til systemets animasjonshastighet</string>
+    <string name="visual_craft_animation_speed_slower">Saktere</string>
+    <string name="visual_craft_animation_speed_faster">Raskere</string>
     <string name="visual_craft_story_eyebrow">Spilles nå</string>
     <string name="visual_craft_story_preview">Forhåndsvisning av story</string>
     <string name="visual_craft_story_title">Del som story</string>

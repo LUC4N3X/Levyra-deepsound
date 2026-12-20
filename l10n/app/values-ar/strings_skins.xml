@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">تكبير عكسي</string>
     <string name="visual_craft_list_animation_only_first">تحريك العناصر الأولى فقط</string>
     <string name="visual_craft_list_animation_only_first_subtitle">تظهر الصفوف المكشوفة أثناء التمرير دون حركة</string>
+    <string name="visual_craft_motion_presets_subtitle">اختر أسلوبًا جاهزًا أو اضبط كل تفصيل</string>
+    <string name="visual_craft_motion_off">إيقاف</string>
+    <string name="visual_craft_motion_calm">هادئة</string>
+    <string name="visual_craft_motion_standard">قياسية</string>
+    <string name="visual_craft_motion_snappy">سريعة</string>
+    <string name="visual_craft_motion_custom">مخصصة</string>
+    <string name="visual_craft_motion_customize">تخصيص</string>
+    <string name="visual_craft_animation_speed">سرعة الحركات</string>
+    <string name="visual_craft_animation_speed_subtitle">تُطبَّق فوق سرعة الحركات في النظام</string>
+    <string name="visual_craft_animation_speed_slower">أبطأ</string>
+    <string name="visual_craft_animation_speed_faster">أسرع</string>
     <string name="visual_craft_story_eyebrow">قيد التشغيل الآن</string>
     <string name="visual_craft_story_preview">معاينة القصة</string>
     <string name="visual_craft_story_title">المشاركة كقصة</string>

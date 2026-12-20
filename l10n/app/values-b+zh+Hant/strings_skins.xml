@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">反向縮放</string>
     <string name="visual_craft_list_animation_only_first">僅為前幾項加入動畫</string>
     <string name="visual_craft_list_animation_only_first_subtitle">捲動時顯示的列將直接出現，不帶動畫</string>
+    <string name="visual_craft_motion_presets_subtitle">選擇現成風格，或調整每個細節</string>
+    <string name="visual_craft_motion_off">關閉</string>
+    <string name="visual_craft_motion_calm">舒緩</string>
+    <string name="visual_craft_motion_standard">標準</string>
+    <string name="visual_craft_motion_snappy">輕快</string>
+    <string name="visual_craft_motion_custom">自訂</string>
+    <string name="visual_craft_motion_customize">自訂設定</string>
+    <string name="visual_craft_animation_speed">動畫速度</string>
+    <string name="visual_craft_animation_speed_subtitle">在系統動畫速度的基礎上生效</string>
+    <string name="visual_craft_animation_speed_slower">更慢</string>
+    <string name="visual_craft_animation_speed_faster">更快</string>
     <string name="visual_craft_story_eyebrow">正在播放</string>
     <string name="visual_craft_story_preview">限時動態預覽</string>
     <string name="visual_craft_story_title">分享為限時動態</string>

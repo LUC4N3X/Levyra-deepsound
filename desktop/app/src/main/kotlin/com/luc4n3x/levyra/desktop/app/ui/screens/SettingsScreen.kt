@@ -285,7 +285,7 @@ private fun <T> ChoiceRow(
 }
 
 @Composable
-private fun ListEntranceChoice(
+internal fun ListEntranceChoice(
     settings: DesktopSettings,
     onUpdate: ((DesktopSettings) -> DesktopSettings) -> Unit
 ) {
@@ -500,7 +500,7 @@ private fun SettingsPrimaryPages(
                 ),
                 onSelect = { value -> onUpdate { it.copy(themeMode = value) } }
             )
-            ListEntranceChoice(settings, onUpdate)
+            MotionSettings(settings, onUpdate)
             SettingsRow(
                 title = strings.settingsLanguage,
                 body = strings.onboardingLanguageQuestion

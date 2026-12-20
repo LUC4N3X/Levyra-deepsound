@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Thu nhỏ ngược</string>
     <string name="visual_craft_list_animation_only_first">Chỉ tạo hiệu ứng cho các mục đầu</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Các hàng hiện ra khi cuộn sẽ xuất hiện không có hiệu ứng</string>
+    <string name="visual_craft_motion_presets_subtitle">Chọn kiểu có sẵn hoặc tinh chỉnh từng chi tiết</string>
+    <string name="visual_craft_motion_off">Tắt</string>
+    <string name="visual_craft_motion_calm">Êm dịu</string>
+    <string name="visual_craft_motion_standard">Tiêu chuẩn</string>
+    <string name="visual_craft_motion_snappy">Nhanh nhạy</string>
+    <string name="visual_craft_motion_custom">Tùy chỉnh</string>
+    <string name="visual_craft_motion_customize">Tùy chỉnh chi tiết</string>
+    <string name="visual_craft_animation_speed">Tốc độ hoạt ảnh</string>
+    <string name="visual_craft_animation_speed_subtitle">Áp dụng thêm trên tốc độ hoạt ảnh của hệ thống</string>
+    <string name="visual_craft_animation_speed_slower">Chậm hơn</string>
+    <string name="visual_craft_animation_speed_faster">Nhanh hơn</string>
     <string name="visual_craft_story_eyebrow">Đang phát</string>
     <string name="visual_craft_story_preview">Xem trước tin</string>
     <string name="visual_craft_story_title">Chia sẻ thành tin</string>

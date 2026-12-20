@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Obrácené zvětšení</string>
     <string name="visual_craft_list_animation_only_first">Animovat jen první položky</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Řádky odkryté při posouvání se zobrazí bez animace</string>
+    <string name="visual_craft_motion_presets_subtitle">Vyberte hotový styl nebo dolaďte každý detail</string>
+    <string name="visual_craft_motion_off">Vypnuto</string>
+    <string name="visual_craft_motion_calm">Klidné</string>
+    <string name="visual_craft_motion_standard">Standardní</string>
+    <string name="visual_craft_motion_snappy">Svižné</string>
+    <string name="visual_craft_motion_custom">Vlastní</string>
+    <string name="visual_craft_motion_customize">Přizpůsobit</string>
+    <string name="visual_craft_animation_speed">Rychlost animací</string>
+    <string name="visual_craft_animation_speed_subtitle">Platí navíc k systémové rychlosti animací</string>
+    <string name="visual_craft_animation_speed_slower">Pomaleji</string>
+    <string name="visual_craft_animation_speed_faster">Rychleji</string>
     <string name="visual_craft_story_eyebrow">Právě hraje</string>
     <string name="visual_craft_story_preview">Náhled příběhu</string>
     <string name="visual_craft_story_title">Sdílet jako příběh</string>

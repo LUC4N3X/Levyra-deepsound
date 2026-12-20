@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Fordított nagyítás</string>
     <string name="visual_craft_list_animation_only_first">Csak az első elemek animálása</string>
     <string name="visual_craft_list_animation_only_first_subtitle">A görgetés közben előtűnő sorok animáció nélkül jelennek meg</string>
+    <string name="visual_craft_motion_presets_subtitle">Válassz kész stílust, vagy hangolj be minden részletet</string>
+    <string name="visual_craft_motion_off">Ki</string>
+    <string name="visual_craft_motion_calm">Nyugodt</string>
+    <string name="visual_craft_motion_standard">Normál</string>
+    <string name="visual_craft_motion_snappy">Fürge</string>
+    <string name="visual_craft_motion_custom">Egyéni</string>
+    <string name="visual_craft_motion_customize">Testreszabás</string>
+    <string name="visual_craft_animation_speed">Animációk sebessége</string>
+    <string name="visual_craft_animation_speed_subtitle">A rendszer animációs sebességére épül</string>
+    <string name="visual_craft_animation_speed_slower">Lassabb</string>
+    <string name="visual_craft_animation_speed_faster">Gyorsabb</string>
     <string name="visual_craft_story_eyebrow">Most szól</string>
     <string name="visual_craft_story_preview">Történet előnézete</string>
     <string name="visual_craft_story_title">Megosztás történetként</string>

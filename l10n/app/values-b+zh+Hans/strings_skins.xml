@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">反向缩放</string>
     <string name="visual_craft_list_animation_only_first">仅为前几项添加动画</string>
     <string name="visual_craft_list_animation_only_first_subtitle">滚动时显示的行将直接出现，不带动画</string>
+    <string name="visual_craft_motion_presets_subtitle">选择现成风格，或调整每个细节</string>
+    <string name="visual_craft_motion_off">关闭</string>
+    <string name="visual_craft_motion_calm">舒缓</string>
+    <string name="visual_craft_motion_standard">标准</string>
+    <string name="visual_craft_motion_snappy">轻快</string>
+    <string name="visual_craft_motion_custom">自定义</string>
+    <string name="visual_craft_motion_customize">自定义设置</string>
+    <string name="visual_craft_animation_speed">动画速度</string>
+    <string name="visual_craft_animation_speed_subtitle">在系统动画速度的基础上生效</string>
+    <string name="visual_craft_animation_speed_slower">更慢</string>
+    <string name="visual_craft_animation_speed_faster">更快</string>
     <string name="visual_craft_story_eyebrow">正在播放</string>
     <string name="visual_craft_story_preview">快拍预览</string>
     <string name="visual_craft_story_title">分享为快拍</string>

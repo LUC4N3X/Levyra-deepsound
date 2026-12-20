@@ -130,3 +130,8 @@ Hard limits and traps found in Levyra Compose code.
   later `Focus`: on desktop never swap the indication of a focused control.
 - A rectangular ring is cut away by a scalloped or cookie clip. Draw the
   outline of the clip shape itself (`LevyraShapedFocusIndication`).
+- The app-wide animation speed is a `MotionDurationScale` in the window
+  recomposer (`setContent(parent = createLifecycleAwareWindowRecomposer(...))`).
+  Passing one replaces the Compose tracker of the system animator scale, so
+  `LevyraMotionScale` observes `ANIMATOR_DURATION_SCALE` itself. Dialogs and
+  sheets inherit it through the parent composition.

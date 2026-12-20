@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">উল্টো স্কেল</string>
     <string name="visual_craft_list_animation_only_first">শুধু প্রথম আইটেমগুলো অ্যানিমেট করুন</string>
     <string name="visual_craft_list_animation_only_first_subtitle">স্ক্রল করার সময় দেখা সারিগুলো অ্যানিমেশন ছাড়াই আসে</string>
+    <string name="visual_craft_motion_presets_subtitle">তৈরি স্টাইল বেছে নিন বা প্রতিটি খুঁটিনাটি ঠিক করুন</string>
+    <string name="visual_craft_motion_off">বন্ধ</string>
+    <string name="visual_craft_motion_calm">শান্ত</string>
+    <string name="visual_craft_motion_standard">স্ট্যান্ডার্ড</string>
+    <string name="visual_craft_motion_snappy">চটপটে</string>
+    <string name="visual_craft_motion_custom">কাস্টম</string>
+    <string name="visual_craft_motion_customize">কাস্টমাইজ করুন</string>
+    <string name="visual_craft_animation_speed">অ্যানিমেশনের গতি</string>
+    <string name="visual_craft_animation_speed_subtitle">সিস্টেমের অ্যানিমেশন গতির উপর প্রয়োগ হয়</string>
+    <string name="visual_craft_animation_speed_slower">ধীরে</string>
+    <string name="visual_craft_animation_speed_faster">দ্রুত</string>
     <string name="visual_craft_story_eyebrow">এখন বাজছে</string>
     <string name="visual_craft_story_preview">স্টোরির প্রিভিউ</string>
     <string name="visual_craft_story_title">স্টোরি হিসেবে শেয়ার করুন</string>

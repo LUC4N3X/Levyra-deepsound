@@ -227,4 +227,18 @@ class DesktopSettingsTest {
         assertTrue(restored.listEntranceOnlyFirst)
         assertEquals("default", DesktopSettings(listEntrance = "sparkle").sanitized().listEntrance)
     }
+
+    @Test
+    fun animationSettingsDefaultToTodayAndRoundTrip() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        val legacy = json.decodeFromString(DesktopSettings.serializer(), "{\"listEntrance\":\"fade\"}")
+        assertTrue(legacy.animationsEnabled)
+        assertEquals(1f, legacy.animationSpeed)
+        val chosen = DesktopSettings(animationsEnabled = false, animationSpeed = 1.75f)
+        val restored = json.decodeFromString(DesktopSettings.serializer(), json.encodeToString(DesktopSettings.serializer(), chosen))
+        assertFalse(restored.animationsEnabled)
+        assertEquals(1.75f, restored.animationSpeed)
+        assertEquals(2f, DesktopSettings(animationSpeed = 30f).sanitized().animationSpeed)
+        assertEquals(1f, DesktopSettings(animationSpeed = Float.NaN).sanitized().animationSpeed)
+    }
 }

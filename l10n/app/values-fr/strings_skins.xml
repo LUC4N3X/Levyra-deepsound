@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Zoom inversé</string>
     <string name="visual_craft_list_animation_only_first">Animer uniquement les premiers éléments</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Les lignes révélées pendant le défilement apparaissent sans animation</string>
+    <string name="visual_craft_motion_presets_subtitle">Choisissez un style prêt à l\'emploi ou réglez chaque détail</string>
+    <string name="visual_craft_motion_off">Désactivées</string>
+    <string name="visual_craft_motion_calm">Douces</string>
+    <string name="visual_craft_motion_standard">Standard</string>
+    <string name="visual_craft_motion_snappy">Vives</string>
+    <string name="visual_craft_motion_custom">Personnalisées</string>
+    <string name="visual_craft_motion_customize">Personnaliser</string>
+    <string name="visual_craft_animation_speed">Vitesse des animations</string>
+    <string name="visual_craft_animation_speed_subtitle">S\'ajoute à la vitesse d\'animation du système</string>
+    <string name="visual_craft_animation_speed_slower">Plus lentes</string>
+    <string name="visual_craft_animation_speed_faster">Plus rapides</string>
     <string name="visual_craft_story_eyebrow">En cours de lecture</string>
     <string name="visual_craft_story_preview">Aperçu de la story</string>
     <string name="visual_craft_story_title">Partager en story</string>

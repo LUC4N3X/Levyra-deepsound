@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">ઊલટું સ્કેલ</string>
     <string name="visual_craft_list_animation_only_first">ફક્ત શરૂઆતની આઇટમ્સ એનિમેટ કરો</string>
     <string name="visual_craft_list_animation_only_first_subtitle">સ્ક્રોલ કરતી વખતે દેખાતી પંક્તિઓ એનિમેશન વિના આવે છે</string>
+    <string name="visual_craft_motion_presets_subtitle">તૈયાર શૈલી પસંદ કરો અથવા દરેક વિગત ગોઠવો</string>
+    <string name="visual_craft_motion_off">બંધ</string>
+    <string name="visual_craft_motion_calm">શાંત</string>
+    <string name="visual_craft_motion_standard">સ્ટાન્ડર્ડ</string>
+    <string name="visual_craft_motion_snappy">ચપળ</string>
+    <string name="visual_craft_motion_custom">કસ્ટમ</string>
+    <string name="visual_craft_motion_customize">કસ્ટમાઇઝ કરો</string>
+    <string name="visual_craft_animation_speed">એનિમેશન ઝડપ</string>
+    <string name="visual_craft_animation_speed_subtitle">સિસ્ટમની એનિમેશન ઝડપ ઉપર લાગુ થાય છે</string>
+    <string name="visual_craft_animation_speed_slower">ધીમું</string>
+    <string name="visual_craft_animation_speed_faster">ઝડપી</string>
     <string name="visual_craft_story_eyebrow">હમણાં વાગી રહ્યું છે</string>
     <string name="visual_craft_story_preview">વાર્તા પૂર્વાવલોકન</string>
     <string name="visual_craft_story_title">વાર્તા તરીકે શેર કરો</string>

@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">بزرگ‌نمایی معکوس</string>
     <string name="visual_craft_list_animation_only_first">فقط موارد اول متحرک شوند</string>
     <string name="visual_craft_list_animation_only_first_subtitle">ردیف‌هایی که هنگام پیمایش نمایان می‌شوند بدون انیمیشن ظاهر می‌شوند</string>
+    <string name="visual_craft_motion_presets_subtitle">یک سبک آماده انتخاب کنید یا همه جزئیات را تنظیم کنید</string>
+    <string name="visual_craft_motion_off">خاموش</string>
+    <string name="visual_craft_motion_calm">آرام</string>
+    <string name="visual_craft_motion_standard">استاندارد</string>
+    <string name="visual_craft_motion_snappy">چابک</string>
+    <string name="visual_craft_motion_custom">سفارشی</string>
+    <string name="visual_craft_motion_customize">سفارشی‌سازی</string>
+    <string name="visual_craft_animation_speed">سرعت پویانمایی</string>
+    <string name="visual_craft_animation_speed_subtitle">روی سرعت پویانمایی سیستم اعمال می‌شود</string>
+    <string name="visual_craft_animation_speed_slower">آهسته‌تر</string>
+    <string name="visual_craft_animation_speed_faster">سریع‌تر</string>
     <string name="visual_craft_story_eyebrow">در حال پخش</string>
     <string name="visual_craft_story_preview">پیش‌نمایش استوری</string>
     <string name="visual_craft_story_title">اشتراک‌گذاری به‌صورت استوری</string>

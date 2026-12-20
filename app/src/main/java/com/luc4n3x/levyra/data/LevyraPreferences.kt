@@ -299,6 +299,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             mutable[KEY_UI_DOUBLE_TAP_SECONDS] = normalizedInterface.doubleTapSeekSeconds
             mutable[KEY_UI_LONG_PRESS_ACTION] = normalizedInterface.longPressAction.name
             mutable[KEY_UI_LONG_PRESS_SPEED] = normalizedInterface.longPressSpeed
+            mutable[KEY_UI_ANIMATION_SPEED] = normalizedInterface.animationSpeed
             mutable[KEY_UI_VERTICAL_SWIPE_ACTION] = normalizedInterface.verticalSwipeAction.name
             mutable[KEY_UI_CANVAS_QUALITY] = normalizedInterface.canvasQuality.name
             mutable[KEY_UI_CANVAS_SOURCE] = normalizedInterface.canvasSource.name
@@ -574,6 +575,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             it[KEY_UI_DOUBLE_TAP_SECONDS] = normalized.doubleTapSeekSeconds
             it[KEY_UI_LONG_PRESS_ACTION] = normalized.longPressAction.name
             it[KEY_UI_LONG_PRESS_SPEED] = normalized.longPressSpeed
+            it[KEY_UI_ANIMATION_SPEED] = normalized.animationSpeed
             it[KEY_UI_VERTICAL_SWIPE_ACTION] = normalized.verticalSwipeAction.name
             it[KEY_UI_CANVAS_QUALITY] = normalized.canvasQuality.name
             it[KEY_UI_CANVAS_SOURCE] = normalized.canvasSource.name
@@ -1157,6 +1159,9 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
             keepScreenOnWhilePlaying = preferences[KEY_UI_KEEP_SCREEN_ON_WHILE_PLAYING] ?: false,
             pureBlack = preferences[KEY_UI_PURE_BLACK] ?: false,
             startupAnimation = preferences[KEY_UI_STARTUP_ANIMATION] ?: true,
+            animationSpeed = com.luc4n3x.levyra.domain.normalizeAnimationSpeed(
+                preferences[KEY_UI_ANIMATION_SPEED] ?: com.luc4n3x.levyra.domain.DEFAULT_ANIMATION_SPEED
+            ),
             listEntrance = com.luc4n3x.levyra.domain.ListEntranceStyle.fromStorage(preferences[KEY_UI_LIST_ENTRANCE]),
             listEntranceOnlyFirst = preferences[KEY_UI_LIST_ENTRANCE_ONLY_FIRST] ?: false,
             tvMode = LevyraTvMode.from(preferences[KEY_UI_TV_MODE]),
@@ -1975,6 +1980,7 @@ class LevyraPreferences internal constructor(private val store: LevyraPreference
         val KEY_UI_DOUBLE_TAP_SECONDS = intPreferencesKey("ui_double_tap_seconds")
         val KEY_UI_LONG_PRESS_ACTION = stringPreferencesKey("ui_long_press_action")
         val KEY_UI_LONG_PRESS_SPEED = floatPreferencesKey("ui_long_press_speed")
+        val KEY_UI_ANIMATION_SPEED = floatPreferencesKey("ui_animation_speed")
         val KEY_UI_VERTICAL_SWIPE_ACTION = stringPreferencesKey("ui_vertical_swipe_action")
         val KEY_UI_CANVAS_QUALITY = stringPreferencesKey("ui_canvas_quality")
         val KEY_UI_CANVAS_SOURCE = stringPreferencesKey("ui_canvas_source")

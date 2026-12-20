@@ -77,3 +77,7 @@
   without its Matroska demuxer and without an error. The manifest sets
   `CMAKE_INSTALL_LIBDIR=lib`, and CI fails if a required VLC plugin is missing.
 - The in-app update check is off in Flatpak; updates come from the next bundle.
+- `awaitApplication` builds its recomposer from the caller's coroutine context,
+  and windows compose under it. `runBlocking(DesktopMotionScale())` therefore
+  reaches every desktop animation; `DesktopMotionScaleTest` checks a real
+  window when a display is present.

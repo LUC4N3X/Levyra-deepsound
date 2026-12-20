@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Omgekeerd schalen</string>
     <string name="visual_craft_list_animation_only_first">Alleen eerste items animeren</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Rijen die tijdens het scrollen verschijnen, komen zonder animatie in beeld</string>
+    <string name="visual_craft_motion_presets_subtitle">Kies een kant-en-klare stijl of stel elk detail af</string>
+    <string name="visual_craft_motion_off">Uit</string>
+    <string name="visual_craft_motion_calm">Rustig</string>
+    <string name="visual_craft_motion_standard">Standaard</string>
+    <string name="visual_craft_motion_snappy">Vlot</string>
+    <string name="visual_craft_motion_custom">Aangepast</string>
+    <string name="visual_craft_motion_customize">Aanpassen</string>
+    <string name="visual_craft_animation_speed">Animatiesnelheid</string>
+    <string name="visual_craft_animation_speed_subtitle">Werkt bovenop de animatiesnelheid van het systeem</string>
+    <string name="visual_craft_animation_speed_slower">Langzamer</string>
+    <string name="visual_craft_animation_speed_faster">Sneller</string>
     <string name="visual_craft_story_eyebrow">Nu aan het spelen</string>
     <string name="visual_craft_story_preview">Storyvoorbeeld</string>
     <string name="visual_craft_story_title">Delen als story</string>

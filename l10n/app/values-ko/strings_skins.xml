@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">역방향 확대</string>
     <string name="visual_craft_list_animation_only_first">처음 항목만 애니메이션</string>
     <string name="visual_craft_list_animation_only_first_subtitle">스크롤 중에 나타나는 행은 애니메이션 없이 표시됩니다</string>
+    <string name="visual_craft_motion_presets_subtitle">준비된 스타일을 고르거나 세부 사항을 직접 조정하세요</string>
+    <string name="visual_craft_motion_off">끔</string>
+    <string name="visual_craft_motion_calm">차분하게</string>
+    <string name="visual_craft_motion_standard">표준</string>
+    <string name="visual_craft_motion_snappy">경쾌하게</string>
+    <string name="visual_craft_motion_custom">사용자 지정</string>
+    <string name="visual_craft_motion_customize">맞춤 설정</string>
+    <string name="visual_craft_animation_speed">애니메이션 속도</string>
+    <string name="visual_craft_animation_speed_subtitle">시스템 애니메이션 속도에 더해 적용됩니다</string>
+    <string name="visual_craft_animation_speed_slower">느리게</string>
+    <string name="visual_craft_animation_speed_faster">빠르게</string>
     <string name="visual_craft_story_eyebrow">지금 재생 중</string>
     <string name="visual_craft_story_preview">스토리 미리보기</string>
     <string name="visual_craft_story_title">스토리로 공유</string>

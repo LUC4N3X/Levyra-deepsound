@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Ters ölçek</string>
     <string name="visual_craft_list_animation_only_first">Yalnızca ilk öğeleri canlandır</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Kaydırırken ortaya çıkan satırlar animasyonsuz görünür</string>
+    <string name="visual_craft_motion_presets_subtitle">Hazır bir stil seç ya da her ayrıntıyı ayarla</string>
+    <string name="visual_craft_motion_off">Kapalı</string>
+    <string name="visual_craft_motion_calm">Sakin</string>
+    <string name="visual_craft_motion_standard">Standart</string>
+    <string name="visual_craft_motion_snappy">Çevik</string>
+    <string name="visual_craft_motion_custom">Özel</string>
+    <string name="visual_craft_motion_customize">Özelleştir</string>
+    <string name="visual_craft_animation_speed">Animasyon hızı</string>
+    <string name="visual_craft_animation_speed_subtitle">Sistemin animasyon hızının üzerine uygulanır</string>
+    <string name="visual_craft_animation_speed_slower">Daha yavaş</string>
+    <string name="visual_craft_animation_speed_faster">Daha hızlı</string>
     <string name="visual_craft_story_eyebrow">Şimdi çalıyor</string>
     <string name="visual_craft_story_preview">Hikâye önizlemesi</string>
     <string name="visual_craft_story_title">Hikâye olarak paylaş</string>

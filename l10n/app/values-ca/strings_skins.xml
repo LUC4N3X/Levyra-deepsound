@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">Escala inversa</string>
     <string name="visual_craft_list_animation_only_first">Anima només els primers elements</string>
     <string name="visual_craft_list_animation_only_first_subtitle">Les files que apareixen en desplaçar-se es mostren sense animació</string>
+    <string name="visual_craft_motion_presets_subtitle">Tria un estil preparat o ajusta cada detall</string>
+    <string name="visual_craft_motion_off">Desactivades</string>
+    <string name="visual_craft_motion_calm">Tranquil·les</string>
+    <string name="visual_craft_motion_standard">Estàndard</string>
+    <string name="visual_craft_motion_snappy">Àgils</string>
+    <string name="visual_craft_motion_custom">Personalitzades</string>
+    <string name="visual_craft_motion_customize">Personalitza</string>
+    <string name="visual_craft_animation_speed">Velocitat de les animacions</string>
+    <string name="visual_craft_animation_speed_subtitle">S\'aplica sobre la velocitat d\'animació del sistema</string>
+    <string name="visual_craft_animation_speed_slower">Més lentes</string>
+    <string name="visual_craft_animation_speed_faster">Més ràpides</string>
     <string name="visual_craft_story_eyebrow">S’està reproduint</string>
     <string name="visual_craft_story_preview">Previsualització de la història</string>
     <string name="visual_craft_story_title">Comparteix com a història</string>

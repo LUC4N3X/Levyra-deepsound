@@ -968,6 +968,17 @@
     <string name="visual_craft_list_animation_reverse_scale">الٹا اسکیل</string>
     <string name="visual_craft_list_animation_only_first">صرف پہلے آئٹمز کو متحرک کریں</string>
     <string name="visual_craft_list_animation_only_first_subtitle">اسکرول کے دوران ظاہر ہونے والی قطاریں اینیمیشن کے بغیر آتی ہیں</string>
+    <string name="visual_craft_motion_presets_subtitle">تیار انداز منتخب کریں یا ہر تفصیل خود ترتیب دیں</string>
+    <string name="visual_craft_motion_off">بند</string>
+    <string name="visual_craft_motion_calm">پُرسکون</string>
+    <string name="visual_craft_motion_standard">معیاری</string>
+    <string name="visual_craft_motion_snappy">پھرتیلا</string>
+    <string name="visual_craft_motion_custom">حسبِ ضرورت</string>
+    <string name="visual_craft_motion_customize">حسبِ ضرورت بنائیں</string>
+    <string name="visual_craft_animation_speed">اینیمیشن کی رفتار</string>
+    <string name="visual_craft_animation_speed_subtitle">سسٹم کی اینیمیشن رفتار کے اوپر لاگو ہوتی ہے</string>
+    <string name="visual_craft_animation_speed_slower">آہستہ</string>
+    <string name="visual_craft_animation_speed_faster">تیز</string>
     <string name="visual_craft_story_eyebrow">ابھی چل رہا ہے</string>
     <string name="visual_craft_story_preview">کہانی کا پیش نظارہ</string>
     <string name="visual_craft_story_title">کہانی کے طور پر شیئر کریں۔</string>
