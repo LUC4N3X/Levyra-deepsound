@@ -375,7 +375,7 @@ class PlaylistImportCatalog(
                         (!inferredIsrc || PlaylistMatchEngine.normalizeIsrc(result.candidate.isrc).isEmpty())
                     ) {
                         found.removeAll { it.candidate.id == result.candidate.id }
-                        found += result.copy(candidate = result.candidate.copy(isrc = isrc), track = result.track.copy(isrc = isrc))
+                        found += result.copy(candidate = result.candidate.copy(isrc = isrc))
                     } else {
                         found += result
                     }
