@@ -61,9 +61,12 @@ class HighQualityAudioResolverTest {
             }
         ).apply { mode = HighQualityAudioMode.AUTOMATIC }
 
+        val started = System.nanoTime()
         val pending = resolver.begin(identity, query(isrc = ""))
         withTimeout(5_000L) { warming.await() }
         assertTrue(withTimeout(5_000L) { pending.await() } is HighQualityResolution.Selected)
+        val elapsedMs = (System.nanoTime() - started) / 1_000_000L
+        assertTrue("playback selection took ${elapsedMs}ms", elapsedMs < 1_500L)
     }
 
     @Test
@@ -80,8 +83,14 @@ class HighQualityAudioResolverTest {
         val lossyProvider = exactProvider()
 
         withTimeout(5_000L) {
+            val losslessStarted = System.nanoTime()
             assertTrue(hangingResolver(losslessProvider).begin(identity, query(isrc = "")).await() is HighQualityResolution.Selected)
+            val losslessMs = (System.nanoTime() - losslessStarted) / 1_000_000L
+            val lossyStarted = System.nanoTime()
             assertTrue(hangingResolver(lossyProvider).resolveLossy(identity, query(isrc = "")) is HighQualityResolution.Selected)
+            val lossyMs = (System.nanoTime() - lossyStarted) / 1_000_000L
+            assertTrue("lossless waited ${losslessMs}ms", losslessMs < 800L)
+            assertTrue("lossy waited ${lossyMs}ms", lossyMs < 800L)
         }
         assertTrue(losslessProvider.searches.isNotEmpty())
         assertTrue(lossyProvider.searches.isNotEmpty())

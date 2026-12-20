@@ -264,7 +264,8 @@ class PlaylistImportCatalog(
         val metadata = safeMetadata(identity)
         lookup.reference = corroborateImportIdentity(identity, metadata)
         if (lookup.reliable()) return lookup.result()
-        if (lookup.resolveByIsrc(LOOKUP_BUDGET_MS - FALLBACK_RESERVE_MS - started.elapsedNow().inWholeMilliseconds)) return lookup.result()
+        val isrcStageBudget = LOOKUP_BUDGET_MS - FALLBACK_RESERVE_MS - started.elapsedNow().inWholeMilliseconds
+        if (lookup.resolveByIsrc(isrcStageBudget, identityHasIsrc = identity.isrc.isNotBlank())) return lookup.result()
         val fallback = (metadataQueries(identity, metadata) + ImportTransliteration.latinQuery(normalized)).distinct()
         if (lookup.searchUntilReliable(fallback.map { it to false })) return lookup.result()
         lookup.search(normalized, true)
@@ -344,19 +345,19 @@ class PlaylistImportCatalog(
             }.onFailure { failure = it }
         }
 
-        suspend fun resolveByIsrc(stageBudgetMs: Long): Boolean {
-            if (reference.isrc.isNotBlank()) {
+        suspend fun resolveByIsrc(stageBudgetMs: Long, identityHasIsrc: Boolean): Boolean {
+            if (identityHasIsrc) {
                 searchIsrc()
                 return reliable()
             }
-            val lookupIsrc = isrcLookup ?: return false
             if (stageBudgetMs <= 0L) return false
             val corroborated = reference
             val matched = withTimeoutOrNull(minOf(stageBudgetMs, ISRC_STAGE_MS)) {
-                val isrc = lookupIsrc(corroborated)
+                val inferred = corroborated.isrc.isBlank()
+                val isrc = if (inferred) isrcLookup?.invoke(corroborated).orEmpty() else corroborated.isrc
                 if (isrc.isEmpty()) return@withTimeoutOrNull false
                 reference = corroborated.copy(isrc = isrc)
-                searchIsrc(inferredIsrc = true)
+                searchIsrc(inferredIsrc = inferred)
                 reliable()
             } == true
             if (!matched) reference = corroborated
@@ -376,7 +377,7 @@ class PlaylistImportCatalog(
                     .toSet()
                 val assignIsrc = !inferredIsrc || corroboratedIds.size == 1
                 results.forEach { result ->
-                    if (result.candidate.id in corroboratedIds && assignIsrc &&
+                    if (assignIsrc && PlaylistMatchEngine.isrcSearchCorroborates(reference, result.candidate, inferredIsrc) &&
                         (!inferredIsrc || PlaylistMatchEngine.normalizeIsrc(result.candidate.isrc).isEmpty())
                     ) {
                         found.removeAll { it.candidate.id == result.candidate.id }
