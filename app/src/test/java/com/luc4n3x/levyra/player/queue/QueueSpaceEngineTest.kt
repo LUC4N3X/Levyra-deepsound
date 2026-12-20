@@ -441,6 +441,70 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun failedRestoreDoesNotOverwriteTheSavedQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 1, positionMs = 9_000L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        dispatcher.runAll()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+
+        storage.loadFails = false
+        assertEquals(listOf("1", "2"), engine.restore(emptyList(), -1, 0L).tracks.map { it.id })
+    }
+
+    @Test
+    fun queueBuiltAfterAFailedRestoreIsSaved() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.replace(listOf(track("new")), 0)
+        engine.flush()
+
+        assertEquals(listOf("new"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun shuffleDoesNotReplayTracksAfterTheQueueChanges() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", (1..6).map { track(it.toString()) }, 5, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(2, 0, 5, 1, 4, 3), shuffleCursor = 2)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.addLast(track("7"))
+        assertEquals(setOf("2", "5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+        assertEquals(listOf("2", "5", "4"), engine.upcoming(10).map { it.id }.filter { it != "7" })
+
+        engine.remove(1)
+        assertEquals(setOf("5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+
+        engine.playNext(track("8"))
+        assertEquals("8", engine.upcoming(1).single().id)
+        assertEquals(setOf("8", "5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+
+        val current = engine.state.value
+        engine.remove(current.currentIndex)
+        val after = engine.state.value
+        assertEquals(after.tracks.indices.toSet(), after.shuffleOrder.toSet())
+        assertEquals(after.tracks.size, after.shuffleOrder.size)
+        assertFalse(engine.upcoming(10).map { it.id }.contains("3"))
+    }
+
+    @Test
     fun referencedRemovalWithShuffleKeepsTraversalCompleteAndPersists() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(
@@ -1057,6 +1121,7 @@ class QueueSpaceEngineTest {
         @Volatile var saveCount = 0
         @Volatile var loadGateEnabled = true
         @Volatile var loadWaiting = false
+        @Volatile var loadFails = false
         private var created = 0
 
         override val spaces: Flow<List<QueueSpaceSummary>> = MutableStateFlow(emptyList())
@@ -1068,6 +1133,7 @@ class QueueSpaceEngineTest {
         override suspend fun activeSpaceId(): String = activeId
 
         override suspend fun load(spaceId: String): PersistentQueueSnapshot? {
+            if (loadFails) throw IllegalStateException("database unavailable")
             if (loadGate != null && loadGateEnabled) {
                 loadWaiting = true
                 loadGate.await()
