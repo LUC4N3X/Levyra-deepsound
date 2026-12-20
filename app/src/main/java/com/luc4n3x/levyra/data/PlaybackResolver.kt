@@ -51,6 +51,9 @@ import com.luc4n3x.levyra.domain.hasReusableVideoPlaybackPayload
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
 import com.luc4n3x.levyra.player.PlaybackCacheHintStore
 import com.luc4n3x.levyra.player.PlaybackStartTimeline
+import com.luc4n3x.levyra.player.offline.isAllowedOfflineExportSource
+import com.luc4n3x.levyra.player.offline.isAllowedOfflineYoutubeSource
+import com.luc4n3x.levyra.player.offline.isAttestedOfflineAudio
 import com.luc4n3x.levyra.player.playbackCacheReadSpec
 import com.luc4n3x.levyra.player.sabr.SabrStreamSpec
 import com.luc4n3x.levyra.runtime.RuntimeHooks
@@ -1565,11 +1568,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                 (track.videoStreamUrl.isBlank() || !isPlaybackUrlBlocked(track.videoStreamUrl)) &&
                 streamStillFresh(it) &&
                 (if (isVideoMode) track.hasReusableVideoPlaybackPayload() else isPlayableAudioUrl(it)) &&
-                (
-                    !preferMp4Audio ||
-                        track.playbackManifest?.let(::supportsOfflineExport) == true ||
-                        (isMp4AudioUrl(it) && YoutubeStreamCapability.servesCompleteStream(it))
-                    )
+                (!preferMp4Audio || canReuseForOfflineExport(track, it))
         }?.let { return@coroutineScope track }
         if (!preferMp4Audio) {
             val cacheLookupTrack = if (reuseProvidedStream) track else track.copy(streamUrl = "", videoStreamUrl = "")
@@ -2534,7 +2533,13 @@ class PlaybackResolver private constructor(private val context: Context) {
             delay(LevyraResolverLatency.extractorHedgeDelayMs(isVideoMode = false, preferMp4Audio = true))
             if (winner.isCompleted) return@launch
             val resolved = runCatchingPreservingCancellation { resolveWithLevyraExtractor(track, true, audioQuality) }
-            resolved.onSuccess { winner.complete(it) }
+            resolved.onSuccess {
+                if (isAttestedOfflineAudio(it.streamUrl)) {
+                    winner.complete(it)
+                } else {
+                    errors += "LevyraExtractor: stream senza prova di origine, non esportabile"
+                }
+            }
                 .onFailure { error ->
                     errors += "LevyraExtractor: ${error.playbackDiagnostic()}"
                 }
@@ -2767,7 +2772,10 @@ class PlaybackResolver private constructor(private val context: Context) {
         if (manifest == null || manifest.selectedAudioUrl.isBlank()) return false
         if (isPlaybackUrlBlocked(manifest.selectedAudioUrl) || !streamStillFresh(manifest.selectedAudioUrl)) return false
         if (!isVideoMode && !isPlayableAudioUrl(manifest.selectedAudioUrl)) return false
-        if (preferMp4Audio && !supportsOfflineExport(manifest)) return false
+        if (preferMp4Audio &&
+            !(supportsOfflineExport(manifest) &&
+                isAllowedOfflineYoutubeSource("", manifest.provider, manifest.selectedAudioUrl))
+        ) return false
         val videoUrl = manifest.selectedVideoUrl
         if (videoUrl.isNotBlank() && (isPlaybackUrlBlocked(videoUrl) || !streamStillFresh(videoUrl))) return false
         return true
@@ -3082,6 +3090,12 @@ class PlaybackResolver private constructor(private val context: Context) {
         )
     }
 
+    private fun canReuseForOfflineExport(track: Track, streamUrl: String): Boolean =
+        isAllowedOfflineExportSource(track) && (
+            track.playbackManifest?.let(::supportsOfflineExport) == true ||
+                (isMp4AudioUrl(streamUrl) && YoutubeStreamCapability.servesCompleteStream(streamUrl))
+            )
+
     private suspend fun raceInnerTube(
         track: Track,
         errors: MutableList<String>,
@@ -3090,7 +3104,6 @@ class PlaybackResolver private constructor(private val context: Context) {
         audioQuality: String = selectedAudioQuality
     ): DirectStream? = coroutineScope {
         val winner = CompletableDeferred<DirectStream?>()
-        val fallback = AtomicReference<DirectStream?>(null)
         val workers = orderedProfiles().mapIndexed { index, profile ->
             launch {
                 val dynamicDelay = profile.delayMs + index * 20L
@@ -3102,7 +3115,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                         return@onSuccess
                     }
                     if (!isVideoMode && preferMp4Audio) {
-                        val exportable = isMp4AudioUrl(stream.url) &&
+                        val exportable = isAttestedOfflineAudio(stream.url) &&
                             YoutubeStreamCapability.servesCompleteStream(stream.url)
                         Timber.i(
                             "offline candidate client=%s mp4=%s complete=%s",
@@ -3110,7 +3123,7 @@ class PlaybackResolver private constructor(private val context: Context) {
                             isMp4AudioUrl(stream.url),
                             YoutubeStreamCapability.servesCompleteStream(stream.url)
                         )
-                        if (exportable) winner.complete(stream) else fallback.compareAndSet(null, stream)
+                        if (exportable) winner.complete(stream)
                     } else {
                         winner.complete(stream)
                     }
@@ -3121,9 +3134,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         }
         launch {
             workers.joinAll()
-            val candidate = fallback.get()
-            if (!isVideoMode && preferMp4Audio && candidate != null) delay(700L)
-            winner.complete(candidate)
+            winner.complete(null)
         }
         val result = winner.await()
         coroutineContext.cancelChildren()

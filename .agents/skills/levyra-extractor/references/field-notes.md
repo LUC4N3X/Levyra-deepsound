@@ -132,6 +132,11 @@ Verified lessons from resolver, catalog and provider work.
 - The offline resolver still finds a complete M4A audio stream from YouTube Music
   Web with a `pot` parameter. `isAllowedOfflineYoutubeSource` accepts a Reel
   source or a `pot`-attested audio-only MP4 on a trusted googlevideo host.
+- The offline resolver races must close only on what that gate accepts, through
+  `isAttestedOfflineAudio`. Closing on any complete MP4 let the `ratebypass`
+  extractor stream or a muxed URL cancel the `pot` Web Music client after 2.5 s,
+  and the pipeline then rejected it at 4%. Reuse of a provided stream checks
+  `isAllowedOfflineExportSource` for the same reason.
 - A single open-ended request for a `pot` audio URL is paced by googlevideo:
   2.7 MB took about 53 s through the continuous prefetch. The same kind of source
   fetched as 1 MB `range` chunks over 4 connections finished 3.5 MB in about 4 s
