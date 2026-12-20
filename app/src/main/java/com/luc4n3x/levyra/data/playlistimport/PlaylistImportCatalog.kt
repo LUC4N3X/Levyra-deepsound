@@ -22,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.time.TimeSource
 import timber.log.Timber
 
 interface ImportAlbumSource {
@@ -33,6 +34,9 @@ interface ImportAlbumSource {
 private const val ALBUM_CACHE_ENTRIES = 128
 private const val MAX_ALBUM_BROWSES = 2
 private const val MAX_ISRC_RESULTS = 5
+private const val LOOKUP_BUDGET_MS = 45_000L
+private const val FALLBACK_RESERVE_MS = 15_000L
+private const val ISRC_LOOKUP_MS = 4_000L
 private const val MAX_DURATION_LOOKUPS = 2
 private const val MIN_ALBUM_TRACK_SCORE = 40
 private const val FALLBACK_SEARCH_LANGUAGE = "en"
@@ -186,7 +190,7 @@ class PlaylistImportCatalog(
             if (!broad && preference == ResolutionPreference.SMART) {
                 synchronized(lookupCache) { lookupCache[key] }?.let { return@withLock it }
             }
-            val result = withTimeoutOrNull(45_000L) { resolveAdaptive(identity, preference) }
+            val result = withTimeoutOrNull(LOOKUP_BUDGET_MS) { resolveAdaptive(identity, preference) }
                 ?: throw IOException("Playlist candidate lookup timed out")
             if (preference == ResolutionPreference.SMART) synchronized(lookupCache) { lookupCache[key] = result }
             result
@@ -239,6 +243,7 @@ class PlaylistImportCatalog(
 
     private suspend fun resolveAdaptive(identity: ImportedTrackIdentity, preference: ResolutionPreference): CatalogResolution {
         val local = localMatches(MusicIdentityText.title(identity.title).core).map { it.toMatchCandidate() }
+        val started = TimeSource.Monotonic.markNow()
         val lookup = ImportLookup(identity, preference, languageCode(), local)
         if (lookup.reliable() && preference != ResolutionPreference.PREFER_ONLINE) return lookup.result()
         val originalQuery = "${identity.title} ${identity.primaryArtist}".trim()
@@ -259,7 +264,7 @@ class PlaylistImportCatalog(
         val metadata = safeMetadata(identity)
         lookup.reference = corroborateImportIdentity(identity, metadata)
         if (lookup.reliable()) return lookup.result()
-        if (lookup.resolveByIsrc()) return lookup.result()
+        if (lookup.resolveByIsrc(LOOKUP_BUDGET_MS - FALLBACK_RESERVE_MS - started.elapsedNow().inWholeMilliseconds)) return lookup.result()
         val fallback = (metadataQueries(identity, metadata) + ImportTransliteration.latinQuery(normalized)).distinct()
         if (lookup.searchUntilReliable(fallback.map { it to false })) return lookup.result()
         lookup.search(normalized, true)
@@ -339,10 +344,14 @@ class PlaylistImportCatalog(
             }.onFailure { failure = it }
         }
 
-        suspend fun resolveByIsrc(): Boolean {
+        suspend fun resolveByIsrc(lookupBudgetMs: Long): Boolean {
             val corroborated = reference
             val inferred = corroborated.isrc.isBlank()
-            val isrc = if (inferred) isrcLookup?.invoke(corroborated).orEmpty() else corroborated.isrc
+            val isrc = when {
+                !inferred -> corroborated.isrc
+                lookupBudgetMs <= 0L -> ""
+                else -> isrcLookup?.let { withTimeoutOrNull(minOf(lookupBudgetMs, ISRC_LOOKUP_MS)) { it(corroborated) } }.orEmpty()
+            }
             if (inferred && isrc.isNotEmpty()) reference = corroborated.copy(isrc = isrc)
             searchIsrc(inferredIsrc = inferred && isrc.isNotEmpty())
             if (reliable()) return true

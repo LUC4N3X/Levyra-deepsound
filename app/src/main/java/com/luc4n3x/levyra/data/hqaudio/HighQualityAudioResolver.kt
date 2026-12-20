@@ -348,7 +348,7 @@ class HighQualityAudioResolver(
     private suspend fun enrich(query: AlternativeTrackQuery, wait: Boolean): AlternativeTrackQuery {
         val enricher = isrcEnricher ?: return query
         if (query.isrc.isNotBlank()) return query
-        val isrc = if (wait) enricher.isrcFor(query) else enricher.cachedIsrcFor(query)
+        val isrc = if (wait) withTimeoutOrNull(lookupBudgetMs / 3) { enricher.isrcFor(query) }.orEmpty() else enricher.cachedIsrcFor(query)
         if (!wait && isrc.isBlank() && query.durationMs > 0L && warmingIsrc.compareAndSet(false, true)) {
             scope.launch { enricher.isrcFor(query) }.invokeOnCompletion { warmingIsrc.set(false) }
         }

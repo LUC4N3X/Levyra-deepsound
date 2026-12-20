@@ -10,7 +10,9 @@ import com.luc4n3x.levyra.nexus.playlistimport.PlaylistMatchEngine
 import com.luc4n3x.levyra.nexus.playlistimport.ResolutionPreference
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -85,6 +87,19 @@ class PlaylistImportCatalogTest {
         PlaylistImportCatalog(legacyRepo, { emptyList() }, { "en" })
             .resolve(identity, false, ResolutionPreference.SMART)
         assertFalse(legacyRepo.songsQueries.contains("USQX91300809"))
+    }
+
+    @Test
+    fun hangingIsrcLookupStillLeavesTimeForFallback() = runBlocking {
+        val lookups = AtomicInteger(0)
+        val identity = ImportedTrackIdentity(0, "Get Lucky", listOf("Daft Punk"), durationMs = 248_000L)
+        withTimeout(10_000L) {
+            PlaylistImportCatalog(FakeYoutubeRepository(), { emptyList() }, { "en" }, isrcLookup = {
+                lookups.incrementAndGet()
+                awaitCancellation()
+            }).resolve(identity, false, ResolutionPreference.SMART)
+        }
+        assertEquals(1, lookups.get())
     }
 
     @Test

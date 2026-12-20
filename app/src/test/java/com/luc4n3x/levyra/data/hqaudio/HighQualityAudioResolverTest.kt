@@ -67,13 +67,13 @@ class HighQualityAudioResolverTest {
     }
 
     @Test
-    fun downloadTimeoutIncludesIsrcLookup() = runBlocking {
+    fun downloadContinuesWithoutIsrcWhenLookupHangs() = runBlocking {
         val provider = exactProvider()
         val resolver = HighQualityAudioResolver(
             providers = listOf(provider),
             mappingStore = HighQualityMappingStore(storage),
             scope = scope,
-            lookupBudgetMs = 100L,
+            lookupBudgetMs = 900L,
             isrcEnricher = IsrcEnricher { awaitCancellation() },
             enrichBeforeDownload = true
         ).apply { mode = HighQualityAudioMode.AUTOMATIC }
@@ -81,10 +81,10 @@ class HighQualityAudioResolverTest {
         withTimeout(5_000L) {
             val lossless = resolver.begin(identity, query(isrc = "")).await()
             val lossy = resolver.resolveLossy(identity, query(isrc = ""))
-            assertEquals(HighQualityFallbackReason.TIMEOUT, (lossless as HighQualityResolution.Fallback).reason)
-            assertEquals(HighQualityFallbackReason.TIMEOUT, (lossy as HighQualityResolution.Fallback).reason)
+            assertTrue(lossless is HighQualityResolution.Selected)
+            assertTrue(lossy is HighQualityResolution.Selected)
         }
-        assertTrue(provider.searches.isEmpty())
+        assertTrue(provider.searches.isNotEmpty())
     }
 
     @Test
