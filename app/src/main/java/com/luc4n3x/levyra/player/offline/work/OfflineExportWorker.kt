@@ -126,7 +126,7 @@ class OfflineExportWorker(
         val batchTitle = batchTask?.batchTitle.orEmpty()
         return try {
             setProgress(workDataOf(KEY_PROGRESS to previousProgress))
-            setForeground(
+            showForeground(
                 createForegroundInfo(track, taskKey, previousProgress, strings, liveUpdateFor(taskKey, previousProgress, batchKey, batchTitle))
             )
             var persistedProgress = previousProgress
@@ -160,7 +160,7 @@ class OfflineExportWorker(
                 if (shouldRefreshForeground) {
                     foregroundProgress = monotonicProgress
                     foregroundAtMs = nowElapsed
-                    setForeground(
+                    showForeground(
                         createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle))
                     )
                 }
@@ -254,6 +254,15 @@ class OfflineExportWorker(
             notifications.canPostPromotedNotifications() &&
             DownloadLiveUpdateSlot.claim(taskKey)
         return DownloadLiveUpdateMapper.map(progress, batch, promotionAllowed)
+    }
+
+    private suspend fun showForeground(info: ForegroundInfo) {
+        try {
+            setForeground(info)
+        } catch (error: IllegalStateException) {
+            if (!isForegroundStartRefusal(error)) throw error
+            Timber.w(error, "Offline export continues without a foreground notification")
+        }
     }
 
     private fun errorData(message: String): Data = workDataOf(KEY_ERROR to message)
@@ -527,3 +536,5 @@ class OfflineExportWorker(
         private fun idFallback(taskKey: String): UUID = UUID.nameUUIDFromBytes(taskKey.toByteArray())
     }
 }
+
+internal fun isForegroundStartRefusal(error: IllegalStateException): Boolean = error !is CancellationException
