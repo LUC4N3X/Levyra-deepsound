@@ -22,6 +22,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl
 import org.json.JSONArray
 import org.json.JSONObject
@@ -29,6 +30,7 @@ import org.json.JSONObject
 internal class TidalAudioProvider(
     private val manifestDirectory: File,
     private val api: TidalApi = TidalApi(),
+    private val loudlBudgetMs: Long = LOUDL_PLAYBACK_BUDGET_MS,
     private val clock: () -> Long = System::currentTimeMillis
 ) : HighQualityAudioProvider {
     override val id = PROVIDER_ID
@@ -85,19 +87,24 @@ internal class TidalAudioProvider(
 
     private suspend fun resolveLoudl(candidate: AlternativeTrackCandidate): ProviderStreamOutcome.Resolved? {
         if (clock() < loudlUnavailableUntil) return null
-        return runCatchingPreservingCancellation {
-            val grant = api.loudlGrant(candidate.providerTrackId)
-            val (info, segmentSamples) = coroutineScope {
-                val second = if (grant.mediaSegments < 2) null else async { probed(LoudlStreams.segmentUrl(grant.id, 2), SEGMENT_PROBE_BYTES) }
-                val info = TidalPayload.streamInfo(probed(LoudlStreams.segmentUrl(grant.id, 0), INIT_PROBE_BYTES))
-                info to (second?.await()?.let(TidalPayload::decodeTime) ?: info.totalSamples)
-            }
-            if (!info.durationMatches(candidate.durationSeconds)) throw TidalFailure(ProviderFailure.NOT_FOUND)
-            val description = TidalDashManifest.fromLoudl(grant, info, segmentSamples)
-            ProviderStreamOutcome.Resolved(resolvedStream(candidate, description, info, LOUDL_STREAM_TTL_MS))
-        }.onFailure {
+        val attempted = withTimeoutOrNull(loudlBudgetMs) {
+            runCatchingPreservingCancellation { loudlStream(candidate) }
+        } ?: Result.failure(TidalFailure(ProviderFailure.TIMEOUT))
+        return attempted.onFailure {
             if ((it as? TidalFailure)?.failure != ProviderFailure.NOT_FOUND) loudlUnavailableUntil = clock() + LOUDL_COOLDOWN_MS
         }.getOrNull()
+    }
+
+    private suspend fun loudlStream(candidate: AlternativeTrackCandidate): ProviderStreamOutcome.Resolved {
+        val grant = api.loudlGrant(candidate.providerTrackId)
+        val (info, segmentSamples) = coroutineScope {
+            val second = if (grant.mediaSegments < 2) null else async { probed(LoudlStreams.segmentUrl(grant.id, 2), SEGMENT_PROBE_BYTES) }
+            val info = TidalPayload.streamInfo(probed(LoudlStreams.segmentUrl(grant.id, 0), INIT_PROBE_BYTES))
+            info to (second?.await()?.let(TidalPayload::decodeTime) ?: info.totalSamples)
+        }
+        if (!info.durationMatches(candidate.durationSeconds)) throw TidalFailure(ProviderFailure.NOT_FOUND)
+        val description = TidalDashManifest.fromLoudl(grant, info, segmentSamples)
+        return ProviderStreamOutcome.Resolved(resolvedStream(candidate, description, info, LOUDL_STREAM_TTL_MS))
     }
 
     private fun TidalDashManifest.declaredStreamInfo(): FlacStreamInfo? = bitDepth.takeIf { it > 0 }?.let {
@@ -160,6 +167,8 @@ internal class TidalAudioProvider(
         private const val STREAM_TTL_MS = 120_000L
         private const val LOUDL_STREAM_TTL_MS = 9L * 60L * 1_000L
         private const val LOUDL_COOLDOWN_MS = 60_000L
+        const val LOUDL_PLAYBACK_BUDGET_MS = 2_500L
+        const val LOUDL_DOWNLOAD_BUDGET_MS = 15_000L
         private const val RECENT_TTL_MS = 5L * 60L * 1_000L
         private const val RECENT_LIMIT = 256
     }

@@ -134,8 +134,8 @@ object PlaybackNetworkStack {
     }
 
     private fun createOkHttpFactory(): HttpDataSource.Factory {
-        val client = LevyraHttpClientFactory.streaming(appContext).newBuilder().addInterceptor(LoudlStreams.shared).build()
-        return OkHttpDataSource.Factory(client)
+        val calls = LoudlStreams.shared.callFactory(LevyraHttpClientFactory.streaming(appContext))
+        return OkHttpDataSource.Factory(calls)
             .setUserAgent(USER_AGENT)
     }
 

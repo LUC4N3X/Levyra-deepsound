@@ -9,8 +9,10 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LoudlStreamsTest {
@@ -75,6 +77,33 @@ class LoudlStreamsTest {
         assertThrows(IOException::class.java) { fetch(1) }
         respond = { 503 to "" }
         assertThrows(IOException::class.java) { fetch(1) }
+    }
+
+    @Test
+    fun forgottenSessionIsRebuiltFromItsTrack() {
+        respond = { if (it.url.encodedPath == "/api/download") 200 to grant("tidal:42") else 200 to "audio" }
+        assertEquals(200, fetch(1))
+        assertEquals(200, fetch(2))
+        assertEquals("https://tidal.com/track/42", served.first().url.queryParameter("url"))
+        assertEquals(1, served.count { it.url.encodedPath == "/api/download" })
+        served.clear()
+        listOf("other", "tidal:abc").forEach { id ->
+            assertThrows(IOException::class.java) {
+                client.newCall(Request.Builder().url(LoudlStreams.segmentUrl(id, 1)).build()).execute()
+            }
+        }
+        assertEquals(0, served.size)
+    }
+
+    @Test
+    fun onlySignedRequestsRefuseRedirects() {
+        val base = OkHttpClient()
+        val signed = streams.signedClient(base)
+        assertFalse(signed.followRedirects)
+        assertFalse(signed.followSslRedirects)
+        assertTrue(base.followRedirects)
+        assertTrue(streams in signed.interceptors)
+        assertFalse(streams in base.interceptors)
     }
 
     @Test

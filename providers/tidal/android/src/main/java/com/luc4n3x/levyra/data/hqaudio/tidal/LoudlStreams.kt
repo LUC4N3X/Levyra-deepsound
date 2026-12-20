@@ -1,9 +1,11 @@
 package com.luc4n3x.levyra.data.hqaudio.tidal
 
 import java.io.IOException
+import okhttp3.Call
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
+import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import okio.Buffer
@@ -64,7 +66,7 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val (sessionId, index) = segmentOf(request.url) ?: return chain.proceed(request)
-        val session = synchronized(sessions) { sessions[sessionId] } ?: throw IOException("Lossless session expired")
+        val session = synchronized(sessions) { sessions[sessionId] } ?: restore(chain, sessionId)
         val grant = synchronized(session) {
             if (clock() + EXPIRY_MARGIN_MS >= session.grant.expiresAtMs) renew(chain, session)
             session.grant
@@ -79,17 +81,35 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
         return chain.proceed(renewed.sign(request, index))
     }
 
+    fun callFactory(client: OkHttpClient): Call.Factory {
+        val signed = signedClient(client)
+        return Call.Factory { request -> (if (accepts(request.url)) signed else client).newCall(request) }
+    }
+
+    internal fun signedClient(client: OkHttpClient): OkHttpClient =
+        client.newBuilder().followRedirects(false).followSslRedirects(false).addInterceptor(this).build()
+
+    private fun restore(chain: Interceptor.Chain, sessionId: String): Session {
+        val trackId = sessionId.removePrefix(SESSION_PREFIX)
+        if (trackId == sessionId || !TidalPayload.isTrackId(trackId)) throw IOException("Lossless session expired")
+        val session = Session(trackId, requestGrant(chain, trackId))
+        synchronized(sessions) { sessions[sessionId] = session }
+        return session
+    }
+
     private fun renew(chain: Interceptor.Chain, session: Session) {
-        val request = Request.Builder().url(prepareUrl(session.trackId)).build()
-        val renewed = chain.proceed(request).use { response ->
+        val renewed = requestGrant(chain, session.trackId)
+        if (renewed.mediaSegments != session.grant.mediaSegments) throw IOException("Lossless session changed")
+        session.grant = renewed
+    }
+
+    private fun requestGrant(chain: Interceptor.Chain, trackId: String): LoudlGrant =
+        chain.proceed(Request.Builder().url(prepareUrl(trackId)).build()).use { response ->
             if (!response.isSuccessful) throw IOException("Lossless session renewal HTTP ${response.code}")
             val body = Buffer()
             while (body.size < MAX_GRANT_BYTES && response.body.source().read(body, MAX_GRANT_BYTES - body.size) != -1L) Unit
             runCatching { LoudlGrant.parse(body.readUtf8()) }.getOrElse { throw IOException("Lossless session renewal malformed", it) }
         }
-        if (renewed.mediaSegments != session.grant.mediaSegments) throw IOException("Lossless session changed")
-        session.grant = renewed
-    }
 
     companion object {
         const val MAX_GRANT_BYTES = 16_777_216L
@@ -98,6 +118,7 @@ internal class LoudlStreams(private val clock: () -> Long = System::currentTimeM
         private const val HTTP_GONE = 410
         private const val EXPIRY_MARGIN_MS = 10_000L
         private const val MAX_SESSIONS = 64
+        private const val SESSION_PREFIX = "tidal:"
         val warmupUrl = "$BASE/robots.txt".toHttpUrl()
         val shared = LoudlStreams()
 

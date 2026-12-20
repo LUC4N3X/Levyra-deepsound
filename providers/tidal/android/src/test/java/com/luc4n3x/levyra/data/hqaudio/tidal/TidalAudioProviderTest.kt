@@ -4,6 +4,7 @@ import com.luc4n3x.levyra.data.hqaudio.AlternativeTrackCandidate
 import com.luc4n3x.levyra.data.hqaudio.ProviderHttpResponse
 import com.luc4n3x.levyra.data.hqaudio.ProviderSearchOutcome
 import com.luc4n3x.levyra.data.hqaudio.ProviderStreamOutcome
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
@@ -62,6 +63,37 @@ class TidalAudioProviderTest {
         repeat(2) { assertTrue(provider.resolveStream(candidate) is ProviderStreamOutcome.Failed) }
         assertEquals(1, hosts.count { it == "loudl.top" })
         assertTrue(hosts.any { it == "hifi.odskyler.com" })
+    }
+
+    @Test
+    fun stalledRelayYieldsToTheOriginalManifestAndIsSkippedForAWhile() = runBlocking {
+        val hosts = mutableListOf<String>()
+        val exchange = TidalExchange { request, _ ->
+            synchronized(hosts) { hosts += request.url.host }
+            if (request.url.host == "loudl.top") awaitCancellation() else response(503, "")
+        }
+        val provider = TidalAudioProvider(temporaryFolder.root, TidalApi(exchange), loudlBudgetMs = 50L)
+        withTimeout(5_000L) { repeat(2) { val outcome = provider.resolveStream(candidate); assertTrue("$outcome $hosts", outcome is ProviderStreamOutcome.Failed) } }
+        assertEquals(1, hosts.count { it == "loudl.top" })
+        assertTrue(hosts.any { it == "hifi.odskyler.com" })
+    }
+
+    @Test
+    fun callerCancellationDoesNotDisableTheRelay() = runBlocking {
+        val relayCalls = AtomicInteger()
+        val requested = CompletableDeferred<Unit>()
+        val exchange = TidalExchange { request, _ ->
+            if (request.url.host != "loudl.top") return@TidalExchange response(503, "")
+            if (relayCalls.incrementAndGet() > 1) return@TidalExchange response(503, "")
+            requested.complete(Unit)
+            awaitCancellation()
+        }
+        val provider = TidalAudioProvider(temporaryFolder.root, TidalApi(exchange))
+        val abandoned = launch { provider.resolveStream(candidate) }
+        requested.await()
+        abandoned.cancelAndJoin()
+        provider.resolveStream(candidate)
+        assertEquals(2, relayCalls.get())
     }
 
     @Test

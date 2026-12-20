@@ -561,7 +561,8 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val highQualityDownloadDelegate = lazy {
         HighQualityPlaybackCoordinator(HighQualityAudioResolver(
             providers = highQualityProviders(
-                OkHttpProviderExchange(HighQualityProviderHttpClient::downloadClient)
+                OkHttpProviderExchange(HighQualityProviderHttpClient::downloadClient),
+                TidalAudioProvider.LOUDL_DOWNLOAD_BUDGET_MS
             ).filter {
                 it.lossless && it.id != RetiredAudioProviders.QOBUZ_ID
             },
@@ -575,10 +576,11 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val highQualityDownloads by highQualityDownloadDelegate
 
     private fun highQualityProviders(
-        exchange: ProviderHttpExchange
+        exchange: ProviderHttpExchange,
+        loudlBudgetMs: Long = TidalAudioProvider.LOUDL_PLAYBACK_BUDGET_MS
     ): List<HighQualityAudioProvider> = buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            add(TidalAudioProvider(java.io.File(context.cacheDir, "tidal-manifests")))
+            add(TidalAudioProvider(java.io.File(context.cacheDir, "tidal-manifests"), loudlBudgetMs = loudlBudgetMs))
             add(KuwoAudioProvider(exchange))
             add(ArcodAudioProvider(exchange))
         }
