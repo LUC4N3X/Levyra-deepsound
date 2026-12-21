@@ -56,7 +56,12 @@ internal class LocalAudioTagEditor(context: Context) {
             return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
                 ?: LocalTagWriteResult.Failed
         }
-        recovery.supersede(row.contentUri)
+        try {
+            recovery.supersede(row.contentUri)
+        } catch (error: IOException) {
+            Timber.w(error, "Outgrown local tag backup could not be removed")
+            return LocalTagWriteResult.Failed
+        }
         if (appContext.noBackupFilesDir.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) {
             return LocalTagWriteResult.InsufficientSpace
         }

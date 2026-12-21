@@ -133,6 +133,22 @@ class LocalTagRecoveryTest {
         assertTrue(backups.listFiles().orEmpty().isEmpty())
     }
 
+    @Test
+    fun sessionRecoveryCouldNotReadIsNeverSuperseded() {
+        val session = interruptedReplacement()
+        media.writeBytes(edited.copyOf(1_000))
+        val marker = File(session.source.parentFile, "target")
+        marker.setReadable(false)
+        assumeFalse(marker.canRead())
+        assertTrue(recover().isEmpty())
+        marker.setReadable(true)
+
+        recovery.supersede(TARGET)
+
+        assertTrue(recover().isEmpty())
+        assertArrayEquals(original, media.readBytes())
+    }
+
     private fun interruptedReplacement(): LocalTagRecovery.Session {
         val session = recovery.begin(".mp3")
         session.source.writeBytes(original)

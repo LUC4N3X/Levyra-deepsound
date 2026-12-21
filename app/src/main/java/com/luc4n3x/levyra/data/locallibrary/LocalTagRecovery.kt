@@ -49,11 +49,15 @@ internal class LocalTagRecovery(
         return Session(session, extension, syncDirectory)
     }
 
+    private val outgrown = HashMap<String, MutableList<File>>()
+
+    @Synchronized
     fun recover(
         open: (String) -> InputStream,
         write: (String, File) -> Unit
     ): Map<String, Exception> {
         val failures = HashMap<String, Exception>()
+        outgrown.clear()
         directory.listFiles().orEmpty().forEach { session ->
             val target = File(session, TARGET_NAME)
             if (!target.isFile) {
@@ -80,7 +84,10 @@ internal class LocalTagRecovery(
                         write(uri, source)
                         removeSession(session)
                     }
-                    ReplacementState.Unknown -> Timber.w("Local tag backup kept: the media file changed since")
+                    ReplacementState.Unknown -> {
+                        Timber.w("Local tag backup kept: the media file changed since")
+                        outgrown.getOrPut(uri) { mutableListOf() } += session
+                    }
                 }
             } catch (error: IOException) {
                 failures[uri] = error
@@ -91,10 +98,11 @@ internal class LocalTagRecovery(
         return failures
     }
 
+    @Synchronized
+    @Throws(IOException::class)
     fun supersede(uri: String) {
-        directory.listFiles().orEmpty().forEach { session ->
-            val marker = runCatching { File(session, TARGET_NAME).readText() }.getOrNull()
-            if (marker == uri) removeSession(session)
+        outgrown.remove(uri).orEmpty().forEach { session ->
+            if (!removeSession(session)) throw IOException("recovery_supersede_failed")
         }
     }
 
@@ -135,10 +143,11 @@ internal class LocalTagRecovery(
     }
 
     private companion object {
-        fun removeSession(session: File) {
+        fun removeSession(session: File): Boolean {
             val target = File(session, TARGET_NAME)
-            if (target.exists() && !target.delete()) return
+            if (target.exists() && !target.delete()) return false
             session.deleteRecursively()
+            return true
         }
 
         @Throws(IOException::class)
