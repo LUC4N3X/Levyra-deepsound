@@ -4,6 +4,7 @@ import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -77,14 +78,23 @@ internal class LocalTagRecovery(
                 Timber.w(error, "Local tag recovery marker unreadable")
                 return@forEach
             }
+            val abandoned = System.currentTimeMillis() - target.lastModified() > RETENTION_MS
             try {
-                when (open(uri).use { replacementState(it, source, edited) }) {
-                    ReplacementState.Complete -> requireRemoved(session)
+                val state = try {
+                    open(uri).use { replacementState(it, source, edited) }
+                } catch (error: FileNotFoundException) {
+                    if (!abandoned) throw error
+                    ReplacementState.Gone
+                }
+                when (state) {
+                    ReplacementState.Complete, ReplacementState.Gone -> requireRemoved(session)
                     ReplacementState.Interrupted -> {
                         write(uri, source)
                         requireRemoved(session)
                     }
-                    ReplacementState.Unknown -> {
+                    ReplacementState.Unknown -> if (abandoned) {
+                        requireRemoved(session)
+                    } else {
                         Timber.w("Local tag backup kept: the media file changed since")
                         outgrown.getOrPut(uri) { mutableListOf() } += session
                     }
@@ -106,7 +116,7 @@ internal class LocalTagRecovery(
         }
     }
 
-    private enum class ReplacementState { Complete, Interrupted, Unknown }
+    private enum class ReplacementState { Complete, Interrupted, Unknown, Gone }
 
     private fun replacementState(current: InputStream, source: File, edited: File): ReplacementState =
         source.inputStream().use { sourceInput ->
@@ -172,5 +182,6 @@ internal class LocalTagRecovery(
         const val EDITED_NAME = "edited"
         const val TARGET_NAME = "target"
         const val COMPARE_BUFFER = 64 * 1024
+        const val RETENTION_MS = 30L * 24 * 60 * 60 * 1000
     }
 }

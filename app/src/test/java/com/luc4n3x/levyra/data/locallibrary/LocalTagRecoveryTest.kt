@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data.locallibrary
 
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -163,6 +164,36 @@ class LocalTagRecoveryTest {
         }
     }
 
+    @Test
+    fun backupOfMediaThatVanishedIsKeptAtFirstAndDroppedWhenAbandoned() {
+        val session = interruptedReplacement()
+        val vanished: (String) -> java.io.InputStream = { throw FileNotFoundException("gone") }
+
+        assertEquals(setOf(TARGET), recovery.recover(vanished) { _, _ -> }.keys)
+        assertTrue(backups.listFiles().orEmpty().isNotEmpty())
+
+        File(session.source.parentFile, "target").setLastModified(ABANDONED_AT)
+
+        assertTrue(recovery.recover(vanished) { _, _ -> }.isEmpty())
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+    }
+
+    @Test
+    fun backupOutgrownByAnotherAppIsDroppedWhenAbandoned() {
+        val session = interruptedReplacement()
+        val foreign = ByteArray(5_000) { 42 }
+        media.writeBytes(foreign)
+
+        assertTrue(recover().isEmpty())
+        assertTrue(backups.listFiles().orEmpty().isNotEmpty())
+
+        File(session.source.parentFile, "target").setLastModified(ABANDONED_AT)
+
+        assertTrue(recover().isEmpty())
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+        assertArrayEquals(foreign, media.readBytes())
+    }
+
     private fun interruptedReplacement(): LocalTagRecovery.Session {
         val session = recovery.begin(".mp3")
         session.source.writeBytes(original)
@@ -176,5 +207,6 @@ class LocalTagRecoveryTest {
 
     private companion object {
         const val TARGET = "content://media/external/audio/media/7"
+        const val ABANDONED_AT = 1_000L
     }
 }
