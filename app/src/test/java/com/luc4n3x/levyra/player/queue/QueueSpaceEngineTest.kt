@@ -581,6 +581,47 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun removingAPlayedDuplicateKeepsTheUpcomingCopy() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b")), 2, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(0, 2, 1), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.remove(0)
+
+        assertEquals("a", engine.next()?.id)
+    }
+
+    @Test
+    fun removalDuringASwitchIsSavedAfterRadioRefreshesTheProtection() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("x")), 0, 0L)
+        storage.loadFails = false
+        engine.addLast(track("y"))
+        val gate = CompletableDeferred<Unit>()
+        storage.saveGate = gate
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.saveWaiting) yield()
+        engine.remove(1)
+        engine.appendRadioTracks(listOf(track("r")))
+        storage.saveGate = null
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals(listOf("x", "r"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun removalAfterASavedChangeIsSavedToo() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))

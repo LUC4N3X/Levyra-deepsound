@@ -355,9 +355,15 @@ class PersistentQueueEngine internal constructor(
         val restoredState = synchronized(lock) {
             undoRemoval = null
             playNextIntent = null
-            unreadQueue = if (loaded.isFailure) UnreadQueue(spaceId, snapshot.identities()) else null
             snapshot.copy(generation = maxOf(snapshot.generation, _state.value.generation + 1L), undoAvailable = false)
-                .also { _state.value = it }
+                .also { restoredSnapshot ->
+                    unreadQueue = if (loaded.isFailure) {
+                        UnreadQueue(spaceId, snapshot.identities(), restoredSnapshot.generation)
+                    } else {
+                        null
+                    }
+                    _state.value = restoredSnapshot
+                }
         }
         schedulePersist(immediate = true)
         restoredState
@@ -492,7 +498,7 @@ class PersistentQueueEngine internal constructor(
             if (isUnreadFallback(snapshot)) return@withLock true
             unreadQueue
         }
-        runCatching { store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) } }
+        runCatching { store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot, marker) } }
             .onFailure { Timber.w(it, "Queue space save failed") }
             .getOrDefault(false)
     }
@@ -719,7 +725,9 @@ class PersistentQueueEngine internal constructor(
             ?.let { key -> nextTracks.indexOfFirst { playbackQueueIdentity(it) == key } }
             ?.takeIf { it >= 0 }
             ?: queueMultiRemovalCurrentIndex(targets, current.currentIndex, nextTracks.lastIndex)
-        rebuildAfterStructureChange(current, nextTracks, nextCurrentIndex)
+        rebuildAfterStructureChange(current, nextTracks, nextCurrentIndex) { index ->
+            if (index in targets) null else index - targets.count { it < index }
+        }
     }
 
     fun undoRemove(): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
@@ -754,7 +762,13 @@ class PersistentQueueEngine internal constructor(
         tombstones.recordRemoval(current.spaceId, listOf(removed))
         val nextTracks = current.tracks.toMutableList().apply { removeAt(index) }
         val nextCurrentIndex = queueRemovalCurrentIndex(index, current.currentIndex, nextTracks.lastIndex)
-        return rebuildAfterStructureChange(current, nextTracks, nextCurrentIndex).copy(undoAvailable = true)
+        return rebuildAfterStructureChange(current, nextTracks, nextCurrentIndex) { previous ->
+            when {
+                previous < index -> previous
+                previous == index -> null
+                else -> previous - 1
+            }
+        }.copy(undoAvailable = true)
     }
 
     fun updateTrackAt(index: Int, track: Track): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
@@ -1031,7 +1045,7 @@ class PersistentQueueEngine internal constructor(
         val nextTracks = prepared.tracks.toMutableList().apply { addAll(insertionIndex, additions) }
         tombstones.markAutomatic(prepared.spaceId, additions)
         val rebuilt = rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex)
-        if (isUnreadFallback(current)) unreadQueue = UnreadQueue(current.spaceId, rebuilt.identities())
+        if (isUnreadFallback(current)) unreadQueue?.fallbackIdentities = rebuilt.identities()
         rebuilt
     }
 
@@ -1091,7 +1105,7 @@ class PersistentQueueEngine internal constructor(
             latest to unreadQueue
         }
         runCatchingPreservingCancellation {
-            store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) }
+            store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot, marker) }
         }
             .onFailure { Timber.w(it, "Persistent queue save failed") }
     }
@@ -1159,9 +1173,16 @@ class PersistentQueueEngine internal constructor(
         }
     }
 
-    private fun retireUnreadQueue(spaceId: String, marker: UnreadQueue?) {
+    private fun retireUnreadQueue(saved: PlaybackQueueSnapshot, marker: UnreadQueue?) {
         synchronized(lock) {
-            if (marker != null && unreadQueue === marker && marker.spaceId == spaceId) unreadQueue = null
+            if (
+                marker != null &&
+                unreadQueue === marker &&
+                marker.spaceId == saved.spaceId &&
+                saved.generation >= marker.sinceGeneration
+            ) {
+                unreadQueue = null
+            }
         }
     }
 
@@ -1204,7 +1225,8 @@ class PersistentQueueEngine internal constructor(
     private fun rebuildAfterStructureChange(
         current: PlaybackQueueSnapshot,
         tracks: List<Track>,
-        currentIndex: Int
+        currentIndex: Int,
+        positions: ((Int) -> Int?)? = null
     ): PlaybackQueueSnapshot {
         val previousIdentity = current.currentTrack?.let(::playbackQueueIdentity)
         val nextIdentity = tracks.getOrNull(currentIndex)?.let(::playbackQueueIdentity)
@@ -1223,7 +1245,7 @@ class PersistentQueueEngine internal constructor(
             generation = current.generation + 1L,
             history = remapHistory(current, tracks)
         )
-        return applyPlayNextShuffleOrder(carryShuffleOrder(current, rebuilt))
+        return applyPlayNextShuffleOrder(carryShuffleOrder(current, rebuilt, positions))
     }
 
     private fun reconciledPlayNextIntent(current: PlaybackQueueSnapshot): PlayNextIntent? {
@@ -1282,7 +1304,8 @@ class PersistentQueueEngine internal constructor(
 
     private fun carryShuffleOrder(
         previous: PlaybackQueueSnapshot,
-        rebuilt: PlaybackQueueSnapshot
+        rebuilt: PlaybackQueueSnapshot,
+        positions: ((Int) -> Int?)?
     ): PlaybackQueueSnapshot {
         if (!rebuilt.shuffleEnabled || rebuilt.currentIndex !in rebuilt.tracks.indices) return rebuilt
         val remaining = rebuilt.tracks.indices
@@ -1291,9 +1314,13 @@ class PersistentQueueEngine internal constructor(
         remaining[playbackQueueIdentity(rebuilt.tracks[rebuilt.currentIndex])]?.remove(rebuilt.currentIndex)
         val previousOrder = normalizedShuffleOrder(previous)
         val previousCursor = previousOrder.indexOf(previous.currentIndex)
-        fun carried(order: List<Int>): List<Int> = order
-            .filter { it != previous.currentIndex || previous.currentTrack.identity() != rebuilt.currentTrack.identity() }
-            .mapNotNull { remaining[playbackQueueIdentity(previous.tracks[it])]?.removeFirstOrNull() }
+        fun carried(order: List<Int>): List<Int> = if (positions != null) {
+            order.mapNotNull(positions).filter { it != rebuilt.currentIndex && it in rebuilt.tracks.indices }
+        } else {
+            order
+                .filter { it != previous.currentIndex || previous.currentTrack.identity() != rebuilt.currentTrack.identity() }
+                .mapNotNull { remaining[playbackQueueIdentity(previous.tracks[it])]?.removeFirstOrNull() }
+        }
 
         val played = carried(previousOrder.take(previousCursor.coerceAtLeast(0)))
         val upcoming = carried(previousOrder.drop(previousCursor.coerceAtLeast(0))).toMutableList()
@@ -1390,7 +1417,11 @@ class PersistentQueueEngine internal constructor(
         updatedAt = updatedAt
     )
 
-    private class UnreadQueue(val spaceId: String, val fallbackIdentities: List<String>)
+    private class UnreadQueue(
+        val spaceId: String,
+        @Volatile var fallbackIdentities: List<String>,
+        val sinceGeneration: Long
+    )
 
     private data class QueueRemoval(val track: Track, val index: Int, val automatic: Boolean)
 
