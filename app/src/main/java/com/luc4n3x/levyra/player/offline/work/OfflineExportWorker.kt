@@ -127,7 +127,8 @@ class OfflineExportWorker(
         return try {
             setProgress(workDataOf(KEY_PROGRESS to previousProgress))
             showForeground(
-                createForegroundInfo(track, taskKey, previousProgress, strings, liveUpdateFor(taskKey, previousProgress, batchKey, batchTitle))
+                createForegroundInfo(track, taskKey, previousProgress, strings, liveUpdateFor(taskKey, previousProgress, batchKey, batchTitle)),
+                initial = true
             )
             var persistedProgress = previousProgress
             var persistedAtMs = SystemClock.elapsedRealtime()
@@ -161,7 +162,8 @@ class OfflineExportWorker(
                     foregroundProgress = monotonicProgress
                     foregroundAtMs = nowElapsed
                     showForeground(
-                        createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle))
+                        createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle)),
+                        initial = false
                     )
                 }
             } }
@@ -260,12 +262,13 @@ class OfflineExportWorker(
         return DownloadLiveUpdateMapper.map(progress, batch, promotionAllowed)
     }
 
-    private suspend fun showForeground(info: ForegroundInfo) {
+    private suspend fun showForeground(info: ForegroundInfo, initial: Boolean) {
         try {
             setForeground(info)
         } catch (error: IllegalStateException) {
             if (!isForegroundStartRefusal(error)) throw error
-            throw OfflineForegroundRefusedException(error)
+            if (initial) throw OfflineForegroundRefusedException(error)
+            Timber.w(error, "Offline export progress notification was not updated")
         }
     }
 
