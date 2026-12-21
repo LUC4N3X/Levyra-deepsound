@@ -67,7 +67,12 @@ internal class LocalTagRecovery(
                 removeSession(session)
                 return@forEach
             }
-            val uri = target.readText()
+            val uri = try {
+                target.readText()
+            } catch (error: IOException) {
+                Timber.w(error, "Local tag recovery marker unreadable")
+                return@forEach
+            }
             try {
                 when (open(uri).use { replacementState(it, source, edited) }) {
                     ReplacementState.Complete -> removeSession(session)
@@ -84,6 +89,13 @@ internal class LocalTagRecovery(
             }
         }
         return failures
+    }
+
+    fun supersede(uri: String) {
+        directory.listFiles().orEmpty().forEach { session ->
+            val marker = runCatching { File(session, TARGET_NAME).readText() }.getOrNull()
+            if (marker == uri) removeSession(session)
+        }
     }
 
     private enum class ReplacementState { Complete, Interrupted, Unknown }

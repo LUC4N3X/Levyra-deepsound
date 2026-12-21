@@ -56,6 +56,7 @@ internal class LocalAudioTagEditor(context: Context) {
             return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
                 ?: LocalTagWriteResult.Failed
         }
+        recovery.supersede(row.contentUri)
         if (appContext.noBackupFilesDir.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) {
             return LocalTagWriteResult.InsufficientSpace
         }

@@ -5,6 +5,7 @@ import java.io.IOException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -92,6 +93,43 @@ class LocalTagRecoveryTest {
         session.source.delete()
 
         assertTrue(recover().isEmpty())
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+    }
+
+    @Test
+    fun unreadableMarkerDoesNotStopOtherRecoveries() {
+        val broken = recovery.begin(".mp3")
+        broken.source.writeBytes(original)
+        broken.edited.writeBytes(edited)
+        broken.markReplacing("content://media/external/audio/media/8")
+        val marker = File(broken.source.parentFile, "target")
+        marker.setReadable(false)
+        assumeFalse(marker.canRead())
+        interruptedReplacement()
+        media.writeBytes(edited.copyOf(1_000))
+
+        assertTrue(recover().isEmpty())
+
+        assertArrayEquals(original, media.readBytes())
+        assertTrue(marker.parentFile!!.exists())
+    }
+
+    @Test
+    fun newerSaveSupersedesABackupLeftAfterAnotherAppChangedTheFile() {
+        interruptedReplacement()
+        val foreign = ByteArray(5_000) { 42 }
+        media.writeBytes(foreign)
+        assertTrue(recover().isEmpty())
+
+        recovery.supersede(TARGET)
+        val session = recovery.begin(".mp3")
+        session.source.writeBytes(foreign)
+        session.edited.writeBytes(edited)
+        session.markReplacing(TARGET)
+        media.writeBytes(ByteArray(0))
+
+        assertTrue(recover().isEmpty())
+        assertArrayEquals(foreign, media.readBytes())
         assertTrue(backups.listFiles().orEmpty().isEmpty())
     }
 
