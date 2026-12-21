@@ -46,6 +46,88 @@ data class LocalFolderGroup(
     val tracks: List<Track>
 )
 
+data class LocalFolderNode(
+    val group: LocalFolderGroup,
+    val parentKey: String?,
+    val childKeys: List<String>,
+    val ownTracks: List<Track>
+)
+
+data class LocalFolderTree(
+    val nodes: Map<String, LocalFolderNode>,
+    val rootKeys: List<String>
+) {
+    fun roots(): List<LocalFolderGroup> = rootKeys.mapNotNull { nodes[it]?.group }
+
+    fun children(key: String): List<LocalFolderGroup> =
+        nodes[key]?.childKeys.orEmpty().mapNotNull { nodes[it]?.group }
+}
+
+internal fun localFolderParentKey(key: String): String? {
+    val volumeEnd = key.indexOf(':')
+    if (volumeEnd < 0) return null
+    val path = key.substring(volumeEnd + 1).trimEnd('/')
+    if ('/' !in path) return null
+    return key.substring(0, volumeEnd + 1) + path.substringBeforeLast('/') + "/"
+}
+
+internal fun localFolderTree(
+    folders: List<LocalFolderGroup>,
+    names: LocalNameOrder = LocalNameOrder()
+): LocalFolderTree {
+    val drafts = LinkedHashMap<String, LocalFolderDraft>()
+    folders.forEach { folder ->
+        val draft = drafts.getOrPut(folder.key) { LocalFolderDraft(folder.key, folder.name, folder.path, folder.volumeName) }
+        draft.name = folder.name
+        draft.path = folder.path
+        draft.own += folder.tracks
+        var childKey = folder.key
+        var childPath = folder.path
+        while (true) {
+            val parentKey = localFolderParentKey(childKey) ?: break
+            val parentPath = childPath.trimEnd('/').substringBeforeLast('/') + "/"
+            val parent = drafts.getOrPut(parentKey) {
+                LocalFolderDraft(parentKey, localFolderName(parentPath), parentPath, folder.volumeName)
+            }
+            if (!parent.children.add(childKey)) break
+            childKey = parentKey
+            childPath = parentPath
+        }
+    }
+    val order = names.by<LocalFolderDraft> { it.name }
+    val nodes = HashMap<String, LocalFolderNode>()
+    fun build(draft: LocalFolderDraft): LocalFolderNode {
+        nodes[draft.key]?.let { return it }
+        val children = draft.children.mapNotNull(drafts::get).sortedWith(order).map(::build)
+        val tracks = draft.own + children.flatMap { it.group.tracks }
+        val node = LocalFolderNode(
+            group = LocalFolderGroup(
+                key = draft.key,
+                name = draft.name,
+                path = draft.path,
+                volumeName = draft.volumeName,
+                durationMs = tracks.sumOf { it.durationMs.coerceAtLeast(0L) },
+                tracks = tracks
+            ),
+            parentKey = localFolderParentKey(draft.key)?.takeIf { it in drafts },
+            childKeys = children.map { it.group.key },
+            ownTracks = draft.own.toList()
+        )
+        nodes[draft.key] = node
+        return node
+    }
+    val roots = drafts.values
+        .filter { draft -> localFolderParentKey(draft.key) == null }
+        .sortedWith(compareBy<LocalFolderDraft> { it.volumeName }.then(order))
+    roots.forEach(::build)
+    return LocalFolderTree(nodes = nodes, rootKeys = roots.map { it.key })
+}
+
+private class LocalFolderDraft(val key: String, var name: String, var path: String, val volumeName: String) {
+    val own = mutableListOf<Track>()
+    val children = linkedSetOf<String>()
+}
+
 data class LocalLibraryCatalog(
     val songs: List<Track> = emptyList(),
     val albums: List<LocalAlbumGroup> = emptyList(),
@@ -55,7 +137,9 @@ data class LocalLibraryCatalog(
     val totalCount: Int = 0,
     val levyraDownloadCount: Int = 0,
     val hiddenDuplicateCount: Int = 0
-)
+) {
+    val folderTree: LocalFolderTree by lazy { localFolderTree(folders) }
+}
 
 internal fun localMediaIdentityKey(track: Track): String? =
     track.id.takeIf { it.startsWith(LOCAL_MEDIA_TRACK_ID_PREFIX) }

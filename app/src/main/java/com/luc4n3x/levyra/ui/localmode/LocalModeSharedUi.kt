@@ -92,11 +92,14 @@ import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalFolderGroup
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderNode
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderTree
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.LocalTagEdits
 import com.luc4n3x.levyra.data.locallibrary.LocalTagWriteResult
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
 import com.luc4n3x.levyra.data.locallibrary.localArtworkModel
+import com.luc4n3x.levyra.data.locallibrary.localFolderTree
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Track
@@ -958,7 +961,10 @@ private class LocalModeDetailContent(
     val tracks: List<Track>,
     val artistAlbums: List<LocalAlbumGroup>,
     val artistJumpKey: String?,
-    val folderKey: String?
+    val folderKey: String?,
+    val subfolders: List<LocalFolderGroup> = emptyList(),
+    val listedTracks: List<Track> = tracks,
+    val parentFolderKey: String? = null
 )
 
 private fun localModeAlbumDetail(
@@ -1004,10 +1010,12 @@ private fun localModeArtistDetail(
 }
 
 private fun localModeFolderDetail(
-    folder: LocalFolderGroup,
+    node: LocalFolderNode,
+    tree: LocalFolderTree,
     strings: LevyraStrings,
     copy: LocalModeCopy
-) = LocalModeDetailContent(
+) = node.group.let { folder ->
+    LocalModeDetailContent(
     title = folder.name.ifBlank { folder.volumeName },
     subtitle = listOf(
         folder.path,
@@ -1020,8 +1028,12 @@ private fun localModeFolderDetail(
     tracks = folder.tracks,
     artistAlbums = emptyList(),
     artistJumpKey = null,
-    folderKey = folder.key
+    folderKey = folder.key,
+    subfolders = tree.children(folder.key),
+    listedTracks = node.ownTracks,
+    parentFolderKey = node.parentKey
 )
+}
 
 private fun localModeDetailContent(
     target: LocalModeDetailTarget,
@@ -1035,8 +1047,9 @@ private fun localModeDetailContent(
         albums.firstOrNull { it.key == target.key }?.let { localModeAlbumDetail(it, artists, strings, copy) }
     is LocalModeDetailTarget.Artist ->
         artists.firstOrNull { it.key == target.key }?.let { localModeArtistDetail(it, albums, strings, copy) }
-    is LocalModeDetailTarget.Folder ->
-        folders.firstOrNull { it.key == target.key }?.let { localModeFolderDetail(it, strings, copy) }
+    is LocalModeDetailTarget.Folder -> localFolderTree(folders).let { tree ->
+        tree.nodes[target.key]?.let { localModeFolderDetail(it, tree, strings, copy) }
+    }
 }
 
 @Composable
@@ -1061,20 +1074,23 @@ internal fun LocalModeDetailScreen(
     onAddToPlaylist: (Track) -> Unit,
     onEditTags: (Track) -> Unit,
     onTrackActions: (Track) -> Unit,
-    onHideFolder: (String) -> Unit
+    onHideFolder: (String) -> Unit,
+    onOpenFolder: (String) -> Unit
 ) {
-    BackHandler(onBack = onBack)
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { localModeCopy(strings.code) }
     val gutter = localModeHorizontalGutter()
     val content = remember(target, albums, artists, folders, strings, copy) {
         localModeDetailContent(target, albums, artists, folders, strings, copy)
     }
+    val parentFolderKey = content?.parentFolderKey
+    val back = { if (parentFolderKey != null) onOpenFolder(parentFolderKey) else onBack() }
+    BackHandler(onBack = back)
     if (content == null) {
         onBack()
         return
     }
-    val tracks = content.tracks
+    val tracks = content.listedTracks
 
     LazyColumn(
         modifier = Modifier
@@ -1084,13 +1100,21 @@ internal fun LocalModeDetailScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "detail-nav", contentType = "detail-nav") {
-            LocalModeDetailNav(content.folderKey, onBack, onHideFolder)
+            LocalModeDetailNav(content.folderKey, back, onHideFolder)
         }
         item(key = "detail-hero", contentType = "detail-hero") {
             LocalModeDetailHero(content, onOpenArtist, onPlayTracks, onShuffleTracks)
         }
         if (content.artistAlbums.isNotEmpty()) {
             localModeDetailArtistAlbums(content.artistAlbums, gutter, strings, onOpenAlbum, onPlayTracks)
+        }
+        items(content.subfolders, key = { "detail-folder-${it.key}" }, contentType = { "local-folder" }) { folder ->
+            LocalModeFolderItemRow(
+                folder = folder,
+                onClick = { onOpenFolder(folder.key) },
+                onPlay = { folder.tracks.firstOrNull()?.let { onPlayTracks(folder.tracks, it) } },
+                onHide = { onHideFolder(folder.key) }
+            )
         }
         items(tracks, key = { "detail-track-${it.streamUrl}" }, contentType = { "local-track" }) { track ->
             val media = mediaByUri[track.streamUrl]

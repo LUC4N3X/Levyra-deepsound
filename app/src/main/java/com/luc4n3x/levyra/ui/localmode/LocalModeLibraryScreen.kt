@@ -135,7 +135,8 @@ internal fun LocalModeLibraryScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalLibraryList(
@@ -418,7 +419,7 @@ private fun LazyListScope.localLibraryFolders(scope: LocalLibraryListScope) {
         return
     }
     items(
-        items = library.catalog.folders,
+        items = library.catalog.folderTree.roots(),
         key = { "lm-lib-folder-${it.key}" },
         contentType = { "local-folder" }
     ) { folder ->

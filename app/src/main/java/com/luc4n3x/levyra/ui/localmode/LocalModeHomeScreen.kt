@@ -61,6 +61,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalMediaStoreScanner
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.filterLocalModePlaylists
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
+import com.luc4n3x.levyra.data.locallibrary.localFolderTree
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.Playlist
 import com.luc4n3x.levyra.domain.Track
@@ -150,7 +151,7 @@ internal fun LocalModeHomeScreen(
             songs = catalog.songs,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders
+            folders = catalog.folderTree.roots()
         ),
         keys = arrayOf(library, activeTab, qualityFilter, state.playlists, state.downloadedTrackIds, sort)
     ) {
@@ -189,7 +190,8 @@ internal fun LocalModeHomeScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalModeHomeList(
@@ -285,7 +287,11 @@ private fun buildLocalModeHomeProjection(
         songs = catalog.songs.filterByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs),
         albums = catalog.albums.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
         artists = catalog.artists.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
-        folders = catalog.folders.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
+        folders = if (effectiveFilter == LocalLibraryQualityFilter.All) {
+            catalog.folderTree.roots()
+        } else {
+            localFolderTree(catalog.folders.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) }).roots()
+        },
         playlists = filterLocalModePlaylists(
             playlists = playlists.filterNot { it.hidden },
             downloadedTrackIds = downloadedTrackIds,

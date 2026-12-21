@@ -151,7 +151,8 @@ internal fun LocalModeSearchScreen(
             onAddToPlaylist = { addToPlaylistTarget = it },
             onEditTags = { track -> tagEditorTarget = catalog.mediaByUri[track.streamUrl] },
             onTrackActions = onTrackActions,
-            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) }
+            onHideFolder = { folderKey -> viewModel.setLocalFolderHidden(folderKey, true) },
+            onOpenFolder = { key -> openDetail(LocalModeDetailTarget.Folder(key)) }
         )
     } else {
         LocalSearchContent(
