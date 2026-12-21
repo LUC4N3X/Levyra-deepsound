@@ -2466,7 +2466,12 @@ class PlaybackService : MediaLibraryService() {
         val playIntent = captureRecoveryRequest()
         val origin = queueEngine.state.value
         var attempts = 0
+        var failedKey = ""
         while (true) {
+            if (attempts > 0) {
+                if (recoveryQueueKey() != failedKey) return
+                if (autoAdvance && !isPlaybackRecoveryExpected()) return
+            }
             val beforeSelection = recoveryQueueKey()
             val selected = withContext(Dispatchers.IO) {
                 selectSkipTarget(forward, respectRepeatOne && attempts == 0)
@@ -2480,6 +2485,7 @@ class PlaybackService : MediaLibraryService() {
                 advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
                 return
             }
+            failedKey = selectionKey
             attempts++
             if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return

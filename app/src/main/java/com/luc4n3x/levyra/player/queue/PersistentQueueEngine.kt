@@ -488,12 +488,13 @@ class PersistentQueueEngine internal constructor(
     }
 
     private suspend fun saveDurable(snapshot: PlaybackQueueSnapshot): Boolean = persistMutex.withLock {
-        if (isUnreadFallback(snapshot)) return@withLock true
-        val marker = unreadQueue
-        runCatching { store.save(snapshot.toPersistent()) }
+        val marker = synchronized(lock) {
+            if (isUnreadFallback(snapshot)) return@withLock true
+            unreadQueue
+        }
+        runCatching { store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) } }
             .onFailure { Timber.w(it, "Queue space save failed") }
             .getOrDefault(false)
-            .also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) }
     }
 
     fun clear(): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
@@ -1084,11 +1085,14 @@ class PersistentQueueEngine internal constructor(
 
     private suspend fun persistLatest() = persistMutex.withLock {
         if (!queuePersistenceAllowed(transientPlaybackActive)) return@withLock
-        val snapshot = _state.value
-        if (isUnreadFallback(snapshot)) return@withLock
-        val marker = unreadQueue
-        runCatchingPreservingCancellation { store.save(snapshot.toPersistent()) }
-            .onSuccess { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) }
+        val (snapshot, marker) = synchronized(lock) {
+            val latest = _state.value
+            if (isUnreadFallback(latest)) return@withLock
+            latest to unreadQueue
+        }
+        runCatchingPreservingCancellation {
+            store.save(snapshot.toPersistent()).also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId, marker) }
+        }
             .onFailure { Timber.w(it, "Persistent queue save failed") }
     }
 
