@@ -167,9 +167,9 @@ class LocalEmbeddedTagWriterTest {
 
     @Test
     fun flacTitleEditKeepsFieldsStoredUnderAlternateNames() {
-        val loaded = edits(title = "Old title", composer = "").copy(comment = "Notes", year = "2001", albumArtist = "Band")
+        val loaded = edits(title = "Old title", composer = "").copy(comment = "Notes", year = "2001", albumArtist = "Band", lyricist = "Alice")
         val raw = rewriteFlac(
-            listOf("TITLE=Old title", "DESCRIPTION=Notes", "YEAR=2001", "ALBUM ARTIST=Band"),
+            listOf("TITLE=Old title", "DESCRIPTION=Notes", "YEAR=2001", "ALBUM ARTIST=Band", "WRITER=Alice"),
             loaded.copy(title = "New title"),
             loaded
         )
@@ -178,6 +178,7 @@ class LocalEmbeddedTagWriterTest {
         assertTrue(raw.contains("DESCRIPTION=Notes"))
         assertTrue(raw.contains("YEAR=2001"))
         assertTrue(raw.contains("ALBUM ARTIST=Band"))
+        assertTrue(raw.contains("WRITER=Alice"))
     }
 
     @Test
