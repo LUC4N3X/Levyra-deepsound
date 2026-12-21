@@ -12,6 +12,7 @@ import java.io.FileInputStream
 import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
+import java.util.Locale
 import kotlin.coroutines.resume
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -41,8 +42,16 @@ internal class LocalAudioTagEditor(context: Context) {
 
     private fun restoreInterruptedWrites(): Map<String, Exception> = recovery.recover(
         open = { uri -> resolver.openInputStream(Uri.parse(uri)) ?: throw FileNotFoundException("media_unavailable") },
-        write = { uri, source -> replaceContent(Uri.parse(uri), source) }
+        write = { uri, source -> replaceContent(Uri.parse(uri), source) },
+        volumeMounted = ::volumeMounted
     ).onEach { (_, error) -> Timber.w(error, "Interrupted local tag write not restored yet") }
+
+    private fun volumeMounted(uri: String): Boolean {
+        val volume = Uri.parse(uri).pathSegments.firstOrNull()?.lowercase(Locale.ROOT) ?: return false
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            runCatching { MediaStore.getExternalVolumeNames(appContext) }.getOrDefault(emptySet())
+                .any { it.lowercase(Locale.ROOT) == volume }
+    }
 
     private fun writeInternal(row: LocalMediaEntity, edits: LocalTagEdits): LocalTagWriteResult {
         val format = LocalEmbeddedTagWriter.formatOf(row.mimeType, row.displayName)
