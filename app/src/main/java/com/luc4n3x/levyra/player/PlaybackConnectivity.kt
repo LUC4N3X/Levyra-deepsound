@@ -13,6 +13,18 @@ internal fun hasUsableInternet(capabilities: NetworkCapabilities?): Boolean =
     capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true &&
         capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 
+internal fun ConnectivityManager.hasInternetBeyondVpn(): Boolean =
+    try {
+        @Suppress("DEPRECATION")
+        allNetworks.any { network ->
+            val capabilities = getNetworkCapabilities(network)
+            capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == false && hasUsableInternet(capabilities)
+        }
+    } catch (error: SecurityException) {
+        Timber.w(error, "Network state unavailable")
+        true
+    }
+
 internal suspend fun ConnectivityManager.awaitInternetReconnect(timeoutMs: Long, mutex: Mutex): Boolean? =
     try {
         if (hasUsableInternet(getNetworkCapabilities(activeNetwork))) {

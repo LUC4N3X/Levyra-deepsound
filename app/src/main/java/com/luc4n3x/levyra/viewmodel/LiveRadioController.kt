@@ -14,7 +14,7 @@ import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioRetryPlan
 import com.luc4n3x.levyra.player.LevyraPlayer
 import com.luc4n3x.levyra.player.PlaybackService
-import com.luc4n3x.levyra.player.awaitInternetNetwork
+import com.luc4n3x.levyra.player.hasInternetBeyondVpn
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
 import com.luc4n3x.levyra.player.queue.queueAfterPlayNextIntent
@@ -37,8 +37,7 @@ import timber.log.Timber
 private const val LIVE_RADIO_RECOVERY_STABLE_MS = 10_000L
 private const val LIVE_RADIO_MAX_SESSION_RECOVERIES = 8
 private const val LIVE_RADIO_SIBLING_LOOKUP_TIMEOUT_MS = 6_000L
-private const val LIVE_RADIO_NETWORK_WAIT_MS = 30_000L
-private const val LIVE_RADIO_NETWORK_POLL_MS = 5_000L
+private const val LIVE_RADIO_NETWORK_POLL_MS = 3_000L
 
 internal interface LiveRadioHost {
     var streamRecoveryJob: Job?
@@ -194,8 +193,8 @@ internal class LiveRadioController(
     fun recoverLiveRadioStream(failedTrack: Track, playWhenReady: Boolean, errorMessage: String) {
         val station = uiState.value.liveRadioStation ?: return
         if (failedTrack.id != station.toTrack().id) return
-        if (playWhenReady && !host.hasInternetCapableNetwork()) {
-            reconnectLiveRadioWhenOnline(station, failedTrack.streamUrl, playWhenReady)
+        if ((playWhenReady || player.playWhenReady) && !liveRadioOnline()) {
+            reconnectLiveRadioWhenOnline(station, failedTrack.streamUrl, playWhenReady = true)
             return
         }
         val attempt = liveRadioRecoveryAttempt + 1
@@ -221,6 +220,10 @@ internal class LiveRadioController(
         host.streamRecoveryJob = scope.launch {
             delay(recovery.delayMs)
             if (!isActive || uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
+            if (player.playWhenReady && !liveRadioOnline()) {
+                reconnectLiveRadioWhenOnline(station, recovery.streamUrl, playWhenReady = true)
+                return@launch
+            }
             if (!player.hasMediaItem || !player.playWhenReady) {
                 stopLiveRadioRecovery()
                 return@launch
@@ -254,12 +257,12 @@ internal class LiveRadioController(
 
     fun tryLiveRadioSiblingStream(station: RadioStation, playWhenReady: Boolean, errorMessage: String) {
         host.streamRecoveryJob?.cancel()
-        if (!playWhenReady || liveRadioSessionRecoveries > LIVE_RADIO_MAX_SESSION_RECOVERIES) {
-            failLiveRadioStation(errorMessage)
+        if ((playWhenReady || player.playWhenReady) && !liveRadioOnline()) {
+            reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station), playWhenReady = true)
             return
         }
-        if (!host.hasInternetCapableNetwork()) {
-            reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station), playWhenReady)
+        if (!playWhenReady || liveRadioSessionRecoveries > LIVE_RADIO_MAX_SESSION_RECOVERIES) {
+            failLiveRadioStation(errorMessage)
             return
         }
         uiState.update {
@@ -279,9 +282,9 @@ internal class LiveRadioController(
                 } catch (error: Exception) {
                     emptyList()
                 }
-            }.orEmpty().also { if (host.hasInternetCapableNetwork()) liveRadioSiblingStreams = it }
+            }.orEmpty().also { if (liveRadioOnline()) liveRadioSiblingStreams = it }
             if (uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
-            if (!host.hasInternetCapableNetwork()) {
+            if (!liveRadioOnline()) {
                 reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station), playWhenReady)
                 return@launch
             }
@@ -315,14 +318,15 @@ internal class LiveRadioController(
     private fun currentLiveRadioStreamUrl(station: RadioStation): String =
         uiState.value.currentTrack?.streamUrl?.takeIf(String::isNotBlank) ?: station.preferredStreamUrl
 
+    private fun liveRadioOnline(): Boolean =
+        application.getSystemService(ConnectivityManager::class.java)?.hasInternetBeyondVpn()
+            ?: host.hasInternetCapableNetwork()
+
     private fun reconnectLiveRadioWhenOnline(station: RadioStation, streamUrl: String, playWhenReady: Boolean) {
         uiState.update { it.copy(isPlaying = false, isResolving = true, playerError = null) }
         host.streamRecoveryJob?.cancel()
         host.streamRecoveryJob = scope.launch {
-            val connectivity = application.getSystemService(ConnectivityManager::class.java)
-            while (!host.hasInternetCapableNetwork()) {
-                if (connectivity?.awaitInternetNetwork(LIVE_RADIO_NETWORK_WAIT_MS) == null) delay(LIVE_RADIO_NETWORK_POLL_MS)
-            }
+            while (!liveRadioOnline()) delay(LIVE_RADIO_NETWORK_POLL_MS)
             if (uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
             if (!player.hasMediaItem || !player.playWhenReady) {
                 stopLiveRadioRecovery()
@@ -347,6 +351,10 @@ internal class LiveRadioController(
                 )
             }
             host.updateWidget()
+            delay(LIVE_RADIO_RECOVERY_STABLE_MS)
+            if (uiState.value.liveRadioStation?.uuid == station.uuid && player.isRendering) {
+                player.markRecoverySucceeded()
+            }
         }
     }
 
