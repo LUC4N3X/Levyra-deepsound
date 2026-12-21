@@ -749,6 +749,7 @@ class AndroidAutoLibrary(
     }
 
     private suspend fun playableItem(mediaItem: MediaItem): MediaItem {
+        val request = selectionRequests.incrementAndGet()
         if (mediaItem.mediaId.startsWith(ID_RADIO_STATION_PREFIX)) return playableRadio(mediaItem.mediaId)
         if (mediaItem.mediaId.startsWith(ID_LOCAL_TRACK_PREFIX)) return playableLocal(mediaItem.mediaId)
         if (!mediaItem.mediaId.startsWith(ID_TRACK_PREFIX) && mediaItem.localConfiguration?.uri != null) return mediaItem
@@ -756,7 +757,6 @@ class AndroidAutoLibrary(
         val track = findTrack(mediaId)
             ?: mediaItem.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
             ?: return mediaItem
-        val request = selectionRequests.incrementAndGet()
         val ready = resolveAutoTrack(track)
         ensureLatestSelection(request)
         leaveAutoRadio()
