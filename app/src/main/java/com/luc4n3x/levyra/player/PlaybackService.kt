@@ -2467,9 +2467,11 @@ class PlaybackService : MediaLibraryService() {
         val origin = queueEngine.state.value
         var attempts = 0
         while (true) {
+            val beforeSelection = recoveryQueueKey()
             val selected = withContext(Dispatchers.IO) {
                 selectSkipTarget(forward, respectRepeatOne && attempts == 0)
             }
+            if (selected == null && recoveryQueueKey() != beforeSelection) return
             val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
             val selectionKey = recoveryQueueKey()
             val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }

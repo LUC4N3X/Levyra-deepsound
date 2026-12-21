@@ -536,6 +536,51 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun radioAddedDuringASwitchDoesNotUnprotectTheOutgoingFallback() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        val storage = FakeQueueSpaceStorage(loadGate = gate)
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        storage.loadGateEnabled = false
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.loadFails = false
+        storage.loadGateEnabled = true
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.loadWaiting) yield()
+        engine.appendRadioTracks(listOf(track("radio")))
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun saveFinishingAfterAFailedRestoreKeepsTheNewProtection() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+        val gate = CompletableDeferred<Unit>()
+        storage.saveGate = gate
+
+        val pending = async(Dispatchers.Default) { engine.flush() }
+        while (!storage.saveWaiting) yield()
+        storage.loadFails = true
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.saveGate = null
+        gate.complete(Unit)
+        pending.await()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun removalAfterASavedChangeIsSavedToo() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
@@ -1200,6 +1245,8 @@ class QueueSpaceEngineTest {
         @Volatile var loadGateEnabled = true
         @Volatile var loadWaiting = false
         @Volatile var loadFails = false
+        @Volatile var saveGate: CompletableDeferred<Unit>? = null
+        @Volatile var saveWaiting = false
         private var created = 0
 
         override val spaces: Flow<List<QueueSpaceSummary>> = MutableStateFlow(emptyList())
@@ -1220,6 +1267,10 @@ class QueueSpaceEngineTest {
         }
 
         override suspend fun save(snapshot: PersistentQueueSnapshot): Boolean {
+            saveGate?.let { gate ->
+                saveWaiting = true
+                gate.await()
+            }
             if (!saved.containsKey(snapshot.spaceId)) return false
             saveCount++
             saved[snapshot.spaceId] = snapshot
