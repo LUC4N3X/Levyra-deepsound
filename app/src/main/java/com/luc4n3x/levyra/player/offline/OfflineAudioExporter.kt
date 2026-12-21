@@ -1607,19 +1607,27 @@ class OfflineAudioExporter(
             return PreparedAudioFile(input, fileName, container, fileMetadataEmbedded = false)
         }
         val output = File(workspace, "tagged-${System.nanoTime()}.${container.extension}")
-        val tagResult = LevyraM4aTagWriter.write(
-            input = input,
-            output = output,
-            metadata = track.toRichM4aMetadata(
-                artwork = artwork,
-                lyrics = lyrics
+        val tagResult = try {
+            LevyraM4aTagWriter.write(
+                input = input,
+                output = output,
+                metadata = track.toRichM4aMetadata(
+                    artwork = artwork,
+                    lyrics = lyrics
+                )
             )
-        )
-        return if (tagResult.success && output.exists() && output.length() > 0L) {
+        } catch (error: IOException) {
+            Timber.w(error, "Offline metadata embedding failed")
+            null
+        } catch (error: RuntimeException) {
+            Timber.w(error, "Offline metadata embedding failed")
+            null
+        }
+        return if (tagResult?.success == true && output.exists() && output.length() > 0L) {
             PreparedAudioFile(output, fileName, container, fileMetadataEmbedded = true)
         } else {
             output.delete()
-            Timber.w("Offline export keeps the file without embedded metadata: %s", tagResult.reason)
+            Timber.w("Offline export keeps the file without embedded metadata: %s", tagResult?.reason)
             PreparedAudioFile(input, fileName, container, fileMetadataEmbedded = false)
         }
     }
