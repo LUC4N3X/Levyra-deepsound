@@ -653,14 +653,14 @@ class PersistentQueueEngine internal constructor(
         val identity = playbackQueueIdentity(track)
         if (current.tracks.any { playbackQueueIdentity(it) == identity }) return@mutate current
         val nextTracks = current.tracks + track.queueStoredCopy()
-        rebuildAfterStructureChange(current, nextTracks, current.currentIndex)
+        rebuildAfterStructureChange(current, nextTracks, current.currentIndex) { it }
     }
 
     fun addLast(tracks: List<Track>): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
         tombstones.markManual(current.spaceId, tracks)
         val nextTracks = queueTracksAfterAddLast(current.tracks, tracks)
         if (nextTracks == current.tracks) return@mutate current
-        rebuildAfterStructureChange(current, nextTracks, current.currentIndex)
+        rebuildAfterStructureChange(current, nextTracks, current.currentIndex) { it }
     }
 
     fun playNext(track: Track): PlaybackQueueSnapshot = playNext(listOf(track))
@@ -721,9 +721,12 @@ class PersistentQueueEngine internal constructor(
         tombstones.recordRemoval(current.spaceId, targets.map(current.tracks::get))
         val currentIdentity = current.currentTrack?.let(::playbackQueueIdentity)
         val nextTracks = current.tracks.filterIndexed { index, _ -> index !in targets }
-        val nextCurrentIndex = currentIdentity
-            ?.let { key -> nextTracks.indexOfFirst { playbackQueueIdentity(it) == key } }
-            ?.takeIf { it >= 0 }
+        val nextCurrentIndex = current.currentIndex
+            .takeIf { it in current.tracks.indices && it !in targets }
+            ?.let { it - targets.count { target -> target < it } }
+            ?: currentIdentity
+                ?.let { key -> nextTracks.indexOfFirst { playbackQueueIdentity(it) == key } }
+                ?.takeIf { it >= 0 }
             ?: queueMultiRemovalCurrentIndex(targets, current.currentIndex, nextTracks.lastIndex)
         rebuildAfterStructureChange(current, nextTracks, nextCurrentIndex) { index ->
             if (index in targets) null else index - targets.count { it < index }
@@ -858,6 +861,9 @@ class PersistentQueueEngine internal constructor(
 
     fun next(respectRepeatOne: Boolean = true): Track? = advanceNext(respectRepeatOne, expectedIdentity = null)
 
+    fun nextIf(owned: (PlaybackQueueSnapshot) -> Boolean, respectRepeatOne: Boolean = true): Track? =
+        advanceNext(respectRepeatOne, expectedIdentity = null, owned)
+
     fun nextMatching(expectedIdentity: String, respectRepeatOne: Boolean = true): Track? =
         advanceNext(respectRepeatOne, expectedIdentity)
 
@@ -889,9 +895,14 @@ class PersistentQueueEngine internal constructor(
         return result
     }
 
-    private fun advanceNext(respectRepeatOne: Boolean, expectedIdentity: String?): Track? {
+    private fun advanceNext(
+        respectRepeatOne: Boolean,
+        expectedIdentity: String?,
+        owned: (PlaybackQueueSnapshot) -> Boolean = { true }
+    ): Track? {
         var result: Track? = null
         mutate(immediatePersist = true) { current ->
+            if (!owned(current)) return@mutate current
             if (current.tracks.isEmpty() || current.currentIndex !in current.tracks.indices) return@mutate current
             val repeated = current.currentTrack
             if (respectRepeatOne && current.repeatMode == RepeatMode.One && repeated?.let(::isSkippedInAutoplay) != true) {
@@ -1044,7 +1055,9 @@ class PersistentQueueEngine internal constructor(
         }
         val nextTracks = prepared.tracks.toMutableList().apply { addAll(insertionIndex, additions) }
         tombstones.markAutomatic(prepared.spaceId, additions)
-        val rebuilt = rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex)
+        val rebuilt = rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex) { index ->
+            if (index < insertionIndex) index else index + additions.size
+        }
         if (isUnreadFallback(current)) unreadQueue?.fallbackIdentities = rebuilt.identities()
         rebuilt
     }
@@ -1188,7 +1201,8 @@ class PersistentQueueEngine internal constructor(
 
     private fun isUnreadFallback(snapshot: PlaybackQueueSnapshot): Boolean {
         val unread = unreadQueue ?: return false
-        return snapshot.spaceId == unread.spaceId && snapshot.identities() == unread.fallbackIdentities
+        return snapshot.spaceId == unread.spaceId &&
+            (snapshot.generation < unread.sinceGeneration || snapshot.identities() == unread.fallbackIdentities)
     }
 
     private fun PlaybackQueueSnapshot.identities(): List<String> = tracks.map(::playbackQueueIdentity)

@@ -750,8 +750,8 @@ class AndroidAutoLibrary(
             ?: mediaItem.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
             ?: return mediaItem
         val ready = resolveAutoTrack(track)
-        leaveAutoRadio()
         currentCoroutineContext().ensureActive()
+        leaveAutoRadio()
         val queueSnapshot = queueEngine.state.value
         val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
         if (queueIndex >= 0) {

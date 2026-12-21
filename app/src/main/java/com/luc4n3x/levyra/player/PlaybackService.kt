@@ -2473,8 +2473,12 @@ class PlaybackService : MediaLibraryService() {
                 if (autoAdvance && !isPlaybackRecoveryExpected()) return
             }
             val beforeSelection = recoveryQueueKey()
+            val stillOwned = { queue: PlaybackQueueSnapshot ->
+                attempts == 0 ||
+                    (recoveryQueueKey(queue) == failedKey && (!autoAdvance || isPlaybackRecoveryExpected()))
+            }
             val selected = withContext(Dispatchers.IO) {
-                selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+                selectSkipTarget(forward, respectRepeatOne && attempts == 0, stillOwned)
             }
             if (selected == null && recoveryQueueKey() != beforeSelection) return
             val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
@@ -2540,6 +2544,7 @@ class PlaybackService : MediaLibraryService() {
                 Timber.w("Background queue auto-advance skipped unavailable %s", target.title)
                 return false
             }
+            restoreSkipOrigin(origin, player)
             abandonAutoAdvance(target, autoAdvance = true)
             return true
         }
@@ -2590,7 +2595,11 @@ class PlaybackService : MediaLibraryService() {
         return true
     }
 
-    private suspend fun selectSkipTarget(forward: Boolean, respectRepeatOne: Boolean): com.luc4n3x.levyra.domain.Track? {
+    private suspend fun selectSkipTarget(
+        forward: Boolean,
+        respectRepeatOne: Boolean,
+        owned: (PlaybackQueueSnapshot) -> Boolean
+    ): com.luc4n3x.levyra.domain.Track? {
         if (queueEngine.state.value.tracks.isEmpty()) {
             queueEngine.restore(
                 fallbackTracks = emptyList(),
@@ -2599,8 +2608,8 @@ class PlaybackService : MediaLibraryService() {
                 fallbackRadioEnabled = true
             )
         }
-        val selected = if (forward) queueEngine.next(respectRepeatOne) else queueEngine.previous()
-        if (selected != null || !forward) return selected
+        val selected = if (forward) queueEngine.nextIf(owned, respectRepeatOne) else queueEngine.previous()
+        if (selected != null || !forward || !owned(queueEngine.state.value)) return selected
         return expandRadioForSkip()
     }
 
@@ -4816,10 +4825,8 @@ class PlaybackService : MediaLibraryService() {
         releasePlaybackWakeLock()
     }
 
-    private fun recoveryQueueKey(): String {
-        val queue = queueEngine.state.value
-        return "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
-    }
+    private fun recoveryQueueKey(queue: PlaybackQueueSnapshot = queueEngine.state.value): String =
+        "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
 
     private fun captureRecoveryRequest(): PlaybackRecoveryRequest =
         playbackRecoveryGuard.capture(recoveryQueueKey())

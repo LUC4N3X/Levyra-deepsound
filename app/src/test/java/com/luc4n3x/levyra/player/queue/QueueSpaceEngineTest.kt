@@ -581,6 +581,71 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun snapshotOlderThanTheFailedRestoreIsNotSavedOverTheUnreadQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        val older = engine.restore(emptyList(), -1, 0L)
+        storage.put(persisted("a", listOf(track("9")), currentIndex = 0, positionMs = 0L))
+        storage.loadFails = true
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        engine.beginTransientPlayback(older, listOf(track("radio")), 0)
+        dispatcher.runAll()
+
+        assertEquals(listOf("9"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun removingAnotherTrackKeepsTheCurrentDuplicateOccurrence() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b"), track("c")), 1, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(0, 1, 2, 3), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.removeIndices(listOf(2))
+
+        assertEquals(1, engine.state.value.currentIndex)
+        assertEquals("c", engine.next()?.id)
+    }
+
+    @Test
+    fun appendingKeepsWhichDuplicateWasAlreadyPlayed() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b")), 2, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(1, 2, 0), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.addLast(track("c"))
+        engine.remove(1)
+
+        assertEquals(setOf("a", "c"), engine.upcoming(10).map { it.id }.toSet())
+    }
+
+    @Test
+    fun nextIfLeavesTheQueueAloneWhenTheGuardRejects() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), 0, 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        assertEquals(null, engine.nextIf({ false }))
+        assertEquals(0, engine.state.value.currentIndex)
+        assertEquals("2", engine.nextIf({ true })?.id)
+    }
+
+    @Test
     fun removingAPlayedDuplicateKeepsTheUpcomingCopy() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(
