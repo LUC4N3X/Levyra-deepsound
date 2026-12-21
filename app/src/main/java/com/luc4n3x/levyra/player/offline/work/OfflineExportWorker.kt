@@ -220,6 +220,10 @@ class OfflineExportWorker(
             val storageFull = isOfflineStorageExhausted(error)
             if (current == null || current.workId != workId) {
                 Result.failure(errorData(ERROR_SUPERSEDED))
+            } else if (error is OfflineForegroundRefusedException) {
+                taskDao.updateStateForWork(taskKey, workId, "RETRYING", current.progress, "", System.currentTimeMillis())
+                Timber.w(error, "Offline export waits until it may run in the foreground")
+                Result.retry()
             } else if (error is IOException && !storageFull && !unsupportedSource && runAttemptCount < 2) {
                 taskDao.updateStateForWork(taskKey, workId, "RETRYING", current.progress, error.message.orEmpty(), System.currentTimeMillis())
                 Timber.w(error, "Offline export retry scheduled")
@@ -261,7 +265,7 @@ class OfflineExportWorker(
             setForeground(info)
         } catch (error: IllegalStateException) {
             if (!isForegroundStartRefusal(error)) throw error
-            Timber.w(error, "Offline export continues without a foreground notification")
+            throw OfflineForegroundRefusedException(error)
         }
     }
 
@@ -538,3 +542,5 @@ class OfflineExportWorker(
 }
 
 internal fun isForegroundStartRefusal(error: IllegalStateException): Boolean = error !is CancellationException
+
+internal class OfflineForegroundRefusedException(cause: IllegalStateException) : Exception(cause)
