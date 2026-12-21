@@ -2473,10 +2473,7 @@ class PlaybackService : MediaLibraryService() {
                 if (autoAdvance && !isPlaybackRecoveryExpected()) return
             }
             val beforeSelection = recoveryQueueKey()
-            val stillOwned = { queue: PlaybackQueueSnapshot ->
-                attempts == 0 ||
-                    (recoveryQueueKey(queue) == failedKey && (!autoAdvance || isPlaybackRecoveryExpected()))
-            }
+            val stillOwned = { queue: PlaybackQueueSnapshot -> retryStillOwned(queue, attempts, failedKey, autoAdvance) }
             val selected = withContext(Dispatchers.IO) {
                 selectSkipTarget(forward, respectRepeatOne && attempts == 0, stillOwned)
             }
@@ -2495,6 +2492,10 @@ class PlaybackService : MediaLibraryService() {
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
+
+    private fun retryStillOwned(queue: PlaybackQueueSnapshot, attempts: Int, failedKey: String, autoAdvance: Boolean): Boolean =
+        attempts == 0 ||
+            (recoveryQueueKey(queue) == failedKey && (!autoAdvance || isPlaybackRecoveryExpected()))
 
     private fun beginAutoAdvanceSuppression(): Long {
         val generation = ++autoAdvanceSuppressionGeneration
