@@ -777,12 +777,14 @@ class PersistentQueueEngine internal constructor(
     fun updateTrackAt(index: Int, track: Track): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
         if (index !in current.tracks.indices) return@mutate current
         val nextTracks = current.tracks.toMutableList().apply { set(index, track.queueStoredCopy()) }
+        followUnreadFallback(current, nextTracks)
         current.copy(tracks = nextTracks, generation = current.generation + 1L)
     }
 
     fun updateActiveTrackAt(index: Int, track: Track): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
         if (index !in current.tracks.indices) return@mutate current
         val nextTracks = current.tracks.toMutableList().apply { set(index, track) }
+        followUnreadFallback(current, nextTracks)
         current.copy(tracks = nextTracks, generation = current.generation + 1L)
     }
 
@@ -1197,6 +1199,10 @@ class PersistentQueueEngine internal constructor(
                 unreadQueue = null
             }
         }
+    }
+
+    private fun followUnreadFallback(before: PlaybackQueueSnapshot, tracks: List<Track>) {
+        if (isUnreadFallback(before)) unreadQueue?.fallbackIdentities = tracks.map(::playbackQueueIdentity)
     }
 
     private fun isUnreadFallback(snapshot: PlaybackQueueSnapshot): Boolean {

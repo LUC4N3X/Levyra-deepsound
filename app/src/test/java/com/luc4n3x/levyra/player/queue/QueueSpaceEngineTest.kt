@@ -599,6 +599,21 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun resolvedFallbackTrackKeepsTheUnreadQueueProtected() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        engine.updateTrackAt(0, track("fallback").copy(videoUrl = "https://www.youtube.com/watch?v=abcdefghijk"))
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun removingAnotherTrackKeepsTheCurrentDuplicateOccurrence() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(

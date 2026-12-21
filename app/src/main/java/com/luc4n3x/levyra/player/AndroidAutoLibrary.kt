@@ -752,6 +752,7 @@ class AndroidAutoLibrary(
         val ready = resolveAutoTrack(track)
         currentCoroutineContext().ensureActive()
         leaveAutoRadio()
+        currentCoroutineContext().ensureActive()
         val queueSnapshot = queueEngine.state.value
         val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
         if (queueIndex >= 0) {
