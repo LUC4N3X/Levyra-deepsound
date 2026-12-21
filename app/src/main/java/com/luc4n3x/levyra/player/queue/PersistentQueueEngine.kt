@@ -1060,7 +1060,7 @@ class PersistentQueueEngine internal constructor(
         val rebuilt = rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex) { index ->
             if (index < insertionIndex) index else index + additions.size
         }
-        if (isUnreadFallback(current)) unreadQueue?.fallbackIdentities = rebuilt.identities()
+        followUnreadFallback(current, rebuilt.tracks)
         rebuilt
     }
 
@@ -1202,13 +1202,16 @@ class PersistentQueueEngine internal constructor(
     }
 
     private fun followUnreadFallback(before: PlaybackQueueSnapshot, tracks: List<Track>) {
-        if (isUnreadFallback(before)) unreadQueue?.fallbackIdentities = tracks.map(::playbackQueueIdentity)
+        val unread = unreadQueue ?: return
+        if (!isUnreadFallback(before)) return
+        unread.fallbackIdentities = tracks.map(::playbackQueueIdentity)
+        unread.protectedThrough = maxOf(unread.protectedThrough, before.generation)
     }
 
     private fun isUnreadFallback(snapshot: PlaybackQueueSnapshot): Boolean {
         val unread = unreadQueue ?: return false
         return snapshot.spaceId == unread.spaceId &&
-            (snapshot.generation < unread.sinceGeneration || snapshot.identities() == unread.fallbackIdentities)
+            (snapshot.generation <= unread.protectedThrough || snapshot.identities() == unread.fallbackIdentities)
     }
 
     private fun PlaybackQueueSnapshot.identities(): List<String> = tracks.map(::playbackQueueIdentity)
@@ -1441,7 +1444,9 @@ class PersistentQueueEngine internal constructor(
         val spaceId: String,
         @Volatile var fallbackIdentities: List<String>,
         val sinceGeneration: Long
-    )
+    ) {
+        @Volatile var protectedThrough: Long = sinceGeneration - 1L
+    }
 
     private data class QueueRemoval(val track: Track, val index: Int, val automatic: Boolean)
 

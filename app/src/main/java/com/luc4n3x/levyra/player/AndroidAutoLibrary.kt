@@ -741,6 +741,13 @@ class AndroidAutoLibrary(
             .build()
     }
 
+    private val selectionRequests = java.util.concurrent.atomic.AtomicLong()
+
+    private suspend fun ensureLatestSelection(request: Long) {
+        currentCoroutineContext().ensureActive()
+        if (request != selectionRequests.get()) throw CancellationException("Android Auto selection superseded")
+    }
+
     private suspend fun playableItem(mediaItem: MediaItem): MediaItem {
         if (mediaItem.mediaId.startsWith(ID_RADIO_STATION_PREFIX)) return playableRadio(mediaItem.mediaId)
         if (mediaItem.mediaId.startsWith(ID_LOCAL_TRACK_PREFIX)) return playableLocal(mediaItem.mediaId)
@@ -749,10 +756,11 @@ class AndroidAutoLibrary(
         val track = findTrack(mediaId)
             ?: mediaItem.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
             ?: return mediaItem
+        val request = selectionRequests.incrementAndGet()
         val ready = resolveAutoTrack(track)
-        currentCoroutineContext().ensureActive()
+        ensureLatestSelection(request)
         leaveAutoRadio()
-        currentCoroutineContext().ensureActive()
+        ensureLatestSelection(request)
         val queueSnapshot = queueEngine.state.value
         val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
         if (queueIndex >= 0) {

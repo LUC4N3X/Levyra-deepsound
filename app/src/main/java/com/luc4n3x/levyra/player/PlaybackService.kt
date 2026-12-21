@@ -5447,7 +5447,7 @@ class PlaybackService : MediaLibraryService() {
         block: suspend () -> List<MediaItem>
     ): ListenableFuture<List<MediaItem>> {
         val future = SettableFuture.create<List<MediaItem>>()
-        serviceScope.launch(Dispatchers.IO) {
+        val job = serviceScope.launch(Dispatchers.IO) {
             val items = runCatching { block() }
                 .getOrElse { error ->
                     Timber.w(error, "Android Auto media item resolve failed")
@@ -5456,6 +5456,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             future.set(items)
         }
+        future.addListener({ if (future.isCancelled) job.cancel() }, com.google.common.util.concurrent.MoreExecutors.directExecutor())
         return future
     }
 

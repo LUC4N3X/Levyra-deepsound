@@ -614,6 +614,23 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun fallbackCapturedBeforeEnrichmentStaysProtected() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        val captured = engine.restore(listOf(track("fallback")), 0, 0L)
+        engine.updateTrackAt(0, track("fallback").copy(videoUrl = "https://www.youtube.com/watch?v=abcdefghijk"))
+
+        engine.beginTransientPlayback(captured, listOf(track("radio")), 0)
+        dispatcher.runAll()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun removingAnotherTrackKeepsTheCurrentDuplicateOccurrence() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(
