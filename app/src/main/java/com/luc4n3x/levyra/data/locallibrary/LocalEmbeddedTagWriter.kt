@@ -487,7 +487,10 @@ internal object LocalEmbeddedTagWriter {
         val fieldsMatch = TagField.entries.all { field ->
             val key = field.vorbisKeys.first()
             val expected = field.value(edits)
-            (field in unchanged && key in sourceTags && tags[key] == sourceTags[key]) || when (field) {
+            val kept = field in unchanged &&
+                field.vorbisKeys.any { it in sourceTags } &&
+                field.vorbisKeys.all { tags[it] == sourceTags[it] }
+            kept || when (field) {
                 TagField.Track -> numberMatches(tags[key], expected, MAX_TRACK_NUMBER)
                 TagField.Disc -> numberMatches(tags[key], expected, MAX_DISC_NUMBER)
                 else -> tagMatches(tags[key], expected)
