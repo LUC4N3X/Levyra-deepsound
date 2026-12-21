@@ -35,6 +35,27 @@ class LocalFolderTreeTest {
     }
 
     @Test
+    fun expandingADeepFolderOpensItsAncestorsOnly() {
+        val tree = localFolderTree(
+            listOf(
+                folder("v:music/a/x/", "Music/A/X/", "x1"),
+                folder("v:music/b/", "Music/B/", "b1"),
+                folder("v:podcasts/", "Podcasts/", "p1")
+            ),
+            names
+        )
+
+        assertEquals(listOf("v:music/", "v:podcasts/"), tree.visibleRows(null).map { it.group.key })
+
+        val rows = tree.visibleRows("v:music/a/")
+        assertEquals(listOf("v:music/", "v:music/a/", "v:music/a/x/", "v:music/b/", "v:podcasts/"), rows.map { it.group.key })
+        assertEquals(listOf(0, 1, 2, 1, 0), rows.map { it.depth })
+        assertEquals(listOf(true, true, false, false, false), rows.map { it.expanded })
+        assertEquals("v:music/", rows[1].parentKey)
+        assertEquals(listOf("v:music/", "v:podcasts/"), tree.visibleRows("album-key").map { it.group.key })
+    }
+
+    @Test
     fun folderWithTracksAndSubfoldersKeepsBoth() {
         val tree = localFolderTree(
             listOf(

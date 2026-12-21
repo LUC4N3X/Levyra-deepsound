@@ -63,6 +63,27 @@ data class LocalFolderTree(
         nodes[key]?.childKeys.orEmpty().mapNotNull { nodes[it]?.group }
 }
 
+data class LocalFolderRow(
+    val group: LocalFolderGroup,
+    val depth: Int,
+    val expanded: Boolean,
+    val ownTracks: List<Track>,
+    val parentKey: String?
+)
+
+fun LocalFolderTree.visibleRows(expandedKey: String?): List<LocalFolderRow> {
+    val open = generateSequence(expandedKey?.takeIf { it in nodes }) { nodes[it]?.parentKey }.toHashSet()
+    val rows = mutableListOf<LocalFolderRow>()
+    fun visit(key: String, depth: Int) {
+        val node = nodes[key] ?: return
+        val expanded = key in open
+        rows += LocalFolderRow(node.group, depth, expanded, node.ownTracks, node.parentKey)
+        if (expanded) node.childKeys.forEach { visit(it, depth + 1) }
+    }
+    rootKeys.forEach { visit(it, 0) }
+    return rows
+}
+
 internal fun localFolderParentKey(key: String): String? {
     val volumeEnd = key.indexOf(':')
     if (volumeEnd < 0) return null

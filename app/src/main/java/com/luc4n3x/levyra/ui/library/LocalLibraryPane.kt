@@ -52,6 +52,8 @@ import com.luc4n3x.levyra.data.locallibrary.LocalAlbumGroup
 import com.luc4n3x.levyra.data.locallibrary.LocalArtistGroup
 import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.data.locallibrary.LocalFolderGroup
+import com.luc4n3x.levyra.data.locallibrary.localFolderTree
+import com.luc4n3x.levyra.data.locallibrary.visibleRows
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
 import com.luc4n3x.levyra.data.locallibrary.matchesFullTagQuery
 import com.luc4n3x.levyra.data.storypost.StoryPost
@@ -250,7 +252,43 @@ internal fun LazyListScope.localLibrarySection(
                 callbacks = callbacks
             )
         }
-        LocalLibraryTab.Folders -> items(
+        LocalLibraryTab.Folders -> if (normalizeLibraryText(query).isEmpty()) {
+            val tree = if (effectiveQualityFilter == LocalLibraryQualityFilter.All) {
+                library.catalog.folderTree
+            } else {
+                localFolderTree(
+                    library.catalog.folders.mapNotNull {
+                        it.filteredByLocalQuality(effectiveQualityFilter, library.catalog.mediaByUri, nowMs)
+                    }
+                )
+            }
+            items(
+                tree.visibleRows(expandedGroupKey),
+                key = { "local-folder-${it.group.key}" },
+                contentType = { "local-group" }
+            ) { row ->
+                val folder = row.group
+                Box(modifier = Modifier.padding(start = (row.depth * 16).dp)) {
+                    LocalGroupBlock(
+                        title = folder.name.ifBlank { folder.volumeName },
+                        subtitle = localGroupSubtitle(folder.path, folder.tracks.size, ""),
+                        artworkModel = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty(),
+                        icon = Icons.Rounded.Folder,
+                        expanded = row.expanded,
+                        onToggle = { onExpandGroup(if (row.expanded) row.parentKey else folder.key) },
+                        onPlay = { folder.tracks.firstOrNull()?.let { callbacks.onPlay(folder.tracks, it) } },
+                        tracks = row.ownTracks,
+                        currentTrack = currentTrack,
+                        isPlaying = isPlaying,
+                        favoriteIds = favoriteIds,
+                        unavailableUris = unavailableUris,
+                        mediaByUri = library.catalog.mediaByUri,
+                        callbacks = callbacks,
+                        onHide = { callbacks.onToggleFolderHidden(folder.key, true) }
+                    )
+                }
+            }
+        } else items(
             library.catalog.folders
                 .filterLocalFolders(query, library.catalog.mediaByUri)
                 .mapNotNull { it.filteredByLocalQuality(effectiveQualityFilter, library.catalog.mediaByUri, nowMs) },
