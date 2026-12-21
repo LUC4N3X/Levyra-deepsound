@@ -6,7 +6,7 @@ import org.junit.Test
 
 class GentleWakeSnoozeStoreTest {
     @Test
-    fun snoozeSurvivesANewProcessAndClears() {
+    fun snoozeIsReadBackFromStoredPreferencesAndClears() {
         val preferences = MemoryRadioPreferences()
         GentleWakeSnoozeStore(preferences).untilEpochMs = 1_800_000L
 
