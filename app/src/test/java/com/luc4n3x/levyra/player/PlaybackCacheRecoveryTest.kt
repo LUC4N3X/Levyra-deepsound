@@ -219,6 +219,23 @@ class PlaybackCacheRecoveryTest {
     }
 
     @Test
+    fun slowLiveRadioThatKeepsLoadingIsNotRestarted() {
+        val buffering = androidx.media3.common.Player.STATE_BUFFERING
+        assertFalse(liveRadioReconnectNeeded(buffering, bufferedBeforeMs = 4_000L, bufferedNowMs = 4_600L))
+        assertTrue(liveRadioReconnectNeeded(buffering, bufferedBeforeMs = 4_000L, bufferedNowMs = 4_000L))
+    }
+
+    @Test
+    fun closingTheAppKeepsTheServiceWhileLiveRadioReconnects() {
+        val ended = androidx.media3.common.Player.STATE_ENDED
+        val idle = androidx.media3.common.Player.STATE_IDLE
+        assertTrue(keepServiceAfterTaskRemoval(true, ended, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = true))
+        assertTrue(keepServiceAfterTaskRemoval(true, idle, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = true))
+        assertFalse(keepServiceAfterTaskRemoval(true, ended, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = false))
+        assertFalse(keepServiceAfterTaskRemoval(true, idle, playWhenReady = false, playbackExpected = false, reconnectingLiveRadio = true))
+    }
+
+    @Test
     fun liveRadioRetryBudgetResetsOnlyAfterStablePlayback() {
         val unset = androidx.media3.common.C.TIME_UNSET
         assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 52_000L, attempts = 2))
