@@ -251,9 +251,30 @@ class LocalEmbeddedTagWriterTest {
     }
 
     @Test
+    fun mp3V24PlainSizeIsNotCutAtZerosInsideTheFrame() {
+        val cover = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte()) +
+            ByteArray(239) { if (it in 111..114) 0 else 0x41 }
+        val apic = byteArrayOf(0) + "image/jpeg".toByteArray() + byteArrayOf(0, 3, 0) + cover
+        val plainApic = "APIC".toByteArray() + int32be(apic.size) + byteArrayOf(0, 0) + apic
+        val file = File.createTempFile("levyra-tag-check", ".mp3")
+        try {
+            file.writeBytes(
+                id3v24(concat(plainApic, textFrame("TPE1", "Kept artist"))) +
+                    byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+            )
+            assertEquals(256, apic.size)
+            assertTrue(LocalDeepTagReader.readEmbeddedArtwork(file).contentEquals(cover))
+            assertEquals("Kept artist", LocalDeepTagReader.readTagMap(file)["ARTIST"])
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test
     fun v24FramesWithLengthIndicatorAreRead() {
         val text = byteArrayOf(1, 0xFF.toByte(), 0xFE.toByte()) + "Title".toByteArray(StandardCharsets.UTF_16LE)
-        val payload = syncSafe(text.size) + text
+        val stored = byteArrayOf(1, 0xFF.toByte(), 0x00, 0xFE.toByte()) + "Title".toByteArray(StandardCharsets.UTF_16LE)
+        val payload = syncSafe(text.size) + stored
         val frame = "TIT2".toByteArray() + syncSafe(payload.size) + byteArrayOf(0, 3) + payload
         val file = File.createTempFile("levyra-tag-check", ".mp3")
         try {

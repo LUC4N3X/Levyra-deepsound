@@ -1079,7 +1079,8 @@ internal fun id3v24FrameSize(bytes: ByteArray, frameStart: Int, end: Int): Int {
         if (next > end) return false
         if (next + 4 > end) return true
         val nextId = String(bytes, next.toInt(), 4, Charsets.ISO_8859_1)
-        return nextId == "\u0000\u0000\u0000\u0000" || nextId.all { it in 'A'..'Z' || it in '0'..'9' }
+        if (nextId == "\u0000\u0000\u0000\u0000") return (next until end).all { bytes[it.toInt()] == 0.toByte() }
+        return nextId.all { it in 'A'..'Z' || it in '0'..'9' }
     }
     val size = when {
         plainOnly -> raw
