@@ -2548,7 +2548,10 @@ class PlaybackService : MediaLibraryService() {
         player: ExoPlayer
     ): com.luc4n3x.levyra.domain.Track? {
         if (target == null) {
-            if (attempts > 0) restoreSkipOrigin(origin, player)
+            if (attempts > 0) {
+                restoreSkipOrigin(origin, player)
+                if (autoAdvance) releaseAutoAdvancePlayback()
+            }
             return null
         }
         if (!autoAdvance && manualSkipWrappedToOrigin(origin, target, attempts)) {
@@ -2636,6 +2639,10 @@ class PlaybackService : MediaLibraryService() {
     private fun abandonAutoAdvance(target: com.luc4n3x.levyra.domain.Track, autoAdvance: Boolean) {
         if (!autoAdvance) return
         Timber.e("Background queue auto-advance gave up for %s", target.title)
+        releaseAutoAdvancePlayback()
+    }
+
+    private fun releaseAutoAdvancePlayback() {
         markPlaybackExpected(false, force = true)
         releasePlaybackWakeLock()
     }
