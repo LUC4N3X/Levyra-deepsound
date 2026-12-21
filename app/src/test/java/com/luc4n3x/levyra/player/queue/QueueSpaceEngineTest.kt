@@ -512,6 +512,30 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun switchingAwayFromAnUnreadSpaceKeepsItsSavedTracks() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        val storage = FakeQueueSpaceStorage(loadGate = gate)
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        storage.loadGateEnabled = false
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.loadFails = false
+        storage.loadGateEnabled = true
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.loadWaiting) yield()
+        engine.updatePosition(5_000L)
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals("b", engine.state.value.spaceId)
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun removalAfterASavedChangeIsSavedToo() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))

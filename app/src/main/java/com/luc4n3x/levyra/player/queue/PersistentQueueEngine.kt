@@ -392,7 +392,7 @@ class PersistentQueueEngine internal constructor(
                     if (latest !== outgoing && latest.spaceId == outgoing.spaceId) lateOutgoing = latest
                     undoRemoval = null
                     playNextIntent = null
-                    unreadQueue = null
+                    if (unreadQueue?.spaceId == target.spaceId) unreadQueue = null
                     target.toRuntimeSnapshot()
                         .copy(generation = maxOf(latest.generation, target.generation) + 1L)
                         .also { _state.value = it }
