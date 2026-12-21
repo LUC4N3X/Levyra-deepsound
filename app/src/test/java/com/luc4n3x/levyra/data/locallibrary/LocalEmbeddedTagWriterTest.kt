@@ -217,16 +217,42 @@ class LocalEmbeddedTagWriterTest {
     }
 
     @Test
-    fun mp3DropsTheLegacyTagWhenItCannotHoldTheText() {
+    fun mp3KeepsTheLegacyTagWhenItCannotHoldTheText() {
         val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
-        val legacy = "TAG".toByteArray(StandardCharsets.ISO_8859_1) + ByteArray(125)
+        val legacy = legacyTag(title = "Old title", artist = "Artist", genre = 17)
 
         val cyrillic = rewriteMp3(audio + legacy, edits(title = "Обійми", composer = ""))
         val latin = rewriteMp3(audio + legacy, edits(title = "Café", composer = ""))
 
-        assertTrue(cyrillic.takeLast(4).toByteArray().contentEquals(audio))
+        val kept = cyrillic.takeLast(128).toByteArray()
+        assertTrue(cyrillic.copyOfRange(cyrillic.size - 132, cyrillic.size - 128).contentEquals(audio))
+        assertEquals("TAG", kept.copyOfRange(0, 3).toString(StandardCharsets.ISO_8859_1))
+        assertTrue(kept.copyOfRange(3, 33).all { it == 0.toByte() })
+        assertEquals("Artist", kept.copyOfRange(33, 63).toString(StandardCharsets.ISO_8859_1).trimEnd('\u0000'))
+        assertEquals(17, kept[127].toInt())
         assertTrue(cyrillic.toString(StandardCharsets.UTF_8).contains("Обійми"))
         assertTrue(latin.takeLast(128).toByteArray().toString(StandardCharsets.ISO_8859_1).startsWith("TAGCafé"))
+    }
+
+    @Test
+    fun mp3LeavesUntouchedLegacyFieldsByteForByte() {
+        val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+        val legacy = legacyTag(title = "Old", artist = "A very long legacy artist nam", genre = 8, track = 5)
+        val loaded = edits(title = "Old", composer = "").copy(artist = "A very long legacy artist name kept in v2", trackNumber = "5/12")
+        val input = File.createTempFile("levyra-tag-input", ".mp3")
+        val output = File.createTempFile("levyra-tag-output", ".mp3")
+        try {
+            input.writeBytes(id3v23(textFrame("TIT2", "Old")) + audio + legacy)
+            val changed = loaded.copy(title = "New")
+            assertTrue(LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Mp3, changed, loaded = loaded).success)
+            val written = output.readBytes().takeLast(128).toByteArray()
+            assertTrue(written.copyOfRange(33, 63).contentEquals(legacy.copyOfRange(33, 63)))
+            assertTrue(written.copyOfRange(97, 128).contentEquals(legacy.copyOfRange(97, 128)))
+            assertEquals("New", written.copyOfRange(3, 33).toString(StandardCharsets.ISO_8859_1).trimEnd('\u0000'))
+        } finally {
+            input.delete()
+            output.delete()
+        }
     }
 
     @Test
@@ -313,6 +339,15 @@ class LocalEmbeddedTagWriterTest {
             input.delete()
             output.delete()
         }
+    }
+
+    private fun legacyTag(title: String, artist: String, genre: Int, track: Int = 0): ByteArray {
+        val tag = "TAG".toByteArray(StandardCharsets.ISO_8859_1) + ByteArray(125)
+        title.toByteArray(StandardCharsets.ISO_8859_1).copyInto(tag, 3)
+        artist.toByteArray(StandardCharsets.ISO_8859_1).copyInto(tag, 33)
+        if (track > 0) tag[126] = track.toByte()
+        tag[127] = genre.toByte()
+        return tag
     }
 
     private fun rewriteMp3(source: ByteArray, changed: LocalTagEdits): ByteArray {

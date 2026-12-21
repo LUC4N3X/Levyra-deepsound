@@ -344,6 +344,34 @@ class LocalTagEditorFormatsTest {
     }
 
     @Test
+    fun mediaChangedByAnotherAppIsNotOverwrittenOrRolledBack() {
+        val foreign = ByteArray(2_048) { 42 }
+        val target = temp(".mp3", foreign)
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a", ByteArray(8) { 1 }), temp(".b", ByteArray(8) { 2 })) {
+            attempts++
+            throw LocalMediaChangedException()
+        }
+
+        assertEquals(LocalReplaceOutcome.MediaChanged, outcome)
+        assertEquals(1, attempts)
+        assertArrayEquals(foreign, target.readBytes())
+    }
+
+    @Test
+    fun sameContentNeedsEveryByteAndTheSameLength() {
+        val bytes = ByteArray(200_000) { (it * 13).toByte() }
+        val expected = temp(".mp3", bytes)
+        val changed = bytes.copyOf().also { it[150_000] = (it[150_000] + 1).toByte() }
+
+        assertTrue(sameContent(bytes.inputStream(), expected))
+        assertFalse(sameContent(changed.inputStream(), expected))
+        assertFalse(sameContent(bytes.copyOf(199_999).inputStream(), expected))
+        assertFalse(sameContent((bytes + 0.toByte()).inputStream(), expected))
+    }
+
+    @Test
     fun failedRollbackIsReported() {
         val outcome = replaceWithRollback(temp(".a"), temp(".b")) { throw IOException("gone") }
 

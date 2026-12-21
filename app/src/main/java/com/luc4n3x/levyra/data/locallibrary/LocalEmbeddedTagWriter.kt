@@ -115,7 +115,7 @@ internal object LocalEmbeddedTagWriter {
 
             is Mp3Preparation.Ready -> {
                 val tag = buildId3Tag(preparation, edits, artwork)
-                val id3v1 = if (preparation.hasId3v1) rewriteId3v1(tail, edits) else ByteArray(0)
+                val id3v1 = if (preparation.hasId3v1) rewriteId3v1(tail, edits, unchanged) else ByteArray(0)
                 output.parentFile?.mkdirs()
                 output.outputStream().buffered().use { out ->
                     out.write(tag)
@@ -292,26 +292,33 @@ internal object LocalEmbeddedTagWriter {
             bytes[start + 2] == 'G'.code.toByte()
     }
 
-    private fun rewriteId3v1(original: ByteArray, edits: LocalTagEdits): ByteArray {
+    private fun rewriteId3v1(original: ByteArray, edits: LocalTagEdits, unchanged: Set<TagField>): ByteArray {
         if (original.size != 128) return original
-        val encoder = StandardCharsets.ISO_8859_1.newEncoder()
-        if (listOf(edits.title, edits.artist, edits.album, edits.year, edits.comment).any { !encoder.canEncode(it) }) {
-            return ByteArray(0)
-        }
         val out = original.copyOf()
-        writeFixedLatin1(out, 3, 30, edits.title)
-        writeFixedLatin1(out, 33, 30, edits.artist)
-        writeFixedLatin1(out, 63, 30, edits.album)
-        writeFixedLatin1(out, 93, 4, edits.year)
-        val track = edits.trackNumber.trim().toIntOrNull()?.coerceIn(0, 255) ?: 0
-        if (track > 0) {
-            writeFixedLatin1(out, 97, 28, edits.comment)
+        val hadTrack = out[125] == 0.toByte() && out[126] != 0.toByte()
+        val trackChanged = TagField.Track !in unchanged
+        val track = edits.trackNumber.trim().substringBefore('/').trim().toIntOrNull()?.takeIf { it in 1..255 } ?: 0
+        val hasTrack = if (trackChanged) track > 0 else hadTrack
+        if (TagField.Title !in unchanged) writeLegacyText(out, 3, 30, edits.title)
+        if (TagField.Artist !in unchanged) writeLegacyText(out, 33, 30, edits.artist)
+        if (TagField.Album !in unchanged) writeLegacyText(out, 63, 30, edits.album)
+        if (TagField.Year !in unchanged) writeLegacyText(out, 93, 4, edits.year)
+        if (TagField.Comment !in unchanged) writeLegacyText(out, 97, if (hasTrack) 28 else 30, edits.comment)
+        if (trackChanged && hasTrack) {
             out[125] = 0
             out[126] = track.toByte()
-        } else {
-            writeFixedLatin1(out, 97, 30, edits.comment)
+        } else if (trackChanged && hadTrack) {
+            out[126] = 0
         }
         return out
+    }
+
+    private fun writeLegacyText(target: ByteArray, offset: Int, length: Int, value: String) {
+        if (StandardCharsets.ISO_8859_1.newEncoder().canEncode(value.trim())) {
+            writeFixedLatin1(target, offset, length, value)
+        } else {
+            java.util.Arrays.fill(target, offset, offset + length, 0.toByte())
+        }
     }
 
     private fun writeFixedLatin1(target: ByteArray, offset: Int, length: Int, value: String) {
