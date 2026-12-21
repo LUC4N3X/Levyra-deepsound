@@ -63,6 +63,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.nio.charset.StandardCharsets
@@ -340,9 +342,12 @@ class AndroidAutoLibrary(
     suspend fun playableSelection(mediaItems: List<MediaItem>, startIndex: Int): MediaItem = withContext(Dispatchers.IO) {
         val index = startIndex.takeIf { it in mediaItems.indices } ?: 0
         val selectedId = mediaItems.getOrNull(index)?.mediaId.orEmpty()
+        if (mediaItems.size == 1 && !selectedId.startsWith(ID_RADIO_STATION_PREFIX) && !selectedId.startsWith(ID_LOCAL_TRACK_PREFIX)) {
+            return@withContext playableItem(mediaItems.single())
+        }
+        val request = selectionRequests.incrementAndGet()
         if (selectedId.startsWith(ID_RADIO_STATION_PREFIX)) return@withContext playableRadio(selectedId)
         if (selectedId.startsWith(ID_LOCAL_TRACK_PREFIX)) return@withContext playableLocal(selectedId)
-        if (mediaItems.size == 1) return@withContext playableItem(mediaItems.single())
         val tracks = mediaItems.map { item ->
             findTrack(item.mediaId)
                 ?: item.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
@@ -350,16 +355,16 @@ class AndroidAutoLibrary(
         }
         val selected = tracks[index]
         val ready = resolveAutoTrack(selected)
-        leaveAutoRadio()
-        val normalized = tracks.toMutableList().apply { this[index] = ready }.distinctBy(::playbackQueueIdentity)
-        val selectedIndex = normalized.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(ready) }
-        currentCoroutineContext().ensureActive()
-        queueEngine.replace(
-            tracks = normalized.toMutableList().apply { this[selectedIndex] = ready },
-            currentIndex = selectedIndex,
-            keepPlaybackModes = true,
-            radioEnabled = !ready.streamUrl.isLocalUri()
-        )
+        commitSelection(request) {
+            val normalized = tracks.toMutableList().apply { this[index] = ready }.distinctBy(::playbackQueueIdentity)
+            val selectedIndex = normalized.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(ready) }
+            queueEngine.replace(
+                tracks = normalized.toMutableList().apply { this[selectedIndex] = ready },
+                currentIndex = selectedIndex,
+                keepPlaybackModes = true,
+                radioEnabled = !ready.streamUrl.isLocalUri()
+            )
+        }
         buildPlaybackItem(ready)
     }
 
@@ -741,7 +746,25 @@ class AndroidAutoLibrary(
             .build()
     }
 
+    private val selectionRequests = java.util.concurrent.atomic.AtomicLong()
+    private val selectionMutex = Mutex()
+
+    private suspend fun ensureLatestSelection(request: Long) {
+        currentCoroutineContext().ensureActive()
+        if (request != selectionRequests.get()) throw CancellationException("Android Auto selection superseded")
+    }
+
+    private suspend fun commitSelection(request: Long, update: () -> Unit) {
+        selectionMutex.withLock {
+            ensureLatestSelection(request)
+            leaveAutoRadio()
+            ensureLatestSelection(request)
+            update()
+        }
+    }
+
     private suspend fun playableItem(mediaItem: MediaItem): MediaItem {
+        val request = selectionRequests.incrementAndGet()
         if (mediaItem.mediaId.startsWith(ID_RADIO_STATION_PREFIX)) return playableRadio(mediaItem.mediaId)
         if (mediaItem.mediaId.startsWith(ID_LOCAL_TRACK_PREFIX)) return playableLocal(mediaItem.mediaId)
         if (!mediaItem.mediaId.startsWith(ID_TRACK_PREFIX) && mediaItem.localConfiguration?.uri != null) return mediaItem
@@ -749,20 +772,21 @@ class AndroidAutoLibrary(
         val track = findTrack(mediaId)
             ?: mediaItem.mediaMetadata.extras?.getString(EXTRA_TRACK_PAYLOAD)?.let(TrackPayloadCodec::decode)
             ?: return mediaItem
-        leaveAutoRadio()
-        val queueSnapshot = queueEngine.state.value
-        val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
-        if (queueIndex >= 0) queueEngine.select(queueIndex, positionMs = 0L, rememberCurrent = true)
         val ready = resolveAutoTrack(track)
-        if (queueIndex >= 0) {
-            queueEngine.updateTrackAt(queueIndex, ready)
-        } else {
-            queueEngine.replace(
-                tracks = listOf(ready),
-                currentIndex = 0,
-                keepPlaybackModes = true,
-                radioEnabled = !ready.streamUrl.isLocalUri()
-            )
+        commitSelection(request) {
+            val queueSnapshot = queueEngine.state.value
+            val queueIndex = queueSnapshot.tracks.indexOfFirst { playbackQueueIdentity(it) == playbackQueueIdentity(track) }
+            if (queueIndex >= 0) {
+                queueEngine.select(queueIndex, positionMs = 0L, rememberCurrent = true)
+                queueEngine.updateTrackAt(queueIndex, ready)
+            } else {
+                queueEngine.replace(
+                    tracks = listOf(ready),
+                    currentIndex = 0,
+                    keepPlaybackModes = true,
+                    radioEnabled = !ready.streamUrl.isLocalUri()
+                )
+            }
         }
         return buildPlaybackItem(ready)
     }

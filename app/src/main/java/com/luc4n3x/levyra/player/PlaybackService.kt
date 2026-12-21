@@ -1728,7 +1728,6 @@ class PlaybackService : MediaLibraryService() {
                         val item = if (isForPlayback) {
                             val resolved = resolveQueueTrack(track)
                             queueEngine.updateTrackAt(snapshot.currentIndex, resolved)
-                            if (!isLocalPlaybackTrack(resolved)) prefetchServiceQueueNext()
                             LevyraMediaItemFactory.build(resolved)
                         } else {
                             LevyraMediaItemFactory.metadataOnly(track)
@@ -1738,7 +1737,15 @@ class PlaybackService : MediaLibraryService() {
                             0,
                             snapshot.positionMs.coerceAtLeast(0L)
                         )
-                    }.onSuccess(future::set).onFailure(future::setException)
+                    }.onSuccess { resumption ->
+                        future.set(resumption)
+                        if (isForPlayback) {
+                            withContext(Dispatchers.Main) {
+                                val resumed = queueEngine.state.value.currentTrack
+                                if (resumed != null && !isLocalPlaybackTrack(resumed)) prefetchServiceQueueNext()
+                            }
+                        }
+                    }.onFailure(future::setException)
                 }
                 return future
             }
@@ -2459,10 +2466,18 @@ class PlaybackService : MediaLibraryService() {
         val playIntent = captureRecoveryRequest()
         val origin = queueEngine.state.value
         var attempts = 0
+        var failedKey = ""
         while (true) {
-            val selected = withContext(Dispatchers.IO) {
-                selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+            if (attempts > 0) {
+                if (recoveryQueueKey() != failedKey) return
+                if (autoAdvance && !isPlaybackRecoveryExpected()) return
             }
+            val beforeSelection = recoveryQueueKey()
+            val stillOwned = { queue: PlaybackQueueSnapshot -> retryStillOwned(queue, attempts, failedKey, autoAdvance) }
+            val selected = withContext(Dispatchers.IO) {
+                selectSkipTarget(forward, respectRepeatOne && attempts == 0, stillOwned)
+            }
+            if (selected == null && recoveryQueueKey() != beforeSelection) return
             val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
             val selectionKey = recoveryQueueKey()
             val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
@@ -2471,11 +2486,16 @@ class PlaybackService : MediaLibraryService() {
                 advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
                 return
             }
+            failedKey = selectionKey
             attempts++
             if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
+
+    private fun retryStillOwned(queue: PlaybackQueueSnapshot, attempts: Int, failedKey: String, autoAdvance: Boolean): Boolean =
+        attempts == 0 ||
+            (recoveryQueueKey(queue) == failedKey && (!autoAdvance || isPlaybackRecoveryExpected()))
 
     private fun beginAutoAdvanceSuppression(): Long {
         val generation = ++autoAdvanceSuppressionGeneration
@@ -2521,6 +2541,11 @@ class PlaybackService : MediaLibraryService() {
         player: ExoPlayer
     ): Boolean {
         if (autoAdvance) {
+            if (shouldTryNextAutoAdvanceTarget(attempts, isPlaybackRecoveryExpected(), hasInternetCapableNetwork())) {
+                Timber.w("Background queue auto-advance skipped unavailable %s", target.title)
+                return false
+            }
+            restoreSkipOrigin(origin, player)
             abandonAutoAdvance(target, autoAdvance = true)
             return true
         }
@@ -2537,7 +2562,10 @@ class PlaybackService : MediaLibraryService() {
         player: ExoPlayer
     ): com.luc4n3x.levyra.domain.Track? {
         if (target == null) {
-            if (attempts > 0) restoreSkipOrigin(origin, player)
+            if (attempts > 0) {
+                restoreSkipOrigin(origin, player)
+                if (autoAdvance) releaseAutoAdvancePlayback()
+            }
             return null
         }
         if (!autoAdvance && manualSkipWrappedToOrigin(origin, target, attempts)) {
@@ -2568,7 +2596,11 @@ class PlaybackService : MediaLibraryService() {
         return true
     }
 
-    private suspend fun selectSkipTarget(forward: Boolean, respectRepeatOne: Boolean): com.luc4n3x.levyra.domain.Track? {
+    private suspend fun selectSkipTarget(
+        forward: Boolean,
+        respectRepeatOne: Boolean,
+        owned: (PlaybackQueueSnapshot) -> Boolean
+    ): com.luc4n3x.levyra.domain.Track? {
         if (queueEngine.state.value.tracks.isEmpty()) {
             queueEngine.restore(
                 fallbackTracks = emptyList(),
@@ -2577,8 +2609,8 @@ class PlaybackService : MediaLibraryService() {
                 fallbackRadioEnabled = true
             )
         }
-        val selected = if (forward) queueEngine.next(respectRepeatOne) else queueEngine.previous()
-        if (selected != null || !forward) return selected
+        val selected = if (forward) queueEngine.nextIf(owned, respectRepeatOne) else queueEngine.previous()
+        if (selected != null || !forward || !owned(queueEngine.state.value)) return selected
         return expandRadioForSkip()
     }
 
@@ -2625,6 +2657,10 @@ class PlaybackService : MediaLibraryService() {
     private fun abandonAutoAdvance(target: com.luc4n3x.levyra.domain.Track, autoAdvance: Boolean) {
         if (!autoAdvance) return
         Timber.e("Background queue auto-advance gave up for %s", target.title)
+        releaseAutoAdvancePlayback()
+    }
+
+    private fun releaseAutoAdvancePlayback() {
         markPlaybackExpected(false, force = true)
         releasePlaybackWakeLock()
     }
@@ -4790,10 +4826,8 @@ class PlaybackService : MediaLibraryService() {
         releasePlaybackWakeLock()
     }
 
-    private fun recoveryQueueKey(): String {
-        val queue = queueEngine.state.value
-        return "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
-    }
+    private fun recoveryQueueKey(queue: PlaybackQueueSnapshot = queueEngine.state.value): String =
+        "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
 
     private fun captureRecoveryRequest(): PlaybackRecoveryRequest =
         playbackRecoveryGuard.capture(recoveryQueueKey())
@@ -5413,7 +5447,7 @@ class PlaybackService : MediaLibraryService() {
         block: suspend () -> List<MediaItem>
     ): ListenableFuture<List<MediaItem>> {
         val future = SettableFuture.create<List<MediaItem>>()
-        serviceScope.launch(Dispatchers.IO) {
+        val job = serviceScope.launch(Dispatchers.IO) {
             val items = runCatching { block() }
                 .getOrElse { error ->
                     Timber.w(error, "Android Auto media item resolve failed")
@@ -5422,6 +5456,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             future.set(items)
         }
+        future.addListener({ if (future.isCancelled) job.cancel() }, com.google.common.util.concurrent.MoreExecutors.directExecutor())
         return future
     }
 
@@ -5492,6 +5527,11 @@ internal class WatchdogRecoveryAllowance(private val limit: Int = WATCHDOG_RECOV
         used = 0
     }
 }
+
+internal const val AUTO_ADVANCE_RESOLVE_ATTEMPTS = 5
+
+internal fun shouldTryNextAutoAdvanceTarget(attempts: Int, playbackExpected: Boolean, hasInternet: Boolean): Boolean =
+    playbackExpected && hasInternet && attempts < AUTO_ADVANCE_RESOLVE_ATTEMPTS
 
 internal fun shouldDeferWatchdogForConnectivity(localPlayback: Boolean, hasInternet: Boolean): Boolean =
     !localPlayback && !hasInternet
