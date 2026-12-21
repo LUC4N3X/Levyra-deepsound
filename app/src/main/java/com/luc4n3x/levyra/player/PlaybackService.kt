@@ -389,7 +389,6 @@ class PlaybackService : MediaLibraryService() {
         private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
         private const val WATCHDOG_INTERVAL_MS = 5_000L
         private const val LIVE_RADIO_STALE_PAUSE_MS = 20_000L
-        private const val LIVE_RADIO_STABLE_MS = 10_000L
         private const val WATCHDOG_STALL_TIMEOUT_MS = 15_000L
         private const val MAX_TRANSITION_LOOKAHEAD_MS = 20_000L
         private const val AUTOMIX_LOOKAHEAD_MS = 75_000L
@@ -1500,6 +1499,8 @@ class PlaybackService : MediaLibraryService() {
                 if (playbackState == Player.STATE_READY && player.playWhenReady) {
                     playbackFailureGuard.onHealthyPlayback()
                     if (liveRadioReadyAtMs == C.TIME_UNSET) liveRadioReadyAtMs = SystemClock.elapsedRealtime()
+                } else {
+                    settleLiveRadioStability()
                 }
                 if (playbackState != Player.STATE_ENDED) {
                     endAutoAdvanceSuppression()
@@ -4802,15 +4803,20 @@ class PlaybackService : MediaLibraryService() {
         return true
     }
 
+    private fun settleLiveRadioStability() {
+        liveRadioReconnectAttempts = liveRadioAttemptsAfterLeavingReady(
+            liveRadioReadyAtMs,
+            SystemClock.elapsedRealtime(),
+            liveRadioReconnectAttempts
+        )
+        liveRadioReadyAtMs = C.TIME_UNSET
+    }
+
     private fun reconnectLiveRadioWithoutUi(player: ExoPlayer) {
         if (uiRecoveryAvailable || !player.playWhenReady || liveRadioReconnectJob?.isActive == true) return
         if (_gentleWakeRuntimeStateFlow.value.active) return
         val mediaId = player.currentMediaItem?.mediaId ?: return
-        val readyAtMs = liveRadioReadyAtMs
-        liveRadioReadyAtMs = C.TIME_UNSET
-        if (readyAtMs != C.TIME_UNSET && SystemClock.elapsedRealtime() - readyAtMs >= LIVE_RADIO_STABLE_MS) {
-            liveRadioReconnectAttempts = 0
-        }
+        settleLiveRadioStability()
         liveRadioReconnectJob = serviceScope.launch {
             while (awaitRecoveryConnectivity(localPlayback = false)) Unit
             val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts++)
@@ -4822,6 +4828,7 @@ class PlaybackService : MediaLibraryService() {
             acquirePlaybackWakeLock()
             delay(delayMs)
             if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
+            if (player.playbackState != Player.STATE_IDLE && player.playbackState != Player.STATE_ENDED) return@launch
             _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
             player.stop()
             player.seekToDefaultPosition()
@@ -5526,6 +5533,10 @@ private object LiveRadioLoadErrorHandlingPolicy : LoadErrorHandlingPolicy {
 }
 
 internal const val LIVE_RADIO_LOAD_RETRIES = 2
+internal const val LIVE_RADIO_STABLE_MS = 10_000L
+
+internal fun liveRadioAttemptsAfterLeavingReady(readyAtMs: Long, nowMs: Long, attempts: Int): Int =
+    if (readyAtMs != C.TIME_UNSET && nowMs - readyAtMs >= LIVE_RADIO_STABLE_MS) 0 else attempts
 internal const val LIVE_RADIO_READ_TIMEOUT_SECONDS = 15L
 
 internal fun liveRadioLoadRetryDelayMs(error: Throwable, errorCount: Int): Long =

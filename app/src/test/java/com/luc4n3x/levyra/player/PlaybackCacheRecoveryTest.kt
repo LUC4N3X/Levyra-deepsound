@@ -211,6 +211,14 @@ class PlaybackCacheRecoveryTest {
     }
 
     @Test
+    fun liveRadioRetryBudgetResetsOnlyAfterStablePlayback() {
+        val unset = androidx.media3.common.C.TIME_UNSET
+        assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 52_000L, attempts = 2))
+        assertEquals(0, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 50_000L + LIVE_RADIO_STABLE_MS, attempts = 2))
+        assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = unset, nowMs = 120_000L, attempts = 2))
+    }
+
+    @Test
     fun cronetConnectionResetIsTransientForStreamResumeAndLoadRetries() {
         val cronetReset = cronetReadFailure("net::ERR_CONNECTION_RESET")
         assertTrue(isTransientStreamTransportFailure(cronetReset))
