@@ -12,6 +12,16 @@ import org.junit.Test
 
 class OfflineAudioExporterTest {
     @Test
+    fun taggingFailureKeepsOnlyAudioThatIsItselfValid() {
+        assertTrue(offlineTagFailureKeepsAudio(null))
+        assertTrue(offlineTagFailureKeepsAudio("moov_rebuild_failed"))
+        assertTrue(offlineTagFailureKeepsAudio("input_too_large"))
+        assertFalse(offlineTagFailureKeepsAudio("moov_missing"))
+        assertFalse(offlineTagFailureKeepsAudio("invalid_mp4"))
+        assertFalse(offlineTagFailureKeepsAudio("input_empty"))
+    }
+
+    @Test
     fun offlineExportAcceptsOnlyMp4AudioSources() {
         assertTrue(isMp4AudioExportUrl("https://rr.googlevideo.com/videoplayback?mime=audio%2Fmp4&itag=140"))
         assertTrue(isMp4AudioExportUrl("https://example.com/track.m4a?token=abc"))

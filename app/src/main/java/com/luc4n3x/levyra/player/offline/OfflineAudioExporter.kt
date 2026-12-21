@@ -1623,6 +1623,10 @@ class OfflineAudioExporter(
             Timber.w(error, "Offline metadata embedding failed")
             null
         }
+        if (!offlineTagFailureKeepsAudio(tagResult?.reason)) {
+            output.delete()
+            throw IOException("Unable to embed M4A metadata: ${tagResult?.reason}")
+        }
         return if (tagResult?.success == true && output.exists() && output.length() > 0L) {
             PreparedAudioFile(output, fileName, container, fileMetadataEmbedded = true)
         } else {
@@ -2343,3 +2347,7 @@ private data class AudioContainer(
     val mimeType: String,
     val supportsEmbeddedMetadata: Boolean
 )
+
+internal fun offlineTagFailureKeepsAudio(reason: String?): Boolean = reason !in UNUSABLE_M4A_TAG_REASONS
+
+private val UNUSABLE_M4A_TAG_REASONS = setOf("input_missing", "input_empty", "invalid_mp4", "moov_missing")
