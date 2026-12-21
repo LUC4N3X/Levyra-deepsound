@@ -12,6 +12,7 @@ import java.util.Locale
 
 internal const val LIVE_RADIO_PLAYLIST_MAX_BYTES = 64 * 1024
 internal const val LIVE_RADIO_PLAYLIST_MAX_DEPTH = 3
+internal const val LIVE_RADIO_SNIFF_BYTES = 64
 
 private val liveRadioPlaylistContentTypes = setOf(
     "audio/x-scpls",
@@ -69,6 +70,47 @@ internal fun liveRadioPlaylistStreamUrl(body: String, baseUrl: String): String? 
         .firstOrNull { it != baseUrl && RadioUrlPolicy.isAllowed(it) }
 }
 
+internal fun isGenericLiveRadioType(contentType: String?): Boolean {
+    val type = contentType?.substringBefore(';')?.trim()?.lowercase(Locale.ROOT).orEmpty()
+    return type.isEmpty() || type == "application/octet-stream" || type == "binary/octet-stream" || type == "text/plain"
+}
+
+internal fun looksLikeLiveRadioPlaylist(prefix: ByteArray): Boolean {
+    val text = String(prefix, Charsets.UTF_8).removePrefix("\uFEFF").trimStart()
+    return text.startsWith("#EXTM3U", ignoreCase = true) || text.startsWith("[playlist]", ignoreCase = true)
+}
+
+internal class LiveRadioPrefixReader(private val upstream: (ByteArray, Int, Int) -> Int) {
+    private var prefix = ByteArray(0)
+    private var position = 0
+
+    fun peek(count: Int): ByteArray {
+        val buffer = ByteArray(count)
+        var total = 0
+        while (total < count) {
+            val read = upstream(buffer, total, count - total)
+            if (read == C.RESULT_END_OF_INPUT) break
+            total += read
+        }
+        prefix = buffer.copyOf(total)
+        position = 0
+        return prefix
+    }
+
+    fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        if (position >= prefix.size || length == 0) return upstream(buffer, offset, length)
+        val count = minOf(length, prefix.size - position)
+        System.arraycopy(prefix, position, buffer, offset, count)
+        position += count
+        return count
+    }
+
+    fun clear() {
+        prefix = ByteArray(0)
+        position = 0
+    }
+}
+
 @UnstableApi
 internal class LiveRadioPlaylistDataSource(private val upstream: DataSource) : DataSource {
 
@@ -80,7 +122,10 @@ internal class LiveRadioPlaylistDataSource(private val upstream: DataSource) : D
         upstream.addTransferListener(transferListener)
     }
 
+    private val reader = LiveRadioPrefixReader { buffer, offset, length -> upstream.read(buffer, offset, length) }
+
     override fun open(dataSpec: DataSpec): Long {
+        reader.clear()
         if (dataSpec.position != 0L) return upstream.open(dataSpec)
         var spec = dataSpec
         repeat(LIVE_RADIO_PLAYLIST_MAX_DEPTH) {
@@ -91,8 +136,15 @@ internal class LiveRadioPlaylistDataSource(private val upstream: DataSource) : D
                 upstream.close()
                 throw LiveRadioHlsManifestException(url)
             }
-            if (!isLiveRadioPlaylistResponse(url, contentType)) return length
-            val body = try { readBounded() } finally { upstream.close() }
+            val body = if (isLiveRadioPlaylistResponse(url, contentType)) {
+                try { readBounded(ByteArray(0)) } finally { upstream.close() }
+            } else {
+                if (!isGenericLiveRadioType(contentType)) return length
+                val prefix = reader.peek(LIVE_RADIO_SNIFF_BYTES)
+                if (!looksLikeLiveRadioPlaylist(prefix)) return length
+                reader.clear()
+                try { readBounded(prefix) } finally { upstream.close() }
+            }
             if (isHlsManifest(body)) throw LiveRadioHlsManifestException(url)
             val next = liveRadioPlaylistStreamUrl(body, url)
                 ?: throw IOException("Live radio playlist has no playable entry")
@@ -105,19 +157,21 @@ internal class LiveRadioPlaylistDataSource(private val upstream: DataSource) : D
         throw IOException("Live radio playlist nesting exceeds $LIVE_RADIO_PLAYLIST_MAX_DEPTH levels")
     }
 
-    override fun read(buffer: ByteArray, offset: Int, length: Int): Int = upstream.read(buffer, offset, length)
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int = reader.read(buffer, offset, length)
 
     override fun getUri(): Uri? = upstream.uri
 
     override fun getResponseHeaders(): Map<String, List<String>> = upstream.responseHeaders
 
     override fun close() {
+        reader.clear()
         upstream.close()
     }
 
-    private fun readBounded(): String {
+    private fun readBounded(initial: ByteArray): String {
         val buffer = ByteArray(LIVE_RADIO_PLAYLIST_MAX_BYTES)
-        var total = 0
+        initial.copyInto(buffer)
+        var total = initial.size
         while (total < buffer.size) {
             val read = upstream.read(buffer, total, buffer.size - total)
             if (read == C.RESULT_END_OF_INPUT) break

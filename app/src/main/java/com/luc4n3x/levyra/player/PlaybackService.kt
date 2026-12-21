@@ -1556,7 +1556,11 @@ class PlaybackService : MediaLibraryService() {
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
                     markPlaybackExpected(false, force = true)
                     releasePlaybackWakeLock()
-                    if (isRecoverableLiveRadioErrorCode(error.errorCode)) reconnectLiveRadioWithoutUi(player)
+                    if (isRecoverableLiveRadioErrorCode(error.errorCode)) {
+                        reconnectLiveRadioWithoutUi(player)
+                    } else {
+                        liveRadioReconnectJob?.cancel()
+                    }
                 } else if (rejectPreferredLocalStream(player.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty())) {
                     scheduleServiceRecovery(error)
                 } else if (
@@ -4820,7 +4824,7 @@ class PlaybackService : MediaLibraryService() {
         liveRadioReconnectJob = serviceScope.launch {
             while (awaitRecoveryConnectivity(localPlayback = false)) Unit
             if (!liveRadioReconnectNeeded(player.playbackState)) return@launch
-            val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts++)
+            val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts)
             if (delayMs == null) {
                 Timber.w("Live radio reconnection exhausted")
                 player.pause()
@@ -4830,6 +4834,7 @@ class PlaybackService : MediaLibraryService() {
             delay(delayMs)
             if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
             if (!liveRadioReconnectNeeded(player.playbackState)) return@launch
+            liveRadioReconnectAttempts++
             _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
             player.stop()
             player.seekToDefaultPosition()
