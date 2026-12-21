@@ -211,6 +211,14 @@ class PlaybackCacheRecoveryTest {
     }
 
     @Test
+    fun liveRadioReconnectsAStalledStationButNotARecoveredOne() {
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_BUFFERING))
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_IDLE))
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_ENDED))
+        assertFalse(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_READY))
+    }
+
+    @Test
     fun liveRadioRetryBudgetResetsOnlyAfterStablePlayback() {
         val unset = androidx.media3.common.C.TIME_UNSET
         assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 52_000L, attempts = 2))
