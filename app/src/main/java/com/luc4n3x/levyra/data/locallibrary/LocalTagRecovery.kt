@@ -79,10 +79,10 @@ internal class LocalTagRecovery(
             }
             try {
                 when (open(uri).use { replacementState(it, source, edited) }) {
-                    ReplacementState.Complete -> removeSession(session)
+                    ReplacementState.Complete -> requireRemoved(session)
                     ReplacementState.Interrupted -> {
                         write(uri, source)
-                        removeSession(session)
+                        requireRemoved(session)
                     }
                     ReplacementState.Unknown -> {
                         Timber.w("Local tag backup kept: the media file changed since")
@@ -146,8 +146,12 @@ internal class LocalTagRecovery(
         fun removeSession(session: File): Boolean {
             val target = File(session, TARGET_NAME)
             if (target.exists() && !target.delete()) return false
-            session.deleteRecursively()
-            return true
+            return session.deleteRecursively()
+        }
+
+        @Throws(IOException::class)
+        fun requireRemoved(session: File) {
+            if (!removeSession(session)) throw IOException("recovery_cleanup_failed")
         }
 
         @Throws(IOException::class)

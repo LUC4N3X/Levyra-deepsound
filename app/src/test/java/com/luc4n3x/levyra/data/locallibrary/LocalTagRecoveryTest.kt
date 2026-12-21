@@ -149,6 +149,20 @@ class LocalTagRecoveryTest {
         assertArrayEquals(original, media.readBytes())
     }
 
+    @Test
+    fun finishedSessionThatCannotBeRemovedIsReported() {
+        val session = interruptedReplacement()
+        media.writeBytes(edited)
+        val folder = session.source.parentFile!!
+        folder.setWritable(false)
+        try {
+            assumeFalse(folder.canWrite())
+            assertEquals(setOf(TARGET), recover().keys)
+        } finally {
+            folder.setWritable(true)
+        }
+    }
+
     private fun interruptedReplacement(): LocalTagRecovery.Session {
         val session = recovery.begin(".mp3")
         session.source.writeBytes(original)
