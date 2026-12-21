@@ -392,6 +392,7 @@ class PersistentQueueEngine internal constructor(
                     if (latest !== outgoing && latest.spaceId == outgoing.spaceId) lateOutgoing = latest
                     undoRemoval = null
                     playNextIntent = null
+                    unreadQueue = null
                     target.toRuntimeSnapshot()
                         .copy(generation = maxOf(latest.generation, target.generation) + 1L)
                         .also { _state.value = it }
@@ -489,6 +490,7 @@ class PersistentQueueEngine internal constructor(
         runCatching { store.save(snapshot.toPersistent()) }
             .onFailure { Timber.w(it, "Queue space save failed") }
             .getOrDefault(false)
+            .also { saved -> if (saved) retireUnreadQueue(snapshot.spaceId) }
     }
 
     fun clear(): PlaybackQueueSnapshot = mutate(structural = true, immediatePersist = true) { current ->
@@ -1024,7 +1026,9 @@ class PersistentQueueEngine internal constructor(
         }
         val nextTracks = prepared.tracks.toMutableList().apply { addAll(insertionIndex, additions) }
         tombstones.markAutomatic(prepared.spaceId, additions)
-        rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex)
+        val rebuilt = rebuildAfterStructureChange(prepared, nextTracks, prepared.currentIndex)
+        if (isUnreadFallback(current)) unreadQueue = UnreadQueue(current.spaceId, rebuilt.identities())
+        rebuilt
     }
 
     fun rejectedAutomaticKeys(): Set<String> = synchronized(lock) {
@@ -1080,6 +1084,7 @@ class PersistentQueueEngine internal constructor(
         val snapshot = _state.value
         if (isUnreadFallback(snapshot)) return@withLock
         runCatchingPreservingCancellation { store.save(snapshot.toPersistent()) }
+            .onSuccess { saved -> if (saved) retireUnreadQueue(snapshot.spaceId) }
             .onFailure { Timber.w(it, "Persistent queue save failed") }
     }
 
@@ -1144,6 +1149,10 @@ class PersistentQueueEngine internal constructor(
                     .onFailure { Timber.w(it, "Persistent queue position save failed") }
             }
         }
+    }
+
+    private fun retireUnreadQueue(spaceId: String) {
+        if (unreadQueue?.spaceId == spaceId) unreadQueue = null
     }
 
     private fun isUnreadFallback(snapshot: PlaybackQueueSnapshot): Boolean {

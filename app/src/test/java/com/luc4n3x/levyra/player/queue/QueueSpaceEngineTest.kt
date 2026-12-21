@@ -476,6 +476,59 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun radioAdditionsAfterAFailedRestoreKeepTheSavedQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 1, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        assertEquals(listOf("fallback", "radio"), engine.appendRadioTracks(listOf(track("radio"))).tracks.map { it.id })
+        dispatcher.runAll()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun spaceReadAfterAFailedRestoreSavesItsChanges() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("1")), 0, 0L)
+        storage.loadFails = false
+
+        engine.switchSpace("b")
+        engine.switchSpace("a")
+        val saves = storage.saveCount
+        engine.flush()
+
+        assertEquals(saves + 1, storage.saveCount)
+    }
+
+    @Test
+    fun removalAfterASavedChangeIsSavedToo() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("x")), 0, 0L)
+
+        engine.addLast(track("y"))
+        engine.flush()
+        engine.remove(1)
+        engine.flush()
+
+        assertEquals(listOf("x"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
     fun shuffleDoesNotReplayTracksAfterTheQueueChanges() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(
