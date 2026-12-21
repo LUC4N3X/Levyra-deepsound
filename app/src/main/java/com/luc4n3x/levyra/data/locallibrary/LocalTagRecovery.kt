@@ -1,29 +1,42 @@
 package com.luc4n3x.levyra.data.locallibrary
 
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.RandomAccessFile
 import java.util.UUID
 import timber.log.Timber
 
-internal class LocalTagRecovery(private val directory: File) {
-    class Session(private val directory: File, extension: String) {
+internal class LocalTagRecovery(
+    private val directory: File,
+    private val syncDirectory: (File) -> Unit = ::fsyncDirectory
+) {
+    class Session(
+        private val directory: File,
+        extension: String,
+        private val syncDirectory: (File) -> Unit
+    ) {
         val source = File(directory, "$SOURCE_NAME$extension")
         val edited = File(directory, "$EDITED_NAME$extension")
 
         @Throws(IOException::class)
         fun markReplacing(uri: String) {
+            RandomAccessFile(edited, "rw").use { it.fd.sync() }
             val pending = File(directory, "$TARGET_NAME.tmp")
             FileOutputStream(pending).use { output ->
                 output.write(uri.toByteArray(Charsets.UTF_8))
                 output.fd.sync()
             }
             if (!pending.renameTo(File(directory, TARGET_NAME))) throw IOException("recovery_marker_failed")
+            syncDirectory(directory)
         }
 
         fun discard() {
-            directory.deleteRecursively()
+            removeSession(directory)
         }
     }
 
@@ -31,7 +44,9 @@ internal class LocalTagRecovery(private val directory: File) {
     fun begin(extension: String): Session {
         val session = File(directory, UUID.randomUUID().toString())
         if (!session.mkdirs()) throw IOException("recovery_directory_failed")
-        return Session(session, extension)
+        syncDirectory(directory)
+        directory.parentFile?.let(syncDirectory)
+        return Session(session, extension, syncDirectory)
     }
 
     fun recover(
@@ -45,16 +60,20 @@ internal class LocalTagRecovery(private val directory: File) {
                 session.deleteRecursively()
                 return@forEach
             }
+            val files = session.listFiles().orEmpty()
+            val source = files.firstOrNull { it.name.startsWith(SOURCE_NAME) }
+            val edited = files.firstOrNull { it.name.startsWith(EDITED_NAME) }
+            if (source == null || edited == null) {
+                removeSession(session)
+                return@forEach
+            }
             val uri = target.readText()
             try {
-                val files = session.listFiles().orEmpty()
-                val source = files.first { it.name.startsWith(SOURCE_NAME) }
-                val edited = files.first { it.name.startsWith(EDITED_NAME) }
                 when (open(uri).use { replacementState(it, source, edited) }) {
-                    ReplacementState.Complete -> session.deleteRecursively()
+                    ReplacementState.Complete -> removeSession(session)
                     ReplacementState.Interrupted -> {
                         write(uri, source)
-                        session.deleteRecursively()
+                        removeSession(session)
                     }
                     ReplacementState.Unknown -> Timber.w("Local tag backup kept: the media file changed since")
                 }
@@ -104,6 +123,26 @@ internal class LocalTagRecovery(private val directory: File) {
     }
 
     private companion object {
+        fun removeSession(session: File) {
+            val target = File(session, TARGET_NAME)
+            if (target.exists() && !target.delete()) return
+            session.deleteRecursively()
+        }
+
+        @Throws(IOException::class)
+        fun fsyncDirectory(directory: File) {
+            try {
+                val descriptor = Os.open(directory.path, OsConstants.O_RDONLY, 0)
+                try {
+                    Os.fsync(descriptor)
+                } finally {
+                    Os.close(descriptor)
+                }
+            } catch (error: ErrnoException) {
+                if (error.errno != OsConstants.EINVAL) throw IOException(error)
+            }
+        }
+
         const val SOURCE_NAME = "source"
         const val EDITED_NAME = "edited"
         const val TARGET_NAME = "target"

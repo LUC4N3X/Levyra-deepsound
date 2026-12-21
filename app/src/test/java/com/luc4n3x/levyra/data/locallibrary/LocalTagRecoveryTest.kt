@@ -17,7 +17,8 @@ class LocalTagRecoveryTest {
     private val edited = ByteArray(210_000) { (it * 11).toByte() }
     private val media by lazy { folder.newFile("song.mp3") }
     private val backups by lazy { File(folder.root, "backups") }
-    private val recovery by lazy { LocalTagRecovery(backups) }
+    private val synced = mutableListOf<Pair<File, Boolean>>()
+    private val recovery by lazy { LocalTagRecovery(backups) { synced += it to File(it, "target").isFile } }
 
     @Test
     fun interruptedReplacementIsRestoredFromTheBackup() {
@@ -77,11 +78,29 @@ class LocalTagRecoveryTest {
         assertTrue(backups.listFiles().orEmpty().isEmpty())
     }
 
-    private fun interruptedReplacement() {
+    @Test
+    fun markerIsSyncedToDiskBeforeTheMediaIsReplaced() {
+        val session = interruptedReplacement()
+
+        assertTrue(synced.contains(session.source.parentFile to true))
+    }
+
+    @Test
+    fun cleanupStoppedHalfwayDoesNotBlockLaterRecoveries() {
+        val session = interruptedReplacement()
+        media.writeBytes(edited)
+        session.source.delete()
+
+        assertTrue(recover().isEmpty())
+        assertTrue(backups.listFiles().orEmpty().isEmpty())
+    }
+
+    private fun interruptedReplacement(): LocalTagRecovery.Session {
         val session = recovery.begin(".mp3")
         session.source.writeBytes(original)
         session.edited.writeBytes(edited)
         session.markReplacing(TARGET)
+        return session
     }
 
     private fun recover(): Map<String, Exception> =
