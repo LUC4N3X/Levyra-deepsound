@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.player.offline.work
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -544,6 +545,7 @@ class OfflineExportWorker(
     }
 }
 
-internal fun isForegroundStartRefusal(error: IllegalStateException): Boolean = error !is CancellationException
+internal fun isForegroundStartRefusal(error: IllegalStateException): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && error is ForegroundServiceStartNotAllowedException
 
 internal class OfflineForegroundRefusedException(cause: IllegalStateException) : Exception(cause)
