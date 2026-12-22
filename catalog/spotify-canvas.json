@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T00:37:32Z",
+  "generatedAt": "2026-12-22T06:30:32Z",
   "items": [
     {
       "song": "Victory Lap (feat. Shiva, Geolier)",
@@ -341,7 +341,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe (Deluxe Edition)",
+      "album": "Under The Mistletoe",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -565,7 +565,7 @@
     {
       "song": "Mistletoe",
       "artist": "Justin Bieber",
-      "album": "Under The Mistletoe",
+      "album": "Under The Mistletoe (Deluxe Edition)",
       "url": "https://canvaz.scdn.co/upload/licensor/7JGwF0zhX9oItt9901OvB5/video/fdad1192d6504562ad65445226732137.cnvs.mp4",
       "scope": "track"
     },
@@ -1264,7 +1264,7 @@
     },
     {
       "song": "Nada Pra Fazer (Casa das P*)",
-      "artist": "MC GP, Mc Negão Original, MC Ryan SP, Mc Dena, MC Meno K, Brenninho VJ, MC Jvila, Vulgo FK, Aaron Modesto, DJ Glenner",
+      "artist": "MC GP, MC Meno K, Mc Dena, Aaron Modesto, Brenninho VJ, MC Jvila, Vulgo FK, DJ Glenner, Dj Daltin no Beat, DJ Menor PR",
       "album": "Nada Pra Fazer (Casa das P*)",
       "url": "https://canvaz.scdn.co/upload/licensor/3ZBqv9LoqAZkFanJh73zcz/video/4c1f7a08f307498f996aa4d64c513716.cnvs.mp4",
       "scope": "track"
@@ -1307,7 +1307,7 @@
     {
       "song": "Apaga Apaga Apaga - Ao Vivo",
       "artist": "Danilo e Davi",
-      "album": "Aliança - Vol.1 (Ao Vivo)",
+      "album": "Toma Essa Verdade (Ao Vivo)",
       "url": "https://canvaz.scdn.co/upload/artist/5DaqVKaxeqDbJuxaIP9m4u/video/8767a0a0562743aab07a11722bb13ea6.cnvs.mp4",
       "scope": "track"
     },
@@ -3549,6 +3549,13 @@
       "artist": "Alex Crichton",
       "album": "What If I Call",
       "url": "https://canvaz.scdn.co/upload/artist/25JtC3l1STnE2GptoHKXdD/video/b1d075219d474d5898798e0581ab17b6.cnvs.mp4",
+      "scope": "track"
+    },
+    {
+      "song": "The One That Got Away",
+      "artist": "Katy Perry",
+      "album": "Teenage Dream",
+      "url": "https://canvaz.scdn.co/upload/artist/6jJ0s89eD6GaHleKKya26X/video/f374d8ce515d475489868ec09202c9a1.cnvs.mp4",
       "scope": "track"
     },
     {
