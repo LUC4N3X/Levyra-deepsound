@@ -607,6 +607,10 @@ class PlaybackService : MediaLibraryService() {
         @Volatile
         private var uiRecoveryAvailable = false
 
+        @Volatile
+        var sleepTimerPauses = 0
+            private set
+
         fun setUiRecoveryAvailable(available: Boolean) {
             uiRecoveryAvailable = available
             if (available) return
@@ -4119,6 +4123,7 @@ class PlaybackService : MediaLibraryService() {
         applySleepTimbreSoftness(0f)
         applySleepFadeVolume(1f)
         cancelQueueTransition()
+        sleepTimerPauses++
         mediaSession?.player?.pause()
     }
 

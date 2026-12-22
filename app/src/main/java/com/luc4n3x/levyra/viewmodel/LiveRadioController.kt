@@ -298,13 +298,14 @@ internal class LiveRadioController(
         host.streamRecoveryJob?.cancel()
         host.streamRecoveryJob = scope.launch {
             var seenPlaying = player.playWhenReady
-            fun pausedByUser() = seenPlaying && !player.playWhenReady
-            while (!liveRadioOnline() && !pausedByUser()) {
+            val sleepPauses = PlaybackService.sleepTimerPauses
+            fun waitCancelled() = seenPlaying && !player.playWhenReady || PlaybackService.sleepTimerPauses != sleepPauses
+            while (!liveRadioOnline() && !waitCancelled()) {
                 delay(LIVE_RADIO_NETWORK_POLL_MS)
                 seenPlaying = seenPlaying || player.playWhenReady
             }
             if (uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
-            if (!player.hasMediaItem || pausedByUser()) {
+            if (!player.hasMediaItem || waitCancelled()) {
                 stopLiveRadioRecovery()
                 return@launch
             }
