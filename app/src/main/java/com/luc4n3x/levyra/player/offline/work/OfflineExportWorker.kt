@@ -462,7 +462,7 @@ class OfflineExportWorker(
                         .setRequiresCharging(requiresCharging)
                         .build()
                 )
-                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
                 .addTag("levyra_offline_export")
                 .addTag("levyra_offline_${ownership.name.lowercase()}")
                 .addTag(uniqueName)

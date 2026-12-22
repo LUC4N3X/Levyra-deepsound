@@ -302,6 +302,7 @@ internal class PlaybackPreferencesController(
         }
         scope.launch(Dispatchers.IO) {
             preferences.setGentleWakeSettings(normalized)
+            if (!normalized.enabled) GentleWakeScheduler.cancelScheduledWake(app)
             GentleWakeScheduler.apply(app, normalized)
             if (smartListening.value.sleepWithMusicSettings.linkMorningPromptToGentleWake) {
                 val snapshot = preferences.morningResumeSnapshot()

@@ -434,6 +434,12 @@ object GentleWakeScheduler {
     }
 }
 
+internal fun isGentleWakeAlarmSuppressed(
+    settings: GentleWakeSettings,
+    wasSnoozed: Boolean,
+    todayIso: String
+): Boolean = settings.dismissedDateIso == todayIso || (!wasSnoozed && !settings.enabled)
+
 class GentleWakeAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
@@ -450,7 +456,7 @@ class GentleWakeAlarmReceiver : BroadcastReceiver() {
                         val todayIso = LocalDate.now().toString()
                         val wasSnoozed = GentleWakeScheduler.currentSnoozeUntilEpochMs(appContext) > 0L
                         GentleWakeScheduler.clearSnooze(appContext, wakeSettings)
-                        if (!wasSnoozed && (!wakeSettings.enabled || wakeSettings.dismissedDateIso == todayIso)) {
+                        if (isGentleWakeAlarmSuppressed(wakeSettings, wasSnoozed, todayIso)) {
                             return@launch
                         }
                         withContext(Dispatchers.Main) {

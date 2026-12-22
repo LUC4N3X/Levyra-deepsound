@@ -201,3 +201,7 @@ changes.
   Derive the tick from stabilized playback state so a same-track stream
   re-resolve keeps the last known position. Read the live player position
   when the user selects a timestamped share action.
+- Gentle wake snooze (PR #1666): the snooze is persisted, so a stored value
+  must never override today's dismissal, and turning the wake off has to cancel
+  it. WorkManager retries for a refused foreground start use linear backoff, so
+  a background wait does not grow into hours.
