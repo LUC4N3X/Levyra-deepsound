@@ -162,10 +162,9 @@ data class LocalLibraryCatalog(
     val mediaByUri: Map<String, LocalMediaEntity> = emptyMap(),
     val totalCount: Int = 0,
     val levyraDownloadCount: Int = 0,
-    val hiddenDuplicateCount: Int = 0
-) {
-    val folderTree: LocalFolderTree by lazy { localFolderTree(folders) }
-}
+    val hiddenDuplicateCount: Int = 0,
+    val folderTree: LocalFolderTree = LocalFolderTree(emptyMap(), emptyList())
+)
 
 internal fun localMediaIdentityKey(track: Track): String? =
     track.id.takeIf { it.startsWith(LOCAL_MEDIA_TRACK_ID_PREFIX) }
@@ -297,7 +296,8 @@ fun buildLocalLibraryCatalog(
         mediaByUri = visible.associateBy { it.contentUri },
         totalCount = entries.size,
         levyraDownloadCount = entries.count { it.isLevyraDownload },
-        hiddenDuplicateCount = rows.size - visible.size
+        hiddenDuplicateCount = rows.size - visible.size,
+        folderTree = localFolderTree(folders, names)
     )
 }
 

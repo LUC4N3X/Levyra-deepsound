@@ -99,7 +99,6 @@ import com.luc4n3x.levyra.data.locallibrary.LocalTagEdits
 import com.luc4n3x.levyra.data.locallibrary.LocalTagWriteResult
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
 import com.luc4n3x.levyra.data.locallibrary.localArtworkModel
-import com.luc4n3x.levyra.data.locallibrary.localFolderTree
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Track
@@ -1039,7 +1038,7 @@ private fun localModeDetailContent(
     target: LocalModeDetailTarget,
     albums: List<LocalAlbumGroup>,
     artists: List<LocalArtistGroup>,
-    folders: List<LocalFolderGroup>,
+    folderTree: LocalFolderTree,
     strings: LevyraStrings,
     copy: LocalModeCopy
 ): LocalModeDetailContent? = when (target) {
@@ -1047,9 +1046,8 @@ private fun localModeDetailContent(
         albums.firstOrNull { it.key == target.key }?.let { localModeAlbumDetail(it, artists, strings, copy) }
     is LocalModeDetailTarget.Artist ->
         artists.firstOrNull { it.key == target.key }?.let { localModeArtistDetail(it, albums, strings, copy) }
-    is LocalModeDetailTarget.Folder -> localFolderTree(folders).let { tree ->
-        tree.nodes[target.key]?.let { localModeFolderDetail(it, tree, strings, copy) }
-    }
+    is LocalModeDetailTarget.Folder ->
+        folderTree.nodes[target.key]?.let { localModeFolderDetail(it, folderTree, strings, copy) }
 }
 
 @Composable
@@ -1057,7 +1055,7 @@ internal fun LocalModeDetailScreen(
     target: LocalModeDetailTarget,
     albums: List<LocalAlbumGroup>,
     artists: List<LocalArtistGroup>,
-    folders: List<LocalFolderGroup>,
+    folderTree: LocalFolderTree,
     mediaByUri: Map<String, LocalMediaEntity>,
     currentTrack: Track?,
     isPlaying: Boolean,
@@ -1080,8 +1078,8 @@ internal fun LocalModeDetailScreen(
     val strings = LocalLevyraStrings.current
     val copy = remember(strings.code) { localModeCopy(strings.code) }
     val gutter = localModeHorizontalGutter()
-    val content = remember(target, albums, artists, folders, strings, copy) {
-        localModeDetailContent(target, albums, artists, folders, strings, copy)
+    val content = remember(target, albums, artists, folderTree, strings, copy) {
+        localModeDetailContent(target, albums, artists, folderTree, strings, copy)
     }
     val parentFolderKey = content?.parentFolderKey
     val back = { if (parentFolderKey != null) onOpenFolder(parentFolderKey) else onBack() }

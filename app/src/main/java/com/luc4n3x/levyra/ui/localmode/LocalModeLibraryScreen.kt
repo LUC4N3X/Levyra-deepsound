@@ -118,7 +118,7 @@ internal fun LocalModeLibraryScreen(
             target = detailTarget,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folders,
+            folderTree = catalog.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,
