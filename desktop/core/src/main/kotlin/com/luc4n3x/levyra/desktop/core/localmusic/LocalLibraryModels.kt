@@ -71,7 +71,7 @@ data class LocalTrack(
     }
 }
 
-private val PATH_SEPARATORS = charArrayOf('/', Char(92))
+internal val PATH_SEPARATORS = charArrayOf('/', Char(92))
 
 @Serializable
 data class LocalLibraryData(
@@ -79,7 +79,7 @@ data class LocalLibraryData(
     val tracks: List<LocalTrack> = emptyList(),
     val lastScanAtMs: Long = 0L
 ) {
-    val index: LocalLibraryIndex by lazy { LocalLibraryIndex.of(tracks) }
+    val index: LocalLibraryIndex by lazy { LocalLibraryIndex.of(tracks, folders) }
 }
 
 data class LocalAlbum(

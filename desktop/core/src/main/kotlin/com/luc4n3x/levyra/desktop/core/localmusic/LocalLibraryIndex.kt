@@ -11,7 +11,8 @@ import kotlin.math.abs
 
 class LocalLibraryIndex private constructor(
     val tracks: List<LocalTrack>,
-    private val entries: List<Entry>
+    private val entries: List<Entry>,
+    folders: List<LocalFolder>
 ) {
 
     class Entry(
@@ -23,6 +24,7 @@ class LocalLibraryIndex private constructor(
 
     val albums: List<LocalAlbum> = buildAlbums()
     val artists: List<LocalArtist> = buildArtists()
+    val folderTree: LocalFolderTree = LocalFolderTree.of(folders, tracks)
     private val bySourceVideoId = tracks.filter { !it.sourceVideoId.isNullOrBlank() }
         .groupBy { it.sourceVideoId }
     private val byTitleAndArtist = tracks.groupBy { playbackKey(it.title) to playbackKey(it.artist) }
@@ -188,9 +190,9 @@ class LocalLibraryIndex private constructor(
             .trim('.', ' ')
             .lowercase(Locale.ROOT)
 
-        val EMPTY = LocalLibraryIndex(emptyList(), emptyList())
+        val EMPTY = LocalLibraryIndex(emptyList(), emptyList(), emptyList())
 
-        fun of(tracks: List<LocalTrack>): LocalLibraryIndex {
+        fun of(tracks: List<LocalTrack>, folders: List<LocalFolder> = emptyList()): LocalLibraryIndex {
             val available = tracks.filter { it.available }
             if (available.isEmpty()) return EMPTY
             return LocalLibraryIndex(
@@ -202,7 +204,8 @@ class LocalLibraryIndex private constructor(
                         artist = track.artist.lowercase(Locale.ROOT),
                         album = track.album.lowercase(Locale.ROOT)
                     )
-                }
+                },
+                folders = folders
             )
         }
     }

@@ -81,3 +81,11 @@
   and windows compose under it. `runBlocking(DesktopMotionScale())` therefore
   reaches every desktop animation; `DesktopMotionScaleTest` checks a real
   window when a display is present.
+
+## Local files screen (PR #1679, 2026-12)
+
+- The desktop `LevyraStrings` constructor sits at the JVM limit of 245
+  parameters. Add a label as a getter in the class body that reads the shared
+  strings, as `filterFolders` does.
+- An `ImageComposeScene` preview needs a `Surface` around the screen. Without
+  it the default content color is black and dark theme text disappears.
