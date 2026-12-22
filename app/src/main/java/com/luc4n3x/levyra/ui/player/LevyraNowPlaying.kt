@@ -1,9 +1,11 @@
 package com.luc4n3x.levyra.ui.player
 
+import android.widget.Toast
 import androidx.compose.material.icons.rounded.GraphicEq
 import com.luc4n3x.levyra.ui.automix.AutoMixPlayerIndicator
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
+import com.luc4n3x.levyra.ui.i18n.radioLibraryCopy
 import com.luc4n3x.levyra.ui.theme.*
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import androidx.compose.foundation.layout.asPaddingValues
@@ -2277,7 +2279,12 @@ private fun PlayerLiveRadioMetadata(
                     surfaces = surfaces,
                     label = if (favorite) strings.removeFromFavorites else strings.addToFavorites,
                     animated = animated,
-                    onToggle = { radioViewModel.toggleFavorite(station) }
+                    onToggle = {
+                        val appContext = context.applicationContext
+                        radioViewModel.toggleFavorite(station) { reason ->
+                            Toast.makeText(appContext, radioLibraryCopy(strings.code).error(reason), Toast.LENGTH_LONG).show()
+                        }
+                    }
                 )
             }
         }

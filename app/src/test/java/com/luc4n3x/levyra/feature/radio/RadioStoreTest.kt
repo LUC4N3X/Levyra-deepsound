@@ -202,6 +202,27 @@ class RadioStoreTest {
         assertEquals(emptyList<String>(), RadioStore(preferences).favoriteOrder())
     }
 
+    @Test
+    fun fullFavoritesRejectANewStationAndKeepTheOldest() = runBlocking {
+        val store = RadioStore(MemoryRadioPreferences())
+        val stations = (0..200).map { index ->
+            RadioStation(
+                uuid = "station-$index", name = "Station $index", streamUrl = "https://radio.example/$index",
+                resolvedStreamUrl = "", faviconUrl = "", homepageUrl = "", country = "", countryCode = "",
+                language = "", tags = emptyList(), codec = "", bitrateKbps = 0, votes = 0, clickCount = 0,
+                lastCheckOk = true
+            )
+        }
+        stations.take(200).forEachIndexed { index, station -> store.setFavorite(station, true, index.toLong()) }
+
+        val error = runCatching { store.setFavorite(stations.last(), true, 500) }.exceptionOrNull()
+
+        assertEquals(CustomRadioError.Limit, (error as CustomRadioException).reason)
+        assertEquals(200, store.favorites().size)
+        assertTrue(store.favorites().any { it.uuid == "station-0" })
+        assertEquals(200, store.setFavorite(stations.first(), true, 600).size)
+    }
+
     private fun facts(station: RadioStation) =
         RadioFavoriteFacts(station.name, station.countryCode, station.country, station.tags, station.addedAt, station.uuid)
 }

@@ -201,3 +201,10 @@ changes.
   Derive the tick from stabilized playback state so a same-track stream
   re-resolve keeps the last known position. Read the live player position
   when the user selects a timestamped share action.
+- Live radio recovery (PR #1664): the session player's `stop()` also clears
+  `playWhenReady`, so a controller-side recovery must not call `stop()` before
+  it reads that flag as user intent. `failLoadedStream` pauses before
+  `onError`, so a paused player there is not a user pause. Gate reconnects on a
+  non-VPN network with INTERNET only: VALIDATED never arrives where
+  connectivity checks are blocked. A wait for the network
+  re-arms the retry budget, so only failures while online exhaust it.

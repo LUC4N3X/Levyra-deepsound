@@ -47,4 +47,22 @@ class RadioPlaylistImportTest {
         assertEquals(200, store.customStations().size)
         assertEquals(300, result.added + result.skipped)
     }
+
+    @Test
+    fun commasInsideQuotedAttributesDoNotSplitTheName() {
+        val entries = parseRadioPlaylist(
+            "#EXTM3U\n#EXTINF:-1 tvg-logo=\"https://radio.example/logo,1.png\" group-title=\"Pop, Rock\",Radio One, Kyiv\nhttps://radio.example/stream"
+        )
+
+        assertEquals("Radio One, Kyiv", entries.single().name)
+        assertEquals("https://radio.example/logo,1.png", entries.single().imageUrl)
+    }
+
+    @Test
+    fun anUnclosedQuoteStillKeepsTheName() {
+        val entries = parseRadioPlaylist("#EXTINF:-1 tvg-logo=\"https://radio.example/a,b.png\" group-title=\"Pop,Radio One\nhttps://radio.example/stream")
+
+        assertEquals("Radio One", entries.single().name)
+        assertEquals("https://radio.example/a,b.png", entries.single().imageUrl)
+    }
 }

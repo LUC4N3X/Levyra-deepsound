@@ -143,6 +143,7 @@ class LevyraPlayer(context: Context) {
     private var ignoreEndedFromManualStop = false
     private var completionClaimed = false
     private var recoveryInFlight = false
+    private var recoveringLiveRadioId: String? = null
     private var recoveryAttempts = 0
     private var invalidVideoRecoveryJob: Job? = null
     private var videoFrameWatchdogJob: Job? = null
@@ -282,7 +283,7 @@ class LevyraPlayer(context: Context) {
                     if (VideoDecoderFallback.Shared.consumeRecoveredControllerError(error)) return
                     if (ignoreEndedFromManualStop || connected.mediaItemCount == 0) return
                     if (PlaybackService.gentleWakeRuntimeStateFlow.value.active) return
-                    val track = loadedTrack ?: return
+                    val track = loadedTrack?.takeUnless { recoveryInFlight && it.id == recoveringLiveRadioId } ?: return
                     val message = cleanError(error)
                     if (isLocalPlayback(track) || track.isPersonalCollectionTrack()) {
                         recoveryInFlight = false
@@ -342,6 +343,7 @@ class LevyraPlayer(context: Context) {
         if (recoveryInFlight || recoveryAttempts >= 3) return false
         val callback = onRecoverableStreamError ?: return false
         recoveryInFlight = true
+        recoveringLiveRadioId = track.id.takeIf { track.isLiveRadio() }
         recoveryAttempts++
         val playWhenReadyBeforeError = active.playWhenReady
         sponsorJob?.cancel()
@@ -394,7 +396,6 @@ class LevyraPlayer(context: Context) {
             val track = loadedTrack?.takeIf { it.isLiveRadio() } ?: return@launch
             liveRadioStallJob = null
             Timber.w("live radio stalled while buffering for %d ms", LIVE_RADIO_STALL_TIMEOUT_MS)
-            current.stop()
             if (!startStreamRecovery(current, track, LIVE_RADIO_STALL_MESSAGE)) {
                 failLoadedStream(current, LIVE_RADIO_STALL_MESSAGE)
             }
