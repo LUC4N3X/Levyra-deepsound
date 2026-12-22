@@ -22,6 +22,7 @@ class VisualizerAudioProcessor internal constructor(
         val waveformState: StateFlow<FloatArray> = _waveformState.asStateFlow()
         private const val BARS_COUNT = 60
         private val waveformDemandCount = AtomicInteger(0)
+        private val NoWaveform = FloatArray(0)
 
         fun clearWaveform() {
             _waveformState.value = FloatArray(0)
@@ -72,6 +73,8 @@ class VisualizerAudioProcessor internal constructor(
 
         if (waveformDemandActive) {
             extractWaveform(inputBuffer.asReadOnlyBuffer())
+        } else if (_waveformState.value.isNotEmpty()) {
+            _waveformState.value = NoWaveform
         }
         if (historyFormat != AudioFormat.NOT_SET) {
             history.append(inputBuffer, historyFormat.encoding, historyFormat.channelCount)

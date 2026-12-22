@@ -110,6 +110,7 @@ internal object WaveSeekRuntime {
         val envelope = currentCapture.snapshotIfReady() ?: return
         if (WaveSeekStore.save(context, activeMediaId, activeDurationMs, envelope)) {
             capture = null
+            updateWaveformDemand(false)
         }
     }
 

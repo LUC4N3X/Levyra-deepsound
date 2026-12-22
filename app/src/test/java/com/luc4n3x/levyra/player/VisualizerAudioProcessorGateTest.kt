@@ -46,7 +46,7 @@ class VisualizerAudioProcessorGateTest {
     }
 
     @Test
-    fun withSubscriber_queueInputPublishesWaveform() = kotlinx.coroutines.runBlocking {
+    fun withSubscriber_queueInputPublishesWaveform() = runBlocking {
         val processor = processor()
         val collector = launch(Dispatchers.Unconfined) {
             VisualizerAudioProcessor.waveformState.collect { }
@@ -79,6 +79,22 @@ class VisualizerAudioProcessorGateTest {
         try {
             processor.queueInput(pcm())
             VisualizerAudioProcessor.clearWaveform()
+        } finally {
+            VisualizerAudioProcessor.releaseWaveformDemand()
+        }
+
+        processor.queueInput(pcm())
+
+        assertTrue(VisualizerAudioProcessor.waveformState.value.isEmpty())
+    }
+
+    @Test
+    fun waveformHeldFromAnEndedDemandIsDroppedOnTheNextPacket() {
+        val processor = processor()
+        VisualizerAudioProcessor.acquireWaveformDemand()
+        try {
+            processor.queueInput(pcm())
+            assertTrue(VisualizerAudioProcessor.waveformState.value.isNotEmpty())
         } finally {
             VisualizerAudioProcessor.releaseWaveformDemand()
         }

@@ -17,6 +17,7 @@ import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.LevyraMediaCache
 import com.luc4n3x.levyra.player.LevyraYoutubeDataSource
 import com.luc4n3x.levyra.player.PlaybackNetworkStack
+import com.luc4n3x.levyra.player.raisePlaybackThreadPriority
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -183,6 +184,7 @@ internal class DiscoveryPreviewPlayer(context: Context) {
             )
             .setHandleAudioBecomingNoisy(true)
             .build()
+            .raisePlaybackThreadPriority()
             .also { it.addListener(listener) }
     }
 }
