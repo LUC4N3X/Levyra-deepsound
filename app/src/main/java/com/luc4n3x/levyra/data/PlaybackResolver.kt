@@ -34,7 +34,6 @@ import com.luc4n3x.levyra.data.hqaudio.SharedPreferencesMappingStorage
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JioSaavnAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
-import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.domain.DownloadQualitySource
 import com.luc4n3x.levyra.domain.DownloadQualityUnavailableException
@@ -549,8 +548,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private val highQualityPlayback = HighQualityPlaybackCoordinator(
         HighQualityAudioResolver(
             providers = highQualityProviders(
-                OkHttpProviderExchange(HighQualityProviderHttpClient::client),
-                HighQualityProviderHttpClient::client
+                OkHttpProviderExchange(HighQualityProviderHttpClient::client)
             ),
             mappingStore = HighQualityMappingStore(SharedPreferencesMappingStorage(context)),
             scope = resolveScope
@@ -564,7 +562,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         HighQualityPlaybackCoordinator(HighQualityAudioResolver(
             providers = highQualityProviders(
                 OkHttpProviderExchange(HighQualityProviderHttpClient::downloadClient),
-                HighQualityProviderHttpClient::downloadClient
+                TidalAudioProvider.LOUDL_DOWNLOAD_BUDGET_MS
             ).filter {
                 it.lossless && it.id != RetiredAudioProviders.QOBUZ_ID
             },
@@ -579,11 +577,10 @@ class PlaybackResolver private constructor(private val context: Context) {
 
     private fun highQualityProviders(
         exchange: ProviderHttpExchange,
-        clientProvider: () -> OkHttpClient
+        loudlBudgetMs: Long = TidalAudioProvider.LOUDL_PLAYBACK_BUDGET_MS
     ): List<HighQualityAudioProvider> = buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            add(TidalAudioProvider(java.io.File(context.cacheDir, "tidal-manifests")))
-            add(JumoAudioProvider(clientProvider))
+            add(TidalAudioProvider(java.io.File(context.cacheDir, "tidal-manifests"), loudlBudgetMs = loudlBudgetMs))
             add(KuwoAudioProvider(exchange))
             add(ArcodAudioProvider(exchange))
         }

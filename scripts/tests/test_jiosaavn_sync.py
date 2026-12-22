@@ -899,7 +899,7 @@ class TestRepositoryContracts(unittest.TestCase):
         self.assertNotIn("pull_request_target", wf)
         self.assertNotIn("enable-auto-merge", wf)
         self.assertIn("draft: always-true", wf)
-        self.assertIn("anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f", wf)
+        self.assertIn("anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23", wf)
         self.assertIn("CLAUDE_CODE_OAUTH_TOKEN", wf)
         self.assertIn("--allowedTools Read,Edit,Write,Glob,Grep", wf)
         self.assertIn("--disallowedTools Bash,WebFetch,WebSearch", wf)

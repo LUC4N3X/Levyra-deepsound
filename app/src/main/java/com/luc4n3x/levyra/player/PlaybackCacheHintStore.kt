@@ -25,7 +25,7 @@ internal data class PlaybackCacheReadSpec(
     val mimeType: String
 )
 
-private val PLAYBACK_CACHE_ITAG = Regex("(?:^|:)itag-(\\d+)$", RegexOption.IGNORE_CASE)
+private val PLAYBACK_CACHE_ITAG = Regex("(?:^|:)itag-(\\d+)(?:-|$)", RegexOption.IGNORE_CASE)
 private val HIGH_PLAYBACK_CACHE_ITAGS = setOf(141, 251)
 private val LOW_PLAYBACK_CACHE_ITAGS = setOf(139, 249)
 

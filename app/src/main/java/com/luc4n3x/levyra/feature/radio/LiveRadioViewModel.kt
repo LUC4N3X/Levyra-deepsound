@@ -38,6 +38,7 @@ internal data class LiveRadioUiState(
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
     val canLoadMore: Boolean = true,
+    val browseOffset: Int = 0,
     val showingCachedCatalog: Boolean = false,
     val error: String? = null,
     val stationListMode: Boolean = false,
@@ -207,7 +208,7 @@ internal class LiveRadioViewModel(
             return
         }
         browseJob?.cancel()
-        val filter = currentFilter(offset = snapshot.stations.size)
+        val filter = currentFilter(offset = snapshot.browseOffset)
         browseJob = viewModelScope.launch {
             runCatching { repository.discover(snapshot.preference, filter, localeBoost = false) }
                 .onSuccess { additions ->
@@ -221,11 +222,11 @@ internal class LiveRadioViewModel(
                         }
                         val merged = filterAndRankRadioStations(current.stations + additions)
                             .take(MAX_VISIBLE_STATIONS)
-                        val grew = merged.size > current.stations.size
                         current.copy(
                             stations = merged,
                             loadingMore = false,
-                            canLoadMore = grew && merged.size < MAX_VISIBLE_STATIONS && additions.size >= PAGE_SIZE / 2,
+                            browseOffset = nextRadioBrowseOffset(filter, localeBoost = false),
+                            canLoadMore = merged.size < MAX_VISIBLE_STATIONS && additions.size >= PAGE_SIZE / 2,
                             error = null
                         )
                     }
@@ -273,7 +274,7 @@ internal class LiveRadioViewModel(
         }
     }
 
-    fun toggleFavorite(station: RadioStation) {
+    fun toggleFavorite(station: RadioStation, onFailure: ((CustomRadioError) -> Unit)? = null) {
         clearCustomError()
         viewModelScope.launch {
             favoritesMutex.withLock {
@@ -282,7 +283,9 @@ internal class LiveRadioViewModel(
                     val favorites = repository.setFavorite(station, favorite)
                     _state.update { it.copy(favorites = favorites) }
                 } catch (cancelled: CancellationException) { throw cancelled
-                } catch (error: Exception) { publishCustomFailure(error) }
+                } catch (error: Exception) {
+                    if (onFailure == null) publishCustomFailure(error) else onFailure(customErrorReason(error))
+                }
             }
         }
     }
@@ -290,8 +293,11 @@ internal class LiveRadioViewModel(
     fun clearCustomError() { _state.update { it.copy(customError = null, customImport = null) } }
 
     private fun publishCustomFailure(error: Exception) {
-        _state.update { it.copy(customError = (error as? CustomRadioException)?.reason ?: CustomRadioError.Storage) }
+        _state.update { it.copy(customError = customErrorReason(error)) }
     }
+
+    private fun customErrorReason(error: Exception) =
+        (error as? CustomRadioException)?.reason ?: CustomRadioError.Storage
 
     fun saveCustom(name: String, url: String, image: String, existing: RadioStation?, onSaved: () -> Unit) {
         if (_state.value.savingCustom) return
@@ -339,14 +345,16 @@ internal class LiveRadioViewModel(
     private fun loadFirstPage(localeBoost: Boolean) {
         browseJob?.cancel()
         browseJob = viewModelScope.launch {
-            _state.update { it.copy(loading = true, loadingMore = false, canLoadMore = true, error = null) }
+            _state.update { it.copy(loading = true, loadingMore = false, canLoadMore = true, browseOffset = 0, error = null) }
             val snapshot = _state.value
-            runCatching { repository.discover(snapshot.preference, currentFilter(), localeBoost) }
+            val filter = currentFilter()
+            runCatching { repository.discover(snapshot.preference, filter, localeBoost) }
                 .onSuccess { stations ->
                     _state.update {
                         it.copy(
                             stations = stations,
                             loading = false,
+                            browseOffset = nextRadioBrowseOffset(filter, localeBoost),
                             canLoadMore = stations.size >= PAGE_SIZE / 2,
                             showingCachedCatalog = false,
                             error = null

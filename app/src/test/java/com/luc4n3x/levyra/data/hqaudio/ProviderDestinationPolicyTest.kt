@@ -10,6 +10,7 @@ class ProviderDestinationPolicyTest {
     fun arcodAllowsOnlyItsExactHostsOnHttpsWithoutCredentials() {
         assertTrue(ProviderDestinationPolicy.allows("https://arcod.xyz/api/get-music".toHttpUrl()))
         assertTrue(ProviderDestinationPolicy.allows("https://api.arcod.xyz/v2/stream/play?t=synthetic".toHttpUrl()))
+        assertTrue(ProviderDestinationPolicy.allows("https://relay.arcod.xyz/stream?t=synthetic".toHttpUrl()))
         assertFalse(ProviderDestinationPolicy.allows("https://arcod.xyz.evil.test/".toHttpUrl()))
         assertFalse(ProviderDestinationPolicy.allows("https://other.arcod.xyz/".toHttpUrl()))
         assertFalse(ProviderDestinationPolicy.allows("https://api.arcod.xyz:8443/".toHttpUrl()))

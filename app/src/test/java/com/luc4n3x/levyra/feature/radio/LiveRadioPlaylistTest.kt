@@ -83,4 +83,52 @@ class LiveRadioPlaylistTest {
         assertTrue(isLiveRadioPlaylistResponse("https://c14.radioboss.fm/playlist/33/stream.m3u", "audio/x-mpegurl"))
         assertTrue(isLiveRadioPlaylistResponse("https://somafm.com/groovesalad.pls", "text/plain"))
     }
+
+    @Test
+    fun hlsManifestsAreRecognizedWithoutAnM3u8Path() {
+        assertTrue(isLiveRadioHlsResponse("https://radio.example/live", "application/vnd.apple.mpegurl; charset=utf-8"))
+        assertTrue(isLiveRadioHlsResponse("https://radio.example/live.m3u8?token=1", null))
+        assertFalse(isLiveRadioHlsResponse("https://radio.example/live", "audio/mpeg"))
+        assertTrue(isHlsManifest("#EXTM3U\n#EXT-X-TARGETDURATION:6\nchunk.aac"))
+        assertFalse(isHlsManifest("#EXTM3U\nhttps://radio.example/stream"))
+    }
+
+    @Test
+    fun genericallyTypedResponsesAreSniffedForPlaylists() {
+        assertTrue(isGenericLiveRadioType(null))
+        assertTrue(isGenericLiveRadioType("application/octet-stream"))
+        assertTrue(isGenericLiveRadioType("text/plain; charset=utf-8"))
+        assertFalse(isGenericLiveRadioType("audio/mpeg"))
+        assertTrue(looksLikeLiveRadioPlaylist("\uFEFF #EXTM3U\n#EXT-X-TARGETDURATION:6".toByteArray()))
+        assertTrue(looksLikeLiveRadioPlaylist("[playlist]\nFile1=http://x".toByteArray()))
+        assertFalse(looksLikeLiveRadioPlaylist(byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)))
+    }
+
+    @Test
+    fun sniffedAudioBytesAreReplayedBeforeTheRestOfTheStream() {
+        val stream = ByteArray(300) { it.toByte() }
+        val input = stream.inputStream()
+        val reader = LiveRadioPrefixReader { buffer, offset, length ->
+            input.read(buffer, offset, length).let { if (it < 0) androidx.media3.common.C.RESULT_END_OF_INPUT else it }
+        }
+
+        assertEquals(LIVE_RADIO_SNIFF_BYTES, reader.peek(LIVE_RADIO_SNIFF_BYTES).size)
+        val replayed = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(50)
+        while (true) {
+            val read = reader.read(buffer, 0, buffer.size)
+            if (read < 0) break
+            replayed.write(buffer, 0, read)
+        }
+
+        assertTrue(stream.contentEquals(replayed.toByteArray()))
+    }
+
+    @Test
+    fun hlsManifestUrlIsFoundThroughWrappedErrors() {
+        val manifest = LiveRadioHlsManifestException("https://radio.example/live")
+
+        assertEquals("https://radio.example/live", liveRadioHlsManifestUrl(IllegalStateException(manifest)))
+        assertNull(liveRadioHlsManifestUrl(IllegalStateException("other")))
+    }
 }

@@ -31,7 +31,7 @@ internal class RadioRepository(
     ): List<RadioStation> = withContext(Dispatchers.IO) {
         val key = listOf(filter.category.name, filter.countryCode, filter.language, filter.offset, localeBoost).joinToString("|")
         getCachedStations(key)?.let { return@withContext it }
-        val stations = if (localeBoost && filter.offset == 0 && filter.category == RadioCategory.Popular) {
+        val stations = if (isLocaleDiscovery(filter, localeBoost)) {
             localeDiscovery(preference, filter.limit)
         } else {
             api.stations(filter)
@@ -216,3 +216,9 @@ internal class RadioRepository(
         const val DIRECTORY_CACHE_MS = 24 * 60 * 60 * 1_000L
     }
 }
+
+internal fun isLocaleDiscovery(filter: RadioFilter, localeBoost: Boolean): Boolean =
+    localeBoost && filter.offset == 0 && filter.category == RadioCategory.Popular
+
+internal fun nextRadioBrowseOffset(filter: RadioFilter, localeBoost: Boolean): Int =
+    if (isLocaleDiscovery(filter, localeBoost)) 0 else filter.offset + filter.limit

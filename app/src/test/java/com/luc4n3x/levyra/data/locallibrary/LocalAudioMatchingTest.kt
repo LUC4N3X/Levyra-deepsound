@@ -1,5 +1,7 @@
 package com.luc4n3x.levyra.data.locallibrary
 
+import com.luc4n3x.levyra.data.TrackPayloadCodec
+import com.luc4n3x.levyra.data.hqaudio.normalManifest
 import com.luc4n3x.levyra.data.local.LocalMediaMatchRow
 import com.luc4n3x.levyra.data.local.toFavoriteTrackEntity
 import com.luc4n3x.levyra.domain.Track
@@ -162,6 +164,20 @@ class LocalAudioMatchingTest {
         assertEquals("", substituted.withoutPreferredLocalStream().streamUrl)
         assertEquals("", substituted.queueStoredCopy().streamUrl)
         assertEquals("", substituted.toFavoriteTrackEntity(0L).streamUrl)
+    }
+
+    @Test
+    fun restoredLosslessManifestsAreResolvedAgain() {
+        val resolved = online("Song", "Artist").copy(
+            streamUrl = "file:///data/user/0/levyra/cache/tidal-manifests/1.mpd",
+            playbackManifest = normalManifest()
+        )
+        val restored = requireNotNull(TrackPayloadCodec.decode(TrackPayloadCodec.encode(resolved)))
+        assertEquals(resolved.streamUrl, resolved.withoutPreferredLocalStream().streamUrl)
+        assertEquals("", restored.withoutPreferredLocalStream().streamUrl)
+        assertEquals("", resolved.queueStoredCopy().streamUrl)
+        val download = online("Song", "Artist").copy(streamUrl = "file:///downloads/song.flac")
+        assertEquals(download.streamUrl, download.withoutPreferredLocalStream().streamUrl)
     }
 
     @Test

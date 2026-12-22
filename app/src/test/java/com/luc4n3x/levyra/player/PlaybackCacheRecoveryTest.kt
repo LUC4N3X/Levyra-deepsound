@@ -211,6 +211,51 @@ class PlaybackCacheRecoveryTest {
     }
 
     @Test
+    fun liveRadioReconnectsAStalledStationButNotARecoveredOne() {
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_BUFFERING))
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_IDLE))
+        assertTrue(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_ENDED))
+        assertFalse(liveRadioReconnectNeeded(androidx.media3.common.Player.STATE_READY))
+    }
+
+    @Test
+    fun slowLiveRadioThatKeepsLoadingIsNotRestarted() {
+        val buffering = androidx.media3.common.Player.STATE_BUFFERING
+        assertFalse(liveRadioReconnectNeeded(buffering, bufferedBeforeMs = 4_000L, bufferedNowMs = 4_600L))
+        assertTrue(liveRadioReconnectNeeded(buffering, bufferedBeforeMs = 4_000L, bufferedNowMs = 4_000L))
+    }
+
+    @Test
+    fun closingTheAppKeepsTheServiceWhileLiveRadioReconnects() {
+        val ended = androidx.media3.common.Player.STATE_ENDED
+        val idle = androidx.media3.common.Player.STATE_IDLE
+        assertTrue(keepServiceAfterTaskRemoval(true, ended, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = true))
+        assertTrue(keepServiceAfterTaskRemoval(true, idle, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = true))
+        assertFalse(keepServiceAfterTaskRemoval(true, ended, playWhenReady = true, playbackExpected = false, reconnectingLiveRadio = false))
+        assertFalse(keepServiceAfterTaskRemoval(true, idle, playWhenReady = false, playbackExpected = false, reconnectingLiveRadio = true))
+    }
+
+    @Test
+    fun closingTheAppDoesNotRetryAStationThatFailedForGood() {
+        val idle = androidx.media3.common.Player.STATE_IDLE
+        val dropped = androidx.media3.common.PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+        val drm = androidx.media3.common.PlaybackException.ERROR_CODE_DRM_UNSPECIFIED
+        assertTrue(liveRadioTakeoverNeeded(idle, null))
+        assertTrue(liveRadioTakeoverNeeded(idle, dropped))
+        assertTrue(liveRadioTakeoverNeeded(androidx.media3.common.Player.STATE_ENDED, null))
+        assertFalse(liveRadioTakeoverNeeded(idle, drm))
+        assertFalse(liveRadioTakeoverNeeded(androidx.media3.common.Player.STATE_BUFFERING, null))
+    }
+
+    @Test
+    fun liveRadioRetryBudgetResetsOnlyAfterStablePlayback() {
+        val unset = androidx.media3.common.C.TIME_UNSET
+        assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 52_000L, attempts = 2))
+        assertEquals(0, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 50_000L + LIVE_RADIO_STABLE_MS, attempts = 2))
+        assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = unset, nowMs = 120_000L, attempts = 2))
+    }
+
+    @Test
     fun cronetConnectionResetIsTransientForStreamResumeAndLoadRetries() {
         val cronetReset = cronetReadFailure("net::ERR_CONNECTION_RESET")
         assertTrue(isTransientStreamTransportFailure(cronetReset))

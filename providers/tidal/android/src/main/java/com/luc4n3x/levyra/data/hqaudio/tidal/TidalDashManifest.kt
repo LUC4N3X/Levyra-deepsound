@@ -1,5 +1,6 @@
 package com.luc4n3x.levyra.data.hqaudio.tidal
 
+import com.luc4n3x.levyra.data.hqaudio.FlacStreamInfo
 import java.io.ByteArrayInputStream
 import javax.xml.parsers.DocumentBuilderFactory
 import okhttp3.HttpUrl
@@ -60,6 +61,24 @@ internal data class TidalDashManifest(
         private val forbidden = setOf("ContentProtection", "BaseURL", "Location", "UTCTiming")
         private val isoDuration = Regex("^PT(?:\\d{1,3}H)?(?:\\d{1,4}M)?(?:\\d{1,5}(?:\\.\\d{1,6})?S)?$")
 
+        fun fromLoudl(grant: LoudlGrant, info: FlacStreamInfo, segmentSamples: Long): TidalDashManifest {
+            val tail = info.totalSamples - segmentSamples * (grant.mediaSegments - 1)
+            require(tail in 1L..segmentSamples)
+            val durationMs = info.totalSamples * 1_000L / info.sampleRateHz
+            return TidalDashManifest(
+                duration = "PT${durationMs / 1_000L}.${(durationMs % 1_000L).toString().padStart(3, '0')}S",
+                timescale = info.sampleRateHz.toLong(),
+                initialization = LoudlStreams.segmentUrl(grant.id, 0),
+                mediaTemplate = LoudlStreams.segmentTemplate(grant.id),
+                startNumber = 1,
+                timeline = if (grant.mediaSegments == 1) listOf(tail to 0) else listOf(segmentSamples to grant.mediaSegments - 2, tail to 0),
+                sampleRateHz = info.sampleRateHz,
+                bandwidth = (grant.approximateBytes * 8_000L / durationMs.coerceAtLeast(1L)).coerceIn(1L, Int.MAX_VALUE.toLong()).toInt(),
+                channels = info.channels,
+                bitDepth = info.bitsPerSample
+            )
+        }
+
         fun parse(bytes: ByteArray): TidalDashManifest {
             require(bytes.size in 1..MAX_BYTES)
             val text = bytes.toString(Charsets.UTF_8)
@@ -103,7 +122,7 @@ internal data class TidalDashManifest(
             ).also { require(it.segmentCount in 1..MAX_SEGMENTS) }
         }
 
-        private fun allowsSegment(url: HttpUrl) = TidalNetwork.allowsMedia(url) || TidalMediaProxy.accepts(url)
+        private fun allowsSegment(url: HttpUrl) = TidalNetwork.allowsMedia(url) || TidalMediaProxy.accepts(url) || LoudlStreams.accepts(url)
 
         private fun Element.elements(name: String): List<Element> {
             val nodes = getElementsByTagName(name)

@@ -49,4 +49,12 @@ class PlaybackNetworkResilienceTest {
             transientNetworkRetryDelayMs(UnknownHostException("offline"), TRANSIENT_NETWORK_LOAD_RETRIES + 1)
         )
     }
+
+    @Test
+    fun autoAdvanceMovesPastUnavailableTracksOnlyWhileOnlineAndBounded() {
+        assertTrue(shouldTryNextAutoAdvanceTarget(1, playbackExpected = true, hasInternet = true))
+        assertFalse(shouldTryNextAutoAdvanceTarget(AUTO_ADVANCE_RESOLVE_ATTEMPTS, playbackExpected = true, hasInternet = true))
+        assertFalse(shouldTryNextAutoAdvanceTarget(1, playbackExpected = false, hasInternet = true))
+        assertFalse(shouldTryNextAutoAdvanceTarget(1, playbackExpected = true, hasInternet = false))
+    }
 }

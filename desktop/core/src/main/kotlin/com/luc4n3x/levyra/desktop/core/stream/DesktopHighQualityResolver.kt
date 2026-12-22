@@ -4,7 +4,6 @@ import com.luc4n3x.levyra.data.hqaudio.*
 import com.luc4n3x.levyra.data.hqaudio.jiosaavn.JioSaavnAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.ArcodAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.lossless.KuwoAudioProvider
-import com.luc4n3x.levyra.data.hqaudio.lossless.jumo.JumoAudioProvider
 import com.luc4n3x.levyra.data.hqaudio.tidal.TidalAudioProvider
 import com.luc4n3x.levyra.desktop.core.model.AudioQuality
 import com.luc4n3x.levyra.desktop.core.model.PreferredCodec
@@ -22,7 +21,8 @@ class DesktopHighQualityResolver internal constructor(
     private val mode: () -> HighQualityAudioMode,
     private val forDownload: Boolean,
     private val clock: () -> Long,
-    private val jumoPlaybackUrl: (String) -> String = DesktopJumoStream.shared::playbackUrl
+    private val jumoPlaybackUrl: (String) -> String = DesktopJumoStream.shared::playbackUrl,
+    private val dashPlaybackUrl: (String) -> String = DesktopDashRelay.shared::playbackUrl
 ) : StreamResolver {
     private val selected = ConcurrentHashMap<String, ResolvedHighQualityStream>()
 
@@ -78,11 +78,7 @@ class DesktopHighQualityResolver internal constructor(
         if (!rescue && (!mode().enabled || stream.tier.lossless && !mode().lossless)) return null
         if (!rescue && !stream.tier.lossless && stream.tier != AudioQualityTier.KBPS_320) return null
         if (forDownload && (!stream.offlineAllowed || stream.deliveryMethod !in setOf(PlaybackDeliveryMethod.PROGRESSIVE, PlaybackDeliveryMethod.DASH))) return null
-        val url = if (!forDownload && DesktopJumoStream.isJumoUrl(stream.url)) {
-            runCatching { jumoPlaybackUrl(stream.url) }.getOrNull() ?: return null
-        } else {
-            stream.url
-        }
+        val url = playableUrl(stream) ?: return null
         if (selected.size >= 192) selected.keys.firstOrNull()?.let(selected::remove)
         selected[track.id] = stream
         return ResolvedAudio(
@@ -100,6 +96,13 @@ class DesktopHighQualityResolver internal constructor(
             sourceIdentity = "${stream.providerId}:${stream.providerTrackId}",
             deliveryMethod = stream.deliveryMethod
         )
+    }
+
+    private fun playableUrl(stream: ResolvedHighQualityStream): String? = when {
+        forDownload -> stream.url
+        DesktopJumoStream.isJumoUrl(stream.url) -> runCatching { jumoPlaybackUrl(stream.url) }.getOrNull()
+        stream.deliveryMethod == PlaybackDeliveryMethod.DASH -> runCatching { dashPlaybackUrl(stream.url) }.getOrNull()
+        else -> stream.url
     }
 
     override fun refresh(track: Track) {
@@ -120,8 +123,8 @@ class DesktopHighQualityResolver internal constructor(
                    mode: () -> HighQualityAudioMode, forDownload: Boolean = false): DesktopHighQualityResolver {
             val exchange = OkHttpProviderExchange(if (forDownload) HighQualityProviderHttpClient::downloadClient else HighQualityProviderHttpClient::client)
             val providers = buildList {
-                add(TidalAudioProvider(cache.resolve("tidal-manifests").toFile()))
-                add(JumoAudioProvider(if (forDownload) HighQualityProviderHttpClient::downloadClient else HighQualityProviderHttpClient::client))
+                add(TidalAudioProvider(cache.resolve("tidal-manifests").toFile(), loudlBudgetMs =
+                    if (forDownload) TidalAudioProvider.LOUDL_DOWNLOAD_BUDGET_MS else TidalAudioProvider.LOUDL_PLAYBACK_BUDGET_MS))
                 add(KuwoAudioProvider(exchange))
                 add(ArcodAudioProvider(exchange))
                 add(JioSaavnAudioProvider(exchange))
