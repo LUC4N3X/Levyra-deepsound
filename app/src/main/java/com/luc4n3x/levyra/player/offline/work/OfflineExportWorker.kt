@@ -229,7 +229,7 @@ class OfflineExportWorker(
                 taskDao.markRetryingIfRunning(taskKey, workId, current.progress, "", System.currentTimeMillis())
                 Timber.w(error, "Offline export waits until it may run in the foreground")
                 Result.retry()
-            } else if (error is IOException && !storageFull && !unsupportedSource && retryBudget().take(workId)) {
+            } else if (error is IOException && !storageFull && !unsupportedSource && retryBudget().take(workId, taskDao.active().mapTo(HashSet()) { it.workId })) {
                 taskDao.markRetryingIfRunning(taskKey, workId, current.progress, error.message.orEmpty(), System.currentTimeMillis())
                 Timber.w(error, "Offline export retry scheduled")
                 Result.retry()

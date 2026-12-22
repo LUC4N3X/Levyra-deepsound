@@ -10,24 +10,27 @@ class OfflineExportRetryBudgetTest {
     @Test
     fun allowsTwoExportRetriesPerWorkUntilCleared() {
         val budget = OfflineExportRetryBudget(MemoryRadioPreferences())
+        val live = setOf("a", "b")
 
-        assertTrue(budget.take("a"))
-        assertTrue(budget.take("a"))
-        assertFalse(budget.take("a"))
-        assertTrue(budget.take("b"))
+        assertTrue(budget.take("a", live))
+        assertTrue(budget.take("a", live))
+        assertFalse(budget.take("a", live))
+        assertTrue(budget.take("b", live))
 
         budget.clear("a")
-        assertTrue(budget.take("a"))
+        assertTrue(budget.take("a", live))
     }
 
     @Test
-    fun abandonedCountersStayBounded() {
+    fun abandonedCountersAreDroppedWhileLiveOnesStayExhausted() {
         val preferences = MemoryRadioPreferences()
         val budget = OfflineExportRetryBudget(preferences)
+        repeat(2) { budget.take("live", setOf("live")) }
+        repeat(50) { budget.take("old-$it", setOf("live", "old-$it")) }
 
-        repeat(OfflineExportRetryBudget.MAX_TRACKED_WORK * 3) { budget.take("work-$it") }
+        budget.take("new", setOf("live", "new"))
 
-        assertTrue(preferences.all.size <= OfflineExportRetryBudget.MAX_TRACKED_WORK)
-        assertEquals(1, preferences.getInt("work-${OfflineExportRetryBudget.MAX_TRACKED_WORK * 3 - 1}", 0))
+        assertEquals(setOf("live", "new"), preferences.all.keys)
+        assertFalse(budget.take("live", setOf("live", "new")))
     }
 }

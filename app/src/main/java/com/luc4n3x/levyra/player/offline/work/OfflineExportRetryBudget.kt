@@ -3,13 +3,14 @@ package com.luc4n3x.levyra.player.offline.work
 import android.content.SharedPreferences
 
 internal class OfflineExportRetryBudget(private val preferences: SharedPreferences) {
-    fun take(workId: String): Boolean {
-        val used = preferences.getInt(workId, 0)
-        if (used >= MAX_RETRIES) return false
+    fun take(workId: String, liveWorkIds: Set<String>): Boolean {
         val editor = preferences.edit()
-        if (used == 0 && preferences.all.size >= MAX_TRACKED_WORK) editor.clear()
-        editor.putInt(workId, used + 1).apply()
-        return true
+        preferences.all.keys.filter { it != workId && it !in liveWorkIds }.forEach { editor.remove(it) }
+        val used = preferences.getInt(workId, 0)
+        val allowed = used < MAX_RETRIES
+        if (allowed) editor.putInt(workId, used + 1)
+        editor.apply()
+        return allowed
     }
 
     fun clear(workId: String) {
@@ -19,6 +20,5 @@ internal class OfflineExportRetryBudget(private val preferences: SharedPreferenc
     companion object {
         const val PREFERENCES = "levyra_offline_export_retries"
         private const val MAX_RETRIES = 2
-        const val MAX_TRACKED_WORK = 32
     }
 }
