@@ -306,7 +306,7 @@ internal class PlaybackPreferencesController(
         scope.launch(Dispatchers.IO) {
             gentleWakeMutex.withLock {
                 val latest = smartListening.value.gentleWakeSettings
-                if (!latest.enabled) GentleWakeScheduler.cancelScheduledWake(app)
+                if (!normalized.enabled || !latest.enabled) GentleWakeScheduler.cancelScheduledWake(app)
                 preferences.setGentleWakeSettings(latest)
                 GentleWakeScheduler.apply(app, latest)
                 if (smartListening.value.sleepWithMusicSettings.linkMorningPromptToGentleWake) {

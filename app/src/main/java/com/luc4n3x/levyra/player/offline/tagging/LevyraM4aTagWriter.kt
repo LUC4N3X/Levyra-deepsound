@@ -126,7 +126,7 @@ object LevyraM4aTagWriter {
 
     private fun rebuildMeta(source: ByteArray, meta: Mp4Box, metadataItems: List<ByteArray>, offsetDelta: Long, replacementTypes: Set<Int>, replacementFreeformNames: Set<String>): ByteArray {
         val payloadStart = meta.payloadStart
-        val prefixEnd = payloadStart + 4
+        val prefixEnd = payloadStart + metaPrefixLength(source, meta)
         val fullBoxHeader = if (prefixEnd <= meta.end) source.copyOfRange(payloadStart, prefixEnd) else ByteArray(4)
         val childrenStart = prefixEnd.coerceAtMost(meta.end)
         val children = parseBoxes(source, childrenStart, meta.end)
@@ -181,13 +181,16 @@ object LevyraM4aTagWriter {
         return atom(box.type, payload.toByteArray())
     }
 
+    private fun metaPrefixLength(source: ByteArray, meta: Mp4Box): Int =
+        if (meta.payloadStart + 8 <= meta.end && readInt32(source, meta.payloadStart + 4) == Atom.HDLR) 0 else 4
+
     private fun rebuildMetaPreservingOnly(source: ByteArray, box: Mp4Box, offsetDelta: Long): ByteArray {
         val payloadStart = box.payloadStart
-        val prefixEnd = payloadStart + 4
+        val prefixEnd = payloadStart + metaPrefixLength(source, box)
         if (prefixEnd > box.end) return source.copyOfRange(box.start, box.end)
         val children = parseBoxes(source, prefixEnd, box.end)
         val payload = ByteArrayOutputStream(box.length)
-        payload.write(source, payloadStart, 4)
+        payload.write(source, payloadStart, prefixEnd - payloadStart)
         for (child in children) payload.write(rebuildWithOffsetPatch(source, child, offsetDelta))
         return atom(Atom.META, payload.toByteArray())
     }
@@ -298,7 +301,7 @@ object LevyraM4aTagWriter {
             .firstOrNull { it.type == Atom.UDTA } ?: return PairTotals()
         val meta = parseBoxes(source, udta.payloadStart, udta.end)
             .firstOrNull { it.type == Atom.META } ?: return PairTotals()
-        val childrenStart = (meta.payloadStart + 4).coerceAtMost(meta.end)
+        val childrenStart = (meta.payloadStart + metaPrefixLength(source, meta)).coerceAtMost(meta.end)
         val ilst = parseBoxes(source, childrenStart, meta.end)
             .firstOrNull { it.type == Atom.ILST } ?: return PairTotals()
         val items = parseBoxes(source, ilst.payloadStart, ilst.end)

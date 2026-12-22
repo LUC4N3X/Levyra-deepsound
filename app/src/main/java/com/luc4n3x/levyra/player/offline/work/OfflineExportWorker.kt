@@ -119,7 +119,7 @@ class OfflineExportWorker(
         }
 
         val previousProgress = taskDao.byKey(taskKey)?.progress?.coerceIn(1, 99) ?: 1
-        if (taskDao.updateStateForWork(taskKey, workId, "RUNNING", previousProgress, "", System.currentTimeMillis()) == 0) {
+        if (taskDao.markRunningUnlessCancelled(taskKey, workId, previousProgress, System.currentTimeMillis()) == 0) {
             return Result.failure(errorData(ERROR_SUPERSEDED))
         }
         val batchTask = if (LiveUpdatePolicy.isSupported()) taskDao.byKey(taskKey) else null
@@ -186,6 +186,7 @@ class OfflineExportWorker(
             if (taskDao.updateStateForWork(taskKey, workId, "SUCCEEDED", 100, "", System.currentTimeMillis()) == 0) {
                 return Result.failure(errorData(ERROR_SUPERSEDED))
             }
+            retryBudget().clear(workId)
             Result.success(
                 workDataOf(
                     KEY_FILE_NAME to result.fileName,
@@ -205,6 +206,7 @@ class OfflineExportWorker(
                     taskDao.updateStateForWork(taskKey, workId, "PAUSED", current.progress, "", System.currentTimeMillis())
                 }
                 if (current.state == "CANCELLED") {
+                    retryBudget().clear(workId)
                     OfflineAudioExporter.discardPartialDownload(applicationContext, taskKey)
                 }
             }
@@ -227,11 +229,12 @@ class OfflineExportWorker(
                 taskDao.markRetryingIfRunning(taskKey, workId, current.progress, "", System.currentTimeMillis())
                 Timber.w(error, "Offline export waits until it may run in the foreground")
                 Result.retry()
-            } else if (error is IOException && !storageFull && !unsupportedSource && runAttemptCount < 2) {
+            } else if (error is IOException && !storageFull && !unsupportedSource && retryBudget().take(workId)) {
                 taskDao.markRetryingIfRunning(taskKey, workId, current.progress, error.message.orEmpty(), System.currentTimeMillis())
                 Timber.w(error, "Offline export retry scheduled")
                 Result.retry()
             } else {
+                retryBudget().clear(workId)
                 if (storageFull) OfflineAudioExporter.discardPartialDownload(applicationContext, taskKey)
                 val failure = if (storageFull) OFFLINE_STORAGE_FULL else error.message.orEmpty()
                 taskDao.updateStateForWork(taskKey, workId, "FAILED", current.progress, failure, System.currentTimeMillis())
@@ -272,6 +275,10 @@ class OfflineExportWorker(
             Timber.w(error, "Offline export progress notification was not updated")
         }
     }
+
+    private fun retryBudget() = OfflineExportRetryBudget(
+        applicationContext.getSharedPreferences(OfflineExportRetryBudget.PREFERENCES, Context.MODE_PRIVATE)
+    )
 
     private fun errorData(message: String): Data = workDataOf(KEY_ERROR to message)
 
