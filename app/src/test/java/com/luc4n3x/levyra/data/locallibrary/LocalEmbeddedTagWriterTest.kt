@@ -235,6 +235,26 @@ class LocalEmbeddedTagWriterTest {
     }
 
     @Test
+    fun mp3KeepsTheWholeLegacyCommentWhenTheTrackIsRemoved() {
+        val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
+        val legacy = legacyTag(title = "Old", artist = "Artist", genre = 8, track = 5)
+        val loaded = edits(title = "Old", composer = "").copy(trackNumber = "5")
+        val comment = "123456789012345678901234567890"
+        val input = File.createTempFile("levyra-tag-input", ".mp3")
+        val output = File.createTempFile("levyra-tag-output", ".mp3")
+        try {
+            input.writeBytes(id3v23(textFrame("TRCK", "5")) + audio + legacy)
+            val changed = loaded.copy(trackNumber = "", comment = comment)
+            assertTrue(LocalEmbeddedTagWriter.write(input, output, LocalEditableTagFormat.Mp3, changed, loaded = loaded).success)
+            val written = output.readBytes().takeLast(128).toByteArray()
+            assertEquals(comment, written.copyOfRange(97, 127).toString(StandardCharsets.ISO_8859_1))
+        } finally {
+            input.delete()
+            output.delete()
+        }
+    }
+
+    @Test
     fun mp3LeavesUntouchedLegacyFieldsByteForByte() {
         val audio = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x64)
         val legacy = legacyTag(title = "Old", artist = "A very long legacy artist nam", genre = 8, track = 5)

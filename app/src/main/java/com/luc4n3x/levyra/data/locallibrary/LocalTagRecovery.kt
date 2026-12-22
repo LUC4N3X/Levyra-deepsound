@@ -63,9 +63,11 @@ internal class LocalTagRecovery(
         volumeMounted: (String) -> Boolean
     ): Map<String, Exception> {
         val failures = HashMap<String, Exception>()
-        var unreadable = false
         outgrown.clear()
-        directory.listFiles().orEmpty().forEach { session ->
+        val (unlistable, sessions) = directory.listFiles().orEmpty()
+            .partition { it.isDirectory && it.listFiles() == null }
+        var unreadable = unlistable.isNotEmpty()
+        sessions.forEach { session ->
             val target = File(session, TARGET_NAME)
             if (!target.isFile) {
                 session.deleteRecursively()

@@ -193,7 +193,7 @@ internal class LocalAudioTagEditor(context: Context) {
         }
         return when (outcome) {
             LocalReplaceOutcome.Replaced -> null
-            LocalReplaceOutcome.MediaChanged, LocalReplaceOutcome.RolledBack -> LocalTagWriteResult.Failed
+            LocalReplaceOutcome.Untouched, LocalReplaceOutcome.RolledBack -> LocalTagWriteResult.Failed
             LocalReplaceOutcome.RollbackFailed -> {
                 session.restoreFailed = true
                 Timber.e("Local tag restore failed for %s, original kept for recovery", row.identityKey)
@@ -287,9 +287,13 @@ internal class LocalAudioTagEditor(context: Context) {
 
     @Throws(IOException::class)
     private fun replaceContent(uri: Uri, source: File, unchanged: ((java.io.InputStream) -> Boolean)? = null) {
-        val descriptor = resolver.openFileDescriptor(uri, "rw") ?: throw FileNotFoundException("media_unavailable")
+        val descriptor = untouchedOnFailure {
+            resolver.openFileDescriptor(uri, "rw") ?: throw FileNotFoundException("media_unavailable")
+        }
         descriptor.use {
-            if (unchanged != null && !unchanged(FileInputStream(it.fileDescriptor))) throw LocalMediaChangedException()
+            if (unchanged != null && !untouchedOnFailure { unchanged(FileInputStream(it.fileDescriptor)) }) {
+                throw LocalMediaUntouchedException()
+            }
             replaceContent(it.fileDescriptor, source)
         }
     }
@@ -344,17 +348,24 @@ internal class LocalAudioTagEditor(context: Context) {
     }
 }
 
-internal enum class LocalReplaceOutcome { Replaced, MediaChanged, RolledBack, RollbackFailed }
+internal enum class LocalReplaceOutcome { Replaced, Untouched, RolledBack, RollbackFailed }
 
-internal class LocalMediaChangedException : IOException("media_changed")
+internal class LocalMediaUntouchedException(cause: IOException? = null) : IOException("media_untouched", cause)
+
+internal fun <T> untouchedOnFailure(step: () -> T): T =
+    try {
+        step()
+    } catch (error: IOException) {
+        throw LocalMediaUntouchedException(error)
+    }
 
 internal fun replaceWithRollback(edited: File, original: File, write: (File) -> Unit): LocalReplaceOutcome {
     try {
         write(edited)
         return LocalReplaceOutcome.Replaced
-    } catch (changed: LocalMediaChangedException) {
-        Timber.w(changed, "Local media changed by another app, save skipped")
-        return LocalReplaceOutcome.MediaChanged
+    } catch (untouched: LocalMediaUntouchedException) {
+        Timber.w(untouched, "Local tag save skipped before writing to the media")
+        return LocalReplaceOutcome.Untouched
     } catch (error: IOException) {
         Timber.w(error, "Local tag write failed, restoring original")
     } catch (error: RuntimeException) {

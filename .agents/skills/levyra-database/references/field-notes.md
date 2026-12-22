@@ -17,3 +17,6 @@
   runs on every comparison and reads the disk again, so a concurrent write
   changes the keys mid-sort and TimSort throws `Comparison method violates its
   general contract!`. Read each `lastModified()` once into pairs, then sort.
+- Rolling a media write back is only safe once the target was truncated. A
+  failure while opening or comparing it must skip the save, or the backup
+  overwrites a change another app made (PR #1674).

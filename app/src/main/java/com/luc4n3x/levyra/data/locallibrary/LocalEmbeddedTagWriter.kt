@@ -307,7 +307,7 @@ internal object LocalEmbeddedTagWriter {
         if (trackChanged && hasTrack) {
             out[125] = 0
             out[126] = track.toByte()
-        } else if (trackChanged && hadTrack) {
+        } else if (trackChanged && hadTrack && TagField.Comment in unchanged) {
             out[126] = 0
         }
         return out

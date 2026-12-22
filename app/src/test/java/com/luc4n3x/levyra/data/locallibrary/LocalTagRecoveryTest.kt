@@ -123,6 +123,19 @@ class LocalTagRecoveryTest {
     }
 
     @Test
+    fun sessionThatCannotBeListedKeepsItsBackupAndBlocksSaves() {
+        val session = interruptedReplacement().source.parentFile!!
+        session.setReadable(false)
+        assumeFalse(session.listFiles() != null)
+
+        assertTrue(recover().isEmpty())
+
+        assertTrue(recovery.hasUnreadableSessions)
+        session.setReadable(true)
+        assertTrue(File(session, "target").isFile)
+    }
+
+    @Test
     fun mediaChangedJustBeforeTheRestoreIsNotOverwritten() {
         interruptedReplacement()
         media.writeBytes(edited.copyOf(1_000))
