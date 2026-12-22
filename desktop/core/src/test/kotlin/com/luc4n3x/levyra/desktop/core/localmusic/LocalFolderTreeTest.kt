@@ -120,6 +120,21 @@ class LocalFolderTreeTest {
         assertTrue(LocalLibraryIndex.EMPTY.folderTree.roots.isEmpty())
     }
 
+    @Test
+    fun folderSearchMatchesNamesLibraryPathsAndTheTracksInside() {
+        val index = LocalLibraryIndex.of(
+            listOf("/home/me/Rips/Rock/a.mp3", "/home/me/Rips/Jazz/Live/blue.mp3", "/home/me/Demos/c.mp3").map(::track),
+            listOf(LocalFolder("rips", "/home/me/Rips"), LocalFolder("demos", "/home/me/Demos"))
+        )
+        fun found(query: String) = index.searchFolders(query).map { it.name }
+
+        assertEquals(listOf("Rips", "Jazz", "Live", "Rock"), found("rips"))
+        assertEquals(listOf("Live"), found("JAZZ live"))
+        assertEquals(listOf("Live"), found("blue"))
+        assertTrue(found("home").isEmpty())
+        assertTrue(found(" ").isEmpty())
+    }
+
     private fun tree(folders: List<String>, vararg paths: String) =
         LocalFolderTree.of(folders.map { LocalFolder(it, it) }, paths.map(::track))
 

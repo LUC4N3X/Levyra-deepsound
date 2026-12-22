@@ -40,9 +40,16 @@ internal class LocalMusicNavigator(private val listState: LazyListState) {
         listState.requestScrollToItem(0)
     }
 
+    fun openFromSearch(key: String) {
+        parentPositions.clear()
+        openKey = key
+        listState.requestScrollToItem(0)
+    }
+
     fun back(parentKey: String?) {
         openKey = parentKey.orEmpty()
-        parentPositions.remove(openKey)?.let { (index, offset) -> listState.requestScrollToItem(index, offset) }
+        val (index, offset) = parentPositions.remove(openKey) ?: (0 to 0)
+        listState.requestScrollToItem(index, offset)
     }
 }
 

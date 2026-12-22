@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.use
 import com.luc4n3x.levyra.desktop.app.state.LocalMusicUiState
 import com.luc4n3x.levyra.desktop.app.ui.components.TrackActions
@@ -24,6 +25,7 @@ import com.luc4n3x.levyra.desktop.core.model.ThemeMode
 import com.luc4n3x.levyra.desktop.core.model.Track
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.Locale
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
@@ -36,8 +38,8 @@ class LocalMusicFoldersTest {
     private val strings = stringsFor(AppLanguage.ENGLISH)
     private val library = LocalLibraryData(
         folders = listOf(LocalFolder("music", "/music")),
-        tracks = (1..60).map { track("/music/Artist %02d/Song %02d.mp3".format(it, it)) } +
-            (1..40).map { track("/music/Artist 50/Disc %02d/Take %02d.mp3".format(it, it)) } +
+        tracks = (1..60).map { track("/music/Artist %02d/Song %02d.mp3".format(Locale.ROOT, it, it)) } +
+            (1..40).map { track("/music/Artist 50/Disc %02d/Take %02d.mp3".format(Locale.ROOT, it, it)) } +
             track("/music/Loose.mp3")
     )
 
@@ -99,6 +101,26 @@ class LocalMusicFoldersTest {
     }
 
     @Test
+    fun searchingListsMatchingFoldersAndOpensThem() = scene { _ ->
+        openFolders()
+        search("disc 07")
+        awaitText("/music/Artist 50/Disc 07 · 1 track · 0:01")
+        assertFalse(shows("Take 07"))
+        assertFalse(shows("Artist 07"))
+
+        click("Disc 07")
+        assertTrue(shows("Take 07"))
+
+        click(BACK)
+        assertTrue(shows("Disc 01"))
+        click(BACK)
+        assertTrue(shows("Artist 01"))
+
+        search("nothing like this")
+        awaitText(strings.searchNoResults)
+    }
+
+    @Test
     fun playingATrackQueuesOnlyTheTracksOfItsFolder() = scene { played ->
         openFolders()
         click("Artist 01")
@@ -106,6 +128,24 @@ class LocalMusicFoldersTest {
 
         val (queue, index) = played.get(10, TimeUnit.SECONDS)
         assertEquals(listOf("Song 01"), queue.map { it.title })
+        assertEquals(0, index)
+    }
+
+    @Test
+    fun aSingleLibraryFolderCanBePlayedWhole() = scene(
+        LocalLibraryData(
+            folders = listOf(LocalFolder("music", "/music")),
+            tracks = listOf(track("/music/Loose.mp3"), track("/music/Rock/Song.mp3"))
+        )
+    ) { played ->
+        assertFalse(shows(strings.playAll))
+        openFolders()
+        assertTrue(shows(strings.localMusicAddFolder))
+        preview("play-all")
+        press(clickable(strings.playAll).first())
+
+        val (queue, index) = played.get(10, TimeUnit.SECONDS)
+        assertEquals(listOf("Loose", "Song"), queue.map { it.title })
         assertEquals(0, index)
     }
 
@@ -131,10 +171,29 @@ class LocalMusicFoldersTest {
 
     private fun ImageComposeScene.openFolders() = click(strings.filterFolders)
 
-    private fun ImageComposeScene.click(text: String) {
-        val node = nodes().last { it.has(text) && it.config.contains(SemanticsActions.OnClick) }
+    private fun ImageComposeScene.click(text: String) = press(clickable(text).last())
+
+    private fun ImageComposeScene.clickable(text: String): List<SemanticsNode> =
+        nodes().filter { it.has(text) && it.config.contains(SemanticsActions.OnClick) }
+
+    private fun ImageComposeScene.press(node: SemanticsNode) {
         node.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
+    }
+
+    private fun ImageComposeScene.search(text: String) {
+        val field = nodes().first { it.config.contains(SemanticsActions.SetText) }
+        field.config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text))
+        settle()
+    }
+
+    private fun ImageComposeScene.awaitText(text: String) {
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+        while (!shows(text)) {
+            assertTrue("Timed out waiting for $text", System.nanoTime() < deadline)
+            Thread.sleep(20)
+            settle()
+        }
     }
 
     private fun ImageComposeScene.scrollTo(index: Int) {
