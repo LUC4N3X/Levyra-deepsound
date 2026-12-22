@@ -6,6 +6,7 @@ import com.luc4n3x.levyra.domain.PlaybackStreamProvenance
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.LevyraPlaybackCacheKey
 import com.luc4n3x.levyra.player.allowsPlaybackDiskCache
+import com.luc4n3x.levyra.player.queue.queueStoredCopy
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -524,5 +525,85 @@ class HighQualityPlaybackCoordinatorTest {
         val requested = playbackTrack()
         assertTrue(!coordinator.awaitsUpgrade(requested, normalTrack(), isVideoMode = true, audioQuality = "Auto"))
         assertTrue(!coordinator.awaitsUpgrade(requested, normalTrack(), isVideoMode = false, audioQuality = "Low"))
+    }
+
+    private var clockOffsetMs = 0L
+    private val shiftedClock = { System.currentTimeMillis() + clockOffsetMs }
+
+    private fun flacProvider(outcome: suspend (AlternativeTrackCandidate) -> ProviderStreamOutcome = ::resolvedFlac) =
+        FakeHighQualityProvider(
+            searchOutcome = { ProviderSearchOutcome.Found(listOf(candidate(id = "flac-1").copy(providerId = "kuwo"))) },
+            streamOutcome = outcome,
+            id = "kuwo",
+            displayName = "Kuwo",
+            lossless = true,
+            supportsLookup = false
+        )
+
+    private fun resolvedFlac(candidate: AlternativeTrackCandidate) = ProviderStreamOutcome.Resolved(
+        resolvedStream(candidate, expiresAtMs = shiftedClock() + 1_800_000L).copy(
+            tier = AudioQualityTier.LOSSLESS, mimeType = "audio/flac", container = "flac", codec = "flac",
+            bitDepth = 16, sampleRateHz = 44_100
+        )
+    )
+
+    private fun losslessCoordinator(vararg providers: FakeHighQualityProvider) = HighQualityPlaybackCoordinator(
+        HighQualityAudioResolver(
+            providers.toList(), HighQualityMappingStore(InMemoryMappingStorage()), scope, clock = shiftedClock
+        ),
+        shiftedClock
+    ).apply { mode = HighQualityAudioMode.PREFER_LOSSLESS }
+
+    @Test
+    fun replayFromTheQueueStaysLosslessWhenTheStoredCopyKeepsItsOldManifest() {
+        val coordinator = losslessCoordinator(flacProvider(), exactProvider())
+        val queued = coordinator.play().queueStoredCopy()
+        assertEquals("", queued.streamUrl)
+        assertNotNull(queued.playbackManifest)
+
+        val cached = coordinator.cachedUpgrade(queued, null, false, "High", provenance)
+        assertEquals("kuwo", cached?.playbackManifest?.alternativeSource?.providerId)
+
+        clockOffsetMs = 3_600_000L
+        val replayed = coordinator.play(queued)
+        assertEquals("audio/flac", replayed.playbackManifest?.streams?.single()?.mimeType)
+    }
+
+    @Test
+    fun expiredLosslessStreamIsLookedUpAgain() {
+        val coordinator = losslessCoordinator(flacProvider())
+        val played = coordinator.play()
+        assertNull(coordinator.queryFor(played, isVideoMode = false, audioQuality = "High"))
+        clockOffsetMs = 3_600_000L
+        assertNotNull(coordinator.queryFor(played, isVideoMode = false, audioQuality = "High"))
+        assertTrue(coordinator.awaitsUpgrade(played, played, isVideoMode = false, audioQuality = "High"))
+    }
+
+    @Test
+    fun onlyAFreshStreamFailureQuarantinesTheLosslessSource() {
+        val coordinator = losslessCoordinator(flacProvider(), exactProvider())
+        val expired = coordinator.play()
+        clockOffsetMs = 3_600_000L
+        coordinator.reportFailure(expired, "HTTP 403")
+        val renewed = coordinator.play()
+        assertEquals("kuwo", renewed.playbackManifest?.alternativeSource?.providerId)
+
+        coordinator.reportFailure(renewed, "HTTP 403")
+        assertEquals("jiosaavn", coordinator.play().playbackManifest?.alternativeSource?.providerId)
+    }
+
+    @Test
+    fun replayingACached320FallbackLooksForLosslessAgain() = runBlocking {
+        var losslessOnline = false
+        val flac = flacProvider { if (losslessOnline) resolvedFlac(it) else ProviderStreamOutcome.Failed(ProviderFailure.NETWORK) }
+        val coordinator = losslessCoordinator(flac, exactProvider())
+        assertEquals("jiosaavn", coordinator.play().playbackManifest?.alternativeSource?.providerId)
+
+        losslessOnline = true
+        clockOffsetMs = HighQualityAudioResolver.LOSSLESS_FALLBACK_RETRY_MS + 1_000L
+        fun replay() = coordinator.cachedUpgrade(playbackTrack(), null, false, "High", provenance)
+            ?.playbackManifest?.alternativeSource?.providerId
+        assertEquals("jiosaavn", replay())
+        withTimeout(5_000L) { while (replay() != "kuwo") delay(20L) }
     }
 }
