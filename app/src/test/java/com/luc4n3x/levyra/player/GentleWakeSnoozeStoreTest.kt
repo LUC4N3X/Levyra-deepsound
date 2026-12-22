@@ -9,13 +9,16 @@ import org.junit.Test
 
 class GentleWakeSnoozeStoreTest {
     @Test
-    fun stopForTodaySilencesEvenASnoozedAlarm() {
-        val stopped = GentleWakeSettings(enabled = true, dismissedDateIso = "2026-01-02")
+    fun stopForTodaySilencesAnEarlierSnoozeButNotALaterOne() {
+        val today = "2026-01-02"
+        val stopped = GentleWakeSettings(enabled = true, dismissedDateIso = today)
 
-        assertTrue(isGentleWakeAlarmSuppressed(stopped, wasSnoozed = true, todayIso = "2026-01-02"))
-        assertFalse(isGentleWakeAlarmSuppressed(stopped, wasSnoozed = true, todayIso = "2026-01-03"))
-        assertFalse(isGentleWakeAlarmSuppressed(GentleWakeSettings(), wasSnoozed = true, todayIso = "2026-01-02"))
-        assertTrue(isGentleWakeAlarmSuppressed(GentleWakeSettings(), wasSnoozed = false, todayIso = "2026-01-02"))
+        assertTrue(isGentleWakeAlarmSuppressed(stopped, true, "", today))
+        assertFalse(isGentleWakeAlarmSuppressed(stopped, true, today, today))
+        assertTrue(isGentleWakeAlarmSuppressed(stopped, false, today, today))
+        assertFalse(isGentleWakeAlarmSuppressed(stopped, true, "", "2026-01-03"))
+        assertFalse(isGentleWakeAlarmSuppressed(GentleWakeSettings(), true, "", today))
+        assertTrue(isGentleWakeAlarmSuppressed(GentleWakeSettings(), false, "", today))
     }
 
     @Test

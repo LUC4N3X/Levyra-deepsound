@@ -59,6 +59,8 @@ object GentleWakeScheduler {
 
     fun currentSnoozeUntilEpochMs(context: Context): Long = snoozeStore(context).untilEpochMs
 
+    fun dismissedDateIsoAtSnooze(context: Context): String = snoozeStore(context).dismissedDateIsoAtSnooze
+
     private fun snoozeStore(context: Context) = GentleWakeSnoozeStore(
         context.applicationContext.getSharedPreferences(GentleWakeSnoozeStore.PREFERENCES, Context.MODE_PRIVATE)
     )
@@ -177,7 +179,9 @@ object GentleWakeScheduler {
         val delayMs = (customDelayMs ?: (settings.normalized().snoozeMinutes * 60_000L))
             .coerceIn(5_000L, 30 * 60_000L)
         val targetEpochMs = System.currentTimeMillis() + delayMs
-        snoozeStore(context).untilEpochMs = targetEpochMs
+        val store = snoozeStore(context)
+        store.dismissedDateIsoAtSnooze = settings.dismissedDateIso
+        store.untilEpochMs = targetEpochMs
         apply(context.applicationContext, settings)
         return targetEpochMs
     }
@@ -437,8 +441,16 @@ object GentleWakeScheduler {
 internal fun isGentleWakeAlarmSuppressed(
     settings: GentleWakeSettings,
     wasSnoozed: Boolean,
+    dismissedDateIsoAtSnooze: String,
     todayIso: String
-): Boolean = settings.dismissedDateIso == todayIso || (!wasSnoozed && !settings.enabled)
+): Boolean {
+    val stoppedToday = settings.dismissedDateIso == todayIso
+    return if (wasSnoozed) {
+        stoppedToday && dismissedDateIsoAtSnooze != todayIso
+    } else {
+        stoppedToday || !settings.enabled
+    }
+}
 
 class GentleWakeAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
@@ -455,8 +467,9 @@ class GentleWakeAlarmReceiver : BroadcastReceiver() {
                     GentleWakeScheduler.ACTION_TRIGGER_GENTLE_WAKE -> {
                         val todayIso = LocalDate.now().toString()
                         val wasSnoozed = GentleWakeScheduler.currentSnoozeUntilEpochMs(appContext) > 0L
+                        val dismissedAtSnooze = GentleWakeScheduler.dismissedDateIsoAtSnooze(appContext)
                         GentleWakeScheduler.clearSnooze(appContext, wakeSettings)
-                        if (isGentleWakeAlarmSuppressed(wakeSettings, wasSnoozed, todayIso)) {
+                        if (isGentleWakeAlarmSuppressed(wakeSettings, wasSnoozed, dismissedAtSnooze, todayIso)) {
                             return@launch
                         }
                         withContext(Dispatchers.Main) {
