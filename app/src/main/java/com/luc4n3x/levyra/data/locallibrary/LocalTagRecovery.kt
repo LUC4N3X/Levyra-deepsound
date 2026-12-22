@@ -82,11 +82,11 @@ internal class LocalTagRecovery(
 
     private fun recoverSession(session: File, media: MediaAccess, failures: MutableMap<String, Exception>): Boolean {
         val files = session.listFiles()
-        if (files == null && session.isDirectory) return false
+        if (files == null && !session.isFile) return false
         val source = files.orEmpty().firstOrNull { it.name.startsWith(SOURCE_NAME) }
         val edited = files.orEmpty().firstOrNull { it.name.startsWith(EDITED_NAME) }
-        val target = File(session, TARGET_NAME)
-        if (!target.isFile || source == null || edited == null) return removeSession(session)
+        val target = files.orEmpty().firstOrNull { it.name == TARGET_NAME }
+        if (target == null || source == null || edited == null) return removeSession(session)
         val uri = try {
             target.readText()
         } catch (error: IOException) {

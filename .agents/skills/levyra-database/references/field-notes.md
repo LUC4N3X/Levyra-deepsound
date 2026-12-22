@@ -20,3 +20,4 @@
 - Rolling a media write back is only safe once the target was truncated. A
   failure while opening or comparing it must skip the save, or the backup
   overwrites a change another app made (PR #1674).
+- Before recovery deletes a backup, take the marker from the directory listing. `File.isFile` and `exists()` return false on stat errors too, so they cannot prove a file is absent (PR #1674).

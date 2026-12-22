@@ -3,11 +3,13 @@ package com.luc4n3x.levyra.data.locallibrary
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.nio.file.Files
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeFalse
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -133,6 +135,19 @@ class LocalTagRecoveryTest {
         assertTrue(recovery.hasUnreadableSessions)
         session.setReadable(true)
         assertTrue(File(session, "target").isFile)
+    }
+
+    @Test
+    fun listedMarkerThatCannotBeStatKeepsTheBackup() {
+        val session = interruptedReplacement().source.parentFile!!
+        val marker = File(session, "target")
+        marker.delete()
+        assumeTrue(runCatching { Files.createSymbolicLink(marker.toPath(), File(session, "gone").toPath()) }.isSuccess)
+
+        assertTrue(recover().isEmpty())
+
+        assertTrue(recovery.hasUnreadableSessions)
+        assertTrue(File(session, "source.mp3").isFile)
     }
 
     @Test
