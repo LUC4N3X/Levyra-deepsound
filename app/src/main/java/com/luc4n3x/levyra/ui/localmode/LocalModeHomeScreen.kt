@@ -61,6 +61,7 @@ import com.luc4n3x.levyra.data.locallibrary.LocalMediaStoreScanner
 import com.luc4n3x.levyra.data.locallibrary.LocalScanMode
 import com.luc4n3x.levyra.data.locallibrary.filterLocalModePlaylists
 import com.luc4n3x.levyra.data.locallibrary.isSafeTagEditorFormat
+import com.luc4n3x.levyra.data.locallibrary.LocalFolderTree
 import com.luc4n3x.levyra.data.locallibrary.localFolderTree
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.Playlist
@@ -95,6 +96,7 @@ private data class LocalModeHomeProjection(
     val albums: List<LocalAlbumGroup> = emptyList(),
     val artists: List<LocalArtistGroup> = emptyList(),
     val folders: List<LocalFolderGroup> = emptyList(),
+    val folderTree: LocalFolderTree = LocalFolderTree(emptyMap(), emptyList()),
     val playlists: List<Playlist> = emptyList(),
     val availableQualityFilters: List<LocalLibraryQualityFilter> = listOf(LocalLibraryQualityFilter.All),
     val effectiveQualityFilter: LocalLibraryQualityFilter = LocalLibraryQualityFilter.All,
@@ -151,7 +153,8 @@ internal fun LocalModeHomeScreen(
             songs = catalog.songs,
             albums = catalog.albums,
             artists = catalog.artists,
-            folders = catalog.folderTree.roots()
+            folders = catalog.folderTree.roots(),
+            folderTree = catalog.folderTree
         ),
         keys = arrayOf(library, activeTab, qualityFilter, state.playlists, state.downloadedTrackIds, sort)
     ) {
@@ -173,7 +176,7 @@ internal fun LocalModeHomeScreen(
             target = detailTarget,
             albums = catalog.albums,
             artists = catalog.artists,
-            folderTree = catalog.folderTree,
+            folderTree = projection.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,
@@ -283,15 +286,17 @@ private fun buildLocalModeHomeProjection(
     val availableFilters = localLibraryQualityFilters(catalog.mediaByUri.values, nowMs)
     val effectiveFilter = qualityFilter.takeIf { it in availableFilters } ?: LocalLibraryQualityFilter.All
     val localIds = catalog.songs.mapTo(HashSet()) { it.id }
+    val folderTree = if (effectiveFilter == LocalLibraryQualityFilter.All) {
+        catalog.folderTree
+    } else {
+        localFolderTree(catalog.folders.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) })
+    }
     return LocalModeHomeProjection(
         songs = catalog.songs.filterByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs),
         albums = catalog.albums.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
         artists = catalog.artists.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) },
-        folders = if (effectiveFilter == LocalLibraryQualityFilter.All) {
-            catalog.folderTree.roots()
-        } else {
-            localFolderTree(catalog.folders.mapNotNull { it.filteredByLocalQuality(effectiveFilter, catalog.mediaByUri, nowMs) }).roots()
-        },
+        folders = folderTree.roots(),
+        folderTree = folderTree,
         playlists = filterLocalModePlaylists(
             playlists = playlists.filterNot { it.hidden },
             downloadedTrackIds = downloadedTrackIds,

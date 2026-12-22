@@ -270,7 +270,7 @@ internal fun LazyListScope.localLibrarySection(
                 val folder = row.group
                 if (row.tracksOnly) {
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(start = (row.depth * 16).dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = (row.depth.coerceAtMost(6) * 16).dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         LocalGroupTrackRows(
@@ -283,7 +283,7 @@ internal fun LazyListScope.localLibrarySection(
                             callbacks
                         )
                     }
-                } else Box(modifier = Modifier.padding(start = (row.depth * 16).dp)) {
+                } else Box(modifier = Modifier.padding(start = (row.depth.coerceAtMost(6) * 16).dp)) {
                     LocalGroupBlock(
                         title = folder.name.ifBlank { folder.volumeName },
                         subtitle = localGroupSubtitle(folder.path, folder.tracks.size, ""),
