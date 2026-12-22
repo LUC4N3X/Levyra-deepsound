@@ -355,6 +355,47 @@ class LocalTagEditorFormatsTest {
     }
 
     @Test
+    fun sameContentNeedsEveryByteAndTheSameLength() {
+        val bytes = ByteArray(200_000) { (it * 13).toByte() }
+        val expected = temp(".mp3", bytes)
+        val changed = bytes.copyOf().also { it[150_000] = (it[150_000] + 1).toByte() }
+
+        assertTrue(sameContent(bytes.inputStream(), expected))
+        assertFalse(sameContent(changed.inputStream(), expected))
+        assertFalse(sameContent(bytes.copyOf(199_999).inputStream(), expected))
+        assertFalse(sameContent((bytes + 0.toByte()).inputStream(), expected))
+    }
+
+    @Test
+    fun aFailureBeforeWritingIsNotRolledBack() {
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a"), temp(".b")) {
+            attempts++
+            untouchedOnFailure { throw IOException("read") }
+        }
+
+        assertEquals(LocalReplaceOutcome.Untouched, outcome)
+        assertEquals(1, attempts)
+    }
+
+    @Test
+    fun aDeniedOpenBeforeWritingKeepsTheCauseAndIsNotRolledBack() {
+        val denied = SecurityException("denied")
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a"), temp(".b")) {
+            attempts++
+            untouchedOnFailure { throw denied }
+        }
+
+        assertEquals(LocalReplaceOutcome.Untouched, outcome)
+        assertEquals(1, attempts)
+        val wrapped = runCatching { untouchedOnFailure { throw denied } }.exceptionOrNull()
+        assertTrue(wrapped?.cause === denied)
+    }
+
+    @Test
     fun failedRollbackIsReported() {
         val outcome = replaceWithRollback(temp(".a"), temp(".b")) { throw IOException("gone") }
 

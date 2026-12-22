@@ -42,7 +42,7 @@ internal class LocalAudioTagEditor(context: Context) {
 
     private fun restoreInterruptedWrites(): Map<String, Exception> = recovery.recover(
         open = { uri -> resolver.openInputStream(Uri.parse(uri)) ?: throw FileNotFoundException("media_unavailable") },
-        write = { uri, source -> replaceContent(Uri.parse(uri), source) },
+        write = { uri, source, unchanged -> replaceContent(Uri.parse(uri), source, unchanged) },
         volumeMounted = ::volumeMounted
     ).onEach { (_, error) -> Timber.w(error, "Interrupted local tag write not restored yet") }
 
@@ -61,16 +61,7 @@ internal class LocalAudioTagEditor(context: Context) {
 
         val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull()
             ?: return LocalTagWriteResult.FileUnavailable
-        restoreInterruptedWrites()[row.contentUri]?.let { error ->
-            return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
-                ?: LocalTagWriteResult.Failed
-        }
-        try {
-            recovery.supersede(row.contentUri)
-        } catch (error: IOException) {
-            Timber.w(error, "Outgrown local tag backup could not be removed")
-            return LocalTagWriteResult.Failed
-        }
+        recoveryRefusal(uri, row.contentUri)?.let { return it }
         if (appContext.noBackupFilesDir.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) {
             return LocalTagWriteResult.InsufficientSpace
         }
@@ -91,6 +82,25 @@ internal class LocalAudioTagEditor(context: Context) {
             writeSession(row, edits, artwork, session, sizeLimit)
         } finally {
             if (!session.restoreFailed) session.files.discard()
+        }
+    }
+
+    private fun recoveryRefusal(uri: Uri, contentUri: String): LocalTagWriteResult? {
+        restoreInterruptedWrites()[contentUri]?.let { error ->
+            val denied = error as? SecurityException ?: error.cause as? SecurityException
+            return denied?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
+                ?: LocalTagWriteResult.Failed
+        }
+        if (recovery.hasUnreadableSessions) {
+            Timber.w("Local tag save refused while a recovery marker is unreadable")
+            return LocalTagWriteResult.Failed
+        }
+        return try {
+            recovery.supersede(contentUri)
+            null
+        } catch (error: IOException) {
+            Timber.w(error, "Outgrown local tag backup could not be removed")
+            LocalTagWriteResult.Failed
         }
     }
 
@@ -180,10 +190,16 @@ internal class LocalAudioTagEditor(context: Context) {
             Timber.w(error, "Local tag recovery copy unavailable")
             return LocalTagWriteResult.InsufficientSpace
         }
-        val outcome = replaceWithRollback(session.output, session.input) { source -> replaceContent(session.uri, source) }
+        val outcome = replaceWithRollback(session.output, session.input) { source ->
+            if (source === session.output) {
+                replaceContent(session.uri, source) { current -> sameContent(current, session.input) }
+            } else {
+                replaceContent(session.uri, source)
+            }
+        }
         return when (outcome) {
             LocalReplaceOutcome.Replaced -> null
-            LocalReplaceOutcome.RolledBack -> LocalTagWriteResult.Failed
+            LocalReplaceOutcome.Untouched, LocalReplaceOutcome.RolledBack -> LocalTagWriteResult.Failed
             LocalReplaceOutcome.RollbackFailed -> {
                 session.restoreFailed = true
                 Timber.e("Local tag restore failed for %s, original kept for recovery", row.identityKey)
@@ -276,9 +292,16 @@ internal class LocalAudioTagEditor(context: Context) {
     }
 
     @Throws(IOException::class)
-    private fun replaceContent(uri: Uri, source: File) {
-        val descriptor = resolver.openFileDescriptor(uri, "rw") ?: throw FileNotFoundException("media_unavailable")
-        descriptor.use { replaceContent(it.fileDescriptor, source) }
+    private fun replaceContent(uri: Uri, source: File, unchanged: ((java.io.InputStream) -> Boolean)? = null) {
+        val descriptor = untouchedOnFailure {
+            resolver.openFileDescriptor(uri, "rw") ?: throw FileNotFoundException("media_unavailable")
+        }
+        descriptor.use {
+            if (unchanged != null && !untouchedOnFailure { unchanged(FileInputStream(it.fileDescriptor)) }) {
+                throw LocalMediaUntouchedException()
+            }
+            replaceContent(it.fileDescriptor, source)
+        }
     }
 
     @Throws(IOException::class)
@@ -331,12 +354,26 @@ internal class LocalAudioTagEditor(context: Context) {
     }
 }
 
-internal enum class LocalReplaceOutcome { Replaced, RolledBack, RollbackFailed }
+internal enum class LocalReplaceOutcome { Replaced, Untouched, RolledBack, RollbackFailed }
+
+internal class LocalMediaUntouchedException(cause: Exception? = null) : IOException("media_untouched", cause)
+
+internal fun <T> untouchedOnFailure(step: () -> T): T =
+    try {
+        step()
+    } catch (error: IOException) {
+        throw LocalMediaUntouchedException(error)
+    } catch (denied: SecurityException) {
+        throw LocalMediaUntouchedException(denied)
+    }
 
 internal fun replaceWithRollback(edited: File, original: File, write: (File) -> Unit): LocalReplaceOutcome {
     try {
         write(edited)
         return LocalReplaceOutcome.Replaced
+    } catch (untouched: LocalMediaUntouchedException) {
+        Timber.w(untouched, "Local tag save skipped before writing to the media")
+        return LocalReplaceOutcome.Untouched
     } catch (error: IOException) {
         Timber.w(error, "Local tag write failed, restoring original")
     } catch (error: RuntimeException) {
@@ -354,10 +391,31 @@ internal fun replaceWithRollback(edited: File, original: File, write: (File) -> 
     }
 }
 
+internal fun sameContent(current: java.io.InputStream, expected: File): Boolean =
+    expected.inputStream().use { wanted ->
+        val buffer = ByteArray(SAME_CONTENT_BUFFER)
+        val expectedChunk = ByteArray(SAME_CONTENT_BUFFER)
+        var read = current.read(buffer)
+        while (read >= 0) {
+            var filled = 0
+            while (filled < read) {
+                val count = wanted.read(expectedChunk, filled, read - filled)
+                if (count < 0) return@use false
+                filled += count
+            }
+            for (index in 0 until read) {
+                if (buffer[index] != expectedChunk[index]) return@use false
+            }
+            read = current.read(buffer)
+        }
+        wanted.read() < 0
+    }
+
 internal fun localTagEditLimitBytes(maxMemoryBytes: Long): Long =
     minOf(LocalEmbeddedTagWriter.MAX_INPUT_BYTES, maxMemoryBytes / IN_MEMORY_EDIT_COPIES)
 
 internal fun localTagWorkspaceBytes(sizeBytes: Long): Long = sizeBytes * 2L + WORKSPACE_MARGIN_BYTES
 
 private const val IN_MEMORY_EDIT_COPIES = 4L
+private const val SAME_CONTENT_BUFFER = 64 * 1024
 private const val WORKSPACE_MARGIN_BYTES = 8L * 1024L * 1024L
