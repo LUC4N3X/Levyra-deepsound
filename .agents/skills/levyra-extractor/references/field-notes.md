@@ -39,6 +39,11 @@ Verified lessons from resolver, catalog and provider work.
   back. Shared-account services need explicit owner approval.
 - Live lossless tests run with `am instrument` on the device, never
   `connectedAndroidTest`, which uninstalls the app.
+- A played track goes back into the queue and the visible lists with its old
+  `playbackManifest` (issue #1677). Queue copies have a blank `streamUrl`, so a
+  manifest alone never proves a usable stream: check the URL and `isFresh()`
+  too. Provider URLs have no `expire=` parameter, so only the manifest knows
+  when they expire. A failure after expiry must not quarantine the source.
 
 ## Regional catalogs
 - YouTube Music mood/genre `params` are identical in every language; titles are

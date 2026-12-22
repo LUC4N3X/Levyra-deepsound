@@ -548,7 +548,7 @@ class HighQualityAudioResolver(
 
     private fun trackKey(providerId: String, providerTrackId: String): String = "$providerId:$providerTrackId"
 
-    private fun retryLosslessInBackground(identityKey: String, query: AlternativeTrackQuery, cached: HighQualityResolution.Selected) {
+    internal fun retryLosslessInBackground(identityKey: String, query: AlternativeTrackQuery, cached: HighQualityResolution.Selected) {
         if (!mode.lossless || cached.stream.tier.lossless) return
         val now = clock()
         val due = losslessRetryAfter[identityKey] ?: return

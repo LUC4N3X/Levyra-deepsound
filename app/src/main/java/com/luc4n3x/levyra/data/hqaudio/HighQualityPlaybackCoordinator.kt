@@ -219,8 +219,9 @@ class HighQualityPlaybackCoordinator(
         provenance: () -> PlaybackStreamProvenance
     ): Track? {
         if (hasPreferredAlternative(normalCached)) return null
-        queryFor(track, isVideoMode, audioQuality) ?: return null
+        val query = queryFor(track, isVideoMode, audioQuality) ?: return null
         val selection = resolver.cachedSelection(identityKey(track)) ?: return null
+        if (query.durationMs > 0L) resolver.retryLosslessInBackground(identityKey(track), query, selection)
         val normalKbps = normalCached?.let(::normalAudioKbps)
         if (!acceptsStream(selection.stream, normalKbps, normalCached != null)) return null
         return applyStream(track, normalCached, selection, provenance())
@@ -269,11 +270,12 @@ class HighQualityPlaybackCoordinator(
     private fun hasPreferredAlternative(track: Track?): Boolean {
         val manifest = track?.playbackManifest ?: return false
         if (manifest.alternativeSource == null) return false
+        if (track.streamUrl.isBlank() || !manifest.isFresh(clock())) return false
         if (manifest.alternativeSource.providerId == "qobuz" && !resolver.qobuzEnabled) return false
         return !resolver.mode.lossless || manifest.streams.any {
             it.selected && it.url == manifest.selectedAudioUrl &&
                 (it.mimeType == ProviderStreamValidator.FLAC_MIME_TYPE ||
-                    (it.codec == "flac" && it.deliveryMethod == PlaybackDeliveryMethod.DASH && it.isFresh(clock(), 0L)))
+                    (it.codec == "flac" && it.deliveryMethod == PlaybackDeliveryMethod.DASH))
         }
     }
 
@@ -284,7 +286,9 @@ class HighQualityPlaybackCoordinator(
     fun handlesFailure(track: Track): Boolean = track.playbackManifest?.alternativeSource != null
 
     fun reportFailure(track: Track, reason: String) {
-        val source = track.playbackManifest?.alternativeSource ?: return
+        val manifest = track.playbackManifest ?: return
+        val source = manifest.alternativeSource ?: return
+        if (!manifest.isFresh(clock(), refreshAheadMs = 0L)) return
         resolver.reportPlaybackFailure(identityKey(track), source.providerTrackId, reason, source.providerId)
     }
 
