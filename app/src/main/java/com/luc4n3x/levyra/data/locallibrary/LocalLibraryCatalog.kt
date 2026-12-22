@@ -68,7 +68,8 @@ data class LocalFolderRow(
     val depth: Int,
     val expanded: Boolean,
     val ownTracks: List<Track>,
-    val parentKey: String?
+    val parentKey: String?,
+    val tracksOnly: Boolean = false
 )
 
 fun LocalFolderTree.visibleRows(expandedKey: String?): List<LocalFolderRow> {
@@ -78,7 +79,11 @@ fun LocalFolderTree.visibleRows(expandedKey: String?): List<LocalFolderRow> {
         val node = nodes[key] ?: return
         val expanded = key in open
         rows += LocalFolderRow(node.group, depth, expanded, node.ownTracks, node.parentKey)
-        if (expanded) node.childKeys.forEach { visit(it, depth + 1) }
+        if (!expanded) return
+        node.childKeys.forEach { visit(it, depth + 1) }
+        if (node.ownTracks.isNotEmpty()) {
+            rows += LocalFolderRow(node.group, depth, true, node.ownTracks, node.parentKey, tracksOnly = true)
+        }
     }
     rootKeys.forEach { visit(it, 0) }
     return rows

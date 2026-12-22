@@ -72,6 +72,23 @@ class LocalFolderTreeTest {
     }
 
     @Test
+    fun anOpenFolderListsItsSubfoldersBeforeItsOwnTracks() {
+        val tree = localFolderTree(
+            listOf(
+                folder("v:music/live/", "Music/Live/", "l1"),
+                folder("v:music/", "Music/", "m1")
+            ),
+            names
+        )
+
+        val rows = tree.visibleRows("v:music/")
+        assertEquals(listOf("v:music/", "v:music/live/", "v:music/"), rows.map { it.group.key })
+        assertEquals(listOf(false, false, true), rows.map { it.tracksOnly })
+        assertEquals(listOf("m1"), rows.last().ownTracks.map { it.id })
+        assertEquals(0, rows.last().depth)
+    }
+
+    @Test
     fun volumeRootTracksStayARootOfTheirOwn() {
         val tree = localFolderTree(
             listOf(folder("v:", "", "r1"), folder("v:music/", "Music/", "m1")),

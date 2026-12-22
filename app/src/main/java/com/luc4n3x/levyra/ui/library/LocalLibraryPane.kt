@@ -264,27 +264,43 @@ internal fun LazyListScope.localLibrarySection(
             }
             items(
                 tree.visibleRows(expandedGroupKey),
-                key = { "local-folder-${it.group.key}" },
+                key = { "local-folder-${if (it.tracksOnly) "tracks-" else ""}${it.group.key}" },
                 contentType = { "local-group" }
             ) { row ->
                 val folder = row.group
-                Box(modifier = Modifier.padding(start = (row.depth * 16).dp)) {
+                if (row.tracksOnly) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(start = (row.depth * 16).dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        LocalGroupTrackRows(
+                            row.ownTracks,
+                            currentTrack,
+                            isPlaying,
+                            favoriteIds,
+                            unavailableUris,
+                            library.catalog.mediaByUri,
+                            callbacks
+                        )
+                    }
+                } else Box(modifier = Modifier.padding(start = (row.depth * 16).dp)) {
                     LocalGroupBlock(
                         title = folder.name.ifBlank { folder.volumeName },
                         subtitle = localGroupSubtitle(folder.path, folder.tracks.size, ""),
-                        artworkModel = folder.tracks.firstOrNull()?.thumbnailUrl.orEmpty(),
+                        artworkModel = "",
                         icon = Icons.Rounded.Folder,
                         expanded = row.expanded,
                         onToggle = { onExpandGroup(if (row.expanded) row.parentKey else folder.key) },
                         onPlay = { folder.tracks.firstOrNull()?.let { callbacks.onPlay(folder.tracks, it) } },
-                        tracks = row.ownTracks,
+                        tracks = emptyList(),
                         currentTrack = currentTrack,
                         isPlaying = isPlaying,
                         favoriteIds = favoriteIds,
                         unavailableUris = unavailableUris,
                         mediaByUri = library.catalog.mediaByUri,
                         callbacks = callbacks,
-                        onHide = { callbacks.onToggleFolderHidden(folder.key, true) }
+                        onHide = { callbacks.onToggleFolderHidden(folder.key, true) },
+                        accent = true
                     )
                 }
             }
@@ -771,7 +787,8 @@ private fun LocalGroupBlock(
     unavailableUris: Set<String>,
     mediaByUri: Map<String, LocalMediaEntity>,
     callbacks: LocalLibraryCallbacks,
-    onHide: (() -> Unit)? = null
+    onHide: (() -> Unit)? = null,
+    accent: Boolean = false
 ) {
     val strings = LocalLevyraStrings.current
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -797,10 +814,18 @@ private fun LocalGroupBlock(
                     Box(
                         modifier = Modifier
                             .size(52.dp)
-                            .background(LevyraPanelSoft, RoundedCornerShape(14.dp)),
+                            .background(
+                                if (accent) LevyraCyan.copy(alpha = 0.14f) else LevyraPanelSoft,
+                                RoundedCornerShape(14.dp)
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(icon, contentDescription = null, tint = LevyraMuted, modifier = Modifier.size(24.dp))
+                        Icon(
+                            icon,
+                            contentDescription = null,
+                            tint = if (accent) LevyraCyan else LevyraMuted,
+                            modifier = Modifier.size(24.dp)
+                        )
                     }
                 }
                 Column(modifier = Modifier.weight(1f)) {
@@ -834,34 +859,48 @@ private fun LocalGroupBlock(
             }
         }
         if (expanded) {
-            tracks.forEach { track ->
-                LibraryTrackRow(
-                    track = track,
-                    selected = false,
-                    selectionActive = false,
-                    isCurrent = currentTrack?.streamUrl == track.streamUrl,
-                    isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
-                    isFavorite = track.id in favoriteIds,
-                    isDownloaded = true,
-                    downloadProgress = null,
-                    metadata = if (track.streamUrl in unavailableUris) {
-                        strings.localFileUnavailable
-                    } else {
-                        mediaByUri[track.streamUrl]?.localAudioSummary()
-                    },
-                    onClick = { callbacks.onPlay(tracks, track) },
-                    onLongClick = { callbacks.onAddToQueue(listOf(track)) },
-                    onFavorite = { callbacks.onToggleFavorite(track) },
-                    onDownload = {},
-                    onQueue = { callbacks.onAddToQueue(listOf(track)) },
-                    onEditTags = mediaByUri[track.streamUrl]
-                        ?.takeIf { it.isSafeTagEditorFormat() }
-                        ?.let { { callbacks.onEditTags(track) } },
-                    modifier = Modifier.padding(start = 16.dp)
-                )
-            }
+            LocalGroupTrackRows(tracks, currentTrack, isPlaying, favoriteIds, unavailableUris, mediaByUri, callbacks)
         }
     }
+}
+
+@Composable
+private fun LocalGroupTrackRows(
+    tracks: List<Track>,
+    currentTrack: Track?,
+    isPlaying: Boolean,
+    favoriteIds: Set<String>,
+    unavailableUris: Set<String>,
+    mediaByUri: Map<String, LocalMediaEntity>,
+    callbacks: LocalLibraryCallbacks
+) {
+    val strings = LocalLevyraStrings.current
+        tracks.forEach { track ->
+            LibraryTrackRow(
+                track = track,
+                selected = false,
+                selectionActive = false,
+                isCurrent = currentTrack?.streamUrl == track.streamUrl,
+                isPlaying = isPlaying && currentTrack?.streamUrl == track.streamUrl,
+                isFavorite = track.id in favoriteIds,
+                isDownloaded = true,
+                downloadProgress = null,
+                metadata = if (track.streamUrl in unavailableUris) {
+                    strings.localFileUnavailable
+                } else {
+                    mediaByUri[track.streamUrl]?.localAudioSummary()
+                },
+                onClick = { callbacks.onPlay(tracks, track) },
+                onLongClick = { callbacks.onAddToQueue(listOf(track)) },
+                onFavorite = { callbacks.onToggleFavorite(track) },
+                onDownload = {},
+                onQueue = { callbacks.onAddToQueue(listOf(track)) },
+                onEditTags = mediaByUri[track.streamUrl]
+                    ?.takeIf { it.isSafeTagEditorFormat() }
+                    ?.let { { callbacks.onEditTags(track) } },
+                modifier = Modifier.padding(start = 16.dp)
+            )
+        }
 }
 
 private fun localGroupSubtitle(detail: String, trackCount: Int, year: String): String = listOf(
