@@ -34,7 +34,8 @@ object M3uPlaylist {
                     val payload = line.substringAfter(':')
                     val seconds = payload.substringBefore(',').trim().substringBefore('.')
                     pendingDurationMs = (seconds.toLongOrNull() ?: 0L).coerceAtLeast(0L) * 1000L
-                    val label = payload.substringAfter(',', "").trim()
+                    val nameSeparator = nameSeparator(payload)
+                    val label = if (nameSeparator < 0) "" else payload.substring(nameSeparator + 1).trim()
                     val separator = label.indexOf(" - ")
                     if (separator > 0) {
                         pendingArtist = label.substring(0, separator).trim()
@@ -63,6 +64,17 @@ object M3uPlaylist {
             }
         }
         return entries
+    }
+
+    private fun nameSeparator(payload: String): Int {
+        var quoted = false
+        payload.forEachIndexed { index, char ->
+            when {
+                char == '"' -> quoted = !quoted
+                char == ',' && !quoted -> return index
+            }
+        }
+        return -1
     }
 
     fun resolve(entry: M3uEntry, baseDirectory: Path?): Path? {

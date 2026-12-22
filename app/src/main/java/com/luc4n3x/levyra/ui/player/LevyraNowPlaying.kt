@@ -1,9 +1,12 @@
 package com.luc4n3x.levyra.ui.player
 
+import android.widget.Toast
 import androidx.compose.material.icons.rounded.GraphicEq
+import com.luc4n3x.levyra.feature.radio.CustomRadioError
 import com.luc4n3x.levyra.ui.automix.AutoMixPlayerIndicator
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
+import com.luc4n3x.levyra.ui.i18n.radioLibraryCopy
 import com.luc4n3x.levyra.ui.theme.*
 import com.luc4n3x.levyra.ui.theme.Nocturne78Palette
 import androidx.compose.foundation.layout.asPaddingValues
@@ -2252,6 +2255,12 @@ private fun PlayerLiveRadioMetadata(
     val radioState by radioViewModel.state.collectAsStateWithLifecycle()
     val strings = LocalLevyraStrings.current
     LaunchedEffect(station?.uuid) { radioViewModel.refreshFavorites() }
+    LaunchedEffect(radioState.customError) {
+        if (radioState.customError == CustomRadioError.Limit) {
+            Toast.makeText(context, radioLibraryCopy(strings.code).error(CustomRadioError.Limit), Toast.LENGTH_LONG).show()
+            radioViewModel.clearCustomError()
+        }
+    }
     val titleSize = if (compact) 22.sp else 26.sp
     Column(
         modifier = Modifier.fillMaxWidth(),
