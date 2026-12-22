@@ -43,7 +43,7 @@ class M3uPlaylistTest {
 
     @Test
     fun anUnclosedQuoteStillKeepsTheName() {
-        val entry = M3uPlaylist.parse("#EXTINF:-1 group-title=\"Pop,Kiasmos - Blurred\nmusic/01.flac").single()
+        val entry = M3uPlaylist.parse("#EXTINF:-1 tvg-id=\"a,b\" group-title=\"Pop,Kiasmos - Blurred\nmusic/01.flac").single()
 
         assertEquals("Kiasmos", entry.artist)
         assertEquals("Blurred", entry.title)

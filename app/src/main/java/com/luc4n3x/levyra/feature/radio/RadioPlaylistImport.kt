@@ -40,7 +40,7 @@ private fun extinfNameSeparator(line: String): Int {
             char == ',' && !quoted -> return index
         }
     }
-    return if (quoted) line.indexOf(',') else -1
+    return if (quoted) line.indexOf(',', line.lastIndexOf('"')) else -1
 }
 
 private val TvgLogoAttribute = Regex("""tvg-logo\s*=\s*"([^"]*)"""", RegexOption.IGNORE_CASE)

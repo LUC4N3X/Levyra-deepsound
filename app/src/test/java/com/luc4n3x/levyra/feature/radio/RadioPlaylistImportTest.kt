@@ -60,8 +60,9 @@ class RadioPlaylistImportTest {
 
     @Test
     fun anUnclosedQuoteStillKeepsTheName() {
-        val entries = parseRadioPlaylist("#EXTINF:-1 group-title=\"Pop,Radio One\nhttps://radio.example/stream")
+        val entries = parseRadioPlaylist("#EXTINF:-1 tvg-logo=\"https://radio.example/a,b.png\" group-title=\"Pop,Radio One\nhttps://radio.example/stream")
 
         assertEquals("Radio One", entries.single().name)
+        assertEquals("https://radio.example/a,b.png", entries.single().imageUrl)
     }
 }

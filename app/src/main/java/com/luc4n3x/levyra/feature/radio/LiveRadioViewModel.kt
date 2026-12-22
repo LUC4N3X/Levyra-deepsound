@@ -345,7 +345,7 @@ internal class LiveRadioViewModel(
     private fun loadFirstPage(localeBoost: Boolean) {
         browseJob?.cancel()
         browseJob = viewModelScope.launch {
-            _state.update { it.copy(loading = true, loadingMore = false, canLoadMore = true, error = null) }
+            _state.update { it.copy(loading = true, loadingMore = false, canLoadMore = true, browseOffset = 0, error = null) }
             val snapshot = _state.value
             val filter = currentFilter()
             runCatching { repository.discover(snapshot.preference, filter, localeBoost) }

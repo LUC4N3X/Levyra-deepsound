@@ -299,7 +299,7 @@ internal class LiveRadioController(
         host.streamRecoveryJob = scope.launch {
             var seenPlaying = player.playWhenReady
             val sleepPauses = PlaybackService.sleepTimerPauses
-            fun waitCancelled() = seenPlaying && !player.playWhenReady || PlaybackService.sleepTimerPauses != sleepPauses
+            fun waitCancelled() = !player.playWhenReady && (seenPlaying || PlaybackService.sleepTimerPauses != sleepPauses)
             while (!liveRadioOnline() && !waitCancelled()) {
                 delay(LIVE_RADIO_NETWORK_POLL_MS)
                 seenPlaying = seenPlaying || player.playWhenReady
