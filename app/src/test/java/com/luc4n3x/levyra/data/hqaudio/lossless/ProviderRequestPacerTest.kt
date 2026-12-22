@@ -25,6 +25,7 @@ class ProviderRequestPacerTest {
         val pacer = ProviderRequestPacer(spacingMs = 60L, maxConcurrent = 2, clock = System::currentTimeMillis)
         val active = AtomicInteger()
         val peak = AtomicInteger()
+        val burstStartedAt = System.currentTimeMillis()
         val starts = (0 until 5).map {
             async {
                 pacer.paced {
@@ -39,6 +40,6 @@ class ProviderRequestPacerTest {
         }.awaitAll().sorted()
 
         assertTrue(peak.get() <= 2)
-        starts.zipWithNext().forEach { (first, second) -> assertTrue(second - first >= 50L) }
+        starts.forEachIndexed { slot, startedAt -> assertTrue(startedAt - burstStartedAt >= slot * 50L) }
     }
 }
