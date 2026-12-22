@@ -3170,6 +3170,7 @@ class PlaybackResolver private constructor(private val context: Context) {
     private fun orderedProfiles(): List<ClientProfile> {
         val now = System.currentTimeMillis()
         val configured = effectiveProfiles()
+        normalizeExpiredBlocks(now)
         val available = configured.filter { profile ->
             (clientHealth[profile.clientName]?.blockedUntilMs ?: 0L) <= now
         }
@@ -3200,12 +3201,22 @@ class PlaybackResolver private constructor(private val context: Context) {
             }
             previous.copy(
                 successes = samples,
+                failures = ClientHealthRecovery.decayFailuresOnSuccess(previous.failures),
                 consecutiveFailures = 0,
                 averageLatencyMs = average.coerceAtLeast(1L),
                 blockedUntilMs = 0L,
                 canRecoverAtLowQuality = false,
                 updatedAtMs = System.currentTimeMillis()
             ).also { persistClientHealth(name, it) }
+        }
+    }
+
+    private fun normalizeExpiredBlocks(now: Long) {
+        clientHealth.keys.toList().forEach { name ->
+            val current = clientHealth[name] ?: return@forEach
+            val normalized = ClientHealthRecovery.normalizeExpiredBlock(current, now) ?: return@forEach
+            clientHealth[name] = normalized
+            persistClientHealth(name, normalized)
         }
     }
 
@@ -4972,7 +4983,7 @@ private data class ClientProfile(
         }
 }
 
-private data class ClientHealth(
+internal data class ClientHealth(
     val successes: Int = 0,
     val failures: Int = 0,
     val consecutiveFailures: Int = 0,
@@ -4987,6 +4998,17 @@ private data class ClientHealth(
             val reliability = if (total <= 0) 0.5 else successes.toDouble() / total.toDouble()
             val latencyBonus = if (averageLatencyMs == Long.MAX_VALUE) 0.0 else 1_500.0 / averageLatencyMs.coerceAtLeast(50L).toDouble()
             return reliability * 100.0 + latencyBonus - consecutiveFailures * 12.0
+        }
+}
+
+internal object ClientHealthRecovery {
+    fun decayFailuresOnSuccess(failures: Int): Int = failures / 2
+
+    fun normalizeExpiredBlock(current: ClientHealth, now: Long): ClientHealth? =
+        if (current.blockedUntilMs in 1L..now && current.consecutiveFailures > 0) {
+            current.copy(consecutiveFailures = 0, blockedUntilMs = 0L, updatedAtMs = now)
+        } else {
+            null
         }
 }
 
