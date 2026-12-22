@@ -89,12 +89,7 @@ internal class LocalTagRecovery(
             }
             val abandoned = System.currentTimeMillis() - target.lastModified() > RETENTION_MS
             try {
-                val state = try {
-                    open(uri).use { replacementState(it, source, edited) }
-                } catch (error: FileNotFoundException) {
-                    if (!abandoned || !volumeMounted(uri)) throw error
-                    ReplacementState.Gone
-                }
+                val state = mediaState(source, edited, { open(uri) }) { abandoned && volumeMounted(uri) }
                 when (state) {
                     ReplacementState.Complete, ReplacementState.Gone -> requireRemoved(session)
                     ReplacementState.Interrupted -> {
@@ -129,6 +124,19 @@ internal class LocalTagRecovery(
     }
 
     private enum class ReplacementState { Complete, Interrupted, Unknown, Gone }
+
+    private fun mediaState(
+        source: File,
+        edited: File,
+        open: () -> InputStream,
+        droppable: () -> Boolean
+    ): ReplacementState =
+        try {
+            open().use { replacementState(it, source, edited) }
+        } catch (error: FileNotFoundException) {
+            if (!droppable()) throw error
+            ReplacementState.Gone
+        }
 
     private fun replacementState(current: InputStream, source: File, edited: File): ReplacementState =
         source.inputStream().use { sourceInput ->

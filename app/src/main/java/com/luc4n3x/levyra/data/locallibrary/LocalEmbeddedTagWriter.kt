@@ -299,10 +299,7 @@ internal object LocalEmbeddedTagWriter {
         val trackChanged = TagField.Track !in unchanged
         val track = edits.trackNumber.trim().substringBefore('/').trim().toIntOrNull()?.takeIf { it in 1..255 } ?: 0
         val hasTrack = if (trackChanged) track > 0 else hadTrack
-        if (TagField.Title !in unchanged) writeLegacyText(out, 3, 30, edits.title)
-        if (TagField.Artist !in unchanged) writeLegacyText(out, 33, 30, edits.artist)
-        if (TagField.Album !in unchanged) writeLegacyText(out, 63, 30, edits.album)
-        if (TagField.Year !in unchanged) writeLegacyText(out, 93, 4, edits.year)
+        rewriteLegacyFields(out, edits, unchanged)
         if (TagField.Comment !in unchanged) writeLegacyText(out, 97, if (hasTrack) 28 else 30, edits.comment)
         if (trackChanged && hasTrack) {
             out[125] = 0
@@ -311,6 +308,13 @@ internal object LocalEmbeddedTagWriter {
             out[126] = 0
         }
         return out
+    }
+
+    private fun rewriteLegacyFields(target: ByteArray, edits: LocalTagEdits, unchanged: Set<TagField>) {
+        if (TagField.Title !in unchanged) writeLegacyText(target, 3, 30, edits.title)
+        if (TagField.Artist !in unchanged) writeLegacyText(target, 33, 30, edits.artist)
+        if (TagField.Album !in unchanged) writeLegacyText(target, 63, 30, edits.album)
+        if (TagField.Year !in unchanged) writeLegacyText(target, 93, 4, edits.year)
     }
 
     private fun writeLegacyText(target: ByteArray, offset: Int, length: Int, value: String) {

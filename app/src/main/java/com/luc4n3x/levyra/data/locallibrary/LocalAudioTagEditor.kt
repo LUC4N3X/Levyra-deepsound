@@ -61,20 +61,7 @@ internal class LocalAudioTagEditor(context: Context) {
 
         val uri = runCatching { Uri.parse(row.contentUri) }.getOrNull()
             ?: return LocalTagWriteResult.FileUnavailable
-        restoreInterruptedWrites()[row.contentUri]?.let { error ->
-            return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
-                ?: LocalTagWriteResult.Failed
-        }
-        if (recovery.hasUnreadableSessions) {
-            Timber.w("Local tag save refused while a recovery marker is unreadable")
-            return LocalTagWriteResult.Failed
-        }
-        try {
-            recovery.supersede(row.contentUri)
-        } catch (error: IOException) {
-            Timber.w(error, "Outgrown local tag backup could not be removed")
-            return LocalTagWriteResult.Failed
-        }
+        recoveryRefusal(uri, row.contentUri)?.let { return it }
         if (appContext.noBackupFilesDir.usableSpace < localTagWorkspaceBytes(row.sizeBytes)) {
             return LocalTagWriteResult.InsufficientSpace
         }
@@ -95,6 +82,24 @@ internal class LocalAudioTagEditor(context: Context) {
             writeSession(row, edits, artwork, session, sizeLimit)
         } finally {
             if (!session.restoreFailed) session.files.discard()
+        }
+    }
+
+    private fun recoveryRefusal(uri: Uri, contentUri: String): LocalTagWriteResult? {
+        restoreInterruptedWrites()[contentUri]?.let { error ->
+            return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
+                ?: LocalTagWriteResult.Failed
+        }
+        if (recovery.hasUnreadableSessions) {
+            Timber.w("Local tag save refused while a recovery marker is unreadable")
+            return LocalTagWriteResult.Failed
+        }
+        return try {
+            recovery.supersede(contentUri)
+            null
+        } catch (error: IOException) {
+            Timber.w(error, "Outgrown local tag backup could not be removed")
+            LocalTagWriteResult.Failed
         }
     }
 
