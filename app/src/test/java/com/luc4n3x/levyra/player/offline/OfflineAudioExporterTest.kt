@@ -14,12 +14,12 @@ class OfflineAudioExporterTest {
     @Test
     fun taggingFailureKeepsOnlyAudioThatIsItselfValid() {
         assertTrue(offlineTagFailureKeepsAudio(null))
-        assertTrue(offlineTagFailureKeepsAudio("moov_rebuild_failed"))
         assertTrue(offlineTagFailureKeepsAudio("input_too_large"))
         assertFalse(offlineTagFailureKeepsAudio("moov_missing"))
         assertFalse(offlineTagFailureKeepsAudio("invalid_mp4"))
         assertFalse(offlineTagFailureKeepsAudio("input_empty"))
         assertFalse(offlineTagFailureKeepsAudio("offset_patch_failed"))
+        assertFalse(offlineTagFailureKeepsAudio("moov_rebuild_failed"))
     }
 
     @Test

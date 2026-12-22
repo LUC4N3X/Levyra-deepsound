@@ -465,16 +465,7 @@ class GentleWakeAlarmReceiver : BroadcastReceiver() {
                 val wakeSettings = preferences.gentleWakeSettingsFlow.first()
                 when (action) {
                     GentleWakeScheduler.ACTION_TRIGGER_GENTLE_WAKE -> {
-                        val todayIso = LocalDate.now().toString()
-                        val wasSnoozed = GentleWakeScheduler.currentSnoozeUntilEpochMs(appContext) > 0L
-                        val dismissedAtSnooze = GentleWakeScheduler.dismissedDateIsoAtSnooze(appContext)
-                        GentleWakeScheduler.clearSnooze(appContext, wakeSettings)
-                        if (isGentleWakeAlarmSuppressed(wakeSettings, wasSnoozed, dismissedAtSnooze, todayIso)) {
-                            return@launch
-                        }
-                        withContext(Dispatchers.Main) {
-                            PlaybackService.triggerGentleWakeAlarm(appContext, wakeSettings)
-                        }
+                        triggerGentleWake(appContext, wakeSettings)
                     }
                     GentleWakeScheduler.ACTION_SNOOZE_GENTLE_WAKE -> {
                         val customDelayMs = intent.getLongExtra(GentleWakeScheduler.EXTRA_SNOOZE_DURATION_MS, -1L)
@@ -517,6 +508,18 @@ class GentleWakeAlarmReceiver : BroadcastReceiver() {
             } finally {
                 pendingResult.finish()
             }
+        }
+    }
+
+    private suspend fun triggerGentleWake(context: Context, settings: GentleWakeSettings) {
+        val snoozeUntil = GentleWakeScheduler.currentSnoozeUntilEpochMs(context)
+        if (snoozeUntil > System.currentTimeMillis()) return
+        val dismissedAtSnooze = GentleWakeScheduler.dismissedDateIsoAtSnooze(context)
+        GentleWakeScheduler.clearSnooze(context, settings)
+        val todayIso = LocalDate.now().toString()
+        if (isGentleWakeAlarmSuppressed(settings, snoozeUntil > 0L, dismissedAtSnooze, todayIso)) return
+        withContext(Dispatchers.Main) {
+            PlaybackService.triggerGentleWakeAlarm(context, settings)
         }
     }
 }

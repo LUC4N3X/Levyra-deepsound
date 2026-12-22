@@ -2351,4 +2351,4 @@ private data class AudioContainer(
 
 internal fun offlineTagFailureKeepsAudio(reason: String?): Boolean = reason !in UNUSABLE_M4A_TAG_REASONS
 
-private val UNUSABLE_M4A_TAG_REASONS = setOf("input_missing", "input_empty", "invalid_mp4", "moov_missing", "offset_patch_failed")
+private val UNUSABLE_M4A_TAG_REASONS = setOf("input_missing", "input_empty", "invalid_mp4", "moov_missing", "moov_rebuild_failed", "offset_patch_failed")
