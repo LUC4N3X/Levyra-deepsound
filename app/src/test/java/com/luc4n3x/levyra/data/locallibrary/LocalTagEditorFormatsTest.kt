@@ -207,6 +207,17 @@ class LocalTagEditorFormatsTest {
     }
 
     @Test
+    fun quickTimeStyleMetaBoxIsTagged() {
+        val meta = atom("meta", atom("hdlr", ByteArray(24)))
+        val base = temp(".m4a", atom("ftyp", "M4A ".toByteArray(StandardCharsets.US_ASCII)) + atom("moov", atom("udta", meta)) + atom("mdat", ByteArray(64)))
+
+        val output = temp(".m4a")
+
+        assertTrue(LevyraM4aTagWriter.write(base, output, LevyraM4aMetadata(title = "Song", artist = "", album = "")).success)
+        assertEquals("Song", LocalDeepTagReader.readTagMap(output)["TITLE"])
+    }
+
+    @Test
     fun malformedContainersFailWithoutProducingOutput() {
         val truncatedId3 = temp(".mp3", "ID3".toByteArray(StandardCharsets.ISO_8859_1) + byteArrayOf(4, 0, 0, 0x7F, 0x7F, 0x7F, 0x7F) + ByteArray(8))
         val brokenFlac = temp(".flac", "fLaC".toByteArray(StandardCharsets.ISO_8859_1) + byteArrayOf(0, 0, 0x7F.toByte()))

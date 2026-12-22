@@ -515,7 +515,7 @@ internal object LocalDeepTagReader {
             udta != null -> findChild(source, udta.payloadStart, udta.end, MP4_META)
             else -> findChild(source, moov.payloadStart, moov.end, MP4_META)
         } ?: return emptyMap()
-        val ilst = findChild(source, (meta.payloadStart + 4).coerceAtMost(meta.end), meta.end, MP4_ILST)
+        val ilst = findChild(source, mp4MetaChildrenStart(source, meta), meta.end, MP4_ILST)
             ?: return emptyMap()
         val result = linkedMapOf<String, String>()
         var cursor = ilst.payloadStart
@@ -563,7 +563,7 @@ internal object LocalDeepTagReader {
             udta != null -> findChild(source, udta.payloadStart, udta.end, MP4_META)
             else -> findChild(source, moov.payloadStart, moov.end, MP4_META)
         } ?: return null
-        val ilst = findChild(source, (meta.payloadStart + 4).coerceAtMost(meta.end), meta.end, MP4_ILST) ?: return null
+        val ilst = findChild(source, mp4MetaChildrenStart(source, meta), meta.end, MP4_ILST) ?: return null
         return findChild(source, ilst.payloadStart, ilst.end, MP4_COVER)
     }
 
@@ -574,7 +574,7 @@ internal object LocalDeepTagReader {
             udta != null -> findChild(source, udta.payloadStart, udta.end, MP4_META)
             else -> findChild(source, moov.payloadStart, moov.end, MP4_META)
         } ?: return ""
-        val ilst = findChild(source, (meta.payloadStart + 4).coerceAtMost(meta.end), meta.end, MP4_ILST) ?: return ""
+        val ilst = findChild(source, mp4MetaChildrenStart(source, meta), meta.end, MP4_ILST) ?: return ""
         val item = findChild(source, ilst.payloadStart, ilst.end, MP4_LYRICS) ?: return ""
         val data = findChild(source, item.payloadStart, item.end, MP4_DATA) ?: return ""
         val start = data.payloadStart + 8
@@ -625,6 +625,15 @@ internal object LocalDeepTagReader {
         source.seek(start)
         source.readFully(bytes)
         return String(bytes, StandardCharsets.UTF_8).trim('\u0000', ' ', '\r', '\n')
+    }
+
+    private fun mp4MetaChildrenStart(source: SeekableTagSource, meta: Mp4Box): Long {
+        val prefixed = (meta.payloadStart + 4).coerceAtMost(meta.end)
+        if (meta.payloadStart + 8 > meta.end) return prefixed
+        val header = ByteArray(8)
+        source.seek(meta.payloadStart)
+        source.readFully(header)
+        return if (int32be(header, 4) == MP4_HDLR) meta.payloadStart else prefixed
     }
 
     private fun findChild(source: SeekableTagSource, start: Long, end: Long, type: Int): Mp4Box? {
@@ -874,6 +883,7 @@ internal object LocalDeepTagReader {
     private val MP4_MOOV = ascii4("moov")
     private val MP4_UDTA = ascii4("udta")
     private val MP4_META = ascii4("meta")
+    private val MP4_HDLR = ascii4("hdlr")
     private val MP4_ILST = ascii4("ilst")
     private val MP4_DATA = ascii4("data")
     private val MP4_FREEFORM = ascii4("----")

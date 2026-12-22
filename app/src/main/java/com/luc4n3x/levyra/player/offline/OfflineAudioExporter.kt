@@ -1607,19 +1607,33 @@ class OfflineAudioExporter(
             return PreparedAudioFile(input, fileName, container, fileMetadataEmbedded = false)
         }
         val output = File(workspace, "tagged-${System.nanoTime()}.${container.extension}")
-        val tagResult = LevyraM4aTagWriter.write(
-            input = input,
-            output = output,
-            metadata = track.toRichM4aMetadata(
-                artwork = artwork,
-                lyrics = lyrics
+        val tagResult = try {
+            LevyraM4aTagWriter.write(
+                input = input,
+                output = output,
+                metadata = track.toRichM4aMetadata(
+                    artwork = artwork,
+                    lyrics = lyrics
+                )
             )
-        )
-        return if (tagResult.success && output.exists() && output.length() > 0L) {
+        } catch (error: IOException) {
+            Timber.w(error, "Offline metadata embedding failed")
+            null
+        } catch (error: RuntimeException) {
+            Timber.w(error, "Offline metadata embedding failed")
+            null
+        }
+        if (!offlineTagFailureKeepsAudio(tagResult?.reason)) {
+            output.delete()
+            throw IOException("Unable to embed M4A metadata: ${tagResult?.reason}")
+        }
+        return if (tagResult?.success == true && output.exists() && output.length() > 0L) {
             PreparedAudioFile(output, fileName, container, fileMetadataEmbedded = true)
         } else {
-            runCatching { output.delete() }
-            throw IOException("Unable to embed M4A metadata: ${tagResult.reason}")
+            output.delete()
+            verifyAudioFile(input, container)
+            Timber.w("Offline export keeps the file without embedded metadata: %s", tagResult?.reason)
+            PreparedAudioFile(input, fileName, container, fileMetadataEmbedded = false)
         }
     }
 
@@ -2334,3 +2348,7 @@ private data class AudioContainer(
     val mimeType: String,
     val supportsEmbeddedMetadata: Boolean
 )
+
+internal fun offlineTagFailureKeepsAudio(reason: String?): Boolean = reason !in UNUSABLE_M4A_TAG_REASONS
+
+private val UNUSABLE_M4A_TAG_REASONS = setOf("input_missing", "input_empty", "invalid_mp4", "moov_missing", "moov_rebuild_failed", "offset_patch_failed")

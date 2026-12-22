@@ -208,3 +208,8 @@ changes.
   non-VPN network with INTERNET only: VALIDATED never arrives where
   connectivity checks are blocked. A wait for the network
   re-arms the retry budget, so only failures while online exhaust it.
+- Gentle wake snooze (PR #1666): the snooze is persisted, so a stored value
+  only overrides today's dismissal when it was
+  made after that dismissal, and turning the wake off has to cancel it.
+  WorkManager retries for a refused foreground start use linear backoff, so
+  a background wait does not grow into hours.
