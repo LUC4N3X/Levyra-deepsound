@@ -102,7 +102,7 @@ class OfflineExportPipelineTest {
         val source = Files.readString(sourceFile("player/offline/work/OfflineExportWorker.kt"))
 
         assertTrue(source.contains("previousProgress = taskDao.byKey(taskKey)?.progress?.coerceIn(1, 99) ?: 1"))
-        assertTrue(source.contains("\"RUNNING\", previousProgress"))
+        assertTrue(source.contains("markRunningUnlessCancelled(taskKey, workId, previousProgress"))
         assertTrue(source.contains("var persistedProgress = previousProgress"))
         assertTrue(source.contains("OfflineExportPipeline("))
         assertFalse(source.contains("\"RUNNING\", 1, \"\""))

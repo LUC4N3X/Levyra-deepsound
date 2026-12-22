@@ -139,6 +139,7 @@ import com.luc4n3x.levyra.player.automix.AutoMixRenderStatus
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_SOURCE
+import com.luc4n3x.levyra.feature.radio.LIVE_RADIO_RETRY_DELAYS_MS
 import com.luc4n3x.levyra.feature.radio.LiveRadioArtworkResolver
 import com.luc4n3x.levyra.feature.radio.LiveRadioPlaylistDataSource
 import com.luc4n3x.levyra.feature.radio.LiveRadioStreamMetadata
@@ -153,6 +154,7 @@ import com.luc4n3x.levyra.feature.systemintegration.levyraIslandPlayerState
 import com.luc4n3x.levyra.feature.radio.RadioUrlPolicy
 import com.luc4n3x.levyra.feature.radio.cachedLiveRadioArtworkFile
 import com.luc4n3x.levyra.feature.radio.isLiveRadio
+import com.luc4n3x.levyra.feature.radio.liveRadioHlsManifestUrl
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioSongLookupTrack
 import com.luc4n3x.levyra.feature.radio.liveRadioSessionSubtitle
@@ -605,8 +607,15 @@ class PlaybackService : MediaLibraryService() {
         @Volatile
         private var uiRecoveryAvailable = false
 
+        @Volatile
+        var sleepTimerPauses = 0
+            private set
+
         fun setUiRecoveryAvailable(available: Boolean) {
             uiRecoveryAvailable = available
+            if (available) return
+            val service = activeService ?: return
+            service.serviceScope.launch { activePlayer?.let(service::takeOverLiveRadioReconnect) }
         }
 
         suspend fun stopForAppExit() {
@@ -732,6 +741,8 @@ class PlaybackService : MediaLibraryService() {
     private var pausedByRouteLossAtMs: Long? = null
     private var liveRadioPausedAtMs = C.TIME_UNSET
     private var liveRadioReconnectJob: Job? = null
+    private var liveRadioReconnectAttempts = 0
+    private var liveRadioReadyAtMs = C.TIME_UNSET
     private var liveRadioSkipTrackIds: Set<String> = emptySet()
     private var liveRadioSessionMediaId = ""
     private var liveRadioSessionSong: Pair<String, String>? = null
@@ -1420,6 +1431,8 @@ class PlaybackService : MediaLibraryService() {
                     _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
                     liveRadioPausedAtMs = C.TIME_UNSET
                     liveRadioReconnectJob?.cancel()
+                    liveRadioReconnectAttempts = 0
+                    liveRadioReadyAtMs = C.TIME_UNSET
                     if (isLiveRadioMediaItem(mediaItem)) {
                         refreshLiveRadioStationLogo(
                             mediaItem?.mediaId.orEmpty(),
@@ -1491,6 +1504,9 @@ class PlaybackService : MediaLibraryService() {
                 )
                 if (playbackState == Player.STATE_READY && player.playWhenReady) {
                     playbackFailureGuard.onHealthyPlayback()
+                    if (liveRadioReadyAtMs == C.TIME_UNSET) liveRadioReadyAtMs = SystemClock.elapsedRealtime()
+                } else {
+                    settleLiveRadioStability()
                 }
                 if (playbackState != Player.STATE_ENDED) {
                     endAutoAdvanceSuppression()
@@ -1499,6 +1515,7 @@ class PlaybackService : MediaLibraryService() {
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
                     markPlaybackExpected(false, force = true)
                     releasePlaybackWakeLock()
+                    reconnectLiveRadioWithoutUi(player)
                     return
                 }
                 if (sleepTimer.consumeEndOfTrackBoundary()) {
@@ -1525,6 +1542,7 @@ class PlaybackService : MediaLibraryService() {
                     player.prepare()
                     return
                 }
+                if (openLiveRadioHlsManifest(player, error)) return
                 if (_gentleWakeRuntimeStateFlow.value.active && !gentleWakePlayingTone) {
                     Timber.w("GentleWake source error %s; the alarm ramp switches to the tone", error.errorCodeName)
                     return
@@ -1544,6 +1562,11 @@ class PlaybackService : MediaLibraryService() {
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
                     markPlaybackExpected(false, force = true)
                     releasePlaybackWakeLock()
+                    if (isRecoverableLiveRadioErrorCode(error.errorCode)) {
+                        reconnectLiveRadioWithoutUi(player)
+                    } else {
+                        liveRadioReconnectJob?.cancel()
+                    }
                 } else if (rejectPreferredLocalStream(player.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty())) {
                     scheduleServiceRecovery(error)
                 } else if (
@@ -1571,7 +1594,13 @@ class PlaybackService : MediaLibraryService() {
                 }
                 if (!playWhenReady) cancelPendingPlaybackRecovery()
                 if (isLiveRadioMediaItem(player.currentMediaItem)) {
-                    if (playWhenReady) reconnectStaleLiveRadio(player) else liveRadioPausedAtMs = SystemClock.elapsedRealtime()
+                    if (playWhenReady) {
+                        reconnectStaleLiveRadio(player)
+                    } else {
+                        liveRadioReconnectJob?.cancel()
+                        liveRadioReconnectAttempts = 0
+                        liveRadioPausedAtMs = SystemClock.elapsedRealtime()
+                    }
                 }
                 if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY) {
                     lostRouteWasBluetooth = lostRouteWasBluetooth || routedOutputIsBluetooth
@@ -1727,7 +1756,6 @@ class PlaybackService : MediaLibraryService() {
                         val item = if (isForPlayback) {
                             val resolved = resolveQueueTrack(track)
                             queueEngine.updateTrackAt(snapshot.currentIndex, resolved)
-                            if (!isLocalPlaybackTrack(resolved)) prefetchServiceQueueNext()
                             LevyraMediaItemFactory.build(resolved)
                         } else {
                             LevyraMediaItemFactory.metadataOnly(track)
@@ -1737,7 +1765,15 @@ class PlaybackService : MediaLibraryService() {
                             0,
                             snapshot.positionMs.coerceAtLeast(0L)
                         )
-                    }.onSuccess(future::set).onFailure(future::setException)
+                    }.onSuccess { resumption ->
+                        future.set(resumption)
+                        if (isForPlayback) {
+                            withContext(Dispatchers.Main) {
+                                val resumed = queueEngine.state.value.currentTrack
+                                if (resumed != null && !isLocalPlaybackTrack(resumed)) prefetchServiceQueueNext()
+                            }
+                        }
+                    }.onFailure(future::setException)
                 }
                 return future
             }
@@ -2458,10 +2494,18 @@ class PlaybackService : MediaLibraryService() {
         val playIntent = captureRecoveryRequest()
         val origin = queueEngine.state.value
         var attempts = 0
+        var failedKey = ""
         while (true) {
-            val selected = withContext(Dispatchers.IO) {
-                selectSkipTarget(forward, respectRepeatOne && attempts == 0)
+            if (attempts > 0) {
+                if (recoveryQueueKey() != failedKey) return
+                if (autoAdvance && !isPlaybackRecoveryExpected()) return
             }
+            val beforeSelection = recoveryQueueKey()
+            val stillOwned = { queue: PlaybackQueueSnapshot -> retryStillOwned(queue, attempts, failedKey, autoAdvance) }
+            val selected = withContext(Dispatchers.IO) {
+                selectSkipTarget(forward, respectRepeatOne && attempts == 0, stillOwned)
+            }
+            if (selected == null && recoveryQueueKey() != beforeSelection) return
             val target = skipTargetOrRestoreOrigin(selected, autoAdvance, attempts, origin, player) ?: return
             val selectionKey = recoveryQueueKey()
             val resolved = withContext(Dispatchers.IO) { resolveSkipTarget(target, autoAdvance) }
@@ -2470,11 +2514,16 @@ class PlaybackService : MediaLibraryService() {
                 advanceToSkipTarget(player, resolved, playIntent, onAdvanced)
                 return
             }
+            failedKey = selectionKey
             attempts++
             if (com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() && attempts < origin.tracks.size) continue
             if (finishFailedSkipAttempt(target, autoAdvance, attempts, origin, player)) return
         }
     }
+
+    private fun retryStillOwned(queue: PlaybackQueueSnapshot, attempts: Int, failedKey: String, autoAdvance: Boolean): Boolean =
+        attempts == 0 ||
+            (recoveryQueueKey(queue) == failedKey && (!autoAdvance || isPlaybackRecoveryExpected()))
 
     private fun beginAutoAdvanceSuppression(): Long {
         val generation = ++autoAdvanceSuppressionGeneration
@@ -2520,6 +2569,11 @@ class PlaybackService : MediaLibraryService() {
         player: ExoPlayer
     ): Boolean {
         if (autoAdvance) {
+            if (shouldTryNextAutoAdvanceTarget(attempts, isPlaybackRecoveryExpected(), hasInternetCapableNetwork())) {
+                Timber.w("Background queue auto-advance skipped unavailable %s", target.title)
+                return false
+            }
+            restoreSkipOrigin(origin, player)
             abandonAutoAdvance(target, autoAdvance = true)
             return true
         }
@@ -2536,7 +2590,10 @@ class PlaybackService : MediaLibraryService() {
         player: ExoPlayer
     ): com.luc4n3x.levyra.domain.Track? {
         if (target == null) {
-            if (attempts > 0) restoreSkipOrigin(origin, player)
+            if (attempts > 0) {
+                restoreSkipOrigin(origin, player)
+                if (autoAdvance) releaseAutoAdvancePlayback()
+            }
             return null
         }
         if (!autoAdvance && manualSkipWrappedToOrigin(origin, target, attempts)) {
@@ -2567,7 +2624,11 @@ class PlaybackService : MediaLibraryService() {
         return true
     }
 
-    private suspend fun selectSkipTarget(forward: Boolean, respectRepeatOne: Boolean): com.luc4n3x.levyra.domain.Track? {
+    private suspend fun selectSkipTarget(
+        forward: Boolean,
+        respectRepeatOne: Boolean,
+        owned: (PlaybackQueueSnapshot) -> Boolean
+    ): com.luc4n3x.levyra.domain.Track? {
         if (queueEngine.state.value.tracks.isEmpty()) {
             queueEngine.restore(
                 fallbackTracks = emptyList(),
@@ -2576,8 +2637,8 @@ class PlaybackService : MediaLibraryService() {
                 fallbackRadioEnabled = true
             )
         }
-        val selected = if (forward) queueEngine.next(respectRepeatOne) else queueEngine.previous()
-        if (selected != null || !forward) return selected
+        val selected = if (forward) queueEngine.nextIf(owned, respectRepeatOne) else queueEngine.previous()
+        if (selected != null || !forward || !owned(queueEngine.state.value)) return selected
         return expandRadioForSkip()
     }
 
@@ -2624,6 +2685,10 @@ class PlaybackService : MediaLibraryService() {
     private fun abandonAutoAdvance(target: com.luc4n3x.levyra.domain.Track, autoAdvance: Boolean) {
         if (!autoAdvance) return
         Timber.e("Background queue auto-advance gave up for %s", target.title)
+        releaseAutoAdvancePlayback()
+    }
+
+    private fun releaseAutoAdvancePlayback() {
         markPlaybackExpected(false, force = true)
         releasePlaybackWakeLock()
     }
@@ -4056,6 +4121,7 @@ class PlaybackService : MediaLibraryService() {
         applySleepTimbreSoftness(0f)
         applySleepFadeVolume(1f)
         cancelQueueTransition()
+        sleepTimerPauses++
         mediaSession?.player?.pause()
     }
 
@@ -4422,10 +4488,15 @@ class PlaybackService : MediaLibraryService() {
         CrashReporting.record("playback service task removed")
         val player = mediaSession?.player
         val playbackExpected = playbackStateStore.getBoolean(KEY_PLAYBACK_EXPECTED, false)
-        val keepAlive = player != null &&
-            player.mediaItemCount > 0 &&
-            player.playbackState != Player.STATE_ENDED &&
-            (player.playWhenReady || playbackExpected)
+        uiRecoveryAvailable = false
+        activePlayer?.let(::takeOverLiveRadioReconnect)
+        val keepAlive = player != null && keepServiceAfterTaskRemoval(
+            hasMedia = player.mediaItemCount > 0,
+            playbackState = player.playbackState,
+            playWhenReady = player.playWhenReady,
+            playbackExpected = playbackExpected,
+            reconnectingLiveRadio = liveRadioReconnectJob?.isActive == true
+        )
         if (!keepAlive) pauseAllPlayersAndStopSelf()
     }
 
@@ -4773,6 +4844,74 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    private fun openLiveRadioHlsManifest(player: ExoPlayer, error: PlaybackException): Boolean {
+        val item = player.currentMediaItem?.takeIf(::isLiveRadioMediaItem) ?: return false
+        val manifestUrl = liveRadioHlsManifestUrl(error) ?: return false
+        player.setMediaItem(
+            item.buildUpon().setUri(manifestUrl).setMimeType(MimeTypes.APPLICATION_M3U8).build()
+        )
+        player.prepare()
+        return true
+    }
+
+    private fun settleLiveRadioStability() {
+        liveRadioReconnectAttempts = liveRadioAttemptsAfterLeavingReady(
+            liveRadioReadyAtMs,
+            SystemClock.elapsedRealtime(),
+            liveRadioReconnectAttempts
+        )
+        liveRadioReadyAtMs = C.TIME_UNSET
+    }
+
+    private fun takeOverLiveRadioReconnect(player: ExoPlayer) {
+        if (!isLiveRadioMediaItem(player.currentMediaItem) || !player.playWhenReady) return
+        if (liveRadioTakeoverNeeded(player.playbackState, player.playerError?.errorCode)) {
+            reconnectLiveRadioWithoutUi(player)
+        }
+    }
+
+    private fun isLiveRadioOnline(): Boolean =
+        getSystemService(ConnectivityManager::class.java)?.hasInternetBeyondVpn() ?: hasInternetCapableNetwork()
+
+    private suspend fun awaitLiveRadioConnectivity() {
+        while (!isLiveRadioOnline()) {
+            liveRadioReconnectAttempts = 0
+            releasePlaybackWakeLock()
+            delay(LIVE_RADIO_NETWORK_POLL_MS)
+        }
+    }
+
+    private fun reconnectLiveRadioWithoutUi(player: ExoPlayer) {
+        if (uiRecoveryAvailable || !player.playWhenReady || liveRadioReconnectJob?.isActive == true) return
+        if (_gentleWakeRuntimeStateFlow.value.active) return
+        val mediaId = player.currentMediaItem?.mediaId ?: return
+        settleLiveRadioStability()
+        liveRadioReconnectJob = serviceScope.launch {
+            awaitLiveRadioConnectivity()
+            if (!liveRadioReconnectNeeded(player.playbackState)) return@launch
+            val bufferedBeforeMs = player.bufferedPosition
+            val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts)
+                ?: LIVE_RADIO_RETRY_DELAYS_MS.last()
+            acquirePlaybackWakeLock()
+            delay(delayMs)
+            awaitLiveRadioConnectivity()
+            if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
+            if (!liveRadioReconnectNeeded(player.playbackState, bufferedBeforeMs, player.bufferedPosition)) return@launch
+            if (liveRadioReconnectAttempts >= LIVE_RADIO_RETRY_DELAYS_MS.size) {
+                Timber.w("Live radio reconnection exhausted")
+                releasePlaybackWakeLock()
+                player.pause()
+                return@launch
+            }
+            acquirePlaybackWakeLock()
+            liveRadioReconnectAttempts++
+            _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
+            player.stop()
+            player.seekToDefaultPosition()
+            player.prepare()
+        }
+    }
+
     private fun isPlaybackRecoveryInFlight(): Boolean =
         serviceRecoveryJob?.isActive == true ||
             stickyRestoreJob?.isActive == true ||
@@ -4788,10 +4927,8 @@ class PlaybackService : MediaLibraryService() {
         releasePlaybackWakeLock()
     }
 
-    private fun recoveryQueueKey(): String {
-        val queue = queueEngine.state.value
-        return "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
-    }
+    private fun recoveryQueueKey(queue: PlaybackQueueSnapshot = queueEngine.state.value): String =
+        "${queue.spaceId}:${queue.currentTrack?.let(::playbackQueueIdentity).orEmpty()}"
 
     private fun captureRecoveryRequest(): PlaybackRecoveryRequest =
         playbackRecoveryGuard.capture(recoveryQueueKey())
@@ -5263,7 +5400,10 @@ class PlaybackService : MediaLibraryService() {
 
     private fun scheduleWatchdogRecovery(positionMs: Long) {
         if (hasCurrentServiceRecovery()) return
-        if (isLiveRadioMediaItem(mediaSession?.player?.currentMediaItem)) return
+        if (isLiveRadioMediaItem(activePlayer?.currentMediaItem)) {
+            activePlayer?.takeIf { it.playbackState == Player.STATE_BUFFERING }?.let(::reconnectLiveRadioWithoutUi)
+            return
+        }
         if (!watchdogRecoveryAllowance.isAvailable()) {
             Timber.d("Playback watchdog recovery deferred to load retries at %d ms", positionMs)
             return
@@ -5411,7 +5551,7 @@ class PlaybackService : MediaLibraryService() {
         block: suspend () -> List<MediaItem>
     ): ListenableFuture<List<MediaItem>> {
         val future = SettableFuture.create<List<MediaItem>>()
-        serviceScope.launch(Dispatchers.IO) {
+        val job = serviceScope.launch(Dispatchers.IO) {
             val items = runCatching { block() }
                 .getOrElse { error ->
                     Timber.w(error, "Android Auto media item resolve failed")
@@ -5420,6 +5560,7 @@ class PlaybackService : MediaLibraryService() {
                 }
             future.set(items)
         }
+        future.addListener({ if (future.isCancelled) job.cancel() }, com.google.common.util.concurrent.MoreExecutors.directExecutor())
         return future
     }
 
@@ -5467,6 +5608,35 @@ private object LiveRadioLoadErrorHandlingPolicy : LoadErrorHandlingPolicy {
 }
 
 internal const val LIVE_RADIO_LOAD_RETRIES = 2
+internal const val LIVE_RADIO_STABLE_MS = 10_000L
+
+internal fun liveRadioReconnectNeeded(
+    playbackState: Int,
+    bufferedBeforeMs: Long = C.TIME_UNSET,
+    bufferedNowMs: Long = C.TIME_UNSET
+): Boolean = when (playbackState) {
+    Player.STATE_READY -> false
+    Player.STATE_BUFFERING -> bufferedBeforeMs == C.TIME_UNSET || bufferedNowMs <= bufferedBeforeMs
+    else -> true
+}
+
+internal fun liveRadioTakeoverNeeded(playbackState: Int, errorCode: Int?): Boolean =
+    (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) &&
+        (errorCode == null || isRecoverableLiveRadioErrorCode(errorCode))
+
+internal fun keepServiceAfterTaskRemoval(
+    hasMedia: Boolean,
+    playbackState: Int,
+    playWhenReady: Boolean,
+    playbackExpected: Boolean,
+    reconnectingLiveRadio: Boolean
+): Boolean = hasMedia && (
+    (reconnectingLiveRadio && playWhenReady) ||
+        (playbackState != Player.STATE_ENDED && (playWhenReady || playbackExpected))
+    )
+
+internal fun liveRadioAttemptsAfterLeavingReady(readyAtMs: Long, nowMs: Long, attempts: Int): Int =
+    if (readyAtMs != C.TIME_UNSET && nowMs - readyAtMs >= LIVE_RADIO_STABLE_MS) 0 else attempts
 internal const val LIVE_RADIO_READ_TIMEOUT_SECONDS = 15L
 
 internal fun liveRadioLoadRetryDelayMs(error: Throwable, errorCount: Int): Long =
@@ -5490,6 +5660,11 @@ internal class WatchdogRecoveryAllowance(private val limit: Int = WATCHDOG_RECOV
         used = 0
     }
 }
+
+internal const val AUTO_ADVANCE_RESOLVE_ATTEMPTS = 5
+
+internal fun shouldTryNextAutoAdvanceTarget(attempts: Int, playbackExpected: Boolean, hasInternet: Boolean): Boolean =
+    playbackExpected && hasInternet && attempts < AUTO_ADVANCE_RESOLVE_ATTEMPTS
 
 internal fun shouldDeferWatchdogForConnectivity(localPlayback: Boolean, hasInternet: Boolean): Boolean =
     !localPlayback && !hasInternet

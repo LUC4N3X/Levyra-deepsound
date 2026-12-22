@@ -3,7 +3,11 @@ package com.luc4n3x.levyra.data.locallibrary
 import com.luc4n3x.levyra.player.offline.tagging.LevyraM4aTagEdits
 import com.luc4n3x.levyra.player.offline.tagging.LevyraM4aTagWriter
 import java.io.ByteArrayOutputStream
+import java.io.EOFException
 import java.io.File
+import java.io.IOException
+import java.io.OutputStream
+import java.io.RandomAccessFile
 import java.nio.charset.StandardCharsets
 import java.util.Locale
 
@@ -42,7 +46,8 @@ internal object LocalEmbeddedTagWriter {
         output: File,
         format: LocalEditableTagFormat,
         edits: LocalTagEdits,
-        artwork: LocalArtworkWrite = LocalArtworkWrite.Keep
+        artwork: LocalArtworkWrite = LocalArtworkWrite.Keep,
+        loaded: LocalTagEdits? = null
     ): LocalEmbeddedTagWriteResult {
         if (!input.isFile || input.length() <= 0L) return LocalEmbeddedTagWriteResult(false, "input_missing")
         if (input.length() > MAX_INPUT_BYTES) return LocalEmbeddedTagWriteResult(false, "input_too_large")
@@ -74,51 +79,73 @@ internal object LocalEmbeddedTagWriter {
                 )
                 LocalEmbeddedTagWriteResult(result.success, result.reason)
             }
-            LocalEditableTagFormat.Mp3 -> writeMp3(input, output, edits, artwork)
-            LocalEditableTagFormat.Flac -> writeFlac(input, output, edits, artwork)
+            LocalEditableTagFormat.Mp3 -> writeMp3(input, output, edits, artwork, unchangedFields(edits, loaded))
+            LocalEditableTagFormat.Flac -> writeFlac(input, output, edits, artwork, unchangedFields(edits, loaded))
             LocalEditableTagFormat.Unsupported -> LocalEmbeddedTagWriteResult(false, "unsupported_format")
         }
     }
+
+    private fun unchangedFields(edits: LocalTagEdits, loaded: LocalTagEdits?): Set<TagField> =
+        if (loaded == null) {
+            emptySet()
+        } else {
+            TagField.entries.filterTo(hashSetOf()) { it.value(edits).trim() == it.value(loaded).trim() }
+        }
 
     private fun writeMp3(
         input: File,
         output: File,
         edits: LocalTagEdits,
-        artwork: LocalArtworkWrite
+        artwork: LocalArtworkWrite,
+        unchanged: Set<TagField>
     ): LocalEmbeddedTagWriteResult {
-        val source = runCatching { input.readBytes() }.getOrElse {
+        val size = input.length()
+        val (head, tail) = try {
+            RandomAccessFile(input, "r").use { file ->
+                val header = file.readAt(0L, minOf(size, 10L).toInt())
+                val headSize = if (isId3Header(header)) minOf(size, 10L + syncSafeInt(header, 6)) else header.size.toLong()
+                file.readAt(0L, headSize.toInt()) to if (size >= 128L) file.readAt(size - 128L, 128) else ByteArray(0)
+            }
+        } catch (error: IOException) {
             return LocalEmbeddedTagWriteResult(false, "read_failed")
         }
-        return when (val preparation = prepareMp3(source, editedId3Frames(edits, artwork))) {
+        return when (val preparation = prepareMp3(head, size, tail, editedId3Frames(edits, artwork), unchanged)) {
             is Mp3Preparation.Failed ->
                 LocalEmbeddedTagWriteResult(false, preparation.reason)
 
             is Mp3Preparation.Ready -> {
-                val tag = buildId3Tag(preparation.version, preparation.preservedFrames, edits, artwork)
-                val body = source.copyOfRange(preparation.oldTagEnd, preparation.audioEnd)
-                val id3v1 = if (preparation.hasId3v1) {
-                    rewriteId3v1(source.copyOfRange(preparation.audioEnd, source.size), edits)
-                } else {
-                    ByteArray(0)
-                }
+                val tag = buildId3Tag(preparation, edits, artwork)
+                val id3v1 = if (preparation.hasId3v1) rewriteId3v1(tail, edits) else ByteArray(0)
                 output.parentFile?.mkdirs()
-                output.writeBytes(tag + body + id3v1)
+                output.outputStream().buffered().use { out ->
+                    out.write(tag)
+                    copyRange(input, preparation.oldTagEnd.toLong(), preparation.audioEnd, out)
+                    out.write(id3v1)
+                }
                 LocalEmbeddedTagWriteResult(output.isFile && output.length() > 0L, "ok")
             }
         }
     }
 
     private fun editedId3Frames(edits: LocalTagEdits, artwork: LocalArtworkWrite): Set<String> = buildSet {
-        addAll(EDITED_ID3_FRAMES)
+        TagField.entries.forEach { addAll(it.id3Frames) }
         if (edits.lyrics != null) add("USLT")
         if (artwork != LocalArtworkWrite.Keep) add("APIC")
     }
 
-    private fun prepareMp3(source: ByteArray, editedFrames: Set<String>): Mp3Preparation {
-        if (source.size < 4) return Mp3Preparation.Failed("invalid_mp3")
+    private fun isId3Header(header: ByteArray): Boolean =
+        header.size >= 10 && header.copyOfRange(0, 3).contentEquals("ID3".toByteArray(StandardCharsets.ISO_8859_1))
 
-        val hasId3 = source.size >= 10 && source.copyOfRange(0, 3)
-            .contentEquals("ID3".toByteArray(StandardCharsets.ISO_8859_1))
+    private fun prepareMp3(
+        source: ByteArray,
+        fileSize: Long,
+        tail: ByteArray,
+        editedFrames: Set<String>,
+        unchanged: Set<TagField>
+    ): Mp3Preparation {
+        if (fileSize < 4L) return Mp3Preparation.Failed("invalid_mp3")
+
+        val hasId3 = isId3Header(source)
         val version = if (hasId3) source[3].toInt() and 0xFF else 4
         if (version !in 3..4) return Mp3Preparation.Failed("unsupported_id3_version")
 
@@ -127,14 +154,15 @@ internal object LocalEmbeddedTagWriter {
 
         val oldTagEnd = existingId3End(source, hasId3)
             ?: return Mp3Preparation.Failed("invalid_id3")
-        val preserved = if (hasId3) {
-            parsePreservedId3Frames(source, 10, oldTagEnd, version, editedFrames)
-                ?: return Mp3Preparation.Failed("invalid_id3")
+        val frames = if (hasId3) {
+            parseId3Frames(source, 10, oldTagEnd, version) ?: return Mp3Preparation.Failed("invalid_id3")
         } else {
             emptyList()
         }
-        val hasId3v1 = hasId3v1(source)
-        val audioEnd = if (hasId3v1) source.size - 128 else source.size
+        val keptFields = unchanged.filterTo(hashSetOf()) { field -> frames.any { it.id in field.id3Frames } }
+        val keptFrames = keptFields.flatMapTo(hashSetOf()) { it.id3Frames }
+        val hasId3v1 = hasId3v1(tail)
+        val audioEnd = if (hasId3v1) fileSize - 128L else fileSize
         if (oldTagEnd > audioEnd) return Mp3Preparation.Failed("invalid_mp3")
 
         return Mp3Preparation.Ready(
@@ -142,7 +170,8 @@ internal object LocalEmbeddedTagWriter {
             oldTagEnd = oldTagEnd,
             audioEnd = audioEnd,
             hasId3v1 = hasId3v1,
-            preservedFrames = preserved
+            preservedFrames = frames.filter { it.id !in editedFrames || it.id in keptFrames }.map { it.bytes },
+            keptFields = keptFields
         )
     }
 
@@ -155,14 +184,14 @@ internal object LocalEmbeddedTagWriter {
     }
 
     private fun buildId3Tag(
-        version: Int,
-        preserved: List<ByteArray>,
+        preparation: Mp3Preparation.Ready,
         edits: LocalTagEdits,
         artwork: LocalArtworkWrite
     ): ByteArray {
+        val version = preparation.version
         val frames = ByteArrayOutputStream()
-        preserved.forEach { frames.write(it) }
-        buildId3EditFrames(edits, version).forEach { frames.write(it) }
+        preparation.preservedFrames.forEach { frames.write(it) }
+        buildId3EditFrames(edits, version, preparation.keptFields).forEach { frames.write(it) }
         edits.lyrics?.let(::cleanLyrics)?.takeIf { it.isNotEmpty() }?.let { frames.write(id3LyricsFrame(it, version)) }
         if (artwork is LocalArtworkWrite.Embed) frames.write(id3PictureFrame(artwork, version))
         val frameBytes = frames.toByteArray()
@@ -176,47 +205,33 @@ internal object LocalEmbeddedTagWriter {
         }.toByteArray()
     }
 
-    private fun parsePreservedId3Frames(
-        source: ByteArray,
-        start: Int,
-        end: Int,
-        version: Int,
-        editedFrames: Set<String>
-    ): List<ByteArray>? {
-        val preserved = ArrayList<ByteArray>()
+    private fun parseId3Frames(source: ByteArray, start: Int, end: Int, version: Int): List<Id3Frame>? {
+        val frames = ArrayList<Id3Frame>()
         var cursor = start
         while (cursor + 10 <= end) {
             if (source.copyOfRange(cursor, minOf(cursor + 4, end)).all { it == 0.toByte() }) break
             val id = String(source, cursor, 4, StandardCharsets.ISO_8859_1)
             if (!validFrameId(id)) break
-            val frameSize = if (version == 4) syncSafeInt(source, cursor + 4) else int32be(source, cursor + 4)
+            val frameSize = if (version == 4) id3v24FrameSize(source, cursor, end) else int32be(source, cursor + 4)
             if (frameSize < 0 || cursor + 10L + frameSize > end) return null
             val frameEnd = cursor + 10 + frameSize
-            if (id !in editedFrames) preserved += source.copyOfRange(cursor, frameEnd)
+            val bytes = source.copyOfRange(cursor, frameEnd)
+            if (version == 4) syncSafe(frameSize).copyInto(bytes, destinationOffset = 4)
+            frames += Id3Frame(id, bytes)
             cursor = frameEnd
         }
-        return preserved
-    }
-
-    private fun buildId3EditFrames(edits: LocalTagEdits, version: Int): List<ByteArray> {
-        val frames = ArrayList<ByteArray>()
-        fun text(id: String, value: String) {
-            value.cleanTag()?.let { frames += id3TextFrame(id, it, version) }
-        }
-        text("TIT2", edits.title)
-        text("TPE1", edits.artist)
-        text("TALB", edits.album)
-        text("TPE2", edits.albumArtist)
-        text("TCON", edits.genre)
-        text(if (version == 4) "TDRC" else "TYER", edits.year)
-        text("TRCK", edits.trackNumber)
-        text("TPOS", edits.discNumber)
-        text("TCOM", edits.composer)
-        text("TEXT", edits.lyricist)
-        text("TCOP", edits.copyright)
-        edits.comment.cleanMultilineTag()?.let { frames += id3CommentFrame(it, version) }
         return frames
     }
+
+    private fun buildId3EditFrames(edits: LocalTagEdits, version: Int, kept: Set<TagField>): List<ByteArray> =
+        (TagField.entries - kept).mapNotNull { field ->
+            val value = field.value(edits)
+            when (field) {
+                TagField.Comment -> value.cleanMultilineTag()?.let { id3CommentFrame(it, version) }
+                TagField.Year -> value.cleanTag()?.let { id3TextFrame(if (version == 4) "TDRC" else "TYER", it, version) }
+                else -> value.cleanTag()?.let { id3TextFrame(field.id3Frames.first(), it, version) }
+            }
+        }
 
     private fun id3TextFrame(id: String, value: String, version: Int): ByteArray {
         val encoding = if (version == 4) 3 else 1
@@ -279,6 +294,10 @@ internal object LocalEmbeddedTagWriter {
 
     private fun rewriteId3v1(original: ByteArray, edits: LocalTagEdits): ByteArray {
         if (original.size != 128) return original
+        val encoder = StandardCharsets.ISO_8859_1.newEncoder()
+        if (listOf(edits.title, edits.artist, edits.album, edits.year, edits.comment).any { !encoder.canEncode(it) }) {
+            return ByteArray(0)
+        }
         val out = original.copyOf()
         writeFixedLatin1(out, 3, 30, edits.title)
         writeFixedLatin1(out, 33, 30, edits.artist)
@@ -305,59 +324,67 @@ internal object LocalEmbeddedTagWriter {
         input: File,
         output: File,
         edits: LocalTagEdits,
-        artwork: LocalArtworkWrite
+        artwork: LocalArtworkWrite,
+        unchanged: Set<TagField>
     ): LocalEmbeddedTagWriteResult {
-        val source = runCatching { input.readBytes() }.getOrElse {
-            return LocalEmbeddedTagWriteResult(false, "read_failed")
-        }
-        if (source.size < 8 || String(source, 0, 4, StandardCharsets.ISO_8859_1) != "fLaC") {
-            return LocalEmbeddedTagWriteResult(false, "invalid_flac")
-        }
-
+        val fileSize = input.length()
         val blocks = ArrayList<FlacBlock>()
-        var cursor = 4
-        var last = false
-        while (!last) {
-            if (cursor + 4 > source.size) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
-            val header = source[cursor].toInt() and 0xFF
-            last = header and 0x80 != 0
-            val type = header and 0x7F
-            val size = ((source[cursor + 1].toInt() and 0xFF) shl 16) or
-                ((source[cursor + 2].toInt() and 0xFF) shl 8) or
-                (source[cursor + 3].toInt() and 0xFF)
-            val payloadStart = cursor + 4
-            val end = payloadStart + size
-            if (end > source.size) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
-            blocks += FlacBlock(type, source.copyOfRange(payloadStart, end))
-            cursor = end
-            if (blocks.size > 256) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
+        var cursor = 4L
+        try {
+            RandomAccessFile(input, "r").use { file ->
+                if (fileSize < 8L || String(file.readAt(0L, 4), StandardCharsets.ISO_8859_1) != "fLaC") {
+                    return LocalEmbeddedTagWriteResult(false, "invalid_flac")
+                }
+                var last = false
+                while (!last) {
+                    if (cursor + 4L > fileSize) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
+                    val blockHeader = file.readAt(cursor, 4)
+                    val header = blockHeader[0].toInt() and 0xFF
+                    last = header and 0x80 != 0
+                    val type = header and 0x7F
+                    val size = ((blockHeader[1].toInt() and 0xFF) shl 16) or
+                        ((blockHeader[2].toInt() and 0xFF) shl 8) or
+                        (blockHeader[3].toInt() and 0xFF)
+                    val payloadStart = cursor + 4L
+                    val end = payloadStart + size
+                    if (end > fileSize) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
+                    blocks += FlacBlock(type, file.readAt(payloadStart, size))
+                    cursor = end
+                    if (blocks.size > 256) return LocalEmbeddedTagWriteResult(false, "invalid_flac")
+                }
+            }
+        } catch (error: IOException) {
+            return LocalEmbeddedTagWriteResult(false, "read_failed")
         }
         if (blocks.firstOrNull()?.type != 0) return LocalEmbeddedTagWriteResult(false, "streaminfo_missing")
 
-        val rewritten = rewriteFlacBlocks(blocks, edits, artwork)
+        val rewritten = rewriteFlacBlocks(blocks, edits, artwork, unchanged)
             ?: return LocalEmbeddedTagWriteResult(false, "invalid_vorbis_comment")
 
-        val out = ByteArrayOutputStream(source.size + 4096)
-        out.write("fLaC".toByteArray(StandardCharsets.ISO_8859_1))
-        rewritten.forEachIndexed { index, block ->
-            if (block.payload.size > 0xFF_FFFF) return LocalEmbeddedTagWriteResult(false, "flac_metadata_too_large")
-            val header = block.type or if (index == rewritten.lastIndex) 0x80 else 0
-            out.write(header)
-            out.write((block.payload.size ushr 16) and 0xFF)
-            out.write((block.payload.size ushr 8) and 0xFF)
-            out.write(block.payload.size and 0xFF)
-            out.write(block.payload)
+        if (rewritten.any { it.payload.size > 0xFF_FFFF }) {
+            return LocalEmbeddedTagWriteResult(false, "flac_metadata_too_large")
         }
-        out.write(source, cursor, source.size - cursor)
         output.parentFile?.mkdirs()
-        output.writeBytes(out.toByteArray())
+        output.outputStream().buffered().use { out ->
+            out.write("fLaC".toByteArray(StandardCharsets.ISO_8859_1))
+            rewritten.forEachIndexed { index, block ->
+                val header = block.type or if (index == rewritten.lastIndex) 0x80 else 0
+                out.write(header)
+                out.write((block.payload.size ushr 16) and 0xFF)
+                out.write((block.payload.size ushr 8) and 0xFF)
+                out.write(block.payload.size and 0xFF)
+                out.write(block.payload)
+            }
+            copyRange(input, cursor, fileSize, out)
+        }
         return LocalEmbeddedTagWriteResult(output.isFile && output.length() > 0L, "ok")
     }
 
     private fun rewriteFlacBlocks(
         blocks: List<FlacBlock>,
         edits: LocalTagEdits,
-        artwork: LocalArtworkWrite
+        artwork: LocalArtworkWrite,
+        unchanged: Set<TagField>
     ): List<FlacBlock>? {
         val editedKeys = editedVorbisKeys(edits, artwork)
         val dropPictures = artwork != LocalArtworkWrite.Keep
@@ -365,7 +392,10 @@ internal object LocalEmbeddedTagWriter {
         val rewritten = ArrayList<FlacBlock>(blocks.size + 2)
         blocks.forEachIndexed { index, block ->
             when {
-                index == commentIndex -> rewritten += FlacBlock(4, rewriteVorbisComment(block.payload, edits, editedKeys) ?: return null)
+                index == commentIndex -> rewritten += FlacBlock(
+                    4,
+                    rewriteVorbisComment(block.payload, edits, editedKeys, unchanged) ?: return null
+                )
                 block.type == 4 -> Unit
                 dropPictures && block.type == FLAC_PICTURE_BLOCK -> Unit
                 else -> rewritten += block
@@ -377,7 +407,7 @@ internal object LocalEmbeddedTagWriter {
     }
 
     private fun editedVorbisKeys(edits: LocalTagEdits, artwork: LocalArtworkWrite): Set<String> = buildSet {
-        addAll(EDITED_VORBIS_KEYS)
+        TagField.entries.forEach { addAll(it.vorbisKeys) }
         if (edits.lyrics != null) addAll(VORBIS_LYRICS_KEYS)
         if (artwork != LocalArtworkWrite.Keep) addAll(VORBIS_PICTURE_KEYS)
     }
@@ -398,7 +428,12 @@ internal object LocalEmbeddedTagWriter {
         }.toByteArray()
     }
 
-    private fun rewriteVorbisComment(payload: ByteArray, edits: LocalTagEdits, editedKeys: Set<String>): ByteArray? {
+    private fun rewriteVorbisComment(
+        payload: ByteArray,
+        edits: LocalTagEdits,
+        editedKeys: Set<String>,
+        unchanged: Set<TagField>
+    ): ByteArray? {
         var cursor = 0
         if (payload.size < 8) return null
         val vendorSize = int32le(payload, cursor)
@@ -411,7 +446,7 @@ internal object LocalEmbeddedTagWriter {
         cursor += 4
         if (count < 0 || count > 50_000) return null
 
-        val kept = ArrayList<String>()
+        val entries = ArrayList<Pair<String, String>>()
         repeat(count) {
             if (cursor + 4 > payload.size) return null
             val size = int32le(payload, cursor)
@@ -420,52 +455,48 @@ internal object LocalEmbeddedTagWriter {
             val entry = String(payload, cursor, size, StandardCharsets.UTF_8)
             cursor += size
             val key = entry.substringBefore('=', "").trim().uppercase(Locale.ROOT)
-            if (key !in editedKeys) kept += entry
+            entries += key to entry
         }
-        kept += vorbisEditEntries(edits)
-        return encodeVorbisComment(vendor, kept)
+        val keptFields = unchanged.filterTo(hashSetOf()) { field -> entries.any { it.first in field.vorbisKeys } }
+        val keptKeys = keptFields.flatMapTo(hashSetOf()) { it.vorbisKeys }
+        val preserved = entries.filter { (key, _) -> key !in editedKeys || key in keptKeys }.map { it.second }
+        return encodeVorbisComment(vendor, preserved + vorbisEditEntries(edits, keptFields))
     }
 
     private fun createVorbisComment(edits: LocalTagEdits): ByteArray =
-        encodeVorbisComment("Levyra".toByteArray(StandardCharsets.UTF_8), vorbisEditEntries(edits))
+        encodeVorbisComment("Levyra".toByteArray(StandardCharsets.UTF_8), vorbisEditEntries(edits, emptySet()))
 
-    private fun vorbisEditEntries(edits: LocalTagEdits): List<String> = buildList {
-        fun addValue(key: String, raw: String) {
-            raw.cleanTag()?.let { add("$key=$it") }
+    private fun vorbisEditEntries(edits: LocalTagEdits, kept: Set<TagField>): List<String> = buildList {
+        (TagField.entries - kept).forEach { field ->
+            field.value(edits).cleanTag()?.let { add("${field.vorbisKeys.first()}=$it") }
         }
-        addValue("TITLE", edits.title)
-        addValue("ARTIST", edits.artist)
-        addValue("ALBUM", edits.album)
-        addValue("ALBUMARTIST", edits.albumArtist)
-        addValue("GENRE", edits.genre)
-        addValue("DATE", edits.year)
-        addValue("TRACKNUMBER", edits.trackNumber)
-        addValue("DISCNUMBER", edits.discNumber)
-        addValue("COMPOSER", edits.composer)
-        addValue("LYRICIST", edits.lyricist)
-        addValue("COMMENT", edits.comment)
-        addValue("COPYRIGHT", edits.copyright)
         edits.lyrics?.let(::cleanLyrics)?.takeIf { it.isNotEmpty() }?.let { add("LYRICS=$it") }
     }
 
-    fun verify(output: File, edits: LocalTagEdits, artwork: LocalArtworkWrite = LocalArtworkWrite.Keep): Boolean {
+    fun verify(
+        output: File,
+        edits: LocalTagEdits,
+        artwork: LocalArtworkWrite = LocalArtworkWrite.Keep,
+        source: File? = null,
+        loaded: LocalTagEdits? = null
+    ): Boolean {
         if (!output.isFile || output.length() <= 0L) return false
         val tags = LocalDeepTagReader.readTagMap(output)
-        val textMatches = listOf(
-            "TITLE" to edits.title,
-            "ARTIST" to edits.artist,
-            "ALBUM" to edits.album,
-            "ALBUMARTIST" to edits.albumArtist,
-            "DATE" to edits.year,
-            "GENRE" to edits.genre,
-            "COMPOSER" to edits.composer,
-            "LYRICIST" to edits.lyricist,
-            "COMMENT" to edits.comment,
-            "COPYRIGHT" to edits.copyright
-        ).all { (key, expected) -> tagMatches(tags[key], expected) }
-        val numbersMatch = numberMatches(tags["TRACKNUMBER"], edits.trackNumber, MAX_TRACK_NUMBER) &&
-            numberMatches(tags["DISCNUMBER"], edits.discNumber, MAX_DISC_NUMBER)
-        return textMatches && numbersMatch && lyricsMatch(output, edits.lyrics) && artworkMatches(output, tags, artwork)
+        val sourceTags = source?.let(LocalDeepTagReader::readTagMap).orEmpty()
+        val unchanged = unchangedFields(edits, loaded)
+        val fieldsMatch = TagField.entries.all { field ->
+            val key = field.vorbisKeys.first()
+            val expected = field.value(edits)
+            val kept = field in unchanged &&
+                field.vorbisKeys.any { it in sourceTags } &&
+                field.vorbisKeys.all { tags[it] == sourceTags[it] }
+            kept || when (field) {
+                TagField.Track -> numberMatches(tags[key], expected, MAX_TRACK_NUMBER)
+                TagField.Disc -> numberMatches(tags[key], expected, MAX_DISC_NUMBER)
+                else -> tagMatches(tags[key], expected)
+            }
+        }
+        return fieldsMatch && lyricsMatch(output, edits.lyrics) && artworkMatches(output, tags, artwork)
     }
 
     private fun tagMatches(actual: String?, expected: String): Boolean {
@@ -587,13 +618,38 @@ internal object LocalEmbeddedTagWriter {
         (value ushr 24).toByte()
     )
 
+    private fun RandomAccessFile.readAt(position: Long, length: Int): ByteArray {
+        seek(position)
+        return ByteArray(length).also(::readFully)
+    }
+
+    private fun copyRange(input: File, from: Long, to: Long, out: OutputStream) {
+        input.inputStream().use { stream ->
+            var skipped = 0L
+            while (skipped < from) {
+                val step = stream.skip(from - skipped)
+                if (step <= 0L) throw EOFException("copy_range_skip")
+                skipped += step
+            }
+            var remaining = to - from
+            val buffer = ByteArray(DEFAULT_BUFFER_SIZE * 8)
+            while (remaining > 0L) {
+                val read = stream.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
+                if (read < 0) throw EOFException("copy_range_read")
+                out.write(buffer, 0, read)
+                remaining -= read
+            }
+        }
+    }
+
     private sealed interface Mp3Preparation {
         data class Ready(
             val version: Int,
             val oldTagEnd: Int,
-            val audioEnd: Int,
+            val audioEnd: Long,
             val hasId3v1: Boolean,
-            val preservedFrames: List<ByteArray>
+            val preservedFrames: List<ByteArray>,
+            val keptFields: Set<TagField>
         ) : Mp3Preparation
 
         data class Failed(val reason: String) : Mp3Preparation
@@ -601,10 +657,26 @@ internal object LocalEmbeddedTagWriter {
 
     private data class FlacBlock(val type: Int, val payload: ByteArray)
 
-    private val EDITED_ID3_FRAMES = setOf(
-        "TIT2", "TPE1", "TALB", "TPE2", "TCON", "TDRC", "TYER", "TRCK", "TPOS",
-        "TCOM", "TEXT", "TCOP", "COMM"
-    )
+    private class Id3Frame(val id: String, val bytes: ByteArray)
+
+    private enum class TagField(
+        val vorbisKeys: Set<String>,
+        val id3Frames: Set<String>,
+        val value: (LocalTagEdits) -> String
+    ) {
+        Title(setOf("TITLE"), setOf("TIT2"), LocalTagEdits::title),
+        Artist(setOf("ARTIST"), setOf("TPE1"), LocalTagEdits::artist),
+        Album(setOf("ALBUM"), setOf("TALB"), LocalTagEdits::album),
+        AlbumArtist(setOf("ALBUMARTIST", "ALBUM ARTIST"), setOf("TPE2"), LocalTagEdits::albumArtist),
+        Genre(setOf("GENRE"), setOf("TCON"), LocalTagEdits::genre),
+        Year(setOf("DATE", "YEAR"), setOf("TDRC", "TYER"), LocalTagEdits::year),
+        Track(setOf("TRACKNUMBER", "TRACK"), setOf("TRCK"), LocalTagEdits::trackNumber),
+        Disc(setOf("DISCNUMBER", "DISC"), setOf("TPOS"), LocalTagEdits::discNumber),
+        Composer(setOf("COMPOSER"), setOf("TCOM"), LocalTagEdits::composer),
+        Lyricist(setOf("LYRICIST", "WRITER", "SONGWRITER"), setOf("TEXT"), LocalTagEdits::lyricist),
+        Comment(setOf("COMMENT", "DESCRIPTION"), setOf("COMM"), LocalTagEdits::comment),
+        Copyright(setOf("COPYRIGHT"), setOf("TCOP"), LocalTagEdits::copyright)
+    }
 
     private const val FRONT_COVER_PICTURE_TYPE = 3
     private const val VERIFIED_TAG_CHARS = 1_024
@@ -614,10 +686,4 @@ internal object LocalEmbeddedTagWriter {
     private const val FLAC_PICTURE_BLOCK = 6
     private val VORBIS_LYRICS_KEYS = setOf("LYRICS", "UNSYNCEDLYRICS", "UNSYNCED LYRICS")
     private val VORBIS_PICTURE_KEYS = setOf("METADATA_BLOCK_PICTURE", "COVERART", "COVERARTMIME")
-
-    private val EDITED_VORBIS_KEYS = setOf(
-        "TITLE", "ARTIST", "ALBUM", "ALBUMARTIST", "ALBUM ARTIST", "GENRE", "DATE", "YEAR",
-        "TRACKNUMBER", "TRACK", "DISCNUMBER", "DISC", "COMPOSER", "LYRICIST", "WRITER",
-        "SONGWRITER", "COMMENT", "DESCRIPTION", "COPYRIGHT"
-    )
 }

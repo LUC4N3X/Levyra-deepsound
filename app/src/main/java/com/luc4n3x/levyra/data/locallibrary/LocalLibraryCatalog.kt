@@ -4,6 +4,9 @@ import com.luc4n3x.levyra.data.local.LocalMediaEntity
 import com.luc4n3x.levyra.domain.LibrarySort
 import com.luc4n3x.levyra.domain.LibrarySortDirection
 import com.luc4n3x.levyra.domain.Track
+import java.text.CollationKey
+import java.text.Collator
+import java.util.Locale
 
 data class LocalLibraryEntry(
     val track: Track,
@@ -108,6 +111,7 @@ fun buildLocalLibraryCatalog(
     direction: LibrarySortDirection = LibrarySortDirection.Ascending
 ): LocalLibraryCatalog {
     if (rows.isEmpty()) return LocalLibraryCatalog()
+    val names = LocalNameOrder()
     val visible = preferredLocalCopies(rows)
     val entries = visible.map { row ->
         LocalLibraryEntry(
@@ -140,7 +144,7 @@ fun buildLocalLibraryCatalog(
     }
 
     val albums = entries.groupBy { it.albumKey }.map { (key, group) ->
-        val ordered = group.sortedWith(albumTrackOrder).map { it.track }
+        val ordered = group.sortedWith(names.albumTrack).map { it.track }
         LocalAlbumGroup(
             key = key,
             title = albumTitles[key].orEmpty(),
@@ -150,10 +154,10 @@ fun buildLocalLibraryCatalog(
             durationMs = ordered.sumOf { it.durationMs.coerceAtLeast(0L) },
             tracks = ordered
         )
-    }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
+    }.sortedWith(names.by { it.title })
 
     val artists = entries.groupBy { it.artistKey }.map { (key, group) ->
-        val ordered = group.sortedWith(titleOrder).map { it.track }
+        val ordered = group.sortedWith(names.title).map { it.track }
         LocalArtistGroup(
             key = key,
             name = artistNames[key].orEmpty(),
@@ -161,10 +165,10 @@ fun buildLocalLibraryCatalog(
             albumCount = group.mapTo(hashSetOf()) { it.albumKey }.size,
             tracks = ordered
         )
-    }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+    }.sortedWith(names.by { it.name })
 
     val folders = entries.groupBy { it.folderKey }.map { (key, group) ->
-        val ordered = group.sortedWith(albumTrackOrder).map { it.track }
+        val ordered = group.sortedWith(names.albumTrack).map { it.track }
         LocalFolderGroup(
             key = key,
             name = folderNames[key].orEmpty(),
@@ -173,10 +177,10 @@ fun buildLocalLibraryCatalog(
             durationMs = ordered.sumOf { it.durationMs.coerceAtLeast(0L) },
             tracks = ordered
         )
-    }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.path })
+    }.sortedWith(names.by { it.path })
 
     return LocalLibraryCatalog(
-        songs = sortLocalSongs(entries, sort, direction),
+        songs = sortLocalSongs(entries, sort, direction, names),
         albums = albums,
         artists = artists,
         folders = folders,
@@ -190,30 +194,34 @@ fun buildLocalLibraryCatalog(
 internal fun sortLocalSongs(
     entries: List<LocalLibraryEntry>,
     sort: LibrarySort,
-    direction: LibrarySortDirection
+    direction: LibrarySortDirection,
+    names: LocalNameOrder = LocalNameOrder()
 ): List<Track> {
     val comparator = when (sort) {
-        LibrarySort.Recent -> compareBy<LocalLibraryEntry> { it.dateAddedMs }.then(titleOrder)
-        LibrarySort.Title -> titleOrder
-        LibrarySort.Artist -> artistOrder.then(titleOrder)
-        LibrarySort.Album -> albumNameOrder.then(albumTrackOrder)
-        LibrarySort.Duration -> compareBy<LocalLibraryEntry> { it.track.durationMs }.then(titleOrder)
+        LibrarySort.Recent -> compareBy<LocalLibraryEntry> { it.dateAddedMs }.then(names.title)
+        LibrarySort.Title -> names.title
+        LibrarySort.Artist -> names.artist.then(names.title)
+        LibrarySort.Album -> names.album.then(names.albumTrack)
+        LibrarySort.Duration -> compareBy<LocalLibraryEntry> { it.track.durationMs }.then(names.title)
     }
     val ordered = entries.sortedWith(comparator)
     return (if (direction == LibrarySortDirection.Descending) ordered.asReversed() else ordered).map { it.track }
 }
 
-private val artistOrder: Comparator<LocalLibraryEntry> =
-    compareBy(String.CASE_INSENSITIVE_ORDER) { entry: LocalLibraryEntry -> entry.track.artist }
+internal class LocalNameOrder(locale: Locale = Locale.getDefault()) {
+    private val collator = Collator.getInstance(locale).apply { strength = Collator.SECONDARY }
+    private val keys = HashMap<String, CollationKey>()
 
-private val albumNameOrder: Comparator<LocalLibraryEntry> =
-    compareBy(String.CASE_INSENSITIVE_ORDER) { entry: LocalLibraryEntry -> entry.track.album }
+    val title = by<LocalLibraryEntry> { it.track.title }
+    val artist = by<LocalLibraryEntry> { it.track.artist }
+    val album = by<LocalLibraryEntry> { it.track.album }
+    val albumTrack: Comparator<LocalLibraryEntry> = compareBy<LocalLibraryEntry> { entry ->
+        entry.discNumber.takeIf { it > 0 } ?: 1
+    }
+        .thenBy { entry -> entry.trackNumber.takeIf { it > 0 } ?: Int.MAX_VALUE }
+        .then(title)
 
-private val titleOrder: Comparator<LocalLibraryEntry> =
-    compareBy(String.CASE_INSENSITIVE_ORDER) { entry: LocalLibraryEntry -> entry.track.title }
+    fun <T> by(name: (T) -> String): Comparator<T> = compareBy { item -> key(name(item)) }
 
-private val albumTrackOrder: Comparator<LocalLibraryEntry> = compareBy<LocalLibraryEntry> { entry ->
-    entry.discNumber.takeIf { it > 0 } ?: 1
+    private fun key(name: String): CollationKey = keys.getOrPut(name) { collator.getCollationKey(name) }
 }
-    .thenBy { entry -> entry.trackNumber.takeIf { it > 0 } ?: Int.MAX_VALUE }
-    .then(titleOrder)

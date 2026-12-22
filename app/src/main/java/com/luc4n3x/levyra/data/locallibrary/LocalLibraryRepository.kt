@@ -240,6 +240,7 @@ class LocalLibraryRepository internal constructor(
         if (!refreshPermission()) {
             return LocalScanResult(mode = mode, permissionDenied = true, finishedAt = now)
         }
+        tagEditor.recoverInterruptedWrites()
         val volumes = scanner.mountedVolumes()
         val changeVersion = scanner.changeToken(volumes)
         val excluded = _status.value.excludedFolders
@@ -450,7 +451,9 @@ internal fun strongerLocalScanMode(current: LocalScanMode?, requested: LocalScan
     if (current == null || requested.ordinal > current.ordinal) requested else current
 
 internal fun localFolderAllowed(folderKey: String, excludedFolders: Set<String>): Boolean =
-    excludedFolders.none { excluded -> folderKey.startsWith(excluded) }
+    excludedFolders.none { excluded ->
+        if (excluded.endsWith(':')) folderKey == excluded else folderKey.startsWith(excluded)
+    }
 
 private fun isMp4Family(row: LocalMediaEntity): Boolean {
     val mime = row.mimeType.lowercase(Locale.ROOT)

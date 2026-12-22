@@ -29,6 +29,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 internal class PlaybackPreferencesController(
     private val scope: CoroutineScope,
@@ -44,6 +46,7 @@ internal class PlaybackPreferencesController(
     private val smartListening: MutableStateFlow<SmartListeningUiState>
 ) {
     private var audioSettingsPersistJob: Job? = null
+    private val gentleWakeMutex = Mutex()
 
     fun flushPendingAudioSettings() {
         audioSettingsPersistJob?.cancel()
@@ -301,19 +304,23 @@ internal class PlaybackPreferencesController(
             )
         }
         scope.launch(Dispatchers.IO) {
-            preferences.setGentleWakeSettings(normalized)
-            GentleWakeScheduler.apply(app, normalized)
-            if (smartListening.value.sleepWithMusicSettings.linkMorningPromptToGentleWake) {
-                val snapshot = preferences.morningResumeSnapshot()
-                if (snapshot != null && !snapshot.dismissed) {
-                    val nextPrompt = MorningResumeSnapshot.computeMorningPromptTime(
-                        now = java.time.ZonedDateTime.now(),
-                        sleepSettings = smartListening.value.sleepWithMusicSettings,
-                        gentleWakeSettings = normalized
-                    )
-                    val updatedSnapshot = snapshot.copy(promptAtEpochMs = nextPrompt.toInstant().toEpochMilli())
-                    preferences.setMorningResumeSnapshot(updatedSnapshot)
-                    GentleWakeScheduler.scheduleMorningResumePrompt(app, updatedSnapshot)
+            gentleWakeMutex.withLock {
+                val latest = smartListening.value.gentleWakeSettings
+                if (!normalized.enabled || !latest.enabled) GentleWakeScheduler.cancelScheduledWake(app)
+                preferences.setGentleWakeSettings(latest)
+                GentleWakeScheduler.apply(app, latest)
+                if (smartListening.value.sleepWithMusicSettings.linkMorningPromptToGentleWake) {
+                    val snapshot = preferences.morningResumeSnapshot()
+                    if (snapshot != null && !snapshot.dismissed) {
+                        val nextPrompt = MorningResumeSnapshot.computeMorningPromptTime(
+                            now = java.time.ZonedDateTime.now(),
+                            sleepSettings = smartListening.value.sleepWithMusicSettings,
+                            gentleWakeSettings = latest
+                        )
+                        val updatedSnapshot = snapshot.copy(promptAtEpochMs = nextPrompt.toInstant().toEpochMilli())
+                        preferences.setMorningResumeSnapshot(updatedSnapshot)
+                        GentleWakeScheduler.scheduleMorningResumePrompt(app, updatedSnapshot)
+                    }
                 }
             }
         }

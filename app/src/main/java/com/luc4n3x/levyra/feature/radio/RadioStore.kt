@@ -136,7 +136,10 @@ internal class RadioStore(private val preferences: SharedPreferences) {
         mutex.withLock {
             val current = decode(preferences.getString(KEY_FAVORITES, null)).toMutableList()
             val saved = currentStation(station)
-            current.removeAll { it.uuid.equals(station.uuid, true) }
+            val alreadyFavorite = current.removeAll { it.uuid.equals(station.uuid, true) }
+            if (favorite && saved != null && !alreadyFavorite && current.size >= MAX_FAVORITES) {
+                throw CustomRadioException(CustomRadioError.Limit)
+            }
             if (favorite && saved != null) current.add(0, saved.copy(lastPlayedAt = 0L, addedAt = addedAt.coerceAtLeast(0L)))
             val result = current.take(MAX_FAVORITES)
             val order = decodeIds(preferences.getString(KEY_FAVORITE_ORDER, null)).filterNot { it.equals(station.uuid, true) }
