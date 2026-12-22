@@ -213,7 +213,7 @@ class LocalTagEditorFormatsTest {
 
         val output = temp(".m4a")
 
-        assertTrue(LevyraM4aTagWriter.write(base, output, LevyraM4aMetadata(title = "Song")).success)
+        assertTrue(LevyraM4aTagWriter.write(base, output, LevyraM4aMetadata(title = "Song", artist = "", album = "")).success)
         assertTrue(output.readBytes().indexOf("Song".toByteArray()) >= 0)
     }
 
