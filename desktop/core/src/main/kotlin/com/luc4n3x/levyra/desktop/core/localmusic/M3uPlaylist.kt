@@ -74,7 +74,7 @@ object M3uPlaylist {
                 char == ',' && !quoted -> return index
             }
         }
-        return -1
+        return if (quoted) payload.indexOf(',') else -1
     }
 
     fun resolve(entry: M3uEntry, baseDirectory: Path?): Path? {

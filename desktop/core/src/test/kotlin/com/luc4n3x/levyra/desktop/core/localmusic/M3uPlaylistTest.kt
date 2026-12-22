@@ -42,6 +42,14 @@ class M3uPlaylistTest {
     }
 
     @Test
+    fun anUnclosedQuoteStillKeepsTheName() {
+        val entry = M3uPlaylist.parse("#EXTINF:-1 group-title=\"Pop,Kiasmos - Blurred\nmusic/01.flac").single()
+
+        assertEquals("Kiasmos", entry.artist)
+        assertEquals("Blurred", entry.title)
+    }
+
+    @Test
     fun resolvesRelativeEntriesAgainstThePlaylistDirectory() {
         val base = Path.of("C:/Music/Sets")
         val relative = M3uPlaylist.resolve(M3uEntry(location = "album/01.flac"), base)

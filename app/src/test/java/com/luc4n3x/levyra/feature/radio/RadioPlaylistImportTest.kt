@@ -57,4 +57,11 @@ class RadioPlaylistImportTest {
         assertEquals("Radio One, Kyiv", entries.single().name)
         assertEquals("https://radio.example/logo,1.png", entries.single().imageUrl)
     }
+
+    @Test
+    fun anUnclosedQuoteStillKeepsTheName() {
+        val entries = parseRadioPlaylist("#EXTINF:-1 group-title=\"Pop,Radio One\nhttps://radio.example/stream")
+
+        assertEquals("Radio One", entries.single().name)
+    }
 }

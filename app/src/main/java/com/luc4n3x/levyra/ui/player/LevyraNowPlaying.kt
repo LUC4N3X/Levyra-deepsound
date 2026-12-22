@@ -2,7 +2,6 @@ package com.luc4n3x.levyra.ui.player
 
 import android.widget.Toast
 import androidx.compose.material.icons.rounded.GraphicEq
-import com.luc4n3x.levyra.feature.radio.CustomRadioError
 import com.luc4n3x.levyra.ui.automix.AutoMixPlayerIndicator
 import com.luc4n3x.levyra.ui.components.LevyraMarqueeSpec
 import com.luc4n3x.levyra.ui.i18n.AutoMixStudioLabel
@@ -2255,12 +2254,6 @@ private fun PlayerLiveRadioMetadata(
     val radioState by radioViewModel.state.collectAsStateWithLifecycle()
     val strings = LocalLevyraStrings.current
     LaunchedEffect(station?.uuid) { radioViewModel.refreshFavorites() }
-    LaunchedEffect(radioState.customError) {
-        if (radioState.customError == CustomRadioError.Limit) {
-            Toast.makeText(context, radioLibraryCopy(strings.code).error(CustomRadioError.Limit), Toast.LENGTH_LONG).show()
-            radioViewModel.clearCustomError()
-        }
-    }
     val titleSize = if (compact) 22.sp else 26.sp
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -2286,7 +2279,12 @@ private fun PlayerLiveRadioMetadata(
                     surfaces = surfaces,
                     label = if (favorite) strings.removeFromFavorites else strings.addToFavorites,
                     animated = animated,
-                    onToggle = { radioViewModel.toggleFavorite(station) }
+                    onToggle = {
+                        val appContext = context.applicationContext
+                        radioViewModel.toggleFavorite(station) { reason ->
+                            Toast.makeText(appContext, radioLibraryCopy(strings.code).error(reason), Toast.LENGTH_LONG).show()
+                        }
+                    }
                 )
             }
         }

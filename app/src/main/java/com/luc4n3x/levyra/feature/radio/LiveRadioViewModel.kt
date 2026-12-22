@@ -274,7 +274,7 @@ internal class LiveRadioViewModel(
         }
     }
 
-    fun toggleFavorite(station: RadioStation) {
+    fun toggleFavorite(station: RadioStation, onFailure: ((CustomRadioError) -> Unit)? = null) {
         clearCustomError()
         viewModelScope.launch {
             favoritesMutex.withLock {
@@ -283,7 +283,9 @@ internal class LiveRadioViewModel(
                     val favorites = repository.setFavorite(station, favorite)
                     _state.update { it.copy(favorites = favorites) }
                 } catch (cancelled: CancellationException) { throw cancelled
-                } catch (error: Exception) { publishCustomFailure(error) }
+                } catch (error: Exception) {
+                    if (onFailure == null) publishCustomFailure(error) else onFailure(customErrorReason(error))
+                }
             }
         }
     }
@@ -291,8 +293,11 @@ internal class LiveRadioViewModel(
     fun clearCustomError() { _state.update { it.copy(customError = null, customImport = null) } }
 
     private fun publishCustomFailure(error: Exception) {
-        _state.update { it.copy(customError = (error as? CustomRadioException)?.reason ?: CustomRadioError.Storage) }
+        _state.update { it.copy(customError = customErrorReason(error)) }
     }
+
+    private fun customErrorReason(error: Exception) =
+        (error as? CustomRadioException)?.reason ?: CustomRadioError.Storage
 
     fun saveCustom(name: String, url: String, image: String, existing: RadioStation?, onSaved: () -> Unit) {
         if (_state.value.savingCustom) return

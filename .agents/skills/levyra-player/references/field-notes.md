@@ -206,4 +206,5 @@ changes.
   it reads that flag as user intent. `failLoadedStream` pauses before
   `onError`, so a paused player there is not a user pause. Gate reconnects on a
   non-VPN network with INTERNET only: VALIDATED never arrives where
-  connectivity checks are blocked.
+  connectivity checks are blocked. A wait for the network
+  re-arms the retry budget, so only failures while online exhaust it.

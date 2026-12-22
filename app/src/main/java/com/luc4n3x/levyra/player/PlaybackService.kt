@@ -4877,6 +4877,7 @@ class PlaybackService : MediaLibraryService() {
 
     private suspend fun awaitLiveRadioConnectivity() {
         while (!isLiveRadioOnline()) {
+            liveRadioReconnectAttempts = 0
             releasePlaybackWakeLock()
             delay(LIVE_RADIO_NETWORK_POLL_MS)
         }
@@ -4892,12 +4893,13 @@ class PlaybackService : MediaLibraryService() {
             if (!liveRadioReconnectNeeded(player.playbackState)) return@launch
             val bufferedBeforeMs = player.bufferedPosition
             val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts)
+                ?: LIVE_RADIO_RETRY_DELAYS_MS.last()
             acquirePlaybackWakeLock()
-            delay(delayMs ?: LIVE_RADIO_RETRY_DELAYS_MS.last())
+            delay(delayMs)
             awaitLiveRadioConnectivity()
             if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
             if (!liveRadioReconnectNeeded(player.playbackState, bufferedBeforeMs, player.bufferedPosition)) return@launch
-            if (delayMs == null) {
+            if (liveRadioReconnectAttempts >= LIVE_RADIO_RETRY_DELAYS_MS.size) {
                 Timber.w("Live radio reconnection exhausted")
                 releasePlaybackWakeLock()
                 player.pause()
