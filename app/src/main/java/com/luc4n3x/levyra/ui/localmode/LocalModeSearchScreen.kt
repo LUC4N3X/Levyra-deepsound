@@ -135,6 +135,7 @@ internal fun LocalModeSearchScreen(
             albums = catalog.albums,
             artists = catalog.artists,
             folderTree = catalog.folderTree,
+            libraryFolderTree = catalog.folderTree,
             mediaByUri = catalog.mediaByUri,
             currentTrack = state.currentTrack,
             isPlaying = state.isPlaying,

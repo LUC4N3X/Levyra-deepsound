@@ -1,8 +1,11 @@
 package com.luc4n3x.levyra.ui.library
 
 import com.luc4n3x.levyra.data.local.LocalMediaEntity
+import com.luc4n3x.levyra.data.locallibrary.buildLocalLibraryCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -59,21 +62,45 @@ class LocalLibraryQualityFilterTest {
         assertFalse(outside.matchesLocalQualityFilter(LocalLibraryQualityFilter.Recent, now))
     }
 
+    @Test
+    fun aFilterKeepsOnlyFoldersWithMatchingTracks() {
+        val tree = folderCatalog.folderTreeFor(LocalLibraryQualityFilter.Lossless, DAY_MS * 60L)
+
+        assertEquals(listOf("Rips"), tree.children("external_primary:music/").map { it.name })
+        assertEquals(1, tree.roots().single().tracks.size)
+        assertNull(tree.nodes["external_primary:music/phone/"])
+    }
+
+    @Test
+    fun withoutAFilterOrAMatchTheWholeFolderTreeStaysVisible() {
+        assertSame(folderCatalog.folderTree, folderCatalog.folderTreeFor(LocalLibraryQualityFilter.All, DAY_MS * 60L))
+        assertSame(folderCatalog.folderTree, folderCatalog.folderTreeFor(LocalLibraryQualityFilter.Recent, DAY_MS * 60L))
+    }
+
+    private val folderCatalog = buildLocalLibraryCatalog(
+        listOf(
+            media("one.flac", "audio/flac", relativePath = "Music/Rips/"),
+            media("two.mp3", relativePath = "Music/Rips/"),
+            media("three.mp3", relativePath = "Music/Phone/")
+        )
+    )
+
     private fun media(
         displayName: String = "track.mp3",
         mimeType: String = "audio/mpeg",
         bitrate: Int = 192_000,
-        dateAddedMs: Long = 0L
+        dateAddedMs: Long = 0L,
+        relativePath: String = "Music/"
     ) = LocalMediaEntity(
         identityKey = displayName,
         contentUri = "content://media/$displayName",
         volumeName = "external_primary",
         mediaStoreId = 1L,
-        filePath = "/Music/$displayName",
-        relativePath = "Music/",
+        filePath = "/$relativePath$displayName",
+        relativePath = relativePath,
         displayName = displayName,
-        folderKey = "external_primary:music",
-        folderName = "Music",
+        folderKey = "external_primary:${relativePath.lowercase()}",
+        folderName = relativePath.trimEnd('/').substringAfterLast('/'),
         title = "Track",
         artist = "Artist",
         album = "Album",
