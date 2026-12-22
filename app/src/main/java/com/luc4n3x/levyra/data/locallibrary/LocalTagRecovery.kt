@@ -130,13 +130,15 @@ internal class LocalTagRecovery(
         edited: File,
         open: () -> InputStream,
         droppable: () -> Boolean
-    ): ReplacementState =
-        try {
-            open().use { replacementState(it, source, edited) }
+    ): ReplacementState {
+        val current = try {
+            open()
         } catch (error: FileNotFoundException) {
             if (!droppable()) throw error
-            ReplacementState.Gone
+            return ReplacementState.Gone
         }
+        return current.use { replacementState(it, source, edited) }
+    }
 
     private fun replacementState(current: InputStream, source: File, edited: File): ReplacementState =
         source.inputStream().use { sourceInput ->

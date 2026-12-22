@@ -223,6 +223,20 @@ class LocalTagRecoveryTest {
     }
 
     @Test
+    fun unreadableBackupIsNeverTakenForVanishedMedia() {
+        val session = interruptedReplacement()
+        media.writeBytes(edited.copyOf(1_000))
+        session.source.setReadable(false)
+        assumeFalse(session.source.canRead())
+        File(session.source.parentFile, "target").setLastModified(ABANDONED_AT)
+
+        assertEquals(setOf(TARGET), recover().keys)
+
+        session.source.setReadable(true)
+        assertTrue(session.source.isFile)
+    }
+
+    @Test
     fun backupOutgrownByAnotherAppIsDroppedWhenAbandoned() {
         val session = interruptedReplacement()
         val foreign = ByteArray(5_000) { 42 }
