@@ -500,7 +500,7 @@ Levyra Desktop shares `LevyraExtractor`, the localization catalog and `levyraVer
 
 ### 13.2 Playback, resolution and offline transfers
 
-`PlaybackController` drives `desktop:player` over `libVLC` with 0.75x to 2x speed persistence, sleep timer, equalizer presets, next-track preloading and automatic radio continuation. `StreamResolver` and `DesktopHighQualityResolver` in `desktop:core` resolve YouTube streams, matched 320 kbps JioSaavn streams and validated Tidal or Kuwo FLAC streams.
+`PlaybackController` drives `desktop:player` over `libVLC` with 0.75x to 2x speed persistence, sleep timer, equalizer presets, next-track preloading and automatic radio continuation. `StreamResolver` and `DesktopHighQualityResolver` in `desktop:core` resolve YouTube streams, matched 320 kbps JioSaavn streams and validated Tidal or Kuwo FLAC streams. `DesktopDashRelay` serves segmented FLAC to `libVLC` over loopback when each segment needs its own credentials.
 
 Custom tag readers `FlacTagReader`, `Id3TagReader`, `Mp4TagReader`, `OggTagReader` and `VorbisComment` index local music folders and M3U playlists. `OfflineDownloadController` runs up to two concurrent resumable `.part` transfers with HTTP `Range` support, atomic finalization, FLAC `STREAMINFO` validation and Tidal DASH FLAC frame assembly in `DashFlacDownload`, and prefers completed local files automatically on playback.
 

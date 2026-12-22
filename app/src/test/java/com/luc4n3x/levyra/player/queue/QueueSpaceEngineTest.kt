@@ -441,6 +441,331 @@ class QueueSpaceEngineTest {
     }
 
     @Test
+    fun failedRestoreDoesNotOverwriteTheSavedQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        val spaceId = PlaybackQueueSnapshot().spaceId
+        storage.put(persisted(spaceId, listOf(track("1"), track("2")), currentIndex = 1, positionMs = 9_000L))
+        storage.activeId = spaceId
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        dispatcher.runAll()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue(spaceId).tracks.map { it.id })
+
+        storage.loadFails = false
+        assertEquals(listOf("1", "2"), engine.restore(emptyList(), -1, 0L).tracks.map { it.id })
+    }
+
+    @Test
+    fun queueBuiltAfterAFailedRestoreIsSaved() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.replace(listOf(track("new")), 0)
+        engine.flush()
+
+        assertEquals(listOf("new"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun radioAdditionsAfterAFailedRestoreKeepTheSavedQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 1, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        assertEquals(listOf("fallback", "radio"), engine.appendRadioTracks(listOf(track("radio"))).tracks.map { it.id })
+        dispatcher.runAll()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun spaceReadAfterAFailedRestoreSavesItsChanges() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("1")), 0, 0L)
+        storage.loadFails = false
+
+        engine.switchSpace("b")
+        engine.switchSpace("a")
+        val saves = storage.saveCount
+        engine.flush()
+
+        assertEquals(saves + 1, storage.saveCount)
+    }
+
+    @Test
+    fun switchingAwayFromAnUnreadSpaceKeepsItsSavedTracks() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        val storage = FakeQueueSpaceStorage(loadGate = gate)
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        storage.loadGateEnabled = false
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.loadFails = false
+        storage.loadGateEnabled = true
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.loadWaiting) yield()
+        engine.updatePosition(5_000L)
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals("b", engine.state.value.spaceId)
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun radioAddedDuringASwitchDoesNotUnprotectTheOutgoingFallback() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        val storage = FakeQueueSpaceStorage(loadGate = gate)
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        storage.loadGateEnabled = false
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.loadFails = false
+        storage.loadGateEnabled = true
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.loadWaiting) yield()
+        engine.appendRadioTracks(listOf(track("radio")))
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun saveFinishingAfterAFailedRestoreKeepsTheNewProtection() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+        val gate = CompletableDeferred<Unit>()
+        storage.saveGate = gate
+
+        val pending = async(Dispatchers.Default) { engine.flush() }
+        while (!storage.saveWaiting) yield()
+        storage.loadFails = true
+        engine.restore(listOf(track("fallback")), 0, 0L)
+        storage.saveGate = null
+        gate.complete(Unit)
+        pending.await()
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun snapshotOlderThanTheFailedRestoreIsNotSavedOverTheUnreadQueue() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        val older = engine.restore(emptyList(), -1, 0L)
+        storage.put(persisted("a", listOf(track("9")), currentIndex = 0, positionMs = 0L))
+        storage.loadFails = true
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        engine.beginTransientPlayback(older, listOf(track("radio")), 0)
+        dispatcher.runAll()
+
+        assertEquals(listOf("9"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun resolvedFallbackTrackKeepsTheUnreadQueueProtected() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("fallback")), 0, 0L)
+
+        engine.updateTrackAt(0, track("fallback").copy(videoUrl = "https://www.youtube.com/watch?v=abcdefghijk"))
+        engine.flush()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun fallbackCapturedBeforeEnrichmentStaysProtected() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val dispatcher = ManualDispatcher()
+        val engine = PersistentQueueEngine(storage, dispatcher)
+        val captured = engine.restore(listOf(track("fallback")), 0, 0L)
+        engine.updateTrackAt(0, track("fallback").copy(videoUrl = "https://www.youtube.com/watch?v=abcdefghijk"))
+
+        engine.beginTransientPlayback(captured, listOf(track("radio")), 0)
+        dispatcher.runAll()
+
+        assertEquals(listOf("1", "2"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun removingAnotherTrackKeepsTheCurrentDuplicateOccurrence() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b"), track("c")), 1, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(0, 1, 2, 3), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.removeIndices(listOf(2))
+
+        assertEquals(1, engine.state.value.currentIndex)
+        assertEquals("c", engine.next()?.id)
+    }
+
+    @Test
+    fun appendingKeepsWhichDuplicateWasAlreadyPlayed() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b")), 2, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(1, 2, 0), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.addLast(track("c"))
+        engine.remove(1)
+
+        assertEquals(setOf("a", "c"), engine.upcoming(10).map { it.id }.toSet())
+    }
+
+    @Test
+    fun nextIfLeavesTheQueueAloneWhenTheGuardRejects() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), 0, 0L))
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        assertEquals(null, engine.nextIf({ false }))
+        assertEquals(0, engine.state.value.currentIndex)
+        assertEquals("2", engine.nextIf({ true })?.id)
+    }
+
+    @Test
+    fun removingAPlayedDuplicateKeepsTheUpcomingCopy() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", listOf(track("a"), track("a"), track("b")), 2, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(0, 2, 1), shuffleCursor = 1)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.remove(0)
+
+        assertEquals("a", engine.next()?.id)
+    }
+
+    @Test
+    fun removalDuringASwitchIsSavedAfterRadioRefreshesTheProtection() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.put(persisted("b", listOf(track("3")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("x")), 0, 0L)
+        storage.loadFails = false
+        engine.addLast(track("y"))
+        val gate = CompletableDeferred<Unit>()
+        storage.saveGate = gate
+
+        val switch = async(Dispatchers.Default) { engine.switchSpace("b") }
+        while (!storage.saveWaiting) yield()
+        engine.remove(1)
+        engine.appendRadioTracks(listOf(track("r")))
+        storage.saveGate = null
+        gate.complete(Unit)
+        switch.await()
+
+        assertEquals(listOf("x", "r"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun removalAfterASavedChangeIsSavedToo() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(persisted("a", listOf(track("1"), track("2")), currentIndex = 0, positionMs = 0L))
+        storage.activeId = "a"
+        storage.loadFails = true
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(listOf(track("x")), 0, 0L)
+
+        engine.addLast(track("y"))
+        engine.flush()
+        engine.remove(1)
+        engine.flush()
+
+        assertEquals(listOf("x"), storage.saved.getValue("a").tracks.map { it.id })
+    }
+
+    @Test
+    fun shuffleDoesNotReplayTracksAfterTheQueueChanges() = runBlocking {
+        val storage = FakeQueueSpaceStorage()
+        storage.put(
+            persisted("a", (1..6).map { track(it.toString()) }, 5, 0L)
+                .copy(shuffleEnabled = true, shuffleOrder = listOf(2, 0, 5, 1, 4, 3), shuffleCursor = 2)
+        )
+        storage.activeId = "a"
+        val engine = PersistentQueueEngine(storage, ManualDispatcher())
+        engine.restore(emptyList(), -1, 0L)
+
+        engine.addLast(track("7"))
+        assertEquals(setOf("2", "5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+        assertEquals(listOf("2", "5", "4"), engine.upcoming(10).map { it.id }.filter { it != "7" })
+
+        engine.remove(1)
+        assertEquals(setOf("5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+
+        engine.playNext(track("8"))
+        assertEquals("8", engine.upcoming(1).single().id)
+        assertEquals(setOf("8", "5", "4", "7"), engine.upcoming(10).map { it.id }.toSet())
+
+        val current = engine.state.value
+        engine.remove(current.currentIndex)
+        val after = engine.state.value
+        assertEquals(after.tracks.indices.toSet(), after.shuffleOrder.toSet())
+        assertEquals(after.tracks.size, after.shuffleOrder.size)
+        assertFalse(engine.upcoming(10).map { it.id }.contains("3"))
+    }
+
+    @Test
     fun referencedRemovalWithShuffleKeepsTraversalCompleteAndPersists() = runBlocking {
         val storage = FakeQueueSpaceStorage()
         storage.put(
@@ -1057,6 +1382,9 @@ class QueueSpaceEngineTest {
         @Volatile var saveCount = 0
         @Volatile var loadGateEnabled = true
         @Volatile var loadWaiting = false
+        @Volatile var loadFails = false
+        @Volatile var saveGate: CompletableDeferred<Unit>? = null
+        @Volatile var saveWaiting = false
         private var created = 0
 
         override val spaces: Flow<List<QueueSpaceSummary>> = MutableStateFlow(emptyList())
@@ -1068,6 +1396,7 @@ class QueueSpaceEngineTest {
         override suspend fun activeSpaceId(): String = activeId
 
         override suspend fun load(spaceId: String): PersistentQueueSnapshot? {
+            if (loadFails) throw IllegalStateException("database unavailable")
             if (loadGate != null && loadGateEnabled) {
                 loadWaiting = true
                 loadGate.await()
@@ -1076,6 +1405,10 @@ class QueueSpaceEngineTest {
         }
 
         override suspend fun save(snapshot: PersistentQueueSnapshot): Boolean {
+            saveGate?.let { gate ->
+                saveWaiting = true
+                gate.await()
+            }
             if (!saved.containsKey(snapshot.spaceId)) return false
             saveCount++
             saved[snapshot.spaceId] = snapshot

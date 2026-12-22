@@ -8,6 +8,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.source.MediaSource.MediaPeriodId
 import timber.log.Timber
 
 internal fun isLosslessAudioMimeType(mimeType: String?): Boolean = when (mimeType) {
@@ -21,6 +22,8 @@ internal class EnhancedAudioSourceFormatListener(
     private val label: String,
     private val onLosslessSourceChanged: (Boolean) -> Unit = {}
 ) : AnalyticsListener {
+    private var lastFormatPeriod: MediaPeriodId? = null
+
     private fun updateLosslessSource(lossless: Boolean) {
         if (processor.isLosslessSource == lossless) return
         processor.isLosslessSource = lossless
@@ -32,7 +35,9 @@ internal class EnhancedAudioSourceFormatListener(
         mediaItem: MediaItem?,
         reason: Int
     ) {
-        if (reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) updateLosslessSource(false)
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) return
+        val formatAlreadyRead = lastFormatPeriod != null && lastFormatPeriod == eventTime.mediaPeriodId
+        if (!formatAlreadyRead) updateLosslessSource(false)
     }
 
     override fun onAudioInputFormatChanged(
@@ -40,6 +45,7 @@ internal class EnhancedAudioSourceFormatListener(
         format: Format,
         decoderReuseEvaluation: DecoderReuseEvaluation?
     ) {
+        lastFormatPeriod = eventTime.mediaPeriodId
         val lossless = isLosslessAudioMimeType(format.sampleMimeType)
         updateLosslessSource(lossless)
         Timber.d(

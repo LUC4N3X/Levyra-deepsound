@@ -68,13 +68,14 @@ internal class ArcodAudioProvider(
 
 internal object ArcodPayloadParser {
     private val numericId = Regex("^[0-9]{1,24}$")
+    private val streamPaths = mapOf("api.arcod.xyz" to "/v2/stream/play", "relay.arcod.xyz" to "/stream")
     private val featuringCredit = Regex("\\s+(?:feat\\.?|ft\\.?|featuring)\\s+", RegexOption.IGNORE_CASE)
     fun isTrackId(value: String): Boolean = numericId.matches(value)
 
     fun isStreamUrl(value: String): Boolean = runCatching {
         val uri = URI(value)
-        uri.scheme == "https" && uri.host == "api.arcod.xyz" && uri.rawUserInfo == null &&
-            uri.port in listOf(-1, 443) && uri.rawPath == "/v2/stream/play" &&
+        uri.scheme == "https" && uri.host in streamPaths && uri.rawUserInfo == null &&
+            uri.port in listOf(-1, 443) && uri.rawPath == streamPaths[uri.host] &&
             !uri.rawQuery.isNullOrBlank() && uri.rawFragment == null
     }.getOrDefault(false)
 

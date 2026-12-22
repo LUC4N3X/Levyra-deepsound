@@ -185,6 +185,7 @@ Thanks to everyone who helped build and translate Levyra.
   <a href="https://github.com/LUC4N3X" title="LUC4N3X"><img src="docs/assets/contributors/luc4n3x.svg?v=2" width="48" height="48" alt="LUC4N3X"></a>
   <a href="https://github.com/Boy-Offi9" title="Boy-Offi9"><img src="docs/assets/contributors/boy-offi9.svg?v=2" width="48" height="48" alt="Boy-Offi9"></a>
   <a href="https://github.com/mvanhorn" title="mvanhorn"><img src="docs/assets/contributors/mvanhorn.svg?v=2" width="48" height="48" alt="mvanhorn"></a>
+  <a href="https://github.com/qwerty70020" title="qwerty70020"><img src="docs/assets/contributors/qwerty70020.svg?v=2" width="48" height="48" alt="qwerty70020"></a>
   <a href="https://github.com/anandparmar" title="anandparmar"><img src="docs/assets/contributors/anandparmar.svg?v=2" width="48" height="48" alt="anandparmar"></a>
   <a href="https://github.com/Kefir2105" title="Kefir2105"><img src="docs/assets/contributors/kefir2105.svg?v=2" width="48" height="48" alt="Kefir2105"></a>
   <a href="https://github.com/Mickael81" title="Mickael81"><img src="docs/assets/contributors/mickael81.svg?v=2" width="48" height="48" alt="Mickael81"></a>

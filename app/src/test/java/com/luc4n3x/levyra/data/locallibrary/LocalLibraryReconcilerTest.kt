@@ -1,6 +1,7 @@
 package com.luc4n3x.levyra.data.locallibrary
 
 import com.luc4n3x.levyra.data.local.LocalMediaEntity
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -159,6 +160,22 @@ class LocalLibraryReconcilerTest {
         assertFalse(localFolderAllowed("external_primary:recordings/", excluded))
         assertFalse(localFolderAllowed("external_primary:recordings/2024/", excluded))
         assertTrue(localFolderAllowed("external_primary:music/", excluded))
+    }
+
+    @Test
+    fun excludingTheStorageRootKeepsItsSubfolders() {
+        val excluded = setOf(localFolderKey("external_primary", ""))
+
+        assertFalse(localFolderAllowed("external_primary:", excluded))
+        assertTrue(localFolderAllowed("external_primary:music/", excluded))
+    }
+
+    @Test
+    fun namesFollowTheAlphabetOfTheLocale() {
+        val sorted = listOf("Яр", "Їжак", "дах", "Ірис", "Євшан", "Авто", "Ґанок")
+            .sortedWith(LocalNameOrder(Locale.forLanguageTag("uk")).by { it })
+
+        assertEquals(listOf("Авто", "Ґанок", "дах", "Євшан", "Ірис", "Їжак", "Яр"), sorted)
     }
 
     @Test
