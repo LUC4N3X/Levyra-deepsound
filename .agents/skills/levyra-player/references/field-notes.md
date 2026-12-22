@@ -81,6 +81,11 @@ changes.
   players call `raisePlaybackThreadPriority()` to match -20, the highest nice an
   app can set; any new audible player must call it too.
   Check with `adb shell ps -T -o tid,ni,comm -p <pid>`.
+- `VisualizerAudioProcessor` extracts the waveform on the playback thread only
+  while a collector of `waveformState` or a holder of
+  `acquireWaveformDemand()` exists (PR #1667). A consumer that reads
+  `waveformState.value` without collecting must hold demand and release it,
+  or it reads an empty array.
 - For stale-playback reports collect mediaId, state, playWhenReady, isPlaying,
   suppression reason, focus and route before claiming a fix.
 - Force a crash for crash-report tests with `adb shell am crash <main pid>`, not
