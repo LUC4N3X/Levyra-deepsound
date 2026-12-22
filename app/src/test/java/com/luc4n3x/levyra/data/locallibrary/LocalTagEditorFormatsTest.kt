@@ -211,7 +211,10 @@ class LocalTagEditorFormatsTest {
         val meta = atom("meta", atom("hdlr", ByteArray(24)))
         val base = temp(".m4a", atom("ftyp", "M4A ".toByteArray(StandardCharsets.US_ASCII)) + atom("moov", atom("udta", meta)) + atom("mdat", ByteArray(64)))
 
-        assertTrue(LevyraM4aTagWriter.write(base, temp(".m4a"), LevyraM4aMetadata(title = "Song")).success)
+        val output = temp(".m4a")
+
+        assertTrue(LevyraM4aTagWriter.write(base, output, LevyraM4aMetadata(title = "Song")).success)
+        assertTrue(output.readBytes().indexOf("Song".toByteArray()) >= 0)
     }
 
     @Test

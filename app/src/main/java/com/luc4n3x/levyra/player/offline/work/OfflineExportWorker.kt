@@ -205,8 +205,8 @@ class OfflineExportWorker(
                 if (current.state !in setOf("PAUSED", "CANCELLED")) {
                     taskDao.updateStateForWork(taskKey, workId, "PAUSED", current.progress, "", System.currentTimeMillis())
                 }
+                if (current.state in setOf("PAUSED", "CANCELLED")) retryBudget().clear(workId)
                 if (current.state == "CANCELLED") {
-                    retryBudget().clear(workId)
                     OfflineAudioExporter.discardPartialDownload(applicationContext, taskKey)
                 }
             }
