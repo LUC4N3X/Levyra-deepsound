@@ -231,7 +231,7 @@ class OfflineExportWorker(
                 }
                 Timber.w(error, "Offline export waits until it may run in the foreground")
                 Result.retry()
-            } else if (error is IOException && !storageFull && !unsupportedSource && retryBudget().take(workId, taskDao.active().mapTo(HashSet()) { it.workId })) {
+            } else if (error is IOException && !storageFull && !unsupportedSource && takeExportRetry(workId)) {
                 if (taskDao.markRetryingIfRunning(taskKey, workId, current.progress, error.message.orEmpty(), System.currentTimeMillis()) == 0) {
                     return Result.failure(errorData(ERROR_SUPERSEDED))
                 }
@@ -278,6 +278,13 @@ class OfflineExportWorker(
             if (initial) throw OfflineForegroundRefusedException(error)
             Timber.w(error, "Offline export progress notification was not updated")
         }
+    }
+
+    private suspend fun takeExportRetry(workId: String): Boolean {
+        val budget = retryBudget()
+        val candidates = budget.trackedWorkIds()
+        val live = LevyraDatabase.get(applicationContext).offlineDownloadTasksDao().active().mapTo(HashSet()) { it.workId }
+        return budget.take(workId, candidates - live)
     }
 
     private fun retryBudget() = OfflineExportRetryBudget(

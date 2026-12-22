@@ -197,7 +197,7 @@ class OfflineDownloadReliabilityContractTest {
 
         assertTrue(exporter.contains("isUnsupportedOfflineAudioSource"))
         assertTrue(exporter.contains("resolver.reportPlaybackFailure"))
-        assertTrue(worker.contains("!unsupportedSource && retryBudget().take(workId"))
+        assertTrue(worker.contains("!unsupportedSource && takeExportRetry(workId)"))
     }
 
     private fun sourceFile(relativePath: String): Path {
