@@ -148,6 +148,20 @@ class LocalTagRecoveryTest {
     }
 
     @Test
+    fun leftoverSessionThatCannotBeRemovedBlocksSaves() {
+        val session = interruptedReplacement()
+        session.source.delete()
+        val leftover = session.edited.parentFile!!
+        leftover.setWritable(false)
+        assumeFalse(leftover.canWrite())
+
+        assertTrue(recover().isEmpty())
+
+        assertTrue(recovery.hasUnreadableSessions)
+        leftover.setWritable(true)
+    }
+
+    @Test
     fun mediaChangedJustBeforeTheRestoreIsNotOverwritten() {
         interruptedReplacement()
         media.writeBytes(edited.copyOf(1_000))

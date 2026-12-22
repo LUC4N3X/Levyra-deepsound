@@ -64,20 +64,19 @@ internal class LocalTagRecovery(
     ): Map<String, Exception> {
         val failures = HashMap<String, Exception>()
         outgrown.clear()
-        val (unlistable, sessions) = directory.listFiles().orEmpty()
-            .partition(::cannotBeListed)
-        var unreadable = cannotBeListed(directory) || unlistable.isNotEmpty()
-        sessions.forEach { session ->
-            val target = File(session, TARGET_NAME)
-            if (!target.isFile) {
-                session.deleteRecursively()
+        val entries = directory.listFiles()
+        var unreadable = entries == null && directory.isDirectory
+        entries.orEmpty().forEach { session ->
+            val files = session.listFiles()
+            if (files == null && session.isDirectory) {
+                unreadable = true
                 return@forEach
             }
-            val files = session.listFiles().orEmpty()
-            val source = files.firstOrNull { it.name.startsWith(SOURCE_NAME) }
-            val edited = files.firstOrNull { it.name.startsWith(EDITED_NAME) }
-            if (source == null || edited == null) {
-                removeSession(session)
+            val target = File(session, TARGET_NAME)
+            val source = files.orEmpty().firstOrNull { it.name.startsWith(SOURCE_NAME) }
+            val edited = files.orEmpty().firstOrNull { it.name.startsWith(EDITED_NAME) }
+            if (!target.isFile || source == null || edited == null) {
+                if (!removeSession(session)) unreadable = true
                 return@forEach
             }
             val uri = try {
@@ -122,8 +121,6 @@ internal class LocalTagRecovery(
             if (!removeSession(session)) throw IOException("recovery_supersede_failed")
         }
     }
-
-    private fun cannotBeListed(folder: File): Boolean = folder.isDirectory && folder.listFiles() == null
 
     private enum class ReplacementState { Complete, Interrupted, Unknown, Gone }
 
