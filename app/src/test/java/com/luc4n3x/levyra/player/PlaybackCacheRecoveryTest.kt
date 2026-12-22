@@ -236,6 +236,18 @@ class PlaybackCacheRecoveryTest {
     }
 
     @Test
+    fun closingTheAppDoesNotRetryAStationThatFailedForGood() {
+        val idle = androidx.media3.common.Player.STATE_IDLE
+        val dropped = androidx.media3.common.PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+        val drm = androidx.media3.common.PlaybackException.ERROR_CODE_DRM_UNSPECIFIED
+        assertTrue(liveRadioTakeoverNeeded(idle, null))
+        assertTrue(liveRadioTakeoverNeeded(idle, dropped))
+        assertTrue(liveRadioTakeoverNeeded(androidx.media3.common.Player.STATE_ENDED, null))
+        assertFalse(liveRadioTakeoverNeeded(idle, drm))
+        assertFalse(liveRadioTakeoverNeeded(androidx.media3.common.Player.STATE_BUFFERING, null))
+    }
+
+    @Test
     fun liveRadioRetryBudgetResetsOnlyAfterStablePlayback() {
         val unset = androidx.media3.common.C.TIME_UNSET
         assertEquals(2, liveRadioAttemptsAfterLeavingReady(readyAtMs = 50_000L, nowMs = 52_000L, attempts = 2))

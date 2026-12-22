@@ -4862,8 +4862,18 @@ class PlaybackService : MediaLibraryService() {
 
     private fun takeOverLiveRadioReconnect(player: ExoPlayer) {
         if (!isLiveRadioMediaItem(player.currentMediaItem) || !player.playWhenReady) return
-        if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) {
+        if (liveRadioTakeoverNeeded(player.playbackState, player.playerError?.errorCode)) {
             reconnectLiveRadioWithoutUi(player)
+        }
+    }
+
+    private fun isLiveRadioOnline(): Boolean =
+        getSystemService(ConnectivityManager::class.java)?.hasInternetBeyondVpn() ?: hasInternetCapableNetwork()
+
+    private suspend fun awaitLiveRadioConnectivity() {
+        while (!isLiveRadioOnline()) {
+            releasePlaybackWakeLock()
+            delay(LIVE_RADIO_NETWORK_POLL_MS)
         }
     }
 
@@ -4873,19 +4883,22 @@ class PlaybackService : MediaLibraryService() {
         val mediaId = player.currentMediaItem?.mediaId ?: return
         settleLiveRadioStability()
         liveRadioReconnectJob = serviceScope.launch {
-            while (awaitRecoveryConnectivity(localPlayback = false)) Unit
+            awaitLiveRadioConnectivity()
             if (!liveRadioReconnectNeeded(player.playbackState)) return@launch
             val bufferedBeforeMs = player.bufferedPosition
             val delayMs = LIVE_RADIO_RETRY_DELAYS_MS.getOrNull(liveRadioReconnectAttempts)
+            acquirePlaybackWakeLock()
+            delay(delayMs ?: LIVE_RADIO_RETRY_DELAYS_MS.last())
+            awaitLiveRadioConnectivity()
+            if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
+            if (!liveRadioReconnectNeeded(player.playbackState, bufferedBeforeMs, player.bufferedPosition)) return@launch
             if (delayMs == null) {
                 Timber.w("Live radio reconnection exhausted")
+                releasePlaybackWakeLock()
                 player.pause()
                 return@launch
             }
             acquirePlaybackWakeLock()
-            delay(delayMs)
-            if (player.currentMediaItem?.mediaId != mediaId || !player.playWhenReady) return@launch
-            if (!liveRadioReconnectNeeded(player.playbackState, bufferedBeforeMs, player.bufferedPosition)) return@launch
             liveRadioReconnectAttempts++
             _liveRadioMetadataFlow.value = LiveRadioStreamMetadata()
             player.stop()
@@ -5601,6 +5614,10 @@ internal fun liveRadioReconnectNeeded(
     Player.STATE_BUFFERING -> bufferedBeforeMs == C.TIME_UNSET || bufferedNowMs <= bufferedBeforeMs
     else -> true
 }
+
+internal fun liveRadioTakeoverNeeded(playbackState: Int, errorCode: Int?): Boolean =
+    (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) &&
+        (errorCode == null || isRecoverableLiveRadioErrorCode(errorCode))
 
 internal fun keepServiceAfterTaskRemoval(
     hasMedia: Boolean,

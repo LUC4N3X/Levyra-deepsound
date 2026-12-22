@@ -12,6 +12,7 @@ import com.luc4n3x.levyra.feature.radio.isLiveRadio
 import com.luc4n3x.levyra.feature.radio.RadioStation
 import com.luc4n3x.levyra.feature.radio.liveRadioNowPlaying
 import com.luc4n3x.levyra.feature.radio.liveRadioRetryPlan
+import com.luc4n3x.levyra.player.LIVE_RADIO_NETWORK_POLL_MS
 import com.luc4n3x.levyra.player.LevyraPlayer
 import com.luc4n3x.levyra.player.PlaybackService
 import com.luc4n3x.levyra.player.hasInternetBeyondVpn
@@ -37,7 +38,6 @@ import timber.log.Timber
 private const val LIVE_RADIO_RECOVERY_STABLE_MS = 10_000L
 private const val LIVE_RADIO_MAX_SESSION_RECOVERIES = 8
 private const val LIVE_RADIO_SIBLING_LOOKUP_TIMEOUT_MS = 6_000L
-private const val LIVE_RADIO_NETWORK_POLL_MS = 3_000L
 
 internal interface LiveRadioHost {
     var streamRecoveryJob: Job?
@@ -193,10 +193,7 @@ internal class LiveRadioController(
     fun recoverLiveRadioStream(failedTrack: Track, playWhenReady: Boolean, errorMessage: String) {
         val station = uiState.value.liveRadioStation ?: return
         if (failedTrack.id != station.toTrack().id) return
-        if ((playWhenReady || player.playWhenReady) && !liveRadioOnline()) {
-            reconnectLiveRadioWhenOnline(station, failedTrack.streamUrl, playWhenReady = true)
-            return
-        }
+        if (deferUntilOnline(station, failedTrack.streamUrl, playWhenReady)) return
         val attempt = liveRadioRecoveryAttempt + 1
         liveRadioSessionRecoveries++
         val playingSibling = failedTrack.streamUrl !in setOf(station.preferredStreamUrl, station.alternateStreamUrl)
@@ -220,47 +217,19 @@ internal class LiveRadioController(
         host.streamRecoveryJob = scope.launch {
             delay(recovery.delayMs)
             if (!isActive || uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
-            if (player.playWhenReady && !liveRadioOnline()) {
-                reconnectLiveRadioWhenOnline(station, recovery.streamUrl, playWhenReady = true)
-                return@launch
-            }
+            if (deferUntilOnline(station, recovery.streamUrl, playbackIntended = false)) return@launch
             if (!player.hasMediaItem || !player.playWhenReady) {
                 stopLiveRadioRecovery()
                 return@launch
             }
-            val replacement = station.toTrack(recovery.streamUrl, liveRadioArtwork)
-            queueEngine.replaceTransient(listOf(replacement), 0)
-            player.replaceSource(
-                track = replacement,
-                positionMs = 0L,
-                videoMode = false,
-                playWhenReady = playWhenReady
-            )
-            uiState.update {
-                it.copy(
-                    currentTrack = replacement,
-                    isPlaying = playWhenReady,
-                    isResolving = false,
-                    liveRadioReconnectAttempt = attempt,
-                    playerError = null
-                )
-            }
-            host.updateWidget()
-            delay(LIVE_RADIO_RECOVERY_STABLE_MS)
-            if (uiState.value.liveRadioStation?.uuid == station.uuid && player.isRendering) {
-                liveRadioRecoveryAttempt = 0
-                player.markRecoverySucceeded()
-                uiState.update { it.copy(liveRadioReconnectAttempt = 0) }
-            }
+            restartLiveRadioSource(station, recovery.streamUrl, playWhenReady, attempt)
+            confirmLiveRadioRecovery(station)
         }
     }
 
     fun tryLiveRadioSiblingStream(station: RadioStation, playWhenReady: Boolean, errorMessage: String) {
         host.streamRecoveryJob?.cancel()
-        if ((playWhenReady || player.playWhenReady) && !liveRadioOnline()) {
-            reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station), playWhenReady = true)
-            return
-        }
+        if (deferUntilOnline(station, currentLiveRadioStreamUrl(station), playWhenReady)) return
         if (!playWhenReady || liveRadioSessionRecoveries > LIVE_RADIO_MAX_SESSION_RECOVERIES) {
             failLiveRadioStation(errorMessage)
             return
@@ -285,7 +254,7 @@ internal class LiveRadioController(
             }.orEmpty().also { if (liveRadioOnline()) liveRadioSiblingStreams = it }
             if (uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
             if (!liveRadioOnline()) {
-                reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station), playWhenReady)
+                reconnectLiveRadioWhenOnline(station, currentLiveRadioStreamUrl(station))
                 return@launch
             }
             val next = siblings.firstOrNull { it !in liveRadioTriedStreams }
@@ -307,11 +276,7 @@ internal class LiveRadioController(
                 )
             }
             host.updateWidget()
-            delay(LIVE_RADIO_RECOVERY_STABLE_MS)
-            if (uiState.value.liveRadioStation?.uuid == station.uuid && player.isRendering) {
-                player.markRecoverySucceeded()
-                uiState.update { it.copy(liveRadioReconnectAttempt = 0) }
-            }
+            confirmLiveRadioRecovery(station)
         }
     }
 
@@ -322,40 +287,60 @@ internal class LiveRadioController(
         application.getSystemService(ConnectivityManager::class.java)?.hasInternetBeyondVpn()
             ?: host.hasInternetCapableNetwork()
 
-    private fun reconnectLiveRadioWhenOnline(station: RadioStation, streamUrl: String, playWhenReady: Boolean) {
+    private fun deferUntilOnline(station: RadioStation, streamUrl: String, playbackIntended: Boolean): Boolean {
+        if (!(playbackIntended || player.playWhenReady) || liveRadioOnline()) return false
+        reconnectLiveRadioWhenOnline(station, streamUrl)
+        return true
+    }
+
+    private fun reconnectLiveRadioWhenOnline(station: RadioStation, streamUrl: String) {
         uiState.update { it.copy(isPlaying = false, isResolving = true, playerError = null) }
         host.streamRecoveryJob?.cancel()
         host.streamRecoveryJob = scope.launch {
-            while (!liveRadioOnline()) delay(LIVE_RADIO_NETWORK_POLL_MS)
+            var seenPlaying = player.playWhenReady
+            fun pausedByUser() = seenPlaying && !player.playWhenReady
+            while (!liveRadioOnline() && !pausedByUser()) {
+                delay(LIVE_RADIO_NETWORK_POLL_MS)
+                seenPlaying = seenPlaying || player.playWhenReady
+            }
             if (uiState.value.liveRadioStation?.uuid != station.uuid) return@launch
-            if (!player.hasMediaItem || !player.playWhenReady) {
+            if (!player.hasMediaItem || pausedByUser()) {
                 stopLiveRadioRecovery()
                 return@launch
             }
             liveRadioRecoveryAttempt = 0
-            val replacement = station.toTrack(streamUrl, liveRadioArtwork)
-            queueEngine.replaceTransient(listOf(replacement), 0)
-            player.replaceSource(
-                track = replacement,
-                positionMs = 0L,
-                videoMode = false,
-                playWhenReady = playWhenReady
-            )
-            uiState.update {
-                it.copy(
-                    currentTrack = replacement,
-                    isPlaying = playWhenReady,
-                    isResolving = false,
-                    liveRadioReconnectAttempt = 0,
-                    playerError = null
-                )
-            }
-            host.updateWidget()
-            delay(LIVE_RADIO_RECOVERY_STABLE_MS)
-            if (uiState.value.liveRadioStation?.uuid == station.uuid && player.isRendering) {
-                player.markRecoverySucceeded()
-            }
+            restartLiveRadioSource(station, streamUrl, playWhenReady = true, attempt = 0)
+            confirmLiveRadioRecovery(station)
         }
+    }
+
+    private fun restartLiveRadioSource(station: RadioStation, streamUrl: String, playWhenReady: Boolean, attempt: Int) {
+        val replacement = station.toTrack(streamUrl, liveRadioArtwork)
+        queueEngine.replaceTransient(listOf(replacement), 0)
+        player.replaceSource(
+            track = replacement,
+            positionMs = 0L,
+            videoMode = false,
+            playWhenReady = playWhenReady
+        )
+        uiState.update {
+            it.copy(
+                currentTrack = replacement,
+                isPlaying = playWhenReady,
+                isResolving = false,
+                liveRadioReconnectAttempt = attempt,
+                playerError = null
+            )
+        }
+        host.updateWidget()
+    }
+
+    private suspend fun confirmLiveRadioRecovery(station: RadioStation) {
+        delay(LIVE_RADIO_RECOVERY_STABLE_MS)
+        if (uiState.value.liveRadioStation?.uuid != station.uuid || !player.isRendering) return
+        liveRadioRecoveryAttempt = 0
+        player.markRecoverySucceeded()
+        uiState.update { it.copy(liveRadioReconnectAttempt = 0) }
     }
 
     private fun failLiveRadioStation(errorMessage: String) {
