@@ -400,7 +400,9 @@ internal fun sameContent(current: java.io.InputStream, expected: File): Boolean 
                 if (count < 0) return@use false
                 filled += count
             }
-            if (!(0 until read).all { buffer[it] == expectedChunk[it] }) return@use false
+            for (index in 0 until read) {
+                if (buffer[index] != expectedChunk[index]) return@use false
+            }
             read = current.read(buffer)
         }
         wanted.read() < 0
