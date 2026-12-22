@@ -136,6 +136,18 @@ class LocalTagRecoveryTest {
     }
 
     @Test
+    fun backupFolderThatCannotBeListedBlocksSaves() {
+        interruptedReplacement()
+        backups.setReadable(false)
+        assumeFalse(backups.listFiles() != null)
+
+        assertTrue(recover().isEmpty())
+
+        assertTrue(recovery.hasUnreadableSessions)
+        backups.setReadable(true)
+    }
+
+    @Test
     fun mediaChangedJustBeforeTheRestoreIsNotOverwritten() {
         interruptedReplacement()
         media.writeBytes(edited.copyOf(1_000))

@@ -87,7 +87,8 @@ internal class LocalAudioTagEditor(context: Context) {
 
     private fun recoveryRefusal(uri: Uri, contentUri: String): LocalTagWriteResult? {
         restoreInterruptedWrites()[contentUri]?.let { error ->
-            return (error as? SecurityException)?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
+            val denied = error as? SecurityException ?: error.cause as? SecurityException
+            return denied?.let { permissionResult(uri, it) ?: LocalTagWriteResult.WriteDenied }
                 ?: LocalTagWriteResult.Failed
         }
         if (recovery.hasUnreadableSessions) {
@@ -355,13 +356,15 @@ internal class LocalAudioTagEditor(context: Context) {
 
 internal enum class LocalReplaceOutcome { Replaced, Untouched, RolledBack, RollbackFailed }
 
-internal class LocalMediaUntouchedException(cause: IOException? = null) : IOException("media_untouched", cause)
+internal class LocalMediaUntouchedException(cause: Exception? = null) : IOException("media_untouched", cause)
 
 internal fun <T> untouchedOnFailure(step: () -> T): T =
     try {
         step()
     } catch (error: IOException) {
         throw LocalMediaUntouchedException(error)
+    } catch (denied: SecurityException) {
+        throw LocalMediaUntouchedException(denied)
     }
 
 internal fun replaceWithRollback(edited: File, original: File, write: (File) -> Unit): LocalReplaceOutcome {

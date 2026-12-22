@@ -369,6 +369,22 @@ class LocalTagEditorFormatsTest {
     }
 
     @Test
+    fun aDeniedOpenBeforeWritingKeepsTheCauseAndIsNotRolledBack() {
+        val denied = SecurityException("denied")
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a"), temp(".b")) {
+            attempts++
+            untouchedOnFailure { throw denied }
+        }
+
+        assertEquals(LocalReplaceOutcome.Untouched, outcome)
+        assertEquals(1, attempts)
+        val wrapped = runCatching { untouchedOnFailure { throw denied } }.exceptionOrNull()
+        assertTrue(wrapped?.cause === denied)
+    }
+
+    @Test
     fun failedRollbackIsReported() {
         val outcome = replaceWithRollback(temp(".a"), temp(".b")) { throw IOException("gone") }
 
