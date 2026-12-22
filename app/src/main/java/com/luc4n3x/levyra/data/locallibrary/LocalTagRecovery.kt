@@ -63,55 +63,65 @@ internal class LocalTagRecovery(
         volumeMounted: (String) -> Boolean
     ): Map<String, Exception> {
         val failures = HashMap<String, Exception>()
+        val media = MediaAccess(open, write, volumeMounted)
         outgrown.clear()
         val entries = directory.listFiles()
         var unreadable = entries == null && directory.isDirectory
         entries.orEmpty().forEach { session ->
-            val files = session.listFiles()
-            if (files == null && session.isDirectory) {
-                unreadable = true
-                return@forEach
-            }
-            val target = File(session, TARGET_NAME)
-            val source = files.orEmpty().firstOrNull { it.name.startsWith(SOURCE_NAME) }
-            val edited = files.orEmpty().firstOrNull { it.name.startsWith(EDITED_NAME) }
-            if (!target.isFile || source == null || edited == null) {
-                if (!removeSession(session)) unreadable = true
-                return@forEach
-            }
-            val uri = try {
-                target.readText()
-            } catch (error: IOException) {
-                Timber.w(error, "Local tag recovery marker unreadable")
-                unreadable = true
-                return@forEach
-            }
-            val abandoned = System.currentTimeMillis() - target.lastModified() > RETENTION_MS
-            try {
-                val state = mediaState(source, edited, { open(uri) }) { abandoned && volumeMounted(uri) }
-                when (state) {
-                    ReplacementState.Complete, ReplacementState.Gone -> requireRemoved(session)
-                    ReplacementState.Interrupted -> {
-                        write(uri, source) { current ->
-                            replacementState(current, source, edited) == ReplacementState.Interrupted
-                        }
-                        requireRemoved(session)
-                    }
-                    ReplacementState.Unknown -> if (abandoned) {
-                        requireRemoved(session)
-                    } else {
-                        Timber.w("Local tag backup kept: the media file changed since")
-                        outgrown.getOrPut(uri) { mutableListOf() } += session
-                    }
-                }
-            } catch (error: IOException) {
-                failures[uri] = error
-            } catch (error: RuntimeException) {
-                failures[uri] = error
-            }
+            if (!recoverSession(session, media, failures)) unreadable = true
         }
         hasUnreadableSessions = unreadable
         return failures
+    }
+
+    private class MediaAccess(
+        val open: (String) -> InputStream,
+        val write: (String, File, (InputStream) -> Boolean) -> Unit,
+        val volumeMounted: (String) -> Boolean
+    )
+
+    private fun recoverSession(session: File, media: MediaAccess, failures: MutableMap<String, Exception>): Boolean {
+        val files = session.listFiles()
+        if (files == null && session.isDirectory) return false
+        val source = files.orEmpty().firstOrNull { it.name.startsWith(SOURCE_NAME) }
+        val edited = files.orEmpty().firstOrNull { it.name.startsWith(EDITED_NAME) }
+        val target = File(session, TARGET_NAME)
+        if (!target.isFile || source == null || edited == null) return removeSession(session)
+        val uri = try {
+            target.readText()
+        } catch (error: IOException) {
+            Timber.w(error, "Local tag recovery marker unreadable")
+            return false
+        }
+        try {
+            restore(session, uri, source, edited, media)
+        } catch (error: IOException) {
+            failures[uri] = error
+        } catch (error: RuntimeException) {
+            failures[uri] = error
+        }
+        return true
+    }
+
+    @Throws(IOException::class)
+    private fun restore(session: File, uri: String, source: File, edited: File, media: MediaAccess) {
+        val abandoned = System.currentTimeMillis() - File(session, TARGET_NAME).lastModified() > RETENTION_MS
+        val state = mediaState(source, edited, { media.open(uri) }) { abandoned && media.volumeMounted(uri) }
+        when (state) {
+            ReplacementState.Complete, ReplacementState.Gone -> requireRemoved(session)
+            ReplacementState.Interrupted -> {
+                media.write(uri, source) { current ->
+                    replacementState(current, source, edited) == ReplacementState.Interrupted
+                }
+                requireRemoved(session)
+            }
+            ReplacementState.Unknown -> if (abandoned) {
+                requireRemoved(session)
+            } else {
+                Timber.w("Local tag backup kept: the media file changed since")
+                outgrown.getOrPut(uri) { mutableListOf() } += session
+            }
+        }
     }
 
     @Synchronized
