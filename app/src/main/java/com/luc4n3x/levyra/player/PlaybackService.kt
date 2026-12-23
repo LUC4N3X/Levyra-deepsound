@@ -2529,12 +2529,12 @@ class PlaybackService : MediaLibraryService() {
         autoAdvance: Boolean
     ): com.luc4n3x.levyra.domain.Track? {
         if (!autoAdvance || com.luc4n3x.levyra.data.locallibrary.LocalModePolicy.isEnabled() || hasInternetCapableNetwork()) return target
-        if (preparedQueueTrackForTarget(playbackQueueIdentity(target)) != null) return target
         val localAudio = PreferredLocalAudio.get(this)
         val selectionKey = recoveryQueueKey()
-        val onDevice = localAudio.isOnDevice(target)
+        val playable = preparedQueueTrackForTarget(playbackQueueIdentity(target))?.let { playsWithoutNetwork(it) } == true ||
+            localAudio.isOnDevice(target)
         if (recoveryQueueKey() != selectionKey) return null
-        if (onDevice) return target
+        if (playable) return target
         return queueEngine.nextWhere(localAudio::isOnDevice) ?: target.takeIf { recoveryQueueKey() == selectionKey }
     }
 

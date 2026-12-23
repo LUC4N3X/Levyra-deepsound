@@ -24,6 +24,7 @@ import com.luc4n3x.levyra.domain.RepeatMode
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.player.queue.PersistentQueueEngine
 import com.luc4n3x.levyra.player.queue.PlaybackQueueSnapshot
+import com.luc4n3x.levyra.player.queue.playbackQueueIdentity
 import com.luc4n3x.levyra.ui.i18n.LEGAL_TERMS_VERSION
 import com.luc4n3x.levyra.viewmodel.LevyraViewModel
 import com.luc4n3x.levyra.widget.LevyraWidgetBridge
@@ -76,6 +77,7 @@ class DownloadedPlaylistTransportDeviceTest {
     @After
     fun tearDown() {
         instrumentation.runOnMainSync {
+            PlaybackService.clearPreparedQueueNext()
             player.stop()
             player.release()
         }
@@ -138,6 +140,23 @@ class DownloadedPlaylistTransportDeviceTest {
     }
 
     @Test
+    fun offlineFinishedDownloadPassesAPreparedStreamWithoutCachedAudio() {
+        assumeOffline()
+        val tracks = queueWithMissingTracks()
+        queue.replaceTransient(tracks, 0)
+        playFirstTrack()
+        instrumentation.runOnMainSync { prepareNext(tracks[0], tracks[1].copy(streamUrl = streamAddress())) }
+        finishTrack()
+        awaitPlayingDownload(1, queueIndex = 5)
+    }
+
+    @Test
+    fun offlineEntryWithoutAnAddressIsFoundByItsDownload() {
+        val stored = playlist[1].copy(source = "Offline")
+        assertTrue(runBlocking { PreferredLocalAudio.get(context).isOnDevice(stored) })
+    }
+
+    @Test
     fun offlineFinishedDownloadWaitsWhenNothingElseIsDownloaded() {
         assumeOffline()
         queue.replaceTransient(queueWithMissingTracks().dropLast(1), 0)
@@ -173,8 +192,7 @@ class DownloadedPlaylistTransportDeviceTest {
     @Test
     fun offlineNextPassesAStreamAddressWithoutCachedAudio() {
         assumeOffline()
-        val expiresAt = System.currentTimeMillis() / 1_000L + 3_600L
-        val stream = "https://rr1---sn-levyra.googlevideo.com/videoplayback?expire=$expiresAt&itag=140&mime=audio%2Fmp4"
+        val stream = streamAddress()
         val tracks = queueWithMissingTracks()
         val resolver = PlaybackResolver.getInstance(context)
         rememberStreamAddress(resolver, tracks[1], stream)
@@ -196,10 +214,7 @@ class DownloadedPlaylistTransportDeviceTest {
             .putBoolean("playbackExpected", true)
             .putLong("playbackHeartbeatAt", System.currentTimeMillis())
             .commit()
-        val service = PlaybackService::class.java.getDeclaredField("activeService")
-            .apply { isAccessible = true }
-            .get(null) as PlaybackService
-        instrumentation.runOnMainSync { service.onStartCommand(null, 0, 1) }
+        instrumentation.runOnMainSync { activeService().onStartCommand(null, 0, 1) }
         awaitPlayingDownload(0)
     }
 
@@ -250,6 +265,28 @@ class DownloadedPlaylistTransportDeviceTest {
         files[1].writeBytes(ByteArray(0))
         rejectPreferredLocalStream(offered[2]!!)
         assertEquals(listOf(null, null, null), runBlocking { playlist.map { local.playableMatch(it)?.streamUrl } })
+    }
+
+    private fun activeService(): PlaybackService =
+        PlaybackService::class.java.getDeclaredField("activeService").apply { isAccessible = true }.get(null) as PlaybackService
+
+    private fun prepareNext(source: Track, resolved: Track) {
+        val prepared = Class.forName("com.luc4n3x.levyra.player.PlaybackService\$PreparedQueueNext")
+            .declaredConstructors.single { it.parameterCount == 5 }
+            .apply { isAccessible = true }
+            .newInstance(
+                playbackQueueIdentity(source),
+                playbackQueueIdentity(resolved),
+                resolved.id,
+                resolved,
+                SystemClock.elapsedRealtime()
+            )
+        PlaybackService::class.java.getDeclaredField("preparedQueueNext").apply { isAccessible = true }.set(activeService(), prepared)
+    }
+
+    private fun streamAddress(): String {
+        val expiresAt = System.currentTimeMillis() / 1_000L + 3_600L
+        return "https://rr1---sn-levyra.googlevideo.com/videoplayback?expire=$expiresAt&itag=140&mime=audio%2Fmp4"
     }
 
     private fun rememberStreamAddress(resolver: PlaybackResolver, track: Track, stream: String) {
