@@ -98,6 +98,9 @@ Verified lessons from resolver, catalog and provider work.
   went from 858 and 1157 ms to about 250 ms on two tracks.
 - A probe that gets 429 or 5xx says nothing about the URL. Skip the stream for that
   attempt and do not quarantine or cache it (`StreamProbeVerdict.Unavailable`).
+- Skip the video probe only after a confirmed audio probe. A timeout, or an attested
+  link accepted without a request, proves nothing about the session. The extractor
+  mixes streams from several clients, so it always probes the video too.
 - POST with a `range=` query parameter, `youtubei.googleapis.com` and `cpn` make
   no difference to that 403.
 - Pass the request's network scope to `YoutubeRateLimitCooldown`. A late

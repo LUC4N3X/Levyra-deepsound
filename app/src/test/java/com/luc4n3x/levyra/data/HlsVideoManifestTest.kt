@@ -53,6 +53,29 @@ class HlsVideoManifestTest {
     }
 
     @Test
+    fun audioCarriedByTheVideoStreamIsNotReplacedByADub() {
+        val inBandOriginal = master(
+            "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"234\",LANGUAGE=\"en-US\",NAME=\"English, original\"," +
+                "YT-EXT-XTAGS=\"acont=original:lang=en-US\",DEFAULT=NO",
+            audio("234", "Italiano", "it", "dubbed")
+        )
+
+        assertNull(parseHlsVideoManifest(inBandOriginal, ""))
+        assertEquals("https://manifest/hls_playlist/Italiano-234/index.m3u8", parseHlsVideoManifest(inBandOriginal, "it")?.audioUrl)
+    }
+
+    @Test
+    fun videoCodecIsFoundWhateverTheAudioCodecAndOrder() {
+        listOf("ac-3,avc1.640028", "mp4a.40.2,avc1.640028", "avc1.640028,mp4a.40.2").forEach { codecs ->
+            val manifest = parseHlsVideoManifest(
+                master(audio("234", "English", "en-US", "original")).replace("avc1.640028,mp4a.40.2", codecs),
+                ""
+            )!!
+            assertEquals(codecs, "avc1.640028", manifest.videoCandidates.last().codec)
+        }
+    }
+
+    @Test
     fun manifestsWithoutASeparateAudioTrackAreNotSplit() {
         assertNull(parseHlsVideoManifest(master(), ""))
         assertNull(

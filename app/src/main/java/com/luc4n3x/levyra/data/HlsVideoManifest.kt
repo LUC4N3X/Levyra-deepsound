@@ -7,6 +7,7 @@ internal data class HlsVideoManifest(
     val videoCandidates: List<LevyraVideoCandidate>
 )
 
+private val hlsVideoCodecRegex = Regex("""\b(?:avc|hvc|hev|vp0?9|av01)[^,]*""")
 private val hlsAttributeRegex = Regex("""([A-Z0-9-]+)=(?:"([^"]*)"|([^,]*))""")
 
 internal fun parseHlsVideoManifest(master: String, preferredLanguage: String): HlsVideoManifest? {
@@ -16,7 +17,7 @@ internal fun parseHlsVideoManifest(master: String, preferredLanguage: String): H
     master.lineSequence().map(String::trim).filter(String::isNotEmpty).forEach { line ->
         when {
             line.startsWith("#EXT-X-MEDIA:") -> hlsAttributes(line)
-                .takeIf { it["TYPE"] == "AUDIO" && isAbsoluteHttpsUrl(it["URI"]) }
+                .takeIf { it["TYPE"] == "AUDIO" }
                 ?.let(audioRenditions::add)
             line.startsWith("#EXT-X-STREAM-INF:") -> variant = hlsAttributes(line)
             !line.startsWith("#") -> {
@@ -31,6 +32,7 @@ internal fun parseHlsVideoManifest(master: String, preferredLanguage: String): H
         .map { it to it.audioLanguage(preferredLanguage) }
         .maxWithOrNull(compareBy({ it.second.tier }, { it.second.tieBreakerBonus }))
         ?.first?.get("URI")
+        ?.takeIf(::isAbsoluteHttpsUrl)
         ?: return null
     return HlsVideoManifest(
         audioUrl = audioUrl,
@@ -67,7 +69,7 @@ private fun hlsVideoCandidate(attributes: Map<String, String>, url: String): Lev
     return LevyraVideoCandidate(
         url = url,
         mimeType = "video/mp4",
-        codec = attributes["CODECS"].orEmpty().split(',').firstOrNull { !it.trim().startsWith("mp4a") }.orEmpty(),
+        codec = hlsVideoCodecRegex.find(attributes["CODECS"].orEmpty())?.value.orEmpty(),
         width = width,
         height = height,
         fps = attributes["FRAME-RATE"]?.toDoubleOrNull()?.toInt() ?: 0,

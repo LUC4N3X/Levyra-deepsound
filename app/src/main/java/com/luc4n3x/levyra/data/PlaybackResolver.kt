@@ -49,6 +49,7 @@ import com.luc4n3x.levyra.domain.LevyraPersonalOrbit
 import com.luc4n3x.levyra.domain.Track
 import com.luc4n3x.levyra.domain.hasReusableVideoPlaybackPayload
 import com.luc4n3x.levyra.domain.hasVideoPlaybackPayload
+import com.luc4n3x.levyra.extraction.audio.StreamQuality
 import com.luc4n3x.levyra.player.PlaybackCacheHintStore
 import com.luc4n3x.levyra.player.PlaybackStartTimeline
 import com.luc4n3x.levyra.player.offline.isAllowedOfflineExportSource
@@ -2333,6 +2334,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             muxedCandidates = muxedCandidates,
             videoOnlyCandidates = videoOnlyCandidates,
             hasSeparateAudio = bestAudioUrl.isNotBlank(),
+            separateAudioConfirmed = false,
             identity = reelStreamIdentity
         ) ?: throw YoutubePlayerRequestException(null, "Android Reel non ha restituito uno stream video compatibile")
 
@@ -3083,29 +3085,31 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
             }
         }
-        fun selectedAudio(stream: DirectStream) =
-            stream.manifest.streams.firstOrNull { it.selected && it.kind == PlaybackStreamKind.AUDIO }
-        val quality = if (isVideoMode) {
-            videoHedgeQuality<DirectStream> { stream ->
-                stream.manifest.isMuxed && stream.manifest.streams.none { it.kind == PlaybackStreamKind.VIDEO }
-            }
-        } else {
-            audioHedgeQuality(
-                normalizeAudioQuality(audioQuality),
-                isVideoMode,
-                audioItagOf = { selectedAudio(it)?.itag },
-                isDirectDelivery = { selectedAudio(it)?.deliveryMethod == PlaybackDeliveryMethod.PROGRESSIVE }
-            )
-        }
         return hedgedAudioWithRecovery(
             ladder,
             hedgeBudgetMs,
             recovery,
-            quality,
+            innerTubeHedgeQuality(audioQuality, isVideoMode),
             isLastResort = { isVideoMode && SabrStreamSpec.isSabrUri(it.url) }
         ) { error ->
             error.message?.takeIf { it.isNotBlank() }?.let { errors += it }
         }
+    }
+
+    private fun innerTubeHedgeQuality(audioQuality: String, isVideoMode: Boolean): StreamQuality<DirectStream>? {
+        if (isVideoMode) {
+            return videoHedgeQuality { stream ->
+                stream.manifest.isMuxed && stream.manifest.streams.none { it.kind == PlaybackStreamKind.VIDEO }
+            }
+        }
+        fun selectedAudio(stream: DirectStream) =
+            stream.manifest.streams.firstOrNull { it.selected && it.kind == PlaybackStreamKind.AUDIO }
+        return audioHedgeQuality(
+            normalizeAudioQuality(audioQuality),
+            isVideoMode = false,
+            audioItagOf = { selectedAudio(it)?.itag },
+            isDirectDelivery = { selectedAudio(it)?.deliveryMethod == PlaybackDeliveryMethod.PROGRESSIVE }
+        )
     }
 
     private fun Track.withDirectStream(stream: DirectStream): Track {
@@ -3495,6 +3499,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         muxedCandidates: List<LevyraVideoCandidate>,
         videoOnlyCandidates: List<LevyraVideoCandidate>,
         hasSeparateAudio: Boolean,
+        separateAudioConfirmed: Boolean,
         identity: YoutubeStreamClientIdentity?
     ): LevyraVideoSelection? = firstPlayableSelection(
         select = {
@@ -3506,10 +3511,10 @@ class PlaybackResolver private constructor(private val context: Context) {
             )
         },
         probe = { selection ->
-            if (selection.candidate.muxed) {
-                verifyDirectAudioUrlFast(selection.candidate.url, identity = identity, trustAttestedGoogleVideo = false)
-            } else {
+            if (separateAudioConfirmed && !selection.candidate.muxed) {
                 StreamProbeVerdict.Confirmed
+            } else {
+                verifyDirectAudioUrlFast(selection.candidate.url, identity = identity, trustAttestedGoogleVideo = false)
             }
         },
         block = { quarantineRejectedStream(it.candidate.url) }
@@ -3521,7 +3526,7 @@ class PlaybackResolver private constructor(private val context: Context) {
         visitorData: String,
         isVideoMode: Boolean
     ): StreamProbeVerdict {
-        val scope = "${streamProbeScope()}:$visitorData"
+        val scope = streamClientScope(visitorData)
         if (isVideoMode) confirmedStreamClients.recall(identity.clientName, scope)?.let { return it }
         val verdict = verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)
         if (verdict == StreamProbeVerdict.Confirmed) confirmedStreamClients.remember(identity.clientName, verdict, scope)
@@ -3588,6 +3593,8 @@ class PlaybackResolver private constructor(private val context: Context) {
     }
 
     private fun streamProbeScope(): String = "${resolverGeneration.get()}:${activeNetworkKey()}"
+
+    private fun streamClientScope(visitorData: String): String = "${streamProbeScope()}:$visitorData"
 
     private fun activeNetworkKey(): String {
         val network = runCatching { connectivityManager?.activeNetwork?.networkHandle }.getOrNull() ?: 0L
@@ -3924,6 +3931,10 @@ class PlaybackResolver private constructor(private val context: Context) {
                     muxedCandidates = muxedCandidates,
                     videoOnlyCandidates = videoOnlyCandidates,
                     hasSeparateAudio = bestAudioUrl.isNotBlank(),
+                    separateAudioConfirmed = confirmedStreamClients.recall(
+                        clientIdentity.clientName,
+                        streamClientScope(session.visitorData)
+                    ) != null,
                     identity = clientIdentity
                 )
                 val hls = if (selection == null) {
@@ -4450,6 +4461,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             muxedCandidates = muxedCandidates,
             videoOnlyCandidates = videoOnlyCandidates,
             hasSeparateAudio = bestAudio.isNotBlank(),
+            separateAudioConfirmed = false,
             identity = null
         )
         if (selection != null) {

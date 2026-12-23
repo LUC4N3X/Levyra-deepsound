@@ -43,6 +43,7 @@ class DirectAudioFallbackContractTest {
         )
         assertTrue(resolver.contains("verifyDirectAudioUrlFast(url, identity = identity, trustAttestedGoogleVideo = false)"))
         assertTrue(resolver.contains("trustAttestedGoogleVideo: Boolean = true"))
+        assertTrue(resolver.contains("if (separateAudioConfirmed && !selection.candidate.muxed)"))
     }
 
     private fun readSource(relativePath: String): String =
