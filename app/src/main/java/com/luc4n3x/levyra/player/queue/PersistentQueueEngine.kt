@@ -869,11 +869,13 @@ class PersistentQueueEngine internal constructor(
 
     suspend fun nextWhere(accepts: suspend (Track) -> Boolean): Track? {
         val origin = _state.value
-        val target = upcomingIndices(origin).firstOrNull { accepts(origin.tracks[it]) } ?: return null
+        val target = upcomingIndices(origin).firstOrNull {
+            accepts(origin.tracks[it]) && !isSkippedInAutoplay(origin.tracks[it])
+        } ?: return null
         var result: Track? = null
         mutate(immediatePersist = true) { current ->
             if (current.generation != origin.generation || current.currentIndex != origin.currentIndex ||
-                current.repeatMode != origin.repeatMode || isSkippedInAutoplay(current.tracks[target])
+                current.repeatMode != origin.repeatMode
             ) return@mutate current
             advancePlayNextIntent(current, target)
             result = current.tracks[target]
