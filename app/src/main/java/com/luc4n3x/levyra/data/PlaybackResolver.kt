@@ -273,6 +273,26 @@ internal suspend fun <T : Any> firstPlayableSelection(
     return null
 }
 
+internal suspend fun <T> firstPlayableAudio(
+    candidates: List<T>,
+    stopAtFirstFailure: Boolean,
+    urlOf: (T) -> String?,
+    probe: suspend (String) -> StreamProbeVerdict
+): Pair<T, String>? {
+    for (candidate in candidates) {
+        val url = urlOf(candidate) ?: continue
+        if (probe(url).playable) return candidate to url
+        if (stopAtFirstFailure) return null
+    }
+    return null
+}
+
+internal suspend fun videoStreamVerdict(
+    muxed: Boolean,
+    separateAudioConfirmed: Boolean,
+    probe: suspend () -> StreamProbeVerdict
+): StreamProbeVerdict = if (separateAudioConfirmed && !muxed) StreamProbeVerdict.Confirmed else probe()
+
 internal fun streamProbeRange(url: String): String {
     val length = url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()
     return if (length != null && length > STREAM_PROBE_BYTES) {
@@ -3511,9 +3531,7 @@ class PlaybackResolver private constructor(private val context: Context) {
             )
         },
         probe = { selection ->
-            if (separateAudioConfirmed && !selection.candidate.muxed) {
-                StreamProbeVerdict.Confirmed
-            } else {
+            videoStreamVerdict(selection.candidate.muxed, separateAudioConfirmed) {
                 verifyDirectAudioUrlFast(selection.candidate.url, identity = identity, trustAttestedGoogleVideo = false)
             }
         },
@@ -3860,27 +3878,27 @@ class PlaybackResolver private constructor(private val context: Context) {
                 }
             }.sortedByDescending { it.second }
 
-            var bestAudioUrl = ""
-            var bestAudioLabel = ""
-            var bestAudioFormat: JSONObject? = null
-            for ((format, _, label) in audioCandidates) {
-                val url = format.resolveFormatUrl(
-                    videoId = sourceVideoId,
-                    streamingPoToken = poTokens?.streamingToken,
-                    transformThrottling = profile.clientName.startsWith("WEB")
-                )
-                if (url.isBlank() || isPlaybackUrlBlocked(url) || !streamStillFresh(url)) continue
-                if (!preferMp4Audio &&
-                    !probeClientAudio(url, clientIdentity, session.visitorData, isVideoMode).playable
-                ) {
-                    if (isVideoMode) break
-                    continue
+            val bestAudio = firstPlayableAudio(
+                candidates = audioCandidates,
+                stopAtFirstFailure = isVideoMode,
+                urlOf = { (format) ->
+                    format.resolveFormatUrl(
+                        videoId = sourceVideoId,
+                        streamingPoToken = poTokens?.streamingToken,
+                        transformThrottling = profile.clientName.startsWith("WEB")
+                    ).takeIf { !isPlaybackUrlBlocked(it) && streamStillFresh(it) }
+                },
+                probe = { url ->
+                    if (preferMp4Audio) {
+                        StreamProbeVerdict.Confirmed
+                    } else {
+                        probeClientAudio(url, clientIdentity, session.visitorData, isVideoMode)
+                    }
                 }
-                bestAudioUrl = url
-                bestAudioLabel = label
-                bestAudioFormat = format
-                break
-            }
+            )
+            val bestAudioUrl = bestAudio?.second.orEmpty()
+            val bestAudioLabel = bestAudio?.first?.third.orEmpty()
+            val bestAudioFormat = bestAudio?.first?.first
 
             if (isVideoMode) {
                 val videoOnlyCandidates = buildList {

@@ -165,6 +165,55 @@ class StreamProbeVerdictTest {
     }
 
     @Test
+    fun audioModeMovesPastRefusedStreamsToTheFirstPlayableOne() = runBlocking {
+        val verdicts = mapOf(
+            STREAMS[0] to StreamProbeVerdict.Rejected,
+            STREAMS[1] to StreamProbeVerdict.Unavailable,
+            STREAMS[2] to StreamProbeVerdict.Confirmed
+        )
+        val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure = false, urlOf = { it }, probe = { verdicts.getValue(it) })
+        assertEquals(STREAMS[2], picked?.second)
+    }
+
+    @Test
+    fun videoModeAsksOnlyOnceWhenTheSessionIsRefused() = runBlocking {
+        listOf(StreamProbeVerdict.Rejected, StreamProbeVerdict.Unavailable).forEach { verdict ->
+            val probed = mutableListOf<String>()
+            val picked = firstPlayableAudio(STREAMS, stopAtFirstFailure = true, urlOf = { it }) { url ->
+                probed += url
+                verdict
+            }
+            assertNull(picked)
+            assertEquals(STREAMS.take(1), probed)
+        }
+    }
+
+    @Test
+    fun blockedOrExpiredAudioIsSkippedWithoutARequest() = runBlocking {
+        val probed = mutableListOf<String>()
+        val picked = firstPlayableAudio(
+            STREAMS,
+            stopAtFirstFailure = true,
+            urlOf = { url -> url.takeIf { it != STREAMS.first() } }
+        ) { url ->
+            probed += url
+            StreamProbeVerdict.Inconclusive
+        }
+        assertEquals(STREAMS[1], picked?.second)
+        assertEquals(listOf(STREAMS[1]), probed)
+    }
+
+    @Test
+    fun videoStreamIsTrustedOnlyWithConfirmedSeparateAudio() = runBlocking {
+        suspend fun verdict(muxed: Boolean, audioConfirmed: Boolean) =
+            videoStreamVerdict(muxed, audioConfirmed) { StreamProbeVerdict.Rejected }
+
+        assertEquals(StreamProbeVerdict.Confirmed, verdict(muxed = false, audioConfirmed = true))
+        assertEquals(StreamProbeVerdict.Rejected, verdict(muxed = false, audioConfirmed = false))
+        assertEquals(StreamProbeVerdict.Rejected, verdict(muxed = true, audioConfirmed = true))
+    }
+
+    @Test
     fun selectionGivesUpAfterABoundedNumberOfRejections() = runBlocking {
         val blocked = mutableListOf<String>()
         val picked = firstPlayableSelection(
