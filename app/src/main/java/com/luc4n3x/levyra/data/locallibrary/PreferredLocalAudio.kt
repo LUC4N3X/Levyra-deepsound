@@ -183,7 +183,14 @@ internal fun Track.withPreferredLocalStream(uri: String): Track {
 }
 
 fun Track.withoutPreferredLocalStream(): Track =
-    if (isPreferredLocalSubstitute() || isRestoredLosslessManifest()) copy(streamUrl = "", videoStreamUrl = "") else this
+    if (isPreferredLocalSubstitute() || isRestoredLosslessManifest() || hasExpiredAlternativeStream()) {
+        copy(streamUrl = "", videoStreamUrl = "")
+    } else {
+        this
+    }
+
+private fun Track.hasExpiredAlternativeStream(): Boolean =
+    playbackManifest?.let { it.alternativeSource != null && it.selectedAudioUrl == streamUrl && !it.isFresh() } == true
 
 private fun Track.isRestoredLosslessManifest(): Boolean =
     playbackManifest == null && RetiredAudioProviders.isTidalManifestUri(streamUrl)

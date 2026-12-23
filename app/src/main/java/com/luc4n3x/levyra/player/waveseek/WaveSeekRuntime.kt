@@ -21,6 +21,7 @@ internal object WaveSeekRuntime {
     private var activeMediaId = ""
     private var activeDurationMs = 0L
     private var capture: WaveSeekCapture? = null
+    private var waveformDemandHeld = false
 
     fun start(context: Context) {
         if (started) return
@@ -94,14 +95,22 @@ internal object WaveSeekRuntime {
             capture = spec?.let { WaveSeekCapture(it.durationMs) }
         }
 
-        val currentCapture = capture ?: return
-        if (!player.isPlaying) return
+        val currentCapture = capture ?: run {
+            updateWaveformDemand(false)
+            return
+        }
+        if (!player.isPlaying) {
+            updateWaveformDemand(false)
+            return
+        }
+        updateWaveformDemand(true)
         val waveform = VisualizerAudioProcessor.waveformState.value
         if (waveform.isEmpty()) return
         currentCapture.record(player.currentPosition, waveform)
         val envelope = currentCapture.snapshotIfReady() ?: return
         if (WaveSeekStore.save(context, activeMediaId, activeDurationMs, envelope)) {
             capture = null
+            updateWaveformDemand(false)
         }
     }
 
@@ -110,5 +119,13 @@ internal object WaveSeekRuntime {
         activeMediaId = ""
         activeDurationMs = 0L
         capture = null
+        updateWaveformDemand(false)
+    }
+
+    @Synchronized
+    private fun updateWaveformDemand(active: Boolean) {
+        if (waveformDemandHeld == active) return
+        waveformDemandHeld = active
+        if (active) VisualizerAudioProcessor.acquireWaveformDemand() else VisualizerAudioProcessor.releaseWaveformDemand()
     }
 }

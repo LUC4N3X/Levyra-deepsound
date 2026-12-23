@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.luc4n3x.levyra.player.offline.work
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -118,7 +119,7 @@ class OfflineExportWorker(
         }
 
         val previousProgress = taskDao.byKey(taskKey)?.progress?.coerceIn(1, 99) ?: 1
-        if (taskDao.updateStateForWork(taskKey, workId, "RUNNING", previousProgress, "", System.currentTimeMillis()) == 0) {
+        if (taskDao.markRunningUnlessCancelled(taskKey, workId, previousProgress, System.currentTimeMillis()) == 0) {
             return Result.failure(errorData(ERROR_SUPERSEDED))
         }
         val batchTask = if (LiveUpdatePolicy.isSupported()) taskDao.byKey(taskKey) else null
@@ -126,8 +127,9 @@ class OfflineExportWorker(
         val batchTitle = batchTask?.batchTitle.orEmpty()
         return try {
             setProgress(workDataOf(KEY_PROGRESS to previousProgress))
-            setForeground(
-                createForegroundInfo(track, taskKey, previousProgress, strings, liveUpdateFor(taskKey, previousProgress, batchKey, batchTitle))
+            showForeground(
+                createForegroundInfo(track, taskKey, previousProgress, strings, liveUpdateFor(taskKey, previousProgress, batchKey, batchTitle)),
+                initial = true
             )
             var persistedProgress = previousProgress
             var persistedAtMs = SystemClock.elapsedRealtime()
@@ -160,8 +162,9 @@ class OfflineExportWorker(
                 if (shouldRefreshForeground) {
                     foregroundProgress = monotonicProgress
                     foregroundAtMs = nowElapsed
-                    setForeground(
-                        createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle))
+                    showForeground(
+                        createForegroundInfo(track, taskKey, monotonicProgress, strings, liveUpdateFor(taskKey, monotonicProgress, batchKey, batchTitle)),
+                        initial = false
                     )
                 }
             } }
@@ -183,6 +186,7 @@ class OfflineExportWorker(
             if (taskDao.updateStateForWork(taskKey, workId, "SUCCEEDED", 100, "", System.currentTimeMillis()) == 0) {
                 return Result.failure(errorData(ERROR_SUPERSEDED))
             }
+            retryBudget().clear(workId)
             Result.success(
                 workDataOf(
                     KEY_FILE_NAME to result.fileName,
@@ -201,6 +205,7 @@ class OfflineExportWorker(
                 if (current.state !in setOf("PAUSED", "CANCELLED")) {
                     taskDao.updateStateForWork(taskKey, workId, "PAUSED", current.progress, "", System.currentTimeMillis())
                 }
+                if (current.state in setOf("PAUSED", "CANCELLED")) retryBudget().clear(workId)
                 if (current.state == "CANCELLED") {
                     OfflineAudioExporter.discardPartialDownload(applicationContext, taskKey)
                 }
@@ -220,11 +225,20 @@ class OfflineExportWorker(
             val storageFull = isOfflineStorageExhausted(error)
             if (current == null || current.workId != workId) {
                 Result.failure(errorData(ERROR_SUPERSEDED))
-            } else if (error is IOException && !storageFull && !unsupportedSource && runAttemptCount < 2) {
-                taskDao.updateStateForWork(taskKey, workId, "RETRYING", current.progress, error.message.orEmpty(), System.currentTimeMillis())
+            } else if (error is OfflineForegroundRefusedException) {
+                if (taskDao.markRetryingIfRunning(taskKey, workId, current.progress, "", System.currentTimeMillis()) == 0) {
+                    return Result.failure(errorData(ERROR_SUPERSEDED))
+                }
+                Timber.w(error, "Offline export waits until it may run in the foreground")
+                Result.retry()
+            } else if (error is IOException && !storageFull && !unsupportedSource && takeExportRetry(workId)) {
+                if (taskDao.markRetryingIfRunning(taskKey, workId, current.progress, error.message.orEmpty(), System.currentTimeMillis()) == 0) {
+                    return Result.failure(errorData(ERROR_SUPERSEDED))
+                }
                 Timber.w(error, "Offline export retry scheduled")
                 Result.retry()
             } else {
+                retryBudget().clear(workId)
                 if (storageFull) OfflineAudioExporter.discardPartialDownload(applicationContext, taskKey)
                 val failure = if (storageFull) OFFLINE_STORAGE_FULL else error.message.orEmpty()
                 taskDao.updateStateForWork(taskKey, workId, "FAILED", current.progress, failure, System.currentTimeMillis())
@@ -255,6 +269,27 @@ class OfflineExportWorker(
             DownloadLiveUpdateSlot.claim(taskKey)
         return DownloadLiveUpdateMapper.map(progress, batch, promotionAllowed)
     }
+
+    private suspend fun showForeground(info: ForegroundInfo, initial: Boolean) {
+        try {
+            setForeground(info)
+        } catch (error: IllegalStateException) {
+            if (!isForegroundStartRefusal(error)) throw error
+            if (initial) throw OfflineForegroundRefusedException(error)
+            Timber.w(error, "Offline export progress notification was not updated")
+        }
+    }
+
+    private suspend fun takeExportRetry(workId: String): Boolean {
+        val budget = retryBudget()
+        val candidates = budget.trackedWorkIds()
+        val live = LevyraDatabase.get(applicationContext).offlineDownloadTasksDao().active().mapTo(HashSet()) { it.workId }
+        return budget.take(workId, candidates - live)
+    }
+
+    private fun retryBudget() = OfflineExportRetryBudget(
+        applicationContext.getSharedPreferences(OfflineExportRetryBudget.PREFERENCES, Context.MODE_PRIVATE)
+    )
 
     private fun errorData(message: String): Data = workDataOf(KEY_ERROR to message)
 
@@ -445,7 +480,7 @@ class OfflineExportWorker(
                         .setRequiresCharging(requiresCharging)
                         .build()
                 )
-                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
                 .addTag("levyra_offline_export")
                 .addTag("levyra_offline_${ownership.name.lowercase()}")
                 .addTag(uniqueName)
@@ -527,3 +562,8 @@ class OfflineExportWorker(
         private fun idFallback(taskKey: String): UUID = UUID.nameUUIDFromBytes(taskKey.toByteArray())
     }
 }
+
+internal fun isForegroundStartRefusal(error: IllegalStateException): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && error is ForegroundServiceStartNotAllowedException
+
+internal class OfflineForegroundRefusedException(cause: IllegalStateException) : Exception(cause)

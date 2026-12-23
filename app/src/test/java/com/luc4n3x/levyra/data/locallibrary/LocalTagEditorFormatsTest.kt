@@ -207,6 +207,17 @@ class LocalTagEditorFormatsTest {
     }
 
     @Test
+    fun quickTimeStyleMetaBoxIsTagged() {
+        val meta = atom("meta", atom("hdlr", ByteArray(24)))
+        val base = temp(".m4a", atom("ftyp", "M4A ".toByteArray(StandardCharsets.US_ASCII)) + atom("moov", atom("udta", meta)) + atom("mdat", ByteArray(64)))
+
+        val output = temp(".m4a")
+
+        assertTrue(LevyraM4aTagWriter.write(base, output, LevyraM4aMetadata(title = "Song", artist = "", album = "")).success)
+        assertEquals("Song", LocalDeepTagReader.readTagMap(output)["TITLE"])
+    }
+
+    @Test
     fun malformedContainersFailWithoutProducingOutput() {
         val truncatedId3 = temp(".mp3", "ID3".toByteArray(StandardCharsets.ISO_8859_1) + byteArrayOf(4, 0, 0, 0x7F, 0x7F, 0x7F, 0x7F) + ByteArray(8))
         val brokenFlac = temp(".flac", "fLaC".toByteArray(StandardCharsets.ISO_8859_1) + byteArrayOf(0, 0, 0x7F.toByte()))
@@ -341,6 +352,47 @@ class LocalTagEditorFormatsTest {
 
         assertEquals(LocalReplaceOutcome.RolledBack, outcome)
         assertArrayEquals(original.readBytes(), target.readBytes())
+    }
+
+    @Test
+    fun sameContentNeedsEveryByteAndTheSameLength() {
+        val bytes = ByteArray(200_000) { (it * 13).toByte() }
+        val expected = temp(".mp3", bytes)
+        val changed = bytes.copyOf().also { it[150_000] = (it[150_000] + 1).toByte() }
+
+        assertTrue(sameContent(bytes.inputStream(), expected))
+        assertFalse(sameContent(changed.inputStream(), expected))
+        assertFalse(sameContent(bytes.copyOf(199_999).inputStream(), expected))
+        assertFalse(sameContent((bytes + 0.toByte()).inputStream(), expected))
+    }
+
+    @Test
+    fun aFailureBeforeWritingIsNotRolledBack() {
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a"), temp(".b")) {
+            attempts++
+            untouchedOnFailure { throw IOException("read") }
+        }
+
+        assertEquals(LocalReplaceOutcome.Untouched, outcome)
+        assertEquals(1, attempts)
+    }
+
+    @Test
+    fun aDeniedOpenBeforeWritingKeepsTheCauseAndIsNotRolledBack() {
+        val denied = SecurityException("denied")
+        var attempts = 0
+
+        val outcome = replaceWithRollback(temp(".a"), temp(".b")) {
+            attempts++
+            untouchedOnFailure { throw denied }
+        }
+
+        assertEquals(LocalReplaceOutcome.Untouched, outcome)
+        assertEquals(1, attempts)
+        val wrapped = runCatching { untouchedOnFailure { throw denied } }.exceptionOrNull()
+        assertTrue(wrapped?.cause === denied)
     }
 
     @Test

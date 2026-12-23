@@ -10,6 +10,7 @@ import com.luc4n3x.levyra.domain.AudioOffloadPreference
 import com.luc4n3x.levyra.domain.LevyraAudioSettings
 import com.luc4n3x.levyra.domain.ReplayGainMode
 import com.luc4n3x.levyra.domain.SpectrumVisualizerStyle
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -93,14 +94,21 @@ class AudioOffloadPolicyTest {
     }
 
     @Test
-    fun clearWaveform_emptiesSharedVisualizerState() {
+    fun clearWaveform_emptiesSharedVisualizerState() = kotlinx.coroutines.runBlocking {
         val processor = VisualizerAudioProcessor()
         processor.configure(AudioProcessor.AudioFormat(44_100, 2, C.ENCODING_PCM_16BIT))
         val pcm = ByteBuffer.allocateDirect(4_096).order(ByteOrder.LITTLE_ENDIAN)
         while (pcm.remaining() >= 2) pcm.putShort(8_000)
         pcm.flip()
-        processor.queueInput(pcm)
-        assertTrue(VisualizerAudioProcessor.waveformState.value.isNotEmpty())
+        val collector = launch(kotlinx.coroutines.Dispatchers.Unconfined) {
+            VisualizerAudioProcessor.waveformState.collect { }
+        }
+        try {
+            processor.queueInput(pcm)
+            assertTrue(VisualizerAudioProcessor.waveformState.value.isNotEmpty())
+        } finally {
+            collector.cancel()
+        }
 
         VisualizerAudioProcessor.clearWaveform()
         assertTrue(VisualizerAudioProcessor.waveformState.value.isEmpty())

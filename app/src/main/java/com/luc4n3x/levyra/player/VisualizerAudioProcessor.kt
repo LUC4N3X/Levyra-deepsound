@@ -7,6 +7,7 @@ import com.luc4n3x.levyra.player.visualizer.PcmHistory
 import com.luc4n3x.levyra.player.visualizer.SpectrumEngine
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,10 +21,23 @@ class VisualizerAudioProcessor internal constructor(
         private val _waveformState = MutableStateFlow(FloatArray(0))
         val waveformState: StateFlow<FloatArray> = _waveformState.asStateFlow()
         private const val BARS_COUNT = 60
+        private val waveformDemandCount = AtomicInteger(0)
+        private val NoWaveform = FloatArray(0)
 
         fun clearWaveform() {
             _waveformState.value = FloatArray(0)
         }
+
+        fun acquireWaveformDemand() {
+            waveformDemandCount.incrementAndGet()
+        }
+
+        fun releaseWaveformDemand() {
+            waveformDemandCount.decrementAndGet()
+        }
+
+        private val waveformDemandActive: Boolean
+            get() = waveformDemandCount.get() > 0 || _waveformState.subscriptionCount.value > 0
     }
 
     private var isActive = false
@@ -57,7 +71,11 @@ class VisualizerAudioProcessor internal constructor(
             return
         }
 
-        extractWaveform(inputBuffer.asReadOnlyBuffer())
+        if (waveformDemandActive) {
+            extractWaveform(inputBuffer.asReadOnlyBuffer())
+        } else if (_waveformState.value.isNotEmpty()) {
+            _waveformState.value = NoWaveform
+        }
         if (historyFormat != AudioFormat.NOT_SET) {
             history.append(inputBuffer, historyFormat.encoding, historyFormat.channelCount)
         }
